@@ -1,0 +1,37 @@
+package org.matswuuu.utils;
+
+import lombok.val;
+import net.minecraft.server.v1_12_R1.BlockPosition;
+import org.bukkit.Location;
+import org.bukkit.World;
+import org.bukkit.block.Block;
+import org.bukkit.craftbukkit.v1_12_R1.CraftWorld;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class Utils {
+    public static List<Location> getVolume(Location loc1, Location loc2) {
+        World world = loc1.getWorld();
+
+        int topX = Math.max(loc1.getBlockX(), loc2.getBlockX());
+        int botX = Math.min(loc1.getBlockX(), loc2.getBlockX());
+
+        int topY = Math.max(loc1.getBlockY(), loc2.getBlockY());
+        int botY = Math.min(loc1.getBlockY(), loc2.getBlockY());
+
+        int topZ = Math.max(loc1.getBlockZ(), loc2.getBlockZ());
+        int botZ = Math.min(loc1.getBlockZ(), loc2.getBlockZ());
+
+        List<Location> volume = new ArrayList<>();
+        for (int x = botX; x <= topX; x++) {
+            for (int y = botY; y <= topY; y++) {
+                for (int z = botZ; z <= topZ; z++) {
+                    volume.add(new Location(world, x, y, z));
+                }
+            }
+        }
+
+        return volume;
+    }
+}

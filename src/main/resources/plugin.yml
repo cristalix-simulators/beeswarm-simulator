@@ -1,0 +1,10 @@
+name: BeeSwarm
+main: org.matswuuu.Main
+version: 0.0.1
+api-version: 1.12.2
+author: matswuuu
+depend: [CoreAPI]
+commands:
+  locs:
+    description: Выбор локации
+    usage: /locs

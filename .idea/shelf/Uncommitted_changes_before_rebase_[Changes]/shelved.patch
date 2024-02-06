@@ -1,0 +1,554 @@
+Index: settings.gradle
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>pluginManagement {\r\n    repositories {\r\n        gradlePluginPortal()\r\n        maven {\r\n            url 'https://repo.c7x.ru/repository/maven-public/'\r\n            credentials {\r\n                username System.getenv(\"CRI_REPO_LOGIN\")\r\n                password System.getenv(\"CRI_REPO_PASSWORD\")\r\n            }\r\n        }\r\n    }\r\n}\r\n\r\nrootProject.name = 'cristalix-bee-swarm'\r\ninclude 'mod'\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/settings.gradle b/settings.gradle
+--- a/settings.gradle	(revision 0a9cc547760baf6614f1c1928370557b9321d921)
++++ b/settings.gradle	(date 1707102973560)
+@@ -4,8 +4,8 @@
+         maven {
+             url 'https://repo.c7x.ru/repository/maven-public/'
+             credentials {
+-                username System.getenv("CRI_REPO_LOGIN")
+-                password System.getenv("CRI_REPO_PASSWORD")
++                username System.getenv("CRISTALIX_REPO_LOGIN")
++                password System.getenv("CRISTALIX_REPO_PASSWORD")
+             }
+         }
+     }
+Index: mod/build.gradle
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>plugins {\r\n    id 'java'\r\n    id 'gg.cristalix.bundler' version '5.1.0'\r\n    id 'org.hidetake.ssh' version '2.10.1'\r\n}\r\n\r\nrepositories {\r\n    mavenCentral()\r\n    maven {\r\n        url \"https://repo.c7x.ru/repository/maven-public/\"\r\n        credentials {\r\n            username System.getenv(\"CRI_REPO_LOGIN\")\r\n            password System.getenv(\"CRI_REPO_PASSWORD\")\r\n        }\r\n    }\r\n}\r\n\r\nbundle {\r\n    modName 'mod'\r\n    mainClass 'org.matswuuu.Mod'\r\n    author 'matswuuu'\r\n    asyncModLoad = true\r\n    modVersion = project.version\r\n}\r\n\r\ndependencies {\r\n    implementation 'ru.cristalix:enginex:3.2.1'\r\n\r\n    compileOnly 'org.projectlombok:lombok:1.18.30'\r\n    annotationProcessor 'org.projectlombok:lombok:1.18.30'\r\n}\r\n\r\njar {\r\n    archiveBaseName.set bundle.modName\r\n    from {\r\n        configurations.runtimeClasspath.collect { it.directory ? it : zipTree(it) }\r\n    }\r\n    duplicatesStrategy DuplicatesStrategy.EXCLUDE\r\n}\r\n\r\ntasks.withType(JavaCompile).tap {\r\n    configureEach {\r\n        options.encoding = \"UTF-8\"\r\n        sourceCompatibility = targetCompatibility = \"1.8\"\r\n    }\r\n}\r\n\r\nconfigurations.all {\r\n    resolutionStrategy.cacheChangingModulesFor 0, 'seconds'\r\n}\r\n\r\nremotes {\r\n    webServer {\r\n        host = 'mokou.dedi.c7x.dev'\r\n        port = 22\r\n        knownHosts = allowAnyHosts\r\n\r\n        user = System.getenv(\"SSH_USER\")\r\n        passphrase = System.getenv(\"SSH_PASSPHRASE\")\r\n        identity = file(System.getenv(\"PRIVATE_KEY\"))\r\n    }\r\n}\r\n\r\nafterEvaluate {\r\n    tasks.uploadMod.dependsOn(tasks.build)\r\n}\r\n\r\ntask uploadMod() {\r\n    doLast {\r\n        ssh.run {\r\n            session(remotes.webServer) {\r\n                put from: jar.archiveFile.get().asFile.path.replace(\"mod-raw.jar\", \"mod-bundle.jar\"), into: \"/home/matswuuu/server test/mods\"\r\n            }\r\n        }\r\n    }\r\n}\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/mod/build.gradle b/mod/build.gradle
+--- a/mod/build.gradle	(revision 0a9cc547760baf6614f1c1928370557b9321d921)
++++ b/mod/build.gradle	(date 1707102973570)
+@@ -9,8 +9,8 @@
+     maven {
+         url "https://repo.c7x.ru/repository/maven-public/"
+         credentials {
+-            username System.getenv("CRI_REPO_LOGIN")
+-            password System.getenv("CRI_REPO_PASSWORD")
++            username System.getenv("CRISTALIX_REPO_LOGIN")
++            password System.getenv("CRISTALIX_REPO_PASSWORD")
+         }
+     }
+ }
+@@ -55,9 +55,9 @@
+         port = 22
+         knownHosts = allowAnyHosts
+ 
+-        user = System.getenv("SSH_USER")
+-        passphrase = System.getenv("SSH_PASSPHRASE")
+-        identity = file(System.getenv("PRIVATE_KEY"))
++   //     user = System.getenv("SSH_USER")
++     //   passphrase = System.getenv("SSH_PASSPHRASE")
++       // identity = file(System.getenv("PRIVATE_KEY"))
+     }
+ }
+ 
+Index: build.gradle
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>plugins {\r\n    id 'java'\r\n    id 'org.hidetake.ssh' version '2.10.1'\r\n}\r\n\r\nproject.version = \"0.0.1\"\r\n\r\nrepositories {\r\n    mavenCentral()\r\n    mavenLocal()\r\n    maven {\r\n        url \"https://repo.c7x.dev/repository/maven-public/\"\r\n        credentials {\r\n            username System.getenv(\"CRI_REPO_LOGIN\")\r\n            password System.getenv(\"CRI_REPO_PASSWORD\")\r\n        }\r\n    }\r\n}\r\n\r\ndependencies {\r\n    implementation 'ru.cristalix:enginex:3.2.1'\r\n    implementation 'ru.cristalix:wada:2.8.0'\r\n    implementation 'gg.cristalix.visual-driver:api:3.7.15'\r\n    implementation 'gg.cristalix:particle-system:1.0.0'\r\n    implementation 'me.topilov:simulator-api:2.1.14:all@jar'\r\n\r\n    compileOnly 'ru.cristalix:diamondpaper:1.12.2-20230311.070456-3'\r\n    compileOnly 'ru.cristalix.core:bukkit-api:1.2.2'\r\n\r\n    compileOnly 'org.projectlombok:lombok:1.18.30'\r\n    annotationProcessor 'org.projectlombok:lombok:1.18.30'\r\n}\r\n\r\nconfigurations.all {\r\n    resolutionStrategy.cacheChangingModulesFor 0, 'seconds'\r\n}\r\n\r\njar {\r\n    from {\r\n        configurations.runtimeClasspath.collect { it.directory ? it : zipTree(it) }\r\n    }\r\n    duplicatesStrategy DuplicatesStrategy.EXCLUDE\r\n}\r\n\r\njava {\r\n    toolchain.languageVersion.set(JavaLanguageVersion.of(8))\r\n    withSourcesJar()\r\n}\r\n\r\ntasks.withType(JavaCompile).tap {\r\n    configureEach {\r\n        options.encoding = \"UTF-8\"\r\n        sourceCompatibility = targetCompatibility = \"1.8\"\r\n    }\r\n}\r\n\r\nremotes {\r\n    webServer {\r\n        host = 'mokou.dedi.c7x.dev'\r\n        port = 22\r\n        knownHosts = allowAnyHosts\r\n\r\n        user = System.getenv(\"SSH_USER\")\r\n        passphrase = System.getenv(\"SSH_PASSPHRASE\")\r\n        identity = file(System.getenv(\"PRIVATE_KEY\"))\r\n    }\r\n}\r\n\r\nafterEvaluate {\r\n    tasks.uploadPlugin.dependsOn(tasks.build)\r\n}\r\n\r\ntask uploadPlugin() {\r\n    doLast {\r\n        ssh.run {\r\n            session(remotes.webServer) {\r\n                put from: jar.archiveFile.get().asFile.path, into: \"/home/matswuuu/server test/plugins\"\r\n            }\r\n        }\r\n    }\r\n}\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/build.gradle b/build.gradle
+--- a/build.gradle	(revision 0a9cc547760baf6614f1c1928370557b9321d921)
++++ b/build.gradle	(date 1707102973582)
+@@ -11,8 +11,8 @@
+     maven {
+         url "https://repo.c7x.dev/repository/maven-public/"
+         credentials {
+-            username System.getenv("CRI_REPO_LOGIN")
+-            password System.getenv("CRI_REPO_PASSWORD")
++            username System.getenv("CRISTALIX_REPO_LOGIN")
++            password System.getenv("CRISTALIX_REPO_PASSWORD")
+         }
+     }
+ }
+@@ -22,7 +22,6 @@
+     implementation 'ru.cristalix:wada:2.8.0'
+     implementation 'gg.cristalix.visual-driver:api:3.7.15'
+     implementation 'gg.cristalix:particle-system:1.0.0'
+-    implementation 'me.topilov:simulator-api:2.1.14:all@jar'
+ 
+     compileOnly 'ru.cristalix:diamondpaper:1.12.2-20230311.070456-3'
+     compileOnly 'ru.cristalix.core:bukkit-api:1.2.2'
+@@ -60,9 +59,9 @@
+         port = 22
+         knownHosts = allowAnyHosts
+ 
+-        user = System.getenv("SSH_USER")
+-        passphrase = System.getenv("SSH_PASSPHRASE")
+-        identity = file(System.getenv("PRIVATE_KEY"))
++     //   user = System.getenv("SSH_USER")
++       // passphrase = System.getenv("SSH_PASSPHRASE")
++        //identity = file(System.getenv("PRIVATE_KEY"))
+     }
+ }
+ 
+Index: .idea/artifacts/cristalix_bee_swarm_main_jar.xml
+===================================================================
+diff --git a/.idea/artifacts/cristalix_bee_swarm_main_jar.xml b/.idea/artifacts/cristalix_bee_swarm_main_jar.xml
+deleted file mode 100644
+--- a/.idea/artifacts/cristalix_bee_swarm_main_jar.xml	(revision 0a9cc547760baf6614f1c1928370557b9321d921)
++++ /dev/null	(revision 0a9cc547760baf6614f1c1928370557b9321d921)
+@@ -1,11 +0,0 @@
+-<component name="ArtifactManager">
+-  <artifact type="jar" name="cristalix-bee-swarm.main:jar">
+-    <output-path>$PROJECT_DIR$/out/artifacts/cristalix_bee_swarm_main_jar</output-path>
+-    <root id="archive" name="cristalix-bee-swarm.main.jar">
+-      <element id="module-output" name="cristalix-bee-swarm.main" />
+-      <element id="extracted-dir" path="$USER_HOME$/.gradle/caches/modules-2/files-2.1/dev.implario.bukkit/bukkit-tools/4.4.12/a3ae7146da128375a86023a87ec6eb812a074893/bukkit-tools-4.4.12.jar" path-in-jar="/" />
+-      <element id="extracted-dir" path="$USER_HOME$/.gradle/caches/modules-2/files-2.1/dev.xdark/feder/live-20220422.204547-1/5da92a67fc32be431ec81822dd6dfb9ca6902526/feder-live-20220422.204547-1.jar" path-in-jar="/" />
+-      <element id="dir-copy" path="$PROJECT_DIR$/src/main/resources" />
+-    </root>
+-  </artifact>
+-</component>
+\ No newline at end of file
+Index: .idea/workspace.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n<project version=\"4\">\r\n  <component name=\"ArtifactsWorkspaceSettings\">\r\n    <artifacts-to-build>\r\n      <artifact name=\"cristalix-bee-swarm.main:jar\" />\r\n    </artifacts-to-build>\r\n  </component>\r\n  <component name=\"AutoImportSettings\">\r\n    <option name=\"autoReloadType\" value=\"SELECTIVE\" />\r\n  </component>\r\n  <component name=\"ChangeListManager\">\r\n    <list default=\"true\" id=\"7b5e8f33-97c0-498e-beea-939b1d93f94f\" name=\"Changes\" comment=\"\">\r\n      <change afterPath=\"$PROJECT_DIR$/.gitignore\" afterDir=\"false\" />\r\n      <change afterPath=\"$PROJECT_DIR$/.idea/artifacts/cristalix_bee_swarm_main_jar.xml\" afterDir=\"false\" />\r\n      <change afterPath=\"$PROJECT_DIR$/.idea/gradle.xml\" afterDir=\"false\" />\r\n      <change afterPath=\"$PROJECT_DIR$/.idea/kotlinc.xml\" afterDir=\"false\" />\r\n      <change afterPath=\"$PROJECT_DIR$/.idea/misc.xml\" afterDir=\"false\" />\r\n      <change afterPath=\"$PROJECT_DIR$/.idea/uiDesigner.xml\" afterDir=\"false\" />\r\n      <change afterPath=\"$PROJECT_DIR$/.idea/vcs.xml\" afterDir=\"false\" />\r\n      <change afterPath=\"$PROJECT_DIR$/.idea/workspace.xml\" afterDir=\"false\" />\r\n      <change afterPath=\"$PROJECT_DIR$/build.gradle\" afterDir=\"false\" />\r\n      <change afterPath=\"$PROJECT_DIR$/gradle/wrapper/gradle-wrapper.jar\" afterDir=\"false\" />\r\n      <change afterPath=\"$PROJECT_DIR$/gradle/wrapper/gradle-wrapper.properties\" afterDir=\"false\" />\r\n      <change afterPath=\"$PROJECT_DIR$/gradlew\" afterDir=\"false\" />\r\n      <change afterPath=\"$PROJECT_DIR$/gradlew.bat\" afterDir=\"false\" />\r\n      <change afterPath=\"$PROJECT_DIR$/mod/build.gradle\" afterDir=\"false\" />\r\n      <change afterPath=\"$PROJECT_DIR$/mod/src/main/java/org/matswuuu/HotbarGui.java\" afterDir=\"false\" />\r\n      <change afterPath=\"$PROJECT_DIR$/mod/src/main/java/org/matswuuu/Mod.java\" afterDir=\"false\" />\r\n      <change afterPath=\"$PROJECT_DIR$/mod/src/main/resources/assets/json/slot/item_button.json\" afterDir=\"false\" />\r\n      <change afterPath=\"$PROJECT_DIR$/mod/src/main/resources/assets/json/slot/slot_gui.json\" afterDir=\"false\" />\r\n      <change afterPath=\"$PROJECT_DIR$/settings.gradle\" afterDir=\"false\" />\r\n      <change afterPath=\"$PROJECT_DIR$/src/main/java/org/matswuuu/Hive.java\" afterDir=\"false\" />\r\n      <change afterPath=\"$PROJECT_DIR$/src/main/java/org/matswuuu/ItemBuilder.java\" afterDir=\"false\" />\r\n      <change afterPath=\"$PROJECT_DIR$/src/main/java/org/matswuuu/Main.java\" afterDir=\"false\" />\r\n      <change afterPath=\"$PROJECT_DIR$/src/main/java/org/matswuuu/Shop.java\" afterDir=\"false\" />\r\n      <change afterPath=\"$PROJECT_DIR$/src/main/java/org/matswuuu/Utils.java\" afterDir=\"false\" />\r\n      <change afterPath=\"$PROJECT_DIR$/src/main/java/org/matswuuu/Worlds.java\" afterDir=\"false\" />\r\n      <change afterPath=\"$PROJECT_DIR$/src/main/java/org/matswuuu/commands/Locs.java\" afterDir=\"false\" />\r\n      <change afterPath=\"$PROJECT_DIR$/src/main/java/org/matswuuu/events/PlayerListener.java\" afterDir=\"false\" />\r\n      <change afterPath=\"$PROJECT_DIR$/src/main/java/org/matswuuu/field/Field.java\" afterDir=\"false\" />\r\n      <change afterPath=\"$PROJECT_DIR$/src/main/java/org/matswuuu/field/FlowerBlock.java\" afterDir=\"false\" />\r\n      <change afterPath=\"$PROJECT_DIR$/src/main/java/org/matswuuu/item/Item.java\" afterDir=\"false\" />\r\n      <change afterPath=\"$PROJECT_DIR$/src/main/java/org/matswuuu/item/shopItem/ShopItem.java\" afterDir=\"false\" />\r\n      <change afterPath=\"$PROJECT_DIR$/src/main/java/org/matswuuu/item/shopItem/Tool.java\" afterDir=\"false\" />\r\n      <change afterPath=\"$PROJECT_DIR$/src/main/java/org/matswuuu/user/Stats.java\" afterDir=\"false\" />\r\n      <change afterPath=\"$PROJECT_DIR$/src/main/java/org/matswuuu/user/User.java\" afterDir=\"false\" />\r\n      <change afterPath=\"$PROJECT_DIR$/src/main/resources/plugin.yml\" afterDir=\"false\" />\r\n    </list>\r\n    <option name=\"SHOW_DIALOG\" value=\"false\" />\r\n    <option name=\"HIGHLIGHT_CONFLICTS\" value=\"true\" />\r\n    <option name=\"HIGHLIGHT_NON_ACTIVE_CHANGELIST\" value=\"false\" />\r\n    <option name=\"LAST_RESOLUTION\" value=\"IGNORE\" />\r\n  </component>\r\n  <component name=\"ExternalProjectsData\">\r\n    <projectState path=\"$PROJECT_DIR$\">\r\n      <ProjectState />\r\n    </projectState>\r\n  </component>\r\n  <component name=\"ExternalProjectsManager\">\r\n    <system id=\"GRADLE\">\r\n      <state>\r\n        <task path=\"$PROJECT_DIR$\">\r\n          <activation />\r\n        </task>\r\n        <projects_view>\r\n          <tree_state>\r\n            <expand>\r\n              <path>\r\n                <item name=\"\" type=\"6a2764b6:ExternalProjectsStructure$RootNode\" />\r\n                <item name=\"cristalix-bee-swarm\" type=\"f1a62948:ProjectNode\" />\r\n              </path>\r\n              <path>\r\n                <item name=\"\" type=\"6a2764b6:ExternalProjectsStructure$RootNode\" />\r\n                <item name=\"cristalix-bee-swarm\" type=\"f1a62948:ProjectNode\" />\r\n                <item name=\"Tasks\" type=\"e4a08cd1:TasksNode\" />\r\n              </path>\r\n              <path>\r\n                <item name=\"\" type=\"6a2764b6:ExternalProjectsStructure$RootNode\" />\r\n                <item name=\"cristalix-bee-swarm\" type=\"f1a62948:ProjectNode\" />\r\n                <item name=\"Tasks\" type=\"e4a08cd1:TasksNode\" />\r\n                <item name=\"build\" type=\"c8890929:TasksNode$1\" />\r\n              </path>\r\n              <path>\r\n                <item name=\"\" type=\"6a2764b6:ExternalProjectsStructure$RootNode\" />\r\n                <item name=\"cristalix-bee-swarm\" type=\"f1a62948:ProjectNode\" />\r\n                <item name=\"Tasks\" type=\"e4a08cd1:TasksNode\" />\r\n                <item name=\"other\" type=\"c8890929:TasksNode$1\" />\r\n              </path>\r\n            </expand>\r\n            <select />\r\n          </tree_state>\r\n        </projects_view>\r\n      </state>\r\n    </system>\r\n  </component>\r\n  <component name=\"FileTemplateManagerImpl\">\r\n    <option name=\"RECENT_TEMPLATES\">\r\n      <list>\r\n        <option value=\"Interface\" />\r\n        <option value=\"Enum\" />\r\n        <option value=\"Class\" />\r\n      </list>\r\n    </option>\r\n  </component>\r\n  <component name=\"Git.Settings\">\r\n    <option name=\"RECENT_GIT_ROOT_PATH\" value=\"$PROJECT_DIR$\" />\r\n  </component>\r\n  <component name=\"ProjectColorInfo\">{\r\n  &quot;customColor&quot;: &quot;&quot;,\r\n  &quot;associatedIndex&quot;: 4\r\n}</component>\r\n  <component name=\"ProjectId\" id=\"2blRha9XJpSE067FC3vY9ONjlgu\" />\r\n  <component name=\"ProjectLevelVcsManager\" settingsEditedManually=\"true\">\r\n    <ConfirmationsSetting value=\"2\" id=\"Add\" />\r\n  </component>\r\n  <component name=\"ProjectViewState\">\r\n    <option name=\"hideEmptyMiddlePackages\" value=\"true\" />\r\n    <option name=\"showLibraryContents\" value=\"true\" />\r\n  </component>\r\n  <component name=\"PropertiesComponent\"><![CDATA[{\r\n  \"keyToString\": {\r\n    \"ASKED_ADD_EXTERNAL_FILES\": \"true\",\r\n    \"Downloaded.Files.Path.Enabled\": \"false\",\r\n    \"Gradle.cristalix-bee-swarm [build].executor\": \"Run\",\r\n    \"Gradle.cristalix-bee-swarm [bundle].executor\": \"Run\",\r\n    \"Gradle.cristalix-bee-swarm [jar].executor\": \"Run\",\r\n    \"Gradle.cristalix-bee-swarm [uploadMod].executor\": \"Debug\",\r\n    \"Gradle.cristalix-bee-swarm [uploadPlugin].executor\": \"Run\",\r\n    \"Gradle.cristalix-bee-swarm.executor\": \"Run\",\r\n    \"Repository.Attach.Annotations\": \"false\",\r\n    \"Repository.Attach.JavaDocs\": \"false\",\r\n    \"Repository.Attach.Sources\": \"false\",\r\n    \"RunOnceActivity.OpenProjectViewOnStart\": \"true\",\r\n    \"RunOnceActivity.ShowReadmeOnStart\": \"true\",\r\n    \"SHARE_PROJECT_CONFIGURATION_FILES\": \"true\",\r\n    \"git-widget-placeholder\": \"master\",\r\n    \"jdk.selected.JAVA_MODULE\": \"corretto-1.8\",\r\n    \"kotlin-language-version-configured\": \"true\",\r\n    \"last_opened_file_path\": \"C:/Users/matsw/IdeaProjects/cristalix-bee-swarm/src/main/resources\",\r\n    \"node.js.detected.package.eslint\": \"true\",\r\n    \"node.js.detected.package.tslint\": \"true\",\r\n    \"node.js.selected.package.eslint\": \"(autodetect)\",\r\n    \"node.js.selected.package.tslint\": \"(autodetect)\",\r\n    \"nodejs_package_manager_path\": \"npm\",\r\n    \"onboarding.tips.debug.path\": \"C:/Users/matsw/IdeaProjects/cristalix-bee-swarm/mod/src/main/java/org/matswuuu/Main.java\",\r\n    \"project.structure.last.edited\": \"Modules\",\r\n    \"project.structure.proportion\": \"0.15429688\",\r\n    \"project.structure.side.proportion\": \"0.2947977\",\r\n    \"settings.editor.selected.configurable\": \"org.jetbrains.plugins.github.ui.GithubSettingsConfigurable\",\r\n    \"vue.rearranger.settings.migration\": \"true\"\r\n  }\r\n}]]></component>\r\n  <component name=\"RecentsManager\">\r\n    <key name=\"CreateClassDialog.RecentsKey\">\r\n      <recent name=\"org.matswuuu.commands\" />\r\n    </key>\r\n    <key name=\"MoveFile.RECENT_KEYS\">\r\n      <recent name=\"C:\\Users\\matsw\\IdeaProjects\\cristalix-bee-swarm\\mod\\src\\main\\resources\\assets\\json\\slot\" />\r\n    </key>\r\n  </component>\r\n  <component name=\"RunManager\" selected=\"Gradle.cristalix-bee-swarm [uploadMod]\">\r\n    <configuration name=\"cristalix-bee-swarm [build]\" type=\"GradleRunConfiguration\" factoryName=\"Gradle\" temporary=\"true\">\r\n      <ExternalSystemSettings>\r\n        <option name=\"executionName\" />\r\n        <option name=\"externalProjectPath\" value=\"$PROJECT_DIR$\" />\r\n        <option name=\"externalSystemIdString\" value=\"GRADLE\" />\r\n        <option name=\"scriptParameters\" />\r\n        <option name=\"taskDescriptions\">\r\n          <list />\r\n        </option>\r\n        <option name=\"taskNames\">\r\n          <list>\r\n            <option value=\"build\" />\r\n          </list>\r\n        </option>\r\n        <option name=\"vmOptions\" />\r\n      </ExternalSystemSettings>\r\n      <ExternalSystemDebugServerProcess>true</ExternalSystemDebugServerProcess>\r\n      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>\r\n      <DebugAllEnabled>false</DebugAllEnabled>\r\n      <RunAsTest>false</RunAsTest>\r\n      <method v=\"2\" />\r\n    </configuration>\r\n    <configuration name=\"cristalix-bee-swarm [bundle]\" type=\"GradleRunConfiguration\" factoryName=\"Gradle\" temporary=\"true\">\r\n      <ExternalSystemSettings>\r\n        <option name=\"executionName\" />\r\n        <option name=\"externalProjectPath\" value=\"$PROJECT_DIR$\" />\r\n        <option name=\"externalSystemIdString\" value=\"GRADLE\" />\r\n        <option name=\"scriptParameters\" value=\"--scan --info\" />\r\n        <option name=\"taskDescriptions\">\r\n          <list />\r\n        </option>\r\n        <option name=\"taskNames\">\r\n          <list>\r\n            <option value=\"bundle\" />\r\n          </list>\r\n        </option>\r\n        <option name=\"vmOptions\" />\r\n      </ExternalSystemSettings>\r\n      <ExternalSystemDebugServerProcess>true</ExternalSystemDebugServerProcess>\r\n      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>\r\n      <DebugAllEnabled>false</DebugAllEnabled>\r\n      <RunAsTest>false</RunAsTest>\r\n      <method v=\"2\" />\r\n    </configuration>\r\n    <configuration name=\"cristalix-bee-swarm [jar]\" type=\"GradleRunConfiguration\" factoryName=\"Gradle\" temporary=\"true\">\r\n      <ExternalSystemSettings>\r\n        <option name=\"executionName\" />\r\n        <option name=\"externalProjectPath\" value=\"$PROJECT_DIR$\" />\r\n        <option name=\"externalSystemIdString\" value=\"GRADLE\" />\r\n        <option name=\"scriptParameters\" />\r\n        <option name=\"taskDescriptions\">\r\n          <list />\r\n        </option>\r\n        <option name=\"taskNames\">\r\n          <list>\r\n            <option value=\"jar\" />\r\n          </list>\r\n        </option>\r\n        <option name=\"vmOptions\" />\r\n      </ExternalSystemSettings>\r\n      <ExternalSystemDebugServerProcess>true</ExternalSystemDebugServerProcess>\r\n      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>\r\n      <DebugAllEnabled>false</DebugAllEnabled>\r\n      <RunAsTest>false</RunAsTest>\r\n      <method v=\"2\" />\r\n    </configuration>\r\n    <configuration name=\"cristalix-bee-swarm [uploadMod]\" type=\"GradleRunConfiguration\" factoryName=\"Gradle\" temporary=\"true\">\r\n      <ExternalSystemSettings>\r\n        <option name=\"executionName\" />\r\n        <option name=\"externalProjectPath\" value=\"$PROJECT_DIR$\" />\r\n        <option name=\"externalSystemIdString\" value=\"GRADLE\" />\r\n        <option name=\"scriptParameters\" />\r\n        <option name=\"taskDescriptions\">\r\n          <list />\r\n        </option>\r\n        <option name=\"taskNames\">\r\n          <list>\r\n            <option value=\"uploadMod\" />\r\n          </list>\r\n        </option>\r\n        <option name=\"vmOptions\" />\r\n      </ExternalSystemSettings>\r\n      <ExternalSystemDebugServerProcess>true</ExternalSystemDebugServerProcess>\r\n      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>\r\n      <DebugAllEnabled>false</DebugAllEnabled>\r\n      <RunAsTest>false</RunAsTest>\r\n      <method v=\"2\" />\r\n    </configuration>\r\n    <configuration name=\"cristalix-bee-swarm [uploadPlugin]\" type=\"GradleRunConfiguration\" factoryName=\"Gradle\" temporary=\"true\">\r\n      <ExternalSystemSettings>\r\n        <option name=\"executionName\" />\r\n        <option name=\"externalProjectPath\" value=\"$PROJECT_DIR$\" />\r\n        <option name=\"externalSystemIdString\" value=\"GRADLE\" />\r\n        <option name=\"scriptParameters\" value=\"--stacktrace\" />\r\n        <option name=\"taskDescriptions\">\r\n          <list />\r\n        </option>\r\n        <option name=\"taskNames\">\r\n          <list>\r\n            <option value=\"uploadPlugin\" />\r\n          </list>\r\n        </option>\r\n        <option name=\"vmOptions\" />\r\n      </ExternalSystemSettings>\r\n      <ExternalSystemDebugServerProcess>true</ExternalSystemDebugServerProcess>\r\n      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>\r\n      <DebugAllEnabled>false</DebugAllEnabled>\r\n      <RunAsTest>false</RunAsTest>\r\n      <method v=\"2\" />\r\n    </configuration>\r\n    <recent_temporary>\r\n      <list>\r\n        <item itemvalue=\"Gradle.cristalix-bee-swarm [uploadMod]\" />\r\n        <item itemvalue=\"Gradle.cristalix-bee-swarm [bundle]\" />\r\n        <item itemvalue=\"Gradle.cristalix-bee-swarm [build]\" />\r\n        <item itemvalue=\"Gradle.cristalix-bee-swarm [jar]\" />\r\n        <item itemvalue=\"Gradle.cristalix-bee-swarm [uploadPlugin]\" />\r\n      </list>\r\n    </recent_temporary>\r\n  </component>\r\n  <component name=\"SharedIndexes\">\r\n    <attachedChunks>\r\n      <set>\r\n        <option value=\"jdk-1.8.0_392-corretto-1.8.0_392-f644763e9732-f719d367\" />\r\n        <option value=\"jdk-1.8.0_402-corretto-1.8.0_402-f644763e9732-af3fa2b8\" />\r\n      </set>\r\n    </attachedChunks>\r\n  </component>\r\n  <component name=\"SpellCheckerSettings\" RuntimeDictionaries=\"0\" Folders=\"0\" CustomDictionaries=\"0\" DefaultDictionary=\"application-level\" UseSingleDictionary=\"true\" transferred=\"true\" />\r\n  <component name=\"TaskManager\">\r\n    <task active=\"true\" id=\"Default\" summary=\"Default task\">\r\n      <changelist id=\"7b5e8f33-97c0-498e-beea-939b1d93f94f\" name=\"Changes\" comment=\"\" />\r\n      <created>1706787800320</created>\r\n      <option name=\"number\" value=\"Default\" />\r\n      <option name=\"presentableId\" value=\"Default\" />\r\n      <updated>1706787800320</updated>\r\n      <workItem from=\"1706787801341\" duration=\"1433000\" />\r\n      <workItem from=\"1706789466130\" duration=\"1045000\" />\r\n      <workItem from=\"1706790740399\" duration=\"13000\" />\r\n      <workItem from=\"1706791213558\" duration=\"308000\" />\r\n      <workItem from=\"1706791821696\" duration=\"307000\" />\r\n      <workItem from=\"1706792680176\" duration=\"6297000\" />\r\n      <workItem from=\"1706843653905\" duration=\"196000\" />\r\n      <workItem from=\"1706843859492\" duration=\"8242000\" />\r\n      <workItem from=\"1706863588692\" duration=\"4068000\" />\r\n      <workItem from=\"1706868664146\" duration=\"1178000\" />\r\n      <workItem from=\"1706876595775\" duration=\"1352000\" />\r\n      <workItem from=\"1706877957557\" duration=\"9386000\" />\r\n      <workItem from=\"1706887359294\" duration=\"9569000\" />\r\n      <workItem from=\"1706901789575\" duration=\"339000\" />\r\n      <workItem from=\"1706902146562\" duration=\"1510000\" />\r\n      <workItem from=\"1706903753681\" duration=\"3267000\" />\r\n      <workItem from=\"1706927844564\" duration=\"3093000\" />\r\n      <workItem from=\"1706930949381\" duration=\"43899000\" />\r\n    </task>\r\n    <servers />\r\n  </component>\r\n  <component name=\"TypeScriptGeneratedFilesManager\">\r\n    <option name=\"version\" value=\"3\" />\r\n  </component>\r\n  <component name=\"VcsManagerConfiguration\">\r\n    <option name=\"ADD_EXTERNAL_FILES_SILENTLY\" value=\"true\" />\r\n  </component>\r\n</project>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/workspace.xml b/.idea/workspace.xml
+--- a/.idea/workspace.xml	(revision 0a9cc547760baf6614f1c1928370557b9321d921)
++++ b/.idea/workspace.xml	(date 1707102973598)
+@@ -1,50 +1,15 @@
+ <?xml version="1.0" encoding="UTF-8"?>
+ <project version="4">
+-  <component name="ArtifactsWorkspaceSettings">
+-    <artifacts-to-build>
+-      <artifact name="cristalix-bee-swarm.main:jar" />
+-    </artifacts-to-build>
+-  </component>
+   <component name="AutoImportSettings">
+     <option name="autoReloadType" value="SELECTIVE" />
+   </component>
+   <component name="ChangeListManager">
+-    <list default="true" id="7b5e8f33-97c0-498e-beea-939b1d93f94f" name="Changes" comment="">
+-      <change afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+-      <change afterPath="$PROJECT_DIR$/.idea/artifacts/cristalix_bee_swarm_main_jar.xml" afterDir="false" />
+-      <change afterPath="$PROJECT_DIR$/.idea/gradle.xml" afterDir="false" />
+-      <change afterPath="$PROJECT_DIR$/.idea/kotlinc.xml" afterDir="false" />
+-      <change afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+-      <change afterPath="$PROJECT_DIR$/.idea/uiDesigner.xml" afterDir="false" />
+-      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+-      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+-      <change afterPath="$PROJECT_DIR$/build.gradle" afterDir="false" />
+-      <change afterPath="$PROJECT_DIR$/gradle/wrapper/gradle-wrapper.jar" afterDir="false" />
+-      <change afterPath="$PROJECT_DIR$/gradle/wrapper/gradle-wrapper.properties" afterDir="false" />
+-      <change afterPath="$PROJECT_DIR$/gradlew" afterDir="false" />
+-      <change afterPath="$PROJECT_DIR$/gradlew.bat" afterDir="false" />
+-      <change afterPath="$PROJECT_DIR$/mod/build.gradle" afterDir="false" />
+-      <change afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/HotbarGui.java" afterDir="false" />
+-      <change afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/Mod.java" afterDir="false" />
+-      <change afterPath="$PROJECT_DIR$/mod/src/main/resources/assets/json/slot/item_button.json" afterDir="false" />
+-      <change afterPath="$PROJECT_DIR$/mod/src/main/resources/assets/json/slot/slot_gui.json" afterDir="false" />
+-      <change afterPath="$PROJECT_DIR$/settings.gradle" afterDir="false" />
+-      <change afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/Hive.java" afterDir="false" />
+-      <change afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/ItemBuilder.java" afterDir="false" />
+-      <change afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/Main.java" afterDir="false" />
+-      <change afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/Shop.java" afterDir="false" />
+-      <change afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/Utils.java" afterDir="false" />
+-      <change afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/Worlds.java" afterDir="false" />
+-      <change afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/commands/Locs.java" afterDir="false" />
+-      <change afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/events/PlayerListener.java" afterDir="false" />
+-      <change afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/field/Field.java" afterDir="false" />
+-      <change afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/field/FlowerBlock.java" afterDir="false" />
+-      <change afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/Item.java" afterDir="false" />
+-      <change afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/shopItem/ShopItem.java" afterDir="false" />
+-      <change afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/shopItem/Tool.java" afterDir="false" />
+-      <change afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/user/Stats.java" afterDir="false" />
+-      <change afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/user/User.java" afterDir="false" />
+-      <change afterPath="$PROJECT_DIR$/src/main/resources/plugin.yml" afterDir="false" />
++    <list default="true" id="22e62fc8-8946-4fed-89b4-25ba9d532b5f" name="Changes" comment="">
++      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/build.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/build.gradle" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/mod/build.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/mod/build.gradle" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/settings.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/settings.gradle" afterDir="false" />
+     </list>
+     <option name="SHOW_DIALOG" value="false" />
+     <option name="HIGHLIGHT_CONFLICTS" value="true" />
+@@ -56,270 +21,77 @@
+       <ProjectState />
+     </projectState>
+   </component>
+-  <component name="ExternalProjectsManager">
+-    <system id="GRADLE">
+-      <state>
+-        <task path="$PROJECT_DIR$">
+-          <activation />
+-        </task>
+-        <projects_view>
+-          <tree_state>
+-            <expand>
+-              <path>
+-                <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
+-                <item name="cristalix-bee-swarm" type="f1a62948:ProjectNode" />
+-              </path>
+-              <path>
+-                <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
+-                <item name="cristalix-bee-swarm" type="f1a62948:ProjectNode" />
+-                <item name="Tasks" type="e4a08cd1:TasksNode" />
+-              </path>
+-              <path>
+-                <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
+-                <item name="cristalix-bee-swarm" type="f1a62948:ProjectNode" />
+-                <item name="Tasks" type="e4a08cd1:TasksNode" />
+-                <item name="build" type="c8890929:TasksNode$1" />
+-              </path>
+-              <path>
+-                <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
+-                <item name="cristalix-bee-swarm" type="f1a62948:ProjectNode" />
+-                <item name="Tasks" type="e4a08cd1:TasksNode" />
+-                <item name="other" type="c8890929:TasksNode$1" />
+-              </path>
+-            </expand>
+-            <select />
+-          </tree_state>
+-        </projects_view>
+-      </state>
+-    </system>
+-  </component>
+-  <component name="FileTemplateManagerImpl">
+-    <option name="RECENT_TEMPLATES">
+-      <list>
+-        <option value="Interface" />
+-        <option value="Enum" />
+-        <option value="Class" />
+-      </list>
+-    </option>
+-  </component>
+   <component name="Git.Settings">
+     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+   </component>
+-  <component name="ProjectColorInfo">{
+-  &quot;customColor&quot;: &quot;&quot;,
+-  &quot;associatedIndex&quot;: 4
++  <component name="GitLabMergeRequestFiltersHistory">{
++  &quot;lastFilter&quot;: {
++    &quot;state&quot;: &quot;OPENED&quot;,
++    &quot;assignee&quot;: {
++      &quot;type&quot;: &quot;org.jetbrains.plugins.gitlab.mergerequest.ui.filters.GitLabMergeRequestsFiltersValue.MergeRequestsMemberFilterValue.MergeRequestsAssigneeFilterValue&quot;,
++      &quot;username&quot;: &quot;cristalix1farm&quot;,
++      &quot;fullname&quot;: &quot;matswuuu&quot;
++    }
++  }
++}</component>
++  <component name="GitLabMergeRequestsSettings">{
++  &quot;selectedUrlAndAccountId&quot;: {
++    &quot;first&quot;: &quot;https://gitlab.com/matswuuu1/bee-swarm&quot;,
++    &quot;second&quot;: &quot;729f48a1-0ac0-4cf1-9043-9823b4febf12&quot;
++  }
+ }</component>
+-  <component name="ProjectId" id="2blRha9XJpSE067FC3vY9ONjlgu" />
+-  <component name="ProjectLevelVcsManager" settingsEditedManually="true">
+-    <ConfirmationsSetting value="2" id="Add" />
++  <component name="MarkdownSettingsMigration">
++    <option name="stateVersion" value="1" />
+   </component>
++  <component name="ProjectColorInfo">{
++  &quot;associatedIndex&quot;: 6
++}</component>
++  <component name="ProjectId" id="2bvJAu62ud9uRvGCjIjktM4Vk9C" />
++  <component name="ProjectLevelVcsManager" settingsEditedManually="true" />
+   <component name="ProjectViewState">
+     <option name="hideEmptyMiddlePackages" value="true" />
+     <option name="showLibraryContents" value="true" />
+   </component>
+   <component name="PropertiesComponent"><![CDATA[{
+   "keyToString": {
+-    "ASKED_ADD_EXTERNAL_FILES": "true",
+-    "Downloaded.Files.Path.Enabled": "false",
+-    "Gradle.cristalix-bee-swarm [build].executor": "Run",
+-    "Gradle.cristalix-bee-swarm [bundle].executor": "Run",
+-    "Gradle.cristalix-bee-swarm [jar].executor": "Run",
+-    "Gradle.cristalix-bee-swarm [uploadMod].executor": "Debug",
+-    "Gradle.cristalix-bee-swarm [uploadPlugin].executor": "Run",
+-    "Gradle.cristalix-bee-swarm.executor": "Run",
+-    "Repository.Attach.Annotations": "false",
+-    "Repository.Attach.JavaDocs": "false",
+-    "Repository.Attach.Sources": "false",
+     "RunOnceActivity.OpenProjectViewOnStart": "true",
+     "RunOnceActivity.ShowReadmeOnStart": "true",
+-    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+-    "git-widget-placeholder": "master",
+-    "jdk.selected.JAVA_MODULE": "corretto-1.8",
++    "git-widget-placeholder": "main",
+     "kotlin-language-version-configured": "true",
+-    "last_opened_file_path": "C:/Users/matsw/IdeaProjects/cristalix-bee-swarm/src/main/resources",
+     "node.js.detected.package.eslint": "true",
+     "node.js.detected.package.tslint": "true",
+     "node.js.selected.package.eslint": "(autodetect)",
+     "node.js.selected.package.tslint": "(autodetect)",
+     "nodejs_package_manager_path": "npm",
+-    "onboarding.tips.debug.path": "C:/Users/matsw/IdeaProjects/cristalix-bee-swarm/mod/src/main/java/org/matswuuu/Main.java",
+-    "project.structure.last.edited": "Modules",
+-    "project.structure.proportion": "0.15429688",
+-    "project.structure.side.proportion": "0.2947977",
+-    "settings.editor.selected.configurable": "org.jetbrains.plugins.github.ui.GithubSettingsConfigurable",
++    "project.structure.last.edited": "Artifacts",
++    "project.structure.proportion": "0.15",
++    "project.structure.side.proportion": "0.2",
+     "vue.rearranger.settings.migration": "true"
+   }
+ }]]></component>
+-  <component name="RecentsManager">
+-    <key name="CreateClassDialog.RecentsKey">
+-      <recent name="org.matswuuu.commands" />
+-    </key>
+-    <key name="MoveFile.RECENT_KEYS">
+-      <recent name="C:\Users\matsw\IdeaProjects\cristalix-bee-swarm\mod\src\main\resources\assets\json\slot" />
+-    </key>
+-  </component>
+-  <component name="RunManager" selected="Gradle.cristalix-bee-swarm [uploadMod]">
+-    <configuration name="cristalix-bee-swarm [build]" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+-      <ExternalSystemSettings>
+-        <option name="executionName" />
+-        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+-        <option name="externalSystemIdString" value="GRADLE" />
+-        <option name="scriptParameters" />
+-        <option name="taskDescriptions">
+-          <list />
+-        </option>
+-        <option name="taskNames">
+-          <list>
+-            <option value="build" />
+-          </list>
+-        </option>
+-        <option name="vmOptions" />
+-      </ExternalSystemSettings>
+-      <ExternalSystemDebugServerProcess>true</ExternalSystemDebugServerProcess>
+-      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+-      <DebugAllEnabled>false</DebugAllEnabled>
+-      <RunAsTest>false</RunAsTest>
+-      <method v="2" />
+-    </configuration>
+-    <configuration name="cristalix-bee-swarm [bundle]" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+-      <ExternalSystemSettings>
+-        <option name="executionName" />
+-        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+-        <option name="externalSystemIdString" value="GRADLE" />
+-        <option name="scriptParameters" value="--scan --info" />
+-        <option name="taskDescriptions">
+-          <list />
+-        </option>
+-        <option name="taskNames">
+-          <list>
+-            <option value="bundle" />
+-          </list>
+-        </option>
+-        <option name="vmOptions" />
+-      </ExternalSystemSettings>
+-      <ExternalSystemDebugServerProcess>true</ExternalSystemDebugServerProcess>
+-      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+-      <DebugAllEnabled>false</DebugAllEnabled>
+-      <RunAsTest>false</RunAsTest>
+-      <method v="2" />
+-    </configuration>
+-    <configuration name="cristalix-bee-swarm [jar]" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+-      <ExternalSystemSettings>
+-        <option name="executionName" />
+-        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+-        <option name="externalSystemIdString" value="GRADLE" />
+-        <option name="scriptParameters" />
+-        <option name="taskDescriptions">
+-          <list />
+-        </option>
+-        <option name="taskNames">
+-          <list>
+-            <option value="jar" />
+-          </list>
+-        </option>
+-        <option name="vmOptions" />
+-      </ExternalSystemSettings>
+-      <ExternalSystemDebugServerProcess>true</ExternalSystemDebugServerProcess>
+-      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+-      <DebugAllEnabled>false</DebugAllEnabled>
+-      <RunAsTest>false</RunAsTest>
+-      <method v="2" />
+-    </configuration>
+-    <configuration name="cristalix-bee-swarm [uploadMod]" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+-      <ExternalSystemSettings>
+-        <option name="executionName" />
+-        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+-        <option name="externalSystemIdString" value="GRADLE" />
+-        <option name="scriptParameters" />
+-        <option name="taskDescriptions">
+-          <list />
+-        </option>
+-        <option name="taskNames">
+-          <list>
+-            <option value="uploadMod" />
+-          </list>
+-        </option>
+-        <option name="vmOptions" />
+-      </ExternalSystemSettings>
+-      <ExternalSystemDebugServerProcess>true</ExternalSystemDebugServerProcess>
+-      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+-      <DebugAllEnabled>false</DebugAllEnabled>
+-      <RunAsTest>false</RunAsTest>
+-      <method v="2" />
+-    </configuration>
+-    <configuration name="cristalix-bee-swarm [uploadPlugin]" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+-      <ExternalSystemSettings>
+-        <option name="executionName" />
+-        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+-        <option name="externalSystemIdString" value="GRADLE" />
+-        <option name="scriptParameters" value="--stacktrace" />
+-        <option name="taskDescriptions">
+-          <list />
+-        </option>
+-        <option name="taskNames">
+-          <list>
+-            <option value="uploadPlugin" />
+-          </list>
+-        </option>
+-        <option name="vmOptions" />
+-      </ExternalSystemSettings>
+-      <ExternalSystemDebugServerProcess>true</ExternalSystemDebugServerProcess>
+-      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+-      <DebugAllEnabled>false</DebugAllEnabled>
+-      <RunAsTest>false</RunAsTest>
+-      <method v="2" />
+-    </configuration>
+-    <recent_temporary>
+-      <list>
+-        <item itemvalue="Gradle.cristalix-bee-swarm [uploadMod]" />
+-        <item itemvalue="Gradle.cristalix-bee-swarm [bundle]" />
+-        <item itemvalue="Gradle.cristalix-bee-swarm [build]" />
+-        <item itemvalue="Gradle.cristalix-bee-swarm [jar]" />
+-        <item itemvalue="Gradle.cristalix-bee-swarm [uploadPlugin]" />
+-      </list>
+-    </recent_temporary>
+-  </component>
+   <component name="SharedIndexes">
+     <attachedChunks>
+       <set>
+-        <option value="jdk-1.8.0_392-corretto-1.8.0_392-f644763e9732-f719d367" />
+-        <option value="jdk-1.8.0_402-corretto-1.8.0_402-f644763e9732-af3fa2b8" />
++        <option value="jdk-1.8.0_402-corretto-1.8.0_402-f644763e9732-6064fd94" />
++        <option value="jdk-17.0.9-semeru-17.0.9-f644763e9732-99f84e31" />
+       </set>
+     </attachedChunks>
+   </component>
+   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+   <component name="TaskManager">
+     <task active="true" id="Default" summary="Default task">
+-      <changelist id="7b5e8f33-97c0-498e-beea-939b1d93f94f" name="Changes" comment="" />
+-      <created>1706787800320</created>
++      <changelist id="22e62fc8-8946-4fed-89b4-25ba9d532b5f" name="Changes" comment="" />
++      <created>1707089479383</created>
+       <option name="number" value="Default" />
+       <option name="presentableId" value="Default" />
+-      <updated>1706787800320</updated>
+-      <workItem from="1706787801341" duration="1433000" />
+-      <workItem from="1706789466130" duration="1045000" />
+-      <workItem from="1706790740399" duration="13000" />
+-      <workItem from="1706791213558" duration="308000" />
+-      <workItem from="1706791821696" duration="307000" />
+-      <workItem from="1706792680176" duration="6297000" />
+-      <workItem from="1706843653905" duration="196000" />
+-      <workItem from="1706843859492" duration="8242000" />
+-      <workItem from="1706863588692" duration="4068000" />
+-      <workItem from="1706868664146" duration="1178000" />
+-      <workItem from="1706876595775" duration="1352000" />
+-      <workItem from="1706877957557" duration="9386000" />
+-      <workItem from="1706887359294" duration="9569000" />
+-      <workItem from="1706901789575" duration="339000" />
+-      <workItem from="1706902146562" duration="1510000" />
+-      <workItem from="1706903753681" duration="3267000" />
+-      <workItem from="1706927844564" duration="3093000" />
+-      <workItem from="1706930949381" duration="43899000" />
++      <updated>1707089479383</updated>
++      <workItem from="1707089480786" duration="89000" />
++      <workItem from="1707102053919" duration="34000" />
++      <workItem from="1707102171725" duration="699000" />
+     </task>
+     <servers />
+   </component>
+   <component name="TypeScriptGeneratedFilesManager">
+     <option name="version" value="3" />
+   </component>
+-  <component name="VcsManagerConfiguration">
+-    <option name="ADD_EXTERNAL_FILES_SILENTLY" value="true" />
+-  </component>
+ </project>
+\ No newline at end of file
+Index: .idea/misc.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n<project version=\"4\">\r\n  <component name=\"FrameworkDetectionExcludesConfiguration\">\r\n    <file type=\"web\" url=\"file://$PROJECT_DIR$\" />\r\n  </component>\r\n  <component name=\"NullableNotNullManager\">\r\n    <option name=\"myDefaultNullable\" value=\"org.jetbrains.annotations.Nullable\" />\r\n    <option name=\"myDefaultNotNull\" value=\"lombok.NonNull\" />\r\n    <option name=\"myNullables\">\r\n      <value>\r\n        <list size=\"16\">\r\n          <item index=\"0\" class=\"java.lang.String\" itemvalue=\"org.jspecify.annotations.Nullable\" />\r\n          <item index=\"1\" class=\"java.lang.String\" itemvalue=\"com.android.annotations.Nullable\" />\r\n          <item index=\"2\" class=\"java.lang.String\" itemvalue=\"io.reactivex.rxjava3.annotations.Nullable\" />\r\n          <item index=\"3\" class=\"java.lang.String\" itemvalue=\"androidx.annotation.RecentlyNullable\" />\r\n          <item index=\"4\" class=\"java.lang.String\" itemvalue=\"org.checkerframework.checker.nullness.compatqual.NullableDecl\" />\r\n          <item index=\"5\" class=\"java.lang.String\" itemvalue=\"org.jetbrains.annotations.Nullable\" />\r\n          <item index=\"6\" class=\"java.lang.String\" itemvalue=\"androidx.annotation.Nullable\" />\r\n          <item index=\"7\" class=\"java.lang.String\" itemvalue=\"org.eclipse.jdt.annotation.Nullable\" />\r\n          <item index=\"8\" class=\"java.lang.String\" itemvalue=\"edu.umd.cs.findbugs.annotations.Nullable\" />\r\n          <item index=\"9\" class=\"java.lang.String\" itemvalue=\"android.support.annotation.Nullable\" />\r\n          <item index=\"10\" class=\"java.lang.String\" itemvalue=\"jakarta.annotation.Nullable\" />\r\n          <item index=\"11\" class=\"java.lang.String\" itemvalue=\"javax.annotation.CheckForNull\" />\r\n          <item index=\"12\" class=\"java.lang.String\" itemvalue=\"javax.annotation.Nullable\" />\r\n          <item index=\"13\" class=\"java.lang.String\" itemvalue=\"org.checkerframework.checker.nullness.qual.Nullable\" />\r\n          <item index=\"14\" class=\"java.lang.String\" itemvalue=\"org.checkerframework.checker.nullness.compatqual.NullableType\" />\r\n          <item index=\"15\" class=\"java.lang.String\" itemvalue=\"io.reactivex.annotations.Nullable\" />\r\n        </list>\r\n      </value>\r\n    </option>\r\n    <option name=\"myNotNulls\">\r\n      <value>\r\n        <list size=\"16\">\r\n          <item index=\"0\" class=\"java.lang.String\" itemvalue=\"androidx.annotation.RecentlyNonNull\" />\r\n          <item index=\"1\" class=\"java.lang.String\" itemvalue=\"org.checkerframework.checker.nullness.qual.NonNull\" />\r\n          <item index=\"2\" class=\"java.lang.String\" itemvalue=\"org.jspecify.annotations.NonNull\" />\r\n          <item index=\"3\" class=\"java.lang.String\" itemvalue=\"jakarta.annotation.Nonnull\" />\r\n          <item index=\"4\" class=\"java.lang.String\" itemvalue=\"io.reactivex.annotations.NonNull\" />\r\n          <item index=\"5\" class=\"java.lang.String\" itemvalue=\"androidx.annotation.NonNull\" />\r\n          <item index=\"6\" class=\"java.lang.String\" itemvalue=\"org.checkerframework.checker.nullness.compatqual.NonNullType\" />\r\n          <item index=\"7\" class=\"java.lang.String\" itemvalue=\"lombok.NonNull\" />\r\n          <item index=\"8\" class=\"java.lang.String\" itemvalue=\"android.support.annotation.NonNull\" />\r\n          <item index=\"9\" class=\"java.lang.String\" itemvalue=\"io.reactivex.rxjava3.annotations.NonNull\" />\r\n          <item index=\"10\" class=\"java.lang.String\" itemvalue=\"com.android.annotations.NonNull\" />\r\n          <item index=\"11\" class=\"java.lang.String\" itemvalue=\"edu.umd.cs.findbugs.annotations.NonNull\" />\r\n          <item index=\"12\" class=\"java.lang.String\" itemvalue=\"org.checkerframework.checker.nullness.compatqual.NonNullDecl\" />\r\n          <item index=\"13\" class=\"java.lang.String\" itemvalue=\"org.jetbrains.annotations.NotNull\" />\r\n          <item index=\"14\" class=\"java.lang.String\" itemvalue=\"javax.annotation.Nonnull\" />\r\n          <item index=\"15\" class=\"java.lang.String\" itemvalue=\"org.eclipse.jdt.annotation.NonNull\" />\r\n        </list>\r\n      </value>\r\n    </option>\r\n  </component>\r\n  <component name=\"ProjectRootManager\" version=\"2\" languageLevel=\"JDK_1_8\" default=\"true\" project-jdk-name=\"corretto-1.8\" project-jdk-type=\"JavaSDK\">\r\n    <output url=\"file://$PROJECT_DIR$/out\" />\r\n  </component>\r\n</project>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/misc.xml b/.idea/misc.xml
+--- a/.idea/misc.xml	(revision 0a9cc547760baf6614f1c1928370557b9321d921)
++++ b/.idea/misc.xml	(date 1707102973605)
+@@ -3,54 +3,6 @@
+   <component name="FrameworkDetectionExcludesConfiguration">
+     <file type="web" url="file://$PROJECT_DIR$" />
+   </component>
+-  <component name="NullableNotNullManager">
+-    <option name="myDefaultNullable" value="org.jetbrains.annotations.Nullable" />
+-    <option name="myDefaultNotNull" value="lombok.NonNull" />
+-    <option name="myNullables">
+-      <value>
+-        <list size="16">
+-          <item index="0" class="java.lang.String" itemvalue="org.jspecify.annotations.Nullable" />
+-          <item index="1" class="java.lang.String" itemvalue="com.android.annotations.Nullable" />
+-          <item index="2" class="java.lang.String" itemvalue="io.reactivex.rxjava3.annotations.Nullable" />
+-          <item index="3" class="java.lang.String" itemvalue="androidx.annotation.RecentlyNullable" />
+-          <item index="4" class="java.lang.String" itemvalue="org.checkerframework.checker.nullness.compatqual.NullableDecl" />
+-          <item index="5" class="java.lang.String" itemvalue="org.jetbrains.annotations.Nullable" />
+-          <item index="6" class="java.lang.String" itemvalue="androidx.annotation.Nullable" />
+-          <item index="7" class="java.lang.String" itemvalue="org.eclipse.jdt.annotation.Nullable" />
+-          <item index="8" class="java.lang.String" itemvalue="edu.umd.cs.findbugs.annotations.Nullable" />
+-          <item index="9" class="java.lang.String" itemvalue="android.support.annotation.Nullable" />
+-          <item index="10" class="java.lang.String" itemvalue="jakarta.annotation.Nullable" />
+-          <item index="11" class="java.lang.String" itemvalue="javax.annotation.CheckForNull" />
+-          <item index="12" class="java.lang.String" itemvalue="javax.annotation.Nullable" />
+-          <item index="13" class="java.lang.String" itemvalue="org.checkerframework.checker.nullness.qual.Nullable" />
+-          <item index="14" class="java.lang.String" itemvalue="org.checkerframework.checker.nullness.compatqual.NullableType" />
+-          <item index="15" class="java.lang.String" itemvalue="io.reactivex.annotations.Nullable" />
+-        </list>
+-      </value>
+-    </option>
+-    <option name="myNotNulls">
+-      <value>
+-        <list size="16">
+-          <item index="0" class="java.lang.String" itemvalue="androidx.annotation.RecentlyNonNull" />
+-          <item index="1" class="java.lang.String" itemvalue="org.checkerframework.checker.nullness.qual.NonNull" />
+-          <item index="2" class="java.lang.String" itemvalue="org.jspecify.annotations.NonNull" />
+-          <item index="3" class="java.lang.String" itemvalue="jakarta.annotation.Nonnull" />
+-          <item index="4" class="java.lang.String" itemvalue="io.reactivex.annotations.NonNull" />
+-          <item index="5" class="java.lang.String" itemvalue="androidx.annotation.NonNull" />
+-          <item index="6" class="java.lang.String" itemvalue="org.checkerframework.checker.nullness.compatqual.NonNullType" />
+-          <item index="7" class="java.lang.String" itemvalue="lombok.NonNull" />
+-          <item index="8" class="java.lang.String" itemvalue="android.support.annotation.NonNull" />
+-          <item index="9" class="java.lang.String" itemvalue="io.reactivex.rxjava3.annotations.NonNull" />
+-          <item index="10" class="java.lang.String" itemvalue="com.android.annotations.NonNull" />
+-          <item index="11" class="java.lang.String" itemvalue="edu.umd.cs.findbugs.annotations.NonNull" />
+-          <item index="12" class="java.lang.String" itemvalue="org.checkerframework.checker.nullness.compatqual.NonNullDecl" />
+-          <item index="13" class="java.lang.String" itemvalue="org.jetbrains.annotations.NotNull" />
+-          <item index="14" class="java.lang.String" itemvalue="javax.annotation.Nonnull" />
+-          <item index="15" class="java.lang.String" itemvalue="org.eclipse.jdt.annotation.NonNull" />
+-        </list>
+-      </value>
+-    </option>
+-  </component>
+   <component name="ProjectRootManager" version="2" languageLevel="JDK_1_8" default="true" project-jdk-name="corretto-1.8" project-jdk-type="JavaSDK">
+     <output url="file://$PROJECT_DIR$/out" />
+   </component>

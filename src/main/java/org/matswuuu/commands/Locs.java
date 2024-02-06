@@ -1,0 +1,50 @@
+package org.matswuuu.commands;
+
+import me.func.mod.reactive.ReactiveButton;
+import me.func.mod.ui.menu.selection.Selection;
+import org.bukkit.command.Command;
+import org.bukkit.command.CommandExecutor;
+import org.bukkit.command.CommandSender;
+import org.bukkit.entity.Player;
+import org.matswuuu.utils.Worlds;
+
+import java.util.ArrayList;
+import java.util.UUID;
+
+public class Locs implements CommandExecutor {
+
+    public boolean onCommand(CommandSender cs, Command cmd, String alias, String[] args) {
+        Player player = (Player) cs;
+
+        ArrayList<ReactiveButton> buttons = new ArrayList<>();
+
+        for (Worlds w : Worlds.values()) {
+            buttons.add(createButton(w));
+        }
+
+        Selection menu = new Selection(
+                UUID.randomUUID(),
+                "Выбор локации",
+                "",
+                "",
+                "",
+                3,
+                3,
+                buttons,
+                null
+        );
+
+        menu.open(player);
+
+        return true;
+    }
+
+    private ReactiveButton createButton(Worlds w) {
+        return new ReactiveButton()
+                .texture("minecraft:textures/items/apple.png")
+                .title(w.getName())
+                .description("")
+                .hover("Телепортироваться")
+                .onClick((p, index, button) -> w.spawn(p));
+    }
+}
