@@ -4,7 +4,10 @@ import kotlin.Unit;
 import me.func.mod.Anime;
 import me.func.mod.events.VisualModLoadEvent;
 import me.func.mod.ui.Glow;
+import me.func.mod.ui.token.Token;
+import me.func.mod.ui.token.TokenGroup;
 import me.func.protocol.data.color.GlowColor;
+import me.func.protocol.data.emoji.Emoji;
 import me.func.protocol.world.GlowingPlace;
 import net.diamondden.api.AsyncPlayerJoinEvent;
 import org.bukkit.GameMode;
@@ -18,6 +21,7 @@ import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.player.PlayerChangedWorldEvent;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
+import org.matswuuu.Main;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.hive.Hive;
 import org.matswuuu.field.Field;
@@ -32,17 +36,17 @@ import ru.cristalix.wada.event.PlayerWadaLoaded;
 import ru.cristalix.wada.module.skills.ISkillsOverlay;
 import ru.cristalix.wada.module.skills.SkillElement;
 
+import static org.matswuuu.hive.Hive.convert;
+
 public class PlayerListener implements Listener {
     @EventHandler
     public void onPlayerChangedWorld(PlayerChangedWorldEvent event) {
-        World from = event.getFrom();
-        World to = event.getFrom();
-
+        Player player = event.getPlayer();
+        World playerWorld = player.getWorld();
         World startWorld = Worlds.START.getWorld();
 
-        if (from.equals(startWorld)) SlotManager.hideAll();
-        else if (to.equals(startWorld)) SlotManager.showAll();
-        System.out.println(to.getName());
+        if (playerWorld.equals(startWorld)) SlotManager.showAll();
+        else SlotManager.hideAll();
     }
 
     @EventHandler
@@ -83,7 +87,7 @@ public class PlayerListener implements Listener {
                 102,
                 17.5,
                 (p -> {
-                    Hive.convert(p);
+                    convert(p);
                     return null;
                 })
         );
@@ -99,9 +103,9 @@ public class PlayerListener implements Listener {
         Location loc1 = new Location(world, -9, 101, 14);
         Location loc2 = new Location(world, -13, 109, 14);
 
-        Utils.getVolume(loc1, loc2).forEach(b -> {
-            SlotManager.createSlot(b.getX(), b.getY(), b.getZ(), player);
-        });
+        Utils.getVolume(loc1, loc2).forEach(b ->
+                SlotManager.createSlot(b.getX(), b.getY(), b.getZ(), player)
+        );
     }
 
     @EventHandler

@@ -1,9 +1,11 @@
 package org.matswuuu;
 
 import lombok.Getter;
+import lombok.Setter;
 import me.func.mod.Anime;
 import me.func.mod.Kit;
 import me.func.mod.conversation.ModLoader;
+import me.func.mod.ui.token.TokenGroup;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.matswuuu.commands.Locs;
@@ -12,6 +14,7 @@ import org.matswuuu.events.PlayerListener;
 import org.matswuuu.field.Field;
 import org.matswuuu.hive.slot.SlotManager;
 import org.matswuuu.item.shopItem.ShopItem;
+import org.matswuuu.item.shopItem.armor.Bag;
 import org.matswuuu.item.shopItem.tool.Tool;
 import org.matswuuu.utils.Worlds;
 import ru.cristalix.core.realm.IRealmService;
@@ -25,6 +28,8 @@ public class Main extends JavaPlugin {
     @Getter
     public static Main instance;
 
+    @Getter @Setter
+    public static TokenGroup tokenGroup;
 
     @Override
     public void onEnable() {
@@ -72,6 +77,7 @@ public class Main extends JavaPlugin {
 
     private void initializeEnums() {
         ShopItem item = Tool.SCOOPER;
+        Bag bag = Bag.JAR;
         Field sunflower = Field.SUNFLOWER;
         Worlds start = Worlds.START;
         Shop shop = Shop.NOOB_SHOP;

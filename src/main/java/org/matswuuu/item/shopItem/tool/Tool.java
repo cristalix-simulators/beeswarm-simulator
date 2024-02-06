@@ -31,7 +31,7 @@ public enum Tool implements ShopItem {
     private final ItemStack itemStack;
     private final String[] description;
 
-    private HashMap<Item, Integer> cost;
+    private HashMap<Item, Integer> cost = new HashMap<>();
 
     Tool(String name, Shop shop, long price, int patches, int pollen, Pattern pattern) {
         this.name = name;
@@ -70,6 +70,9 @@ public enum Tool implements ShopItem {
         user.getEquipment().put(User.Equipment.TOOL, this);
         user.getPlayer().getInventory().setItem(0, itemStack);
     }
+
+    @Override
+    public void unequip(User user) {}
 
     @Override
     public void buy(User user) {

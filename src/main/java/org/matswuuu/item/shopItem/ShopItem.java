@@ -11,7 +11,7 @@ import java.util.Map;
 
 public interface ShopItem extends Item {
     Shop shop = null;
-    long price = 0L;
+    long price = 0;
     HashMap<Item, Integer> cost = new HashMap<>();
 
     default Shop getShop() {
@@ -22,11 +22,12 @@ public interface ShopItem extends Item {
         return price;
     }
 
-    default HashMap<Item, Integer> cost() {
+    default HashMap<Item, Integer> getCost() {
         return cost;
     }
 
     void equip(User user);
+    void unequip(User user);
 
     default void buy(User user) {
         Player player = user.getPlayer();
@@ -35,15 +36,16 @@ public interface ShopItem extends Item {
 
         if (items.containsKey(this)) {
             equip(user);
+            Anime.killboardMessage(player, "§aВы экипировали предмет");
             return;
         }
 
-        if (user.getHoney() < price) {
+        if (user.getHoney() < this.getPrice()) {
             Anime.killboardMessage(player, "§cНедостаточно мёда");
             return;
         }
 
-        for (Map.Entry<Item, Integer> entry : cost.entrySet()) {
+        for (Map.Entry<Item, Integer> entry : this.getCost().entrySet()) {
             Item item = entry.getKey();
             int amount = entry.getValue();
 
@@ -53,10 +55,10 @@ public interface ShopItem extends Item {
             }
         }
 
-        Anime.killboardMessage(player, "§aВы купили предмет!");
+        Anime.killboardMessage(player, "§aВы купили предмет");
 
-        user.setHoney(user.getHoney() - price);
-        cost.forEach((item, amount) -> items.replace(item, items.get(item) - amount));
+        user.setHoney(user.getHoney() - getPrice());
+        getCost().forEach((item, amount) -> items.replace(item, items.get(item) - amount));
         user.getItems().put(this, 1);
 
         equip(user);

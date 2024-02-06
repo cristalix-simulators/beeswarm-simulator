@@ -1,6 +1,7 @@
 package org.matswuuu.item.shopItem.armor;
 
 
+import lombok.Getter;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 import org.matswuuu.Shop;
@@ -9,10 +10,13 @@ import org.matswuuu.item.shopItem.tool.Tool;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.ItemBuilder;
+import org.matswuuu.utils.Utils;
 
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Locale;
 
+@Getter
 public enum Bag implements Armor {
     POUCH("Мешок", Shop.NOOB_SHOP, 0, 200),
     JAR("Банка", Shop.NOOB_SHOP, 650, 750),
@@ -27,8 +31,8 @@ public enum Bag implements Armor {
 
     private final User.Equipment part = User.Equipment.CHESTPLATE;
 
-    private HashMap<Item, Integer> cost;
-    private HashMap<Stats, Double> stats;
+    private HashMap<Item, Integer> cost = new HashMap<>();
+    private HashMap<Stats, Double> stats = new HashMap<>();
 
 
     Bag(String name, Shop shop, long price, long capacity) {
@@ -38,9 +42,7 @@ public enum Bag implements Armor {
         this.capacity = capacity;
 
         description = new String[]{
-                "§7Вместимость: §c" + String
-                        .format(Locale.US, "%,d", capacity)
-                        .replaceAll("\\.", " "),
+                "§7Вместимость: §c" + Utils.toBeautiful(capacity),
         };
 
         HashMap<String, String> stringTags = new HashMap<String, String>(){{

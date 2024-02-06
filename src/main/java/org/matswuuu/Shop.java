@@ -7,12 +7,14 @@ import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.matswuuu.item.shopItem.ShopItem;
 import org.matswuuu.user.User;
+import org.matswuuu.utils.Utils;
 import org.matswuuu.utils.Worlds;
 import ru.cristalix.wada.Wada;
 import ru.cristalix.wada.module.npc.INpcModule;
 import ru.cristalix.wada.module.npc.Npc;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.UUID;
 
 @Getter
@@ -41,16 +43,18 @@ public enum Shop {
     }
 
     public void open(Player player) {
+        User user = User.getUser(player);
         ArrayList<ReactiveButton> buttons = new ArrayList<>();
 
         for (ShopItem item : items) {
+            System.out.println(item.getPrice());
             buttons.add(createButton(item));
         }
 
         Selection menu = new Selection(
                 UUID.randomUUID(),
                 name,
-                "Баланс 999",
+                "Мёд " + Utils.toBeautiful(user.getHoney()),
                 "\uE03C",
                 "",
                 3,
@@ -67,7 +71,6 @@ public enum Shop {
                 .texture("minecraft:textures/items/apple.png")
                 .price(item.getPrice())
                 .title(item.getName())
-                .description(item.getDescription())
                 .hover("Купить")
                 .onClick((p, index, button) -> item.buy(User.getUser(p)));
     }

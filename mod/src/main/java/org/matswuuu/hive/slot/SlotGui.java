@@ -20,13 +20,6 @@ public class SlotGui extends GuiScreen {
             .setOrigin(Relative.BOTTOM)
             .setAlign(Relative.BOTTOM);
 
-    private static final CarvedRectangle bgRectangle = (CarvedRectangle) new CarvedRectangle(8)
-            .setSize(new V3(600, 370))
-            .setOrigin(Relative.CENTER)
-            .setAlign(Relative.CENTER)
-            .setColor(Palette.BLUE.alpha(0.28))
-            .addChild(cancelButton);
-
     public SlotGui(ModTransfer data) {
         cancelButton.onLeftClick(e -> close());
 
@@ -35,6 +28,13 @@ public class SlotGui extends GuiScreen {
                 "textures/test_ui/image0.png",
                 "c891ae3deae19b95e50ad0200341ccd2b131d47b"
         );
+
+        CarvedRectangle bgRectangle = (CarvedRectangle) new CarvedRectangle(8)
+                .setSize(new V3(600, 370))
+                .setOrigin(Relative.CENTER)
+                .setAlign(Relative.CENTER)
+                .setColor(Palette.BLUE.alpha(0.28))
+                .addChild(cancelButton);
 
         Image beeImage = (Image) new Image("textures/test_ui/image0.png")
                 .setSize(new V3(150, 150))
@@ -80,9 +80,6 @@ public class SlotGui extends GuiScreen {
                 bgRectangle.addChild(button);
             }
         }
-
-        val a = data.getBuffer().nioBuffer().asCharBuffer().array();
-        Enginex.sendChatMessage(a);
 
         addChild(bgRectangle);
         bgRectangle.addChild(beeInfoText, beeInfoText);

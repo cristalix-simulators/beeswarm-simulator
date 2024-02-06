@@ -41,8 +41,10 @@ public class ItemBuilder {
         val nmsItem = CraftItemStack.asNMSCopy(itemStack);
 
         NBTTagList idsTag = new NBTTagList();
-        for (String s : destroyBlocks) {
-            idsTag.add(new NBTTagString("minecraft:" + s));
+        if (destroyBlocks != null) {
+            for (String s : destroyBlocks) {
+                idsTag.add(new NBTTagString("minecraft:" + s));
+            }
         }
 
         NBTTagCompound tag = nmsItem.getTag();

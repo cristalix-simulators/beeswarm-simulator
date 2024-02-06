@@ -9,6 +9,7 @@ import org.bukkit.craftbukkit.v1_12_R1.CraftWorld;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public class Utils {
     public static List<Location> getVolume(Location loc1, Location loc2) {
@@ -33,5 +34,11 @@ public class Utils {
         }
 
         return volume;
+    }
+
+    public static String toBeautiful(long num) {
+        return String
+                .format(Locale.US, "%,d", num)
+                .replaceAll("\\.", " ");
     }
 }

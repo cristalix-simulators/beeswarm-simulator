@@ -51,7 +51,6 @@ public class SlotManager {
     }
 
     public static void showAll(ModTransfer data) {
-        Enginex.sendChatMessage("123");
         slots.values().forEach(WorldContext::add);
     }
 
