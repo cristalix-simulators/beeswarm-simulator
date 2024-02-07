@@ -1,6 +1,8 @@
 package org.matswuuu;
 
 
+import org.matswuuu.bee.Bee;
+import org.matswuuu.bee.BeeManager;
 import org.matswuuu.hive.slot.SlotManager;
 import ru.cristalix.clientapi.JavaMod;
 import ru.cristalix.enginex.Enginex;
@@ -19,6 +21,9 @@ public class Mod extends JavaMod {
     public void asyncOnLoad() {
         SlotManager.initialize();
         Hud.initialize();
+        BeeManager.initialize();
+
+        BeeManager.create();
 
         ModTransfer.registerChannel("beeswarm:create_slot", SlotManager::createSlot);
         ModTransfer.registerChannel("beeswarm:showAll", SlotManager::showAll);
