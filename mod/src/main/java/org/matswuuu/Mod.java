@@ -9,6 +9,8 @@ import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.renderer.contexts.Overlay;
 import ru.cristalix.enginex.util.ModTransfer;
 
+import java.util.UUID;
+
 import static ru.cristalix.enginex.test.mod.TestUI.get;
 
 public class Mod extends JavaMod {
@@ -23,8 +25,6 @@ public class Mod extends JavaMod {
         Hud.initialize();
         BeeManager.initialize();
 
-        BeeManager.create();
-
         ModTransfer.registerChannel("beeswarm:create_slot", SlotManager::createSlot);
         ModTransfer.registerChannel("beeswarm:showAll", SlotManager::showAll);
         ModTransfer.registerChannel("beeswarm:hideAll", SlotManager::hideAll);
@@ -32,6 +32,8 @@ public class Mod extends JavaMod {
 
         ModTransfer.registerChannel("beeswarm:update_honey", Hud::updateHoney);
         ModTransfer.registerChannel("beeswarm:update_honey", Hud::updatePollen);
+
+        ModTransfer.registerChannel("beeswarm:create_bee", BeeManager::createBee);
 
         new ModTransfer().send("beeswarm:loaded");
     }

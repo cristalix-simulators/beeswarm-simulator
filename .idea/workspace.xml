@@ -10,13 +10,14 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="7b5e8f33-97c0-498e-beea-939b1d93f94f" name="Changes" comment=".">
-      <change afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/bee/Bee.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/bee/BeeManager.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/bee/Location.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_06_02_2024_17_34__Changes_.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_06_02_2024_17_34__Changes_.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_05_02_2024_23_04__Changes_.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_05_02_2024_23_04__Changes_.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_05_02_2024_23_07__Changes_.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_05_02_2024_23_07__Changes_.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_06_02_2024_23_07__Changes_.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_06_02_2024_23_07__Changes_.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_rebase__Changes_.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_rebase__Changes_.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/Hud.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/Hud.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/Mod.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/Mod.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/bee/Bee.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/bee/Bee.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/bee/BeeManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/bee/BeeManager.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -81,7 +82,6 @@
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
-    <option name="UPDATE_TYPE" value="REBASE" />
   </component>
   <component name="MarkdownSettingsMigration">
     <option name="stateVersion" value="1" />

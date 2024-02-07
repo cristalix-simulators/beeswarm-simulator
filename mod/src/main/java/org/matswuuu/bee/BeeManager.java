@@ -1,35 +1,81 @@
 package org.matswuuu.bee;
 
+import dev.xdark.clientapi.entity.EntityArmorStand;
+import dev.xdark.clientapi.entity.EntityPlayerSP;
 import dev.xdark.clientapi.event.lifecycle.GameLoop;
 import dev.xdark.clientapi.event.render.RenderTickPre;
+import dev.xdark.clientapi.math.Vec3d;
+import it.unimi.dsi.fastutil.Hash;
 import lombok.Getter;
+import lombok.val;
 import ru.cristalix.enginex.Enginex;
+import ru.cristalix.enginex.util.ModTransfer;
+import ru.cristalix.enginex.util.V3;
 
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Set;
-import java.util.UUID;
+import java.util.*;
+import java.util.concurrent.TimeUnit;
 
 public class BeeManager {
     @Getter
     private static final HashMap<UUID, Bee> bees = new HashMap<>();
-    @Getter
-    private static int thirdView = 1;
 
     public static void initialize() {
-        Enginex.registerEvent(RenderTickPre.class, event ->
-                thirdView = (int) Enginex.getClientApi().settingsManager().getOptionValue("thirdPersonView")
-        );
-
-        Enginex.registerEvent(GameLoop.class, event -> {
-            bees.values().forEach(Bee::move);
-        });
-
-
+        Enginex.registerEvent(GameLoop.class, event -> move(Enginex.getPlayer()));
     }
-    public static void create(UUID uuid) {
-        Bee bee = new Bee(uuid);
+    public static void createBee(ModTransfer data) {
+        UUID uuid = data.readUUID();
+        Bee bee = new Bee(uuid, data.readItem());
 
         bees.put(uuid, bee);
+    }
+
+    public static void move(EntityPlayerSP player) {
+        float partialTicks = Enginex.getRenderPartialTicks();
+
+        double prevX = player.getPrevX();
+        double prevY = player.getPrevY();
+        double prevZ = player.getPrevZ();
+
+        float totalYaw = player.getRotationYawHead();
+        float prevYaw = player.getPrevRotationYawHead();
+
+        double x = (player.getX() - prevX) * partialTicks + prevX;
+        double y = (player.getY() - prevY) * partialTicks + prevY;
+        double z = (player.getZ() - prevZ) * partialTicks + prevZ;
+
+        float rotationYaw = (totalYaw - prevYaw) * partialTicks + prevYaw;
+        float yaw = rotationYaw % 360;
+
+        if (yaw > 180) yaw -= 360;
+        else if (yaw < -180) yaw += 360;
+
+        Location loc = new Location().x(x).y(y).z(z).yaw(yaw);
+
+        int size = BeeManager.getBees().size();
+        int i = 0;
+        for (Bee bee : bees.values()) {
+            int n = i % 10;
+            int yawPet = Math.round((yaw - 67 - 25 * n) % 360);
+            loc.yaw(yawPet);
+
+            Bee bee = BeeManager.getBees().get(i);
+
+            double pi = Math.PI;
+            if (bee.getAnimationStep() >= pi * pi * 2) bee.setAnimationStep(1);
+
+            Location sideOffset = loc.multiply(1.65 + i / 10);
+
+            double currentX = x + sideOffset.getX();
+            double currentY = y + sideOffset.getY() + 0.7 + Math.sin(bee.getAnimationStep() / 3) * 0.5;
+            double currentZ = z + sideOffset.getZ();
+
+            EntityArmorStand entity = bee.getEntity();
+            entity.teleport(currentX, currentY, currentZ);
+            entity.setYaw(yaw);
+
+            bee.setAnimationStep(bee.getAnimationStep() + 0.01);
+
+            i++;
+        }
     }
 }
