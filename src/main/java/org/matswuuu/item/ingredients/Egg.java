@@ -1,13 +1,15 @@
 package org.matswuuu.item.ingredients;
 
+import lombok.Getter;
+import org.matswuuu.bee.Bee;
 import org.matswuuu.bee.BeeType;
 import org.matswuuu.item.Item;
 
-import java.util.Arrays;
-import java.util.Random;
+import java.util.*;
 
 import static kotlin.random.RandomKt.Random;
 
+@Getter
 public enum Egg implements Item {
     BASIC_EGG("Базовое яйцо", BeeType.Rarity.COMMON),
     SILVER_EGG("Серебряное яйцо", BeeType.Rarity.RARE),
@@ -23,11 +25,12 @@ public enum Egg implements Item {
     }
 
     public BeeType hatch() {
-        BeeType[] types = (BeeType[]) Arrays.stream(BeeType.values())
-                .filter(t -> t.getRarity() == rarity)
-                .toArray();
+        List<BeeType> types = new ArrayList<>();
+        for (BeeType v : BeeType.values()) {
+            if (v.getRarity().equals(rarity)) types.add(v);
+        }
 
         Random random = new Random();
-        return types[random.nextInt(types.length)];
+        return types.get(random.nextInt(types.size()));
     }
 }

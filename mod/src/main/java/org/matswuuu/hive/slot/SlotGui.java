@@ -1,87 +1,132 @@
 package org.matswuuu.hive.slot;
 
-import dev.xdark.clientapi.entity.EntityLiving;
-import dev.xdark.clientapi.resource.ResourceLocation;
-import dev.xdark.clientapi.texture.Texture;
-import javafx.beans.binding.When;
 import lombok.val;
+import org.matswuuu.Item;
+import org.matswuuu.Utils;
 import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.TextureManager;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.util.*;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
-public class SlotGui extends GuiScreen {
-    private static final Button cancelButton = (Button) new Button("Закрыть", ButtonColor.RED)
-            .setSize(new V3(250, 40))
-            .setPos(new V3(0, -15))
-            .setOrigin(Relative.BOTTOM)
-            .setAlign(Relative.BOTTOM);
+public abstract class SlotGui extends GuiScreen {
+    protected UUID uuid;
 
-    public SlotGui(ModTransfer data) {
-        cancelButton.onLeftClick(e -> close());
+    protected static final Button cancelButton = (Button) new Button("\uE0EC", ButtonColor.RED)
+            .setSize(new V3(40, 40))
+            .setPos(new V3(-15, -15))
+            .setOrigin(Relative.BOTTOM_RIGHT)
+            .setAlign(Relative.BOTTOM_RIGHT);
 
-        Enginex.getTextureManager().loadTextureFromUrl(
-                "https://storage.c7x.dev/falmer/test_ui/image0.png",
-                "textures/test_ui/image0.png",
-                "c891ae3deae19b95e50ad0200341ccd2b131d47b"
-        );
-
-        CarvedRectangle bgRectangle = (CarvedRectangle) new CarvedRectangle(8)
-                .setSize(new V3(600, 370))
+    static {
+        cancelButton.getText()
+                .setPos(new V3(3, 2))
                 .setOrigin(Relative.CENTER)
-                .setAlign(Relative.CENTER)
-                .setColor(Palette.BLUE.alpha(0.28))
-                .addChild(cancelButton);
+                .setAlign(Relative.CENTER);
+    }
 
-        Image beeImage = (Image) new Image("textures/test_ui/image0.png")
-                .setSize(new V3(150, 150))
-                .setPos(new V3(20, 20))
-                .setOrigin(Relative.TOP_LEFT)
-                .setAlign(Relative.TOP_LEFT);
+    protected CarvedRectangle setItemButtons(ModTransfer data, CarvedRectangle bgRectangle) {
+        val items = new LinkedHashMap<String, Integer>();
 
-        String type = data.readString();
+        while (true) {
+            try {
+                String itemName = data.readString();
+                double amount = data.readDouble();
 
-        String typeName = data.readString();
-        Text beeTypeText = (Text) new Text("§7Тип: §c" + typeName)
-                .setOrigin(Relative.TOP_LEFT)
-                .setAlign(Relative.TOP_LEFT)
-                .setPos(new V3(20, 20));
-        beeTypeText.setLineHeight(25);
-
-        String[] text = new String[]{
-                "§7Урон: §c" + data.readInt(),
-                "§7Добыча: §c" + data.readInt(),
-                "§7Конвертация: §c" + data.readInt(),
-                "§7Уровень: §c" + data.readInt(),
-                "§7Насыщенность: \n§c" + data.readDouble(),
-                "§7Одарённая: §c" + (data.readBoolean() ? "да" : "нет")
-        };
-        Text beeInfoText = (Text) new Text(text)
-                .setOrigin(Relative.BOTTOM_LEFT)
-                .setAlign(Relative.BOTTOM_LEFT)
-                .setPos(new V3(20, -80));
-        beeInfoText.setLineHeight(25);
-
-        List<String> items = new ArrayList<>();
-
-        int count = 0;
-        for (int x = 230; x < 230 + 70 * 5; x += 70) {
-            for (int y = 50; y < 50 + 70 * 3; y += 70) {
-                Image imageButton = new Image();
-
-                Button button = (Button) new Button(ButtonColor.BLUE)
-                        .setSize(new V3(60, 60))
-                        .setPos(new V3(x, y))
-                        .addChild(imageButton);
-
-                bgRectangle.addChild(button);
+                items.put(itemName, (int) amount);
+            } catch (Exception ignore) {
+                break;
             }
         }
 
-        addChild(bgRectangle);
-        bgRectangle.addChild(beeInfoText, beeInfoText);
+        int count = 0;
+        for (int y = 50; y < 50 + 70 * 3; y += 70) {
+            for (int x = 230; x < 230 + 70 * 5; x += 70) {
+                if (count == items.size()) break;
+
+                String itemName = (String) items.keySet().toArray()[count];
+
+                Item item;
+                try {
+                    item = Item.valueOf(itemName);
+                } catch (Exception ignore) {
+                    continue;
+                }
+
+                Image imageButton = new Image();
+                Button button = (Button) new Button(ButtonColor.BLUE)
+                        .setSize(new V3(60, 60))
+                        .setPos(new V3(x, y))
+                        .setTooltip(item.getName())
+                        .addChild(imageButton);
+
+                button.onLeftClick(e -> clickHiveItem(uuid, item, items.get(itemName)));
+
+                bgRectangle.addChild(button);
+                count++;
+            }
+        }
+
+        return bgRectangle;
+    }
+
+    private void clickHiveItem(UUID uuid, Item item, int amount) {
+        close();
+
+        GuiScreen amountScreen = new GuiScreen();
+
+        Button confirmButton = (Button) new Button("Подтвердить", ButtonColor.GREEN)
+                .setSize(new V3(250, 40))
+                .setPos(new V3(0, -15))
+                .setOrigin(Relative.BOTTOM)
+                .setAlign(Relative.BOTTOM);
+
+        CarvedRectangle bgRectangle = (CarvedRectangle) new CarvedRectangle(8)
+                .setSize(new V3(400, 150))
+                .setOrigin(Relative.CENTER)
+                .setAlign(Relative.CENTER)
+                .setColor(Palette.BLUE.alpha(0.28))
+                .addChild(cancelButton, confirmButton);
+
+        if (item.getType() == Item.Type.TREAT) {
+            Input input = (Input) new Input()
+                    .setFilter("0123456789")
+                    .setPlaceHolder("Количество §c(" + amount + ")")
+                    .setSize(new V3(250, 40))
+                    .setPos(new V3(0, 30))
+                    .setOrigin(Relative.TOP)
+                    .setAlign(Relative.TOP);
+
+            input.onTextChange((e, text) -> {
+                if (text.startsWith("0")) e.setText("1");
+                if (!text.isEmpty() && Integer.parseInt(text) > amount)
+                    e.setText(String.valueOf(amount));
+            });
+
+            confirmButton.onLeftClick(e -> {
+                if (input.getText().isEmpty()) return;
+
+                close();
+                SlotGui.useHiveItem(uuid, item, Integer.parseInt(input.getText()));
+            });
+
+            bgRectangle.addChild(input);
+        } else {
+            confirmButton.onLeftClick(e -> {
+                close();
+                SlotGui.useHiveItem(uuid, item, 1);
+            });
+        }
+
+        amountScreen.addChild(bgRectangle);
+        amountScreen.open();
+    }
+
+    public static void useHiveItem(UUID uuid, Item item, int amount) {
+        new ModTransfer()
+                .writeUUID(uuid)
+                .writeString(item.name())
+                .writeInt(amount)
+                .send("beeswarm:hive_item");
     }
 }

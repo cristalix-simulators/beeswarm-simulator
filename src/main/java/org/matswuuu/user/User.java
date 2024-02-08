@@ -38,6 +38,19 @@ public class User {
         return Bukkit.getPlayer(uuid);
     }
 
+    public void addItem(Item item, int amount) {
+        int newAmount = items.get(item) + amount;
+
+        items.put(item, newAmount);
+    }
+
+    public void removeItem(Item item, int amount) {
+        int newAmount = items.get(item) - amount;
+
+        if (newAmount == 0) items.remove(item);
+        else items.replace(item, newAmount);
+    }
+
     public enum Equipment {
         HELMET,
         CHESTPLATE,

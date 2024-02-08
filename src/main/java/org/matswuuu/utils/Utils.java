@@ -1,17 +1,26 @@
 package org.matswuuu.utils;
 
 import lombok.val;
+import me.func.mod.Anime;
 import net.minecraft.server.v1_12_R1.BlockPosition;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.craftbukkit.v1_12_R1.CraftWorld;
+import org.bukkit.entity.Player;
+import ru.cristalix.wada.util.ModTransfer;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
 public class Utils {
+    static {
+        ModTransfer.registerChannel("beeswarm:notice", (p, data) -> {
+            Anime.killboardMessage(p, data.readString());
+        });
+    }
+
     public static List<Location> getVolume(Location loc1, Location loc2) {
         World world = loc1.getWorld();
 

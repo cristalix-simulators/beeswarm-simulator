@@ -6,7 +6,9 @@ import lombok.RequiredArgsConstructor;
 import org.matswuuu.item.ingredients.Treat;
 import org.matswuuu.user.Stats;
 
+import java.util.Arrays;
 import java.util.HashMap;
+import java.util.List;
 
 @Getter
 @RequiredArgsConstructor
@@ -25,13 +27,16 @@ public enum BeeType {
     private final HashMap<Stats, Double> giftedBonus;
 
     @Getter
-    @AllArgsConstructor
     public enum Color {
         COLORLESS(new Treat[]{Treat.SUNFLOWER_SEED, Treat.PINEAPPLE}),
         BLUE(new Treat[]{Treat.BLUEBERRY}),
         RED(new Treat[]{Treat.STRAWBERRY});
 
-        private final Treat[] favoriteTreats;
+        private final List<Treat> favoriteTreats;
+
+        Color(Treat[] favoriteTreats) {
+            this.favoriteTreats = Arrays.asList(favoriteTreats);
+        }
     }
 
     public enum Rarity {

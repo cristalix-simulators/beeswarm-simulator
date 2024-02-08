@@ -27,6 +27,7 @@ public class Mod extends JavaMod {
         SlotManager.initialize();
         BeeManager.initialize();
         Hud.initialize();
+        Click.initialize();
 //
 //        Block block = Block.Builder.builder().blockColor()
 //        ResourceLocation loc = ResourceLocation.of("assets/json/slot/slot.obj");
@@ -36,12 +37,15 @@ public class Mod extends JavaMod {
         ModTransfer.registerChannel("beeswarm:showAll", SlotManager::showAll);
         ModTransfer.registerChannel("beeswarm:hideAll", SlotManager::hideAll);
         ModTransfer.registerChannel("beeswarm:open_slot", SlotManager::openSlot);
+        ModTransfer.registerChannel("beeswarm:empty_slot", SlotManager::emptySlot);
 
         ModTransfer.registerChannel("beeswarm:update_honey", Hud::updateHoney);
         ModTransfer.registerChannel("beeswarm:update_honey", Hud::updatePollen);
 
         ModTransfer.registerChannel("beeswarm:create_bee", BeeManager::createBee);
         ModTransfer.registerChannel("beeswarm:update_bee", BeeManager::updateBee);
+
+        ModTransfer.registerChannel("beeswarm:update_cd", Click::updateCooldown);
 
         new ModTransfer().send("beeswarm:loaded");
     }

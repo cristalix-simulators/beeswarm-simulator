@@ -18,11 +18,8 @@ repositories {
 }
 
 dependencies {
-    implementation 'ru.cristalix:enginex:3.2.1'
     implementation 'ru.cristalix:wada:2.8.0'
     implementation 'gg.cristalix.visual-driver:api:3.7.15'
-    implementation 'gg.cristalix:particle-system:1.0.0'
-    implementation 'me.topilov:simulator-api:2.1.14:all@jar'
 
     compileOnly 'ru.cristalix:diamondpaper:1.12.2-20230311.070456-3'
     compileOnly 'ru.cristalix.core:bukkit-api:1.2.2'

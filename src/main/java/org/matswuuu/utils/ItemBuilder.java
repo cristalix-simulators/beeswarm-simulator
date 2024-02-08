@@ -33,7 +33,7 @@ public class ItemBuilder {
 
         meta.setDisplayName(name);
         meta.setLocalizedName(localizedName);
-        meta.setLore(Arrays.asList(lore));
+        if (lore != null) meta.setLore(Arrays.asList(lore));
         meta.setUnbreakable(unbreakable);
 
         itemStack.setItemMeta(meta);
@@ -47,7 +47,7 @@ public class ItemBuilder {
             }
         }
 
-        NBTTagCompound tag = nmsItem.getTag();
+        NBTTagCompound tag = nmsItem.hasTag() ? nmsItem.getTag() : new NBTTagCompound();
 
         tag.set("CanDestroy", idsTag);
         stringTags.forEach((k, v) -> tag.set(k, new NBTTagString(v)));

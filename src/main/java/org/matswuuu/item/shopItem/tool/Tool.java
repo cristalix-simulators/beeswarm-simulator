@@ -6,6 +6,7 @@ import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+import org.matswuuu.field.Field;
 import org.matswuuu.item.Item;
 import org.matswuuu.user.Stats;
 import org.matswuuu.utils.ItemBuilder;
@@ -13,13 +14,16 @@ import org.matswuuu.Shop;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.item.shopItem.ShopItem;
 import org.matswuuu.user.User;
+import ru.cristalix.wada.util.ModTransfer;
 
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Objects;
 
 @Getter
 public enum Tool implements ShopItem {
-    SCOOPER("Лопата", Shop.NOOB_SHOP, 0L, 2, 2, Tool::line);
+    SCOOPER("Лопата", Shop.NOOB_SHOP, 0L, 2, 2, Tool::line, 800);
 
     private final String name;
     private final Shop shop;
@@ -27,19 +31,22 @@ public enum Tool implements ShopItem {
     private final int patches;
     private final int pollen;
     private final Pattern pattern;
+    private final int cooldown; // microseconds
 
     private final ItemStack itemStack;
     private final String[] description;
 
     private HashMap<Item, Integer> cost = new HashMap<>();
 
-    Tool(String name, Shop shop, long price, int patches, int pollen, Pattern pattern) {
+    Tool(String name, Shop shop, long price, int patches, int pollen,
+         Pattern pattern, int cooldown) {
         this.name = name;
         this.shop = shop;
         this.price = price;
         this.patches = patches;
         this.pollen = pollen;
         this.pattern = pattern;
+        this.cooldown = cooldown;
 
         description = new String[]{
             "§7Блоков: §c" + patches,
@@ -69,6 +76,10 @@ public enum Tool implements ShopItem {
     public void equip(User user) {
         user.getEquipment().put(User.Equipment.TOOL, this);
         user.getPlayer().getInventory().setItem(0, itemStack);
+
+        new ModTransfer()
+                .writeInt(cooldown)
+                .send("beeswarm:update_cd", user.getPlayer());
     }
 
     @Override
@@ -79,20 +90,22 @@ public enum Tool implements ShopItem {
         ShopItem.super.buy(user);
     }
 
-    public void dig(User user, Block block) {
+    public void dig(User user) {
         Player player = user.getPlayer();
 
-        pattern.getBlocks(patches, player, block).forEach(b -> {
-
+        pattern.getBlocks(patches, player).forEach(l -> {
+            Field.getBlock(l.getBlock()).decrease();
         });
     }
 
-    private static List<Location> line(int patches, Player player, Block block) {
-        return Utils.getVolume(block.getLocation(), player.getLocation());
+    private static List<Location> line(int patches, Player player) {
+
+
+        return Utils.getVolume(loc1, loc2).subList(0, patches - 1);
     }
 
     @FunctionalInterface
     private interface Pattern {
-        List<Location> getBlocks(int patches, Player player, Block block);
+        List<Location> getBlocks(int patches, Player player);
     }
 }

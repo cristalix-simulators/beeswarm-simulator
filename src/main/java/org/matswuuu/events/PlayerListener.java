@@ -22,6 +22,7 @@ import org.bukkit.event.player.PlayerChangedWorldEvent;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.matswuuu.Main;
+import org.matswuuu.item.ingredients.Egg;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.hive.Hive;
 import org.matswuuu.field.Field;
@@ -35,6 +36,7 @@ import ru.cristalix.wada.Wada;
 import ru.cristalix.wada.event.PlayerWadaLoaded;
 import ru.cristalix.wada.module.skills.ISkillsOverlay;
 import ru.cristalix.wada.module.skills.SkillElement;
+import ru.cristalix.wada.util.ModTransfer;
 
 import static org.matswuuu.hive.Hive.convert;
 
@@ -56,6 +58,9 @@ public class PlayerListener implements Listener {
         User user = new User(player.getUniqueId());
 
         for (Treat treat : Treat.values()) {
+            user.getItems().put(treat, 999_999);
+        }
+        for (Egg treat : Egg.values()) {
             user.getItems().put(treat, 999_999);
         }
 
@@ -106,21 +111,12 @@ public class PlayerListener implements Listener {
         Utils.getVolume(loc1, loc2).forEach(b ->
                 SlotManager.createSlot(b.getX(), b.getY(), b.getZ(), player)
         );
-    }
 
-    @EventHandler
-    public void onBlockBreak(BlockBreakEvent event) {
-        event.setCancelled(true);
+        ModTransfer.registerChannel("beeswarm:block_click", (p, data) -> {
+            User user = User.getUser(player);
 
-        Player player = event.getPlayer();
-        Block block = event.getBlock();
-        User user = User.getUser(player);
-
-        FlowerBlock fb = Field.getBlock(block);
-        if (fb != null) fb.decrease();
-
-        Tool tool = (Tool) user.getEquipment().get(User.Equipment.TOOL);
-        player.addPotionEffect(new PotionEffect(PotionEffectType.FAST_DIGGING, 100, 1, true, false));
-        tool.dig(user, block);
+            Tool tool = (Tool) user.getEquipment().get(User.Equipment.TOOL);
+            tool.dig(user);
+        });
     }
 }

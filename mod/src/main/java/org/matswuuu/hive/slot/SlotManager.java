@@ -58,7 +58,11 @@ public class SlotManager {
         slots.values().forEach(WorldContext::remove);
     }
 
-   public static void openSlot(ModTransfer data) {
-        if (Enginex.getScreen() == null) new SlotGui(data).open();
+    public static void openSlot(ModTransfer data) {
+        if (Enginex.getScreen() == null) new BeeSlot(data).open();
+    }
+
+    public static void emptySlot(ModTransfer data) {
+        if (Enginex.getScreen() == null) new EmptySlot(data).open();
     }
 }

@@ -44,12 +44,17 @@ public enum Shop {
 
     public void open(Player player) {
         User user = User.getUser(player);
-        ArrayList<ReactiveButton> buttons = new ArrayList<>();
 
-        for (ShopItem item : items) {
-            System.out.println(item.getPrice());
-            buttons.add(createButton(item));
-        }
+        ArrayList<ReactiveButton> buttons = new ArrayList<>();
+        items.forEach(i -> buttons.add(
+                new ReactiveButton()
+                        .texture("minecraft:textures/items/apple.png")
+                        .price(i.getPrice())
+                        .title(i.getName())
+                        .hover("Купить")
+                        .onClick((p, index, button) -> i.buy(User.getUser(p)))
+                )
+        );
 
         Selection menu = new Selection(
                 UUID.randomUUID(),
@@ -64,14 +69,5 @@ public enum Shop {
         );
 
         menu.open(player);
-    }
-
-    private ReactiveButton createButton(ShopItem item) {
-        return new ReactiveButton()
-                .texture("minecraft:textures/items/apple.png")
-                .price(item.getPrice())
-                .title(item.getName())
-                .hover("Купить")
-                .onClick((p, index, button) -> item.buy(User.getUser(p)));
     }
 }

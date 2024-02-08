@@ -21,7 +21,6 @@ public class Slot {
         this.uuid = uuid;
         this.loc = new Location(Worlds.START.getWorld(), x, y, z);
         this.playerUUID = playerUUID;
-        new Bee(uuid, User.getUser(Bukkit.getPlayer(playerUUID)), BeeType.BASIC);
 
         new ModTransfer()
                 .writeUUID(uuid)

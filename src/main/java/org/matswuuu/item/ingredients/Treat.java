@@ -3,6 +3,9 @@ package org.matswuuu.item.ingredients;
 import lombok.Getter;
 import org.matswuuu.item.Item;
 
+import java.util.Arrays;
+import java.util.Objects;
+
 @Getter
 public enum Treat implements Item {
     SUNFLOWER_SEED("Семя подсолнуха", 25),
