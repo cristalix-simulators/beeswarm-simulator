@@ -5,6 +5,7 @@ import dev.xdark.clientapi.entity.EntityPlayerSP;
 import dev.xdark.clientapi.event.lifecycle.GameLoop;
 import dev.xdark.clientapi.event.render.RenderTickPre;
 import dev.xdark.clientapi.math.Vec3d;
+import dev.xdark.clientapi.world.World;
 import it.unimi.dsi.fastutil.Hash;
 import lombok.Getter;
 import lombok.val;
@@ -19,6 +20,8 @@ public class BeeManager {
     @Getter
     private static final HashMap<UUID, Bee> bees = new HashMap<>();
 
+    private static World lastWorld = Enginex.getWorld();
+
     public static void initialize() {
         Enginex.registerEvent(GameLoop.class, event -> move(Enginex.getPlayer()));
     }
@@ -30,6 +33,11 @@ public class BeeManager {
     }
 
     public static void move(EntityPlayerSP player) {
+        World world = Enginex.getWorld();
+        if (lastWorld != world) {
+
+        }
+
         float partialTicks = Enginex.getRenderPartialTicks();
 
         double prevX = player.getPrevX();
@@ -51,14 +59,11 @@ public class BeeManager {
 
         Location loc = new Location().x(x).y(y).z(z).yaw(yaw);
 
-        int size = BeeManager.getBees().size();
         int i = 0;
         for (Bee bee : bees.values()) {
             int n = i % 10;
-            int yawPet = Math.round((yaw - 67 - 25 * n) % 360);
+            int yawPet = Math.round((yaw - 65 - 25 * n) % 360);
             loc.yaw(yawPet);
-
-            Bee bee = BeeManager.getBees().get(i);
 
             double pi = Math.PI;
             if (bee.getAnimationStep() >= pi * pi * 2) bee.setAnimationStep(1);
@@ -77,5 +82,10 @@ public class BeeManager {
 
             i++;
         }
+    }
+
+    public static void updateBee(ModTransfer data) {
+        Bee bee = bees.get(data.readUUID());
+        bee.setTexture(data.readItem());
     }
 }

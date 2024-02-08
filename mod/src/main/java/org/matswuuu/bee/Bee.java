@@ -8,6 +8,7 @@ import dev.xdark.clientapi.world.World;
 import lombok.Getter;
 import lombok.Setter;
 import ru.cristalix.enginex.Enginex;
+import ru.cristalix.enginex.util.ModTransfer;
 
 import java.lang.reflect.Array;
 import java.util.List;
@@ -32,8 +33,6 @@ public class Bee {
 
         EntityProvider ep = Enginex.getClientApi().entityProvider();
         World world = Enginex.getWorld();
-// todo: find entity by UUID
-        world.getLoadedEntityList()
 
         entity = (EntityArmorStand) ep.newEntity(EntityProvider.ARMOR_STAND, world);
         entity.setNoGravity(false);
@@ -46,7 +45,7 @@ public class Bee {
         entity.setSize(0.1f, 0.1f);
         entity.teleport(0, 110, 0);
 
-        entity.setItemInSlot(EntityEquipmentSlot.HEAD, ItemStack.of(Item.of(1), 1, 1));
+        entity.setItemInSlot(EntityEquipmentSlot.HEAD, texture);
 
         world.spawnEntity(entity);
     }
