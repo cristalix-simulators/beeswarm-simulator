@@ -24,7 +24,6 @@ public class ItemBuilder {
     public String localizedName;
     public String[] lore;
     public boolean unbreakable;
-    public String[] destroyBlocks;
     public HashMap<String, String> stringTags;
 
     public ItemStack toItemStack() {
@@ -40,16 +39,7 @@ public class ItemBuilder {
 
         val nmsItem = CraftItemStack.asNMSCopy(itemStack);
 
-        NBTTagList idsTag = new NBTTagList();
-        if (destroyBlocks != null) {
-            for (String s : destroyBlocks) {
-                idsTag.add(new NBTTagString("minecraft:" + s));
-            }
-        }
-
         NBTTagCompound tag = nmsItem.hasTag() ? nmsItem.getTag() : new NBTTagCompound();
-
-        tag.set("CanDestroy", idsTag);
         stringTags.forEach((k, v) -> tag.set(k, new NBTTagString(v)));
         tag.set("AttributeModifiers", new NBTTagList());
 

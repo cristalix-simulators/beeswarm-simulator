@@ -4,6 +4,7 @@ import lombok.Getter;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
+import org.bukkit.block.BlockFace;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.matswuuu.field.Field;
@@ -16,14 +17,16 @@ import org.matswuuu.item.shopItem.ShopItem;
 import org.matswuuu.user.User;
 import ru.cristalix.wada.util.ModTransfer;
 
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Objects;
+import java.util.*;
 
 @Getter
 public enum Tool implements ShopItem {
-    SCOOPER("Лопата", Shop.NOOB_SHOP, 0L, 2, 2, Tool::line, 800);
+    SCOOPER("Лопата", Shop.NOOB_SHOP, 0, 2, 2, Tool::line, 800),
+    RAKE("Грабли", Shop.NOOB_SHOP, 800, 3, 2, Tool::line, 700),
+    CLIPPERS("Маленькие ножницы", Shop.NOOB_SHOP, 2_200, 1, 9, Tool::line, 600),
+    MAGNET("Магнит", Shop.NOOB_SHOP, 5_500, 9, 2, Tool::surround, 800),
+    VACUUM("Пылесос", Shop.NOOB_SHOP, 14_000, 13, 2, Tool::surround, 800),
+    ;
 
     private final String name;
     private final Shop shop;
@@ -53,7 +56,6 @@ public enum Tool implements ShopItem {
             "§7Пыльцы за блок: §c" + pollen
         };
 
-        String[] destroyBlocks = new String[]{"wool"};
         HashMap<String, String> stringTags = new HashMap<String, String>(){{
             put("beeswarm", name().toLowerCase());
         }};
@@ -64,7 +66,6 @@ public enum Tool implements ShopItem {
                 .localizedName(name())
                 .lore(description)
                 .unbreakable(true)
-                .destroyBlocks(destroyBlocks)
                 .stringTags(stringTags)
                 .build()
                 .toItemStack();
@@ -75,6 +76,7 @@ public enum Tool implements ShopItem {
     @Override
     public void equip(User user) {
         user.getEquipment().put(User.Equipment.TOOL, this);
+        System.out.println(user.getPlayer().getInventory());
         user.getPlayer().getInventory().setItem(0, itemStack);
 
         new ModTransfer()
@@ -99,9 +101,57 @@ public enum Tool implements ShopItem {
     }
 
     private static List<Location> line(int patches, Player player) {
+        int yaw = (int) player.getEyeLocation().getYaw() + 45;
 
+        if (yaw < 0) yaw += 360;
+        else if (yaw > 360) yaw -= 360;
 
-        return Utils.getVolume(loc1, loc2).subList(0, patches - 1);
+        int dir = yaw / 90;
+        BlockFace face = null;
+
+        switch (dir) {
+            case 0:
+                face = BlockFace.SOUTH;
+                break;
+            case 1:
+                face = BlockFace.WEST;
+                break;
+            case 2:
+                face = BlockFace.NORTH;
+                break;
+            case 3:
+                face = BlockFace.EAST;
+                break;
+        }
+
+        List<Location> locs = new ArrayList<>();
+        for (int i = 0; i < patches; i++) {
+            player.getLocation().getBlock().getRelative(face, i);
+        }
+
+        return locs;
+    }
+
+    private static List<Location> surround(int patches, Player player) {
+        double diameter = Math.sqrt(patches);
+        int radius = ((int) diameter - 1) / 2;
+
+        Block mid = player.getLocation().getBlock();
+        Location loc1 = mid.getRelative(radius,-1, radius).getLocation();
+        Location loc2 = mid.getRelative(-radius,-1, -radius).getLocation();
+
+        List<Location> locs = Utils.getVolume(loc1, loc2);
+
+        if (diameter - Math.floor(diameter) > 0) {
+            radius += 1;
+
+            locs.add(mid.getRelative(radius,-1, 0).getLocation());
+            locs.add(mid.getRelative(-radius,-1, 0).getLocation());
+            locs.add(mid.getRelative(0,-1, radius).getLocation());
+            locs.add(mid.getRelative(0,-1, -radius).getLocation());
+        }
+
+        return locs;
     }
 
     @FunctionalInterface

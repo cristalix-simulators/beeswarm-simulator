@@ -32,7 +32,6 @@ public interface ShopItem extends Item {
     default void buy(User user) {
         Player player = user.getPlayer();
         HashMap<Item, Integer> items = user.getItems();
-        Anime.close(player);
 
         if (items.containsKey(this)) {
             equip(user);

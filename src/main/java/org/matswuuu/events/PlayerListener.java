@@ -65,6 +65,8 @@ public class PlayerListener implements Listener {
         }
 
         event.allow();
+
+        Tool.SCOOPER.buy(user);
     }
 
     @EventHandler
@@ -112,7 +114,7 @@ public class PlayerListener implements Listener {
                 SlotManager.createSlot(b.getX(), b.getY(), b.getZ(), player)
         );
 
-        ModTransfer.registerChannel("beeswarm:block_click", (p, data) -> {
+        ModTransfer.registerChannel("beeswarm:field_click", (p, data) -> {
             User user = User.getUser(player);
 
             Tool tool = (Tool) user.getEquipment().get(User.Equipment.TOOL);

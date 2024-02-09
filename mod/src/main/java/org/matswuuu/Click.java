@@ -19,13 +19,12 @@ public class Click {
                 return;
             }
 
+            new ModTransfer().send("beeswarm:field_click");
+
             clicked = true;
-
-            Enginex.getClientApi().syncExecutorService().schedule(() -> {
-                clicked = false;
-
-                new ModTransfer().send("beeswarm:block_click");
-            }, cooldown, TimeUnit.MILLISECONDS);
+            Enginex.getClientApi().syncExecutorService().schedule(() ->
+                    clicked = false, cooldown, TimeUnit.MILLISECONDS
+            );
         });
     }
 
