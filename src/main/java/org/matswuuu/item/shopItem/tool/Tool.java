@@ -76,7 +76,6 @@ public enum Tool implements ShopItem {
     @Override
     public void equip(User user) {
         user.getEquipment().put(User.Equipment.TOOL, this);
-        System.out.println(user.getPlayer().getInventory());
         user.getPlayer().getInventory().setItem(0, itemStack);
 
         new ModTransfer()
@@ -124,9 +123,13 @@ public enum Tool implements ShopItem {
                 break;
         }
 
+        Block mid = player.getLocation().getBlock();
+
         List<Location> locs = new ArrayList<>();
         for (int i = 0; i < patches; i++) {
-            player.getLocation().getBlock().getRelative(face, i);
+            Location l = mid.getRelative(face, i).getLocation();
+            l.add(0, -1, 0);
+            locs.add(l);
         }
 
         return locs;

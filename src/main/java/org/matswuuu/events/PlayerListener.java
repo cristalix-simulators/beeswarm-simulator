@@ -65,8 +65,6 @@ public class PlayerListener implements Listener {
         }
 
         event.allow();
-
-        Tool.SCOOPER.buy(user);
     }
 
     @EventHandler
@@ -120,5 +118,7 @@ public class PlayerListener implements Listener {
             Tool tool = (Tool) user.getEquipment().get(User.Equipment.TOOL);
             tool.dig(user);
         });
+
+        Tool.SCOOPER.buy(User.getUser(player));
     }
 }
