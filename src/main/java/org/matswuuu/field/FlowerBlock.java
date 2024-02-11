@@ -22,6 +22,7 @@ public class FlowerBlock {
         if (block.getType() != Material.WOOL) {
             data = color.getIds()[0] - 1;
             block.setType(Material.WOOL);
+
             state = block.getState();
         } else if (data >= color.getIds()[value]) return;
 

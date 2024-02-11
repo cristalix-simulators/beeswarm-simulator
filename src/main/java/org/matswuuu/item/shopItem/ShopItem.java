@@ -1,6 +1,7 @@
 package org.matswuuu.item.shopItem;
 
 import me.func.mod.Anime;
+import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.matswuuu.Shop;
 import org.matswuuu.item.Item;
@@ -11,11 +12,15 @@ import java.util.Map;
 
 public interface ShopItem extends Item {
     Shop shop = null;
+    Location location = null;
     long price = 0;
     HashMap<Item, Integer> cost = new HashMap<>();
 
     default Shop getShop() {
         return shop;
+    }
+    default Location getLocation() {
+        return location;
     }
 
     default long getPrice() {

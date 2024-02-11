@@ -2,19 +2,19 @@ package org.matswuuu.bee;
 
 import dev.xdark.clientapi.entity.*;
 import dev.xdark.clientapi.inventory.EntityEquipmentSlot;
-import dev.xdark.clientapi.item.Item;
 import dev.xdark.clientapi.item.ItemStack;
 import dev.xdark.clientapi.world.World;
 import lombok.Getter;
 import lombok.Setter;
+import org.matswuuu.hive.slot.SlotElement;
+import org.matswuuu.hive.slot.SlotManager;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.util.ModTransfer;
+import ru.cristalix.enginex.util.V3;
 
-import java.lang.reflect.Array;
-import java.util.List;
-import java.util.Random;
 import java.util.UUID;
 
+@Setter
 @Getter
 public class Bee {
     private static final EntityPlayerSP client = Enginex.getPlayer();
@@ -22,10 +22,11 @@ public class Bee {
     private final UUID uuid;
     private final EntityArmorStand entity;
 
-    @Setter
     private ItemStack texture;
-    @Setter
+    private Location location;
     private double animationStep = 0;
+
+    private boolean movingToPlayer = false;
 
     public Bee(UUID uuid, ItemStack texture) {
         this.uuid = uuid;
@@ -48,5 +49,50 @@ public class Bee {
         entity.setItemInSlot(EntityEquipmentSlot.HEAD, texture);
 
         world.spawnEntity(entity);
+    }
+
+    public void moveToSlot() {
+        SlotElement slot = SlotManager.getSlots().get(uuid);
+        V3 bLoc = location.toV3();
+        V3 sLoc = slot.getMidLoc().toV3();
+
+        V3 vector = sLoc.clone().subtract(bLoc).normalize().multiply(0.01);
+        bLoc.add(vector);
+
+        move(bLoc);
+    }
+
+    public void moveToPlayer() {
+        if (!movingToPlayer) {
+            new ModTransfer()
+                    .writeUUID(uuid)
+                    .send("beeswarm:f_convert");
+        }
+
+        movingToPlayer = true;
+        entity.setYaw(0);
+
+        EntityPlayerSP player = Enginex.getPlayer();
+        V3 bLoc = location.toV3();
+        V3 pLoc = new Location(player.getX(), player.getY(), player.getZ()).toV3();
+
+        if (bLoc.squaredDistance(pLoc) <= 1) {
+            movingToPlayer = false;
+            return;
+        }
+
+        V3 vector = pLoc.clone().subtract(bLoc).normalize().multiply(0.01);
+        bLoc.add(vector);
+
+        move(bLoc);
+    }
+
+    private void move(V3 loc) {
+        double currentX = loc.getX();
+        double currentY = loc.getY();
+        double currentZ = loc.getZ();
+
+        location = new Location(currentX, currentY, currentZ);
+        entity.teleport(currentX, currentY, currentZ);
     }
 }

@@ -2,10 +2,12 @@ package org.matswuuu.bee;
 
 import lombok.Getter;
 import lombok.Setter;
+import lombok.val;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 import org.matswuuu.item.Item;
 import org.matswuuu.item.ingredients.Treat;
+import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.ItemBuilder;
 import ru.cristalix.wada.util.ModTransfer;
@@ -76,5 +78,12 @@ public class Bee {
         else b = item.getBond();
 
         bond += b * amount;
+    }
+
+    public long produce() {
+        val stats = user.getStats();
+
+        return (long) ((type.getProductionAmount() + productionAmount) *
+                stats.get(Stats.CONVERT_RATE) * stats.get(Stats.HONEY_PER_POLLEN));
     }
 }

@@ -23,7 +23,6 @@ public class ItemBuilder {
     public String name;
     public String localizedName;
     public String[] lore;
-    public boolean unbreakable;
     public HashMap<String, String> stringTags;
 
     public ItemStack toItemStack() {
@@ -33,7 +32,6 @@ public class ItemBuilder {
         meta.setDisplayName(name);
         meta.setLocalizedName(localizedName);
         if (lore != null) meta.setLore(Arrays.asList(lore));
-        meta.setUnbreakable(unbreakable);
 
         itemStack.setItemMeta(meta);
 

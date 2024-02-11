@@ -12,6 +12,7 @@ import org.matswuuu.utils.Worlds;
 import ru.cristalix.wada.Wada;
 import ru.cristalix.wada.module.npc.INpcModule;
 import ru.cristalix.wada.module.npc.Npc;
+import ru.cristalix.wada.util.ModTransfer;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -20,8 +21,9 @@ import java.util.UUID;
 @Getter
 public enum Shop {
     NOOB_SHOP("Начальный магазин", Worlds.START, -7.5, 101.0, -1.5),
+
+    SPRINKLER_SHOP("Магазин распылителей", Worlds.GATE_15, -8.5, 101.0, -1.5)
     ;
-    //SPRINKLER_SHOP("Магазин распылителей", LocationWorld.BEE_GATE_15, -8.5, 101.0, -1.5);
 
     private final String name;
     private final Worlds worlds;
@@ -38,36 +40,40 @@ public enum Shop {
                 "https://pw.cristalix.gg/data/technical/kostyl_get_skin?uuid=b05e4b16-2b9c-11ee-8a22-a620890c036c",
                 Npc.SkinType.DEFAULT,
                 true,
-                this::open
+                (p) -> open(p, 0)
         );
     }
 
-    public void open(Player player) {
+    public void open(Player player, int index) {
         User user = User.getUser(player);
+        ShopItem item = items.get(index);
 
-        ArrayList<ReactiveButton> buttons = new ArrayList<>();
-        items.forEach(i -> buttons.add(
-                new ReactiveButton()
-                        .texture("minecraft:textures/items/apple.png")
-                        .price(i.getPrice())
-                        .title(i.getName())
-                        .hover("Купить")
-                        .onClick((p, index, button) -> i.buy(User.getUser(p)))
-                )
-        );
+        player.teleport(item.getLocation());
 
-        Selection menu = new Selection(
-                UUID.randomUUID(),
-                name,
-                "Мёд " + Utils.toBeautiful(user.getHoney()),
-                "\uE03C",
-                "",
-                3,
-                3,
-                buttons,
-                null
-        );
+        String buttonName = user.getItems().containsKey(item) ? "Экипироовать" : "Купить";
+        new ModTransfer()
+                .writeString(name())
+                .writeString(buttonName)
+                .writeInt(index)
+                .writeString(item.getName())
+                .writeString(item.getDescription())
+                .writeLong(item.getPrice())
+                .send("beeswarm:shop_open" ,player);
+    }
 
-        menu.open(player);
+    public void scroll(Player player, ModTransfer data) {
+        int index = data.readInt();
+
+        int size = items.size();
+        if (index == size) open(player, 0);
+        else if (index < 0) open(player, size - 1);
+        else open(player, index);
+    }
+
+    public void buy(Player player, ModTransfer data) {
+        User user = User.getUser(player);
+        int index = data.readInt();
+
+        items.get(index).buy(user);
     }
 }

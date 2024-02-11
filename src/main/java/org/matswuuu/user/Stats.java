@@ -20,7 +20,7 @@ public enum Stats {
 
     CONVERT_RATE("Конвертация", 1.0),
     HONEY_TOKENS("Мёда за токен", 1.0),
-    HONEY_PER_POLLEN("Мёда за единицу пыльцы", 0.0),
+    HONEY_PER_POLLEN("Мёда за единицу пыльцы", 1.0),
     POLLEN("Пыльца", 1.0),
     WHITE_POLLEN("Белая пыльца", 1.0),
     RED_POLLEN("Красная пыльца", 1.0),
@@ -36,6 +36,7 @@ public enum Stats {
     INSTANT_BOMB_CONVERSION("Моментальная конвертация пыльцы с бомб", 0.0),
 
     MOVE_SPEED("Скорость", 0.0),
+    MOVEMENT_COLLECTION("Сборка при ходьбе", 0.0),
     JUMP_POWER("Прыгучесть", 0.0),
     DEFENSE("Защита", 0.0),
 

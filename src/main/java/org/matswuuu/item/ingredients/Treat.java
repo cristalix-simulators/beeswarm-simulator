@@ -19,14 +19,12 @@ public enum Treat implements Item {
     private final String name;
     private final int bond;
 
-    private final String[] description;
+    private final String description;
 
     Treat(String name, int bond) {
         this.name = name;
         this.bond = bond;
 
-        description = new String[]{
-            "§7Насыщенность: §c" + bond
-        };
+        description = "§7Насыщенность: §c" + bond;
     }
 }

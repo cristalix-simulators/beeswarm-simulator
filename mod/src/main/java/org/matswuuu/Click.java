@@ -1,10 +1,13 @@
 package org.matswuuu;
 
+import dev.xdark.clientapi.entity.EntityPlayerSP;
+import dev.xdark.clientapi.event.block.BlockLeftClick;
 import dev.xdark.clientapi.event.input.MousePress;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.util.ModTransfer;
 
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 public class Click {
     private static boolean clicked = false;
@@ -12,14 +15,13 @@ public class Click {
 
     public static void initialize() {
         Enginex.registerEvent(MousePress.class, (event) -> {
+            if (Enginex.getScreen() != null) return;
             if (!event.getState() || (event.getButton() != 0)) return;
 
             if (clicked) {
                 event.setCancelled(true);
                 return;
             }
-
-            new ModTransfer().send("beeswarm:field_click");
 
             clicked = true;
             Enginex.getClientApi().syncExecutorService().schedule(() ->
@@ -29,7 +31,6 @@ public class Click {
     }
 
     public static void updateCooldown(ModTransfer data) {
-        Enginex.sendChatMessage(cooldown);
         cooldown = data.readInt();
     }
 }

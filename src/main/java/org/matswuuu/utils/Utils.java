@@ -1,25 +1,17 @@
 package org.matswuuu.utils;
 
-import lombok.val;
-import me.func.mod.Anime;
-import net.minecraft.server.v1_12_R1.BlockPosition;
 import org.bukkit.Location;
 import org.bukkit.World;
-import org.bukkit.block.Block;
-import org.bukkit.craftbukkit.v1_12_R1.CraftWorld;
-import org.bukkit.entity.Player;
-import ru.cristalix.wada.util.ModTransfer;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Locale;
+import java.util.*;
 
 public class Utils {
-    static {
-        ModTransfer.registerChannel("beeswarm:notice", (p, data) -> {
-            Anime.killboardMessage(p, data.readString());
-        });
-    }
+    private static final NavigableMap<Long, String> suffixes = new TreeMap<Long, String>(){{
+        put(1_000L, "K");
+        put(1_000_000L, "M");
+        put(1_000_000_000L, "B");
+        put(1_000_000_000_000L, "T");
+    }};
 
     public static List<Location> getVolume(Location loc1, Location loc2) {
         World world = loc1.getWorld();
@@ -45,9 +37,17 @@ public class Utils {
         return volume;
     }
 
-    public static String toBeautiful(long num) {
-        return String
-                .format(Locale.US, "%,d", num)
-                .replaceAll("\\.", " ");
+    public static String format(long value) {
+        if (value == Long.MIN_VALUE) return format(Long.MIN_VALUE + 1);
+        if (value < 0) return "-" + format(-value);
+        if (value < 1000) return Long.toString(value);
+
+        Map.Entry<Long, String> e = suffixes.floorEntry(value);
+        long divideBy = e.getKey();
+        String suffix = e.getValue();
+
+        long truncated = value / (divideBy / 10);
+        boolean hasDecimal = truncated < 100 && (truncated / 10d) != ((double) truncated / 10);
+        return hasDecimal ? (truncated / 10d) + suffix : (truncated / 10) + suffix;
     }
 }

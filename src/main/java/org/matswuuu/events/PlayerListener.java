@@ -17,12 +17,17 @@ import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.bukkit.event.block.Action;
 import org.bukkit.event.block.BlockBreakEvent;
-import org.bukkit.event.player.PlayerChangedWorldEvent;
+import org.bukkit.event.inventory.InventoryOpenEvent;
+import org.bukkit.event.player.*;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.matswuuu.Main;
+import org.matswuuu.Shop;
 import org.matswuuu.item.ingredients.Egg;
+import org.matswuuu.item.shopItem.armor.Bag;
+import org.matswuuu.item.shopItem.sprinkler.Sprinkler;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.hive.Hive;
 import org.matswuuu.field.Field;
@@ -68,28 +73,34 @@ public class PlayerListener implements Listener {
     }
 
     @EventHandler
-    public void onPlayerWadaLoaded(PlayerWadaLoaded event) {
+    public void onPlayerQuit(PlayerQuitEvent event) {
         Player player = event.getPlayer();
 
+        User user = User.getUser(player);
+        User.getPlayers().remove(player.getUniqueId());
+
+        Sprinkler sprinkler = (Sprinkler) user.getEquipment().get(User.Equipment.SPRINKLER);
+        if (sprinkler != null) sprinkler.removeAll(user);
+    }
+
+    @EventHandler
+    public void onPlayerWadaLoaded(PlayerWadaLoaded event) {
         event.getPlayer().setGameMode(GameMode.ADVENTURE);
         event.getPlayer().setAllowFlight(true);
 
-        ISkillsOverlay skillsOverlay = Wada.get().getSkillsOverlay();
-        SkillElement skill = skillsOverlay.createSkill("textures/blocks/stone.png", "M");
-        skill.show(player);
+        registerChannels();
     }
 
     @EventHandler
     public void onVisualModLoad(VisualModLoadEvent event) {
-        final Player player = event.getPlayer();
-        final User user = User.getUser(player);
+        Player player = event.getPlayer();
 
         Anime.tooltipRender(player, true);
 
         GlowingPlace place = Glow.addPlace(
                 GlowColor.GREEN_LIGHT,
                 -10.5,
-                102,
+                101,
                 17.5,
                 (p -> {
                     convert(p);
@@ -104,21 +115,34 @@ public class PlayerListener implements Listener {
     public void onBeeSwarmLoaded(PlayerBeeSwarmLoaded event) {
         Player player = event.getPlayer();;
 
-        World world = Worlds.START.getWorld();
-        Location loc1 = new Location(world, -9, 101, 14);
-        Location loc2 = new Location(world, -13, 109, 14);
-
-        Utils.getVolume(loc1, loc2).forEach(b ->
-                SlotManager.createSlot(b.getX(), b.getY(), b.getZ(), player)
-        );
-
-        ModTransfer.registerChannel("beeswarm:field_click", (p, data) -> {
-            User user = User.getUser(player);
-
-            Tool tool = (Tool) user.getEquipment().get(User.Equipment.TOOL);
-            tool.dig(user);
-        });
+        for (int i = 0; i < 25; i++) SlotManager.createSlot(player, i);
 
         Tool.SCOOPER.buy(User.getUser(player));
+        Bag.POUCH.buy(User.getUser(player));
+    }
+
+    @EventHandler
+    public void onPlayerInteract(PlayerAnimationEvent event) {
+        Player player = event.getPlayer();
+        User user = User.getUser(player);
+        user.setHoney(1231233);
+        Tool tool = (Tool) user.getEquipment().get(User.Equipment.TOOL);
+        if (tool == null) return;
+
+        tool.dig(user);
+    }
+
+    private void registerChannels() {
+        ModTransfer.registerChannel("beeswarm:f_convert", Hive::finishConvert);
+
+        ModTransfer.registerChannel("beeswarm:sprinkler", Sprinkler::use);
+
+        ModTransfer.registerChannel("beeswarm:shop_scroll", (p, data) -> {
+            Shop.valueOf(data.readString()).scroll(p, data);
+        });
+
+        ModTransfer.registerChannel("beeswarm:shop_buy", (p, data) -> {
+            Shop.valueOf(data.readString()).buy(p, data);
+        });
     }
 }

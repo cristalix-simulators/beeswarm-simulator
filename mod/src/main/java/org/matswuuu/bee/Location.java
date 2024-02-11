@@ -5,11 +5,25 @@ import ru.cristalix.enginex.util.V3;
 
 @Getter
 public class Location {
-    private double x = 0.0;
-    private double y = 0.0;
-    private double z = 0.0;
+    private double x;
+    private double y;
+    private double z;
     private float yaw = 0.0F;
     private float pitch = 0.0F;
+
+    public Location(double x, double y, double z) {
+        this.x = x;
+        this.y = y;
+        this.z = z;
+    }
+
+    public Location(double x, double y, double z, float pitch, float yaw) {
+        this.x = x;
+        this.y = y;
+        this.z = z;
+        this.pitch = pitch;
+        this.yaw = yaw;
+    }
 
     public Location x(double x) {
         this.x = x;
@@ -44,7 +58,16 @@ public class Location {
         double x = -xz * Math.sin(Math.toRadians(rotX));
         double z = xz * Math.cos(Math.toRadians(rotX));
 
-        return new Location().y(y).x(x).z(z);
+        return new Location(x, y, z);
+    }
+
+
+    public Location add(double x, double y, double z) {
+        this.x += x;
+        this.y += y;
+        this.z += z;
+
+        return this;
     }
 
     public Location multiply(double m) {
@@ -57,21 +80,22 @@ public class Location {
     }
 
     public Location multiply(Location direction, double m) {
-        return new Location()
-                .x(direction.getX() * m)
-                .y(direction.getY() * m)
-                .z(direction.getZ() * m);
+        return new Location(
+                direction.getX() * m,
+                direction.getY() * m,
+                direction.getZ() * m
+        );
     }
 
     public Location subtract(Location Location) {
-        this.x -= Location.getX();
-        this.y -= Location.getY();
-        this.z -= Location.getZ();
+        x -= Location.getX();
+        y -= Location.getY();
+        z -= Location.getZ();
 
         return this;
     }
 
     public V3 toV3() {
-        return new V3(this.x, this.y, this.z);
+        return new V3(x, y, z);
     }
 }

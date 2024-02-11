@@ -17,7 +17,7 @@ import java.util.Objects;
 public interface Item {
     String name = null;
     ItemStack itemStack = null;
-    String[] description = null;
+    String description = "";
 
     default String getName() {
         return name;
@@ -25,7 +25,7 @@ public interface Item {
     default ItemStack getItemStack() {
         return itemStack;
     }
-    default String[] getDescription() {
+    default String getDescription() {
         return description;
     }
 

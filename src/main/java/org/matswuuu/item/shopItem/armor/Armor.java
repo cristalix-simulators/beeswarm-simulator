@@ -1,5 +1,7 @@
 package org.matswuuu.item.shopItem.armor;
 
+import org.bukkit.inventory.Inventory;
+import org.bukkit.inventory.PlayerInventory;
 import org.matswuuu.item.shopItem.ShopItem;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
@@ -27,7 +29,8 @@ public interface Armor extends ShopItem {
     default void equip(User user) {
         unequip(user);
 
-        user.getEquipment().put(part, this);
+        user.getEquipment().put(this.getPart(), this);
+        user.updateCapacity();
 
 //        stats.forEach {
 //            (k, v) -> user.stats[k] = user.stats[k] +v
@@ -36,10 +39,10 @@ public interface Armor extends ShopItem {
 
     @Override
     default void unequip(User user) {
-        if (!user.getEquipment().containsKey(part)) return;
+        if (!user.getEquipment().containsKey(this.getPart())) return;
 
-        Armor armor = (Armor) user.getEquipment().get(part);
-        user.setCapacity(user.getCapacity() - armor.capacity);
+        Armor armor = (Armor) user.getEquipment().get(this.getPart());
+        user.setCapacity(user.getCapacity() - armor.getCapacity());
 
 //        stats.forEach {
 //            (k, v) -> user.stats[k] = user.stats[k] - v

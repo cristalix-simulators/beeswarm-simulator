@@ -15,7 +15,12 @@ import org.matswuuu.field.Field;
 import org.matswuuu.hive.slot.SlotManager;
 import org.matswuuu.item.shopItem.ShopItem;
 import org.matswuuu.item.shopItem.armor.Bag;
+import org.matswuuu.item.shopItem.armor.Belt;
+import org.matswuuu.item.shopItem.armor.Boots;
+import org.matswuuu.item.shopItem.armor.Hat;
+import org.matswuuu.item.shopItem.sprinkler.Sprinkler;
 import org.matswuuu.item.shopItem.tool.Tool;
+import org.matswuuu.user.User;
 import org.matswuuu.utils.Worlds;
 import ru.cristalix.core.realm.IRealmService;
 import ru.cristalix.core.realm.RealmInfo;
@@ -42,9 +47,7 @@ public class Main extends JavaPlugin {
         ModTransfer.registerChannel("beeswarm:loaded", (player, data) -> new PlayerBeeSwarmLoaded(player).callEvent());
 
         RealmInfo realmInfo = IRealmService.get().getCurrentRealmInfo();
-        // Зачем нужен статус разберетесь позже
         realmInfo.setStatus(RealmStatus.WAITING_FOR_PLAYERS);
-        // Это отображаемое название реалма
         realmInfo.setReadableName("MATS-TEST-1");
         realmInfo.setGroupName("mats-test");
         realmInfo.setMaxPlayers(100);
@@ -76,8 +79,13 @@ public class Main extends JavaPlugin {
     }
 
     private void initializeEnums() {
-        ShopItem item = Tool.SCOOPER;
+        Tool tool = Tool.SCOOPER;
+        Sprinkler sprinkler = Sprinkler.BASIC;
         Bag bag = Bag.JAR;
+        Hat hat = Hat.HELMET;
+        Belt belt = Belt.BELT_POCKET;
+        Boots boots = Boots.BASIC_BOOTS;
+
         Field sunflower = Field.SUNFLOWER;
         Worlds start = Worlds.START;
         Shop shop = Shop.NOOB_SHOP;
@@ -85,5 +93,6 @@ public class Main extends JavaPlugin {
 
     private void startThreads() {
         new Field.Updater().runTaskTimer(this, 0, 20 * 3);
+        new User.HudUpdater().runTaskTimer(this, 0, 20);
     }
 }

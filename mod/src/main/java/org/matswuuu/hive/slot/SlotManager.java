@@ -3,6 +3,7 @@ package org.matswuuu.hive.slot;
 import dev.xdark.clientapi.entity.EntityPlayerSP;
 import dev.xdark.clientapi.event.input.MousePress;
 import dev.xdark.clientapi.math.Vec3d;
+import lombok.Getter;
 import lombok.val;
 import org.matswuuu.BoundingBoxUtils;
 import ru.cristalix.enginex.Enginex;
@@ -17,6 +18,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.*;
 
 public class SlotManager {
+    @Getter
     private static final Map<UUID, SlotElement> slots = new HashMap<>();
 
     public static void initialize() {

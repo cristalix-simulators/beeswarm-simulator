@@ -1,5 +1,7 @@
 package org.matswuuu.hive.slot;
 
+import org.bukkit.Location;
+import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.matswuuu.bee.Bee;
 import org.matswuuu.bee.BeeType;
@@ -7,6 +9,8 @@ import org.matswuuu.item.Item;
 import org.matswuuu.item.ingredients.Egg;
 import org.matswuuu.item.ingredients.Treat;
 import org.matswuuu.user.User;
+import org.matswuuu.utils.Utils;
+import org.matswuuu.utils.Worlds;
 import ru.cristalix.wada.util.ModTransfer;
 
 import java.util.*;
@@ -19,9 +23,14 @@ public class SlotManager {
         ModTransfer.registerChannel("beeswarm:hive_item", SlotManager::hiveItem);
     }
 
-    public static void createSlot(double x, double y, double z, Player player) {
+    public static void createSlot(Player player, int index) {
+        World world = Worlds.START.getWorld();
+        Location loc1 = new Location(world, -9, 101, 14);
+        Location loc2 = new Location(world, -13, 109, 14);
+
+        Location loc = Utils.getVolume(loc1, loc2).get(index);
         UUID uuid = UUID.randomUUID();
-        Slot slot = new Slot(uuid, x, y, z, player.getUniqueId());
+        Slot slot = new Slot(uuid, loc.getX(), loc.getY(), loc.getZ(), player.getUniqueId());
 
         slots.put(uuid, slot);
     }
