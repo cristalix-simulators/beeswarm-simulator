@@ -5,6 +5,7 @@ import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.matswuuu.Shop;
 import org.matswuuu.item.Item;
+import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
 
 import java.util.HashMap;
@@ -15,6 +16,7 @@ public interface ShopItem extends Item {
     Location location = null;
     long price = 0;
     HashMap<Item, Integer> cost = new HashMap<>();
+    HashMap<Stats, Double> stats = new HashMap<>();
 
     default Shop getShop() {
         return shop;
@@ -29,6 +31,10 @@ public interface ShopItem extends Item {
 
     default HashMap<Item, Integer> getCost() {
         return cost;
+    }
+
+    default HashMap<Stats, Double> getStats() {
+        return stats;
     }
 
     void equip(User user);

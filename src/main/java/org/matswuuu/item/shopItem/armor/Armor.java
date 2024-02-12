@@ -10,15 +10,10 @@ import java.util.HashMap;
 
 public interface Armor extends ShopItem {
     long capacity = 0;
-    HashMap<Stats, Double> stats = null;
     User.Equipment part = null;
 
     default long getCapacity() {
         return capacity;
-    }
-
-    default HashMap<Stats, Double> getStats() {
-        return stats;
     }
 
     default User.Equipment getPart() {
