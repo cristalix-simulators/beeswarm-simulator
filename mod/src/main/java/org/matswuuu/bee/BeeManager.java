@@ -86,7 +86,7 @@ public class BeeManager {
         bee.setTexture(data.readItem());
     }
 
-    public static void convert(ModTransfer data) {
+    public static void convert(ModTransfer data)     {
         converting = data.readBoolean();
     }
 

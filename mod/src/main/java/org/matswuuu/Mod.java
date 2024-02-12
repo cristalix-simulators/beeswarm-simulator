@@ -1,21 +1,16 @@
 package org.matswuuu;
 
 
-import dev.xdark.clientapi.block.Block;
-import dev.xdark.clientapi.resource.ResourceLocation;
-import org.matswuuu.bee.Bee;
+import dev.xdark.clientapi.opengl.GlStateManager;
+import org.lwjgl.opengl.GL11;
+import org.lwjgl.util.glu.Sphere;
 import org.matswuuu.bee.BeeManager;
 import org.matswuuu.hive.slot.SlotManager;
 import org.matswuuu.shop.Shop;
 import ru.cristalix.clientapi.JavaMod;
-import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.renderer.contexts.Overlay;
+import ru.cristalix.enginex.element.AbstractElement;
+import ru.cristalix.enginex.renderer.contexts.WorldContext;
 import ru.cristalix.enginex.util.ModTransfer;
-
-import java.util.ResourceBundle;
-import java.util.UUID;
-
-import static ru.cristalix.enginex.test.mod.TestUI.get;
 
 public class Mod extends JavaMod {
     @Override
@@ -30,11 +25,6 @@ public class Mod extends JavaMod {
         Hud.initialize();
         Click.initialize();
 
-//
-//        Block block = Block.Builder.builder().blockColor()
-//        ResourceLocation loc = ResourceLocation.of("assets/json/slot/slot.obj");
-//        Enginex.getClientApi().blockRegistry().register(3112, loc, block);
-//
         ModTransfer.registerChannel("beeswarm:create_slot", SlotManager::createSlot);
         ModTransfer.registerChannel("beeswarm:show_all", SlotManager::showAll);
         ModTransfer.registerChannel("beeswarm:hide_all", SlotManager::hideAll);

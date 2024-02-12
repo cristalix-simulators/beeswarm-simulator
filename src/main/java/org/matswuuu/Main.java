@@ -33,29 +33,23 @@ public class Main extends JavaPlugin {
     @Getter
     public static Main instance;
 
-    @Getter @Setter
-    public static TokenGroup tokenGroup;
-
     @Override
     public void onEnable() {
         instance = this;
 
-        System.out.println("bs");
-
         Wada wada = Wada.initialize(this);
 
-        ModTransfer.registerChannel("beeswarm:loaded", (player, data) -> new PlayerBeeSwarmLoaded(player).callEvent());
+        ModTransfer.registerChannel("beeswarm:loaded", (p, data) -> new PlayerBeeSwarmLoaded(p).callEvent());
 
         RealmInfo realmInfo = IRealmService.get().getCurrentRealmInfo();
         realmInfo.setStatus(RealmStatus.WAITING_FOR_PLAYERS);
         realmInfo.setReadableName("MATS-TEST-1");
         realmInfo.setGroupName("mats-test");
-        realmInfo.setMaxPlayers(100);
+        realmInfo.setMaxPlayers(10);
 
         Anime.include(Kit.HEALTH_BAR, Kit.EXPERIMENTAL, Kit.STANDARD);
 
-        IModLoader imodload = wada.getModLoader();
-        imodload.loadModsFromFolder(true);
+        wada.getModLoader().loadModsFromFolder(true);
 
         ModLoader.loadAll("mods/"); // Загружаем все моды из папки mods
         ModLoader.onJoining("mod-bundle.jar");
@@ -70,7 +64,6 @@ public class Main extends JavaPlugin {
 
     private void registerEvents() {
         PluginManager pm = getServer().getPluginManager();
-
         pm.registerEvents(new PlayerListener(), this);
     }
 

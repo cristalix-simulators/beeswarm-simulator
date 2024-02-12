@@ -143,12 +143,8 @@ public enum Field {
     public static class Updater extends BukkitRunnable {
         @Override
         public void run() {
-            try {
-                for (Field field : Field.values()) {
-                    field.getArea().forEach(FlowerBlock::increase);
-                }
-            } catch (Exception e) {
-                System.out.println(e);
+            for (Field field : Field.values()) {
+                field.getArea().forEach(FlowerBlock::increase);
             }
         }
     }

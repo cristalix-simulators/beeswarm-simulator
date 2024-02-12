@@ -1,6 +1,11 @@
 package org.matswuuu.shop;
 
+import dev.xdark.clientapi.entity.EntityPlayerSP;
 import dev.xdark.clientapi.event.lifecycle.GameLoop;
+import dev.xdark.clientapi.event.render.PotionsRender;
+import dev.xdark.clientapi.potion.Potion;
+import dev.xdark.clientapi.potion.PotionEffect;
+import dev.xdark.clientapi.potion.PotionRegistry;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.renderer.contexts.Overlay;
@@ -12,6 +17,11 @@ public class Shop extends GuiScreen {
     private final String shop;
 
     public Shop(ModTransfer data) {
+        Enginex.getGameSettings().setThirdPersonView(0);
+
+        EntityPlayerSP player = Enginex.getPlayer();
+        player.setInvisible(true);
+
         setAlpha(0.2);
         open();
 
@@ -40,6 +50,7 @@ public class Shop extends GuiScreen {
 
         Text descriptionText = (Text) new Text(data.readString())
                 .setAutoSkip(240)
+                .setLineHeight(20)
                 .setPos(new V3(0, 150))
                 .setOriginAndAlign(Relative.TOP);
 
@@ -57,10 +68,12 @@ public class Shop extends GuiScreen {
 
         infoRectangle.addChild(labelText, infoText, priceText, descriptionText);
 
+
         Button closeButton = (Button) new Button("Закрыть")
                 .setPos(new V3(0, -80))
                 .setColor(Palette.RED)
                 .setOriginAndAlign(Relative.BOTTOM);
+        closeButton.onLeftClick(e -> close());
 
         Button previousButton = (Button) new Button("\uE42F")
                 .setPos(new V3(-130, -130))
@@ -86,10 +99,11 @@ public class Shop extends GuiScreen {
                     .send("beeswarm:shop_buy");
         });
 
-        closeButton.onLeftClick(e -> close());
-
         Overlay.add(closeButton, previousButton, nextButton, buyButton, infoRectangle);
-        onClose(e -> Overlay.remove(previousButton, nextButton, buyButton, closeButton, infoRectangle));
+        onClose(e -> {
+            player.setInvisible(false);
+            Overlay.remove(previousButton, nextButton, buyButton, closeButton, infoRectangle);
+        });
     }
 
     private void send(int index) {

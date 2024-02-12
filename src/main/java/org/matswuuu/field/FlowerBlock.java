@@ -5,6 +5,7 @@ import lombok.Getter;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockState;
+import org.bukkit.material.Wool;
 
 @Getter
 @AllArgsConstructor
@@ -21,8 +22,8 @@ public class FlowerBlock {
 
         if (block.getType() != Material.WOOL) {
             data = color.getIds()[0] - 1;
-            block.setType(Material.WOOL);
 
+            block.setType(Material.WOOL);
             state = block.getState();
         } else if (data >= color.getIds()[value]) return;
 
@@ -35,12 +36,9 @@ public class FlowerBlock {
         BlockState state = block.getState();
         int data = state.getRawData();
 
-        if (data == color.getIds()[0]) {
-            block.setType(Material.GRASS);
-            return;
-        }
+        if (data == color.getIds()[0]) block.setType(Material.GRASS);
+        else state.setRawData((byte) (data - 1));
 
-        state.setRawData((byte) (data - 1));
         state.update();
     }
 }

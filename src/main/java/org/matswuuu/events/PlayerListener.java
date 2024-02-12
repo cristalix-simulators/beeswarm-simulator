@@ -58,8 +58,7 @@ public class PlayerListener implements Listener {
 
     @EventHandler
     public void onAsyncPlayerJoin(AsyncPlayerJoinEvent event) {
-        final Player player = event.getPlayer();
-
+        Player player = event.getPlayer();
         User user = new User(player.getUniqueId());
 
         for (Treat treat : Treat.values()) {
@@ -70,6 +69,8 @@ public class PlayerListener implements Listener {
         }
 
         event.allow();
+
+        player.setGameMode(GameMode.ADVENTURE);
     }
 
     @EventHandler
@@ -85,10 +86,8 @@ public class PlayerListener implements Listener {
 
     @EventHandler
     public void onPlayerWadaLoaded(PlayerWadaLoaded event) {
-        event.getPlayer().setGameMode(GameMode.ADVENTURE);
-        event.getPlayer().setAllowFlight(true);
-
         registerChannels();
+        event.getPlayer().setAllowFlight(true); // todo: remove
     }
 
     @EventHandler
@@ -125,11 +124,9 @@ public class PlayerListener implements Listener {
     public void onPlayerInteract(PlayerAnimationEvent event) {
         Player player = event.getPlayer();
         User user = User.getUser(player);
-        user.setHoney(1231233);
-        Tool tool = (Tool) user.getEquipment().get(User.Equipment.TOOL);
-        if (tool == null) return;
 
-        tool.dig(user);
+        Tool tool = (Tool) user.getEquipment().get(User.Equipment.TOOL);
+        if (tool != null) tool.dig(user);
     }
 
     private void registerChannels() {
@@ -137,12 +134,12 @@ public class PlayerListener implements Listener {
 
         ModTransfer.registerChannel("beeswarm:sprinkler", Sprinkler::use);
 
-        ModTransfer.registerChannel("beeswarm:shop_scroll", (p, data) -> {
-            Shop.valueOf(data.readString()).scroll(p, data);
-        });
+        ModTransfer.registerChannel("beeswarm:shop_scroll", (p, data) ->
+                Shop.valueOf(data.readString()).scroll(p, data)
+        );
 
-        ModTransfer.registerChannel("beeswarm:shop_buy", (p, data) -> {
-            Shop.valueOf(data.readString()).buy(p, data);
-        });
+        ModTransfer.registerChannel("beeswarm:shop_buy", (p, data) ->
+                Shop.valueOf(data.readString()).buy(p, data)
+        );
     }
 }

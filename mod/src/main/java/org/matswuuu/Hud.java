@@ -1,10 +1,14 @@
 package org.matswuuu;
 
 import dev.xdark.clientapi.entity.EntityPlayerSP;
+import dev.xdark.clientapi.event.gui.ScreenDisplay;
 import dev.xdark.clientapi.event.input.KeyPress;
 import dev.xdark.clientapi.event.input.MousePress;
 import dev.xdark.clientapi.event.lifecycle.GameLoop;
 import dev.xdark.clientapi.event.render.*;
+import dev.xdark.clientapi.gui.ingame.ChatScreen;
+import dev.xdark.clientapi.gui.ingame.InventorySurvivalScreen;
+import dev.xdark.clientapi.render.ScaledResolution;
 import dev.xdark.clientapi.settings.KeyBinding;
 import javafx.scene.paint.Color;
 import lombok.Getter;
@@ -24,18 +28,29 @@ public class Hud {
     private static Text honeyText;
     private static ProgressBar pollenBar;
 
+    private static ScrollView scroll;
+    private static GuiScreen guiScreen;
+
     public static void initialize() {
         createHealthBar();
         createEntries();
 
-        test();
+        for (int i = 1; i < 6; i++) createBind(i);
 
         Enginex.registerEvent(KeyPress.class, event -> {
+            Enginex.sendChatMessage(event.getKey());
             switch (event.getKey()) {
                 case 2: // 1
                     new ModTransfer().send("beeswarm:sprinkler");
                     break;
+                case 18: // E
+                    test();
+                    break;
             }
+        });
+
+        Enginex.registerEvent(ScreenDisplay.class, event -> {
+            if ((event.getScreen() instanceof InventorySurvivalScreen)) event.setCancelled(true);
         });
     }
 
@@ -51,7 +66,7 @@ public class Hud {
 
         ProgressBar healthBar = (ProgressBar) new ProgressBar(0, 0, Palette.RED.getColor())
                 .setOrigin(Relative.CENTER)
-                .setPos(new V3(0, -60))
+                .setPos(new V3(0, -80))
                 .setSize(new V3(365, 25));
         healthBar.getText().setShadow(true);
 
@@ -70,30 +85,42 @@ public class Hud {
         Overlay.add(container);
     }
 
+    private static void createBind(int index) {
+        Text text = (Text) new Text(String.valueOf(index))
+                .setSize(new V3(15, 15))
+                .setPos(new V3(35, 30));
+
+        CarvedRectangle rectangle = (CarvedRectangle) new CarvedRectangle(2)
+                .setOriginAndAlign(Relative.BOTTOM)
+                .setSize(new V3(50, 50))
+                .setPos(new V3(-210 + 70 * index, -10))
+                .setColor(Palette.BLACK.alpha(0.62))
+                .addChild(text);
+
+        Overlay.add(rectangle);
+    }
+
     private static void createEntries() {
         honeyText = (Text) new Text()
+                .setValue("0")
                 .setShadow(true)
-                .setAlign(Relative.CENTER)
-                .setOrigin(Relative.CENTER);
-        honeyText.setValue("0");
+                .setOriginAndAlign(Relative.CENTER);
 
         CarvedRectangle honeyRectangle = (CarvedRectangle) new CarvedRectangle(3)
-                .setAlign(Relative.TOP)
-                .setOrigin(Relative.TOP)
+                .setOriginAndAlign(Relative.TOP)
                 .setColor(Palette.BLACK.alpha(0.62))
                 .setSize(new V3(150, 25))
                 .setPos(new V3(-100, 20))
                 .addChild(honeyText);
 
-        pollenBar = (ProgressBar) new ProgressBar(0, 0, Palette.RED.getColor())
-                .setAlign(Relative.TOP)
-                .setOrigin(Relative.TOP)
-                .setColor(Palette.GREEN_LIGHT.alpha(0.62))
+        pollenBar = (ProgressBar) new ProgressBar(0, 0, Palette.RED.alpha(0.8))
+                .setCarveSize(3)
+                .setOriginAndAlign(Relative.TOP)
+                .setColor(Palette.GREEN_LIGHT.alpha(0.8))
                 .setSize(new V3(150, 25))
                 .setPos(new V3(100, 20));
 
         pollenBar.getText().setShadow(true);
-        pollenBar.setCarveSize(0);
 
         Overlay.add(honeyRectangle, pollenBar);
     }
@@ -112,11 +139,20 @@ public class Hud {
     }
 
     private static void test() {
-        ScrollView scroll = new ScrollView();
+        if (scroll != null) {
+            Overlay.remove(scroll);
+            guiScreen.close();
 
-        scroll
-                .setAlign(Relative.LEFT)
-                .setOrigin(Relative.LEFT)
+            scroll = null;
+            return;
+        }
+
+        guiScreen = (GuiScreen) new GuiScreen().setAlpha(0);
+        guiScreen.open();
+
+        scroll = (ScrollView) new ScrollView()
+                .setAlign(Relative.RIGHT)
+                .setOrigin(Relative.RIGHT)
                 .setSize(new V3(200.0, 400.0, 0.0))
                 .setColor(Palette.BLUE_LIGHT);
 
@@ -127,6 +163,6 @@ public class Hud {
             scroll.addChild(rect);
         }
 
-      //  Overlay.add(scroll);
+        Overlay.add(scroll);
     }
 }

@@ -67,7 +67,7 @@ public enum Shop {
             stats
                 .append("§7")
                 .append(entry.getKey().getName())
-                .append("§c")
+                .append(" §c")
                 .append(entry.getValue() * 100)
                 .append("%\n");
         }
