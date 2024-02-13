@@ -25,6 +25,7 @@ import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.matswuuu.Main;
 import org.matswuuu.Shop;
+import org.matswuuu.annotations.Event;
 import org.matswuuu.item.ingredients.Egg;
 import org.matswuuu.item.shopItem.armor.Bag;
 import org.matswuuu.item.shopItem.sprinkler.Sprinkler;
@@ -45,6 +46,7 @@ import ru.cristalix.wada.util.ModTransfer;
 
 import static org.matswuuu.hive.Hive.convert;
 
+@Event
 public class PlayerListener implements Listener {
     @EventHandler
     public void onPlayerChangedWorld(PlayerChangedWorldEvent event) {
@@ -130,6 +132,9 @@ public class PlayerListener implements Listener {
     }
 
     private void registerChannels() {
+        ModTransfer.registerChannel("beeswarm:click_slot", SlotManager::openSlot);
+        ModTransfer.registerChannel("beeswarm:hive_item", SlotManager::hiveItem);
+
         ModTransfer.registerChannel("beeswarm:f_convert", Hive::finishConvert);
 
         ModTransfer.registerChannel("beeswarm:sprinkler", Sprinkler::use);

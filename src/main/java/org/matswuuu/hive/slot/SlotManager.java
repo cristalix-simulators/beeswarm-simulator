@@ -18,11 +18,6 @@ import java.util.*;
 public class SlotManager {
     private static final Map<UUID, Slot> slots = new HashMap<>();
 
-    public static void registerChannels() {
-        ModTransfer.registerChannel("beeswarm:click_slot", SlotManager::openSlot);
-        ModTransfer.registerChannel("beeswarm:hive_item", SlotManager::hiveItem);
-    }
-
     public static void createSlot(Player player, int index) {
         World world = Worlds.START.getWorld();
         Location loc1 = new Location(world, -9, 101, 14);
@@ -43,7 +38,7 @@ public class SlotManager {
         new ModTransfer().send("beeswarm:hideAll");
     }
 
-    private static void openSlot(Player player, ModTransfer data) {
+    public static void openSlot(Player player, ModTransfer data) {
         User user = User.getUser(player);
 
         UUID slotUUID = data.readUUID();
@@ -87,7 +82,7 @@ public class SlotManager {
         }
     }
 
-    private static void hiveItem(Player player, ModTransfer data) {
+    public static void hiveItem(Player player, ModTransfer data) {
         User user = User.getUser(player);
 
         UUID slotUUID = data.readUUID();

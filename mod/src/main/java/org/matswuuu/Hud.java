@@ -38,7 +38,6 @@ public class Hud {
         for (int i = 1; i < 6; i++) createBind(i);
 
         Enginex.registerEvent(KeyPress.class, event -> {
-            Enginex.sendChatMessage(event.getKey());
             switch (event.getKey()) {
                 case 2: // 1
                     new ModTransfer().send("beeswarm:sprinkler");

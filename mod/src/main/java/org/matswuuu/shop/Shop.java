@@ -6,11 +6,15 @@ import dev.xdark.clientapi.event.render.PotionsRender;
 import dev.xdark.clientapi.potion.Potion;
 import dev.xdark.clientapi.potion.PotionEffect;
 import dev.xdark.clientapi.potion.PotionRegistry;
+import dev.xdark.clientapi.resource.ResourceLocation;
+import lombok.val;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.*;
+import ru.cristalix.enginex.model.ResourceModel;
 import ru.cristalix.enginex.renderer.contexts.Overlay;
 import ru.cristalix.enginex.util.*;
 
+import java.io.File;
 import java.util.LinkedHashMap;
 
 public class Shop extends GuiScreen {
@@ -54,13 +58,30 @@ public class Shop extends GuiScreen {
                 .setPos(new V3(0, 150))
                 .setOriginAndAlign(Relative.TOP);
 
-        LinkedHashMap<String, Integer> items = new LinkedHashMap<>();
+        int i = 0;
         while (true) {
-            try {
-                String itemName = data.readString();
-                double amount = data.readDouble();
+             try {
+                 String itemName = data.readString().toLowerCase();
+                 int amount = data.readInt();
 
-                items.put(itemName, (int) amount);
+                 Text amountText = (Text) new Text()
+                        .setValue(String.valueOf(amount))
+                        .setOriginAndAlign(Relative.BOTTOM_RIGHT);
+
+                 ResourceLocation rl = Enginex.getTextureManager().loadTextureFromJar(
+                         "", "", "assets/textures/items/" + itemName + ".png"
+                 );
+                 Enginex.sendChatMessage(rl.getNamespace());
+
+                 Image image = (Image) new Image(rl)
+                        .setSize(new V3(50, 50))
+                        .setPos(new V3(10 + 70 * i, -10))
+                        .setOriginAndAlign(Relative.BOTTOM_LEFT)
+                        .addChild(amountText);
+
+                infoRectangle.addChild(image);
+
+                i++;
             } catch (Exception ignore) {
                 break;
             }

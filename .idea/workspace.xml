@@ -10,21 +10,55 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="7b5e8f33-97c0-498e-beea-939b1d93f94f" name="Changes" comment=".">
-      <change afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/gl/Element.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_05_02_2024_17_16_[Changes]/shelved.patch" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_05_02_2024_17_16__Changes_.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_05_02_2024_13_16__Changes_.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_rebase__Changes_.xml" beforeDir="false" />
+      <change afterPath="$PROJECT_DIR$/mod/src/main/resources/assets/textures/items/ant_pass.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mod/src/main/resources/assets/textures/items/basic_egg.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mod/src/main/resources/assets/textures/items/blue_extract.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mod/src/main/resources/assets/textures/items/blueberry.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mod/src/main/resources/assets/textures/items/diamond_egg.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mod/src/main/resources/assets/textures/items/enzymes.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mod/src/main/resources/assets/textures/items/field_dice.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mod/src/main/resources/assets/textures/items/glue.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mod/src/main/resources/assets/textures/items/gold_egg.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mod/src/main/resources/assets/textures/items/gumdrops.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mod/src/main/resources/assets/textures/items/loaded_dice.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mod/src/main/resources/assets/textures/items/magic_bean.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mod/src/main/resources/assets/textures/items/moon_charm.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mod/src/main/resources/assets/textures/items/neonberry.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mod/src/main/resources/assets/textures/items/oil.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mod/src/main/resources/assets/textures/items/pineapple.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mod/src/main/resources/assets/textures/items/purple_potion.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mod/src/main/resources/assets/textures/items/red_extract.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mod/src/main/resources/assets/textures/items/royal_jelly.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mod/src/main/resources/assets/textures/items/silver_egg.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mod/src/main/resources/assets/textures/items/smooth_dice.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mod/src/main/resources/assets/textures/items/star_egg.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mod/src/main/resources/assets/textures/items/star_jelly.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mod/src/main/resources/assets/textures/items/star_jelly.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mod/src/main/resources/assets/textures/items/star_treat.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mod/src/main/resources/assets/textures/items/strawberry.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mod/src/main/resources/assets/textures/items/sunflower_seed.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mod/src/main/resources/assets/textures/items/super_smoothie.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mod/src/main/resources/assets/textures/items/ticket.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mod/src/main/resources/assets/textures/items/treat.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mod/src/main/resources/assets/textures/items/tropical_drink.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/annotations/Cmd.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/annotations/Event.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/annotations/Thread.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/build.gradle" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/Hud.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/Hud.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/Mod.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/Mod.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/bee/BeeManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/bee/BeeManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/hive/slot/SlotElement.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/hive/slot/SlotElement.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/shop/Shop.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/shop/Shop.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mod/src/main/resources/assets/json/slot/slot.mtl" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/resources/assets/slot/slot.mtl" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mod/src/main/resources/assets/json/slot/slot.obj" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/resources/assets/slot/slot.obj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mod/src/main/resources/assets/json/slot/texture.png" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/resources/assets/slot/texture.png" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/Main.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/Shop.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/Shop.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/commands/Locs.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/commands/Locs.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/events/PlayerListener.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/events/PlayerListener.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/field/Field.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/field/Field.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/field/FlowerBlock.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/field/FlowerBlock.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/hive/slot/SlotManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/hive/slot/SlotManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/user/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/user/User.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -40,6 +74,9 @@
     <system id="GRADLE">
       <state>
         <task path="$PROJECT_DIR$">
+          <activation />
+        </task>
+        <task path="$PROJECT_DIR$/mod">
           <activation />
         </task>
         <projects_view>
@@ -76,9 +113,10 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="Interface" />
         <option value="Enum" />
+        <option value="Interface" />
         <option value="Class" />
+        <option value="AnnotationType" />
       </list>
     </option>
   </component>
@@ -105,53 +143,60 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ASKED_ADD_EXTERNAL_FILES&quot;: &quot;true&quot;,
-    &quot;Downloaded.Files.Path.Enabled&quot;: &quot;false&quot;,
-    &quot;Gradle.cristalix-bee-swarm [build].executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.cristalix-bee-swarm [bundle].executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.cristalix-bee-swarm [jar].executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.cristalix-bee-swarm [uploadMod].executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.cristalix-bee-swarm [uploadPlugin].executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.cristalix-bee-swarm.executor&quot;: &quot;Run&quot;,
-    &quot;Repository.Attach.Annotations&quot;: &quot;false&quot;,
-    &quot;Repository.Attach.JavaDocs&quot;: &quot;false&quot;,
-    &quot;Repository.Attach.Sources&quot;: &quot;false&quot;,
-    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
-    &quot;jdk.selected.JAVA_MODULE&quot;: &quot;corretto-1.8&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/matsw/IdeaProjects/cristalix-bee-swarm&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;onboarding.tips.debug.path&quot;: &quot;C:/Users/matsw/IdeaProjects/cristalix-bee-swarm/mod/src/main/java/org/matswuuu/Main.java&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Global Libraries&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.15429688&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.2947977&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;org.jetbrains.plugins.gitlab.GitLabSettingsConfigurable&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ASKED_ADD_EXTERNAL_FILES": "true",
+    "Downloaded.Files.Path.Enabled": "false",
+    "Gradle.bee-swarm [uploadPlugin].executor": "Run",
+    "Gradle.cristalix-bee-swarm [build].executor": "Run",
+    "Gradle.cristalix-bee-swarm [bundle].executor": "Run",
+    "Gradle.cristalix-bee-swarm [jar].executor": "Run",
+    "Gradle.cristalix-bee-swarm [uploadMod].executor": "Run",
+    "Gradle.cristalix-bee-swarm [uploadPlugin].executor": "Run",
+    "Gradle.cristalix-bee-swarm.executor": "Run",
+    "Repository.Attach.Annotations": "false",
+    "Repository.Attach.JavaDocs": "false",
+    "Repository.Attach.Sources": "false",
+    "RunOnceActivity.OpenProjectViewOnStart": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "git-widget-placeholder": "master",
+    "jdk.selected.JAVA_MODULE": "corretto-1.8",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/Users/matsw/IdeaProjects/bee-swarm/mod/src/main/resources",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "onboarding.tips.debug.path": "C:/Users/matsw/IdeaProjects/cristalix-bee-swarm/mod/src/main/java/org/matswuuu/Main.java",
+    "project.structure.last.edited": "Global Libraries",
+    "project.structure.proportion": "0.15429688",
+    "project.structure.side.proportion": "0.2947977",
+    "settings.editor.selected.configurable": "org.jetbrains.plugins.gitlab.GitLabSettingsConfigurable",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CreateClassDialog.RecentsKey">
       <recent name="org.matswuuu.item.shopItem.armor" />
       <recent name="org.matswuuu.commands" />
     </key>
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\matsw\IdeaProjects\bee-swarm\mod\src\main\resources" />
+      <recent name="C:\Users\matsw\IdeaProjects\bee-swarm\mod\src\main\resources\assets\items" />
+      <recent name="C:\Users\matsw\IdeaProjects\bee-swarm\mod\src\main\resources\assets\json" />
       <recent name="C:\Users\matsw\IdeaProjects\cristalix-bee-swarm\src\main\java\org\matswuuu\item" />
       <recent name="C:\Users\matsw\IdeaProjects\cristalix-bee-swarm\mod\src\main\resources\assets\json\slot" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\matsw\IdeaProjects\bee-swarm\mod\src\main\resources\textures" />
+      <recent name="C:\Users\matsw\IdeaProjects\bee-swarm\mod\src\main\resources\assets\textures" />
+      <recent name="C:\Users\matsw\IdeaProjects\bee-swarm\mod\src\main\resources\assets" />
       <recent name="C:\Users\matsw\IdeaProjects\cristalix-bee-swarm\mod\src\main\resources\assets\json\slot" />
     </key>
     <key name="CopyClassDialog.RECENTS_KEY">
-      <recent name="org.matswuuu.item.shopItem.armor" />
+      <recent name="org.matswuuu.annotations" />
       <recent name="org.matswuuu.hive" />
     </key>
   </component>
@@ -269,10 +314,10 @@
     <recent_temporary>
       <list>
         <item itemvalue="Gradle.cristalix-bee-swarm [uploadMod]" />
-        <item itemvalue="Gradle.cristalix-bee-swarm [uploadPlugin]" />
         <item itemvalue="Gradle.cristalix-bee-swarm [build]" />
         <item itemvalue="Gradle.cristalix-bee-swarm [bundle]" />
         <item itemvalue="Gradle.cristalix-bee-swarm [jar]" />
+        <item itemvalue="Gradle.cristalix-bee-swarm [uploadPlugin]" />
       </list>
     </recent_temporary>
   </component>
@@ -316,8 +361,6 @@
       <workItem from="1707213312736" duration="84000" />
       <workItem from="1707213406011" duration="34000" />
       <workItem from="1707213449603" duration="8909000" />
-      <workItem from="1707534507811" duration="60951000" />
-      <workItem from="1707741782736" duration="1948000" />
     </task>
     <task id="LOCAL-00001" summary="initial">
       <option name="closed" value="true" />
@@ -335,15 +378,7 @@
       <option name="project" value="LOCAL" />
       <updated>1707213487302</updated>
     </task>
-    <task id="LOCAL-00003" summary=".">
-      <option name="closed" value="true" />
-      <created>1707314740949</created>
-      <option name="number" value="00003" />
-      <option name="presentableId" value="LOCAL-00003" />
-      <option name="project" value="LOCAL" />
-      <updated>1707314740949</updated>
-    </task>
-    <option name="localTasksCounter" value="4" />
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">

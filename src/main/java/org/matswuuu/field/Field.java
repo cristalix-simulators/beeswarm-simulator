@@ -9,6 +9,7 @@ import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.craftbukkit.v1_12_R1.CraftWorld;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.matswuuu.annotations.Thread;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.utils.Worlds;
 
@@ -140,6 +141,8 @@ public enum Field {
 
         private final int[] ids;
     }
+
+    @Thread(period = 20 * 3)
     public static class Updater extends BukkitRunnable {
         @Override
         public void run() {

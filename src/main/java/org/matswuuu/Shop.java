@@ -24,7 +24,6 @@ import java.util.UUID;
 @Getter
 public enum Shop {
     NOOB_SHOP("Начальный магазин", Worlds.START, -7.5, 101.0, -1.5),
-
     SPRINKLER_SHOP("Магазин распылителей", Worlds.GATE_15, -8.5, 101.0, -1.5)
     ;
 

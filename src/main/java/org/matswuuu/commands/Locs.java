@@ -6,21 +6,19 @@ import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
+import org.matswuuu.annotations.Cmd;
 import org.matswuuu.utils.Worlds;
 
 import java.util.ArrayList;
 import java.util.UUID;
 
+@Cmd(name = "locs")
 public class Locs implements CommandExecutor {
-
-    public boolean onCommand(CommandSender cs, Command cmd, String alias, String[] args) {
+    public boolean onCommand(CommandSender cs, Command command, String alias, String[] args) {
         Player player = (Player) cs;
 
         ArrayList<ReactiveButton> buttons = new ArrayList<>();
-
-        for (Worlds w : Worlds.values()) {
-            buttons.add(createButton(w));
-        }
+        for (Worlds w : Worlds.values()) buttons.add(createButton(w));
 
         Selection menu = new Selection(
                 UUID.randomUUID(),

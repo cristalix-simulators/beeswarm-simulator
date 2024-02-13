@@ -24,8 +24,8 @@ public class SlotElement extends Model3D {
 
     public SlotElement(UUID uuid, double x, double y, double z) {
         super(
-                ResourceModel.loadModelFromJar("assets/json/slot/slot.obj"),
-                ResourceLocation.of("assets/json/slot/texture.png")
+                ResourceModel.loadModelFromJar("assets/slot/slot.obj"),
+                ResourceLocation.of("assets/slot/texture.png")
         );
         this.uuid = uuid;
         location = new Location(x, y, z);

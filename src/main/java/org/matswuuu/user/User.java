@@ -5,6 +5,7 @@ import me.func.mod.Anime;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.matswuuu.annotations.Thread;
 import org.matswuuu.bee.Bee;
 import org.matswuuu.field.FlowerBlock;
 import org.matswuuu.item.Item;
@@ -114,8 +115,8 @@ public class User {
         SPRINKLER
     }
 
+    @Thread(period = 20)
     public static class HudUpdater extends BukkitRunnable {
-
         @Override
         public void run() {
             players.values().forEach(u -> {
