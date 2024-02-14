@@ -31,6 +31,6 @@ public class Click {
     }
 
     public static void updateCooldown(ModTransfer data) {
-        cooldown = data.readInt();
+        cooldown = (int) (data.readDouble() * 1_000);
     }
 }

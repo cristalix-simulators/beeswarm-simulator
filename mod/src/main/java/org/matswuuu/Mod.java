@@ -1,15 +1,12 @@
 package org.matswuuu;
 
 
-import dev.xdark.clientapi.opengl.GlStateManager;
-import org.lwjgl.opengl.GL11;
-import org.lwjgl.util.glu.Sphere;
 import org.matswuuu.bee.BeeManager;
 import org.matswuuu.hive.slot.SlotManager;
+import org.matswuuu.particle.Particle;
 import org.matswuuu.shop.Shop;
 import ru.cristalix.clientapi.JavaMod;
-import ru.cristalix.enginex.element.AbstractElement;
-import ru.cristalix.enginex.renderer.contexts.WorldContext;
+
 import ru.cristalix.enginex.util.ModTransfer;
 
 public class Mod extends JavaMod {
@@ -37,11 +34,12 @@ public class Mod extends JavaMod {
         ModTransfer.registerChannel("beeswarm:update_cd", Click::updateCooldown);
 
         ModTransfer.registerChannel("beeswarm:create_bee", BeeManager::createBee);
-        ModTransfer.registerChannel("beeswarm:update_bee", BeeManager::updateBee);
-        ModTransfer.registerChannel("beeswarm:convert", BeeManager::convert);
+       // ModTransfer.registerChannel("beeswarm:update_bee", BeeManager::updateBee);
+        ModTransfer.registerChannel("beeswarm:convert", BeeManager::setConverting);
 
         ModTransfer.registerChannel("beeswarm:shop_open", Shop::new);
 
+        ModTransfer.registerChannel("beeswarm:particle_s", Particle::spawnParticle);
 
         new ModTransfer().send("beeswarm:loaded");
     }

@@ -4,17 +4,10 @@ import dev.xdark.clientapi.entity.EntityPlayerSP;
 import dev.xdark.clientapi.event.input.MousePress;
 import dev.xdark.clientapi.math.Vec3d;
 import lombok.Getter;
-import lombok.val;
-import org.matswuuu.BoundingBoxUtils;
 import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.element.Button;
-import ru.cristalix.enginex.element.GuiScreen;
 import ru.cristalix.enginex.renderer.contexts.WorldContext;
 import ru.cristalix.enginex.util.ModTransfer;
-import ru.cristalix.enginex.util.V3;
 
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
 import java.util.*;
 
 public class SlotManager {

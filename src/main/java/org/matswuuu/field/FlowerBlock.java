@@ -2,21 +2,30 @@ package org.matswuuu.field;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.RequiredArgsConstructor;
+import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockState;
 import org.bukkit.material.Wool;
 
 @Getter
-@AllArgsConstructor
+@RequiredArgsConstructor
 public class FlowerBlock {
-    private final Block block;
+    private final World world;
+    private final int x;
+    private final int y;
+    private final int z;
     private final Field.FlowerColor color;
     private final int value;
     private final Field field;
 
+    private Block block;
+
     @SuppressWarnings("deprecation")
     public void increase() {
+        block = new Location(world, x, y, z).getBlock();
         BlockState state = block.getState();
         int data = state.getRawData();
 
@@ -33,6 +42,7 @@ public class FlowerBlock {
 
     @SuppressWarnings("deprecation")
     public void decrease() {
+        block = new Location(world, x, y, z).getBlock();
         BlockState state = block.getState();
         int data = state.getRawData();
 

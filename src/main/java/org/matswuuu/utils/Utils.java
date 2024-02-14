@@ -38,8 +38,6 @@ public class Utils {
     }
 
     public static String format(long value) {
-        if (value == Long.MIN_VALUE) return format(Long.MIN_VALUE + 1);
-        if (value < 0) return "-" + format(-value);
         if (value < 1000) return Long.toString(value);
 
         Map.Entry<Long, String> e = suffixes.floorEntry(value);

@@ -3,16 +3,22 @@ package org.matswuuu.item.shopItem.sprinkler;
 import lombok.Getter;
 import lombok.val;
 import me.func.mod.Anime;
+import org.bukkit.Bukkit;
+import org.bukkit.Effect;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
+import org.bukkit.scheduler.BukkitRunnable;
+import org.matswuuu.Main;
 import org.matswuuu.Shop;
 import org.matswuuu.field.Field;
 import org.matswuuu.field.FlowerBlock;
 import org.matswuuu.item.shopItem.ShopItem;
 import org.matswuuu.user.Badge;
 import org.matswuuu.user.User;
+import org.matswuuu.utils.Utils;
+import org.matswuuu.utils.Worlds;
 import ru.cristalix.wada.util.ModTransfer;
 
 import java.util.*;
@@ -67,6 +73,7 @@ public enum Sprinkler implements ShopItem {
         location = new Location(shop.getWorlds().getWorld(), x - 0.5, y, z - 0.5, yaw, 0);
 
         shop.getItems().add(this);
+        new Updater().runTaskTimer(Main.getInstance(), 0, rate * 20L);
     }
 
     public static void use(Player player, ModTransfer data) {
@@ -97,7 +104,7 @@ public enum Sprinkler implements ShopItem {
                 }
             }
 
-            if (sprinklers.size() == sprinkler.count) sprinkler.remove(sprinklers.get(0), user);
+            if (sprinklers.size() == sprinkler.getCount()) sprinkler.remove(sprinklers.get(0), user);
             sprinklers.add(block);
         } else {
             sprinkler.getActive().put(user, new CopyOnWriteArrayList<Block>(){{
@@ -129,5 +136,34 @@ public enum Sprinkler implements ShopItem {
         for (Block block : active.get(user)) remove(block, user);
 
         active.remove(user);
+    }
+
+    private class Updater extends BukkitRunnable {
+        @Override
+        public void run() {
+            active.values().forEach(blocks -> blocks.forEach(sprinkler -> {
+                Block mid = sprinkler.getLocation().getBlock();
+                Location loc1 = mid.getRelative(radius,-1, radius).getLocation();
+                Location loc2 = mid.getRelative(-radius,-1, -radius).getLocation();
+
+                Utils.getVolume(loc1, loc2).forEach(l -> {
+                    FlowerBlock fb = Field.getBlock(l.getBlock());
+
+                    if (fb != null) {
+                        Bukkit.getOnlinePlayers().forEach(p -> {
+                            if (l.getWorld().equals(p.getWorld())) {
+                                new ModTransfer()
+                                        .writeInt(l.getBlockX())
+                                        .writeInt(l.getBlockY())
+                                        .writeInt(l.getBlockZ())
+                                        .send("beeswarm:particle_s");
+                            }
+                        });
+
+                        fb.increase();
+                    }
+                });
+            }));
+        }
     }
 }

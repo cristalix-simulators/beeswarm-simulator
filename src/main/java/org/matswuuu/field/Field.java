@@ -98,7 +98,7 @@ public enum Field {
                 }
             }
 
-            area.add(new FlowerBlock(l.getBlock(), color, value, this));
+            area.add(new FlowerBlock(world, l.getBlockX(), l.getBlockY(), l.getBlockZ(), color, value, this));
 
             val nmsWorld = ((CraftWorld) world).getHandle();
             val bp = new BlockPosition(l.getBlockX(), l.getBlockY(), l.getBlockZ());

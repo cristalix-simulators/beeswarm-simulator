@@ -12,6 +12,7 @@ import me.func.protocol.world.GlowingPlace;
 import net.diamondden.api.AsyncPlayerJoinEvent;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
+import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
@@ -29,6 +30,7 @@ import org.matswuuu.annotations.Event;
 import org.matswuuu.item.ingredients.Egg;
 import org.matswuuu.item.shopItem.armor.Bag;
 import org.matswuuu.item.shopItem.sprinkler.Sprinkler;
+import org.matswuuu.utils.ItemBuilder;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.hive.Hive;
 import org.matswuuu.field.Field;
@@ -44,6 +46,8 @@ import ru.cristalix.wada.module.skills.ISkillsOverlay;
 import ru.cristalix.wada.module.skills.SkillElement;
 import ru.cristalix.wada.util.ModTransfer;
 
+import java.util.HashMap;
+
 import static org.matswuuu.hive.Hive.convert;
 
 @Event
@@ -54,8 +58,8 @@ public class PlayerListener implements Listener {
         World playerWorld = player.getWorld();
         World startWorld = Worlds.START.getWorld();
 
-        if (playerWorld.equals(startWorld)) SlotManager.showAll();
-        else SlotManager.hideAll();
+        if (playerWorld.equals(startWorld)) SlotManager.showAll(player);
+        else SlotManager.hideAll(player);
     }
 
     @EventHandler
@@ -98,7 +102,7 @@ public class PlayerListener implements Listener {
 
         Anime.tooltipRender(player, true);
 
-        GlowingPlace place = Glow.addPlace(
+        GlowingPlace convertPlace = Glow.addPlace(
                 GlowColor.GREEN_LIGHT,
                 -10.5,
                 101,
@@ -109,7 +113,8 @@ public class PlayerListener implements Listener {
                 })
         );
 
-        Glow.showPlace(player, place);
+        Glow.showPlace(player, convertPlace);
+        Hive.setConvertPlace(convertPlace);
     }
 
     @EventHandler
@@ -123,10 +128,17 @@ public class PlayerListener implements Listener {
     }
 
     @EventHandler
+    public void onPlayerMove(PlayerMoveEvent event) {
+        Player player = event.getPlayer();;
+
+        Hive.stopConvert(player);
+    }
+
+    @EventHandler
     public void onPlayerInteract(PlayerAnimationEvent event) {
         Player player = event.getPlayer();
         User user = User.getUser(player);
-
+        user.setHoney(123_123_123_123_123L);
         Tool tool = (Tool) user.getEquipment().get(User.Equipment.TOOL);
         if (tool != null) tool.dig(user);
     }

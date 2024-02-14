@@ -23,11 +23,11 @@ import java.util.*;
 
 @Getter
 public enum Tool implements ShopItem {
-    SCOOPER("Лопата", Shop.NOOB_SHOP, 0, 2, 2, Tool::line, 800, -22, 101, 16, 180),
-    RAKE("Грабли", Shop.NOOB_SHOP, 800, 3, 2, Tool::line, 700, -20, 101, 16, 180),
+    SCOOPER("Лопата", Shop.NOOB_SHOP, 0, 2, 2, Tool::line, 0.8, -22, 101, 16, 180),
+    RAKE("Грабли", Shop.NOOB_SHOP, 800, 3, 2, Tool::line, 0.7, -20, 101, 16, 180),
     CLIPPERS("Маленькие ножницы", Shop.NOOB_SHOP, 2_200, 1, 9, Tool::line, 600, -18, 101, 16, 180),
-    MAGNET("Магнит", Shop.NOOB_SHOP, 5_500, 9, 2, Tool::surround, 800, -16, 101, 16, 180),
-    VACUUM("Пылесос", Shop.NOOB_SHOP, 14_000, 13, 2, Tool::surround, 800, -14, 101, 16, 180),
+    MAGNET("Магнит", Shop.NOOB_SHOP, 5_500, 9, 2, Tool::surround, 0.8, -16, 101, 16, 180),
+    VACUUM("Пылесос", Shop.NOOB_SHOP, 14_000, 13, 2, Tool::surround, 0.8, -14, 101, 16, 180),
     ;
 
     private final String name;
@@ -37,14 +37,14 @@ public enum Tool implements ShopItem {
     private final int patches;
     private final int pollen;
     private final Pattern pattern;
-    private final int cooldown; // microseconds
+    private final double cooldown; // mil sec
     private final Location location; // локация для показа предмета
 
     private final ItemStack itemStack;
     private HashMap<Item, Integer> cost = new HashMap<>();
 
     Tool(String name, Shop shop, long price, int patches, int pollen,
-         Pattern pattern, int cooldown, int x, int y, int z, int yaw) {
+         Pattern pattern, double cooldown, int x, int y, int z, int yaw) {
         this.name = name;
         this.shop = shop;
         this.price = price;
@@ -56,7 +56,7 @@ public enum Tool implements ShopItem {
         location = new Location(shop.getWorlds().getWorld(), x - 0.5, y, z - 0.5, yaw, 0);
 
         description = "Собирает §c" + pollen + " §rпыльцы с §c"
-                + patches + " §rокружающих цветков за §c" + ((double) cooldown / 1_000) + " §rсек.";
+                + patches + " §rокружающих цветков за §c" + cooldown + " §rсек.";
 
         HashMap<String, String> stringTags = new HashMap<String, String>(){{
             put("beeswarm", name().toLowerCase());
@@ -82,7 +82,7 @@ public enum Tool implements ShopItem {
         }
 
         new ModTransfer()
-                .writeInt(cooldown)
+                .writeDouble(cooldown)
                 .send("beeswarm:update_cd", user.getPlayer());
     }
 
@@ -135,7 +135,7 @@ public enum Tool implements ShopItem {
         List<Location> locs = new ArrayList<>();
         for (int i = 0; i < patches; i++) {
             Location l = mid.getRelative(face, i).getLocation();
-            l.add(0, -1, 0);
+            l.subtract(0, 1, 0);
             locs.add(l);
         }
 

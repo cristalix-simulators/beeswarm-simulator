@@ -30,12 +30,12 @@ public class SlotManager {
         slots.put(uuid, slot);
     }
 
-    public static void showAll() {
-        new ModTransfer().send("beeswarm:showAll");
+    public static void showAll(Player player) {
+        new ModTransfer().send("beeswarm:showAll", player);
     }
 
-    public static void hideAll() {
-        new ModTransfer().send("beeswarm:hideAll");
+    public static void hideAll(Player player) {
+        new ModTransfer().send("beeswarm:hideAll", player);
     }
 
     public static void openSlot(Player player, ModTransfer data) {

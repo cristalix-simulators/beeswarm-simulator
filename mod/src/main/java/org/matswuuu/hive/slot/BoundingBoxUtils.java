@@ -1,4 +1,4 @@
-package org.matswuuu;
+package org.matswuuu.hive.slot;
 
 import dev.xdark.clientapi.math.AxisAlignedBB;
 import dev.xdark.clientapi.math.Vec3d;

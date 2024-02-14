@@ -1,4 +1,4 @@
-package org.matswuuu;
+package org.matswuuu.utils;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;

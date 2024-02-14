@@ -35,7 +35,7 @@ public class Hud {
         createHealthBar();
         createEntries();
 
-        for (int i = 1; i < 6; i++) createBind(i);
+        for (int i = 1; i <= 5; i++) createBind(i);
 
         Enginex.registerEvent(KeyPress.class, event -> {
             switch (event.getKey()) {
@@ -65,8 +65,8 @@ public class Hud {
 
         ProgressBar healthBar = (ProgressBar) new ProgressBar(0, 0, Palette.RED.getColor())
                 .setOrigin(Relative.CENTER)
-                .setPos(new V3(0, -80))
-                .setSize(new V3(365, 25));
+                .setPos(new V3(0, -70))
+                .setSize(new V3(365, 22));
         healthBar.getText().setShadow(true);
 
         healthBar.onPreTick(e -> {
@@ -87,11 +87,12 @@ public class Hud {
     private static void createBind(int index) {
         Text text = (Text) new Text(String.valueOf(index))
                 .setSize(new V3(15, 15))
-                .setPos(new V3(35, 30));
+                .setPos(new V3(-5, -5))
+                .setOriginAndAlign(Relative.BOTTOM_RIGHT);
 
         CarvedRectangle rectangle = (CarvedRectangle) new CarvedRectangle(2)
                 .setOriginAndAlign(Relative.BOTTOM)
-                .setSize(new V3(50, 50))
+                .setSize(new V3(45, 45))
                 .setPos(new V3(-210 + 70 * index, -10))
                 .setColor(Palette.BLACK.alpha(0.62))
                 .addChild(text);

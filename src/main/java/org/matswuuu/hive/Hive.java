@@ -1,7 +1,9 @@
 package org.matswuuu.hive;
 
 import lombok.Getter;
+import lombok.Setter;
 import me.func.mod.Anime;
+import me.func.protocol.world.GlowingPlace;
 import net.minecraft.server.v1_12_R1.EntityItemFrame;
 import org.bukkit.Location;
 import org.bukkit.World;
@@ -21,6 +23,9 @@ public class Hive {
     @Getter
     public final static HashMap<User, List<EntityItemFrame>> frames = new HashMap<>();
 
+    @Setter
+    public static GlowingPlace convertPlace;
+
     public static void convert(Player player) {
         User user = User.getUser(player);
 
@@ -32,6 +37,23 @@ public class Hive {
         new ModTransfer()
                 .writeBoolean(true)
                 .send("beeswarm:convert", player);
+    }
+
+    public static void stopConvert(Player player) {
+        Location convertLoc = new Location(
+            Worlds.START.getWorld(),
+            convertPlace.getX(),
+            convertPlace.getY(),
+            convertPlace.getZ()
+        );
+
+        if (player.getLocation().distanceSquared(convertLoc) > 9) {
+            new ModTransfer()
+                    .writeBoolean(false)
+                    .send("beeswarm:convert", player);
+
+            Anime.killboardMessage(player, "§cКонвертация прекращена.");
+        }
     }
 
     public static void finishConvert(Player player, ModTransfer data) {

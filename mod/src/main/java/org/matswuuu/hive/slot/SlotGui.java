@@ -1,7 +1,7 @@
 package org.matswuuu.hive.slot;
 
 import lombok.val;
-import org.matswuuu.Item;
+import org.matswuuu.utils.Item;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.util.*;
 

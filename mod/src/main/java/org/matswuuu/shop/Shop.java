@@ -7,15 +7,14 @@ import dev.xdark.clientapi.potion.Potion;
 import dev.xdark.clientapi.potion.PotionEffect;
 import dev.xdark.clientapi.potion.PotionRegistry;
 import dev.xdark.clientapi.resource.ResourceLocation;
+import dev.xdark.clientapi.texture.Texture;
 import lombok.val;
 import ru.cristalix.enginex.Enginex;
+import ru.cristalix.enginex.TextureManager;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.model.ResourceModel;
 import ru.cristalix.enginex.renderer.contexts.Overlay;
 import ru.cristalix.enginex.util.*;
-
-import java.io.File;
-import java.util.LinkedHashMap;
 
 public class Shop extends GuiScreen {
     private final String shop;
@@ -24,7 +23,6 @@ public class Shop extends GuiScreen {
         Enginex.getGameSettings().setThirdPersonView(0);
 
         EntityPlayerSP player = Enginex.getPlayer();
-        player.setInvisible(true);
 
         setAlpha(0.2);
         open();
@@ -68,14 +66,10 @@ public class Shop extends GuiScreen {
                         .setValue(String.valueOf(amount))
                         .setOriginAndAlign(Relative.BOTTOM_RIGHT);
 
-                 ResourceLocation rl = Enginex.getTextureManager().loadTextureFromJar(
-                         "", "", "assets/textures/items/" + itemName + ".png"
-                 );
-                 Enginex.sendChatMessage(rl.getNamespace());
-
+                 ResourceLocation rl = ResourceLocation.of("minecraft", "mcpatcher/cit/items/" + itemName + ".png");
                  Image image = (Image) new Image(rl)
                         .setSize(new V3(50, 50))
-                        .setPos(new V3(10 + 70 * i, -10))
+                        .setPos(new V3(15 + 60 * i, -15))
                         .setOriginAndAlign(Relative.BOTTOM_LEFT)
                         .addChild(amountText);
 
@@ -122,8 +116,7 @@ public class Shop extends GuiScreen {
 
         Overlay.add(closeButton, previousButton, nextButton, buyButton, infoRectangle);
         onClose(e -> {
-            player.setInvisible(false);
-            Overlay.remove(previousButton, nextButton, buyButton, closeButton, infoRectangle);
+                Overlay.remove(previousButton, nextButton, buyButton, closeButton, infoRectangle);
         });
     }
 

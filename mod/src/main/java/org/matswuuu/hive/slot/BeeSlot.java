@@ -1,13 +1,8 @@
 package org.matswuuu.hive.slot;
 
-import lombok.val;
-import org.matswuuu.Item;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.util.*;
-
-import java.util.LinkedHashMap;
-import java.util.UUID;
 
 public class BeeSlot extends SlotGui {
     public BeeSlot(ModTransfer data) {

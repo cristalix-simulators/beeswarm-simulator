@@ -1,115 +1,81 @@
 package org.matswuuu.bee;
 
-import dev.xdark.clientapi.entity.EntityArmorStand;
 import dev.xdark.clientapi.entity.EntityPlayerSP;
 import dev.xdark.clientapi.event.lifecycle.GameLoop;
 import lombok.Getter;
-import org.matswuuu.hive.slot.SlotElement;
-import org.matswuuu.hive.slot.SlotManager;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.util.ModTransfer;
 import ru.cristalix.enginex.util.V3;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.concurrent.TimeUnit;
 
 public class BeeManager {
+    private static final int POLLEN_ID = 35;
     @Getter
-    private static final HashMap<UUID, Bee> bees = new HashMap<>();
+    private static final ArrayList<EntityBee> bees = new ArrayList<>();
+
+    private static final HashSet<V3> blocks = new HashSet<>();
+
 
     private static boolean converting = false;
 
     public static void initialize() {
         Enginex.registerEvent(GameLoop.class, event -> {
-            if (converting) convert();
-            else move();
+            bees.forEach(b -> {
+                //EntityPlayerSP player = Enginex.getPlayer();
+                //int bId = Enginex.getWorld().getBlockState(player.getX(), player.getY() - 1, pz).getId();
+
+                if (converting) b.convert();
+                else b.follow();
+            });
         });
+
+        // получаем блоки в радиусе, чтобы потом посадить на них пчел
+        Enginex.getClientApi().syncExecutorService().scheduleAtFixedRate(() -> {
+            bees.forEach(b -> {
+                EntityPlayerSP player = Enginex.getPlayer();
+                double px = player.getX();
+                double py = player.getY();
+                double pz = player.getZ();
+
+                int bId = Enginex.getWorld().getBlockState(px, py, pz).getId();
+                while (bId == 0) {
+                    py--;
+                    bId = Enginex.getWorld().getBlockState(px, py, pz).getId();
+                }
+
+                int radius = 5;
+                V3 loc1 = new V3(px + radius, py, pz + radius);
+                V3 loc2 = new V3(px - radius, py, pz - radius);
+
+                double topX = Math.max(loc1.getX(), loc2.getX());
+                double botX = Math.min(loc1.getX(), loc2.getX());
+
+                double topZ = Math.max(loc1.getZ(), loc2.getZ());
+                double botZ = Math.min(loc1.getZ(), loc2.getZ());
+
+                for (double x = botX; x <= topX; x++) {
+                    for (double z = botZ; z <= topZ; z++) {
+                        int id = Enginex.getWorld().getBlockState(x, py, z).getId();
+                        if (id == POLLEN_ID) blocks.add(new V3(x, py, z));
+                    }
+                }
+            });
+        }, 0, 1, TimeUnit.SECONDS);
     }
+
     public static void createBee(ModTransfer data) {
-        UUID uuid = data.readUUID();
-        Bee bee = new Bee(uuid, data.readItem());
+        EntityBee bee = new EntityBee(data.readUUID(), data.readItem());
 
-        bees.put(uuid, bee);
+        bees.add(bee);
     }
 
-    public static void move() {
-        float partialTicks = Enginex.getRenderPartialTicks();
-
-        EntityPlayerSP player = Enginex.getPlayer();
-        double prevX = player.getPrevX();
-        double prevY = player.getPrevY();
-        double prevZ = player.getPrevZ();
-
-        float totalYaw = player.getRotationYawHead();
-        float prevYaw = player.getPrevRotationYawHead();
-
-        double x = (player.getX() - prevX) * partialTicks + prevX;
-        double y = (player.getY() - prevY) * partialTicks + prevY;
-        double z = (player.getZ() - prevZ) * partialTicks + prevZ;
-
-        float rotationYaw = (totalYaw - prevYaw) * partialTicks + prevYaw;
-        float yaw = rotationYaw % 360;
-
-        if (yaw > 180) yaw -= 360;
-        else if (yaw < -180) yaw += 360;
-
-        Location loc = new Location(x, y, z).x(x).y(y).z(z).yaw(yaw);
-
-        int i = 0;
-        for (Bee bee : bees.values()) {
-            int n = i % 10;
-            int yawBee = Math.round((yaw - 65 - 25 * n) % 360);
-            loc.yaw(yawBee);
-
-            double pi = Math.PI;
-            if (bee.getAnimationStep() >= pi * pi * 2) bee.setAnimationStep(1);
-
-            Location sideOffset = loc.multiply(1.65 + i / 10);
-
-            double currentX = x + sideOffset.getX();
-            double currentY = y + sideOffset.getY() + 0.7 + Math.sin(bee.getAnimationStep() / 3) * 0.5;
-            double currentZ = z + sideOffset.getZ();
-
-            bee.setLocation(new Location(currentX, currentY, currentZ));
-
-            EntityArmorStand entity = bee.getEntity();
-            entity.teleport(currentX, currentY, currentZ);
-            entity.setYaw(yaw);
-
-            bee.setAnimationStep(bee.getAnimationStep() + 0.01);
-
-            i++;
-        }
-    }
-
-    public static void updateBee(ModTransfer data) {
-        Bee bee = bees.get(data.readUUID());
-        bee.setTexture(data.readItem());
-    }
-
-    public static void convert(ModTransfer data)     {
+    public static void setConverting(ModTransfer data) {
         converting = data.readBoolean();
-    }
 
-    public static void convert() {
-        for (Map.Entry<UUID, Bee> entry : bees.entrySet()) {
-            UUID uuid = entry.getKey();
-            Bee bee = entry.getValue();
-
-            SlotElement slot = SlotManager.getSlots().get(uuid);
-            EntityArmorStand entity = bee.getEntity();
-
-            V3 bLoc = bee.getLocation().toV3();
-            V3 sLoc = slot.getMidLoc().toV3();
-
-            if (bLoc.squaredDistance(sLoc) <= 0.01) {
-                if (entity.getPrevRotationYaw() >= 360 * 2) bee.moveToPlayer();
-                else entity.setYaw(entity.getPrevRotationYaw() + 20);
-
-                return;
-            }
-
-            if (bee.isMovingToPlayer()) bee.moveToPlayer();
-            else bee.moveToSlot();
-        }
+        // постепенно возращаем всех пчел на свои места
+        if (!converting) bees.forEach(b -> b.setMovingBack(true));
     }
 }
