@@ -15,20 +15,23 @@ public class BeeManager {
     private static final int POLLEN_ID = 35;
     @Getter
     private static final ArrayList<EntityBee> bees = new ArrayList<>();
-
+    @Getter
     private static final HashSet<V3> blocks = new HashSet<>();
-
 
     private static boolean converting = false;
 
     public static void initialize() {
         Enginex.registerEvent(GameLoop.class, event -> {
-            bees.forEach(b -> {
-                //EntityPlayerSP player = Enginex.getPlayer();
-                //int bId = Enginex.getWorld().getBlockState(player.getX(), player.getY() - 1, pz).getId();
+            EntityPlayerSP player = Enginex.getPlayer();
+            int bId = getBlockId(player.getX(), player.getY() - 1, player.getZ());
 
+            bees.forEach(b -> {
                 if (converting) b.convert();
-                else b.follow();
+                else if (bId == POLLEN_ID) b.gather();
+                else {
+                    b.stopGather();
+                    b.follow();
+                }
             });
         });
 
@@ -40,10 +43,10 @@ public class BeeManager {
                 double py = player.getY();
                 double pz = player.getZ();
 
-                int bId = Enginex.getWorld().getBlockState(px, py, pz).getId();
+                int bId = getBlockId(px, py, pz);
                 while (bId == 0) {
                     py--;
-                    bId = Enginex.getWorld().getBlockState(px, py, pz).getId();
+                    bId = getBlockId(px, py, pz);
                 }
 
                 int radius = 5;
@@ -58,8 +61,7 @@ public class BeeManager {
 
                 for (double x = botX; x <= topX; x++) {
                     for (double z = botZ; z <= topZ; z++) {
-                        int id = Enginex.getWorld().getBlockState(x, py, z).getId();
-                        if (id == POLLEN_ID) blocks.add(new V3(x, py, z));
+                        if (getBlockId(x, py, z) == POLLEN_ID) blocks.add(new V3(x, py, z));
                     }
                 }
             });
@@ -77,5 +79,9 @@ public class BeeManager {
 
         // постепенно возращаем всех пчел на свои места
         if (!converting) bees.forEach(b -> b.setMovingBack(true));
+    }
+
+    private static int getBlockId(double x, double y, double z) {
+        return Enginex.getWorld().getBlockState(x, y, z).getBlock().getId();
     }
 }

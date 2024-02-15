@@ -10,121 +10,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="7b5e8f33-97c0-498e-beea-939b1d93f94f" name="Changes" comment=".">
-      <change afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/bee/EntityBee.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/entity/EntityAbstract.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/particle/Particle.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/utils/Element.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/rp/assets/minecraft/mcpatcher/cit/items/ant_pass.properties" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/rp/assets/minecraft/mcpatcher/cit/items/basic_egg.properties" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/rp/assets/minecraft/mcpatcher/cit/items/blue_extract.properties" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/rp/assets/minecraft/mcpatcher/cit/items/blueberry.properties" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/rp/assets/minecraft/mcpatcher/cit/items/diamond_egg.properties" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/rp/assets/minecraft/mcpatcher/cit/items/enzymes.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/rp/assets/minecraft/mcpatcher/cit/items/enzymes.properties" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/rp/assets/minecraft/mcpatcher/cit/items/field_dice.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/rp/assets/minecraft/mcpatcher/cit/items/field_dice.properties" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/rp/assets/minecraft/mcpatcher/cit/items/glue.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/rp/assets/minecraft/mcpatcher/cit/items/glue.properties" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/rp/assets/minecraft/mcpatcher/cit/items/gold_egg.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/rp/assets/minecraft/mcpatcher/cit/items/gold_egg.properties" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/rp/assets/minecraft/mcpatcher/cit/items/gumdrops.webp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/rp/assets/minecraft/mcpatcher/cit/items/loaded_dice.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/rp/assets/minecraft/mcpatcher/cit/items/loaded_dice.properties" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/rp/assets/minecraft/mcpatcher/cit/items/magic_bean.properties" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/rp/assets/minecraft/mcpatcher/cit/items/moon_charm.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/rp/assets/minecraft/mcpatcher/cit/items/moon_charm.properties" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/rp/assets/minecraft/mcpatcher/cit/items/neonberry.properties" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/rp/assets/minecraft/mcpatcher/cit/items/oil.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/rp/assets/minecraft/mcpatcher/cit/items/oil.properties" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/rp/assets/minecraft/mcpatcher/cit/items/pineapple.properties" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/rp/assets/minecraft/mcpatcher/cit/items/purple_potion.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/rp/assets/minecraft/mcpatcher/cit/items/purple_potion.properties" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/rp/assets/minecraft/mcpatcher/cit/items/red_extract.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/rp/assets/minecraft/mcpatcher/cit/items/red_extract.properties" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/rp/assets/minecraft/mcpatcher/cit/items/royal_jelly.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/rp/assets/minecraft/mcpatcher/cit/items/royal_jelly.properties" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/rp/assets/minecraft/mcpatcher/cit/items/silver_egg.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/rp/assets/minecraft/mcpatcher/cit/items/silver_egg.properties" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/rp/assets/minecraft/mcpatcher/cit/items/smooth_dice.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/rp/assets/minecraft/mcpatcher/cit/items/smooth_dice.properties" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/rp/assets/minecraft/mcpatcher/cit/items/star_egg.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/rp/assets/minecraft/mcpatcher/cit/items/star_egg.properties" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/rp/assets/minecraft/mcpatcher/cit/items/star_jelly.properties" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/rp/assets/minecraft/mcpatcher/cit/items/star_treat.properties" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/rp/assets/minecraft/mcpatcher/cit/items/strawberry.properties" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/rp/assets/minecraft/mcpatcher/cit/items/sunflower_seed.properties" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/rp/assets/minecraft/mcpatcher/cit/items/super_smoothie.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/rp/assets/minecraft/mcpatcher/cit/items/super_smoothie.properties" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/rp/assets/minecraft/mcpatcher/cit/items/ticket.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/rp/assets/minecraft/mcpatcher/cit/items/ticket.properties" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/rp/assets/minecraft/mcpatcher/cit/items/treat.properties" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/rp/assets/minecraft/mcpatcher/cit/items/tropical_drink.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/rp/assets/minecraft/mcpatcher/cit/items/tropical_drink.properties" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/rp/pack.mcmeta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/rp/pack.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/kotlinc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/kotlinc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_05_02_2024_23_04_[Changes]/shelved.patch" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_05_02_2024_23_04__Changes_.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_05_02_2024_23_07_[Changes]/shelved.patch" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_05_02_2024_23_07__Changes_.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_06_02_2024_17_34_[Changes]/shelved.patch" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_06_02_2024_17_34__Changes_.xml" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/build.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/mod/build.gradle" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/BoundingBoxUtils.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/hive/slot/BoundingBoxUtils.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/Click.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/Click.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/Hud.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/Hud.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/Item.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/utils/Item.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/Mod.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/Mod.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/bee/Bee.java" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/bee/BeeManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/bee/BeeManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/bee/Location.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/hive/slot/BeeSlot.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/hive/slot/BeeSlot.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/hive/slot/EmptySlot.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/hive/slot/EmptySlot.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/hive/slot/SlotElement.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/hive/slot/SlotElement.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/hive/slot/SlotGui.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/hive/slot/SlotGui.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/hive/slot/SlotManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/hive/slot/SlotManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/shop/Shop.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/shop/Shop.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/resources/assets/textures/items/ant_pass.png" beforeDir="false" afterPath="$PROJECT_DIR$/rp/assets/minecraft/mcpatcher/cit/items/ant_pass.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/resources/assets/textures/items/basic_egg.png" beforeDir="false" afterPath="$PROJECT_DIR$/rp/assets/minecraft/mcpatcher/cit/items/basic_egg.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/resources/assets/textures/items/blue_extract.png" beforeDir="false" afterPath="$PROJECT_DIR$/rp/assets/minecraft/mcpatcher/cit/items/blue_extract.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/resources/assets/textures/items/blueberry.png" beforeDir="false" afterPath="$PROJECT_DIR$/rp/assets/minecraft/mcpatcher/cit/items/blueberry.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/resources/assets/textures/items/diamond_egg.png" beforeDir="false" afterPath="$PROJECT_DIR$/rp/assets/minecraft/mcpatcher/cit/items/diamond_egg.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/resources/assets/textures/items/enzymes.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/resources/assets/textures/items/field_dice.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/resources/assets/textures/items/glue.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/resources/assets/textures/items/gold_egg.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/resources/assets/textures/items/gumdrops.webp" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/resources/assets/textures/items/loaded_dice.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/resources/assets/textures/items/magic_bean.png" beforeDir="false" afterPath="$PROJECT_DIR$/rp/assets/minecraft/mcpatcher/cit/items/magic_bean.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/resources/assets/textures/items/moon_charm.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/resources/assets/textures/items/neonberry.png" beforeDir="false" afterPath="$PROJECT_DIR$/rp/assets/minecraft/mcpatcher/cit/items/neonberry.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/resources/assets/textures/items/oil.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/resources/assets/textures/items/pineapple.png" beforeDir="false" afterPath="$PROJECT_DIR$/rp/assets/minecraft/mcpatcher/cit/items/pineapple.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/resources/assets/textures/items/purple_potion.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/resources/assets/textures/items/red_extract.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/resources/assets/textures/items/royal_jelly.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/resources/assets/textures/items/silver_egg.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/resources/assets/textures/items/smooth_dice.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/resources/assets/textures/items/star_egg.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/resources/assets/textures/items/star_jelly.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/resources/assets/textures/items/star_jelly.webp" beforeDir="false" afterPath="$PROJECT_DIR$/rp/assets/minecraft/mcpatcher/cit/items/star_jelly.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/resources/assets/textures/items/star_treat.png" beforeDir="false" afterPath="$PROJECT_DIR$/rp/assets/minecraft/mcpatcher/cit/items/star_treat.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/resources/assets/textures/items/strawberry.png" beforeDir="false" afterPath="$PROJECT_DIR$/rp/assets/minecraft/mcpatcher/cit/items/strawberry.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/resources/assets/textures/items/sunflower_seed.png" beforeDir="false" afterPath="$PROJECT_DIR$/rp/assets/minecraft/mcpatcher/cit/items/sunflower_seed.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/resources/assets/textures/items/super_smoothie.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/resources/assets/textures/items/ticket.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/resources/assets/textures/items/treat.png" beforeDir="false" afterPath="$PROJECT_DIR$/rp/assets/minecraft/mcpatcher/cit/items/treat.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/resources/assets/textures/items/tropical_drink.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/settings.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/settings.gradle" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/events/PlayerListener.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/events/PlayerListener.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/field/Field.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/field/Field.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/field/FlowerBlock.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/field/FlowerBlock.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/hive/Hive.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/hive/Hive.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/hive/slot/SlotManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/hive/slot/SlotManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/shopItem/sprinkler/Sprinkler.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/shopItem/sprinkler/Sprinkler.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/shopItem/tool/Tool.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/shopItem/tool/Tool.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/utils/Utils.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/utils/Utils.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/bee/EntityBee.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/bee/EntityBee.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -140,6 +28,9 @@
     <system id="GRADLE">
       <state>
         <task path="$PROJECT_DIR$">
+          <activation />
+        </task>
+        <task path="$PROJECT_DIR$/mod">
           <activation />
         </task>
         <projects_view>
@@ -176,10 +67,10 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="Interface" />
         <option value="Enum" />
-        <option value="Kotlin Class" />
+        <option value="Interface" />
         <option value="Class" />
+        <option value="AnnotationType" />
       </list>
     </option>
   </component>
@@ -210,6 +101,7 @@
   &quot;keyToString&quot;: {
     &quot;ASKED_ADD_EXTERNAL_FILES&quot;: &quot;true&quot;,
     &quot;Downloaded.Files.Path.Enabled&quot;: &quot;false&quot;,
+    &quot;Gradle.bee-swarm [uploadPlugin].executor&quot;: &quot;Run&quot;,
     &quot;Gradle.cristalix-bee-swarm [build].executor&quot;: &quot;Run&quot;,
     &quot;Gradle.cristalix-bee-swarm [bundle].executor&quot;: &quot;Run&quot;,
     &quot;Gradle.cristalix-bee-swarm [jar].executor&quot;: &quot;Run&quot;,
@@ -225,7 +117,7 @@
     &quot;git-widget-placeholder&quot;: &quot;master&quot;,
     &quot;jdk.selected.JAVA_MODULE&quot;: &quot;corretto-1.8&quot;,
     &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/matsw/IdeaProjects/cristalix-bee-swarm/mod/src/main/java/org/matswuuu/utils&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/matsw/IdeaProjects/bee-swarm/mod/src/main/resources&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
@@ -245,17 +137,20 @@
       <recent name="org.matswuuu.commands" />
     </key>
     <key name="CopyFile.RECENT_KEYS">
-      <recent name="C:\Users\matsw\IdeaProjects\cristalix-bee-swarm\mod\src\main\java\org\matswuuu\utils" />
-      <recent name="C:\Users\matsw\IdeaProjects\cristalix-bee-swarm\mod\src\main\resources" />
+      <recent name="C:\Users\matsw\IdeaProjects\bee-swarm\mod\src\main\resources" />
+      <recent name="C:\Users\matsw\IdeaProjects\bee-swarm\mod\src\main\resources\assets\items" />
+      <recent name="C:\Users\matsw\IdeaProjects\bee-swarm\mod\src\main\resources\assets\json" />
       <recent name="C:\Users\matsw\IdeaProjects\cristalix-bee-swarm\src\main\java\org\matswuuu\item" />
       <recent name="C:\Users\matsw\IdeaProjects\cristalix-bee-swarm\mod\src\main\resources\assets\json\slot" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
-      <recent name="C:\Users\matsw\IdeaProjects\cristalix-bee-swarm\mod\src\main\resources" />
+      <recent name="C:\Users\matsw\IdeaProjects\bee-swarm\mod\src\main\resources\textures" />
+      <recent name="C:\Users\matsw\IdeaProjects\bee-swarm\mod\src\main\resources\assets\textures" />
+      <recent name="C:\Users\matsw\IdeaProjects\bee-swarm\mod\src\main\resources\assets" />
       <recent name="C:\Users\matsw\IdeaProjects\cristalix-bee-swarm\mod\src\main\resources\assets\json\slot" />
     </key>
     <key name="CopyClassDialog.RECENTS_KEY">
-      <recent name="org.matswuuu.item.shopItem.armor" />
+      <recent name="org.matswuuu.annotations" />
       <recent name="org.matswuuu.hive" />
     </key>
   </component>
@@ -373,10 +268,10 @@
     <recent_temporary>
       <list>
         <item itemvalue="Gradle.cristalix-bee-swarm [uploadMod]" />
-        <item itemvalue="Gradle.cristalix-bee-swarm [uploadPlugin]" />
         <item itemvalue="Gradle.cristalix-bee-swarm [build]" />
         <item itemvalue="Gradle.cristalix-bee-swarm [bundle]" />
         <item itemvalue="Gradle.cristalix-bee-swarm [jar]" />
+        <item itemvalue="Gradle.cristalix-bee-swarm [uploadPlugin]" />
       </list>
     </recent_temporary>
   </component>
@@ -420,10 +315,6 @@
       <workItem from="1707213312736" duration="84000" />
       <workItem from="1707213406011" duration="34000" />
       <workItem from="1707213449603" duration="8909000" />
-      <workItem from="1707534507811" duration="60951000" />
-      <workItem from="1707741782736" duration="1948000" />
-      <workItem from="1707819540994" duration="32057000" />
-      <workItem from="1707892120866" duration="22334000" />
     </task>
     <task id="LOCAL-00001" summary="initial">
       <option name="closed" value="true" />
@@ -441,15 +332,7 @@
       <option name="project" value="LOCAL" />
       <updated>1707213487302</updated>
     </task>
-    <task id="LOCAL-00003" summary=".">
-      <option name="closed" value="true" />
-      <created>1707314740949</created>
-      <option name="number" value="00003" />
-      <option name="presentableId" value="LOCAL-00003" />
-      <option name="project" value="LOCAL" />
-      <updated>1707314740949</updated>
-    </task>
-    <option name="localTasksCounter" value="4" />
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">

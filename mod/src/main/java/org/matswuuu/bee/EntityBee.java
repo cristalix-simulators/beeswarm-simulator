@@ -21,9 +21,14 @@ public class EntityBee extends EntityAbstract {
 
     private ItemStack texture;
 
+    private int tickUntilStop = 0;
     private double animationStep = 0;
+
     private boolean movingBack = false;
     private boolean movingToPlayer = false;
+    private boolean gathering = false;
+
+    private V3 currentPollen;
 
     public EntityBee(UUID uuid, ItemStack texture) {
         this.uuid = uuid;
@@ -54,27 +59,24 @@ public class EntityBee extends EntityAbstract {
 
         int index = BeeManager.getBees().indexOf(this);
 
-        int n = index % 10;
-        int yawBee = Math.round((yaw - 65 - 25 * n) % 360);
+        int yawBee = Math.round((yaw - 65 - 25 * (index % 10)) % 360);
 
         double pi = Math.PI;
         if (animationStep >= pi * pi * 2) animationStep = 1;
 
-        V3 bLoc = new V3(x, y, z);
-        V3 sideOffset = bLoc.multiply(1.65 + index / 10);
+        double beeY = -Math.sin(Math.toRadians(0));
+        double cosPitch = Math.cos(Math.toRadians(0));
+        double beeX = -cosPitch * Math.sin(Math.toRadians(yawBee));
+        double beeZ = cosPitch * Math.cos(Math.toRadians(yawBee));
 
-        double currentX = x; // + sideOffset.getX();
-        double currentY = y /* + sideOffset.getY()*/ + 0.7 + Math.sin(animationStep / 3) * 0.5;
-        double currentZ = z; // + sideOffset.getZ();
-
-        V3 currentLoc = new V3(currentX, currentY, currentZ);
-        AxisAlignedBB box = AxisAlignedBB.of(
-                currentX, currentY, currentZ,
-                currentX, currentY, currentZ
-        );
+        V3 sideOffset = new V3(beeX, beeY, beeZ).multiply(1.65 + index / 10);
+        double currentX = x + sideOffset.getX();
+        double currentY = y + sideOffset.getY() + 0.7 + Math.sin(animationStep / 3) * 0.5;
+        double currentZ = z + sideOffset.getZ();
 
         // если расстояние большое - постепенно двигаем
         if (movingBack) {
+            V3 currentLoc = new V3(currentX, currentY, currentZ);
             if (moveTo(currentLoc)) movingBack = false;
             return;
         }
@@ -126,21 +128,34 @@ public class EntityBee extends EntityAbstract {
         entity.teleport(vector.getX(), vector.getY(), vector.getZ());
     }
 
-//            for (Bee bee : bees.values()) {
-//        EntityArmorStand entity = bee.getEntity();
-//
-//        if (bee.isGathering()) {
-//            if (entity.getPrevRotationYaw() >= 360 * 2) {
-//                bee.setGathering(false);
-//                entity.setYaw(0);
-//            }
-//            else entity.setYaw(entity.getPrevRotationYaw() + 20);
-//            continue;
-//        }
-//
-//        bee.setGathering(true);
-//
-//        V3 v3 = blocks.stream().findFirst().orElse(new V3());
-//        entity.teleport(v3.getX(), v3.getY() + 0.5, v3.getZ());
-//    }
+    public void gather() {
+        if (gathering) {
+            Enginex.sendChatMessage(entity.getPrevRotationYaw());
+            if (entity.getPrevRotationYaw() >= 360 * 2) {
+                currentPollen = null;
+                gathering = false;
+                entity.setYaw(0);
+            } else if (currentPollen != null) {
+                if (moveTo(currentPollen)) currentPollen = null;
+            } else {
+                entity.setYaw(entity.getPrevRotationYaw() + 20);
+            }
+
+            return;
+        }
+
+        gathering = true;
+        currentPollen = BeeManager.getBlocks().stream().findFirst().orElse(null);
+    }
+
+    public void stopGather() {
+        if (!gathering) return;
+
+        if (tickUntilStop == 20) {
+            tickUntilStop = 0;
+            gathering = false;
+            movingBack = true;
+            currentPollen = null;
+        } else tickUntilStop++;
+    }
 }
