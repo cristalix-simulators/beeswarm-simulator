@@ -1,27 +1,33 @@
 package org.matswuuu.bee;
 
-import dev.xdark.clientapi.entity.EntityArmorStand;
 import dev.xdark.clientapi.entity.EntityPlayerSP;
+import dev.xdark.clientapi.inventory.EntityEquipmentSlot;
+import dev.xdark.clientapi.item.Item;
 import dev.xdark.clientapi.item.ItemStack;
 import dev.xdark.clientapi.math.AxisAlignedBB;
 import lombok.Getter;
 import lombok.Setter;
-import org.matswuuu.entity.EntityAbstract;
+import org.lwjgl.Sys;
+import org.matswuuu.bee.token.BeeToken;
+import org.matswuuu.entity.AbstractEntity;
 import org.matswuuu.hive.slot.SlotManager;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.util.ModTransfer;
 import ru.cristalix.enginex.util.V3;
 
+import java.util.Collections;
+import java.util.List;
 import java.util.UUID;
 
 @Setter
 @Getter
-public class EntityBee extends EntityAbstract {
+public final class BeeEntity extends AbstractEntity {
     private final UUID uuid;
 
     private ItemStack texture;
 
-    private int tickUntilStop = 0;
+    private long untilStop = 0;
+    private long lastToken = 0;
     private double animationStep = 0;
 
     private boolean movingBack = false;
@@ -30,10 +36,14 @@ public class EntityBee extends EntityAbstract {
 
     private V3 currentPollen;
 
-    public EntityBee(UUID uuid, ItemStack texture) {
-        this.uuid = uuid;
+    public BeeEntity(ModTransfer data) {
+        super(0.015);
+        this.uuid = data.readUUID();
+        this.texture = data.readItem();
 
-        this.texture = texture;
+        BeeManager.getBees().add(this);
+        // todo: replace with texture
+        entity.setItemInSlot(EntityEquipmentSlot.HEAD, ItemStack.of(Item.of(397), 1, 1));
     }
 
     public void follow() {
@@ -58,11 +68,9 @@ public class EntityBee extends EntityAbstract {
         else if (yaw < -180) yaw += 360;
 
         int index = BeeManager.getBees().indexOf(this);
-
         int yawBee = Math.round((yaw - 65 - 25 * (index % 10)) % 360);
 
-        double pi = Math.PI;
-        if (animationStep >= pi * pi * 2) animationStep = 1;
+        if (animationStep >= Math.PI * Math.PI * 2) animationStep = 1;
 
         double beeY = -Math.sin(Math.toRadians(0));
         double cosPitch = Math.cos(Math.toRadians(0));
@@ -83,7 +91,6 @@ public class EntityBee extends EntityAbstract {
 
         entity.teleport(currentX, currentY, currentZ);
         entity.setYaw(yaw);
-
         animationStep += 0.01;
     }
 
@@ -130,11 +137,13 @@ public class EntityBee extends EntityAbstract {
 
     public void gather() {
         if (gathering) {
-            Enginex.sendChatMessage(entity.getPrevRotationYaw());
             if (entity.getPrevRotationYaw() >= 360 * 2) {
                 currentPollen = null;
                 gathering = false;
+                movingBack = true;
                 entity.setYaw(0);
+
+                createToken();
             } else if (currentPollen != null) {
                 if (moveTo(currentPollen)) currentPollen = null;
             } else {
@@ -145,17 +154,36 @@ public class EntityBee extends EntityAbstract {
         }
 
         gathering = true;
-        currentPollen = BeeManager.getBlocks().stream().findFirst().orElse(null);
+        untilStop = System.currentTimeMillis();
+
+        List<V3> blocks = BeeManager.getBlocks();
+        Collections.shuffle(blocks);
+        currentPollen = blocks.get(0);
     }
 
-    public void stopGather() {
-        if (!gathering) return;
+    public boolean stopGather() {
+        if (!gathering) return false;
 
-        if (tickUntilStop == 20) {
-            tickUntilStop = 0;
+        long current = System.currentTimeMillis();
+        if (untilStop <= current - 1_000 * 5) {
+            untilStop = 0;
             gathering = false;
             movingBack = true;
             currentPollen = null;
-        } else tickUntilStop++;
+
+            return false;
+        } else {
+            untilStop = current;
+
+            return true;
+        }
+    }
+
+    private void createToken() {
+        long current = System.currentTimeMillis();
+        if (lastToken <= current - 1_000 * 30) {
+            new BeeToken(uuid, getEntityV3(entity));
+            lastToken = current;
+        }
     }
 }

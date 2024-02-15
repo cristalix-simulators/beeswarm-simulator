@@ -49,7 +49,7 @@ public class Hud {
         });
 
         Enginex.registerEvent(ScreenDisplay.class, event -> {
-            if ((event.getScreen() instanceof InventorySurvivalScreen)) event.setCancelled(true);
+   //         if ((event.getScreen() instanceof InventorySurvivalScreen)) event.setCancelled(true);
         });
     }
 

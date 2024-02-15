@@ -1,18 +1,16 @@
-package org.matswuuu.bee;
+package org.matswuuu.hive.bee;
 
 import lombok.Getter;
 import lombok.Setter;
 import lombok.val;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
-import org.matswuuu.item.Item;
 import org.matswuuu.item.ingredients.Treat;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.ItemBuilder;
 import ru.cristalix.wada.util.ModTransfer;
 
-import java.lang.reflect.Array;
 import java.util.HashMap;
 import java.util.UUID;
 
@@ -85,5 +83,9 @@ public class Bee {
 
         return (long) ((type.getProductionAmount() + productionAmount) *
                 stats.get(Stats.CONVERT_RATE) * stats.get(Stats.HONEY_PER_POLLEN));
+    }
+
+    public void collectToken() {
+
     }
 }

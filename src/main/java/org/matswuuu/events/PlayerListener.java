@@ -1,52 +1,31 @@
 package org.matswuuu.events;
 
-import kotlin.Unit;
 import me.func.mod.Anime;
 import me.func.mod.events.VisualModLoadEvent;
 import me.func.mod.ui.Glow;
-import me.func.mod.ui.token.Token;
-import me.func.mod.ui.token.TokenGroup;
 import me.func.protocol.data.color.GlowColor;
-import me.func.protocol.data.emoji.Emoji;
 import me.func.protocol.world.GlowingPlace;
 import net.diamondden.api.AsyncPlayerJoinEvent;
 import org.bukkit.GameMode;
-import org.bukkit.Location;
-import org.bukkit.Material;
 import org.bukkit.World;
-import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.bukkit.event.block.Action;
-import org.bukkit.event.block.BlockBreakEvent;
-import org.bukkit.event.inventory.InventoryOpenEvent;
 import org.bukkit.event.player.*;
-import org.bukkit.potion.PotionEffect;
-import org.bukkit.potion.PotionEffectType;
-import org.matswuuu.Main;
 import org.matswuuu.Shop;
 import org.matswuuu.annotations.Event;
+import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.item.ingredients.Egg;
 import org.matswuuu.item.shopItem.armor.Bag;
 import org.matswuuu.item.shopItem.sprinkler.Sprinkler;
-import org.matswuuu.utils.ItemBuilder;
-import org.matswuuu.utils.Utils;
 import org.matswuuu.hive.Hive;
-import org.matswuuu.field.Field;
-import org.matswuuu.field.FlowerBlock;
 import org.matswuuu.hive.slot.SlotManager;
 import org.matswuuu.item.ingredients.Treat;
 import org.matswuuu.item.shopItem.tool.Tool;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.Worlds;
-import ru.cristalix.wada.Wada;
 import ru.cristalix.wada.event.PlayerWadaLoaded;
-import ru.cristalix.wada.module.skills.ISkillsOverlay;
-import ru.cristalix.wada.module.skills.SkillElement;
 import ru.cristalix.wada.util.ModTransfer;
-
-import java.util.HashMap;
 
 import static org.matswuuu.hive.Hive.convert;
 
@@ -131,7 +110,7 @@ public class PlayerListener implements Listener {
     public void onPlayerMove(PlayerMoveEvent event) {
         Player player = event.getPlayer();;
 
-        Hive.stopConvert(player);
+      //  Hive.stopConvert(player);
     }
 
     @EventHandler
@@ -148,6 +127,7 @@ public class PlayerListener implements Listener {
         ModTransfer.registerChannel("beeswarm:hive_item", SlotManager::hiveItem);
 
         ModTransfer.registerChannel("beeswarm:f_convert", Hive::finishConvert);
+        ModTransfer.registerChannel("beeswarm:c_token", BeeManager::collectToken);
 
         ModTransfer.registerChannel("beeswarm:sprinkler", Sprinkler::use);
 

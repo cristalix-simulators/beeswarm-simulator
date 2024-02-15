@@ -1,6 +1,7 @@
 package org.matswuuu;
 
 
+import org.matswuuu.bee.BeeEntity;
 import org.matswuuu.bee.BeeManager;
 import org.matswuuu.hive.slot.SlotManager;
 import org.matswuuu.particle.Particle;
@@ -33,7 +34,7 @@ public class Mod extends JavaMod {
 
         ModTransfer.registerChannel("beeswarm:update_cd", Click::updateCooldown);
 
-        ModTransfer.registerChannel("beeswarm:create_bee", BeeManager::createBee);
+        ModTransfer.registerChannel("beeswarm:create_bee", BeeEntity::new);
        // ModTransfer.registerChannel("beeswarm:update_bee", BeeManager::updateBee);
         ModTransfer.registerChannel("beeswarm:convert", BeeManager::setConverting);
 

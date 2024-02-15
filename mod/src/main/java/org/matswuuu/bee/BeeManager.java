@@ -3,6 +3,7 @@ package org.matswuuu.bee;
 import dev.xdark.clientapi.entity.EntityPlayerSP;
 import dev.xdark.clientapi.event.lifecycle.GameLoop;
 import lombok.Getter;
+import org.matswuuu.bee.token.BeeToken;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.util.ModTransfer;
 import ru.cristalix.enginex.util.V3;
@@ -14,9 +15,11 @@ import java.util.concurrent.TimeUnit;
 public class BeeManager {
     private static final int POLLEN_ID = 35;
     @Getter
-    private static final ArrayList<EntityBee> bees = new ArrayList<>();
+    private static final ArrayList<BeeEntity> bees = new ArrayList<>();
     @Getter
-    private static final HashSet<V3> blocks = new HashSet<>();
+    private static final HashSet<BeeToken> tokens = new HashSet<>();
+    @Getter
+    private static final ArrayList<V3> blocks = new ArrayList<>();
 
     private static boolean converting = false;
 
@@ -29,8 +32,16 @@ public class BeeManager {
                 if (converting) b.convert();
                 else if (bId == POLLEN_ID) b.gather();
                 else {
-                    b.stopGather();
-                    b.follow();
+                    if (b.stopGather()) b.gather();
+                    else b.follow();
+                }
+            });
+
+            tokens.forEach(t -> {
+                t.rotate();
+
+                if (t.getEntity().getEntityBoundingBox().intersects(player.getEntityBoundingBox())) {
+                    t.onCollision();
                 }
             });
         });
@@ -59,6 +70,7 @@ public class BeeManager {
                 double topZ = Math.max(loc1.getZ(), loc2.getZ());
                 double botZ = Math.min(loc1.getZ(), loc2.getZ());
 
+                blocks.clear();
                 for (double x = botX; x <= topX; x++) {
                     for (double z = botZ; z <= topZ; z++) {
                         if (getBlockId(x, py, z) == POLLEN_ID) blocks.add(new V3(x, py, z));
@@ -66,12 +78,6 @@ public class BeeManager {
                 }
             });
         }, 0, 1, TimeUnit.SECONDS);
-    }
-
-    public static void createBee(ModTransfer data) {
-        EntityBee bee = new EntityBee(data.readUUID(), data.readItem());
-
-        bees.add(bee);
     }
 
     public static void setConverting(ModTransfer data) {

@@ -6,7 +6,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.annotations.Thread;
-import org.matswuuu.bee.Bee;
+import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.field.FlowerBlock;
 import org.matswuuu.item.Item;
 import org.matswuuu.item.shopItem.armor.Armor;

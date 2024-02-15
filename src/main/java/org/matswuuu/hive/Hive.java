@@ -6,12 +6,9 @@ import me.func.mod.Anime;
 import me.func.protocol.world.GlowingPlace;
 import net.minecraft.server.v1_12_R1.EntityItemFrame;
 import org.bukkit.Location;
-import org.bukkit.World;
 import org.bukkit.entity.Player;
-import org.matswuuu.bee.Bee;
-import org.matswuuu.hive.slot.SlotManager;
+import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.user.User;
-import org.matswuuu.utils.Utils;
 import org.matswuuu.utils.Worlds;
 import ru.cristalix.wada.util.ModTransfer;
 
@@ -40,6 +37,8 @@ public class Hive {
     }
 
     public static void stopConvert(Player player) {
+        if (convertPlace == null) return;
+
         Location convertLoc = new Location(
             Worlds.START.getWorld(),
             convertPlace.getX(),

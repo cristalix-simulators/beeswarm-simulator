@@ -1,4 +1,4 @@
-package org.matswuuu.bee;
+package org.matswuuu.hive.bee;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;

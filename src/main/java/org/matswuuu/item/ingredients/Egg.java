@@ -1,8 +1,7 @@
 package org.matswuuu.item.ingredients;
 
 import lombok.Getter;
-import org.matswuuu.bee.Bee;
-import org.matswuuu.bee.BeeType;
+import org.matswuuu.hive.bee.BeeType;
 import org.matswuuu.item.Item;
 
 import java.util.*;
