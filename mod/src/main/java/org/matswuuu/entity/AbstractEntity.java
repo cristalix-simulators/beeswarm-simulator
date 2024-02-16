@@ -22,7 +22,7 @@ public abstract class AbstractEntity {
     protected V3 loc = getEntityV3(entity);
 
     protected AbstractEntity(double speed) {
-        this.speed = speed;
+        this.speed = -speed;
 
         entity.setNoGravity(false);
         entity.setEntityId((int) (-Math.random() * 100_000));
@@ -43,7 +43,7 @@ public abstract class AbstractEntity {
         loc = getEntityV3(entity);
         V3 targetV3 = getEntityV3(targetEntity);
 
-        V3 vector = loc.clone().subtract(targetV3).normalize().multiply(-0.01);
+        V3 vector = loc.clone().subtract(targetV3).normalize().multiply(speed);
         vector.add(loc);
 
         float yaw = getYaw(loc, targetV3);
@@ -66,7 +66,7 @@ public abstract class AbstractEntity {
         AxisAlignedBB box = AxisAlignedBB.of(x, y, z, x, y, z);
         loc = getEntityV3(entity);
 
-        V3 vector = loc.clone().subtract(targetV3).normalize().multiply(-1 * speed);
+        V3 vector = loc.clone().subtract(targetV3).normalize().multiply(speed);
         vector.add(loc);
 
         float yaw = getYaw(loc, targetV3);

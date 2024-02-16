@@ -57,28 +57,24 @@ public class Shop extends GuiScreen {
                 .setOriginAndAlign(Relative.TOP);
 
         int i = 0;
-        while (true) {
-             try {
-                 String itemName = data.readString().toLowerCase();
-                 int amount = data.readInt();
+        while (data.getBuffer().capacity() > 0) {
+             String itemName = data.readString().toLowerCase();
+             int amount = data.readInt();
 
-                 Text amountText = (Text) new Text()
-                        .setValue(String.valueOf(amount))
-                        .setOriginAndAlign(Relative.BOTTOM_RIGHT);
+             Text amountText = (Text) new Text()
+                    .setValue(String.valueOf(amount))
+                    .setOriginAndAlign(Relative.BOTTOM_RIGHT);
 
-                 ResourceLocation rl = ResourceLocation.of("minecraft", "mcpatcher/cit/items/" + itemName + ".png");
-                 Image image = (Image) new Image(rl)
-                        .setSize(new V3(50, 50))
-                        .setPos(new V3(15 + 60 * i, -15))
-                        .setOriginAndAlign(Relative.BOTTOM_LEFT)
-                        .addChild(amountText);
+             ResourceLocation rl = ResourceLocation.of("minecraft", "mcpatcher/cit/items/" + itemName + ".png");
+             Image image = (Image) new Image(rl)
+                    .setSize(new V3(50, 50))
+                    .setPos(new V3(15 + 60 * i, -15))
+                    .setOriginAndAlign(Relative.BOTTOM_LEFT)
+                    .addChild(amountText);
 
-                infoRectangle.addChild(image);
+            infoRectangle.addChild(image);
 
-                i++;
-            } catch (Exception ignore) {
-                break;
-            }
+            i++;
         }
 
         infoRectangle.addChild(labelText, infoText, priceText, descriptionText);

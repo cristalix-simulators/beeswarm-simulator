@@ -26,15 +26,11 @@ public abstract class SlotGui extends GuiScreen {
     protected CarvedRectangle setItemButtons(ModTransfer data, CarvedRectangle bgRectangle) {
         val items = new LinkedHashMap<String, Integer>();
 
-        while (true) {
-            try {
-                String itemName = data.readString();
-                double amount = data.readDouble();
+        while (data.getBuffer().capacity() > 0) {
+            String itemName = data.readString();
+            double amount = data.readDouble();
 
-                items.put(itemName, (int) amount);
-            } catch (Exception ignore) {
-                break;
-            }
+            items.put(itemName, (int) amount);
         }
 
         int count = 0;

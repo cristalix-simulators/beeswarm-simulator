@@ -4,8 +4,8 @@ pluginManagement {
         maven {
             url 'https://repo.c7x.ru/repository/maven-public/'
             credentials {
-                username System.getenv("CRISTALIX_REPO_LOGIN")
-                password System.getenv("CRISTALIX_REPO_PASSWORD")
+                username System.getenv("CRI_REPO_USER")
+                password System.getenv("CRI_REPO_PASSWORD")
             }
         }
     }

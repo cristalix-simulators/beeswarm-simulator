@@ -1,18 +1,21 @@
-package org.matswuuu.bee;
+package org.matswuuu.hive.bee;
 
 import dev.xdark.clientapi.entity.EntityPlayerSP;
 import dev.xdark.clientapi.inventory.EntityEquipmentSlot;
 import dev.xdark.clientapi.item.Item;
 import dev.xdark.clientapi.item.ItemStack;
 import dev.xdark.clientapi.math.AxisAlignedBB;
+import dev.xdark.clientapi.resource.ResourceLocation;
 import lombok.Getter;
 import lombok.Setter;
-import org.lwjgl.Sys;
-import org.matswuuu.bee.token.BeeToken;
+import org.matswuuu.hive.bee.token.BeeToken;
 import org.matswuuu.entity.AbstractEntity;
 import org.matswuuu.hive.slot.SlotManager;
 import ru.cristalix.enginex.Enginex;
+import ru.cristalix.enginex.element.Image;
+import ru.cristalix.enginex.element.Text;
 import ru.cristalix.enginex.util.ModTransfer;
+import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.V3;
 
 import java.util.Collections;
@@ -21,7 +24,7 @@ import java.util.UUID;
 
 @Setter
 @Getter
-public final class BeeEntity extends AbstractEntity {
+public final class  BeeEntity extends AbstractEntity {
     private final UUID uuid;
 
     private ItemStack texture;
@@ -40,6 +43,15 @@ public final class BeeEntity extends AbstractEntity {
         super(0.015);
         this.uuid = data.readUUID();
         this.texture = data.readItem();
+
+        while (data.getBuffer().nioBuffer().capacity() > 0) {
+                String itemName = data.readString().toLowerCase();
+                int amount = data.readInt();
+
+                Enginex.log(itemName);
+                Enginex.log(amount);
+        }
+
 
         BeeManager.getBees().add(this);
         // todo: replace with texture
@@ -142,8 +154,6 @@ public final class BeeEntity extends AbstractEntity {
                 gathering = false;
                 movingBack = true;
                 entity.setYaw(0);
-
-                createToken();
             } else if (currentPollen != null) {
                 if (moveTo(currentPollen)) currentPollen = null;
             } else {
@@ -179,10 +189,10 @@ public final class BeeEntity extends AbstractEntity {
         }
     }
 
-    private void createToken() {
+    public void createToken(String name) {
         long current = System.currentTimeMillis();
         if (lastToken <= current - 1_000 * 30) {
-            new BeeToken(uuid, getEntityV3(entity));
+            new BeeToken(uuid, name, getEntityV3(entity));
             lastToken = current;
         }
     }

@@ -63,7 +63,7 @@ public class PlayerListener implements Listener {
         Player player = event.getPlayer();
 
         User user = User.getUser(player);
-        User.getPlayers().remove(player.getUniqueId());
+        User.getUsers().remove(player.getUniqueId());
 
         Sprinkler sprinkler = (Sprinkler) user.getEquipment().get(User.Equipment.SPRINKLER);
         if (sprinkler != null) sprinkler.removeAll(user);
@@ -127,7 +127,7 @@ public class PlayerListener implements Listener {
         ModTransfer.registerChannel("beeswarm:hive_item", SlotManager::hiveItem);
 
         ModTransfer.registerChannel("beeswarm:f_convert", Hive::finishConvert);
-        ModTransfer.registerChannel("beeswarm:c_token", BeeManager::collectToken);
+        ModTransfer.registerChannel("beeswarm:collect_t", BeeManager::collectToken);
 
         ModTransfer.registerChannel("beeswarm:sprinkler", Sprinkler::use);
 

@@ -1,11 +1,10 @@
-package org.matswuuu.bee.token;
+package org.matswuuu.hive.bee.token;
 
 import dev.xdark.clientapi.inventory.EntityEquipmentSlot;
 import dev.xdark.clientapi.item.Item;
 import dev.xdark.clientapi.item.ItemStack;
-import org.matswuuu.bee.BeeManager;
+import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.entity.AbstractEntity;
-import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.util.ModTransfer;
 import ru.cristalix.enginex.util.V3;
 
@@ -14,11 +13,13 @@ import java.util.UUID;
 public final class BeeToken extends AbstractEntity {
     private final long timeCreated = System.currentTimeMillis();
     private final UUID uuid;
+    private final String name;
     private final V3 loc;
 
-    public BeeToken( UUID uuid, V3 loc) {
+    public BeeToken(UUID uuid, String name, V3 loc) {
         super(0);
         this.uuid = uuid;
+        this.name = name;
         this.loc = loc;
 
         BeeManager.getTokens().add(this);
@@ -44,8 +45,8 @@ public final class BeeToken extends AbstractEntity {
 
         new ModTransfer()
                 .writeUUID(uuid)
-                // todo: d
-                .send("beeswarm:c_token");
+                .writeString(name)
+                .send("beeswarm:collect_t");
     }
 
     @Override

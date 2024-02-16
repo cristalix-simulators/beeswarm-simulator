@@ -20,7 +20,7 @@ import java.util.UUID;
 @Getter @Setter
 public class User {
     @Getter
-    private static final HashMap<UUID, User> players = new HashMap<>();
+    private static final HashMap<UUID, User> users = new HashMap<>();
 
     private final UUID uuid;
     private final HashMap<Stats, Double> stats =  new HashMap<>();
@@ -35,7 +35,7 @@ public class User {
     public User(UUID uuid) {
         this.uuid = uuid;
 
-        players.put(uuid, this);
+        users.put(uuid, this);
 
         for (Stats value : Stats.values()) {
             stats.put(value, value.getValue());
@@ -43,7 +43,7 @@ public class User {
     }
 
     public static User getUser(Player player) {
-        return players.get(player.getUniqueId());
+        return users.get(player.getUniqueId());
     }
 
     public Player getPlayer() {
@@ -119,7 +119,7 @@ public class User {
     public static class HudUpdater extends BukkitRunnable {
         @Override
         public void run() {
-            players.values().forEach(u -> {
+            users.values().forEach(u -> {
                 Player player = u.getPlayer();
 
                 new ModTransfer()

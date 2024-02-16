@@ -1,15 +1,16 @@
-package org.matswuuu.bee;
+package org.matswuuu.hive.bee;
 
 import dev.xdark.clientapi.entity.EntityPlayerSP;
 import dev.xdark.clientapi.event.lifecycle.GameLoop;
 import lombok.Getter;
-import org.matswuuu.bee.token.BeeToken;
+import org.matswuuu.hive.bee.token.BeeToken;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.util.ModTransfer;
 import ru.cristalix.enginex.util.V3;
 
 import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
 public class BeeManager {
@@ -85,6 +86,16 @@ public class BeeManager {
 
         // постепенно возращаем всех пчел на свои места
         if (!converting) bees.forEach(b -> b.setMovingBack(true));
+    }
+
+    public static void createToken(ModTransfer data) {
+        UUID uuid = data.readUUID();
+        BeeEntity bee = bees.stream()
+                .filter(b -> b.getUuid() == uuid)
+                .findFirst()
+                .orElseGet(null);
+
+        bee.createToken(data.readString());
     }
 
     private static int getBlockId(double x, double y, double z) {
