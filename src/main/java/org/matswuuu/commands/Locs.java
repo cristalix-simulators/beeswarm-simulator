@@ -1,5 +1,6 @@
 package org.matswuuu.commands;
 
+import lombok.val;
 import me.func.mod.reactive.ReactiveButton;
 import me.func.mod.ui.menu.selection.Selection;
 import org.bukkit.command.Command;
@@ -15,10 +16,9 @@ import java.util.UUID;
 @Cmd(name = "locs")
 public class Locs implements CommandExecutor {
     public boolean onCommand(CommandSender cs, Command command, String alias, String[] args) {
-        Player player = (Player) cs;
-
-        ArrayList<ReactiveButton> buttons = new ArrayList<>();
-        for (Worlds w : Worlds.values()) buttons.add(createButton(w));
+        val player = (Player) cs;
+        val buttons = new ArrayList<ReactiveButton>();
+        for (val w : Worlds.values()) buttons.add(createButton(w));
 
         Selection menu = new Selection(
                 UUID.randomUUID(),

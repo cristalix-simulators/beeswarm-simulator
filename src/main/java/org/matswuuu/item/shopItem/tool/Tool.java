@@ -2,6 +2,8 @@ package org.matswuuu.item.shopItem.tool;
 
 import lombok.Getter;
 import lombok.val;
+import lombok.var;
+import net.minecraft.server.v1_12_R1.NBTTagCompound;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
@@ -12,11 +14,11 @@ import org.matswuuu.field.Field;
 import org.matswuuu.field.FlowerBlock;
 import org.matswuuu.item.Item;
 import org.matswuuu.user.Stats;
-import org.matswuuu.utils.ItemBuilder;
-import org.matswuuu.Shop;
+import org.matswuuu.item.shopItem.Shop;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.item.shopItem.ShopItem;
 import org.matswuuu.user.User;
+import ru.cristalix.core.item.ItemModifier;
 import ru.cristalix.wada.util.ModTransfer;
 
 import java.util.*;
@@ -37,7 +39,7 @@ public enum Tool implements ShopItem {
     private final int patches;
     private final int pollen;
     private final Pattern pattern;
-    private final double cooldown; // mil sec
+    private final double cooldown;
     private final Location location; // локация для показа предмета
 
     private final ItemStack itemStack;
@@ -58,17 +60,12 @@ public enum Tool implements ShopItem {
         description = "Собирает §c" + pollen + " §rпыльцы с §c"
                 + patches + " §rокружающих цветков за §c" + cooldown + " §rсек.";
 
-        HashMap<String, String> stringTags = new HashMap<String, String>(){{
-            put("beeswarm", name().toLowerCase());
-        }};
-
-        itemStack = ItemBuilder.builder()
-                .material(Material.WOOD_SPADE)
-                .name("§6§l" + name)
-                .localizedName(name())
-                .stringTags(stringTags)
-                .build()
-                .toItemStack();
+        val nbt = new NBTTagCompound();
+        nbt.setString("beeswarm", name().toLowerCase());
+        itemStack = ItemModifier
+                .modifier(new ItemStack(Material.WOOD_SPADE))
+                .nbt(nbt)
+                .get();
 
         shop.getItems().add(this);
     }
@@ -95,10 +92,10 @@ public enum Tool implements ShopItem {
     }
 
     public void dig(User user) {
-        Player player = user.getPlayer();
+        val player = user.getPlayer();
 
-        for (Location l : pattern.getBlocks(patches, player)) {
-            FlowerBlock fb = Field.getBlock(l.getBlock());
+        for (val l : pattern.getBlocks(patches, player)) {
+            val fb = Field.getBlock(l.getBlock());
             if ((fb == null) || (fb.getBlock().getType() != Material.WOOL)) continue;
 
             fb.decrease();
@@ -107,12 +104,12 @@ public enum Tool implements ShopItem {
     }
 
     private static List<Location> line(int patches, Player player) {
-        int yaw = (int) player.getEyeLocation().getYaw() + 45;
+        var yaw = (int) player.getEyeLocation().getYaw() + 45;
 
         if (yaw < 0) yaw += 360;
         else if (yaw > 360) yaw -= 360;
 
-        int dir = yaw / 90;
+        val dir = yaw / 90;
         BlockFace face = null;
 
         switch (dir) {
@@ -130,11 +127,11 @@ public enum Tool implements ShopItem {
                 break;
         }
 
-        Block mid = player.getLocation().getBlock();
+        val mid = player.getLocation().getBlock();
 
-        List<Location> locs = new ArrayList<>();
+        val locs = new ArrayList<Location>();
         for (int i = 0; i < patches; i++) {
-            Location l = mid.getRelative(face, i).getLocation();
+            val l = mid.getRelative(face, i).getLocation();
             l.subtract(0, 1, 0);
             locs.add(l);
         }
@@ -143,14 +140,14 @@ public enum Tool implements ShopItem {
     }
 
     private static List<Location> surround(int patches, Player player) {
-        double diameter = Math.sqrt(patches);
-        int radius = ((int) diameter - 1) / 2;
+        val diameter = Math.sqrt(patches);
+        var radius = ((int) diameter - 1) / 2;
 
-        Block mid = player.getLocation().getBlock();
-        Location loc1 = mid.getRelative(radius,-1, radius).getLocation();
-        Location loc2 = mid.getRelative(-radius,-1, -radius).getLocation();
+        val mid = player.getLocation().getBlock();
+        val loc1 = mid.getRelative(radius,-1, radius).getLocation();
+        val loc2 = mid.getRelative(-radius,-1, -radius).getLocation();
 
-        List<Location> locs = Utils.getVolume(loc1, loc2);
+        val locs = Utils.getVolume(loc1, loc2);
 
         if (diameter - Math.floor(diameter) > 0) {
             radius += 1;

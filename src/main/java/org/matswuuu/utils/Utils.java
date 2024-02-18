@@ -1,5 +1,6 @@
 package org.matswuuu.utils;
 
+import lombok.val;
 import org.bukkit.Location;
 import org.bukkit.World;
 
@@ -14,16 +15,16 @@ public class Utils {
     }};
 
     public static List<Location> getVolume(Location loc1, Location loc2) {
-        World world = loc1.getWorld();
+        val world = loc1.getWorld();
 
-        int topX = Math.max(loc1.getBlockX(), loc2.getBlockX());
-        int botX = Math.min(loc1.getBlockX(), loc2.getBlockX());
+        val topX = Math.max(loc1.getBlockX(), loc2.getBlockX());
+        val botX = Math.min(loc1.getBlockX(), loc2.getBlockX());
 
-        int topY = Math.max(loc1.getBlockY(), loc2.getBlockY());
-        int botY = Math.min(loc1.getBlockY(), loc2.getBlockY());
+        val topY = Math.max(loc1.getBlockY(), loc2.getBlockY());
+        val botY = Math.min(loc1.getBlockY(), loc2.getBlockY());
 
-        int topZ = Math.max(loc1.getBlockZ(), loc2.getBlockZ());
-        int botZ = Math.min(loc1.getBlockZ(), loc2.getBlockZ());
+        val topZ = Math.max(loc1.getBlockZ(), loc2.getBlockZ());
+        val botZ = Math.min(loc1.getBlockZ(), loc2.getBlockZ());
 
         List<Location> volume = new ArrayList<>();
         for (int x = botX; x <= topX; x++) {
@@ -38,14 +39,14 @@ public class Utils {
     }
 
     public static String format(long value) {
-        if (value < 1000) return Long.toString(value);
+        if (value < 1000) return String.valueOf(value);
 
-        Map.Entry<Long, String> e = suffixes.floorEntry(value);
-        long divideBy = e.getKey();
-        String suffix = e.getValue();
+        val entry = suffixes.floorEntry(value);
+        val divideBy = entry.getKey();
+        val suffix = entry.getValue();
 
-        long truncated = value / (divideBy / 10);
-        boolean hasDecimal = truncated < 100 && (truncated / 10d) != ((double) truncated / 10);
+        val truncated = value / (divideBy / 10);
+        val hasDecimal = truncated < 100 && (truncated / 10d) != ((double) truncated / 10);
         return hasDecimal ? (truncated / 10d) + suffix : (truncated / 10) + suffix;
     }
 }

@@ -2,15 +2,11 @@ package org.matswuuu.item.shopItem.armor;
 
 import lombok.Getter;
 import org.bukkit.Location;
-import org.bukkit.Material;
-import org.bukkit.inventory.ItemStack;
-import org.matswuuu.Shop;
+import org.matswuuu.item.shopItem.Shop;
 import org.matswuuu.item.Item;
 import org.matswuuu.item.ingredients.Treat;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
-import org.matswuuu.utils.ItemBuilder;
-import org.matswuuu.utils.Utils;
 
 import java.util.HashMap;
 

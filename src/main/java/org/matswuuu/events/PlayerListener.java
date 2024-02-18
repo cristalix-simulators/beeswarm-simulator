@@ -1,5 +1,6 @@
 package org.matswuuu.events;
 
+import lombok.val;
 import me.func.mod.Anime;
 import me.func.mod.events.VisualModLoadEvent;
 import me.func.mod.ui.Glow;
@@ -7,12 +8,10 @@ import me.func.protocol.data.color.GlowColor;
 import me.func.protocol.world.GlowingPlace;
 import net.diamondden.api.AsyncPlayerJoinEvent;
 import org.bukkit.GameMode;
-import org.bukkit.World;
-import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.*;
-import org.matswuuu.Shop;
+import org.matswuuu.item.shopItem.Shop;
 import org.matswuuu.annotations.Event;
 import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.item.ingredients.Egg;
@@ -33,18 +32,22 @@ import static org.matswuuu.hive.Hive.convert;
 public class PlayerListener implements Listener {
     @EventHandler
     public void onPlayerChangedWorld(PlayerChangedWorldEvent event) {
-        Player player = event.getPlayer();
-        World playerWorld = player.getWorld();
-        World startWorld = Worlds.START.getWorld();
+        val player = event.getPlayer();
+        val playerWorld = player.getWorld();
+        val startWorld = Worlds.START.getWorld();
 
         if (playerWorld.equals(startWorld)) SlotManager.showAll(player);
         else SlotManager.hideAll(player);
+
+        Worlds.getWorld(playerWorld).spawn(player);
     }
 
     @EventHandler
     public void onAsyncPlayerJoin(AsyncPlayerJoinEvent event) {
-        Player player = event.getPlayer();
-        User user = new User(player.getUniqueId());
+        val player = event.getPlayer();
+        event.allow();
+
+        val user = new User(player.getUniqueId());
 
         for (Treat treat : Treat.values()) {
             user.getItems().put(treat, 999_999);
@@ -53,19 +56,24 @@ public class PlayerListener implements Listener {
             user.getItems().put(treat, 999_999);
         }
 
-        event.allow();
-
         player.setGameMode(GameMode.ADVENTURE);
     }
 
     @EventHandler
-    public void onPlayerQuit(PlayerQuitEvent event) {
-        Player player = event.getPlayer();
+    public void onPlayerJoin(PlayerJoinEvent event) {
+        val player = event.getPlayer();
 
-        User user = User.getUser(player);
+        Worlds.START.spawn(player);
+    }
+
+    @EventHandler
+    public void onPlayerQuit(PlayerQuitEvent event) {
+        val player = event.getPlayer();
+
+        val user = User.getUser(player);
         User.getUsers().remove(player.getUniqueId());
 
-        Sprinkler sprinkler = (Sprinkler) user.getEquipment().get(User.Equipment.SPRINKLER);
+        val sprinkler = (Sprinkler) user.getEquipment().get(User.Equipment.SPRINKLER);
         if (sprinkler != null) sprinkler.removeAll(user);
     }
 
@@ -77,7 +85,7 @@ public class PlayerListener implements Listener {
 
     @EventHandler
     public void onVisualModLoad(VisualModLoadEvent event) {
-        Player player = event.getPlayer();
+        val player = event.getPlayer();
 
         Anime.tooltipRender(player, true);
 
@@ -98,7 +106,7 @@ public class PlayerListener implements Listener {
 
     @EventHandler
     public void onBeeSwarmLoaded(PlayerBeeSwarmLoaded event) {
-        Player player = event.getPlayer();;
+        val player = event.getPlayer();;
 
         for (int i = 0; i < 25; i++) SlotManager.createSlot(player, i);
 
@@ -108,17 +116,18 @@ public class PlayerListener implements Listener {
 
     @EventHandler
     public void onPlayerMove(PlayerMoveEvent event) {
-        Player player = event.getPlayer();;
+        val player = event.getPlayer();;
 
+        BeeManager.setOnPollen(player);
       //  Hive.stopConvert(player);
     }
 
     @EventHandler
     public void onPlayerInteract(PlayerAnimationEvent event) {
-        Player player = event.getPlayer();
-        User user = User.getUser(player);
-        user.setHoney(123_123_123_123_123L);
-        Tool tool = (Tool) user.getEquipment().get(User.Equipment.TOOL);
+        val player = event.getPlayer();
+        val user = User.getUser(player);
+
+        val tool = (Tool) user.getEquipment().get(User.Equipment.TOOL);
         if (tool != null) tool.dig(user);
     }
 
@@ -128,13 +137,13 @@ public class PlayerListener implements Listener {
 
         ModTransfer.registerChannel("beeswarm:f_convert", Hive::finishConvert);
         ModTransfer.registerChannel("beeswarm:collect_t", BeeManager::collectToken);
+        ModTransfer.registerChannel("beeswarm:bee_gather", BeeManager::gather);
 
         ModTransfer.registerChannel("beeswarm:sprinkler", Sprinkler::use);
 
         ModTransfer.registerChannel("beeswarm:shop_scroll", (p, data) ->
                 Shop.valueOf(data.readString()).scroll(p, data)
         );
-
         ModTransfer.registerChannel("beeswarm:shop_buy", (p, data) ->
                 Shop.valueOf(data.readString()).buy(p, data)
         );

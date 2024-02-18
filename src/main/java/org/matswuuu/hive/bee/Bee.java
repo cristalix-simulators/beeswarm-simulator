@@ -3,15 +3,18 @@ package org.matswuuu.hive.bee;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.val;
+import net.minecraft.server.v1_12_R1.NBTTagCompound;
+import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.annotations.Thread;
+import org.matswuuu.field.FlowerBlock;
 import org.matswuuu.hive.bee.token.Ability;
 import org.matswuuu.item.ingredients.Treat;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
-import org.matswuuu.utils.ItemBuilder;
+import ru.cristalix.core.item.ItemModifier;
 import ru.cristalix.wada.util.ModTransfer;
 
 import java.util.*;
@@ -19,16 +22,16 @@ import java.util.*;
 @Getter
 @Setter
 public class Bee {
-    private static final TreeMap<Integer, Long> LEVEL_BOND = new TreeMap<Integer, Long>() {{
-        put(2, 10L);
-        put(3, 50L);
-        put(4, 250L);
-        put(5, 1_000L);
-        put(6, 5_000L);
-        put(7, 20_000L);
-        put(8, 80_000L);
-        put(9, 350_000L);
-        put(10, 800_000L);
+    private static final TreeMap<Long, Integer> LEVEL_BOND = new TreeMap<Long, Integer>() {{
+        put(10L, 2);
+        put(50L, 3);
+        put(250L, 4);
+        put(1_000L, 5);
+        put(5_000L, 6);
+        put(20_000L, 7);
+        put(80_000L, 8);
+        put(350_000L, 9);
+        put(800_000L, 10);
     }};
 
     private final UUID uuid;
@@ -38,41 +41,42 @@ public class Bee {
     private int level = 1;
     private Long bond = 0L;
     private boolean gifted = false;
-    private int gatherAmount = 0;
-    private int productionAmount = 0;
+    private int gatherAmount;
+    private int productionAmount;
 
-    private long lastToken = System.currentTimeMillis();
-    private boolean onPollen = false;
+    private long lastToken = 0;
 
     public Bee(UUID uuid, User user, BeeType type) {
         this.uuid = uuid;
         this.user = user;
         this.type = type;
         this.damage = type.getDamage();
+        this.gatherAmount = type.getGatherAmount();
+        this.productionAmount = type.getProductionAmount();
 
         user.getBees().add(this);
 
         createEntity();
     }
 
-    private void createEntity() {
-        HashMap<String, String> tags = new HashMap<String, String>(){{
-            put("beeswarm", type.name().toLowerCase());
-        }};
-        ItemStack texture = ItemBuilder.builder()
-                .material(Material.STONE)
-                .stringTags(tags)
-                .build()
-                .toItemStack();
+    public static Bee getBee(User user, UUID uuid) {
+        return user.getBees().stream()
+                .filter(b -> b.getUuid().equals(uuid))
+                .findFirst()
+                .orElse(null);
+    }
 
-        ModTransfer data = new ModTransfer()
+    private void createEntity() {
+        val nbt = new NBTTagCompound();
+        nbt.setString("beeswarm", type.name().toLowerCase());
+        val texture = ItemModifier
+                .modifier(new ItemStack(Material.STONE))
+                .nbt(nbt)
+                .get();
+
+        val data = new ModTransfer()
                 .writeUUID(uuid)
                 .writeItem(texture);
-
-        for (Treat value : Treat.values()) {
-            data.writeString(value.name());
-            data.writeInt(1);
-        }
 
         data.send("beeswarm:create_bee", user.getPlayer());
     }
@@ -87,41 +91,74 @@ public class Bee {
         else b = item.getBond();
 
         bond += b * amount;
+        levelUp();
     }
 
-    public void gather() {
+    private void levelUp() {
+        val key = LEVEL_BOND.floorEntry(bond).getKey();
+        if (key <= bond) {
+            gatherAmount += (int) (gatherAmount * 0.1);
+            productionAmount += (int) (productionAmount * 0.1);
+            level++;
+        }
+    }
 
+    public void gather(FlowerBlock fb) {
+        user.addPollen(fb, gatherAmount * user.getStats().get(Stats.BEE_POLLEN));
     }
 
     public long produce() {
         val stats = user.getStats();
 
-        return (long) ((type.getProductionAmount() + productionAmount) *
-                stats.get(Stats.CONVERT_RATE) * stats.get(Stats.HONEY_PER_POLLEN));
+        return (long) ((productionAmount) *
+                stats.get(Stats.CONVERT_RATE) *
+                stats.get(Stats.HONEY_PER_POLLEN));
     }
 
     public void createToken() {
-        long current = System.currentTimeMillis();
-        if (lastToken < current - 30 * 1_000) {
+        val abilities = type.getAbilities();
+        if ((abilities == null) || !user.isOnPollen()) return;
+
+        val current = System.currentTimeMillis();
+
+        val rate = user.getStats().get(Stats.BEE_ABILITY_RATE);
+        val random = 30 + new Random().nextInt(10);
+        val cooldown = random * 1_000 - 30 * 1_000 * rate;
+
+        if (lastToken < current - cooldown) {
             lastToken = current;
 
-            val abilities = type.getAbilities();
-            val ability = abilities[new Random().nextInt(abilities.length)];
+            val ability = Arrays.stream(abilities)
+                    .filter(a -> a.getType().equals(Ability.AbilityType.POLLEN))
+                    .findFirst()
+                    .orElse(null);
 
             new ModTransfer()
                     .writeUUID(uuid)
-                    .writeString(ability.getName())
+                    .writeString(ability.getTexture())
                     .send("beeswarm:create_t");
         }
     }
 
-    public void collectToken() {
+    public void collectToken(User user, ModTransfer data) {
+        val name = data.readString();
+        val ability = Arrays.stream(type.getAbilities())
+                .filter(a -> a.getTexture().equals(name))
+                .findFirst()
+                .orElse(null);
 
+        val loc = new Location(
+                user.getPlayer().getWorld(),
+                data.readDouble(),
+                data.readDouble(),
+                data.readDouble()
+        );
+
+        ability.activate(user, this, loc);
     }
 
-    @Thread(period = 1)
-    private static class Token extends BukkitRunnable {
-
+    @Thread(period = 20)
+    public static class Token extends BukkitRunnable {
         @Override
         public void run() {
             User.getUsers().values().forEach(u -> u.getBees().forEach(Bee::createToken));

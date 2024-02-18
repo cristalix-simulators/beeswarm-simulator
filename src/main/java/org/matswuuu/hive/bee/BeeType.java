@@ -23,14 +23,14 @@ public enum BeeType {
         new HashMap<Stats, Double>(){{
             put(Stats.BOMB_POLLEN, 0.15);
         }},
-        new Class[]{Bomb.class}
+        new Ability[]{new Bomb()}
     ),
 
     STUBBORN("Упрямая", Color.COLORLESS, Rarity.RARE, 2, 25, 2,
         new HashMap<Stats, Double>(){{
             put(Stats.BEE_ABILITY_RATE, 0.2);
         }},
-        new Class[]{PollenMark.class}
+        new Ability[]{new PollenMark()}
     )
     ;
 
@@ -42,10 +42,10 @@ public enum BeeType {
     private final int damage;
     private final HashMap<Stats, Double> giftedBonus;
 
-    private Class<? extends Ability>[] abilities;
+    private Ability[] abilities;
 
     BeeType(String name, Color color, Rarity rarity, int gatherAmount, int productionAmount,
-            int damage, HashMap<Stats, Double> giftedBonus, Class<? extends Ability>[] abilities) {
+            int damage, HashMap<Stats, Double> giftedBonus, Ability[] abilities) {
         this(name, color, rarity, gatherAmount, productionAmount, damage, giftedBonus);
         this.abilities = abilities;
     }

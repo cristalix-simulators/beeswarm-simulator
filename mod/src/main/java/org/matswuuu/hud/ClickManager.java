@@ -1,15 +1,13 @@
-package org.matswuuu;
+package org.matswuuu.hud;
 
-import dev.xdark.clientapi.entity.EntityPlayerSP;
-import dev.xdark.clientapi.event.block.BlockLeftClick;
 import dev.xdark.clientapi.event.input.MousePress;
+import org.matswuuu.hud.Effects;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.util.ModTransfer;
 
 import java.util.concurrent.TimeUnit;
-import java.util.concurrent.atomic.AtomicBoolean;
 
-public class Click {
+public class ClickManager {
     private static boolean clicked = false;
     private static int cooldown;
 

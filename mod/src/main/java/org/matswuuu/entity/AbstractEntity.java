@@ -41,16 +41,16 @@ public abstract class AbstractEntity {
 
     public boolean moveTo(Entity targetEntity) {
         loc = getEntityV3(entity);
-        V3 targetV3 = getEntityV3(targetEntity);
+        val targetV3 = getEntityV3(targetEntity);
 
-        V3 vector = loc.clone().subtract(targetV3).normalize().multiply(speed);
+        val vector = loc.clone().subtract(targetV3).normalize().multiply(speed);
         vector.add(loc);
 
-        float yaw = getYaw(loc, targetV3);
+        val yaw = getYaw(loc, targetV3);
         entity.setYaw(yaw);
         entity.setRotationYawHead(yaw);
 
-        boolean intersects = entity.getEntityBoundingBox().intersects(targetEntity.getEntityBoundingBox());
+        val intersects = entity.getEntityBoundingBox().intersects(targetEntity.getEntityBoundingBox());
         if (intersects) return true;
 
         entity.teleport(vector.getX(), vector.getY(), vector.getZ());
@@ -59,21 +59,21 @@ public abstract class AbstractEntity {
     }
 
     public boolean moveTo(V3 targetV3) {
-        double x = targetV3.getX();
-        double y = targetV3.getY();
-        double z = targetV3.getZ();
+        val x = targetV3.getX();
+        val y = targetV3.getY();
+        val z = targetV3.getZ();
 
-        AxisAlignedBB box = AxisAlignedBB.of(x, y, z, x, y, z);
+        val box = AxisAlignedBB.of(x, y, z, x, y, z);
         loc = getEntityV3(entity);
 
-        V3 vector = loc.clone().subtract(targetV3).normalize().multiply(speed);
+        val vector = loc.clone().subtract(targetV3).normalize().multiply(speed);
         vector.add(loc);
 
-        float yaw = getYaw(loc, targetV3);
+        val yaw = getYaw(loc, targetV3);
         entity.setYaw(yaw);
         entity.setRotationYawHead(yaw);
 
-        boolean intersects = entity.getEntityBoundingBox().intersects(box);
+        val intersects = entity.getEntityBoundingBox().intersects(box);
         if (intersects) return true;
 
         entity.teleport(vector.getX(), vector.getY(), vector.getZ());
@@ -82,8 +82,8 @@ public abstract class AbstractEntity {
     }
 
     protected static float getYaw(V3 v1, V3 v2) {
-        double dx = v1.getX() - v2.getX();
-        double dz = v1.getZ() - v2.getZ();
+        val dx = v1.getX() - v2.getX();
+        val dz = v1.getZ() - v2.getZ();
         return (float) (Math.atan2(dx, -dz) / Math.PI * 180.0);
     }
 

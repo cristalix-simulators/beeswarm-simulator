@@ -1,16 +1,12 @@
 package org.matswuuu.item.ingredients;
 
 import lombok.Getter;
-import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.meta.ItemMeta;
 import org.matswuuu.item.Item;
 
-import java.util.Arrays;
 import java.util.HashMap;
-import java.util.Objects;
 
 @Getter
-public enum CraftableItem implements Item {
+public enum CraftableItem implements Craftable {
     MOON_CHARM("Полумесяц",
             new HashMap<Item, Integer>(){{
               put(Treat.PINEAPPLE, 20);

@@ -7,6 +7,10 @@ import org.matswuuu.item.ingredients.CraftableItem;
 import org.matswuuu.item.ingredients.Egg;
 import org.matswuuu.item.ingredients.Treat;
 import org.matswuuu.item.shopItem.armor.Bag;
+import org.matswuuu.item.shopItem.armor.Belt;
+import org.matswuuu.item.shopItem.armor.Boots;
+import org.matswuuu.item.shopItem.armor.Hat;
+import org.matswuuu.item.shopItem.sprinkler.Sprinkler;
 import org.matswuuu.item.shopItem.tool.Tool;
 
 import java.util.ArrayList;
@@ -15,7 +19,7 @@ import java.util.List;
 import java.util.Objects;
 
 public interface Item {
-    String name = null;
+    String name = "";
     ItemStack itemStack = null;
     String description = "";
 
@@ -36,7 +40,13 @@ public interface Item {
             addAll(Arrays.asList(CraftableItem.values()));
 
             addAll(Arrays.asList(Tool.values()));
+
+            addAll(Arrays.asList(Sprinkler.values()));
+
+            addAll(Arrays.asList(Hat.values()));
             addAll(Arrays.asList(Bag.values()));
+            addAll(Arrays.asList(Belt.values()));
+            addAll(Arrays.asList(Boots.values()));
         }};
 
         return values.stream()

@@ -1,4 +1,4 @@
-package org.matswuuu;
+package org.matswuuu.item.shopItem;
 
 import lombok.Getter;
 import lombok.val;
@@ -35,7 +35,7 @@ public enum Shop {
         this.name = name;
         this.worlds = worlds;
 
-        INpcModule npcModule = Wada.get().getNpcModule();
+        val npcModule = Wada.get().getNpcModule();
         npcModule.createGlobalNpc(
                 new Location(worlds.getWorld(), x, y, z),
                 "Продавец",
@@ -47,13 +47,13 @@ public enum Shop {
     }
 
     public void open(Player player, int index) {
-        User user = User.getUser(player);
-        ShopItem item = items.get(index);
+        val user = User.getUser(player);
+        val item = items.get(index);
 
         player.teleport(item.getLocation());
 
-        String buttonName = user.getItems().containsKey(item) ? "Экипироовать" : "Купить";
-        ModTransfer data = new ModTransfer()
+        val buttonName = user.getItems().containsKey(item) ? "Экипироовать" : "Купить";
+        val data = new ModTransfer()
                 .writeString(name())
                 .writeString(buttonName)
                 .writeInt(index)
@@ -61,8 +61,8 @@ public enum Shop {
                 .writeString(item.getDescription())
                 .writeString(Utils.format(item.getPrice()));
 
-        StringBuilder stats = new StringBuilder();
-        for (Map.Entry<Stats, Double> entry : item.getStats().entrySet()) {
+        val stats = new StringBuilder();
+        for (val entry : item.getStats().entrySet()) {
             stats
                 .append("§7")
                 .append(entry.getKey().getName())
@@ -81,17 +81,17 @@ public enum Shop {
     }
 
     public void scroll(Player player, ModTransfer data) {
-        int index = data.readInt();
+        val index = data.readInt();
 
-        int size = items.size();
+        val size = items.size();
         if (index == size) open(player, 0);
         else if (index < 0) open(player, size - 1);
         else open(player, index);
     }
 
     public void buy(Player player, ModTransfer data) {
-        User user = User.getUser(player);
-        int index = data.readInt();
+        val user = User.getUser(player);
+        val index = data.readInt();
 
         items.get(index).buy(user);
     }

@@ -1,9 +1,9 @@
 package org.matswuuu.item.shopItem;
 
+import lombok.val;
 import me.func.mod.Anime;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
-import org.matswuuu.Shop;
 import org.matswuuu.item.Item;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
@@ -41,8 +41,8 @@ public interface ShopItem extends Item {
     void unequip(User user);
 
     default void buy(User user) {
-        Player player = user.getPlayer();
-        HashMap<Item, Integer> items = user.getItems();
+        val player = user.getPlayer();
+        val items = user.getItems();
 
         if (items.containsKey(this)) {
             equip(user);

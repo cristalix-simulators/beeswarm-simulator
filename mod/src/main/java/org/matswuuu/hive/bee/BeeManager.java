@@ -3,35 +3,37 @@ package org.matswuuu.hive.bee;
 import dev.xdark.clientapi.entity.EntityPlayerSP;
 import dev.xdark.clientapi.event.lifecycle.GameLoop;
 import lombok.Getter;
+import lombok.val;
+import lombok.var;
 import org.matswuuu.hive.bee.token.BeeToken;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.util.ModTransfer;
 import ru.cristalix.enginex.util.V3;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.UUID;
+import java.util.*;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.CopyOnWriteArraySet;
 import java.util.concurrent.TimeUnit;
 
 public class BeeManager {
-    private static final int POLLEN_ID = 35;
+    private static final List<Integer> POLLEN_ID = Arrays.asList(2, 35);
     @Getter
     private static final ArrayList<BeeEntity> bees = new ArrayList<>();
     @Getter
-    private static final HashSet<BeeToken> tokens = new HashSet<>();
+    private static final Set<BeeToken> tokens = new CopyOnWriteArraySet<>();
     @Getter
-    private static final ArrayList<V3> blocks = new ArrayList<>();
+    private static final List<V3> blocks = new CopyOnWriteArrayList<>();
 
     private static boolean converting = false;
 
     public static void initialize() {
         Enginex.registerEvent(GameLoop.class, event -> {
-            EntityPlayerSP player = Enginex.getPlayer();
-            int bId = getBlockId(player.getX(), player.getY() - 1, player.getZ());
+            val player = Enginex.getPlayer();
+            val bId = getBlockId(player.getX(), player.getY() - 1, player.getZ());
 
             bees.forEach(b -> {
                 if (converting) b.convert();
-                else if (bId == POLLEN_ID) b.gather();
+                else if (POLLEN_ID.contains(bId)) b.gather();
                 else {
                     if (b.stopGather()) b.gather();
                     else b.follow();
@@ -41,40 +43,39 @@ public class BeeManager {
             tokens.forEach(t -> {
                 t.rotate();
 
-                if (t.getEntity().getEntityBoundingBox().intersects(player.getEntityBoundingBox())) {
+                if (t.getEntity().getEntityBoundingBox().intersects(player.getEntityBoundingBox()))
                     t.onCollision();
-                }
             });
         });
 
         // получаем блоки в радиусе, чтобы потом посадить на них пчел
         Enginex.getClientApi().syncExecutorService().scheduleAtFixedRate(() -> {
             bees.forEach(b -> {
-                EntityPlayerSP player = Enginex.getPlayer();
-                double px = player.getX();
-                double py = player.getY();
-                double pz = player.getZ();
+                val player = Enginex.getPlayer();
+                val px = player.getX();
+                var py = player.getY();
+                val pz = player.getZ();
 
-                int bId = getBlockId(px, py, pz);
+                var bId = getBlockId(px, py, pz);
                 while (bId == 0) {
                     py--;
                     bId = getBlockId(px, py, pz);
                 }
 
-                int radius = 5;
-                V3 loc1 = new V3(px + radius, py, pz + radius);
-                V3 loc2 = new V3(px - radius, py, pz - radius);
+                val radius = 5;
+                val loc1 = new V3(px + radius, py, pz + radius);
+                val loc2 = new V3(px - radius, py, pz - radius);
 
-                double topX = Math.max(loc1.getX(), loc2.getX());
-                double botX = Math.min(loc1.getX(), loc2.getX());
+                val topX = Math.max(loc1.getX(), loc2.getX());
+                val botX = Math.min(loc1.getX(), loc2.getX());
 
-                double topZ = Math.max(loc1.getZ(), loc2.getZ());
-                double botZ = Math.min(loc1.getZ(), loc2.getZ());
+                val topZ = Math.max(loc1.getZ(), loc2.getZ());
+                val botZ = Math.min(loc1.getZ(), loc2.getZ());
 
                 blocks.clear();
                 for (double x = botX; x <= topX; x++) {
                     for (double z = botZ; z <= topZ; z++) {
-                        if (getBlockId(x, py, z) == POLLEN_ID) blocks.add(new V3(x, py, z));
+                        if (POLLEN_ID.contains(getBlockId(x, py, z))) blocks.add(new V3(x, py, z));
                     }
                 }
             });
@@ -89,11 +90,11 @@ public class BeeManager {
     }
 
     public static void createToken(ModTransfer data) {
-        UUID uuid = data.readUUID();
-        BeeEntity bee = bees.stream()
-                .filter(b -> b.getUuid() == uuid)
+        val uuid = data.readUUID();
+        val bee = bees.stream()
+                .filter(b -> b.getUuid().equals(uuid))
                 .findFirst()
-                .orElseGet(null);
+                .orElse(null);
 
         bee.createToken(data.readString());
     }

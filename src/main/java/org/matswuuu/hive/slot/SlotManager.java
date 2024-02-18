@@ -1,5 +1,6 @@
 package org.matswuuu.hive.slot;
 
+import lombok.val;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
@@ -39,16 +40,16 @@ public class SlotManager {
     }
 
     public static void openSlot(Player player, ModTransfer data) {
-        User user = User.getUser(player);
+        val user = User.getUser(player);
 
-        UUID slotUUID = data.readUUID();
-        Bee bee = user.getBees().stream()
+        val slotUUID = data.readUUID();
+        val bee = user.getBees().stream()
                 .filter(b -> b.getUuid().equals(slotUUID))
                 .findFirst()
                 .orElse(null);
 
         if (bee == null) {
-            ModTransfer outData = new ModTransfer()
+            val outData = new ModTransfer()
                     .writeUUID(slotUUID);
 
             user.getItems().forEach((item, amount) -> {
@@ -60,7 +61,7 @@ public class SlotManager {
 
             outData.send("beeswarm:empty_slot", player);
         } else {
-            ModTransfer outData = new ModTransfer()
+            val outData = new ModTransfer()
                     .writeUUID(slotUUID)
                     .writeString(bee.getType().name())
                     .writeString(bee.getType().getName())

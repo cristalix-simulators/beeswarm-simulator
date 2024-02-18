@@ -1,6 +1,7 @@
 package org.matswuuu.hive.slot;
 
 import lombok.val;
+import org.matswuuu.Mod;
 import org.matswuuu.utils.Item;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.util.*;
@@ -26,9 +27,9 @@ public abstract class SlotGui extends GuiScreen {
     protected CarvedRectangle setItemButtons(ModTransfer data, CarvedRectangle bgRectangle) {
         val items = new LinkedHashMap<String, Integer>();
 
-        while (data.getBuffer().capacity() > 0) {
-            String itemName = data.readString();
-            double amount = data.readDouble();
+        while (data.getBuffer().nioBuffer().limit() > 0) {
+            val itemName = data.readString();
+            val amount = data.readDouble();
 
             items.put(itemName, (int) amount);
         }
@@ -38,7 +39,7 @@ public abstract class SlotGui extends GuiScreen {
             for (int x = 230; x < 230 + 70 * 5; x += 70) {
                 if (count == items.size()) break;
 
-                String itemName = (String) items.keySet().toArray()[count];
+                val itemName = (String) items.keySet().toArray()[count];
 
                 Item item;
                 try {
@@ -47,8 +48,8 @@ public abstract class SlotGui extends GuiScreen {
                     continue;
                 }
 
-                Image imageButton = new Image();
-                Button button = (Button) new Button(ButtonColor.BLUE)
+                val imageButton = new Image();
+                val button = (Button) new Button(ButtonColor.BLUE)
                         .setSize(new V3(60, 60))
                         .setPos(new V3(x, y))
                         .setTooltip(item.getName())
@@ -67,15 +68,15 @@ public abstract class SlotGui extends GuiScreen {
     private void clickHiveItem(UUID uuid, Item item, int amount) {
         close();
 
-        GuiScreen amountScreen = new GuiScreen();
+        val amountScreen = new GuiScreen();
 
-        Button confirmButton = (Button) new Button("Подтвердить", ButtonColor.GREEN)
+        val confirmButton = (Button) new Button("Подтвердить", ButtonColor.GREEN)
                 .setSize(new V3(250, 40))
                 .setPos(new V3(0, -15))
                 .setOrigin(Relative.BOTTOM)
                 .setAlign(Relative.BOTTOM);
 
-        CarvedRectangle bgRectangle = (CarvedRectangle) new CarvedRectangle(8)
+        val bgRectangle = (CarvedRectangle) new CarvedRectangle(8)
                 .setSize(new V3(400, 150))
                 .setOrigin(Relative.CENTER)
                 .setAlign(Relative.CENTER)
@@ -83,7 +84,7 @@ public abstract class SlotGui extends GuiScreen {
                 .addChild(cancelButton, confirmButton);
 
         if (item.getType() == Item.Type.TREAT) {
-            Input input = (Input) new Input()
+            val input = (Input) new Input()
                     .setFilter("0123456789")
                     .setPlaceHolder("Количество §c(" + amount + ")")
                     .setSize(new V3(250, 40))

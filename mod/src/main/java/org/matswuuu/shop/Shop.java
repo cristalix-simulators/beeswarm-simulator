@@ -22,51 +22,49 @@ public class Shop extends GuiScreen {
     public Shop(ModTransfer data) {
         Enginex.getGameSettings().setThirdPersonView(0);
 
-        EntityPlayerSP player = Enginex.getPlayer();
-
         setAlpha(0.2);
         open();
 
         shop = data.readString();
-        String buttonName = data.readString();
-        int index = data.readInt();
+        val buttonName = data.readString();
+        val index = data.readInt();
 
-        CarvedRectangle infoRectangle = (CarvedRectangle) new CarvedRectangle(5)
+        val infoRectangle = (CarvedRectangle) new CarvedRectangle(5)
                 .setSize(new V3(240, 300))
                 .setPos(new V3(-20, -40))
                 .setColor(Palette.GREY_DARK.alpha(0.62))
                 .setOriginAndAlign(Relative.RIGHT);
 
-        Text labelText = (Text) new Text("§l" + data.readString())
+        val labelText = (Text) new Text("§l" + data.readString())
                 .setPos(new V3(0, 15))
                 .setOriginAndAlign(Relative.TOP);
 
-        Text infoText = (Text) new Text(data.readString())
+        val infoText = (Text) new Text(data.readString())
                 .setAutoSkip(240)
                 .setPos(new V3(0, 60))
                 .setOriginAndAlign(Relative.TOP);
 
-        Text priceText = (Text) new Text("§6" + data.readString())
+        val priceText = (Text) new Text("§6" + data.readString())
                 .setPos(new V3(0, 40))
                 .setOriginAndAlign(Relative.TOP);
 
-        Text descriptionText = (Text) new Text(data.readString())
+        val descriptionText = (Text) new Text(data.readString())
                 .setAutoSkip(240)
                 .setLineHeight(20)
                 .setPos(new V3(0, 150))
                 .setOriginAndAlign(Relative.TOP);
 
         int i = 0;
-        while (data.getBuffer().capacity() > 0) {
-             String itemName = data.readString().toLowerCase();
-             int amount = data.readInt();
+        while (data.getBuffer().nioBuffer().limit() > 0) {
+            val itemName = data.readString().toLowerCase();
+            val amount = data.readInt();
 
-             Text amountText = (Text) new Text()
+            val amountText = (Text) new Text()
                     .setValue(String.valueOf(amount))
                     .setOriginAndAlign(Relative.BOTTOM_RIGHT);
 
-             ResourceLocation rl = ResourceLocation.of("minecraft", "mcpatcher/cit/items/" + itemName + ".png");
-             Image image = (Image) new Image(rl)
+            val rl = ResourceLocation.of("minecraft", "mcpatcher/cit/items/" + itemName + ".png");
+            val image = (Image) new Image(rl)
                     .setSize(new V3(50, 50))
                     .setPos(new V3(15 + 60 * i, -15))
                     .setOriginAndAlign(Relative.BOTTOM_LEFT)
@@ -80,25 +78,25 @@ public class Shop extends GuiScreen {
         infoRectangle.addChild(labelText, infoText, priceText, descriptionText);
 
 
-        Button closeButton = (Button) new Button("Закрыть")
+        val closeButton = (Button) new Button("Закрыть")
                 .setPos(new V3(0, -80))
                 .setColor(Palette.RED)
                 .setOriginAndAlign(Relative.BOTTOM);
         closeButton.onLeftClick(e -> close());
 
-        Button previousButton = (Button) new Button("\uE42F")
+        val previousButton = (Button) new Button("\uE42F")
                 .setPos(new V3(-130, -130))
                 .setColor(Palette.BLUE)
                 .setOriginAndAlign(Relative.BOTTOM);
         previousButton.onLeftClick(e -> send(index - 1));
 
-        Button nextButton = (Button) new Button("\uE430")
+        val nextButton = (Button) new Button("\uE430")
                 .setPos(new V3(130, -130))
                 .setColor(Palette.BLUE)
                 .setOriginAndAlign(Relative.BOTTOM);
         nextButton.onLeftClick(e -> send(index + 1));
 
-        Button buyButton = (Button) new Button(buttonName)
+        val buyButton = (Button) new Button(buttonName)
                 .setPos(new V3(0, -130))
                 .setColor(Palette.GREEN)
                 .setOriginAndAlign(Relative.BOTTOM);
@@ -111,9 +109,7 @@ public class Shop extends GuiScreen {
         });
 
         Overlay.add(closeButton, previousButton, nextButton, buyButton, infoRectangle);
-        onClose(e -> {
-                Overlay.remove(previousButton, nextButton, buyButton, closeButton, infoRectangle);
-        });
+        onClose(e -> Overlay.remove(previousButton, nextButton, buyButton, closeButton, infoRectangle));
     }
 
     private void send(int index) {

@@ -1,6 +1,7 @@
 package org.matswuuu;
 
 import lombok.Getter;
+import lombok.val;
 import me.func.mod.Anime;
 import me.func.mod.Kit;
 import me.func.mod.conversation.ModLoader;
@@ -14,7 +15,7 @@ import org.matswuuu.annotations.Event;
 import org.matswuuu.annotations.Thread;
 import org.matswuuu.events.PlayerBeeSwarmLoaded;
 import org.matswuuu.field.Field;
-import org.matswuuu.hive.slot.SlotManager;
+import org.matswuuu.item.shopItem.Shop;
 import org.matswuuu.item.shopItem.armor.Bag;
 import org.matswuuu.item.shopItem.armor.Belt;
 import org.matswuuu.item.shopItem.armor.Boots;
@@ -39,7 +40,7 @@ public class Main extends JavaPlugin {
     public void onEnable() {
         instance = this;
 
-        Wada wada = Wada.initialize(this);
+        val wada = Wada.initialize(this);
 
         ModTransfer.registerChannel("beeswarm:loaded", (p, data) -> new PlayerBeeSwarmLoaded(p).callEvent());
 
@@ -63,20 +64,20 @@ public class Main extends JavaPlugin {
     }
 
     private void initializeEnums() {
-        Tool tool = Tool.SCOOPER;
-        Sprinkler sprinkler = Sprinkler.BASIC;
-        Bag bag = Bag.JAR;
-        Hat hat = Hat.HELMET;
-        Belt belt = Belt.BELT_POCKET;
-        Boots boots = Boots.BASIC_BOOTS;
+        val tool = Tool.SCOOPER;
+        val sprinkler = Sprinkler.BASIC;
+        val bag = Bag.JAR;
+        val hat = Hat.HELMET;
+        val belt = Belt.BELT_POCKET;
+        val boots = Boots.BASIC_BOOTS;
 
-        Field sunflower = Field.SUNFLOWER;
-        Worlds start = Worlds.START;
-        Shop shop = Shop.NOOB_SHOP;
+        val sunflower = Field.SUNFLOWER;
+        val start = Worlds.START;
+        val shop = Shop.NOOB_SHOP;
     }
 
     private void registerEvents() {
-        PluginManager pm = getServer().getPluginManager();
+        val pm = getServer().getPluginManager();
 
         reflections.getTypesAnnotatedWith(Event.class).forEach(c -> {
             try {
@@ -88,7 +89,7 @@ public class Main extends JavaPlugin {
     private void registerCommands() {
         reflections.getTypesAnnotatedWith(Cmd.class).forEach(c -> {
             try {
-                Cmd cmd = c.getAnnotation(Cmd.class);
+                val cmd = c.getAnnotation(Cmd.class);
 
                 getCommand(cmd.name()).setExecutor((CommandExecutor) c.newInstance());
             } catch (InstantiationException | IllegalAccessException ignore) {}
@@ -98,11 +99,23 @@ public class Main extends JavaPlugin {
     private void startThreads() {
         reflections.getTypesAnnotatedWith(Thread.class).forEach(c -> {
             try {
-                BukkitRunnable runnable = (BukkitRunnable) c.newInstance();
-                Thread thread = c.getAnnotation(Thread.class);
+                val runnable = (BukkitRunnable) c.newInstance();
+                val thread = c.getAnnotation(Thread.class);
 
                 runnable.runTaskTimer(this, thread.delay(), thread.period());
             } catch (InstantiationException | IllegalAccessException ignore) {}
         });
     }
+
+    /*
+    todo:
+        mods + bosses,
+        sprouts,
+        goo,
+        boosters,
+        usable items,
+        blender,
+        amulets,
+        boards
+     */
 }

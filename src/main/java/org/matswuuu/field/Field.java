@@ -74,20 +74,20 @@ public enum Field {
         this.colors = colors;
         this.mobs = new ArrayList<>();
 
-        World world = worlds.getWorld();
-        Location loc1 = new Location(world, pos1[0], pos1[1], pos1[2]);
-        Location loc2 = new Location(world, pos2[0], pos2[1], pos2[2]);
+        val world = worlds.getWorld();
+        val loc1 = new Location(world, pos1[0], pos1[1], pos1[2]);
+        val loc2 = new Location(world, pos2[0], pos2[1], pos2[2]);
 
-        List<Map.Entry<FlowerColor, Integer>> list = new ArrayList<>(colors.entrySet());
+        val list = new ArrayList<>(colors.entrySet());
         list.sort(Comparator.comparingInt(Map.Entry::getValue));
 
-        Random random = new Random();
+        val random = new Random();
 
         Utils.getVolume(loc1, loc2).forEach( l -> {
             FlowerColor color = null;
 
             while (color == null) {
-                for (Map.Entry<FlowerColor, Integer> entry : list) {
+                for (val entry : list) {
                     int value = entry.getValue();
                     int chance = random.nextInt(100);
 
@@ -146,7 +146,7 @@ public enum Field {
     public static class Updater extends BukkitRunnable {
         @Override
         public void run() {
-            for (Field field : Field.values()) {
+            for (val field : Field.values()) {
                 field.getArea().forEach(FlowerBlock::increase);
             }
         }

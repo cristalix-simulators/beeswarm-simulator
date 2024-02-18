@@ -1,10 +1,13 @@
 package org.matswuuu.item.ingredients;
 
 import lombok.Getter;
+import lombok.val;
+import org.apache.commons.lang3.tuple.Triple;
 import org.matswuuu.hive.bee.BeeType;
 import org.matswuuu.item.Item;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 import static kotlin.random.RandomKt.Random;
 
@@ -24,12 +27,11 @@ public enum Egg implements Item {
     }
 
     public BeeType hatch() {
-        List<BeeType> types = new ArrayList<>();
-        for (BeeType v : BeeType.values()) {
-            if (v.getRarity().equals(rarity)) types.add(v);
-        }
+        val types = Arrays.stream(BeeType.values())
+                .filter(b -> b.getRarity().equals(rarity))
+                .collect(Collectors.toList());
 
-        Random random = new Random();
+        val random = new Random();
         return types.get(random.nextInt(types.size()));
     }
 }

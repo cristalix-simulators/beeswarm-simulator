@@ -4,21 +4,19 @@ import lombok.Getter;
 import lombok.val;
 import me.func.mod.Anime;
 import org.bukkit.Bukkit;
-import org.bukkit.Effect;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.Main;
-import org.matswuuu.Shop;
+import org.matswuuu.item.shopItem.Shop;
 import org.matswuuu.field.Field;
 import org.matswuuu.field.FlowerBlock;
 import org.matswuuu.item.shopItem.ShopItem;
 import org.matswuuu.user.Badge;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.Utils;
-import org.matswuuu.utils.Worlds;
 import ru.cristalix.wada.util.ModTransfer;
 
 import java.util.*;
@@ -77,17 +75,17 @@ public enum Sprinkler implements ShopItem {
     }
 
     public static void use(Player player, ModTransfer data) {
-        User user = User.getUser(player);
-        Sprinkler sprinkler = (Sprinkler) user.getEquipment().get(User.Equipment.SPRINKLER);
+        val user = User.getUser(player);
+        val sprinkler = (Sprinkler) user.getEquipment().get(User.Equipment.SPRINKLER);
 
         if (sprinkler == null) {
             Anime.killboardMessage(player, "§cУ Вас нет разбрызгивателя");
             return;
         }
 
-        Location pLoc = player.getLocation();
-        Block block = pLoc.getBlock();
-        FlowerBlock fb = Field.getBlock(pLoc.clone().add(0, -1, 0).getBlock());
+        val pLoc = player.getLocation();
+        val block = pLoc.getBlock();
+        val fb = Field.getBlock(pLoc.clone().add(0, -1, 0).getBlock());
 
         if (fb == null) {
             Anime.killboardMessage(player, "§cВы должны находиться на полe");
@@ -97,7 +95,7 @@ public enum Sprinkler implements ShopItem {
         if (sprinkler.getActive().containsKey(user)) {
             val sprinklers = sprinkler.getActive().get(user);
 
-            for (Block b : sprinklers) {
+            for (val b : sprinklers) {
                 if (b.getLocation().distanceSquared(block.getLocation()) < 49) {
                     Anime.killboardMessage(player, "§cСлишком близко!");
                     return;
@@ -142,12 +140,12 @@ public enum Sprinkler implements ShopItem {
         @Override
         public void run() {
             active.values().forEach(blocks -> blocks.forEach(sprinkler -> {
-                Block mid = sprinkler.getLocation().getBlock();
-                Location loc1 = mid.getRelative(radius,-1, radius).getLocation();
-                Location loc2 = mid.getRelative(-radius,-1, -radius).getLocation();
+                val mid = sprinkler.getLocation().getBlock();
+                val loc1 = mid.getRelative(radius,-1, radius).getLocation();
+                val loc2 = mid.getRelative(-radius,-1, -radius).getLocation();
 
                 Utils.getVolume(loc1, loc2).forEach(l -> {
-                    FlowerBlock fb = Field.getBlock(l.getBlock());
+                    val fb = Field.getBlock(l.getBlock());
 
                     if (fb != null) {
                         Bukkit.getOnlinePlayers().forEach(p -> {

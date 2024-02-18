@@ -1,5 +1,6 @@
 package org.matswuuu.hive.slot;
 
+import lombok.val;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.util.*;
 
@@ -9,7 +10,7 @@ public class EmptySlot extends SlotGui {
 
         uuid = data.readUUID();
 
-        CarvedRectangle bgRectangle = (CarvedRectangle) new CarvedRectangle(8)
+        val bgRectangle = (CarvedRectangle) new CarvedRectangle(8)
                 .setSize(new V3(200, 100))
                 .setOrigin(Relative.CENTER)
                 .setAlign(Relative.CENTER)

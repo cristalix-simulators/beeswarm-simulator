@@ -1,5 +1,6 @@
 package org.matswuuu.hive.slot;
 
+import lombok.val;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.util.*;
@@ -9,8 +10,8 @@ public class BeeSlot extends SlotGui {
         cancelButton.onLeftClick(e -> close());
 
         uuid = data.readUUID();
-        String typeName = data.readString();
-        String name = data.readString();
+        val typeName = data.readString();
+        val name = data.readString();
 
         Enginex.getTextureManager().loadTextureFromUrl(
                 "https://storage.c7x.dev/falmer/test_ui/image0.png",
@@ -18,19 +19,19 @@ public class BeeSlot extends SlotGui {
                 "c891ae3deae19b95e50ad0200341ccd2b131d47b"
         );
 
-        Image beeImage = (Image) new Image("textures/test_ui/image0.png")
+        val beeImage = (Image) new Image("textures/test_ui/image0.png")
                 .setSize(new V3(130, 130))
                 .setPos(new V3(20, 20))
                 .setOrigin(Relative.TOP_LEFT)
                 .setAlign(Relative.TOP_LEFT);
 
-//        Text beeTypeText = (Text) new Text("§7Тип: §c" + typeName)
+//        val beeTypeText = (Text) new Text("§7Тип: §c" + typeName)
 //                .setLineHeight(25)
 //                .setOrigin(Relative.TOP_LEFT)
 //                .setAlign(Relative.TOP_LEFT)
 //                .setPos(new V3(20, 20));
 
-        String[] text = new String[]{
+        val text = new String[]{
                 "§7Урон: §c" + data.readInt(),
                 "§7Добыча: §c" + data.readInt(),
                 "§7Конвертация: §c" + data.readInt(),
@@ -38,13 +39,13 @@ public class BeeSlot extends SlotGui {
                 "§7Насыщенность: \n§c" + data.readDouble(),
                 "§7Одарённая: §c" + (data.readBoolean() ? "да" : "нет")
         };
-        Text beeInfoText = (Text) new Text(text)
+        val beeInfoText = (Text) new Text(text)
                 .setLineHeight(25)
                 .setPos(new V3(20, -40))
                 .setOrigin(Relative.BOTTOM_LEFT)
                 .setAlign(Relative.BOTTOM_LEFT);
 
-        CarvedRectangle bgRectangle = (CarvedRectangle) new CarvedRectangle(8)
+        val bgRectangle = (CarvedRectangle) new CarvedRectangle(8)
                 .setSize(new V3(600, 370))
                 .setOrigin(Relative.CENTER)
                 .setAlign(Relative.CENTER)

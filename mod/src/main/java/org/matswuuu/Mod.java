@@ -3,7 +3,12 @@ package org.matswuuu;
 
 import org.matswuuu.hive.bee.BeeEntity;
 import org.matswuuu.hive.bee.BeeManager;
+import org.matswuuu.hive.bee.token.MarkManager;
 import org.matswuuu.hive.slot.SlotManager;
+import org.matswuuu.hud.ClickManager;
+import org.matswuuu.hud.Effects;
+import org.matswuuu.hud.HudManager;
+import org.matswuuu.hud.Statics;
 import org.matswuuu.particle.Particle;
 import org.matswuuu.shop.Shop;
 import ru.cristalix.clientapi.JavaMod;
@@ -12,16 +17,15 @@ import ru.cristalix.enginex.util.ModTransfer;
 
 public class Mod extends JavaMod {
     @Override
-    public void onLoad() {
-
-    }
+    public void onLoad() {}
 
     @Override
     public void asyncOnLoad() {
+        HudManager.initialize();
+        ClickManager.initialize();
         SlotManager.initialize();
         BeeManager.initialize();
-        Hud.initialize();
-        Click.initialize();
+        MarkManager.initialize();
 
         ModTransfer.registerChannel("beeswarm:create_slot", SlotManager::createSlot);
         ModTransfer.registerChannel("beeswarm:show_all", SlotManager::showAll);
@@ -29,10 +33,10 @@ public class Mod extends JavaMod {
         ModTransfer.registerChannel("beeswarm:open_slot", SlotManager::openSlot);
         ModTransfer.registerChannel("beeswarm:empty_slot", SlotManager::emptySlot);
 
-        ModTransfer.registerChannel("beeswarm:update_honey", Hud::updateHoney);
-        ModTransfer.registerChannel("beeswarm:update_pollen", Hud::updatePollen);
+        ModTransfer.registerChannel("beeswarm:update_honey", Statics::updateHoney);
+        ModTransfer.registerChannel("beeswarm:update_pollen", Statics::updatePollen);
 
-        ModTransfer.registerChannel("beeswarm:update_cd", Click::updateCooldown);
+        ModTransfer.registerChannel("beeswarm:update_cd", ClickManager::updateCooldown);
 
         ModTransfer.registerChannel("beeswarm:create_bee", BeeEntity::new);
         ModTransfer.registerChannel("beeswarm:create_t", BeeManager::createToken);
@@ -42,6 +46,8 @@ public class Mod extends JavaMod {
         ModTransfer.registerChannel("beeswarm:shop_open", Shop::new);
 
         ModTransfer.registerChannel("beeswarm:particle_s", Particle::spawnParticle);
+
+        ModTransfer.registerChannel("beeswarm:add_effect", Effects::addEffect);
 
         new ModTransfer().send("beeswarm:loaded");
     }

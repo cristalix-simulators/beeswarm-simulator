@@ -2,6 +2,8 @@ package org.matswuuu.hive;
 
 import lombok.Getter;
 import lombok.Setter;
+import lombok.val;
+import lombok.var;
 import me.func.mod.Anime;
 import me.func.protocol.world.GlowingPlace;
 import net.minecraft.server.v1_12_R1.EntityItemFrame;
@@ -24,7 +26,7 @@ public class Hive {
     public static GlowingPlace convertPlace;
 
     public static void convert(Player player) {
-        User user = User.getUser(player);
+        val user = User.getUser(player);
 
         if (user.getPollen() <= 0) {
             Anime.killboardMessage(player, "§cНет пыльцы.");
@@ -39,7 +41,7 @@ public class Hive {
     public static void stopConvert(Player player) {
         if (convertPlace == null) return;
 
-        Location convertLoc = new Location(
+        val convertLoc = new Location(
             Worlds.START.getWorld(),
             convertPlace.getX(),
             convertPlace.getY(),
@@ -56,10 +58,10 @@ public class Hive {
     }
 
     public static void finishConvert(Player player, ModTransfer data) {
-        User user = User.getUser(player);
-        UUID uuid = data.readUUID();
+        val user = User.getUser(player);
+        val uuid = data.readUUID();
 
-        Bee bee = user.getBees().stream()
+        val bee = user.getBees().stream()
                 .filter(b -> b.getUuid().equals(uuid))
                 .findFirst()
                 .orElse(null);
@@ -70,9 +72,9 @@ public class Hive {
                     .send("beeswarm:convert", player);
         }
 
-        long honey = bee.produce();
+        var honey = bee.produce();
+        val pollen = user.getPollen() - honey;
 
-        long pollen = user.getPollen() - honey;
         if (pollen < 1) {
             honey += pollen;
             user.setPollen(0);
