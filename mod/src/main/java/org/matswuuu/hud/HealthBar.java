@@ -29,7 +29,7 @@ public class HealthBar {
         healthBar.getText().setShadow(true);
 
         healthBar.onPreTick(e -> {
-            EntityPlayerSP player = Enginex.getPlayer();
+            val player = Enginex.getPlayer();
 
             val health = (int) player.getHealth();
             val maxHealth = player.getMaxHealth();

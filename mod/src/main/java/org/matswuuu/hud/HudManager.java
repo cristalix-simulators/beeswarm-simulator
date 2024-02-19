@@ -27,7 +27,6 @@ public class HudManager {
         Bind.initialize();
     }
 
-
     private static void test() {
         if (scroll != null) {
             Overlay.remove(scroll);

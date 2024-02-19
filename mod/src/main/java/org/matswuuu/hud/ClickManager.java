@@ -1,7 +1,6 @@
 package org.matswuuu.hud;
 
 import dev.xdark.clientapi.event.input.MousePress;
-import org.matswuuu.hud.Effects;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.util.ModTransfer;
 

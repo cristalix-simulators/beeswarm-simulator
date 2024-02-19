@@ -20,13 +20,13 @@ public class SlotManager {
     private static final Map<UUID, Slot> slots = new HashMap<>();
 
     public static void createSlot(Player player, int index) {
-        World world = Worlds.START.getWorld();
-        Location loc1 = new Location(world, -9, 101, 14);
-        Location loc2 = new Location(world, -13, 109, 14);
+        val world = Worlds.START.getWorld();
+        val loc1 = new Location(world, -9, 101, 14);
+        val loc2 = new Location(world, -13, 109, 14);
 
-        Location loc = Utils.getVolume(loc1, loc2).get(index);
-        UUID uuid = UUID.randomUUID();
-        Slot slot = new Slot(uuid, loc.getX(), loc.getY(), loc.getZ(), player.getUniqueId());
+        val loc = Utils.getVolume(loc1, loc2).get(index);
+        val uuid = UUID.randomUUID();
+        val slot = new Slot(uuid, loc.getX(), loc.getY(), loc.getZ(), player.getUniqueId());
 
         slots.put(uuid, slot);
     }
@@ -55,7 +55,8 @@ public class SlotManager {
             user.getItems().forEach((item, amount) -> {
                 if ((item instanceof Egg)) {
                     outData.writeString(((Enum<?>) item).name());
-                    outData.writeDouble((double) amount);
+                    outData.writeString(item.getName());
+                    outData.writeInt(amount);
                 }
             });
 
@@ -75,7 +76,8 @@ public class SlotManager {
             user.getItems().forEach((item, amount) -> {
                 if ((item instanceof Egg) || (item instanceof Treat)) {
                     outData.writeString(((Enum<?>) item).name());
-                    outData.writeDouble((double) amount);
+                    outData.writeString(item.getName());
+                    outData.writeInt(amount);
                 }
             });
 
@@ -84,25 +86,24 @@ public class SlotManager {
     }
 
     public static void hiveItem(Player player, ModTransfer data) {
-        User user = User.getUser(player);
+        val user = User.getUser(player);
 
-        UUID slotUUID = data.readUUID();
-        Bee bee = user.getBees().stream()
+        val slotUUID = data.readUUID();
+        val bee = user.getBees().stream()
                 .filter(b -> b.getUuid().equals(slotUUID))
                 .findFirst()
                 .orElse(null);
 
-        Item item  = Item.getItem(data.readString());
-        int amount = data.readInt();
+        val item  = Item.getItem(data.readString());
+        val amount = data.readInt();
 
         if (item instanceof Treat) bee.feed((Treat) item, amount);
         else if (item instanceof Egg) {
-            BeeType type = ((Egg) item).hatch();
+            val type = ((Egg) item).hatch();
 
             if (bee == null) new Bee(slotUUID, user, type);
             else bee.update(type);
-        };
-
+        }
 
         user.removeItem(item, amount);
     }

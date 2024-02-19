@@ -6,7 +6,7 @@ import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.hive.bee.token.MarkManager;
 import org.matswuuu.hive.slot.SlotManager;
 import org.matswuuu.hud.ClickManager;
-import org.matswuuu.hud.Effects;
+import org.matswuuu.hud.effects.Effects;
 import org.matswuuu.hud.HudManager;
 import org.matswuuu.hud.Statics;
 import org.matswuuu.particle.Particle;

@@ -1,8 +1,8 @@
 package org.matswuuu.hive.slot;
 
+import kotlin.Triple;
 import lombok.val;
 import org.matswuuu.Mod;
-import org.matswuuu.utils.Item;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.util.*;
 
@@ -25,13 +25,14 @@ public abstract class SlotGui extends GuiScreen {
     }
 
     protected CarvedRectangle setItemButtons(ModTransfer data, CarvedRectangle bgRectangle) {
-        val items = new LinkedHashMap<String, Integer>();
+        val items = new ArrayList<Triple<String, String, Integer>>();
 
         while (data.getBuffer().nioBuffer().limit() > 0) {
+            val item = data.readString();
             val itemName = data.readString();
-            val amount = data.readDouble();
+            val amount = data.readInt();
 
-            items.put(itemName, (int) amount);
+            items.add(new Triple<>(item, itemName, amount));
         }
 
         int count = 0;
@@ -39,23 +40,17 @@ public abstract class SlotGui extends GuiScreen {
             for (int x = 230; x < 230 + 70 * 5; x += 70) {
                 if (count == items.size()) break;
 
-                val itemName = (String) items.keySet().toArray()[count];
-
-                Item item;
-                try {
-                    item = Item.valueOf(itemName);
-                } catch (Exception ignore) {
-                    continue;
-                }
+                val itemData = items.get(count);
 
                 val imageButton = new Image();
                 val button = (Button) new Button(ButtonColor.BLUE)
                         .setSize(new V3(60, 60))
                         .setPos(new V3(x, y))
-                        .setTooltip(item.getName())
+                        .setTooltip(itemData.getSecond())
                         .addChild(imageButton);
 
-                button.onLeftClick(e -> clickHiveItem(uuid, item, items.get(itemName)));
+                button.onLeftClick(e ->
+                        clickHiveItem(uuid, itemData.getFirst(), itemData.getThird()));
 
                 bgRectangle.addChild(button);
                 count++;
@@ -65,10 +60,8 @@ public abstract class SlotGui extends GuiScreen {
         return bgRectangle;
     }
 
-    private void clickHiveItem(UUID uuid, Item item, int amount) {
+    private void clickHiveItem(UUID uuid, String item, int amount) {
         close();
-
-        val amountScreen = new GuiScreen();
 
         val confirmButton = (Button) new Button("Подтвердить", ButtonColor.GREEN)
                 .setSize(new V3(250, 40))
@@ -83,45 +76,36 @@ public abstract class SlotGui extends GuiScreen {
                 .setColor(Palette.BLUE.alpha(0.28))
                 .addChild(cancelButton, confirmButton);
 
-        if (item.getType() == Item.Type.TREAT) {
-            val input = (Input) new Input()
-                    .setFilter("0123456789")
-                    .setPlaceHolder("Количество §c(" + amount + ")")
-                    .setSize(new V3(250, 40))
-                    .setPos(new V3(0, 30))
-                    .setOrigin(Relative.TOP)
-                    .setAlign(Relative.TOP);
+        val input = (Input) new Input()
+                .setFilter("0123456789")
+                .setPlaceHolder("Количество §c(" + amount + ")")
+                .setSize(new V3(250, 40))
+                .setPos(new V3(0, 30))
+                .setOrigin(Relative.TOP)
+                .setAlign(Relative.TOP);
 
-            input.onTextChange((e, text) -> {
-                if (text.startsWith("0")) e.setText("1");
-                if (!text.isEmpty() && Integer.parseInt(text) > amount)
-                    e.setText(String.valueOf(amount));
-            });
+        input.onTextChange((e, text) -> {
+            if (text.startsWith("0")) e.setText("1");
+            if (!text.isEmpty() && Integer.parseInt(text) > amount)
+                e.setText(String.valueOf(amount));
+        });
 
-            confirmButton.onLeftClick(e -> {
-                if (input.getText().isEmpty()) return;
+        confirmButton.onLeftClick(e -> {
+            if (input.getText().isEmpty()) return;
 
-                close();
-                SlotGui.useHiveItem(uuid, item, Integer.parseInt(input.getText()));
-            });
+            close();
 
-            bgRectangle.addChild(input);
-        } else {
-            confirmButton.onLeftClick(e -> {
-                close();
-                SlotGui.useHiveItem(uuid, item, 1);
-            });
-        }
+            new ModTransfer()
+                    .writeUUID(uuid)
+                    .writeString(item)
+                    .writeInt(amount)
+                    .send("beeswarm:hive_item");
+        });
 
+        bgRectangle.addChild(input);
+
+        val amountScreen = new GuiScreen();
         amountScreen.addChild(bgRectangle);
         amountScreen.open();
-    }
-
-    public static void useHiveItem(UUID uuid, Item item, int amount) {
-        new ModTransfer()
-                .writeUUID(uuid)
-                .writeString(item.name())
-                .writeInt(amount)
-                .send("beeswarm:hive_item");
     }
 }

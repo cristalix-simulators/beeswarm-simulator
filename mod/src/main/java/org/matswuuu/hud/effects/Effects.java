@@ -1,4 +1,4 @@
-package org.matswuuu.hud;
+package org.matswuuu.hud.effects;
 
 import dev.xdark.clientapi.resource.ResourceLocation;
 import lombok.AllArgsConstructor;
@@ -33,8 +33,6 @@ public class Effects {
         });
 
         effects.computeIfAbsent(ability, k -> {
-            val count = effectRectangle.getChildCount();
-
             val text = (Text) new Text("1")
                     .setSize(new V3(15, 15))
                     .setPos(new V3(10, 10))
@@ -49,6 +47,8 @@ public class Effects {
             progressBar.getBar().setOutline(2.0).setColor(Palette.WHITE.alpha(0.3));
 
             val rl = ResourceLocation.of("minecraft", "mcpatcher/cit/abilities/" + ability + ".png");
+            val count = effectRectangle.getChildCount();
+
             val image = (Image) new Image(rl)
                     .setSize(new V3(35, 35))
                     .setPos(new V3(5 + count * 40, 5))
