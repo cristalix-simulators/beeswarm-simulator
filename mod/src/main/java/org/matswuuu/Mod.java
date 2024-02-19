@@ -49,6 +49,8 @@ public class Mod extends JavaMod {
 
         ModTransfer.registerChannel("beeswarm:add_effect", Effects::addEffect);
 
+        ModTransfer.registerChannel("beeswarm:create_mark", MarkManager::createMark);
+
         new ModTransfer().send("beeswarm:loaded");
     }
 }

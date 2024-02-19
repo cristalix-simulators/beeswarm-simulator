@@ -1,5 +1,7 @@
 package org.matswuuu.hive.bee.token;
 
+import lombok.AllArgsConstructor;
+import lombok.Getter;
 import lombok.val;
 import org.bukkit.Location;
 import org.matswuuu.field.Field;
@@ -13,12 +15,19 @@ public abstract class Boost extends Ability {
     private final double percent;
     private final int max;
 
-    public Boost(String name, AbilityType type, int duration,
+    protected Boost(String name, AbilityType type, int duration,
                  Stats stat, double percent, int max) {
         super(name, type, duration);
         this.stat = stat;
         this.percent = percent;
         this.max = max;
+    }
+
+    public Boost(BoostType boost) {
+        super(boost.getName(), boost.getType(), boost.getDuration());
+        this.stat = boost.getStat();
+        this.percent = boost.getPercent();
+        this.max = boost.getMax();
     }
 
     @Override
@@ -35,51 +44,24 @@ public abstract class Boost extends Ability {
                 .send("beeswarm:add_effect", user.getPlayer());
     }
 
-    public class WhiteBoost extends Boost {
-        public WhiteBoost() {
-            super("Белый буст", AbilityType.POLLEN, 15, Stats.WHITE_POLLEN, 0.2, 10);
-        }
-    }
+    @Getter
+    @AllArgsConstructor
+    public enum BoostType  {
+        WHITE_BOOST("Белый буст", AbilityType.POLLEN, 15, Stats.WHITE_POLLEN, 0.2, 10),
+        RED_BOOST("Красный буст", AbilityType.POLLEN, 15, Stats.RED_POLLEN, 0.2, 10),
+        BLUE_BOOST("Синий буст", AbilityType.POLLEN, 15, Stats.BLUE_POLLEN, 0.2, 10),
+        HASTE("Скорость", AbilityType.OTHER, 20, Stats.MOVE_SPEED, 0.2, 10),
+        FOCUS("Критический шанс", AbilityType.OTHER, 20, Stats.CRITICAL_CHANCE, 0.03, 10),
+        RAGE("Ярость", AbilityType.ATTACK, 45, Stats.BEE_ATTACK, 0.5, 3),
+        MELODY("Критическая мощь", AbilityType.OTHER, 30, Stats.CRITICAL_POWER, 1, 1),
+        INSPIRE("Усиление", AbilityType.POLLEN, 5, Stats.POLLEN, 1, 50),
+        ;
 
-    public class RedBoost extends Boost {
-        public RedBoost() {
-            super("Красный буст", AbilityType.POLLEN, 15, Stats.RED_POLLEN, 0.2, 10);
-        }
-    }
-
-    public class BlueBoost extends Boost {
-        public BlueBoost() {
-            super("Синий буст", AbilityType.POLLEN, 15, Stats.BLUE_POLLEN, 0.2, 10);
-        }
-    }
-
-    public class Haste extends Boost {
-        public Haste() {
-           super("Скорость", AbilityType.OTHER, 20, Stats.MOVE_SPEED, 0.2, 10);
-        }
-    }
-
-    public class Focus extends Boost {
-        public Focus() {
-            super("Критический шанс", AbilityType.OTHER, 20, Stats.CRITICAL_CHANCE, 0.03, 10);
-        }
-    }
-
-    public class Rage extends Boost {
-        public Rage() {
-            super("Ярость", AbilityType.ATTACK, 45, Stats.BEE_ATTACK, 0.5, 3);
-        }
-    }
-
-    public class Melody extends Boost {
-        public Melody() {
-            super("Критическая мощь", AbilityType.OTHER, 30, Stats.CRITICAL_POWER, 1, 1);
-        }
-    }
-
-    public class Inspire extends Boost {
-        public Inspire() {
-            super("Усиление", AbilityType.POLLEN, 5, Stats.POLLEN, 1, 50);
-        }
+        private final String name;
+        private final AbilityType type;
+        private final int duration;
+        private final Stats stat;
+        private final double percent;
+        private final int max;
     }
 }

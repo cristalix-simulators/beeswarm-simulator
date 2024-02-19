@@ -41,29 +41,28 @@ public class SlotManager {
 
     public static void openSlot(Player player, ModTransfer data) {
         val user = User.getUser(player);
-
         val slotUUID = data.readUUID();
         val bee = user.getBees().stream()
                 .filter(b -> b.getUuid().equals(slotUUID))
                 .findFirst()
                 .orElse(null);
 
-        if (bee == null) {
-            val outData = new ModTransfer()
-                    .writeUUID(slotUUID);
+        val outData = new ModTransfer()
+                .writeUUID(slotUUID);
 
+        if (bee == null) {
             user.getItems().forEach((item, amount) -> {
                 if ((item instanceof Egg)) {
-                    outData.writeString(((Enum<?>) item).name());
-                    outData.writeString(item.getName());
-                    outData.writeInt(amount);
+                    outData
+                        .writeString(((Enum<?>) item).name())
+                        .writeString(item.getName())
+                        .writeInt(amount);
                 }
             });
 
             outData.send("beeswarm:empty_slot", player);
         } else {
-            val outData = new ModTransfer()
-                    .writeUUID(slotUUID)
+            outData
                     .writeString(bee.getType().name())
                     .writeString(bee.getType().getName())
                     .writeInt(bee.getDamage())
@@ -75,9 +74,10 @@ public class SlotManager {
 
             user.getItems().forEach((item, amount) -> {
                 if ((item instanceof Egg) || (item instanceof Treat)) {
-                    outData.writeString(((Enum<?>) item).name());
-                    outData.writeString(item.getName());
-                    outData.writeInt(amount);
+                    outData
+                        .writeString(((Enum<?>) item).name())
+                        .writeString(item.getName())
+                        .writeInt(amount);
                 }
             });
 

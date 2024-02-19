@@ -3,6 +3,7 @@ package org.matswuuu.hive.slot;
 import kotlin.Triple;
 import lombok.val;
 import org.matswuuu.Mod;
+import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.util.*;
 
@@ -60,7 +61,7 @@ public abstract class SlotGui extends GuiScreen {
         return bgRectangle;
     }
 
-    private void clickHiveItem(UUID uuid, String item, int amount) {
+    private void clickHiveItem(UUID uuid, String item, int max) {
         close();
 
         val confirmButton = (Button) new Button("Подтвердить", ButtonColor.GREEN)
@@ -78,7 +79,7 @@ public abstract class SlotGui extends GuiScreen {
 
         val input = (Input) new Input()
                 .setFilter("0123456789")
-                .setPlaceHolder("Количество §c(" + amount + ")")
+                .setPlaceHolder("Количество §c(" + max + ")")
                 .setSize(new V3(250, 40))
                 .setPos(new V3(0, 30))
                 .setOrigin(Relative.TOP)
@@ -86,8 +87,8 @@ public abstract class SlotGui extends GuiScreen {
 
         input.onTextChange((e, text) -> {
             if (text.startsWith("0")) e.setText("1");
-            if (!text.isEmpty() && Integer.parseInt(text) > amount)
-                e.setText(String.valueOf(amount));
+            if (!text.isEmpty() && Integer.parseInt(text) > max)
+                e.setText(String.valueOf(max));
         });
 
         confirmButton.onLeftClick(e -> {
@@ -98,14 +99,13 @@ public abstract class SlotGui extends GuiScreen {
             new ModTransfer()
                     .writeUUID(uuid)
                     .writeString(item)
-                    .writeInt(amount)
+                    .writeInt(Integer.parseInt(input.getText()))
                     .send("beeswarm:hive_item");
         });
 
         bgRectangle.addChild(input);
 
-        val amountScreen = new GuiScreen();
-        amountScreen.addChild(bgRectangle);
+        val amountScreen = (GuiScreen) new GuiScreen().addChild(bgRectangle);
         amountScreen.open();
     }
 }

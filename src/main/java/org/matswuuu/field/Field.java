@@ -57,6 +57,7 @@ public enum Field {
     ;
 
     private final String name;
+    private final Worlds worlds;
     private final int[] pos1;
     private final int[] pos2;
     private final int value;
@@ -68,6 +69,7 @@ public enum Field {
     Field(String name, Worlds worlds, int[] pos1, int[] pos2, int flowerValue,
           HashMap<FlowerColor, Integer> colors) {
         this.name = name;
+        this.worlds = worlds;
         this.pos1 = pos1;
         this.pos2 = pos2;
         this.value = flowerValue;
@@ -130,6 +132,23 @@ public enum Field {
             }
         }
         return null;
+    }
+
+    public static Location getMid(Block block) {
+        val field = getField(block);
+        if (field == null) return null;
+
+        val pos1 = field.getPos1();
+        val pos2 = field.getPos1();
+
+        val x = (pos1[0] + pos2[0]) / 2;
+        val z = (pos1[2] + pos2[2]) / 2;
+
+        return new Location(field.getWorlds().getWorld(), x, pos1[1], z);
+    }
+
+    public static Location getMid(Location loc) {
+        return getMid(loc.getBlock());
     }
 
     @Getter

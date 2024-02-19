@@ -5,9 +5,8 @@ import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.user.User;
 
 public class PollenMark extends Mark {
-    public static final String name = "Метка пыльцы";
     public PollenMark() {
-        super(name);
+        super("Метка пыльцы");
     }
 
     @Override
