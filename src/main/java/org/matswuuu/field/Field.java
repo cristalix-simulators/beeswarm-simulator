@@ -139,7 +139,7 @@ public enum Field {
         if (field == null) return null;
 
         val pos1 = field.getPos1();
-        val pos2 = field.getPos1();
+        val pos2 = field.getPos2();
 
         val x = (pos1[0] + pos2[0]) / 2;
         val z = (pos1[2] + pos2[2]) / 2;

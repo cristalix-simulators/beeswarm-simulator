@@ -87,7 +87,17 @@ public class MarkManager {
             ResourceLocation.of("assets/slot/texture.png")
         );
 
-        modelMark.setPos(new V3(data.readInt(), data.readInt(), data.readInt()));
+        val x = data.readInt();
+        val y = data.readInt();
+        val z = data.readInt();
+        val radius = data.readInt();
+
+        val loc1 = new V3(x + radius, y, z + radius);
+        val loc2 = new V3(x - radius, y, z - radius);
+
+        locs.put(loc1, loc2);
+
+        modelMark.setPos(new V3(x, y, z));
         WorldContext.add(modelMark);
     }
 }

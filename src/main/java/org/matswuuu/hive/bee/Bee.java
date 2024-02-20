@@ -122,7 +122,8 @@ public class Bee {
         val current = System.currentTimeMillis();
 
         val rate = user.getStats().get(Stats.BEE_ABILITY_RATE);
-        val random = 30 + new Random().nextInt(10);
+        //val random = 30 + new Random().nextInt(10);
+        val random = 5;
         val cooldown = random * 1_000 - 30 * 1_000 * rate;
 
         if (lastToken < current - cooldown) {

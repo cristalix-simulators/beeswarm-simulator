@@ -32,6 +32,7 @@ public enum Egg implements Item {
                 .collect(Collectors.toList());
 
         val random = new Random();
-        return types.get(random.nextInt(types.size()));
+      //  return types.get(random.nextInt(types.size()));
+        return BeeType.STUBBORN;
     }
 }

@@ -11,6 +11,6 @@ public class PollenMark extends Mark {
 
     @Override
     public void activate(User user, Bee bee, Location loc) {
-        
+        super.activate(user, bee, loc);
     }
 }

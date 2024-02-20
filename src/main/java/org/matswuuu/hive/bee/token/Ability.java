@@ -13,9 +13,9 @@ import org.matswuuu.user.User;
 public abstract class Ability {
     protected final String name;
     protected final AbilityType type;
-    protected final int duration;
+    protected final double duration;
 
-    protected final String texture = getClass().getSimpleName().toLowerCase();
+    protected String texture = getClass().getSimpleName().toLowerCase();
 
     protected Stats stats;
     protected double percent;

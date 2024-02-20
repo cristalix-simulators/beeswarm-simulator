@@ -21,14 +21,14 @@ public class Effects {
     public static void addEffect(ModTransfer data) {
         val ability = data.readString();
         val amount = data.readInt();
-        val duration = data.readInt();
+        val duration = data.readDouble();
 
         effects.computeIfPresent(ability, (k, v) -> {
             val text = (Text) v.getImage().getChilds().get(0);
             text.setValue(String.valueOf(amount));
 
             val progressBar = v.getProgressBar();
-            progressBar.setTimer(duration * 1_000L);
+            progressBar.setTimer((long) (duration * 1_000L));
             return v;
         });
 
@@ -55,7 +55,7 @@ public class Effects {
                     .setOriginAndAlign(Relative.TOP_LEFT)
                     .addChild(text, progressBar);
 
-            progressBar.setTimer(duration * 1_000L);
+            progressBar.setTimer((long) (duration * 1_000L));
             progressBar.onTimerTick((e, time) -> { if (time == 0) removeEffect(ability); });
 
             effectRectangle.addChild(image);

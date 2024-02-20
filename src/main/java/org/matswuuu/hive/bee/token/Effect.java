@@ -9,12 +9,11 @@ import org.matswuuu.user.User;
 @Getter
 @RequiredArgsConstructor
 public class Effect {
-    private final int duration;
     private final Stats stat;
     private final double percent;
     private final int max;
 
-    private int amount = 1;
+    private int amount = 0;
     private long time = System.currentTimeMillis();
 
     public Effect update(User user) {
@@ -42,7 +41,7 @@ public class Effect {
         public void run() {
             User.getUsers().values().forEach(u -> u.getEffects().forEach((a, e) -> {
                 val current = System.currentTimeMillis();
-                if (e.getTime() < current - e.getDuration() * 1_000L) e.remove(u, a);
+                if (e.getTime() < current - a.getDuration() * 1_000L) e.remove(u, a);
             }));
         }
     }

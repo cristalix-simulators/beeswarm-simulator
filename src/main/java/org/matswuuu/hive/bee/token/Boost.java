@@ -15,6 +15,8 @@ public abstract class Boost extends Ability {
     private final double percent;
     private final int max;
 
+    protected String texture;
+
     protected Boost(String name, AbilityType type, int duration,
                  Stats stat, double percent, int max) {
         super(name, type, duration);
@@ -28,6 +30,8 @@ public abstract class Boost extends Ability {
         this.stat = boost.getStat();
         this.percent = boost.getPercent();
         this.max = boost.getMax();
+
+        texture = boost.getClass().getSimpleName().toLowerCase();
     }
 
     @Override
@@ -35,12 +39,12 @@ public abstract class Boost extends Ability {
         val effects = user.getEffects();
         effects.computeIfPresent(this, (k, v) -> v.update(user));
         effects.computeIfAbsent(this, k ->
-                new Effect(duration, stat, percent, max).update(user));
+                new Effect(stat, percent, max).update(user));
 
         new ModTransfer()
                 .writeString(texture)
                 .writeInt(effects.get(this).getAmount())
-                .writeInt(duration)
+                .writeDouble(duration)
                 .send("beeswarm:add_effect", user.getPlayer());
     }
 
