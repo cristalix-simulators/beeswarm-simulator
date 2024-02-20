@@ -11,6 +11,7 @@ import org.matswuuu.user.User;
 public class Effect {
     private final Stats stat;
     private final double percent;
+    private final double duration;
     private final int max;
 
     private int amount = 0;
@@ -29,7 +30,7 @@ public class Effect {
         return this;
     }
 
-    public void remove(User user, Ability ability) {
+    public void remove(User user, Class<? extends Ability> ability) {
         val stats = user.getStats();
         stats.replace(stat, stats.get(stat) - percent * amount);
         user.getEffects().remove(ability);
@@ -41,7 +42,7 @@ public class Effect {
         public void run() {
             User.getUsers().values().forEach(u -> u.getEffects().forEach((a, e) -> {
                 val current = System.currentTimeMillis();
-                if (e.getTime() < current - a.getDuration() * 1_000L) e.remove(u, a);
+                if (e.getTime() < current - e.getDuration() * 1_000L) e.remove(u, a);
             }));
         }
     }

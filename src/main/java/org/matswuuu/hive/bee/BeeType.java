@@ -1,14 +1,12 @@
 package org.matswuuu.hive.bee;
 
 import lombok.*;
-import lombok.experimental.FieldNameConstants;
 import org.matswuuu.hive.bee.token.Ability;
 import org.matswuuu.hive.bee.token.Bomb;
 import org.matswuuu.hive.bee.token.mark.PollenMark;
 import org.matswuuu.item.ingredients.Treat;
 import org.matswuuu.user.Stats;
 
-import java.beans.ConstructorProperties;
 import java.util.*;
 
 @Getter

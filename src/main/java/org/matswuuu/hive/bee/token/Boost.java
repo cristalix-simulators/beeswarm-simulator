@@ -37,13 +37,13 @@ public abstract class Boost extends Ability {
     @Override
     public void activate(User user, Bee bee, Location loc) {
         val effects = user.getEffects();
-        effects.computeIfPresent(this, (k, v) -> v.update(user));
-        effects.computeIfAbsent(this, k ->
-                new Effect(stat, percent, max).update(user));
+        effects.computeIfPresent(getClass(), (k, v) -> v.update(user));
+        effects.computeIfAbsent(getClass(), k ->
+                new Effect(stat, percent, duration, max).update(user));
 
         new ModTransfer()
                 .writeString(texture)
-                .writeInt(effects.get(this).getAmount())
+                .writeInt(effects.get(getClass()).getAmount())
                 .writeDouble(duration)
                 .send("beeswarm:add_effect", user.getPlayer());
     }

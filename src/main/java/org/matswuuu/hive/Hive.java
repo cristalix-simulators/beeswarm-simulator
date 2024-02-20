@@ -27,11 +27,14 @@ public class Hive {
 
     public static void convert(Player player) {
         val user = User.getUser(player);
+        if (user.isConverting()) return;
 
         if (user.getPollen() <= 0) {
             Anime.killboardMessage(player, "§cНет пыльцы.");
             return;
         }
+
+        user.setConverting(true);
 
         new ModTransfer()
                 .writeBoolean(true)
@@ -39,7 +42,8 @@ public class Hive {
     }
 
     public static void stopConvert(Player player) {
-        if (convertPlace == null) return;
+        val user = User.getUser(player);
+        if ((convertPlace == null) || !user.isConverting()) return;
 
         val convertLoc = new Location(
             Worlds.START.getWorld(),
@@ -49,6 +53,8 @@ public class Hive {
         );
 
         if (player.getLocation().distanceSquared(convertLoc) > 9) {
+            user.setConverting(false);
+
             new ModTransfer()
                     .writeBoolean(false)
                     .send("beeswarm:convert", player);
@@ -61,12 +67,11 @@ public class Hive {
         val user = User.getUser(player);
         val uuid = data.readUUID();
 
-        val bee = user.getBees().stream()
-                .filter(b -> b.getUuid().equals(uuid))
-                .findFirst()
-                .orElse(null);
+        val bee = Bee.getBee(user, uuid);
 
         if (user.getPollen() == 0) {
+            user.setConverting(false);
+
             new ModTransfer()
                     .writeBoolean(false)
                     .send("beeswarm:convert", player);

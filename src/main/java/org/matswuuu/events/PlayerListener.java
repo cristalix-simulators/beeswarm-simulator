@@ -5,12 +5,15 @@ import me.func.mod.Anime;
 import me.func.mod.events.VisualModLoadEvent;
 import me.func.mod.ui.Glow;
 import me.func.protocol.data.color.GlowColor;
+import me.func.protocol.data.color.RGB;
+import me.func.protocol.data.color.Tricolor;
 import me.func.protocol.world.GlowingPlace;
 import net.diamondden.api.AsyncPlayerJoinEvent;
 import org.bukkit.GameMode;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.*;
+import org.matswuuu.hive.bee.token.mark.PollenMark;
 import org.matswuuu.item.shopItem.Shop;
 import org.matswuuu.annotations.Event;
 import org.matswuuu.hive.bee.BeeManager;
@@ -25,6 +28,8 @@ import org.matswuuu.user.User;
 import org.matswuuu.utils.Worlds;
 import ru.cristalix.wada.event.PlayerWadaLoaded;
 import ru.cristalix.wada.util.ModTransfer;
+
+import java.util.UUID;
 
 import static org.matswuuu.hive.Hive.convert;
 
@@ -89,7 +94,7 @@ public class PlayerListener implements Listener {
 
         Anime.tooltipRender(player, true);
 
-        GlowingPlace convertPlace = Glow.addPlace(
+        val convertPlace = Glow.addPlace(
                 GlowColor.GREEN_LIGHT,
                 -10.5,
                 101,
@@ -99,7 +104,6 @@ public class PlayerListener implements Listener {
                     return null;
                 })
         );
-
         Glow.showPlace(player, convertPlace);
         Hive.setConvertPlace(convertPlace);
     }
@@ -119,7 +123,7 @@ public class PlayerListener implements Listener {
         val player = event.getPlayer();;
 
         BeeManager.setOnPollen(player);
-      //  Hive.stopConvert(player);
+        Hive.stopConvert(player);
     }
 
     @EventHandler
@@ -138,6 +142,8 @@ public class PlayerListener implements Listener {
         ModTransfer.registerChannel("beeswarm:f_convert", Hive::finishConvert);
         ModTransfer.registerChannel("beeswarm:collect_t", BeeManager::collectToken);
         ModTransfer.registerChannel("beeswarm:bee_gather", BeeManager::gather);
+
+        ModTransfer.registerChannel("beeswarm:mark_move", PollenMark::onEnter);
 
         ModTransfer.registerChannel("beeswarm:sprinkler", Sprinkler::use);
 

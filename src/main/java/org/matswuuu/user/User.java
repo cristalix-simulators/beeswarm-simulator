@@ -26,7 +26,7 @@ public class User {
 
     private final UUID uuid;
     private final Map<Stats, Double> stats =  new HashMap<>();
-    private final Map<Ability, Effect> effects =  new ConcurrentHashMap<>();
+    private final Map<Class<? extends Ability>, Effect> effects =  new ConcurrentHashMap<>();
     private final Map<Equipment, Item> equipment = new HashMap<>();
     private final Map<Item, Integer> items = new LinkedHashMap<>();
     private final Set<Bee> bees = new HashSet<>();
@@ -35,6 +35,7 @@ public class User {
     private long honey = 0L;
     private long capacity = 0L;
 
+    private boolean converting = false;
     private boolean onPollen = false;
 
     public User(UUID uuid) {
@@ -125,7 +126,7 @@ public class User {
         public void run() {
             users.values().forEach(u -> {
                 val player = u.getPlayer();
-
+                System.out.println(u.getStats().get(Stats.POLLEN));
                 new ModTransfer()
                         .writeString(Utils.format(u.getHoney()))
                         .send("beeswarm:update_honey", player);

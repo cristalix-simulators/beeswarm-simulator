@@ -41,6 +41,7 @@ public class Main extends JavaPlugin {
         instance = this;
 
         val wada = Wada.initialize(this);
+        wada.getModLoader().loadModsFromFolder(true);
 
         ModTransfer.registerChannel("beeswarm:loaded", (p, data) -> new PlayerBeeSwarmLoaded(p).callEvent());
 
@@ -51,11 +52,6 @@ public class Main extends JavaPlugin {
         realmInfo.setMaxPlayers(10);
 
         Anime.include(Kit.HEALTH_BAR, Kit.EXPERIMENTAL, Kit.STANDARD);
-
-        wada.getModLoader().loadModsFromFolder(true);
-
-        ModLoader.loadAll("mods/"); // Загружаем все моды из папки mods
-        ModLoader.onJoining("mod-bundle.jar");
 
         initializeEnums();
         registerEvents();
@@ -116,6 +112,7 @@ public class Main extends JavaPlugin {
         usable items,
         blender,
         amulets,
-        boards
+        boards,
+        quests
      */
 }

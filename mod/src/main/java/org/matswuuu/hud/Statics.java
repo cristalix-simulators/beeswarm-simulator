@@ -15,7 +15,7 @@ public class Statics {
             .setValue("0")
             .setShadow(true)
             .setOriginAndAlign(Relative.CENTER);;
-    private static final ProgressBar pollenBar = (ProgressBar) new ProgressBar(0, 0, Palette.RED.alpha(0.8))
+    private static final ProgressBar pollenBar = (ProgressBar) new ProgressBar(0, 0, Palette.RED_LIGHT.alpha(0.8))
             .setCarveSize(3)
             .setOriginAndAlign(Relative.TOP)
             .setColor(Palette.GREEN_LIGHT.alpha(0.8))

@@ -3,7 +3,7 @@ package org.matswuuu;
 
 import org.matswuuu.hive.bee.BeeEntity;
 import org.matswuuu.hive.bee.BeeManager;
-import org.matswuuu.hive.bee.token.MarkManager;
+import org.matswuuu.hive.bee.token.mark.MarkManager;
 import org.matswuuu.hive.slot.SlotManager;
 import org.matswuuu.hud.ClickManager;
 import org.matswuuu.hud.effects.Effects;

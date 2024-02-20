@@ -39,7 +39,7 @@ public final class BeeToken extends AbstractEntity {
     }
 
     public void rotate() {
-        long current = System.currentTimeMillis();
+        val current = System.currentTimeMillis();
         if (timeCreated < current - 1_000 * 5) remove();
 
         float yaw = entity.getPrevRotationYaw() + 5;
