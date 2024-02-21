@@ -1,9 +1,18 @@
 package org.matswuuu.hud;
 
+import dev.xdark.clientapi.ClientApi;
 import dev.xdark.clientapi.event.gui.ScreenDisplay;
 import dev.xdark.clientapi.event.input.KeyPress;
+import dev.xdark.clientapi.event.input.MousePress;
+import dev.xdark.clientapi.event.input.MouseWheel;
+import dev.xdark.clientapi.event.lifecycle.GameLoop;
+import dev.xdark.clientapi.event.render.GuiOverlayRender;
+import dev.xdark.clientapi.gui.ingame.InventorySurvivalScreen;
+import dev.xdark.clientapi.settings.KeyBinding;
 import lombok.val;
+import ru.cristalix.clientapi.JavaMod;
 import ru.cristalix.enginex.Enginex;
+import ru.cristalix.enginex.element.AbstractElement;
 import ru.cristalix.enginex.element.CarvedRectangle;
 import ru.cristalix.enginex.element.Text;
 import ru.cristalix.enginex.renderer.contexts.Overlay;
@@ -22,13 +31,22 @@ public class Bind {
                     new ModTransfer().send("beeswarm:sprinkler");
                     break;
                 case 18: // E
+                    Inventory.open();
                     break;
             }
         });
 
         Enginex.registerEvent(ScreenDisplay.class, event -> {
-            // if ((event.getScreen() instanceof InventorySurvivalScreen)) event.setCancelled(true);
+            if ((event.getScreen() instanceof InventorySurvivalScreen)) event.setCancelled(true);
         });
+
+        val keyBinding = KeyBinding.Builder.builder()
+                .keyCode(-18)
+                .category("Симулятор пчеловода")
+                .description("Инвентарь")
+                .build();
+
+     //   Enginex.getClientApi().settingsManager().registerBinding(keyBinding);
     }
 
     private static void createBind(int index) {

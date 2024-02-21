@@ -1,18 +1,19 @@
 package org.matswuuu;
 
 
+import dev.xdark.clientapi.event.input.KeyPress;
+import org.checkerframework.checker.units.qual.Length;
 import org.matswuuu.hive.bee.BeeEntity;
 import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.hive.bee.token.mark.MarkManager;
 import org.matswuuu.hive.slot.SlotManager;
-import org.matswuuu.hud.ClickManager;
+import org.matswuuu.hud.*;
 import org.matswuuu.hud.effects.Effects;
-import org.matswuuu.hud.HudManager;
-import org.matswuuu.hud.Statics;
 import org.matswuuu.particle.Particle;
 import org.matswuuu.shop.Shop;
 import ru.cristalix.clientapi.JavaMod;
 
+import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.util.ModTransfer;
 
 public class Mod extends JavaMod {
@@ -21,13 +22,13 @@ public class Mod extends JavaMod {
 
     @Override
     public void asyncOnLoad() {
-        HudManager.initialize();
+        HealthBar.initialize();
+        Statics.initialize();
+        Bind.initialize();
         ClickManager.initialize();
         SlotManager.initialize();
         BeeManager.initialize();
-        MarkManager.initialize();
-
-        new Inventory().open();
+      //  MarkManager.initialize();
 
         ModTransfer.registerChannel("beeswarm:create_slot", SlotManager::createSlot);
         ModTransfer.registerChannel("beeswarm:show_all", SlotManager::showAll);
