@@ -27,6 +27,8 @@ public class Mod extends JavaMod {
         BeeManager.initialize();
         MarkManager.initialize();
 
+        new Inventory().open();
+
         ModTransfer.registerChannel("beeswarm:create_slot", SlotManager::createSlot);
         ModTransfer.registerChannel("beeswarm:show_all", SlotManager::showAll);
         ModTransfer.registerChannel("beeswarm:hide_all", SlotManager::hideAll);
