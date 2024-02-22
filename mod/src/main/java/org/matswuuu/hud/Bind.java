@@ -31,7 +31,7 @@ public class Bind {
                     new ModTransfer().send("beeswarm:sprinkler");
                     break;
                 case 18: // E
-                    Inventory.open();
+                    new Inventory().open();
                     break;
             }
         });

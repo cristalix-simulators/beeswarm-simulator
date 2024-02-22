@@ -12,27 +12,26 @@ import ru.cristalix.enginex.util.Palette;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.V3;
 
-public class Inventory {
-    public Inventory() {
-        val label = new Text("Инвентарь")
-                .setOriginAndAlign(Relative.TOP_LEFT)
-                .setPos(new V3(0, -30));
+public class Inventory extends GuiScreen {
+    public static AbstractElement label = new Text("Инвентарь")
+            .setOriginAndAlign(Relative.TOP_LEFT)
+            .setPos(new V3(0, -30));
+    public static AbstractElement scrollView = new ScrollView<>()
+            .setDisableBarOnInactive(true)
+            .setColor(Palette.GREY_MIDDLE.alpha(0.5))
+            .setSize(new V3(600, 400))
+            .setPos(new V3(10, 10))
+            .setOriginAndAlign(Relative.TOP);
+    public static AbstractElement bgRectangle  = new CarvedRectangle(2)
+            .setOriginAndAlign(Relative.CENTER)
+            .setSize(new V3(635, 420))
+            .setColor(Palette.GREY_DARK.alpha(0.3))
+            .addChild(label, scrollView);
 
-        val bgRectangle = new CarvedRectangle(2)
-                .setOriginAndAlign(Relative.CENTER)
-                .setSize(new V3(635, 420))
-                .setColor(Palette.GREY_DARK.alpha(0.3))
-                .addChild(label);
-
-        val scrollView = new ScrollView<>()
-                .setDisableBarOnInactive(true)
-                .setColor(Palette.GREY_MIDDLE.alpha(0.5))
-                .setSize(new V3(600, 400))
-                .setPos(new V3(10, 10))
-                .setOriginAndAlign(Relative.TOP);
-
+    static {
         var layout = new HorizontalLayout(10)
                 .setSize(new V3(600, 50));
+
         for (int i = 1; i < 55; i++) {
             if (i % 6 == 0) {
                 scrollView.addChild(layout);
@@ -42,9 +41,10 @@ public class Inventory {
 
             layout.addChild(createItemRect(i));
         }
+    }
 
-        bgRectangle.addChild(scrollView);
-        Overlay.add(bgRectangle);
+    public Inventory() {
+        addChild(bgRectangle);
     }
 
     public static CarvedRectangle createItemRect(int amount) {
