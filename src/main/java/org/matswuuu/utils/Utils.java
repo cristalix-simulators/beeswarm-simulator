@@ -38,7 +38,8 @@ public class Utils {
         return volume;
     }
 
-    public static String format(long value) {
+    public static String format(double v) {
+        val value = (long) v;
         if (value < 1000) return String.valueOf(value);
 
         val entry = suffixes.floorEntry(value);
@@ -48,5 +49,9 @@ public class Utils {
         val truncated = value / (divideBy / 10);
         val hasDecimal = truncated < 100 && (truncated / 10d) != ((double) truncated / 10);
         return hasDecimal ? (truncated / 10d) + suffix : (truncated / 10) + suffix;
+    }
+
+    public static String formatTime(double v) {
+        return v / 60 + "мин.";
     }
 }

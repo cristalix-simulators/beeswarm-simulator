@@ -5,14 +5,17 @@ import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.annotations.Thread;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
+import ru.cristalix.wada.util.ModTransfer;
+
+import java.util.HashMap;
 
 @Getter
 @RequiredArgsConstructor
 public class Effect {
-    private final Stats stat;
-    private final double percent;
-    private final double duration;
-    private final int max;
+    protected final String name;
+    protected final HashMap<Stats, Double> buffs;
+    protected final double duration;
+    protected final int max;
 
     private int amount = 0;
     private long time = System.currentTimeMillis();
@@ -24,16 +27,22 @@ public class Effect {
             amount++;
 
             val stats = user.getStats();
-            stats.replace(stat, stats.get(stat) + percent);
+            buffs.forEach((s, percent) -> stats.replace(s, stats.get(s) + percent));
         }
 
         return this;
     }
 
-    public void remove(User user, Class<? extends Ability> ability) {
+    public void remove(User user) {
         val stats = user.getStats();
-        stats.replace(stat, stats.get(stat) - percent * amount);
-        user.getEffects().remove(ability);
+        buffs.forEach((s, percent) -> stats.replace(s, stats.get(s) - percent * amount));
+
+        val effects = user.getEffects();
+        effects.remove(name);
+
+        new ModTransfer()
+                .writeString(name)
+                .send("beeswarm:rem_effect", user.getPlayer());
     }
 
     @Thread(period = 20)
@@ -42,7 +51,7 @@ public class Effect {
         public void run() {
             User.getUsers().values().forEach(u -> u.getEffects().forEach((a, e) -> {
                 val current = System.currentTimeMillis();
-                if (e.getTime() < current - e.getDuration() * 1_000L) e.remove(u, a);
+                if (e.getTime() < current - e.getDuration() * 1_000L) e.remove(u);
             }));
         }
     }

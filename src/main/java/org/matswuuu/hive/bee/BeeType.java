@@ -61,10 +61,14 @@ public enum BeeType {
         }
     }
 
+    @Getter
+    @AllArgsConstructor
     public enum Rarity {
-        COMMON,
-        RARE,
-        EPIC,
-        LEGENDARY
+        COMMON("Обычная"),
+        RARE("Редкая"),
+        EPIC("Эпическая"),
+        LEGENDARY("Легендарная");
+
+        private final String name;
     }
 }

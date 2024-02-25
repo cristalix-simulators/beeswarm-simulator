@@ -7,14 +7,18 @@ import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
 
-public class Bomb extends Boost {
+import java.util.HashMap;
+
+public class Bomb extends AbstractBoost {
     public Bomb() {
-        super("Бомба", AbilityType.POLLEN, 5, Stats.BOMB_POLLEN, 0.2, 10);
+        super("Бомба", AbilityType.POLLEN, 5, new HashMap<Stats, Double>() {{
+            put(Stats.BOMB_POLLEN, 0.2);
+        }}, 10);
     }
 
     @Override
     public void activate(User user, Bee bee, Location loc) {
-        super.activate(user, bee, loc);
+        super.activate(user);
 
         val fb = Field.getBlock(loc.getBlock());
         if (fb == null) return;

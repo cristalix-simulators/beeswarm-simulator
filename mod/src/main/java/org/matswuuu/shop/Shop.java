@@ -59,11 +59,10 @@ public class Shop extends GuiScreen {
             val itemName = data.readString().toLowerCase();
             val amount = data.readInt();
 
-            val amountText = (Text) new Text()
-                    .setValue(String.valueOf(amount))
+            val amountText = (Text) new Text(String.valueOf(amount))
                     .setOriginAndAlign(Relative.BOTTOM_RIGHT);
 
-            val rl = ResourceLocation.of("minecraft", "mcpatcher/cit/items/" + itemName + ".png");
+            val rl = ResourceLocation.of("minecraft", "mcpatcher/cit/" + itemName + ".png");
             val image = (Image) new Image(rl)
                     .setSize(new V3(50, 50))
                     .setPos(new V3(15 + 60 * i, -15))

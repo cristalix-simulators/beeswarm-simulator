@@ -7,6 +7,8 @@ import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockState;
 import org.bukkit.material.Wool;
+import org.bukkit.scheduler.BukkitRunnable;
+import org.matswuuu.annotations.Thread;
 
 @Getter
 @RequiredArgsConstructor
@@ -20,6 +22,8 @@ public class FlowerBlock {
     private final Field field;
 
     private Block block;
+    @Setter
+    private long goo;
 
     @SuppressWarnings("deprecation")
     public void increase() {
@@ -48,5 +52,33 @@ public class FlowerBlock {
         else state.setRawData((byte) (data - 1));
 
         state.update();
+    }
+
+    public void setGoo() {
+        if (goo != 0) return;
+        goo = System.currentTimeMillis();
+
+        val gooBlock = new Location(world, x, y + 1, z).getBlock();
+        gooBlock.setType(Material.SNOW);
+    }
+
+    private void removeGoo() {
+        val current = System.currentTimeMillis();
+        if (goo + 4_000 > current) return;
+
+        goo = 0;
+
+        val gooBlock = new Location(world, x, y + 1, z).getBlock();
+        gooBlock.setType(Material.AIR);
+    }
+
+    @Thread(period = 20)
+    public static class RemoveGoo extends BukkitRunnable {
+        @Override
+        public void run() {
+            for (val field : Field.values()) {
+                field.getArea().forEach(FlowerBlock::removeGoo);
+            }
+        }
     }
 }

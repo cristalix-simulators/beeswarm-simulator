@@ -68,6 +68,7 @@ public enum Tool implements ShopItem {
                 .get();
 
         shop.getItems().add(this);
+        items.add(this);
     }
 
     @Override

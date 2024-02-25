@@ -26,5 +26,7 @@ public enum Treat implements Item {
         this.bond = bond;
 
         description = "§7Насыщенность: §c" + bond;
+
+        items.add(this);
     }
 }

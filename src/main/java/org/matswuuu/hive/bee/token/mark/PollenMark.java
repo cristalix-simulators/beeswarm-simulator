@@ -11,6 +11,8 @@ import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
 import ru.cristalix.wada.util.ModTransfer;
 
+import java.util.HashMap;
+
 public class PollenMark extends Ability {
     public PollenMark() {
         super("Пыльцевая метка", AbilityType.POLLEN, 7);
@@ -22,11 +24,14 @@ public class PollenMark extends Ability {
         if (mid == null) return;
 
         val effects = user.getEffects();
-        effects.computeIfPresent(getClass(), (k, v) -> v.update(user));
-        effects.computeIfAbsent(getClass(), k ->
-                new Effect(Stats.POLLEN, 0, duration,3).update(user));
+        effects.computeIfPresent(texture, (k, v) -> v.update(user));
+        effects.computeIfAbsent(texture, k ->
+                new Effect(texture, new HashMap<Stats, Double>() {{
+                    put(Stats.POLLEN, 0.0);
+                }}, duration, 3).update(user)
+        );
 
-        val effect = effects.get(getClass());
+        val effect = effects.get(texture);
 
         new ModTransfer()
                 .writeInt(mid.getBlockX())
@@ -39,7 +44,7 @@ public class PollenMark extends Ability {
     public static void onEnter(Player player, ModTransfer data) {
         val user = User.getUser(player);
         val stats = user.getStats();
-        val effect = user.getEffects().get(PollenMark.class);
+        val effect = user.getEffects().get("pollenmark");
         if (effect == null) return;
 
         val value = data.readBoolean() ? 0.5 : -0.5;

@@ -36,7 +36,7 @@ public enum Stats {
     INSTANT_BOMB_CONVERSION("Моментальная конвертация пыльцы с бомб", 0.0),
 
     MOVE_SPEED("Скорость", 0.0),
-    MOVEMENT_COLLECTION("Сборка при ходьбе", 0.0),
+    MOVEMENT_COLLECTION("Сбор при ходьбе", 0.0),
     JUMP_POWER("Прыгучесть", 0.0),
     DEFENSE("Защита", 0.0),
 

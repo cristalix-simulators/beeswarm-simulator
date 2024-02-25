@@ -5,14 +5,17 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.val;
 import org.matswuuu.hud.effects.Effect;
+import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.renderer.contexts.Overlay;
 import ru.cristalix.enginex.util.*;
 
 import java.util.HashMap;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class Effects {
-    private static final HashMap<String, Effect> effects = new HashMap<>();
+    private static final Map<String, Effect> effects = new ConcurrentHashMap<>();
     private static final CarvedRectangle effectRectangle = (CarvedRectangle) new CarvedRectangle(2)
         .setOriginAndAlign(Relative.TOP_LEFT)
         .setPos(new V3(5, 5))
@@ -46,7 +49,7 @@ public class Effects {
                     .setRotation(new V3(0.0, 0.0, -90.0));
             progressBar.getBar().setOutline(2.0).setColor(Palette.WHITE.alpha(0.3));
 
-            val rl = ResourceLocation.of("minecraft", "mcpatcher/cit/abilities/" + ability + ".png");
+            val rl = ResourceLocation.of("minecraft", "mcpatcher/cit/" + ability + ".png");
             val count = effectRectangle.getChildCount();
 
             val image = (Image) new Image(rl)
@@ -56,7 +59,6 @@ public class Effects {
                     .addChild(text, progressBar);
 
             progressBar.setTimer((long) (duration * 1_000L));
-            progressBar.onTimerTick((e, time) -> { if (time == 0) removeEffect(ability); });
 
             effectRectangle.addChild(image);
             effectRectangle.setSize(new V3(5 + 40 * (count + 1), 45));
@@ -67,12 +69,16 @@ public class Effects {
         if (!Overlay.get().getChilds().contains(effectRectangle)) Overlay.add(effectRectangle);
     }
 
-    public static void removeEffect(String name) {
-        for (val element : effects.values()) {
+    public static void removeEffect(ModTransfer data) {
+        val dataAbility = data.readString();
+
+        val iterator = effects.entrySet().iterator();
+        while (iterator.hasNext()) {
+            val element = iterator.next().getValue();
             val ability = element.getAbility();
 
-            if (ability.equals(name)) {
-                effects.remove(ability);
+            if (ability.equals(dataAbility)) {
+                iterator.remove();
                 effectRectangle.removeChild(element.getImage());
 
                 val count = effectRectangle.getChildCount();

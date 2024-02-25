@@ -4,7 +4,7 @@ import lombok.Getter;
 import org.bukkit.Location;
 import org.matswuuu.item.shopItem.Shop;
 import org.matswuuu.item.Item;
-import org.matswuuu.item.ingredients.CraftableItem;
+import org.matswuuu.item.ingredients.craftable.CraftableItem;
 import org.matswuuu.item.ingredients.Treat;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
@@ -50,5 +50,6 @@ public enum Hat implements Armor {
         location = new Location(shop.getWorlds().getWorld(), x - 0.5, y, z - 0.5, yaw, 0);
 
         shop.getItems().add(this);
+        items.add(this);
     }
 }

@@ -18,7 +18,6 @@ public abstract class Ability {
     protected String texture = getClass().getSimpleName().toLowerCase();
 
     protected Stats stats;
-    protected double percent;
 
     abstract public void activate(User user, Bee bee, Location loc);
 

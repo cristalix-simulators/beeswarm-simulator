@@ -21,9 +21,15 @@ public enum Egg implements Item {
     private final String name;
     private final BeeType.Rarity rarity;
 
+    private final String description;
+
     Egg(String name, BeeType.Rarity rarity) {
         this.name = name;
         this.rarity = rarity;
+
+        description = "§7Редкость: §c" + rarity.getName();
+
+        items.add(this);
     }
 
     public BeeType hatch() {

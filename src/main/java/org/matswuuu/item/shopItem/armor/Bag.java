@@ -49,6 +49,7 @@ public enum Bag implements Armor {
         location = new Location(shop.getWorlds().getWorld(), x - 0.5, y, z - 0.5, yaw, 0);
 
         shop.getItems().add(this);
+        items.add(this);
     }
 
     Bag(String name, String description, Shop shop, long price, long capacity,

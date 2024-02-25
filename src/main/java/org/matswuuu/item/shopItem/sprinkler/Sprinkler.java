@@ -71,6 +71,8 @@ public enum Sprinkler implements ShopItem {
         location = new Location(shop.getWorlds().getWorld(), x - 0.5, y, z - 0.5, yaw, 0);
 
         shop.getItems().add(this);
+        items.add(this);
+
         new Updater().runTaskTimer(Main.getInstance(), 0, rate * 20L);
     }
 
