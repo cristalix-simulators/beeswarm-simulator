@@ -33,7 +33,6 @@ public class Bee {
         put(350_000L, 9);
         put(800_000L, 10);
     }};
-
     private final UUID uuid;
     private final User user;
     private BeeType type;

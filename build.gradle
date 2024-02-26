@@ -17,13 +17,14 @@ repositories {
 }
 
 dependencies {
-    implementation 'ru.cristalix:wada:2.10.1'
-    implementation 'gg.cristalix.visual-driver:api:3.7.19'
+    compileOnly 'ru.cristalix:wada:2.10.1'
+    compileOnly 'gg.cristalix.visual-driver:api:3.7.19'
 
     compileOnly 'ru.cristalix:diamondpaper:1.12.2-20230311.070456-3'
     compileOnly 'ru.cristalix.core:bukkit-api:1.2.2'
 
-    implementation 'org.reflections:reflections:0.10.2'
+    compileOnly 'org.reflections:reflections:0.10.2'
+    compileOnly 'org.springframework:spring-core:5.3.32'
 
     compileOnly 'org.projectlombok:lombok:1.18.30'
     annotationProcessor 'org.projectlombok:lombok:1.18.30'
@@ -31,6 +32,7 @@ dependencies {
 
 configurations.configureEach {
     resolutionStrategy.cacheChangingModulesFor 0, 'seconds'
+    resolutionStrategy.cacheDynamicVersionsFor 0, 'seconds'
 }
 
 jar {
