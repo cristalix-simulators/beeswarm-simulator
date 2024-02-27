@@ -12,31 +12,34 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.*;
-import org.matswuuu.blender.Blender;
+import org.matswuuu.field.Field;
+import org.matswuuu.item.ingredients.craftable.usable.FieldEffect;
+import org.matswuuu.structures.Structure;
+import org.matswuuu.structures.blender.Blender;
 import org.matswuuu.hive.bee.token.mark.PollenMark;
-import org.matswuuu.item.ingredients.craftable.usable.BoostItem;
-import org.matswuuu.item.ingredients.special.Gumdrops;
-import org.matswuuu.item.ingredients.craftable.usable.field.FieldDice;
+import org.matswuuu.item.Item;
 import org.matswuuu.item.shopItem.Shop;
 import org.matswuuu.annotations.Event;
 import org.matswuuu.hive.bee.BeeManager;
-import org.matswuuu.item.ingredients.Egg;
 import org.matswuuu.item.shopItem.armor.Bag;
 import org.matswuuu.item.shopItem.sprinkler.Sprinkler;
 import org.matswuuu.hive.Hive;
 import org.matswuuu.hive.slot.SlotManager;
-import org.matswuuu.item.ingredients.Treat;
 import org.matswuuu.item.shopItem.tool.Tool;
+import org.matswuuu.structures.converter.InstantConverter;
 import org.matswuuu.user.User;
-import org.matswuuu.utils.Worlds;
+import org.matswuuu.structures.Worlds;
 import ru.cristalix.wada.event.PlayerWadaLoaded;
 import ru.cristalix.wada.util.ModTransfer;
 
+import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.function.Consumer;
+import java.util.stream.Collectors;
 
 import static org.matswuuu.hive.Hive.convert;
+import static org.matswuuu.item.ingredients.craftable.usable.Glitter.EFFECT_NAME;
 
 @Event
 public class PlayerListener implements Listener {
@@ -46,32 +49,31 @@ public class PlayerListener implements Listener {
     @EventHandler
     public void onPlayerChangedWorld(PlayerChangedWorldEvent event) {
         val player = event.getPlayer();
+        val user = User.getUser(player);
         val playerWorld = player.getWorld();
 
         new ModTransfer()
             .writeBoolean(playerWorld.equals(Worlds.START.getWorld()))
             .send("bss:slot_control");
 
-        new ModTransfer()
-            .writeBoolean(playerWorld.equals(Worlds.GATE_15.getWorld()))
-            .send("bss:blender_control", player);
+        val effect = (FieldEffect) user.getEffects().get(EFFECT_NAME);
+        if (effect != null) effect.controlParticles(player);
 
+        Structure.loadStructures(player);
         Worlds.getWorld(playerWorld).spawn(player);
     }
 
     @EventHandler
     public void onAsyncPlayerJoin(AsyncPlayerJoinEvent event) {
         val player = event.getPlayer();
+
         event.allow();
 
         val user = new User(player.getUniqueId());
-
-        for (val treat : Treat.values()) user.getItems().put(treat, 999_999);
-        for (val treat : Egg.values()) user.getItems().put(treat, 999_999);
-        for (val treat : BoostItem.values()) user.getItems().put(treat, 666);
-        user.getItems().put(Gumdrops.getInstance(), 666_666);
-        user.getItems().put(FieldDice.FIELD_DICE, 666_666);
-
+        user.setHoney(123_123_123_123_123L);
+        // todo: remove
+        Item.items.forEach(i -> user.getItems().put(i, 666_666));
+        user.getItems().forEach((k, v) -> System.out.println(k + ": " + v));
         player.setGameMode(GameMode.ADVENTURE);
     }
 
@@ -121,7 +123,9 @@ public class PlayerListener implements Listener {
 
     @EventHandler
     public void onBeeSwarmLoaded(PlayerBeeSwarmLoaded event) {
-        val player = event.getPlayer();;
+        val player = event.getPlayer();
+
+        Structure.loadStructures(player);
 
         for (int i = 0; i < 25; i++) SlotManager.createSlot(player, i);
 
@@ -166,10 +170,11 @@ public class PlayerListener implements Listener {
         ModTransfer.registerChannel("beeswarm:open_inv", User::openInventory);
         ModTransfer.registerChannel("beeswarm:use_inv", User::inventoryUse);
 
-        ModTransfer.registerChannel("bss:blender_press", Blender::open);
         ModTransfer.registerChannel("bss:blender_new", Blender::craft);
         ModTransfer.registerChannel("bss:blender_stop", Blender::stop);
         ModTransfer.registerChannel("bss:blender_end", Blender::end);
         ModTransfer.registerChannel("bss:blender_speed", Blender::speed);
+
+        ModTransfer.registerChannel("bss:structure_press", Structure::press);
     }
 }

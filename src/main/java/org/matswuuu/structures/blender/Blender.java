@@ -1,10 +1,11 @@
-package org.matswuuu.blender;
+package org.matswuuu.structures.blender;
 
 import lombok.val;
 import lombok.var;
 import org.bukkit.entity.Player;
 import org.matswuuu.item.Item;
 import org.matswuuu.item.ingredients.craftable.Craftable;
+import org.matswuuu.structures.Structure;
 import org.matswuuu.user.User;
 import ru.cristalix.wada.util.ModTransfer;
 
@@ -13,12 +14,15 @@ import java.util.Map;
 
 import static org.matswuuu.item.ingredients.Other.TICKET;
 
-public class Blender {
+public class Blender extends Structure {
     private static final Map<User, BlenderItem> active = new HashMap<>();
 
-    public static void open(Player player, ModTransfer data) {
-        val user = User.getUser(player);
+    public Blender() {
+        super(5, 101, 5);
+    }
 
+    @Override
+    public void press(User user) {
         if (active.containsKey(user)) craftOpen(user);
         else startOpen(user);
     }

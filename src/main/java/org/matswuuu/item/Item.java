@@ -17,7 +17,7 @@ import org.matswuuu.item.shopItem.tool.Tool;
 import java.util.*;
 
 public interface Item {
-    Set<Item> items = new HashSet<>();
+    Set<Item> items = new LinkedHashSet<>();
 
     String name = "";
     String localizedName = "";

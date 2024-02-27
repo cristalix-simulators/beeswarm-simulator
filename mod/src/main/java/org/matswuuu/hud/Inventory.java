@@ -5,6 +5,7 @@ import dev.xdark.clientapi.resource.ResourceLocation;
 import lombok.val;
 import lombok.var;
 import org.matswuuu.utils.Confirmation;
+import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.util.*;
 
@@ -16,7 +17,7 @@ public class Inventory extends GuiScreen {
                 .setPos(new V3(0, -30))
                 .setOriginAndAlign(Relative.TOP_LEFT);
 
-        val scrollView = new ScrollView<>()
+        val scrollView = new VerticalScrollView<>()
                 .setDisableBarOnInactive(true)
                 .setSize(new V3(600, 400))
                 .setPos(new V3(10, 10))

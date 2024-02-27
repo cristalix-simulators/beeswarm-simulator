@@ -8,7 +8,7 @@ import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.matswuuu.annotations.Cmd;
-import org.matswuuu.utils.Worlds;
+import org.matswuuu.structures.Worlds;
 
 import java.util.ArrayList;
 import java.util.UUID;
@@ -20,7 +20,7 @@ public class Locs implements CommandExecutor {
         val buttons = new ArrayList<ReactiveButton>();
         for (val w : Worlds.values()) buttons.add(createButton(w));
 
-        Selection menu = new Selection(
+        val menu = new Selection(
                 UUID.randomUUID(),
                 "Выбор локации",
                 "",

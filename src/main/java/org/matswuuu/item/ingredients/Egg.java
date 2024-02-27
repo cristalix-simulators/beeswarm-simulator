@@ -29,7 +29,7 @@ public enum Egg implements Item {
 
         description = "§7Редкость: §c" + rarity.getName();
 
-        items.add(this);
+        Item.items.add(this);
     }
 
     public BeeType hatch() {
@@ -38,7 +38,6 @@ public enum Egg implements Item {
                 .collect(Collectors.toList());
 
         val random = new Random();
-      //  return types.get(random.nextInt(types.size()));
-        return BeeType.STUBBORN;
+        return types.get(random.nextInt(types.size()));
     }
 }

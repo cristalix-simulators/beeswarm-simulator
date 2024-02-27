@@ -5,13 +5,12 @@ import lombok.Getter;
 import lombok.val;
 import net.minecraft.server.v1_12_R1.BlockPosition;
 import org.bukkit.Location;
-import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.craftbukkit.v1_12_R1.CraftWorld;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.annotations.Thread;
 import org.matswuuu.utils.Utils;
-import org.matswuuu.utils.Worlds;
+import org.matswuuu.structures.Worlds;
 
 import java.util.*;
 
@@ -19,6 +18,7 @@ import java.util.*;
 public enum Field {
     SUNFLOWER(
             "Подсолнечное",
+            FieldColor.OTHER,
             Worlds.START,
             new int[]{-3, 101, 9},
             new int[]{-9, 101, 3},
@@ -31,6 +31,7 @@ public enum Field {
     ),
     DANDELION(
             "Одуванчиковое",
+            FieldColor.OTHER,
             Worlds.START,
             new int[]{-19, 101, 9},
             new int[]{-25, 101, 3},
@@ -43,6 +44,7 @@ public enum Field {
     ),
     MUSHROOM(
             "Грибное",
+            FieldColor.RED,
             Worlds.START,
             new int[]{-11, 101, 9},
             new int[]{-17, 101, 3},
@@ -57,6 +59,7 @@ public enum Field {
     ;
 
     private final String name;
+    private final FieldColor fieldColor;
     private final Worlds worlds;
     private final int[] pos1;
     private final int[] pos2;
@@ -66,9 +69,10 @@ public enum Field {
 
     private final Set<FlowerBlock> area = new HashSet<>();
 
-    Field(String name, Worlds worlds, int[] pos1, int[] pos2, int flowerValue,
+    Field(String name, FieldColor fieldColor, Worlds worlds, int[] pos1, int[] pos2, int flowerValue,
           HashMap<FlowerColor, Integer> colors) {
         this.name = name;
+        this.fieldColor = fieldColor;
         this.worlds = worlds;
         this.pos1 = pos1;
         this.pos2 = pos2;
@@ -110,9 +114,9 @@ public enum Field {
         });
     }
 
-    Field(String name, Worlds worlds, int[] pos1, int[] pos2, int flowerValue,
+    Field(String name, FieldColor fieldColor, Worlds worlds, int[] pos1, int[] pos2, int flowerValue,
           HashMap<FlowerColor, Integer> colors, ArrayList<Integer> mobs) {
-        this(name, worlds, pos1, pos2, flowerValue, colors);
+        this(name, fieldColor, worlds, pos1, pos2, flowerValue, colors);
         this.mobs = mobs;
     }
 
@@ -149,6 +153,13 @@ public enum Field {
 
     public static Location getMid(Location loc) {
         return getMid(loc.getBlock());
+    }
+
+    @Getter
+    public enum FieldColor {
+        RED,
+        BLUE,
+        OTHER
     }
 
     @Getter

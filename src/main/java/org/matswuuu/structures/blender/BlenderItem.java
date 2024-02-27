@@ -1,4 +1,4 @@
-package org.matswuuu.blender;
+package org.matswuuu.structures.blender;
 
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;

@@ -43,6 +43,7 @@ public interface Boost {
 
        new ModTransfer()
                 .writeString(name)
+                .writeString(name)
                 .writeInt(effects.get(name).getAmount())
                 .writeDouble(getDuration())
                 .send("beeswarm:add_effect", user.getPlayer());

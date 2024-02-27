@@ -2,16 +2,14 @@ package org.matswuuu.hive.slot;
 
 import lombok.val;
 import org.bukkit.Location;
-import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.matswuuu.hive.bee.Bee;
-import org.matswuuu.hive.bee.BeeType;
 import org.matswuuu.item.Item;
 import org.matswuuu.item.ingredients.Egg;
 import org.matswuuu.item.ingredients.Treat;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.Utils;
-import org.matswuuu.utils.Worlds;
+import org.matswuuu.structures.Worlds;
 import ru.cristalix.wada.util.ModTransfer;
 
 import java.util.*;

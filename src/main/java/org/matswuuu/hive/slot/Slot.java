@@ -3,7 +3,7 @@ package org.matswuuu.hive.slot;
 import lombok.Getter;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
-import org.matswuuu.utils.Worlds;
+import org.matswuuu.structures.Worlds;
 import ru.cristalix.wada.util.ModTransfer;
 
 import java.util.*;

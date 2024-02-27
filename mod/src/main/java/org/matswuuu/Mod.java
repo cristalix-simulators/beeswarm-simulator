@@ -1,14 +1,10 @@
 package org.matswuuu;
 
 
-import dev.xdark.clientapi.block.Block;
-import dev.xdark.clientapi.block.state.BlockState;
-import dev.xdark.clientapi.event.render.RenderTickPre;
 import gg.cristalix.particle.system.ParticleSystem;
-import lombok.val;
-import org.matswuuu.blender.Blender;
-import org.matswuuu.blender.BlenderCraft;
-import org.matswuuu.blender.BlenderStart;
+import org.matswuuu.structure.Structure;
+import org.matswuuu.structure.blender.BlenderCraft;
+import org.matswuuu.structure.blender.BlenderStart;
 import org.matswuuu.hive.bee.BeeEntity;
 import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.hive.bee.token.mark.MarkManager;
@@ -20,8 +16,6 @@ import org.matswuuu.particle.Particle;
 import org.matswuuu.shop.Shop;
 import ru.cristalix.clientapi.JavaMod;
 
-import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.element.AbstractElement;
 import ru.cristalix.enginex.util.ModTransfer;
 
 public class Mod extends JavaMod {
@@ -36,7 +30,7 @@ public class Mod extends JavaMod {
         ClickManager.initialize();
         SlotManager.initialize();
         BeeManager.initialize();
-        Blender.initialize();
+        Structure.initialize();
         FieldBoost.initialize();
       //  MarkManager.initialize();
 
@@ -62,7 +56,8 @@ public class Mod extends JavaMod {
 
         ModTransfer.registerChannel("bss:blender_start", BlenderStart::new);
         ModTransfer.registerChannel("bss:blender_craft", BlenderCraft::new);
-        ModTransfer.registerChannel("bss:blender_control", Blender::control);
+
+        ModTransfer.registerChannel("bss:structures_aabbs", Structure::setAabbs);
 
         ModTransfer.registerChannel("beeswarm:particle_s", Particle::spawnParticle);
 

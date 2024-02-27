@@ -1,14 +1,23 @@
 package org.matswuuu.item.shopItem.armor;
 
 import lombok.Getter;
+import lombok.val;
+import me.func.mod.Anime;
 import org.bukkit.Location;
+import org.bukkit.Material;
+import org.bukkit.entity.Player;
+import org.matswuuu.annotations.PlayerConsumer;
+import org.matswuuu.field.Field;
 import org.matswuuu.item.shopItem.Shop;
 import org.matswuuu.item.Item;
 import org.matswuuu.item.ingredients.Treat;
+import org.matswuuu.structures.Worlds;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
+import ru.cristalix.wada.util.ModTransfer;
 
 import java.util.HashMap;
+import java.util.function.Consumer;
 
 @Getter
 public enum Boots implements Armor {
@@ -16,7 +25,7 @@ public enum Boots implements Armor {
             Shop.NOOB_SHOP, 4_400, 0,
             new HashMap<Stats, Double>(){{
                 put(Stats.MOVE_SPEED, 0.05);
-                put(Stats.CONVERT_RATE, 0.05);
+                put(Stats.MOVEMENT_COLLECTION, 2.0);
             }},
             new HashMap<Item, Integer>(){{
                 put(Treat.SUNFLOWER_SEED, 3);
@@ -24,6 +33,19 @@ public enum Boots implements Armor {
             }}, -20, 101, 19, 180
     )
     ;
+
+    @PlayerConsumer
+    public static final Consumer<Player> playerConsumer = player -> {
+        val loc = player.getLocation().clone().subtract(0, 1,0);
+        val fb = Field.getBlock(loc.getBlock());
+        if ((fb == null) || (fb.getBlock().getType() != Material.WOOL)) return;
+
+        val user = User.getUser(player);
+        if (!user.getEquipment().containsKey(User.Equipment.BOOTS)) return;
+
+        fb.decrease();
+        user.addPollen(fb, user.getStats().get(Stats.MOVEMENT_COLLECTION));
+    };
 
     private final String name;
     private final String description;

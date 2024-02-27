@@ -2,24 +2,16 @@ package org.matswuuu.item.shopItem;
 
 import lombok.Getter;
 import lombok.val;
-import me.func.mod.reactive.ReactiveButton;
-import me.func.mod.ui.menu.selection.Selection;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
-import org.matswuuu.item.shopItem.ShopItem;
-import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.Utils;
-import org.matswuuu.utils.Worlds;
+import org.matswuuu.structures.Worlds;
 import ru.cristalix.wada.Wada;
-import ru.cristalix.wada.module.npc.INpcModule;
 import ru.cristalix.wada.module.npc.Npc;
 import ru.cristalix.wada.util.ModTransfer;
 
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Map;
-import java.util.UUID;
 
 @Getter
 public enum Shop {

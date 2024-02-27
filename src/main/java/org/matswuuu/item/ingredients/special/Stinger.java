@@ -1,4 +1,4 @@
-package org.matswuuu.item.ingredients.craftable.usable;
+package org.matswuuu.item.ingredients.special;
 
 import lombok.Getter;
 import lombok.val;
@@ -25,7 +25,7 @@ public class Stinger implements Item, Usable, Boost {
     private final String texture = getClass().getSimpleName().toLowerCase();
 
     public Stinger() {
-        items.add(this);
+        Item.items.add(this);
     }
 
     @Override

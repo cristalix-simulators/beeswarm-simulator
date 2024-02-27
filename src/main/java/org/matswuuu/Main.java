@@ -1,6 +1,5 @@
 package org.matswuuu;
 
-import javassist.compiler.ast.FieldDecl;
 import lombok.Getter;
 import lombok.val;
 import me.func.mod.Anime;
@@ -17,10 +16,10 @@ import org.matswuuu.annotations.Thread;
 import org.matswuuu.events.PlayerBeeSwarmLoaded;
 import org.matswuuu.events.PlayerListener;
 import org.matswuuu.field.Field;
-import org.matswuuu.hive.Hive;
+import org.matswuuu.item.ingredients.Other;
 import org.matswuuu.item.ingredients.craftable.usable.BoostItem;
 import org.matswuuu.item.ingredients.craftable.CraftableItem;
-import org.matswuuu.item.ingredients.craftable.usable.field.FieldDice;
+import org.matswuuu.item.ingredients.craftable.usable.FieldDice;
 import org.matswuuu.item.ingredients.special.SpecialManager;
 import org.matswuuu.item.shopItem.Shop;
 import org.matswuuu.item.shopItem.armor.Bag;
@@ -29,9 +28,8 @@ import org.matswuuu.item.shopItem.armor.Boots;
 import org.matswuuu.item.shopItem.armor.Hat;
 import org.matswuuu.item.shopItem.sprinkler.Sprinkler;
 import org.matswuuu.item.shopItem.tool.Tool;
-import org.matswuuu.utils.Worlds;
+import org.matswuuu.structures.Worlds;
 import org.reflections.Reflections;
-import org.reflections.scanners.FieldAnnotationsScanner;
 import org.reflections.scanners.Scanners;
 import ru.cristalix.core.realm.IRealmService;
 import ru.cristalix.core.realm.RealmInfo;
@@ -39,7 +37,6 @@ import ru.cristalix.core.realm.RealmStatus;
 import ru.cristalix.wada.Wada;
 import ru.cristalix.wada.util.ModTransfer;
 
-import java.sql.Ref;
 import java.util.function.Consumer;
 
 public class Main extends JavaPlugin {
@@ -80,16 +77,16 @@ public class Main extends JavaPlugin {
         val hat = Hat.HELMET;
         val belt = Belt.BELT_POCKET;
         val boots = Boots.BASIC_BOOTS;
-        val field = FieldDice.FIELD_DICE;
 
+        val other = Other.TICKET;
+        val fieldDice = FieldDice.FIELD_DICE;
         val craftableItem = CraftableItem.MOON_CHARM;
         val boostItem = BoostItem.OIL;
-
-        val sunflower = Field.SUNFLOWER;
-        val start = Worlds.START;
-        val shop = Shop.NOOB_SHOP;
-
         new SpecialManager();
+
+        val field = Field.SUNFLOWER;
+        val worlds = Worlds.START;
+        val shop = Shop.NOOB_SHOP;
     }
 
     private void registerEvents() {
@@ -137,9 +134,7 @@ public class Main extends JavaPlugin {
     todo:
         mobs + bosses,
         sprouts,
-        boosters,
-        usable items,
-        amulets,
+         amulets,
         boards,
         quests,
         badges,

@@ -27,6 +27,7 @@ public class User {
     private final UUID uuid;
     private final Map<Stats, Double> stats =  new LinkedHashMap<>();
     private final Map<String, Effect> effects =  new ConcurrentHashMap<>();
+    private final Map<String, Long> cooldowns =  new ConcurrentHashMap<>();
     private final Map<Equipment, Item> equipment = new HashMap<>();
     private final Map<Item, Integer> items = new LinkedHashMap<>();
     private final Set<Bee> bees = new HashSet<>();
@@ -102,9 +103,11 @@ public class User {
 
         var all = (collected + fb.getValue() * stats.get(pMultiplier)) * stats.get(Stats.POLLEN);
 
+        all += all * fb.getBoostPercent();
         if (fb.getGoo() != 0) honey += all * 0.4;
 
         if (pollen + all > capacity) {
+            capacity = pollen;
             Anime.killboardMessage(getPlayer(), "§cРюкзак полный!");
             return;
         }

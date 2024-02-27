@@ -24,6 +24,8 @@ public class FlowerBlock {
     private Block block;
     @Setter
     private long goo;
+    @Setter
+    private double boostPercent;
 
     @SuppressWarnings("deprecation")
     public void increase() {

@@ -162,7 +162,7 @@ public enum BoostItem implements Craftable, Usable, Boost {
         description = builder.toString();
 
         Craftable.items.add(this);
-        items.add(this);
+        Item.items.add(this);
     }
 
     BoostItem(String name, String description2, HashMap<Item, Integer> craftCost, HashMap<Stats, Double> buffs, int duration) {

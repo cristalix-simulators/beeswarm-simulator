@@ -23,6 +23,7 @@ public class Effects {
 
     public static void addEffect(ModTransfer data) {
         val ability = data.readString();
+        val texture = data.readString();
         val amount = data.readInt();
         val duration = data.readDouble();
 
@@ -36,7 +37,7 @@ public class Effects {
         });
 
         effects.computeIfAbsent(ability, k -> {
-            val text = (Text) new Text("1")
+            val text = (Text) new Text(String.valueOf(amount))
                     .setSize(new V3(15, 15))
                     .setPos(new V3(10, 10))
                     .setOriginAndAlign(Relative.BOTTOM_RIGHT);
@@ -49,7 +50,7 @@ public class Effects {
                     .setRotation(new V3(0.0, 0.0, -90.0));
             progressBar.getBar().setOutline(2.0).setColor(Palette.WHITE.alpha(0.3));
 
-            val rl = ResourceLocation.of("minecraft", "mcpatcher/cit/" + ability + ".png");
+            val rl = ResourceLocation.of("minecraft", "mcpatcher/cit/" + texture + ".png");
             val count = effectRectangle.getChildCount();
 
             val image = (Image) new Image(rl)

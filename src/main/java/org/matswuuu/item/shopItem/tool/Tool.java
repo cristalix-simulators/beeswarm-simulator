@@ -75,9 +75,8 @@ public enum Tool implements ShopItem {
     public void equip(User user) {
         user.getEquipment().put(User.Equipment.TOOL, this);
 
-        for (int i = 0; i < 9; i++) {
+        for (int i = 0; i < 9; i++)
             user.getPlayer().getInventory().setItem(i, itemStack);
-        }
 
         new ModTransfer()
                 .writeDouble(cooldown)

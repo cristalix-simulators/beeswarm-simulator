@@ -27,7 +27,7 @@ public class FieldBoost {
     private static final HashMap<V3, Pair<V3, ParticleSystem>> active = new HashMap<>();
     private static final ParticleData particle = ParticleData.builder()
             .size(new StableDoubleValue(0.1))
-            .velocityY(new StableDoubleValue(-0.01))
+            .velocityY(new StableDoubleValue(0.005))
             .rotationZ(new RandomDoubleValue(0, 360))
             .rotationZVelocity(new RandomDoubleValue(-2, 2))
             .rotationZVelocityCurve(
@@ -88,6 +88,7 @@ public class FieldBoost {
 
         val pos1 = new V3(x, y, z);
 
-        WorldContext.remove(active.get(pos1).getSecond());
+        val particleSystem = active.get(pos1);
+        if (particleSystem != null) WorldContext.remove(particleSystem.getSecond());
     }
 }

@@ -8,11 +8,12 @@ import org.matswuuu.user.User;
 @Getter
 public class MagicBean implements Item, Usable, Special {
     public MagicBean() {
-        items.add(this);
+        Item.items.add(this);
     }
 
     @Override
     public void use(User user) {
+        user.removeItem(this, 1);
 
     }
 }

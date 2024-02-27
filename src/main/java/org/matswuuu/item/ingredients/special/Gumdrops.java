@@ -2,6 +2,7 @@ package org.matswuuu.item.ingredients.special;
 
 import lombok.Getter;
 import lombok.val;
+import me.func.mod.Anime;
 import org.matswuuu.field.Field;
 import org.matswuuu.item.Item;
 import org.matswuuu.item.ingredients.Treat;
@@ -31,12 +32,19 @@ public class Gumdrops implements Craftable, Usable, Special {
         instance = this;
 
         Craftable.items.add(this);
-        items.add(this);
+        Item.items.add(this);
     }
 
     @Override
     public void use(User user) {
-        val location = user.getPlayer().getLocation().clone().subtract(0, 1, 0);
+        val player = user.getPlayer();
+        val location = player.getLocation().clone().subtract(0, 1, 0);
+
+        val field = Field.getField(location.getBlock());
+        if (field == null) {
+            Anime.killboardMessage(player, "§cВы должны находиться на поле!");
+            return;
+        }
 
         val radius = 3;
         val pos1 = location.clone().add(radius, 0, radius);
@@ -52,5 +60,7 @@ public class Gumdrops implements Craftable, Usable, Special {
             val fb = Field.getBlock(b.getBlock());
             if (fb != null) fb.setGoo();
         });
+
+        user.removeItem(this, 1);
     }
 }

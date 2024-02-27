@@ -3,9 +3,11 @@ package org.matswuuu.hud;
 import dev.xdark.clientapi.event.gui.ScreenDisplay;
 import dev.xdark.clientapi.event.input.KeyPress;
 import dev.xdark.clientapi.gui.ingame.InventorySurvivalScreen;
+import dev.xdark.clientapi.math.AxisAlignedBB;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.val;
+import org.matswuuu.structure.Structure;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.CarvedRectangle;
 import ru.cristalix.enginex.element.Text;
@@ -18,7 +20,7 @@ import ru.cristalix.enginex.util.V3;
 public class BindManager {
     @Setter
     @Getter
-    private static boolean openBlender = false;
+    private static AxisAlignedBB aabb;
 
     public static void initialize() {
         for (int i = 1; i <= 5; i++) createBind(i);
@@ -32,7 +34,13 @@ public class BindManager {
                     openInventory();
                     break;
                 case 48:
-                    if (openBlender) new ModTransfer().send("bss:blender_press");
+                    if (aabb != null)
+                        new ModTransfer()
+                                .writeString(Structure.getWorld())
+                                .writeDouble(aabb.getMinX())
+                                .writeDouble(aabb.getMinY())
+                                .writeDouble(aabb.getMinZ())
+                                .send("bss:structure_press");
                     break;
             }
         });

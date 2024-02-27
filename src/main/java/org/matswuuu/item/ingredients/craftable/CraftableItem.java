@@ -25,7 +25,7 @@ public enum CraftableItem implements Craftable {
         this.craftCost = craftCost;
 
         Craftable.items.add(this);
-        items.add(this);
+        Item.items.add(this);
     }
 }
 

@@ -1,5 +1,6 @@
 package org.matswuuu.item.shopItem.armor;
 
+import lombok.val;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.PlayerInventory;
 import org.matswuuu.item.shopItem.ShopItem;
@@ -24,23 +25,21 @@ public interface Armor extends ShopItem {
     default void equip(User user) {
         unequip(user);
 
-        user.getEquipment().put(this.getPart(), this);
+        user.getEquipment().put(getPart(), this);
         user.updateCapacity();
 
-//        stats.forEach {
-//            (k, v) -> user.stats[k] = user.stats[k] +v
-//        }
+        val stats = user.getStats();
+        getStats().forEach((k, v) -> stats.replace(k, stats.get(k) + v));
     }
 
     @Override
     default void unequip(User user) {
-        if (!user.getEquipment().containsKey(this.getPart())) return;
+        if (!user.getEquipment().containsKey(getPart())) return;
 
-        Armor armor = (Armor) user.getEquipment().get(this.getPart());
+        Armor armor = (Armor) user.getEquipment().get(getPart());
         user.setCapacity(user.getCapacity() - armor.getCapacity());
 
-//        stats.forEach {
-//            (k, v) -> user.stats[k] = user.stats[k] - v
-//        }
+        val stats = user.getStats();
+        getStats().forEach((k, v) -> stats.replace(k, stats.get(k) - v));
     }
 }

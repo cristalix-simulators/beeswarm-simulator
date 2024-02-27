@@ -1,13 +1,9 @@
-package org.matswuuu.blender;
+package org.matswuuu.structure.blender;
 
 import dev.xdark.clientapi.resource.ResourceLocation;
 import lombok.val;
-import org.checkerframework.checker.units.qual.C;
-import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.util.*;
-
-import java.util.ArrayList;
 
 public class BlenderCraft extends BlenderBase {
     public BlenderCraft(ModTransfer data) {
