@@ -10,14 +10,15 @@ import org.bukkit.entity.Player;
 import org.matswuuu.annotations.Cmd;
 import org.matswuuu.structures.Worlds;
 
-import java.util.ArrayList;
+import java.util.LinkedList;
+import java.util.List;
 import java.util.UUID;
 
 @Cmd(name = "locs")
 public class Locs implements CommandExecutor {
     public boolean onCommand(CommandSender cs, Command command, String alias, String[] args) {
         val player = (Player) cs;
-        val buttons = new ArrayList<ReactiveButton>();
+        List<ReactiveButton> buttons = new LinkedList<>();
         for (val w : Worlds.values()) buttons.add(createButton(w));
 
         val menu = new Selection(

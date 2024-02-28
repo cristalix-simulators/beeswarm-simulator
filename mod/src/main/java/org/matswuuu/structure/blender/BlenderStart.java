@@ -7,10 +7,11 @@ import org.matswuuu.utils.Amount;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.util.*;
 
-import java.util.ArrayList;
+import java.util.LinkedList;
+import java.util.List;
 
 public class BlenderStart extends BlenderBase {
-    private final ArrayList<BlenderItem> items = new ArrayList<>();
+    private final List<BlenderItem> items = new LinkedList<>();
 
     public BlenderStart(ModTransfer data) {
         closeButton.onLeftClick(e -> close());

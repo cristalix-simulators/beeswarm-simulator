@@ -2,11 +2,12 @@ package org.matswuuu.item.ingredients.craftable;
 
 import org.matswuuu.item.Item;
 
-import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedList;
+import java.util.List;
 
 public interface Craftable extends Item {
-    ArrayList<Craftable> items = new ArrayList<>();
+    List<Craftable> items = new LinkedList<>();
 
     HashMap<Item, Integer> craftCost = new HashMap<>();
     String description2 = "";

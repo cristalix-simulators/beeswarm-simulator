@@ -11,7 +11,8 @@ import ru.cristalix.wada.Wada;
 import ru.cristalix.wada.module.npc.Npc;
 import ru.cristalix.wada.util.ModTransfer;
 
-import java.util.ArrayList;
+import java.util.LinkedList;
+import java.util.List;
 
 @Getter
 public enum Shop {
@@ -21,7 +22,7 @@ public enum Shop {
 
     private final String name;
     private final Worlds worlds;
-    private final ArrayList<ShopItem> items = new ArrayList<>();
+    private final List<ShopItem> items = new LinkedList<>();
 
     Shop(String name, Worlds worlds, double x, double y, double z) {
         this.name = name;

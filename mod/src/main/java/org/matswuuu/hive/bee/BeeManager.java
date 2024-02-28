@@ -18,7 +18,7 @@ import java.util.concurrent.TimeUnit;
 public class BeeManager {
     private static final List<Integer> POLLEN_ID = Arrays.asList(2, 35);
     @Getter
-    private static final ArrayList<BeeEntity> bees = new ArrayList<>();
+    private static final List<BeeEntity> bees = new LinkedList<>();
     @Getter
     private static final Set<BeeToken> tokens = new CopyOnWriteArraySet<>();
     @Getter

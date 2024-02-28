@@ -10,58 +10,20 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="7b5e8f33-97c0-498e-beea-939b1d93f94f" name="Changes" comment=".">
-      <change afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/structure/Structure.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/rp/assets/minecraft/mcpatcher/cit/glitter.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/rp/assets/minecraft/mcpatcher/cit/microconverter.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/amulet/Amulet.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/ingredients/craftable/usable/Glitter.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/ingredients/special/MicroConverter.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/structures/Structure.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/structures/booster/Booster.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/structures/converter/InstantConverter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/gradle.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/gradle.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/build.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/build.gradle" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/mod/build.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/mod/build.gradle" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/Mod.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/Mod.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/blender/Blender.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/blender/BlenderBase.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/structure/blender/BlenderBase.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/blender/BlenderCraft.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/structure/blender/BlenderCraft.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/blender/BlenderItem.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/structure/blender/BlenderItem.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/blender/BlenderStart.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/structure/blender/BlenderStart.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/hud/BindManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/hud/BindManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/hud/Inventory.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/hud/Inventory.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/hud/effects/Effects.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/hud/effects/Effects.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/hive/bee/BeeManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/hive/bee/BeeManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/hive/slot/SlotGui.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/hive/slot/SlotGui.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/particle/FieldBoost.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/particle/FieldBoost.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/structure/blender/BlenderStart.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/structure/blender/BlenderStart.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/Main.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/blender/Blender.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/structures/blender/Blender.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/blender/BlenderItem.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/structures/blender/BlenderItem.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/commands/Locs.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/commands/Locs.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/events/PlayerListener.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/events/PlayerListener.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/field/Field.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/field/Field.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/field/FlowerBlock.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/field/FlowerBlock.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/hive/Hive.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/hive/Hive.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/hive/bee/token/Boost.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/hive/bee/token/Boost.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/hive/slot/Slot.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/hive/slot/Slot.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/hive/slot/SlotManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/hive/slot/SlotManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/Item.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/Item.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/ingredients/Egg.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/ingredients/Egg.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/ingredients/Other.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/ingredients/Other.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/ingredients/Treat.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/ingredients/Treat.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/ingredients/craftable/CraftableItem.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/ingredients/craftable/CraftableItem.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/ingredients/craftable/usable/BoostItem.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/ingredients/craftable/usable/BoostItem.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/ingredients/craftable/usable/Stinger.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/ingredients/special/Stinger.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/ingredients/craftable/usable/field/FieldDice.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/ingredients/craftable/usable/FieldDice.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/ingredients/craftable/usable/field/FieldEffect.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/ingredients/craftable/usable/FieldEffect.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/ingredients/special/Gumdrops.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/ingredients/special/Gumdrops.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/ingredients/special/MagicBean.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/ingredients/special/MagicBean.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/ingredients/special/SpecialManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/ingredients/special/SpecialManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/ingredients/craftable/Craftable.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/ingredients/craftable/Craftable.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/shopItem/Shop.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/shopItem/Shop.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/shopItem/armor/Armor.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/shopItem/armor/Armor.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/shopItem/armor/Boots.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/shopItem/armor/Boots.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/shopItem/tool/Tool.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/shopItem/tool/Tool.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/user/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/user/User.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/utils/Worlds.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/structures/Worlds.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/utils/Utils.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/utils/Utils.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -92,23 +54,6 @@
               <path>
                 <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
                 <item name="cristalix-bee-swarm" type="f1a62948:ProjectNode" />
-                <item name="Tasks" type="e4a08cd1:TasksNode" />
-              </path>
-              <path>
-                <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
-                <item name="cristalix-bee-swarm" type="f1a62948:ProjectNode" />
-                <item name="Tasks" type="e4a08cd1:TasksNode" />
-                <item name="build" type="c8890929:TasksNode$1" />
-              </path>
-              <path>
-                <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
-                <item name="cristalix-bee-swarm" type="f1a62948:ProjectNode" />
-                <item name="Tasks" type="e4a08cd1:TasksNode" />
-                <item name="other" type="c8890929:TasksNode$1" />
-              </path>
-              <path>
-                <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
-                <item name="cristalix-bee-swarm" type="f1a62948:ProjectNode" />
                 <item name="Dependencies" type="6de06a37:ExternalSystemViewDefaultContributor$MyDependenciesNode" />
               </path>
               <path>
@@ -116,23 +61,6 @@
                 <item name="cristalix-bee-swarm" type="f1a62948:ProjectNode" />
                 <item name="Dependencies" type="6de06a37:ExternalSystemViewDefaultContributor$MyDependenciesNode" />
                 <item name="compileClasspath" type="62daadca:ExternalSystemViewDefaultContributor$DependencyScopeExternalSystemNode" />
-              </path>
-              <path>
-                <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
-                <item name="cristalix-bee-swarm" type="f1a62948:ProjectNode" />
-                <item name="Dependencies" type="6de06a37:ExternalSystemViewDefaultContributor$MyDependenciesNode" />
-                <item name="runtimeClasspath" type="62daadca:ExternalSystemViewDefaultContributor$DependencyScopeExternalSystemNode" />
-              </path>
-              <path>
-                <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
-                <item name="cristalix-bee-swarm" type="f1a62948:ProjectNode" />
-                <item name="Dependencies" type="6de06a37:ExternalSystemViewDefaultContributor$MyDependenciesNode" />
-                <item name="testCompileClasspath" type="62daadca:ExternalSystemViewDefaultContributor$DependencyScopeExternalSystemNode" />
-              </path>
-              <path>
-                <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
-                <item name="cristalix-bee-swarm" type="f1a62948:ProjectNode" />
-                <item name="Run Configurations" type="7b0102dc:RunConfigurationsNode" />
               </path>
             </expand>
             <select />
@@ -147,8 +75,8 @@
         <option value="Kotlin Class" />
         <option value="AnnotationType" />
         <option value="Enum" />
-        <option value="Class" />
         <option value="Interface" />
+        <option value="Class" />
       </list>
     </option>
   </component>
@@ -173,7 +101,7 @@
   <component name="GitLabMergeRequestsSettings">{
   &quot;selectedUrlAndAccountId&quot;: {
     &quot;first&quot;: &quot;https://gitlab.com/Cristalix/butowka/matswuuu/beeswarm.git&quot;,
-    &quot;second&quot;: &quot;4f99975b-9344-43c2-8b1e-01c87be44338&quot;
+    &quot;second&quot;: &quot;729f48a1-0ac0-4cf1-9043-9823b4febf12&quot;
   }
 }</component>
   <component name="MarkdownSettingsMigration">
@@ -196,6 +124,8 @@
     &quot;ASKED_ADD_EXTERNAL_FILES&quot;: &quot;true&quot;,
     &quot;Downloaded.Files.Path.Enabled&quot;: &quot;false&quot;,
     &quot;Gradle.Build cristalix-bee-swarm.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.bee-swarm [uploadPlugin].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.bee-swarm.executor&quot;: &quot;Run&quot;,
     &quot;Gradle.cristalix-bee-swarm [assemble].executor&quot;: &quot;Run&quot;,
     &quot;Gradle.cristalix-bee-swarm [build].executor&quot;: &quot;Run&quot;,
     &quot;Gradle.cristalix-bee-swarm [bundle].executor&quot;: &quot;Run&quot;,
@@ -224,7 +154,7 @@
     &quot;project.structure.proportion&quot;: &quot;0.15429688&quot;,
     &quot;project.structure.side.proportion&quot;: &quot;0.2947977&quot;,
     &quot;settings.build.tools.auto.reload&quot;: &quot;SELECTIVE&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;build.tools&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;reference.settingsdialog.project.gradle&quot;,
     &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
 }</component>
@@ -244,7 +174,6 @@
       <recent name="C:\Users\matsw\IdeaProjects\cristalix-bee-swarm\mod\src\main\resources\assets\json\slot" />
     </key>
     <key name="CopyClassDialog.RECENTS_KEY">
-      <recent name="org.matswuuu.structures.booster" />
       <recent name="org.matswuuu.annotations" />
       <recent name="org.matswuuu.item.shopItem.armor" />
       <recent name="org.matswuuu.hive" />
@@ -361,32 +290,11 @@
       <RunAsTest>false</RunAsTest>
       <method v="2" />
     </configuration>
-    <configuration default="true" type="JetRunConfigurationType">
-      <module name="cristalix-bee-swarm.mod.main" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration default="true" type="KotlinStandaloneScriptRunConfigurationType">
-      <module name="cristalix-bee-swarm.mod.main" />
-      <option name="filePath" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
     <recent_temporary>
       <list>
         <item itemvalue="Gradle.cristalix-bee-swarm [uploadMod]" />
-        <item itemvalue="Gradle.cristalix-bee-swarm [assemble]" />
       </list>
     </recent_temporary>
-  </component>
-  <component name="SharedIndexes">
-    <attachedChunks>
-      <set>
-        <option value="jdk-1.8.0_402-corretto-1.8.0_402-4caba194b151-ae57be32" />
-      </set>
-    </attachedChunks>
   </component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
@@ -439,7 +347,10 @@
       <workItem from="1708842283992" duration="1000" />
       <workItem from="1708846972600" duration="1000" />
       <workItem from="1708859160979" duration="4000" />
-      <workItem from="1709027180837" duration="1000" />
+      <workItem from="1709040884822" duration="3439000" />
+      <workItem from="1709088935276" duration="255000" />
+      <workItem from="1709089243300" duration="704000" />
+      <workItem from="1709090046531" duration="17000" />
     </task>
     <task id="LOCAL-00001" summary="initial">
       <option name="closed" value="true" />
@@ -465,15 +376,7 @@
       <option name="project" value="LOCAL" />
       <updated>1707314740949</updated>
     </task>
-    <task id="LOCAL-00004" summary=".">
-      <option name="closed" value="true" />
-      <created>1708866690917</created>
-      <option name="number" value="00004" />
-      <option name="presentableId" value="LOCAL-00004" />
-      <option name="project" value="LOCAL" />
-      <updated>1708866690917</updated>
-    </task>
-    <option name="localTasksCounter" value="5" />
+    <option name="localTasksCounter" value="4" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">

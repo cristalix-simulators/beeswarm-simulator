@@ -26,7 +26,7 @@ public abstract class SlotGui extends GuiScreen {
     }
 
     protected CarvedRectangle setItemButtons(ModTransfer data, CarvedRectangle bgRectangle) {
-        val items = new ArrayList<Triple<String, String, Integer>>();
+        val items = new LinkedList<Triple<String, String, Integer>>();
 
         while (data.getBuffer().nioBuffer().limit() > 0) {
             val item = data.readString();

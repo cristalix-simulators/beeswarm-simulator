@@ -39,6 +39,7 @@ import ru.cristalix.wada.util.ModTransfer;
 
 import java.util.function.Consumer;
 
+
 public class Main extends JavaPlugin {
     @Getter
     public static Main instance;
@@ -61,7 +62,7 @@ public class Main extends JavaPlugin {
         realmInfo.setGroupName("mats-test");
         realmInfo.setMaxPlayers(10);
 
-        Anime.include(Kit.HEALTH_BAR, Kit.EXPERIMENTAL, Kit.STANDARD);
+        Anime.include(Kit.EXPERIMENTAL, Kit.STANDARD);
 
         initialize();
         registerEvents();

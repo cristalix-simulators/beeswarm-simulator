@@ -6,12 +6,10 @@ import lombok.var;
 import net.minecraft.server.v1_12_R1.NBTTagCompound;
 import org.bukkit.Location;
 import org.bukkit.Material;
-import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.matswuuu.field.Field;
-import org.matswuuu.field.FlowerBlock;
 import org.matswuuu.item.Item;
 import org.matswuuu.user.Stats;
 import org.matswuuu.item.shopItem.Shop;
@@ -129,7 +127,7 @@ public enum Tool implements ShopItem {
 
         val mid = player.getLocation().getBlock();
 
-        val locs = new ArrayList<Location>();
+        List<Location> locs = new LinkedList<>();
         for (int i = 0; i < patches; i++) {
             val l = mid.getRelative(face, i).getLocation();
             l.subtract(0, 1, 0);

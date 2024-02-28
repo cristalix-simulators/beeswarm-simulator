@@ -26,7 +26,7 @@ public class Utils {
         val topZ = Math.max(loc1.getBlockZ(), loc2.getBlockZ());
         val botZ = Math.min(loc1.getBlockZ(), loc2.getBlockZ());
 
-        List<Location> volume = new ArrayList<>();
+        List<Location> volume = new LinkedList<>();
         for (int x = botX; x <= topX; x++) {
             for (int y = botY; y <= topY; y++) {
                 for (int z = botZ; z <= topZ; z++) {
