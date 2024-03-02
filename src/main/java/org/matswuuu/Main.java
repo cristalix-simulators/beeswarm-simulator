@@ -88,6 +88,7 @@ public class Main extends JavaPlugin {
         val field = Field.SUNFLOWER;
         val worlds = Worlds.START;
         val shop = Shop.NOOB_SHOP;
+
     }
 
     private void registerEvents() {
