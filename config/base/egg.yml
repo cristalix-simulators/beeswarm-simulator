@@ -1,0 +1,20 @@
+basic_egg:
+  name: "базовое яйцо"
+  description: ""
+  wordDescription: ""
+  rarity: COMMON
+silver_egg:
+  name: "серебряное яйцо"
+  description: ""
+  wordDescription: ""
+  rarity: RARE
+gold_egg:
+  name: "золотое яйцо"
+  description: ""
+  wordDescription: ""
+  rarity: EPIC
+diamond_egg:
+  name: "алмазное яйцо"
+  description: ""
+  wordDescription: ""
+  rarity: LEGENDARY

@@ -12,18 +12,9 @@ import java.util.*;
 public class Slot {
     private final UUID uuid;
     private final Location loc;
-    private final UUID playerUUID;
 
-    public Slot(UUID uuid, double x, double y, double z, UUID playerUUID) {
+    public Slot(UUID uuid, double x, double y, double z) {
         this.uuid = uuid;
         this.loc = new Location(Worlds.START.getWorld(), x, y, z);
-        this.playerUUID = playerUUID;
-
-        new ModTransfer()
-                .writeUUID(uuid)
-                .writeDouble(loc.getX())
-                .writeDouble(loc.getY())
-                .writeDouble(loc.getZ())
-                .send("beeswarm:create_slot", Bukkit.getPlayer(playerUUID));
     }
 }

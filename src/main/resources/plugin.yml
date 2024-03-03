@@ -1,5 +1,5 @@
 name: BeeSwarm
-main: org.matswuuu.Main
+main: org.matswuuu.BeeSwarm
 version: 0.0.1
 api-version: 1.12.2
 author: matswuuu

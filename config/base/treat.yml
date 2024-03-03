@@ -1,0 +1,35 @@
+sunflower_seed:
+  name: "семя подсолнуха"
+  description: ""
+  wordDescription: ""
+  bond: 25
+strawberry:
+  name: "клубника"
+  description: ""
+  wordDescription: ""
+  bond: 25
+pineapple:
+  name: "ананас"
+  description: ""
+  wordDescription: ""
+  bond: 25
+blueberry:
+  name: "черника"
+  description: ""
+  wordDescription: ""
+  bond: 25
+coconut:
+  name: "кокос"
+  description: ""
+  wordDescription: ""
+  bond: 25
+neon_berry:
+  name: "неоновая ягода"
+  description: ""
+  wordDescription: ""
+  bond: 500
+treat:
+  name: "печенье"
+  description: ""
+  wordDescription: ""
+  bond: 10

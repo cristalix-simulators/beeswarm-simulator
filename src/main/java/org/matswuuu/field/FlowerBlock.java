@@ -5,10 +5,6 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.block.Block;
-import org.bukkit.block.BlockState;
-import org.bukkit.material.Wool;
-import org.bukkit.scheduler.BukkitRunnable;
-import org.matswuuu.annotations.Thread;
 
 @Getter
 @RequiredArgsConstructor
@@ -64,7 +60,7 @@ public class FlowerBlock {
         gooBlock.setType(Material.SNOW);
     }
 
-    private void removeGoo() {
+    void removeGoo() {
         val current = System.currentTimeMillis();
         if (goo + 4_000 > current) return;
 
@@ -72,15 +68,5 @@ public class FlowerBlock {
 
         val gooBlock = new Location(world, x, y + 1, z).getBlock();
         gooBlock.setType(Material.AIR);
-    }
-
-    @Thread(period = 20)
-    public static class RemoveGoo extends BukkitRunnable {
-        @Override
-        public void run() {
-            for (val field : Field.values()) {
-                field.getArea().forEach(FlowerBlock::removeGoo);
-            }
-        }
     }
 }

@@ -2,7 +2,7 @@ package org.matswuuu.hive.bee.token;
 
 import lombok.*;
 import org.bukkit.scheduler.BukkitRunnable;
-import org.matswuuu.annotations.Thread;
+import org.matswuuu.annotations.RepeatingTask;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
 import ru.cristalix.wada.util.ModTransfer;
@@ -45,7 +45,7 @@ public class Effect {
                 .send("beeswarm:rem_effect", user.getPlayer());
     }
 
-    @Thread(period = 20)
+    @RepeatingTask(period = 20)
     public static class Timer extends BukkitRunnable {
         @Override
         public void run() {

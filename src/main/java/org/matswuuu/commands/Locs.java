@@ -41,9 +41,9 @@ public class Locs implements CommandExecutor {
     private ReactiveButton createButton(Worlds w) {
         return new ReactiveButton()
                 .texture("minecraft:textures/items/apple.png")
-                .title(w.getName())
+              //  .title(w.getName())
                 .description("")
-                .hover("Телепортироваться")
-                .onClick((p, index, button) -> w.spawn(p));
+                .hover("Телепортироваться");
+               // .onClick((p, index, button) -> w.spawn(p));
     }
 }

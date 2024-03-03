@@ -4,7 +4,6 @@ import com.google.common.collect.ImmutableSet;
 import lombok.Getter;
 import org.bukkit.*;
 import org.bukkit.entity.Player;
-import org.matswuuu.field.Field;
 import org.matswuuu.structures.blender.Blender;
 import org.matswuuu.structures.booster.Booster;
 import org.matswuuu.structures.converter.InstantConverter;

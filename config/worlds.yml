@@ -1,0 +1,45 @@
+start:
+  localizedName: "начальная"
+  spawn: [ 0, 102, 0 ]
+  structures:
+    instant_converters:
+      - [ 3, 101, 3 ]
+gate_5:
+  localizedName: "локация за 5 пчел"
+  spawn: [ 0, 102, 0 ]
+  structures:
+    boosters: 
+      - loc: [ 3, 101, 3 ]
+        color: RED
+      - loc: [ 6, 101, 6 ]
+        color: BLUE
+gate_10:
+  localizedName: "локация за 10 пчел"
+  spawn: [ 0, 102, 0 ]
+  structures:
+    instant_converters:
+      - [ 3, 101, 3 ]
+gate_15:
+  localizedName: "локация за 15 пчел"
+  spawn: [ 0, 102, 0 ]
+  structures:
+    blender:
+      - [ 3, 101, 3 ]
+gate_20:
+  localizedName: "локация за 10 пчел"
+  spawn: [ 0, 102, 0 ]
+gate_25:
+  localizedName: "локация за 25 пчел"
+  spawn: [ 0, 102, 0 ]
+  structures:
+    instant_converters:
+      - [ 3, 101, 3 ]
+    boosters:
+      - loc: [ 6, 101, 6 ]
+        color: OTHER
+gate_30:
+  localizedName: "локация за 30 пчел"
+  spawn: [ 0, 102, 0 ]
+gate_35:
+  localizedName: "локация за 35 пчел"
+  spawn: [ 0, 102, 0

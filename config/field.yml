@@ -1,0 +1,39 @@
+sunflower:
+  name: "подсолнечное"
+  color: OTHER
+  world: START
+  pos1: [ -3, 101, 9 ]
+  pos2: [ -9, 101, 3 ]
+  value: 0
+  colors:
+    white: 68
+    red: 17
+    blue: 15
+
+    DANDELION(
+    "Одуванчиковое",
+    FieldColor.OTHER,
+    Worlds.START,
+    new int[]{-19, 101, 9},
+    new int[]{-25, 101, 3},
+    0,
+    new HashMap<FlowerColor, Integer>() {{
+    put(FlowerColor.WHITE, 85);
+    put(FlowerColor.RED, 10);
+    put(FlowerColor.BLUE, 5);
+    }}
+    ),
+    MUSHROOM(
+    "Грибное",
+    FieldColor.RED,
+    Worlds.START,
+    new int[]{-11, 101, 9},
+    new int[]{-17, 101, 3},
+    0,
+    new HashMap<FlowerColor, Integer>() {{
+    put(FlowerColor.WHITE, 31);
+    put(FlowerColor.RED, 69);
+    put(FlowerColor.BLUE, 0);
+    }},
+    new ArrayList<Integer>()
+    ),
