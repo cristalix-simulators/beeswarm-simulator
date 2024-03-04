@@ -1,0 +1,44 @@
+[
+  {
+    "name": "sunflower",
+    "localizedName": "подсолнечное",
+    "fieldColor": "OTHER",
+    "world": "START",
+    "pos1": [ -3, 101, 9 ],
+    "pos2": [ -9, 101, 3 ],
+    "value": 0,
+    "colors": {
+      "white": 68,
+      "red": 17,
+      "blue": 15
+    }
+  },
+  {
+    "name": "dandelion",
+    "localizedName": "одуванчиковое",
+    "fieldColor": "OTHER",
+    "world": "START",
+    "pos1": [ -19, 101, 9 ],
+    "pos2": [ -25, 101, 3 ],
+    "value": 0,
+    "colors": {
+      "white": 85,
+      "red": 10,
+      "blue": 5
+    }
+  },
+  {
+    "name": "mushroom",
+    "localizedName": "грибное",
+    "fieldColor": "RED",
+    "world": "START",
+    "pos1": [ -11, 101, 9 ],
+    "pos2": [ -17, 101, 3 ],
+    "value": 0,
+    "colors": {
+      "white": 31,
+      "red": 69,
+      "blue": 0
+    }
+  }
+]

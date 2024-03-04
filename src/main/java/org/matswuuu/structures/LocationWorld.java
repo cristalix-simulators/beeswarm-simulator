@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.SneakyThrows;
 import lombok.val;
 import org.bukkit.Bukkit;
+import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.WorldCreator;
 import org.matswuuu.annotations.ConfigDeserializer;
@@ -19,9 +20,7 @@ import java.util.Set;
 public class LocationWorld {
     private final String worldName;
     private final String localizedName;
-    private final int x;
-    private final int y;
-    private final int z;
+    private final Location spawn;
     private final World world;
     private final Set<Structure> structures;
 
@@ -29,17 +28,14 @@ public class LocationWorld {
                          int z, Set<Structure> structures) {
         this.worldName = worldName;
         this.localizedName = localizedName;
-        this.x = x;
-        this.y = y;
-        this.z = z;
         this.structures = structures;
 
         world = Bukkit.getServer().createWorld(new WorldCreator(worldName));
+        this.spawn = new Location(world, x, y, z);
     }
 
     @ConfigDeserializer
     public static class Deserializer implements JsonDeserializer<LocationWorld> {
-        @SneakyThrows
         @Override
         public LocationWorld deserialize(JsonElement json, Type type,
                                          JsonDeserializationContext context) {
@@ -53,13 +49,13 @@ public class LocationWorld {
             if (jsonObject.has("structures")) {
                 for (val list : jsonObject.get("structures").getAsJsonArray()) {
                     for (val s : list.getAsJsonArray()) {
-                        val structure = (Structure) switch (list.getAsString()) {
-                            case "boosters" -> context.deserialize(s, Booster.class);
-                            case "instant_converters" -> context.deserialize(s, InstantConverter.class);
-                            default -> throw new IllegalStateException("Unexpected value: " + list.getAsString());
-                        };
+//                        val structure = (Structure) switch (list.getAsString()) {
+//                            case "boosters" -> context.deserialize(s, Booster.class);
+//                            case "instant_converters" -> context.deserialize(s, InstantConverter.class);
+//                            default -> throw new IllegalStateException("Unexpected value: " + list.getAsString());
+//                        };
 
-                        structures.add(structure);
+                      //  structures.add(structure);
                     }
                 }
             }

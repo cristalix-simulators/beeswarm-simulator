@@ -7,6 +7,7 @@ import lombok.val;
 import me.func.mod.Anime;
 import org.bukkit.entity.Player;
 import org.matswuuu.annotations.Manager;
+import org.matswuuu.item.ItemManager;
 import org.matswuuu.structures.Structure;
 import org.matswuuu.structures.StructureManager;
 import org.matswuuu.user.Stats;
@@ -19,27 +20,22 @@ import ru.cristalix.wada.util.ModTransfer;
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
 public class InstantConverterManager implements StructureManager {
     private final UserManager userManager;
-
-    public Structure createStructure(int x1, int y1, int z1, int id) {
-        val structure = new InstantConverter(x1, y1, z1, id);
-        structures.add(structure);
-
-        return structure;
-    }
+    private final ItemManager itemManager;
 
     @Override
     public void press(Player player, Structure structure) {
         val user = userManager.getUser(player);
         val items = user.getItems();
+        val ticket = itemManager.getItem("ticket");
 
-        if (!items.containsKey(TCIKET)) {
+        if (!items.containsKey(ticket)) {
             Anime.killboardMessage(player, "§cУ Вас нет билетов!");
             return;
         }
 
         if (convert(player)) {
-            StructureManager.super.press(user);
-            userManager.removeItem(TICKET, 1);
+            StructureManager.super.press(user, structure.getKey());
+            userManager.removeItem(user, ticket, 1);
         }
     }
 

@@ -102,8 +102,6 @@ public class PlayerListener implements Listener {
     public void onBeeSwarmLoaded(PlayerBeeSwarmLoaded event) {
         val player = event.getPlayer();
 
-        Structure.loadStructures(player);
-
         //for (int i = 0; i < 25; i++) SlotManager.createSlot(player, i);
 
 //        Tool.SCOOPER.buy(User.getUser(player));
@@ -146,6 +144,5 @@ public class PlayerListener implements Listener {
 //        ModTransfer.registerChannel("beeswarm:open_inv", User::openInventory);
 //        ModTransfer.registerChannel("beeswarm:use_inv", User::inventoryUse);
 //
-//        ModTransfer.registerChannel("bss:structure_press", Structure::press);
     }
 }

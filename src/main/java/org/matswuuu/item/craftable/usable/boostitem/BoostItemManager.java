@@ -51,9 +51,9 @@ public final class BoostItemManager {
                         .forEach(n -> stop.add(itemManager.getItem(n)));
             }
 
-            val usableItem = new BoostItem(name, path, description, wordDescription, duration, cost, buffs, stop);
-            boostItems.put(path, usableItem);
-            itemManager.addItem(usableItem);
+//            val usableItem = new BoostItem(name, path, description, wordDescription, duration, cost, buffs, stop);
+//            boostItems.put(path, usableItem);
+//            itemManager.addItem(usableItem);
         }
     }
 }

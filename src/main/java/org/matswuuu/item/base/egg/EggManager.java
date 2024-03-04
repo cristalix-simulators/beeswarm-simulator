@@ -32,20 +32,20 @@ public class EggManager {
             val description = configSection.getString("description");
             val wordDescription = configSection.getString("wordDescription");
 
-            val rarity = BeeType.Rarity.valueOf(
-                    configSection.getString("rarity"));
-
-            itemManager.addItem(
-                    new Egg(name, path, description, wordDescription, rarity));
+//            val rarity = BeeType.Rarity.valueOf(
+//                    configSection.getString("rarity"));
+//
+//            itemManager.addItem(
+//                    new Egg(name, path, description, wordDescription, rarity));
         }
     }
 
-    public BeeType hatch(Egg egg) {
-        val types = Arrays.stream(BeeType.values())
-                .filter(b -> b.getRarity().equals(egg.getRarity()))
-                .collect(Collectors.toList());
-        // todo: choose random section from bee type yml file
-        val random = new Random();
-        return types.get(random.nextInt(types.size()));
-    }
+//    public BeeType hatch(Egg egg) {
+//        val types = Arrays.stream(BeeType.values())
+//                .filter(b -> b.getRarity().equals(egg.getRarity()))
+//                .collect(Collectors.toList());
+//        // todo: choose random section from bee type yml file
+//        val random = new Random();
+//        return types.get(random.nextInt(types.size()));
+//    }
 }

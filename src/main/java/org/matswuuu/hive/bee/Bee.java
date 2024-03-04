@@ -1,5 +1,6 @@
 package org.matswuuu.hive.bee;
 
+import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;
@@ -23,5 +24,16 @@ public class Bee {
         this.damage = damage;
         this.gatherAmount = gatherAmount;
         this.productionAmount = productionAmount;
+    }
+
+    @Getter
+    @AllArgsConstructor
+    public enum Rarity {
+        COMMON("Обычная"),
+        RARE("Редкая"),
+        EPIC("Эпическая"),
+        LEGENDARY("Легендарная");
+
+        private final String name;
     }
 }

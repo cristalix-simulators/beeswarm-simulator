@@ -1,8 +1,10 @@
 package org.matswuuu.field;
 
+import com.google.gson.*;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 import lombok.val;
 import net.minecraft.server.v1_12_R1.BlockPosition;
 import org.bukkit.Location;
@@ -10,13 +12,21 @@ import org.bukkit.block.Block;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.craftbukkit.v1_12_R1.CraftWorld;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.matswuuu.GsonManager;
+import org.matswuuu.annotations.ConfigDeserializer;
 import org.matswuuu.annotations.Manager;
 import org.matswuuu.annotations.RepeatingTask;
 import org.matswuuu.mob.Mob;
-import org.matswuuu.structures.Worlds;
+import org.matswuuu.structures.LocationWorld;
+import org.matswuuu.structures.WorldsManager;
 import org.matswuuu.utils.Utils;
 
 import java.io.File;
+import java.io.IOException;
+import java.lang.reflect.Type;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.*;
 
 import static org.matswuuu.BeeSwarm.CONFIG_PATH;
@@ -25,59 +35,52 @@ import static org.matswuuu.BeeSwarm.CONFIG_PATH;
 @Manager
 @Singleton
 public final class FieldManager {
+    private final WorldsManager worldsManager;
+    private final GsonManager gsonManager;
     private final Map<String, Field> fields = new HashMap<>();
 
     @Inject
-    public FieldManager() {
-        val file = new File(CONFIG_PATH, "fields.yml");
-        val config = YamlConfiguration.loadConfiguration(file);
+    public FieldManager(WorldsManager worldsManager, GsonManager gsonManager) {
+        this.worldsManager = worldsManager;
+        this.gsonManager = gsonManager;
 
-        for (val path : config.getKeys(false)) {
-            val configSection = config.getConfigurationSection(path);
-            val name = configSection.getString("name");
-            val fieldColor = Field.FieldColor.valueOf(configSection.getString("color"));
-            val worlds = Worlds.valueOf(configSection.getString("world"));
-            val pos1 = configSection.getIntegerList("pos1");
-            val pos2 = configSection.getIntegerList("pos2");
-            val value = configSection.getInt("value");
+        try (val reader = Files.newBufferedReader(Paths.get("fields.json"),
+                StandardCharsets.UTF_8)) {
 
-            val colorsSection = config.getConfigurationSection(path + ".colors");
-            val ymlCost = colorsSection.getValues(true);
-            val colors = new TreeMap<Integer, Field.FlowerColor>();
-            ymlCost.forEach((k, v) -> colors.put((Integer) v, Field.FlowerColor.valueOf(k)));
+            val parser = new JsonParser();
+            val array = parser.parse(reader).getAsJsonArray();
 
-            val mobs = new LinkedList<Mob>();
-//            if (configSection.contains("mobs")) {
-//                configSection.getStringList("mobs")
-//                        .forEach(n -> mobs.add(n));
-//            }
+            for (val l : array) {
+                val field = gsonManager.fromJson(l.getAsJsonObject(), Field.class);
 
-            val field = new Field(name, fieldColor, worlds, pos1, pos2, value, colors, mobs);
+                val pos1 = field.getPos1();
+                val pos2 = field.getPos2();
 
-            val world = worlds.getWorld();
-            val loc1 = new Location(world, pos1.get(0), pos1.get(1), pos1.get(2));
-            val loc2 = new Location(world, pos2.get(0), pos2.get(1), pos2.get(2));
+                val world = field.getWorlds().getWorld();
+                val loc1 = new Location(world, pos1.get(0).getAsInt(), pos1.get(1).getAsInt(), pos1.get(2).getAsInt());
+                val loc2 = new Location(world, pos2.get(0).getAsInt(), pos2.get(1).getAsInt(), pos2.get(2).getAsInt());
 
-            val random = new Random();
+                val random = new Random();
 
-            val area = new HashSet<FlowerBlock>();
-            val blocks = Utils.getVolume(loc1, loc2);
-            blocks.forEach(l -> {
-                val entry = colors.floorEntry(random.nextInt(100));
-                val color = entry.getValue();
+                val area = new HashSet<FlowerBlock>();
+                val blocks = Utils.getVolume(loc1, loc2);
+                blocks.forEach(b -> {
+                    val entry = field.getColors().floorEntry(random.nextInt(100));
+                    val color = entry.getValue();
 
-                area.add(new FlowerBlock(world, l.getBlockX(), l.getBlockY(), l.getBlockZ(), color, value, field));
+                    area.add(new FlowerBlock(world, b.getBlockX(), b.getBlockY(), b.getBlockZ(), color, field.getValue(), field));
 
-                val nmsWorld = ((CraftWorld) world).getHandle();
-                val bp = new BlockPosition(l.getBlockX(), l.getBlockY(), l.getBlockZ());
-                val ibd = net.minecraft.server.v1_12_R1.Block.getByCombinedId(35 + (color.getIds()[value] << 12));
+                    val nmsWorld = ((CraftWorld) world).getHandle();
+                    val bp = new BlockPosition(b.getBlockX(), b.getBlockY(), b.getBlockZ());
+                    val ibd = net.minecraft.server.v1_12_R1.Block.getByCombinedId(35 + (color.getIds()[field.getValue()] << 12));
 
-                nmsWorld.setTypeAndData(bp, ibd, 2);
-            });
+                    nmsWorld.setTypeAndData(bp, ibd, 2);
+                });
 
-            field.setArea(area);
-            fields.put(path, field);
-        }
+                field.setArea(area);
+                fields.put(field.getName(), field);
+            }
+        } catch (IOException ignore) {}
     }
 
     public FlowerBlock getBlock(Block block) {
@@ -105,10 +108,10 @@ public final class FieldManager {
         val pos1 = field.getPos1();
         val pos2 = field.getPos2();
 
-        val x = (pos1.get(0) + pos2.get(0)) / 2;
-        val z = (pos1.get(2) + pos2.get(2)) / 2;
+        val x = (pos1.get(0).getAsInt() + pos2.get(0).getAsInt()) / 2;
+        val z = (pos1.get(2).getAsInt() + pos2.get(2).getAsInt()) / 2;
 
-        return new Location(field.getWorlds().getWorld(), x, pos1.get(1), z);
+        return new Location(field.getWorlds().getWorld(), x, pos1.get(1).getAsInt(), z);
     }
 
     public Location getMid(Location loc) {
@@ -132,6 +135,30 @@ public final class FieldManager {
             for (val field : fields.values()) {
                 field.getArea().forEach(FlowerBlock::removeGoo);
             }
+        }
+    }
+
+    @ConfigDeserializer
+    public class Deserializer implements JsonDeserializer<Field> {
+        @Override
+        public Field deserialize(JsonElement json, Type type,
+                                 JsonDeserializationContext context) {
+            val jsonObject = json.getAsJsonObject();
+
+            val name = jsonObject.get("name").getAsString();
+            val localizedName = jsonObject.get("localizedName").getAsString();
+            val fieldColor = Field.FieldColor.valueOf(
+                    jsonObject.get("fieldColor").getAsString());
+            val world = worldsManager.getLocationWorld(
+                    jsonObject.get("world").getAsString());
+            val pos1 = jsonObject.get("pos1").getAsJsonArray();
+            val pos2 = jsonObject.get("pos2").getAsJsonArray();
+            val value = jsonObject.get("value").getAsInt();
+            val gson = new Gson();
+            val colors = gson.fromJson(
+                    jsonObject.get("value").getAsJsonObject(), TreeMap.class);
+
+            return new Field(name, localizedName, fieldColor, world, pos1, pos2, value, colors, new ArrayList<>());
         }
     }
 }

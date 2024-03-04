@@ -44,13 +44,13 @@ public class UserManager {
 
         val outData = new ModTransfer();
         user.getItems().forEach((item, amount) -> {
-            if (!(item instanceof ShopItem)) {
-                outData.writeString(item.getTexture())
-                        .writeString(Utils.format(amount))
-                        .writeString(item.getName())
-                        .writeString(item.getDescription())
-                        .writeBoolean(item instanceof UsableItem);
-            }
+//            if (!(item instanceof ShopItem)) {
+//                outData.writeString(item.getTexture())
+//                        .writeString(Utils.format(amount))
+//                        .writeString(item.getName())
+//                        .writeString(item.getDescription())
+//                        .writeBoolean(item instanceof UsableItem);
+//            }
         });
 
         outData.send("beeswarm:inventory", player);
@@ -66,45 +66,45 @@ public class UserManager {
 
     public void addPollen(User user, FlowerBlock fb, double collected) {
         Stats pMultiplier;
-        Stats pInstant = switch (fb.getColor()) {
-            case RED -> {
-                pMultiplier = Stats.RED_POLLEN;
-                yield Stats.INSTANT_RED_CONVERSION;
-            }
-            case BLUE -> {
-                pMultiplier = Stats.BLUE_POLLEN;
-                yield Stats.INSTANT_BLUE_CONVERSION;
-            }
-            case WHITE -> {
-                pMultiplier = Stats.WHITE_POLLEN;
-                yield Stats.INSTANT_WHITE_CONVERSION;
-            }
-        };
-
-        val pollen = user.getPollen();
-        var honey = user.getHoney();
-        val capacity = user.getCapacity();
-        val stats = user.getStats();
-
-        var all = (collected + fb.getValue() * stats.get(pMultiplier)) * stats.get(Stats.POLLEN);
-
-        all += all * fb.getBoostPercent();
-        if (fb.getGoo() != 0) honey += all * 0.4;
-
-        if (pollen + all > capacity) {
-            user.setCapacity(pollen);
-            Anime.killboardMessage(user.getPlayer(), "§cРюкзак полный!");
-            return;
-        }
-
-        var h = all * stats.get(pInstant);
-        honey += h;
-
-        all -= h;
-        h = all * stats.get(Stats.INSTANT_CONVERSION);
-
-        user.setHoney(honey + h);
-        user.setPollen(pollen + all - h);
+//        Stats pInstant = switch (fb.getColor()) {
+//            case RED -> {
+//                pMultiplier = Stats.RED_POLLEN;
+//                yield Stats.INSTANT_RED_CONVERSION;
+//            }
+//            case BLUE -> {
+//                pMultiplier = Stats.BLUE_POLLEN;
+//                yield Stats.INSTANT_BLUE_CONVERSION;
+//            }
+//            case WHITE -> {
+//                pMultiplier = Stats.WHITE_POLLEN;
+//                yield Stats.INSTANT_WHITE_CONVERSION;
+//            }
+//        };
+//
+//        val pollen = user.getPollen();
+//        var honey = user.getHoney();
+//        val capacity = user.getCapacity();
+//        val stats = user.getStats();
+//
+//        var all = (collected + fb.getValue() * stats.get(pMultiplier)) * stats.get(Stats.POLLEN);
+//
+//        all += all * fb.getBoostPercent();
+//        if (fb.getGoo() != 0) honey += all * 0.4;
+//
+//        if (pollen + all > capacity) {
+//            user.setCapacity(pollen);
+//            Anime.killboardMessage(user.getPlayer(), "§cРюкзак полный!");
+//            return;
+//        }
+//
+//        var h = all * stats.get(pInstant);
+//        honey += h;
+//
+//        all -= h;
+//        h = all * stats.get(Stats.INSTANT_CONVERSION);
+//
+//        user.setHoney(honey + h);
+//        user.setPollen(pollen + all - h);
     }
 
     public void addItem(Player player, AbstractItem item, int amount) {

@@ -28,14 +28,14 @@ public class BoosterManager implements StructureManager {
         val booster = (Booster) structure;
         val user = userManager.getUser(player);
 
-        StructureManager.super.press(user);
+        StructureManager.super.press(user, structure.getKey());
 
         val random = new Random();
         val fields = fieldManager.getFields().values().stream()
                 .filter(f -> f.getFieldColor().equals(booster.getColor()))
-                .toList();
+                .toArray();
 
-        val field = fields.get(random.nextInt(fields.size()));
-        Glitter.use(user, field, 1);
+        val field = fields[random.nextInt(fields.length)];
+        //Glitter.use(user, field, 1);
     }
 }

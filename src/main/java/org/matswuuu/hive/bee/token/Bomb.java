@@ -18,15 +18,15 @@ public class Bomb extends AbstractBoost {
 
     @Override
     public void activate(User user, Bee bee, Location loc) {
-        super.activate(user);
-
-        val fb = Field.getBlock(loc.getBlock());
-        if (fb == null) return;
-        fb.decrease();
-
-        val base = user.getStats().get(Stats.BOMB_POLLEN);
-        val collected = base + base * bee.getLevel() * 0.1;
-
-        user.addPollen(fb, collected);
+//        super.activate(user);
+//
+//        val fb = Field.getBlock(loc.getBlock());
+//        if (fb == null) return;
+//        fb.decrease();
+//
+//        val base = user.getStats().get(Stats.BOMB_POLLEN);
+//        val collected = base + base * bee.getLevel() * 0.1;
+//
+//        user.addPollen(fb, collected);
     }
 }

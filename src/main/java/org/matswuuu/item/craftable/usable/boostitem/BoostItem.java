@@ -34,15 +34,15 @@ public final class BoostItem extends UsableItem {
             if (effect != null) effect.remove(user);
         }
 
-        for (val v : usableItems.values()) {
-            if (v.getStop().contains(boostItem) &&
-                    user.getEffects().containsKey(boostItem.getTexture())) {
-                //Anime.killboardMessage(user.getPlayer(), "§cВы не можете применить предметы вместе!");
-                return;
-            }
-        }
-
-        Boost.super.activate(user);
-        user.removeItem(this, 1);
+//        for (val v : usableItems.values()) {
+//            if (v.getStop().contains(boostItem) &&
+//                    user.getEffects().containsKey(boostItem.getTexture())) {
+//                //Anime.killboardMessage(user.getPlayer(), "§cВы не можете применить предметы вместе!");
+//                return;
+//            }
+//        }
+//
+//        Boost.super.activate(user);
+//        user.removeItem(this, 1);
     }
 }

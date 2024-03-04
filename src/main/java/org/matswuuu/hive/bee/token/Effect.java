@@ -49,10 +49,10 @@ public class Effect {
     public static class Timer extends BukkitRunnable {
         @Override
         public void run() {
-            User.getUsers().values().forEach(u -> u.getEffects().forEach((a, e) -> {
-                val current = System.currentTimeMillis();
-                if (e.getTime() < current - e.getDuration() * 1_000L) e.remove(u);
-            }));
+//            User.getUsers().values().forEach(u -> u.getEffects().forEach((a, e) -> {
+//                val current = System.currentTimeMillis();
+//                if (e.getTime() < current - e.getDuration() * 1_000L) e.remove(u);
+//            }));
         }
     }
 }

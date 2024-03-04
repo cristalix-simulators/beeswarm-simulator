@@ -1,19 +1,24 @@
 package org.matswuuu.field;
 
+import com.google.gson.*;
 import lombok.*;
+import org.matswuuu.annotations.ConfigDeserializer;
 import org.matswuuu.mob.Mob;
-import org.matswuuu.structures.Worlds;
+import org.matswuuu.structures.LocationWorld;
+import org.matswuuu.structures.Structure;
 
+import java.lang.reflect.Type;
 import java.util.*;
 
 @Getter
 @RequiredArgsConstructor
 public class Field {
     private final String name;
+    private final String localizedName;
     private final FieldColor fieldColor;
-    private final Worlds worlds;
-    private final List<Integer> pos1;
-    private final List<Integer> pos2;
+    private final LocationWorld worlds;
+    private final JsonArray pos1;
+    private final JsonArray pos2;
     private final int value;
     private final TreeMap<Integer, FlowerColor> colors;
     private final List<Mob> mobs;

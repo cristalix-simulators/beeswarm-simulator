@@ -20,34 +20,34 @@ public class PollenMark extends Ability {
 
     @Override
     public void activate(User user, Bee bee, Location loc) {
-        val mid = Field.getMid(loc);
-        if (mid == null) return;
-
-        val effects = user.getEffects();
-        effects.computeIfPresent(texture, (k, v) -> v.update(user));
-        effects.computeIfAbsent(texture, k ->
-                new Effect(texture, new HashMap<Stats, Double>() {{
-                    put(Stats.POLLEN, 0.0);
-                }}, duration, 3).update(user)
-        );
-
-        val effect = effects.get(texture);
-
-        new ModTransfer()
-                .writeInt(mid.getBlockX())
-                .writeInt(mid.getBlockY() + 1)
-                .writeInt(mid.getBlockZ())
-                .writeInt(effect.getAmount())
-                .send("beeswarm:create_mark", user.getPlayer());
+//        val mid = Field.getMid(loc);
+//        if (mid == null) return;
+//
+//        val effects = user.getEffects();
+//        effects.computeIfPresent(texture, (k, v) -> v.update(user));
+//        effects.computeIfAbsent(texture, k ->
+//                new Effect(texture, new HashMap<Stats, Double>() {{
+//                    put(Stats.POLLEN, 0.0);
+//                }}, duration, 3).update(user)
+//        );
+//
+//        val effect = effects.get(texture);
+//
+//        new ModTransfer()
+//                .writeInt(mid.getBlockX())
+//                .writeInt(mid.getBlockY() + 1)
+//                .writeInt(mid.getBlockZ())
+//                .writeInt(effect.getAmount())
+//                .send("beeswarm:create_mark", user.getPlayer());
     }
 
-    public static void onEnter(Player player, ModTransfer data) {
-        val user = User.getUser(player);
-        val stats = user.getStats();
-        val effect = user.getEffects().get("pollenmark");
-        if (effect == null) return;
-
-        val value = data.readBoolean() ? 0.5 : -0.5;
-        stats.replace(Stats.POLLEN, stats.get(Stats.POLLEN) + value);
-    }
+//    public static void onEnter(Player player, ModTransfer data) {
+//        val user = User.getUser(player);
+//        val stats = user.getStats();
+//        val effect = user.getEffects().get("pollenmark");
+//        if (effect == null) return;
+//
+//        val value = data.readBoolean() ? 0.5 : -0.5;
+//        stats.replace(Stats.POLLEN, stats.get(Stats.POLLEN) + value);
+//    }
 }

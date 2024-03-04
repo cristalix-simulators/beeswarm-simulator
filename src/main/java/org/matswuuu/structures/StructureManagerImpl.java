@@ -5,6 +5,7 @@ import com.google.inject.Singleton;
 import lombok.RequiredArgsConstructor;
 import lombok.val;
 import me.func.mod.Anime;
+import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.matswuuu.annotations.Manager;
 import org.matswuuu.user.User;
@@ -16,9 +17,15 @@ import java.util.Set;
 
 @Manager
 @Singleton
-@RequiredArgsConstructor(onConstructor = @__(@Inject))
-public class StructureManagerImpl implements StructureManager {
+public final class StructureManagerImpl {
     private final UserManager userManager;
+    private final WorldsManager worldsManager;
+
+    @Inject
+    public StructureManagerImpl(UserManager userManager, WorldsManager worldsManager) {
+        this.userManager = userManager;
+        this.worldsManager = worldsManager;
+    }
 
     public void press(Player player, ModTransfer data) {
         val user = userManager.getUser(player);
@@ -27,10 +34,7 @@ public class StructureManagerImpl implements StructureManager {
         val y = data.readDouble();
         val z = data.readDouble();
 
-        val structure = structures.stream()
-                .filter(s -> s.getWorld().equals(world) && (s.getX1() == x) && (s.getY1() == y) && (s.getZ1() == z))
-                .findFirst()
-                .orElse(null);
+        val structure = getStructure(world, x, y, z);
 
         val time = user.getCooldowns().get(structure.getKey());
         if (time != null) {
@@ -40,6 +44,15 @@ public class StructureManagerImpl implements StructureManager {
             }
         }
 
-        structure.press(user);
+    //    structure.press(user);
+    }
+
+    private Structure getStructure(String worldName, double x, double y, double z) {
+        val locationWorld = worldsManager.getLocationWorld(worldName);
+
+        return locationWorld.getStructures().stream()
+                .filter(s -> (s.getX1() == x) && (s.getY1() == y) && (s.getZ1() == z))
+                .findFirst()
+                .orElse(null);
     }
 }
