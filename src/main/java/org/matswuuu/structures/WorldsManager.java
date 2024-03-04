@@ -1,62 +1,40 @@
 package org.matswuuu.structures;
 
+import com.google.gson.JsonElement;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
-import lombok.RequiredArgsConstructor;
 import lombok.val;
-import org.bukkit.configuration.file.YamlConfiguration;
-import org.bukkit.configuration.file.YamlConstructor;
+import org.matswuuu.GsonManager;
 import org.matswuuu.annotations.Manager;
-import org.matswuuu.field.Field;
-import org.matswuuu.item.AbstractItem;
-import org.matswuuu.item.craftable.CraftableItem;
-import org.matswuuu.structures.booster.Booster;
-import org.matswuuu.structures.converter.InstantConverter;
 
-import java.io.File;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
-
-import static org.matswuuu.BeeSwarm.CONFIG_PATH;
+import java.util.Map;
 
 @Manager
 @Singleton
-@SuppressWarnings("unchecked")
-public class WorldsManager {
-    public WorldsManager() {
-        val file = new File(CONFIG_PATH, "worlds.yml");
-        val config = YamlConfiguration.loadConfiguration(file);
+public final class WorldsManager {
+    private final GsonManager gsonManager;
+    private final Map<String, LocationWorld> worlds = new HashMap<>();
 
-        for (val path : config.getKeys(false)) {
-            val configSection = config.getConfigurationSection(path);
-            val localizedName = configSection.getString("localizedName");
-            val spawn = configSection.getIntegerList("spawn");
+    @Inject
+    public WorldsManager(GsonManager gsonManager) {
+        this.gsonManager = gsonManager;
 
-            val structures = new HashSet<Structure>();
-            if (configSection.contains("structures")) {
-                val structuresSection = config.getConfigurationSection(path + ".structures");
+        try (val reader = Files.newBufferedReader(Path.of("worlds.json"),
+                StandardCharsets.UTF_8)) {
 
-                if (structuresSection.contains("boosters")) {
-                    val boostersSection = structuresSection.getConfigurationSection("boosters");
-                    boostersSection.getValues(true).forEach((k, v) -> {
-                        val section = boostersSection.getConfigurationSection(k);
-                        val loc = section.getIntegerList("loc");
-                        val color = Field.FieldColor.valueOf(section.getString("color"));
+            JsonParser parser = new JsonParser();
+            JsonElement tree = parser.parse(reader);
+        } catch (IOException ignore) {}
 
-                        structures.add(new Booster(loc.get(0), loc.get(1), loc.get(2), color));
-                    });
-                }
 
-                if (structuresSection.contains("instant_converters")) {
-                    structuresSection.getList("instant_converters").forEach(l -> {
-                        val loc = (List<Integer>) l;
-                        structures.add(new InstantConverter(loc.get(0), loc.get(1), loc.get(2), 0));
-                    });
-                }
-            }
+        val locationWorlds = gsonManager.fromJson("worlds.json", LocationWorld.class);
+        for (val l : locationWorlds) {
 
-            new LocationWorld(path, localizedName, spawn.get(0), spawn.get(1), spawn.get(2), structures);
         }
     }
 }

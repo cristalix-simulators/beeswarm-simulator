@@ -51,8 +51,6 @@ public enum Worlds {
         this.z = z;
         this.structures = structures;
 
-        structures.forEach(s -> s.setWorld(name()));
-
         world = Bukkit.getServer().createWorld(
                 new WorldCreator(name().toLowerCase()));
     }

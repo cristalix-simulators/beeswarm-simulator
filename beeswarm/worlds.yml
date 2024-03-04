@@ -8,7 +8,7 @@ gate_5:
   localizedName: "локация за 5 пчел"
   spawn: [ 0, 102, 0 ]
   structures:
-    boosters: 
+    boosters:
       - loc: [ 3, 101, 3 ]
         color: RED
       - loc: [ 6, 101, 6 ]

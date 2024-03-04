@@ -1,5 +1,7 @@
 package org.matswuuu;
 
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
 import com.google.inject.Guice;
 import lombok.Getter;
 import lombok.val;
@@ -27,8 +29,6 @@ import java.util.function.Consumer;
 
 public class BeeSwarm extends JavaPlugin {
     public static final String CONFIG_PATH = "beeswarm/";
-
-    @Getter
     public static BeeSwarm instance;
 
     private static final Reflections reflections = new Reflections(
@@ -41,7 +41,7 @@ public class BeeSwarm extends JavaPlugin {
         val wada = Wada.initialize(this);
         wada.getModLoader().loadModsFromFolder(true);
 
-        ModTransfer.registerChannel("beeswarm:loaded", (p, data) -> new PlayerBeeSwarmLoaded(p).callEvent());
+        ModTransfer.registerChannel("bss:loaded", (p, data) -> new PlayerBeeSwarmLoaded(p).callEvent());
 
         RealmInfo realmInfo = IRealmService.get().getCurrentRealmInfo();
         realmInfo.setStatus(RealmStatus.WAITING_FOR_PLAYERS);
@@ -94,7 +94,7 @@ public class BeeSwarm extends JavaPlugin {
         reflections.getFieldsAnnotatedWith(PlayerConsumer.class).forEach(f -> {
             Consumer<Player> consumer = player -> {};
             try {
-                PlayerListener.getMoveConsumers().add((Consumer<Player>) f.get(consumer));
+                PlayerListener.moveConsumers.add((Consumer<Player>) f.get(consumer));
             } catch (IllegalAccessException ignore) {}
         });
     }
