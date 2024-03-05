@@ -4,7 +4,6 @@ import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.RequiredArgsConstructor;
 import lombok.val;
-import lombok.var;
 import org.bukkit.entity.Player;
 import org.matswuuu.annotations.Manager;
 import org.matswuuu.item.ItemManager;

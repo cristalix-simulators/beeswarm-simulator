@@ -43,25 +43,25 @@ public class LocationWorld {
 
             val worldName = jsonObject.get("worldName").getAsString();
             val localizedName = jsonObject.get("localizedName").getAsString();
-            val spawn = jsonObject.get("spawn").getAsJsonArray();
-            System.out.println(spawn);
+            int[] spawn = context.deserialize(
+                    jsonObject.get("spawn").getAsJsonArray(), int[].class);
+
             val structures = new HashSet<Structure>();
-            if (jsonObject.has("structures")) {
-                for (val list : jsonObject.get("structures").getAsJsonArray()) {
-                    for (val s : list.getAsJsonArray()) {
+//            if (jsonObject.has("structures")) {
+//                for (val list : jsonObject.get("structures").getAsJsonArray()) {
+//                    for (val s : list.getAsJsonArray()) {
 //                        val structure = (Structure) switch (list.getAsString()) {
 //                            case "boosters" -> context.deserialize(s, Booster.class);
 //                            case "instant_converters" -> context.deserialize(s, InstantConverter.class);
 //                            default -> throw new IllegalStateException("Unexpected value: " + list.getAsString());
 //                        };
+//
+//                        structures.add(structure);
+//                    }
+//                }
+//            }
 
-                      //  structures.add(structure);
-                    }
-                }
-            }
-
-            return new LocationWorld(worldName, localizedName, spawn.get(0).getAsInt(),
-                    spawn.get(1).getAsInt(), spawn.get(2).getAsInt(), structures);
+            return new LocationWorld(worldName, localizedName, spawn[0], spawn[1], spawn[2], structures);
         }
     }
 }

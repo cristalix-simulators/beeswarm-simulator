@@ -46,14 +46,14 @@ jar {
 }
 
 java {
-    toolchain.languageVersion.set(JavaLanguageVersion.of(8))
+    toolchain.languageVersion.set(JavaLanguageVersion.of(21))
     withSourcesJar()
 }
 
 tasks.withType(JavaCompile).tap {
     configureEach {
         options.encoding = "UTF-8"
-        sourceCompatibility = targetCompatibility = "1.8"
+        sourceCompatibility = targetCompatibility = "21"
     }
 }
 

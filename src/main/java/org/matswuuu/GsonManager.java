@@ -2,9 +2,11 @@ package org.matswuuu;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.stream.JsonReader;
 import com.google.inject.Singleton;
+import lombok.Getter;
 import lombok.val;
 import org.matswuuu.annotations.ConfigDeserializer;
 import org.matswuuu.annotations.Manager;
@@ -16,6 +18,7 @@ import java.io.FileReader;
 
 import static org.matswuuu.BeeSwarm.CONFIG_PATH;
 
+@Getter
 @Manager
 @Singleton
 public final class GsonManager {
@@ -28,7 +31,6 @@ public final class GsonManager {
         reflections.getTypesAnnotatedWith(ConfigDeserializer.class).forEach(c -> {
             try {
                 val deserializer = c.newInstance();
-                gsonBuilder.registerTypeAdapter(c, deserializer);
             } catch (InstantiationException | IllegalAccessException ignore) {}
         });
 
@@ -45,8 +47,7 @@ public final class GsonManager {
         }
     }
 
-    public <T> T fromJson(JsonObject json, Class<T> clazz) {
-        System.out.println(json.getClass());
+    public <T> T fromJson(JsonElement json, Class<T> clazz) {
         return gson.fromJson(json, clazz);
     }
 }

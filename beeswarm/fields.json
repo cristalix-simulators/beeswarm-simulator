@@ -8,9 +8,9 @@
     "pos2": [ -9, 101, 3 ],
     "value": 0,
     "colors": {
-      "white": 68,
-      "red": 17,
-      "blue": 15
+      "WHITE": 68,
+      "RED": 17,
+      "BLUE": 15
     }
   },
   {
@@ -22,9 +22,9 @@
     "pos2": [ -25, 101, 3 ],
     "value": 0,
     "colors": {
-      "white": 85,
-      "red": 10,
-      "blue": 5
+      "WHITE": 85,
+      "RED": 10,
+      "BLUE": 5
     }
   },
   {
@@ -36,9 +36,9 @@
     "pos2": [ -17, 101, 3 ],
     "value": 0,
     "colors": {
-      "white": 31,
-      "red": 69,
-      "blue": 0
+      "WHITE": 31,
+      "RED": 69,
+      "BLUE": 0
     }
   }
 ]

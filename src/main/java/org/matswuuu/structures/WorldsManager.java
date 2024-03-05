@@ -1,10 +1,14 @@
 package org.matswuuu.structures;
 
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.JsonArray;
 import com.google.gson.JsonParser;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.Getter;
 import lombok.val;
+import org.apache.commons.io.IOUtils;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -14,9 +18,12 @@ import org.matswuuu.GsonManager;
 import org.matswuuu.annotations.EventListener;
 import org.matswuuu.annotations.Manager;
 import org.matswuuu.events.PlayerBeeSwarmLoaded;
+import org.matswuuu.field.Field;
 import org.matswuuu.user.UserManager;
 import ru.cristalix.wada.util.ModTransfer;
 
+import java.io.File;
+import java.io.FileInputStream;
 import java.io.IOException;
 import java.lang.management.GarbageCollectorMXBean;
 import java.nio.charset.StandardCharsets;
@@ -26,6 +33,8 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
+
+import static org.matswuuu.BeeSwarm.CONFIG_PATH;
 
 @Getter
 @Manager
@@ -41,14 +50,15 @@ public final class WorldsManager implements Listener {
         this.gsonManager = gsonManager;
         this.userManager = userManager;
 
-        try (val reader = Files.newBufferedReader(Paths.get("worlds.json"),
-                StandardCharsets.UTF_8)) {
-
-            val parser = new JsonParser();
-            val array = parser.parse(reader).getAsJsonArray();
+        try (val is = new FileInputStream(new File(CONFIG_PATH,"worlds.json"))) {
+            val json = IOUtils.toString(is, StandardCharsets.UTF_8);
+            val gson = new GsonBuilder()
+                    .registerTypeAdapter(LocationWorld.class, new LocationWorld.Deserializer())
+                    .create();
+            val array = (JsonArray) gson.fromJson(json, JsonArray.class);
 
             for (val l : array) {
-                val locationWorld = gsonManager.fromJson(l.getAsJsonObject(), LocationWorld.class);
+                val locationWorld = gson.fromJson(l, LocationWorld.class);
                 worlds.put(locationWorld.getWorldName(), locationWorld);
             }
         } catch (IOException ignore) {}

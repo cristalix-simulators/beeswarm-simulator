@@ -1,5 +1,6 @@
 package org.matswuuu.field;
 
+import com.google.common.collect.ImmutableSortedMap;
 import com.google.gson.*;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
@@ -33,6 +34,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.*;
+import java.util.stream.Collectors;
 
 import static org.matswuuu.BeeSwarm.CONFIG_PATH;
 
@@ -50,49 +52,50 @@ public final class FieldManager {
         this.gsonManager = gsonManager;
 
         try (val is = new FileInputStream(new File(CONFIG_PATH,"fields.json"))) {
-            val json = IOUtils.toString(is, Charsets.UTF_8);
-            val jsonParser = new JsonParser();
-            val array = (JsonArray) jsonParser.parse(json);
+            val json = IOUtils.toString(is, StandardCharsets.UTF_8);
+            val gson = new Gson();
+            val array = (JsonArray) gson.fromJson(json, JsonArray.class);
 
             for (val l : array) {
-                val field = gsonManager.fromJson(l.getAsJsonObject(), Field.class);
-                System.out.println(field);
+                val field = gson.fromJson(l, Field.class);
 
                 val value = field.getValue();
 
                 val pos1 = field.getPos1();
                 val pos2 = field.getPos2();
                 val world = field.getWorlds().getWorld();
+                System.out.println(world);
                 val loc1 = new Location(world, pos1[0], pos1[1], pos1[2]);
                 val loc2 = new Location(world, pos2[0], pos2[1], pos2[2]);
 
                 val random = new Random();
                 val area = new HashSet<FlowerBlock>();
                 val blocks = Utils.getVolume(loc1, loc2);
+//
+//                blocks.forEach(b -> {
+//                    val colors = field.getColors().entrySet().stream().collect(
+//                            Collectors.toMap(Map.Entry::getValue, Map.Entry::getKey));
+//                    val color = new TreeMap<Integer, Field.FlowerColor>() {{
+//                        putAll(colors);
+//                    }}.floorEntry(random.nextInt(100)).getValue();
+//
+//                    val x = b.getBlockX();
+//                    val y = b.getBlockY();
+//                    val z = b.getBlockZ();
+//
+//                    area.add(new FlowerBlock(world, x, y, z, color, value));
+//
+//                    val nmsWorld = ((CraftWorld) world).getHandle();
+//                    val bp = new BlockPosition(x, y, z);
+//                    val ibd = net.minecraft.server.v1_12_R1.Block.getByCombinedId(35 + (color.getIds()[value] << 12));
+//
+//                    nmsWorld.setTypeAndData(bp, ibd, 2);
+//                });
 
-                blocks.forEach(b -> {
-                    val entry = field.getColors().floorEntry(random.nextInt(100));
-                    val color = entry.getValue();
-
-                    val x = b.getBlockX();
-                    val y = b.getBlockY();
-                    val z = b.getBlockZ();
-
-                    area.add(new FlowerBlock(world, x, y, z, color, value));
-
-                    val nmsWorld = ((CraftWorld) world).getHandle();
-                    val bp = new BlockPosition(x, y, z);
-                    val ibd = net.minecraft.server.v1_12_R1.Block.getByCombinedId(35 + (color.getIds()[value] << 12));
-
-                    nmsWorld.setTypeAndData(bp, ibd, 2);
-                });
-
-                field.setArea(area);
+//                field.setArea(area);
                 fields.put(field.getName(), field);
             }
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+        } catch (IOException ignore) {}
     }
 
     public FlowerBlock getBlock(Block block) {

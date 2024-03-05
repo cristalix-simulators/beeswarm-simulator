@@ -8,7 +8,8 @@
         [3, 101, 3]
       ]
     }
-    }, {
+  },
+  {
     "worldName": "gate_5",
     "localizedName": "локация за 5 пчел",
     "spawn": [0, 102, 0],
@@ -23,7 +24,8 @@
         }
       ]
     }
-  }, {
+  },
+  {
     "worldName": "gate_10",
     "localizedName": "локация за 10 пчел",
     "spawn": [0, 102, 0],
@@ -32,18 +34,21 @@
         [3, 101, 3]
       ]
     }
-  }, {
+  },
+  {
     "worldName": "gate_15",
     "localizedName": "локация за 15 пчел",
     "spawn": [0, 102, 0],
     "structures": {
       "blender": [3, 101, 3]
     }
-  }, {
+  },
+  {
     "worldName": "gate_20",
     "localizedName": "локация за 20 пчел",
     "spawn": [0, 102, 0]
-  }, {
+  },
+  {
     "worldName": "gate_25",
     "localizedName": "локация за 25 пчел",
     "spawn": [0, 102, 0],
@@ -58,11 +63,13 @@
         }
       ]
     }
-  }, {
+  },
+  {
     "worldName": "gate_30",
     "localizedName": "локация за 30 пчел",
     "spawn": [0, 102, 0]
-  }, {
+  },
+  {
     "worldName": "gate_35",
     "localizedName": "локация за 35 пчел",
     "spawn": [0, 102, 0]
