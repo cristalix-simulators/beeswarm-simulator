@@ -44,7 +44,7 @@ public class LocationWorld {
             val worldName = jsonObject.get("worldName").getAsString();
             val localizedName = jsonObject.get("localizedName").getAsString();
             val spawn = jsonObject.get("spawn").getAsJsonArray();
-
+            System.out.println(spawn);
             val structures = new HashSet<Structure>();
             if (jsonObject.has("structures")) {
                 for (val list : jsonObject.get("structures").getAsJsonArray()) {

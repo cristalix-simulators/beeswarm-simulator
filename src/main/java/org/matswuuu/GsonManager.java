@@ -46,6 +46,7 @@ public final class GsonManager {
     }
 
     public <T> T fromJson(JsonObject json, Class<T> clazz) {
+        System.out.println(json.getClass());
         return gson.fromJson(json, clazz);
     }
 }

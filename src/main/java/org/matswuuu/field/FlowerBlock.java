@@ -15,7 +15,6 @@ public class FlowerBlock {
     private final int z;
     private final Field.FlowerColor color;
     private final int value;
-    private final Field field;
 
     private Block block;
     @Setter
