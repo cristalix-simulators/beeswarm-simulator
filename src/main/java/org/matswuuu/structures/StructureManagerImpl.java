@@ -2,7 +2,9 @@ package org.matswuuu.structures;
 
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
+import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
 import lombok.val;
 import me.func.mod.Anime;
 import org.bukkit.World;
@@ -17,42 +19,26 @@ import java.util.Set;
 
 @Manager
 @Singleton
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor(onConstructor = @__(@Inject))
 public final class StructureManagerImpl {
-    private final UserManager userManager;
-    private final WorldsManager worldsManager;
+    UserManager userManager;
+    WorldsManager worldsManager;
 
-    @Inject
-    public StructureManagerImpl(UserManager userManager, WorldsManager worldsManager) {
-        this.userManager = userManager;
-        this.worldsManager = worldsManager;
-    }
-
-    public void press(Player player, ModTransfer data) {
+    public boolean checkCooldown(Player player, ModTransfer data) {
         val user = userManager.getUser(player);
-        val world = data.readString();
-        val x = data.readDouble();
-        val y = data.readDouble();
-        val z = data.readDouble();
+        val uuid = data.readUUID();
 
-        val structure = getStructure(world, x, y, z);
-
+        val structure = worldsManager.getStructure(uuid);
         val time = user.getCooldowns().get(structure.getKey());
+
         if (time != null) {
             if (time > System.currentTimeMillis() - structure.getCooldown() * 1_000) {
                 Anime.killboardMessage(player, "§cПерезарядка...");
-                return;
+                return true;
             }
         }
 
-        structure.press(player, structure);
-    }
-
-    private Structure getStructure(String channel) {
-        val locationWorld = worldsManager.getStructure(worldName);
-
-        return locationWorld.getStructures().stream()
-                .filter(s -> (s.getX1() == x) && (s.getY1() == y) && (s.getZ1() == z))
-                .findFirst()
-                .orElse(null);
+        return false;
     }
 }

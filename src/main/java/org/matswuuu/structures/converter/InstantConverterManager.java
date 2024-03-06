@@ -20,22 +20,25 @@ import ru.cristalix.wada.util.ModTransfer;
 @Singleton
 public class InstantConverterManager implements StructureManager {
     private final WorldsManager worldsManager;
+    private final StructureManager structureManager;
     private final UserManager userManager;
     private final ItemManager itemManager;
 
     @Inject
-    public InstantConverterManager(WorldsManager worldsManager, UserManager userManager, ItemManager itemManager) {
+    public InstantConverterManager(WorldsManager worldsManager, StructureManager structureManager,
+                                   UserManager userManager, ItemManager itemManager) {
         this.worldsManager = worldsManager;
+        this.structureManager = structureManager;
         this.userManager = userManager;
         this.itemManager = itemManager;
 
-        ModTransfer.registerChannel("bss:press_converter", (p, data) -> {
-            worldsManager.getStructure(data)
-        });
+        ModTransfer.registerChannel("bss:press_converter", (p, data) ->
+                press(p, worldsManager.getStructure(data.readUUID())));
     }
 
     @Override
     public void press(Player player, Structure structure) {
+        StructureManager.super.press(player, structure);
         val user = userManager.getUser(player);
         val items = user.getItems();
         val ticket = itemManager.getItem("ticket");

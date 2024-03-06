@@ -21,10 +21,10 @@ public class LocationWorld {
     private final String localizedName;
     private final Location spawn;
     private final World world;
-    private final Set<Structure> structures;
+    private final Map<UUID, Structure> structures;
 
     public LocationWorld(String worldName, String localizedName, int x, int y,
-                         int z, Set<Structure> structures) {
+                         int z, Map<UUID, Structure> structures) {
         this.worldName = worldName;
         this.localizedName = localizedName;
         this.structures = structures;
@@ -44,7 +44,7 @@ public class LocationWorld {
             int[] spawn = context.deserialize(
                     jsonObject.get("spawn").getAsJsonArray(), int[].class);
 
-            val structures = new HashSet<Structure>();
+            val structures = new HashMap<UUID, Structure>();
             if (jsonObject.has("structures")) {
                 val structuresJson = jsonObject.get("structures").getAsJsonObject();
 
@@ -56,7 +56,7 @@ public class LocationWorld {
                 structuresJson.entrySet().forEach(e -> {
                     val clazz = structuresNames.get(e.getKey());
                     e.getValue().getAsJsonArray().forEach(j ->
-                            structures.add(context.deserialize(j, clazz)));
+                            structures.put(UUID.randomUUID(), context.deserialize(j, clazz)));
                 });
             }
 

@@ -66,7 +66,7 @@ public final class WorldsManager implements Listener {
         val world = getLocationWorld(worldName);
 
         val outData = new ModTransfer().writeString(worldName);
-        world.getStructures().forEach(structure ->
+        world.getStructures().values() .forEach(structure ->
                 outData.writeDouble(structure.getX1())
                         .writeDouble(structure.getY1())
                         .writeDouble(structure.getZ1())
@@ -90,11 +90,13 @@ public final class WorldsManager implements Listener {
         return worlds.get(worldName);
     }
 
-    public Structure getStructure() {
-        return locationWorld.getStructures().stream()
-                .filter(s -> (s.getX1() == x) && (s.getY1() == y) && (s.getZ1() == z))
-                .findFirst()
-                .orElse(null);
+    public Structure getStructure(UUID uuid) {
+        for (val w : worlds.values()) {
+            val structures = w.getStructures();
+            if (structures.containsKey(uuid)) return structures.get(uuid);
+        }
+
+        throw new RuntimeException("no structure found");
     }
 
     @EventHandler
