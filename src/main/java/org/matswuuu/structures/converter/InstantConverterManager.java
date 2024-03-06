@@ -10,6 +10,7 @@ import org.matswuuu.annotations.Manager;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.structures.Structure;
 import org.matswuuu.structures.StructureManager;
+import org.matswuuu.structures.WorldsManager;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
 import org.matswuuu.user.UserManager;
@@ -17,10 +18,21 @@ import ru.cristalix.wada.util.ModTransfer;
 
 @Manager
 @Singleton
-@RequiredArgsConstructor(onConstructor = @__(@Inject))
 public class InstantConverterManager implements StructureManager {
+    private final WorldsManager worldsManager;
     private final UserManager userManager;
     private final ItemManager itemManager;
+
+    @Inject
+    public InstantConverterManager(WorldsManager worldsManager, UserManager userManager, ItemManager itemManager) {
+        this.worldsManager = worldsManager;
+        this.userManager = userManager;
+        this.itemManager = itemManager;
+
+        ModTransfer.registerChannel("bss:press_converter", (p, data) -> {
+            worldsManager.getStructure(data)
+        });
+    }
 
     @Override
     public void press(Player player, Structure structure) {

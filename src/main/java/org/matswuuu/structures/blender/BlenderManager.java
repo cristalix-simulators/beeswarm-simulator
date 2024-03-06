@@ -9,6 +9,8 @@ import org.matswuuu.annotations.Manager;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.item.craftable.CraftableItem;
 import org.matswuuu.item.craftable.CraftableItemManager;
+import org.matswuuu.structures.Structure;
+import org.matswuuu.structures.StructureManager;
 import org.matswuuu.user.User;
 import org.matswuuu.user.UserManager;
 import ru.cristalix.wada.util.ModTransfer;
@@ -18,7 +20,7 @@ import java.util.Map;
 
 @Manager
 @Singleton
-public class BlenderManager {
+public class BlenderManager implements StructureManager {
     private final UserManager userManager;
     private final ItemManager itemManager;
     private final CraftableItemManager craftableItemManager;
@@ -37,6 +39,12 @@ public class BlenderManager {
         ModTransfer.registerChannel("bss:blender_stop", (p, data) -> stop(p));
         ModTransfer.registerChannel("bss:blender_end", (p, data) -> end(p));
         ModTransfer.registerChannel("bss:blender_speed", (p, data) -> speed(p));
+    }
+
+
+    @Override
+    public void press(Player player, Structure structure) {
+
     }
 
     public void craft(Player player, ModTransfer data) {

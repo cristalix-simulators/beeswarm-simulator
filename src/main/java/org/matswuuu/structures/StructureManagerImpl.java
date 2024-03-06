@@ -44,11 +44,11 @@ public final class StructureManagerImpl {
             }
         }
 
-    //    structure.press(user);
+        structure.press(player, structure);
     }
 
-    private Structure getStructure(String worldName, double x, double y, double z) {
-        val locationWorld = worldsManager.getLocationWorld(worldName);
+    private Structure getStructure(String channel) {
+        val locationWorld = worldsManager.getStructure(worldName);
 
         return locationWorld.getStructures().stream()
                 .filter(s -> (s.getX1() == x) && (s.getY1() == y) && (s.getZ1() == z))

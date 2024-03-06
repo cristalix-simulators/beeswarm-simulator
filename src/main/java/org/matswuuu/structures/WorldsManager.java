@@ -29,10 +29,7 @@ import java.lang.management.GarbageCollectorMXBean;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 
 import static org.matswuuu.BeeSwarm.CONFIG_PATH;
 
@@ -66,7 +63,7 @@ public final class WorldsManager implements Listener {
 
     private void loadStructures(Player player) {
         val worldName = player.getWorld().getName();
-        val world = worlds.get(worldName);
+        val world = getLocationWorld(worldName);
 
         val outData = new ModTransfer().writeString(worldName);
         world.getStructures().forEach(structure ->
@@ -91,6 +88,13 @@ public final class WorldsManager implements Listener {
 
     public LocationWorld getLocationWorld(String worldName) {
         return worlds.get(worldName);
+    }
+
+    public Structure getStructure() {
+        return locationWorld.getStructures().stream()
+                .filter(s -> (s.getX1() == x) && (s.getY1() == y) && (s.getZ1() == z))
+                .findFirst()
+                .orElse(null);
     }
 
     @EventHandler

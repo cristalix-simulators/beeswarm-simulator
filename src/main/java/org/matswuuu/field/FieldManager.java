@@ -53,49 +53,53 @@ public final class FieldManager {
 
         try (val is = new FileInputStream(new File(CONFIG_PATH,"fields.json"))) {
             val json = IOUtils.toString(is, StandardCharsets.UTF_8);
-            val gson = new Gson();
+            val gson = new GsonBuilder()
+                    .registerTypeAdapter(Field.class, new Field.Deserializer(worldsManager))
+                    .create();
             val array = (JsonArray) gson.fromJson(json, JsonArray.class);
 
             for (val l : array) {
                 val field = gson.fromJson(l, Field.class);
-
-                val value = field.getValue();
-
-                val pos1 = field.getPos1();
-                val pos2 = field.getPos2();
-                val world = field.getWorlds().getWorld();
-                System.out.println(world);
-                val loc1 = new Location(world, pos1[0], pos1[1], pos1[2]);
-                val loc2 = new Location(world, pos2[0], pos2[1], pos2[2]);
-
-                val random = new Random();
-                val area = new HashSet<FlowerBlock>();
-                val blocks = Utils.getVolume(loc1, loc2);
-//
-//                blocks.forEach(b -> {
-//                    val colors = field.getColors().entrySet().stream().collect(
-//                            Collectors.toMap(Map.Entry::getValue, Map.Entry::getKey));
-//                    val color = new TreeMap<Integer, Field.FlowerColor>() {{
-//                        putAll(colors);
-//                    }}.floorEntry(random.nextInt(100)).getValue();
-//
-//                    val x = b.getBlockX();
-//                    val y = b.getBlockY();
-//                    val z = b.getBlockZ();
-//
-//                    area.add(new FlowerBlock(world, x, y, z, color, value));
-//
-//                    val nmsWorld = ((CraftWorld) world).getHandle();
-//                    val bp = new BlockPosition(x, y, z);
-//                    val ibd = net.minecraft.server.v1_12_R1.Block.getByCombinedId(35 + (color.getIds()[value] << 12));
-//
-//                    nmsWorld.setTypeAndData(bp, ibd, 2);
-//                });
-
-//                field.setArea(area);
+                field.setArea(createArea(field));
                 fields.put(field.getName(), field);
             }
         } catch (IOException ignore) {}
+    }
+
+    private Set<FlowerBlock> createArea(Field field) {
+        val value = field.getValue();
+
+        val pos1 = field.getPos1();
+        val pos2 = field.getPos2();
+        val world = field.getWorld().getWorld();
+
+        val loc1 = new Location(world, pos1[0], pos1[1], pos1[2]);
+        val loc2 = new Location(world, pos2[0], pos2[1], pos2[2]);
+
+        val random = new Random();
+        val area = new HashSet<FlowerBlock>();
+        val blocks = Utils.getVolume(loc1, loc2);
+
+        blocks.forEach(b -> {
+            val colors = field.getColors();
+            val entry = colors.higherEntry(
+                    random.nextDouble(colors.floorKey(1.0)));
+
+            val color = entry.getValue();
+            val x = b.getBlockX();
+            val y = b.getBlockY();
+            val z = b.getBlockZ();
+
+            area.add(new FlowerBlock(world, x, y, z, color, value));
+
+            val nmsWorld = ((CraftWorld) world).getHandle();
+            val bp = new BlockPosition(x, y, z);
+            val ibd = net.minecraft.server.v1_12_R1.Block.getByCombinedId(35 + (color.getIds()[value] << 12));
+
+            nmsWorld.setTypeAndData(bp, ibd, 2);
+        });
+
+        return area;
     }
 
     public FlowerBlock getBlock(Block block) {
@@ -126,7 +130,7 @@ public final class FieldManager {
         val x = (pos1[0] + pos2[0]) / 2;
         val z = (pos1[2] + pos2[2]) / 2;
 
-        return new Location(field.getWorlds().getWorld(), x, pos1[1], z);
+        return new Location(field.getWorld().getWorld(), x, pos1[1], z);
     }
 
     public Location getMid(Location loc) {

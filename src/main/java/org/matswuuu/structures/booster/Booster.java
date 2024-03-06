@@ -28,24 +28,8 @@ import java.util.stream.Collectors;
 public class Booster extends Structure {
     private final Field.FieldColor color;
 
-    private Booster(int x1, int y1, int z1, Field.FieldColor color) {
-        super(x1, y1, z1, "BOOSTER_" + color.name(), 60 * 60);
+    private Booster(int[] loc, String channel, Field.FieldColor color) {
+        super(loc, channel, 60 * 60);
         this.color = color;
-    }
-
-    @ConfigDeserializer
-    public static class Deserializer implements JsonDeserializer<Booster> {
-        @Override
-        public Booster deserialize(JsonElement json, Type type,
-                                         JsonDeserializationContext context) throws JsonParseException {
-            val jsonObject = json.getAsJsonObject();
-
-            val loc = jsonObject.get("loc").getAsJsonArray();
-            val color = Field.FieldColor.valueOf(
-                    jsonObject.get("color").getAsString());
-
-            return new Booster(loc.get(0).getAsInt(), loc.get(1).getAsInt(),
-                    loc.get(2).getAsInt(), color);
-        }
     }
 }

@@ -13,8 +13,7 @@ import org.matswuuu.structures.booster.Booster;
 import org.matswuuu.structures.converter.InstantConverter;
 
 import java.lang.reflect.Type;
-import java.util.HashSet;
-import java.util.Set;
+import java.util.*;
 
 @Getter
 public class LocationWorld {
@@ -30,11 +29,10 @@ public class LocationWorld {
         this.localizedName = localizedName;
         this.structures = structures;
 
-        world = Bukkit.getServer().createWorld(new WorldCreator(worldName));
+        this.world = Bukkit.getServer().createWorld(new WorldCreator(worldName));
         this.spawn = new Location(world, x, y, z);
     }
 
-    @ConfigDeserializer
     public static class Deserializer implements JsonDeserializer<LocationWorld> {
         @Override
         public LocationWorld deserialize(JsonElement json, Type type,
@@ -47,19 +45,20 @@ public class LocationWorld {
                     jsonObject.get("spawn").getAsJsonArray(), int[].class);
 
             val structures = new HashSet<Structure>();
-//            if (jsonObject.has("structures")) {
-//                for (val list : jsonObject.get("structures").getAsJsonArray()) {
-//                    for (val s : list.getAsJsonArray()) {
-//                        val structure = (Structure) switch (list.getAsString()) {
-//                            case "boosters" -> context.deserialize(s, Booster.class);
-//                            case "instant_converters" -> context.deserialize(s, InstantConverter.class);
-//                            default -> throw new IllegalStateException("Unexpected value: " + list.getAsString());
-//                        };
-//
-//                        structures.add(structure);
-//                    }
-//                }
-//            }
+            if (jsonObject.has("structures")) {
+                val structuresJson = jsonObject.get("structures").getAsJsonObject();
+
+                val structuresNames = new HashMap<String, Class<?>>(){{
+                    put("boosters", Booster.class);
+                    put("instant_converters", InstantConverter.class);
+                }};
+
+                structuresJson.entrySet().forEach(e -> {
+                    val clazz = structuresNames.get(e.getKey());
+                    e.getValue().getAsJsonArray().forEach(j ->
+                            structures.add(context.deserialize(j, clazz)));
+                });
+            }
 
             return new LocationWorld(worldName, localizedName, spawn[0], spawn[1], spawn[2], structures);
         }

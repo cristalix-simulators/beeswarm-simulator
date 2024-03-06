@@ -7,7 +7,7 @@ import org.bukkit.World;
 import java.util.*;
 
 public class Utils {
-    private static final NavigableMap<Long, String> suffixes = new TreeMap<Long, String>(){{
+    private static final NavigableMap<Long, String> suffixes = new TreeMap<>(){{
         put(1_000L, "K");
         put(1_000_000L, "M");
         put(1_000_000_000L, "B");
@@ -40,7 +40,7 @@ public class Utils {
 
     public static String format(double v) {
         val value = (long) v;
-        if (value < 1000) return String.valueOf(value);
+        if (value < 1_000) return String.valueOf(value);
 
         val entry = suffixes.floorEntry(value);
         val divideBy = entry.getKey();
