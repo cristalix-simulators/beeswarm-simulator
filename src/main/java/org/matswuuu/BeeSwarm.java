@@ -101,7 +101,10 @@ public class BeeSwarm extends JavaPlugin {
 
     private void guice() {
         val injector = Guice.createInjector();
-        reflections.getTypesAnnotatedWith(Manager.class).forEach(injector::getInstance);
+        reflections.getTypesAnnotatedWith(Manager.class).forEach(c -> {
+            System.out.println("guice: " + c);
+            injector.getInstance(c);
+        });
     }
 
 

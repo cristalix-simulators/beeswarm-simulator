@@ -16,6 +16,7 @@ import ru.cristalix.wada.util.ModTransfer;
 
 import java.util.HashSet;
 import java.util.Set;
+import java.util.UUID;
 
 @Manager
 @Singleton
@@ -25,11 +26,8 @@ public final class StructureManagerImpl {
     UserManager userManager;
     WorldsManager worldsManager;
 
-    public boolean checkCooldown(Player player, ModTransfer data) {
+    public boolean checkCooldown(Player player, Structure structure) {
         val user = userManager.getUser(player);
-        val uuid = data.readUUID();
-
-        val structure = worldsManager.getStructure(uuid);
         val time = user.getCooldowns().get(structure.getKey());
 
         if (time != null) {

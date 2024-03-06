@@ -2,6 +2,8 @@ package org.matswuuu.item.craftable.usable.dice;
 
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
+import lombok.AccessLevel;
+import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.matswuuu.annotations.Manager;
@@ -18,8 +20,9 @@ import static org.matswuuu.BeeSwarm.CONFIG_PATH;
 
 @Manager
 @Singleton
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public final class DiceItemManager {
-    private final ItemManager itemManager;
+    ItemManager itemManager;
 
     @Inject
     public DiceItemManager(ItemManager itemManager) {
@@ -43,7 +46,7 @@ public final class DiceItemManager {
             ymlCost.forEach((k, v) -> cost.put(itemManager.getItem(k), (Integer) v));
 
             itemManager.addItem(
-                    new DiceItem(name, path, description, wordDescription, duration, cost, percent));
+                    new DiceItem(name, path, description, wordDescription, cost, duration, percent));
         }
     }
 }

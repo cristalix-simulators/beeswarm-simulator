@@ -1,0 +1,51 @@
+[
+  {
+    "name": "sunflower_seed",
+    "localizedName": "семя подсолнуха",
+    "description": "",
+    "wordDescription": "",
+    "bond": 25
+  },
+  {
+    "name": "strawberry",
+    "localizedName": "клубника",
+    "description": "",
+    "wordDescription": "",
+    "bond": 25
+  },
+  {
+    "name": "pineapple",
+    "localizedName": "ананас",
+    "description": "",
+    "wordDescription": "",
+    "bond": 25
+  },
+  {
+    "name": "blueberry",
+    "localizedName": "черника",
+    "description": "",
+    "wordDescription": "",
+    "bond": 25
+  },
+  {
+    "name": "coconut",
+    "localizedName": "кокос",
+    "description": "",
+    "wordDescription": "",
+    "bond": 25
+  },
+  {
+    "name": "neon_berry",
+    "localizedName": "неоновая ягода",
+    "description": "",
+    "wordDescription": "",
+    "bond": 500
+  },
+  {
+    "name": "treat",
+    "localizedName": "печенье",
+    "description": "",
+    "wordDescription": "",
+    "bond": 10
+  }
+]

@@ -1,6 +1,10 @@
 package org.matswuuu.events;
 
+import com.google.inject.Inject;
+import lombok.AccessLevel;
 import lombok.Getter;
+import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
 import lombok.val;
 import me.func.mod.Anime;
 import me.func.mod.events.VisualModLoadEvent;
@@ -12,8 +16,10 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.*;
 import org.matswuuu.annotations.EventListener;
+import org.matswuuu.annotations.Manager;
 import org.matswuuu.structures.Structure;
 import org.matswuuu.user.User;
+import org.matswuuu.user.UserManager;
 import ru.cristalix.wada.event.PlayerWadaLoaded;
 
 import java.util.HashSet;
@@ -26,31 +32,15 @@ public class PlayerListener implements Listener {
     public static final Set<Consumer<Player>> moveConsumers = new HashSet<>();
 
     @EventHandler
-    public void onPlayerChangedWorld(PlayerChangedWorldEvent event) {
-//        val player = event.getPlayer();
-//        val user = User.getUser(player);
-//        val playerWorld = player.getWorld();
-//
-//        new ModTransfer()
-//            .writeBoolean(playerWorld.equals(Worlds.START.getWorld()))
-//            .send("bss:slot_control");
-//
-//        val effect = (FieldEffect) user.getEffects().get(EFFECT_NAME);
-//        if (effect != null) effect.controlParticles(player);
-//
-//        Structure.loadStructures(player);
-//        Worlds.getWorld(playerWorld).spawn(player);
-    }
-
-    @EventHandler
     public void onAsyncPlayerJoin(AsyncPlayerJoinEvent event) {
         val player = event.getPlayer();
 
         event.allow();
 
         val user = new User(player.getUniqueId());
-        user.setHoney(123_123_123_123_123L);
+
         // todo: remove
+        user.setHoney(123_123_123_123_123L);
 //        AbstractItem.items.forEach(i -> user.getItems().put(i, 666_666));
 //        user.getItems().forEach((k, v) -> System.out.println(k + ": " + v));
 //        player.setGameMode(GameMode.ADVENTURE);

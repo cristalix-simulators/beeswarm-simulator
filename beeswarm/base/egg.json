@@ -1,0 +1,30 @@
+[
+  {
+    "name": "basic_egg",
+    "localizedName": "серебряное яйцо",
+    "description": "",
+    "wordDescription": "",
+    "rarity": "COMMON"
+  },
+  {
+    "name": "silver_egg",
+    "localizedName": "базовое яйцо",
+    "description": "",
+    "wordDescription": "",
+    "rarity": "RARE"
+  },
+  {
+    "name": "gold_egg",
+    "localizedName": "золотое яйцо",
+    "description": "",
+    "wordDescription": "",
+    "rarity": "EPIC"
+  },
+  {
+    "name": "diamond_egg",
+    "localizedName": "алмазное яйцо",
+    "description": "",
+    "wordDescription": "",
+    "rarity": "LEGENDARY"
+  }
+]

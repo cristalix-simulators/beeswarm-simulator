@@ -12,20 +12,17 @@ import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.V3;
 
 public class HealthBar {
-    public static void initialize() {
+    public HealthBar() {
         Enginex.registerEvent(HealthRender.class, event -> event.setCancelled(true));
         Enginex.registerEvent(AirBarRender.class, event -> event.setCancelled(true));
         Enginex.registerEvent(HungerRender.class, event -> event.setCancelled(true));
         Enginex.registerEvent(ExpBarRender.class, event -> event.setCancelled(true));
         Enginex.registerEvent(HotbarRender.class, event -> event.setCancelled(true));
 
-        val container = (Container) new Container()
-                .setAlign(Relative.BOTTOM);
-
         val healthBar = (ProgressBar) new ProgressBar(0, 0, Palette.RED.getColor())
-                .setOrigin(Relative.CENTER)
-                .setPos(new V3(0, -70))
-                .setSize(new V3(365, 22));
+                .setPos(new V3(0, -65))
+                .setSize(new V3(365, 22))
+                .setOriginAndAlign(Relative.BOTTOM);
         healthBar.getText().setShadow(true);
 
         healthBar.onPreTick(e -> {
@@ -39,7 +36,6 @@ public class HealthBar {
             healthBar.getText().setValue("\uE19A " + health);
         });
 
-        container.addChild(healthBar);
-        Overlay.add(container);
+        Overlay.add(healthBar);
     }
 }

@@ -1,40 +1,26 @@
 package org.matswuuu.field;
 
-import com.google.common.collect.ImmutableSortedMap;
 import com.google.gson.*;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
-import kotlin.text.Charsets;
 import lombok.Getter;
-import lombok.RequiredArgsConstructor;
 import lombok.val;
 import net.minecraft.server.v1_12_R1.BlockPosition;
 import org.apache.commons.io.IOUtils;
 import org.bukkit.Location;
 import org.bukkit.block.Block;
-import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.craftbukkit.v1_12_R1.CraftWorld;
 import org.bukkit.scheduler.BukkitRunnable;
-import org.matswuuu.GsonManager;
-import org.matswuuu.annotations.ConfigDeserializer;
 import org.matswuuu.annotations.Manager;
 import org.matswuuu.annotations.RepeatingTask;
-import org.matswuuu.mob.Mob;
-import org.matswuuu.structures.LocationWorld;
 import org.matswuuu.structures.WorldsManager;
 import org.matswuuu.utils.Utils;
 
-import javax.xml.stream.events.Characters;
 import java.io.File;
 import java.io.FileInputStream;
-import java.io.FileOutputStream;
 import java.io.IOException;
-import java.lang.reflect.Type;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Paths;
 import java.util.*;
-import java.util.stream.Collectors;
 
 import static org.matswuuu.BeeSwarm.CONFIG_PATH;
 
@@ -43,13 +29,11 @@ import static org.matswuuu.BeeSwarm.CONFIG_PATH;
 @Singleton
 public final class FieldManager {
     private final WorldsManager worldsManager;
-    private final GsonManager gsonManager;
     private final Map<String, Field> fields = new HashMap<>();
 
     @Inject
-    public FieldManager(WorldsManager worldsManager, GsonManager gsonManager) {
+    public FieldManager(WorldsManager worldsManager) {
         this.worldsManager = worldsManager;
-        this.gsonManager = gsonManager;
 
         try (val is = new FileInputStream(new File(CONFIG_PATH,"fields.json"))) {
             val json = IOUtils.toString(is, StandardCharsets.UTF_8);

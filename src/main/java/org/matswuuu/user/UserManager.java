@@ -2,11 +2,17 @@ package org.matswuuu.user;
 
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
+import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
 import lombok.val;
 import me.func.mod.Anime;
+import net.diamondden.api.AsyncPlayerJoinEvent;
 import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.matswuuu.annotations.EventListener;
 import org.matswuuu.annotations.Manager;
 import org.matswuuu.annotations.RepeatingTask;
 import org.matswuuu.field.FlowerBlock;
@@ -20,12 +26,14 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
+@EventListener
 @Manager
 @Singleton
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
-public class UserManager {
-    private final ItemManager itemManager;
-    private final Map<UUID, User> users = new HashMap<>();
+public final class UserManager implements Listener {
+    ItemManager itemManager;
+    Map<UUID, User> users = new HashMap<>();
 
     public User createUser(Player player) {
         val uuid = player.getUniqueId();
@@ -126,6 +134,20 @@ public class UserManager {
 
         items.merge(item, -amount, Integer::sum);
         if (items.get(item) <= 0) items.remove(item);
+    }
+
+    @EventHandler
+    public void onAsyncPlayerJoin(AsyncPlayerJoinEvent event) {
+        val player = event.getPlayer();
+        val user = createUser(player);
+
+        event.allow();
+
+        // todo: remove
+        user.setHoney(123_123_123_123_123L);
+//        AbstractItem.items.forEach(i -> user.getItems().put(i, 666_666));
+//        user.getItems().forEach((k, v) -> System.out.println(k + ": " + v));
+//        player.setGameMode(GameMode.ADVENTURE);
     }
 
     @RepeatingTask(period = 20)

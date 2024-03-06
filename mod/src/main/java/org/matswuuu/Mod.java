@@ -24,26 +24,25 @@ public class Mod extends JavaMod {
 
     @Override
     public void asyncOnLoad() {
-        HealthBar.initialize();
-        Statics.initialize();
-        BindManager.initialize();
+        new HealthBar();
+        new Statics();
+        new BindManager();
+
+        new Structure();
         ClickManager.initialize();
         SlotManager.initialize();
         BeeManager.initialize();
-        Structure.initialize();
         FieldBoost.initialize();
       //  MarkManager.initialize();
 
         ParticleSystem.initialize();
 
+        // ModTransfer.registerChannel("bss:");
+
         ModTransfer.registerChannel("beeswarm:create_slot", SlotManager::createSlot);
         ModTransfer.registerChannel("bss:slot_control", SlotManager::control);
         ModTransfer.registerChannel("beeswarm:open_slot", SlotManager::openSlot);
         ModTransfer.registerChannel("beeswarm:empty_slot", SlotManager::emptySlot);
-
-        ModTransfer.registerChannel("beeswarm:update_honey", Statics::updateHoney);
-        ModTransfer.registerChannel("beeswarm:update_pollen", Statics::updatePollen);
-        ModTransfer.registerChannel("beeswarm:update_stats", Statics::updateStats);
 
         ModTransfer.registerChannel("beeswarm:update_cd", ClickManager::updateCooldown);
 
@@ -56,8 +55,6 @@ public class Mod extends JavaMod {
 
         ModTransfer.registerChannel("bss:blender_start", BlenderStart::new);
         ModTransfer.registerChannel("bss:blender_craft", BlenderCraft::new);
-
-        ModTransfer.registerChannel("bss:structures_aabbs", Structure::setAabbs);
 
         ModTransfer.registerChannel("beeswarm:particle_s", Particle::spawnParticle);
 

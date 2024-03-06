@@ -1,9 +1,7 @@
 package org.matswuuu.structures;
 
-import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
-import com.google.gson.JsonParser;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.Getter;
@@ -14,21 +12,16 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerChangedWorldEvent;
-import org.matswuuu.GsonManager;
 import org.matswuuu.annotations.EventListener;
 import org.matswuuu.annotations.Manager;
 import org.matswuuu.events.PlayerBeeSwarmLoaded;
-import org.matswuuu.field.Field;
 import org.matswuuu.user.UserManager;
 import ru.cristalix.wada.util.ModTransfer;
 
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
-import java.lang.management.GarbageCollectorMXBean;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Paths;
 import java.util.*;
 
 import static org.matswuuu.BeeSwarm.CONFIG_PATH;
@@ -38,13 +31,11 @@ import static org.matswuuu.BeeSwarm.CONFIG_PATH;
 @EventListener
 @Singleton
 public final class WorldsManager implements Listener {
-    private final GsonManager gsonManager;
     private final UserManager userManager;
     private final Map<String, LocationWorld> worlds = new HashMap<>();
 
     @Inject
-    public WorldsManager(GsonManager gsonManager, UserManager userManager) {
-        this.gsonManager = gsonManager;
+    public WorldsManager(UserManager userManager) {
         this.userManager = userManager;
 
         try (val is = new FileInputStream(new File(CONFIG_PATH,"worlds.json"))) {
@@ -96,7 +87,7 @@ public final class WorldsManager implements Listener {
             if (structures.containsKey(uuid)) return structures.get(uuid);
         }
 
-        throw new RuntimeException("no structure found");
+        throw new RuntimeException("no structure found ;/");
     }
 
     @EventHandler

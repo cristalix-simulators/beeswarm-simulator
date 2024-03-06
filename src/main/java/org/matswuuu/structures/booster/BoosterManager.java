@@ -2,13 +2,17 @@ package org.matswuuu.structures.booster;
 
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
+import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.entity.Player;
 import org.matswuuu.annotations.Manager;
 import org.matswuuu.field.FieldManager;
+import org.matswuuu.item.ItemManager;
 import org.matswuuu.structures.Structure;
 import org.matswuuu.structures.StructureManager;
+import org.matswuuu.structures.StructureManagerImpl;
 import org.matswuuu.structures.WorldsManager;
 import org.matswuuu.user.UserManager;
 import ru.cristalix.wada.util.ModTransfer;
@@ -20,13 +24,18 @@ import java.util.stream.Collectors;
 
 @Manager
 @Singleton
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class BoosterManager implements StructureManager {
-    private final WorldsManager worldsManager;
-    private final UserManager userManager;
-    private final FieldManager fieldManager;
+    WorldsManager worldsManager;
+    StructureManagerImpl structureManager;
+    UserManager userManager;
+    FieldManager fieldManager;
 
-    public BoosterManager(WorldsManager worldsManager, UserManager userManager, FieldManager fieldManager) {
+    @Inject
+    public BoosterManager(WorldsManager worldsManager, FieldManager fieldManager,
+                          StructureManagerImpl structureManager, UserManager userManager) {
         this.worldsManager = worldsManager;
+        this.structureManager = structureManager;
         this.userManager = userManager;
         this.fieldManager = fieldManager;
 
@@ -37,6 +46,8 @@ public class BoosterManager implements StructureManager {
 
     @Override
     public void press(Player player, Structure structure) {
+        if (structureManager.checkCooldown(player, structure)) return;
+
         val booster = (Booster) structure;
         val user = userManager.getUser(player);
 

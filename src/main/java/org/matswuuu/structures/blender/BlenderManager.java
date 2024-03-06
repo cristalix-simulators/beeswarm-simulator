@@ -33,8 +33,9 @@ public class BlenderManager implements StructureManager {
         this.itemManager = itemManager;
         this.craftableItemManager = craftableItemManager;
 
-        new Blender();
+        val structure = new Blender();
 
+        ModTransfer.registerChannel("bss:press_blender", (p, data) -> press(p, structure));
         ModTransfer.registerChannel("bss:blender_new", this::craft);
         ModTransfer.registerChannel("bss:blender_stop", (p, data) -> stop(p));
         ModTransfer.registerChannel("bss:blender_end", (p, data) -> end(p));
@@ -44,7 +45,45 @@ public class BlenderManager implements StructureManager {
 
     @Override
     public void press(Player player, Structure structure) {
+        val user = userManager.getUser(player);
+        val outData = new ModTransfer();
 
+        craftableItemManager.getCraftableItems().values().forEach(item -> {
+            val craftCost = item.getCost();
+
+            outData.writeString(item.getName())
+                    .writeString(item.getName());
+
+            val description = String.format("§7 %s", item.getWordDescription());
+            outData.writeString(description);
+
+            val craftItems = new StringBuilder();
+            val craftValues = new StringBuilder();
+
+            for (val entry : craftCost.entrySet()) {
+                craftItems.append(entry.getKey().getName()).append(".");
+                craftValues.append(entry.getValue()).append(".");
+            }
+
+            outData.writeString(craftItems.toString())
+                    .writeString(craftValues.toString());
+
+            var total = 0;
+            for (val entry : craftCost.entrySet()) {
+                val i = user.getItems().get(entry.getKey());
+                if (i == null) {
+                    total = 0;
+                    break;
+                }
+
+                val max = i / entry.getValue();
+                if ((total > max) || (total == 0)) total = max;
+            }
+
+            outData.writeInt(total);
+        });
+
+        outData.send("bss:blender_start", player);
     }
 
     public void craft(Player player, ModTransfer data) {
@@ -91,47 +130,6 @@ public class BlenderManager implements StructureManager {
         active.remove(user);
     }
 
-    private void startOpen(User user) {
-        val outData = new ModTransfer();
-
-        craftableItemManager.getCraftableItems().values().forEach(item -> {
-            val craftCost = item.getCost();
-
-            outData.writeString(item.getTexture())
-                    .writeString(item.getName());
-
-            val description = String.format("§7 %s", item.getWordDescription());
-            outData.writeString(description);
-
-            val craftItems = new StringBuilder();
-            val craftValues = new StringBuilder();
-
-            for (val entry : craftCost.entrySet()) {
-                craftItems.append(entry.getKey().getTexture()).append(".");
-                craftValues.append(entry.getValue()).append(".");
-            }
-
-            outData.writeString(craftItems.toString())
-                    .writeString(craftValues.toString());
-
-            var total = 0;
-            for (val entry : craftCost.entrySet()) {
-                val i = user.getItems().get(entry.getKey());
-                if (i == null) {
-                    total = 0;
-                    break;
-                }
-
-                val max = i / entry.getValue();
-                if ((total > max) || (total == 0)) total = max;
-            }
-
-            outData.writeInt(total);
-        });
-
-        outData.send("bss:blender_start", user.getPlayer());
-    }
-
     private void craftOpen(User user) {
         val blenderItem = active.get(user);
         val item = blenderItem.getItem();
@@ -143,7 +141,7 @@ public class BlenderManager implements StructureManager {
         val tickets = ticketsAmount == null ? 0 : ticketsAmount;
 
         new ModTransfer()
-                .writeString(item.getTexture())
+                .writeString(item.getName())
                 .writeString(item.getName())
                 .writeInt(amount)
                 .writeLong(started)

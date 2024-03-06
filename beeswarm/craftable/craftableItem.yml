@@ -1,8 +1,0 @@
-moon_charm:
-  name: "полумесяц"
-  description: ""
-  wordDescription: ""
-  cost:
-    pineapple: 20
-    blueberry: 20
-    strawberry: 20

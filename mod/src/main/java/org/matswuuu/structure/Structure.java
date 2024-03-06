@@ -2,7 +2,9 @@ package org.matswuuu.structure;
 
 import dev.xdark.clientapi.event.lifecycle.GameLoop;
 import dev.xdark.clientapi.math.AxisAlignedBB;
+import lombok.AccessLevel;
 import lombok.Getter;
+import lombok.experimental.FieldDefaults;
 import lombok.val;
 import lombok.var;
 import org.matswuuu.hud.BindManager;
@@ -17,43 +19,36 @@ import ru.cristalix.enginex.util.Palette;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.V3;
 
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class Structure {
-    private static final Set<AxisAlignedBB> aabbs = new HashSet<>();
+    Map<UUID, AxisAlignedBB> aabbs = new HashMap<>();
 
-    private static final AbstractElement text = new Text("Нажмите §lB §rдля использования")
+    AbstractElement text = new Text("Нажмите §lB §rдля использования")
             .setOriginAndAlign(Relative.CENTER);
-    private static final AbstractElement element = new CarvedRectangle(5, 0)
+    AbstractElement element = new CarvedRectangle(5, 0)
             .setSize(new V3(340, 50))
             .setColor(Palette.GREY_DARK.alpha(0.7))
             .setOriginAndAlign(Relative.TOP)
             .addChild(text);
 
-    @Getter
-    private static String world;
-
-    public static void initialize() {
+    public Structure() {
         Enginex.registerEvent(GameLoop.class, event -> {
             val pBox = Enginex.getPlayer().getEntityBoundingBox();
 
-            var intersects = false;
-            AxisAlignedBB aabb = null;
-            for (val a : aabbs)
-                if (pBox.intersects(a)) {
-                    intersects = true;
-                    aabb = a;
-                }
-
-            if (intersects) show(aabb);
-            else hide();
+            for (val e : aabbs.entrySet())
+                if (pBox.intersects(e.getValue())) {
+                    show(e.getKey());
+                    break;
+                } else
+                    hide();
         });
+
+        ModTransfer.registerChannel("bss:structures_aabbs", this::setAabbs);
     }
 
-    private static void show(AxisAlignedBB aabb) {
+    private void show(UUID uuid) {
         val children = Overlay.get().getChilds();
         if (children.contains(element)) return;
 
@@ -64,10 +59,10 @@ public class Structure {
             element.setAlpha(p);
         });
 
-        BindManager.setAabb(aabb);
+        BindManager.structureUuid = uuid;
     }
 
-    private static void hide() {
+    private void hide() {
         val children = Overlay.get().getChilds();
         if (!children.contains(element)) return;
 
@@ -79,14 +74,14 @@ public class Structure {
 
         clip.onStop(Overlay::remove);
 
-        BindManager.setAabb(null);
+        BindManager.structureUuid = null;
     }
 
-    public static void setAabbs(ModTransfer data) {
+    public void setAabbs(ModTransfer data) {
         aabbs.clear();
-        world = data.readString();
 
-        while (data.getBuffer().nioBuffer().limit() > 0) {
+        while (data.isReadable()) {
+            val uuid = data.readUUID();
             val x1 = data.readDouble();
             val y1 = data.readDouble();
             val z1 = data.readDouble();
@@ -96,7 +91,7 @@ public class Structure {
 
             val aabb = AxisAlignedBB.of(x1, y1, z1, x2, y2, z2);
 
-            aabbs.add(aabb);
+            aabbs.put(uuid, aabb);
         }
     }
 }

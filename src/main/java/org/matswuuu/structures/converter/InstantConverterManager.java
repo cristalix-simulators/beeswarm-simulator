@@ -2,7 +2,9 @@ package org.matswuuu.structures.converter;
 
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
+import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
 import lombok.val;
 import me.func.mod.Anime;
 import org.bukkit.entity.Player;
@@ -10,6 +12,7 @@ import org.matswuuu.annotations.Manager;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.structures.Structure;
 import org.matswuuu.structures.StructureManager;
+import org.matswuuu.structures.StructureManagerImpl;
 import org.matswuuu.structures.WorldsManager;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
@@ -18,14 +21,15 @@ import ru.cristalix.wada.util.ModTransfer;
 
 @Manager
 @Singleton
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class InstantConverterManager implements StructureManager {
-    private final WorldsManager worldsManager;
-    private final StructureManager structureManager;
-    private final UserManager userManager;
-    private final ItemManager itemManager;
+    WorldsManager worldsManager;
+    StructureManagerImpl structureManager;
+    UserManager userManager;
+    ItemManager itemManager;
 
     @Inject
-    public InstantConverterManager(WorldsManager worldsManager, StructureManager structureManager,
+    public InstantConverterManager(WorldsManager worldsManager, StructureManagerImpl structureManager,
                                    UserManager userManager, ItemManager itemManager) {
         this.worldsManager = worldsManager;
         this.structureManager = structureManager;
@@ -38,7 +42,8 @@ public class InstantConverterManager implements StructureManager {
 
     @Override
     public void press(Player player, Structure structure) {
-        StructureManager.super.press(player, structure);
+        if (structureManager.checkCooldown(player, structure)) return;
+
         val user = userManager.getUser(player);
         val items = user.getItems();
         val ticket = itemManager.getItem("ticket");

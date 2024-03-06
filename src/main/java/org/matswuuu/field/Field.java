@@ -3,16 +3,10 @@ package org.matswuuu.field;
 import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
-import com.google.inject.Inject;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
-import org.matswuuu.annotations.ConfigDeserializer;
-import org.matswuuu.annotations.Manager;
 import org.matswuuu.structures.LocationWorld;
-import org.matswuuu.structures.Structure;
 import org.matswuuu.structures.WorldsManager;
-import org.matswuuu.structures.booster.Booster;
-import org.matswuuu.structures.converter.InstantConverter;
 
 import java.lang.reflect.Type;
 import java.util.*;
