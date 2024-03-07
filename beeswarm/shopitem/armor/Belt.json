@@ -1,0 +1,19 @@
+[
+  {
+    "name": "belt_pocket",
+    "localizedName": "ремень с карманом",
+    "description": "",
+    "wordDescription": "крепится к талии, чтобы увеличить размер контейнера",
+    "shop": "noob_shop",
+    "price": 14000,
+    "capacity": 5000,
+    "loc": [-18, 101, 19, 180],
+    "buffs": {
+      "LOOT_LUCK": 0.25,
+      "CONVERT_RATE": 0.05
+    },
+    "shopCost": {
+      "sunflower_seed": 10
+    }
+  }
+]

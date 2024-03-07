@@ -67,7 +67,6 @@ public class CraftableItemManager {
             for (val item : costJson.entrySet())
                 cost.put(itemManager.getItem(item.getKey()), item.getValue().getAsInt());
 
-
             return new CraftableItem(name, localizedName, description, wordDescription, cost);
         }
     }

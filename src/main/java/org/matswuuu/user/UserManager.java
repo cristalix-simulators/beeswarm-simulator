@@ -72,7 +72,7 @@ public final class UserManager implements Listener {
         item.use(item, user);
     }
 
-    public void addPollen(User user, FlowerBlock fb, double collected) {
+    public void addPollen(Player player, FlowerBlock fb, double collected) {
         Stats pMultiplier;
 //        Stats pInstant = switch (fb.getColor()) {
 //            case RED -> {

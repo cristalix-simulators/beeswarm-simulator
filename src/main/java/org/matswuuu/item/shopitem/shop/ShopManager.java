@@ -5,19 +5,14 @@ import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
 import lombok.Getter;
-import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.apache.commons.io.IOUtils;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.matswuuu.annotations.Manager;
-import org.matswuuu.hive.bee.Bee;
-import org.matswuuu.item.AbstractItem;
-import org.matswuuu.item.base.treat.Treat;
-import org.matswuuu.item.shopitem.ShopItemManager;
+import org.matswuuu.item.shopitem.ShopItemManagerImpl;
 import org.matswuuu.structures.WorldsManager;
-import org.matswuuu.user.User;
 import org.matswuuu.user.UserManager;
 import org.matswuuu.utils.Utils;
 import ru.cristalix.wada.Wada;
@@ -42,15 +37,15 @@ import static org.matswuuu.BeeSwarm.CONFIG_PATH;
 public final class ShopManager {
     WorldsManager worldsManager;
     UserManager userManager;
-    ShopItemManager shopItemManager;
+    ShopItemManagerImpl shopItemManager;
     Map<String, Shop> shops = new HashMap<>();
 
     @Inject
     public ShopManager(WorldsManager worldsManager, UserManager userManager,
-                       ShopItemManager shopItemManager) {
+                       ShopItemManagerImpl shopItemManagerImpl) {
         this.worldsManager = worldsManager;
         this.userManager = userManager;
-        this.shopItemManager = shopItemManager;
+        this.shopItemManager = shopItemManagerImpl;
 
         try (val is = new FileInputStream(new File(CONFIG_PATH,"/shopitem/shop/shop.json"))) {
             val json = IOUtils.toString(is, StandardCharsets.UTF_8);

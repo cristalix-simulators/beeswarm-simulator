@@ -1,0 +1,45 @@
+[
+  {
+    "name": "pouch",
+    "localizedName": "мешочек",
+    "description": "",
+    "wordDescription": "маленький мешочек",
+    "shop": "noob_shop",
+    "price": 0,
+    "capacity": 200,
+    "loc": [-22, 101, 22, 180]
+  },
+  {
+    "name": "jar",
+    "localizedName": "банка",
+    "description": "",
+    "wordDescription": "прочная пластиковая банка. Вмещает в два раза больше, чем мешочек",
+    "shop": "noob_shop",
+    "price": 650,
+    "capacity": 750,
+    "loc": [-20, 101, 22, 180]
+  },
+  {
+    "name": "backpack",
+    "localizedName": "рюкзак",
+    "description": "",
+    "wordDescription": "тяжелый рюкзак",
+    "shop": "noob_shop",
+    "price": 5500,
+    "capacity": 3500,
+    "loc": [-18, 101, 22, 180]
+  },
+  {
+    "name": "canister",
+    "localizedName": "канистра",
+    "description": "",
+    "wordDescription": "высокотехнологичный контейнер, повышающий скорость конвертации",
+    "shop": "noob_shop",
+    "price": 5500,
+    "capacity": 3500,
+    "loc": [-16, 101, 22, 180],
+    "buffs": {
+      "CONVERT_RATE": 0.3
+    }
+  }
+]
