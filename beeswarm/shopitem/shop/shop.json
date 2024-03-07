@@ -1,0 +1,16 @@
+[
+  {
+    "name": "noob_shop",
+    "localizedName": "начальный магазин",
+    "world": "start",
+    "loc": [-7, 101, -1],
+    "uuid": "b05e4b16-2b9c-11ee-8a22-a620890c036c"
+  },
+  {
+    "name": "sprinkler_shop",
+    "localizedName": "магазин распылителей",
+    "world": "gate_15",
+    "loc": [-7, 101, -1],
+    "uuid": "b05e4b16-2b9c-11ee-8a22-a620890c036c"
+  }
+]

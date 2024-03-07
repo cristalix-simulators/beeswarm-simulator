@@ -16,7 +16,6 @@ public abstract class ShopItem extends AbstractItem {
     Shop shop;
     long price;
     Location location;
-
     HashMap<AbstractItem, Integer> shopCost = new HashMap<>();
     HashMap<Stats, Double> stats = new HashMap<>();
 
