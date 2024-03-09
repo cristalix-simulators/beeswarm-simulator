@@ -1,16 +1,19 @@
 package org.matswuuu.hud;
 
 import dev.xdark.clientapi.event.input.MousePress;
+import lombok.AccessLevel;
+import lombok.experimental.FieldDefaults;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.util.ModTransfer;
 
 import java.util.concurrent.TimeUnit;
 
+@FieldDefaults(level = AccessLevel.PRIVATE)
 public class ClickManager {
-    private static long cooldown;
-    private static boolean clicked = false;
+    long cooldown;
+    boolean clicked = false;
 
-    public static void initialize() {
+    public ClickManager() {
         Enginex.registerEvent(MousePress.class, (event) -> {
             if (!event.getState() || (event.getButton() != 0)) return;
 
@@ -21,12 +24,10 @@ public class ClickManager {
 
             clicked = true;
             Enginex.getClientApi().syncExecutorService().schedule(() ->
-                    clicked = false, cooldown, TimeUnit.MILLISECONDS
-            );
+                    clicked = false, cooldown, TimeUnit.MILLISECONDS);
         });
-    }
 
-    public static void updateCooldown(ModTransfer data) {
-        cooldown = (long) (data.readDouble() * 1_000);
+        ModTransfer.registerChannel("bss:update_cooldown", data ->
+                cooldown = (long) (data.readDouble() * 1_000));
     }
 }

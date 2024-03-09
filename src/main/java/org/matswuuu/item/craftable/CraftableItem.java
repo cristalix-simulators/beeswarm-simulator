@@ -18,10 +18,10 @@ import java.util.Map;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class CraftableItem extends AbstractItem {
-    Map<AbstractItem, Integer> cost;
+    Map<String, Integer> cost;
 
     public CraftableItem(String name, String localizedName, String description, String wordDescription,
-                         Map<AbstractItem, Integer> cost) {
+                         Map<String, Integer> cost) {
         super(name, localizedName, description, wordDescription);
         this.cost = cost;
     }

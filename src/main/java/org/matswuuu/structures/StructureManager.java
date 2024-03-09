@@ -7,11 +7,12 @@ import ru.cristalix.wada.util.ModTransfer;
 
 import java.util.HashSet;
 import java.util.Set;
+import java.util.UUID;
 
 public interface StructureManager {
     void press(Player player, Structure structure);
 
-    default void press(User user, String key) {
+    default void press(User user, UUID key) {
         user.getCooldowns().put(key, System.currentTimeMillis());
     }
 }

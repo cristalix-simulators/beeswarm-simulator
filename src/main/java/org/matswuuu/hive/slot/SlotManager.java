@@ -2,7 +2,9 @@ package org.matswuuu.hive.slot;
 
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
+import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.Location;
 import org.bukkit.World;
@@ -22,19 +24,20 @@ import java.util.*;
 @Manager
 @Singleton
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class SlotManager {
-    private final UserManager userManager;
-    private final WorldsManager worldsManager;
-    private final BeeManager beeManager;
-    private final ItemManager itemManager;
-    private final Map<UUID, Slot> slots = new HashMap<>();
+    UserManager userManager;
+    WorldsManager worldsManager;
+    BeeManager beeManager;
+    ItemManager itemManager;
+    Map<UUID, Slot> slots = new HashMap<>();
 
     public void createSlot(Player player, int index) {
         val world = worldsManager.getLocationWorld("start").getWorld();
         val loc1 = new Location(world, -9, 101, 14);
         val loc2 = new Location(world, -13, 109, 14);
 
-        val loc = Utils.getVolume(loc1, loc2).get(index);
+        val loc = new ArrayList<>(Utils.getVolume(loc1, loc2)).get(index);
         val uuid = UUID.randomUUID();
         val slot = new Slot(uuid, loc.getX(), loc.getY(), loc.getZ());
 

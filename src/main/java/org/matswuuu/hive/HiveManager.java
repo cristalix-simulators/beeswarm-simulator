@@ -2,12 +2,14 @@ package org.matswuuu.hive;
 
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
+import lombok.AccessLevel;
+import lombok.experimental.FieldDefaults;
 import lombok.val;
 import me.func.mod.Anime;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.matswuuu.annotations.Manager;
-import org.matswuuu.events.PlayerListener;
+import org.matswuuu.events.EventListener;
 import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.structures.WorldsManager;
 import org.matswuuu.user.UserManager;
@@ -17,10 +19,11 @@ import java.util.function.Consumer;
 
 @Manager
 @Singleton
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class HiveManager {
-    private final UserManager userManager;
-    private final WorldsManager worldsManager;
-    private final BeeManager beeManager;
+    UserManager userManager;
+    WorldsManager worldsManager;
+    BeeManager beeManager;
 
     @Inject
     public HiveManager(UserManager userManager, WorldsManager worldsManager, BeeManager beeManager) {
@@ -44,7 +47,7 @@ public class HiveManager {
             }
         };
 
-        PlayerListener.moveConsumers.add(playerConsumer);
+        EventListener.moveConsumers.add(playerConsumer);
     }
 
     public void convert(Player player) {

@@ -1,0 +1,39 @@
+[
+  {
+    "name": "field_dice",
+    "localizedName": "игральная кость",
+    "description": "",
+    "wordDescription": "При использовании дает 100% к пыльце на случайном поле",
+    "percent": 1.0,
+    "cost": {
+      "blue_extract": 1,
+      "red_extract": 1,
+      "enzyme": 1
+    }
+  },
+  {
+    "name": "smooth_dice",
+    "localizedName": "гладкие кости",
+    "description": "",
+    "wordDescription": "При использовании дает 200% к пыльце на случайном поле",
+    "percent": 2.0,
+    "cost": {
+      "field_dice": 3,
+      "oil": 4,
+      "enzyme": 1
+    }
+  },
+  {
+    "name": "loaded_dice",
+    "localizedName": "нечестные кости",
+    "description": "",
+    "wordDescription": "При использовании дает 300% к пыльце на случайном поле",
+    "percent": 3.0,
+    "cost": {
+      "smooth_dice": 3,
+      "oil": 12,
+      "enzyme": 25,
+      "glue": 3
+    }
+  }
+]

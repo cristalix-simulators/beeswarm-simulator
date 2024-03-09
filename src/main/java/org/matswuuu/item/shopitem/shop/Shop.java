@@ -20,5 +20,4 @@ public class Shop {
     LocationWorld world;
     int[] loc;
     UUID uuid;
-    List<ShopItem> items = new ArrayList<>();
 }

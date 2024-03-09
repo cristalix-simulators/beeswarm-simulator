@@ -1,22 +1,30 @@
 package org.matswuuu.structures.booster;
 
+import com.google.gson.JsonDeserializationContext;
+import com.google.gson.JsonDeserializer;
+import com.google.gson.JsonElement;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.matswuuu.annotations.Manager;
+import org.matswuuu.field.Field;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.item.ItemManager;
+import org.matswuuu.item.shopitem.sprinkler.Sprinkler;
 import org.matswuuu.structures.Structure;
 import org.matswuuu.structures.StructureManager;
 import org.matswuuu.structures.StructureManagerImpl;
 import org.matswuuu.structures.WorldsManager;
+import org.matswuuu.user.Badge;
 import org.matswuuu.user.UserManager;
 import ru.cristalix.wada.util.ModTransfer;
 
+import java.lang.reflect.Type;
 import java.nio.channels.Channel;
 import java.util.Arrays;
 import java.util.Random;

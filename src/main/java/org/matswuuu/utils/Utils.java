@@ -3,6 +3,7 @@ package org.matswuuu.utils;
 import lombok.val;
 import org.bukkit.Location;
 import org.bukkit.World;
+import org.matswuuu.item.AbstractItem;
 
 import java.util.*;
 
@@ -14,7 +15,7 @@ public class Utils {
         put(1_000_000_000_000L, "T");
     }};
 
-    public static List<Location> getVolume(Location loc1, Location loc2) {
+    public static Set<Location> getVolume(Location loc1, Location loc2) {
         val world = loc1.getWorld();
 
         val topX = Math.max(loc1.getBlockX(), loc2.getBlockX());
@@ -26,7 +27,7 @@ public class Utils {
         val topZ = Math.max(loc1.getBlockZ(), loc2.getBlockZ());
         val botZ = Math.min(loc1.getBlockZ(), loc2.getBlockZ());
 
-        List<Location> volume = new LinkedList<>();
+        val volume = new HashSet<Location>();
         for (int x = botX; x <= topX; x++) {
             for (int y = botY; y <= topY; y++) {
                 for (int z = botZ; z <= topZ; z++) {

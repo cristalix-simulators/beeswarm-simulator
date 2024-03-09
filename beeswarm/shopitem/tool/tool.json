@@ -1,0 +1,67 @@
+[
+  {
+    "name": "scooper",
+    "localizedName": "лопата",
+    "description": "",
+    "wordDescription": "",
+    "price": 0,
+    "shop": "noob_shop",
+    "patches": 2,
+    "pollen": 2,
+    "cooldown": 0.8,
+    "pattern": "LINE",
+    "loc": [-22, 101, 16, 180, 0]
+  },
+  {
+    "name": "rake",
+    "localizedName": "грабли",
+    "description": "",
+    "wordDescription": "",
+    "price": 800,
+    "shop": "noob_shop",
+    "patches": 3,
+    "pollen": 2,
+    "cooldown": 0.7,
+    "pattern": "LINE",
+    "loc": [-20, 101, 16, 180, 0]
+  },
+  {
+    "name": "clippers",
+    "localizedName": "маленькие ножницы",
+    "description": "",
+    "wordDescription": "",
+    "price": 2200,
+    "shop": "noob_shop",
+    "patches": 1,
+    "pollen": 9,
+    "cooldown": 0.6,
+    "pattern": "LINE",
+    "loc": [-18, 101, 16, 180, 0]
+  },
+  {
+    "name": "magnet",
+    "localizedName": "магнит",
+    "description": "",
+    "wordDescription": "",
+    "price": 5500,
+    "shop": "noob_shop",
+    "patches": 9,
+    "pollen": 2,
+    "cooldown": 0.8,
+    "pattern": "SURROUND",
+    "loc": [-16, 101, 16, 180, 0]
+  },
+  {
+    "name": "vacuum",
+    "localizedName": "пылесос",
+    "description": "",
+    "wordDescription": "",
+    "price": 14000,
+    "shop": "noob_shop",
+    "patches": 13,
+    "pollen": 2,
+    "cooldown": 0.8,
+    "pattern": "SURROUND",
+    "loc": [-14, 101, 16, 180, 0]
+  }
+]

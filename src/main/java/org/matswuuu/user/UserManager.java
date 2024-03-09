@@ -8,32 +8,43 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import me.func.mod.Anime;
 import net.diamondden.api.AsyncPlayerJoinEvent;
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.matswuuu.BeeSwarm;
 import org.matswuuu.annotations.EventListener;
 import org.matswuuu.annotations.Manager;
 import org.matswuuu.annotations.RepeatingTask;
 import org.matswuuu.field.FlowerBlock;
+import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.item.AbstractItem;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.item.craftable.usable.UsableItem;
+import org.matswuuu.item.shopitem.ShopItem;
 import org.matswuuu.utils.Utils;
 import ru.cristalix.wada.util.ModTransfer;
 
-import java.util.HashMap;
-import java.util.Map;
-import java.util.UUID;
+import java.util.*;
 
 @EventListener
 @Manager
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor = @__(@Inject))
 public final class UserManager implements Listener {
     ItemManager itemManager;
     Map<UUID, User> users = new HashMap<>();
+
+    @Inject
+    public UserManager(ItemManager itemManager) {
+        this.itemManager = itemManager;
+
+        ModTransfer.registerChannel("bss:inventory_press", this::openInventory);
+
+        new OverlayUpdater().runTaskTimer(BeeSwarm.instance, 0, 20);
+    }
 
     public User createUser(Player player) {
         val uuid = player.getUniqueId();
@@ -50,26 +61,23 @@ public final class UserManager implements Listener {
     public void openInventory(Player player, ModTransfer data) {
         val user = getUser(player);
 
+        val items = user.getItems();
+        val sortedItems = itemManager.sortItems(items.keySet());
+
+
         val outData = new ModTransfer();
-        user.getItems().forEach((item, amount) -> {
-//            if (!(item instanceof ShopItem)) {
-//                outData.writeString(item.getTexture())
-//                        .writeString(Utils.format(amount))
-//                        .writeString(item.getName())
-//                        .writeString(item.getDescription())
-//                        .writeBoolean(item instanceof UsableItem);
-//            }
+        sortedItems.forEach(item -> {
+            val channel = item instanceof UsableItem ? ((UsableItem) item).getChannel() : "";
+
+            if (!(item instanceof ShopItem))
+                outData.writeString(item.getName())
+                        .writeString(item.getLocalizedName())
+                        .writeString(Utils.format(items.get(item)))
+                        .writeString(item.getDescription())
+                        .writeString(channel);
         });
 
-        outData.send("beeswarm:inventory", player);
-    }
-
-    public void inventoryUse(Player player, ModTransfer data) {
-        val user = getUser(player);
-        val texture = data.readString();
-        val item = (UsableItem) itemManager.getItem(texture);
-
-        item.use(item, user);
+        outData.send("bss:inventory_open", player);
     }
 
     public void addPollen(Player player, FlowerBlock fb, double collected) {
@@ -118,6 +126,9 @@ public final class UserManager implements Listener {
     public void addItem(Player player, AbstractItem item, int amount) {
         addItem(getUser(player), item, amount);
     }
+    public void addItem(User user, String itemName, int amount) {
+        addItem(user, itemManager.getItem(itemName), amount);
+    }
 
     public void addItem(User user, AbstractItem item, int amount) {
         val items = user.getItems();
@@ -127,6 +138,10 @@ public final class UserManager implements Listener {
 
     public void removeItem(Player player, AbstractItem item, int amount) {
         removeItem(getUser(player), item, amount);
+    }
+
+    public void removeItem(User user, String itemName, int amount) {
+        removeItem(user, itemManager.getItem(itemName), amount);
     }
 
     public void removeItem(User user, AbstractItem item, int amount) {
@@ -139,18 +154,27 @@ public final class UserManager implements Listener {
     @EventHandler
     public void onAsyncPlayerJoin(AsyncPlayerJoinEvent event) {
         val player = event.getPlayer();
+
         val user = createUser(player);
+        //todo: remove
+        user.setHoney(123_123_123_123_123L);
+        itemManager.getItems().values().forEach(v ->
+                user.getItems().put(v, new Random().nextInt(999_999)));
 
         event.allow();
-
-        // todo: remove
-        user.setHoney(123_123_123_123_123L);
-//        AbstractItem.items.forEach(i -> user.getItems().put(i, 666_666));
-//        user.getItems().forEach((k, v) -> System.out.println(k + ": " + v));
-//        player.setGameMode(GameMode.ADVENTURE);
     }
 
-    @RepeatingTask(period = 20)
+    @EventHandler
+    public void onPlayerQuit(PlayerQuitEvent event) {
+        val player = event.getPlayer();
+        val uuid = player.getUniqueId();
+
+        users.remove(uuid);
+
+        //  val sprinkler = (Sprinkler) user.getEquipment().get(User.Equipment.SPRINKLER);
+        //  if (sprinkler != null) sprinkler.removeAll(user);
+    }
+
     public class OverlayUpdater extends BukkitRunnable {
         @Override
         public void run() {
@@ -165,7 +189,7 @@ public final class UserManager implements Listener {
                         .writeDouble(u.getPollen() / u.getCapacity())
                         .writeString(Utils.format(u.getPollen()))
                         .writeString(Utils.format(u.getCapacity()))
-                        .send("beeswarm:update_pollen", player);
+                        .send("bss:update_pollen", player);
 
                 // todo: remove
                 StringBuilder stat = new StringBuilder();
@@ -175,7 +199,7 @@ public final class UserManager implements Listener {
 
                 new ModTransfer()
                         .writeString(stat.toString())
-                        .send("beeswarm:update_stats", player);
+                        .send("bss:update_stats", player);
             });
         }
     }

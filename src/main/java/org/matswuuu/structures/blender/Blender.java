@@ -15,6 +15,6 @@ import java.util.Map;
 @Getter
 public class Blender extends Structure {
     public Blender() {
-        super(new int[]{5, 101, 5}, "bss:blender", 1);
+        super("bss:press_blender", new int[]{5, 101, 5}, 1);
     }
 }

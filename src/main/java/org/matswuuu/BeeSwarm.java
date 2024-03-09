@@ -1,12 +1,10 @@
 package org.matswuuu;
 
-import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
 import com.google.inject.Guice;
-import lombok.Getter;
 import lombok.val;
 import me.func.mod.Anime;
 import me.func.mod.Kit;
+import org.bukkit.Bukkit;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Listener;
@@ -15,7 +13,7 @@ import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.annotations.*;
 import org.matswuuu.annotations.RepeatingTask;
 import org.matswuuu.events.PlayerBeeSwarmLoaded;
-import org.matswuuu.events.PlayerListener;
+import org.matswuuu.events.EventListener;
 import org.reflections.Reflections;
 import org.reflections.scanners.Scanners;
 import ru.cristalix.core.realm.IRealmService;
@@ -24,6 +22,7 @@ import ru.cristalix.core.realm.RealmStatus;
 import ru.cristalix.wada.Wada;
 import ru.cristalix.wada.util.ModTransfer;
 
+import java.util.Arrays;
 import java.util.function.Consumer;
 
 
@@ -52,20 +51,9 @@ public class BeeSwarm extends JavaPlugin {
         Anime.include(Kit.EXPERIMENTAL, Kit.STANDARD);
 
         guice();
-        registerEvents();
         registerCommands();
         startThreads();
         registerConsumers();
-    }
-
-    private void registerEvents() {
-        val pm = getServer().getPluginManager();
-
-        reflections.getTypesAnnotatedWith(EventListener.class).forEach(c -> {
-            try {
-                pm.registerEvents((Listener) c.newInstance(), this);
-            } catch (InstantiationException | IllegalAccessException ignore) {}
-        });
     }
 
     private void registerCommands() {
@@ -94,7 +82,7 @@ public class BeeSwarm extends JavaPlugin {
         reflections.getFieldsAnnotatedWith(PlayerConsumer.class).forEach(f -> {
             Consumer<Player> consumer = player -> {};
             try {
-                PlayerListener.moveConsumers.add((Consumer<Player>) f.get(consumer));
+                EventListener.moveConsumers.add((Consumer<Player>) f.get(consumer));
             } catch (IllegalAccessException ignore) {}
         });
     }
@@ -103,7 +91,13 @@ public class BeeSwarm extends JavaPlugin {
         val injector = Guice.createInjector();
         reflections.getTypesAnnotatedWith(Manager.class).forEach(c -> {
             System.out.println("guice: " + c);
-            injector.getInstance(c);
+            val manager = injector.getInstance(c);
+            val interfaces = Arrays.asList(manager.getClass().getInterfaces());
+
+            if (interfaces.contains(Listener.class)) {
+                val pm = Bukkit.getPluginManager();
+                pm.registerEvents((Listener) manager, this);
+            }
         });
     }
 

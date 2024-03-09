@@ -18,7 +18,7 @@ public class User {
     private final Map<AbstractItem, Integer> items = new HashMap<>();
     private final Map<UUID, Bee> bees = new HashMap<>();
     private final Map<String, Effect> effects = new HashMap<>();
-    private final Map<String, Long> cooldowns = new HashMap<>();
+    private final Map<UUID, Long> cooldowns = new HashMap<>();
 
     private double pollen = 0L;
     private double honey = 0L;
@@ -40,8 +40,8 @@ public class User {
     }
 
     public enum Equipment {
-        HELMET,
-        CHESTPLATE,
+        HAT,
+        BAG,
         BELT,
         BOOTS,
         TOOL,

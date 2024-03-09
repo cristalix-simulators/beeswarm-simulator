@@ -4,10 +4,11 @@
     "localizedName": "обычные ботинки",
     "description": "",
     "wordDescription": "собирает пыльцу, когда Вы идете по цветам",
+    "part": "BOOTS",
     "shop": "noob_shop",
     "price": 4400,
     "capacity": 0,
-    "loc": [-22, 101, 22, 180],
+    "loc": [-22, 101, 22, 180, 0],
     "buffs": {
       "POLLEN": 0.1,
       "DEFENSE": 0.25

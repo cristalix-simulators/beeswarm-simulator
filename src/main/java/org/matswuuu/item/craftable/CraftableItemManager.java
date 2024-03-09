@@ -9,6 +9,7 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.apache.commons.io.IOUtils;
 import org.bukkit.configuration.file.YamlConfiguration;
+import org.matswuuu.GsonManager;
 import org.matswuuu.annotations.Manager;
 import org.matswuuu.item.AbstractItem;
 import org.matswuuu.item.ItemManager;
@@ -19,6 +20,7 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.lang.reflect.Type;
 import java.nio.charset.StandardCharsets;
+import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -30,13 +32,15 @@ import static org.matswuuu.BeeSwarm.CONFIG_PATH;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class CraftableItemManager {
     ItemManager itemManager;
+    GsonManager gsonManager;
     Map<String, CraftableItem> craftableItems = new HashMap<>();
 
     @Inject
-    public CraftableItemManager(ItemManager itemManager) {
+    public CraftableItemManager(ItemManager itemManager, GsonManager gsonManager) {
         this.itemManager = itemManager;
+        this.gsonManager = gsonManager;
 
-        try (val is = new FileInputStream(new File(CONFIG_PATH,"/craftable/craftableItem.json"))) {
+        try (val is = new FileInputStream(new File(CONFIG_PATH,"craftable/craftableItem.json"))) {
             val json = IOUtils.toString(is, StandardCharsets.UTF_8);
             val gson = new GsonBuilder()
                     .registerTypeAdapter(CraftableItem.class, new Deserializer())
@@ -51,7 +55,7 @@ public class CraftableItemManager {
         } catch (IOException ignore) {}
     }
 
-    public class Deserializer implements JsonDeserializer<CraftableItem> {
+    public static class Deserializer implements JsonDeserializer<CraftableItem> {
         @Override
         public CraftableItem deserialize(JsonElement json, Type type,
                                          JsonDeserializationContext context) {
@@ -61,11 +65,7 @@ public class CraftableItemManager {
             val localizedName = jsonObject.get("localizedName").getAsString();
             val description = jsonObject.get("description").getAsString();
             val wordDescription = jsonObject.get("wordDescription").getAsString();
-
-            val cost = new HashMap<AbstractItem, Integer>();
-            val costJson = jsonObject.get("cost").getAsJsonObject();
-            for (val item : costJson.entrySet())
-                cost.put(itemManager.getItem(item.getKey()), item.getValue().getAsInt());
+            HashMap<String, Integer> cost = context.deserialize(jsonObject.get("cost"), HashMap.class);
 
             return new CraftableItem(name, localizedName, description, wordDescription, cost);
         }

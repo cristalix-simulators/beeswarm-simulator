@@ -4,9 +4,10 @@
     "localizedName": "шлем",
     "description": "",
     "wordDescription": "каска, дающая дополнительную пыльцу и помогающая предотвратить травмы головы",
+    "part": "HAT",
     "shop": "noob_shop",
     "price": 30000,
     "capacity": 200,
-    "loc": [-22, 101, 19, 180]
+    "loc": [-22, 101, 19, 180, 0]
   }
 ]

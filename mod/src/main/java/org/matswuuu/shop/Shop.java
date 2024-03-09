@@ -55,7 +55,7 @@ public class Shop extends GuiScreen {
                 .setOriginAndAlign(Relative.TOP);
 
         int i = 0;
-        while (data.getBuffer().nioBuffer().limit() > 0) {
+        while (data.isReadable()) {
             val itemName = data.readString().toLowerCase();
             val amount = data.readInt();
 
@@ -104,7 +104,7 @@ public class Shop extends GuiScreen {
             new ModTransfer()
                     .writeString(shop)
                     .writeInt(index)
-                    .send("beeswarm:shop_buy");
+                    .send("bss:shop_buy");
         });
 
         Overlay.add(closeButton, previousButton, nextButton, buyButton, infoRectangle);
@@ -115,6 +115,6 @@ public class Shop extends GuiScreen {
         new ModTransfer()
                 .writeString(shop)
                 .writeInt(index)
-                .send("beeswarm:shop_scroll");
+                .send("bss:shop_scroll");
     }
 }

@@ -15,6 +15,8 @@ import org.bukkit.event.player.PlayerChangedWorldEvent;
 import org.matswuuu.annotations.EventListener;
 import org.matswuuu.annotations.Manager;
 import org.matswuuu.events.PlayerBeeSwarmLoaded;
+import org.matswuuu.structures.booster.Booster;
+import org.matswuuu.structures.converter.InstantConverter;
 import org.matswuuu.user.UserManager;
 import ru.cristalix.wada.util.ModTransfer;
 
@@ -41,6 +43,8 @@ public final class WorldsManager implements Listener {
         try (val is = new FileInputStream(new File(CONFIG_PATH,"worlds.json"))) {
             val json = IOUtils.toString(is, StandardCharsets.UTF_8);
             val gson = new GsonBuilder()
+                    .registerTypeAdapter(Booster.class, new Booster.Deserializer())
+                    .registerTypeAdapter(InstantConverter.class, new InstantConverter.Deserializer())
                     .registerTypeAdapter(LocationWorld.class, new LocationWorld.Deserializer())
                     .create();
             val array = (JsonArray) gson.fromJson(json, JsonArray.class);
@@ -56,15 +60,16 @@ public final class WorldsManager implements Listener {
         val worldName = player.getWorld().getName();
         val world = getLocationWorld(worldName);
 
-        val outData = new ModTransfer().writeString(worldName);
-        world.getStructures().values() .forEach(structure ->
-                outData.writeDouble(structure.getX1())
-                        .writeDouble(structure.getY1())
-                        .writeDouble(structure.getZ1())
-                        .writeDouble(structure.getX2())
-                        .writeDouble(structure.getY2())
-                        .writeDouble(structure.getZ2()));
-
+        val outData = new ModTransfer();
+        world.getStructures().forEach((k, v) ->
+                    outData.writeUUID(k)
+                            .writeString(v.getChannel())
+                            .writeDouble(v.getX1())
+                            .writeDouble(v.getY1())
+                            .writeDouble(v.getZ1())
+                            .writeDouble(v.getX2())
+                            .writeDouble(v.getY2())
+                            .writeDouble(v.getZ2()));
         outData.send("bss:load_structures", player);
     }
 
@@ -87,7 +92,7 @@ public final class WorldsManager implements Listener {
             if (structures.containsKey(uuid)) return structures.get(uuid);
         }
 
-        throw new RuntimeException("no structure found ;/");
+        throw new RuntimeException("should not get here");
     }
 
     @EventHandler
@@ -111,6 +116,7 @@ public final class WorldsManager implements Listener {
     @EventHandler
     public void onBeeSwarmLoaded(PlayerBeeSwarmLoaded event) {
         val player = event.getPlayer();
+
         loadStructures(player);
     }
 }

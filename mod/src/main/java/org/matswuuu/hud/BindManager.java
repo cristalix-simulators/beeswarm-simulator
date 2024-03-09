@@ -1,11 +1,8 @@
 package org.matswuuu.hud;
 
-import dev.xdark.clientapi.event.Event;
 import dev.xdark.clientapi.event.gui.ScreenDisplay;
 import dev.xdark.clientapi.event.input.KeyPress;
 import dev.xdark.clientapi.gui.ingame.InventorySurvivalScreen;
-import dev.xdark.clientapi.math.AxisAlignedBB;
-import dev.xdark.clientapi.settings.KeyBinding;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.val;
@@ -19,29 +16,30 @@ import ru.cristalix.enginex.util.Palette;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.V3;
 
+import java.util.Map;
 import java.util.UUID;
 
 @Setter
 @Getter
 public class BindManager {
-    public static UUID structureUuid;
+    public static Map.Entry<UUID, Structure> structure;
 
     public BindManager() {
         for (int i = 1; i <= 5; i++) createBind(i);
 
         Enginex.registerEvent(KeyPress.class, event -> {
             switch (event.getKey()) {
-                case 1: // 1
-                    new ModTransfer().send("beeswarm:sprinkler");
+                case 2: // 1
+                    new ModTransfer().send("bss:place_sprinkler");
                     break;
                 case 18: // E
                     openInventory();
                     break;
                 case 48:
-                    if (structureUuid != null)
+                    if (structure != null)
                         new ModTransfer()
-                                .writeUUID(structureUuid)
-                                .send("bss:structure_press");
+                                .writeUUID(structure.getKey())
+                                .send(structure.getValue().getChannel());
                     break;
             }
         });
@@ -71,6 +69,6 @@ public class BindManager {
     }
 
     private void openInventory() {
-        new ModTransfer().send("bss:open_inv");
+        new ModTransfer().send("bss:inventory_press");
     }
 }

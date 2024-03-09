@@ -1,6 +1,7 @@
 package org.matswuuu.field;
 
 import lombok.*;
+import lombok.experimental.FieldDefaults;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
@@ -8,23 +9,27 @@ import org.bukkit.block.Block;
 
 @Getter
 @RequiredArgsConstructor
+@FieldDefaults(level = AccessLevel.PRIVATE)
 public class FlowerBlock {
-    private final World world;
-    private final int x;
-    private final int y;
-    private final int z;
-    private final Field.FlowerColor color;
-    private final int value;
+    final World world;
+    final int x;
+    final int y;
+    final int z;
+    final Field.FlowerColor color;
+    final int value;
 
-    private Block block;
     @Setter
-    private long goo;
+    long goo;
     @Setter
-    private double boostPercent;
+    double boostPercent;
+
+    public Block getBlock() {
+        return new Location(world, x, y, z).getBlock();
+    }
 
     @SuppressWarnings("deprecation")
     public void increase() {
-        block = new Location(world, x, y, z).getBlock();
+        val block = new Location(world, x, y, z).getBlock();
         var state = block.getState();
         int data = state.getRawData();
 
@@ -41,7 +46,7 @@ public class FlowerBlock {
 
     @SuppressWarnings("deprecation")
     public void decrease() {
-        block = new Location(world, x, y, z).getBlock();
+        val block = new Location(world, x, y, z).getBlock();
         val state = block.getState();
         val data = state.getRawData();
 
@@ -59,7 +64,7 @@ public class FlowerBlock {
         gooBlock.setType(Material.SNOW);
     }
 
-    void removeGoo() {
+    public void removeGoo() {
         val current = System.currentTimeMillis();
         if (goo + 4_000 > current) return;
 

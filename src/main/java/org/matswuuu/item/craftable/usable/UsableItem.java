@@ -12,13 +12,13 @@ import java.util.Map;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public abstract class UsableItem extends CraftableItem {
+    String channel;
     int duration;
 
     public UsableItem(String name, String localizedName, String description, String wordDescription,
-                      Map<AbstractItem, Integer> cost, int duration) {
+                      Map<String, Integer> cost, String channel, int duration) {
         super(name, localizedName, description, wordDescription, cost);
         this.duration = duration;
+        this.channel = channel;
     }
-
-    public abstract void use(UsableItem usableItem, User user);
 }

@@ -1,8 +1,8 @@
 package org.matswuuu.events;
 
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import lombok.AccessLevel;
-import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
@@ -10,41 +10,25 @@ import me.func.mod.Anime;
 import me.func.mod.events.VisualModLoadEvent;
 import me.func.mod.ui.Glow;
 import me.func.protocol.data.color.GlowColor;
-import net.diamondden.api.AsyncPlayerJoinEvent;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.*;
-import org.matswuuu.annotations.EventListener;
 import org.matswuuu.annotations.Manager;
-import org.matswuuu.structures.Structure;
-import org.matswuuu.user.User;
-import org.matswuuu.user.UserManager;
+import org.matswuuu.structures.StructureManagerImpl;
+import org.matswuuu.structures.WorldsManager;
 import ru.cristalix.wada.event.PlayerWadaLoaded;
 
 import java.util.HashSet;
 import java.util.Set;
 import java.util.function.Consumer;
 
-
-@EventListener
-public class PlayerListener implements Listener {
+@Manager
+@Singleton
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor(onConstructor = @__(@Inject))
+public class EventListener implements Listener {
     public static final Set<Consumer<Player>> moveConsumers = new HashSet<>();
-
-    @EventHandler
-    public void onAsyncPlayerJoin(AsyncPlayerJoinEvent event) {
-        val player = event.getPlayer();
-
-        event.allow();
-
-        val user = new User(player.getUniqueId());
-
-        // todo: remove
-        user.setHoney(123_123_123_123_123L);
-//        AbstractItem.items.forEach(i -> user.getItems().put(i, 666_666));
-//        user.getItems().forEach((k, v) -> System.out.println(k + ": " + v));
-//        player.setGameMode(GameMode.ADVENTURE);
-    }
 
     @EventHandler
     public void onPlayerJoin(PlayerJoinEvent event) {
@@ -89,16 +73,6 @@ public class PlayerListener implements Listener {
     }
 
     @EventHandler
-    public void onBeeSwarmLoaded(PlayerBeeSwarmLoaded event) {
-        val player = event.getPlayer();
-
-        //for (int i = 0; i < 25; i++) SlotManager.createSlot(player, i);
-
-//        Tool.SCOOPER.buy(User.getUser(player));
-//        Bag.POUCH.buy(User.getUser(player));
-    }
-
-    @EventHandler
     public void onPlayerMove(PlayerMoveEvent event) {
         val player = event.getPlayer();
         moveConsumers.forEach(c -> c.accept(player));
@@ -107,6 +81,7 @@ public class PlayerListener implements Listener {
     @EventHandler
     public void onPlayerInteract(PlayerAnimationEvent event) {
         val player = event.getPlayer();
+
 
 //        val tool = (Tool) user.getEquipment().get(User.Equipment.TOOL);
 //        if (tool != null) tool.dig(user);
@@ -121,18 +96,5 @@ public class PlayerListener implements Listener {
 //        ModTransfer.registerChannel("beeswarm:bee_gather", BeeManager::gather);
 //
 //        ModTransfer.registerChannel("beeswarm:mark_move", PollenMark::onEnter);
-//
-//        ModTransfer.registerChannel("beeswarm:sprinkler", Sprinkler::use);
-//
-//        ModTransfer.registerChannel("beeswarm:shop_scroll", (p, data) ->
-//                Shop.valueOf(data.readString()).scroll(p, data)
-//        );
-//        ModTransfer.registerChannel("beeswarm:shop_buy", (p, data) ->
-//                Shop.valueOf(data.readString()).buy(p, data)
-//        );
-//
-//        ModTransfer.registerChannel("beeswarm:open_inv", User::openInventory);
-//        ModTransfer.registerChannel("beeswarm:use_inv", User::inventoryUse);
-//
     }
 }

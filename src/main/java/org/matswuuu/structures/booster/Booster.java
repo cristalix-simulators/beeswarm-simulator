@@ -1,16 +1,36 @@
 package org.matswuuu.structures.booster;
 
+import com.google.gson.JsonDeserializationContext;
+import com.google.gson.JsonDeserializer;
+import com.google.gson.JsonElement;
 import lombok.Getter;
+import lombok.val;
 import org.matswuuu.field.Field;
 import org.matswuuu.structures.Structure;
+
+import java.lang.reflect.Type;
 
 
 @Getter
 public class Booster extends Structure {
     private final Field.FieldColor color;
 
-    private Booster(int[] loc, String channel, Field.FieldColor color) {
-        super(loc, channel, 60 * 60);
+    Booster(int[] loc, Field.FieldColor color) {
+        super("bss:press_booster", loc, 60 * 60);
         this.color = color;
+    }
+
+    public static class Deserializer implements JsonDeserializer<Booster> {
+        @Override
+        public Booster deserialize(JsonElement json, Type type,
+                                   JsonDeserializationContext context) {
+            val jsonObject = json.getAsJsonObject();
+
+            int[] loc = context.deserialize(jsonObject.get("loc"), int[].class);
+            val color = Field.FieldColor.valueOf(
+                    jsonObject.get("color").getAsString());
+
+            return new Booster(loc, color);
+        }
     }
 }

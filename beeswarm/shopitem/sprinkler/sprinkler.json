@@ -1,0 +1,72 @@
+[
+  {
+    "name": "basic",
+    "localizedName": "обычный",
+    "description": "при посадке в землю близлежащие цветы быстрее отрастают",
+    "wordDescription": "",
+    "price": 1111111,
+    "count": 1,
+    "radius": 4,
+    "power": 1,
+    "rate": 5,
+    "badge": "CADET",
+    "loc": [-14, 101, 16, 180, 0],
+    "material": "STONE"
+  },
+  {
+    "name": "silver",
+    "localizedName": "серебряный",
+    "description": "",
+    "wordDescription": "два разбрызгивателя, которые срабатывают быстрее",
+    "price": 22222222,
+    "count": 2,
+    "radius": 6,
+    "power": 1,
+    "rate": 4,
+    "badge": "HOTSHOT",
+    "loc": [-14, 101, 16, 180, 0],
+    "material": "STONE"
+  },
+  {
+    "name": "golden",
+    "localizedName": "золотой",
+    "description": "",
+    "wordDescription": "три великолепных разбрызгивателя с огромным радиусом действия",
+    "price": 333333333,
+    "count": 3,
+    "radius": 8,
+    "power": 2,
+    "rate": 4,
+    "badge": "ACE",
+    "loc": [-14, 101, 16, 180, 0],
+    "material": "STONE"
+  },
+  {
+    "name": "diamond",
+    "localizedName": "алмазный",
+    "description": "",
+    "wordDescription": "четыре усовершенствованных разбрызгивателя из прочного искусственного алмаза",
+    "price": 4444444444,
+    "count": 4,
+    "radius": 10,
+    "power": 2,
+    "rate": 3,
+    "badge": "MASTER",
+    "loc": [-14, 101, 16, 180, 0],
+    "material": "STONE"
+  },
+  {
+    "name": "emerald",
+    "localizedName": "изумрудный",
+    "description": "",
+    "wordDescription": "самый лучший разбрызгиватель. Никто не знает, как это работает и откуда оно взялось",
+    "price": 55555555555,
+    "count": 1,
+    "radius": 14,
+    "power": 3,
+    "rate": 1,
+    "badge": "GRANDMASTER",
+    "loc": [-14, 101, 16, 180, 0],
+    "material": "STONE"
+  }
+]

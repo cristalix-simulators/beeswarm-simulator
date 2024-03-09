@@ -2,7 +2,7 @@ package org.matswuuu;
 
 
 import gg.cristalix.particle.system.ParticleSystem;
-import org.matswuuu.structure.Structure;
+import org.matswuuu.structure.StructureManager;
 import org.matswuuu.structure.blender.BlenderCraft;
 import org.matswuuu.structure.blender.BlenderStart;
 import org.matswuuu.hive.bee.BeeEntity;
@@ -27,9 +27,8 @@ public class Mod extends JavaMod {
         new HealthBar();
         new Statics();
         new BindManager();
-
-        new Structure();
-        ClickManager.initialize();
+        new StructureManager();
+        new ClickManager();
         SlotManager.initialize();
         BeeManager.initialize();
         FieldBoost.initialize();
@@ -37,21 +36,17 @@ public class Mod extends JavaMod {
 
         ParticleSystem.initialize();
 
-        // ModTransfer.registerChannel("bss:");
-
         ModTransfer.registerChannel("beeswarm:create_slot", SlotManager::createSlot);
         ModTransfer.registerChannel("bss:slot_control", SlotManager::control);
         ModTransfer.registerChannel("beeswarm:open_slot", SlotManager::openSlot);
         ModTransfer.registerChannel("beeswarm:empty_slot", SlotManager::emptySlot);
-
-        ModTransfer.registerChannel("beeswarm:update_cd", ClickManager::updateCooldown);
 
         ModTransfer.registerChannel("beeswarm:create_bee", BeeEntity::new);
         ModTransfer.registerChannel("beeswarm:create_t", BeeManager::createToken);
        // ModTransfer.registerChannel("beeswarm:update_bee", BeeManager::updateBee);
         ModTransfer.registerChannel("beeswarm:convert", BeeManager::setConverting);
 
-        ModTransfer.registerChannel("beeswarm:shop_open", Shop::new);
+        ModTransfer.registerChannel("bss:shop_open", Shop::new);
 
         ModTransfer.registerChannel("bss:blender_start", BlenderStart::new);
         ModTransfer.registerChannel("bss:blender_craft", BlenderCraft::new);
@@ -63,11 +58,12 @@ public class Mod extends JavaMod {
 
         ModTransfer.registerChannel("beeswarm:create_mark", MarkManager::createMark);
 
-        ModTransfer.registerChannel("beeswarm:inventory", Inventory::new);
+        ModTransfer.registerChannel("bss:inventory_open",
+                data -> new Inventory(data).open());
 
         ModTransfer.registerChannel("bss:field_boost_add", FieldBoost::add);
         ModTransfer.registerChannel("bss:field_boost_rem", FieldBoost::remove);
 
-        new ModTransfer().send("beeswarm:loaded");
+        new ModTransfer().send("bss:loaded");
     }
 }

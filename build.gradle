@@ -77,7 +77,7 @@ tasks.register('uploadPlugin') {
     doLast {
         ssh.run {
             session(remotes.webServer) {
-            put from: jar.archiveFile.get().asFile.path, into: "/home/matswuuu/server test/plugins"
+               put from: jar.archiveFile.get().asFile.path, into: "/home/matswuuu/server test/plugins"
             }
         }
     }

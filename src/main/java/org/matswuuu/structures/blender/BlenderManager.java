@@ -61,7 +61,7 @@ public class BlenderManager implements StructureManager {
             val craftValues = new StringBuilder();
 
             for (val entry : craftCost.entrySet()) {
-                craftItems.append(entry.getKey().getName()).append(".");
+                craftItems.append(entry.getKey()).append(".");
                 craftValues.append(entry.getValue()).append(".");
             }
 
@@ -92,7 +92,7 @@ public class BlenderManager implements StructureManager {
         val amount = data.readInt();
 
         item.getCost().forEach((k, v) ->
-                userManager.removeItem(user, k, v * amount));
+                userManager.removeItem(user, itemManager.getItem(k), v * amount));
 
         active.put(user, new BlenderItem(item, amount));
     }
@@ -102,7 +102,7 @@ public class BlenderManager implements StructureManager {
 
         val blenderItem = active.get(user);
         blenderItem.getItem().getCost().forEach((k, v) ->
-                userManager.addItem(user, k, v * blenderItem.getAmount()));
+                userManager.addItem(user, itemManager.getItem(k), v * blenderItem.getAmount()));
 
         active.remove(user);
     }

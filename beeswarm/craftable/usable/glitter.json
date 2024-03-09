@@ -1,0 +1,12 @@
+[
+  {
+    "name": "glitter",
+    "localizedName": "блестящий порошок",
+    "description": "",
+    "wordDescription": "При использовании дает 100% к пыльце на текущем поле",
+    "percent": 1.0,
+    "cost": {
+      "moon_charm": 25
+    }
+  }
+]
