@@ -48,19 +48,19 @@ public class GlitterManager {
         this.userManager = userManager;
         this.itemManager = itemManager;
         this.fieldManager = fieldManager;
-
-        try (val is = new FileInputStream(new File(CONFIG_PATH,"craftable/usable/glitter.json"))) {
-            val json = IOUtils.toString(is, StandardCharsets.UTF_8);
-            val gson = new GsonBuilder()
-                    .registerTypeAdapter(Glitter.class, new Glitter.Deserializer())
-                    .create();
-            val array = (JsonArray) gson.fromJson(json, JsonArray.class);
-
-            for (val l : array) {
-                val item = gson.fromJson(l, Glitter.class);
-                itemManager.addItem(item);
-            }
-        } catch (IOException ignore) {}
+//
+//        try (val is = new FileInputStream(new File(CONFIG_PATH,"craftable/usable/glitter.json"))) {
+//            val json = IOUtils.toString(is, StandardCharsets.UTF_8);
+//            val gson = new GsonBuilder()
+//                    .registerTypeAdapter(Glitter.class, new Glitter.Deserializer())
+//                    .create();
+//            val array = (JsonArray) gson.fromJson(json, JsonArray.class);
+//
+//            for (val l : array) {
+//                val item = gson.fromJson(l, Glitter.class);
+//                itemManager.addItem(item);
+//            }
+//        } catch (IOException ignore) {}
 
         ModTransfer.registerChannel(DiceItem.CHANNEL, (p, data) ->
                 use(itemManager.getItem(data.readString()), p));
@@ -75,8 +75,8 @@ public class GlitterManager {
 
         val effects = user.getEffects();
         if (effects.containsKey(EFFECT_NAME)) effects.get(EFFECT_NAME).remove(user);
-        effects.put(EFFECT_NAME,
-                new FieldEffect(EFFECT_NAME, buffs, duration, 0, field, player));
+//        effects.put(EFFECT_NAME,
+//                new FieldEffect(EFFECT_NAME, buffs, duration, 0, field, player));
 
         field.getArea().forEach(fb -> fb.setBoostPercent(percent));
 

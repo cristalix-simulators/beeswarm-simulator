@@ -7,26 +7,14 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import me.func.mod.Anime;
-import org.bukkit.Bukkit;
-import org.bukkit.Location;
 import org.bukkit.Material;
-import org.bukkit.block.Block;
-import org.bukkit.entity.Player;
-import org.bukkit.scheduler.BukkitRunnable;
-import org.matswuuu.BeeSwarm;
-import org.matswuuu.field.Field;
+import org.matswuuu.annotations.GsonDeserializer;
 import org.matswuuu.item.shopitem.ShopItem;
-import org.matswuuu.item.shopitem.shop.Shop;
 import org.matswuuu.user.Badge;
 import org.matswuuu.user.Stats;
-import org.matswuuu.user.User;
-import org.matswuuu.utils.Utils;
-import ru.cristalix.wada.util.ModTransfer;
 
 import java.lang.reflect.Type;
 import java.util.*;
-import java.util.concurrent.CopyOnWriteArrayList;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -51,5 +39,35 @@ public class Sprinkler extends ShopItem {
         this.rate = rate;
         this.badge = badge;
         this.material = material;
+    }
+
+    @GsonDeserializer(clazz = Sprinkler.class, files = {"sprinkler"})
+    public static class Deserializer implements JsonDeserializer<Sprinkler> {
+        @Override
+        public Sprinkler deserialize(JsonElement json, Type type,
+                                     JsonDeserializationContext context) {
+            val jsonObject = json.getAsJsonObject();
+
+            val name = jsonObject.get("name").getAsString();
+            val localizedName = jsonObject.get("localizedName").getAsString();
+            val description = jsonObject.get("description").getAsString();
+            val wordDescription = jsonObject.get("wordDescription").getAsString();
+
+            val price = jsonObject.get("price").getAsLong();
+
+            val count = jsonObject.get("count").getAsInt();
+            val radius = jsonObject.get("radius").getAsInt();
+            val power = jsonObject.get("power").getAsInt();
+            val rate = jsonObject.get("rate").getAsInt();
+            val badge = Badge.valueOf(
+                    jsonObject.get("badge").getAsString());
+            val material = Material.valueOf(
+                    jsonObject.get("material").getAsString());
+
+            int[] loc = context.deserialize(jsonObject.get("loc"), int[].class);
+
+            return new Sprinkler(name, localizedName, description, wordDescription,
+                    price, loc, count, radius, power, rate, badge, material);
+        }
     }
 }

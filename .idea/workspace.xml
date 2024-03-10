@@ -10,61 +10,42 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="7b5e8f33-97c0-498e-beea-939b1d93f94f" name="Changes" comment=".">
-      <change afterPath="$PROJECT_DIR$/beeswarm/craftable/usable/diceItem.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/beeswarm/shopitem/sprinkler/sprinkler.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/beeswarm/shopitem/tool/tool.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/hud/InventoryItem.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/structure/StructureManager.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/GsonManager.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/shopitem/sprinkler/Sprinkler.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/shopitem/sprinkler/SprinklerManager.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/shopitem/tool/Tool.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/annotations/GsonDeserializer.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/shop/Shop.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/utils/GsonUtility.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/utils/GuiceInjector.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/beeswarm/shopitem/armor/Bag.json" beforeDir="false" afterPath="$PROJECT_DIR$/beeswarm/shopitem/armor/bag.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/beeswarm/shopitem/armor/Belt.json" beforeDir="false" afterPath="$PROJECT_DIR$/beeswarm/shopitem/armor/belt.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/beeswarm/shopitem/armor/Boots.json" beforeDir="false" afterPath="$PROJECT_DIR$/beeswarm/shopitem/armor/boots.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/beeswarm/shopitem/armor/Hat.json" beforeDir="false" afterPath="$PROJECT_DIR$/beeswarm/shopitem/armor/hat.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/beeswarm/worlds.json" beforeDir="false" afterPath="$PROJECT_DIR$/beeswarm/worlds.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/Mod.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/Mod.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/hud/BindManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/hud/BindManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/hud/Inventory.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/hud/Inventory.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/shop/Shop.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/shop/Shop.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/structure/Structure.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/structure/Structure.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/beeswarm/base/egg.json" beforeDir="false" afterPath="$PROJECT_DIR$/beeswarm/item/base/egg.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/beeswarm/base/treat.json" beforeDir="false" afterPath="$PROJECT_DIR$/beeswarm/item/base/treat.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/beeswarm/craftable/craftableItem.json" beforeDir="false" afterPath="$PROJECT_DIR$/beeswarm/item/craftable/craftableItem.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/beeswarm/craftable/usable/boostItem.json" beforeDir="false" afterPath="$PROJECT_DIR$/beeswarm/item/craftable/usable/boostItem.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/beeswarm/craftable/usable/craftableItem.json" beforeDir="false" afterPath="$PROJECT_DIR$/beeswarm/item/craftable/usable/craftableItem.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/beeswarm/craftable/usable/diceItem.json" beforeDir="false" afterPath="$PROJECT_DIR$/beeswarm/item/craftable/usable/diceItem.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/beeswarm/craftable/usable/glitter.json" beforeDir="false" afterPath="$PROJECT_DIR$/beeswarm/item/craftable/usable/glitter.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/beeswarm/shopitem/armor/bag.json" beforeDir="false" afterPath="$PROJECT_DIR$/beeswarm/item/shopitem/armor/bag.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/beeswarm/shopitem/armor/belt.json" beforeDir="false" afterPath="$PROJECT_DIR$/beeswarm/item/shopitem/armor/belt.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/beeswarm/shopitem/armor/boots.json" beforeDir="false" afterPath="$PROJECT_DIR$/beeswarm/item/shopitem/armor/boots.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/beeswarm/shopitem/armor/hat.json" beforeDir="false" afterPath="$PROJECT_DIR$/beeswarm/item/shopitem/armor/hat.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/beeswarm/shopitem/shop/shop.json" beforeDir="false" afterPath="$PROJECT_DIR$/beeswarm/shop/shop.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/beeswarm/shopitem/sprinkler/sprinkler.json" beforeDir="false" afterPath="$PROJECT_DIR$/beeswarm/item/shopitem/sprinkler/sprinkler.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/beeswarm/shopitem/tool/tool.json" beforeDir="false" afterPath="$PROJECT_DIR$/beeswarm/item/shopitem/tool/tool.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/beeswarm/tool.yml" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/BeeSwarm.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/BeeSwarm.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/events/PlayerListener.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/events/EventListener.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/hive/HiveManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/hive/HiveManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/GsonManager.java" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/ItemManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/ItemManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/craftable/CraftableItem.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/craftable/CraftableItem.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/craftable/CraftableItemManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/craftable/CraftableItemManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/craftable/usable/UsableItem.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/craftable/usable/UsableItem.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/craftable/usable/boostitem/BoostItem.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/craftable/usable/boostitem/BoostItem.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/craftable/usable/FieldEffect.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/craftable/usable/FieldEffect.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/craftable/usable/boostitem/BoostItemManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/craftable/usable/boostitem/BoostItemManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/craftable/usable/dice/DiceItem.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/craftable/usable/dice/DiceItem.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/craftable/usable/dice/DiceItemManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/craftable/usable/dice/DiceItemManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/craftable/usable/glitter/GlitterManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/craftable/usable/glitter/GlitterManager.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/shopitem/ShopItem.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/shopitem/ShopItem.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/shopitem/ShopItemManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/shopitem/ShopItemManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/shopitem/ShopItemManagerImpl.java" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/shopitem/armor/ArmorItem.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/shopitem/armor/ArmorItem.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/shopitem/armor/ArmorManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/shopitem/armor/ArmorManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/shopitem/armor/bag/Bag.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/shopitem/armor/belt/Belt.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/shopitem/armor/boots/Boots.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/shopitem/armor/boots/BootsManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/shopitem/armor/BootsManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/shopitem/armor/hat/Hat.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/shopitem/shop/Shop.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/shopitem/shop/Shop.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/shopitem/shop/ShopManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/shopitem/shop/ShopManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/structures/Structure.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/structures/Structure.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/structures/StructureManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/structures/StructureManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/structures/WorldsManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/structures/WorldsManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/structures/blender/Blender.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/structures/blender/Blender.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/structures/blender/BlenderItem.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/structures/blender/BlenderItem.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/structures/blender/BlenderManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/structures/blender/BlenderManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/structures/booster/Booster.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/structures/booster/Booster.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/structures/booster/BoosterManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/structures/booster/BoosterManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/structures/converter/InstantConverter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/structures/converter/InstantConverter.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/user/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/user/User.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/user/UserManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/user/UserManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/utils/Utils.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/utils/Utils.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/shopitem/shop/Shop.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/shopitem/shop/ShopManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/shop/ShopManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/shopitem/sprinkler/Sprinkler.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/shopitem/sprinkler/Sprinkler.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/shopitem/sprinkler/SprinklerManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/shopitem/sprinkler/SprinklerManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/shopitem/tool/Tool.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/shopitem/tool/Tool.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/shopitem/tool/ToolManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/shopitem/tool/ToolManager.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -224,6 +205,8 @@
       <recent name="C:\Users\matsw\IdeaProjects\cristalix-bee-swarm\mod\src\main\resources\assets\json\slot" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\matsw\IdeaProjects\beeswarm\beeswarm" />
+      <recent name="C:\Users\matsw\IdeaProjects\beeswarm\beeswarm\item" />
       <recent name="C:\Users\matsw\IdeaProjects\beeswarm\beeswarm\craftable\usable" />
       <recent name="C:\Users\matsw\IdeaProjects\cristalix-bee-swarm\mod\src\main\resources" />
       <recent name="C:\Users\matsw\IdeaProjects\cristalix-bee-swarm\mod\src\main\resources\assets\json\slot" />
@@ -234,7 +217,7 @@
       <recent name="org.matswuuu.hive" />
     </key>
   </component>
-  <component name="RunManager">
+  <component name="RunManager" selected="Gradle.cristalix-bee-swarm [uploadMod]">
     <configuration name="cristalix-bee-swarm [assemble]" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
@@ -419,6 +402,8 @@
       <workItem from="1709718271482" duration="9962000" />
       <workItem from="1709901764202" duration="45000" />
       <workItem from="1709982410157" duration="13000" />
+      <workItem from="1710045593863" duration="13868000" />
+      <workItem from="1710078060073" duration="1298000" />
     </task>
     <task id="LOCAL-00001" summary="initial">
       <option name="closed" value="true" />

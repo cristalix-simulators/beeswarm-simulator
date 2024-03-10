@@ -1,13 +1,21 @@
 package org.matswuuu.item;
 
+import com.google.gson.reflect.TypeToken;
+import com.google.inject.Inject;
 import com.google.inject.Singleton;
+import dev.xdark.feder.FileUtil;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import org.apache.commons.io.FileUtils;
+import org.matswuuu.BeeSwarm;
 import org.matswuuu.annotations.Manager;
 import org.matswuuu.item.shopitem.ShopItem;
+import org.matswuuu.item.shopitem.sprinkler.Sprinkler;
+import org.matswuuu.utils.GsonUtility;
 
+import java.io.File;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -17,6 +25,17 @@ import java.util.stream.Collectors;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public final class ItemManager {
     Map<String, AbstractItem> items = new LinkedHashMap<>();
+
+    @Inject
+    public ItemManager() {
+        val files = FileUtils.listFiles(new File(BeeSwarm.CONFIG_PATH, "item"), new String[]{"json"}, true);
+
+        for (val file : files) {
+            List<Sprinkler> gsonList = GsonUtility.getGsonList(file);
+            for (val g : gsonList)
+                addItem(g);
+        }
+    }
 
     public void addItem(AbstractItem item) {
         items.put(item.getName(), item);

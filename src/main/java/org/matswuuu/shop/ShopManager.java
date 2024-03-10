@@ -1,6 +1,6 @@
-package org.matswuuu.item.shopitem.shop;
+package org.matswuuu.shop;
 
-import com.google.gson.*;
+import com.google.gson.reflect.TypeToken;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
@@ -8,7 +8,6 @@ import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import me.func.mod.Anime;
-import org.apache.commons.io.IOUtils;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.matswuuu.annotations.Manager;
@@ -18,20 +17,14 @@ import org.matswuuu.item.shopitem.ShopItem;
 import org.matswuuu.structures.WorldsManager;
 import org.matswuuu.user.User;
 import org.matswuuu.user.UserManager;
+import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.Utils;
 import ru.cristalix.wada.Wada;
 import ru.cristalix.wada.module.npc.Npc;
 import ru.cristalix.wada.util.ModTransfer;
 
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.lang.reflect.Type;
-import java.nio.charset.StandardCharsets;
 import java.util.*;
 import java.util.stream.Collectors;
-
-import static org.matswuuu.BeeSwarm.CONFIG_PATH;
 
 @Getter
 @Manager
@@ -44,25 +37,18 @@ public final class ShopManager {
     Map<String, Shop> shops = new HashMap<>();
 
     @Inject
-    public ShopManager(WorldsManager worldsManager, UserManager userManager, ItemManager itemManager) {
+    public ShopManager(WorldsManager worldsManager, UserManager userManager,
+                       ItemManager itemManager) {
         this.worldsManager = worldsManager;
         this.userManager = userManager;
         this.itemManager = itemManager;
 
-        try (val is = new FileInputStream(new File(CONFIG_PATH,"shopitem/shop/shop.json"))) {
-            val json = IOUtils.toString(is, StandardCharsets.UTF_8);
-            val gson = new GsonBuilder()
-                    .registerTypeAdapter(Shop.class, new Deserializer())
-                    .create();
-            val array = (JsonArray) gson.fromJson(json, JsonArray.class);
-
-            for (val l : array) {
-                val shop = gson.fromJson(l, Shop.class);
-                createNpc(shop);
-
-                shops.put(shop.getName(), shop);
-            }
-        } catch (IOException ignore) {}
+        List<Shop> gsonList = GsonUtility.getGsonList("shopitem/shop/shop.json",
+                new TypeToken<List<Shop>>(){});
+        for (val g : gsonList) {
+            createNpc(g);
+            shops.put(g.getName(), g);
+        }
 
         ModTransfer.registerChannel("bss:shop_scroll", (p, data) ->
                 scroll(getShop(data.readString()), p, data.readInt()));
@@ -73,15 +59,15 @@ public final class ShopManager {
     private void createNpc(Shop shop) {
         val loc = shop.getLoc();
         val npcModule = Wada.get().getNpcModule();
+        val locationWorld = worldsManager.getLocationWorld(shop.getWorld());
 
         npcModule.createGlobalNpc(
-                new Location(shop.getWorld().getWorld(), loc[0], loc[1], loc[2]),
+                new Location(locationWorld.getWorld(), loc[0], loc[1], loc[2]),
                 "Продавец",
                 "https://pw.cristalix.gg/data/technical/kostyl_get_skin?uuid=" + shop.getUuid(),
                 Npc.SkinType.DEFAULT,
                 true,
-                (p) -> open(shop, p, 0)
-        );
+                (p) -> open(shop, p, 0));
     }
 
     public Shop getShop(String name) {
@@ -104,7 +90,8 @@ public final class ShopManager {
         val item = (ShopItem) shopItems.get(index);
 
         val loc = item.getLoc();
-        val location = new Location(shop.getWorld().getWorld(), loc[0], loc[1], loc[2], loc[3], loc[4]);
+        val locationWorld = worldsManager.getLocationWorld(shop.getWorld());
+        val location = new Location(locationWorld.getWorld(), loc[0], loc[1], loc[2], loc[3], loc[4]);
         player.teleport(location.toCenterLocation());
 
         val buttonName = user.getItems().containsKey(item) ? "Экипироовать" : "Купить";
@@ -190,24 +177,5 @@ public final class ShopManager {
 
     public void unequip(ShopItem item, User user) {
 
-    }
-
-    public class Deserializer implements JsonDeserializer<Shop> {
-        @Override
-        public Shop deserialize(JsonElement json, Type type,
-                                JsonDeserializationContext context) {
-            val jsonObject = json.getAsJsonObject();
-
-            val name = jsonObject.get("name").getAsString();
-            val localizedName = jsonObject.get("localizedName").getAsString();
-            val world = worldsManager.getLocationWorld(
-                    jsonObject.get("world").getAsString());
-            int[] loc = context.deserialize(
-                    jsonObject.get("loc").getAsJsonArray(), int[].class);
-            val uuid = UUID.fromString(
-                    jsonObject.get("uuid").getAsString());
-
-            return new Shop(name, localizedName, world, loc, uuid);
-        }
     }
 }

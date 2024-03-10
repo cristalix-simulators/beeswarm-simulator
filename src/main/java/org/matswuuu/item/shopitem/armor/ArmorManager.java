@@ -1,38 +1,28 @@
 package org.matswuuu.item.shopitem.armor;
 
 import com.google.gson.*;
+import com.google.gson.reflect.TypeToken;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
 import lombok.Getter;
-import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import org.apache.commons.io.IOUtils;
-import org.bukkit.Location;
-import org.matswuuu.GsonManager;
 import org.matswuuu.annotations.Manager;
-import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.item.AbstractItem;
 import org.matswuuu.item.ItemManager;
-import org.matswuuu.item.base.egg.Egg;
-import org.matswuuu.item.craftable.CraftableItem;
-import org.matswuuu.item.craftable.CraftableItemManager;
 import org.matswuuu.item.shopitem.ShopItem;
 import org.matswuuu.item.shopitem.ShopItemManager;
-import org.matswuuu.item.shopitem.shop.ShopManager;
+import org.matswuuu.shop.ShopManager;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
+import org.matswuuu.utils.GsonUtility;
 
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.IOException;
 import java.lang.reflect.Type;
-import java.nio.charset.StandardCharsets;
 import java.util.EnumMap;
 import java.util.HashMap;
-
-import static org.matswuuu.BeeSwarm.CONFIG_PATH;
+import java.util.List;
+import java.util.Map;
 
 @Getter
 @Manager
@@ -41,14 +31,11 @@ import static org.matswuuu.BeeSwarm.CONFIG_PATH;
 public class ArmorManager implements ShopItemManager {
     ShopManager shopManager;
     ItemManager itemManager;
-    GsonManager gsonManager;
 
     @Inject
-    public ArmorManager(ShopManager shopManager, ItemManager itemManager,
-                        GsonManager gsonManager) {
+    public ArmorManager(ShopManager shopManager, ItemManager itemManager) {
         this.shopManager = shopManager;
         this.itemManager = itemManager;
-        this.gsonManager = gsonManager;
 
         val files = new String[]{"hat", "bag", "belt", "boots"};
         for (val f : files)
@@ -56,19 +43,9 @@ public class ArmorManager implements ShopItemManager {
     }
 
     private void loadConfig(String path) {
-        try (val is = new FileInputStream(new File(CONFIG_PATH, path))) {
-            val json = IOUtils.toString(is, StandardCharsets.UTF_8);
-
-            val gson = new GsonBuilder()
-                    .registerTypeAdapter(ArmorItem.class, new Deserializer())
-                    .create();
-            val array = (JsonArray) gson.fromJson(json, JsonArray.class);
-
-            for (val l : array) {
-                val item = gson.fromJson(l, ArmorItem.class);
-                itemManager.addItem(item);
-            }
-        } catch (IOException ignore) {}
+        List<AbstractItem> gsonList = GsonUtility.getGsonList(path, new TypeToken<List<ArmorItem>>(){});
+        for (val g : gsonList)
+            itemManager.addItem(g);
     }
 
     public void equip(ShopItem item, User user) {
@@ -109,10 +86,10 @@ public class ArmorManager implements ShopItemManager {
             val capacity = jsonObject.get("capacity").getAsInt();
             int[] loc = context.deserialize(jsonObject.get("loc"), int[].class);
 
-            val gson = gsonManager.getGson();
-            var buffs = gson.fromJson(jsonObject.get("buffs"), EnumMap.class);
+            var buffs = GsonUtility.getGson(jsonObject.get("buffs"), EnumMap.class);
             if (buffs == null) buffs = new EnumMap<Stats, Double>(Stats.class);
-            var shopCost = gson.fromJson(jsonObject.get("shopCost"), HashMap.class);
+            Map<String, Integer> shopCost = GsonUtility.getGson(jsonObject.get("shopCost"),
+                    new TypeToken<Map<String, Integer>>(){}.getType());
             if (shopCost == null) shopCost = new HashMap<>();
 
             return new ArmorItem(name, localizedName, description, wordDescription,

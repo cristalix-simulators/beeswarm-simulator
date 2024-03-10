@@ -14,6 +14,7 @@ import org.matswuuu.annotations.*;
 import org.matswuuu.annotations.RepeatingTask;
 import org.matswuuu.events.PlayerBeeSwarmLoaded;
 import org.matswuuu.events.EventListener;
+import org.matswuuu.utils.GuiceInjector;
 import org.reflections.Reflections;
 import org.reflections.scanners.Scanners;
 import ru.cristalix.core.realm.IRealmService;
@@ -50,10 +51,11 @@ public class BeeSwarm extends JavaPlugin {
 
         Anime.include(Kit.EXPERIMENTAL, Kit.STANDARD);
 
-        guice();
         registerCommands();
         startThreads();
         registerConsumers();
+
+        new GuiceInjector();
     }
 
     private void registerCommands() {
@@ -86,21 +88,6 @@ public class BeeSwarm extends JavaPlugin {
             } catch (IllegalAccessException ignore) {}
         });
     }
-
-    private void guice() {
-        val injector = Guice.createInjector();
-        reflections.getTypesAnnotatedWith(Manager.class).forEach(c -> {
-            System.out.println("guice: " + c);
-            val manager = injector.getInstance(c);
-            val interfaces = Arrays.asList(manager.getClass().getInterfaces());
-
-            if (interfaces.contains(Listener.class)) {
-                val pm = Bukkit.getPluginManager();
-                pm.registerEvents((Listener) manager, this);
-            }
-        });
-    }
-
 
     /*
     todo:

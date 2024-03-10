@@ -1,9 +1,0 @@
-scooper:
-  name: "лопата"
-  shop: noob
-  price: 0
-  patches: 2
-  pollen: 2
-  pattern: line
-  cooldown: 0.8
-  location: [-22, 101, 16, 180]

@@ -8,19 +8,14 @@ import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.apache.commons.io.IOUtils;
-import org.bukkit.configuration.file.YamlConfiguration;
-import org.matswuuu.GsonManager;
 import org.matswuuu.annotations.Manager;
-import org.matswuuu.item.AbstractItem;
 import org.matswuuu.item.ItemManager;
-import org.matswuuu.item.base.egg.Egg;
 
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.lang.reflect.Type;
 import java.nio.charset.StandardCharsets;
-import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -32,13 +27,11 @@ import static org.matswuuu.BeeSwarm.CONFIG_PATH;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class CraftableItemManager {
     ItemManager itemManager;
-    GsonManager gsonManager;
     Map<String, CraftableItem> craftableItems = new HashMap<>();
 
     @Inject
-    public CraftableItemManager(ItemManager itemManager, GsonManager gsonManager) {
+    public CraftableItemManager(ItemManager itemManager) {
         this.itemManager = itemManager;
-        this.gsonManager = gsonManager;
 
         try (val is = new FileInputStream(new File(CONFIG_PATH,"craftable/craftableItem.json"))) {
             val json = IOUtils.toString(is, StandardCharsets.UTF_8);
