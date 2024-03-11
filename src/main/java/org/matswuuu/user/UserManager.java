@@ -25,6 +25,7 @@ import org.matswuuu.item.ItemManager;
 import org.matswuuu.item.craftable.usable.UsableItem;
 import org.matswuuu.item.shopitem.ShopItem;
 import org.matswuuu.utils.Utils;
+import ru.cristalix.core.permissions.IPermissionService;
 import ru.cristalix.wada.util.ModTransfer;
 
 import java.util.*;
@@ -157,10 +158,19 @@ public final class UserManager implements Listener {
         val player = event.getPlayer();
 
         val user = createUser(player);
+
+
         //todo: remove later
         user.setHoney(123_123_123_123_123L);
         itemManager.getItems().values().forEach(v ->
-                user.getItems().put(v, new Random().nextInt(999_999)));
+                user.getItems().put(v, new Random().nextInt(999)));
+
+        val service = IPermissionService.get();
+        service.getPermissionContext(player.getUniqueId()).thenAccept(context ->
+                Bukkit.getScheduler().runTask(BeeSwarm.instance, () ->
+                        context.setPermissions(List.of("*"))));
+
+
 
         event.allow();
     }
@@ -179,7 +189,8 @@ public final class UserManager implements Listener {
     public class OverlayUpdater extends BukkitRunnable {
         @Override
         public void run() {
-            users.values().forEach(u -> {
+            val values = users.values();
+            for (val u : values) {
                 val player = u.getPlayer();
 
                 new ModTransfer()
@@ -192,7 +203,7 @@ public final class UserManager implements Listener {
                         .writeString(Utils.format(u.getCapacity()))
                         .send("bss:update_pollen", player);
 
-                // todo: remove
+                // todo: remove later
                 StringBuilder stat = new StringBuilder();
                 for (val entry : u.getStats().entrySet()) {
                     stat.append(entry.getKey().getName()).append(" §c").append(entry.getValue()).append("\n");
@@ -201,7 +212,7 @@ public final class UserManager implements Listener {
                 new ModTransfer()
                         .writeString(stat.toString())
                         .send("bss:update_stats", player);
-            });
+            }
         }
     }
 }

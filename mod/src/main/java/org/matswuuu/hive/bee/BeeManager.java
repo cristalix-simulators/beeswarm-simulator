@@ -78,7 +78,7 @@ public class BeeManager {
                         if (POLLEN_ID.contains(getBlockId(x, py, z))) blocks.add(new V3(x, py, z));
                     }
                 }
-            });
+            }
         }, 0, 1, TimeUnit.SECONDS);
     }
 
@@ -86,7 +86,9 @@ public class BeeManager {
         converting = data.readBoolean();
 
         // постепенно возращаем всех пчел на свои места
-        if (!converting) bees.forEach(b -> b.setMovingBack(true));
+        if (!converting)
+            for (val b: bees)
+                b.setMovingBack(true);
     }
 
     public static void createToken(ModTransfer data) {

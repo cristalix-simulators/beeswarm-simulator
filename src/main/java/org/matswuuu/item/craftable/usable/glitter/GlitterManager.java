@@ -78,7 +78,9 @@ public class GlitterManager {
 //        effects.put(EFFECT_NAME,
 //                new FieldEffect(EFFECT_NAME, buffs, duration, 0, field, player));
 
-        field.getArea().forEach(fb -> fb.setBoostPercent(percent));
+        val area = field.getArea();
+        for (val fb : area)
+            fb.setBoostPercent(percent);
 
         new ModTransfer()
                 .writeString(EFFECT_NAME)

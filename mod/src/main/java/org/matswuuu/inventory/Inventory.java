@@ -1,16 +1,14 @@
-package org.matswuuu.hud;
+package org.matswuuu.inventory;
 
 
 import dev.xdark.clientapi.gui.Screen;
 import dev.xdark.clientapi.resource.ResourceLocation;
 import lombok.val;
-import lombok.var;
 import org.matswuuu.utils.Confirmation;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.util.*;
 
-import java.util.HashSet;
 import java.util.LinkedList;
 
 public class Inventory extends GuiScreen {
@@ -31,7 +29,7 @@ public class Inventory extends GuiScreen {
                 .setOriginAndAlign(Relative.TOP)
                 .addChild(flex);
 
-        val bgRectangle  = new CarvedRectangle(2)
+        val bgRectangle = new CarvedRectangle(2)
                 .setSize(new V3(635, 420))
                 .setColor(Palette.GREY_DARK.alpha(0.3))
                 .setOriginAndAlign(Relative.CENTER)
@@ -41,7 +39,6 @@ public class Inventory extends GuiScreen {
         while (data.isReadable()) {
             val item = new InventoryItem(data.readString(), data.readString(), data.readString(),
                     data.readString(), data.readString());
-
             items.add(item);
         }
 
@@ -51,7 +48,17 @@ public class Inventory extends GuiScreen {
         addChild(bgRectangle);
     }
 
-    public static AbstractElement createItemRect(InventoryItem item) {
+    @Override
+    public void keyTyped(Screen screen, char c, int code) {
+        if ((code == 1) || (code == INVENTORY_KEY))
+            this.close();
+        else {
+            val focusedElement = Enginex.getHoverController().getFocusedElement();
+            if (focusedElement != null) focusedElement.keyPress(code);
+        }
+    }
+
+    public AbstractElement createItemRect(InventoryItem item) {
         val name = item.getName();
 
         val text = new Text(String.valueOf(item.getAmount()))
@@ -76,25 +83,16 @@ public class Inventory extends GuiScreen {
                 .setOriginAndAlign(Relative.CENTER)
                 .addChild(image, textRectangle);
 
-        if (item.isUsable()) {
+        val channel = item.getChannel();
+        if (!channel.isEmpty()) {
             image.onLeftClick(e ->
                     new Confirmation(a -> new ModTransfer()
                             .writeString(name)
-                            .send(item.getChannel()),
+                            .send(channel),
                     "Использовать предмет?").open()
             );
         }
 
         return itemRectangle;
-    }
-
-    @Override
-    public void keyTyped(Screen screen, char c, int code) {
-        if ((code == 1) || (code == INVENTORY_KEY))
-            this.close();
-        else {
-            val focusedElement = Enginex.getHoverController().getFocusedElement();
-            if (focusedElement != null) focusedElement.keyPress(code);
-        }
     }
 }

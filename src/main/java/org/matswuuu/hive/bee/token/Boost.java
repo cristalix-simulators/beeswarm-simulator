@@ -1,19 +1,17 @@
 package org.matswuuu.hive.bee.token;
 
-import lombok.Getter;
 import lombok.val;
-import org.bukkit.Location;
-import org.bukkit.inventory.ItemStack;
-import org.matswuuu.hive.bee.Bee;
+import org.matswuuu.effect.Effect;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
 import ru.cristalix.wada.util.ModTransfer;
 
-import java.util.HashMap;
+import java.util.EnumMap;
+import java.util.Map;
 
 public interface Boost {
     double duration = 0;
-    HashMap<Stats, Double> buffs = new HashMap<>();
+    Map<Stats, Double> buffs = new EnumMap<>(Stats.class);
     int max = 0;
     String texture = "";
 
@@ -21,7 +19,7 @@ public interface Boost {
         return duration;
     }
 
-    default HashMap<Stats, Double> getBuffs() {
+    default Map<Stats, Double> getBuffs() {
         return buffs;
     }
 
@@ -46,6 +44,6 @@ public interface Boost {
                 .writeString(name)
                 .writeInt(effects.get(name).getAmount())
                 .writeDouble(getDuration())
-                .send("beeswarm:add_effect", user.getPlayer());
+                .send("bss:add_effect", user.getPlayer());
     }
 }

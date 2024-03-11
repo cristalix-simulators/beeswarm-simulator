@@ -42,7 +42,8 @@ public class GsonUtility {
         val builder = new GsonBuilder()
                 .registerTypeAdapter(new TypeToken<EnumMap<Stats, Double>>(){}.getType(), new ShopItem.BuffsDeserializer());
 
-        reflections.getTypesAnnotatedWith(GsonDeserializer.class).forEach(c -> {
+        val deserializers = reflections.getTypesAnnotatedWith(GsonDeserializer.class);
+        for (val c : deserializers) {
             val annotation = c.getAnnotation(GsonDeserializer.class);
 
             try {
@@ -56,7 +57,7 @@ public class GsonUtility {
                 builder.registerTypeAdapter(clazz, adapter);
             } catch (InstantiationException | InvocationTargetException | NoSuchMethodException |
                      IllegalAccessException ignore) {}
-        });
+        }
 
         gson = builder.create();
     }
@@ -83,6 +84,8 @@ public class GsonUtility {
 
     @SuppressWarnings("unchecked")
     public <T> List<T> getGsonList(File file) {
+        Bukkit.getLogger().info("file initialization: " + file.getName());
+
         try (val is = new FileInputStream(file)) {
             val json = IOUtils.toString(is, StandardCharsets.UTF_8);
             val name = file.getName().replace(".json", "");
@@ -98,5 +101,9 @@ public class GsonUtility {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    public <T> List<T> getGsonList(String fileName) {
+        return getGsonList(new File(CONFIG_PATH, fileName));
     }
 }

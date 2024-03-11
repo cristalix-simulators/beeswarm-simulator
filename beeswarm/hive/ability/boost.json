@@ -1,0 +1,24 @@
+WHITE_BOOST("Белый буст", AbilityType.POLLEN, 15, new HashMap<>() {{
+put(Stats.WHITE_POLLEN, 0.2);
+}}, 10),
+RED_BOOST("Красный буст", AbilityType.POLLEN, 15, new HashMap<>() {{
+put(Stats.RED_POLLEN, 0.2);
+}}, 10),
+BLUE_BOOST("Синий буст", AbilityType.POLLEN, 15, new HashMap<>() {{
+put(Stats.BLUE_POLLEN, 0.2);
+}}, 10),
+HASTE("Скорость", AbilityType.OTHER, 20, new HashMap<>() {{
+put(Stats.MOVE_SPEED, 0.2);
+}}, 10),
+FOCUS("Критический шанс", AbilityType.OTHER, 20, new HashMap<>() {{
+put(Stats.CRITICAL_CHANCE, 0.03);
+}}, 10),
+RAGE("Ярость", AbilityType.ATTACK, 45, new HashMap<>() {{
+put(Stats.BEE_ATTACK, 0.5);
+}}, 3),
+MELODY("Критическая мощь", AbilityType.OTHER, 30, new HashMap<>() {{
+put(Stats.CRITICAL_POWER, 1.0);
+}}, 1),
+INSPIRE("Усиление", AbilityType.POLLEN, 5, new HashMap<>() {{
+put(Stats.POLLEN, 1.0);
+}}, 50),

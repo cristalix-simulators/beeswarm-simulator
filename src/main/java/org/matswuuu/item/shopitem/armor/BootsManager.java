@@ -10,6 +10,7 @@ import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.matswuuu.annotations.Manager;
 import org.matswuuu.events.EventListener;
+import org.matswuuu.events.PlayerMove;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
@@ -42,6 +43,6 @@ public class BootsManager {
             userManager.addPollen(player, fb, user.getStats().get(Stats.MOVEMENT_COLLECTION));
         };
 
-        EventListener.moveConsumers.add(playerConsumer);
+        PlayerMove.moveConsumers.add(playerConsumer);
     }
 }

@@ -38,7 +38,7 @@ public class CraftableItem extends AbstractItem {
             val localizedName = jsonObject.get("localizedName").getAsString();
             val description = jsonObject.get("description").getAsString();
             val wordDescription = jsonObject.get("wordDescription").getAsString();
-            HashMap<String, Integer> cost = context.deserialize(jsonObject.get("cost"), HashMap.class);
+            Map<String, Integer> cost = context.deserialize(jsonObject.get("cost"), HashMap.class);
 
             return new CraftableItem(name, localizedName, description, wordDescription, cost);
         }

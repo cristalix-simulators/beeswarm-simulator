@@ -10,6 +10,7 @@ import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.matswuuu.annotations.Manager;
 import org.matswuuu.events.EventListener;
+import org.matswuuu.events.PlayerMove;
 import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.structures.WorldsManager;
 import org.matswuuu.user.UserManager;
@@ -37,6 +38,7 @@ public class HiveManager {
 
             val world = worldsManager.getLocationWorld("start").getWorld();
             val convertLoc = new Location(world, -10, 101, 17);
+
             if (player.getLocation().distanceSquared(convertLoc) > 9) {
                 user.setConverting(false);
                 new ModTransfer()
@@ -47,7 +49,7 @@ public class HiveManager {
             }
         };
 
-        EventListener.moveConsumers.add(playerConsumer);
+        PlayerMove.moveConsumers.add(playerConsumer);
     }
 
     public void convert(Player player) {

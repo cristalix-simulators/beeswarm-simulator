@@ -1,29 +1,22 @@
 package org.matswuuu.item.craftable.usable.boostitem;
 
-import com.google.gson.*;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import me.func.mod.Anime;
-import org.apache.commons.io.IOUtils;
 import org.bukkit.entity.Player;
 import org.matswuuu.annotations.Manager;
+import org.matswuuu.effect.Effect;
 import org.matswuuu.item.AbstractItem;
 import org.matswuuu.item.ItemManager;
+import org.matswuuu.item.craftable.usable.UsableItem;
+import org.matswuuu.user.User;
 import org.matswuuu.user.UserManager;
-import org.matswuuu.utils.GsonUtility;
 import ru.cristalix.wada.util.ModTransfer;
 
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.lang.reflect.Type;
-import java.nio.charset.StandardCharsets;
 import java.util.*;
-
-import static org.matswuuu.BeeSwarm.CONFIG_PATH;
 
 @Manager
 @Singleton
@@ -42,25 +35,27 @@ public final class BoostItemManager {
                 use(itemManager.getItem(data.readString()), p));
     }
 
-    private void use(AbstractItem usableItem, Player player) {
+    private void use(AbstractItem item, Player player) {
         val user = userManager.getUser(player);
+        val usableItem = (UsableItem) item;
         val effects = user.getEffects();
 
-        val stop = ((BoostItem) usableItem).getStop();
-        for (val item : stop) {
-            val effect = effects.get(item);
+        val stop = ((BoostItem) item).getStop();
+        for (val i : stop) {
+            val effect = effects.get(i);
             if (effect != null) effect.remove(user);
         }
 
-        for (val item : boostItems.values()) {
-            if (item.getStop().equals(usableItem) &&
-                    effects.containsKey(item.getName())) {
+        for (val i : boostItems.values()) {
+            if (i.getStop().equals(item) &&
+                    effects.containsKey(i.getName())) {
                 Anime.killboardMessage(user.getPlayer(), "§cВы не можете применить предметы вместе!");
                 return;
             }
         }
 
-//        Boost.super.activate(user);
-        userManager.removeItem(user, usableItem, 1);
+        new Effect(item.getName(), item.getb)
+        activate(user);
+        userManager.removeItem(user, item, 1);
     }
 }

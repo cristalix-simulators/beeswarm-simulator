@@ -1,16 +1,10 @@
 package org.matswuuu.item.craftable.usable;
 
 import lombok.Getter;
-import lombok.val;
-import org.bukkit.entity.Player;
-import org.matswuuu.field.Field;
-import org.matswuuu.hive.bee.token.Effect;
+import org.matswuuu.effect.Effect;
 import org.matswuuu.user.Stats;
-import ru.cristalix.wada.util.ModTransfer;
 
-import java.util.Arrays;
 import java.util.HashMap;
-import java.util.stream.Collectors;
 
 @Getter
 public class FieldEffect extends Effect {

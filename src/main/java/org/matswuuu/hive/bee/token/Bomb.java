@@ -8,12 +8,12 @@ import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
 
 import java.util.HashMap;
+import java.util.Map;
 
 public class Bomb extends AbstractBoost {
-    public Bomb() {
-        super("Бомба", AbilityType.POLLEN, 5, new HashMap<Stats, Double>() {{
-            put(Stats.BOMB_POLLEN, 0.2);
-        }}, 10);
+    public Bomb(String name, String localizedName, AbilityType type, double duration,
+                Map<Stats, Double> buffs, int max) {
+        super(name, localizedName, type, duration, buffs, max);
     }
 
     @Override

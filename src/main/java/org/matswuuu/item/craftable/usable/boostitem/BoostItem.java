@@ -50,7 +50,7 @@ public final class BoostItem extends UsableItem {
 
             Map<Stats, Double> buffs = GsonUtility.getGson(jsonObject.get("buffs"),
                     new TypeToken<EnumMap<Stats, Double>>(){}.getType());
-            HashMap<String, Integer> cost = context.deserialize(jsonObject.get("cost"), HashMap.class);
+            Map<String, Integer> cost = context.deserialize(jsonObject.get("cost"), HashMap.class);
 
             var stop = new HashSet<String>();
             if (jsonObject.has("stop"))

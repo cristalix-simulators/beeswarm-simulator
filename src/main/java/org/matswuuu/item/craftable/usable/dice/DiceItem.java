@@ -45,7 +45,7 @@ public final class DiceItem extends UsableItem {
             val wordDescription = jsonObject.get("wordDescription").getAsString();
 
             val percent = jsonObject.get("percent").getAsDouble();
-            HashMap<String, Integer> cost = context.deserialize(jsonObject.get("cost"), HashMap.class);
+            Map<String, Integer> cost = context.deserialize(jsonObject.get("cost"), HashMap.class);
 
             return new DiceItem(name, localizedName, description, wordDescription, cost, percent);
         }

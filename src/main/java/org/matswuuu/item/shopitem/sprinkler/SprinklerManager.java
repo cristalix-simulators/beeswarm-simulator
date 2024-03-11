@@ -45,10 +45,11 @@ public class SprinklerManager {
         this.itemManager = itemManager;
         this.fieldManager = fieldManager;
 
-        val sprinklers = itemManager.getItems().values().stream()
-                .filter(i -> i instanceof Sprinkler)
-                .toList();
-        sprinklers.forEach(s -> active.put((Sprinkler) s, new HashMap<>()));
+        val items = itemManager.getItems().values();
+        for (val i : items) {
+            if (i instanceof Sprinkler)
+                active.put((Sprinkler) i, new HashMap<>());
+        }
 
         new SprinklerExecutor().runTaskTimer(BeeSwarm.instance, 0, 20);
 
@@ -121,33 +122,43 @@ public class SprinklerManager {
         int tick = 1;
 
         public SprinklerExecutor() {
-            active.keySet().forEach(s -> rateMap.put(s.getRate(), s));
+            val sprinklers = active.keySet();
+            for (val s : sprinklers)
+                rateMap.put(s.getRate(), s);
         }
 
         @Override
         public void run() {
-            rateMap.forEach((k, v) -> {
+            val entries = rateMap.entrySet();
+            for (val e : entries) {
+                val k = e.getKey();
+                val v = e.getValue();
+
                 if (tick % k == 0) execute(v);
-            });
+            }
 
             tick++;
             if (tick == rateMap.lastKey()) tick = 1;
         }
 
         private void execute(Sprinkler sprinkler) {
-            active.get(sprinkler).values().forEach(blocks -> blocks.forEach(b -> {
-                val radius = sprinkler.getRadius();
-                val mid = b.getLocation().getBlock();
-                val loc1 = mid.getRelative(radius,-1, radius).getLocation();
-                val loc2 = mid.getRelative(-radius,-1, -radius).getLocation();
+            val map = active.get(sprinkler).values();
 
-                Utils.getVolume(loc1, loc2).forEach(l -> {
-                    val fb = fieldManager.getBlock(l.getBlock());
+            for (val blocks : map) {
+                for (val b : blocks) {
+                    val radius = sprinkler.getRadius();
+                    val mid = b.getLocation().getBlock();
+                    val loc1 = mid.getRelative(radius, -1, radius).getLocation();
+                    val loc2 = mid.getRelative(-radius, -1, -radius).getLocation();
 
-                    // todo: spawn particles
-                    if (fb != null) fb.increase();
-                });
-            }));
+                    val volume = Utils.getVolume(loc1, loc2);
+                    for (val l : volume) {
+                        val fb = fieldManager.getBlock(l.getBlock());
+                        if (fb != null) fb.increase();
+                        // todo: spawn particles
+                    }
+                }
+            }
         }
     }
 }

@@ -28,7 +28,6 @@ import java.util.function.Consumer;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
 public class EventListener implements Listener {
-    public static final Set<Consumer<Player>> moveConsumers = new HashSet<>();
 
     @EventHandler
     public void onPlayerJoin(PlayerJoinEvent event) {
@@ -70,12 +69,6 @@ public class EventListener implements Listener {
         );
         Glow.showPlace(player, convertPlace);
       //  Hive.setConvertPlace(convertPlace);
-    }
-
-    @EventHandler
-    public void onPlayerMove(PlayerMoveEvent event) {
-        val player = event.getPlayer();
-        moveConsumers.forEach(c -> c.accept(player));
     }
 
     @EventHandler

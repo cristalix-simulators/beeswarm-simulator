@@ -1,27 +1,49 @@
-package org.matswuuu.hive.bee.token;
+package org.matswuuu.effect;
 
-import lombok.*;
+import com.google.inject.Inject;
+import com.google.inject.Singleton;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
+import lombok.val;
+import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.matswuuu.annotations.Manager;
 import org.matswuuu.annotations.RepeatingTask;
-import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
+import org.matswuuu.user.UserManager;
 import ru.cristalix.wada.util.ModTransfer;
 
-import java.util.HashMap;
-
+@Manager
+@Singleton
 @Getter
-@RequiredArgsConstructor
-public class Effect {
-    protected final String name;
-    protected final HashMap<Stats, Double> buffs;
-    protected final double duration;
-    protected final int max;
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor(onConstructor = @__(@Inject))
+public class EffectManager {
+    UserManager userManager;
 
-    private int amount = 0;
-    private long time = System.currentTimeMillis();
+    public void addEffect(User user) {
+        val effects = user.getEffects();
 
-    public Effect update(User user) {
-        time = System.currentTimeMillis();
+        effects.computeIfPresent(name, (k, v) -> v.update(user));
+        effects.computeIfAbsent(name, k ->
+                new Effect(name, getBuffs(), getDuration(), getMax()).update(user));
+
+        new ModTransfer()
+                .writeString(name)
+                .writeInt(effects.get(name).getAmount())
+                .writeDouble(getDuration())
+                .send("bss:add_effect", user.getPlayer());
+    }
+
+
+
+
+
+
+    public Effect update(Effect effect, User user) {
+        effect.setTime(System.currentTimeMillis());
 
         if (amount < max) {
             amount++;
@@ -35,7 +57,7 @@ public class Effect {
             }
         }
 
-        return this;
+        return effect;
     }
 
     public void remove(User user) {
@@ -52,7 +74,7 @@ public class Effect {
 
         new ModTransfer()
                 .writeString(name)
-                .send("beeswarm:rem_effect", user.getPlayer());
+                .send("bss:remove_effect", user.getPlayer());
     }
 
     @RepeatingTask(period = 20)

@@ -2,6 +2,7 @@ package org.matswuuu;
 
 
 import gg.cristalix.particle.system.ParticleSystem;
+import org.matswuuu.inventory.Inventory;
 import org.matswuuu.structure.StructureManager;
 import org.matswuuu.structure.blender.BlenderCraft;
 import org.matswuuu.structure.blender.BlenderStart;

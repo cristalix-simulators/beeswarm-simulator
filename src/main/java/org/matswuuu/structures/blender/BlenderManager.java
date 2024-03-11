@@ -2,13 +2,11 @@ package org.matswuuu.structures.blender;
 
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
-import lombok.RequiredArgsConstructor;
 import lombok.val;
 import org.bukkit.entity.Player;
 import org.matswuuu.annotations.Manager;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.item.craftable.CraftableItem;
-import org.matswuuu.item.craftable.CraftableItemManager;
 import org.matswuuu.structures.Structure;
 import org.matswuuu.structures.StructureManager;
 import org.matswuuu.user.User;
@@ -92,9 +90,14 @@ public class BlenderManager implements StructureManager {
         val item = (CraftableItem) itemManager.getItem(data.readString());
         val amount = data.readInt();
 
-        item.getCost().forEach((k, v) ->
-                userManager.removeItem(user, itemManager.getItem(k), v * amount));
+        val entries = item.getCost().entrySet();
 
+        for (val e : entries) {
+            val k = e.getKey();
+            val v = e.getValue();
+
+            userManager.removeItem(user, itemManager.getItem(k), v * amount);
+        }
         active.put(user, new BlenderItem(item, amount));
     }
 
@@ -102,8 +105,13 @@ public class BlenderManager implements StructureManager {
         val user = userManager.getUser(player);
 
         val blenderItem = active.get(user);
-        blenderItem.getItem().getCost().forEach((k, v) ->
-                userManager.addItem(user, itemManager.getItem(k), v * blenderItem.getAmount()));
+        val entries = blenderItem.getItem().getCost().entrySet();
+        for (val e : entries) {
+            val k = e.getKey();
+            val v = e.getValue();
+
+            userManager.addItem(user, itemManager.getItem(k), v * blenderItem.getAmount());
+        }
 
         active.remove(user);
     }

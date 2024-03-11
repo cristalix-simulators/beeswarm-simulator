@@ -1,39 +1,34 @@
 package org.matswuuu.hive.bee;
 
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.RequiredArgsConstructor;
-import lombok.Setter;
+import lombok.*;
+import lombok.experimental.FieldDefaults;
 
 import java.util.*;
 
 @Getter
 @Setter
+@FieldDefaults(level = AccessLevel.PRIVATE)
+@RequiredArgsConstructor
 public class Bee {
-    private int damage;
-    private int gatherAmount;
-    private int productionAmount;
+    int damage;
+    int gatherAmount;
+    int productionAmount;
 
-    private int level = 1;
-    private Long bond = 0L;
-    private boolean gifted = false;
+    int level = 1;
+    long bond = 0L;
+    boolean gifted = false;
 
-    private long lastToken = 0;
-
-    public Bee(int damage, int gatherAmount, int productionAmount) {
-        this.damage = damage;
-        this.gatherAmount = gatherAmount;
-        this.productionAmount = productionAmount;
-    }
+    long lastToken = 0;
 
     @Getter
     @AllArgsConstructor
+    @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
     public enum Rarity {
         COMMON("Обычная"),
         RARE("Редкая"),
         EPIC("Эпическая"),
         LEGENDARY("Легендарная");
 
-        private final String name;
+        String name;
     }
 }

@@ -1,17 +1,9 @@
 package org.matswuuu.hive.bee.token.mark;
 
-import lombok.val;
 import org.bukkit.Location;
-import org.bukkit.entity.Player;
-import org.matswuuu.field.Field;
 import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.hive.bee.token.Ability;
-import org.matswuuu.hive.bee.token.Effect;
-import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
-import ru.cristalix.wada.util.ModTransfer;
-
-import java.util.HashMap;
 
 public class PollenMark extends Ability {
     public PollenMark() {

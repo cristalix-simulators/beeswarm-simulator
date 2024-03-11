@@ -26,9 +26,9 @@ import ru.cristalix.wada.util.ModTransfer;
 import java.util.*;
 import java.util.stream.Collectors;
 
-@Getter
 @Manager
 @Singleton
+@Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public final class ShopManager {
     WorldsManager worldsManager;
@@ -43,11 +43,11 @@ public final class ShopManager {
         this.userManager = userManager;
         this.itemManager = itemManager;
 
-//        List<Shop> gsonList = GsonUtility.getGsonList("shopitem/shop/shop.json", new TypeToken<List<Shop>>(){}.getType());
-//        for (val g : gsonList) {
-//            createNpc(g);
-//            shops.put(g.getName(), g);
-//        }
+        List<Shop> gsonList = GsonUtility.getGsonList("shop/shop.json");
+        for (val g : gsonList) {
+            createNpc(g);
+            shops.put(g.getName(), g);
+        }
 
         ModTransfer.registerChannel("bss:shop_scroll", (p, data) ->
                 scroll(getShop(data.readString()), p, data.readInt()));
@@ -112,10 +112,11 @@ public final class ShopManager {
         }
         data.writeString(stats.toString());
 
-        item.getShopCost().forEach((k, v) -> {
-            data.writeString(k);
-            data.writeInt(v);
-        });
+        val entries = item.getShopCost().entrySet();
+        for (val e : entries) {
+            data.writeString(e.getKey());
+            data.writeInt(e.getValue());
+        }
 
         data.send("bss:shop_open", player);
     }
@@ -163,8 +164,10 @@ public final class ShopManager {
         Anime.killboardMessage(player, "§aВы купили предмет");
 
         user.setHoney(user.getHoney() - price);
-        shopCost.forEach((item, amount) ->
-                userManager.removeItem(user, item, amount));
+        val entries = shopCost.entrySet();
+        for (val e : entries)
+                userManager.removeItem(user, e.getKey(), e.getValue());
+
         user.getItems().put(shopItem, 1);
 
         equip(shopItem, user);

@@ -33,8 +33,6 @@ public final class ItemManager {
         val files = FileUtils.listFiles(new File(BeeSwarm.CONFIG_PATH, "item"), new String[]{"json"}, true);
 
         for (val file : files) {
-            Bukkit.getLogger().info("file initialization: " + file.getName());
-
             List<AbstractItem> gsonList = GsonUtility.getGsonList(file);
             for (val g : gsonList)
                 addItem(g);
