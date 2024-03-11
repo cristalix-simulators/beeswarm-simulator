@@ -27,7 +27,12 @@ public class Effect {
             amount++;
 
             val stats = user.getStats();
-            buffs.forEach((s, percent) -> stats.replace(s, stats.get(s) + percent));
+            val entries = buffs. entrySet();
+            for (val e : entries) {
+                val k = e.getKey();
+                val v = e.getValue();
+                stats.replace(k, stats.get(k) + v);
+            }
         }
 
         return this;
@@ -35,7 +40,12 @@ public class Effect {
 
     public void remove(User user) {
         val stats = user.getStats();
-        buffs.forEach((s, percent) -> stats.replace(s, stats.get(s) - percent * amount));
+        val entries = buffs. entrySet();
+        for (val e : entries) {
+            val k = e.getKey();
+            val v = e.getValue();
+            stats.replace(k, stats.get(k) - v);
+        }
 
         val effects = user.getEffects();
         effects.remove(name);

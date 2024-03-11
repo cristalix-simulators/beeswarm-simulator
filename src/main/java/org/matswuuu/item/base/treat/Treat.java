@@ -7,6 +7,7 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import org.matswuuu.annotations.GsonDeserializer;
 import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.item.AbstractItem;
 import org.matswuuu.item.base.egg.Egg;
@@ -21,5 +22,23 @@ public class Treat extends AbstractItem {
     public Treat(String name, String localizedName, String description, String wordDescription, int bond) {
         super(name, localizedName, description, wordDescription);
         this.bond = bond;
+    }
+
+    @GsonDeserializer(clazz = Treat.class, files = {"treat"})
+    public static class Deserializer implements JsonDeserializer<Treat> {
+        @Override
+        public Treat deserialize(JsonElement json, Type type,
+                               JsonDeserializationContext context) {
+            val jsonObject = json.getAsJsonObject();
+
+            val name = jsonObject.get("name").getAsString();
+            val localizedName = jsonObject.get("localizedName").getAsString();
+            val description = jsonObject.get("description").getAsString();
+            val wordDescription = jsonObject.get("wordDescription").getAsString();
+
+            val bond = jsonObject.get("bond").getAsInt();
+
+            return new Treat(name, localizedName, description, wordDescription, bond);
+        }
     }
 }

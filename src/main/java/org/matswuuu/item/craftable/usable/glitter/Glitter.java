@@ -7,6 +7,7 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import org.matswuuu.annotations.GsonDeserializer;
 import org.matswuuu.item.craftable.usable.UsableItem;
 
 import java.lang.reflect.Type;
@@ -25,9 +26,10 @@ public final class Glitter extends UsableItem {
         this.percent = percent;
     }
 
-    public static class Deserializer implements JsonDeserializer<org.matswuuu.item.craftable.usable.dice.DiceItem> {
+    @GsonDeserializer(clazz = Glitter.class, files = {"glitter"})
+    public static class Deserializer implements JsonDeserializer<Glitter> {
         @Override
-        public org.matswuuu.item.craftable.usable.dice.DiceItem deserialize(JsonElement json, Type type,
+        public Glitter deserialize(JsonElement json, Type type,
                                                                             JsonDeserializationContext context) {
             val jsonObject = json.getAsJsonObject();
 
@@ -38,7 +40,7 @@ public final class Glitter extends UsableItem {
             val percent = jsonObject.get("percent").getAsDouble();
             HashMap<String, Integer> cost = context.deserialize(jsonObject.get("cost"), HashMap.class);
 
-            return new org.matswuuu.item.craftable.usable.dice.DiceItem(name, localizedName, description, wordDescription, cost, percent);
+            return new Glitter(name, localizedName, description, wordDescription, cost, percent);
         }
     }
 

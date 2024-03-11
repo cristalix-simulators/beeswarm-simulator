@@ -66,7 +66,8 @@ public final class UserManager implements Listener {
 
 
         val outData = new ModTransfer();
-        sortedItems.forEach(item -> {
+
+        for (val item : sortedItems) {
             val channel = item instanceof UsableItem ? ((UsableItem) item).getChannel() : "";
 
             if (!(item instanceof ShopItem))
@@ -75,7 +76,7 @@ public final class UserManager implements Listener {
                         .writeString(Utils.format(items.get(item)))
                         .writeString(item.getDescription())
                         .writeString(channel);
-        });
+        }
 
         outData.send("bss:inventory_open", player);
     }
@@ -156,7 +157,7 @@ public final class UserManager implements Listener {
         val player = event.getPlayer();
 
         val user = createUser(player);
-        //todo: remove
+        //todo: remove later
         user.setHoney(123_123_123_123_123L);
         itemManager.getItems().values().forEach(v ->
                 user.getItems().put(v, new Random().nextInt(999_999)));

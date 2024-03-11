@@ -9,11 +9,13 @@ import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.apache.commons.io.FileUtils;
+import org.bukkit.Bukkit;
 import org.matswuuu.BeeSwarm;
 import org.matswuuu.annotations.Manager;
 import org.matswuuu.item.shopitem.ShopItem;
 import org.matswuuu.item.shopitem.sprinkler.Sprinkler;
 import org.matswuuu.utils.GsonUtility;
+import org.slf4j.Logger;
 
 import java.io.File;
 import java.util.*;
@@ -31,7 +33,9 @@ public final class ItemManager {
         val files = FileUtils.listFiles(new File(BeeSwarm.CONFIG_PATH, "item"), new String[]{"json"}, true);
 
         for (val file : files) {
-            List<Sprinkler> gsonList = GsonUtility.getGsonList(file);
+            Bukkit.getLogger().info("file initialization: " + file.getName());
+
+            List<AbstractItem> gsonList = GsonUtility.getGsonList(file);
             for (val g : gsonList)
                 addItem(g);
         }

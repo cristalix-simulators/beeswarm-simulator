@@ -8,6 +8,7 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import me.func.mod.Anime;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
@@ -18,6 +19,7 @@ import org.matswuuu.annotations.Manager;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.user.Badge;
+import org.matswuuu.user.User;
 import org.matswuuu.user.UserManager;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.Utils;
@@ -43,12 +45,10 @@ public class SprinklerManager {
         this.itemManager = itemManager;
         this.fieldManager = fieldManager;
 
-        List<Sprinkler> gsonList = GsonUtility.getGsonList("shopitem/sprinkler/sprinkler.json",
-                new TypeToken<List<Sprinkler>>(){});
-        for (val g : gsonList) {
-            active.put(g, new HashMap<>());
-            itemManager.addItem(g);
-        }
+        val sprinklers = itemManager.getItems().values().stream()
+                .filter(i -> i instanceof Sprinkler)
+                .toList();
+        sprinklers.forEach(s -> active.put((Sprinkler) s, new HashMap<>()));
 
         new SprinklerExecutor().runTaskTimer(BeeSwarm.instance, 0, 20);
 
@@ -56,44 +56,44 @@ public class SprinklerManager {
     }
 
     public void use(Player player) {
-//        val user = userManager.getUser(player);
-//        val uuid = user.getUuid();
-//        val sprinkler = (Sprinkler) user.getEquipment().get(User.Equipment.SPRINKLER);
-//
-//        if (sprinkler == null) {
-//            Anime.killboardMessage(player, "§cУ Вас нет разбрызгивателя");
-//            return;
-//        }
-//
-//        val pLoc = player.getLocation();
-//        val block = pLoc.getBlock();
-//        val fb = fieldManager.getBlock(pLoc.clone().add(0, -1, 0).getBlock());
-//
-//        if (fb == null) {
-//            Anime.killboardMessage(player, "§cВы должны находиться на полe");
-//            return;
-//        }
-//
-//        val sprinklers = active.get(sprinkler);
-//        val blocks = sprinklers.get(uuid);
-//        if (blocks == null)
-//            sprinklers.put(uuid, List.of(block));
-//        else {
-//            for (val b : blocks) {
-//                if (b.getLocation().distanceSquared(block.getLocation()) < 49) {
-//                    Anime.killboardMessage(player, "§cСлишком близко!");
-//                    return;
-//                }
-//            }
-//
-//            if (blocks.size() == sprinkler.getCount())
-//                remove(sprinkler, blocks.getFirst(), player);
-//
-//            blocks.add(block);
-//        }
-//
-//        Anime.killboardMessage(player, "§aВы установили разбрызгиватель!");
-//        block.setType(sprinkler.getMaterial());
+        val user = userManager.getUser(player);
+        val uuid = user.getUuid();
+        val sprinkler = (Sprinkler) user.getEquipment().get(User.Equipment.SPRINKLER);
+
+        if (sprinkler == null) {
+            Anime.killboardMessage(player, "§cУ Вас нет разбрызгивателя");
+            return;
+        }
+
+        val pLoc = player.getLocation();
+        val block = pLoc.getBlock();
+        val fb = fieldManager.getBlock(pLoc.clone().add(0, -1, 0).getBlock());
+
+        if (fb == null) {
+            Anime.killboardMessage(player, "§cВы должны находиться на полe");
+            return;
+        }
+
+        val sprinklers = active.get(sprinkler);
+        val blocks = sprinklers.get(uuid);
+        if (blocks == null)
+            sprinklers.put(uuid, List.of(block));
+        else {
+            for (val b : blocks) {
+                if (b.getLocation().distanceSquared(block.getLocation()) < 49) {
+                    Anime.killboardMessage(player, "§cСлишком близко!");
+                    return;
+                }
+            }
+
+            if (blocks.size() == sprinkler.getCount())
+                remove(sprinkler, blocks.getFirst(), player);
+
+            blocks.add(block);
+        }
+
+        Anime.killboardMessage(player, "§aВы установили разбрызгиватель!");
+        block.setType(sprinkler.getMaterial());
     }
 
     private void remove(Sprinkler sprinkler, Block block, Player player) {

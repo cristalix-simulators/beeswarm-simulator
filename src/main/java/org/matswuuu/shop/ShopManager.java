@@ -43,12 +43,11 @@ public final class ShopManager {
         this.userManager = userManager;
         this.itemManager = itemManager;
 
-        List<Shop> gsonList = GsonUtility.getGsonList("shopitem/shop/shop.json",
-                new TypeToken<List<Shop>>(){});
-        for (val g : gsonList) {
-            createNpc(g);
-            shops.put(g.getName(), g);
-        }
+//        List<Shop> gsonList = GsonUtility.getGsonList("shopitem/shop/shop.json", new TypeToken<List<Shop>>(){}.getType());
+//        for (val g : gsonList) {
+//            createNpc(g);
+//            shops.put(g.getName(), g);
+//        }
 
         ModTransfer.registerChannel("bss:shop_scroll", (p, data) ->
                 scroll(getShop(data.readString()), p, data.readInt()));

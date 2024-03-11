@@ -45,19 +45,6 @@ public final class DiceItemManager {
         this.fieldManager = fieldManager;
         this.glitterManager = glitterManager;
 
-        try (val is = new FileInputStream(new File(CONFIG_PATH,"craftable/usable/diceItem.json"))) {
-            val json = IOUtils.toString(is, StandardCharsets.UTF_8);
-            val gson = new GsonBuilder()
-                    .registerTypeAdapter(DiceItem.class, new DiceItem.Deserializer())
-                    .create();
-            val array = (JsonArray) gson.fromJson(json, JsonArray.class);
-
-            for (val l : array) {
-                val item = gson.fromJson(l, DiceItem.class);
-                itemManager.addItem(item);
-            }
-        } catch (IOException ignore) {}
-
         ModTransfer.registerChannel(DiceItem.CHANNEL, (p, data) ->
                 use(itemManager.getItem(data.readString()), p));
     }

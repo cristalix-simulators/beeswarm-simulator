@@ -64,7 +64,7 @@ public final class FieldManager {
         val area = new HashSet<FlowerBlock>();
         val blocks = Utils.getVolume(loc1, loc2);
 
-        blocks.forEach(b -> {
+        for (val b : blocks) {
             val colors = field.getColors();
             val entry = colors.higherEntry(
                     random.nextDouble(colors.floorKey(1.0)));
@@ -81,7 +81,7 @@ public final class FieldManager {
             val ibd = net.minecraft.server.v1_12_R1.Block.getByCombinedId(35 + (color.getIds()[value] << 12));
 
             nmsWorld.setTypeAndData(bp, ibd, 2);
-        });
+        }
 
         return area;
     }
@@ -126,7 +126,9 @@ public final class FieldManager {
         @Override
         public void run() {
             for (val field : fields.values()) {
-                field.getArea().forEach(FlowerBlock::increase);
+                val area = field.getArea();
+                for (val fb : area)
+                    fb.increase();
             }
         }
     }
@@ -136,7 +138,9 @@ public final class FieldManager {
         @Override
         public void run() {
             for (val field : fields.values()) {
-                field.getArea().forEach(FlowerBlock::removeGoo);
+                val area = field.getArea();
+                for (val fb : area)
+                    fb.removeGoo();
             }
         }
     }

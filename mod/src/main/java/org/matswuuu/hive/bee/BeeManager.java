@@ -31,26 +31,26 @@ public class BeeManager {
             val player = Enginex.getPlayer();
             val bId = getBlockId(player.getX(), player.getY() - 1, player.getZ());
 
-            bees.forEach(b -> {
+            for (val b : bees) {
                 if (converting) b.convert();
                 else if (POLLEN_ID.contains(bId)) b.gather();
                 else {
                     if (b.stopGather()) b.gather();
                     else b.follow();
                 }
-            });
+            }
 
-            tokens.forEach(t -> {
+            for (val t : tokens) {
                 t.rotate();
 
                 if (t.getEntity().getEntityBoundingBox().intersects(player.getEntityBoundingBox()))
                     t.onCollision();
-            });
+            }
         });
 
         // получаем блоки в радиусе, чтобы потом посадить на них пчел
         Enginex.getClientApi().syncExecutorService().scheduleAtFixedRate(() -> {
-            bees.forEach(b -> {
+            for (val b : bees) {
                 val player = Enginex.getPlayer();
                 val px = player.getX();
                 var py = player.getY();

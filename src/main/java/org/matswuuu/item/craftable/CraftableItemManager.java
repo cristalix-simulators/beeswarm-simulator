@@ -5,6 +5,7 @@ import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
 import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.apache.commons.io.IOUtils;
@@ -25,42 +26,8 @@ import static org.matswuuu.BeeSwarm.CONFIG_PATH;
 @Singleton
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor(onConstructor = @__(@Inject))
 public class CraftableItemManager {
     ItemManager itemManager;
     Map<String, CraftableItem> craftableItems = new HashMap<>();
-
-    @Inject
-    public CraftableItemManager(ItemManager itemManager) {
-        this.itemManager = itemManager;
-
-        try (val is = new FileInputStream(new File(CONFIG_PATH,"craftable/craftableItem.json"))) {
-            val json = IOUtils.toString(is, StandardCharsets.UTF_8);
-            val gson = new GsonBuilder()
-                    .registerTypeAdapter(CraftableItem.class, new Deserializer())
-                    .create();
-            val array = (JsonArray) gson.fromJson(json, JsonArray.class);
-
-            for (val l : array) {
-                val craftableItem = gson.fromJson(l, CraftableItem.class);
-                itemManager.addItem(craftableItem);
-                craftableItems.put(craftableItem.getName(), craftableItem);
-            }
-        } catch (IOException ignore) {}
-    }
-
-    public static class Deserializer implements JsonDeserializer<CraftableItem> {
-        @Override
-        public CraftableItem deserialize(JsonElement json, Type type,
-                                         JsonDeserializationContext context) {
-            val jsonObject = json.getAsJsonObject();
-
-            val name = jsonObject.get("name").getAsString();
-            val localizedName = jsonObject.get("localizedName").getAsString();
-            val description = jsonObject.get("description").getAsString();
-            val wordDescription = jsonObject.get("wordDescription").getAsString();
-            HashMap<String, Integer> cost = context.deserialize(jsonObject.get("cost"), HashMap.class);
-
-            return new CraftableItem(name, localizedName, description, wordDescription, cost);
-        }
-    }
 }

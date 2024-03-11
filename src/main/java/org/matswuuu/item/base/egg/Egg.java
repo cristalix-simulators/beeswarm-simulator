@@ -7,8 +7,10 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import org.matswuuu.annotations.GsonDeserializer;
 import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.item.AbstractItem;
+import org.matswuuu.item.craftable.usable.boostitem.BoostItem;
 
 import java.lang.reflect.Type;
 
@@ -23,6 +25,7 @@ public class Egg extends AbstractItem {
         this.rarity = rarity;
     }
 
+    @GsonDeserializer(clazz = Egg.class, files = {"egg"})
     public static class Deserializer implements JsonDeserializer<Egg> {
         @Override
         public Egg deserialize(JsonElement json, Type type,
@@ -33,6 +36,7 @@ public class Egg extends AbstractItem {
             val localizedName = jsonObject.get("localizedName").getAsString();
             val description = jsonObject.get("description").getAsString();
             val wordDescription = jsonObject.get("wordDescription").getAsString();
+            
             val rarity = Bee.Rarity.valueOf(
                     jsonObject.get("rarity").getAsString());
 

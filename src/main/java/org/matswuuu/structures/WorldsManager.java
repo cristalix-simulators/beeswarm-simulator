@@ -61,15 +61,20 @@ public final class WorldsManager implements Listener {
         val world = getLocationWorld(worldName);
 
         val outData = new ModTransfer();
-        world.getStructures().forEach((k, v) ->
-                    outData.writeUUID(k)
-                            .writeString(v.getChannel())
-                            .writeDouble(v.getX1())
-                            .writeDouble(v.getY1())
-                            .writeDouble(v.getZ1())
-                            .writeDouble(v.getX2())
-                            .writeDouble(v.getY2())
-                            .writeDouble(v.getZ2()));
+        val structuresEntries = world.getStructures().entrySet();
+        for (val e : structuresEntries) {
+            val k = e.getKey();
+            val v = e.getValue();
+            outData.writeUUID(k)
+                    .writeString(v.getChannel())
+                    .writeDouble(v.getX1())
+                    .writeDouble(v.getY1())
+                    .writeDouble(v.getZ1())
+                    .writeDouble(v.getX2())
+                    .writeDouble(v.getY2())
+                    .writeDouble(v.getZ2());
+        }
+
         outData.send("bss:load_structures", player);
     }
 

@@ -62,8 +62,10 @@ public class Field {
                     jsonObject.get("pos2").getAsJsonArray(), int[].class);
             val value = jsonObject.get("value").getAsInt();
             val colors = new TreeMap<Double, FlowerColor>();
-            jsonObject.get("colors").getAsJsonObject().entrySet().forEach(e ->
-                    colors.put(e.getValue().getAsDouble(), FlowerColor.valueOf(e.getKey())));
+            val colorsJson = jsonObject.get("colors").getAsJsonObject().entrySet();
+
+            for (val e : colorsJson)
+                colors.put(e.getValue().getAsDouble(), FlowerColor.valueOf(e.getKey()));
 
             return new Field(name, localizedName, fieldColor, world, pos1, pos2, value, colors);
         }

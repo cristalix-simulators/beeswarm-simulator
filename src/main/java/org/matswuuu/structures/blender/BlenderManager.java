@@ -48,7 +48,8 @@ public class BlenderManager implements StructureManager {
         val user = userManager.getUser(player);
         val outData = new ModTransfer();
 
-        craftableItemManager.getCraftableItems().values().forEach(item -> {
+        val values = craftableItemManager.getCraftableItems().values();
+        for (val item : values) {
             val craftCost = item.getCost();
 
             outData.writeString(item.getName())
@@ -70,7 +71,7 @@ public class BlenderManager implements StructureManager {
 
             var total = 0;
             for (val entry : craftCost.entrySet()) {
-                val i = user.getItems().get(entry.getKey());
+                val i = user.getItems().get(itemManager.getItem(entry.getKey()));
                 if (i == null) {
                     total = 0;
                     break;
@@ -81,7 +82,7 @@ public class BlenderManager implements StructureManager {
             }
 
             outData.writeInt(total);
-        });
+        }
 
         outData.send("bss:blender_start", player);
     }

@@ -8,6 +8,7 @@ import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.checkerframework.checker.units.qual.C;
+import org.matswuuu.annotations.GsonDeserializer;
 import org.matswuuu.item.AbstractItem;
 import org.matswuuu.item.craftable.usable.UsableItem;
 import org.matswuuu.user.Stats;
@@ -31,6 +32,7 @@ public final class DiceItem extends UsableItem {
         this.percent = percent;
     }
 
+    @GsonDeserializer(clazz = DiceItem.class, files = {"diceItem"})
     public static class Deserializer implements JsonDeserializer<DiceItem> {
         @Override
         public DiceItem deserialize(JsonElement json, Type type,
@@ -41,6 +43,7 @@ public final class DiceItem extends UsableItem {
             val localizedName = jsonObject.get("localizedName").getAsString();
             val description = jsonObject.get("description").getAsString();
             val wordDescription = jsonObject.get("wordDescription").getAsString();
+
             val percent = jsonObject.get("percent").getAsDouble();
             HashMap<String, Integer> cost = context.deserialize(jsonObject.get("cost"), HashMap.class);
 

@@ -1,8 +1,6 @@
 package org.matswuuu.utils;
 
-import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
-import com.google.gson.JsonElement;
+import com.google.gson.*;
 import com.google.gson.reflect.TypeToken;
 import com.google.inject.Guice;
 import com.google.inject.Injector;
@@ -18,6 +16,7 @@ import org.matswuuu.BeeSwarm;
 import org.matswuuu.annotations.GsonDeserializer;
 import org.matswuuu.annotations.Manager;
 import org.matswuuu.item.shopitem.ShopItem;
+import org.matswuuu.item.shopitem.sprinkler.Sprinkler;
 import org.matswuuu.item.shopitem.tool.Tool;
 import org.matswuuu.user.Stats;
 import org.reflections.Reflections;
@@ -35,7 +34,7 @@ import static org.matswuuu.BeeSwarm.CONFIG_PATH;
 @UtilityClass
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class GsonUtility {
-    Map<String, Type> adapters = new HashMap<>();
+    Map<String, Class<?>> adapters = new HashMap<>();
     Gson gson;
 
     static  {
@@ -51,9 +50,8 @@ public class GsonUtility {
                 val adapter = c.getDeclaredConstructor().newInstance();
 
                 val files = annotation.files();
-                val a = returnList(clazz);
                 for (val f : files)
-                    adapters.put(f, new TypeToken<clazz>(){}.getType());
+                    adapters.put(f, clazz);
 
                 builder.registerTypeAdapter(clazz, adapter);
             } catch (InstantiationException | InvocationTargetException | NoSuchMethodException |
@@ -71,11 +69,6 @@ public class GsonUtility {
         return gson.fromJson(json, type);
     }
 
-
-    public static <T> TypeToken<List<T>> returnList(Class<T> listItemType) {
-        return new TypeToken<>(){};
-    }
-
     public <T> T getGson(String string, Class<T> tClass) {
         return gson.fromJson(string, tClass);
     }
@@ -84,16 +77,24 @@ public class GsonUtility {
         return gson.fromJson(json, tClass);
     }
 
-    public <K> List<K> getGsonList(String json, Type type) {
+    public <T> List<T> getGsonList(String json, Type type) {
         return gson.fromJson(json, type);
     }
 
-    public <K> List<K> getGsonList(File file) {
+    @SuppressWarnings("unchecked")
+    public <T> List<T> getGsonList(File file) {
         try (val is = new FileInputStream(file)) {
             val json = IOUtils.toString(is, StandardCharsets.UTF_8);
-            val type = adapters.get(file.getName());
+            val name = file.getName().replace(".json", "");
+            val type = adapters.get(name);
 
-            return getGsonList(json, type);
+            val list = new ArrayList<T>();
+            val jsonArray = (JsonArray) gson.fromJson(json, JsonArray.class);
+
+            for (val j : jsonArray)
+                list.add((T) getGson(j, type));
+
+            return list;
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

@@ -23,6 +23,7 @@ import ru.cristalix.core.realm.RealmStatus;
 import ru.cristalix.wada.Wada;
 import ru.cristalix.wada.util.ModTransfer;
 
+import java.lang.reflect.InvocationTargetException;
 import java.util.Arrays;
 import java.util.function.Consumer;
 
@@ -53,40 +54,34 @@ public class BeeSwarm extends JavaPlugin {
 
         registerCommands();
         startThreads();
-        registerConsumers();
 
         new GuiceInjector();
     }
 
     private void registerCommands() {
-        reflections.getTypesAnnotatedWith(Cmd.class).forEach(c -> {
+        val classes = reflections.getTypesAnnotatedWith(Cmd.class);
+        for (val c : classes) {
             try {
                 val cmd = c.getAnnotation(Cmd.class);
+                val executor = (CommandExecutor) c.getDeclaredConstructor().newInstance();
 
-                getCommand(cmd.name()).setExecutor((CommandExecutor) c.newInstance());
-            } catch (InstantiationException | IllegalAccessException ignore) {}
-        });
+                getCommand(cmd.name()).setExecutor(executor);
+            } catch (InstantiationException | IllegalAccessException | InvocationTargetException |
+                    NoSuchMethodException ignore) {}
+        }
     }
 
     private void startThreads() {
-        reflections.getTypesAnnotatedWith(RepeatingTask.class).forEach(c -> {
+        val classes = reflections.getTypesAnnotatedWith(RepeatingTask.class);
+        for (val c : classes) {
             try {
-                val runnable = (BukkitRunnable) c.newInstance();
+                val runnable = (BukkitRunnable) c.getDeclaredConstructor().newInstance();
                 val thread = c.getAnnotation(RepeatingTask.class);
 
                 runnable.runTaskTimer(this, thread.delay(), thread.period());
-            } catch (InstantiationException | IllegalAccessException ignore) {}
-        });
-    }
-
-    @SuppressWarnings("unchecked")
-    private void registerConsumers() {
-        reflections.getFieldsAnnotatedWith(PlayerConsumer.class).forEach(f -> {
-            Consumer<Player> consumer = player -> {};
-            try {
-                EventListener.moveConsumers.add((Consumer<Player>) f.get(consumer));
-            } catch (IllegalAccessException ignore) {}
-        });
+            } catch (InstantiationException | IllegalAccessException | InvocationTargetException |
+                     NoSuchMethodException ignore) {}
+        }
     }
 
     /*

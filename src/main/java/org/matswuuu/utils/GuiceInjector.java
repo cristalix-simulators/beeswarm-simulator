@@ -27,8 +27,10 @@ public class GuiceInjector {
 
         val reflections = new Reflections("org.matswuuu");
 
-        reflections.getTypesAnnotatedWith(Manager.class).forEach(c -> {
-            System.out.println("guice: " + c);
+        val types = reflections.getTypesAnnotatedWith(Manager.class);
+        for (val c : types) {
+            Bukkit.getLogger().info("guice initialization: " + c);
+
             val manager = injector.getInstance(c);
             val interfaces = Arrays.asList(manager.getClass().getInterfaces());
 
@@ -36,6 +38,6 @@ public class GuiceInjector {
                 val pm = Bukkit.getPluginManager();
                 pm.registerEvents((Listener) manager, BeeSwarm.instance);
             }
-        });
+        }
     }
 }

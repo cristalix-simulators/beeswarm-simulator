@@ -51,11 +51,14 @@ public class LocationWorld {
                     put("instant_converters", InstantConverter.class);
                 }};
 
-                structuresJson.entrySet().forEach(e -> {
+                val structuresEntries = structuresJson.entrySet();
+                for (val e : structuresEntries) {
                     val clazz = structuresNames.get(e.getKey());
-                    e.getValue().getAsJsonArray().forEach(j ->
-                            structures.put(UUID.randomUUID(), context.deserialize(j, clazz)));
-                });
+                    val array = e.getValue().getAsJsonArray();
+
+                    for (val j : array)
+                            structures.put(UUID.randomUUID(), context.deserialize(j, clazz));
+                }
             }
 
             return new LocationWorld(worldName, localizedName, spawn[0], spawn[1], spawn[2], structures);

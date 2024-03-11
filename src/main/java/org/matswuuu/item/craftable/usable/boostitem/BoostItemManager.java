@@ -37,20 +37,6 @@ public final class BoostItemManager {
     public BoostItemManager(UserManager userManager, ItemManager itemManager) {
         this.userManager = userManager;
         this.itemManager = itemManager;
-//
-//        try (val is = new FileInputStream(new File(CONFIG_PATH,"craftable/usable/boostItem.json"))) {
-//            val json = IOUtils.toString(is, StandardCharsets.UTF_8);
-//            val gson = new GsonBuilder()
-//                    .registerTypeAdapter(BoostItem.class, new Deserializer())
-//                    .create();
-//            val array = (JsonArray) gson.fromJson(json, JsonArray.class);
-//
-//            for (val l : array) {
-//                val item = gson.fromJson(l, BoostItem.class);
-//                itemManager.addItem(item);
-//                boostItems.put(item.getName(), item);
-//            }
-//        } catch (IOException ignore) {}
 
         ModTransfer.registerChannel(BoostItem.CHANNEL, (p, data) ->
                 use(itemManager.getItem(data.readString()), p));
@@ -62,9 +48,7 @@ public final class BoostItemManager {
 
         val stop = ((BoostItem) usableItem).getStop();
         for (val item : stop) {
-            val itemName = item.getName();
-            val effect = effects.get(itemName);
-
+            val effect = effects.get(item);
             if (effect != null) effect.remove(user);
         }
 
@@ -78,32 +62,5 @@ public final class BoostItemManager {
 
 //        Boost.super.activate(user);
         userManager.removeItem(user, usableItem, 1);
-    }
-
-    public class Deserializer implements JsonDeserializer<BoostItem> {
-        @Override
-        public BoostItem deserialize(JsonElement json, Type type,
-                               JsonDeserializationContext context) {
-            val jsonObject = json.getAsJsonObject();
-
-            val name = jsonObject.get("name").getAsString();
-            val localizedName = jsonObject.get("localizedName").getAsString();
-            val description = jsonObject.get("description").getAsString();
-            val wordDescription = jsonObject.get("wordDescription").getAsString();
-            val duration = jsonObject.get("duration").getAsInt();
-
-            val buffs = GsonUtility.getGson(jsonObject.get("buffs"), EnumMap.class);
-            HashMap<String, Integer> cost = context.deserialize(jsonObject.get("cost"), HashMap.class);
-
-            val stop = new HashSet<BoostItem>();
-            if (jsonObject.has("stop")) {
-                val stopJson = jsonObject.get("stop").getAsJsonArray();
-                for (val s : stopJson)
-                    stop.add((BoostItem) itemManager.getItem(s.getAsString()));
-            }
-
-            return new BoostItem(name, localizedName, description, wordDescription, cost,
-                    duration, buffs, stop);
-        }
     }
 }

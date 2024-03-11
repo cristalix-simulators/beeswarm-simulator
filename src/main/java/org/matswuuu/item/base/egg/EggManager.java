@@ -4,6 +4,7 @@ import com.google.gson.*;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.apache.commons.io.IOUtils;
@@ -32,26 +33,9 @@ import static org.matswuuu.BeeSwarm.CONFIG_PATH;
 @Manager
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor(onConstructor = @__(@Inject))
 public class EggManager {
     ItemManager itemManager;
-
-    @Inject
-    public EggManager(ItemManager itemManager) {
-        this.itemManager = itemManager;
-
-        try (val is = new FileInputStream(new File(CONFIG_PATH,"/base/egg.json"))) {
-            val json = IOUtils.toString(is, StandardCharsets.UTF_8);
-            val gson = new GsonBuilder()
-                    .registerTypeAdapter(Egg.class, new Egg.Deserializer())
-                    .create();
-            val array = (JsonArray) gson.fromJson(json, JsonArray.class);
-
-            for (val l : array) {
-                val egg = gson.fromJson(l, Egg.class);
-                itemManager.addItem(egg);
-            }
-        } catch (IOException ignore) {}
-    }
 
 //    public BeeType hatch(Egg egg) {
 //        val types = Arrays.stream(BeeType.values())
