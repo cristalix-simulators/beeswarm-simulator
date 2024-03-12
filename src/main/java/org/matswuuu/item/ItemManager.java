@@ -10,6 +10,7 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.apache.commons.io.FileUtils;
 import org.bukkit.Bukkit;
+import org.checkerframework.checker.units.qual.A;
 import org.matswuuu.BeeSwarm;
 import org.matswuuu.annotations.Manager;
 import org.matswuuu.item.shopitem.ShopItem;
@@ -45,6 +46,13 @@ public final class ItemManager {
 
     public AbstractItem getItem(String name) {
         return items.get(name);
+    }
+
+    @SuppressWarnings("unchecked")
+    public <T extends AbstractItem> List<T> getItems(Class<T> clazz) {
+        return (List<T>) items.values().stream()
+                .filter(clazz::isInstance)
+                .toList();
     }
 
     public List<AbstractItem> sortItems(List<AbstractItem> sortItems) {

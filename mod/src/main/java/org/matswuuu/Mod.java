@@ -11,7 +11,7 @@ import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.hive.bee.token.mark.MarkManager;
 import org.matswuuu.hive.slot.SlotManager;
 import org.matswuuu.hud.*;
-import org.matswuuu.hud.effects.Effects;
+import org.matswuuu.hud.effects.EffectsManager;
 import org.matswuuu.particle.FieldBoost;
 import org.matswuuu.particle.Particle;
 import org.matswuuu.shop.Shop;
@@ -30,6 +30,7 @@ public class Mod extends JavaMod {
         new BindManager();
         new StructureManager();
         new ClickManager();
+        new EffectsManager();
         SlotManager.initialize();
         BeeManager.initialize();
         FieldBoost.initialize();
@@ -37,27 +38,24 @@ public class Mod extends JavaMod {
 
         ParticleSystem.initialize();
 
-        ModTransfer.registerChannel("beeswarm:create_slot", SlotManager::createSlot);
+        ModTransfer.registerChannel("bss:create_slot", SlotManager::createSlot);
         ModTransfer.registerChannel("bss:slot_control", SlotManager::control);
-        ModTransfer.registerChannel("beeswarm:open_slot", SlotManager::openSlot);
-        ModTransfer.registerChannel("beeswarm:empty_slot", SlotManager::emptySlot);
+        ModTransfer.registerChannel("bss:open_slot", SlotManager::openSlot);
+        ModTransfer.registerChannel("bss:empty_slot", SlotManager::emptySlot);
 
-        ModTransfer.registerChannel("beeswarm:create_bee", BeeEntity::new);
-        ModTransfer.registerChannel("beeswarm:create_t", BeeManager::createToken);
-       // ModTransfer.registerChannel("beeswarm:update_bee", BeeManager::updateBee);
-        ModTransfer.registerChannel("beeswarm:convert", BeeManager::setConverting);
+        ModTransfer.registerChannel("bss:create_bee", BeeEntity::new);
+        ModTransfer.registerChannel("bss:create_t", BeeManager::createToken);
+       // ModTransfer.registerChannel("bss:update_bee", BeeManager::updateBee);
+        ModTransfer.registerChannel("bss:convert", BeeManager::setConverting);
 
         ModTransfer.registerChannel("bss:shop_open", Shop::new);
 
         ModTransfer.registerChannel("bss:blender_start", BlenderStart::new);
         ModTransfer.registerChannel("bss:blender_craft", BlenderCraft::new);
 
-        ModTransfer.registerChannel("beeswarm:particle_s", Particle::spawnParticle);
+        ModTransfer.registerChannel("bss:particle_s", Particle::spawnParticle);
 
-        ModTransfer.registerChannel("beeswarm:add_effect", Effects::addEffect);
-        ModTransfer.registerChannel("beeswarm:rem_effect", Effects::removeEffect);
-
-        ModTransfer.registerChannel("beeswarm:create_mark", MarkManager::createMark);
+        ModTransfer.registerChannel("bss:create_mark", MarkManager::createMark);
 
         ModTransfer.registerChannel("bss:inventory_open",
                 data -> new Inventory(data).open());

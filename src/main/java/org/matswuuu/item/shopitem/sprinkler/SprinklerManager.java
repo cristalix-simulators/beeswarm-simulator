@@ -45,11 +45,9 @@ public class SprinklerManager {
         this.itemManager = itemManager;
         this.fieldManager = fieldManager;
 
-        val items = itemManager.getItems().values();
-        for (val i : items) {
-            if (i instanceof Sprinkler)
-                active.put((Sprinkler) i, new HashMap<>());
-        }
+        List<Sprinkler> sprinklers = itemManager.getItems(Sprinkler.class);
+        for (val s : sprinklers)
+            active.put(s, new HashMap<>());
 
         new SprinklerExecutor().runTaskTimer(BeeSwarm.instance, 0, 20);
 

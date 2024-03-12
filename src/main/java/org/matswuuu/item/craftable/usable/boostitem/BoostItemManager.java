@@ -23,7 +23,6 @@ public final class BoostItemManager {
     UserManager userManager;
     ItemManager itemManager;
     EffectManagerImpl effectManager;
-    Map<String, BoostItem> boostItems = new HashMap<>();
 
     @Inject
     public BoostItemManager(UserManager userManager, ItemManager itemManager,
@@ -48,8 +47,9 @@ public final class BoostItemManager {
                 effectManager.remove(user, container.getEffect());
         }
 
-        for (val i : boostItems.values()) {
-            if (i.getStop().equals(item) &&
+        List<BoostItem> boostItems = itemManager.getItems(BoostItem.class);
+        for (val i : boostItems) {
+            if (i.getStop().contains(item.getName()) &&
                     effects.containsKey(i.getName())) {
                 Anime.killboardMessage(user.getPlayer(), "§cВы не можете применить предметы вместе!");
                 return;

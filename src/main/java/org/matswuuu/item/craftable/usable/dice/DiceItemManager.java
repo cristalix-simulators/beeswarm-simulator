@@ -56,7 +56,7 @@ public final class DiceItemManager {
         val fields = fieldManager.getFields().values().toArray();
         val field = (Field) fields[random.nextInt(fields.length)];
 
-        glitterManager.use(user, field, diceItem.getPercent());
+//        glitterManager.use(user, field, diceItem.getPercent());
         userManager.removeItem(user, usableItem, 1);
     }
 }

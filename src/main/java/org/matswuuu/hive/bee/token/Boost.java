@@ -34,10 +34,10 @@ public interface Boost {
     default void activate(User user) {
         val effects = user.getEffects();
         val name = getTexture();
-
-        effects.computeIfPresent(name, (k, v) -> v.update(user));
-        effects.computeIfAbsent(name, k ->
-                new EffectContainer(name, getBuffs(), getDuration(), getMax()).update(user));
+//
+//        effects.computeIfPresent(name, (k, v) -> v.update(user));
+//        effects.computeIfAbsent(name, k ->
+//                new EffectContainer(name, getBuffs(), getDuration(), getMax()).update(user));
 
        new ModTransfer()
                 .writeString(name)

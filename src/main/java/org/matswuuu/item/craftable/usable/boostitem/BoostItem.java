@@ -30,7 +30,7 @@ public final class BoostItem extends UsableItem implements Effect {
     Set<String> stop;
 
     public BoostItem(String name, String localizedName, String description, String wordDescription,
-                     Map<String, Integer> cost, int duration, Map<Stats, Double> buffs,
+                     Map<String, Integer> cost, double duration, Map<Stats, Double> buffs,
                      Set<String> stop) {
         super(name, localizedName, description, wordDescription, cost, CHANNEL, duration);
         this.name = name;

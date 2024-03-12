@@ -14,6 +14,7 @@ import org.matswuuu.user.UserManager;
 import ru.cristalix.wada.util.ModTransfer;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 @Manager
@@ -21,15 +22,12 @@ import java.util.Map;
 public class BlenderManager implements StructureManager {
     private final UserManager userManager;
     private final ItemManager itemManager;
-    private final CraftableItemManager craftableItemManager;
-
     private final Map<User, BlenderItem> active = new HashMap<>();
 
     @Inject
-    public BlenderManager(UserManager userManager, ItemManager itemManager, CraftableItemManager craftableItemManager) {
+    public BlenderManager(UserManager userManager, ItemManager itemManager) {
         this.userManager = userManager;
         this.itemManager = itemManager;
-        this.craftableItemManager = craftableItemManager;
 
         val structure = new Blender();
 
@@ -46,7 +44,7 @@ public class BlenderManager implements StructureManager {
         val user = userManager.getUser(player);
         val outData = new ModTransfer();
 
-        val values = craftableItemManager.getCraftableItems().values();
+        List<CraftableItem> values = itemManager.getItems(CraftableItem.class);
         for (val item : values) {
             val craftCost = item.getCost();
 

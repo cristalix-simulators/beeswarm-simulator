@@ -10,7 +10,6 @@ public class PollenMark extends Ability {
         super("Пыльцевая метка", AbilityType.POLLEN, 7);
     }
 
-    @Override
     public void activate(User user, Bee bee, Location loc) {
 //        val mid = Field.getMid(loc);
 //        if (mid == null) return;

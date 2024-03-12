@@ -11,12 +11,11 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class Bomb extends AbstractBoost {
-    public Bomb(String name, String localizedName, AbilityType type, double duration,
+    public Bomb(String name, AbilityType type, double duration,
                 Map<Stats, Double> buffs, int max) {
-        super(name, localizedName, type, duration, buffs, max);
+        super(name, type, duration, buffs, max);
     }
 
-    @Override
     public void activate(User user, Bee bee, Location loc) {
 //        super.activate(user);
 //
