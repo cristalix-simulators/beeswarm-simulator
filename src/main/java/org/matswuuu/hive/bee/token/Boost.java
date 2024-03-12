@@ -1,7 +1,7 @@
 package org.matswuuu.hive.bee.token;
 
 import lombok.val;
-import org.matswuuu.effect.Effect;
+import org.matswuuu.effect.EffectContainer;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
 import ru.cristalix.wada.util.ModTransfer;
@@ -37,7 +37,7 @@ public interface Boost {
 
         effects.computeIfPresent(name, (k, v) -> v.update(user));
         effects.computeIfAbsent(name, k ->
-                new Effect(name, getBuffs(), getDuration(), getMax()).update(user));
+                new EffectContainer(name, getBuffs(), getDuration(), getMax()).update(user));
 
        new ModTransfer()
                 .writeString(name)

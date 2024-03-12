@@ -8,11 +8,9 @@ import lombok.val;
 import me.func.mod.Anime;
 import org.bukkit.entity.Player;
 import org.matswuuu.annotations.Manager;
-import org.matswuuu.effect.Effect;
+import org.matswuuu.effect.EffectManagerImpl;
 import org.matswuuu.item.AbstractItem;
 import org.matswuuu.item.ItemManager;
-import org.matswuuu.item.craftable.usable.UsableItem;
-import org.matswuuu.user.User;
 import org.matswuuu.user.UserManager;
 import ru.cristalix.wada.util.ModTransfer;
 
@@ -24,12 +22,15 @@ import java.util.*;
 public final class BoostItemManager {
     UserManager userManager;
     ItemManager itemManager;
+    EffectManagerImpl effectManager;
     Map<String, BoostItem> boostItems = new HashMap<>();
 
     @Inject
-    public BoostItemManager(UserManager userManager, ItemManager itemManager) {
+    public BoostItemManager(UserManager userManager, ItemManager itemManager,
+                            EffectManagerImpl effectManager) {
         this.userManager = userManager;
         this.itemManager = itemManager;
+        this.effectManager = effectManager;
 
         ModTransfer.registerChannel(BoostItem.CHANNEL, (p, data) ->
                 use(itemManager.getItem(data.readString()), p));
@@ -37,13 +38,14 @@ public final class BoostItemManager {
 
     private void use(AbstractItem item, Player player) {
         val user = userManager.getUser(player);
-        val usableItem = (UsableItem) item;
+        val boostItem = (BoostItem) item;
         val effects = user.getEffects();
 
-        val stop = ((BoostItem) item).getStop();
+        val stop = boostItem.getStop();
         for (val i : stop) {
-            val effect = effects.get(i);
-            if (effect != null) effect.remove(user);
+            val container = effects.get(i);
+            if (container != null)
+                effectManager.remove(user, container.getEffect());
         }
 
         for (val i : boostItems.values()) {
@@ -54,8 +56,7 @@ public final class BoostItemManager {
             }
         }
 
-        new Effect(item.getName(), item.getb)
-        activate(user);
+        effectManager.execute(user, boostItem);
         userManager.removeItem(user, item, 1);
     }
 }

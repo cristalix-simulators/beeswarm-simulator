@@ -1,25 +1,29 @@
 package org.matswuuu.effect;
 
-import lombok.*;
-import lombok.experimental.FieldDefaults;
-import org.bukkit.scheduler.BukkitRunnable;
-import org.matswuuu.annotations.RepeatingTask;
 import org.matswuuu.user.Stats;
-import org.matswuuu.user.User;
-import ru.cristalix.wada.util.ModTransfer;
 
+import java.util.EnumMap;
 import java.util.Map;
 
-@Setter
-@Getter
-@RequiredArgsConstructor
-@FieldDefaults(level = AccessLevel.PROTECTED)
-public class Effect {
-    final String name;
-    final Map<Stats, Double> buffs;
-    final double duration;
-    final int max;
+public interface Effect {
+    String name = "";
+    Map<Stats, Double> buffs = new EnumMap<>(Stats.class);
+    double duration = 0;
+    int max = 0;
 
-    int amount = 0;
-    long time = System.currentTimeMillis();
+    default String getName() {
+        return name;
+    }
+
+    default Map<Stats, Double> getBuffs() {
+        return buffs;
+    }
+
+    default double getDuration() {
+        return duration;
+    }
+
+    default int getMax() {
+        return max;
+    }
 }

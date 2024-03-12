@@ -1,35 +1,24 @@
 package org.matswuuu.item.craftable.usable.glitter;
 
-import com.google.gson.GsonBuilder;
-import com.google.gson.JsonArray;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
-import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import me.func.mod.Anime;
-import org.apache.commons.io.IOUtils;
 import org.bukkit.entity.Player;
 import org.matswuuu.annotations.Manager;
 import org.matswuuu.field.Field;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.item.AbstractItem;
 import org.matswuuu.item.ItemManager;
-import org.matswuuu.item.craftable.usable.FieldEffect;
 import org.matswuuu.item.craftable.usable.dice.DiceItem;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
 import org.matswuuu.user.UserManager;
 import ru.cristalix.wada.util.ModTransfer;
 
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
-
-import static org.matswuuu.BeeSwarm.CONFIG_PATH;
 
 @Manager
 @Singleton
@@ -48,19 +37,6 @@ public class GlitterManager {
         this.userManager = userManager;
         this.itemManager = itemManager;
         this.fieldManager = fieldManager;
-//
-//        try (val is = new FileInputStream(new File(CONFIG_PATH,"craftable/usable/glitter.json"))) {
-//            val json = IOUtils.toString(is, StandardCharsets.UTF_8);
-//            val gson = new GsonBuilder()
-//                    .registerTypeAdapter(Glitter.class, new Glitter.Deserializer())
-//                    .create();
-//            val array = (JsonArray) gson.fromJson(json, JsonArray.class);
-//
-//            for (val l : array) {
-//                val item = gson.fromJson(l, Glitter.class);
-//                itemManager.addItem(item);
-//            }
-//        } catch (IOException ignore) {}
 
         ModTransfer.registerChannel(DiceItem.CHANNEL, (p, data) ->
                 use(itemManager.getItem(data.readString()), p));

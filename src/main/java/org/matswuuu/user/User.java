@@ -5,7 +5,7 @@ import lombok.experimental.FieldDefaults;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.matswuuu.hive.bee.Bee;
-import org.matswuuu.effect.Effect;
+import org.matswuuu.effect.EffectContainer;
 import org.matswuuu.item.AbstractItem;
 
 
@@ -20,7 +20,7 @@ public class User {
     final Map<Equipment, AbstractItem> equipment = new EnumMap<>(Equipment.class);
     final Map<AbstractItem, Integer> items = new HashMap<>();
     final Map<UUID, Bee> bees = new HashMap<>();
-    final Map<String, Effect> effects = new HashMap<>();
+    final Map<String, EffectContainer> effects = new HashMap<>();
     final Map<UUID, Long> cooldowns = new HashMap<>();
 
     double pollen = 0L;

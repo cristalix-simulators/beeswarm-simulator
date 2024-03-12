@@ -3,6 +3,7 @@ package org.matswuuu.user;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
+import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
@@ -33,6 +34,7 @@ import java.util.*;
 @EventListener
 @Manager
 @Singleton
+@Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public final class UserManager implements Listener {
     ItemManager itemManager;
