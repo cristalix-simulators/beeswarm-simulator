@@ -21,13 +21,15 @@ public class EffectsManager {
 
     private void addEffect(ModTransfer data) {
         val name = data.readString();
+        val texture = data.readString();
         val amount = data.readInt();
         val duration = data.readDouble();
 
-        val container = new EffectContainer(name, amount, duration);
-
-        if (effects.containsKey(name)) hud.update(container);
+        if (effects.containsKey(name))
+            hud.update(effects.get(name));
         else {
+            val container = new EffectContainer(name, texture, amount, duration);
+
             hud.add(container);
             effects.put(name, container);
         }
@@ -35,6 +37,7 @@ public class EffectsManager {
 
     private void removeEffect(ModTransfer data) {
         val name = data.readString();
+        val container = effects.get(name);
 
         effects.remove(name);
         hud.remove(container);

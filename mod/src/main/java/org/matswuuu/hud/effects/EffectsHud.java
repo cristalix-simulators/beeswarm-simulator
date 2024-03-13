@@ -16,13 +16,21 @@ public class EffectsHud {
     AbstractElement effectRectangle = new CarvedRectangle(2)
             .setOriginAndAlign(Relative.TOP_LEFT)
             .setPos(new V3(5, 5))
-            .setColor(Palette.BLACK.alpha(0.62));
+            .setColor(Palette.BLACK.alpha(0.62))
+            .setEnabled(false);
 
     public EffectsHud() {
         Overlay.add(effectRectangle);
     }
 
     public void add(EffectContainer container) {
+        if (!effectRectangle.isEnabled())
+            effectRectangle.setEnabled(true);
+
+        val name = container.getName();
+        val amount = container.getAmount();
+        val duration = container.getDuration();
+
         val text = (Text) new Text(String.valueOf(amount))
                 .setSize(new V3(15, 15))
                 .setPos(new V3(10, 10))
@@ -36,7 +44,7 @@ public class EffectsHud {
                 .setRotation(new V3(0.0, 0.0, -90.0));
         progressBar.getBar().setOutline(2.0).setColor(Palette.WHITE.alpha(0.3));
 
-        val rl = ResourceLocation.of("minecraft", "mcpatcher/cit/" + texture + ".png");
+        val rl = ResourceLocation.of("minecraft", "mcpatcher/cit/" + name + ".png");
         val count = effectRectangle.getChildCount();
 
         val image = (Image) new Image(rl)
@@ -45,48 +53,36 @@ public class EffectsHud {
                 .setOriginAndAlign(Relative.TOP_LEFT)
                 .addChild(text, progressBar);
 
-        progressBar.setTimer((long) (duration * 1_000L));
+        progressBar.setTimer((long) (duration * 1_000));
 
         effectRectangle.addChild(image);
         effectRectangle.setSize(new V3(5 + 40 * (count + 1), 45));
 
-        return new EffectContainer(image, progressBar, ability);
+        container.setText(text);
+        container.setProgressBar(progressBar);
+        container.setImage(image);
     }
 
     public void remove(EffectContainer container) {
+        effectRectangle.removeChild(container.getImage());
 
+        val count = effectRectangle.getChildCount();
+        effectRectangle.setSize(new V3(5 + 40 * count, 45));
+
+        for (int i = 0; i < count; i++) {
+            val child = effectRectangle.getChilds().get(i);
+            child.setPos(new V3(5 + i * 40, 5));
+        }
+
+        if (effectRectangle.getChildCount() == 0)
+            effectRectangle.setEnabled(false);
     }
 
     public void update(EffectContainer container) {
-        val text = (Text) v.getImage().getChilds().get(0);
-        text.setValue(String.valueOf(amount));
+        val amount = String.valueOf(container.getAmount());
+        container.getText().setValue(amount);
 
-        val progressBar = v.getProgressBar();
-        progressBar.setTimer((long) (duration * 1_000L));
-    }
-
-    public static void removeEffect(ModTransfer data) {
-        val dataAbility = data.readString();
-
-        val iterator = effects.entrySet().iterator();
-        while (iterator.hasNext()) {
-            val element = iterator.next().getValue();
-            val ability = element.getAbility();
-
-            if (ability.equals(dataAbility)) {
-                iterator.remove();
-                effectRectangle.removeChild(element.getImage());
-
-                val count = effectRectangle.getChildCount();
-                effectRectangle.setSize(new V3(5 + 40 * count, 45));
-
-                for (int i = 0; i < count; i++) {
-                    val child = effectRectangle.getChilds().get(i);
-                    child.setPos(new V3(5 + i * 40, 5));
-                }
-
-                if (count == 0) Overlay.remove(effectRectangle);
-            }
-        }
+        val duration = (long) (container.getDuration() * 1_000L);
+        container.getProgressBar().setTimer(duration);
     }
 }

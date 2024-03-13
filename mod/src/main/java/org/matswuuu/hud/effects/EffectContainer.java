@@ -1,17 +1,29 @@
 package org.matswuuu.hud.effects;
 
-import lombok.AccessLevel;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
+import lombok.*;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 import ru.cristalix.enginex.element.Image;
 import ru.cristalix.enginex.element.ProgressBar;
+import ru.cristalix.enginex.element.Text;
 
+@Setter
 @Getter
-@AllArgsConstructor
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@FieldDefaults(level = AccessLevel.PRIVATE)
 public class EffectContainer {
-    String name;
+    final String name;
+    String texture;
     int amount;
     double duration;
+
+    Text text;
+    ProgressBar progressBar;
+    Image image;
+
+    public EffectContainer(String name, String texture, int amount, double duration) {
+        this.name = name;
+        this.texture = texture;
+        this.amount = amount;
+        this.duration = duration;
+    }
 }

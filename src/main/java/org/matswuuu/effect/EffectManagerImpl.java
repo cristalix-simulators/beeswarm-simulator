@@ -40,6 +40,7 @@ public final class EffectManagerImpl implements EffectManager {
 
         new ModTransfer()
                 .writeString(name)
+                .writeString(name)
                 .writeInt(amount)
                 .writeDouble(duration)
                 .send("bss:add_effect", user.getPlayer());

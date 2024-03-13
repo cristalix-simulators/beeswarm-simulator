@@ -31,6 +31,7 @@ public class Mod extends JavaMod {
         new StructureManager();
         new ClickManager();
         new EffectsManager();
+
         SlotManager.initialize();
         BeeManager.initialize();
         FieldBoost.initialize();

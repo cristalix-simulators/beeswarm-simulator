@@ -29,7 +29,6 @@ import java.util.Map;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class GlitterManager {
     public static final String EFFECT_NAME = "FIELD_BOOST";
-    private static final double duration = 60 * 15;
 
     UserManager userManager;
     ItemManager itemManager;
@@ -48,28 +47,29 @@ public class GlitterManager {
                 use(itemManager.getItem(data.readString()), p));
     }
 
-    public void use(User user, Field field, Effect effect) {
-//        val player = user.getPlayer();
-//
-//        val buffs = Map.of(Stats.POLLEN, percent);
-//
-//        val effects = user.getEffects();
-//        val container = effects.get(EFFECT_NAME);
-//        if (container != null)
-//            effectManager.remove(user, container.getEffect());
-//
-//        effectManager.execute(user, );
-//
-//        val area = field.getArea();
-//        for (val fb : area)
-//            fb.setBoostPercent(percent);
-//
-//        new ModTransfer()
-//                .writeString(EFFECT_NAME)
-//                .writeString(field.getName() + "_field")
-//                .writeInt((int) (percent * 100))
-//                .writeDouble(duration)
-//                .send("bss:add_effect", player);
+    public void use(User user, Field field, Glitter glitter) {
+        val player = user.getPlayer();
+
+        val effects = user.getEffects();
+        val container = effects.get(EFFECT_NAME);
+        if (container != null)
+            effectManager.remove(user, container.getEffect());
+
+        val percent = glitter.getPercent();
+        val duration = glitter.getDuration();
+
+        effectManager.execute(user, glitter);
+
+        val area = field.getArea();
+        for (val fb : area)
+            fb.setBoostPercent(percent);
+
+        new ModTransfer()
+                .writeString(EFFECT_NAME)
+                .writeString(field.getName() + "_field")
+                .writeInt((int) (percent * 100))
+                .writeDouble(duration)
+                .send("bss:add_effect", player);
     }
 
     private void use(AbstractItem item, Player player) {
@@ -83,7 +83,7 @@ public class GlitterManager {
             return;
         }
 
-//        use(user, field, glitter.getPercent());
+        use(user, field, glitter);
         userManager.removeItem(user, item, 1);
     }
 }

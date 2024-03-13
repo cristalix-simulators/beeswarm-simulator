@@ -10,22 +10,13 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="7b5e8f33-97c0-498e-beea-939b1d93f94f" name="Changes" comment=".">
-      <change afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/hud/effects/EffectsHud.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/Mod.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/Mod.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/hud/effects/Effect.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/hud/effects/EffectContainer.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/hud/effects/Effects.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/hud/effects/EffectsManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/hive/bee/token/Bomb.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/hive/bee/token/Bomb.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/hive/bee/token/Boost.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/hive/bee/token/Boost.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/hive/bee/token/mark/PollenMark.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/hive/bee/token/mark/PollenMark.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/ItemManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/ItemManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/craftable/usable/UsableItem.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/craftable/usable/UsableItem.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/craftable/usable/boostitem/BoostItem.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/craftable/usable/boostitem/BoostItem.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/craftable/usable/boostitem/BoostItemManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/craftable/usable/boostitem/BoostItemManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/craftable/usable/dice/DiceItemManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/craftable/usable/dice/DiceItemManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/hud/effects/EffectContainer.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/hud/effects/EffectContainer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/hud/effects/EffectsHud.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/hud/effects/EffectsHud.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/hud/effects/EffectsManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/hud/effects/EffectsManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/craftable/usable/glitter/Glitter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/craftable/usable/glitter/Glitter.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/craftable/usable/glitter/GlitterManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/craftable/usable/glitter/GlitterManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/shopitem/sprinkler/SprinklerManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/item/shopitem/sprinkler/SprinklerManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/structures/blender/BlenderManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/structures/blender/BlenderManager.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -168,7 +159,7 @@
     &quot;project.structure.proportion&quot;: &quot;0.15429688&quot;,
     &quot;project.structure.side.proportion&quot;: &quot;0.2947977&quot;,
     &quot;settings.build.tools.auto.reload&quot;: &quot;SELECTIVE&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;org.jetbrains.plugins.github.ui.GithubSettingsConfigurable&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;reference.settingsdialog.project.gradle&quot;,
     &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
 }</component>
@@ -185,8 +176,6 @@
       <recent name="C:\Users\matsw\IdeaProjects\cristalix-bee-swarm\mod\src\main\resources\assets\json\slot" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
-      <recent name="C:\Users\matsw\IdeaProjects\beeswarm\beeswarm" />
-      <recent name="C:\Users\matsw\IdeaProjects\beeswarm\beeswarm\item" />
       <recent name="C:\Users\matsw\IdeaProjects\beeswarm\beeswarm\craftable\usable" />
       <recent name="C:\Users\matsw\IdeaProjects\cristalix-bee-swarm\mod\src\main\resources" />
       <recent name="C:\Users\matsw\IdeaProjects\cristalix-bee-swarm\mod\src\main\resources\assets\json\slot" />
@@ -311,6 +300,7 @@
     <recent_temporary>
       <list>
         <item itemvalue="Gradle.cristalix-bee-swarm [uploadMod]" />
+        <item itemvalue="Gradle.cristalix-bee-swarm [uploadPlugin]" />
       </list>
     </recent_temporary>
   </component>
@@ -385,11 +375,6 @@
       <workItem from="1709638327242" duration="61000" />
       <workItem from="1709638395836" duration="3096000" />
       <workItem from="1709718271482" duration="9962000" />
-      <workItem from="1709901764202" duration="45000" />
-      <workItem from="1709982410157" duration="13000" />
-      <workItem from="1710045593863" duration="13868000" />
-      <workItem from="1710078060073" duration="1298000" />
-      <workItem from="1710142626457" duration="8228000" />
     </task>
     <task id="LOCAL-00001" summary="initial">
       <option name="closed" value="true" />
@@ -415,15 +400,7 @@
       <option name="project" value="LOCAL" />
       <updated>1707314740949</updated>
     </task>
-    <task id="LOCAL-00004" summary=".">
-      <option name="closed" value="true" />
-      <created>1709779819295</created>
-      <option name="number" value="00004" />
-      <option name="presentableId" value="LOCAL-00004" />
-      <option name="project" value="LOCAL" />
-      <updated>1709779819295</updated>
-    </task>
-    <option name="localTasksCounter" value="5" />
+    <option name="localTasksCounter" value="4" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -445,9 +422,5 @@
     <MESSAGE value="initial" />
     <MESSAGE value="." />
     <option name="LAST_COMMIT_MESSAGE" value="." />
-  </component>
-  <component name="XSLT-Support.FileAssociations.UIState">
-    <expand />
-    <select />
   </component>
 </project>
