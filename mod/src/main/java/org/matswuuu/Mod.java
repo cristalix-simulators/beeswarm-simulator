@@ -12,7 +12,7 @@ import org.matswuuu.hive.bee.token.mark.MarkManager;
 import org.matswuuu.hive.slot.SlotManager;
 import org.matswuuu.hud.*;
 import org.matswuuu.hud.effects.EffectsManager;
-import org.matswuuu.particle.FieldBoost;
+import org.matswuuu.particle.field.FieldBoost;
 import org.matswuuu.particle.Particle;
 import org.matswuuu.shop.Shop;
 import ru.cristalix.clientapi.JavaMod;
@@ -31,10 +31,10 @@ public class Mod extends JavaMod {
         new StructureManager();
         new ClickManager();
         new EffectsManager();
+        new FieldBoost();
 
         SlotManager.initialize();
         BeeManager.initialize();
-        FieldBoost.initialize();
       //  MarkManager.initialize();
 
         ParticleSystem.initialize();
@@ -60,9 +60,6 @@ public class Mod extends JavaMod {
 
         ModTransfer.registerChannel("bss:inventory_open",
                 data -> new Inventory(data).open());
-
-        ModTransfer.registerChannel("bss:field_boost_add", FieldBoost::add);
-        ModTransfer.registerChannel("bss:field_boost_rem", FieldBoost::remove);
 
         new ModTransfer().send("bss:loaded");
     }

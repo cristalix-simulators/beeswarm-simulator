@@ -1,4 +1,4 @@
-package org.matswuuu.particle;
+package org.matswuuu.particle.field;
 
 import dev.xdark.clientapi.event.lifecycle.GameTickPre;
 import gg.cristalix.particle.system.Curve;
@@ -21,10 +21,11 @@ import ru.cristalix.enginex.util.V3;
 
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class FieldBoost {
-    private static final HashMap<V3, Pair<V3, ParticleSystem>> active = new HashMap<>();
-    private static final ParticleData particle = ParticleData.builder()
+    private final Map<String, Field> active = new HashMap<>();
+    private final ParticleData particle = ParticleData.builder()
             .size(new StableDoubleValue(0.1))
             .velocityY(new StableDoubleValue(0.005))
             .rotationZ(new RandomDoubleValue(0, 360))
@@ -45,49 +46,53 @@ public class FieldBoost {
             ))
             .build();
 
-    public static void initialize() {
-        Enginex.registerEvent(GameTickPre.class, event -> active.forEach((p1, pair) -> {
-            val p2 = pair.getFirst();
-            val topX = Math.max(p1.getX(), p2.getX());
-            val botX = Math.min(p1.getX(), p2.getX());
+    public FieldBoost() {
+        ModTransfer.registerChannel("bss:field_boost_add", this::add);
+        ModTransfer.registerChannel("bss:field_boost_rem", this::remove);
 
-            val topZ = Math.max(p1.getZ(), p2.getZ());
-            val botZ = Math.min(p1.getZ(), p2.getZ());
+        Enginex.registerEvent(GameTickPre.class, event -> {
+            val entries = active.entrySet();
 
-            val zone = new CubeParticleZone(new V3(1, 1, 1));
+            for (val e : entries) {
+                val field = e.getValue();
 
-            for (double x = botX; x <= topX; x++) {
-                for (double z = botZ; z <= topZ; z++) {
-                    pair.getSecond().spawnParticles(particle, zone, new V3(x, p1.getY(), z), 1);
-                }
+                val particleSystem = field.getParticleSystem();
+                val zone = field.getZone();
+                val mid = field.getMid();
+                val amount = field.getAmount();
+
+                particleSystem.spawnParticles(particle, zone, mid, amount);
             }
-        }));
+        });
     }
 
-    public static void add(ModTransfer data) {
+    private void add(ModTransfer data) {
         val particleSystem = new ParticleSystem();
         WorldContext.add(particleSystem);
 
-        val x1 = data.readInt() + 0.5;
-        val z1 = data.readInt() + 0.5;
-        val x2 = data.readInt() + 0.5;
-        val z2 = data.readInt() + 0.5;
+        val name = data.readString();
+        val x1 = data.readInt() + 1;
+        val z1 = data.readInt() + 1;
+        val x2 = data.readInt();
+        val z2 = data.readInt();
         val y = data.readInt() + 1.1;
 
-        val pos1 = new V3(x1, y, z1);
-        val pos2 = new V3(x2, y, z2);
+        val x = Math.abs(x1 - x2);
+        val z = Math.abs(z1 - z2);
 
-        active.put(pos1, new Pair<>(pos2, particleSystem));
+        val zone = new CubeParticleZone(new V3(x, 1, z));
+        val mid = new V3((double) (x1 + x2) / 2, y, (double) (z1 + z2) / 2);
+        val amount = x * z;
+
+        val field = new Field(particleSystem, zone, mid, amount);
+        active.put(name, field);
     }
 
-    public static void remove(ModTransfer data) {
-        val x = data.readInt() + 0.5;
-        val y = data.readInt() + 1.1;
-        val z = data.readInt() + 0.5;
+    private void remove(ModTransfer data) {
+        val name = data.readString();
 
-        val pos1 = new V3(x, y, z);
-
-        val particleSystem = active.get(pos1);
-        if (particleSystem != null) WorldContext.remove(particleSystem.getSecond());
+        val field = active.get(name);
+        if (field != null)
+            WorldContext.remove(field.getParticleSystem());
     }
 }

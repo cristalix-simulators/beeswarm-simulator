@@ -1,4 +1,4 @@
-package org.matswuuu.item.craftable.usable.glitter;
+package org.matswuuu.item.craftable.usable.fieldboost;
 
 import lombok.AccessLevel;
 import lombok.Getter;

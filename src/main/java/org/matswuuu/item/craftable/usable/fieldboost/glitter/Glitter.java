@@ -1,4 +1,4 @@
-package org.matswuuu.item.craftable.usable.glitter;
+package org.matswuuu.item.craftable.usable.fieldboost.glitter;
 
 import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
@@ -10,6 +10,7 @@ import lombok.val;
 import org.matswuuu.annotations.GsonDeserializer;
 import org.matswuuu.effect.Effect;
 import org.matswuuu.item.craftable.usable.UsableItem;
+import org.matswuuu.item.craftable.usable.fieldboost.FieldBoostItem;
 import org.matswuuu.user.Stats;
 
 import java.lang.reflect.Type;
@@ -18,23 +19,12 @@ import java.util.Map;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public final class Glitter extends UsableItem implements Effect {
+public final class Glitter extends FieldBoostItem {
     static String CHANNEL = "bss:glitter_use";
-    double percent;
-
-    String name;
-    Map<Stats, Double> buffs;
-    double duration;
-    int max = 1;
 
     public Glitter(String name, String localizedName, String description, String wordDescription,
                     Map<String, Integer> cost, double duration, double percent) {
-        super(name, localizedName, description, wordDescription, cost, CHANNEL, duration);
-        this.name = name;
-        this.buffs = Map.of(Stats.POLLEN, percent);
-        this.duration = duration;
-
-        this.percent = percent;
+        super(name, localizedName, description, wordDescription, cost, CHANNEL, duration, 1, percent);
     }
 
     @GsonDeserializer(clazz = Glitter.class, files = {"glitter"})
@@ -51,7 +41,7 @@ public final class Glitter extends UsableItem implements Effect {
             val duration = jsonObject.get("duration").getAsDouble();
             val percent = jsonObject.get("percent").getAsDouble();
             HashMap<String, Integer> cost = context.deserialize(jsonObject.get("cost"), HashMap.class);
-            // todo: add duration
+
             return new Glitter(name, localizedName, description, wordDescription, cost, duration, percent);
         }
     }

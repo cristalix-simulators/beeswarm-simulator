@@ -15,6 +15,8 @@ import java.util.*;
 @RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class Field {
+    final Map<UUID, Double> boostPercent = new HashMap<>();
+
     final String name;
     final String localizedName;
     final FieldColor fieldColor;

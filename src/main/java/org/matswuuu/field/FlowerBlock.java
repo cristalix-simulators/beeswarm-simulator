@@ -7,6 +7,10 @@ import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.block.Block;
 
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
+
 @Getter
 @RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)
@@ -18,10 +22,7 @@ public class FlowerBlock {
     final Field.FlowerColor color;
     final int value;
 
-    @Setter
     long goo;
-    @Setter
-    double boostPercent;
 
     public Block getBlock() {
         return new Location(world, x, y, z).getBlock();

@@ -12,7 +12,7 @@ import java.util.concurrent.ConcurrentHashMap;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class EffectsManager {
     Map<String, EffectContainer> effects = new HashMap<>();
-    EffectsHud hud = new EffectsHud();
+    EffectsHud hud = new EffectsHud(this);
 
     public EffectsManager() {
         ModTransfer.registerChannel("bss:add_effect", this::addEffect);
@@ -37,6 +37,10 @@ public class EffectsManager {
 
     private void removeEffect(ModTransfer data) {
         val name = data.readString();
+        removeEffect(name);
+    }
+
+    public void removeEffect(String name) {
         val container = effects.get(name);
 
         effects.remove(name);

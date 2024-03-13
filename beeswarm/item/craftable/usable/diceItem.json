@@ -4,6 +4,7 @@
     "localizedName": "игральная кость",
     "description": "",
     "wordDescription": "При использовании дает 100% к пыльце на случайном поле",
+    "duration": 900,
     "percent": 1.0,
     "cost": {
       "blue_extract": 1,
@@ -16,6 +17,7 @@
     "localizedName": "гладкие кости",
     "description": "",
     "wordDescription": "При использовании дает 200% к пыльце на случайном поле",
+    "duration": 900,
     "percent": 2.0,
     "cost": {
       "field_dice": 3,
@@ -28,6 +30,7 @@
     "localizedName": "нечестные кости",
     "description": "",
     "wordDescription": "При использовании дает 300% к пыльце на случайном поле",
+    "duration": 900,
     "percent": 3.0,
     "cost": {
       "smooth_dice": 3,

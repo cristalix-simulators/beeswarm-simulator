@@ -7,5 +7,5 @@ public interface EffectManager {
 
     EffectContainer update(EffectContainer container, User user);
 
-    void remove(User user, Effect effect);
+    void remove(EffectContainer container, User user);
 }
