@@ -14,6 +14,12 @@ import org.matswuuu.annotations.Manager;
 import org.matswuuu.item.AbstractItem;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.item.shopitem.ShopItem;
+import org.matswuuu.item.shopitem.armor.ArmorItem;
+import org.matswuuu.item.shopitem.armor.ArmorManager;
+import org.matswuuu.item.shopitem.sprinkler.Sprinkler;
+import org.matswuuu.item.shopitem.sprinkler.SprinklerManager;
+import org.matswuuu.item.shopitem.tool.Tool;
+import org.matswuuu.item.shopitem.tool.ToolManager;
 import org.matswuuu.structures.WorldsManager;
 import org.matswuuu.user.User;
 import org.matswuuu.user.UserManager;
@@ -34,14 +40,21 @@ public final class ShopManager {
     WorldsManager worldsManager;
     UserManager userManager;
     ItemManager itemManager;
+    ArmorManager armorManager;
+    ToolManager toolManager;
+    SprinklerManager sprinklerManager;
     Map<String, Shop> shops = new HashMap<>();
 
     @Inject
     public ShopManager(WorldsManager worldsManager, UserManager userManager,
-                       ItemManager itemManager) {
+                       ItemManager itemManager, ArmorManager armorManager,
+                       ToolManager toolManager, SprinklerManager sprinklerManager) {
         this.worldsManager = worldsManager;
         this.userManager = userManager;
         this.itemManager = itemManager;
+        this.armorManager = armorManager;
+        this.toolManager = toolManager;
+        this.sprinklerManager = sprinklerManager;
 
         List<Shop> gsonList = GsonUtility.getGsonList("shop/shop.json");
         for (val g : gsonList) {
@@ -174,7 +187,11 @@ public final class ShopManager {
     }
 
     public void equip(ShopItem item, User user) {
-
+        switch (item.getClass()) {
+            case ArmorItem.class -> armorManager.equip(item, user);
+            case Tool.class -> toolManager.equip(item, user);
+            case Sprinkler.class -> sprinklerManager.equip(item, user);
+        }
     }
 
     public void unequip(ShopItem item, User user) {

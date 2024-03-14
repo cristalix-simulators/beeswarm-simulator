@@ -24,18 +24,15 @@ import java.util.Map;
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
 public class ArmorItem extends ShopItem {
     long capacity;
-    User.Equipment part;
 
     public ArmorItem(String name, String localizedName, String description, String wordDescription,
                      String shop, long price, int[] loc, long capacity, User.Equipment part,
                      Map<String, Integer> shopCost, Map<Stats, Double> stats) {
-        super(name, localizedName, description, wordDescription, shop, price, loc, shopCost, stats);
+        super(name, localizedName, description, wordDescription, shop, price, loc, shopCost, stats, part);
         this.capacity = capacity;
-        this.part = part;
     }
 
     @GsonDeserializer(clazz = ArmorItem.class, files = {"hat", "bag", "belt", "boots"})
-    @SuppressWarnings("unchecked")
     public static class Deserializer implements JsonDeserializer<ArmorItem> {
         @Override
         public ArmorItem deserialize(JsonElement json, Type type,

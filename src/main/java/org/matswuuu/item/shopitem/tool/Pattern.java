@@ -1,10 +1,15 @@
 package org.matswuuu.item.shopitem.tool;
 
+import lombok.AccessLevel;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.Location;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.entity.Player;
+import org.checkerframework.checker.units.qual.A;
 import org.matswuuu.utils.Utils;
 
 import java.util.HashSet;
@@ -14,7 +19,7 @@ import java.util.Set;
 public interface Pattern {
     Set<Location> getBlocks(int patches, Player player);
 
-    default Set<Location> line(int patches, Player player) {
+    static Set<Location> line(int patches, Player player) {
         var yaw = (int) player.getEyeLocation().getYaw() + 45;
 
         if (yaw < 0) yaw += 360;
@@ -40,7 +45,7 @@ public interface Pattern {
         return locs;
     }
 
-    default Set<Location> surround(int patches, Player player) {
+    static Set<Location> surround(int patches, Player player) {
         val diameter = Math.sqrt(patches);
         int radius = ((int) diameter - 1) / 2;
 
@@ -60,5 +65,16 @@ public interface Pattern {
         }
 
         return locs;
+    }
+
+    @Getter
+    @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+    @AllArgsConstructor
+    enum PatternEnum {
+        LINE(Pattern::line),
+        SURROUND(Pattern::surround)
+        ;
+
+        Pattern pattern;
     }
 }

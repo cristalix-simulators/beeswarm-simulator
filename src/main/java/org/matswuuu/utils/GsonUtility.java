@@ -84,7 +84,7 @@ public class GsonUtility {
 
     @SuppressWarnings("unchecked")
     public <T> List<T> getGsonList(File file) {
-        Bukkit.getLogger().info("file initialization: " + file.getName());
+        Bukkit.getLogger().info("§dfile initialization: " + file.getName());
 
         try (val is = new FileInputStream(file)) {
             val json = IOUtils.toString(is, StandardCharsets.UTF_8);

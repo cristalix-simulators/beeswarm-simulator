@@ -12,6 +12,7 @@ import org.matswuuu.annotations.GsonDeserializer;
 import org.matswuuu.item.shopitem.ShopItem;
 import org.matswuuu.user.Badge;
 import org.matswuuu.user.Stats;
+import org.matswuuu.user.User;
 
 import java.lang.reflect.Type;
 import java.util.*;
@@ -32,7 +33,7 @@ public class Sprinkler extends ShopItem {
                      long price, int[] loc, int count, int radius, int power,
                      int rate, Badge badge, Material material) {
         super(name, localizedName, description, wordDescription, shop, price, loc,
-                new HashMap<>(), new EnumMap<>(Stats.class));
+                new HashMap<>(), new EnumMap<>(Stats.class), User.Equipment.SPRINKLER);
         this.count = count;
         this.radius = radius;
         this.power = power;

@@ -18,6 +18,8 @@ import org.matswuuu.annotations.GsonDeserializer;
 import org.matswuuu.annotations.Manager;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.item.ItemManager;
+import org.matswuuu.item.shopitem.ShopItem;
+import org.matswuuu.item.shopitem.tool.Tool;
 import org.matswuuu.user.Badge;
 import org.matswuuu.user.User;
 import org.matswuuu.user.UserManager;
@@ -33,14 +35,16 @@ import java.util.*;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class SprinklerManager {
+    BeeSwarm beeSwarm;
     UserManager userManager;
     ItemManager itemManager;
     FieldManager fieldManager;
     Map<Sprinkler, Map<UUID, List<Block>>> active = new HashMap<>();
 
     @Inject
-    public SprinklerManager(UserManager userManager, ItemManager itemManager,
-                            FieldManager fieldManager) {
+    public SprinklerManager(BeeSwarm beeSwarm, UserManager userManager,
+                            ItemManager itemManager, FieldManager fieldManager) {
+        this.beeSwarm = beeSwarm;
         this.userManager = userManager;
         this.itemManager = itemManager;
         this.fieldManager = fieldManager;
@@ -49,7 +53,7 @@ public class SprinklerManager {
         for (val s : sprinklers)
             active.put(s, new HashMap<>());
 
-        new SprinklerExecutor().runTaskTimer(BeeSwarm.instance, 0, 20);
+        new SprinklerExecutor().runTaskTimer(beeSwarm, 0, 20);
 
         ModTransfer.registerChannel("bss:place_sprinkler", (p, data) -> use(p));
     }
@@ -112,6 +116,22 @@ public class SprinklerManager {
             remove(sprinkler, block, player);
 
         map.remove(uuid);
+    }
+
+    public void equip(ShopItem item, User user) {
+        val tool = (Sprinkler) item;
+        user.getEquipment().put(User.Equipment.SPRINKLER, tool);
+
+        val player = user.getPlayer();
+        val inventory = player.getInventory();
+        val itemStack = tool.getItemStack();
+
+        for (int i = 0; i < 9; i++)
+            inventory.setItem(i, itemStack);
+
+        new ModTransfer()
+                .writeDouble(tool.getCooldown())
+                .send("bss:update_cooldown", player);
     }
 
     @FieldDefaults(level = AccessLevel.PRIVATE)

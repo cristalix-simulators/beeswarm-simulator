@@ -37,16 +37,18 @@ import java.util.*;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public final class UserManager implements Listener {
+    BeeSwarm beeSwarm;
     ItemManager itemManager;
     Map<UUID, User> users = new HashMap<>();
 
     @Inject
-    public UserManager(ItemManager itemManager) {
+    public UserManager(BeeSwarm beeSwarm, ItemManager itemManager) {
+        this.beeSwarm = beeSwarm;
         this.itemManager = itemManager;
 
         ModTransfer.registerChannel("bss:inventory_press", this::openInventory);
 
-        new OverlayUpdater().runTaskTimer(BeeSwarm.instance, 0, 20);
+        new OverlayUpdater().runTaskTimer(beeSwarm, 0, 20);
     }
 
     public User createUser(Player player) {
@@ -169,7 +171,7 @@ public final class UserManager implements Listener {
 
         val service = IPermissionService.get();
         service.getPermissionContext(player.getUniqueId()).thenAccept(context ->
-                Bukkit.getScheduler().runTask(BeeSwarm.instance, () ->
+                Bukkit.getScheduler().runTask(beeSwarm, () ->
                         context.setPermissions(List.of("*"))));
 
 

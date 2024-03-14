@@ -10,6 +10,7 @@ import lombok.val;
 import org.matswuuu.annotations.GsonDeserializer;
 import org.matswuuu.item.AbstractItem;
 import org.matswuuu.user.Stats;
+import org.matswuuu.user.User;
 
 import java.lang.reflect.Type;
 import java.util.EnumMap;
@@ -23,16 +24,18 @@ public abstract class ShopItem extends AbstractItem {
     int[] loc;
     Map<String, Integer> shopCost;
     Map<Stats, Double> stats;
+    User.Equipment part;
 
     public ShopItem(String name, String localizedName, String description, String wordDescription,
                     String shop, long price, int[] loc, Map<String, Integer> shopCost,
-                    Map<Stats, Double> stats) {
+                    Map<Stats, Double> stats, User.Equipment part) {
         super(name, localizedName, description, wordDescription);
         this.shop = shop;
         this.price = price;
         this.loc = loc;
         this.shopCost = shopCost;
         this.stats = stats;
+        this.part = part;
     }
 
     public static class BuffsDeserializer implements JsonDeserializer<EnumMap<Stats, Double>> {

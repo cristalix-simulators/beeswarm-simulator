@@ -16,33 +16,32 @@ import org.matswuuu.user.UserManager;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.function.BiConsumer;
+import java.util.function.Consumer;
 
-@RepeatingTask(period = 20)
-@Manager
-@Singleton
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor = @__(@Inject))
-public class EffectTimerManager extends BukkitRunnable {
+@RequiredArgsConstructor
+public final class EffectTimer extends BukkitRunnable {
     UserManager userManager;
+    BiConsumer<EffectContainer, User> consumer;
 
     @Override
     public void run() {
         val users = userManager.getUsers().values();
 
         for (val u : users) {
-            val effectsCollection = u.getEffects().values();
+            val iterator = u.getEffects().values().iterator();
 
-            for (val e : effectsCollection) {
+            while (iterator.hasNext()) {
+                val e = iterator.next();
                 val effect = e.getEffect();
                 val name = effect.getName();
                 val effects = u.getEffects();
                 val container = effects.get(name);
 
                 val current = System.currentTimeMillis();
-                if (e.getTime() < current - effect.getDuration() * 1_000L) {
-                    u.getEffects().remove(name);
-                }
+                if (e.getTime() < current - effect.getDuration() * 1_000L)
+                    consumer.accept(container, u);
             }
         }
     }

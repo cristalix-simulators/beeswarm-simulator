@@ -9,11 +9,12 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerChangedWorldEvent;
+import org.matswuuu.BeeSwarm;
 import org.matswuuu.annotations.Manager;
 import org.matswuuu.effect.Effect;
 import org.matswuuu.effect.EffectContainer;
 import org.matswuuu.effect.EffectManager;
-import org.matswuuu.effect.EffectTimerManager;
+import org.matswuuu.effect.EffectTimer;
 import org.matswuuu.field.Field;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.item.craftable.usable.fieldboost.glitter.Glitter;
@@ -26,20 +27,21 @@ import ru.cristalix.wada.util.ModTransfer;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public final class FieldEffectManager implements EffectManager, Listener {
+    BeeSwarm beeSwarm;
     UserManager userManager;
     WorldsManager worldsManager;
     FieldManager fieldManager;
-    EffectTimerManager effectTimerManager;
 
     @Inject
-    public FieldEffectManager(UserManager userManager, WorldsManager worldsManager,
-                              FieldManager fieldManager, EffectTimerManager effectTimerManager) {
+    public FieldEffectManager(BeeSwarm beeSwarm, UserManager userManager,
+                              WorldsManager worldsManager, FieldManager fieldManager) {
+        this.beeSwarm = beeSwarm;
         this.userManager = userManager;
         this.worldsManager = worldsManager;
         this.fieldManager = fieldManager;
-        this.effectTimerManager = effectTimerManager;
 
-        effectTimerManager.getConsumers().add(this::remove);
+        new EffectTimer(userManager, this::remove)
+                .runTaskTimer(beeSwarm, 0, 20);
     }
 
     @Override

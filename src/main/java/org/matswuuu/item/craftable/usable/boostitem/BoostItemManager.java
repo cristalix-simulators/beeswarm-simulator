@@ -14,7 +14,7 @@ import org.matswuuu.annotations.Manager;
 import org.matswuuu.effect.Effect;
 import org.matswuuu.effect.EffectContainer;
 import org.matswuuu.effect.EffectManager;
-import org.matswuuu.effect.EffectTimerManager;
+import org.matswuuu.effect.EffectTimer;
 import org.matswuuu.item.AbstractItem;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.user.User;
@@ -30,21 +30,22 @@ import java.util.function.Consumer;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public final class BoostItemManager implements EffectManager {
+    BeeSwarm beeSwarm;
     UserManager userManager;
     ItemManager itemManager;
-    EffectTimerManager effectTimerManager;
 
     @Inject
-    public BoostItemManager(UserManager userManager, ItemManager itemManager,
-                            EffectTimerManager effectTimerManager) {
+    public BoostItemManager(BeeSwarm beeSwarm, UserManager userManager,
+                            ItemManager itemManager) {
+        this.beeSwarm = beeSwarm;
         this.userManager = userManager;
         this.itemManager = itemManager;
-        this.effectTimerManager = effectTimerManager;
 
         ModTransfer.registerChannel(BoostItem.CHANNEL, (p, data) ->
                 use(itemManager.getItem(data.readString()), p));
 
-        effectTimerManager.getConsumers().add(this::remove);
+        new EffectTimer(userManager, this::remove)
+                .runTaskTimer(beeSwarm, 0, 20);
     }
 
     @Override
@@ -81,7 +82,7 @@ public final class BoostItemManager implements EffectManager {
                 val k = e.getKey();
                 val v = e.getValue();
 
-                stats.replace(k, stats.get(k) + v);
+                stats.merge(k, v, Double::sum);
             }
         }
 
@@ -98,7 +99,7 @@ public final class BoostItemManager implements EffectManager {
             val k = e.getKey();
             val v = e.getValue();
 
-            stats.replace(k, stats.get(k) - v);
+            stats.merge(k, -v, Double::sum);
         }
 
         val name = effect.getName();

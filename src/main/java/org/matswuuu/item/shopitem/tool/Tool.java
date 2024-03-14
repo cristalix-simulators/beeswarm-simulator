@@ -14,6 +14,7 @@ import org.bukkit.inventory.ItemStack;
 import org.matswuuu.annotations.GsonDeserializer;
 import org.matswuuu.item.shopitem.ShopItem;
 import org.matswuuu.user.Stats;
+import org.matswuuu.user.User;
 import org.matswuuu.utils.GsonUtility;
 import ru.cristalix.core.item.ItemModifier;
 
@@ -26,15 +27,15 @@ import java.util.*;
 public class Tool extends ShopItem {
     int patches;
     int pollen;
-    String pattern;
+    Pattern pattern;
     double cooldown;
 
     ItemStack itemStack;
 
     public Tool(String name, String localizedName, String description, String wordDescription,
                 String shop, long price, int[] loc, Map<String, Integer> shopCost,
-                Map<Stats, Double> stats, int patches, int pollen, String pattern, double cooldown) {
-        super(name, localizedName, description, wordDescription, shop, price, loc, shopCost, stats);
+                Map<Stats, Double> stats, int patches, int pollen, Pattern pattern, double cooldown) {
+        super(name, localizedName, description, wordDescription, shop, price, loc, shopCost, stats, User.Equipment.TOOL);
         this.patches = patches;
         this.pollen = pollen;
         this.pattern = pattern;
@@ -66,7 +67,8 @@ public class Tool extends ShopItem {
             val patches = jsonObject.get("patches").getAsInt();
             val pollen = jsonObject.get("pollen").getAsInt();
             val cooldown = jsonObject.get("cooldown").getAsDouble();
-            val pattern = jsonObject.get("pattern").getAsString();
+            val pattern = Pattern.PatternEnum.valueOf(
+                    jsonObject.get("pattern").getAsString()).getPattern();
             int[] loc = context.deserialize(jsonObject.get("loc"), int[].class);
 
             Map<Stats, Double> buffs = GsonUtility.getGson(jsonObject.get("buffs"),

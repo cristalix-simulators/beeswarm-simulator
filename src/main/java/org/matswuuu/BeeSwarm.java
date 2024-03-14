@@ -30,15 +30,12 @@ import java.util.function.Consumer;
 
 public class BeeSwarm extends JavaPlugin {
     public static final String CONFIG_PATH = "beeswarm/";
-    public static BeeSwarm instance;
 
-    private static final Reflections reflections = new Reflections(
+    private final Reflections reflections = new Reflections(
             "org.matswuuu", Scanners.FieldsAnnotated, Scanners.TypesAnnotated);
 
     @Override
     public void onEnable() {
-        instance = this;
-
         val wada = Wada.initialize(this);
         wada.getModLoader().loadModsFromFolder(true);
 
@@ -55,7 +52,7 @@ public class BeeSwarm extends JavaPlugin {
         registerCommands();
         startThreads();
 
-        new GuiceInjector();
+        new GuiceInjector(this);
     }
 
     private void registerCommands() {
@@ -88,7 +85,7 @@ public class BeeSwarm extends JavaPlugin {
     todo:
         mobs + bosses,
         sprouts,
-         amulets,
+        amulets,
         boards,
         quests,
         badges,
