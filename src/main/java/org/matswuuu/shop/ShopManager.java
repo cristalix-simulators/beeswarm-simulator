@@ -58,6 +58,15 @@ public final class ShopManager {
 
         List<Shop> gsonList = GsonUtility.getGsonList("shop/shop.json");
         for (val g : gsonList) {
+            val items = itemManager.getItems().values().stream()
+                    .filter(i -> i instanceof ShopItem)
+                    .filter(i -> ((ShopItem) i).getShop().equals(g.getName()))
+                    .collect(Collectors.toSet());
+
+            val sortedItems = itemManager.sortItems(items);
+            for (val i : sortedItems)
+                g.getItems().add((ShopItem) i);
+
             createNpc(g);
             shops.put(g.getName(), g);
         }
@@ -86,19 +95,10 @@ public final class ShopManager {
         return shops.get(name);
     }
 
-    public List<AbstractItem> getItems(Shop shop) {
-        val items = itemManager.getItems().values().stream()
-                .filter(i -> i instanceof ShopItem)
-                .filter(i -> ((ShopItem) i).getShop().equals(shop.getName()))
-                .collect(Collectors.toSet());
-
-        return itemManager.sortItems(items);
-    }
-
     public void open(Shop shop, Player player, int index) {
         val user = userManager.getUser(player);
 
-        val shopItems = getItems(shop);
+        val shopItems = shop.getItems();
         val item = (ShopItem) shopItems.get(index);
 
         val loc = item.getLoc();
@@ -135,7 +135,7 @@ public final class ShopManager {
     }
 
     public void scroll(Shop shop, Player player, int index) {
-        val shopItems = getItems(shop);
+        val shopItems = shop.getItems();
 
         val size = shopItems.size();
         if (index == size) open(shop, player, 0);
@@ -144,7 +144,7 @@ public final class ShopManager {
     }
 
     public void buy(Shop shop, Player player, int index) {
-        val shopItems = getItems(shop);
+        val shopItems = shop.getItems();
 
         val user = userManager.getUser(player);
         val items = user.getItems();
@@ -187,10 +187,11 @@ public final class ShopManager {
     }
 
     public void equip(ShopItem item, User user) {
-        switch (item.getClass()) {
-            case ArmorItem.class -> armorManager.equip(item, user);
-            case Tool.class -> toolManager.equip(item, user);
-            case Sprinkler.class -> sprinklerManager.equip(item, user);
+        switch (item.getPart()) {
+            case HAT: case BAG: case BELT: case BOOTS:
+                armorManager.equip(item, user);
+            case TOOL: toolManager.equip(item, user);
+            case SPRINKLER: sprinklerManager.equip(item, user);
         }
     }
 

@@ -6,13 +6,13 @@ import java.util.EnumMap;
 import java.util.Map;
 
 public interface Effect {
-    String name = "";
+    String effectName = "";
     Map<Stats, Double> buffs = new EnumMap<>(Stats.class);
     double duration = 0;
     int max = 0;
 
-    default String getName() {
-        return name;
+    default String getEffectName() {
+        return effectName;
     }
 
     default Map<Stats, Double> getBuffs() {

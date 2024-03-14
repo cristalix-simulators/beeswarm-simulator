@@ -185,9 +185,6 @@ public final class UserManager implements Listener {
         val uuid = player.getUniqueId();
 
         users.remove(uuid);
-
-        //  val sprinkler = (Sprinkler) user.getEquipment().get(User.Equipment.SPRINKLER);
-        //  if (sprinkler != null) sprinkler.removeAll(user);
     }
 
     public class OverlayUpdater extends BukkitRunnable {

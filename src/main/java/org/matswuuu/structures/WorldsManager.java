@@ -15,9 +15,11 @@ import org.bukkit.event.player.PlayerChangedWorldEvent;
 import org.matswuuu.annotations.EventListener;
 import org.matswuuu.annotations.Manager;
 import org.matswuuu.events.PlayerBeeSwarmLoaded;
+import org.matswuuu.shop.Shop;
 import org.matswuuu.structures.booster.Booster;
 import org.matswuuu.structures.converter.InstantConverter;
 import org.matswuuu.user.UserManager;
+import org.matswuuu.utils.GsonUtility;
 import ru.cristalix.wada.util.ModTransfer;
 
 import java.io.File;
@@ -34,26 +36,20 @@ import static org.matswuuu.BeeSwarm.CONFIG_PATH;
 @Singleton
 public final class WorldsManager implements Listener {
     private final UserManager userManager;
-    private final Map<String, LocationWorld> worlds = new HashMap<>();
+    private final Map<String, LocationWorld> worlds = new LinkedHashMap<>();
 
     @Inject
     public WorldsManager(UserManager userManager) {
         this.userManager = userManager;
 
-        try (val is = new FileInputStream(new File(CONFIG_PATH,"worlds.json"))) {
-            val json = IOUtils.toString(is, StandardCharsets.UTF_8);
-            val gson = new GsonBuilder()
-                    .registerTypeAdapter(Booster.class, new Booster.Deserializer())
-                    .registerTypeAdapter(InstantConverter.class, new InstantConverter.Deserializer())
-                    .registerTypeAdapter(LocationWorld.class, new LocationWorld.Deserializer())
-                    .create();
-            val array = (JsonArray) gson.fromJson(json, JsonArray.class);
+        List<LocationWorld> gsonList = GsonUtility.getGsonList("worlds.json");
+        for (val g : gsonList)
+            worlds.put(g.getWorldName(), g);
 
-            for (val l : array) {
-                val locationWorld = gson.fromJson(l, LocationWorld.class);
-                worlds.put(locationWorld.getWorldName(), locationWorld);
-            }
-        } catch (IOException ignore) {}
+        ModTransfer.registerChannel("bss:tp_world", (p, data) -> {
+            val w = worlds.get(data.readString());
+            p.teleport(w.getSpawn());
+        });
     }
 
     private void loadStructures(Player player) {
@@ -123,5 +119,16 @@ public final class WorldsManager implements Listener {
         val player = event.getPlayer();
 
         loadStructures(player);
+
+        val outData = new ModTransfer();
+        val values = worlds.values();
+
+        for (val w : values) {
+            outData.writeString(w.getWorldName());
+            outData.writeString(w.getWorldName());
+            outData.writeString(w.getLocalizedName());
+        }
+
+        outData.send("bss:load_worlds_gui");
     }
 }

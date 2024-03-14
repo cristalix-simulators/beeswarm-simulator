@@ -6,6 +6,7 @@ import dev.xdark.clientapi.gui.ingame.InventorySurvivalScreen;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.val;
+import org.matswuuu.hud.selection.Selection;
 import org.matswuuu.structure.Structure;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.CarvedRectangle;
@@ -16,6 +17,7 @@ import ru.cristalix.enginex.util.Palette;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.V3;
 
+import java.util.LinkedList;
 import java.util.Map;
 import java.util.UUID;
 
@@ -23,6 +25,7 @@ import java.util.UUID;
 @Getter
 public class BindManager {
     public static Map.Entry<UUID, Structure> structure;
+    Selection worldSelection;
 
     public BindManager() {
         for (int i = 1; i <= 5; i++) createBind(i);
@@ -31,6 +34,9 @@ public class BindManager {
             switch (event.getKey()) {
                 case 2: // 1
                     new ModTransfer().send("bss:place_sprinkler");
+                    break;
+                case 3: // 2
+                    worldSelection.open();
                     break;
                 case 18: // E
                     openInventory();
@@ -49,6 +55,20 @@ public class BindManager {
                 event.setCancelled(true);
                 openInventory();
             }
+        });
+
+        ModTransfer.registerChannel("bss:load_worlds_gui", data -> {
+            val names = new LinkedList<String>();
+            val labels = new LinkedList<String>();
+            val descriptions = new LinkedList<String>();
+
+            while (data.isReadable()) {
+                names.add(data.readString());
+                labels.add(data.readString());
+                descriptions.add(data.readString());
+            }
+
+            worldSelection = new Selection(names, labels, descriptions);
         });
     }
 

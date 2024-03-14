@@ -2,6 +2,10 @@ package org.matswuuu;
 
 
 import gg.cristalix.particle.system.ParticleSystem;
+import lombok.AccessLevel;
+import lombok.experimental.FieldDefaults;
+import lombok.val;
+import org.matswuuu.hud.selection.Selection;
 import org.matswuuu.inventory.Inventory;
 import org.matswuuu.structure.StructureManager;
 import org.matswuuu.structure.blender.BlenderCraft;
@@ -17,8 +21,12 @@ import org.matswuuu.particle.Particle;
 import org.matswuuu.shop.Shop;
 import ru.cristalix.clientapi.JavaMod;
 
+import ru.cristalix.enginex.element.AbstractElement;
 import ru.cristalix.enginex.util.ModTransfer;
 
+import java.util.LinkedList;
+
+@FieldDefaults(level = AccessLevel.PRIVATE)
 public class Mod extends JavaMod {
     @Override
     public void onLoad() {}

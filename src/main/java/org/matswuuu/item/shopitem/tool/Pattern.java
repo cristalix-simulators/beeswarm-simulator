@@ -26,7 +26,7 @@ public interface Pattern {
         else if (yaw > 360) yaw -= 360;
 
         val dir = yaw / 90;
-        BlockFace face = switch (dir) {
+        val face = switch (dir) {
             case 0 -> BlockFace.SOUTH;
             case 1 -> BlockFace.WEST;
             case 2 -> BlockFace.NORTH;

@@ -55,16 +55,17 @@ public final class FieldEffectManager implements EffectManager, Listener {
     @Override
     public void remove(EffectContainer container, User user) {
         val fContainer = ((FieldEffectContainer) container);
-        val name = fContainer.getEffect().getName();
+        val effectName = fContainer.getEffect().getEffectName();
         val player = user.getPlayer();
         val effects = user.getEffects();
-        effects.remove(name);
+
+        effects.remove(effectName);
 
         val field = fContainer.getField();
         field.getBoostPercent().remove(user.getUuid());
 
         new ModTransfer()
-                .writeString(name)
+                .writeString(effectName)
                 .send("bss:remove_effect", player);
 
         removeParticles(field, player);
@@ -74,19 +75,19 @@ public final class FieldEffectManager implements EffectManager, Listener {
         val player = user.getPlayer();
         val percent = fieldBoostItem.getPercent();
         val duration = fieldBoostItem.getDuration();
-        val name = fieldBoostItem.getName();
+        val effectName = fieldBoostItem.getEffectName();
 
         val effects = user.getEffects();
-        val container = effects.get(name);
+        val container = effects.get(effectName);
         if (container != null)
             remove(container, user);
 
-        effects.put(name, new FieldEffectContainer(fieldBoostItem, field));
+        effects.put(effectName, new FieldEffectContainer(fieldBoostItem, field));
 
         field.getBoostPercent().put(user.getUuid(), percent);
 
         new ModTransfer()
-                .writeString(fieldBoostItem.getName())
+                .writeString(fieldBoostItem.getEffectName())
                 .writeString(field.getName() + "_field")
                 .writeInt((int) (percent * 100))
                 .writeDouble(duration)

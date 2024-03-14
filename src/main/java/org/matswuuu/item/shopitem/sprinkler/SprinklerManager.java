@@ -12,6 +12,9 @@ import me.func.mod.Anime;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.BeeSwarm;
 import org.matswuuu.annotations.GsonDeserializer;
@@ -34,7 +37,7 @@ import java.util.*;
 @Manager
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class SprinklerManager {
+public class SprinklerManager implements Listener {
     BeeSwarm beeSwarm;
     UserManager userManager;
     ItemManager itemManager;
@@ -80,7 +83,9 @@ public class SprinklerManager {
         val sprinklers = active.get(sprinkler);
         val blocks = sprinklers.get(uuid);
         if (blocks == null)
-            sprinklers.put(uuid, List.of(block));
+            sprinklers.put(uuid, new ArrayList<>(){{
+                add(block);
+            }});
         else {
             for (val b : blocks) {
                 if (b.getLocation().distanceSquared(block.getLocation()) < 49) {
@@ -119,19 +124,19 @@ public class SprinklerManager {
     }
 
     public void equip(ShopItem item, User user) {
-        val tool = (Sprinkler) item;
-        user.getEquipment().put(User.Equipment.SPRINKLER, tool);
+        val sprinkler = (Sprinkler) item;
+        removeAll(sprinkler, user.getPlayer());
 
-        val player = user.getPlayer();
-        val inventory = player.getInventory();
-        val itemStack = tool.getItemStack();
+        user.getEquipment().put(User.Equipment.SPRINKLER, sprinkler);
+    }
 
-        for (int i = 0; i < 9; i++)
-            inventory.setItem(i, itemStack);
+    @EventHandler
+    public void onPlayerQuit(PlayerQuitEvent event) {
+        val player = event.getPlayer();
+        val user = userManager.getUser(player);
 
-        new ModTransfer()
-                .writeDouble(tool.getCooldown())
-                .send("bss:update_cooldown", player);
+        val sprinkler = (Sprinkler) user.getEquipment().get(User.Equipment.SPRINKLER);
+        if (sprinkler != null) removeAll(sprinkler, player);
     }
 
     @FieldDefaults(level = AccessLevel.PRIVATE)

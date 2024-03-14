@@ -4,7 +4,7 @@
     "localizedName": "начальная",
     "spawn": [0, 102, 0],
     "structures": {
-      "instant_converters": [
+      "instantConverter": [
         {
           "loc": [3, 101, 3]
         }
@@ -16,7 +16,7 @@
     "localizedName": "локация за 5 пчел",
     "spawn": [0, 102, 0],
     "structures": {
-      "boosters": [
+      "booster": [
         {
           "loc": [3, 101, 3],
           "color": "RED"
@@ -33,7 +33,7 @@
     "localizedName": "локация за 10 пчел",
     "spawn": [0, 102, 0],
     "structures": {
-      "instant_converters": [
+      "instantConverter": [
         {
           "loc": [3, 101, 3]
         }
@@ -55,12 +55,12 @@
     "localizedName": "локация за 25 пчел",
     "spawn": [0, 102, 0],
     "structures": {
-      "instant_converters": [
+      "instantConverter": [
         {
           "loc": [3, 101, 3]
         }
       ],
-      "boosters": [
+      "booster": [
         {
           "loc": [6, 101, 6],
           "color": "OTHER"

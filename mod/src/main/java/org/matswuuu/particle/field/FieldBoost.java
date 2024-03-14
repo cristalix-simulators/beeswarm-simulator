@@ -82,7 +82,7 @@ public class FieldBoost {
 
         val zone = new CubeParticleZone(new V3(x, 1, z));
         val mid = new V3((double) (x1 + x2) / 2, y, (double) (z1 + z2) / 2);
-        val amount = x * z;
+        val amount = x * z / 2;
 
         val field = new Field(particleSystem, zone, mid, amount);
         active.put(name, field);

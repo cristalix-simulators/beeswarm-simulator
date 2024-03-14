@@ -9,8 +9,11 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.matswuuu.annotations.GsonDeserializer;
+import org.matswuuu.item.shopitem.ShopItem;
 
 import java.lang.reflect.Type;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 @Getter
@@ -22,6 +25,7 @@ public class Shop {
     String world;
     int[] loc;
     UUID uuid;
+    List<ShopItem> items = new ArrayList<>();
 
     @GsonDeserializer(clazz = Shop.class, files = {"shop"})
     public static class Deserializer implements JsonDeserializer<Shop> {

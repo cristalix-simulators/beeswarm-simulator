@@ -5,7 +5,9 @@ import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import lombok.Getter;
 import lombok.val;
+import org.matswuuu.annotations.GsonDeserializer;
 import org.matswuuu.field.Field;
+import org.matswuuu.item.shopitem.tool.Tool;
 import org.matswuuu.structures.Structure;
 
 import java.lang.reflect.Type;
@@ -20,6 +22,7 @@ public class Booster extends Structure {
         this.color = color;
     }
 
+    @GsonDeserializer(clazz = Booster.class, files = {"booster"})
     public static class Deserializer implements JsonDeserializer<Booster> {
         @Override
         public Booster deserialize(JsonElement json, Type type,

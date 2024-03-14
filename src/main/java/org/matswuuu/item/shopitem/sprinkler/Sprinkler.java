@@ -20,7 +20,7 @@ import java.util.*;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class Sprinkler extends ShopItem {
-    static String shop = "sprinkler";
+    private final static String shop = "sprinkler_shop";
 
     int count;
     int radius;

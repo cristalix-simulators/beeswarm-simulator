@@ -7,8 +7,10 @@ import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.WorldCreator;
+import org.matswuuu.annotations.GsonDeserializer;
 import org.matswuuu.structures.booster.Booster;
 import org.matswuuu.structures.converter.InstantConverter;
+import org.matswuuu.utils.GsonUtility;
 
 import java.lang.reflect.Type;
 import java.util.*;
@@ -31,6 +33,7 @@ public class LocationWorld {
         this.spawn = new Location(world, x, y, z);
     }
 
+    @GsonDeserializer(clazz = LocationWorld.class, files = {"worlds"})
     public static class Deserializer implements JsonDeserializer<LocationWorld> {
         @Override
         public LocationWorld deserialize(JsonElement json, Type type,
@@ -45,19 +48,11 @@ public class LocationWorld {
             val structures = new HashMap<UUID, Structure>();
             if (jsonObject.has("structures")) {
                 val structuresJson = jsonObject.get("structures").getAsJsonObject();
+                val entries = structuresJson.entrySet();
 
-                val structuresNames = new HashMap<String, Class<?>>(){{
-                    put("boosters", Booster.class);
-                    put("instant_converters", InstantConverter.class);
-                }};
-
-                val structuresEntries = structuresJson.entrySet();
-                for (val e : structuresEntries) {
-                    val clazz = structuresNames.get(e.getKey());
-                    val array = e.getValue().getAsJsonArray();
-
-                    for (val j : array)
-                            structures.put(UUID.randomUUID(), context.deserialize(j, clazz));
+                for (val e : entries) {
+                    for (val v : e.getValue().getAsJsonArray())
+                        structures.put(UUID.randomUUID(), GsonUtility.getGson(v, e.getKey()));
                 }
             }
 

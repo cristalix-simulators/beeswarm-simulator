@@ -27,15 +27,14 @@ public final class EffectTimer extends BukkitRunnable {
 
     @Override
     public void run() {
-        val users = userManager.getUsers().values();
+        val users = new HashSet<>(userManager.getUsers().values());
 
         for (val u : users) {
-            val iterator = u.getEffects().values().iterator();
+            val effectsCollection = new HashSet<>(u.getEffects().values());
 
-            while (iterator.hasNext()) {
-                val e = iterator.next();
+            for (val e : effectsCollection) {
                 val effect = e.getEffect();
-                val name = effect.getName();
+                val name = effect.getEffectName();
                 val effects = u.getEffects();
                 val container = effects.get(name);
 

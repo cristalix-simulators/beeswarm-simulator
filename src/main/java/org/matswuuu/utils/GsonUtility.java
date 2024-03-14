@@ -78,6 +78,11 @@ public class GsonUtility {
         return gson.fromJson(json, tClass);
     }
 
+    @SuppressWarnings("unchecked")
+    public <T> T getGson(JsonElement json, String string) {
+        return (T) gson.fromJson(json, adapters.get(string));
+    }
+
     public <T> List<T> getGsonList(String json, Type type) {
         return gson.fromJson(json, type);
     }

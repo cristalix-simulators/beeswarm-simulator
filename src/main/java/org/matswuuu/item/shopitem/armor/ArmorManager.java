@@ -31,7 +31,6 @@ import java.util.Map;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
 public class ArmorManager implements ShopItemManager {
-    ShopManager shopManager;
     ItemManager itemManager;
 
     public void equip(ShopItem item, User user) {

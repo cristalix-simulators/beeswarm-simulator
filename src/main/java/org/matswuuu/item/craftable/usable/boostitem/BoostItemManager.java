@@ -51,7 +51,7 @@ public final class BoostItemManager implements EffectManager {
     @Override
     public void execute(User user, Effect effect) {
         val effects = user.getEffects();
-        val name = effect.getName();
+        val name = effect.getEffectName();
 
         effects.computeIfPresent(name, (k, v) -> update(v, user));
         effects.computeIfAbsent(name, k -> update(new EffectContainer(effect), user));
@@ -102,7 +102,7 @@ public final class BoostItemManager implements EffectManager {
             stats.merge(k, -v, Double::sum);
         }
 
-        val name = effect.getName();
+        val name = effect.getEffectName();
         val effects = user.getEffects();
         effects.remove(name);
 
