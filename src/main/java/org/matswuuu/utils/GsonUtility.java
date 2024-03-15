@@ -83,29 +83,38 @@ public class GsonUtility {
         return (T) gson.fromJson(json, adapters.get(string));
     }
 
+    public JsonArray getGsonArray(File file) {
+        Bukkit.getLogger().info("§dfile initialization: " + file.getName());
+
+        try (val is = new FileInputStream(file)) {
+            val json = IOUtils.toString(is, StandardCharsets.UTF_8);
+
+            return gson.fromJson(json, JsonArray.class);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public JsonArray getGsonArray(String fileName) {
+        return getGsonArray(new File(CONFIG_PATH, fileName));
+    }
+
     public <T> List<T> getGsonList(String json, Type type) {
         return gson.fromJson(json, type);
     }
 
     @SuppressWarnings("unchecked")
     public <T> List<T> getGsonList(File file) {
-        Bukkit.getLogger().info("§dfile initialization: " + file.getName());
+        val name = file.getName().replace(".json", "");
+        val type = adapters.get(name);
 
-        try (val is = new FileInputStream(file)) {
-            val json = IOUtils.toString(is, StandardCharsets.UTF_8);
-            val name = file.getName().replace(".json", "");
-            val type = adapters.get(name);
+        val list = new ArrayList<T>();
+        val jsonArray = getGsonArray(file);
 
-            val list = new ArrayList<T>();
-            val jsonArray = (JsonArray) gson.fromJson(json, JsonArray.class);
+        for (val j : jsonArray)
+            list.add((T) getGson(j, type));
 
-            for (val j : jsonArray)
-                list.add((T) getGson(j, type));
-
-            return list;
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
+        return list;
     }
 
     public <T> List<T> getGsonList(String fileName) {

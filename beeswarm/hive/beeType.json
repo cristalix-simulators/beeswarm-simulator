@@ -1,0 +1,14 @@
+[
+  {
+    "name": "basic",
+    "localizedName": "обычная",
+    "color": "COLORLESS",
+    "rarity": "COMMON",
+    "gatherAmount": 2,
+    "productionAmount": 20,
+    "damage": 1,
+    "giftedBonus": {
+      "POLLEN": 0.2
+    }
+  }
+]

@@ -59,56 +59,57 @@ public class SlotManager {
         new ModTransfer().send("bss:hide_all", player);
     }
 
-//    public void openSlot(Player player, ModTransfer data) {
-////        val user = userManager.getUser(player);
-////        val slotUUID = data.readUUID();
-////        val bee = beeManager.getBee(player, slotUUID);
-////
-////        val outData = new ModTransfer().writeUUID(slotUUID);
-////
-////        if (bee == null) {
-////            user.getItems().forEach((item, amount) -> {
-////                if ((item instanceof Egg)) {
-////                    outData.writeString(item.getTexture())
-////                            .writeString(item.getName())
-////                            .writeInt(amount);
-////                }
-////            });
-////
-////            outData.send("bss:empty_slot_open", player);
-////        } else {
-//////            outData.writeString(bee.getType().name())
-//////                    .writeString(bee.getType().getName())
-//////                    .writeInt(bee.getDamage())
-//////                    .writeInt(bee.getGatherAmount())
-//////                    .writeInt(bee.getProductionAmount())
-//////                    .writeInt(bee.getLevel())
-//////                    .writeDouble(bee.getBond())
-//////                    .writeBoolean(bee.isGifted());
-////
-////            user.getItems().forEach((item, amount) -> {
-////                if ((item instanceof Egg) || (item instanceof Treat)) {
-////                    outData.writeString(item.getTexture())
-////                            .writeString(item.getName())
-////                            .writeInt(amount);
-////                }
-////            });
-////
-////            outData.send("bss:open_slot", player);
-////        }
-//
-//
-//    public void useItem(Player player, ModTransfer data) {
-//        val slotUUID = data.readUUID();
-//        val texture = data.readString();
-//        val amount = data.readInt();
-//
-//        System.out.println(123);
-//
-//        val user = userManager.getUser(player);
-//        val bee = beeManager.getBee(player, slotUUID);
-//        val item  = itemManager.getItem(texture);
-//
+    public void openSlot(Player player, ModTransfer data) {
+        val user = userManager.getUser(player);
+        val slotUUID = data.readUUID();
+        val bee = beeManager.getBee(player, slotUUID);
+
+        val outData = new ModTransfer().writeUUID(slotUUID);
+
+        if (bee == null) {
+            user.getItems().forEach((item, amount) -> {
+                if ((item instanceof Egg)) {
+                    outData.writeString(item.getName())
+                            .writeString(item.getLocalizedName())
+                            .writeInt(amount);
+                }
+            });
+
+            outData.send("bss:empty_slot_open", player);
+        } else {
+            outData.writeString(bee.getName())
+                    .writeString(bee.getLocalizedName())
+                    .writeInt(bee.getDamage())
+                    .writeInt(bee.getGatherAmount())
+                    .writeInt(bee.getProductionAmount())
+                    .writeInt(bee.getLevel())
+                    .writeDouble(bee.getBond())
+                    .writeBoolean(bee.isGifted());
+
+            user.getItems().forEach((item, amount) -> {
+                if ((item instanceof Egg) || (item instanceof Treat)) {
+                    outData.writeString(item.getName())
+                            .writeString(item.getName())
+                            .writeInt(amount);
+                }
+            });
+
+            outData.send("bss:open_slot", player);
+        }
+    }
+
+
+    public void useItem(Player player, ModTransfer data) {
+        val slotUUID = data.readUUID();
+        val texture = data.readString();
+        val amount = data.readInt();
+
+        System.out.println(123);
+
+        val user = userManager.getUser(player);
+        val bee = beeManager.getBee(player, slotUUID);
+        val item  = itemManager.getItem(texture);
+
 //        if (item instanceof Treat) bee.feed((Treat) item, amount);
 //        else if (item instanceof Egg) {
 //            val type = ((Egg) item).hatch();
@@ -116,7 +117,7 @@ public class SlotManager {
 //            if (bee == null) beeManager.createBee();
 //            else bee.update(type);
 //        }
-//
-//        userManager.removeItem(user, item, amount);
-//    }
+
+        userManager.removeItem(user, item, amount);
+    }
 }

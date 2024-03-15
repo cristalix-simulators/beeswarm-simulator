@@ -48,6 +48,15 @@ public final class ItemManager {
         return items.get(name);
     }
 
+    public List<AbstractItem> getItems(List<String> names) {
+        val items = new ArrayList<AbstractItem>();
+
+        for (val name : names)
+            items.add(getItem(name));
+
+        return items;
+    }
+
     @SuppressWarnings("unchecked")
     public <T extends AbstractItem> List<T> getItems(Class<T> clazz) {
         return (List<T>) items.values().stream()
