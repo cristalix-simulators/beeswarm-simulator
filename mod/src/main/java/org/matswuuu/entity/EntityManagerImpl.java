@@ -1,0 +1,46 @@
+package org.matswuuu.entity;
+
+import dev.xdark.clientapi.entity.Entity;
+import dev.xdark.clientapi.entity.EntityArmorStand;
+import dev.xdark.clientapi.entity.EntityProvider;
+import dev.xdark.clientapi.world.World;
+import lombok.AccessLevel;
+import lombok.experimental.FieldDefaults;
+import lombok.val;
+import ru.cristalix.enginex.Enginex;
+import ru.cristalix.enginex.util.ModTransfer;
+
+import java.util.HashSet;
+import java.util.Set;
+
+@FieldDefaults(level = AccessLevel.PRIVATE)
+public class EntityManagerImpl {
+    final Set<AbstractEntity> entities = new HashSet<>();
+    World world = Enginex.getWorld();
+
+    public EntityManagerImpl() {
+        ModTransfer.registerChannel("bss:change_world", this::changeWorld);
+    }
+
+    public void spawnEntity(AbstractEntity abstractEntity) {
+        world.spawnEntity(abstractEntity.getEntity());
+        entities.add(abstractEntity);
+    }
+
+    public void removeEntity(AbstractEntity abstractEntity) {
+        world.removeEntity(abstractEntity.getEntity());
+        entities.remove(abstractEntity);
+    }
+
+    private void changeWorld(ModTransfer data) {
+        val newWorld = Enginex.getWorld();
+        for (val entity : entities) {
+            val e = entity.getEntity();
+
+            world.removeEntity(e);
+            newWorld.spawnEntity(e);
+        }
+
+        world = newWorld;
+    }
+}

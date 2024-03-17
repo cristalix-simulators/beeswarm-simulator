@@ -139,7 +139,7 @@ public final class WorldsManager implements Listener {
 
         new ModTransfer()
                 .writeString(playerWorld.getName())
-                .send("bss:world_changed", player);
+                .send("bss:change_world", player);
 
         val startWorld = worlds.get("start").getWorld();
         new ModTransfer()

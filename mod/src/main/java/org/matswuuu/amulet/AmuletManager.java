@@ -1,19 +1,15 @@
 package org.matswuuu.amulet;
 
-import dev.xdark.clientapi.ClientApi;
 import dev.xdark.clientapi.entity.EntityArmorStand;
-import dev.xdark.clientapi.entity.EntityPlayer;
 import dev.xdark.clientapi.entity.EntityProvider;
 import dev.xdark.clientapi.event.lifecycle.GameLoop;
-import dev.xdark.clientapi.event.render.RenderTickPre;
 import dev.xdark.clientapi.inventory.EntityEquipmentSlot;
-import dev.xdark.clientapi.item.Item;
-import dev.xdark.clientapi.item.ItemStack;
-import dev.xdark.clientapi.world.World;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import lombok.var;
+import org.matswuuu.entity.EntityManager;
+import org.matswuuu.entity.EntityManagerImpl;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.util.ModTransfer;
 import ru.cristalix.enginex.util.V3;
@@ -21,16 +17,46 @@ import ru.cristalix.enginex.util.V3;
 import java.util.*;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class AmuletManager {
-    Map<String, EntityArmorStand> amulets = new HashMap<>();
+public class AmuletManager implements EntityManager {
+    Map<String, Amulet> amulets = new HashMap<>();
+    EntityManagerImpl entityManager;
 
-    public AmuletManager() {
-        Enginex.registerEvent(GameLoop.class, event -> movePet());
+    public AmuletManager(EntityManagerImpl entityManager) {
+        this.entityManager = entityManager;
 
-        ModTransfer.registerChannel("bss:create_amulet", this::createAmulet);
+        Enginex.registerEvent(GameLoop.class, event -> move());
+
+        ModTransfer.registerChannel("bss:create_amulet", this::createEntity);
     }
 
-    private void movePet() {
+    @Override
+    public void createEntity(ModTransfer data) {
+        val type = data.readString();
+        val texture = data.readItem();
+
+        val amulet = amulets.getOrDefault(type, createAmulet(type));
+        val entity = (EntityArmorStand) amulet.getEntity();
+        entity.setItemInSlot(EntityEquipmentSlot.HEAD, texture);
+    }
+
+    private Amulet createAmulet(String type) {
+        val ep = Enginex.getClientApi().entityProvider();
+        val world = Enginex.getWorld();
+        val entity = (EntityArmorStand) ep.newEntity(EntityProvider.ARMOR_STAND, world);
+        entity.setNoGravity(false);
+        entity.setEntityId((int) (-Math.random() * 100_000));
+        entity.setInvisible(true);
+        entity.setSmall(true);
+        entity.setSize(0.1f, 0.1f);
+
+        val amulet = new Amulet(entity);
+        entityManager.spawnEntity(amulet);
+        amulets.put(type, amulet);
+
+        return amulet;
+    }
+
+    private void move() {
         val partialTicks = Enginex.getRenderPartialTicks();
 
         val player = Enginex.getPlayer();
@@ -58,47 +84,17 @@ public class AmuletManager {
         val entries = new ArrayList<>(amulets.values());
         for (int i = 0; i < size; i++) {
             val amuletYaw = (yaw + 245 - (25 * size) + 35 * i) % 360;
-            val entity = entries.get(i);
+            val amulet = entries.get(i);
 
             val sideOffset = multiply(amuletYaw,0.5);
             val currentX = x + sideOffset.getX();
             val currentY = y + sideOffset.getY() + 1;
             val currentZ = z + sideOffset.getZ();
 
+            val entity = amulet.getEntity();
             entity.teleport(currentX, currentY, currentZ);
             entity.setYaw(yaw);
         }
-    }
-
-    private void createAmulet(ModTransfer data) {
-        val type = data.readString();
-        val texture = data.readItem();
-        val entity = createArmorStand();
-        entity.setItemInSlot(EntityEquipmentSlot.HEAD, texture);
-
-        amulets.put(type, entity);
-    }
-
-    private void updateAmulet(ModTransfer data) {
-        val type = data.readString();
-        val texture = data.readItem();
-
-        val entity = amulets.get(type);
-        entity.setItemInSlot(EntityEquipmentSlot.HEAD, texture);
-    }
-
-    private EntityArmorStand createArmorStand() {
-        val ep = Enginex.getClientApi().entityProvider();
-        val textureStand = (EntityArmorStand) ep.newEntity(EntityProvider.ARMOR_STAND, Enginex.getWorld());
-        textureStand.setNoGravity(false);
-        textureStand.setEntityId((int) (-Math.random() * 100_000));
-        textureStand.setInvisible(true);
-        textureStand.setSmall(true);
-        textureStand.setSize(2f, 2f);
-
-        Enginex.getWorld().spawnEntity(textureStand);
-
-        return textureStand;
     }
 
     public V3 multiply(float yaw, double m) {
