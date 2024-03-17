@@ -19,6 +19,7 @@ import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.BeeSwarm;
 import org.matswuuu.annotations.GsonDeserializer;
 import org.matswuuu.annotations.Manager;
+import org.matswuuu.annotations.RepeatingTask;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.item.shopitem.ShopItem;
@@ -55,8 +56,6 @@ public class SprinklerManager implements Listener {
         List<Sprinkler> sprinklers = itemManager.getItems(Sprinkler.class);
         for (val s : sprinklers)
             active.put(s, new HashMap<>());
-
-        new SprinklerExecutor().runTaskTimer(beeSwarm, 0, 20);
 
         ModTransfer.registerChannel("bss:place_sprinkler", (p, data) -> use(p));
     }
@@ -117,7 +116,8 @@ public class SprinklerManager implements Listener {
         val uuid = player.getUniqueId();
         if (!map.containsKey(uuid)) return;
 
-        for (Block block : map.get(uuid))
+        val blocks = new HashSet<>(map.get(uuid));
+        for (val block : blocks)
             remove(sprinkler, block, player);
 
         map.remove(uuid);
@@ -139,8 +139,9 @@ public class SprinklerManager implements Listener {
         if (sprinkler != null) removeAll(sprinkler, player);
     }
 
+    @RepeatingTask(period = 20)
     @FieldDefaults(level = AccessLevel.PRIVATE)
-    private class SprinklerExecutor extends BukkitRunnable {
+    public class SprinklerExecutor extends BukkitRunnable {
         final SortedMap<Integer, Sprinkler> rateMap = new TreeMap<>();
         int tick = 1;
 

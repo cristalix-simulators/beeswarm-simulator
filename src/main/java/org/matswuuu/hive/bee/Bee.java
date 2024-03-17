@@ -18,11 +18,12 @@ import java.util.*;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE)
 @RequiredArgsConstructor
-public class Bee {
+public final class Bee {
     final String name;
     final String localizedName;
     final Color color;
     final Rarity rarity;
+    final Set<Ability> abilities;
     final Map<Stats, Double> giftedBonus;
     @NonNull
     Integer gatherAmount;
@@ -30,6 +31,7 @@ public class Bee {
     Integer productionAmount;
     @NonNull
     Integer damage;
+    UUID uuid;
 
     int level = 1;
     long bond = 0L;
@@ -90,7 +92,8 @@ public class Bee {
                 }
             }
 
-            return new Bee(name, localizedName, color, rarity, giftedBonus, gatherAmount, productionAmount, damage);
+            return new Bee(name, localizedName, color, rarity, abilities, giftedBonus, gatherAmount,
+                    productionAmount, damage);
         }
     }
 }

@@ -4,46 +4,65 @@ import com.google.gson.*;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
-import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import org.apache.commons.io.IOUtils;
-import org.bukkit.configuration.file.YamlConfiguration;
 import org.matswuuu.annotations.Manager;
 import org.matswuuu.hive.bee.Bee;
+import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.item.ItemManager;
-import org.matswuuu.structures.LocationWorld;
-import org.matswuuu.structures.Structure;
-import org.matswuuu.structures.booster.Booster;
-import org.matswuuu.structures.converter.InstantConverter;
+import org.matswuuu.user.User;
+import org.matswuuu.utils.GsonUtility;
 
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.lang.reflect.Type;
-import java.nio.charset.StandardCharsets;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.Random;
-import java.util.UUID;
-import java.util.stream.Collectors;
-
-import static org.matswuuu.BeeSwarm.CONFIG_PATH;
+import java.util.*;
 
 @Manager
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor = @__(@Inject))
-public class EggManager {
+public final class EggManager {
     ItemManager itemManager;
+    BeeManager beeManager;
+    Map<Bee.Rarity, List<JsonElement>> beeTypes = new HashMap<>();
 
-//    public BeeType hatch(Egg egg) {
-//        val types = Arrays.stream(BeeType.values())
-//                .filter(b -> b.getRarity().equals(egg.getRarity()))
-//                .collect(Collectors.toList());
-//        // todo: choose random section from bee type yml file
-//        val random = new Random();
-//        return types.get(random.nextInt(types.size()));
-//    }
+    @Inject
+    public EggManager(ItemManager itemManager, BeeManager beeManager) {
+        this.itemManager = itemManager;
+        this.beeManager = beeManager;
 
+        val values = Bee.Rarity.values();
+        for (val v : values)
+            beeTypes.put(v, new ArrayList<>());
+
+        val jsonArray = (JsonArray) GsonUtility.getGsonArray("hive/beeType.json");
+        for (val g : jsonArray) {
+            val obj = (JsonObject) g;
+            val rarity = Bee.Rarity.valueOf(
+                    obj.get("rarity").getAsString());
+
+            beeTypes.get(rarity).add(g);
+        }
+    }
+
+    private JsonElement getJsonType(Egg egg) {
+        val types = beeTypes.entrySet().stream()
+                .filter(e -> e.getKey().equals(egg.getRarity()))
+                .map(Map.Entry::getValue)
+                .findFirst()
+                .get();
+
+        val random = new Random();
+        return types.get(random.nextInt(types.size()));
+    }
+
+    public void hatch(Egg egg, User user, UUID slotUUID) {
+        val json = getJsonType(egg);
+        beeManager.createBee(slotUUID, json, user);
+    }
+
+
+    public void hatch(Egg egg, User user, Bee bee) {
+        val json = getJsonType(egg);
+        val newBee = beeManager.createBee(bee.getUuid(), json, user);
+
+        beeManager.increaseBond(newBee, bee.getBond());
+    }
 }

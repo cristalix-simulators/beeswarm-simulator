@@ -7,6 +7,8 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import me.func.mod.Anime;
 import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.scheduler.BukkitTask;
 import org.matswuuu.BeeSwarm;
@@ -15,6 +17,7 @@ import org.matswuuu.effect.Effect;
 import org.matswuuu.effect.EffectContainer;
 import org.matswuuu.effect.EffectManager;
 import org.matswuuu.effect.EffectTimer;
+import org.matswuuu.events.item.PlayerActivateUsableItemEvent;
 import org.matswuuu.item.AbstractItem;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.user.User;
@@ -29,7 +32,7 @@ import java.util.function.Consumer;
 @Manager
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public final class BoostItemManager implements EffectManager {
+public final class BoostItemManager implements Listener, EffectManager {
     BeeSwarm beeSwarm;
     UserManager userManager;
     ItemManager itemManager;
@@ -41,11 +44,37 @@ public final class BoostItemManager implements EffectManager {
         this.userManager = userManager;
         this.itemManager = itemManager;
 
-        ModTransfer.registerChannel(BoostItem.CHANNEL, (p, data) ->
-                use(itemManager.getItem(data.readString()), p));
-
         new EffectTimer(userManager, this::remove)
                 .runTaskTimer(beeSwarm, 0, 20);
+    }
+
+    @EventHandler
+    public void onPlayerActivateUsableItem(PlayerActivateUsableItemEvent event) {
+        val item = event.getItem();
+        if (!(item instanceof BoostItem boostItem)) return;
+
+        val player = event.getPlayer();
+        User user = player.getBungeePlayer();
+        val effects = user.getEffects();
+
+        val stop = boostItem.getStop();
+        for (val i : stop) {
+            val container = effects.get(i);
+            if (container != null)
+                remove(container, user);
+        }
+
+        List<BoostItem> boostItems = itemManager.getItems(BoostItem.class);
+        for (val i : boostItems) {
+            if (i.getStop().contains(item.getName()) &&
+                    effects.containsKey(i.getName())) {
+                Anime.killboardMessage(user.getPlayer(), "§cВы не можете применить предметы вместе!");
+                return;
+            }
+        }
+
+        execute(user, boostItem);
+        userManager.removeItem(user, item, 1);
     }
 
     @Override
@@ -109,30 +138,5 @@ public final class BoostItemManager implements EffectManager {
         new ModTransfer()
                 .writeString(name)
                 .send("bss:remove_effect", user.getPlayer());
-    }
-
-    private void use(AbstractItem item, Player player) {
-        val user = userManager.getUser(player);
-        val boostItem = (BoostItem) item;
-        val effects = user.getEffects();
-
-        val stop = boostItem.getStop();
-        for (val i : stop) {
-            val container = effects.get(i);
-            if (container != null)
-                remove(container, user);
-        }
-
-        List<BoostItem> boostItems = itemManager.getItems(BoostItem.class);
-        for (val i : boostItems) {
-            if (i.getStop().contains(item.getName()) &&
-                    effects.containsKey(i.getName())) {
-                Anime.killboardMessage(user.getPlayer(), "§cВы не можете применить предметы вместе!");
-                return;
-            }
-        }
-
-        execute(user, boostItem);
-        userManager.removeItem(user, item, 1);
     }
 }

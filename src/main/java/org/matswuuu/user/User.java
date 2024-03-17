@@ -7,6 +7,7 @@ import org.bukkit.entity.Player;
 import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.effect.EffectContainer;
 import org.matswuuu.item.AbstractItem;
+import org.matswuuu.item.amulet.Amulet;
 
 
 import java.util.*;
@@ -18,6 +19,7 @@ public class User {
     final UUID uuid;
     final Map<Stats, Double> stats = new EnumMap<>(Stats.class);
     final Map<Equipment, AbstractItem> equipment = new EnumMap<>(Equipment.class);
+    final Map<String, Amulet> amulets = new HashMap<>();
     final Map<AbstractItem, Integer> items = new HashMap<>();
     final Map<UUID, Bee> bees = new HashMap<>();
     final Map<String, EffectContainer> effects = new HashMap<>();

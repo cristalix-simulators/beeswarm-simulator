@@ -10,41 +10,17 @@ import me.func.mod.Anime;
 import me.func.mod.events.VisualModLoadEvent;
 import me.func.mod.ui.Glow;
 import me.func.protocol.data.color.GlowColor;
-import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.*;
 import org.matswuuu.annotations.Manager;
-import org.matswuuu.structures.StructureManagerImpl;
-import org.matswuuu.structures.WorldsManager;
 import ru.cristalix.wada.event.PlayerWadaLoaded;
-
-import java.util.HashSet;
-import java.util.Set;
-import java.util.function.Consumer;
 
 @Manager
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
 public class EventListener implements Listener {
-
-    @EventHandler
-    public void onPlayerJoin(PlayerJoinEvent event) {
-        val player = event.getPlayer();
-
-        //Worlds.START.spawn(player);
-    }
-
-    @EventHandler
-    public void onPlayerQuit(PlayerQuitEvent event) {
-        val player = event.getPlayer();
-
-
-      //  val sprinkler = (Sprinkler) user.getEquipment().get(User.Equipment.SPRINKLER);
-      //  if (sprinkler != null) sprinkler.removeAll(user);
-    }
-
     @EventHandler
     public void onPlayerWadaLoaded(PlayerWadaLoaded event) {
         registerChannels();
@@ -69,15 +45,6 @@ public class EventListener implements Listener {
         );
         Glow.showPlace(player, convertPlace);
       //  Hive.setConvertPlace(convertPlace);
-    }
-
-    @EventHandler
-    public void onPlayerInteract(PlayerAnimationEvent event) {
-        val player = event.getPlayer();
-
-
-//        val tool = (Tool) user.getEquipment().get(User.Equipment.TOOL);
-//        if (tool != null) tool.dig(user);
     }
 
     private void registerChannels() {

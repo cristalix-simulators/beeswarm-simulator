@@ -1,6 +1,5 @@
 package org.matswuuu.shop;
 
-import com.google.gson.reflect.TypeToken;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
@@ -10,15 +9,14 @@ import lombok.val;
 import me.func.mod.Anime;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
 import org.matswuuu.annotations.Manager;
-import org.matswuuu.item.AbstractItem;
+import org.matswuuu.events.PlayerBeeSwarmLoadedEvent;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.item.shopitem.ShopItem;
-import org.matswuuu.item.shopitem.armor.ArmorItem;
 import org.matswuuu.item.shopitem.armor.ArmorManager;
-import org.matswuuu.item.shopitem.sprinkler.Sprinkler;
 import org.matswuuu.item.shopitem.sprinkler.SprinklerManager;
-import org.matswuuu.item.shopitem.tool.Tool;
 import org.matswuuu.item.shopitem.tool.ToolManager;
 import org.matswuuu.structures.WorldsManager;
 import org.matswuuu.user.User;
@@ -36,7 +34,7 @@ import java.util.stream.Collectors;
 @Singleton
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public final class ShopManager {
+public final class ShopManager implements Listener {
     WorldsManager worldsManager;
     UserManager userManager;
     ItemManager itemManager;
@@ -58,7 +56,7 @@ public final class ShopManager {
 
         List<Shop> gsonList = GsonUtility.getGsonList("shop/shop.json");
         for (val g : gsonList) {
-            val items = itemManager.getItems().values().stream()
+            val items = itemManager.getItemMap().values().stream()
                     .filter(i -> i instanceof ShopItem)
                     .filter(i -> ((ShopItem) i).getShop().equals(g.getName()))
                     .collect(Collectors.toSet());
@@ -188,14 +186,40 @@ public final class ShopManager {
 
     public void equip(ShopItem item, User user) {
         switch (item.getPart()) {
-            case HAT: case BAG: case BELT: case BOOTS:
+            case HAT:
+            case BAG:
+            case BELT:
+            case BOOTS: {
                 armorManager.equip(item, user);
-            case TOOL: toolManager.equip(item, user);
-            case SPRINKLER: sprinklerManager.equip(item, user);
+                break;
+            }
+            case TOOL: {
+                toolManager.equip(item, user);
+                break;
+            }
+            case SPRINKLER: {
+                sprinklerManager.equip(item, user);
+                break;
+            }
         }
     }
 
     public void unequip(ShopItem item, User user) {
 
+    }
+
+    @EventHandler
+    public void onBeeSwarmLoaded(PlayerBeeSwarmLoadedEvent event) {
+        val player = event.getPlayer();
+        val user = userManager.getUser(player);
+
+        val items = user.getItems();
+        val kitStart = new String[]{"scooper", "pouch"};
+        for (val i : kitStart) {
+            val item = (ShopItem) itemManager.getItem(i);
+
+            items.put(item, 1);
+            equip(item, user);
+        }
     }
 }

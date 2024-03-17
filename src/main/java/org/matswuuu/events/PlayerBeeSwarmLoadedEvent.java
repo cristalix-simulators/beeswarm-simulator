@@ -4,10 +4,10 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.HandlerList;
 import org.bukkit.event.player.PlayerEvent;
 
-public class PlayerBeeSwarmLoaded extends PlayerEvent {
+public class PlayerBeeSwarmLoadedEvent extends PlayerEvent {
     public static final HandlerList handlers = new HandlerList();
 
-    public PlayerBeeSwarmLoaded(Player who) {
+    public PlayerBeeSwarmLoadedEvent(Player who) {
         super(who);
     }
 

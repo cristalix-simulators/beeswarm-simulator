@@ -34,22 +34,33 @@ public class ArmorManager implements ShopItemManager {
     ItemManager itemManager;
 
     public void equip(ShopItem item, User user) {
-//        unequip(user);
-//
-//        user.getEquipment().put(getPart(), this);
-//        user.updateCapacity();
-//
-//        val stats = user.getStats();
-//        getStats().forEach((k, v) -> stats.replace(k, stats.get(k) + v));
+        unequip(item, user);
+
+        val equipment = user.getEquipment();
+        val part = item.getPart();
+        equipment.put(part, item);
+
+        val armor = (ArmorItem) item;
+        user.setCapacity(user.getCapacity() + armor.getCapacity());
+
+        val stats = user.getStats();
+        val entries = armor.getStats().entrySet();
+        for (val e : entries)
+            stats.merge(e.getKey(), e.getValue(), Double::sum);
     }
 
     public void unequip(ShopItem item, User user) {
-//        if (!user.getEquipment().containsKey(getPart())) return;
-//
-//        ArmorItem armor = (ArmorItem) user.getEquipment().get(getPart());
-//        user.setCapacity(user.getCapacity() - armor.getCapacity());
-//
-//        val stats = user.getStats();
-//        getStats().forEach((k, v) -> stats.replace(k, stats.get(k) - v));
+        val equipment = user.getEquipment();
+        val part = item.getPart();
+
+        if (!equipment.containsKey(part)) return;
+
+        val armor = (ArmorItem) equipment.get(part);
+        user.setCapacity(user.getCapacity() - armor.getCapacity());
+
+        val stats = user.getStats();
+        val entries = armor.getStats().entrySet();
+        for (val e : entries)
+            stats.merge(e.getKey(), -e.getValue(), Double::sum);
     }
 }

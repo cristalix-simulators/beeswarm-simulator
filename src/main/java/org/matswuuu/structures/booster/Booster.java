@@ -18,7 +18,7 @@ public class Booster extends Structure {
     private final Field.FieldColor color;
 
     Booster(int[] loc, Field.FieldColor color) {
-        super("bss:press_booster", loc, 60 * 60);
+        super(loc, 60 * 60);
         this.color = color;
     }
 

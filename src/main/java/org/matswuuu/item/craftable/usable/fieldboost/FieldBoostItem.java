@@ -20,8 +20,8 @@ public class FieldBoostItem extends UsableItem implements Effect {
     int max;
 
     public FieldBoostItem(String name, String localizedName, String description, String wordDescription,
-                   Map<String, Integer> cost, String channel, double duration, int max, double percent) {
-        super(name, localizedName, description, wordDescription, cost, channel, duration);
+                   Map<String, Integer> cost, double duration, int max, double percent) {
+        super(name, localizedName, description, wordDescription, cost, duration);
         this.effectName = "FIELD_BOOST";
         this.buffs = Map.of(Stats.POLLEN, percent);
         this.duration = duration;

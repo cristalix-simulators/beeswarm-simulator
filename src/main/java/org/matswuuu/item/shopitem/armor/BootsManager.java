@@ -40,7 +40,7 @@ public class BootsManager {
             if (!user.getEquipment().containsKey(User.Equipment.BOOTS)) return;
 
             fb.decrease();
-            userManager.addPollen(player, fb, user.getStats().get(Stats.MOVEMENT_COLLECTION));
+            fieldManager.addPollen(player, fb, user.getStats().get(Stats.MOVEMENT_COLLECTION));
         };
 
         PlayerMove.moveConsumers.add(playerConsumer);

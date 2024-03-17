@@ -5,6 +5,8 @@ import gg.cristalix.particle.system.ParticleSystem;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import org.matswuuu.amulet.AmuletManager;
+import org.matswuuu.hud.amulet.AmuletConfirmation;
 import org.matswuuu.hud.selection.Selection;
 import org.matswuuu.inventory.Inventory;
 import org.matswuuu.structure.StructureManager;
@@ -37,6 +39,7 @@ public class Mod extends JavaMod {
         new Statics();
         new BindManager();
         new StructureManager();
+        new AmuletManager();
         new ClickManager();
         new EffectsManager();
         new FieldBoost();
@@ -46,6 +49,8 @@ public class Mod extends JavaMod {
       //  MarkManager.initialize();
 
         ParticleSystem.initialize();
+
+        new AmuletConfirmation();
 
         ModTransfer.registerChannel("bss:create_slot", SlotManager::createSlot);
         ModTransfer.registerChannel("bss:slot_control", SlotManager::control);

@@ -1,12 +1,12 @@
 package org.matswuuu.structures;
 
-import com.google.gson.GsonBuilder;
-import com.google.gson.JsonArray;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
+import lombok.AccessLevel;
 import lombok.Getter;
+import lombok.experimental.FieldDefaults;
 import lombok.val;
-import org.apache.commons.io.IOUtils;
+import me.func.mod.Anime;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -14,34 +14,24 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerChangedWorldEvent;
 import org.matswuuu.annotations.EventListener;
 import org.matswuuu.annotations.Manager;
-import org.matswuuu.events.PlayerBeeSwarmLoaded;
-import org.matswuuu.shop.Shop;
-import org.matswuuu.structures.booster.Booster;
-import org.matswuuu.structures.converter.InstantConverter;
-import org.matswuuu.user.UserManager;
+import org.matswuuu.events.PlayerBeeSwarmLoadedEvent;
+import org.matswuuu.events.structure.PlayerPressStructureEvent;
+import org.matswuuu.user.User;
 import org.matswuuu.utils.GsonUtility;
 import ru.cristalix.wada.util.ModTransfer;
 
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
 import java.util.*;
 
-import static org.matswuuu.BeeSwarm.CONFIG_PATH;
-
-@Getter
 @Manager
 @EventListener
 @Singleton
+@Getter
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public final class WorldsManager implements Listener {
-    private final UserManager userManager;
-    private final Map<String, LocationWorld> worlds = new LinkedHashMap<>();
+    Map<String, LocationWorld> worlds = new LinkedHashMap<>();
 
     @Inject
-    public WorldsManager(UserManager userManager) {
-        this.userManager = userManager;
-
+    public WorldsManager() {
         List<LocationWorld> gsonList = GsonUtility.getGsonList("worlds.json");
         for (val g : gsonList)
             worlds.put(g.getWorldName(), g);
@@ -50,28 +40,23 @@ public final class WorldsManager implements Listener {
             val w = worlds.get(data.readString());
             p.teleport(w.getSpawn());
         });
-    }
 
-    private void loadStructures(Player player) {
-        val worldName = player.getWorld().getName();
-        val world = getLocationWorld(worldName);
+        ModTransfer.registerChannel("bss:structure_press", (p, data) -> {
+            val uuid = data.readUUID();
+            val structure = getStructure(uuid);
 
-        val outData = new ModTransfer();
-        val structuresEntries = world.getStructures().entrySet();
-        for (val e : structuresEntries) {
-            val k = e.getKey();
-            val v = e.getValue();
-            outData.writeUUID(k)
-                    .writeString(v.getChannel())
-                    .writeDouble(v.getX1())
-                    .writeDouble(v.getY1())
-                    .writeDouble(v.getZ1())
-                    .writeDouble(v.getX2())
-                    .writeDouble(v.getY2())
-                    .writeDouble(v.getZ2());
-        }
+            User user = p.getBungeePlayer();
+            val time = user.getCooldowns().get(structure.getKey());
 
-        outData.send("bss:load_structures", player);
+            if (time != null) {
+                if (time > System.currentTimeMillis() - structure.getCooldown() * 1_000) {
+                    Anime.killboardMessage(p, "§cПерезарядка...");
+                    return;
+                }
+            }
+
+            new PlayerPressStructureEvent(p, structure).callEvent();
+        });
     }
 
     private void teleportToSpawn(Player player, World world) {
@@ -96,30 +81,32 @@ public final class WorldsManager implements Listener {
         throw new RuntimeException("should not get here");
     }
 
-    @EventHandler
-    public void onPlayerChangedWorld(PlayerChangedWorldEvent event) {
-        val player = event.getPlayer();
-        val user = userManager.getUser(player);
-        val playerWorld = player.getWorld();
+    private void loadStructures(Player player) {
+        val entries = worlds.entrySet();
+        for (val e : entries) {
+            val outData = new ModTransfer();
 
-        val startWorld = worlds.get("start").getWorld();
-        new ModTransfer()
-            .writeBoolean(playerWorld.equals(startWorld))
-            .send("bss:slot_control");
+            outData.writeString(e.getKey());
 
-//        val effect = (FieldEffect) user.getEffects().get(EFFECT_NAME);
-//        if (effect != null) effect.controlParticles(player);
+            val structuresEntries = e.getValue().getStructures().entrySet();
+            for (val e2 : structuresEntries) {
+                val k = e2.getKey();
+                val v = e2.getValue();
 
-        loadStructures(player);
-        teleportToSpawn(player, playerWorld);
+                outData.writeUUID(k)
+                        .writeDouble(v.getX1())
+                        .writeDouble(v.getY1())
+                        .writeDouble(v.getZ1())
+                        .writeDouble(v.getX2())
+                        .writeDouble(v.getY2())
+                        .writeDouble(v.getZ2());
+            }
+
+            outData.send("bss:load_structures", player);
+        }
     }
 
-    @EventHandler
-    public void onBeeSwarmLoaded(PlayerBeeSwarmLoaded event) {
-        val player = event.getPlayer();
-
-        loadStructures(player);
-
+    private void loadWorldsGui() {
         val outData = new ModTransfer();
         val values = worlds.values();
 
@@ -130,5 +117,35 @@ public final class WorldsManager implements Listener {
         }
 
         outData.send("bss:load_worlds_gui");
+    }
+
+
+    @EventHandler
+    public void onBeeSwarmLoaded(PlayerBeeSwarmLoadedEvent event) {
+        val player = event.getPlayer();
+
+        new ModTransfer()
+                .writeString(player.getWorld().getName())
+                .send("bss:world_changed", player);
+
+        loadStructures(player);
+        loadWorldsGui();
+    }
+
+    @EventHandler
+    public void onPlayerChangedWorld(PlayerChangedWorldEvent event) {
+        val player = event.getPlayer();
+        val playerWorld = player.getWorld();
+
+        new ModTransfer()
+                .writeString(playerWorld.getName())
+                .send("bss:world_changed", player);
+
+        val startWorld = worlds.get("start").getWorld();
+        new ModTransfer()
+            .writeBoolean(playerWorld.equals(startWorld))
+            .send("bss:slot_control", player);
+
+        teleportToSpawn(player, playerWorld);
     }
 }

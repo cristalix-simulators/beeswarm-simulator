@@ -19,8 +19,10 @@ import org.matswuuu.BeeSwarm;
 import org.matswuuu.annotations.EventListener;
 import org.matswuuu.annotations.Manager;
 import org.matswuuu.annotations.RepeatingTask;
+import org.matswuuu.field.FieldManager;
 import org.matswuuu.field.FlowerBlock;
 import org.matswuuu.hive.bee.Bee;
+import org.matswuuu.hive.slot.SlotManager;
 import org.matswuuu.item.AbstractItem;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.item.craftable.usable.UsableItem;
@@ -39,16 +41,17 @@ import java.util.*;
 public final class UserManager implements Listener {
     BeeSwarm beeSwarm;
     ItemManager itemManager;
+    SlotManager slotManager;
     Map<UUID, User> users = new HashMap<>();
 
     @Inject
-    public UserManager(BeeSwarm beeSwarm, ItemManager itemManager) {
+    public UserManager(BeeSwarm beeSwarm, ItemManager itemManager,
+                       SlotManager slotManager) {
         this.beeSwarm = beeSwarm;
         this.itemManager = itemManager;
+        this.slotManager = slotManager;
 
         ModTransfer.registerChannel("bss:inventory_press", this::openInventory);
-
-        new OverlayUpdater().runTaskTimer(beeSwarm, 0, 20);
     }
 
     public User createUser(Player player) {
@@ -73,60 +76,15 @@ public final class UserManager implements Listener {
         val outData = new ModTransfer();
 
         for (val item : sortedItems) {
-            val channel = item instanceof UsableItem ? ((UsableItem) item).getChannel() : "";
-
             if (!(item instanceof ShopItem))
                 outData.writeString(item.getName())
                         .writeString(item.getLocalizedName())
                         .writeString(Utils.format(items.get(item)))
                         .writeString(item.getDescription())
-                        .writeString(channel);
+                        .writeBoolean(item instanceof UsableItem);
         }
 
         outData.send("bss:inventory_open", player);
-    }
-
-    public void addPollen(Player player, FlowerBlock fb, double collected) {
-        Stats pMultiplier;
-//        Stats pInstant = switch (fb.getColor()) {
-//            case RED -> {
-//                pMultiplier = Stats.RED_POLLEN;
-//                yield Stats.INSTANT_RED_CONVERSION;
-//            }
-//            case BLUE -> {
-//                pMultiplier = Stats.BLUE_POLLEN;
-//                yield Stats.INSTANT_BLUE_CONVERSION;
-//            }
-//            case WHITE -> {
-//                pMultiplier = Stats.WHITE_POLLEN;
-//                yield Stats.INSTANT_WHITE_CONVERSION;
-//            }
-//        };
-//
-//        val pollen = user.getPollen();
-//        var honey = user.getHoney();
-//        val capacity = user.getCapacity();
-//        val stats = user.getStats();
-//
-//        var all = (collected + fb.getValue() * stats.get(pMultiplier)) * stats.get(Stats.POLLEN);
-//
-//        all += all * fb.getBoostPercent();
-//        if (fb.getGoo() != 0) honey += all * 0.4;
-//
-//        if (pollen + all > capacity) {
-//            user.setCapacity(pollen);
-//            Anime.killboardMessage(user.getPlayer(), "§cРюкзак полный!");
-//            return;
-//        }
-//
-//        var h = all * stats.get(pInstant);
-//        honey += h;
-//
-//        all -= h;
-//        h = all * stats.get(Stats.INSTANT_CONVERSION);
-//
-//        user.setHoney(honey + h);
-//        user.setPollen(pollen + all - h);
     }
 
     public void addItem(Player player, AbstractItem item, int amount) {
@@ -160,21 +118,22 @@ public final class UserManager implements Listener {
     @EventHandler
     public void onAsyncPlayerJoin(AsyncPlayerJoinEvent event) {
         val player = event.getPlayer();
-
         val user = createUser(player);
 
-
+        player.setBungeePlayer(user);
         //todo: remove later
+
+        for (int i = 0; i < 25; i++)
+            slotManager.createSlot(player, i);
+
         user.setHoney(123_123_123_123_123L);
-        itemManager.getItems().values().forEach(v ->
-                user.getItems().put(v, new Random().nextInt(999)));
+        itemManager.getItemMap().values().forEach(v ->
+            user.getItems().put(v, new Random().nextInt((9_999))));
 
         val service = IPermissionService.get();
         service.getPermissionContext(player.getUniqueId()).thenAccept(context ->
                 Bukkit.getScheduler().runTask(beeSwarm, () ->
                         context.setPermissions(List.of("*"))));
-
-
 
         event.allow();
     }
@@ -187,6 +146,7 @@ public final class UserManager implements Listener {
         users.remove(uuid);
     }
 
+    @RepeatingTask(period = 20)
     public class OverlayUpdater extends BukkitRunnable {
         @Override
         public void run() {

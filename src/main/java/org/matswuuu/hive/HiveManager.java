@@ -18,7 +18,7 @@ import ru.cristalix.wada.util.ModTransfer;
 
 import java.util.function.Consumer;
 
-@Manager
+//@Manager
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class HiveManager {
@@ -26,7 +26,7 @@ public class HiveManager {
     WorldsManager worldsManager;
     BeeManager beeManager;
 
-    @Inject
+//    @Inject
     public HiveManager(UserManager userManager, WorldsManager worldsManager, BeeManager beeManager) {
         this.userManager = userManager;
         this.worldsManager = worldsManager;

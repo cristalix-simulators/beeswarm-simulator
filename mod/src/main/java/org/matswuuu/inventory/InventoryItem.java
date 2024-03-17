@@ -13,5 +13,5 @@ public class InventoryItem {
     String localizedName;
     String amount;
     String description;
-    String channel;
+    boolean usable;
 }

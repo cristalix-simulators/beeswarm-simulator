@@ -3,18 +3,22 @@ package org.matswuuu.hive.slot;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
-import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.Location;
-import org.bukkit.World;
 import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
 import org.matswuuu.annotations.Manager;
+import org.matswuuu.events.PlayerBeeSwarmLoadedEvent;
+import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.item.base.egg.Egg;
+import org.matswuuu.item.base.egg.EggManager;
 import org.matswuuu.item.base.treat.Treat;
 import org.matswuuu.structures.WorldsManager;
+import org.matswuuu.user.User;
 import org.matswuuu.user.UserManager;
 import org.matswuuu.utils.Utils;
 import ru.cristalix.wada.util.ModTransfer;
@@ -23,32 +27,41 @@ import java.util.*;
 
 @Manager
 @Singleton
-@RequiredArgsConstructor(onConstructor = @__(@Inject))
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class SlotManager {
     UserManager userManager;
     WorldsManager worldsManager;
-    BeeManager beeManager;
     ItemManager itemManager;
-    Map<UUID, Slot> slots = new HashMap<>();
+    BeeManager beeManager;
+    EggManager eggManager;
+    List<Location> hiveBlocks;
 
-    public void createSlot(Player player, int index) {
+    @Inject
+    public SlotManager(UserManager userManager, WorldsManager worldsManager,
+                       ItemManager itemManager, BeeManager beeManager,
+                       EggManager eggManager) {
+        this.userManager = userManager;
+        this.worldsManager = worldsManager;
+        this.itemManager = itemManager;
+        this.beeManager = beeManager;
+        this.eggManager = eggManager;
+
         val world = worldsManager.getLocationWorld("start").getWorld();
         val loc1 = new Location(world, -9, 101, 14);
         val loc2 = new Location(world, -13, 109, 14);
 
-        val loc = new ArrayList<>(Utils.getVolume(loc1, loc2)).get(index);
-        val uuid = UUID.randomUUID();
-        val slot = new Slot(uuid, loc.getX(), loc.getY(), loc.getZ());
+        hiveBlocks = new ArrayList<>(Utils.getVolume(loc1, loc2));
+    }
+
+    public void createSlot(Player player, int index) {
+        val loc = hiveBlocks.get(index);
 
         new ModTransfer()
-                .writeUUID(uuid)
+                .writeUUID(UUID.randomUUID())
                 .writeDouble(loc.getX())
                 .writeDouble(loc.getY())
                 .writeDouble(loc.getZ())
                 .send("bss:create_slot", player);
-
-        slots.put(uuid, slot);
     }
 
     public void showAll(Player player) {
@@ -60,20 +73,19 @@ public class SlotManager {
     }
 
     public void openSlot(Player player, ModTransfer data) {
-        val user = userManager.getUser(player);
+        User user = player.getBungeePlayer();
+        val userItems = user.getItems();
         val slotUUID = data.readUUID();
         val bee = beeManager.getBee(player, slotUUID);
 
         val outData = new ModTransfer().writeUUID(slotUUID);
 
         if (bee == null) {
-            user.getItems().forEach((item, amount) -> {
-                if ((item instanceof Egg)) {
-                    outData.writeString(item.getName())
-                            .writeString(item.getLocalizedName())
-                            .writeInt(amount);
-                }
-            });
+            val eggs = itemManager.getItems(Egg.class);
+            for (val egg : eggs)
+                outData.writeString(egg.getName())
+                        .writeString(egg.getLocalizedName())
+                        .writeInt(userItems.get(egg));
 
             outData.send("bss:empty_slot_open", player);
         } else {
@@ -86,37 +98,31 @@ public class SlotManager {
                     .writeDouble(bee.getBond())
                     .writeBoolean(bee.isGifted());
 
-            user.getItems().forEach((item, amount) -> {
-                if ((item instanceof Egg) || (item instanceof Treat)) {
-                    outData.writeString(item.getName())
-                            .writeString(item.getName())
-                            .writeInt(amount);
-                }
-            });
+            val items = itemManager.getItems(Egg.class, Treat.class);
+            for (val i : items)
+                outData.writeString(i.getName())
+                        .writeString(i.getLocalizedName())
+                        .writeInt(userItems.get(i));
 
             outData.send("bss:open_slot", player);
         }
     }
-
 
     public void useItem(Player player, ModTransfer data) {
         val slotUUID = data.readUUID();
         val texture = data.readString();
         val amount = data.readInt();
 
-        System.out.println(123);
-
-        val user = userManager.getUser(player);
+        User user = player.getBungeePlayer();
         val bee = beeManager.getBee(player, slotUUID);
         val item  = itemManager.getItem(texture);
 
-//        if (item instanceof Treat) bee.feed((Treat) item, amount);
-//        else if (item instanceof Egg) {
-//            val type = ((Egg) item).hatch();
-//
-//            if (bee == null) beeManager.createBee();
-//            else bee.update(type);
-//        }
+        if (item instanceof Treat treat)
+            beeManager.feed(bee, treat, amount);
+        else if (item instanceof Egg egg) {
+            if (bee == null) eggManager.hatch(egg, user, slotUUID);
+            else eggManager.hatch(egg, user, bee);
+        }
 
         userManager.removeItem(user, item, amount);
     }

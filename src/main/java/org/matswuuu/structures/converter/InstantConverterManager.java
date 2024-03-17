@@ -8,43 +8,32 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import me.func.mod.Anime;
 import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
 import org.matswuuu.annotations.Manager;
+import org.matswuuu.events.structure.PlayerPressStructureEvent;
 import org.matswuuu.item.ItemManager;
-import org.matswuuu.structures.Structure;
 import org.matswuuu.structures.StructureManager;
-import org.matswuuu.structures.StructureManagerImpl;
-import org.matswuuu.structures.WorldsManager;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
 import org.matswuuu.user.UserManager;
-import ru.cristalix.wada.util.ModTransfer;
 
 @Manager
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class InstantConverterManager implements StructureManager {
-    WorldsManager worldsManager;
-    StructureManagerImpl structureManager;
+@RequiredArgsConstructor(onConstructor = @__(@Inject))
+public class InstantConverterManager implements StructureManager, Listener {
     UserManager userManager;
     ItemManager itemManager;
 
-    @Inject
-    public InstantConverterManager(WorldsManager worldsManager, StructureManagerImpl structureManager,
-                                   UserManager userManager, ItemManager itemManager) {
-        this.worldsManager = worldsManager;
-        this.structureManager = structureManager;
-        this.userManager = userManager;
-        this.itemManager = itemManager;
+    @EventHandler
+    public void onPlayerPressStructure(PlayerPressStructureEvent event) {
+        val player = event.getPlayer();
+        val structure = event.getStructure();
 
-        ModTransfer.registerChannel("bss:press_converter", (p, data) ->
-                press(p, worldsManager.getStructure(data.readUUID())));
-    }
+        if (!(structure instanceof InstantConverter)) return;
 
-    @Override
-    public void press(Player player, Structure structure) {
-        if (structureManager.checkCooldown(player, structure)) return;
-
-        val user = userManager.getUser(player);
+        User user = player.getBungeePlayer();
         val items = user.getItems();
         val ticket = itemManager.getItem("ticket");
 
@@ -60,7 +49,7 @@ public class InstantConverterManager implements StructureManager {
     }
 
     public boolean convert(Player player) {
-        val user = userManager.getUser(player);
+        User user = player.getBungeePlayer();
         val pollen = user.getPollen();
 
         if (pollen == 0) {

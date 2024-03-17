@@ -25,6 +25,16 @@
           "loc": [6, 101, 6],
           "color": "BLUE"
         }
+      ],
+      "amuletShop": [
+        {
+          "loc": [ 10, 101, 10 ],
+          "item": "moon_amulet",
+          "priceItem": "moon_charm",
+          "amount": 100,
+          "index": 0,
+          "amuletType": "moonAmulet"
+        }
       ]
     }
   },

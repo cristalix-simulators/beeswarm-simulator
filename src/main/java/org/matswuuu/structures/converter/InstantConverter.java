@@ -16,7 +16,7 @@ import java.util.UUID;
 @Getter
 public class InstantConverter extends Structure {
     public InstantConverter(int[] loc) {
-        super("bss:press_converter", loc, 15 * 60);
+        super(loc, 15 * 60);
     }
 
     @GsonDeserializer(clazz = InstantConverter.class, files = {"instantConverter"})

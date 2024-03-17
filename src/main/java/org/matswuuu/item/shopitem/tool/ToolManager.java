@@ -71,12 +71,13 @@ public class ToolManager implements Listener {
         val patches = tool.getPatches();
         val pattern = tool.getPattern();
 
-        for (val l : pattern.getBlocks(patches, player)) {
+        val blocks = pattern.getBlocks(patches, player);
+        for (val l : blocks) {
             val fb = fieldManager.getBlock(l.getBlock());
             if ((fb == null) || (fb.getBlock().getType() != Material.WOOL)) continue;
 
             fb.decrease();
-            userManager.addPollen(player, fb, pollen * user.getStats().get(Stats.TOOL_POLLEN));
+            fieldManager.addPollen(player, fb, pollen * user.getStats().get(Stats.TOOL_POLLEN));
         }
     }
 }

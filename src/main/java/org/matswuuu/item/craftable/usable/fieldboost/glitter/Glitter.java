@@ -20,11 +20,9 @@ import java.util.Map;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public final class Glitter extends FieldBoostItem {
-    static String CHANNEL = "bss:glitter_use";
-
     public Glitter(String name, String localizedName, String description, String wordDescription,
                     Map<String, Integer> cost, double duration, double percent) {
-        super(name, localizedName, description, wordDescription, cost, CHANNEL, duration, 1, percent);
+        super(name, localizedName, description, wordDescription, cost, duration, 1, percent);
     }
 
     @GsonDeserializer(clazz = Glitter.class, files = {"glitter"})

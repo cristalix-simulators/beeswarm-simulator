@@ -10,7 +10,6 @@ import java.util.UUID;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public abstract class Structure {
     UUID key = UUID.randomUUID();
-    String channel;
     double x1;
     double y1;
     double z1;
@@ -21,8 +20,7 @@ public abstract class Structure {
 
     long cooldown;
 
-    protected Structure(String channel, int[] loc, long cooldown) {
-        this.channel = channel;
+    protected Structure(int[] loc, long cooldown) {
         this.x1 = loc[0];
         this.y1 = loc[1];
         this.z1 = loc[2];

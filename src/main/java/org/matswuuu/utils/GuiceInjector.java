@@ -11,10 +11,15 @@ import lombok.val;
 import me.func.protocol.Mod;
 import org.bukkit.Bukkit;
 import org.bukkit.event.Listener;
+import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.BeeSwarm;
 import org.matswuuu.annotations.Manager;
+import org.matswuuu.annotations.RepeatingTask;
 import org.reflections.Reflections;
+import ru.cristalix.wada.Wada;
+import ru.cristalix.wada.module.worldtext.IWorldTextModule;
 
+import java.lang.reflect.InvocationTargetException;
 import java.util.Arrays;
 
 @Getter
@@ -39,6 +44,20 @@ public class GuiceInjector {
 
             if (interfaces.contains(Listener.class))
                 pm.registerEvents((Listener) manager, beeSwarm);
+
+            val innerClasses = c.getDeclaredClasses();
+            for (val innerC : innerClasses) {
+                val task = innerC.getAnnotation(RepeatingTask.class);
+                if (task == null) continue;
+
+                try {
+                    val runnable = (BukkitRunnable) innerC.getDeclaredConstructor(c).newInstance(manager);
+                    runnable.runTaskTimer(beeSwarm, task.delay(), task.period());
+                } catch (InstantiationException | IllegalAccessException | InvocationTargetException |
+                         NoSuchMethodException e) {
+                    throw new RuntimeException(e);
+                }
+            }
         }
     }
 

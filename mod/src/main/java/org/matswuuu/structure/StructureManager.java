@@ -19,27 +19,32 @@ import ru.cristalix.enginex.util.V3;
 
 import java.util.*;
 
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@FieldDefaults(level = AccessLevel.PRIVATE)
 public class StructureManager {
-    Map<UUID, Structure> aabbs = new HashMap<>();
-
-    AbstractElement text = new Text("Нажмите §lB §rдля использования")
+    final Map<String, Map<UUID, AxisAlignedBB>> aabbs = new HashMap<>();
+    final AbstractElement text = new Text("Нажмите §lB §rдля использования")
             .setOriginAndAlign(Relative.CENTER);
-    AbstractElement element = new CarvedRectangle(5, 0)
+    final AbstractElement element = new CarvedRectangle(5, 0)
             .setSize(new V3(340, 50))
             .setColor(Palette.GREY_DARK.alpha(0.7))
             .setOriginAndAlign(Relative.TOP)
             .addChild(text);
 
+    String world;
+
     public StructureManager() {
         ModTransfer.registerChannel("bss:load_structures", this::loadStructures);
+        ModTransfer.registerChannel("bss:world_changed", data -> world = data.readString());
 
         Enginex.registerEvent(GameLoop.class, event -> {
-            val pBox = Enginex.getPlayer().getEntityBoundingBox();
+            if (world == null) return;
 
-            for (val e : aabbs.entrySet()) {
-                if (pBox.intersects(e.getValue().getAabb())) {
-                    show(e);
+            val pBox = Enginex.getPlayer().getEntityBoundingBox();
+            val currentAabbs = aabbs.get(world).entrySet();
+
+            for (val e : currentAabbs) {
+                if (pBox.intersects(e.getValue())) {
+                    show(e.getKey());
                     break;
                 } else
                     hide();
@@ -47,7 +52,7 @@ public class StructureManager {
         });
     }
 
-    private void show(Map.Entry<UUID, Structure> entry) {
+    private void show(UUID uuid) {
         val children = Overlay.get().getChilds();
         if (children.contains(element)) return;
 
@@ -58,7 +63,7 @@ public class StructureManager {
             element.setAlpha(p);
         });
 
-        BindManager.structure = entry;
+        BindManager.structure = uuid;
     }
 
     private void hide() {
@@ -76,11 +81,11 @@ public class StructureManager {
     }
 
     public void loadStructures(ModTransfer data) {
-        aabbs.clear();
+        val structures = new HashMap<UUID, AxisAlignedBB>();
+        val world = data.readString();
 
         while (data.isReadable()) {
             val uuid = data.readUUID();
-            val channel = data.readString();
             val x1 = data.readDouble();
             val y1 = data.readDouble();
             val z1 = data.readDouble();
@@ -89,7 +94,9 @@ public class StructureManager {
             val z2 = data.readDouble();
 
             val aabb = AxisAlignedBB.of(x1, y1, z1, x2, y2, z2);
-            aabbs.put(uuid, new Structure(aabb, channel));
+            structures.put(uuid, aabb);
         }
+
+        aabbs.put(world, structures);
     }
 }

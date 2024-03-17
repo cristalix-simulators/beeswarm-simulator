@@ -4,6 +4,7 @@ import lombok.val;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.matswuuu.item.AbstractItem;
+import ru.cristalix.core.invoice.IInvoiceService;
 
 import java.util.*;
 
@@ -15,7 +16,7 @@ public class Utils {
         put(1_000_000_000_000L, "T");
     }};
 
-    public static Set<Location> getVolume(Location loc1, Location loc2) {
+    public static List<Location> getVolume(Location loc1, Location loc2) {
         val world = loc1.getWorld();
 
         val topX = Math.max(loc1.getBlockX(), loc2.getBlockX());
@@ -27,7 +28,7 @@ public class Utils {
         val topZ = Math.max(loc1.getBlockZ(), loc2.getBlockZ());
         val botZ = Math.min(loc1.getBlockZ(), loc2.getBlockZ());
 
-        val volume = new HashSet<Location>();
+        val volume = new ArrayList<Location>();
         for (int x = botX; x <= topX; x++) {
             for (int y = botY; y <= topY; y++) {
                 for (int z = botZ; z <= topZ; z++) {

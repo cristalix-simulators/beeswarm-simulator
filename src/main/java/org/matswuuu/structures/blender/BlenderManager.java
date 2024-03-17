@@ -2,12 +2,15 @@ package org.matswuuu.structures.blender;
 
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
+import lombok.AccessLevel;
+import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
 import org.matswuuu.annotations.Manager;
+import org.matswuuu.events.structure.PlayerPressStructureEvent;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.item.craftable.CraftableItem;
-import org.matswuuu.structures.Structure;
 import org.matswuuu.structures.StructureManager;
 import org.matswuuu.user.User;
 import org.matswuuu.user.UserManager;
@@ -19,10 +22,11 @@ import java.util.Map;
 
 @Manager
 @Singleton
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class BlenderManager implements StructureManager {
-    private final UserManager userManager;
-    private final ItemManager itemManager;
-    private final Map<User, BlenderItem> active = new HashMap<>();
+    UserManager userManager;
+    ItemManager itemManager;
+    Map<User, BlenderItem> active = new HashMap<>();
 
     @Inject
     public BlenderManager(UserManager userManager, ItemManager itemManager) {
@@ -31,16 +35,19 @@ public class BlenderManager implements StructureManager {
 
         val structure = new Blender();
 
-        ModTransfer.registerChannel("bss:press_blender", (p, data) -> press(p, structure));
         ModTransfer.registerChannel("bss:blender_new", this::craft);
         ModTransfer.registerChannel("bss:blender_stop", (p, data) -> stop(p));
         ModTransfer.registerChannel("bss:blender_end", (p, data) -> end(p));
         ModTransfer.registerChannel("bss:blender_speed", (p, data) -> speed(p));
     }
 
+    @EventHandler
+    public void onPlayerPressStructure(PlayerPressStructureEvent event) {
+        val player = event.getPlayer();
+        val structure = event.getStructure();
 
-    @Override
-    public void press(Player player, Structure structure) {
+        if (!(structure instanceof Blender)) return;
+
         val user = userManager.getUser(player);
         val outData = new ModTransfer();
 

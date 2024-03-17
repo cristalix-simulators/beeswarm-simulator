@@ -7,7 +7,6 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.val;
 import org.matswuuu.hud.selection.Selection;
-import org.matswuuu.structure.Structure;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.CarvedRectangle;
 import ru.cristalix.enginex.element.Text;
@@ -24,7 +23,7 @@ import java.util.UUID;
 @Setter
 @Getter
 public class BindManager {
-    public static Map.Entry<UUID, Structure> structure;
+    public static UUID structure;
     Selection worldSelection;
 
     public BindManager() {
@@ -44,8 +43,8 @@ public class BindManager {
                 case 48:
                     if (structure != null)
                         new ModTransfer()
-                                .writeUUID(structure.getKey())
-                                .send(structure.getValue().getChannel());
+                                .writeUUID(structure)
+                                .send("bss:structure_press");
                     break;
             }
         });

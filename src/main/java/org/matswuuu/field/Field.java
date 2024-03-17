@@ -5,6 +5,7 @@ import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
+import org.matswuuu.annotations.GsonDeserializer;
 import org.matswuuu.structures.LocationWorld;
 import org.matswuuu.structures.WorldsManager;
 
@@ -20,7 +21,7 @@ public class Field {
     final String name;
     final String localizedName;
     final FieldColor fieldColor;
-    final LocationWorld world;
+    final String world;
     final int[] pos1;
     final int[] pos2;
     final int value;
@@ -44,10 +45,8 @@ public class Field {
         int[] ids;
     }
 
-    @RequiredArgsConstructor
+    @GsonDeserializer(clazz = Field.class, files = {"fields"})
     public static class Deserializer implements JsonDeserializer<Field> {
-        private final WorldsManager worldsManager;
-
         @Override
         public Field deserialize(JsonElement json, Type type,
                                          JsonDeserializationContext context) {
@@ -56,8 +55,7 @@ public class Field {
             val localizedName = jsonObject.get("localizedName").getAsString();
             val fieldColor = FieldColor.valueOf(
                     jsonObject.get("fieldColor").getAsString());
-            val world = worldsManager.getLocationWorld(
-                    jsonObject.get("world").getAsString());
+            val world = jsonObject.get("world").getAsString();
             int[] pos1 = context.deserialize(
                     jsonObject.get("pos1").getAsJsonArray(), int[].class);
             int[] pos2 = context.deserialize(

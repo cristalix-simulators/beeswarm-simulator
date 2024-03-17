@@ -12,14 +12,16 @@ import org.bukkit.entity.Player;
 import org.checkerframework.checker.units.qual.A;
 import org.matswuuu.utils.Utils;
 
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 @FunctionalInterface
 public interface Pattern {
-    Set<Location> getBlocks(int patches, Player player);
+    List<Location> getBlocks(int patches, Player player);
 
-    static Set<Location> line(int patches, Player player) {
+    static List<Location> line(int patches, Player player) {
         var yaw = (int) player.getEyeLocation().getYaw() + 45;
 
         if (yaw < 0) yaw += 360;
@@ -36,7 +38,7 @@ public interface Pattern {
 
         val mid = player.getLocation().getBlock();
 
-        val locs = new HashSet<Location>();
+        val locs = new ArrayList<Location>();
         for (var i = 0; i < patches; i++) {
             val l = mid.getRelative(face, i).getLocation().subtract(0, 1, 0);
             locs.add(l);
@@ -45,7 +47,7 @@ public interface Pattern {
         return locs;
     }
 
-    static Set<Location> surround(int patches, Player player) {
+    static List<Location> surround(int patches, Player player) {
         val diameter = Math.sqrt(patches);
         int radius = ((int) diameter - 1) / 2;
 

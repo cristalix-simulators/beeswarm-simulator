@@ -93,7 +93,8 @@ public final class FieldEffectManager implements EffectManager, Listener {
                 .writeDouble(duration)
                 .send("bss:add_effect", player);
 
-        val fWorld = field.getWorld().getWorld();
+        val fWorld = worldsManager.getLocationWorld(
+                field.getWorld()).getWorld();
         val pWorld = player.getWorld();
 
         if (fWorld.equals(pWorld))
@@ -106,7 +107,7 @@ public final class FieldEffectManager implements EffectManager, Listener {
         val user = userManager.getUser(player);
         val pWorld = worldsManager.getLocationWorld(player.getWorld());
         val fields = fieldManager.getFields().values().stream()
-                .filter(f -> f.getWorld().equals(pWorld))
+                .filter(f -> f.getWorld().equals(pWorld.getWorldName()))
                 .toList();
 
         val containers = user.getEffects().values().stream()

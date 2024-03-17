@@ -38,7 +38,7 @@ public class Inventory extends GuiScreen {
         val items = new LinkedList<InventoryItem>();
         while (data.isReadable()) {
             val item = new InventoryItem(data.readString(), data.readString(), data.readString(),
-                    data.readString(), data.readString());
+                    data.readString(), data.readBoolean());
             items.add(item);
         }
 
@@ -83,12 +83,11 @@ public class Inventory extends GuiScreen {
                 .setOriginAndAlign(Relative.CENTER)
                 .addChild(image, textRectangle);
 
-        val channel = item.getChannel();
-        if (!channel.isEmpty()) {
+        if (item.isUsable()) {
             image.onLeftClick(e ->
                     new Confirmation(a -> new ModTransfer()
                             .writeString(name)
-                            .send(channel),
+                            .send("bss:usable_activate"),
                     "Использовать предмет?").open()
             );
         }

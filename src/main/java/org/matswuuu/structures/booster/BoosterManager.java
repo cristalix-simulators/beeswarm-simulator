@@ -1,63 +1,36 @@
 package org.matswuuu.structures.booster;
 
-import com.google.gson.JsonDeserializationContext;
-import com.google.gson.JsonDeserializer;
-import com.google.gson.JsonElement;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import org.bukkit.Material;
-import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
 import org.matswuuu.annotations.Manager;
-import org.matswuuu.field.Field;
+import org.matswuuu.events.structure.PlayerPressStructureEvent;
 import org.matswuuu.field.FieldManager;
-import org.matswuuu.item.ItemManager;
-import org.matswuuu.item.shopitem.sprinkler.Sprinkler;
-import org.matswuuu.structures.Structure;
 import org.matswuuu.structures.StructureManager;
-import org.matswuuu.structures.StructureManagerImpl;
-import org.matswuuu.structures.WorldsManager;
-import org.matswuuu.user.Badge;
-import org.matswuuu.user.UserManager;
-import ru.cristalix.wada.util.ModTransfer;
+import org.matswuuu.user.User;
 
-import java.lang.reflect.Type;
-import java.nio.channels.Channel;
-import java.util.Arrays;
 import java.util.Random;
-import java.util.stream.Collectors;
 
 @Manager
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class BoosterManager implements StructureManager {
-    WorldsManager worldsManager;
-    StructureManagerImpl structureManager;
-    UserManager userManager;
+@RequiredArgsConstructor(onConstructor = @__(@Inject))
+public class BoosterManager implements StructureManager, Listener {
     FieldManager fieldManager;
 
-    @Inject
-    public BoosterManager(WorldsManager worldsManager, FieldManager fieldManager,
-                          StructureManagerImpl structureManager, UserManager userManager) {
-        this.worldsManager = worldsManager;
-        this.structureManager = structureManager;
-        this.userManager = userManager;
-        this.fieldManager = fieldManager;
+    @EventHandler
+    public void onPlayerPressStructure(PlayerPressStructureEvent event) {
+        val player = event.getPlayer();
+        val structure = event.getStructure();
 
-        ModTransfer.registerChannel("bss:press_booster", (p, data) ->
-                press(p, worldsManager.getStructure(data.readUUID())));
-    }
+        if (!(structure instanceof Booster booster)) return;
 
-
-    @Override
-    public void press(Player player, Structure structure) {
-        if (structureManager.checkCooldown(player, structure)) return;
-
-        val booster = (Booster) structure;
-        val user = userManager.getUser(player);
+        User user = player.getBungeePlayer();
 
         StructureManager.super.press(user, structure.getKey());
 

@@ -1,0 +1,17 @@
+[
+  {
+    "name": "moon_amulet",
+    "localizedName": "лунный амулет",
+    "description": "",
+    "wordDescription": "",
+    "guaranteedBuffs": {
+      "CONVERT_RATE": [0.1, 0.2]
+    },
+    "buffs": {
+      "WHITE_POLLEN": [0.2, 0.5],
+      "BOND_TREATS": [0.03, 0.1],
+      "HONEY_PER_POLLEN": [0.02, 0.08],
+      "INSTANT_CONVERSION": [0.01, 0.05]
+    }
+  }
+]
