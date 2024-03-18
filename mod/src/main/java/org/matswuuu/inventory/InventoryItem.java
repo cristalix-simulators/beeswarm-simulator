@@ -3,15 +3,45 @@ package org.matswuuu.inventory;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 
+@Setter
 @Getter
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@FieldDefaults(level = AccessLevel.PRIVATE)
 @AllArgsConstructor
 public class InventoryItem {
-    String name;
-    String localizedName;
-    String amount;
-    String description;
-    boolean usable;
+    final String name;
+    final int index;
+    final String localizedName;
+    final String description;
+    final Type type;
+
+    int amount;
+
+    public enum Type {
+        TREAT, EGG, USABLE;
+
+        public static Type getType(String string) {
+            Type type;
+
+            switch (string.toLowerCase()) {
+                case "treat":
+                    type = Type.TREAT;
+                    break;
+                case "egg":
+                    type = Type.EGG;
+                    break;
+                case "glitter":
+                case "diceitem":
+                case "boostitem":
+                    type = Type.USABLE;
+                    break;
+                default:
+                    type = null;
+            }
+
+            return type;
+        }
+    }
 }

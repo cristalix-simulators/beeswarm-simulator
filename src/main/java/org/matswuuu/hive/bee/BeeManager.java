@@ -29,12 +29,13 @@ import java.util.stream.Collectors;
 
 import static org.matswuuu.BeeSwarm.CONFIG_PATH;
 
-//@Manager
+@Manager
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
 public class BeeManager {
     private static final TreeMap<Long, Integer> LEVEL_BOND = new TreeMap<>() {{
+        put(0L, 1);
         put(10L, 2);
         put(50L, 3);
         put(250L, 4);
@@ -106,13 +107,14 @@ public class BeeManager {
     }
 
     public void gather(Bee bee, FlowerBlock fb, Player player) {
-        val user = userManager.getUser(player);
+        User user = player.getBungeePlayer();
         val pollen = bee.getGatherAmount() * user.getStats().get(Stats.BEE_POLLEN);
         fieldManager.addPollen(player, fb, pollen);
     }
 
     public long produce(Player player, Bee bee) {
-        val stats = userManager.getUser(player).getStats();
+        User user = player.getBungeePlayer();
+        val stats = user.getStats();
 
         return (long) ((bee.getProductionAmount()) *
                 stats.get(Stats.CONVERT_RATE) *

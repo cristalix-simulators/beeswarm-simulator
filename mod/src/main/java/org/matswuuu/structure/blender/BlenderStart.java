@@ -3,7 +3,7 @@ package org.matswuuu.structure.blender;
 import dev.xdark.clientapi.resource.ResourceLocation;
 import lombok.val;
 import lombok.var;
-import org.matswuuu.utils.Amount;
+import org.matswuuu.utils.AmountScreen;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.util.*;
 
@@ -118,18 +118,11 @@ public class BlenderStart extends BlenderBase {
     private void craft(BlenderItem item) {
         close();
 
-        val amountGui = new Amount(item.getTotal());
-
-        amountGui.getConfirmButton().onLeftClick(e -> {
-            if (amountGui.getInput().getText().isEmpty()) return;
-
-            new ModTransfer()
-                    .writeString(item.getName())
-                    .writeInt(Integer.parseInt(amountGui.getInput().getText()))
-                    .send("bss:blender_new");
-
-            close();
-        });
+        val amountGui = new AmountScreen(item.getTotal(), (e, amount) ->
+                new ModTransfer()
+                        .writeString(item.getName())
+                        .writeInt(amount)
+                        .send("bss:blender_new"));
 
         amountGui.open();
     }

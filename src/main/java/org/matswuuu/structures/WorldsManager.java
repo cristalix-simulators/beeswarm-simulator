@@ -141,11 +141,6 @@ public final class WorldsManager implements Listener {
                 .writeString(playerWorld.getName())
                 .send("bss:change_world", player);
 
-        val startWorld = worlds.get("start").getWorld();
-        new ModTransfer()
-            .writeBoolean(playerWorld.equals(startWorld))
-            .send("bss:slot_control", player);
-
         teleportToSpawn(player, playerWorld);
     }
 }

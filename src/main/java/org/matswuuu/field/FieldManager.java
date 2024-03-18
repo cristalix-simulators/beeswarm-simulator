@@ -19,6 +19,7 @@ import org.matswuuu.annotations.Manager;
 import org.matswuuu.annotations.RepeatingTask;
 import org.matswuuu.structures.WorldsManager;
 import org.matswuuu.user.Stats;
+import org.matswuuu.user.User;
 import org.matswuuu.user.UserManager;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.Utils;
@@ -152,7 +153,7 @@ public final class FieldManager {
             }
         };
 
-        val user = userManager.getUser(player);
+        User user = player.getBungeePlayer();
         val pollen = user.getPollen();
         var honey = user.getHoney();
         val capacity = user.getCapacity();

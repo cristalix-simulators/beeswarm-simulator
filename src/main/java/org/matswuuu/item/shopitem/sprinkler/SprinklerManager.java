@@ -20,9 +20,11 @@ import org.matswuuu.BeeSwarm;
 import org.matswuuu.annotations.GsonDeserializer;
 import org.matswuuu.annotations.Manager;
 import org.matswuuu.annotations.RepeatingTask;
+import org.matswuuu.events.item.PlayerEquipShopItemEvent;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.item.shopitem.ShopItem;
+import org.matswuuu.item.shopitem.armor.ArmorItem;
 import org.matswuuu.item.shopitem.tool.Tool;
 import org.matswuuu.user.Badge;
 import org.matswuuu.user.User;
@@ -61,7 +63,7 @@ public class SprinklerManager implements Listener {
     }
 
     public void use(Player player) {
-        val user = userManager.getUser(player);
+        User user = player.getBungeePlayer();
         val uuid = user.getUuid();
         val sprinkler = (Sprinkler) user.getEquipment().get(User.Equipment.SPRINKLER);
 
@@ -123,17 +125,22 @@ public class SprinklerManager implements Listener {
         map.remove(uuid);
     }
 
-    public void equip(ShopItem item, User user) {
-        val sprinkler = (Sprinkler) item;
-        removeAll(sprinkler, user.getPlayer());
+    @EventHandler
+    public void onPlayerEquipShopItem(PlayerEquipShopItemEvent event) {
+        val item = event.getItem();
+        if (!(item instanceof Sprinkler sprinkler)) return;
 
+        val player = event.getPlayer();
+        User user = player.getBungeePlayer();
+
+        removeAll(sprinkler, user.getPlayer());
         user.getEquipment().put(User.Equipment.SPRINKLER, sprinkler);
     }
 
     @EventHandler
     public void onPlayerQuit(PlayerQuitEvent event) {
         val player = event.getPlayer();
-        val user = userManager.getUser(player);
+        User user = player.getBungeePlayer();
 
         val sprinkler = (Sprinkler) user.getEquipment().get(User.Equipment.SPRINKLER);
         if (sprinkler != null) removeAll(sprinkler, player);

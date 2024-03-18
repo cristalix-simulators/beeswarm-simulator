@@ -1,34 +1,25 @@
 package org.matswuuu.hive.bee;
 
-import dev.xdark.clientapi.entity.EntityPlayerSP;
 import dev.xdark.clientapi.event.lifecycle.GameLoop;
-import dev.xdark.clientapi.math.AxisAlignedBB;
-import lombok.Getter;
+import lombok.AccessLevel;
+import lombok.experimental.FieldDefaults;
 import lombok.val;
-import lombok.var;
 import org.matswuuu.hive.bee.token.BeeToken;
-import org.matswuuu.hive.slot.SlotManager;
 import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.util.ModTransfer;
 import ru.cristalix.enginex.util.V3;
 
 import java.util.*;
-import java.util.concurrent.CopyOnWriteArrayList;
-import java.util.concurrent.CopyOnWriteArraySet;
-import java.util.concurrent.TimeUnit;
 
+@FieldDefaults(level = AccessLevel.PRIVATE)
 public class BeeManager {
-    private static final List<Integer> POLLEN_ID = Arrays.asList(2, 35);
-    @Getter
-    private static final List<BeeEntity> bees = new LinkedList<>();
-    @Getter
-    private static final Set<BeeToken> tokens = new CopyOnWriteArraySet<>();
-    @Getter
-    private static final List<V3> blocks = new CopyOnWriteArrayList<>();
+    final List<Integer> POLLEN_ID = Arrays.asList(2, 35);
+    final List<BeeEntity> bees = new LinkedList<>();
+    final Set<BeeToken> tokens = new HashSet<>();
+    final List<V3> blocks = new ArrayList<>();
 
     private static boolean converting = false;
 
-    public static void initialize() {
+    public BeeManager() {
         Enginex.registerEvent(GameLoop.class, event -> {
             val player = Enginex.getPlayer();
             val bId = getBlockId(player.getX(), player.getY() - 1, player.getZ());

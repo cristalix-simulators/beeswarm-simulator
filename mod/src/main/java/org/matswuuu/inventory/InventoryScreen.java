@@ -3,47 +3,43 @@ package org.matswuuu.inventory;
 
 import dev.xdark.clientapi.gui.Screen;
 import dev.xdark.clientapi.resource.ResourceLocation;
+import lombok.AccessLevel;
+import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.matswuuu.utils.Confirmation;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.util.*;
 
-import java.util.LinkedList;
+import java.util.ArrayList;
+import java.util.Comparator;
 
-public class Inventory extends GuiScreen {
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+public class InventoryScreen extends GuiScreen {
     private static final int INVENTORY_KEY = 18;
 
-    public Inventory(ModTransfer data) {
+    InventoryManager inventoryManager;
+    VerticalScrollView<?> scrollView;
+
+    public InventoryScreen(InventoryManager inventoryManager) {
+        this.inventoryManager = inventoryManager;
+
         val label = new Text("Инвентарь")
                 .setPos(new V3(0, -30))
                 .setOriginAndAlign(Relative.TOP_LEFT);
 
-        val flex = new Flex(LayoutPriority.HORIZONTAL, 600, 10);
-
-        val scrollView = new VerticalScrollView<>()
+        scrollView = (VerticalScrollView<?>) new VerticalScrollView<>()
                 .setDisableBarOnInactive(true)
                 .setSize(new V3(600, 400))
                 .setPos(new V3(10, 10))
                 .setColor(Palette.GREY_MIDDLE.alpha(0.5))
-                .setOriginAndAlign(Relative.TOP)
-                .addChild(flex);
+                .setOriginAndAlign(Relative.TOP);
 
         val bgRectangle = new CarvedRectangle(2)
                 .setSize(new V3(635, 420))
                 .setColor(Palette.GREY_DARK.alpha(0.3))
                 .setOriginAndAlign(Relative.CENTER)
                 .addChild(label, scrollView);
-
-        val items = new LinkedList<InventoryItem>();
-        while (data.isReadable()) {
-            val item = new InventoryItem(data.readString(), data.readString(), data.readString(),
-                    data.readString(), data.readBoolean());
-            items.add(item);
-        }
-
-        for (val item : items)
-            flex.addChild(createItemRect(item));
 
         addChild(bgRectangle);
     }
@@ -58,7 +54,21 @@ public class Inventory extends GuiScreen {
         }
     }
 
-    public AbstractElement createItemRect(InventoryItem item) {
+    @Override
+    public void open() {
+        val items = inventoryManager.getItems(InventoryItem.Type.values());
+        val flex = new Flex(LayoutPriority.HORIZONTAL, 600, 10);
+
+        for (val item : items)
+            flex.addChild(createItemRect(item));
+
+        scrollView.clearChilds();
+        scrollView.addChild(flex);
+
+        super.open();
+    }
+
+    private AbstractElement createItemRect(InventoryItem item) {
         val name = item.getName();
 
         val text = new Text(String.valueOf(item.getAmount()))
@@ -83,12 +93,12 @@ public class Inventory extends GuiScreen {
                 .setOriginAndAlign(Relative.CENTER)
                 .addChild(image, textRectangle);
 
-        if (item.isUsable()) {
+        if (item.getType() == InventoryItem.Type.USABLE) {
             image.onLeftClick(e ->
                     new Confirmation(a -> new ModTransfer()
                             .writeString(name)
                             .send("bss:usable_activate"),
-                    "Использовать предмет?").open()
+                            "Использовать предмет?").open()
             );
         }
 

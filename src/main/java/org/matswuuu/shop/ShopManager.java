@@ -13,6 +13,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.matswuuu.annotations.Manager;
 import org.matswuuu.events.PlayerBeeSwarmLoadedEvent;
+import org.matswuuu.events.item.PlayerEquipShopItemEvent;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.item.shopitem.ShopItem;
 import org.matswuuu.item.shopitem.armor.ArmorManager;
@@ -35,30 +36,24 @@ import java.util.stream.Collectors;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public final class ShopManager implements Listener {
+    Map<String, Shop> shops = new HashMap<>();
     WorldsManager worldsManager;
     UserManager userManager;
     ItemManager itemManager;
-    ArmorManager armorManager;
-    ToolManager toolManager;
-    SprinklerManager sprinklerManager;
-    Map<String, Shop> shops = new HashMap<>();
 
     @Inject
     public ShopManager(WorldsManager worldsManager, UserManager userManager,
-                       ItemManager itemManager, ArmorManager armorManager,
-                       ToolManager toolManager, SprinklerManager sprinklerManager) {
+                       ItemManager itemManager) {
         this.worldsManager = worldsManager;
         this.userManager = userManager;
         this.itemManager = itemManager;
-        this.armorManager = armorManager;
-        this.toolManager = toolManager;
-        this.sprinklerManager = sprinklerManager;
 
         List<Shop> gsonList = GsonUtility.getGsonList("shop/shop.json");
         for (val g : gsonList) {
+            val shopName = g.getName();
             val items = itemManager.getItemMap().values().stream()
                     .filter(i -> i instanceof ShopItem)
-                    .filter(i -> ((ShopItem) i).getShop().equals(g.getName()))
+                    .filter(i -> ((ShopItem) i).getShop().equals(shopName))
                     .collect(Collectors.toSet());
 
             val sortedItems = itemManager.sortItems(items);
@@ -66,7 +61,7 @@ public final class ShopManager implements Listener {
                 g.getItems().add((ShopItem) i);
 
             createNpc(g);
-            shops.put(g.getName(), g);
+            shops.put(shopName, g);
         }
 
         ModTransfer.registerChannel("bss:shop_scroll", (p, data) ->
@@ -94,7 +89,7 @@ public final class ShopManager implements Listener {
     }
 
     public void open(Shop shop, Player player, int index) {
-        val user = userManager.getUser(player);
+        User user = player.getBungeePlayer();
 
         val shopItems = shop.getItems();
         val item = (ShopItem) shopItems.get(index);
@@ -136,23 +131,26 @@ public final class ShopManager implements Listener {
         val shopItems = shop.getItems();
 
         val size = shopItems.size();
-        if (index == size) open(shop, player, 0);
-        else if (index < 0) open(shop, player, size - 1);
-        else open(shop, player, index);
+        if (index == size)
+            open(shop, player, 0);
+        else if (index < 0)
+            open(shop, player, size - 1);
+        else
+            open(shop, player, index);
     }
 
     public void buy(Shop shop, Player player, int index) {
         val shopItems = shop.getItems();
-
-        val user = userManager.getUser(player);
-        val items = user.getItems();
-
         val shopItem = (ShopItem) shopItems.get(index);
         val price = shopItem.getPrice();
         val shopCost = shopItem.getShopCost();
 
+        User user = player.getBungeePlayer();
+        val items = user.getItems();
+
         if (items.containsKey(shopItem)) {
-            equip(shopItem, user);
+            new PlayerEquipShopItemEvent(player, shopItem).callEvent();
+
             Anime.killboardMessage(player, "§aВы экипировали предмет");
             return;
         }
@@ -181,37 +179,13 @@ public final class ShopManager implements Listener {
 
         user.getItems().put(shopItem, 1);
 
-        equip(shopItem, user);
-    }
-
-    public void equip(ShopItem item, User user) {
-        switch (item.getPart()) {
-            case HAT:
-            case BAG:
-            case BELT:
-            case BOOTS: {
-                armorManager.equip(item, user);
-                break;
-            }
-            case TOOL: {
-                toolManager.equip(item, user);
-                break;
-            }
-            case SPRINKLER: {
-                sprinklerManager.equip(item, user);
-                break;
-            }
-        }
-    }
-
-    public void unequip(ShopItem item, User user) {
-
+        new PlayerEquipShopItemEvent(player, shopItem).callEvent();
     }
 
     @EventHandler
-    public void onBeeSwarmLoaded(PlayerBeeSwarmLoadedEvent event) {
+    public void onPlayerBeeSwarmLoaded(PlayerBeeSwarmLoadedEvent event) {
         val player = event.getPlayer();
-        val user = userManager.getUser(player);
+        User user = player.getBungeePlayer();
 
         val items = user.getItems();
         val kitStart = new String[]{"scooper", "pouch"};
@@ -219,7 +193,7 @@ public final class ShopManager implements Listener {
             val item = (ShopItem) itemManager.getItem(i);
 
             items.put(item, 1);
-            equip(item, user);
+            new PlayerEquipShopItemEvent(player, item).callEvent();
         }
     }
 }

@@ -104,7 +104,7 @@ public final class FieldEffectManager implements EffectManager, Listener {
     @EventHandler
     public void onPlayerChangedWorld(PlayerChangedWorldEvent event) {
         val player = event.getPlayer();
-        val user = userManager.getUser(player);
+        User user = player.getBungeePlayer();
         val pWorld = worldsManager.getLocationWorld(player.getWorld());
         val fields = fieldManager.getFields().values().stream()
                 .filter(f -> f.getWorld().equals(pWorld.getWorldName()))

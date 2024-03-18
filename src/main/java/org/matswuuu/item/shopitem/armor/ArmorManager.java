@@ -9,7 +9,10 @@ import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
 import org.matswuuu.annotations.Manager;
+import org.matswuuu.events.item.PlayerEquipShopItemEvent;
 import org.matswuuu.item.AbstractItem;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.item.shopitem.ShopItem;
@@ -30,17 +33,23 @@ import java.util.Map;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
-public class ArmorManager implements ShopItemManager {
+public class ArmorManager implements Listener, ShopItemManager {
     ItemManager itemManager;
 
-    public void equip(ShopItem item, User user) {
+    @EventHandler
+    public void onPlayerEquipShopItem(PlayerEquipShopItemEvent event) {
+        val item = event.getItem();
+        if (!(item instanceof ArmorItem armor)) return;
+
+        val player = event.getPlayer();
+        User user = player.getBungeePlayer();
+
         unequip(item, user);
 
         val equipment = user.getEquipment();
         val part = item.getPart();
         equipment.put(part, item);
 
-        val armor = (ArmorItem) item;
         user.setCapacity(user.getCapacity() + armor.getCapacity());
 
         val stats = user.getStats();
@@ -49,7 +58,7 @@ public class ArmorManager implements ShopItemManager {
             stats.merge(e.getKey(), e.getValue(), Double::sum);
     }
 
-    public void unequip(ShopItem item, User user) {
+    private void unequip(ShopItem item, User user) {
         val equipment = user.getEquipment();
         val part = item.getPart();
 

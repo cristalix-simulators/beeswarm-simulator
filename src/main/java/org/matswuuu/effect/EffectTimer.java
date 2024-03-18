@@ -7,6 +7,7 @@ import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import org.bukkit.Bukkit;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.annotations.Manager;
 import org.matswuuu.annotations.RepeatingTask;
@@ -27,20 +28,21 @@ public final class EffectTimer extends BukkitRunnable {
 
     @Override
     public void run() {
-        val users = new HashSet<>(userManager.getUsers().values());
+        val players = Bukkit.getOnlinePlayers();
 
-        for (val u : users) {
-            val effectsCollection = new HashSet<>(u.getEffects().values());
+        for (val player : players) {
+            User user = player.getBungeePlayer();
+            val effectsCollection = new HashSet<>(user.getEffects().values());
 
             for (val e : effectsCollection) {
                 val effect = e.getEffect();
                 val name = effect.getEffectName();
-                val effects = u.getEffects();
+                val effects = user.getEffects();
                 val container = effects.get(name);
 
                 val current = System.currentTimeMillis();
                 if (e.getTime() < current - effect.getDuration() * 1_000L)
-                    consumer.accept(container, u);
+                    consumer.accept(container, user);
             }
         }
     }

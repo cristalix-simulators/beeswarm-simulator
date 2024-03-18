@@ -8,31 +8,35 @@ import ru.cristalix.enginex.util.Palette;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.V3;
 
+import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
 @Getter
-public class Amount extends GuiScreen {
-    private final Input input = (Input) new Input()
-            .setFilter("0123456789")
-            .setSize(new V3(250, 40))
-            .setPos(new V3(0, 30))
-            .setOrigin(Relative.TOP)
-            .setAlign(Relative.TOP);
-
-    private final Button confirmButton = (Button) new Button("Подтвердить", ButtonColor.GREEN)
-            .setOutline(0)
-            .setSize(new V3(200, 35))
-            .setPos(new V3(0, -25))
-            .setOrigin(Relative.BOTTOM)
-            .setAlign(Relative.BOTTOM);
-
-    public Amount(int total) {
+public class AmountScreen extends GuiScreen {
+    public AmountScreen(int total, BiConsumer<AbstractElement, Integer> onConfirm) {
+        val input = (Input) new Input()
+                .setFilter("0123456789")
+                .setSize(new V3(250, 40))
+                .setPos(new V3(0, 30))
+                .setOrigin(Relative.TOP)
+                .setAlign(Relative.TOP);
         input.setPlaceHolder("Количество §c(" + total + ")");
-
         input.onTextChange((e, text) -> {
             if (text.startsWith("0")) e.setText("1");
             if (!text.isEmpty() && Integer.parseInt(text) > total)
                 e.setText(String.valueOf(total));
+        });
+
+        val confirmButton = new Button("Подтвердить", ButtonColor.GREEN)
+                .setOutline(0)
+                .setSize(new V3(200, 35))
+                .setPos(new V3(0, -25))
+                .setOrigin(Relative.BOTTOM)
+                .setAlign(Relative.BOTTOM);
+        confirmButton.onLeftClick(e -> {
+            if (input.getText().isEmpty()) return;
+            onConfirm.accept(e, Integer.parseInt(input.getText()));
+            close();
         });
 
         val closeText = new Text("\uE0EC")

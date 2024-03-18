@@ -40,7 +40,7 @@ public class GuiceInjector {
             Bukkit.getLogger().info("§bguice initialization: " + c);
 
             val manager = injector.getInstance(c);
-            val interfaces = Arrays.asList(manager.getClass().getInterfaces());
+            val interfaces = Arrays.asList(c.getInterfaces());
 
             if (interfaces.contains(Listener.class))
                 pm.registerEvents((Listener) manager, beeSwarm);

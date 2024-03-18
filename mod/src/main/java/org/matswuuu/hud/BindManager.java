@@ -3,10 +3,13 @@ package org.matswuuu.hud;
 import dev.xdark.clientapi.event.gui.ScreenDisplay;
 import dev.xdark.clientapi.event.input.KeyPress;
 import dev.xdark.clientapi.gui.ingame.InventorySurvivalScreen;
+import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
+import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.matswuuu.hud.selection.Selection;
+import org.matswuuu.inventory.InventoryManager;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.CarvedRectangle;
 import ru.cristalix.enginex.element.Text;
@@ -22,11 +25,17 @@ import java.util.UUID;
 
 @Setter
 @Getter
+@FieldDefaults(level = AccessLevel.PRIVATE)
 public class BindManager {
     public static UUID structure;
+
+    final InventoryManager inventoryManager;
+
     Selection worldSelection;
 
-    public BindManager() {
+    public BindManager(InventoryManager inventoryManager) {
+        this.inventoryManager = inventoryManager;
+
         for (int i = 1; i <= 5; i++) createBind(i);
 
         Enginex.registerEvent(KeyPress.class, event -> {
@@ -88,6 +97,6 @@ public class BindManager {
     }
 
     private void openInventory() {
-        new ModTransfer().send("bss:inventory_press");
+        inventoryManager.openInventory();
     }
 }

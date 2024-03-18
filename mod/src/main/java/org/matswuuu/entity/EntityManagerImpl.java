@@ -7,6 +7,7 @@ import dev.xdark.clientapi.world.World;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import org.matswuuu.amulet.AmuletManager;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.util.ModTransfer;
 
@@ -19,6 +20,8 @@ public class EntityManagerImpl {
     World world = Enginex.getWorld();
 
     public EntityManagerImpl() {
+        new AmuletManager(this);
+
         ModTransfer.registerChannel("bss:change_world", this::changeWorld);
     }
 

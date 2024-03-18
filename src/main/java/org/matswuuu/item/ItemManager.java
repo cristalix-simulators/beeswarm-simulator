@@ -19,7 +19,7 @@ import java.util.*;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public final class ItemManager {
-    Map<String, AbstractItem> itemMap = new LinkedHashMap<>();
+    Map<String, AbstractItem> itemMap = new HashMap<>();
 
     @Inject
     public ItemManager() {
@@ -33,6 +33,7 @@ public final class ItemManager {
     }
 
     public void addItem(AbstractItem item) {
+        item.setIndex(itemMap.size());
         itemMap.put(item.getName(), item);
     }
 
@@ -69,8 +70,7 @@ public final class ItemManager {
     }
 
     public List<AbstractItem> sortItems(List<AbstractItem> sortItems) {
-        val comparator = Comparator.comparing(o ->
-                new ArrayList<>(itemMap.values()).indexOf(o));
+        val comparator = Comparator.comparing(o -> ((AbstractItem) o).getIndex());
         sortItems.sort(comparator);
 
         return sortItems;

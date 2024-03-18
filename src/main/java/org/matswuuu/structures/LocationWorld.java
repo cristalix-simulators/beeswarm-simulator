@@ -1,7 +1,9 @@
 package org.matswuuu.structures;
 
 import com.google.gson.*;
+import lombok.AccessLevel;
 import lombok.Getter;
+import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -16,21 +18,21 @@ import java.lang.reflect.Type;
 import java.util.*;
 
 @Getter
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class LocationWorld {
-    private final String worldName;
-    private final String localizedName;
-    private final Location spawn;
-    private final World world;
-    private final Map<UUID, Structure> structures;
+    String worldName;
+    String localizedName;
+    Location spawn;
+    World world;
+    Map<UUID, Structure> structures;
 
-    public LocationWorld(String worldName, String localizedName, int x, int y,
-                         int z, Map<UUID, Structure> structures) {
+    public LocationWorld(String worldName, String localizedName, int[] s, Map<UUID, Structure> structures) {
         this.worldName = worldName;
         this.localizedName = localizedName;
         this.structures = structures;
 
         this.world = Bukkit.getServer().createWorld(new WorldCreator(worldName));
-        this.spawn = new Location(world, x, y, z);
+        this.spawn = new Location(world, s[0], s[1], s[2]);
     }
 
     @GsonDeserializer(clazz = LocationWorld.class, files = {"worlds"})
@@ -56,7 +58,7 @@ public class LocationWorld {
                 }
             }
 
-            return new LocationWorld(worldName, localizedName, spawn[0], spawn[1], spawn[2], structures);
+            return new LocationWorld(worldName, localizedName, spawn, structures);
         }
     }
 }

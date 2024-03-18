@@ -6,9 +6,11 @@ import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.Location;
+import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerChangedWorldEvent;
 import org.matswuuu.annotations.Manager;
 import org.matswuuu.events.PlayerBeeSwarmLoadedEvent;
 import org.matswuuu.hive.bee.Bee;
@@ -28,7 +30,8 @@ import java.util.*;
 @Manager
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class SlotManager {
+public class SlotManager implements Listener {
+    World world;
     UserManager userManager;
     WorldsManager worldsManager;
     ItemManager itemManager;
@@ -46,11 +49,15 @@ public class SlotManager {
         this.beeManager = beeManager;
         this.eggManager = eggManager;
 
-        val world = worldsManager.getLocationWorld("start").getWorld();
+        world = worldsManager.getLocationWorld("start").getWorld();
         val loc1 = new Location(world, -9, 101, 14);
         val loc2 = new Location(world, -13, 109, 14);
 
         hiveBlocks = new ArrayList<>(Utils.getVolume(loc1, loc2));
+
+        ModTransfer.registerChannel("bss:slot_click", (p, data) ->
+                openSlot(p, data.readUUID()));
+        ModTransfer.registerChannel("bss:slot_item_use", this::useItem);
     }
 
     public void createSlot(Player player, int index) {
@@ -64,58 +71,31 @@ public class SlotManager {
                 .send("bss:create_slot", player);
     }
 
-    public void showAll(Player player) {
-        new ModTransfer().send("bss:show_all", player);
-    }
-
-    public void hideAll(Player player) {
-        new ModTransfer().send("bss:hide_all", player);
-    }
-
-    public void openSlot(Player player, ModTransfer data) {
-        User user = player.getBungeePlayer();
-        val userItems = user.getItems();
-        val slotUUID = data.readUUID();
+    public void openSlot(Player player, UUID slotUUID) {
         val bee = beeManager.getBee(player, slotUUID);
-
         val outData = new ModTransfer().writeUUID(slotUUID);
 
-        if (bee == null) {
-            val eggs = itemManager.getItems(Egg.class);
-            for (val egg : eggs)
-                outData.writeString(egg.getName())
-                        .writeString(egg.getLocalizedName())
-                        .writeInt(userItems.get(egg));
-
-            outData.send("bss:empty_slot_open", player);
-        } else {
+        if (bee == null)
+            outData.send("bss:open_empty_slot", player);
+        else
             outData.writeString(bee.getName())
-                    .writeString(bee.getLocalizedName())
                     .writeInt(bee.getDamage())
                     .writeInt(bee.getGatherAmount())
                     .writeInt(bee.getProductionAmount())
                     .writeInt(bee.getLevel())
-                    .writeDouble(bee.getBond())
-                    .writeBoolean(bee.isGifted());
-
-            val items = itemManager.getItems(Egg.class, Treat.class);
-            for (val i : items)
-                outData.writeString(i.getName())
-                        .writeString(i.getLocalizedName())
-                        .writeInt(userItems.get(i));
-
-            outData.send("bss:open_slot", player);
-        }
+                    .writeLong(bee.getBond())
+                    .writeBoolean(bee.isGifted())
+                    .send("bss:open_slot", player);
     }
 
     public void useItem(Player player, ModTransfer data) {
         val slotUUID = data.readUUID();
-        val texture = data.readString();
+        val name = data.readString();
         val amount = data.readInt();
 
         User user = player.getBungeePlayer();
         val bee = beeManager.getBee(player, slotUUID);
-        val item  = itemManager.getItem(texture);
+        val item = itemManager.getItem(name);
 
         if (item instanceof Treat treat)
             beeManager.feed(bee, treat, amount);
@@ -125,5 +105,24 @@ public class SlotManager {
         }
 
         userManager.removeItem(user, item, amount);
+    }
+
+    @EventHandler
+    public void onPlayerBeeSwarmLoaded(PlayerBeeSwarmLoadedEvent event) {
+        val player = event.getPlayer();
+
+        for (int i = 0; i < 25; i++)
+            createSlot(player, i);
+    }
+
+
+    @EventHandler
+    public void onPlayerChangedWorld(PlayerChangedWorldEvent event) {
+        val player = event.getPlayer();
+        val playerWorld = player.getWorld();
+
+        new ModTransfer()
+                .writeBoolean(playerWorld.equals(world))
+                .send("bss:slot_control", player);
     }
 }

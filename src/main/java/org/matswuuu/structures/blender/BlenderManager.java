@@ -48,7 +48,7 @@ public class BlenderManager implements StructureManager {
 
         if (!(structure instanceof Blender)) return;
 
-        val user = userManager.getUser(player);
+        User user = player.getBungeePlayer();
         val outData = new ModTransfer();
 
         List<CraftableItem> values = itemManager.getItems(CraftableItem.class);
@@ -91,7 +91,7 @@ public class BlenderManager implements StructureManager {
     }
 
     public void craft(Player player, ModTransfer data) {
-        val user = userManager.getUser(player);
+        User user = player.getBungeePlayer();
         val item = (CraftableItem) itemManager.getItem(data.readString());
         val amount = data.readInt();
 
@@ -107,7 +107,7 @@ public class BlenderManager implements StructureManager {
     }
 
     public void stop(Player player) {
-        val user = userManager.getUser(player);
+        User user = player.getBungeePlayer();
 
         val blenderItem = active.get(user);
         val entries = blenderItem.getItem().getCost().entrySet();
@@ -122,7 +122,7 @@ public class BlenderManager implements StructureManager {
     }
 
     public void end(Player player) {
-        val user = userManager.getUser(player);
+        User user = player.getBungeePlayer();
 
         val blenderItem = active.get(user);
         userManager.addItem(user, blenderItem.getItem(), blenderItem.getAmount());
@@ -131,7 +131,7 @@ public class BlenderManager implements StructureManager {
     }
 
     public void speed(Player player) {
-        val user = userManager.getUser(player);
+        User user = player.getBungeePlayer();
 
         val blenderItem = active.get(user);
         val item = blenderItem.getItem();

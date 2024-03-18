@@ -34,7 +34,7 @@ public class StructureManager {
 
     public StructureManager() {
         ModTransfer.registerChannel("bss:load_structures", this::loadStructures);
-        ModTransfer.registerChannel("bss:world_changed", data -> world = data.readString());
+        ModTransfer.registerChannel("bss:change_world", data -> world = data.readString());
 
         Enginex.registerEvent(GameLoop.class, event -> {
             if (world == null) return;

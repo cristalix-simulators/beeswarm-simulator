@@ -15,10 +15,12 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerAnimationEvent;
 import org.matswuuu.annotations.GsonDeserializer;
 import org.matswuuu.annotations.Manager;
+import org.matswuuu.events.item.PlayerEquipShopItemEvent;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.item.AbstractItem;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.item.shopitem.ShopItem;
+import org.matswuuu.item.shopitem.sprinkler.Sprinkler;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
 import org.matswuuu.user.UserManager;
@@ -38,18 +40,15 @@ public class ToolManager implements Listener {
     FieldManager fieldManager;
 
     @EventHandler
-    public void onPlayerHandClick(PlayerAnimationEvent event) {
+    public void onPlayerEquipShopItem(PlayerEquipShopItemEvent event) {
+        val item = event.getItem();
+        if (!(item instanceof Tool tool)) return;
+
         val player = event.getPlayer();
-        val user = userManager.getUser(player);
+        User user = player.getBungeePlayer();
 
-        dig(user);
-    }
-
-    public void equip(ShopItem item, User user) {
-        val tool = (Tool) item;
         user.getEquipment().put(User.Equipment.TOOL, tool);
 
-        val player = user.getPlayer();
         val inventory = player.getInventory();
         val itemStack = tool.getItemStack();
 
@@ -61,8 +60,15 @@ public class ToolManager implements Listener {
                 .send("bss:update_cooldown", player);
     }
 
+    @EventHandler
+    public void onPlayerHandClick(PlayerAnimationEvent event) {
+        val player = event.getPlayer();
+        User user = player.getBungeePlayer();
 
-    public void dig(User user) {
+        dig(user);
+    }
+
+    private void dig(User user) {
         val tool = (Tool) user.getEquipment().get(User.Equipment.TOOL);
         if (tool == null) return;
 

@@ -9,7 +9,6 @@ import lombok.val;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.matswuuu.annotations.Manager;
-import org.matswuuu.events.EventListener;
 import org.matswuuu.events.PlayerMove;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.user.Stats;
@@ -36,7 +35,7 @@ public class BootsManager {
             val fb = fieldManager.getBlock(loc.getBlock());
             if ((fb == null) || (fb.getBlock().getType() != Material.WOOL)) return;
 
-            val user = userManager.getUser(player);
+            User user = player.getBungeePlayer();
             if (!user.getEquipment().containsKey(User.Equipment.BOOTS)) return;
 
             fb.decrease();

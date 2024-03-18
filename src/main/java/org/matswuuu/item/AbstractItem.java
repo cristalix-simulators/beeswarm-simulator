@@ -1,20 +1,20 @@
 package org.matswuuu.item;
 
-import lombok.AccessLevel;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
+import lombok.*;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.*;
 
+@Setter
 @Getter
-@AllArgsConstructor
-@FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
+@RequiredArgsConstructor
+@FieldDefaults(level = AccessLevel.PROTECTED)
 public abstract class AbstractItem {
-    String name;
-    String localizedName;
-    String description;
-    String wordDescription;
+    final String name;
+    final String localizedName;
+    final String description;
+    final String wordDescription;
+
+    int index;
 }

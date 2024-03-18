@@ -19,6 +19,7 @@ import org.matswuuu.BeeSwarm;
 import org.matswuuu.annotations.EventListener;
 import org.matswuuu.annotations.Manager;
 import org.matswuuu.annotations.RepeatingTask;
+import org.matswuuu.events.PlayerBeeSwarmLoadedEvent;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.field.FlowerBlock;
 import org.matswuuu.hive.bee.Bee;
@@ -33,63 +34,15 @@ import ru.cristalix.wada.util.ModTransfer;
 
 import java.util.*;
 
-@EventListener
 @Manager
 @Singleton
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor(onConstructor = @__(@Inject))
 public final class UserManager implements Listener {
     BeeSwarm beeSwarm;
     ItemManager itemManager;
-    SlotManager slotManager;
-    Map<UUID, User> users = new HashMap<>();
 
-    @Inject
-    public UserManager(BeeSwarm beeSwarm, ItemManager itemManager,
-                       SlotManager slotManager) {
-        this.beeSwarm = beeSwarm;
-        this.itemManager = itemManager;
-        this.slotManager = slotManager;
-
-        ModTransfer.registerChannel("bss:inventory_press", this::openInventory);
-    }
-
-    public User createUser(Player player) {
-        val uuid = player.getUniqueId();
-        val user = new User(uuid);
-
-        users.put(uuid, user);
-        return user;
-    }
-
-    public User getUser(Player player) {
-        return users.get(player.getUniqueId());
-    }
-
-    public void openInventory(Player player, ModTransfer data) {
-        val user = getUser(player);
-
-        val items = user.getItems();
-        val sortedItems = itemManager.sortItems(items.keySet());
-
-
-        val outData = new ModTransfer();
-
-        for (val item : sortedItems) {
-            if (!(item instanceof ShopItem))
-                outData.writeString(item.getName())
-                        .writeString(item.getLocalizedName())
-                        .writeString(Utils.format(items.get(item)))
-                        .writeString(item.getDescription())
-                        .writeBoolean(item instanceof UsableItem);
-        }
-
-        outData.send("bss:inventory_open", player);
-    }
-
-    public void addItem(Player player, AbstractItem item, int amount) {
-        addItem(getUser(player), item, amount);
-    }
     public void addItem(User user, String itemName, int amount) {
         addItem(user, itemManager.getItem(itemName), amount);
     }
@@ -98,10 +51,10 @@ public final class UserManager implements Listener {
         val items = user.getItems();
 
         items.merge(item, amount, Integer::sum);
-    }
-
-    public void removeItem(Player player, AbstractItem item, int amount) {
-        removeItem(getUser(player), item, amount);
+        new ModTransfer()
+                .writeString(item.getName())
+                .writeInt(items.get(item))
+                .send("bss:update_item", user.getPlayer());
     }
 
     public void removeItem(User user, String itemName, int amount) {
@@ -112,23 +65,31 @@ public final class UserManager implements Listener {
         val items = user.getItems();
 
         items.merge(item, -amount, Integer::sum);
-        if (items.get(item) <= 0) items.remove(item);
+        val itemAmount = items.get(item);
+        if (itemAmount <= 0) {
+            items.remove(item);
+            new ModTransfer()
+                    .writeString(item.getName())
+                    .send("bss:remove_item", user.getPlayer());
+        } else {
+            new ModTransfer()
+                    .writeString(item.getName())
+                    .writeInt(itemAmount)
+                    .send("bss:update_item", user.getPlayer());
+        }
     }
 
     @EventHandler
     public void onAsyncPlayerJoin(AsyncPlayerJoinEvent event) {
         val player = event.getPlayer();
-        val user = createUser(player);
+        val user = new User(player.getUniqueId());
 
         player.setBungeePlayer(user);
         //todo: remove later
 
-        for (int i = 0; i < 25; i++)
-            slotManager.createSlot(player, i);
-
         user.setHoney(123_123_123_123_123L);
         itemManager.getItemMap().values().forEach(v ->
-            user.getItems().put(v, new Random().nextInt((9_999))));
+            user.getItems().put(v, new Random().nextInt((999))));
 
         val service = IPermissionService.get();
         service.getPermissionContext(player.getUniqueId()).thenAccept(context ->
@@ -139,34 +100,52 @@ public final class UserManager implements Listener {
     }
 
     @EventHandler
-    public void onPlayerQuit(PlayerQuitEvent event) {
+    public void onPlayerBeeSwarmLoaded(PlayerBeeSwarmLoadedEvent event) {
         val player = event.getPlayer();
-        val uuid = player.getUniqueId();
+        User user = player.getBungeePlayer();
 
-        users.remove(uuid);
+        val items = user.getItems();
+        val entries = items.entrySet();
+        val outData = new ModTransfer();
+
+        for (val e : entries) {
+            val item = e.getKey();
+            if (!(item instanceof ShopItem))
+                outData.writeString(item.getName())
+                        .writeInt(item.getIndex())
+                        .writeString(item.getLocalizedName())
+                        .writeString(item.getDescription())
+                        .writeString(item.getClass().getSimpleName())
+                        .writeInt(items.get(item));
+        }
+
+        outData.send("bss:add_items", player);
     }
 
     @RepeatingTask(period = 20)
     public class OverlayUpdater extends BukkitRunnable {
         @Override
         public void run() {
-            val values = users.values();
-            for (val u : values) {
-                val player = u.getPlayer();
+            val onlinePlayers = Bukkit.getOnlinePlayers();
+            for (val player : onlinePlayers) {
+                User user = player.getBungeePlayer();
 
                 new ModTransfer()
-                        .writeString(Utils.format(u.getHoney()))
+                        .writeString(Utils.format(user.getHoney()))
                         .send("bss:update_honey", player);
 
+                val pollen = user.getPollen();
+                val capacity = user.getCapacity();
+
                 new ModTransfer()
-                        .writeDouble(u.getPollen() / u.getCapacity())
-                        .writeString(Utils.format(u.getPollen()))
-                        .writeString(Utils.format(u.getCapacity()))
+                        .writeDouble(pollen / capacity)
+                        .writeString(Utils.format(pollen))
+                        .writeString(Utils.format(capacity))
                         .send("bss:update_pollen", player);
 
                 // todo: remove later
                 StringBuilder stat = new StringBuilder();
-                for (val entry : u.getStats().entrySet()) {
+                for (val entry : user.getStats().entrySet()) {
                     stat.append(entry.getKey().getName()).append(" §c").append(entry.getValue()).append("\n");
                 }
 
