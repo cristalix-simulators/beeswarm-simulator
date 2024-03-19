@@ -130,6 +130,7 @@ public final class WorldsManager implements Listener {
 
         loadStructures(player);
         loadWorldsGui();
+
     }
 
     @EventHandler

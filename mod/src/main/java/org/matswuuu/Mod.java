@@ -1,6 +1,7 @@
 package org.matswuuu;
 
 
+import dev.xdark.clientapi.entity.EntityProvider;
 import gg.cristalix.particle.system.ParticleSystem;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
@@ -55,6 +56,13 @@ public class Mod extends JavaMod {
         new FieldBoost();
         new PlaceManager();
         new SlotManager(inventoryManager);
+
+        val ep = Enginex.getClientApi().entityProvider();
+        val world = Enginex.getWorld();
+        val entity = ep.newEntity(EntityProvider.ZOMBIE, world);
+        entity.teleport(0, 101, 0);
+
+        world.spawnEntity(entity);
 
 //        SlotManager.initialize();
 //        BeeManager.initialize();

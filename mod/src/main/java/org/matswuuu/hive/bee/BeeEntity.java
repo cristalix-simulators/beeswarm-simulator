@@ -17,14 +17,7 @@ public final class BeeEntity extends AbstractEntity {
 
     ItemStack texture;
 
-    long untilStop = 0;
-    double animationStep = 0;
 
-    boolean movingBack = false;
-    boolean movingToPlayer = false;
-    boolean gathering = false;
-
-    V3 currentPollen;
 
     public BeeEntity(Entity entity, UUID uuid) {
         super(0.015, entity);
