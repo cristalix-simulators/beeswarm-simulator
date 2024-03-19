@@ -13,7 +13,6 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerChangedWorldEvent;
 import org.matswuuu.annotations.Manager;
 import org.matswuuu.events.PlayerBeeSwarmLoadedEvent;
-import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.item.base.egg.Egg;
@@ -49,7 +48,7 @@ public class SlotManager implements Listener {
         this.beeManager = beeManager;
         this.eggManager = eggManager;
 
-        world = worldsManager.getLocationWorld("start").getWorld();
+        world = worldsManager.getWorld("start").getWorld();
         val loc1 = new Location(world, -9, 101, 14);
         val loc2 = new Location(world, -13, 109, 14);
 

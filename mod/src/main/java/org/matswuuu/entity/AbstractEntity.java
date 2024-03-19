@@ -65,10 +65,4 @@ public abstract class AbstractEntity {
 //
 //        return false;
 //    }
-
-    protected static float getYaw(V3 v1, V3 v2) {
-        val dx = v1.getX() - v2.getX();
-        val dz = v1.getZ() - v2.getZ();
-        return (float) (Math.atan2(dx, -dz) / Math.PI * 180.0);
-    }
 }

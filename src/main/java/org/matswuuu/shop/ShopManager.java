@@ -16,9 +16,6 @@ import org.matswuuu.events.PlayerBeeSwarmLoadedEvent;
 import org.matswuuu.events.item.PlayerEquipShopItemEvent;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.item.shopitem.ShopItem;
-import org.matswuuu.item.shopitem.armor.ArmorManager;
-import org.matswuuu.item.shopitem.sprinkler.SprinklerManager;
-import org.matswuuu.item.shopitem.tool.ToolManager;
 import org.matswuuu.structures.WorldsManager;
 import org.matswuuu.user.User;
 import org.matswuuu.user.UserManager;
@@ -73,7 +70,7 @@ public final class ShopManager implements Listener {
     private void createNpc(Shop shop) {
         val loc = shop.getLoc();
         val npcModule = Wada.get().getNpcModule();
-        val locationWorld = worldsManager.getLocationWorld(shop.getWorld());
+        val locationWorld = worldsManager.getWorld(shop.getWorld());
 
         npcModule.createGlobalNpc(
                 new Location(locationWorld.getWorld(), loc[0], loc[1], loc[2]),
@@ -95,7 +92,7 @@ public final class ShopManager implements Listener {
         val item = (ShopItem) shopItems.get(index);
 
         val loc = item.getLoc();
-        val locationWorld = worldsManager.getLocationWorld(shop.getWorld());
+        val locationWorld = worldsManager.getWorld(shop.getWorld());
         val location = new Location(locationWorld.getWorld(), loc[0], loc[1], loc[2], loc[3], loc[4]);
         player.teleport(location.toCenterLocation());
 

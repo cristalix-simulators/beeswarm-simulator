@@ -17,7 +17,6 @@ import org.matswuuu.effect.EffectManager;
 import org.matswuuu.effect.EffectTimer;
 import org.matswuuu.field.Field;
 import org.matswuuu.field.FieldManager;
-import org.matswuuu.item.craftable.usable.fieldboost.glitter.Glitter;
 import org.matswuuu.structures.WorldsManager;
 import org.matswuuu.user.User;
 import org.matswuuu.user.UserManager;
@@ -93,7 +92,7 @@ public final class FieldEffectManager implements EffectManager, Listener {
                 .writeDouble(duration)
                 .send("bss:add_effect", player);
 
-        val fWorld = worldsManager.getLocationWorld(
+        val fWorld = worldsManager.getWorld(
                 field.getWorld()).getWorld();
         val pWorld = player.getWorld();
 
@@ -105,7 +104,7 @@ public final class FieldEffectManager implements EffectManager, Listener {
     public void onPlayerChangedWorld(PlayerChangedWorldEvent event) {
         val player = event.getPlayer();
         User user = player.getBungeePlayer();
-        val pWorld = worldsManager.getLocationWorld(player.getWorld());
+        val pWorld = worldsManager.getWorld(player.getWorld());
         val fields = fieldManager.getFields().values().stream()
                 .filter(f -> f.getWorld().equals(pWorld.getWorldName()))
                 .toList();

@@ -1,11 +1,13 @@
 package org.matswuuu;
 
 
+import dev.xdark.clientapi.entity.DataParameter;
 import dev.xdark.clientapi.entity.EntityProvider;
 import gg.cristalix.particle.system.ParticleSystem;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import org.matswuuu.entity.EntityManager;
 import org.matswuuu.entity.EntityManagerImpl;
 import org.matswuuu.hive.bee.token.mark.MarkManager;
 import org.matswuuu.hive.convertplace.PlaceManager;
@@ -26,6 +28,8 @@ import ru.cristalix.clientapi.JavaMod;
 
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.util.ModTransfer;
+
+import java.util.UUID;
 
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class Mod extends JavaMod {
@@ -57,25 +61,11 @@ public class Mod extends JavaMod {
         new PlaceManager();
         new SlotManager(inventoryManager);
 
-        val ep = Enginex.getClientApi().entityProvider();
-        val world = Enginex.getWorld();
-        val entity = ep.newEntity(EntityProvider.ZOMBIE, world);
-        entity.teleport(0, 101, 0);
-
-        world.spawnEntity(entity);
-
-//        SlotManager.initialize();
-//        BeeManager.initialize();
       //  MarkManager.initialize();
 
         ParticleSystem.initialize();
 
         new AmuletConfirmation();
-
-//        ModTransfer.registerChannel("bss:create_bee", BeeEntity::new);
-//        ModTransfer.registerChannel("bss:create_t", BeeManager::createToken);
-//       // ModTransfer.registerChannel("bss:update_bee", BeeManager::updateBee);
-//        ModTransfer.registerChannel("bss:convert", BeeManager::setConverting);
 
         ModTransfer.registerChannel("bss:shop_open", Shop::new);
 

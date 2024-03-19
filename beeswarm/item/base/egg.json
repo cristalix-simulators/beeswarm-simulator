@@ -1,14 +1,14 @@
 [
   {
     "name": "basic_egg",
-    "localizedName": "серебряное яйцо",
+    "localizedName": "базовое яйцо",
     "description": "",
     "wordDescription": "",
     "rarity": "COMMON"
   },
   {
     "name": "silver_egg",
-    "localizedName": "базовое яйцо",
+    "localizedName": "серебряное яйцо",
     "description": "",
     "wordDescription": "",
     "rarity": "RARE"

@@ -1,6 +1,5 @@
 package org.matswuuu.field;
 
-import com.google.gson.*;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
@@ -9,7 +8,6 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import me.func.mod.Anime;
 import net.minecraft.server.v1_12_R1.BlockPosition;
-import org.apache.commons.io.IOUtils;
 import org.bukkit.Location;
 import org.bukkit.block.Block;
 import org.bukkit.craftbukkit.v1_12_R1.CraftWorld;
@@ -24,13 +22,7 @@ import org.matswuuu.user.UserManager;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.Utils;
 
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
 import java.util.*;
-
-import static org.matswuuu.BeeSwarm.CONFIG_PATH;
 
 @Getter
 @Manager
@@ -58,7 +50,7 @@ public final class FieldManager {
 
         val pos1 = field.getPos1();
         val pos2 = field.getPos2();
-        val world = worldsManager.getLocationWorld(
+        val world = worldsManager.getWorld(
                 field.getWorld()).getWorld();
 
         val loc1 = new Location(world, pos1[0], pos1[1], pos1[2]);
@@ -90,13 +82,19 @@ public final class FieldManager {
         return area;
     }
 
-    public FlowerBlock getBlock(Block block) {
+    public FlowerBlock getFlowerBlock(Block block) {
         for (val f : fields.values()) {
             for (val fb : f.getArea()) {
                 if (fb.getBlock().equals(block)) return fb;
             }
         }
         return null;
+    }
+
+    public FlowerBlock getFlowerBlock(String worldName, double x, double y, double z) {
+        val world = worldsManager.getWorld(worldName);
+        val block = new Location(world.getWorld(), x, y, z).getBlock();
+        return getFlowerBlock(block);
     }
 
     public Field getField(Block block) {
@@ -126,7 +124,7 @@ public final class FieldManager {
         val x = (pos1[0] + pos2[0]) / 2;
         val z = (pos1[2] + pos2[2]) / 2;
 
-        val world = worldsManager.getLocationWorld(
+        val world = worldsManager.getWorld(
                 field.getWorld()).getWorld();
 
         return new Location(world, x, pos1[1], z);

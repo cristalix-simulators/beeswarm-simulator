@@ -5,15 +5,18 @@ import dev.xdark.clientapi.entity.EntityArmorStand;
 import dev.xdark.clientapi.entity.EntityProvider;
 import dev.xdark.clientapi.world.World;
 import lombok.AccessLevel;
+import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.matswuuu.amulet.AmuletManager;
+import org.matswuuu.hive.bee.BeeManager;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.util.ModTransfer;
 
 import java.util.HashSet;
 import java.util.Set;
 
+@Getter
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class EntityManagerImpl {
     final Set<AbstractEntity> entities = new HashSet<>();
@@ -21,6 +24,7 @@ public class EntityManagerImpl {
 
     public EntityManagerImpl() {
         new AmuletManager(this);
+        new BeeManager(this);
 
         ModTransfer.registerChannel("bss:change_world", this::changeWorld);
     }

@@ -60,15 +60,15 @@ public final class WorldsManager implements Listener {
     }
 
     private void teleportToSpawn(Player player, World world) {
-        val worldLocation = getLocationWorld(world);
+        val worldLocation = getWorld(world);
         player.teleport(worldLocation.getSpawn().toCenterLocation());
     }
 
-    public LocationWorld getLocationWorld(World world) {
+    public LocationWorld getWorld(World world) {
         return worlds.get(world.getName());
     }
 
-    public LocationWorld getLocationWorld(String worldName) {
+    public LocationWorld getWorld(String worldName) {
         return worlds.get(worldName);
     }
 
@@ -125,12 +125,11 @@ public final class WorldsManager implements Listener {
         val player = event.getPlayer();
 
         new ModTransfer()
-                .writeString(player.getWorld().getName())
-                .send("bss:world_changed", player);
+                .writeString("start")
+                .send("bss:change_world", player);
 
         loadStructures(player);
         loadWorldsGui();
-
     }
 
     @EventHandler

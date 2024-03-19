@@ -29,6 +29,7 @@ public final class HiveManager implements Listener {
 
         ModTransfer.registerChannel("bss:enter_place", (p, data) -> startConversion(p));
         ModTransfer.registerChannel("bss:leave_place", (p, data) -> stopConversion(p));
+        ModTransfer.registerChannel("bss:produce", this::finishConversion);
     }
 
     private void startConversion(Player player) {

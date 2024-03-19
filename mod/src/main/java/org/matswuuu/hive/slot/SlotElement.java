@@ -19,6 +19,7 @@ import java.util.UUID;
 public class SlotElement extends Model3D {
     V3 v3;
     V3 midV3;
+    AxisAlignedBB mid;
 
     public SlotElement(double x, double y, double z) {
         super(
@@ -28,6 +29,7 @@ public class SlotElement extends Model3D {
 
         v3 = new V3(x, y, z);
         midV3 = v3.clone().add(0.5, -0.4, 0.5);
+        mid = AxisAlignedBB.of(x, y - 0.9, z, x  + 0.5, y - 0.4, z + 0.5);
 
         setPos(new V3(x, y, z));
     }

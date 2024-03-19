@@ -1,7 +1,5 @@
 package org.matswuuu.item.shopitem.tool;
 
-import com.google.gson.*;
-import com.google.gson.reflect.TypeToken;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
@@ -13,22 +11,13 @@ import org.bukkit.Material;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerAnimationEvent;
-import org.matswuuu.annotations.GsonDeserializer;
 import org.matswuuu.annotations.Manager;
 import org.matswuuu.events.item.PlayerEquipShopItemEvent;
 import org.matswuuu.field.FieldManager;
-import org.matswuuu.item.AbstractItem;
-import org.matswuuu.item.ItemManager;
-import org.matswuuu.item.shopitem.ShopItem;
-import org.matswuuu.item.shopitem.sprinkler.Sprinkler;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
 import org.matswuuu.user.UserManager;
-import org.matswuuu.utils.GsonUtility;
 import ru.cristalix.wada.util.ModTransfer;
-
-import java.lang.reflect.Type;
-import java.util.*;
 
 @Manager
 @Singleton
@@ -79,7 +68,7 @@ public class ToolManager implements Listener {
 
         val blocks = pattern.getBlocks(patches, player);
         for (val l : blocks) {
-            val fb = fieldManager.getBlock(l.getBlock());
+            val fb = fieldManager.getFlowerBlock(l.getBlock());
             if ((fb == null) || (fb.getBlock().getType() != Material.WOOL)) continue;
 
             fb.decrease();

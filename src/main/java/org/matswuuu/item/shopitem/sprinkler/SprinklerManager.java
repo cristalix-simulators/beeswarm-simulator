@@ -1,7 +1,5 @@
 package org.matswuuu.item.shopitem.sprinkler;
 
-import com.google.gson.*;
-import com.google.gson.reflect.TypeToken;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
@@ -17,23 +15,16 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.BeeSwarm;
-import org.matswuuu.annotations.GsonDeserializer;
 import org.matswuuu.annotations.Manager;
 import org.matswuuu.annotations.RepeatingTask;
 import org.matswuuu.events.item.PlayerEquipShopItemEvent;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.item.ItemManager;
-import org.matswuuu.item.shopitem.ShopItem;
-import org.matswuuu.item.shopitem.armor.ArmorItem;
-import org.matswuuu.item.shopitem.tool.Tool;
-import org.matswuuu.user.Badge;
 import org.matswuuu.user.User;
 import org.matswuuu.user.UserManager;
-import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.Utils;
 import ru.cristalix.wada.util.ModTransfer;
 
-import java.lang.reflect.Type;
 import java.util.*;
 
 @Getter
@@ -74,7 +65,7 @@ public class SprinklerManager implements Listener {
 
         val pLoc = player.getLocation();
         val block = pLoc.getBlock();
-        val fb = fieldManager.getBlock(pLoc.clone().add(0, -1, 0).getBlock());
+        val fb = fieldManager.getFlowerBlock(pLoc.clone().add(0, -1, 0).getBlock());
 
         if (fb == null) {
             Anime.killboardMessage(player, "§cВы должны находиться на полe");
@@ -184,7 +175,7 @@ public class SprinklerManager implements Listener {
 
                     val volume = Utils.getVolume(loc1, loc2);
                     for (val l : volume) {
-                        val fb = fieldManager.getBlock(l.getBlock());
+                        val fb = fieldManager.getFlowerBlock(l.getBlock());
                         if (fb != null) fb.increase();
                         // todo: spawn particles
                     }

@@ -32,7 +32,7 @@ public class BootsManager {
 
         Consumer<Player> playerConsumer = player -> {
             val loc = player.getLocation().clone().subtract(0, 1,0);
-            val fb = fieldManager.getBlock(loc.getBlock());
+            val fb = fieldManager.getFlowerBlock(loc.getBlock());
             if ((fb == null) || (fb.getBlock().getType() != Material.WOOL)) return;
 
             User user = player.getBungeePlayer();

@@ -1,8 +1,6 @@
 package org.matswuuu.hive.bee;
 
-import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
-import com.google.gson.JsonObject;
 import com.google.inject.Inject;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -15,8 +13,6 @@ import org.matswuuu.field.FieldManager;
 import org.matswuuu.field.FlowerBlock;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.item.base.treat.Treat;
-import org.matswuuu.item.shopitem.ShopItem;
-import org.matswuuu.shop.Shop;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
 import org.matswuuu.user.UserManager;
@@ -25,14 +21,10 @@ import ru.cristalix.core.item.ItemModifier;
 import ru.cristalix.wada.util.ModTransfer;
 
 import java.util.*;
-import java.util.stream.Collectors;
-
-import static org.matswuuu.BeeSwarm.CONFIG_PATH;
 
 @Manager
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor = @__(@Inject))
 public class BeeManager {
     private static final TreeMap<Long, Integer> LEVEL_BOND = new TreeMap<>() {{
         put(0L, 1);
@@ -50,6 +42,26 @@ public class BeeManager {
     UserManager userManager;
     ItemManager itemManager;
     FieldManager fieldManager;
+
+    @Inject
+    public BeeManager(UserManager userManager, ItemManager itemManager,
+                      FieldManager fieldManager) {
+        this.userManager = userManager;
+        this.itemManager = itemManager;
+        this.fieldManager = fieldManager;
+
+        ModTransfer.registerChannel("bss:gather", (p, data) -> {
+            val bee = getBee(p, data.readUUID());
+            val worldName = data.readString();
+            val x = data.readDouble();
+            val y = data.readDouble();
+            val z = data.readDouble();
+
+            val fb = fieldManager.getFlowerBlock(worldName, x, y, z);
+
+            gather(bee, fb, p);
+        });
+    }
 
     public Bee createBee(UUID uuid, JsonElement json, User user) {
         val bee = GsonUtility.getGson(json, Bee.class);

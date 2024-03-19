@@ -17,10 +17,12 @@ public final class BeeEntity extends AbstractEntity {
 
     ItemStack texture;
 
-
+    V3 gatheringBlock;
+    boolean movingToPlayer;
+    int rotations = 0;
 
     public BeeEntity(Entity entity, UUID uuid) {
-        super(0.015, entity);
+        super(0.02, entity);
         this.uuid = uuid;
     }
 }

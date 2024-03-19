@@ -20,6 +20,9 @@ import java.util.*;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class SlotManager {
+    @Getter
+    private static SlotManager slotManager;
+
     Map<UUID, SlotElement> slots = new HashMap<>();
     InventoryManager inventoryManager;
     EmptySlot emptySlot;
@@ -27,6 +30,8 @@ public class SlotManager {
 
     public SlotManager(InventoryManager inventoryManager) {
         this.inventoryManager = inventoryManager;
+        slotManager = this;
+
         emptySlot = new EmptySlot(inventoryManager);
         beeSlot = new BeeSlot(inventoryManager);
 
@@ -53,6 +58,10 @@ public class SlotManager {
                     .writeUUID(entry.getKey())
                     .send("bss:slot_click");
         });
+    }
+
+    public SlotElement getSlot(UUID uuid) {
+        return slots.get(uuid);
     }
 
     public void createSlot(ModTransfer data) {
