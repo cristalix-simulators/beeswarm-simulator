@@ -8,12 +8,14 @@ import dev.xdark.clientapi.event.lifecycle.GameLoop;
 import dev.xdark.clientapi.inventory.EntityEquipmentSlot;
 import dev.xdark.clientapi.math.AxisAlignedBB;
 import lombok.AccessLevel;
+import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import lombok.var;
 import org.matswuuu.Mod;
 import org.matswuuu.entity.EntityManager;
 import org.matswuuu.entity.EntityManagerImpl;
+import org.matswuuu.hive.bee.token.BeeTokenManager;
 import org.matswuuu.hive.slot.SlotManager;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.util.ModTransfer;
@@ -22,6 +24,7 @@ import ru.cristalix.enginex.util.V3;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
 
+@Getter
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class BeeManager implements EntityManager {
     final EntityPlayerSP player = Enginex.getPlayer();
@@ -58,8 +61,6 @@ public class BeeManager implements EntityManager {
 
         ModTransfer.registerChannel("bss:create_bee", this::createEntity);
         ModTransfer.registerChannel("bss:convert", data -> converting = data.readBoolean());
-
-        ModTransfer.registerChannel("bss:change_world", data -> worldName = data.readString());
     }
 
     @Override
@@ -81,6 +82,13 @@ public class BeeManager implements EntityManager {
         val bee = new BeeEntity(entity, uuid);
         bees.put(bee, new V3(0, 0, 0));
         entityManager.spawnEntity(bee);
+    }
+
+    public BeeEntity getBee(UUID uuid) {
+        return bees.keySet().stream()
+                .filter(b -> b.getUuid().equals(uuid))
+                .findFirst()
+                .get();
     }
 
     private void shufflePositions() {

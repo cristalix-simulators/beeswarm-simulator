@@ -8,6 +8,7 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import org.matswuuu.WorldsManager;
 import org.matswuuu.amulet.AmuletManager;
 import org.matswuuu.hive.bee.BeeManager;
 import ru.cristalix.enginex.Enginex;
@@ -20,34 +21,37 @@ import java.util.Set;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class EntityManagerImpl {
     final Set<AbstractEntity> entities = new HashSet<>();
-    World world = Enginex.getWorld();
+    final WorldsManager worldsManager;
 
-    public EntityManagerImpl() {
+    public EntityManagerImpl(WorldsManager worldsManager) {
+        this.worldsManager = worldsManager;
+
         new AmuletManager(this);
-        new BeeManager(this);
 
-        ModTransfer.registerChannel("bss:change_world", this::changeWorld);
+        worldsManager.onWorldChange(this::changeWorld);
     }
 
     public void spawnEntity(AbstractEntity abstractEntity) {
+        val world = worldsManager.getWorld();
+
         world.spawnEntity(abstractEntity.getEntity());
+
         entities.add(abstractEntity);
     }
 
     public void removeEntity(AbstractEntity abstractEntity) {
+        val world = worldsManager.getWorld();
+
         world.removeEntity(abstractEntity.getEntity());
         entities.remove(abstractEntity);
     }
 
-    private void changeWorld(ModTransfer data) {
-        val newWorld = Enginex.getWorld();
+    private void changeWorld(World previousWorld, World currentWorld) {
         for (val entity : entities) {
             val e = entity.getEntity();
 
-            world.removeEntity(e);
-            newWorld.spawnEntity(e);
+            previousWorld.removeEntity(e);
+            currentWorld.spawnEntity(e);
         }
-
-        world = newWorld;
     }
 }

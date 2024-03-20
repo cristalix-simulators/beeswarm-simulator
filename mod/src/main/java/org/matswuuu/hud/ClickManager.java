@@ -1,8 +1,12 @@
 package org.matswuuu.hud;
 
 import dev.xdark.clientapi.event.input.MousePress;
+import dev.xdark.clientapi.input.KeyboardHelper;
+import dev.xdark.clientapi.input.MouseHelper;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
+import org.lwjgl.input.Keyboard;
+import org.lwjgl.input.Mouse;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.util.ModTransfer;
 
@@ -21,6 +25,8 @@ public class ClickManager {
                 event.setCancelled(true);
                 return;
             }
+            Mouse.isButtonDown()
+            Keyboard.isKeyDown(Keyboard.)
 
             clicked = true;
             Enginex.getClientApi().syncExecutorService().schedule(() ->

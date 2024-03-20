@@ -1,0 +1,101 @@
+package org.matswuuu.hive.bee.token;
+
+import dev.xdark.clientapi.entity.EntityArmorStand;
+import dev.xdark.clientapi.entity.EntityProvider;
+import dev.xdark.clientapi.event.lifecycle.GameLoop;
+import dev.xdark.clientapi.inventory.EntityEquipmentSlot;
+import dev.xdark.clientapi.item.ItemStack;
+import dev.xdark.clientapi.math.AxisAlignedBB;
+import lombok.AccessLevel;
+import lombok.experimental.FieldDefaults;
+import lombok.val;
+import lombok.var;
+import org.matswuuu.entity.EntityManager;
+import org.matswuuu.entity.EntityManagerImpl;
+import org.matswuuu.hive.bee.BeeManager;
+import ru.cristalix.enginex.Enginex;
+import ru.cristalix.enginex.util.ModTransfer;
+import ru.cristalix.enginex.util.V3;
+
+import java.util.HashSet;
+import java.util.Set;
+import java.util.UUID;
+
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+public class BeeTokenManager implements EntityManager {
+    Set<BeeToken> tokens = new HashSet<>();
+    EntityManagerImpl entityManager;
+    BeeManager beeManager;
+
+    public BeeTokenManager(EntityManagerImpl entityManager, BeeManager beeManager) {
+        this.entityManager = entityManager;
+        this.beeManager = beeManager;
+
+        Enginex.registerEvent(GameLoop.class, (event) -> {
+            val pAabb = Enginex.getPlayer().getEntityBoundingBox();
+
+            for (val token : tokens) {
+                rotate(token);
+
+                if (token.getAabb().intersects(pAabb)) {
+                    remove(token);
+
+                    val loc = token.getLoc();
+                    new ModTransfer()
+                            .writeUUID(token.getUuid())
+                            .writeDouble(loc.getX())
+                            .writeDouble(loc.getY())
+                            .writeDouble(loc.getZ())
+                            .send("bss:collect_token");
+                }
+            }
+        });
+
+        ModTransfer.registerChannel("bss:create_token", this::createEntity);
+    }
+
+    @Override
+    public void createEntity(ModTransfer data) {
+        val texture = data.readItem();
+        val bee = beeManager.getBee(data.readUUID());
+        val tokenUuid = data.readUUID();
+
+        val loc = getEntityV3(bee.getEntity());
+        val x = loc.getX();
+        val y = loc.getY();
+        val z = loc.getZ();
+
+        val ep = Enginex.getClientApi().entityProvider();
+        val world = Enginex.getWorld();
+        val entity = (EntityArmorStand) ep.newEntity(EntityProvider.ARMOR_STAND, world);
+        entity.setNoGravity(false);
+        entity.setEntityId((int) (-Math.random() * 100_000));
+//        entity.setInvisible(true);
+        entity.setSmall(true);
+        entity.setSize(2f, 2f);
+        entity.teleport(x, y, z);
+        entity.setItemInSlot(EntityEquipmentSlot.HEAD, texture);
+
+        val aabb = AxisAlignedBB.of(x, y, z, x + 1, y + 1, z + 1);
+        val token = new BeeToken(entity, tokenUuid, loc, aabb);
+
+        tokens.add(token);
+    }
+
+    private void remove(BeeToken token) {
+        tokens.remove(token);
+        entityManager.removeEntity(token);
+    }
+
+    private void rotate(BeeToken token) {
+        val current = System.currentTimeMillis();
+        if (token.getTimeCreated() < current - 1_000 * 5)
+            remove(token);
+
+        val entity = token.getEntity();
+        var yaw = entity.getPrevRotationYaw() + 5;
+        if (yaw > 360) yaw = 0;
+
+        entity.setYaw(yaw);
+    }
+}
