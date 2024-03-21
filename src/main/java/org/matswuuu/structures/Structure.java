@@ -2,7 +2,6 @@ package org.matswuuu.structures;
 
 import lombok.*;
 import lombok.experimental.FieldDefaults;
-import ru.cristalix.wada.util.ModTransfer;
 
 import java.util.UUID;
 

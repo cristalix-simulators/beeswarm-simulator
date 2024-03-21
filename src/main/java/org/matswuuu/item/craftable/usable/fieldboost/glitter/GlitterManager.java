@@ -7,18 +7,14 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import me.func.mod.Anime;
-import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.matswuuu.annotations.Manager;
+import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.events.item.PlayerActivateUsableItemEvent;
 import org.matswuuu.field.FieldManager;
-import org.matswuuu.item.AbstractItem;
-import org.matswuuu.item.ItemManager;
 import org.matswuuu.item.craftable.usable.fieldboost.FieldEffectManager;
 import org.matswuuu.user.User;
 import org.matswuuu.user.UserManager;
-import ru.cristalix.wada.util.ModTransfer;
 
 @Manager
 @Singleton

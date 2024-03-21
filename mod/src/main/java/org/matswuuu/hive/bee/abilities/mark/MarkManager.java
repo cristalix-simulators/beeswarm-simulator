@@ -1,4 +1,4 @@
-package org.matswuuu.hive.bee.token.mark;
+package org.matswuuu.hive.bee.abilities.mark;
 
 import dev.xdark.clientapi.event.lifecycle.GameLoop;
 import dev.xdark.clientapi.event.render.RenderPass;
@@ -6,6 +6,8 @@ import dev.xdark.clientapi.math.AxisAlignedBB;
 import dev.xdark.clientapi.opengl.GlStateManager;
 import dev.xdark.clientapi.render.DefaultVertexFormats;
 import dev.xdark.clientapi.resource.ResourceLocation;
+import lombok.AccessLevel;
+import lombok.experimental.FieldDefaults;
 import lombok.val;
 import lombok.var;
 import org.lwjgl.opengl.GL11;
@@ -17,16 +19,15 @@ import ru.cristalix.enginex.util.Color;
 import ru.cristalix.enginex.util.ModTransfer;
 import ru.cristalix.enginex.util.V3;
 
+@FieldDefaults(level = AccessLevel.PRIVATE)
 public class MarkManager {
-    public static final int duration = 7;
+    long time;
+    AxisAlignedBB aabb;
+    Model3D model;
 
-    private static long time;
-    private static AxisAlignedBB aabb;
-    private static Model3D model;
+    boolean wasInside;
 
-    private static boolean wasInside;
-
-    public static void initialize() {
+    public MarkManager() {
         Enginex.registerEvent(RenderPass.class, event -> {
             if (model == null) return;
 
@@ -104,9 +105,11 @@ public class MarkManager {
                         .send("beeswarm:mark_move");
             }
         });
+
+        ModTransfer.registerChannel("bss:create_mark", this::createMark);
     }
 
-    public static void createMark(ModTransfer data) {
+    public void createMark(ModTransfer data) {
         if (model != null) WorldContext.remove(model);
 
         time = System.currentTimeMillis() + duration * 1_000;

@@ -12,7 +12,6 @@ import ru.cristalix.enginex.util.ModTransfer;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.function.BiConsumer;
-import java.util.function.Consumer;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE)

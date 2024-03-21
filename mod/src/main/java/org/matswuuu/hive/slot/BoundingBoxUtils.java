@@ -2,7 +2,6 @@ package org.matswuuu.hive.slot;
 
 import dev.xdark.clientapi.math.AxisAlignedBB;
 import dev.xdark.clientapi.math.Vec3d;
-import ru.cristalix.enginex.Enginex;
 
 public final class BoundingBoxUtils {
     public static Vec3d calculateIntercept(AxisAlignedBB box, Vec3d vecA, Vec3d vecB) {

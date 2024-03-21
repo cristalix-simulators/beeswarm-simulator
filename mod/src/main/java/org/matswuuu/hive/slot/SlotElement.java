@@ -3,16 +3,11 @@ package org.matswuuu.hive.slot;
 import dev.xdark.clientapi.math.AxisAlignedBB;
 import dev.xdark.clientapi.resource.ResourceLocation;
 import lombok.AccessLevel;
-import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import ru.cristalix.enginex.element.Model3D;
 import ru.cristalix.enginex.model.ResourceModel;
-import ru.cristalix.enginex.renderer.contexts.WorldContext;
-import ru.cristalix.enginex.util.ModTransfer;
 import ru.cristalix.enginex.util.V3;
-
-import java.util.UUID;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

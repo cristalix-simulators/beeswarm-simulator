@@ -8,8 +8,7 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import org.bukkit.event.Listener;
-import org.matswuuu.annotations.GsonDeserializer;
+import org.matswuuu.utils.annotations.GsonDeserializer;
 import org.matswuuu.effect.Effect;
 import org.matswuuu.item.craftable.usable.UsableItem;
 import org.matswuuu.user.Stats;
@@ -21,7 +20,7 @@ import java.util.*;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public final class BoostItem extends UsableItem implements Effect {
-    String name;
+    String effectName;
     Map<Stats, Double> buffs;
     double duration;
     int max = 1;
@@ -32,7 +31,7 @@ public final class BoostItem extends UsableItem implements Effect {
                      Map<String, Integer> cost, double duration, Map<Stats, Double> buffs,
                      Set<String> stop) {
         super(name, localizedName, description, wordDescription, cost, duration);
-        this.name = name;
+        this.effectName = name;
         this.buffs = buffs;
         this.duration = duration;
 

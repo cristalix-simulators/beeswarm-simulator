@@ -7,8 +7,7 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import org.matswuuu.annotations.GsonDeserializer;
-import org.matswuuu.item.craftable.usable.UsableItem;
+import org.matswuuu.utils.annotations.GsonDeserializer;
 import org.matswuuu.item.craftable.usable.fieldboost.FieldBoostItem;
 
 import java.lang.reflect.Type;

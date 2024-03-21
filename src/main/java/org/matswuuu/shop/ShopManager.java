@@ -11,7 +11,7 @@ import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.matswuuu.annotations.Manager;
+import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.events.PlayerBeeSwarmLoadedEvent;
 import org.matswuuu.events.item.PlayerEquipShopItemEvent;
 import org.matswuuu.item.ItemManager;

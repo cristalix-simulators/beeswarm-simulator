@@ -7,11 +7,9 @@ import gg.cristalix.particle.system.ParticleSystem;
 import gg.cristalix.particle.system.texture.ParticleTextures;
 import gg.cristalix.particle.system.texture.RandomTexture;
 import gg.cristalix.particle.system.values.RandomDoubleValue;
-import gg.cristalix.particle.system.values.RandomIntValue;
 import gg.cristalix.particle.system.values.StableDoubleValue;
 import gg.cristalix.particle.system.values.StableIntValue;
 import gg.cristalix.particle.system.zone.CubeParticleZone;
-import gg.cristalix.particle.system.zone.PointParticleZone;
 import lombok.val;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.renderer.contexts.WorldContext;
@@ -19,7 +17,6 @@ import ru.cristalix.enginex.util.ModTransfer;
 import ru.cristalix.enginex.util.V3;
 
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 public class FieldBoost {

@@ -11,7 +11,7 @@ import lombok.val;
 import net.minecraft.server.v1_12_R1.NBTTagCompound;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
-import org.matswuuu.annotations.GsonDeserializer;
+import org.matswuuu.utils.annotations.GsonDeserializer;
 import org.matswuuu.item.shopitem.ShopItem;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;

@@ -5,9 +5,7 @@ import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
-import org.matswuuu.annotations.GsonDeserializer;
-import org.matswuuu.structures.LocationWorld;
-import org.matswuuu.structures.WorldsManager;
+import org.matswuuu.utils.annotations.GsonDeserializer;
 
 import java.lang.reflect.Type;
 import java.util.*;

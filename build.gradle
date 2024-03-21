@@ -17,8 +17,8 @@ repositories {
 }
 
 dependencies {
-    implementation 'ru.cristalix:wada:2.10.6'
-    implementation 'gg.cristalix.visual-driver:api:3.7.31'
+    implementation 'ru.cristalix:wada:2.13.0'
+    implementation 'gg.cristalix.visual-driver:api:3.7.37'
 
     compileOnly 'ru.cristalix:diamondpaper:1.12.2-20230311.070456-3'
     compileOnly 'ru.cristalix.core:bukkit-api:1.2.2'

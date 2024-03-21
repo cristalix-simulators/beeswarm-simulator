@@ -8,6 +8,7 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import org.lwjgl.input.Keyboard;
 import org.matswuuu.hud.selection.Selection;
 import org.matswuuu.inventory.InventoryManager;
 import ru.cristalix.enginex.Enginex;
@@ -20,7 +21,6 @@ import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.V3;
 
 import java.util.LinkedList;
-import java.util.Map;
 import java.util.UUID;
 
 @Setter
@@ -40,16 +40,16 @@ public class BindManager {
 
         Enginex.registerEvent(KeyPress.class, event -> {
             switch (event.getKey()) {
-                case 2: // 1
+                case Keyboard.KEY_1:
                     new ModTransfer().send("bss:place_sprinkler");
                     break;
-                case 3: // 2
+                case Keyboard.KEY_2:
                     worldSelection.open();
                     break;
-                case 18: // E
+                case Keyboard.KEY_E:
                     openInventory();
                     break;
-                case 48:
+                case Keyboard.KEY_B:
                     if (structure != null)
                         new ModTransfer()
                                 .writeUUID(structure)

@@ -1,9 +1,12 @@
 package org.matswuuu.user;
 
+import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
 
 @Getter
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public enum Stats {
     MOB_RESPAWN_TIME("Время возрождения мобов", 1.0), // vicious bee
@@ -19,7 +22,7 @@ public enum Stats {
     SUPER_CRITICAL_POWER("Супер-критическая сила", 0.0),
 
     CONVERT_RATE("Конвертация", 1.0),
-    HONEY_TOKENS("Мёда за токен", 1.0),
+    HONEY_TOKENS("Мёда за медовый токен", 1.0),
     HONEY_PER_POLLEN("Мёда за единицу пыльцы", 1.0),
     POLLEN("Пыльца", 1.0),
     WHITE_POLLEN("Белая пыльца", 1.0),
@@ -53,6 +56,6 @@ public enum Stats {
     RED_FIELD_CAPACITY("Ёмкость красного поля", 1.0),
     BLUE_FIELD_CAPACITY("Ёмкость синего поля", 1.0);
 
-    private final String name;
-    private final double value;
+    String name;
+    double value;
 }

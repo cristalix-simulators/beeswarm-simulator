@@ -2,22 +2,17 @@ package org.matswuuu.utils;
 
 import com.google.inject.AbstractModule;
 import com.google.inject.Guice;
-import com.google.inject.Injector;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
-import lombok.experimental.UtilityClass;
 import lombok.val;
-import me.func.protocol.Mod;
 import org.bukkit.Bukkit;
 import org.bukkit.event.Listener;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.BeeSwarm;
-import org.matswuuu.annotations.Manager;
-import org.matswuuu.annotations.RepeatingTask;
+import org.matswuuu.utils.annotations.Manager;
+import org.matswuuu.utils.annotations.RepeatingTask;
 import org.reflections.Reflections;
-import ru.cristalix.wada.Wada;
-import ru.cristalix.wada.module.worldtext.IWorldTextModule;
 
 import java.lang.reflect.InvocationTargetException;
 import java.util.Arrays;

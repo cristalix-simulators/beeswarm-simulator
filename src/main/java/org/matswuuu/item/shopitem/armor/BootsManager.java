@@ -8,7 +8,7 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
-import org.matswuuu.annotations.Manager;
+import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.events.PlayerMove;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.user.Stats;

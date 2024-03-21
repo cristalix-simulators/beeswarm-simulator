@@ -1,0 +1,12 @@
+[
+  {
+    "name": "pollenMark",
+    "localizedName": "пыльцевая метка",
+    "duration": 7
+  },
+  {
+    "name": "honeyMark",
+    "localizedName": "медовая метка",
+    "duration": 7
+  }
+]

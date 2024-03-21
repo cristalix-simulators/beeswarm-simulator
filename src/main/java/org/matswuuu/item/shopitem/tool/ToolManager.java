@@ -11,7 +11,7 @@ import org.bukkit.Material;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerAnimationEvent;
-import org.matswuuu.annotations.Manager;
+import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.events.item.PlayerEquipShopItemEvent;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.user.Stats;

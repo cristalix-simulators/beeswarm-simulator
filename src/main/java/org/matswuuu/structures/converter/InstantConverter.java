@@ -5,13 +5,10 @@ import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import lombok.Getter;
 import lombok.val;
-import org.matswuuu.annotations.GsonDeserializer;
-import org.matswuuu.field.Field;
+import org.matswuuu.utils.annotations.GsonDeserializer;
 import org.matswuuu.structures.Structure;
-import org.matswuuu.structures.booster.Booster;
 
 import java.lang.reflect.Type;
-import java.util.UUID;
 
 @Getter
 public class InstantConverter extends Structure {

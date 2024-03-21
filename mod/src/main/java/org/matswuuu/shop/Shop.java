@@ -1,18 +1,9 @@
 package org.matswuuu.shop;
 
-import dev.xdark.clientapi.entity.EntityPlayerSP;
-import dev.xdark.clientapi.event.lifecycle.GameLoop;
-import dev.xdark.clientapi.event.render.PotionsRender;
-import dev.xdark.clientapi.potion.Potion;
-import dev.xdark.clientapi.potion.PotionEffect;
-import dev.xdark.clientapi.potion.PotionRegistry;
 import dev.xdark.clientapi.resource.ResourceLocation;
-import dev.xdark.clientapi.texture.Texture;
 import lombok.val;
 import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.TextureManager;
 import ru.cristalix.enginex.element.*;
-import ru.cristalix.enginex.model.ResourceModel;
 import ru.cristalix.enginex.renderer.contexts.Overlay;
 import ru.cristalix.enginex.util.*;
 

@@ -1,10 +1,8 @@
 package org.matswuuu.hud;
 
-import dev.xdark.clientapi.entity.EntityPlayerSP;
 import dev.xdark.clientapi.event.render.*;
 import lombok.val;
 import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.element.Container;
 import ru.cristalix.enginex.element.ProgressBar;
 import ru.cristalix.enginex.renderer.contexts.Overlay;
 import ru.cristalix.enginex.util.Palette;

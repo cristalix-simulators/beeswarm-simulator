@@ -6,75 +6,35 @@ import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import me.func.mod.Anime;
-import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.bukkit.scheduler.BukkitRunnable;
-import org.bukkit.scheduler.BukkitTask;
-import org.matswuuu.BeeSwarm;
-import org.matswuuu.annotations.Manager;
+import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.effect.Effect;
 import org.matswuuu.effect.EffectContainer;
 import org.matswuuu.effect.EffectManager;
-import org.matswuuu.effect.EffectTimer;
 import org.matswuuu.events.item.PlayerActivateUsableItemEvent;
-import org.matswuuu.item.AbstractItem;
+import org.matswuuu.events.item.PlayerEffectEndsEvent;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.user.User;
 import org.matswuuu.user.UserManager;
-import ru.cristalix.core.tide.BukkitTideService;
 import ru.cristalix.wada.util.ModTransfer;
 
 import java.util.*;
-import java.util.function.BiConsumer;
-import java.util.function.Consumer;
 
 @Manager
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public final class BoostItemManager implements Listener, EffectManager {
-    BeeSwarm beeSwarm;
     UserManager userManager;
     ItemManager itemManager;
+    List<BoostItem> boostItems;
 
     @Inject
-    public BoostItemManager(BeeSwarm beeSwarm, UserManager userManager,
-                            ItemManager itemManager) {
-        this.beeSwarm = beeSwarm;
+    public BoostItemManager(UserManager userManager, ItemManager itemManager) {
         this.userManager = userManager;
         this.itemManager = itemManager;
 
-        new EffectTimer(userManager, this::remove)
-                .runTaskTimer(beeSwarm, 0, 20);
-    }
-
-    @EventHandler
-    public void onPlayerActivateUsableItem(PlayerActivateUsableItemEvent event) {
-        val item = event.getItem();
-        if (!(item instanceof BoostItem boostItem)) return;
-
-        val player = event.getPlayer();
-        User user = player.getBungeePlayer();
-        val effects = user.getEffects();
-
-        val stop = boostItem.getStop();
-        for (val i : stop) {
-            val container = effects.get(i);
-            if (container != null)
-                remove(container, user);
-        }
-
-        List<BoostItem> boostItems = itemManager.getItems(BoostItem.class);
-        for (val i : boostItems) {
-            if (i.getStop().contains(item.getName()) &&
-                    effects.containsKey(i.getName())) {
-                Anime.killboardMessage(user.getPlayer(), "§cВы не можете применить предметы вместе!");
-                return;
-            }
-        }
-
-        execute(user, boostItem);
-        userManager.removeItem(user, item, 1);
+        boostItems = itemManager.getItems(BoostItem.class);
     }
 
     @Override
@@ -138,5 +98,44 @@ public final class BoostItemManager implements Listener, EffectManager {
         new ModTransfer()
                 .writeString(name)
                 .send("bss:remove_effect", user.getPlayer());
+    }
+
+    @EventHandler
+    public void onPlayerActivateUsableItem(PlayerActivateUsableItemEvent event) {
+        val item = event.getItem();
+        if (!(item instanceof BoostItem boostItem)) return;
+
+        val player = event.getPlayer();
+        User user = player.getBungeePlayer();
+        val effects = user.getEffects();
+
+        val stop = boostItem.getStop();
+        for (val i : stop) {
+            val container = effects.get(i);
+            if (container != null)
+                remove(container, user);
+        }
+
+        for (val i : boostItems) {
+            if (i.getStop().contains(item.getName()) &&
+                    effects.containsKey(i.getName())) {
+                Anime.killboardMessage(player, "§cВы не можете применить предметы вместе!");
+                return;
+            }
+        }
+
+        execute(user, boostItem);
+        userManager.removeItem(user, item, 1);
+    }
+
+    @EventHandler
+    public void onPlayerEffectEnds(PlayerEffectEndsEvent event) {
+        val container = event.getEffectContainer();
+        if (container.getClass() != EffectContainer.class) return;
+
+        val player = event.getPlayer();
+        User user = player.getBungeePlayer();
+
+        remove(container, user);
     }
 }

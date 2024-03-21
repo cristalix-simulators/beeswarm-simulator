@@ -11,9 +11,6 @@ import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.util.*;
 
-import java.util.ArrayList;
-import java.util.Comparator;
-
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class InventoryScreen extends GuiScreen {
     private static final int INVENTORY_KEY = 18;

@@ -3,45 +3,31 @@ package org.matswuuu.item.craftable.usable.fieldboost;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
 import lombok.val;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerChangedWorldEvent;
-import org.matswuuu.BeeSwarm;
-import org.matswuuu.annotations.Manager;
+import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.effect.Effect;
 import org.matswuuu.effect.EffectContainer;
 import org.matswuuu.effect.EffectManager;
-import org.matswuuu.effect.EffectTimer;
+import org.matswuuu.events.item.PlayerEffectEndsEvent;
 import org.matswuuu.field.Field;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.structures.WorldsManager;
 import org.matswuuu.user.User;
-import org.matswuuu.user.UserManager;
 import ru.cristalix.wada.util.ModTransfer;
 
 @Manager
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor(onConstructor = @__(@Inject))
 public final class FieldEffectManager implements EffectManager, Listener {
-    BeeSwarm beeSwarm;
-    UserManager userManager;
     WorldsManager worldsManager;
     FieldManager fieldManager;
-
-    @Inject
-    public FieldEffectManager(BeeSwarm beeSwarm, UserManager userManager,
-                              WorldsManager worldsManager, FieldManager fieldManager) {
-        this.beeSwarm = beeSwarm;
-        this.userManager = userManager;
-        this.worldsManager = worldsManager;
-        this.fieldManager = fieldManager;
-
-        new EffectTimer(userManager, this::remove)
-                .runTaskTimer(beeSwarm, 0, 20);
-    }
 
     @Override
     public void execute(User user, Effect effect) {}
@@ -139,5 +125,16 @@ public final class FieldEffectManager implements EffectManager, Listener {
         new ModTransfer()
                 .writeString(field.getName())
                 .send("bss:field_boost_rem", player);
+    }
+
+    @EventHandler
+    public void onPlayerEffectEnds(PlayerEffectEndsEvent event) {
+        val container = event.getEffectContainer();
+        if (container.getClass() != FieldEffectContainer.class) return;
+
+        val player = event.getPlayer();
+        User user = player.getBungeePlayer();
+
+        remove(container, user);
     }
 }

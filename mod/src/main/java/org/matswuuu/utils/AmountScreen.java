@@ -9,7 +9,6 @@ import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.V3;
 
 import java.util.function.BiConsumer;
-import java.util.function.Consumer;
 
 @Getter
 public class AmountScreen extends GuiScreen {

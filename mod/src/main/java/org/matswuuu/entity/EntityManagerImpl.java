@@ -1,8 +1,5 @@
 package org.matswuuu.entity;
 
-import dev.xdark.clientapi.entity.Entity;
-import dev.xdark.clientapi.entity.EntityArmorStand;
-import dev.xdark.clientapi.entity.EntityProvider;
 import dev.xdark.clientapi.world.World;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -10,9 +7,6 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.matswuuu.WorldsManager;
 import org.matswuuu.amulet.AmuletManager;
-import org.matswuuu.hive.bee.BeeManager;
-import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.util.ModTransfer;
 
 import java.util.HashSet;
 import java.util.Set;

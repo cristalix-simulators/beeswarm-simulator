@@ -12,13 +12,12 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerChangedWorldEvent;
-import org.matswuuu.annotations.EventListener;
-import org.matswuuu.annotations.Manager;
+import org.matswuuu.utils.annotations.EventListener;
+import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.events.PlayerBeeSwarmLoadedEvent;
 import org.matswuuu.events.structure.PlayerPressStructureEvent;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.GsonUtility;
-import ru.cristalix.core.display.messages.Mod;
 import ru.cristalix.wada.util.ModTransfer;
 
 import java.util.*;

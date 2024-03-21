@@ -6,7 +6,7 @@ import com.google.inject.Singleton;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import org.matswuuu.annotations.Manager;
+import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.item.ItemManager;
@@ -33,12 +33,12 @@ public final class EggManager {
             beeTypes.put(v, new ArrayList<>());
 
         val jsonArray = (JsonArray) GsonUtility.getGsonArray("hive/beeType.json");
-        for (val g : jsonArray) {
-            val obj = (JsonObject) g;
+        for (val j : jsonArray) {
+            val obj = (JsonObject)j;
             val rarity = Bee.Rarity.valueOf(
                     obj.get("rarity").getAsString());
 
-            beeTypes.get(rarity).add(g);
+            beeTypes.get(rarity).add(j);
         }
     }
 
@@ -57,7 +57,6 @@ public final class EggManager {
         val json = getJsonType(egg);
         beeManager.createBee(slotUUID, json, user);
     }
-
 
     public void hatch(Egg egg, User user, Bee bee) {
         val json = getJsonType(egg);

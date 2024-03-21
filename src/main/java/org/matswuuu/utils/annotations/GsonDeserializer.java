@@ -1,6 +1,4 @@
-package org.matswuuu.annotations;
-
-import com.google.gson.JsonDeserializer;
+package org.matswuuu.utils.annotations;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;

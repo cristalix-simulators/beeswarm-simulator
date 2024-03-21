@@ -1,6 +1,5 @@
 package org.matswuuu.structure.blender;
 
-import lombok.val;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.util.ButtonColor;
 import ru.cristalix.enginex.util.Palette;

@@ -3,7 +3,6 @@ package org.matswuuu.particle.field;
 import gg.cristalix.particle.system.ParticleSystem;
 import gg.cristalix.particle.system.zone.CubeParticleZone;
 import lombok.AccessLevel;
-import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;

@@ -10,5 +10,384 @@
     "giftedBonus": {
       "POLLEN": 0.2
     }
+  },
+
+  {
+    "name": "bomber",
+    "localizedName": "бомбовая",
+    "color": "COLORLESS",
+    "rarity": "RARE",
+    "gatherAmount": 2,
+    "productionAmount": 30,
+    "damage": 2,
+    "giftedBonus": {
+      "BOMB_POLLEN": 0.15
+    },
+    "abilities": ["bomb"]
+  },
+  {
+    "name": "brave",
+    "localizedName": "храбрая",
+    "color": "COLORLESS",
+    "rarity": "RARE",
+    "gatherAmount": 2,
+    "productionAmount": 50,
+    "damage": 5,
+    "giftedBonus": {
+      "BEE_ATTACK": 1.0
+    }
+  },
+  {
+    "name": "bumble",
+    "localizedName": "спотыкающиеся",
+    "color": "BLUE",
+    "rarity": "RARE",
+    "gatherAmount": 4,
+    "productionAmount": 25,
+    "damage": 1,
+    "giftedBonus": {
+      "CAPACITY_MULTIPLIER": 0.1
+    },
+    "abilities": ["bomb"]
+  },
+  {
+    "name": "bumble",
+    "localizedName": "спотыкающиеся",
+    "color": "BLUE",
+    "rarity": "RARE",
+    "gatherAmount": 4,
+    "productionAmount": 25,
+    "damage": 1,
+    "giftedBonus": {
+      "CAPACITY_MULTIPLIER": 0.1
+    },
+    "abilities": ["bomb"]
+  },
+  {
+    "name": "cool",
+    "localizedName": "крутая",
+    "color": "BLUE",
+    "rarity": "RARE",
+    "gatherAmount": 3,
+    "productionAmount": 30,
+    "damage": 2,
+    "giftedBonus": {
+      "BLUE_POLLEN": 0.15
+    },
+    "abilities": ["blueBoost"]
+  },
+  {
+    "name": "hasty",
+    "localizedName": "крутая",
+    "color": "COLORLESS",
+    "rarity": "RARE",
+    "gatherAmount": 3,
+    "productionAmount": 25,
+    "damage": 1,
+    "giftedBonus": {
+      "MOVE_SPEED": 0.2
+    },
+    "abilities": ["haste"]
+  },
+  {
+    "name": "looker",
+    "localizedName": "наблюдательная",
+    "color": "COLORLESS",
+    "rarity": "RARE",
+    "gatherAmount": 3,
+    "productionAmount": 40,
+    "damage": 1,
+    "giftedBonus": {
+      "CRITICAL_POWER": 0.25
+    },
+    "abilities": ["focus"]
+  },
+  {
+    "name": "red",
+    "localizedName": "красная",
+    "color": "RED",
+    "rarity": "RARE",
+    "gatherAmount": 3,
+    "productionAmount": 25,
+    "damage": 1,
+    "giftedBonus": {
+      "RED_POLLEN": 0.15
+    },
+    "abilities": ["redBoost"]
+  },
+  {
+    "name": "rascal",
+    "localizedName": "мошенническая",
+    "color": "RED",
+    "rarity": "RARE",
+    "gatherAmount": 2,
+    "productionAmount": 20,
+    "damage": 3,
+    "giftedBonus": {
+      "BOMB_POLLEN": 0.25
+    },
+    "abilities": ["redBoost"]
+  },
+  {
+    "name": "stubborn",
+    "localizedName": "упрямая",
+    "color": "COLORLESS",
+    "rarity": "RARE",
+    "gatherAmount": 2,
+    "productionAmount": 25,
+    "damage": 2,
+    "giftedBonus": {
+      "BOMB_POLLEN": 0.25
+    },
+    "abilities": ["pollenMark"]
+  },
+
+  {
+    "name": "bubble",
+    "localizedName": "пузырчатая",
+    "color": "BLUE",
+    "rarity": "EPIC",
+    "gatherAmount": 2,
+    "productionAmount": 40,
+    "damage": 3,
+    "giftedBonus": {
+      "BLUE_POLLEN": 0.15
+    },
+    "abilities": ["bomb"]
+  },
+  {
+    "name": "bucko",
+    "localizedName": "хвастливая",
+    "color": "BLUE",
+    "rarity": "EPIC",
+    "gatherAmount": 4,
+    "productionAmount": 25,
+    "damage": 5,
+    "giftedBonus": {
+      "BLUE_FIELD_CAPACITY": 0.2
+    },
+    "abilities": ["blueBoost"]
+  },
+  {
+    "name": "commander",
+    "localizedName": "командующая",
+    "color": "COLORLESS",
+    "rarity": "EPIC",
+    "gatherAmount": 4,
+    "productionAmount": 20,
+    "damage": 4,
+    "giftedBonus": {
+      "CRITICAL_CHANCE": 0.03
+    },
+    "abilities": ["focus", "bomb"]
+  },
+  {
+    "name": "demo",
+    "localizedName": "демонстрирующая",
+    "color": "COLORLESS",
+    "rarity": "EPIC",
+    "gatherAmount": 2,
+    "productionAmount": 50,
+    "damage": 3,
+    "giftedBonus": {
+      "BOMB_POLLEN": 0.25
+    },
+    "abilities": ["bomb"]
+  },
+  {
+    "name": "exhausted",
+    "localizedName": "утомленаая",
+    "color": "COLORLESS",
+    "rarity": "EPIC",
+    "gatherAmount": 2,
+    "productionAmount": 60,
+    "damage": 1,
+    "giftedBonus": {
+      "WHITE_FIELD_CAPACITY": 0.2
+    },
+    "abilities": ["bomb", "tokenLink"]
+  },
+  {
+    "name": "fire",
+    "localizedName": "огненная",
+    "color": "RED",
+    "rarity": "EPIC",
+    "gatherAmount": 2,
+    "productionAmount": 20,
+    "damage": 4,
+    "giftedBonus": {
+      "RED_POLLEN": 0.15
+    },
+    "abilities": ["bomb"]
+  },
+  {
+    "name": "frosty",
+    "localizedName": "морозная",
+    "color": "BLUE",
+    "rarity": "EPIC",
+    "gatherAmount": 2,
+    "productionAmount": 20,
+    "damage": 1,
+    "giftedBonus": {
+      "BOMB_POLLEN": 0.25
+    },
+    "abilities": ["bomb", "blueBoost"]
+  },
+  {
+    "name": "honey",
+    "localizedName": "медовая",
+    "color": "COLORLESS",
+    "rarity": "EPIC",
+    "gatherAmount": 2,
+    "productionAmount": 180,
+    "damage": 1,
+    "giftedBonus": {
+      "HONEY_TOKENS": 0.5
+    },
+    "abilities": ["honeyMark"]
+  },
+  {
+    "name": "rage",
+    "localizedName": "яростная",
+    "color": "RED",
+    "rarity": "EPIC",
+    "gatherAmount": 2,
+    "productionAmount": 20,
+    "damage": 4,
+    "giftedBonus": {
+      "BEE_ATTACK": 1.0
+    },
+    "abilities": ["rage", "tokenLink"]
+  },
+  {
+    "name": "riley",
+    "localizedName": "райли",
+    "color": "RED",
+    "rarity": "EPIC",
+    "gatherAmount": 2,
+    "productionAmount": 35,
+    "damage": 5,
+    "giftedBonus": {
+      "RED_FIELD_CAPACITY": 0.2
+    },
+    "abilities": ["redBoost"]
+  },
+  {
+    "name": "shocked",
+    "localizedName": "райли",
+    "color": "COLORLESS",
+    "rarity": "EPIC",
+    "gatherAmount": 2,
+    "productionAmount": 40,
+    "damage": 2,
+    "giftedBonus": {
+      "WHITE_POLLEN": 0.25
+    },
+    "abilities": ["haste", "tokenLink"]
+  },
+
+  {
+    "name": "baby",
+    "localizedName": "маленькая",
+    "color": "COLORLESS",
+    "rarity": "LEGENDARY",
+    "gatherAmount": 2,
+    "productionAmount": 16,
+    "damage": 0,
+    "giftedBonus": {
+      "LOOT_LUCK": 0.25
+    },
+    "abilities": ["babyLove"]
+  },
+  {
+    "name": "carpenter",
+    "localizedName": "плотник",
+    "color": "COLORLESS",
+    "rarity": "LEGENDARY",
+    "gatherAmount": 3,
+    "productionAmount": 30,
+    "damage": 5,
+    "giftedBonus": {
+      "TOOL_POLLEN": 0.25
+    },
+    "abilities": ["honeyMark", "pollenMark"]
+  },
+  {
+    "name": "demon",
+    "localizedName": "демоническая",
+    "color": "RED",
+    "rarity": "LEGENDARY",
+    "gatherAmount": 9,
+    "productionAmount": 15,
+    "damage": 8,
+    "giftedBonus": {
+      "INSTANT_BOMB_CONVERSION": 0.15
+    },
+    "abilities": ["honeyMark", "pollenMark"]
+  },
+  {
+    "name": "diamond",
+    "localizedName": "алмазная",
+    "color": "BLUE",
+    "rarity": "LEGENDARY",
+    "gatherAmount": 2,
+    "productionAmount": 250,
+    "damage": 1,
+    "giftedBonus": {
+      "CONVERT_RATE": 0.2
+    },
+    "abilities": ["blueBoost"]
+  },
+  {
+    "name": "lion",
+    "localizedName": "львиная",
+    "color": "COLORLESS",
+    "rarity": "LEGENDARY",
+    "gatherAmount": 5,
+    "productionAmount": 80,
+    "damage": 9,
+    "giftedBonus": {
+      "BEE_COLORLESS_ATTACK": 2.0
+    },
+    "abilities": ["bomb"]
+  },
+  {
+    "name": "music",
+    "localizedName": "музыкальная",
+    "color": "COLORLESS",
+    "rarity": "LEGENDARY",
+    "gatherAmount": 4,
+    "productionAmount": 60,
+    "damage": 1,
+    "giftedBonus": {
+      "BEE_POLLEN": 0.25
+    },
+    "abilities": ["melody", "focus", "tokenLink"]
+  },
+  {
+    "name": "ninja",
+    "localizedName": "ниндзя",
+    "color": "BLUE",
+    "rarity": "LEGENDARY",
+    "gatherAmount": 5,
+    "productionAmount": 40,
+    "damage": 4,
+    "giftedBonus": {
+      "MOVE_SPEED": 0.2
+    },
+    "abilities": ["haste", "bomb"]
+  },
+  {
+    "name": "shy",
+    "localizedName": "застенчивая",
+    "color": "RED",
+    "rarity": "LEGENDARY",
+    "gatherAmount": 5,
+    "productionAmount": 60,
+    "damage": 2,
+    "giftedBonus": {
+      "BEE_POLLEN": 0.25
+    },
+    "abilities": ["redBoost", "bomb"]
   }
 ]

@@ -8,7 +8,7 @@ import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import org.matswuuu.annotations.GsonDeserializer;
+import org.matswuuu.utils.annotations.GsonDeserializer;
 import org.matswuuu.item.shopitem.ShopItem;
 
 import java.lang.reflect.Type;

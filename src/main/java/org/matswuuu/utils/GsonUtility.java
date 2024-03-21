@@ -2,22 +2,14 @@ package org.matswuuu.utils;
 
 import com.google.gson.*;
 import com.google.gson.reflect.TypeToken;
-import com.google.inject.Guice;
-import com.google.inject.Injector;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.UtilityClass;
 import lombok.val;
 import org.apache.commons.io.IOUtils;
 import org.bukkit.Bukkit;
-import org.bukkit.event.Listener;
-import org.checkerframework.checker.units.qual.C;
-import org.matswuuu.BeeSwarm;
-import org.matswuuu.annotations.GsonDeserializer;
-import org.matswuuu.annotations.Manager;
+import org.matswuuu.utils.annotations.GsonDeserializer;
 import org.matswuuu.item.shopitem.ShopItem;
-import org.matswuuu.item.shopitem.sprinkler.Sprinkler;
-import org.matswuuu.item.shopitem.tool.Tool;
 import org.matswuuu.user.Stats;
 import org.reflections.Reflections;
 
@@ -62,16 +54,8 @@ public class GsonUtility {
         gson = builder.create();
     }
 
-    public <K, V> Map<K, V> getGson(String string, Type type) {
-        return gson.fromJson(string, type);
-    }
-
     public <K, V> Map<K, V> getGson(JsonElement json, Type type) {
         return gson.fromJson(json, type);
-    }
-
-    public <T> T getGson(String string, Class<T> tClass) {
-        return gson.fromJson(string, tClass);
     }
 
     public <T> T getGson(JsonElement json, Class<T> tClass) {
@@ -97,10 +81,6 @@ public class GsonUtility {
 
     public JsonArray getGsonArray(String fileName) {
         return getGsonArray(new File(CONFIG_PATH, fileName));
-    }
-
-    public <T> List<T> getGsonList(String json, Type type) {
-        return gson.fromJson(json, type);
     }
 
     @SuppressWarnings("unchecked")

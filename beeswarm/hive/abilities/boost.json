@@ -1,0 +1,82 @@
+[
+  {
+    "name": "whiteBoost",
+    "localizedName": "белый буст",
+    "type": "POLLEN",
+    "duration": 15,
+    "max": 10,
+    "buffs": {
+      "WHITE_POLLEN": 0.2
+    }
+  },
+  {
+    "name": "redBoost",
+    "localizedName": "красный буст",
+    "type": "POLLEN",
+    "duration": 15,
+    "max": 10,
+    "buffs": {
+      "RED_POLLEN": 0.2
+    }
+  },
+  {
+    "name": "blueBoost",
+    "localizedName": "синий буст",
+    "type": "POLLEN",
+    "duration": 15,
+    "max": 10,
+    "buffs": {
+      "BLUE_POLLEN": 0.2
+    }
+  },
+  {
+    "name": "haste",
+    "localizedName": "скорость",
+    "type": "POLLEN",
+    "duration": 20,
+    "max": 10,
+    "buffs": {
+      "MOVE_SPEED": 0.2
+    }
+  },
+  {
+    "name": "focus",
+    "localizedName": "критический шанс",
+    "type": "OTHER",
+    "duration": 20,
+    "max": 10,
+    "buffs": {
+      "CRITICAL_CHANCE": 0.03
+    }
+  },
+  {
+    "name": "rage",
+    "localizedName": "ярость",
+    "type": "ATTACK",
+    "duration": 45,
+    "max": 3,
+    "buffs": {
+      "BEE_ATTACK": 0.2
+    }
+  },
+  {
+    "name": "melody",
+    "localizedName": "критическая мощь",
+    "type": "ATTACK",
+    "duration": 30,
+    "max": 1,
+    "buffs": {
+      "CRITICAL_POWER": 1.0
+    }
+  },
+  {
+    "name": "inspire",
+    "localizedName": "усиление",
+    "type": "POLLEN",
+    "duration": 5,
+    "max": 50,
+    "buffs": {
+      "POLLEN": 1.0
+    }
+  }
+]

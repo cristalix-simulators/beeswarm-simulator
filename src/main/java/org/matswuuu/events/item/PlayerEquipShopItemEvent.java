@@ -6,7 +6,6 @@ import lombok.experimental.FieldDefaults;
 import org.bukkit.entity.Player;
 import org.bukkit.event.HandlerList;
 import org.bukkit.event.player.PlayerEvent;
-import org.matswuuu.item.craftable.usable.UsableItem;
 import org.matswuuu.item.shopitem.ShopItem;
 
 @Getter

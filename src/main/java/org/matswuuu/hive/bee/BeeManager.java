@@ -2,16 +2,18 @@ package org.matswuuu.hive.bee;
 
 import com.google.gson.JsonElement;
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import net.minecraft.server.v1_12_R1.NBTTagCompound;
+import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
-import org.matswuuu.annotations.Manager;
+import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.field.FlowerBlock;
-import org.matswuuu.hive.bee.token.Ability;
+import org.matswuuu.hive.bee.abilities.TokenManager;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.item.base.treat.Treat;
 import org.matswuuu.user.Stats;
@@ -24,9 +26,10 @@ import ru.cristalix.wada.util.ModTransfer;
 import java.util.*;
 
 @Manager
+@Singleton
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class BeeManager {
+public final class BeeManager {
     private static final TreeMap<Long, Integer> LEVEL_BOND = new TreeMap<>() {{
         put(0L, 1);
         put(10L, 2);
@@ -40,17 +43,18 @@ public class BeeManager {
         put(800_000L, 10);
     }};
 
-    Map<UUID, Ability> currentAbilities = new HashMap<>();
     UserManager userManager;
     ItemManager itemManager;
     FieldManager fieldManager;
+    TokenManager tokenManager;
 
     @Inject
     public BeeManager(UserManager userManager, ItemManager itemManager,
-                      FieldManager fieldManager) {
+                      FieldManager fieldManager, TokenManager tokenManager) {
         this.userManager = userManager;
         this.itemManager = itemManager;
         this.fieldManager = fieldManager;
+        this.tokenManager = tokenManager;
 
         ModTransfer.registerChannel("bss:gather", (p, data) -> {
             val bee = getBee(p, data.readUUID());
@@ -63,6 +67,7 @@ public class BeeManager {
 
             gather(bee, fb, p);
         });
+        ModTransfer.registerChannel("bss:collect_token", this::collectToken);
     }
 
     public Bee createBee(UUID uuid, JsonElement json, User user) {
@@ -135,47 +140,18 @@ public class BeeManager {
                 stats.get(Stats.HONEY_PER_POLLEN));
     }
 
-    private void createAbility(Bee bee, Player player) {
-        val current = System.currentTimeMillis();
-        if (bee.getLastToken() > current - 30 * 1_000) return;
+    private void collectToken(Player player, ModTransfer data) {
+        val tokenUuid = data.readUUID();
+        val beeUuid = data.readUUID();
+        val x = data.readDouble();
+        val y = data.readDouble();
+        val z = data.readDouble();
 
-        bee.setLastToken(current);
-        val abilities = type.getAbilities();
-        if ((abilities == null) || !user.isOnPollen()) return;
+        val bee = getBee(player, beeUuid);
+        val block = new Location(player.getWorld(), x, y, z).getBlock();
+        val fb = fieldManager.getFlowerBlock(block);
+        if (fb == null) return;
 
-        val current = System.currentTimeMillis();
-
-        val ability = Arrays.stream(abilities)
-                .filter(a -> a.getType().equals(Ability.AbilityType.POLLEN))
-                .findFirst()
-                .orElse(null);
-
-
-
-        val rate = user.getStats().get(Stats.BEE_ABILITY_RATE);
-        //val random = 30 + new Random().nextInt(10); todo: remove
-        val random = 5;
-        val cooldown = random * 1_000 - 30 * 1_000 * rate;
-
-
-
-        val tokenUuid = UUID.randomUUID();
-
-        val nbt = new NBTTagCompound();
-        nbt.setString("beeswarm", "TOKEN"); // todo: set token texture by name
-        val texture = ItemModifier
-                .modifier(new ItemStack(Material.STONE))
-                .nbt(nbt)
-                .get();
-
-        val
-
-        currentAbilities.put(ability, tokenUuid);
-
-        new ModTransfer()
-                .writeItem(texture)
-                .writeUUID(bee.getUuid())
-                .writeUUID(tokenUuid)
-                .send("bss:create_token", player);
+        tokenManager.collectToken(player, tokenUuid, bee, fb);
     }
 }

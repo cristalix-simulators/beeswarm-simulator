@@ -7,7 +7,6 @@ import ru.cristalix.enginex.util.*;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class EffectsManager {

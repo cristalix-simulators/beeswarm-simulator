@@ -4,7 +4,7 @@ import lombok.val;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
-import org.matswuuu.annotations.RepeatingTask;
+import org.matswuuu.utils.annotations.RepeatingTask;
 
 import java.util.HashSet;
 import java.util.Set;

@@ -9,9 +9,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.WorldCreator;
-import org.matswuuu.annotations.GsonDeserializer;
-import org.matswuuu.structures.booster.Booster;
-import org.matswuuu.structures.converter.InstantConverter;
+import org.matswuuu.utils.annotations.GsonDeserializer;
 import org.matswuuu.utils.GsonUtility;
 
 import java.lang.reflect.Type;

@@ -6,8 +6,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.reflect.TypeToken;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
-import org.matswuuu.annotations.GsonDeserializer;
-import org.matswuuu.hive.bee.token.Ability;
+import org.matswuuu.utils.annotations.GsonDeserializer;
 import org.matswuuu.user.Stats;
 import org.matswuuu.utils.GsonUtility;
 
@@ -23,7 +22,7 @@ public final class Bee {
     final String localizedName;
     final Color color;
     final Rarity rarity;
-    final Set<Ability> abilities;
+    final Set<String> abilities;
     final Map<Stats, Double> giftedBonus;
     @NonNull
     Integer gatherAmount;
@@ -81,16 +80,9 @@ public final class Bee {
             Map<Stats, Double> giftedBonus = GsonUtility.getGson(jsonObject.get("giftedBonus"),
                     new TypeToken<EnumMap<Stats, Double>>(){}.getType());
 
-            val abilities = new HashSet<Ability>();
-            if (jsonObject.has("abilities")) {
-                val array = jsonObject.get("abilities").getAsJsonArray();
-
-                for (val v : array) {
-                    val abilityName = v.getAsJsonObject().get("name").getAsString();
-                    Ability ability = GsonUtility.getGson(v, abilityName);
-                    abilities.add(ability);
-                }
-            }
+            Set<String> abilities = jsonObject.has("abilities") ?
+                    context.deserialize(jsonObject.get("abilities"), Set.class) :
+                    new HashSet<>();
 
             return new Bee(name, localizedName, color, rarity, abilities, giftedBonus, gatherAmount,
                     productionAmount, damage);

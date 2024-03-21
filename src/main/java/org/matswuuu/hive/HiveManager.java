@@ -9,12 +9,10 @@ import me.func.mod.Anime;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.matswuuu.annotations.Manager;
+import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.events.PlayerBeeSwarmLoadedEvent;
 import org.matswuuu.hive.bee.BeeManager;
-import org.matswuuu.structures.WorldsManager;
 import org.matswuuu.user.User;
-import org.matswuuu.user.UserManager;
 import ru.cristalix.wada.util.ModTransfer;
 
 @Manager

@@ -14,7 +14,7 @@ import org.apache.commons.io.FileUtils;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 import org.matswuuu.BeeSwarm;
-import org.matswuuu.annotations.Manager;
+import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;

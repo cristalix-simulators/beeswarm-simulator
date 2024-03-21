@@ -1,18 +1,8 @@
 package org.matswuuu.entity;
 
 import dev.xdark.clientapi.entity.Entity;
-import dev.xdark.clientapi.entity.EntityArmorStand;
-import dev.xdark.clientapi.entity.EntityPlayerSP;
-import dev.xdark.clientapi.entity.EntityProvider;
-import dev.xdark.clientapi.math.AxisAlignedBB;
-import dev.xdark.clientapi.world.World;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
-import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.util.V3;
-
-import java.util.HashSet;
-import java.util.Set;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)

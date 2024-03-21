@@ -7,7 +7,6 @@ import org.bukkit.command.CommandExecutor;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.annotations.*;
-import org.matswuuu.annotations.RepeatingTask;
 import org.matswuuu.events.PlayerBeeSwarmLoadedEvent;
 import org.matswuuu.utils.GuiceInjector;
 import org.reflections.Reflections;
@@ -24,9 +23,6 @@ import java.lang.reflect.InvocationTargetException;
 public class BeeSwarm extends JavaPlugin {
     public static final String CONFIG_PATH = "beeswarm/";
 
-    private final Reflections reflections = new Reflections(
-            "org.matswuuu", Scanners.FieldsAnnotated, Scanners.TypesAnnotated);
-
     @Override
     public void onEnable() {
         val wada = Wada.initialize(this);
@@ -42,42 +38,13 @@ public class BeeSwarm extends JavaPlugin {
 
         Anime.include(Kit.EXPERIMENTAL, Kit.STANDARD);
 
-        registerCommands();
-        startThreads();
-
         new GuiceInjector(this);
-    }
-
-    private void registerCommands() {
-        val classes = reflections.getTypesAnnotatedWith(Cmd.class);
-        for (val c : classes) {
-            try {
-                val cmd = c.getAnnotation(Cmd.class);
-                val executor = (CommandExecutor) c.getDeclaredConstructor().newInstance();
-
-                getCommand(cmd.name()).setExecutor(executor);
-            } catch (InstantiationException | IllegalAccessException | InvocationTargetException |
-                    NoSuchMethodException ignore) {}
-        }
-    }
-    private void startThreads() {
-        val classes = reflections.getTypesAnnotatedWith(RepeatingTask.class);
-        for (val c : classes) {
-            try {
-                val runnable = (BukkitRunnable) c.getDeclaredConstructor().newInstance();
-                val task = c.getAnnotation(RepeatingTask.class);
-
-                runnable.runTaskTimer(this, task.delay(), task.period());
-            } catch (InstantiationException | IllegalAccessException | InvocationTargetException |
-                     NoSuchMethodException ignore) {}
-        }
     }
 
     /*
     todo:
         mobs + bosses,
         sprouts,
-        amulets,
         boards,
         quests,
         badges,

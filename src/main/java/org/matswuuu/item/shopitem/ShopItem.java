@@ -7,7 +7,6 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import org.matswuuu.annotations.GsonDeserializer;
 import org.matswuuu.item.AbstractItem;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;

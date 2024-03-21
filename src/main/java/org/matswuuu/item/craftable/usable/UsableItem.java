@@ -3,9 +3,7 @@ package org.matswuuu.item.craftable.usable;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
-import org.matswuuu.item.AbstractItem;
 import org.matswuuu.item.craftable.CraftableItem;
-import org.matswuuu.user.User;
 
 import java.util.Map;
 

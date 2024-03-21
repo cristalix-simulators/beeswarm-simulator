@@ -7,26 +7,17 @@ import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import me.func.mod.Anime;
 import net.diamondden.api.AsyncPlayerJoinEvent;
 import org.bukkit.Bukkit;
-import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.BeeSwarm;
-import org.matswuuu.annotations.EventListener;
-import org.matswuuu.annotations.Manager;
-import org.matswuuu.annotations.RepeatingTask;
+import org.matswuuu.utils.annotations.Manager;
+import org.matswuuu.utils.annotations.RepeatingTask;
 import org.matswuuu.events.PlayerBeeSwarmLoadedEvent;
-import org.matswuuu.field.FieldManager;
-import org.matswuuu.field.FlowerBlock;
-import org.matswuuu.hive.bee.Bee;
-import org.matswuuu.hive.slot.SlotManager;
 import org.matswuuu.item.AbstractItem;
 import org.matswuuu.item.ItemManager;
-import org.matswuuu.item.craftable.usable.UsableItem;
 import org.matswuuu.item.shopitem.ShopItem;
 import org.matswuuu.utils.Utils;
 import ru.cristalix.core.permissions.IPermissionService;
@@ -87,7 +78,6 @@ public final class UserManager implements Listener {
         player.setBungeePlayer(user);
         //todo: remove later
 
-        user.setHoney(123_123_123_123_123L);
         itemManager.getItemMap().values().forEach(v ->
             user.getItems().put(v, new Random().nextInt((999))));
 

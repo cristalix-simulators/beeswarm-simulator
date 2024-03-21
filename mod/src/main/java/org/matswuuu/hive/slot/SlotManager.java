@@ -14,7 +14,6 @@ import org.matswuuu.inventory.InventoryManager;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.renderer.contexts.WorldContext;
 import ru.cristalix.enginex.util.ModTransfer;
-import ru.cristalix.enginex.util.V3;
 
 import java.util.*;
 

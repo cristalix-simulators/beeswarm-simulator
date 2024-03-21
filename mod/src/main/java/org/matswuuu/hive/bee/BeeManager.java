@@ -1,6 +1,5 @@
 package org.matswuuu.hive.bee;
 
-import dev.xdark.clientapi.ClientApi;
 import dev.xdark.clientapi.entity.EntityArmorStand;
 import dev.xdark.clientapi.entity.EntityPlayerSP;
 import dev.xdark.clientapi.entity.EntityProvider;
@@ -12,10 +11,9 @@ import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import lombok.var;
-import org.matswuuu.Mod;
+import org.matswuuu.WorldsManager;
 import org.matswuuu.entity.EntityManager;
 import org.matswuuu.entity.EntityManagerImpl;
-import org.matswuuu.hive.bee.token.BeeTokenManager;
 import org.matswuuu.hive.slot.SlotManager;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.util.ModTransfer;
@@ -31,12 +29,13 @@ public class BeeManager implements EntityManager {
     final List<Integer> POLLEN_ID = Arrays.asList(2, 35);
     final List<V3> possiblePositions = new ArrayList<>();
     final Map<BeeEntity, V3> bees = new HashMap<>();
+    final WorldsManager worldsManager;
     final EntityManagerImpl entityManager;
 
-    String worldName;
     boolean converting;
 
-    public BeeManager(EntityManagerImpl entityManager) {
+    public BeeManager(WorldsManager worldsManager, EntityManagerImpl entityManager) {
+        this.worldsManager = worldsManager;
         this.entityManager = entityManager;
 
         for (int x = -5; x < 5; x++) {
@@ -73,7 +72,7 @@ public class BeeManager implements EntityManager {
         val entity = (EntityArmorStand) ep.newEntity(EntityProvider.ARMOR_STAND, world);
         entity.setNoGravity(false);
         entity.setEntityId((int) (-Math.random() * 100_000));
-//        entity.setInvisible(true);
+        entity.setInvisible(true);
         entity.setSmall(true);
         entity.setSize(2f, 2f);
         entity.teleport(player.getX(), player.getY(), player.getZ());
@@ -129,7 +128,7 @@ public class BeeManager implements EntityManager {
         if (rotations == 10) {
             new ModTransfer()
                     .writeUUID(bee.getUuid())
-                    .writeString(worldName)
+                    .writeString(worldsManager.getWorldName())
                     .writeDouble(block.getX())
                     .writeDouble(block.getY())
                     .writeDouble(block.getZ())
@@ -137,11 +136,16 @@ public class BeeManager implements EntityManager {
 
             bee.setGatheringBlock(null);
             bee.setRotations(0);
-        } else if (block.squaredDistance(getEntityV3(entity)) > 0.25)
+        } else if (block.squaredDistance(getEntityV3(entity)) > 0.25) {
             moveTo(bee, block);
-        else {
-            bee.setRotations(rotations + 1);
-            entity.setYaw(entity.getPrevRotationYaw() + 20);
+        } else {
+            val yaw = entity.getPrevRotationYaw();
+            entity.setYaw(yaw + 20);
+
+            if (yaw >= 360) {
+                entity.setYaw(0);
+                bee.setRotations(rotations + 1);
+            }
         }
     }
 

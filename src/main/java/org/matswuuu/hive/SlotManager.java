@@ -1,4 +1,4 @@
-package org.matswuuu.hive.slot;
+package org.matswuuu.hive;
 
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
@@ -11,7 +11,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerChangedWorldEvent;
-import org.matswuuu.annotations.Manager;
+import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.events.PlayerBeeSwarmLoadedEvent;
 import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.item.ItemManager;
@@ -29,7 +29,7 @@ import java.util.*;
 @Manager
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class SlotManager implements Listener {
+public final class SlotManager implements Listener {
     World world;
     UserManager userManager;
     WorldsManager worldsManager;

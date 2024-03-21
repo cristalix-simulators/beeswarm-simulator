@@ -7,10 +7,9 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import org.matswuuu.annotations.GsonDeserializer;
+import org.matswuuu.utils.annotations.GsonDeserializer;
 import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.item.AbstractItem;
-import org.matswuuu.item.craftable.usable.boostitem.BoostItem;
 
 import java.lang.reflect.Type;
 
