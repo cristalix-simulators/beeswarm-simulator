@@ -11,9 +11,6 @@ public class Shop extends GuiScreen {
     private final String shop;
 
     public Shop(ModTransfer data) {
-        Enginex.getGameSettings().setThirdPersonView(0);
-
-        setAlpha(0.2);
         open();
 
         shop = data.readString();
@@ -21,10 +18,9 @@ public class Shop extends GuiScreen {
         val index = data.readInt();
 
         val infoRectangle = (CarvedRectangle) new CarvedRectangle(5)
-                .setSize(new V3(240, 300))
-                .setPos(new V3(-20, -40))
+                .setSize(new V3(500, 400))
                 .setColor(Palette.GREY_DARK.alpha(0.62))
-                .setOriginAndAlign(Relative.RIGHT);
+                .setOriginAndAlign(Relative.CENTER);
 
         val labelText = (Text) new Text("§l" + data.readString())
                 .setPos(new V3(0, 15))
@@ -98,7 +94,7 @@ public class Shop extends GuiScreen {
                     .send("bss:shop_buy");
         });
 
-        Overlay.add(closeButton, previousButton, nextButton, buyButton, infoRectangle);
+        addChild(closeButton, previousButton, nextButton, buyButton, infoRectangle);
         onClose(e -> Overlay.remove(previousButton, nextButton, buyButton, closeButton, infoRectangle));
     }
 

@@ -8,7 +8,6 @@
     "shop": "noob_shop",
     "price": 14000,
     "capacity": 5000,
-    "loc": [-18, 101, 19, 180, 0],
     "buffs": {
       "LOOT_LUCK": 0.25,
       "CONVERT_RATE": 0.05

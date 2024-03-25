@@ -7,7 +7,6 @@
     "part": "HAT",
     "shop": "noob_shop",
     "price": 30000,
-    "capacity": 200,
-    "loc": [-22, 101, 19, 180, 0]
+    "capacity": 200
   }
 ]

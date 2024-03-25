@@ -31,8 +31,6 @@ import java.util.*;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public final class SlotManager implements Listener {
     World world;
-    UserManager userManager;
-    WorldsManager worldsManager;
     ItemManager itemManager;
     BeeManager beeManager;
     EggManager eggManager;
@@ -42,8 +40,6 @@ public final class SlotManager implements Listener {
     public SlotManager(UserManager userManager, WorldsManager worldsManager,
                        ItemManager itemManager, BeeManager beeManager,
                        EggManager eggManager) {
-        this.userManager = userManager;
-        this.worldsManager = worldsManager;
         this.itemManager = itemManager;
         this.beeManager = beeManager;
         this.eggManager = eggManager;
@@ -97,13 +93,13 @@ public final class SlotManager implements Listener {
         val item = itemManager.getItem(name);
 
         if (item instanceof Treat treat)
-            beeManager.feed(bee, treat, amount);
+            bee.feed(treat, amount);
         else if (item instanceof Egg egg) {
             if (bee == null) eggManager.hatch(egg, user, slotUUID);
             else eggManager.hatch(egg, user, bee);
         }
 
-        userManager.removeItem(user, item, amount);
+        user.changeItemAmount(item, -amount);
     }
 
     @EventHandler

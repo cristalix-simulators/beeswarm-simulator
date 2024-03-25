@@ -9,8 +9,7 @@
     "patches": 2,
     "pollen": 2,
     "cooldown": 0.8,
-    "pattern": "LINE",
-    "loc": [-22, 101, 16, 180, 0]
+    "pattern": "LINE"
   },
   {
     "name": "rake",
@@ -22,8 +21,7 @@
     "patches": 3,
     "pollen": 2,
     "cooldown": 0.7,
-    "pattern": "LINE",
-    "loc": [-20, 101, 16, 180, 0]
+    "pattern": "LINE"
   },
   {
     "name": "clippers",
@@ -35,8 +33,7 @@
     "patches": 1,
     "pollen": 9,
     "cooldown": 0.6,
-    "pattern": "LINE",
-    "loc": [-18, 101, 16, 180, 0]
+    "pattern": "LINE"
   },
   {
     "name": "magnet",
@@ -48,8 +45,7 @@
     "patches": 9,
     "pollen": 2,
     "cooldown": 0.8,
-    "pattern": "SURROUND",
-    "loc": [-16, 101, 16, 180, 0]
+    "pattern": "SURROUND"
   },
   {
     "name": "vacuum",
@@ -61,7 +57,6 @@
     "patches": 13,
     "pollen": 2,
     "cooldown": 0.8,
-    "pattern": "SURROUND",
-    "loc": [-14, 101, 16, 180, 0]
+    "pattern": "SURROUND"
   }
 ]

@@ -6,7 +6,6 @@ import com.google.gson.JsonElement;
 import lombok.val;
 import org.matswuuu.utils.annotations.GsonDeserializer;
 import org.matswuuu.hive.bee.abilities.AbstractAbility;
-import org.matswuuu.hive.bee.abilities.bomb.Bomb;
 
 import java.lang.reflect.Type;
 
@@ -15,7 +14,7 @@ public class TokenLink extends AbstractAbility {
         super(name, localizedName, AbilityType.OTHER, duration);
     }
 
-    @GsonDeserializer(clazz = Bomb.class, files = {"tokenLink"})
+    @GsonDeserializer(clazz = TokenLink.class, files = {"tokenLink"})
     public static class Deserializer implements JsonDeserializer<TokenLink> {
         @Override
         public TokenLink deserialize(JsonElement json, Type type,

@@ -1,17 +1,16 @@
 package org.matswuuu.hive.bee;
 
-import dev.xdark.clientapi.entity.EntityArmorStand;
-import dev.xdark.clientapi.entity.EntityPlayerSP;
-import dev.xdark.clientapi.entity.EntityProvider;
+import dev.xdark.clientapi.entity.*;
 import dev.xdark.clientapi.event.lifecycle.GameLoop;
 import dev.xdark.clientapi.inventory.EntityEquipmentSlot;
+import dev.xdark.clientapi.item.ItemStack;
 import dev.xdark.clientapi.math.AxisAlignedBB;
-import lombok.AccessLevel;
-import lombok.Getter;
+import dev.xdark.clientapi.world.World;
+import lombok.*;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
-import lombok.var;
-import org.matswuuu.WorldsManager;
+import org.matswuuu.mob.MobEntity;
+import org.matswuuu.mob.enemy.EnemyMob;
+import org.matswuuu.structure.WorldsManager;
 import org.matswuuu.entity.EntityManager;
 import org.matswuuu.entity.EntityManagerImpl;
 import org.matswuuu.hive.slot.SlotManager;
@@ -25,10 +24,10 @@ import java.util.concurrent.TimeUnit;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class BeeManager implements EntityManager {
-    final EntityPlayerSP player = Enginex.getPlayer();
     final List<Integer> POLLEN_ID = Arrays.asList(2, 35);
     final List<V3> possiblePositions = new ArrayList<>();
     final Map<BeeEntity, V3> bees = new HashMap<>();
+    final List<MobEntity> targetMobs = new ArrayList<>();
     final WorldsManager worldsManager;
     final EntityManagerImpl entityManager;
 
@@ -49,6 +48,7 @@ public class BeeManager implements EntityManager {
                 val bee = e.getKey();
 
                 if (converting) convert(bee);
+                else if (!targetMobs.isEmpty()) attackMob(bee);
                 else if (bee.getGatheringBlock() != null) gather(bee);
                 else followPlayer(bee, e.getValue());
             }
@@ -60,6 +60,16 @@ public class BeeManager implements EntityManager {
 
         ModTransfer.registerChannel("bss:create_bee", this::createEntity);
         ModTransfer.registerChannel("bss:convert", data -> converting = data.readBoolean());
+
+        worldsManager.onWorldChange(this::changeWorld);
+    }
+
+    private void changeWorld(World previousWorld, World currentWorld) {
+        for (val bee : bees.keySet()) {
+            val entity = createEntity(bee.getTexture());
+            bee.setEntity(entity);
+            currentWorld.spawnEntity(entity);
+        }
     }
 
     @Override
@@ -67,8 +77,16 @@ public class BeeManager implements EntityManager {
         val uuid = data.readUUID();
         val texture = data.readItem();
 
+        val bee = new BeeEntity(uuid, createEntity(texture), texture);
+        bees.put(bee, new V3(0, 0, 0));
+        entityManager.spawnEntity(bee);
+    }
+
+    private Entity createEntity(ItemStack texture) {
+        val player = Enginex.getPlayer();
         val ep = Enginex.getClientApi().entityProvider();
         val world = Enginex.getWorld();
+
         val entity = (EntityArmorStand) ep.newEntity(EntityProvider.ARMOR_STAND, world);
         entity.setNoGravity(false);
         entity.setEntityId((int) (-Math.random() * 100_000));
@@ -78,9 +96,7 @@ public class BeeManager implements EntityManager {
         entity.teleport(player.getX(), player.getY(), player.getZ());
         entity.setItemInSlot(EntityEquipmentSlot.HEAD, texture);
 
-        val bee = new BeeEntity(entity, uuid);
-        bees.put(bee, new V3(0, 0, 0));
-        entityManager.spawnEntity(bee);
+        return entity;
     }
 
     public BeeEntity getBee(UUID uuid) {
@@ -91,6 +107,7 @@ public class BeeManager implements EntityManager {
     }
 
     private void shufflePositions() {
+        val player = Enginex.getPlayer();
         val positions = new ArrayList<>(possiblePositions);
         Collections.shuffle(positions);
 
@@ -179,7 +196,66 @@ public class BeeManager implements EntityManager {
         return Enginex.getWorld().getBlockState(x, y, z).getBlock().getId();
     }
 
+    private void attackMob(BeeEntity bee) {
+        val mob = targetMobs.get(0);
+        val mEntity = mob.getEntity();
+        val mLoc = getEntityV3(mEntity);
+
+        val partialTicks = Enginex.getRenderPartialTicks();
+        val prevX = mEntity.getPrevX();
+        val prevY = mEntity.getPrevY();
+        val prevZ = mEntity.getPrevZ();
+
+        val totalYaw = mEntity.getRotationYaw();
+        val prevYaw = mEntity.getPrevRotationYaw();
+
+        val x = (mEntity.getX() - prevX) * partialTicks + prevX;
+        val y = (mEntity.getY() - prevY) * partialTicks + prevY;
+        val z = (mEntity.getZ() - prevZ) * partialTicks + prevZ;
+        val rotationYaw = (totalYaw - prevYaw) * partialTicks + prevYaw;
+        var yaw = rotationYaw % 360;
+
+        if (yaw > 180) yaw -= 360;
+        else if (yaw < -180) yaw += 360;
+
+        val beesList = new ArrayList<>(bees.keySet());
+        val size = bees.size();
+        val index = beesList.indexOf(bee);
+        val yawBee = (yaw + 205 - (25 * size) + 50 * index) % 360;
+
+        val sideOffset = multiply(yawBee, Math.random() * (0.7) + 0.3);
+        val currentX = x + sideOffset.getX();
+        val currentY = y + sideOffset.getY();
+        val currentZ = z + sideOffset.getZ();
+
+        moveTo(bee, new V3(currentX, currentY, currentZ), mEntity.getEntityBoundingBox());
+
+        val bEntity = (EntityArmorStand) bee.getEntity();
+        val bAabb = bEntity.getEntityBoundingBox().copy().grow(0.1, 0.1, 0.1);
+        if (bAabb.intersects(mEntity.getEntityBoundingBox())) {
+            val current = System.currentTimeMillis();
+
+            if (bee.getLastAttack() < current - 1_000) {
+                bee.setLastAttack(current);
+
+                new ModTransfer()
+                        .writeUUID(bee.getUuid())
+                        .writeUUID(mob.getUuid())
+                        .send("bss:bee_attack_mob");
+            }
+        }
+    }
+
+    public V3 multiply(float yaw, double m) {
+        val radians = Math.toRadians(yaw);
+        val x = -Math.sin(radians);
+        val z = Math.cos(radians);
+
+        return new V3(x, 0, z).multiply(m);
+    }
+
     private void convert(BeeEntity bee) {
+        val player = Enginex.getPlayer();
         val entity = (EntityArmorStand) bee.getEntity();
         val uuid = bee.getUuid();
 
@@ -218,6 +294,7 @@ public class BeeManager implements EntityManager {
 
 
     private void followPlayer(BeeEntity bee, V3 beeV3) {
+        val player = Enginex.getPlayer();
         val targetV3 = getEntityV3(player).add(beeV3);
         moveTo(bee, targetV3);
     }
@@ -245,7 +322,7 @@ public class BeeManager implements EntityManager {
         entity.setYaw(yaw);
         entity.setRotationYawHead(yaw);
 
-        val beeBb = bee.getEntity().getEntityBoundingBox();
+        val beeBb = entity.getEntityBoundingBox();
         if (bb.intersects(beeBb)) return;
 
         val vector = loc.clone().subtract(targetV3).normalize().multiply(-bee.getSpeed());

@@ -6,6 +6,10 @@ import com.google.gson.JsonElement;
 import com.google.gson.reflect.TypeToken;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
+import org.bukkit.entity.Player;
+import org.matswuuu.field.FlowerBlock;
+import org.matswuuu.item.base.treat.Treat;
+import org.matswuuu.user.User;
 import org.matswuuu.utils.annotations.GsonDeserializer;
 import org.matswuuu.user.Stats;
 import org.matswuuu.utils.GsonUtility;
@@ -18,6 +22,19 @@ import java.util.*;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 @RequiredArgsConstructor
 public final class Bee {
+    private static final TreeMap<Long, Integer> LEVEL_BOND = new TreeMap<>() {{
+        put(0L, 1);
+        put(10L, 2);
+        put(50L, 3);
+        put(250L, 4);
+        put(1_000L, 5);
+        put(5_000L, 6);
+        put(20_000L, 7);
+        put(80_000L, 8);
+        put(350_000L, 9);
+        put(800_000L, 10);
+    }};
+
     final String name;
     final String localizedName;
     final Color color;
@@ -37,6 +54,37 @@ public final class Bee {
     boolean gifted = false;
 
     long lastToken = 0;
+
+    public void feed(Treat treat, int amount) {
+        val favoriteTreats = color.getFavoriteTreats();
+
+        long bond = favoriteTreats.contains(treat.getName()) ? 50 : treat.getBond();
+        increaseBond(bond * amount);
+    }
+
+    public void increaseBond(long b) {
+        bond += b;
+
+        val entry = LEVEL_BOND.floorEntry(bond);
+
+        if (entry.getKey() <= bond) {
+            gatherAmount = gatherAmount - gatherAmount * level;
+            productionAmount = productionAmount - productionAmount * level;
+
+            gatherAmount = (int) (gatherAmount + gatherAmount * 0.1);
+            productionAmount =(int) (productionAmount + productionAmount * 0.1);
+            level = entry.getValue();
+        }
+    }
+
+    public long produce(Player player) {
+        User user = player.getBungeePlayer();
+        val stats = user.getStats();
+
+        return (long) (productionAmount *
+                stats.get(Stats.CONVERT_RATE) *
+                stats.get(Stats.HONEY_PER_POLLEN));
+    }
 
     @Getter
     @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -77,8 +125,7 @@ public final class Bee {
             val gatherAmount = jsonObject.get("gatherAmount").getAsInt();
             val productionAmount = jsonObject.get("productionAmount").getAsInt();
             val damage = jsonObject.get("damage").getAsInt();
-            Map<Stats, Double> giftedBonus = GsonUtility.getGson(jsonObject.get("giftedBonus"),
-                    new TypeToken<EnumMap<Stats, Double>>(){}.getType());
+            val giftedBonus = GsonUtility.getBuffsMap(jsonObject.get("giftedBonus"));
 
             Set<String> abilities = jsonObject.has("abilities") ?
                     context.deserialize(jsonObject.get("abilities"), Set.class) :

@@ -30,9 +30,8 @@ public class Sprinkler extends ShopItem {
     Material material;
 
     public Sprinkler(String name, String localizedName, String description, String wordDescription,
-                     long price, int[] loc, int count, int radius, int power,
-                     int rate, Badge badge, Material material) {
-        super(name, localizedName, description, wordDescription, shop, price, loc,
+                     long price, int count, int radius, int power, int rate, Badge badge, Material material) {
+        super(name, localizedName, description, wordDescription, shop, price,
                 new HashMap<>(), new EnumMap<>(Stats.class), User.Equipment.SPRINKLER);
         this.count = count;
         this.radius = radius;
@@ -65,10 +64,8 @@ public class Sprinkler extends ShopItem {
             val material = Material.valueOf(
                     jsonObject.get("material").getAsString());
 
-            int[] loc = context.deserialize(jsonObject.get("loc"), int[].class);
-
             return new Sprinkler(name, localizedName, description, wordDescription,
-                    price, loc, count, radius, power, rate, badge, material);
+                    price, count, radius, power, rate, badge, material);
         }
     }
 }

@@ -7,8 +7,7 @@
     "part": "BAG",
     "shop": "noob_shop",
     "price": 0,
-    "capacity": 200,
-    "loc": [-22, 101, 22, 180, 0]
+    "capacity": 200
   },
   {
     "name": "jar",
@@ -18,8 +17,7 @@
     "part": "BAG",
     "shop": "noob_shop",
     "price": 650,
-    "capacity": 750,
-    "loc": [-20, 101, 22, 180, 0]
+    "capacity": 750
   },
   {
     "name": "backpack",
@@ -29,8 +27,7 @@
     "part": "BAG",
     "shop": "noob_shop",
     "price": 5500,
-    "capacity": 3500,
-    "loc": [-18, 101, 22, 180, 0]
+    "capacity": 3500
   },
   {
     "name": "canister",
@@ -41,7 +38,6 @@
     "shop": "noob_shop",
     "price": 14000,
     "capacity": 3500,
-    "loc": [-16, 101, 22, 180, 0],
     "buffs": {
       "CONVERT_RATE": 0.3
     }

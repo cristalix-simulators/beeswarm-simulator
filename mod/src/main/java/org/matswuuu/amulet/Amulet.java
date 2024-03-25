@@ -5,6 +5,6 @@ import org.matswuuu.entity.AbstractEntity;
 
 public final class Amulet extends AbstractEntity {
     public Amulet(Entity entity) {
-        super(0, entity);
+        super(null,0, entity);
     }
 }

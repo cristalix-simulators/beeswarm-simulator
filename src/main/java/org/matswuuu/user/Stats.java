@@ -1,13 +1,15 @@
 package org.matswuuu.user;
 
 import lombok.AccessLevel;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import org.matswuuu.field.Field;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor
+@AllArgsConstructor
 public enum Stats {
     MOB_RESPAWN_TIME("Время возрождения мобов", 1.0), // vicious bee
     LOOT_LUCK("Удача", 0.0),
@@ -24,10 +26,12 @@ public enum Stats {
     CONVERT_RATE("Конвертация", 1.0),
     HONEY_TOKENS("Мёда за медовый токен", 1.0),
     HONEY_PER_POLLEN("Мёда за единицу пыльцы", 1.0),
+
     POLLEN("Пыльца", 1.0),
     WHITE_POLLEN("Белая пыльца", 1.0),
     RED_POLLEN("Красная пыльца", 1.0),
     BLUE_POLLEN("Синяя пыльца", 1.0),
+
     BOMB_POLLEN("Пыльца с бомб", 1.0),
     BEE_POLLEN("Пыльца с пчёл", 1.0),
     TOOL_POLLEN("Пыльца с инструментов", 1.0),
@@ -38,8 +42,10 @@ public enum Stats {
     INSTANT_BLUE_CONVERSION("Моментальная конвертация синей пыльцы", 0.0),
     INSTANT_BOMB_CONVERSION("Моментальная конвертация пыльцы с бомб", 0.0),
 
+    GOO("Липкая слизь", 1.0),
+    GOO_CONVERSION("Ковертация липской слизи", 0.0),
+
     MOVE_SPEED("Скорость", 0.0),
-    MOVEMENT_COLLECTION("Сбор при ходьбе", 0.0),
     JUMP_POWER("Прыгучесть", 0.0),
     DEFENSE("Защита", 0.0),
 
@@ -48,14 +54,11 @@ public enum Stats {
     BEE_RED_ATTACK("Урон красных пчёл", 1.0),
     BEE_BLUE_ATTACK("Урон синих пчёл", 1.0),
 
-    GOO("Липкая слизь", 1.0),
-    GOO_CONVERSION("Ковертация липской слизи", 0.0),
-
     CAPACITY_MULTIPLIER("Ёмкость", 0.0),
     WHITE_FIELD_CAPACITY("Ёмкость белого поля", 1.0),
     RED_FIELD_CAPACITY("Ёмкость красного поля", 1.0),
     BLUE_FIELD_CAPACITY("Ёмкость синего поля", 1.0);
 
     String name;
-    double value;
+    double defaultValue;
 }

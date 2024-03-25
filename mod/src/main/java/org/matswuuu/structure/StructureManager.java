@@ -19,27 +19,27 @@ import ru.cristalix.enginex.util.V3;
 
 import java.util.*;
 
-@FieldDefaults(level = AccessLevel.PRIVATE)
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class StructureManager {
-    final Map<String, Map<UUID, AxisAlignedBB>> aabbs = new HashMap<>();
-    final AbstractElement text = new Text("Нажмите §lB §rдля использования")
+    AbstractElement text = new Text("Нажмите §lB §rдля использования")
             .setOriginAndAlign(Relative.CENTER);
-    final AbstractElement element = new CarvedRectangle(5, 0)
+    AbstractElement element = new CarvedRectangle(5, 0)
             .setSize(new V3(340, 50))
             .setColor(Palette.GREY_DARK.alpha(0.7))
             .setOriginAndAlign(Relative.TOP)
             .addChild(text);
 
-    String world;
+    Map<String, Map<UUID, AxisAlignedBB>> aabbs = new HashMap<>();
 
-    public StructureManager() {
+    public StructureManager(WorldsManager worldsManager) {
         ModTransfer.registerChannel("bss:load_structures", this::loadStructures);
 
         Enginex.registerEvent(GameLoop.class, event -> {
-            if (world == null) return;
+            val worldName = worldsManager.getWorldName();
+            if (worldName == null) return;
 
             val pBox = Enginex.getPlayer().getEntityBoundingBox();
-            val currentAabbs = aabbs.get(world).entrySet();
+            val currentAabbs = aabbs.get(worldName).entrySet();
 
             for (val e : currentAabbs) {
                 if (pBox.intersects(e.getValue())) {

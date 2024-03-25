@@ -1,19 +1,21 @@
 package org.matswuuu.utils;
 
+import lombok.experimental.UtilityClass;
 import lombok.val;
 import org.bukkit.Location;
 
 import java.util.*;
 
+@UtilityClass
 public class Utils {
-    private static final NavigableMap<Long, String> suffixes = new TreeMap<>(){{
+    private final NavigableMap<Long, String> suffixes = new TreeMap<>(){{
         put(1_000L, "K");
         put(1_000_000L, "M");
         put(1_000_000_000L, "B");
         put(1_000_000_000_000L, "T");
     }};
 
-    public static List<Location> getVolume(Location loc1, Location loc2) {
+    public List<Location> getVolume(Location loc1, Location loc2) {
         val world = loc1.getWorld();
 
         val topX = Math.max(loc1.getBlockX(), loc2.getBlockX());
@@ -37,7 +39,7 @@ public class Utils {
         return volume;
     }
 
-    public static String format(double v) {
+    public String format(double v) {
         val value = (long) v;
         if (value < 1_000) return String.valueOf(value);
 
@@ -48,9 +50,5 @@ public class Utils {
         val truncated = value / (divideBy / 10);
         val hasDecimal = truncated < 100 && (truncated / 10d) != ((double) truncated / 10);
         return hasDecimal ? (truncated / 10d) + suffix : (truncated / 10) + suffix;
-    }
-
-    public static String formatTime(double v) {
-        return v / 60 + "мин.";
     }
 }

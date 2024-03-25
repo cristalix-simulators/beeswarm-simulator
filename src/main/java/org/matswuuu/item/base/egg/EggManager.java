@@ -19,13 +19,11 @@ import java.util.*;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public final class EggManager {
-    ItemManager itemManager;
     BeeManager beeManager;
     Map<Bee.Rarity, List<JsonElement>> beeTypes = new HashMap<>();
 
     @Inject
-    public EggManager(ItemManager itemManager, BeeManager beeManager) {
-        this.itemManager = itemManager;
+    public EggManager(BeeManager beeManager) {
         this.beeManager = beeManager;
 
         val values = Bee.Rarity.values();
@@ -62,6 +60,6 @@ public final class EggManager {
         val json = getJsonType(egg);
         val newBee = beeManager.createBee(bee.getUuid(), json, user);
 
-        beeManager.increaseBond(newBee, bee.getBond());
+        newBee.increaseBond(bee.getBond());
     }
 }

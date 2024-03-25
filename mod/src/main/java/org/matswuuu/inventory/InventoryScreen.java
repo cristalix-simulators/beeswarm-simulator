@@ -6,6 +6,7 @@ import dev.xdark.clientapi.resource.ResourceLocation;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import org.lwjgl.input.Keyboard;
 import org.matswuuu.utils.Confirmation;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.*;
@@ -13,7 +14,7 @@ import ru.cristalix.enginex.util.*;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class InventoryScreen extends GuiScreen {
-    private static final int INVENTORY_KEY = 18;
+    private static final int INVENTORY_KEY = Keyboard.KEY_E;
 
     InventoryManager inventoryManager;
     VerticalScrollView<?> scrollView;

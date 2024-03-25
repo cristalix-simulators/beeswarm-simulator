@@ -25,15 +25,10 @@ import java.util.*;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public final class BoostItemManager implements Listener, EffectManager {
-    UserManager userManager;
-    ItemManager itemManager;
     List<BoostItem> boostItems;
 
     @Inject
     public BoostItemManager(UserManager userManager, ItemManager itemManager) {
-        this.userManager = userManager;
-        this.itemManager = itemManager;
-
         boostItems = itemManager.getItems(BoostItem.class);
     }
 
@@ -125,7 +120,7 @@ public final class BoostItemManager implements Listener, EffectManager {
         }
 
         execute(user, boostItem);
-        userManager.removeItem(user, item, 1);
+        user.changeItemAmount(item, -1);
     }
 
     @EventHandler

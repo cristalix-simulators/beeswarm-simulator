@@ -7,6 +7,7 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.annotations.GsonDeserializer;
 import org.matswuuu.item.craftable.usable.fieldboost.FieldBoostItem;
 
@@ -33,9 +34,10 @@ public final class Glitter extends FieldBoostItem {
             val localizedName = jsonObject.get("localizedName").getAsString();
             val description = jsonObject.get("description").getAsString();
             val wordDescription = jsonObject.get("wordDescription").getAsString();
+
             val duration = jsonObject.get("duration").getAsDouble();
             val percent = jsonObject.get("percent").getAsDouble();
-            HashMap<String, Integer> cost = context.deserialize(jsonObject.get("cost"), HashMap.class);
+            val cost = GsonUtility.getItemMap(jsonObject.get("cost"));
 
             return new Glitter(name, localizedName, description, wordDescription, cost, duration, percent);
         }

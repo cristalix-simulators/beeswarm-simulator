@@ -244,7 +244,7 @@
     "giftedBonus": {
       "HONEY_TOKENS": 0.5
     },
-    "abilities": ["honeyMark"]
+    "abilities": ["pollenMark"]
   },
   {
     "name": "rage",
@@ -310,7 +310,7 @@
     "giftedBonus": {
       "TOOL_POLLEN": 0.25
     },
-    "abilities": ["honeyMark", "pollenMark"]
+    "abilities": ["pollenMark"]
   },
   {
     "name": "demon",
@@ -323,7 +323,7 @@
     "giftedBonus": {
       "INSTANT_BOMB_CONVERSION": 0.15
     },
-    "abilities": ["honeyMark", "pollenMark"]
+    "abilities": ["pollenMark"]
   },
   {
     "name": "diamond",

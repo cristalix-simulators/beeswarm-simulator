@@ -1,4 +1,4 @@
-package org.matswuuu;
+package org.matswuuu.structure;
 
 import dev.xdark.clientapi.world.World;
 import lombok.AccessLevel;

@@ -14,14 +14,12 @@ import java.util.UUID;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public final class Token extends AbstractEntity {
     long timeCreated = System.currentTimeMillis();
-    UUID tokenUuid;
     UUID beeUuid;
     V3 loc;
     AxisAlignedBB aabb;
 
     public Token(Entity entity, UUID uuid, UUID beeUuid, V3 loc, AxisAlignedBB aabb) {
-        super(0, entity);
-        this.tokenUuid = uuid;
+        super(uuid,0, entity);
         this.beeUuid = beeUuid;
         this.loc = loc;
         this.aabb = aabb;

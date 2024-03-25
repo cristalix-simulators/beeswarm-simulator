@@ -14,14 +14,12 @@ import org.matswuuu.events.structure.PlayerPressStructureEvent;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.structures.StructureManager;
 import org.matswuuu.user.User;
-import org.matswuuu.user.UserManager;
 
 @Manager
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
 public class SingleShopManager implements StructureManager, Listener {
-    UserManager userManager;
     ItemManager itemManager;
 
     @EventHandler
@@ -50,7 +48,7 @@ public class SingleShopManager implements StructureManager, Listener {
 
         Anime.killboardMessage(player, "§aВы приобрели предмет!");
 
-        userManager.removeItem(user, priceItem, amount);
+        user.changeItemAmount(priceItem, -amount);
         items.put(item, 1);
     }
 }

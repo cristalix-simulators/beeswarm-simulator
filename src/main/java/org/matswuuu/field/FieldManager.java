@@ -13,29 +13,29 @@ import org.bukkit.block.Block;
 import org.bukkit.craftbukkit.v1_12_R1.CraftWorld;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.matswuuu.bear.Quest;
 import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import org.matswuuu.structures.WorldsManager;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
-import org.matswuuu.user.UserManager;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.Utils;
 
 import java.util.*;
+
+import static org.matswuuu.bear.Quest.Requirement.*;
 
 @Getter
 @Manager
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public final class FieldManager {
-    UserManager userManager;
     WorldsManager worldsManager;
     Map<String, Field> fields = new HashMap<>();
 
     @Inject
-    public FieldManager(UserManager userManager, WorldsManager worldsManager) {
-        this.userManager = userManager;
+    public FieldManager(WorldsManager worldsManager) {
         this.worldsManager = worldsManager;
 
         List<Field> fieldsList = GsonUtility.getGsonList("fields.json");
@@ -110,14 +110,12 @@ public final class FieldManager {
         for (val f : fields.values()) {
             if (f.getArea().contains(fb)) return f;
         }
-        return null;
+        throw new RuntimeException("should not get here");
     }
 
 
     public Location getMid(Block block) {
         val field = getField(block);
-        if (field == null) return null;
-
         val pos1 = field.getPos1();
         val pos2 = field.getPos2();
 
@@ -131,48 +129,70 @@ public final class FieldManager {
     }
 
     public void addPollen(Player player, FlowerBlock fb, double collected) {
-        Stats pMultiplier;
-        Stats pInstant = switch (fb.getColor()) {
-            case RED -> {
-                pMultiplier = Stats.RED_POLLEN;
-                yield Stats.INSTANT_RED_CONVERSION;
-            }
-            case BLUE -> {
-                pMultiplier = Stats.BLUE_POLLEN;
-                yield Stats.INSTANT_BLUE_CONVERSION;
-            }
-            case WHITE -> {
-                pMultiplier = Stats.WHITE_POLLEN;
-                yield Stats.INSTANT_WHITE_CONVERSION;
-            }
-        };
-
         User user = player.getBungeePlayer();
-        val pollen = user.getPollen();
-        var honey = user.getHoney();
-        val capacity = user.getCapacity();
+        val fbColor = fb.getColor();
         val stats = user.getStats();
 
-        var all = (collected + fb.getValue() * stats.get(pMultiplier)) * stats.get(Stats.POLLEN);
+        Stats colorPollen;
+        Stats instantColorPollen;
+        switch (fbColor) {
+            case RED -> {
+                colorPollen = Stats.RED_POLLEN;
+                instantColorPollen = Stats.INSTANT_RED_CONVERSION;
+            }
+            case BLUE -> {
+                colorPollen = Stats.BLUE_POLLEN;
+                instantColorPollen = Stats.INSTANT_BLUE_CONVERSION;
+            }
+            case WHITE -> {
+                colorPollen = Stats.WHITE_POLLEN;
+                instantColorPollen = Stats.INSTANT_WHITE_CONVERSION;
+            }
+            default -> throw new RuntimeException("should not get here");
+        }
 
-        val percent = getField(fb).getBoostPercent().get(player.getUniqueId());
-        all += all * (percent == null ? 1 : percent);
-        if (fb.getGoo() != 0) honey += all * 0.4;
+        val field = getField(fb);
+        val fieldBoostPercent = field.getBoostPercent().get(player.getUniqueId());
+        val percent = fieldBoostPercent == null ? 1 : fieldBoostPercent + 1;
 
-        if (pollen + all > capacity) {
-            user.setPollen(capacity);
+        double pollen = collected + fb.getValue() * stats.get(Stats.POLLEN) * stats.get(colorPollen) * percent;
+        user.completeQuests(COLLECT_ANY_POLLEN_FROM_FIELD, Map.of(field.getName(), pollen));
+        user.completeQuests(COLLECT_COLOR_POLLEN_FROM_FIELD, Map.of(field.getName() + fbColor, pollen));
+        user.completeQuests(COLLECT_ANY_POLLEN, Map.of("pollen", pollen));
+        user.completeQuests(COLLECT_COLOR_POLLEN, Map.of(fbColor.toString(), pollen));
+
+        val userPollen = user.getPollen();
+        val userCapacity = user.getCapacity();
+        if (userPollen + pollen > userCapacity) {
+            user.setPollen(userCapacity);
             Anime.killboardMessage(user.getPlayer(), "§cРюкзак полный!");
             return;
         }
 
-        var h = all * stats.get(pInstant);
-        honey += h;
+        double honey = 0;
+        if (fb.getGoo() != 0) {
+            honey += pollen * (0.4 + stats.get(Stats.GOO));
 
-        all -= h;
-        h = all * stats.get(Stats.INSTANT_CONVERSION);
+            user.completeQuests(COLLECT_GOO_FROM_FIELD, Map.of(field.getName(), pollen));
+            user.completeQuests(COLLECT_GOO, Map.of("goo", pollen));
+        }
 
-        user.setHoney(honey + h);
-        user.setPollen(pollen + all - h);
+        double instantHoney = pollen * stats.get(Stats.INSTANT_CONVERSION);
+        honey += instantHoney;
+        pollen -= instantHoney;
+
+        instantHoney = pollen * stats.get(instantColorPollen);
+        honey += instantHoney;
+        pollen -= instantHoney;
+
+        instantHoney = pollen * stats.get(Stats.GOO_CONVERSION);
+        honey += instantHoney;
+        pollen -= instantHoney;
+
+        honey *= stats.get(Stats.HONEY_PER_POLLEN);
+
+        user.changeHoneyAmount((long) honey);
+        user.changePollenAmount((long) pollen);
     }
 
     @RepeatingTask(period = 20 * 3)

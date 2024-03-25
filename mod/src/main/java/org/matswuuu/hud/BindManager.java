@@ -3,6 +3,7 @@ package org.matswuuu.hud;
 import dev.xdark.clientapi.event.gui.ScreenDisplay;
 import dev.xdark.clientapi.event.input.KeyPress;
 import dev.xdark.clientapi.gui.ingame.InventorySurvivalScreen;
+import dev.xdark.clientapi.world.GameMode;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
@@ -60,8 +61,10 @@ public class BindManager {
 
         Enginex.registerEvent(ScreenDisplay.class, event -> {
             if ((event.getScreen() instanceof InventorySurvivalScreen)) {
-                event.setCancelled(true);
-                openInventory();
+                if (!Enginex.getPlayer().isCreative()) {
+                    event.setCancelled(true);
+                    openInventory();
+                }
             }
         });
 

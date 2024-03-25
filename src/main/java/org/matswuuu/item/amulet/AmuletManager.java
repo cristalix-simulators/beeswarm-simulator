@@ -44,7 +44,7 @@ public final class AmuletManager {
         this.userManager = userManager;
         this.itemManager = itemManager;
 
-        val files = FileUtils.listFiles(new File(BeeSwarm.CONFIG_PATH, "amulet"), new String[]{"json"}, true);
+        val files = FileUtils.listFiles(new File(BeeSwarm.CONFIG_PATH, "item/amulet"), new String[]{"json"}, true);
 
         for (val file : files) {
             val name = file.getName().replace(".json", "");

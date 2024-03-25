@@ -5,8 +5,9 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import org.matswuuu.WorldsManager;
+import org.matswuuu.structure.WorldsManager;
 import org.matswuuu.amulet.AmuletManager;
+import ru.cristalix.enginex.Enginex;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -21,31 +22,19 @@ public class EntityManagerImpl {
         this.worldsManager = worldsManager;
 
         new AmuletManager(this);
-
-        worldsManager.onWorldChange(this::changeWorld);
     }
 
     public void spawnEntity(AbstractEntity abstractEntity) {
-        val world = worldsManager.getWorld();
-
-        world.spawnEntity(abstractEntity.getEntity());
+        val world = Enginex.getWorld();
 
         entities.add(abstractEntity);
+        world.spawnEntity(abstractEntity.getEntity());
     }
 
     public void removeEntity(AbstractEntity abstractEntity) {
-        val world = worldsManager.getWorld();
+        val world = Enginex.getWorld();
 
-        world.removeEntity(abstractEntity.getEntity());
         entities.remove(abstractEntity);
-    }
-
-    private void changeWorld(World previousWorld, World currentWorld) {
-        for (val entity : entities) {
-            val e = entity.getEntity();
-
-            previousWorld.removeEntity(e);
-            currentWorld.spawnEntity(e);
-        }
+        world.removeEntity(abstractEntity.getEntity());
     }
 }

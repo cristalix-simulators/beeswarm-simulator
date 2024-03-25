@@ -8,12 +8,15 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.matswuuu.item.craftable.usable.fieldboost.FieldBoostItem;
+import org.matswuuu.item.craftable.usable.fieldboost.FieldEffectManager;
 import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.events.structure.PlayerPressStructureEvent;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.structures.StructureManager;
 import org.matswuuu.user.User;
 
+import java.util.HashMap;
 import java.util.Random;
 
 @Manager
@@ -22,6 +25,7 @@ import java.util.Random;
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
 public class BoosterManager implements StructureManager, Listener {
     FieldManager fieldManager;
+    FieldEffectManager fieldEffectManager;
 
     @EventHandler
     public void onPlayerPressStructure(PlayerPressStructureEvent event) {
@@ -37,9 +41,10 @@ public class BoosterManager implements StructureManager, Listener {
         val random = new Random();
         val fields = fieldManager.getFields().values().stream()
                 .filter(f -> f.getFieldColor().equals(booster.getColor()))
-                .toArray();
+                .toList();
 
-        val field = fields[random.nextInt(fields.length)];
-        //Glitter.use(user, field, 1);
+        val field = fields.get(random.nextInt(fields.size()));
+        val boost = new FieldBoostItem("", "", "", "", new HashMap<>(), 60 * 15, 1, 1);
+        fieldEffectManager.execute(user, field, boost);
     }
 }

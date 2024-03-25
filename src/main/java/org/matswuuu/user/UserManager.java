@@ -4,19 +4,23 @@ import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
 import lombok.Getter;
-import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import net.diamondden.api.AsyncPlayerJoinEvent;
 import org.bukkit.Bukkit;
+import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.bukkit.event.entity.FoodLevelChangeEvent;
+import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.BeeSwarm;
+import org.matswuuu.item.amulet.Amulet;
+import org.matswuuu.mob.enemymob.EnemyMobManager;
+import org.matswuuu.structures.WorldsManager;
 import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import org.matswuuu.events.PlayerBeeSwarmLoadedEvent;
-import org.matswuuu.item.AbstractItem;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.item.shopitem.ShopItem;
 import org.matswuuu.utils.Utils;
@@ -29,51 +33,42 @@ import java.util.*;
 @Singleton
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor = @__(@Inject))
 public final class UserManager implements Listener {
     BeeSwarm beeSwarm;
+    WorldsManager worldsManager;
     ItemManager itemManager;
+    EnemyMobManager mobManager;
 
-    public void addItem(User user, String itemName, int amount) {
-        addItem(user, itemManager.getItem(itemName), amount);
+    @Inject
+    public UserManager(BeeSwarm beeSwarm, WorldsManager worldsManager,
+                       ItemManager itemManager, EnemyMobManager mobManager) {
+        this.beeSwarm = beeSwarm;
+        this.worldsManager = worldsManager;
+        this.itemManager = itemManager;
+        this.mobManager = mobManager;
+
+        ModTransfer.registerChannel("bss:defeat_mob", this::defeatMob);
     }
 
-    public void addItem(User user, AbstractItem item, int amount) {
-        val items = user.getItems();
+    private void defeatMob(Player player, ModTransfer data) {
+        User user = player.getBungeePlayer();
+        val uuid = data.readUUID();
+        val mob = user.getMobs().get(uuid);
 
-        items.merge(item, amount, Integer::sum);
-        new ModTransfer()
-                .writeString(item.getName())
-                .writeInt(items.get(item))
-                .send("bss:update_item", user.getPlayer());
-    }
-
-    public void removeItem(User user, String itemName, int amount) {
-        removeItem(user, itemManager.getItem(itemName), amount);
-    }
-
-    public void removeItem(User user, AbstractItem item, int amount) {
-        val items = user.getItems();
-
-        items.merge(item, -amount, Integer::sum);
-        val itemAmount = items.get(item);
-        if (itemAmount <= 0) {
-            items.remove(item);
-            new ModTransfer()
-                    .writeString(item.getName())
-                    .send("bss:remove_item", user.getPlayer());
-        } else {
-            new ModTransfer()
-                    .writeString(item.getName())
-                    .writeInt(itemAmount)
-                    .send("bss:update_item", user.getPlayer());
-        }
+        user.addBattlePoints(mob.getBattlePointsReward());
+        user.changeHoneyAmount(mob.getHoneyReward());
+        val entries = mob.getItemReward().entrySet();
+        for (val e : entries)
+            user.changeItemAmount(itemManager.getItem(e.getKey()), e.getValue());
     }
 
     @EventHandler
     public void onAsyncPlayerJoin(AsyncPlayerJoinEvent event) {
         val player = event.getPlayer();
         val user = new User(player.getUniqueId());
+        val mobs = user.getMobs();
+        for (val mob : mobManager.createMobs())
+           mobs.put(UUID.randomUUID(), mob);
 
         player.setBungeePlayer(user);
         //todo: remove later
@@ -90,6 +85,19 @@ public final class UserManager implements Listener {
     }
 
     @EventHandler
+    public void onPlayerJoin(PlayerJoinEvent event) {
+        val player = event.getPlayer();
+        val world = worldsManager.getWorld("start").getWorld();
+
+        worldsManager.teleportToSpawn(player, world);
+    }
+
+    @EventHandler
+    public void onFoodLevelChange(FoodLevelChangeEvent event) {
+        event.setFoodLevel(20);
+    }
+
+    @EventHandler
     public void onPlayerBeeSwarmLoaded(PlayerBeeSwarmLoadedEvent event) {
         val player = event.getPlayer();
         User user = player.getBungeePlayer();
@@ -100,7 +108,7 @@ public final class UserManager implements Listener {
 
         for (val e : entries) {
             val item = e.getKey();
-            if (!(item instanceof ShopItem))
+            if (!(item instanceof ShopItem) && !(item instanceof Amulet))
                 outData.writeString(item.getName())
                         .writeInt(item.getIndex())
                         .writeString(item.getLocalizedName())

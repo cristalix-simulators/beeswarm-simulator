@@ -40,6 +40,6 @@ public final class DiceItemManager implements Listener {
         val field = (Field) fields[random.nextInt(fields.length)];
 
         fieldEffectManager.execute(user, field, diceItem);
-        userManager.removeItem(user, diceItem, 1);
+        user.changeItemAmount(diceItem, -1);
     }
 }

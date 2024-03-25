@@ -52,13 +52,12 @@ public final class BoostItem extends UsableItem implements Effect {
 
             val duration = jsonObject.get("duration").getAsInt();
 
-            Map<Stats, Double> buffs = GsonUtility.getGson(jsonObject.get("buffs"),
-                    new TypeToken<EnumMap<Stats, Double>>(){}.getType());
-            Map<String, Integer> cost = context.deserialize(jsonObject.get("cost"), HashMap.class);
+            val buffs = GsonUtility.getBuffsMap(jsonObject.get("buffs"));
+            val cost = GsonUtility.getItemMap(jsonObject.get("cost"));
 
-            var stop = new HashSet<String>();
-            if (jsonObject.has("stop"))
-                stop = context.deserialize(jsonObject.get("stop").getAsJsonArray(), Set.class);
+            Set<String> stop = jsonObject.has("stop") ?
+                context.deserialize(jsonObject.get("stop").getAsJsonArray(), Set.class) :
+                new HashSet<>();
 
             return new BoostItem(name, localizedName, description, wordDescription, cost,
                     duration, buffs, stop);

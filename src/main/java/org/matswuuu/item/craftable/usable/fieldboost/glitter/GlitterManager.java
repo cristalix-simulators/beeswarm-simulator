@@ -41,6 +41,6 @@ public class GlitterManager implements Listener {
         }
 
         fieldEffectManager.execute(user, field, glitter);
-        userManager.removeItem(user, glitter, 1);
+        user.changeItemAmount(glitter, -1);
     }
 }

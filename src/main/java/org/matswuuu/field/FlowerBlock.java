@@ -26,7 +26,7 @@ public class FlowerBlock {
 
     @SuppressWarnings("deprecation")
     public void increase() {
-        val block = new Location(world, x, y, z).getBlock();
+        val block = getBlock();
         var state = block.getState();
         int data = state.getRawData();
 
@@ -43,7 +43,7 @@ public class FlowerBlock {
 
     @SuppressWarnings("deprecation")
     public void decrease() {
-        val block = new Location(world, x, y, z).getBlock();
+        val block = getBlock();
         val state = block.getState();
         val data = state.getRawData();
 

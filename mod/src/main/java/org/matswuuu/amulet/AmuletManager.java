@@ -102,7 +102,6 @@ public class AmuletManager implements EntityManager {
         val x = -Math.sin(radians);
         val z = Math.cos(radians);
 
-        val loc = new V3(x, 0, z);
-        return loc.multiply(m);
+        return new V3(x, 0, z).multiply(m);
     }
 }

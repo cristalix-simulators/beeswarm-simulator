@@ -33,9 +33,9 @@ public class Tool extends ShopItem {
     ItemStack itemStack;
 
     public Tool(String name, String localizedName, String description, String wordDescription,
-                String shop, long price, int[] loc, Map<String, Integer> shopCost,
-                Map<Stats, Double> stats, int patches, int pollen, Pattern pattern, double cooldown) {
-        super(name, localizedName, description, wordDescription, shop, price, loc, shopCost, stats, User.Equipment.TOOL);
+                String shop, long price, Map<String, Integer> shopCost, Map<Stats, Double> stats,
+                int patches, int pollen, Pattern pattern, double cooldown) {
+        super(name, localizedName, description, wordDescription, shop, price, shopCost, stats, User.Equipment.TOOL);
         this.patches = patches;
         this.pollen = pollen;
         this.pattern = pattern;
@@ -63,24 +63,17 @@ public class Tool extends ShopItem {
 
             val price = jsonObject.get("price").getAsLong();
             val shop = jsonObject.get("shop").getAsString();
+            val buffs = GsonUtility.getBuffsMap(jsonObject.get("buffs"));
+            val cost = GsonUtility.getItemMap(jsonObject.get("cost"));
 
             val patches = jsonObject.get("patches").getAsInt();
             val pollen = jsonObject.get("pollen").getAsInt();
             val cooldown = jsonObject.get("cooldown").getAsDouble();
             val pattern = Pattern.PatternEnum.valueOf(
                     jsonObject.get("pattern").getAsString()).getPattern();
-            int[] loc = context.deserialize(jsonObject.get("loc"), int[].class);
-
-            Map<Stats, Double> buffs = GsonUtility.getGson(jsonObject.get("buffs"),
-                    new TypeToken<EnumMap<Stats, Double>>(){}.getType());
-            if (buffs == null) buffs = new EnumMap<>(Stats.class);
-
-            Map<String, Integer> shopCost = GsonUtility.getGson(jsonObject.get("shopCost"),
-                    new TypeToken<Map<String, Integer>>(){}.getType());
-            if (shopCost == null) shopCost = new HashMap<>();
 
             return new Tool(name, localizedName, description, wordDescription,
-                    shop, price, loc, shopCost, buffs, patches, pollen, pattern, cooldown);
+                    shop, price, cost, buffs, patches, pollen, pattern, cooldown);
         }
     }
 }

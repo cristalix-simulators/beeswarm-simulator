@@ -91,11 +91,6 @@ public final class ShopManager implements Listener {
         val shopItems = shop.getItems();
         val item = (ShopItem) shopItems.get(index);
 
-        val loc = item.getLoc();
-        val locationWorld = worldsManager.getWorld(shop.getWorld());
-        val location = new Location(locationWorld.getWorld(), loc[0], loc[1], loc[2], loc[3], loc[4]);
-        player.teleport(location.toCenterLocation());
-
         val buttonName = user.getItems().containsKey(item) ? "Экипироовать" : "Купить";
         val data = new ModTransfer()
                 .writeString(shop.getName())
@@ -172,7 +167,7 @@ public final class ShopManager implements Listener {
         user.setHoney(user.getHoney() - price);
         val entries = shopCost.entrySet();
         for (val e : entries)
-                userManager.removeItem(user, e.getKey(), e.getValue());
+                user.changeItemAmount(itemManager.getItem(e.getKey()), e.getValue());
 
         user.getItems().put(shopItem, 1);
 

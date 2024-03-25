@@ -26,13 +26,12 @@ import static org.matswuuu.BeeSwarm.CONFIG_PATH;
 @UtilityClass
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class GsonUtility {
-    Map<String, Class<?>> adapters = new HashMap<>();
-    Gson gson;
+    final Map<String, Class<?>> adapters = new HashMap<>();
+    final Gson gson;
 
     static  {
         val reflections = new Reflections("org.matswuuu");
-        val builder = new GsonBuilder()
-                .registerTypeAdapter(new TypeToken<EnumMap<Stats, Double>>(){}.getType(), new ShopItem.BuffsDeserializer());
+        val builder = new GsonBuilder();
 
         val deserializers = reflections.getTypesAnnotatedWith(GsonDeserializer.class);
         for (val c : deserializers) {
@@ -66,6 +65,39 @@ public class GsonUtility {
     public <T> T getGson(JsonElement json, String string) {
         return (T) gson.fromJson(json, adapters.get(string));
     }
+
+    public <T> T getGson(File file, Class<T> tClass) {
+        try (val is = new FileInputStream(file)) {
+            val json = IOUtils.toString(is, StandardCharsets.UTF_8);
+
+            return gson.fromJson(json, tClass);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public <K> List<K> getGsonList(JsonElement json, Type type) {
+        return gson.fromJson(json, type);
+    }
+
+    public Map<Stats, Double> getBuffsMap(JsonElement json) {
+        val buffs = new EnumMap<Stats, Double>(Stats.class);
+        if (json == null) return buffs;
+
+        val jsonObject = json.getAsJsonObject();
+
+        for (val s : jsonObject.entrySet())
+            buffs.put(Stats.valueOf(s.getKey()), s.getValue().getAsDouble());
+
+        return buffs;
+    }
+
+    public Map<String, Integer> getItemMap(JsonElement json) {
+        Map<String, Integer> shopCost = GsonUtility.getGson(json,
+                new TypeToken<Map<String, Integer>>(){}.getType());
+        return shopCost == null ? new HashMap<>() : shopCost;
+    }
+
 
     public JsonArray getGsonArray(File file) {
         Bukkit.getLogger().info("§dfile initialization: " + file.getName());

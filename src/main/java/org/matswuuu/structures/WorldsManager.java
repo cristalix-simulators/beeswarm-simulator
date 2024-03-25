@@ -59,7 +59,7 @@ public final class WorldsManager implements Listener {
         });
     }
 
-    private void teleportToSpawn(Player player, World world) {
+    public void teleportToSpawn(Player player, World world) {
         val worldLocation = getWorld(world);
         player.teleport(worldLocation.getSpawn().toCenterLocation());
     }

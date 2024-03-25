@@ -5,6 +5,7 @@ import dev.xdark.clientapi.item.ItemStack;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import org.matswuuu.entity.AbstractEntity;
+import org.matswuuu.mob.MobEntity;
 import ru.cristalix.enginex.util.V3;
 
 import java.util.UUID;
@@ -13,16 +14,15 @@ import java.util.UUID;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public final class BeeEntity extends AbstractEntity {
-    final UUID uuid;
-
     ItemStack texture;
 
     V3 gatheringBlock;
     boolean movingToPlayer;
     int rotations = 0;
+    long lastAttack = 0;
 
-    public BeeEntity(Entity entity, UUID uuid) {
-        super(0.02, entity);
-        this.uuid = uuid;
+    public BeeEntity(UUID uuid, Entity entity, ItemStack texture) {
+        super(uuid,0.02, entity);
+        this.texture = texture;
     }
 }

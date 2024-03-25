@@ -44,7 +44,7 @@ public class AmuletShopManager implements StructureManager, Listener {
             return;
         }
 
-        userManager.removeItem(user, priceItem, amount);
+        user.changeItemAmount(priceItem, -amount);
         amuletManager.createAmulet(shop.getAmuletType(), shop.getIndex(), user);
     }
 }

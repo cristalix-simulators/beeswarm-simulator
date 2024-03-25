@@ -4,8 +4,8 @@
     "localizedName": "подсолнечное",
     "fieldColor": "OTHER",
     "world": "start",
-    "pos1": [ -3, 101, 9 ],
-    "pos2": [ -9, 101, 3 ],
+    "pos1": [ -47, 101, -27 ],
+    "pos2": [ -27, 101, -47 ],
     "value": 0,
     "colors": {
       "WHITE": 0.68,
@@ -18,8 +18,8 @@
     "localizedName": "одуванчиковое",
     "fieldColor": "OTHER",
     "world": "start",
-    "pos1": [ -19, 101, 9 ],
-    "pos2": [ -25, 101, 3 ],
+    "pos1": [ -21, 101, -27 ],
+    "pos2": [ -1, 101, -47 ],
     "value": 0,
     "colors": {
       "WHITE": 0.85,
@@ -32,12 +32,210 @@
     "localizedName": "грибное",
     "fieldColor": "RED",
     "world": "start",
-    "pos1": [ -11, 101, 9 ],
-    "pos2": [ -17, 101, 3 ],
+    "pos1": [ 5, 101, -27 ],
+    "pos2": [ 25, 101, -47 ],
     "value": 0,
     "colors": {
       "WHITE": 0.31,
       "RED": 0.69,
+      "BLUE": 0.0
+    },
+    "mobs": ["ladybug"]
+  },
+  {
+    "name": "blue_flower",
+    "localizedName": "сине-цветочное",
+    "fieldColor": "BLUE",
+    "world": "start",
+    "pos1": [ -47, 101, -1 ],
+    "pos2": [ -27, 101, -21 ],
+    "value": 0,
+    "colors": {
+      "WHITE": 0.27,
+      "RED": 0,
+      "BLUE": 0.73
+    },
+    "mobs": ["rhino_beetle"]
+  },
+  {
+    "name": "clover",
+    "localizedName": "клеверное",
+    "fieldColor": "OTHER",
+    "world": "start",
+    "pos1": [ -21, 101, -1 ],
+    "pos2": [ -1, 101, -21 ],
+    "value": 0,
+    "colors": {
+      "WHITE": 0.32,
+      "RED": 0.34,
+      "BLUE": 0.34
+    },
+    "mobs": ["rhino_beetle", "ladybug"]
+  },
+
+  {
+    "name": "strawberry",
+    "localizedName": "клубничое",
+    "fieldColor": "RED",
+    "world": "gate_5",
+    "pos1": [ -47, 101, -27 ],
+    "pos2": [ -27, 101, -47 ],
+    "value": 1,
+    "colors": {
+      "WHITE": 0.31,
+      "RED": 0.69,
+      "BLUE": 0.0
+    },
+    "mobs": ["ladybug", "ladybug"]
+  },
+  {
+    "name": "spider",
+    "localizedName": "пауковое",
+    "fieldColor": "OTHER",
+    "world": "gate_5",
+    "pos1": [ -21, 101, -27 ],
+    "pos2": [ -1, 101, -47 ],
+    "value": 1,
+    "colors": {
+      "WHITE": 1.0,
+      "RED": 0.0,
+      "BLUE": 0.0
+    },
+    "mobs": ["spider"]
+  },
+  {
+    "name": "bamboo",
+    "localizedName": "бамбуковое",
+    "fieldColor": "BLUE",
+    "world": "gate_5",
+    "pos1": [ 5, 101, -27 ],
+    "pos2": [ 25, 101, -47 ],
+    "value": 1,
+    "colors": {
+      "WHITE": 0.25,
+      "RED": 0.0,
+      "BLUE": 0.75
+    },
+    "mobs": ["rhino_beetle", "rhino_beetle"]
+  },
+
+  {
+    "name": "pineapple",
+    "localizedName": "ананасовое",
+    "fieldColor": "OTHER",
+    "world": "gate_10",
+    "pos1": [ -47, 101, -27 ],
+    "pos2": [ -27, 101, -47 ],
+    "value": 2,
+    "colors": {
+      "WHITE": 0.89,
+      "RED": 0.6,
+      "BLUE": 0.5
+    },
+    "mobs": ["mantis", "rhino_beetle"]
+  },
+  {
+    "name": "stump",
+    "localizedName": "пеньковое",
+    "fieldColor": "BLUE",
+    "world": "gate_10",
+    "pos1": [ -21, 101, -27 ],
+    "pos2": [ -1, 101, -47 ],
+    "value": 2,
+    "colors": {
+      "WHITE": 0.19,
+      "RED": 0.6,
+      "BLUE": 0.75
+    },
+    "mobs": ["stump_snail"]
+  },
+
+  {
+    "name": "cactus",
+    "localizedName": "кактусовое",
+    "fieldColor": "OTHER",
+    "world": "gate_15",
+    "pos1": [ -47, 101, -27 ],
+    "pos2": [ -27, 101, -47 ],
+    "value": 2,
+    "colors": {
+      "WHITE": 0.07,
+      "RED": 0.43,
+      "BLUE": 0.5
+    },
+    "mobs": ["werewolf"]
+  },
+  {
+    "name": "pumpkin",
+    "localizedName": "тыквенное",
+    "fieldColor": "OTHER",
+    "world": "gate_15",
+    "pos1": [ -21, 101, -27 ],
+    "pos2": [ -1, 101, -47 ],
+    "value": 2,
+    "colors": {
+      "WHITE": 0.57,
+      "RED": 0.22,
+      "BLUE": 0.21
+    }
+  },
+  {
+    "name": "pine_tree",
+    "localizedName": "еловое",
+    "fieldColor": "BLUE",
+    "world": "gate_15",
+    "pos1": [ 5, 101, -27 ],
+    "pos2": [ 25, 101, -47 ],
+    "value": 2,
+    "colors": {
+      "WHITE": 0.16,
+      "RED": 0.0,
+      "BLUE": 0.84
+    },
+    "mobs": ["mantis", "mantis"]
+  },
+  {
+    "name": "rose",
+    "localizedName": "красно-цветочное",
+    "fieldColor": "RED",
+    "world": "gate_15",
+    "pos1": [ -47, 101, -1 ],
+    "pos2": [ -27, 101, -21 ],
+    "value": 2,
+    "colors": {
+      "WHITE": 0.18,
+      "RED": 0.82,
+      "BLUE": 0.0
+    },
+    "mobs": ["scorpion", "scorpion"]
+  },
+
+  {
+    "name": "mountain",
+    "localizedName": "горное",
+    "fieldColor": "OTHER",
+    "world": "gate_20",
+    "pos1": [ -47, 101, -27 ],
+    "pos2": [ -27, 101, -47 ],
+    "value": 3,
+    "colors": {
+      "WHITE": 0.0,
+      "RED": 0.5,
+      "BLUE": 0.5
+    }
+  },
+
+  {
+    "name": "pepper",
+    "localizedName": "перечное",
+    "fieldColor": "RED",
+    "world": "gate_35",
+    "pos1": [ -47, 101, -27 ],
+    "pos2": [ -27, 101, -47 ],
+    "value": 4,
+    "colors": {
+      "WHITE": 0.08,
+      "RED": 0.92,
       "BLUE": 0.0
     }
   }

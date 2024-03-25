@@ -6,7 +6,6 @@ import com.google.gson.JsonElement;
 import lombok.val;
 import org.matswuuu.utils.annotations.GsonDeserializer;
 import org.matswuuu.hive.bee.abilities.AbstractAbility;
-import org.matswuuu.hive.bee.abilities.bomb.Bomb;
 
 import java.lang.reflect.Type;
 
@@ -15,7 +14,7 @@ public class Mark extends AbstractAbility {
         super(name, localizedName, AbilityType.POLLEN, duration);
     }
 
-    @GsonDeserializer(clazz = Bomb.class, files = {"mark"})
+    @GsonDeserializer(clazz = Mark.class, files = {"mark"})
     public static class Deserializer implements JsonDeserializer<Mark> {
         @Override
         public Mark deserialize(JsonElement json, Type type,

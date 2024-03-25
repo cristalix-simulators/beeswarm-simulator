@@ -44,7 +44,7 @@ public class InstantConverterManager implements StructureManager, Listener {
 
         if (convert(player)) {
             StructureManager.super.press(user, structure.getKey());
-            userManager.removeItem(user, ticket, 1);
+            user.changeItemAmount(ticket, -1);
         }
     }
 

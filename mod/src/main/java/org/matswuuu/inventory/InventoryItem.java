@@ -20,7 +20,7 @@ public class InventoryItem {
     int amount;
 
     public enum Type {
-        TREAT, EGG, USABLE;
+        OTHER, TREAT, EGG, USABLE;
 
         public static Type getType(String string) {
             Type type;
@@ -38,7 +38,7 @@ public class InventoryItem {
                     type = Type.USABLE;
                     break;
                 default:
-                    type = null;
+                    type = OTHER;
             }
 
             return type;

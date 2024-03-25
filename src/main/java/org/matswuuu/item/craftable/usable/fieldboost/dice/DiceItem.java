@@ -7,6 +7,7 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.annotations.GsonDeserializer;
 import org.matswuuu.item.craftable.usable.fieldboost.FieldBoostItem;
 
@@ -36,7 +37,7 @@ public final class DiceItem extends FieldBoostItem {
 
             val duration = jsonObject.get("duration").getAsDouble();
             val percent = jsonObject.get("percent").getAsDouble();
-            Map<String, Integer> cost = context.deserialize(jsonObject.get("cost"), HashMap.class);
+            val cost = GsonUtility.getItemMap(jsonObject.get("cost"));
 
             return new DiceItem(name, localizedName, description, wordDescription, cost, duration, percent);
         }

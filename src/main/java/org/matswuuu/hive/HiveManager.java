@@ -6,13 +6,15 @@ import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import me.func.mod.Anime;
+import org.bukkit.Location;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.matswuuu.structures.WorldsManager;
 import org.matswuuu.utils.annotations.Manager;
-import org.matswuuu.events.PlayerBeeSwarmLoadedEvent;
 import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.user.User;
+import ru.cristalix.wada.Wada;
+import ru.cristalix.wada.util.Color;
 import ru.cristalix.wada.util.ModTransfer;
 
 @Manager
@@ -22,15 +24,26 @@ public final class HiveManager implements Listener {
     BeeManager beeManager;
 
     @Inject
-    public HiveManager(BeeManager beeManager) {
+    public HiveManager(WorldsManager worldsManager, BeeManager beeManager) {
         this.beeManager = beeManager;
 
-        ModTransfer.registerChannel("bss:enter_place", (p, data) -> startConversion(p));
-        ModTransfer.registerChannel("bss:leave_place", (p, data) -> stopConversion(p));
+        val loc = new Location(worldsManager.getWorld("start").getWorld(), -10.5, 101, 18.5);
+        val zoneManager = Wada.get().getZoneManager();
+        val zone = zoneManager.zoneBuilder()
+                .size(5)
+                .color(new Color("#e29eff"))
+                .location(loc)
+                .onCollisionStateChange((p, state) -> {
+                    if (state) playerEnterZone(p);
+                    else playerLeaveZone(p);
+                })
+                .build();
+        zoneManager.addZone(zone);
+
         ModTransfer.registerChannel("bss:produce", this::finishConversion);
     }
 
-    private void startConversion(Player player) {
+    private void playerEnterZone(Player player) {
         User user = player.getBungeePlayer();
 
         if (user.getPollen() <= 0) {
@@ -44,7 +57,7 @@ public final class HiveManager implements Listener {
                 .send("bss:convert", player);
     }
 
-    private void stopConversion(Player player) {
+    private void playerLeaveZone(Player player) {
         User user = player.getBungeePlayer();
         if (!user.isConverting()) return;
 
@@ -68,7 +81,7 @@ public final class HiveManager implements Listener {
                     .send("bss:convert", player);
         }
 
-        var honey = beeManager.produce(player, bee);
+        var honey = bee.produce(player);
         val pollen = user.getPollen() - honey;
 
         if (pollen < 1) {
@@ -78,21 +91,5 @@ public final class HiveManager implements Listener {
             user.setPollen(pollen);
 
         user.setHoney(user.getHoney() + honey);
-    }
-
-    @EventHandler
-    public void onPlayerBeeSwarmLoaded(PlayerBeeSwarmLoadedEvent event) {
-        val player = event.getPlayer();
-
-        new ModTransfer()
-                .writeDouble(-10.5)
-                .writeDouble(101)
-                .writeDouble(18.5)
-                .writeDouble(15)
-                .writeDouble(2.5)
-                .writeInt(0)
-                .writeInt(255)
-                .writeInt(0)
-                .send("bss:create_place", player);
     }
 }

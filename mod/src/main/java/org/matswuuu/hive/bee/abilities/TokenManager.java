@@ -39,7 +39,7 @@ public class TokenManager implements EntityManager {
 
                     val loc = token.getLoc();
                     new ModTransfer()
-                            .writeUUID(token.getTokenUuid())
+                            .writeUUID(token.getUuid())
                             .writeUUID(token.getBeeUuid())
                             .writeDouble(loc.getX())
                             .writeDouble(loc.getY())
@@ -82,7 +82,7 @@ public class TokenManager implements EntityManager {
     }
 
     private void remove(Token token) {
-        tokens.remove(token);
+        tokens.removeIf(t -> t.equals(token));
         entityManager.removeEntity(token);
     }
 

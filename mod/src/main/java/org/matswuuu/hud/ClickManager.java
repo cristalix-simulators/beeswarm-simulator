@@ -19,7 +19,8 @@ public class ClickManager {
 
     public ClickManager() {
         Enginex.registerEvent(MousePress.class, (event) -> {
-            if (!event.getState() || (event.getButton() != 0)) return;
+            if (!event.getState() || (event.getButton() != 0) ||
+                    (Enginex.getPlayer().isCreative())) return;
 
             if (clicked) {
                 event.setCancelled(true);

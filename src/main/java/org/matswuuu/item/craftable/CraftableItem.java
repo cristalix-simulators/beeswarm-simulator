@@ -7,6 +7,7 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.annotations.GsonDeserializer;
 import org.matswuuu.item.AbstractItem;
 
@@ -36,7 +37,8 @@ public class CraftableItem extends AbstractItem {
             val localizedName = jsonObject.get("localizedName").getAsString();
             val description = jsonObject.get("description").getAsString();
             val wordDescription = jsonObject.get("wordDescription").getAsString();
-            Map<String, Integer> cost = context.deserialize(jsonObject.get("cost"), HashMap.class);
+
+            val cost = GsonUtility.getItemMap(jsonObject.get("cost"));
 
             return new CraftableItem(name, localizedName, description, wordDescription, cost);
         }

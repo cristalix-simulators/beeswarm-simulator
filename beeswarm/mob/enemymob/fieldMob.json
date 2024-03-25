@@ -1,0 +1,200 @@
+[
+  {
+    "name": "rhino_beetle",
+    "localizedName": "дупляк",
+    "description": "",
+    "type": "FIELD",
+    "saveHP": false,
+    "health": 35,
+    "damage": 2,
+    "despawnRadius": 8,
+    "speed": 0.015,
+    "width": 2.0,
+    "height": 2.0,
+    "respawnCooldown": 600,
+    "honeyReward": 75,
+    "battlePointsReward": 1,
+    "itemReward": {
+      "blueberry": 3
+    }
+  },
+  {
+    "name": "ladybug",
+    "localizedName": "божья коровка",
+    "description": "",
+    "type": "FIELD",
+    "saveHP": false,
+    "health": 35,
+    "damage": 2,
+    "despawnRadius": 8,
+    "speed": 0.015,
+    "width": 3.0,
+    "height": 3.0,
+    "respawnCooldown": 600,
+    "honeyReward": 75,
+    "battlePointsReward": 1,
+    "itemReward": {
+      "strawberry": 3
+    }
+  },
+  {
+    "name": "spider",
+    "localizedName": "паук",
+    "description": "",
+    "type": "FIELD",
+    "health": 100,
+    "damage": 5,
+    "despawnRadius": 8,
+    "speed": 0.015,
+    "width": 2.0,
+    "height": 2.0,
+    "respawnCooldown": 600,
+    "honeyReward": 75,
+    "battlePointsReward": 1,
+    "itemReward": {
+      "strawberry": 3
+    }
+  },
+  {
+    "name": "mantis",
+    "localizedName": "богомол",
+    "description": "",
+    "type": "FIELD",
+    "health": 165,
+    "damage": 20,
+    "despawnRadius": 8,
+    "speed": 0.015,
+    "width": 2.0,
+    "height": 2.0,
+    "respawnCooldown": 1200,
+    "honeyReward": 250,
+    "battlePointsReward": 5,
+    "itemReward": {
+      "strawberry": 3,
+      "blueberry": 3,
+      "moon_charm": 1
+    }
+  },
+  {
+    "name": "werewolf",
+    "localizedName": "оборотень",
+    "description": "",
+    "type": "FIELD",
+    "health": 250,
+    "damage": 35,
+    "despawnRadius": 8,
+    "speed": 0.015,
+    "width": 3.0,
+    "height": 3.0,
+    "respawnCooldown": 1200,
+    "honeyReward": 5000,
+    "battlePointsReward": 25,
+    "itemReward": {
+      "ticket": 1,
+      "strawberry": 5,
+      "blueberry": 5,
+      "moon_charm": 3
+    }
+  },
+  {
+    "name": "scorpion",
+    "localizedName": "скорпион",
+    "description": "",
+    "type": "FIELD",
+    "health": 220,
+    "damage": 25,
+    "despawnRadius": 8,
+    "speed": 0.015,
+    "width": 3.0,
+    "height": 3.0,
+    "respawnCooldown": 1200,
+    "honeyReward": 1000,
+    "battlePointsReward": 5,
+    "itemReward": {
+      "strawberry": 5,
+      "red_extract": 1
+    }
+  },
+  {
+    "name": "stump_snail",
+    "localizedName": "пеньковая улитка",
+    "description": "",
+    "type": "FIELD",
+    "saveHP": true,
+    "health": 30000000,
+    "damage": 30,
+    "despawnRadius": 8,
+    "speed": 0.0,
+    "width": 10.0,
+    "height": 10.0,
+    "respawnCooldown": 345600,
+    "honeyReward": 30000000,
+    "battlePointsReward": 500,
+    "itemReward": {
+      "ticket": 50,
+      "glue": 5,
+      "oil": 5,
+      "red_extract": 5,
+      "blue_extract": 5
+    }
+  },
+
+  {
+    "name": "king_beetle",
+    "localizedName": "королевский дупляк",
+    "description": "",
+    "type": "FIELD",
+    "saveHP": false,
+    "health": 2500,
+    "damage": 40,
+    "despawnRadius": 8,
+    "speed": 0.013,
+    "width": 3.0,
+    "height": 3.0,
+    "respawnCooldown": 86400,
+    "honeyReward": 5000,
+    "battlePointsReward": 150,
+    "itemReward": {
+      "ticket": 5,
+      "treat": 250,
+      "strawberry": 25,
+      "blueberry": 25,
+      "glue": 1,
+      "oil": 1,
+      "red_extract": 1,
+      "blue_extract": 1
+    },
+    "world": "start",
+    "pos1": [-33, 101, 33],
+    "pos2": [-47, 101, 47]
+  },
+  {
+    "name": "cave_bear",
+    "localizedName": "пещерный медведь",
+    "description": "",
+    "type": "FIELD",
+    "saveHP": false,
+    "health": 10000,
+    "damage": 1000,
+    "despawnRadius": 16,
+    "speed": 0.01,
+    "width": 2.0,
+    "height": 6.0,
+    "respawnCooldown": 172800,
+    "honeyReward": 5000000,
+    "battlePointsReward": 200,
+    "itemReward": {
+      "ticket": 10,
+      "treat": 500,
+      "strawberry": 75,
+      "blueberry": 75,
+      "glue": 1,
+      "oil": 1,
+      "red_extract": 3,
+      "blue_extract": 3
+    },
+    "world": "gate_10",
+    "pos1": [42, 101, 4],
+    "pos2": [47, 101, -47]
+  }
+]

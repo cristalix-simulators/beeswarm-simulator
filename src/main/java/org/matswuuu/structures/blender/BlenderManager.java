@@ -25,13 +25,11 @@ import java.util.Map;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class BlenderManager implements StructureManager, Listener {
-    UserManager userManager;
     ItemManager itemManager;
     Map<User, BlenderItem> active = new HashMap<>();
 
     @Inject
     public BlenderManager(UserManager userManager, ItemManager itemManager) {
-        this.userManager = userManager;
         this.itemManager = itemManager;
 
         val structure = new Blender();
@@ -102,7 +100,7 @@ public class BlenderManager implements StructureManager, Listener {
             val k = e.getKey();
             val v = e.getValue();
 
-            userManager.removeItem(user, itemManager.getItem(k), v * amount);
+            user.changeItemAmount(itemManager.getItem(k), v * amount);
         }
         active.put(user, new BlenderItem(item, amount));
     }
@@ -116,7 +114,7 @@ public class BlenderManager implements StructureManager, Listener {
             val k = e.getKey();
             val v = e.getValue();
 
-            userManager.addItem(user, itemManager.getItem(k), v * blenderItem.getAmount());
+            user.changeItemAmount(itemManager.getItem(k), v * blenderItem.getAmount());
         }
 
         active.remove(user);
@@ -126,7 +124,7 @@ public class BlenderManager implements StructureManager, Listener {
         User user = player.getBungeePlayer();
 
         val blenderItem = active.get(user);
-        userManager.addItem(user, blenderItem.getItem(), blenderItem.getAmount());
+        user.changeItemAmount(blenderItem.getItem(), blenderItem.getAmount());
 
         active.remove(user);
     }
@@ -139,8 +137,8 @@ public class BlenderManager implements StructureManager, Listener {
         val amount = blenderItem.getAmount();
         val ticket = itemManager.getItem("ticket");
 
-        userManager.addItem(user, item, amount);
-        userManager.removeItem(user, ticket, amount);
+        user.changeItemAmount(item, amount);
+        user.changeItemAmount(ticket, amount);
 
         active.remove(user);
     }

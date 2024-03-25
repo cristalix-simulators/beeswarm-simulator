@@ -14,11 +14,8 @@ import ru.cristalix.wada.util.ModTransfer;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class UsableItemManager {
-    ItemManager itemManager;
-
     @Inject
     public UsableItemManager(ItemManager itemManager) {
-        this.itemManager = itemManager;
 
         ModTransfer.registerChannel("bss:usable_activate", (p, data) -> {
             val itemName = data.readString();

@@ -25,11 +25,14 @@ public final class ItemManager {
     public ItemManager() {
         val files = FileUtils.listFiles(new File(BeeSwarm.CONFIG_PATH, "item"), new String[]{"json"}, true);
 
+        var index = 0;
         for (val file : files) {
             List<AbstractItem> gsonList = GsonUtility.getGsonList(file);
             for (val g : gsonList) {
-                g.setIndex(itemMap.size());
+                g.setIndex(index);
                 itemMap.put(g.getName(), g);
+
+                index++;
             }
         }
     }

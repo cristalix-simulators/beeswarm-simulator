@@ -26,9 +26,9 @@ public class ArmorItem extends ShopItem {
     long capacity;
 
     public ArmorItem(String name, String localizedName, String description, String wordDescription,
-                     String shop, long price, int[] loc, long capacity, User.Equipment part,
-                     Map<String, Integer> shopCost, Map<Stats, Double> stats) {
-        super(name, localizedName, description, wordDescription, shop, price, loc, shopCost, stats, part);
+                     String shop, long price, long capacity, User.Equipment part, Map<String, Integer> shopCost,
+                     Map<Stats, Double> stats) {
+        super(name, localizedName, description, wordDescription, shop, price, shopCost, stats, part);
         this.capacity = capacity;
     }
 
@@ -44,23 +44,17 @@ public class ArmorItem extends ShopItem {
             val description = jsonObject.get("description").getAsString();
             val wordDescription = jsonObject.get("wordDescription").getAsString();
 
-            val part = User.Equipment.valueOf(
-                    jsonObject.get("part").getAsString());
             val shop = jsonObject.get("shop").getAsString();
             val price = jsonObject.get("price").getAsInt();
+
+            val part = User.Equipment.valueOf(
+                    jsonObject.get("part").getAsString());
             val capacity = jsonObject.get("capacity").getAsInt();
-            int[] loc = context.deserialize(jsonObject.get("loc"), int[].class);
-
-            Map<Stats, Double> buffs = GsonUtility.getGson(jsonObject.get("buffs"),
-                    new TypeToken<EnumMap<Stats, Double>>(){}.getType());
-            if (buffs == null) buffs = new EnumMap<>(Stats.class);
-
-            Map<String, Integer> shopCost = GsonUtility.getGson(jsonObject.get("shopCost"),
-                    new TypeToken<Map<String, Integer>>(){}.getType());
-            if (shopCost == null) shopCost = new HashMap<>();
+            val buffs = GsonUtility.getBuffsMap(jsonObject.get("buffs"));
+            val cost = GsonUtility.getItemMap(jsonObject.get("cost"));
 
             return new ArmorItem(name, localizedName, description, wordDescription,
-                    shop, price, loc, capacity, part, shopCost, buffs);
+                    shop, price, capacity, part, cost, buffs);
         }
     }
 }

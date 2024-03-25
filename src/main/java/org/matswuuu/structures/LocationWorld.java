@@ -5,10 +5,7 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import org.bukkit.Bukkit;
-import org.bukkit.Location;
-import org.bukkit.World;
-import org.bukkit.WorldCreator;
+import org.bukkit.*;
 import org.matswuuu.utils.annotations.GsonDeserializer;
 import org.matswuuu.utils.GsonUtility;
 
@@ -28,8 +25,7 @@ public class LocationWorld {
         this.worldName = worldName;
         this.localizedName = localizedName;
         this.structures = structures;
-
-        this.world = Bukkit.getServer().createWorld(new WorldCreator(worldName));
+        this.world = new WorldCreator(worldName).createWorld();
         this.spawn = new Location(world, s[0], s[1], s[2]);
     }
 

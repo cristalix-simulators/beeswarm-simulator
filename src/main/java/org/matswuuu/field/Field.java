@@ -24,6 +24,7 @@ public class Field {
     final int[] pos2;
     final int value;
     final TreeMap<Double, FlowerColor> colors;
+    final List<String> mobs;
 
     @Setter
     Set<FlowerBlock> area;
@@ -36,9 +37,9 @@ public class Field {
     @AllArgsConstructor
     @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
     public enum FlowerColor {
-        RED(new int[]{0, 1, 2}),
-        BLUE(new int[]{3, 4, 5}),
-        WHITE(new int[]{6, 7, 8});
+        RED(new int[]{0, 1, 2, 3, 4}),
+        BLUE(new int[]{5, 6, 7, 8, 9}),
+        WHITE(new int[]{10, 11, 12, 13, 14});
 
         int[] ids;
     }
@@ -49,6 +50,7 @@ public class Field {
         public Field deserialize(JsonElement json, Type type,
                                          JsonDeserializationContext context) {
             val jsonObject = json.getAsJsonObject();
+
             val name = jsonObject.get("name").getAsString();
             val localizedName = jsonObject.get("localizedName").getAsString();
             val fieldColor = FieldColor.valueOf(
@@ -65,7 +67,11 @@ public class Field {
             for (val e : colorsJson)
                 colors.put(e.getValue().getAsDouble(), FlowerColor.valueOf(e.getKey()));
 
-            return new Field(name, localizedName, fieldColor, world, pos1, pos2, value, colors);
+            List<String> mobs = jsonObject.has("mobs") ?
+                context.deserialize(jsonObject.get("mobs"), List.class) :
+                new ArrayList<>();
+
+            return new Field(name, localizedName, fieldColor, world, pos1, pos2, value, colors, mobs);
         }
     }
 }
