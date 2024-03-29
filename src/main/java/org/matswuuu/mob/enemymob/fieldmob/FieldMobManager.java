@@ -11,7 +11,10 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.inventory.ItemStack;
+import org.matswuuu.events.mob.EnemyMobKillPlayerEvent;
+import org.matswuuu.events.mob.PlayerDefeatEnemyMobEvent;
 import org.matswuuu.events.mob.PlayerEnemyMobSpawnEvent;
+import org.matswuuu.item.ItemManager;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.annotations.Manager;
 import ru.cristalix.core.item.ItemModifier;
@@ -23,10 +26,12 @@ import java.util.*;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class FieldMobManager implements Listener {
+    ItemManager itemManager;
+
     @Inject
-    public FieldMobManager() {
-        ModTransfer.registerChannel("bss:mobattack_player", (p, data) ->
-                attackPlayer(p, data.readUUID()));
+    public FieldMobManager(ItemManager itemManager) {
+        this.itemManager = itemManager;
+
         ModTransfer.registerChannel("bss:remove_mob", (p, data) ->
                 removeMob(p, data.readUUID()));
     }
@@ -38,18 +43,18 @@ public class FieldMobManager implements Listener {
         mob.setTimeCreated(0);
     }
 
-    private void attackPlayer(Player player, UUID uuid) {
-        User user = player.getBungeePlayer();
-        val mob = (FieldMob) user.getMobs().get(uuid);
+    @EventHandler
+    private void onEnemyMobKillPlayerEvent(EnemyMobKillPlayerEvent event) {
+        val mob = event.getMob();
+        if (!(mob instanceof FieldMob fieldMob)) return;
 
-        player.damage(mob.getDamage());
-        if (player.getHealth() < 2) {
-            mob.setTimeCreated(0);
+        fieldMob.setTimeCreated(0);
 
-            new ModTransfer()
-                    .writeUUID(uuid)
-                    .send("bss:remove_field_mob", player);
-        }
+        val mUuid = event.getMobUuid();
+        val player = event.getPlayer();
+        new ModTransfer()
+                .writeUUID(mUuid)
+                .send("bss:remove_field_mob", player);
     }
 
     @EventHandler
@@ -82,5 +87,20 @@ public class FieldMobManager implements Listener {
                 .writeFloat(mob.getWidth())
                 .writeFloat(mob.getHeight())
                 .send("bss:create_field_mob", player);
+    }
+
+    @EventHandler
+    private void onPlayerDefeatEnemyMob(PlayerDefeatEnemyMobEvent event) {
+        val mob = event.getMob();
+        if (!(mob instanceof FieldMob fieldMob)) return;
+
+        val player = event.getPlayer();
+        User user = player.getBungeePlayer();
+
+        user.addBattlePoints(fieldMob.getBattlePointsReward());
+        user.changeHoneyAmount(fieldMob.getHoneyReward());
+        val entries = fieldMob.getItemReward().entrySet();
+        for (val e : entries)
+            user.changeItemAmount(itemManager.getItem(e.getKey()), e.getValue());
     }
 }

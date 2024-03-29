@@ -12,7 +12,6 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerChangedWorldEvent;
-import org.matswuuu.utils.annotations.EventListener;
 import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.events.PlayerBeeSwarmLoadedEvent;
 import org.matswuuu.events.structure.PlayerPressStructureEvent;
@@ -23,7 +22,6 @@ import ru.cristalix.wada.util.ModTransfer;
 import java.util.*;
 
 @Manager
-@EventListener
 @Singleton
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

@@ -1,0 +1,71 @@
+[
+  {
+    "name": "regular_ant",
+    "localizedName": "обычный муравей",
+    "description": "",
+    "type": "ANT",
+    "health": 25,
+    "damage": 40,
+    "despawnRadius": 8,
+    "speed": 0.01,
+    "width": 2.0,
+    "height": 2.0
+  },
+  {
+    "name": "fire_ant",
+    "localizedName": "огненный муравей",
+    "description": "",
+    "type": "ANT",
+    "health": 25,
+    "damage": 40,
+    "despawnRadius": 8,
+    "speed": 0.01,
+    "width": 2.0,
+    "height": 2.0
+  },
+  {
+    "name": "army_ant",
+    "localizedName": "армейский муравей",
+    "description": "",
+    "type": "ANT",
+    "health": 50,
+    "damage": 40,
+    "despawnRadius": 8,
+    "speed": 0.015,
+    "width": 2.0,
+    "height": 2.0
+  },
+  {
+    "name": "flying_ant",
+    "localizedName": "летучий муравей",
+    "description": "",
+    "type": "ANT",
+    "health": 100,
+    "damage": 40,
+    "despawnRadius": 8,
+    "speed": 0.015,
+    "width": 2.0,
+    "height": 2.0
+  },
+  {
+    "name": "giant_ant",
+    "localizedName": "огромный муравей",
+    "description": "",
+    "type": "ANT",
+    "health": 1500,
+    "damage": 60,
+    "despawnRadius": 8,
+    "speed": 0.01,
+    "width": 4.0,
+    "height": 4.0
+  },
+
+  {
+    "name": "lawnmower",
+    "type": "OTHER",
+    "damage": 50,
+    "speed": 0.015,
+    "width": 5.0,
+    "height": 4.0
+  }
+]

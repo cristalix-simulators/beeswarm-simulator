@@ -14,7 +14,6 @@ import org.matswuuu.field.Field;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.item.craftable.usable.fieldboost.FieldEffectManager;
 import org.matswuuu.user.User;
-import org.matswuuu.user.UserManager;
 
 import java.util.Random;
 
@@ -23,7 +22,6 @@ import java.util.Random;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
 public final class DiceItemManager implements Listener {
-    UserManager userManager;
     FieldManager fieldManager;
     FieldEffectManager fieldEffectManager;
 

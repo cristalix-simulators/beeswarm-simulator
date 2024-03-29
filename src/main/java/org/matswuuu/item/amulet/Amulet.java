@@ -19,11 +19,13 @@ import java.util.*;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public final class Amulet extends AbstractItem {
+    String amuletType;
     Map<Stats, Double> buffs;
 
-    public Amulet(String name, String localizedName, String description, String wordDescription,
+    public Amulet(String name, String localizedName, String description, String wordDescription, String amuletType,
                   Map<Stats, Double> buffs) {
         super(name, localizedName, description, wordDescription);
+        this.amuletType = amuletType;
         this.buffs = buffs;
     }
 
@@ -39,6 +41,7 @@ public final class Amulet extends AbstractItem {
             val description = jsonObject.get("description").getAsString();
             val wordDescription = jsonObject.get("wordDescription").getAsString();
 
+            val amuletType = jsonObject.get("type").getAsString();
             Map<Stats, double[]> possibleGuaranteedBuffs = GsonUtility.getGson(jsonObject.get("guaranteedBuffs"),
                     new TypeToken<EnumMap<Stats, double[]>>(){}.getType());
             Map<Stats, double[]> possibleBuffs = GsonUtility.getGson(jsonObject.get("buffs"),
@@ -71,7 +74,7 @@ public final class Amulet extends AbstractItem {
                 buffs.put(e.getKey(), b1 + Math.floor(random.nextDouble(b2) * 100) / 100);
             }
 
-            return new Amulet(name, localizedName, description, wordDescription, buffs);
+            return new Amulet(name, localizedName, description, wordDescription, amuletType, buffs);
         }
     }
 }

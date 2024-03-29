@@ -7,17 +7,17 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import org.matswuuu.item.craftable.usable.UsableItem;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.annotations.GsonDeserializer;
 import org.matswuuu.item.craftable.usable.fieldboost.FieldBoostItem;
 
 import java.lang.reflect.Type;
-import java.util.HashMap;
 import java.util.Map;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public final class DiceItem extends FieldBoostItem {
+public final class DiceItem extends FieldBoostItem implements UsableItem  {
     public DiceItem(String name, String localizedName, String description, String wordDescription,
                     Map<String, Integer> cost, double duration, double percent) {
         super(name, localizedName, description, wordDescription, cost, duration, 1, percent);

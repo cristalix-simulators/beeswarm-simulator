@@ -31,9 +31,7 @@
           "loc": [ 10, 101, 10 ],
           "item": "moon_amulet",
           "priceItem": "moon_charm",
-          "amount": 100,
-          "index": 0,
-          "amuletType": "moonAmulet"
+          "amount": 100
         }
       ]
     }
@@ -53,12 +51,26 @@
   {
     "worldName": "gate_15",
     "localizedName": "локация за 15 пчел",
-    "spawn": [0, 102, 0]
+    "spawn": [0, 102, 0],
+    "structures": {
+      "blender": [
+        {
+          "loc": [5, 101, 5]
+        }
+      ]
+    }
   },
   {
     "worldName": "gate_20",
     "localizedName": "локация за 20 пчел",
-    "spawn": [0, 102, 0]
+    "spawn": [0, 102, 0],
+    "structures": {
+      "antAccessor": [
+        {
+          "loc": [-32, 101, 17]
+        }
+      ]
+    }
   },
   {
     "worldName": "gate_25",
@@ -73,7 +85,7 @@
       "booster": [
         {
           "loc": [6, 101, 6],
-          "color": "OTHER"
+          "color": "WHITE"
         }
       ]
     }

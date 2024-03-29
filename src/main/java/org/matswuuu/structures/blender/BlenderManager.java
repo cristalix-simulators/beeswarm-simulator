@@ -12,9 +12,7 @@ import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.events.structure.PlayerPressStructureEvent;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.item.craftable.CraftableItem;
-import org.matswuuu.structures.StructureManager;
 import org.matswuuu.user.User;
-import org.matswuuu.user.UserManager;
 import ru.cristalix.wada.util.ModTransfer;
 
 import java.util.HashMap;
@@ -24,15 +22,13 @@ import java.util.Map;
 @Manager
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class BlenderManager implements StructureManager, Listener {
+public class BlenderManager implements Listener {
     ItemManager itemManager;
     Map<User, BlenderItem> active = new HashMap<>();
 
     @Inject
-    public BlenderManager(UserManager userManager, ItemManager itemManager) {
+    public BlenderManager(ItemManager itemManager) {
         this.itemManager = itemManager;
-
-        val structure = new Blender();
 
         ModTransfer.registerChannel("bss:blender_new", this::craft);
         ModTransfer.registerChannel("bss:blender_stop", (p, data) -> stop(p));

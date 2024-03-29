@@ -13,7 +13,7 @@ import org.bukkit.block.Block;
 import org.bukkit.craftbukkit.v1_12_R1.CraftWorld;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
-import org.matswuuu.bear.Quest;
+import org.matswuuu.events.PlayerCollectPollenEvent;
 import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import org.matswuuu.structures.WorldsManager;
@@ -70,7 +70,8 @@ public final class FieldManager {
             val y = b.getBlockY();
             val z = b.getBlockZ();
 
-            area.add(new FlowerBlock(world, x, y, z, color, value));
+            area.add(new FlowerBlock(world, x, y, z, color, value,
+                    field.getFieldColor() == Field.FieldColor.INFINITY));
 
             val nmsWorld = ((CraftWorld) world).getHandle();
             val bp = new BlockPosition(x, y, z);
@@ -80,6 +81,10 @@ public final class FieldManager {
         }
 
         return area;
+    }
+
+    public Field getField(String fieldName) {
+        return fields.get(fieldName);
     }
 
     public FlowerBlock getFlowerBlock(Block block) {
@@ -128,6 +133,19 @@ public final class FieldManager {
         return new Location(world, x, pos1[1], z);
     }
 
+    public Location getMid(Field field) {
+        val pos1 = field.getPos1();
+        val pos2 = field.getPos2();
+
+        val x = (pos1[0] + pos2[0]) / 2;
+        val z = (pos1[2] + pos2[2]) / 2;
+
+        val world = worldsManager.getWorld(
+                field.getWorld()).getWorld();
+
+        return new Location(world, x, pos1[1], z);
+    }
+
     public void addPollen(Player player, FlowerBlock fb, double collected) {
         User user = player.getBungeePlayer();
         val fbColor = fb.getColor();
@@ -156,10 +174,17 @@ public final class FieldManager {
         val percent = fieldBoostPercent == null ? 1 : fieldBoostPercent + 1;
 
         double pollen = collected + fb.getValue() * stats.get(Stats.POLLEN) * stats.get(colorPollen) * percent;
+        new PlayerCollectPollenEvent(player, pollen).callEvent();
+
         user.completeQuests(COLLECT_ANY_POLLEN_FROM_FIELD, Map.of(field.getName(), pollen));
         user.completeQuests(COLLECT_COLOR_POLLEN_FROM_FIELD, Map.of(field.getName() + fbColor, pollen));
         user.completeQuests(COLLECT_ANY_POLLEN, Map.of("pollen", pollen));
         user.completeQuests(COLLECT_COLOR_POLLEN, Map.of(fbColor.toString(), pollen));
+
+        if (fb.isInfinity()) {
+            user.changeHoneyAmount((long) pollen);
+            return;
+        }
 
         val userPollen = user.getPollen();
         val userCapacity = user.getCapacity();

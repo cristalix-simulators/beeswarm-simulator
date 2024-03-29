@@ -2,17 +2,14 @@ package org.matswuuu.hive.bee;
 
 import dev.xdark.clientapi.entity.*;
 import dev.xdark.clientapi.event.lifecycle.GameLoop;
-import dev.xdark.clientapi.inventory.EntityEquipmentSlot;
-import dev.xdark.clientapi.item.ItemStack;
 import dev.xdark.clientapi.math.AxisAlignedBB;
 import dev.xdark.clientapi.world.World;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
-import org.matswuuu.mob.MobEntity;
-import org.matswuuu.mob.enemy.EnemyMob;
+import org.matswuuu.entity.AbstractEntity;
+import org.matswuuu.entity.EntityUtil;
 import org.matswuuu.structure.WorldsManager;
 import org.matswuuu.entity.EntityManager;
-import org.matswuuu.entity.EntityManagerImpl;
 import org.matswuuu.hive.slot.SlotManager;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.util.ModTransfer;
@@ -27,15 +24,13 @@ public class BeeManager implements EntityManager {
     final List<Integer> POLLEN_ID = Arrays.asList(2, 35);
     final List<V3> possiblePositions = new ArrayList<>();
     final Map<BeeEntity, V3> bees = new HashMap<>();
-    final List<MobEntity> targetMobs = new ArrayList<>();
+    final List<AbstractEntity> targetMobs = new ArrayList<>();
     final WorldsManager worldsManager;
-    final EntityManagerImpl entityManager;
 
     boolean converting;
 
-    public BeeManager(WorldsManager worldsManager, EntityManagerImpl entityManager) {
+    public BeeManager(WorldsManager worldsManager) {
         this.worldsManager = worldsManager;
-        this.entityManager = entityManager;
 
         for (int x = -5; x < 5; x++) {
             for (int z = -5; z < 5; z++)
@@ -65,11 +60,10 @@ public class BeeManager implements EntityManager {
     }
 
     private void changeWorld(World previousWorld, World currentWorld) {
-        for (val bee : bees.keySet()) {
-            val entity = createEntity(bee.getTexture());
-            bee.setEntity(entity);
-            currentWorld.spawnEntity(entity);
-        }
+        for (val bee : bees.keySet())
+            bee.createEntity();
+
+        shufflePositions();
     }
 
     @Override
@@ -77,26 +71,8 @@ public class BeeManager implements EntityManager {
         val uuid = data.readUUID();
         val texture = data.readItem();
 
-        val bee = new BeeEntity(uuid, createEntity(texture), texture);
+        val bee = new BeeEntity(uuid, texture);
         bees.put(bee, new V3(0, 0, 0));
-        entityManager.spawnEntity(bee);
-    }
-
-    private Entity createEntity(ItemStack texture) {
-        val player = Enginex.getPlayer();
-        val ep = Enginex.getClientApi().entityProvider();
-        val world = Enginex.getWorld();
-
-        val entity = (EntityArmorStand) ep.newEntity(EntityProvider.ARMOR_STAND, world);
-        entity.setNoGravity(false);
-        entity.setEntityId((int) (-Math.random() * 100_000));
-        entity.setInvisible(true);
-        entity.setSmall(true);
-        entity.setSize(2f, 2f);
-        entity.teleport(player.getX(), player.getY(), player.getZ());
-        entity.setItemInSlot(EntityEquipmentSlot.HEAD, texture);
-
-        return entity;
     }
 
     public BeeEntity getBee(UUID uuid) {
@@ -114,8 +90,8 @@ public class BeeManager implements EntityManager {
         val iterator = new ArrayList<>(bees.keySet()).listIterator();
         while (iterator.hasNext()) {
             val bee = iterator.next();
-            val loc = getEntityV3(bee);
-            val targetV3 = getEntityV3(player);
+            val loc = EntityUtil.getEntityV3(bee);
+            val targetV3 = EntityUtil.getEntityV3(player);
 
             if (loc.squaredDistance(targetV3) > 64) continue;
 
@@ -153,7 +129,7 @@ public class BeeManager implements EntityManager {
 
             bee.setGatheringBlock(null);
             bee.setRotations(0);
-        } else if (block.squaredDistance(getEntityV3(entity)) > 0.25) {
+        } else if (block.squaredDistance(EntityUtil.getEntityV3(entity)) > 0.25) {
             moveTo(bee, block);
         } else {
             val yaw = entity.getPrevRotationYaw();
@@ -199,7 +175,6 @@ public class BeeManager implements EntityManager {
     private void attackMob(BeeEntity bee) {
         val mob = targetMobs.get(0);
         val mEntity = mob.getEntity();
-        val mLoc = getEntityV3(mEntity);
 
         val partialTicks = Enginex.getRenderPartialTicks();
         val prevX = mEntity.getPrevX();
@@ -259,8 +234,8 @@ public class BeeManager implements EntityManager {
         val entity = (EntityArmorStand) bee.getEntity();
         val uuid = bee.getUuid();
 
-        val bLoc = getEntityV3(entity);
-        val pLoc = getEntityV3(player);
+        val bLoc = EntityUtil.getEntityV3(entity);
+        val pLoc = EntityUtil.getEntityV3(player);
 
         if (bee.isMovingToPlayer()) {
             moveTo(bee, pLoc);
@@ -295,15 +270,15 @@ public class BeeManager implements EntityManager {
 
     private void followPlayer(BeeEntity bee, V3 beeV3) {
         val player = Enginex.getPlayer();
-        val targetV3 = getEntityV3(player).add(beeV3);
+        val targetV3 = EntityUtil.getEntityV3(player).add(beeV3);
         moveTo(bee, targetV3);
     }
 
     private void moveTo(BeeEntity bee, V3 targetV3) {
         val entity = (EntityArmorStand) bee.getEntity();
-        val loc = getEntityV3(entity);
+        val loc = EntityUtil.getEntityV3(entity);
 
-        val yaw = getYaw(loc, targetV3);
+        val yaw = EntityUtil.getYaw(loc, targetV3);
         entity.setYaw(yaw);
         entity.setRotationYawHead(yaw);
 
@@ -316,9 +291,9 @@ public class BeeManager implements EntityManager {
 
     private void moveTo(BeeEntity bee, V3 targetV3, AxisAlignedBB bb) {
         val entity = (EntityArmorStand) bee.getEntity();
-        val loc = getEntityV3(entity);
+        val loc = EntityUtil.getEntityV3(entity);
 
-        val yaw = getYaw(loc, targetV3);
+        val yaw = EntityUtil.getYaw(loc, targetV3);
         entity.setYaw(yaw);
         entity.setRotationYawHead(yaw);
 

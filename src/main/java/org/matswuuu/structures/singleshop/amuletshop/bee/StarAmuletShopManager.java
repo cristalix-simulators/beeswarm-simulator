@@ -13,14 +13,13 @@ import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.events.structure.PlayerPressStructureEvent;
 import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.item.amulet.AmuletManager;
-import org.matswuuu.structures.StructureManager;
 import org.matswuuu.user.User;
 
 @Manager
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
-public class StarAmuletShopManager implements StructureManager, Listener {
+public class StarAmuletShopManager implements Listener {
     AmuletManager amuletManager;
 
     @EventHandler
@@ -42,6 +41,6 @@ public class StarAmuletShopManager implements StructureManager, Listener {
         }
 
         Anime.killboardMessage(player, "§aВы экипировали новый амулет!");
-        amuletManager.createAmulet(shop.getAmuletType(), shop.getIndex(), user);
+        amuletManager.createAmulet(shop.getItem(), user);
     }
 }

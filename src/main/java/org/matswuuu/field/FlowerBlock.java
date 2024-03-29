@@ -2,6 +2,7 @@ package org.matswuuu.field;
 
 import lombok.*;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
@@ -9,16 +10,19 @@ import org.bukkit.block.Block;
 
 @Getter
 @RequiredArgsConstructor
-@FieldDefaults(level = AccessLevel.PRIVATE)
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class FlowerBlock {
-    final World world;
-    final int x;
-    final int y;
-    final int z;
-    final Field.FlowerColor color;
-    final int value;
+    World world;
+    int x;
+    int y;
+    int z;
+    Field.FlowerColor color;
+    int value;
+    boolean infinity;
 
+    @NonFinal
     long goo;
+
 
     public Block getBlock() {
         return new Location(world, x, y, z).getBlock();
@@ -26,6 +30,8 @@ public class FlowerBlock {
 
     @SuppressWarnings("deprecation")
     public void increase() {
+        if (infinity) return;
+
         val block = getBlock();
         var state = block.getState();
         int data = state.getRawData();
@@ -43,6 +49,8 @@ public class FlowerBlock {
 
     @SuppressWarnings("deprecation")
     public void decrease() {
+        if (infinity) return;
+
         val block = getBlock();
         val state = block.getState();
         val data = state.getRawData();

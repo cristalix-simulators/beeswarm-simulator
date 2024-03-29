@@ -13,25 +13,21 @@ import org.bukkit.event.Listener;
 import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.events.structure.PlayerPressStructureEvent;
 import org.matswuuu.item.ItemManager;
-import org.matswuuu.structures.StructureManager;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
-import org.matswuuu.user.UserManager;
 
 @Manager
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
-public class InstantConverterManager implements StructureManager, Listener {
-    UserManager userManager;
+public class InstantConverterManager implements Listener {
     ItemManager itemManager;
 
     @EventHandler
     public void onPlayerPressStructure(PlayerPressStructureEvent event) {
-        val player = event.getPlayer();
         val structure = event.getStructure();
-
         if (!(structure instanceof InstantConverter)) return;
+        val player = event.getPlayer();
 
         User user = player.getBungeePlayer();
         val items = user.getItems();
@@ -43,7 +39,7 @@ public class InstantConverterManager implements StructureManager, Listener {
         }
 
         if (convert(player)) {
-            StructureManager.super.press(user, structure.getKey());
+            user.setCooldown(structure.getKey());
             user.changeItemAmount(ticket, -1);
         }
     }

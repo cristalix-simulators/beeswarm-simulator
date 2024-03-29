@@ -25,13 +25,8 @@ public class Statics {
             .setSize(new V3(150, 25))
             .setPos(new V3(100, 20));
 
-    Text statsText = (Text) new Text()
-            .setSize(new V3(200, 700))
-            .setPos(new V3(-10, 10))
-            .setOriginAndAlign(Relative.TOP_RIGHT);
-
     public Statics() {
-        val honeyRectangle = (CarvedRectangle) new CarvedRectangle(3)
+        val honeyRectangle = new CarvedRectangle(3)
                 .setOriginAndAlign(Relative.TOP)
                 .setColor(Palette.BLACK.alpha(0.62))
                 .setSize(new V3(150, 25))
@@ -40,11 +35,10 @@ public class Statics {
 
         pollenBar.getText().setShadow(true);
 
-        Overlay.add(honeyRectangle, pollenBar, statsText);
+        Overlay.add(honeyRectangle, pollenBar);
 
         ModTransfer.registerChannel("bss:update_honey", this::updateHoney);
         ModTransfer.registerChannel("bss:update_pollen", this::updatePollen);
-        ModTransfer.registerChannel("bss:update_stats", this::updateStats); // todo: remove
     }
 
     public void updateHoney(ModTransfer data) {
@@ -54,9 +48,5 @@ public class Statics {
     public void updatePollen(ModTransfer data) {
         pollenBar.setProgress(data.readDouble());
         pollenBar.setText(data.readString() + "/" + data.readString());
-    }
-
-    public void updateStats(ModTransfer data) {
-        statsText.setValue(data.readString());
     }
 }

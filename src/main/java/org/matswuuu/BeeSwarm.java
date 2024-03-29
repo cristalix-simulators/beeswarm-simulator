@@ -10,7 +10,6 @@ import ru.cristalix.core.realm.IRealmService;
 import ru.cristalix.core.realm.RealmInfo;
 import ru.cristalix.core.realm.RealmStatus;
 import ru.cristalix.wada.Wada;
-import ru.cristalix.wada.module.healthdisplay.IHealthDisplayModule;
 import ru.cristalix.wada.util.ModTransfer;
 
 
@@ -42,6 +41,10 @@ public class BeeSwarm extends JavaPlugin {
         boards,
         quests,
         badges,
-        fireflies
+        fireflies,
+        badges,
+        micro-converter,
+        goo,
+        stinger
      */
 }

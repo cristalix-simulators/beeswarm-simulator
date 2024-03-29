@@ -4,6 +4,7 @@
     "localizedName": "лунный амулет",
     "description": "",
     "wordDescription": "",
+    "type": "MOON",
     "guaranteedBuffs": {
       "CONVERT_RATE": [0.1, 0.2]
     },

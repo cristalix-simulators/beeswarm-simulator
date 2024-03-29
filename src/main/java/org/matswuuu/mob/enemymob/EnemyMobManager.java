@@ -9,18 +9,24 @@ import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.apache.commons.io.FileUtils;
+import org.bukkit.attribute.Attribute;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.matswuuu.BeeSwarm;
+import org.matswuuu.events.mob.EnemyMobAttackPlayerEvent;
+import org.matswuuu.events.mob.EnemyMobKillPlayerEvent;
+import org.matswuuu.events.mob.PlayerDefeatEnemyMobEvent;
 import org.matswuuu.field.FieldManager;
+import org.matswuuu.item.ItemManager;
 import org.matswuuu.mob.AbstractMob;
 import org.matswuuu.mob.enemymob.fieldmob.FieldMob;
 import org.matswuuu.structures.WorldsManager;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.annotations.Manager;
+import ru.cristalix.wada.util.ModTransfer;
 
 import java.io.File;
 import java.util.*;
@@ -32,11 +38,14 @@ import java.util.*;
 public class EnemyMobManager implements Listener {
     Map<String, JsonObject> mobTypes = new HashMap<>();
     WorldsManager worldsManager;
+    ItemManager itemManager;
     FieldManager fieldManager;
 
     @Inject
-    public EnemyMobManager(WorldsManager worldsManager, FieldManager fieldManager) {
+    public EnemyMobManager(WorldsManager worldsManager, ItemManager itemManager,
+                           FieldManager fieldManager) {
         this.worldsManager = worldsManager;
+        this.itemManager = itemManager;
         this.fieldManager = fieldManager;
 
         val files = FileUtils.listFiles(new File(BeeSwarm.CONFIG_PATH, "mob"), new String[]{"json"}, true);
@@ -48,6 +57,28 @@ public class EnemyMobManager implements Listener {
                 mobTypes.put(obj.get("name").getAsString(), obj);
             }
         }
+        ModTransfer.registerChannel("bss:mobattack_player", (p, data) -> {
+            User user = p.getBungeePlayer();
+            val uuid = data.readUUID();
+            val mob = user.getMobs().get(uuid);
+
+            p.damage(mob.getDamage());
+            if (p.getHealth() < 2)
+                new EnemyMobKillPlayerEvent(p, mob, uuid).callEvent();
+            else
+                new EnemyMobAttackPlayerEvent(p, mob, uuid).callEvent();
+        });
+        ModTransfer.registerChannel("bss:defeat_mob", (p, data) -> {
+            User user = p.getBungeePlayer();
+            val mob = user.getMobs().get(data.readUUID());
+
+            new PlayerDefeatEnemyMobEvent(p, mob).callEvent();
+        });
+        ModTransfer.registerChannel("bss:remove_enemy_mob", this::removeEnemyMob);
+    }
+
+    public JsonObject getMobJson(String name) {
+        return mobTypes.get(name);
     }
 
     public List<FieldMob> createMobs() {
@@ -100,10 +131,16 @@ public class EnemyMobManager implements Listener {
             user.setPollen(0);
 
             val world = worldsManager.getWorld("start").getWorld();
-
             worldsManager.teleportToSpawn(player, world);
-            player.setHealth(20);
-        } else
-            event.setCancelled(false);
+
+            player.setHealth(player.getAttribute(Attribute.GENERIC_MAX_HEALTH).getValue());
+        }
+    }
+
+    private void removeEnemyMob(Player player, ModTransfer data) {
+        User user = player.getBungeePlayer();
+        val mobUuid = data.readUUID();
+
+        user.getMobs().remove(mobUuid);
     }
 }

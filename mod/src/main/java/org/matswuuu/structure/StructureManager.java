@@ -19,19 +19,22 @@ import ru.cristalix.enginex.util.V3;
 
 import java.util.*;
 
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@FieldDefaults(level = AccessLevel.PRIVATE)
 public class StructureManager {
-    AbstractElement text = new Text("Нажмите §lB §rдля использования")
+    final Map<String, Map<UUID, AxisAlignedBB>> aabbs = new HashMap<>();
+    final AbstractElement text = new Text("Нажмите §lB §rдля использования")
             .setOriginAndAlign(Relative.CENTER);
-    AbstractElement element = new CarvedRectangle(5, 0)
+    final AbstractElement element = new CarvedRectangle(5, 1)
             .setSize(new V3(340, 50))
+            .setPos(new V3(0, 65))
             .setColor(Palette.GREY_DARK.alpha(0.7))
             .setOriginAndAlign(Relative.TOP)
-            .addChild(text);
+            .addChild(text)
+            .setEnabled(false);
 
-    Map<String, Map<UUID, AxisAlignedBB>> aabbs = new HashMap<>();
+    boolean enabled;
 
-    public StructureManager(WorldsManager worldsManager) {
+    public StructureManager(WorldsManager worldsManager, BindManager bindManager) {
         ModTransfer.registerChannel("bss:load_structures", this::loadStructures);
 
         Enginex.registerEvent(GameLoop.class, event -> {
@@ -43,40 +46,41 @@ public class StructureManager {
 
             for (val e : currentAabbs) {
                 if (pBox.intersects(e.getValue())) {
-                    show(e.getKey());
-                    break;
-                } else
-                    hide();
+                    show();
+                    bindManager.setStructureUuid(e.getKey());
+                    return;
+                }
             }
-        });
-    }
 
-    private void show(UUID uuid) {
-        val children = Overlay.get().getChilds();
-        if (children.contains(element)) return;
+            hide();
+            bindManager.setStructureUuid(null);
+        });
 
         Overlay.add(element);
+    }
 
-        Animation.play(element, "1", 0.5, (e, p) -> {
-            element.getPos().setY(70 * p);
-            element.setAlpha(p);
+    private void show() {
+        if (enabled) return;
+        enabled = true;
+        element.setEnabled(true);
+
+        val currentSizeY = element.getSize().getY();
+        Animation.play(element, "show", 0.2, (e, progress) -> {
+            element.setAlpha(progress);
+            element.getScale().set(0.75 + 0.25 * progress);
+            element.getSize().setY(currentSizeY  * progress);
         });
-
-        BindManager.structure = uuid;
     }
 
     private void hide() {
-        val children = Overlay.get().getChilds();
-        if (!children.contains(element)) return;
+        if (!enabled) return;
+        enabled = false;
 
-        val clip = Animation.play(element, "1", 0.5, (e, p) -> {
-            element.getPos().setY(-70 * p);
-            element.setAlpha(element.getAlpha() - p);
+        val clip = Animation.play(element, "close", 0.2, (e, progress) -> {
+            element.getScale().set(1.0 - 0.25 * progress);
+            element.setAlpha(1.0 - progress);
         });
-
-        clip.onStop(Overlay::remove);
-
-        BindManager.structure = null;
+        clip.onComplete((e) -> e.setEnabled(false));
     }
 
     public void loadStructures(ModTransfer data) {

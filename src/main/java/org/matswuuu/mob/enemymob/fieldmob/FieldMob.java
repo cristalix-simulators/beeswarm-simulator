@@ -3,9 +3,9 @@ package org.matswuuu.mob.enemymob.fieldmob;
 import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
-import com.google.gson.reflect.TypeToken;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.matswuuu.mob.enemymob.EnemyMob;
@@ -19,13 +19,24 @@ import java.util.Map;
 
 @Setter
 @Getter
-@FieldDefaults(level = AccessLevel.PROTECTED)
+@FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
 public class FieldMob extends EnemyMob {
+    int respawnCooldown;
+    int honeyReward;
+    int battlePointsReward;
+    Map<String, Integer> itemReward;
+
+    @NonFinal
+    Collection<Location> spawnArea;
+
     public FieldMob(String name, String localizedName, String description, int maxHealth, int damage, int despawnRadius,
                     double speed, float width, float height, int respawnCooldown, int honeyReward, int battlePointsReward,
                     Map<String, Integer> itemReward) {
-        super(name, localizedName, description, maxHealth, damage, despawnRadius, speed, width, height,
-                respawnCooldown, honeyReward, battlePointsReward, itemReward);
+        super(name, localizedName, description, maxHealth, damage, despawnRadius, speed, width, height);
+        this.respawnCooldown = respawnCooldown;
+        this.honeyReward = honeyReward;
+        this.battlePointsReward = battlePointsReward;
+        this.itemReward = itemReward;
     }
 
     public FieldMob(String name, String localizedName, String description, int maxHealth, int damage, int despawnRadius,

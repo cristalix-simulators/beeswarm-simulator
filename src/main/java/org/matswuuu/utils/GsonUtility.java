@@ -9,7 +9,6 @@ import lombok.val;
 import org.apache.commons.io.IOUtils;
 import org.bukkit.Bukkit;
 import org.matswuuu.utils.annotations.GsonDeserializer;
-import org.matswuuu.item.shopitem.ShopItem;
 import org.matswuuu.user.Stats;
 import org.reflections.Reflections;
 
@@ -53,6 +52,23 @@ public class GsonUtility {
         gson = builder.create();
     }
 
+    public String readJson(File file) {
+        try (val is = new FileInputStream(file)) {
+            return IOUtils.toString(is, StandardCharsets.UTF_8);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public JsonObject readJsonObject(File file) {
+        val stringJson = readJson(file);
+        return gson.fromJson(stringJson, JsonObject.class);
+    }
+
+    public JsonObject readJsonObject(String fileName) {
+        return readJsonObject(new File(CONFIG_PATH, fileName));
+    }
+
     public <K, V> Map<K, V> getGson(JsonElement json, Type type) {
         return gson.fromJson(json, type);
     }
@@ -67,13 +83,7 @@ public class GsonUtility {
     }
 
     public <T> T getGson(File file, Class<T> tClass) {
-        try (val is = new FileInputStream(file)) {
-            val json = IOUtils.toString(is, StandardCharsets.UTF_8);
-
-            return gson.fromJson(json, tClass);
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
+        return gson.fromJson(readJson(file), tClass);
     }
 
     public <K> List<K> getGsonList(JsonElement json, Type type) {
@@ -101,14 +111,7 @@ public class GsonUtility {
 
     public JsonArray getGsonArray(File file) {
         Bukkit.getLogger().info("§dfile initialization: " + file.getName());
-
-        try (val is = new FileInputStream(file)) {
-            val json = IOUtils.toString(is, StandardCharsets.UTF_8);
-
-            return gson.fromJson(json, JsonArray.class);
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
+        return gson.fromJson(readJson(file), JsonArray.class);
     }
 
     public JsonArray getGsonArray(String fileName) {

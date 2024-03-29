@@ -9,7 +9,6 @@ import lombok.val;
 import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.hive.bee.BeeManager;
-import org.matswuuu.item.ItemManager;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.GsonUtility;
 

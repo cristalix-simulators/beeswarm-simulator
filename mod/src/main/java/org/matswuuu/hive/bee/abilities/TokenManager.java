@@ -1,16 +1,12 @@
 package org.matswuuu.hive.bee.abilities;
 
-import dev.xdark.clientapi.entity.EntityArmorStand;
-import dev.xdark.clientapi.entity.EntityProvider;
 import dev.xdark.clientapi.event.lifecycle.GameLoop;
-import dev.xdark.clientapi.inventory.EntityEquipmentSlot;
 import dev.xdark.clientapi.math.AxisAlignedBB;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import lombok.var;
 import org.matswuuu.entity.EntityManager;
-import org.matswuuu.entity.EntityManagerImpl;
+import org.matswuuu.entity.EntityUtil;
 import org.matswuuu.hive.bee.BeeManager;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.util.ModTransfer;
@@ -21,11 +17,9 @@ import java.util.Set;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class TokenManager implements EntityManager {
     Set<Token> tokens = new HashSet<>();
-    EntityManagerImpl entityManager;
     BeeManager beeManager;
 
-    public TokenManager(EntityManagerImpl entityManager, BeeManager beeManager) {
-        this.entityManager = entityManager;
+    public TokenManager(BeeManager beeManager) {
         this.beeManager = beeManager;
 
         Enginex.registerEvent(GameLoop.class, (event) -> {
@@ -58,32 +52,21 @@ public class TokenManager implements EntityManager {
         val tokenUuid = data.readUUID();
         val bee = beeManager.getBee(data.readUUID());
 
-        val loc = getEntityV3(bee.getEntity());
+        val loc = EntityUtil.getEntityV3(bee.getEntity());
         val x = loc.getX();
         val y = loc.getY();
         val z = loc.getZ();
 
-        val ep = Enginex.getClientApi().entityProvider();
-        val world = Enginex.getWorld();
-        val entity = (EntityArmorStand) ep.newEntity(EntityProvider.ARMOR_STAND, world);
-        entity.setNoGravity(false);
-        entity.setEntityId((int) (-Math.random() * 100_000));
-        entity.setInvisible(true);
-        entity.setSmall(true);
-        entity.setSize(2f, 2f);
-        entity.teleport(x, y + 1, z);
-        entity.setItemInSlot(EntityEquipmentSlot.HEAD, texture);
-
         val aabb = AxisAlignedBB.of(x, y, z, x + 1, y + 1, z + 1);
-        val token = new Token(entity, tokenUuid, bee.getUuid(), loc, aabb);
+        val token = new Token(texture, tokenUuid, bee.getUuid(), loc, aabb);
+        token.getEntity().teleport(x, y + 1, z);
 
-        entityManager.spawnEntity(token);
         tokens.add(token);
     }
 
     private void remove(Token token) {
         tokens.removeIf(t -> t.equals(token));
-        entityManager.removeEntity(token);
+        token.remove();
     }
 
     private void rotate(Token token) {

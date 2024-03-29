@@ -19,7 +19,7 @@ public class UsableItemManager {
 
         ModTransfer.registerChannel("bss:usable_activate", (p, data) -> {
             val itemName = data.readString();
-            val item = (UsableItem) itemManager.getItem(itemName);
+            val item = (DurationalItem) itemManager.getItem(itemName);
 
             new PlayerActivateUsableItemEvent(p, item).callEvent();
         });

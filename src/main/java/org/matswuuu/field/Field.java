@@ -5,6 +5,7 @@ import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 import org.matswuuu.utils.annotations.GsonDeserializer;
 
 import java.lang.reflect.Type;
@@ -12,25 +13,29 @@ import java.util.*;
 
 @Getter
 @RequiredArgsConstructor
-@FieldDefaults(level = AccessLevel.PRIVATE)
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class Field {
-    final Map<UUID, Double> boostPercent = new HashMap<>();
+    Map<UUID, Double> boostPercent = new HashMap<>();
 
-    final String name;
-    final String localizedName;
-    final FieldColor fieldColor;
-    final String world;
-    final int[] pos1;
-    final int[] pos2;
-    final int value;
-    final TreeMap<Double, FlowerColor> colors;
-    final List<String> mobs;
+    String name;
+    String localizedName;
+    FieldColor fieldColor;
+    String world;
+    int[] pos1;
+    int[] pos2;
+    int value;
+    TreeMap<Double, FlowerColor> colors;
+    List<String> mobs;
 
     @Setter
+    @NonFinal
     Set<FlowerBlock> area;
 
     public enum FieldColor {
-        RED, BLUE, OTHER
+        RED,
+        BLUE,
+        WHITE,
+        INFINITY
     }
 
     @Getter

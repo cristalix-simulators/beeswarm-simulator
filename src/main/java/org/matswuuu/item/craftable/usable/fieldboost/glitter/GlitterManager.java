@@ -14,14 +14,12 @@ import org.matswuuu.events.item.PlayerActivateUsableItemEvent;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.item.craftable.usable.fieldboost.FieldEffectManager;
 import org.matswuuu.user.User;
-import org.matswuuu.user.UserManager;
 
 @Manager
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
 public class GlitterManager implements Listener {
-    UserManager userManager;
     FieldManager fieldManager;
     FieldEffectManager fieldEffectManager;
 

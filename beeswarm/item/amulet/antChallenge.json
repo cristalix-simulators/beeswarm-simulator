@@ -1,9 +1,10 @@
 [
   {
-    "name": "bronze",
+    "name": "bronze_ant",
     "localizedName": "бронзовый",
     "description": "",
     "wordDescription": "",
+    "type": "ANT",
     "guaranteedBuffs": {
       "CONVERT_RATE": [0.15, 0.33]
     },
@@ -14,10 +15,11 @@
     }
   },
   {
-    "name": "silver",
+    "name": "silver_ant",
     "localizedName": "серебряный",
     "description": "",
     "wordDescription": "",
+    "type": "ANT",
     "guaranteedBuffs": {
       "CONVERT_RATE": [ 0.41, 0.59 ]
     },
@@ -31,10 +33,11 @@
     }
   },
   {
-    "name": "gold",
+    "name": "gold_ant",
     "localizedName": "золотой",
     "description": "",
     "wordDescription": "",
+    "type": "ANT",
     "guaranteedBuffs": {
       "CONVERT_RATE": [ 0.61, 0.77 ]
     },
@@ -48,10 +51,11 @@
     }
   },
   {
-    "name": "diamond",
+    "name": "diamond_ant",
     "localizedName": "алмазный",
     "description": "",
     "wordDescription": "",
+    "type": "ANT",
     "guaranteedBuffs": {
       "CONVERT_RATE": [ 0.8, 1.0 ]
     },
@@ -66,10 +70,11 @@
     }
   },
   {
-    "name": "emerald",
+    "name": "emerald_ant",
     "localizedName": "изумрудный",
     "description": "",
     "wordDescription": "",
+    "type": "ANT",
     "guaranteedBuffs": {
       "CONVERT_RATE": [ 0.91, 1.1 ]
     },

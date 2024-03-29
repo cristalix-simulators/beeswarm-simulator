@@ -1,11 +1,31 @@
 package org.matswuuu.structures.blender;
 
+import com.google.gson.JsonDeserializationContext;
+import com.google.gson.JsonDeserializer;
+import com.google.gson.JsonElement;
 import lombok.Getter;
+import lombok.val;
 import org.matswuuu.structures.Structure;
+import org.matswuuu.utils.annotations.GsonDeserializer;
+
+import java.lang.reflect.Type;
 
 @Getter
 public class Blender extends Structure {
-    public Blender() {
-        super(new int[]{5, 101, 5}, 1);
+    public Blender(int[] loc) {
+        super(loc, 1);
+    }
+
+    @GsonDeserializer(clazz = Blender.class, files = {"blender"})
+    public static class Deserializer implements JsonDeserializer<Blender> {
+        @Override
+        public Blender deserialize(JsonElement json, Type type,
+                                            JsonDeserializationContext context) {
+            val jsonObject = json.getAsJsonObject();
+
+            int[] loc = context.deserialize(jsonObject.get("loc"), int[].class);
+
+            return new Blender(loc);
+        }
     }
 }

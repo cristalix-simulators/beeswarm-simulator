@@ -16,7 +16,6 @@ import org.matswuuu.events.item.PlayerActivateUsableItemEvent;
 import org.matswuuu.events.item.PlayerEffectEndsEvent;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.user.User;
-import org.matswuuu.user.UserManager;
 import ru.cristalix.wada.util.ModTransfer;
 
 import java.util.*;
@@ -28,7 +27,7 @@ public final class BoostItemManager implements Listener, EffectManager {
     List<BoostItem> boostItems;
 
     @Inject
-    public BoostItemManager(UserManager userManager, ItemManager itemManager) {
+    public BoostItemManager(ItemManager itemManager) {
         boostItems = itemManager.getItems(BoostItem.class);
     }
 
@@ -112,7 +111,7 @@ public final class BoostItemManager implements Listener, EffectManager {
         }
 
         for (val i : boostItems) {
-            if (i.getStop().contains(item.getName()) &&
+            if (i.getStop().contains(boostItem.getName()) &&
                     effects.containsKey(i.getName())) {
                 Anime.killboardMessage(player, "§cВы не можете применить предметы вместе!");
                 return;
@@ -120,7 +119,7 @@ public final class BoostItemManager implements Listener, EffectManager {
         }
 
         execute(user, boostItem);
-        user.changeItemAmount(item, -1);
+        user.changeItemAmount(boostItem, -1);
     }
 
     @EventHandler

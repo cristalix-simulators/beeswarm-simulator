@@ -12,7 +12,6 @@ import org.matswuuu.utils.annotations.GsonDeserializer;
 import org.matswuuu.item.AbstractItem;
 
 import java.lang.reflect.Type;
-import java.util.HashMap;
 import java.util.Map;
 
 @Getter

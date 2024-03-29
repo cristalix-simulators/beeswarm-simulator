@@ -12,14 +12,13 @@ import org.bukkit.event.Listener;
 import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.events.structure.PlayerPressStructureEvent;
 import org.matswuuu.item.ItemManager;
-import org.matswuuu.structures.StructureManager;
 import org.matswuuu.user.User;
 
 @Manager
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
-public class SingleShopManager implements StructureManager, Listener {
+public class SingleShopManager implements Listener {
     ItemManager itemManager;
 
     @EventHandler

@@ -2,15 +2,15 @@ package org.matswuuu.item.craftable.usable.boostitem;
 
 import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
-import com.google.gson.reflect.TypeToken;
 import com.google.gson.JsonElement;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import org.matswuuu.item.craftable.usable.UsableItem;
 import org.matswuuu.utils.annotations.GsonDeserializer;
 import org.matswuuu.effect.Effect;
-import org.matswuuu.item.craftable.usable.UsableItem;
+import org.matswuuu.item.craftable.usable.DurationalItem;
 import org.matswuuu.user.Stats;
 import org.matswuuu.utils.GsonUtility;
 
@@ -19,7 +19,7 @@ import java.util.*;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public final class BoostItem extends UsableItem implements Effect {
+public final class BoostItem extends DurationalItem implements Effect, UsableItem {
     String effectName;
     Map<Stats, Double> buffs;
     double duration;

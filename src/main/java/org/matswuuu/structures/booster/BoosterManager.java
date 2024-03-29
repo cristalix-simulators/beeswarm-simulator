@@ -13,7 +13,6 @@ import org.matswuuu.item.craftable.usable.fieldboost.FieldEffectManager;
 import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.events.structure.PlayerPressStructureEvent;
 import org.matswuuu.field.FieldManager;
-import org.matswuuu.structures.StructureManager;
 import org.matswuuu.user.User;
 
 import java.util.HashMap;
@@ -23,20 +22,18 @@ import java.util.Random;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
-public class BoosterManager implements StructureManager, Listener {
+public class BoosterManager implements Listener {
     FieldManager fieldManager;
     FieldEffectManager fieldEffectManager;
 
     @EventHandler
     public void onPlayerPressStructure(PlayerPressStructureEvent event) {
-        val player = event.getPlayer();
         val structure = event.getStructure();
-
         if (!(structure instanceof Booster booster)) return;
 
+        val player = event.getPlayer();
         User user = player.getBungeePlayer();
-
-        StructureManager.super.press(user, structure.getKey());
+        user.setCooldown(structure.getKey());
 
         val random = new Random();
         val fields = fieldManager.getFields().values().stream()

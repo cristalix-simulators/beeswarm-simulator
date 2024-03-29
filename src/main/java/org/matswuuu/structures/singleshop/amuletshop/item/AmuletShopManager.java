@@ -13,26 +13,22 @@ import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.events.structure.PlayerPressStructureEvent;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.item.amulet.AmuletManager;
-import org.matswuuu.structures.StructureManager;
 import org.matswuuu.user.User;
-import org.matswuuu.user.UserManager;
 
 @Manager
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
-public class AmuletShopManager implements StructureManager, Listener {
-    UserManager userManager;
+public class AmuletShopManager implements Listener {
     ItemManager itemManager;
     AmuletManager amuletManager;
 
     @EventHandler
     public void onPlayerPressStructure(PlayerPressStructureEvent event) {
-        val player = event.getPlayer();
         val structure = event.getStructure();
-
         if (!(structure instanceof AmuletShop shop)) return;
 
+        val player = event.getPlayer();
         User user = player.getBungeePlayer();
         val items = user.getItems();
 
@@ -45,6 +41,6 @@ public class AmuletShopManager implements StructureManager, Listener {
         }
 
         user.changeItemAmount(priceItem, -amount);
-        amuletManager.createAmulet(shop.getAmuletType(), shop.getIndex(), user);
+        amuletManager.createAmulet(shop.getItem(),  user);
     }
 }

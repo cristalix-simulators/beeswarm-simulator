@@ -3,7 +3,6 @@ package org.matswuuu.item.shopitem.armor;
 import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
-import com.google.gson.reflect.TypeToken;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
@@ -15,8 +14,6 @@ import org.matswuuu.user.User;
 import org.matswuuu.utils.GsonUtility;
 
 import java.lang.reflect.Type;
-import java.util.EnumMap;
-import java.util.HashMap;
 import java.util.Map;
 
 

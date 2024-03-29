@@ -12,16 +12,16 @@ import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.util.*;
 
+import java.util.List;
+
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class InventoryScreen extends GuiScreen {
-    private static final int INVENTORY_KEY = Keyboard.KEY_E;
+    public static final int INVENTORY_KEY = Keyboard.KEY_E;
 
-    InventoryManager inventoryManager;
     VerticalScrollView<?> scrollView;
+    CarvedRectangle statsBgRectangle;
 
-    public InventoryScreen(InventoryManager inventoryManager) {
-        this.inventoryManager = inventoryManager;
-
+    public InventoryScreen() {
         val label = new Text("Инвентарь")
                 .setPos(new V3(0, -30))
                 .setOriginAndAlign(Relative.TOP_LEFT);
@@ -33,13 +33,19 @@ public class InventoryScreen extends GuiScreen {
                 .setColor(Palette.GREY_MIDDLE.alpha(0.5))
                 .setOriginAndAlign(Relative.TOP);
 
-        val bgRectangle = new CarvedRectangle(2)
+        val inventoryBgRectangle = new CarvedRectangle(2)
                 .setSize(new V3(635, 420))
                 .setColor(Palette.GREY_DARK.alpha(0.3))
                 .setOriginAndAlign(Relative.CENTER)
                 .addChild(label, scrollView);
 
-        addChild(bgRectangle);
+        statsBgRectangle = (CarvedRectangle) new CarvedRectangle(2)
+                .setPos(new V3(-50, 10))
+                .setSize(new V3(500, 900))
+                .setColor(Palette.GREY_DARK.alpha(0.3))
+                .setOriginAndAlign(Relative.RIGHT);
+
+        addChild(inventoryBgRectangle, statsBgRectangle);
     }
 
     @Override
@@ -52,9 +58,7 @@ public class InventoryScreen extends GuiScreen {
         }
     }
 
-    @Override
-    public void open() {
-        val items = inventoryManager.getItems(InventoryItem.Type.values());
+    public void open(List<InventoryItem> items, Text text) {
         val flex = new Flex(LayoutPriority.HORIZONTAL, 600, 10);
 
         for (val item : items)
@@ -62,6 +66,9 @@ public class InventoryScreen extends GuiScreen {
 
         scrollView.clearChilds();
         scrollView.addChild(flex);
+
+        statsBgRectangle.clearChilds();
+        statsBgRectangle.addChild(text);
 
         super.open();
     }
@@ -91,7 +98,7 @@ public class InventoryScreen extends GuiScreen {
                 .setOriginAndAlign(Relative.CENTER)
                 .addChild(image, textRectangle);
 
-        if (item.getType() == InventoryItem.Type.USABLE) {
+        if (item.isUsable()) {
             image.onLeftClick(e ->
                     new Confirmation(a -> new ModTransfer()
                             .writeString(name)
@@ -99,6 +106,10 @@ public class InventoryScreen extends GuiScreen {
                             "Использовать предмет?").open()
             );
         }
+
+        // TODO:
+        //  Create a menu in which the player could enable auto repeat.
+        //  Open it if the player holds a left shift key and presses a left button
 
         return itemRectangle;
     }

@@ -15,7 +15,6 @@ import org.matswuuu.field.FieldManager;
 import org.matswuuu.field.FlowerBlock;
 import org.matswuuu.hive.bee.abilities.TokenManager;
 import org.matswuuu.item.ItemManager;
-import org.matswuuu.item.base.treat.Treat;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
 import org.matswuuu.user.UserManager;
@@ -115,9 +114,11 @@ public final class BeeManager {
         val mobUuid = data.readUUID();
         val bee = getBee(player, beeUuid);
 
+        val damage = bee.getDamage(); // todo: count damage
+
         new ModTransfer()
-                .writeInt(bee.getDamage())
                 .writeUUID(mobUuid)
+                .writeInt(damage)
                 .send("bss:bee_deal_damage", player);
 
     }

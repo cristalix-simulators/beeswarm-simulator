@@ -4,11 +4,12 @@ import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
 import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import net.diamondden.api.AsyncPlayerJoinEvent;
 import org.bukkit.Bukkit;
-import org.bukkit.entity.Player;
+import org.bukkit.attribute.Attribute;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.FoodLevelChangeEvent;
@@ -16,6 +17,8 @@ import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.BeeSwarm;
 import org.matswuuu.item.amulet.Amulet;
+import org.matswuuu.item.craftable.usable.repeatable.RepeatableUsableItem;
+import org.matswuuu.item.craftable.usable.UsableItem;
 import org.matswuuu.mob.enemymob.EnemyMobManager;
 import org.matswuuu.structures.WorldsManager;
 import org.matswuuu.utils.annotations.Manager;
@@ -33,34 +36,12 @@ import java.util.*;
 @Singleton
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor(onConstructor = @__(@Inject))
 public final class UserManager implements Listener {
     BeeSwarm beeSwarm;
     WorldsManager worldsManager;
     ItemManager itemManager;
     EnemyMobManager mobManager;
-
-    @Inject
-    public UserManager(BeeSwarm beeSwarm, WorldsManager worldsManager,
-                       ItemManager itemManager, EnemyMobManager mobManager) {
-        this.beeSwarm = beeSwarm;
-        this.worldsManager = worldsManager;
-        this.itemManager = itemManager;
-        this.mobManager = mobManager;
-
-        ModTransfer.registerChannel("bss:defeat_mob", this::defeatMob);
-    }
-
-    private void defeatMob(Player player, ModTransfer data) {
-        User user = player.getBungeePlayer();
-        val uuid = data.readUUID();
-        val mob = user.getMobs().get(uuid);
-
-        user.addBattlePoints(mob.getBattlePointsReward());
-        user.changeHoneyAmount(mob.getHoneyReward());
-        val entries = mob.getItemReward().entrySet();
-        for (val e : entries)
-            user.changeItemAmount(itemManager.getItem(e.getKey()), e.getValue());
-    }
 
     @EventHandler
     public void onAsyncPlayerJoin(AsyncPlayerJoinEvent event) {
@@ -89,6 +70,10 @@ public final class UserManager implements Listener {
         val player = event.getPlayer();
         val world = worldsManager.getWorld("start").getWorld();
 
+        val attribute = player.getAttribute(Attribute.GENERIC_MAX_HEALTH);
+        attribute.setBaseValue(100);
+        player.setHealth(100);
+
         worldsManager.teleportToSpawn(player, world);
     }
 
@@ -103,21 +88,32 @@ public final class UserManager implements Listener {
         User user = player.getBungeePlayer();
 
         val items = user.getItems();
-        val entries = items.entrySet();
-        val outData = new ModTransfer();
-
-        for (val e : entries) {
+        val itemData = new ModTransfer();
+        for (val e : items.entrySet()) {
             val item = e.getKey();
             if (!(item instanceof ShopItem) && !(item instanceof Amulet))
-                outData.writeString(item.getName())
+                itemData.writeString(item.getName())
                         .writeInt(item.getIndex())
                         .writeString(item.getLocalizedName())
                         .writeString(item.getDescription())
                         .writeString(item.getClass().getSimpleName())
+                        .writeBoolean(item instanceof UsableItem)
+                        .writeBoolean(item instanceof RepeatableUsableItem)
                         .writeInt(items.get(item));
         }
 
-        outData.send("bss:add_items", player);
+        itemData.send("bss:add_items", player);
+
+        val stats = user.getStats();
+        val statsData = new ModTransfer();
+        for (val e : stats.entrySet()) {
+            val s = e.getKey();
+            statsData.writeInt(s.getIndex())
+                    .writeString(s.getName())
+                    .writeDouble(e.getValue());
+        }
+
+        statsData.send("bss:add_stats", player);
     }
 
     @RepeatingTask(period = 20)
@@ -140,16 +136,6 @@ public final class UserManager implements Listener {
                         .writeString(Utils.format(pollen))
                         .writeString(Utils.format(capacity))
                         .send("bss:update_pollen", player);
-
-                // todo: remove later
-                StringBuilder stat = new StringBuilder();
-                for (val entry : user.getStats().entrySet()) {
-                    stat.append(entry.getKey().getName()).append(" §c").append(entry.getValue()).append("\n");
-                }
-
-                new ModTransfer()
-                        .writeString(stat.toString())
-                        .send("bss:update_stats", player);
             }
         }
     }

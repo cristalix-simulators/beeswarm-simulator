@@ -1,11 +1,9 @@
 package org.matswuuu.user;
 
-import lombok.AccessLevel;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.RequiredArgsConstructor;
+import lombok.*;
 import lombok.experimental.FieldDefaults;
-import org.matswuuu.field.Field;
+
+import java.util.List;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -59,6 +57,12 @@ public enum Stats {
     RED_FIELD_CAPACITY("Ёмкость красного поля", 1.0),
     BLUE_FIELD_CAPACITY("Ёмкость синего поля", 1.0);
 
+    public static final Stats[] VALUES = values();
+
     String name;
     double defaultValue;
+
+    public int getIndex() {
+        return List.of(VALUES).indexOf(this);
+    }
 }

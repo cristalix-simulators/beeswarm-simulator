@@ -5,12 +5,15 @@ import gg.cristalix.particle.system.ParticleSystem;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import org.matswuuu.entity.EntityManagerImpl;
+import org.matswuuu.antchallenge.AntChallengeManager;
 import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.hive.bee.abilities.TokenManager;
 import org.matswuuu.hive.slot.SlotManager;
 import org.matswuuu.hud.amulet.AmuletConfirmation;
 import org.matswuuu.inventory.InventoryManager;
+import org.matswuuu.inventory.quest.QuestManager;
+import org.matswuuu.inventory.stats.StatsManager;
+import org.matswuuu.mob.enemy.EnemyMobManager;
 import org.matswuuu.mob.enemy.field.FieldMobManager;
 import org.matswuuu.structure.StructureManager;
 import org.matswuuu.structure.WorldsManager;
@@ -22,7 +25,6 @@ import org.matswuuu.particle.field.FieldBoost;
 import org.matswuuu.shop.Shop;
 import ru.cristalix.clientapi.JavaMod;
 
-import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.util.ModTransfer;
 
 @FieldDefaults(level = AccessLevel.PRIVATE)
@@ -35,17 +37,20 @@ public class Mod extends JavaMod {
         ParticleSystem.initialize();
 
         val worldsManager = new WorldsManager();
-        val entityManager = new EntityManagerImpl(worldsManager);
-        val beeManager = new BeeManager(worldsManager, entityManager);
-        val fieldMobManager = new FieldMobManager(worldsManager, entityManager, beeManager);
+        val beeManager = new BeeManager(worldsManager);
+        val enemyMobManager = new EnemyMobManager(beeManager);
+        val fieldMobManager = new FieldMobManager(worldsManager, beeManager, enemyMobManager);
 
-        new StructureManager(worldsManager);
-        new TokenManager(entityManager, beeManager);
+        new AntChallengeManager(beeManager, enemyMobManager);
+        new TokenManager(beeManager);
 
-        val inventoryManager = new InventoryManager();
+        val questManager = new QuestManager();
+        val statsManager = new StatsManager();
+        val inventoryManager = new InventoryManager(questManager, statsManager);
 
-        new BindManager(inventoryManager);
+        val bindManager = new BindManager(inventoryManager);
         new SlotManager(inventoryManager);
+        new StructureManager(worldsManager, bindManager);
 
         new HealthBar();
         new Statics();
@@ -53,6 +58,7 @@ public class Mod extends JavaMod {
         new ClickManager();
         new FieldBoost();
         new AmuletConfirmation();
+
 
         ModTransfer.registerChannel("bss:shop_open", Shop::new);
         ModTransfer.registerChannel("bss:blender_start", BlenderStart::new);

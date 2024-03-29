@@ -3,7 +3,6 @@ package org.matswuuu.hud;
 import dev.xdark.clientapi.event.input.MousePress;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
 import org.lwjgl.input.Mouse;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.util.ModTransfer;

@@ -3,7 +3,6 @@ package org.matswuuu.hud;
 import dev.xdark.clientapi.event.gui.ScreenDisplay;
 import dev.xdark.clientapi.event.input.KeyPress;
 import dev.xdark.clientapi.gui.ingame.InventorySurvivalScreen;
-import dev.xdark.clientapi.world.GameMode;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
@@ -28,11 +27,10 @@ import java.util.UUID;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class BindManager {
-    public static UUID structure;
-
     final InventoryManager inventoryManager;
-
     Selection worldSelection;
+
+    UUID structureUuid;
 
     public BindManager(InventoryManager inventoryManager) {
         this.inventoryManager = inventoryManager;
@@ -51,9 +49,9 @@ public class BindManager {
                     openInventory();
                     break;
                 case Keyboard.KEY_B:
-                    if (structure != null)
+                    if (structureUuid != null)
                         new ModTransfer()
-                                .writeUUID(structure)
+                                .writeUUID(structureUuid)
                                 .send("bss:structure_press");
                     break;
             }

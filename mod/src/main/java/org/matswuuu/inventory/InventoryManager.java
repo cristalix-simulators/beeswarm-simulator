@@ -4,6 +4,9 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import org.matswuuu.inventory.quest.QuestManager;
+import org.matswuuu.inventory.stats.StatsManager;
+import ru.cristalix.enginex.element.Text;
 import ru.cristalix.enginex.util.ModTransfer;
 
 import java.util.*;
@@ -13,9 +16,14 @@ import java.util.stream.Collectors;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class InventoryManager {
     Map<String, InventoryItem> itemMap = new HashMap<>();
-    InventoryScreen inventoryScreen = new InventoryScreen(this);
+    InventoryScreen inventoryScreen = new InventoryScreen();
+    QuestManager questManager;
+    StatsManager statsManager;
 
-    public InventoryManager() {
+    public InventoryManager(QuestManager questManager, StatsManager statsManager) {
+        this.questManager = questManager;
+        this.statsManager = statsManager;
+
         ModTransfer.registerChannel("bss:add_item", this::addItem);
         ModTransfer.registerChannel("bss:remove_item", this::removeItem);
         ModTransfer.registerChannel("bss:update_item", this::updateItem);
@@ -30,6 +38,8 @@ public class InventoryManager {
                 data.readString(),
                 data.readString(),
                 InventoryItem.Type.getType(data.readString()),
+                data.readBoolean(),
+                data.readBoolean(),
                 data.readInt()
         );
 
@@ -55,7 +65,17 @@ public class InventoryManager {
     }
 
     public void openInventory() {
-        inventoryScreen.open();
+        val items = getItems(InventoryItem.Type.values());
+
+        val textBuilder = new StringBuilder();
+        for (val stat : statsManager.getStats())
+            textBuilder.append(stat.getLocalizedName())
+                    .append(" §c")
+                    .append(stat.getValue())
+                    .append("\n");
+        val text = new Text(textBuilder.toString());
+
+        inventoryScreen.open(items, text);
     }
 
     public List<InventoryItem> getItems(InventoryItem.Type... type) {

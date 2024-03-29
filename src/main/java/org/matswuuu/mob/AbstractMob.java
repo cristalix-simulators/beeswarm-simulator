@@ -1,17 +1,22 @@
 package org.matswuuu.mob;
 
 import lombok.AccessLevel;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
-@RequiredArgsConstructor
+@AllArgsConstructor
 public abstract class AbstractMob {
     String name;
     String localizedName;
     String description;
+    int despawnRadius;
+    double speed;
+    float width;
+    float height;
 
     @Getter
     @RequiredArgsConstructor
@@ -20,7 +25,9 @@ public abstract class AbstractMob {
         FRIEND(true),
         FIELD(false),
         BOSS(false),
-        EVENT(true);
+        EVENT(true),
+        ANT(false),
+        OTHER(false);
 
         boolean forEveryone;
     }

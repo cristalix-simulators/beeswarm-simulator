@@ -3,7 +3,9 @@ package org.matswuuu.structures.booster;
 import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
+import lombok.AccessLevel;
 import lombok.Getter;
+import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.matswuuu.utils.annotations.GsonDeserializer;
 import org.matswuuu.field.Field;
@@ -13,10 +15,11 @@ import java.lang.reflect.Type;
 
 
 @Getter
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class Booster extends Structure {
-    private final Field.FieldColor color;
+    Field.FieldColor color;
 
-    Booster(int[] loc, Field.FieldColor color) {
+    private Booster(int[] loc, Field.FieldColor color) {
         super(loc, 60 * 60);
         this.color = color;
     }

@@ -9,13 +9,11 @@ import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.effect.EffectContainer;
 import org.matswuuu.item.AbstractItem;
 import org.matswuuu.item.amulet.Amulet;
-import org.matswuuu.mob.enemymob.fieldmob.FieldMob;
+import org.matswuuu.mob.enemymob.EnemyMob;
 import ru.cristalix.wada.util.ModTransfer;
 
 
 import java.util.*;
-
-import static org.matswuuu.bear.Quest.Requirement.COLLECT_ANY_POLLEN_FROM_FIELD;
 
 @Setter
 @Getter
@@ -28,7 +26,7 @@ public class User {
     final Map<UUID, Bee> bees = new HashMap<>();
     final Map<String, EffectContainer> effects = new HashMap<>();
     final Map<UUID, Long> cooldowns = new HashMap<>();
-    final Map<UUID, FieldMob> mobs = new HashMap<>();
+    final Map<UUID, EnemyMob> mobs = new HashMap<>();
     final Map<String, Quest> quests = new HashMap<>();
     final UUID uuid;
 
@@ -71,23 +69,29 @@ public class User {
             new ModTransfer()
                     .writeString(item.getName())
                     .send("bss:remove_item", getPlayer());
-        } else {
+        } else
             new ModTransfer()
                     .writeString(item.getName())
                     .writeInt(itemAmount)
                     .send("bss:update_item", getPlayer());
-        }
     }
 
     public void changeStats(Stats stat, double percent) {
         stats.merge(stat, percent, Double::sum);
 
-        // todo: send data to client
+        new ModTransfer()
+                .writeInt(stat.getIndex())
+                .writeDouble(stats.get(stat))
+                .send("bss:update_stat", getPlayer());
     }
 
     public void completeQuests(Quest.Requirement requirement, Map<String, Double> map) {
         for (val quest : quests.values())
             quest.complete(requirement, map);
+    }
+
+    public void setCooldown(UUID key) {
+        cooldowns.put(key, System.currentTimeMillis());
     }
 
     public enum Equipment {

@@ -4,5 +4,11 @@
     "localizedName": "билет",
     "description": "",
     "wordDescription": ""
+  },
+  {
+    "name": "ant_pass",
+    "localizedName": "муравьиный пропуск",
+    "description": "",
+    "wordDescription": ""
   }
 ]

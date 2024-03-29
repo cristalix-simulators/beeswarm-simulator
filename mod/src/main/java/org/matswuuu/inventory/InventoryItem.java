@@ -5,18 +5,22 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 
 @Setter
 @Getter
-@FieldDefaults(level = AccessLevel.PRIVATE)
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @AllArgsConstructor
 public class InventoryItem {
-    final String name;
-    final int index;
-    final String localizedName;
-    final String description;
-    final Type type;
+    String name;
+    int index;
+    String localizedName;
+    String description;
+    Type type;
+    boolean usable;
+    boolean repeatable;
 
+    @NonFinal
     int amount;
 
     public enum Type {

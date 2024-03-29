@@ -17,15 +17,11 @@ import java.lang.reflect.Type;
 public final class StarAmuletShop extends Structure {
     String item;
     int giftedBeesRequired;
-    int index;
-    String amuletType;
 
-    public StarAmuletShop(int[] loc, String item, int giftedBeesRequired, int index, String amuletType) {
+    public StarAmuletShop(int[] loc, String item, int giftedBeesRequired) {
         super(loc, 1);
         this.item = item;
         this.giftedBeesRequired = giftedBeesRequired;
-        this.index = index;
-        this.amuletType = amuletType;
     }
 
     @GsonDeserializer(clazz = StarAmuletShop.class, files = {"starAmuletShop"})
@@ -38,10 +34,8 @@ public final class StarAmuletShop extends Structure {
             int[] loc = context.deserialize(jsonObject.get("loc"), int[].class);
             val item = jsonObject.get("item").getAsString();
             val giftedBeesRequired = jsonObject.get("giftedBeesRequired").getAsInt();
-            val index = jsonObject.get("index").getAsInt();
-            val amuletType = jsonObject.get("amuletType").getAsString();
 
-            return new StarAmuletShop(loc, item, giftedBeesRequired, index, amuletType);
+            return new StarAmuletShop(loc, item, giftedBeesRequired);
         }
     }
 }

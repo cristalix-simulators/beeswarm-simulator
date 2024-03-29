@@ -18,16 +18,12 @@ public final class AmuletShop extends Structure {
     String item;
     String priceItem;
     int amount;
-    int index;
-    String amuletType;
 
-    public AmuletShop(int[] loc, String item, String priceItem, int amount, int index, String amuletType) {
+    public AmuletShop(int[] loc, String item, String priceItem, int amount) {
         super(loc, 1);
         this.item = item;
         this.priceItem = priceItem;
         this.amount = amount;
-        this.index = index;
-        this.amuletType = amuletType;
     }
 
     @GsonDeserializer(clazz = AmuletShop.class, files = {"amuletShop"})
@@ -41,10 +37,8 @@ public final class AmuletShop extends Structure {
             val item = jsonObject.get("item").getAsString();
             val priceItem = jsonObject.get("priceItem").getAsString();
             val amount = jsonObject.get("amount").getAsInt();
-            val index = jsonObject.get("index").getAsInt();
-            val amuletType = jsonObject.get("amuletType").getAsString();
 
-            return new AmuletShop(loc, item, priceItem, amount, index, amuletType);
+            return new AmuletShop(loc, item, priceItem, amount);
         }
     }
 }

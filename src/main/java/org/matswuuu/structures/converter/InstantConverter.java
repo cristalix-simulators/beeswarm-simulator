@@ -12,7 +12,7 @@ import java.lang.reflect.Type;
 
 @Getter
 public class InstantConverter extends Structure {
-    public InstantConverter(int[] loc) {
+    private InstantConverter(int[] loc) {
         super(loc, 15 * 60);
     }
 

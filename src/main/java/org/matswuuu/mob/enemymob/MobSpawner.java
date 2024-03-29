@@ -4,6 +4,7 @@ import lombok.val;
 import org.bukkit.Bukkit;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.events.mob.PlayerEnemyMobSpawnEvent;
+import org.matswuuu.mob.enemymob.fieldmob.FieldMob;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.annotations.RepeatingTask;
 
@@ -21,24 +22,26 @@ public class MobSpawner extends BukkitRunnable {
             User user = player.getBungeePlayer();
             val entries = user.getMobs().entrySet();
             for (val e : entries) {
-                val uuid = e.getKey();
                 val mob = e.getValue();
+                if (!(mob instanceof FieldMob fieldMob)) continue;
 
-                val spawnArea = mob.getSpawnArea();
+                val uuid = e.getKey();
+                val spawnArea = fieldMob.getSpawnArea();
                 val isOnArea = spawnArea.stream()
                         .anyMatch(l -> (l.getWorld() == pLoc.getWorld()) &&
                                 (l.getBlockX() == pLoc.getBlockX()) &&
                                 (l.getBlockY() == pLoc.getBlockY() - 1) &&
                                 (l.getBlockZ() == pLoc.getBlockZ()));
 
-                    if (!mob.isAlive() && isOnArea && (mob.getTimeCreated() < current - mob.getRespawnCooldown() * 1_000L)) {
+                if (!fieldMob.isAlive() && isOnArea &&
+                        (fieldMob.getTimeCreated() < current - fieldMob.getRespawnCooldown() * 1_000L)) {
                     val random = new Random();
                     val x = pLoc.getBlockX() + random.nextInt(8) - 4;
                     val z = pLoc.getBlockZ() + random.nextInt(8) - 4;
 
-                    new PlayerEnemyMobSpawnEvent(player, mob, uuid, x, pLoc.getBlockY(), z).callEvent();
-                    mob.setAlive(true);
-                    mob.setTimeCreated(System.currentTimeMillis());
+                    new PlayerEnemyMobSpawnEvent(player, fieldMob, uuid, x, pLoc.getBlockY(), z).callEvent();
+                    fieldMob.setAlive(true);
+                    fieldMob.setTimeCreated(System.currentTimeMillis());
                 }
             }
         }
