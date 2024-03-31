@@ -3,6 +3,7 @@ package org.matswuuu.antchallenge;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import lombok.var;
 import org.matswuuu.utils.Utils;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.ProgressBar;
@@ -58,7 +59,7 @@ public class TextInfo extends VerticalLayout {
     }
 
     public void update(int minutes, int seconds, int round, int score, long collected, long required) {
-        String time = minutes + ":" + seconds;
+        var time = minutes + ":" + seconds;
         if (seconds < 10) time = minutes + ":0" + seconds;
 
         val template = "Время: §c%s \n§rРаунд: §c%s \n§rСчет: §c%s";

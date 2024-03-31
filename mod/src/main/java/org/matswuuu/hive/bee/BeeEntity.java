@@ -14,13 +14,16 @@ import java.util.UUID;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public final class BeeEntity extends AbstractEntity {
+    int damage;
     V3 gatheringBlock;
     boolean movingToPlayer;
     int rotations = 0;
     long lastAttack = 0;
 
-    public BeeEntity(UUID uuid, ItemStack texture) {
+    public BeeEntity(UUID uuid, ItemStack texture, int damage) {
         super(uuid,0.02, texture, 2f, 2f);
+        this.damage = damage;
+
         teleportToPlayer();
     }
 

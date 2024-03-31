@@ -5,6 +5,7 @@ import dev.xdark.clientapi.math.AxisAlignedBB;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import lombok.var;
 import org.matswuuu.entity.EntityManager;
 import org.matswuuu.entity.EntityUtil;
 import org.matswuuu.hive.bee.BeeManager;

@@ -14,6 +14,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.FoodLevelChangeEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.BeeSwarm;
 import org.matswuuu.item.amulet.Amulet;
@@ -55,7 +56,7 @@ public final class UserManager implements Listener {
         //todo: remove later
 
         itemManager.getItemMap().values().forEach(v ->
-            user.getItems().put(v, new Random().nextInt((999))));
+            user.getItems().put(v, new Random().nextInt((10)) + 1));
 
         val service = IPermissionService.get();
         service.getPermissionContext(player.getUniqueId()).thenAccept(context ->

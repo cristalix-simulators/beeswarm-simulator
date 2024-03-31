@@ -22,9 +22,11 @@ public class InventoryItem {
 
     @NonFinal
     int amount;
+    @NonFinal
+    boolean enabled;
 
     public enum Type {
-        OTHER, TREAT, EGG, USABLE;
+        OTHER, TREAT, EGG;
 
         public static Type getType(String string) {
             Type type;
@@ -35,11 +37,6 @@ public class InventoryItem {
                     break;
                 case "egg":
                     type = Type.EGG;
-                    break;
-                case "glitter":
-                case "diceitem":
-                case "boostitem":
-                    type = Type.USABLE;
                     break;
                 default:
                     type = OTHER;

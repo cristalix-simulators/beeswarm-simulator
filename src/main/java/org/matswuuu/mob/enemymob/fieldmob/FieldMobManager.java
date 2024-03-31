@@ -3,11 +3,11 @@ package org.matswuuu.mob.enemymob.fieldmob;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import net.minecraft.server.v1_12_R1.NBTTagCompound;
 import org.bukkit.Material;
-import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.inventory.ItemStack;
@@ -20,28 +20,12 @@ import org.matswuuu.utils.annotations.Manager;
 import ru.cristalix.core.item.ItemModifier;
 import ru.cristalix.wada.util.ModTransfer;
 
-import java.util.*;
-
 @Manager
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor(onConstructor = @__(@Inject))
 public class FieldMobManager implements Listener {
     ItemManager itemManager;
-
-    @Inject
-    public FieldMobManager(ItemManager itemManager) {
-        this.itemManager = itemManager;
-
-        ModTransfer.registerChannel("bss:remove_mob", (p, data) ->
-                removeMob(p, data.readUUID()));
-    }
-
-    public void removeMob(Player player, UUID uuid) {
-        User user = player.getBungeePlayer();
-        val mob = (FieldMob) user.getMobs().get(uuid);
-
-        mob.setTimeCreated(0);
-    }
 
     @EventHandler
     private void onEnemyMobKillPlayerEvent(EnemyMobKillPlayerEvent event) {
@@ -91,14 +75,14 @@ public class FieldMobManager implements Listener {
 
     @EventHandler
     private void onPlayerDefeatEnemyMob(PlayerDefeatEnemyMobEvent event) {
-        val mob = event.getMob();
-        if (!(mob instanceof FieldMob fieldMob)) return;
+        if (!(event.getMob() instanceof FieldMob fieldMob)) return;
 
         val player = event.getPlayer();
         User user = player.getBungeePlayer();
 
         user.addBattlePoints(fieldMob.getBattlePointsReward());
         user.changeHoneyAmount(fieldMob.getHoneyReward());
+
         val entries = fieldMob.getItemReward().entrySet();
         for (val e : entries)
             user.changeItemAmount(itemManager.getItem(e.getKey()), e.getValue());

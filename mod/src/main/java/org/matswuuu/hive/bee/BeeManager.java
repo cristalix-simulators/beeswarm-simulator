@@ -6,8 +6,10 @@ import dev.xdark.clientapi.math.AxisAlignedBB;
 import dev.xdark.clientapi.world.World;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 import org.matswuuu.entity.AbstractEntity;
 import org.matswuuu.entity.EntityUtil;
+import org.matswuuu.mob.enemy.EnemyMob;
 import org.matswuuu.structure.WorldsManager;
 import org.matswuuu.entity.EntityManager;
 import org.matswuuu.hive.slot.SlotManager;
@@ -19,15 +21,18 @@ import java.util.*;
 import java.util.concurrent.TimeUnit;
 
 @Getter
-@FieldDefaults(level = AccessLevel.PRIVATE)
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class BeeManager implements EntityManager {
-    final List<Integer> POLLEN_ID = Arrays.asList(2, 35);
-    final List<V3> possiblePositions = new ArrayList<>();
-    final Map<BeeEntity, V3> bees = new HashMap<>();
-    final List<AbstractEntity> targetMobs = new ArrayList<>();
-    final WorldsManager worldsManager;
+    List<Integer> POLLEN_ID = Arrays.asList(2, 35);
+    List<V3> possiblePositions = new ArrayList<>();
+    Map<BeeEntity, V3> bees = new HashMap<>();
+    List<EnemyMob> targetMobs = new ArrayList<>();
+    WorldsManager worldsManager;
 
+    @NonFinal
     boolean converting;
+    @NonFinal
+    double damageMultiplier = 1;
 
     public BeeManager(WorldsManager worldsManager) {
         this.worldsManager = worldsManager;
@@ -55,6 +60,8 @@ public class BeeManager implements EntityManager {
 
         ModTransfer.registerChannel("bss:create_bee", this::createEntity);
         ModTransfer.registerChannel("bss:convert", data -> converting = data.readBoolean());
+        ModTransfer.registerChannel("bss:dmg_multiplier", data ->
+                damageMultiplier = data.readDouble());
 
         worldsManager.onWorldChange(this::changeWorld);
     }
@@ -69,9 +76,10 @@ public class BeeManager implements EntityManager {
     @Override
     public void createEntity(ModTransfer data) {
         val uuid = data.readUUID();
+        val damage = data.readInt();
         val texture = data.readItem();
 
-        val bee = new BeeEntity(uuid, texture);
+        val bee = new BeeEntity(uuid, texture, damage);
         bees.put(bee, new V3(0, 0, 0));
     }
 
@@ -212,11 +220,7 @@ public class BeeManager implements EntityManager {
 
             if (bee.getLastAttack() < current - 1_000) {
                 bee.setLastAttack(current);
-
-                new ModTransfer()
-                        .writeUUID(bee.getUuid())
-                        .writeUUID(mob.getUuid())
-                        .send("bss:bee_attack_mob");
+                mob.setHealth((long) (mob.getHealth() - bee.getDamage() * damageMultiplier));
             }
         }
     }

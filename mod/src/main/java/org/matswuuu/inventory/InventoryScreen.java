@@ -16,42 +16,48 @@ import java.util.List;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class InventoryScreen extends GuiScreen {
-    public static final int INVENTORY_KEY = Keyboard.KEY_E;
+    AbstractElement useItemLabel = new Text("\uE001 использовать предмет")
+            .setScale(new V3(1.1, 1.1))
+            .setPos(new V3(0, 30))
+            .setOriginAndAlign(Relative.BOTTOM_LEFT)
+            .setEnabled(false);
 
-    VerticalScrollView<?> scrollView;
-    CarvedRectangle statsBgRectangle;
+    AbstractElement repeatItemLabel = new Text("\uE003 переключить автоматическое применение")
+            .setScale(new V3(1.1, 1.1))
+            .setPos(new V3(0, 50))
+            .setOriginAndAlign(Relative.BOTTOM_LEFT)
+            .setEnabled(false);
+
+    VerticalScrollView<?> scrollView = (VerticalScrollView<?>) new VerticalScrollView<>()
+            .setDisableBarOnInactive(true)
+            .setSize(new V3(600, 400))
+            .setPos(new V3(10, 10))
+            .setColor(Palette.GREY_MIDDLE.alpha(0.5))
+            .setOriginAndAlign(Relative.TOP);;
+    CarvedRectangle statsBgRectangle = (CarvedRectangle) new CarvedRectangle(2)
+            .setPos(new V3(-50, 10))
+            .setSize(new V3(500, 900))
+            .setColor(Palette.GREY_DARK.alpha(0.3))
+            .setOriginAndAlign(Relative.RIGHT);;
 
     public InventoryScreen() {
         val label = new Text("Инвентарь")
                 .setPos(new V3(0, -30))
                 .setOriginAndAlign(Relative.TOP_LEFT);
 
-        scrollView = (VerticalScrollView<?>) new VerticalScrollView<>()
-                .setDisableBarOnInactive(true)
-                .setSize(new V3(600, 400))
-                .setPos(new V3(10, 10))
-                .setColor(Palette.GREY_MIDDLE.alpha(0.5))
-                .setOriginAndAlign(Relative.TOP);
-
         val inventoryBgRectangle = new CarvedRectangle(2)
                 .setSize(new V3(635, 420))
                 .setColor(Palette.GREY_DARK.alpha(0.3))
                 .setOriginAndAlign(Relative.CENTER)
-                .addChild(label, scrollView);
-
-        statsBgRectangle = (CarvedRectangle) new CarvedRectangle(2)
-                .setPos(new V3(-50, 10))
-                .setSize(new V3(500, 900))
-                .setColor(Palette.GREY_DARK.alpha(0.3))
-                .setOriginAndAlign(Relative.RIGHT);
+                .addChild(label, useItemLabel, repeatItemLabel, scrollView);
 
         addChild(inventoryBgRectangle, statsBgRectangle);
     }
 
     @Override
     public void keyTyped(Screen screen, char c, int code) {
-        if ((code == 1) || (code == INVENTORY_KEY))
-            this.close();
+        if ((code == 1) || (code == Keyboard.KEY_E))
+            close();
         else {
             val focusedElement = Enginex.getHoverController().getFocusedElement();
             if (focusedElement != null) focusedElement.keyPress(code);
@@ -60,7 +66,6 @@ public class InventoryScreen extends GuiScreen {
 
     public void open(List<InventoryItem> items, Text text) {
         val flex = new Flex(LayoutPriority.HORIZONTAL, 600, 10);
-
         for (val item : items)
             flex.addChild(createItemRect(item));
 
@@ -74,8 +79,6 @@ public class InventoryScreen extends GuiScreen {
     }
 
     private AbstractElement createItemRect(InventoryItem item) {
-        val name = item.getName();
-
         val text = new Text(String.valueOf(item.getAmount()))
                 .setOriginAndAlign(Relative.CENTER);
 
@@ -85,6 +88,7 @@ public class InventoryScreen extends GuiScreen {
                 .setOriginAndAlign(Relative.BOTTOM)
                 .addChild(text);
 
+        val name = item.getName();
         val rl = ResourceLocation.of("minecraft", "mcpatcher/cit/" + name + ".png");
         val image = (Image) new Image(rl)
                 .setSize(new V3(80, 80))
@@ -92,7 +96,7 @@ public class InventoryScreen extends GuiScreen {
                 .setOriginAndAlign(Relative.TOP)
                 .setTooltip("§a§l" + item.getLocalizedName() + "\n\n" + item.getDescription());
 
-        val itemRectangle = new CarvedRectangle(4, 0)
+        val itemRectangle = (CarvedRectangle) new CarvedRectangle(4, 0)
                 .setSize(new V3(110, 125))
                 .setColor(Palette.GREY_DARK.alpha(0.62))
                 .setOriginAndAlign(Relative.CENTER)
@@ -100,16 +104,37 @@ public class InventoryScreen extends GuiScreen {
 
         if (item.isUsable()) {
             image.onLeftClick(e ->
-                    new Confirmation(a -> new ModTransfer()
-                            .writeString(name)
-                            .send("bss:usable_activate"),
-                            "Использовать предмет?").open()
+                new Confirmation(a -> new ModTransfer()
+                        .writeString(name)
+                        .send("bss:usable_activate"),
+                        "Использовать предмет?").open()
             );
-        }
 
-        // TODO:
-        //  Create a menu in which the player could enable auto repeat.
-        //  Open it if the player holds a left shift key and presses a left button
+            image.onHover((e, state) -> useItemLabel.setEnabled(state));
+        }
+        if (item.isRepeatable()) {
+            itemRectangle.setOutline(2);
+
+            if (item.isEnabled())
+                itemRectangle.setOutlineColor(Palette.GREEN_LIGHT.alpha(0.62));
+            else
+                itemRectangle.setOutlineColor(Palette.RED.alpha(0.62));
+
+            image.onRightClick(e -> {
+                item.setEnabled(!item.isEnabled());
+
+                new ModTransfer()
+                        .writeString(name)
+                        .send("bss:repeatable_item");
+
+                close();
+            });
+
+            image.onHover((e, state) -> {
+                useItemLabel.setEnabled(state);
+                repeatItemLabel.setEnabled(state);
+            });
+        }
 
         return itemRectangle;
     }

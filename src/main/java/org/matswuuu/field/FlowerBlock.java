@@ -62,7 +62,6 @@ public class FlowerBlock {
     }
 
     public void setGoo() {
-        if (goo != 0) return;
         goo = System.currentTimeMillis();
 
         val gooBlock = new Location(world, x, y + 1, z).getBlock();

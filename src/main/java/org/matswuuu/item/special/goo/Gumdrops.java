@@ -1,25 +1,25 @@
-package org.matswuuu.item.craftable.usable.special.microconverter;
+package org.matswuuu.item.special.goo;
 
 import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import lombok.val;
 import org.matswuuu.item.AbstractItem;
-import org.matswuuu.item.craftable.usable.UsableItem;
+import org.matswuuu.item.craftable.usable.repeatable.RepeatableUsableItem;
 import org.matswuuu.utils.annotations.GsonDeserializer;
 
 import java.lang.reflect.Type;
 
-public class MicroConverter extends AbstractItem implements UsableItem {
-    public MicroConverter(String name, String localizedName, String description, String wordDescription) {
+public final class Gumdrops extends AbstractItem implements RepeatableUsableItem {
+    public Gumdrops(String name, String localizedName, String description, String wordDescription) {
         super(name, localizedName, description, wordDescription);
     }
 
-    @GsonDeserializer(clazz = MicroConverter.class, files = {"microConverter"})
-    public static class Deserializer implements JsonDeserializer<MicroConverter> {
+    @GsonDeserializer(clazz = Gumdrops.class, files = {"gumdrops"})
+    public static class Deserializer implements JsonDeserializer<Gumdrops> {
         @Override
-        public MicroConverter deserialize(JsonElement json, Type type,
-                                   JsonDeserializationContext context) {
+        public Gumdrops deserialize(JsonElement json, Type type,
+                                          JsonDeserializationContext context) {
             val jsonObject = json.getAsJsonObject();
 
             val name = jsonObject.get("name").getAsString();
@@ -27,7 +27,7 @@ public class MicroConverter extends AbstractItem implements UsableItem {
             val description = jsonObject.get("description").getAsString();
             val wordDescription = jsonObject.get("wordDescription").getAsString();
 
-            return new MicroConverter(name, localizedName, description, wordDescription);
+            return new Gumdrops(name, localizedName, description, wordDescription);
         }
     }
 }

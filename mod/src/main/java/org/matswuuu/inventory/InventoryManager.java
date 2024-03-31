@@ -40,7 +40,8 @@ public class InventoryManager {
                 InventoryItem.Type.getType(data.readString()),
                 data.readBoolean(),
                 data.readBoolean(),
-                data.readInt()
+                data.readInt(),
+                false
         );
 
         itemMap.put(name, item);

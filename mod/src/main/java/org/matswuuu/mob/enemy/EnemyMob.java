@@ -41,10 +41,6 @@ public abstract class EnemyMob extends AbstractEntity {
     public void remove() {
         super.remove();
         WorldContext.remove(progressBar);
-
-        new ModTransfer()
-                .writeUUID(uuid)
-                .send("bss:remove_enemy_mob");
     }
 
     private void addEntityBar() {

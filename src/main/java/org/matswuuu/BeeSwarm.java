@@ -23,7 +23,7 @@ public class BeeSwarm extends JavaPlugin {
 
         ModTransfer.registerChannel("bss:loaded", (p, data) -> new PlayerBeeSwarmLoadedEvent(p).callEvent());
 
-        RealmInfo realmInfo = IRealmService.get().getCurrentRealmInfo();
+        val realmInfo = IRealmService.get().getCurrentRealmInfo();
         realmInfo.setStatus(RealmStatus.WAITING_FOR_PLAYERS);
         realmInfo.setReadableName("MATS-TEST-1");
         realmInfo.setGroupName("mats-test");
@@ -43,8 +43,8 @@ public class BeeSwarm extends JavaPlugin {
         badges,
         fireflies,
         badges,
-        micro-converter,
-        goo,
-        stinger
+
+        jelly beans
+        magic bean
      */
 }

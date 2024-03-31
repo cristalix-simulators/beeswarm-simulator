@@ -1,0 +1,59 @@
+[
+  {
+    "name": "jelly_beans",
+    "localizedName": "мармеладки",
+    "description": "",
+    "wordDescription": "Дает 50% к урону пчел на 30 секунд.",
+    "amount": 4,
+    "beans": [
+      {
+        "name": "red",
+        "buffs": {
+          "RED_POLLEN": 0.25
+        }
+      },
+      {
+        "name": "blue",
+        "buffs": {
+          "BLUE_POLLEN": 0.25
+        }
+      },
+      {
+        "name": "white",
+        "buffs": {
+          "WHITE_POLLEN": 0.25
+        }
+      },
+      {
+        "name": "green",
+        "buffs": {
+          "CRITICAL_CHANCE": 0.03
+        }
+      },
+      {
+        "name": "black",
+        "buffs": {
+          "BOMB_POLLEN": 0.25
+        }
+      },
+      {
+        "name": "teal",
+        "buffs": {
+          "TOOL_POLLEN": 0.25
+        }
+      },
+      {
+        "name": "brown",
+        "buffs": {
+          "INSTANT_BOMB_CONVERSION": 0.25
+        }
+      },
+      {
+        "name": "yellow",
+        "buffs": {
+          "INSTANT_CONVERSION": 0.1
+        }
+      }
+    ]
+  }
+]

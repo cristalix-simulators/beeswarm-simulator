@@ -1,13 +1,16 @@
-package org.matswuuu.amulet;
+    package org.matswuuu.amulet;
 
 import dev.xdark.clientapi.entity.EntityArmorStand;
 import dev.xdark.clientapi.event.lifecycle.GameLoop;
 import dev.xdark.clientapi.inventory.EntityEquipmentSlot;
 import dev.xdark.clientapi.item.ItemStack;
+import dev.xdark.clientapi.world.World;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import lombok.var;
 import org.matswuuu.entity.EntityManager;
+import org.matswuuu.structure.WorldsManager;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.util.ModTransfer;
 import ru.cristalix.enginex.util.V3;
@@ -18,10 +21,17 @@ import java.util.*;
 public class AmuletManager implements EntityManager {
     Map<String, Amulet> amulets = new HashMap<>();
 
-    public AmuletManager() {
+    public AmuletManager(WorldsManager worldsManager) {
         Enginex.registerEvent(GameLoop.class, event -> move());
 
-        ModTransfer.registerChannel("bss:create_amulet", this::createEntity);
+        ModTransfer.registerChannel("bss:equip_amulet", this::createEntity);
+
+        worldsManager.onWorldChange(this::changeWorld);
+    }
+
+    private void changeWorld(World previousWorld, World currentWorld) {
+        for (val amulet : amulets.values())
+            amulet.createEntity();
     }
 
     @Override
@@ -29,16 +39,10 @@ public class AmuletManager implements EntityManager {
         val type = data.readString();
         val texture = data.readItem();
 
-        val amulet = amulets.getOrDefault(type, createAmulet(texture, type));
-        val entity = (EntityArmorStand) amulet.getEntity();
-        entity.setItemInSlot(EntityEquipmentSlot.HEAD, texture);
-    }
+        if (amulets.containsKey(type))
+            amulets.remove(type).remove();
 
-    private Amulet createAmulet(ItemStack texture, String type) {
-        val amulet = new Amulet(texture);
-        amulets.put(type, amulet);
-
-        return amulet;
+        amulets.put(type, new Amulet(texture));
     }
 
     private void move() {

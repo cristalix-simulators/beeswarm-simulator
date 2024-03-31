@@ -5,6 +5,7 @@ import lombok.experimental.FieldDefaults;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.matswuuu.bear.Quest;
+import org.matswuuu.events.PlayerStatsChangeEvent;
 import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.effect.EffectContainer;
 import org.matswuuu.item.AbstractItem;
@@ -66,6 +67,7 @@ public class User {
 
         if (itemAmount <= 0) {
             items.remove(item);
+
             new ModTransfer()
                     .writeString(item.getName())
                     .send("bss:remove_item", getPlayer());
@@ -79,10 +81,14 @@ public class User {
     public void changeStats(Stats stat, double percent) {
         stats.merge(stat, percent, Double::sum);
 
+        val player = getPlayer();
+        val value = stats.get(stat);
         new ModTransfer()
                 .writeInt(stat.getIndex())
-                .writeDouble(stats.get(stat))
-                .send("bss:update_stat", getPlayer());
+                .writeDouble(value)
+                .send("bss:update_stat", player);
+
+        new PlayerStatsChangeEvent(player, stat, value);
     }
 
     public void completeQuests(Quest.Requirement requirement, Map<String, Double> map) {

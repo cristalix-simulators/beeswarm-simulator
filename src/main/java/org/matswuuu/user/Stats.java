@@ -13,7 +13,6 @@ public enum Stats {
     LOOT_LUCK("Удача", 0.0),
 
     BOND_TREATS("Опыта за лакомство", 1.0),
-    BOND_BATTLE("Опыта за убийство моба", 1.0),
     BEE_ABILITY_RATE("Скорость производства токенов", 0.0),
 
     CRITICAL_CHANCE("Критический шанс", 0.0),

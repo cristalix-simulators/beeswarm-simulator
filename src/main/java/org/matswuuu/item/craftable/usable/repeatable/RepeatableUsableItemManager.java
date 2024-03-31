@@ -12,7 +12,9 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.events.item.RepeatableUsableItemActivatesEvent;
+import org.matswuuu.item.AbstractItem;
 import org.matswuuu.item.ItemManager;
+import org.matswuuu.user.User;
 import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import ru.cristalix.wada.util.ModTransfer;
@@ -31,12 +33,14 @@ public class RepeatableUsableItemManager implements Listener {
     @Inject
     public RepeatableUsableItemManager(ItemManager itemManager) {
         this.itemManager = itemManager;
+
         ModTransfer.registerChannel("bss:repeatable_item", this::switchRepeatable);
     }
 
     private void switchRepeatable(Player player, ModTransfer data) {
         val pUuid = player.getUniqueId();
-        if (active.containsKey(pUuid)) active.remove(pUuid);
+        if (active.containsKey(pUuid))
+            active.remove(pUuid);
         else {
             val itemName = data.readString();
             val item = (RepeatableUsableItem) itemManager.getItem(itemName);
@@ -53,12 +57,23 @@ public class RepeatableUsableItemManager implements Listener {
         active.remove(pUuid);
     }
 
-    @RepeatingTask(period = 20)
+    @RepeatingTask(period = 20 * 3)
     public class RepeatableUsableItemEventExecutor extends BukkitRunnable {
         @Override
         public void run() {
-            for (val e : new HashMap<>(active).entrySet())
-                new RepeatableUsableItemActivatesEvent(Bukkit.getPlayer(e.getKey()), e.getValue());
+            for (val e : new HashMap<>(active).entrySet()) {
+                val uuid = e.getKey();
+                val player = Bukkit.getPlayer(uuid);
+                User user = player.getBungeePlayer();
+                val item = e.getValue();
+
+                if (!user.getItems().containsKey((AbstractItem) item)) {
+                    active.remove(uuid);
+                    return;
+                }
+
+                new RepeatableUsableItemActivatesEvent(player, item).callEvent();
+            }
         }
     }
 }

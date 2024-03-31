@@ -9,7 +9,10 @@ import net.minecraft.server.v1_12_R1.NBTTagCompound;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
 import org.bukkit.inventory.ItemStack;
+import org.matswuuu.events.PlayerStatsChangeEvent;
 import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.field.FlowerBlock;
@@ -28,7 +31,7 @@ import java.util.*;
 @Singleton
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public final class BeeManager {
+public final class BeeManager implements Listener {
     UserManager userManager;
     ItemManager itemManager;
     FieldManager fieldManager;
@@ -42,26 +45,35 @@ public final class BeeManager {
         this.fieldManager = fieldManager;
         this.tokenManager = tokenManager;
 
-        ModTransfer.registerChannel("bss:gather", (p, data) -> {
-            val bee = getBee(p, data.readUUID());
-            val worldName = data.readString();
-            val x = data.readDouble();
-            val y = data.readDouble();
-            val z = data.readDouble();
-
-            val fb = fieldManager.getFlowerBlock(worldName, x, y, z);
-
-            gather(bee, fb, p);
-        });
+        ModTransfer.registerChannel("bss:gather", this::gather);
         ModTransfer.registerChannel("bss:collect_token", this::collectToken);
         ModTransfer.registerChannel("bss:bee_attack_mob", this::attackMob);
+    }
+
+    @EventHandler
+    public void onPlayerStatsChange(PlayerStatsChangeEvent event) {
+        if (event.getStats() != Stats.BEE_ATTACK) return;
+
+        val value = event.getValue();
+        val player = event.getPlayer();
+
+        new ModTransfer()
+                .writeDouble(value)
+                .send("bss:dmg_multiplier", player);
     }
 
     public Bee createBee(UUID uuid, JsonElement json, User user) {
         val bee = GsonUtility.getGson(json, Bee.class);
         bee.setUuid(uuid);
 
-        bee.getAbilities().add("pollenMark");
+        val stats = user.getStats();
+        val additionalDamage = switch (bee.getColor()) {
+            case COLORLESS -> Stats.BEE_COLORLESS_ATTACK;
+            case BLUE -> Stats.BEE_BLUE_ATTACK;
+            case RED -> Stats.BEE_RED_ATTACK;
+        };
+        bee.setDamage((int) (bee.getDamage() + stats.get(additionalDamage)));
+
         user.getBees().put(uuid, bee);
         createEntity(bee, user.getPlayer());
 
@@ -81,15 +93,23 @@ public final class BeeManager {
                 .nbt(nbt)
                 .get();
 
-        val data = new ModTransfer()
+        new ModTransfer()
                 .writeUUID(bee.getUuid())
-                .writeItem(texture);
-
-        data.send("bss:create_bee", player);
+                .writeInt(bee.getDamage())
+                .writeItem(texture)
+                .send("bss:create_bee", player);
     }
 
-    private void gather(Bee bee, FlowerBlock fb, Player player) {
+    private void gather(Player player, ModTransfer data) {
         User user = player.getBungeePlayer();
+        val bee = getBee(player, data.readUUID());
+        val worldName = data.readString();
+        val x = data.readDouble();
+        val y = data.readDouble();
+        val z = data.readDouble();
+
+        val fb = fieldManager.getFlowerBlock(worldName, x, y, z);
+
         val pollen = bee.getGatherAmount() * user.getStats().get(Stats.BEE_POLLEN);
         fieldManager.addPollen(player, fb, pollen);
     }

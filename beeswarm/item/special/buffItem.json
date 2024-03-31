@@ -1,0 +1,12 @@
+[
+  {
+    "name": "stinger",
+    "localizedName": "шип",
+    "description": "",
+    "wordDescription": "Дает 50% к урону пчел на 30 секунд.",
+    "duration": 30,
+    "buffs": {
+      "BEE_ATTACK": 0.5
+    }
+  }
+]

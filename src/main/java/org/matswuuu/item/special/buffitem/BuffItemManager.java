@@ -1,4 +1,4 @@
-package org.matswuuu.item.craftable.usable.special.microconverter;
+package org.matswuuu.item.special.buffitem;
 
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
@@ -9,7 +9,7 @@ import lombok.val;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.matswuuu.events.item.PlayerActivateUsableItemEvent;
-import org.matswuuu.structures.converter.InstantConverterManager;
+import org.matswuuu.item.craftable.usable.boostitem.BoostItemManager;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.annotations.Manager;
 
@@ -17,18 +17,18 @@ import org.matswuuu.utils.annotations.Manager;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
-public class MicroConverterManager implements Listener {
-    InstantConverterManager instantConverterManager;
+public final class BuffItemManager implements Listener {
+    BoostItemManager boostItemManager;
 
     @EventHandler
     public void onPlayerActivateUsableItem(PlayerActivateUsableItemEvent event) {
-        val item = event.getItem();
-        if (!(item instanceof MicroConverter microConverter)) return;
+        if (!(event.getItem() instanceof BuffItem buffItem)) return;
 
         val player = event.getPlayer();
         User user = player.getBungeePlayer();
 
-        if (instantConverterManager.convert(player))
-            user.changeItemAmount(microConverter, -1);
+        boostItemManager.execute(user, buffItem);
+
+        user.changeItemAmount(buffItem, -1);
     }
 }

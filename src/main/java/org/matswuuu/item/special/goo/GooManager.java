@@ -1,4 +1,4 @@
-package org.matswuuu.item.craftable.usable.special.goo;
+package org.matswuuu.item.special.goo;
 
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
@@ -8,8 +8,10 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import me.func.mod.Anime;
 import org.bukkit.Location;
+import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.matswuuu.events.item.PlayerActivateUsableItemEvent;
 import org.matswuuu.events.item.RepeatableUsableItemActivatesEvent;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.user.User;
@@ -20,15 +22,26 @@ import org.matswuuu.utils.annotations.Manager;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
-public class GooManager implements Listener {
+public final class GooManager implements Listener {
     FieldManager fieldManager;
 
     @EventHandler
-    public void onRepeatableUsableItemActivates(RepeatableUsableItemActivatesEvent event) {
-        val item = event.getItem();
-        if (!(item instanceof Gumdrops gumdrops)) return;
+    public void onPlayerActivateUsableItem(PlayerActivateUsableItemEvent event) {
+        if (!(event.getItem() instanceof Gumdrops gumdrops)) return;
 
         val player = event.getPlayer();
+        useGumdrops(player, gumdrops);
+    }
+
+    @EventHandler
+    public void onRepeatableUsableItemActivates(RepeatableUsableItemActivatesEvent event) {
+        if (!(event.getItem() instanceof Gumdrops gumdrops)) return;
+
+        val player = event.getPlayer();
+        useGumdrops(player, gumdrops);
+    }
+
+    private void useGumdrops(Player player, Gumdrops gumdrops) {
         User user = player.getBungeePlayer();
         val loc = player.getLocation().clone().subtract(0, 1, 0);
 

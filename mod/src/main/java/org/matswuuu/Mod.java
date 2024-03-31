@@ -1,10 +1,12 @@
 package org.matswuuu;
 
 
+import dev.xdark.clientapi.entity.Entity;
 import gg.cristalix.particle.system.ParticleSystem;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import org.matswuuu.amulet.AmuletManager;
 import org.matswuuu.antchallenge.AntChallengeManager;
 import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.hive.bee.abilities.TokenManager;
@@ -25,9 +27,10 @@ import org.matswuuu.particle.field.FieldBoost;
 import org.matswuuu.shop.Shop;
 import ru.cristalix.clientapi.JavaMod;
 
+import ru.cristalix.enginex.Enginex;
+import ru.cristalix.enginex.model.ResourceModel;
 import ru.cristalix.enginex.util.ModTransfer;
 
-@FieldDefaults(level = AccessLevel.PRIVATE)
 public class Mod extends JavaMod {
     @Override
     public void onLoad() {}
@@ -43,6 +46,7 @@ public class Mod extends JavaMod {
 
         new AntChallengeManager(beeManager, enemyMobManager);
         new TokenManager(beeManager);
+        new AmuletManager(worldsManager);
 
         val questManager = new QuestManager();
         val statsManager = new StatsManager();
@@ -58,7 +62,6 @@ public class Mod extends JavaMod {
         new ClickManager();
         new FieldBoost();
         new AmuletConfirmation();
-
 
         ModTransfer.registerChannel("bss:shop_open", Shop::new);
         ModTransfer.registerChannel("bss:blender_start", BlenderStart::new);

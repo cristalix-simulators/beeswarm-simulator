@@ -7,6 +7,7 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import lombok.var;
 import org.matswuuu.hive.slot.screen.BeeSlot;
 import org.matswuuu.hive.slot.screen.EmptySlot;
 import org.matswuuu.inventory.InventoryManager;
@@ -22,12 +23,10 @@ public class SlotManager {
     private static SlotManager slotManager;
 
     Map<UUID, SlotElement> slots = new HashMap<>();
-    InventoryManager inventoryManager;
     EmptySlot emptySlot;
     BeeSlot beeSlot;
 
     public SlotManager(InventoryManager inventoryManager) {
-        this.inventoryManager = inventoryManager;
         slotManager = this;
 
         emptySlot = new EmptySlot(inventoryManager);

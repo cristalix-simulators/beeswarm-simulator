@@ -72,14 +72,10 @@ public final class AmuletManager {
         if (previousAmulet == null)
             equipAmulet(amulet.getAmuletType(), amulet, user);
         else
-            confirmationAmulet(previousAmulet, amulet, user);
-
-        new ModTransfer()
-                .writeItem(new ItemStack(Material.STONE))
-                .send("bss:create_amulet", user.getPlayer());
+            confirmAmulet(previousAmulet, amulet, user);
     }
 
-    private void confirmationAmulet(Amulet previousAmulet, Amulet amulet, User user) {
+    private void confirmAmulet(Amulet previousAmulet, Amulet amulet, User user) {
         newAmuletsCache.put(user.getUuid(), amulet);
 
         val previousBuffs = getBuffsString(previousAmulet.getBuffs());
@@ -108,22 +104,25 @@ public final class AmuletManager {
     }
 
     public void equipAmulet(String amuletType, Amulet amulet, User user) {
-        val stats = user.getStats();
         val amulets = user.getAmulets();
-
         val previousAmulet = amulets.get(amuletType);
         if (previousAmulet != null)
-            updateStats(stats, previousAmulet.getBuffs(), -1);
+            updateStats(user, previousAmulet.getBuffs(), -1);
 
-        updateStats(stats, amulet.getBuffs(), 1);
+        updateStats(user, amulet.getBuffs(), 1);
         user.getAmulets().put(amuletType, amulet);
+
+        new ModTransfer()
+                .writeString(amuletType)
+                .writeItem(new ItemStack(Material.STONE))
+                .send("bss:equip_amulet", user.getPlayer());
 
         Anime.killboardMessage(user.getPlayer(), "§aВы экипировали новый амулет!");
     }
 
-    private void updateStats(Map<Stats, Double> stats, Map<Stats, Double> buffs, int m) {
+    private void updateStats(User user, Map<Stats, Double> buffs, int m) {
         val entries = buffs.entrySet();
         for (val e : entries)
-            stats.merge(e.getKey(), e.getValue() * m, Double::sum);
+            user.changeStats(e.getKey(), e.getValue() * m);
     }
 }

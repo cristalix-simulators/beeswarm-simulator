@@ -74,7 +74,7 @@ public class EnemyMobManager implements Listener {
 
             new PlayerDefeatEnemyMobEvent(p, mob).callEvent();
         });
-        ModTransfer.registerChannel("bss:remove_enemy_mob", this::removeEnemyMob);
+        ModTransfer.registerChannel("bss:despawn_mob", this::despawnMob);
     }
 
     public JsonObject getMobJson(String name) {
@@ -137,7 +137,7 @@ public class EnemyMobManager implements Listener {
         }
     }
 
-    private void removeEnemyMob(Player player, ModTransfer data) {
+    private void despawnMob(Player player, ModTransfer data) {
         User user = player.getBungeePlayer();
         val mobUuid = data.readUUID();
 

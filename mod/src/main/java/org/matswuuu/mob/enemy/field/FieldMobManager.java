@@ -39,9 +39,7 @@ public class FieldMobManager implements EntityManager {
                 removeMob(mobs.get(data.readUUID())));
 
         worldsManager.onWorldChange(this::changeWorld);
-        enemyMobManager.onBeeDealDamage(mob -> {
-            if (mob.getHealth() <= 0) removeMob(mob);
-        });
+        enemyMobManager.onMobDies(this::removeMob);
     }
 
     private void changeWorld(World previousWorld, World currentWorld) {
@@ -86,12 +84,8 @@ public class FieldMobManager implements EntityManager {
         entity.setRotationYawHead(yaw);
 
         if (loc.squaredDistance(mob.getSpawnLoc()) > Math.pow(mob.getDespawnRadius(), 2) ||
-                (targetV3.squaredDistance(loc) > 100)) {
+                (targetV3.squaredDistance(loc) > 256)) {
             removeMob(mob);
-
-            new ModTransfer()
-                    .writeUUID(mob.getUuid())
-                    .send("bss:remove_mob");
             return;
         }
 

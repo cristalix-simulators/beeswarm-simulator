@@ -48,11 +48,9 @@ public final class Amulet extends AbstractItem {
                     new TypeToken<EnumMap<Stats, double[]>>(){}.getType());
 
             val buffs = new EnumMap<Stats, Double>(Stats.class);
-
             val random = new Random();
 
-            val entries1 = possibleGuaranteedBuffs.entrySet();
-            for (val e : entries1) {
+            for (val e : possibleGuaranteedBuffs.entrySet()) {
                 val bounds = e.getValue();
                 val b1 = bounds[0];
                 val b2 = bounds[1];

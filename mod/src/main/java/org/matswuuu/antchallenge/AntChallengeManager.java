@@ -33,8 +33,7 @@ public class AntChallengeManager {
     long required;
     Lawnmower lawnmower;
 
-    public AntChallengeManager(BeeManager beeManager,
-                               EnemyMobManager enemyMobManager) {
+    public AntChallengeManager(BeeManager beeManager, EnemyMobManager enemyMobManager) {
         this.beeManager = beeManager;
         this.enemyMobManager = enemyMobManager;
 
@@ -50,8 +49,7 @@ public class AntChallengeManager {
                     new ModTransfer()
                             .writeUUID(lawnmower.getUuid())
                             .send("bss:lawnmower_arrive");
-                }
-                else
+                } else
                     lawnmower.move();
             }
         });
@@ -62,17 +60,19 @@ public class AntChallengeManager {
         ModTransfer.registerChannel("bss:ant_update", data -> collected = data.readLong());
         ModTransfer.registerChannel("bss:spawn_lawnmower", this::spawnLawnmower);
 
-        enemyMobManager.onBeeDealDamage(mob -> {
-            if (mob.getHealth() <= 0) {
-                score++;
-                removeMob(mob);
-            }
+        enemyMobManager.onMobDies(mob -> {
+            score++;
+            removeMob(mob);
         });
     }
 
     private void removeMob(EnemyMob mob) {
         enemyMobManager.removeMob(mob);
         ants.removeIf(m -> m.equals(mob));
+
+        new ModTransfer()
+                .writeUUID(mob.getUuid())
+                .send("bss:despawn_mob");
     }
 
     private void loadField(ModTransfer data) {
@@ -81,6 +81,7 @@ public class AntChallengeManager {
         val x2 = data.readInt();
         val z2 = data.readInt();
         val y = data.readInt();
+
         aabb = AxisAlignedBB.of(x1, y, z1, x2, y + 15, z2);
     }
 

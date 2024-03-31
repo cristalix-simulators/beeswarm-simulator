@@ -175,14 +175,13 @@ public class AntChallengeManager implements Listener {
     }
 
     private void end(Player player, ModTransfer data) {
+        active.remove(player.getUniqueId());
+        worldsManager.teleportToSpawn(player, Bukkit.getWorld("start"));
+
         User user = player.getBungeePlayer();
         val score = data.readInt();
         val amulet = rewards.floorEntry(score).getValue();
-
         amuletManager.createAmulet(amulet, user);
-
-        active.remove(player.getUniqueId());
-        worldsManager.teleportToSpawn(player, Bukkit.getWorld("start"));
     }
 
     private void startNewRound(Player player) {
@@ -275,7 +274,6 @@ public class AntChallengeManager implements Listener {
             l1 = opposite;
             l2 = first;
         }
-        System.out.println(random.nextBoolean());
 
         val baseSpeed = lawnmower.getSpeed();
         val speedMultiplier = container.getRound() / 15;

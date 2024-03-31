@@ -18,7 +18,6 @@ import java.util.*;
 @Setter
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE)
-@RequiredArgsConstructor
 public final class Bee {
     private static final TreeMap<Long, Integer> LEVEL_BOND = new TreeMap<>() {{
         put(0L, 1);
@@ -39,12 +38,9 @@ public final class Bee {
     final Rarity rarity;
     final Set<String> abilities;
     final Map<Stats, Double> giftedBonus;
-    @NonNull
-    Integer gatherAmount;
-    @NonNull
-    Integer productionAmount;
-    @NonNull
-    Integer damage;
+    int gatherAmount;
+    int productionAmount;
+    int damage;
     UUID uuid;
 
     int level = 1;
@@ -52,6 +48,19 @@ public final class Bee {
     boolean gifted = false;
 
     long lastToken = 0;
+
+    public Bee(String name, String localizedName, Color color, Rarity rarity, Set<String> abilities,
+               Map<Stats, Double> giftedBonus, int gatherAmount, int productionAmount, int damage) {
+        this.name = name;
+        this.localizedName = localizedName;
+        this.color = color;
+        this.rarity = rarity;
+        this.abilities = abilities;
+        this.giftedBonus = giftedBonus;
+        this.gatherAmount = gatherAmount;
+        this.productionAmount = productionAmount;
+        this.damage = damage;
+    }
 
     public void feed(Treat treat, int amount) {
         val favoriteTreats = color.getFavoriteTreats();
@@ -129,8 +138,8 @@ public final class Bee {
                     context.deserialize(jsonObject.get("abilities"), Set.class) :
                     new HashSet<>();
 
-            return new Bee(name, localizedName, color, rarity, abilities, giftedBonus, gatherAmount,
-                    productionAmount, damage);
+            return new Bee(name, localizedName, color, rarity, abilities, giftedBonus,
+                    gatherAmount, productionAmount, damage);
         }
     }
 }

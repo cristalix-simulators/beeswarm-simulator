@@ -8,6 +8,7 @@ import lombok.val;
 import me.func.mod.Anime;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.matswuuu.user.Stats;
 import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.effect.Effect;
 import org.matswuuu.effect.EffectContainer;
@@ -58,15 +59,7 @@ public final class BoostItemManager implements Listener, EffectManager {
         val amount = container.getAmount();
         if (amount < effect.getMax()) {
             container.setAmount(amount + 1);
-
-            val stats = user.getStats();
-            val entries = effect.getBuffs().entrySet();
-            for (val e : entries) {
-                val k = e.getKey();
-                val v = e.getValue();
-
-                stats.merge(k, v, Double::sum);
-            }
+            updateStats(user, effect.getBuffs(), 1);
         }
 
         return container;
@@ -75,15 +68,7 @@ public final class BoostItemManager implements Listener, EffectManager {
     @Override
     public void remove(EffectContainer container, User user) {
         val effect = container.getEffect();
-        val stats = user.getStats();
-
-        val entries = effect.getBuffs().entrySet();
-        for (val e : entries) {
-            val k = e.getKey();
-            val v = e.getValue();
-
-            stats.merge(k, -v, Double::sum);
-        }
+        updateStats(user, effect.getBuffs(), -1);
 
         val name = effect.getEffectName();
         val effects = user.getEffects();
@@ -94,10 +79,15 @@ public final class BoostItemManager implements Listener, EffectManager {
                 .send("bss:remove_effect", user.getPlayer());
     }
 
+    private void updateStats(User user, Map<Stats, Double> buffs, int m) {
+        val entries = buffs.entrySet();
+        for (val e : entries)
+            user.changeStats(e.getKey(), e.getValue() * m);
+    }
+
     @EventHandler
     public void onPlayerActivateUsableItem(PlayerActivateUsableItemEvent event) {
-        val item = event.getItem();
-        if (!(item instanceof BoostItem boostItem)) return;
+        if (!(event.getItem() instanceof BoostItem boostItem)) return;
 
         val player = event.getPlayer();
         User user = player.getBungeePlayer();
