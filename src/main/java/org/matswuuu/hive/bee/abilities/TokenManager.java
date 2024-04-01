@@ -79,7 +79,7 @@ public class TokenManager {
         currentTokens.put(tokenUuid, allAbilities.get(ability));
 
         val nbt = new NBTTagCompound();
-        nbt.setString("beeswarm", "token"); // todo: set token texture by name
+        nbt.setString("beeswarm", ability.toLowerCase());
         val texture = ItemModifier
                 .modifier(new ItemStack(Material.STONE))
                 .nbt(nbt)

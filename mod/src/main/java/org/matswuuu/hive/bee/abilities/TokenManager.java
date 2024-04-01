@@ -27,9 +27,9 @@ public class TokenManager implements EntityManager {
             val pAabb = Enginex.getPlayer().getEntityBoundingBox();
 
             for (val token : tokens) {
-                rotate(token);
+                token.rotate();
 
-                if (token.getAabb().intersects(pAabb)) {
+                if (token.getEntity().getEntityBoundingBox().intersects(pAabb)) {
                     remove(token);
 
                     val loc = token.getLoc();
@@ -58,8 +58,7 @@ public class TokenManager implements EntityManager {
         val y = loc.getY();
         val z = loc.getZ();
 
-        val aabb = AxisAlignedBB.of(x, y, z, x + 1, y + 1, z + 1);
-        val token = new Token(texture, tokenUuid, bee.getUuid(), loc, aabb);
+        val token = new Token(texture, tokenUuid, loc, x, y, z, bee.getUuid());
         token.getEntity().teleport(x, y + 1, z);
 
         tokens.add(token);
@@ -68,17 +67,5 @@ public class TokenManager implements EntityManager {
     private void remove(Token token) {
         tokens.removeIf(t -> t.equals(token));
         token.remove();
-    }
-
-    private void rotate(Token token) {
-        val current = System.currentTimeMillis();
-        if (token.getTimeCreated() < current - 1_000 * 5)
-            remove(token);
-
-        val entity = token.getEntity();
-        var yaw = entity.getPrevRotationYaw() + 5;
-        if (yaw > 360) yaw = 0;
-
-        entity.setYaw(yaw);
     }
 }
