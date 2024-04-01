@@ -1,10 +1,7 @@
 package org.matswuuu;
 
 
-import dev.xdark.clientapi.entity.Entity;
 import gg.cristalix.particle.system.ParticleSystem;
-import lombok.AccessLevel;
-import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.matswuuu.amulet.AmuletManager;
 import org.matswuuu.antchallenge.AntChallengeManager;
@@ -25,11 +22,13 @@ import org.matswuuu.hud.*;
 import org.matswuuu.hud.effects.EffectsManager;
 import org.matswuuu.particle.field.FieldBoost;
 import org.matswuuu.shop.Shop;
+import org.matswuuu.worlditem.WorldObjectManager;
 import ru.cristalix.clientapi.JavaMod;
 
-import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.model.ResourceModel;
+import ru.cristalix.enginex.model.WavefrontModel;
 import ru.cristalix.enginex.util.ModTransfer;
+
+import java.io.IOException;
 
 public class Mod extends JavaMod {
     @Override
@@ -39,13 +38,14 @@ public class Mod extends JavaMod {
     public void asyncOnLoad() {
         ParticleSystem.initialize();
 
+        val worldItemManager = new WorldObjectManager();
         val worldsManager = new WorldsManager();
         val beeManager = new BeeManager(worldsManager);
         val enemyMobManager = new EnemyMobManager(beeManager);
         val fieldMobManager = new FieldMobManager(worldsManager, beeManager, enemyMobManager);
 
         new AntChallengeManager(beeManager, enemyMobManager);
-        new TokenManager(beeManager);
+        new TokenManager(worldItemManager, beeManager);
         new AmuletManager(worldsManager);
 
         val questManager = new QuestManager();

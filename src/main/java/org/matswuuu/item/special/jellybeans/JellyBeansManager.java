@@ -19,7 +19,7 @@ import org.matswuuu.utils.annotations.Manager;
 public final class JellyBeansManager implements Listener {
     @EventHandler
     public void onPlayerActivateUsableItem(PlayerActivateUsableItemEvent event) {
-        if (!(event.getItem() instanceof Gumdrops gumdrops)) return;
+        if (!(event.getItem() instanceof JellyBeans jellyBeans)) return;
 
         val player = event.getPlayer();
         useGumdrops(player, gumdrops);

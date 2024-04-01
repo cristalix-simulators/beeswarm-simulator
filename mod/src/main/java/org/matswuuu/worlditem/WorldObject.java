@@ -1,7 +1,6 @@
 package org.matswuuu.worlditem;
 
 import dev.xdark.clientapi.item.ItemStack;
-import dev.xdark.clientapi.math.AxisAlignedBB;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
@@ -14,12 +13,12 @@ import java.util.UUID;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class WorldItem extends AbstractEntity {
+public abstract class WorldObject extends AbstractEntity {
     long timeCreated = System.currentTimeMillis();
     int expiresAfter;
     V3 loc;
 
-    public WorldItem(ItemStack texture, UUID uuid, int expiresAfter, V3 loc, double x, double y, double z) {
+    public WorldObject(ItemStack texture, UUID uuid, int expiresAfter, V3 loc, double x, double y, double z) {
         super(uuid, 0, texture, 2f, 2f);
         this.expiresAfter = expiresAfter;
         this.loc = loc;
