@@ -1,49 +1,49 @@
 [
   {
     "name": "sunflower_seed",
-    "localizedName": "семя подсолнуха",
+    "localizedName": "beeswarm.item.treat.sunflowerseed.localizedname",
     "description": "",
     "wordDescription": "",
     "bond": 25
   },
   {
     "name": "strawberry",
-    "localizedName": "клубника",
+    "localizedName": "beeswarm.item.treat.strawberry.localizedname",
     "description": "",
     "wordDescription": "",
     "bond": 25
   },
   {
     "name": "pineapple",
-    "localizedName": "ананас",
+    "localizedName": "beeswarm.item.treat.pineapple.localizedname",
     "description": "",
     "wordDescription": "",
     "bond": 25
   },
   {
     "name": "blueberry",
-    "localizedName": "черника",
+    "localizedName": "beeswarm.item.treat.blueberry.localizedname",
     "description": "",
     "wordDescription": "",
     "bond": 25
   },
   {
     "name": "coconut",
-    "localizedName": "кокос",
+    "localizedName": "beeswarm.item.treat.coconut.localizedname",
     "description": "",
     "wordDescription": "",
     "bond": 25
   },
   {
     "name": "neon_berry",
-    "localizedName": "неоновая ягода",
+    "localizedName": "beeswarm.item.treat.neonberry.localizedname",
     "description": "",
     "wordDescription": "",
     "bond": 500
   },
   {
     "name": "treat",
-    "localizedName": "печенье",
+    "localizedName": "beeswarm.item.treat.treat.localizedname",
     "description": "",
     "wordDescription": "",
     "bond": 10

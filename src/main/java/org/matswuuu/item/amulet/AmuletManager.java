@@ -117,7 +117,7 @@ public final class AmuletManager {
                 .writeItem(new ItemStack(Material.STONE))
                 .send("bss:equip_amulet", user.getPlayer());
 
-        Anime.killboardMessage(user.getPlayer(), "§aВы экипировали новый амулет!");
+        Anime.killboardMessage(user.getPlayer(), "beeswarm.amulet.playerquipedamulet");
     }
 
     private void updateStats(User user, Map<Stats, Double> buffs, int m) {

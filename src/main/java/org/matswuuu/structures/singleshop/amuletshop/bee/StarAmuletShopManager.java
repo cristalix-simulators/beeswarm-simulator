@@ -36,11 +36,10 @@ public class StarAmuletShopManager implements Listener {
                 .size();
 
         if (giftedBeesAmount < shop.getGiftedBeesRequired()) {
-            Anime.killboardMessage(player, "§cУ Вас недостаточно одаренных пчел!");
+            Anime.killboardMessage(player, "beeswarm.singleshop.star.notenoughgiftedbees");
             return;
         }
 
-        Anime.killboardMessage(player, "§aВы экипировали новый амулет!");
         amuletManager.createAmulet(shop.getItem(), user);
     }
 }

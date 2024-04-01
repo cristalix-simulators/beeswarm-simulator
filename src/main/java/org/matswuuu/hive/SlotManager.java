@@ -37,9 +37,8 @@ public final class SlotManager implements Listener {
     List<Location> hiveBlocks;
 
     @Inject
-    public SlotManager(UserManager userManager, WorldsManager worldsManager,
-                       ItemManager itemManager, BeeManager beeManager,
-                       EggManager eggManager) {
+    public SlotManager(WorldsManager worldsManager, ItemManager itemManager,
+                       BeeManager beeManager, EggManager eggManager) {
         this.itemManager = itemManager;
         this.beeManager = beeManager;
         this.eggManager = eggManager;

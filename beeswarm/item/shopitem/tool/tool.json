@@ -1,7 +1,7 @@
 [
   {
     "name": "scooper",
-    "localizedName": "лопата",
+    "localizedName": "beeswarm.item.shopitem.tool.scooper.localizedname",
     "description": "",
     "wordDescription": "",
     "price": 0,
@@ -13,7 +13,7 @@
   },
   {
     "name": "rake",
-    "localizedName": "грабли",
+    "localizedName": "beeswarm.item.shopitem.tool.rake.localizedname",
     "description": "",
     "wordDescription": "",
     "price": 800,
@@ -25,7 +25,7 @@
   },
   {
     "name": "clippers",
-    "localizedName": "маленькие ножницы",
+    "localizedName": "beeswarm.item.shopitem.tool.clippers.localizedname",
     "description": "",
     "wordDescription": "",
     "price": 2200,
@@ -37,7 +37,7 @@
   },
   {
     "name": "magnet",
-    "localizedName": "магнит",
+    "localizedName": "beeswarm.item.shopitem.tool.magnet.localizedname",
     "description": "",
     "wordDescription": "",
     "price": 5500,
@@ -49,7 +49,7 @@
   },
   {
     "name": "vacuum",
-    "localizedName": "пылесос",
+    "localizedName": "beeswarm.item.shopitem.tool.vacuum.localizedname",
     "description": "",
     "wordDescription": "",
     "price": 14000,

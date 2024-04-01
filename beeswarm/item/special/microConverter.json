@@ -1,7 +1,7 @@
 [
   {
     "name": "microConverter",
-    "localizedName": "микро-конвертер",
+    "localizedName": "beeswarm.item.special.microconverter.microconverter.localizedname",
     "description": "",
     "wordDescription": "При использовании моментально конвертирует пыльцу в мёд."
   }

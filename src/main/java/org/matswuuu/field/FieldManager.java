@@ -190,7 +190,7 @@ public final class FieldManager {
         val userCapacity = user.getCapacity();
         if (userPollen + pollen > userCapacity) {
             user.setPollen(userCapacity);
-            Anime.killboardMessage(user.getPlayer(), "§cРюкзак полный!");
+            Anime.killboardMessage(user.getPlayer(), "beeswarm.field.backpackisfull");
             return;
         }
 

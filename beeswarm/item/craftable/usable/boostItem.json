@@ -1,7 +1,7 @@
 [
   {
     "name": "blue_extract",
-    "localizedName": "синий экстракт",
+    "localizedName": "beeswarm.item.craftable.usable.blueextract.localizedname",
     "description": "",
     "wordDescription": "Дает 25% синей пыльцы на 10 минут.",
     "duration": 600,
@@ -14,7 +14,7 @@
   },
   {
     "name": "red_extract",
-    "localizedName": "красный экстракт",
+    "localizedName": "beeswarm.item.craftable.usable.redextract.localizedname",
     "description": "",
     "wordDescription": "Дает 25% красной пыльцы на 10 минут.",
     "duration": 600,
@@ -27,7 +27,7 @@
   },
   {
     "name": "enzyme",
-    "localizedName": "фермент",
+    "localizedName": "beeswarm.item.craftable.usable.enzyme.localizedname",
     "description": "",
     "wordDescription": "Дает +10% мгновенной конвертации и 25% конвертации на 10 минут.",
     "duration": 600,
@@ -41,7 +41,7 @@
   },
   {
     "name": "oil",
-    "localizedName": "масло",
+    "localizedName": "beeswarm.item.craftable.usable.oil.localizedname",
     "description": "",
     "wordDescription": "Дает 20% скорости на 10 минут.",
     "duration": 600,
@@ -54,7 +54,7 @@
   },
   {
     "name": "glue",
-    "localizedName": "клей",
+    "localizedName": "beeswarm.item.craftable.usable.glue.localizedname",
     "description": "",
     "wordDescription": "Дает 25% пыльцы с пчел и инструментов на 10 минут.",
     "duration": 600,
@@ -68,7 +68,7 @@
   },
   {
     "name": "tropical_drink",
-    "localizedName": "тропический коктель",
+    "localizedName": "beeswarm.item.craftable.usable.tropicaldrink.localizedname",
     "description": "",
     "wordDescription": "Дает 25% белой пыльцы и 5% критического шанса на 10 минут.",
     "duration": 600,
@@ -84,7 +84,7 @@
   },
   {
     "name": "purple_potion",
-    "localizedName": "фиолетовый яд",
+    "localizedName": "beeswarm.item.craftable.usable.purplepotion.localizedname",
     "description": "",
     "wordDescription": "Дает 25% вместимости и улучшенные эффекты красного и синего экстрактов на 15 минут.",
     "duration": 900,
@@ -106,7 +106,7 @@
   },
   {
     "name": "super_smoothie",
-    "localizedName": "супер-смузи",
+    "localizedName": "beeswarm.item.craftable.usable.supersmoothie.localizedname",
     "description": "",
     "wordDescription": "Дает многочисленные бусты на 20 минут.",
     "duration": 1200,

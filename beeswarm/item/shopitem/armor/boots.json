@@ -1,9 +1,9 @@
 [
   {
     "name": "basic_boots",
-    "localizedName": "обычные ботинки",
+    "localizedName": "beeswarm.item.shopitem.armor.boots.basicboots.localizedname",
     "description": "",
-    "wordDescription": "собирает пыльцу, когда Вы идете по цветам",
+    "wordDescription": "",
     "part": "BOOTS",
     "shop": "noob_shop",
     "price": 4400,

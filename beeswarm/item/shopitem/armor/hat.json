@@ -1,7 +1,7 @@
 [
   {
     "name": "helmet",
-    "localizedName": "шлем",
+    "localizedName": "beeswarm.item.shopitem.armor.hat.helmet.localizedname",
     "description": "",
     "wordDescription": "каска, дающая дополнительную пыльцу и помогающая предотвратить травмы головы",
     "part": "HAT",

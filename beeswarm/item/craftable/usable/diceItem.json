@@ -1,7 +1,7 @@
 [
   {
     "name": "field_dice",
-    "localizedName": "игральная кость",
+    "localizedName": "beeswarm.item.craftable.usable.dice.fielddice.localizedname",
     "description": "",
     "wordDescription": "При использовании дает 100% к пыльце на случайном поле",
     "duration": 900,
@@ -14,7 +14,7 @@
   },
   {
     "name": "smooth_dice",
-    "localizedName": "гладкие кости",
+    "localizedName": "beeswarm.item.craftable.usable.dice.smoothdice.localizedname",
     "description": "",
     "wordDescription": "При использовании дает 200% к пыльце на случайном поле",
     "duration": 900,
@@ -27,7 +27,7 @@
   },
   {
     "name": "loaded_dice",
-    "localizedName": "нечестные кости",
+    "localizedName": "beeswarm.item.craftable.usable.dice.loadeddice.localizedname",
     "description": "",
     "wordDescription": "При использовании дает 300% к пыльце на случайном поле",
     "duration": 900,

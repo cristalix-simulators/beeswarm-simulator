@@ -1,7 +1,7 @@
 [
   {
     "name": "bronze_ant",
-    "localizedName": "бронзовый",
+    "localizedName": "beeswarm.item.amulet.bronzeant.localizedname",
     "description": "",
     "wordDescription": "",
     "type": "ANT",
@@ -16,7 +16,7 @@
   },
   {
     "name": "silver_ant",
-    "localizedName": "серебряный",
+    "localizedName": "beeswarm.item.amulet.silverant.localizedname",
     "description": "",
     "wordDescription": "",
     "type": "ANT",
@@ -34,7 +34,7 @@
   },
   {
     "name": "gold_ant",
-    "localizedName": "золотой",
+    "localizedName": "beeswarm.item.amulet.goldant.localizedname",
     "description": "",
     "wordDescription": "",
     "type": "ANT",
@@ -52,7 +52,7 @@
   },
   {
     "name": "diamond_ant",
-    "localizedName": "алмазный",
+    "localizedName": "beeswarm.item.amulet.diamondant.localizedname",
     "description": "",
     "wordDescription": "",
     "type": "ANT",
@@ -71,7 +71,7 @@
   },
   {
     "name": "emerald_ant",
-    "localizedName": "изумрудный",
+    "localizedName": "beeswarm.item.amulet.emeraldant.localizedname",
     "description": "",
     "wordDescription": "",
     "type": "ANT",

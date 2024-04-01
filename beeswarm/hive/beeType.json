@@ -1,7 +1,7 @@
 [
   {
     "name": "basic",
-    "localizedName": "обычная",
+    "localizedName": "beeswarm.bee.type.basic.localizedname",
     "color": "COLORLESS",
     "rarity": "COMMON",
     "gatherAmount": 2,
@@ -14,7 +14,7 @@
 
   {
     "name": "bomber",
-    "localizedName": "бомбовая",
+    "localizedName": "beeswarm.bee.type.bomber.localizedname",
     "color": "COLORLESS",
     "rarity": "RARE",
     "gatherAmount": 2,
@@ -27,7 +27,7 @@
   },
   {
     "name": "brave",
-    "localizedName": "храбрая",
+    "localizedName": "beeswarm.bee.type.brave.localizedname",
     "color": "COLORLESS",
     "rarity": "RARE",
     "gatherAmount": 2,
@@ -39,20 +39,7 @@
   },
   {
     "name": "bumble",
-    "localizedName": "спотыкающиеся",
-    "color": "BLUE",
-    "rarity": "RARE",
-    "gatherAmount": 4,
-    "productionAmount": 25,
-    "damage": 1,
-    "giftedBonus": {
-      "CAPACITY_MULTIPLIER": 0.1
-    },
-    "abilities": ["bomb"]
-  },
-  {
-    "name": "bumble",
-    "localizedName": "спотыкающиеся",
+    "localizedName": "beeswarm.bee.type.bumble.localizedname",
     "color": "BLUE",
     "rarity": "RARE",
     "gatherAmount": 4,
@@ -65,7 +52,7 @@
   },
   {
     "name": "cool",
-    "localizedName": "крутая",
+    "localizedName": "beeswarm.bee.type.cool.localizedname",
     "color": "BLUE",
     "rarity": "RARE",
     "gatherAmount": 3,
@@ -78,7 +65,7 @@
   },
   {
     "name": "hasty",
-    "localizedName": "крутая",
+    "localizedName": "beeswarm.bee.type.hasty.localizedname",
     "color": "COLORLESS",
     "rarity": "RARE",
     "gatherAmount": 3,
@@ -91,7 +78,7 @@
   },
   {
     "name": "looker",
-    "localizedName": "наблюдательная",
+    "localizedName": "beeswarm.bee.type.looker.localizedname",
     "color": "COLORLESS",
     "rarity": "RARE",
     "gatherAmount": 3,
@@ -104,7 +91,7 @@
   },
   {
     "name": "red",
-    "localizedName": "красная",
+    "localizedName": "beeswarm.bee.type.red.localizedname",
     "color": "RED",
     "rarity": "RARE",
     "gatherAmount": 3,
@@ -117,7 +104,7 @@
   },
   {
     "name": "rascal",
-    "localizedName": "мошенническая",
+    "localizedName": "beeswarm.bee.type.rascal.localizedname",
     "color": "RED",
     "rarity": "RARE",
     "gatherAmount": 2,
@@ -130,7 +117,7 @@
   },
   {
     "name": "stubborn",
-    "localizedName": "упрямая",
+    "localizedName": "beeswarm.bee.type.stubborn.localizedname",
     "color": "COLORLESS",
     "rarity": "RARE",
     "gatherAmount": 2,
@@ -144,7 +131,7 @@
 
   {
     "name": "bubble",
-    "localizedName": "пузырчатая",
+    "localizedName": "beeswarm.bee.type.bubble.localizedname",
     "color": "BLUE",
     "rarity": "EPIC",
     "gatherAmount": 2,
@@ -157,7 +144,7 @@
   },
   {
     "name": "bucko",
-    "localizedName": "хвастливая",
+    "localizedName": "beeswarm.bee.type.bucko.localizedname",
     "color": "BLUE",
     "rarity": "EPIC",
     "gatherAmount": 4,
@@ -170,7 +157,7 @@
   },
   {
     "name": "commander",
-    "localizedName": "командующая",
+    "localizedName": "beeswarm.bee.type.commander.localizedname",
     "color": "COLORLESS",
     "rarity": "EPIC",
     "gatherAmount": 4,
@@ -183,7 +170,7 @@
   },
   {
     "name": "demo",
-    "localizedName": "демонстрирующая",
+    "localizedName": "beeswarm.bee.type.demo.localizedname",
     "color": "COLORLESS",
     "rarity": "EPIC",
     "gatherAmount": 2,
@@ -196,7 +183,7 @@
   },
   {
     "name": "exhausted",
-    "localizedName": "утомленаая",
+    "localizedName": "beeswarm.bee.type.exhausted.localizedname",
     "color": "COLORLESS",
     "rarity": "EPIC",
     "gatherAmount": 2,
@@ -209,7 +196,7 @@
   },
   {
     "name": "fire",
-    "localizedName": "огненная",
+    "localizedName": "beeswarm.bee.type.fire.localizedname",
     "color": "RED",
     "rarity": "EPIC",
     "gatherAmount": 2,
@@ -222,7 +209,7 @@
   },
   {
     "name": "frosty",
-    "localizedName": "морозная",
+    "localizedName": "beeswarm.bee.type.frosty.localizedname",
     "color": "BLUE",
     "rarity": "EPIC",
     "gatherAmount": 2,
@@ -235,7 +222,7 @@
   },
   {
     "name": "honey",
-    "localizedName": "медовая",
+    "localizedName": "beeswarm.bee.type.honey.localizedname",
     "color": "COLORLESS",
     "rarity": "EPIC",
     "gatherAmount": 2,
@@ -248,7 +235,7 @@
   },
   {
     "name": "rage",
-    "localizedName": "яростная",
+    "localizedName": "beeswarm.bee.type.rage.localizedname",
     "color": "RED",
     "rarity": "EPIC",
     "gatherAmount": 2,
@@ -261,7 +248,7 @@
   },
   {
     "name": "riley",
-    "localizedName": "райли",
+    "localizedName": "beeswarm.bee.type.riley.localizedname",
     "color": "RED",
     "rarity": "EPIC",
     "gatherAmount": 2,
@@ -274,7 +261,7 @@
   },
   {
     "name": "shocked",
-    "localizedName": "райли",
+    "localizedName": "beeswarm.bee.type.shocked.localizedname",
     "color": "COLORLESS",
     "rarity": "EPIC",
     "gatherAmount": 2,
@@ -288,7 +275,7 @@
 
   {
     "name": "baby",
-    "localizedName": "маленькая",
+    "localizedName": "beeswarm.bee.type.baby.localizedname",
     "color": "COLORLESS",
     "rarity": "LEGENDARY",
     "gatherAmount": 2,
@@ -301,7 +288,7 @@
   },
   {
     "name": "carpenter",
-    "localizedName": "плотник",
+    "localizedName": "beeswarm.bee.type.carpenter.localizedname",
     "color": "COLORLESS",
     "rarity": "LEGENDARY",
     "gatherAmount": 3,
@@ -314,7 +301,7 @@
   },
   {
     "name": "demon",
-    "localizedName": "демоническая",
+    "localizedName": "beeswarm.bee.type.demon.localizedname",
     "color": "RED",
     "rarity": "LEGENDARY",
     "gatherAmount": 9,
@@ -327,7 +314,7 @@
   },
   {
     "name": "diamond",
-    "localizedName": "алмазная",
+    "localizedName": "beeswarm.bee.type.diamond.localizedname",
     "color": "BLUE",
     "rarity": "LEGENDARY",
     "gatherAmount": 2,
@@ -340,7 +327,7 @@
   },
   {
     "name": "lion",
-    "localizedName": "львиная",
+    "localizedName": "beeswarm.bee.type.lion.localizedname",
     "color": "COLORLESS",
     "rarity": "LEGENDARY",
     "gatherAmount": 5,
@@ -353,7 +340,7 @@
   },
   {
     "name": "music",
-    "localizedName": "музыкальная",
+    "localizedName": "beeswarm.bee.type.music.localizedname",
     "color": "COLORLESS",
     "rarity": "LEGENDARY",
     "gatherAmount": 4,
@@ -366,7 +353,7 @@
   },
   {
     "name": "ninja",
-    "localizedName": "ниндзя",
+    "localizedName": "beeswarm.bee.type.ninja.localizedname",
     "color": "BLUE",
     "rarity": "LEGENDARY",
     "gatherAmount": 5,
@@ -379,7 +366,7 @@
   },
   {
     "name": "shy",
-    "localizedName": "застенчивая",
+    "localizedName": "beeswarm.bee.type.shy.localizedname",
     "color": "RED",
     "rarity": "LEGENDARY",
     "gatherAmount": 5,

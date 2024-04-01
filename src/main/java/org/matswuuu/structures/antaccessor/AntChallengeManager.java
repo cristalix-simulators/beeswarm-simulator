@@ -120,7 +120,7 @@ public class AntChallengeManager implements Listener {
         val antPass = itemManager.getItem("ant_pass");
 
         if (!items.containsKey(antPass)) {
-            Anime.killboardMessage(player, "§cУ Вас нет пропуска!");
+            Anime.killboardMessage(player, "beeswarm.antchallenge.notenoughpasses");
             return;
         }
 

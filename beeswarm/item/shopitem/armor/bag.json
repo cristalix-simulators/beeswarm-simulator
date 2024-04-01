@@ -1,7 +1,7 @@
 [
   {
     "name": "pouch",
-    "localizedName": "мешочек",
+    "localizedName": "beeswarm.item.shopitem.armor.bag.pouch.localizedname",
     "description": "",
     "wordDescription": "маленький мешочек",
     "part": "BAG",
@@ -11,7 +11,7 @@
   },
   {
     "name": "jar",
-    "localizedName": "банка",
+    "localizedName": "beeswarm.item.shopitem.armor.bag.jar.localizedname",
     "description": "",
     "wordDescription": "прочная пластиковая банка. Вмещает в два раза больше, чем мешочек",
     "part": "BAG",
@@ -21,7 +21,7 @@
   },
   {
     "name": "backpack",
-    "localizedName": "рюкзак",
+    "localizedName": "beeswarm.item.shopitem.armor.bag.backpack.localizedname",
     "description": "",
     "wordDescription": "тяжелый рюкзак",
     "part": "BAG",
@@ -31,7 +31,7 @@
   },
   {
     "name": "canister",
-    "localizedName": "канистра",
+    "localizedName": "beeswarm.item.shopitem.armor.bag.canister.localizedname",
     "description": "",
     "wordDescription": "высокотехнологичный контейнер, повышающий скорость конвертации",
     "part": "BAG",

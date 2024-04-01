@@ -1,7 +1,7 @@
 [
   {
     "name": "stinger",
-    "localizedName": "шип",
+    "localizedName": "beeswarm.item.special.buffitem.stinger.localizedname",
     "description": "",
     "wordDescription": "Дает 50% к урону пчел на 30 секунд.",
     "duration": 30,

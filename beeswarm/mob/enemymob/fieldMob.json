@@ -1,7 +1,7 @@
 [
   {
     "name": "rhino_beetle",
-    "localizedName": "дупляк",
+    "localizedName": "beeswarm.mob.enemy.rhinobeetle.localizedname",
     "description": "",
     "type": "FIELD",
     "saveHP": false,
@@ -20,7 +20,7 @@
   },
   {
     "name": "ladybug",
-    "localizedName": "божья коровка",
+    "localizedName": "beeswarm.mob.enemy.ladybug.localizedname",
     "description": "",
     "type": "FIELD",
     "saveHP": false,
@@ -39,7 +39,7 @@
   },
   {
     "name": "spider",
-    "localizedName": "паук",
+    "localizedName": "beeswarm.mob.enemy.spider.localizedname",
     "description": "",
     "type": "FIELD",
     "health": 100,
@@ -57,7 +57,7 @@
   },
   {
     "name": "mantis",
-    "localizedName": "богомол",
+    "localizedName": "beeswarm.mob.enemy.mantis.localizedname",
     "description": "",
     "type": "FIELD",
     "health": 165,
@@ -77,7 +77,7 @@
   },
   {
     "name": "werewolf",
-    "localizedName": "оборотень",
+    "localizedName": "beeswarm.mob.enemy.werewolf.localizedname",
     "description": "",
     "type": "FIELD",
     "health": 250,
@@ -98,7 +98,7 @@
   },
   {
     "name": "scorpion",
-    "localizedName": "скорпион",
+    "localizedName": "beeswarm.mob.enemy.scorpion.localizedname",
     "description": "",
     "type": "FIELD",
     "health": 220,
@@ -117,7 +117,7 @@
   },
   {
     "name": "stump_snail",
-    "localizedName": "пеньковая улитка",
+    "localizedName": "beeswarm.mob.enemy.stumpsnail.localizedname",
     "description": "",
     "type": "FIELD",
     "saveHP": true,
@@ -141,7 +141,7 @@
 
   {
     "name": "king_beetle",
-    "localizedName": "королевский дупляк",
+    "localizedName": "beeswarm.mob.enemy.kingbeetle.localizedname",
     "description": "",
     "type": "FIELD",
     "saveHP": false,
@@ -170,7 +170,7 @@
   },
   {
     "name": "cave_bear",
-    "localizedName": "пещерный медведь",
+    "localizedName": "beeswarm.mob.enemy.cavebear.localizedname",
     "description": "",
     "type": "FIELD",
     "saveHP": false,

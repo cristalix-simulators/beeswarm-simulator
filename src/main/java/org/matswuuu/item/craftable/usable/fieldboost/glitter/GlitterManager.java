@@ -34,7 +34,7 @@ public class GlitterManager implements Listener {
 
         val field = fieldManager.getField(location.getBlock());
         if (field == null) {
-            Anime.killboardMessage(player, "§cВы должны находиться на поле!");
+            Anime.killboardMessage(player, "beeswarm.field.notification");
             return;
         }
 

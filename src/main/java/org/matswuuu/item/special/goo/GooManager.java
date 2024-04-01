@@ -47,7 +47,7 @@ public final class GooManager implements Listener {
 
         val field = fieldManager.getField(loc.getBlock());
         if (field == null) {
-            Anime.killboardMessage(player, "§cВы должны находиться на поле!");
+            Anime.killboardMessage(player, "beeswarm.field.notification");
             return;
         }
 

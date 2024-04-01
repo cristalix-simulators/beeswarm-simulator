@@ -36,7 +36,7 @@ public class AmuletShopManager implements Listener {
         val amount = shop.getAmount();
 
         if (items.get(priceItem) < amount) {
-            Anime.killboardMessage(player, "§cУ Вас недостаточно предметов!");
+            Anime.killboardMessage(player, "beeswarm.singleshop.notenoughitems");
             return;
         }
 

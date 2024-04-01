@@ -1,7 +1,7 @@
 [
   {
     "name": "moon_amulet",
-    "localizedName": "лунный амулет",
+    "localizedName": "beeswarm.item.amulet.moon.localizedname",
     "description": "",
     "wordDescription": "",
     "type": "MOON",

@@ -1,13 +1,13 @@
 [
   {
     "name": "ticket",
-    "localizedName": "билет",
+    "localizedName": "beeswarm.item.other.ticket.localizedname",
     "description": "",
     "wordDescription": ""
   },
   {
     "name": "ant_pass",
-    "localizedName": "муравьиный пропуск",
+    "localizedName": "beeswarm.item.other.antpass.localizedname",
     "description": "",
     "wordDescription": ""
   }

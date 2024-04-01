@@ -47,7 +47,7 @@ public final class HiveManager implements Listener {
         User user = player.getBungeePlayer();
 
         if (user.getPollen() <= 0) {
-            Anime.killboardMessage(player, "§cНет пыльцы.");
+            Anime.killboardMessage(player, "beeswarm.instantconverter.notenoughtpollen");
             return;
         }
 

@@ -103,7 +103,7 @@ public final class BoostItemManager implements Listener, EffectManager {
         for (val i : boostItems) {
             if (i.getStop().contains(boostItem.getName()) &&
                     effects.containsKey(i.getName())) {
-                Anime.killboardMessage(player, "§cВы не можете применить предметы вместе!");
+                Anime.killboardMessage(player, "beeswarm.boostitem.parallelusage");
                 return;
             }
         }

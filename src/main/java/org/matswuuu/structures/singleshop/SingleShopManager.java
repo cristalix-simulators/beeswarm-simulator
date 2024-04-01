@@ -36,16 +36,16 @@ public class SingleShopManager implements Listener {
         val amount = shop.getAmount();
 
         if (items.containsKey(item) && !shop.isMultiple()) {
-            Anime.killboardMessage(player, "§cПредмет уже приобретен!");
+            Anime.killboardMessage(player, "beeswarm.singleshop.itemalreadypurchased");
             return;
         }
 
         if (items.get(priceItem) < amount) {
-            Anime.killboardMessage(player, "§cУ Вас недостаточно предметов!");
+            Anime.killboardMessage(player, "beeswarm.singleshop.notenoughitems!");
             return;
         }
 
-        Anime.killboardMessage(player, "§aВы приобрели предмет!");
+        Anime.killboardMessage(player, "beeswarm.singleshop.success");
 
         user.changeItemAmount(priceItem, -amount);
         items.put(item, 1);

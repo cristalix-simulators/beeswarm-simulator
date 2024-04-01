@@ -1,7 +1,7 @@
 [
   {
     "worldName": "start",
-    "localizedName": "начальная",
+    "localizedName": "beeswarm.world.start.localizedname",
     "spawn": [0, 102, 0],
     "structures": {
       "instantConverter": [
@@ -13,7 +13,7 @@
   },
   {
     "worldName": "gate_5",
-    "localizedName": "локация за 5 пчел",
+    "localizedName": "beeswarm.world.gate5.localizedname",
     "spawn": [0, 102, 0],
     "structures": {
       "booster": [
@@ -38,7 +38,7 @@
   },
   {
     "worldName": "gate_10",
-    "localizedName": "локация за 10 пчел",
+    "localizedName": "beeswarm.world.gate10.localizedname",
     "spawn": [0, 102, 0],
     "structures": {
       "instantConverter": [
@@ -50,7 +50,7 @@
   },
   {
     "worldName": "gate_15",
-    "localizedName": "локация за 15 пчел",
+    "localizedName": "beeswarm.world.gate15.localizedname",
     "spawn": [0, 102, 0],
     "structures": {
       "blender": [
@@ -62,7 +62,7 @@
   },
   {
     "worldName": "gate_20",
-    "localizedName": "локация за 20 пчел",
+    "localizedName": "beeswarm.world.gate20.localizedname",
     "spawn": [0, 102, 0],
     "structures": {
       "antAccessor": [
@@ -74,7 +74,7 @@
   },
   {
     "worldName": "gate_25",
-    "localizedName": "локация за 25 пчел",
+    "localizedName": "beeswarm.world.gate25.localizedname",
     "spawn": [0, 102, 0],
     "structures": {
       "instantConverter": [
@@ -92,12 +92,12 @@
   },
   {
     "worldName": "gate_30",
-    "localizedName": "локация за 30 пчел",
+    "localizedName": "beeswarm.world.gate30.localizedname",
     "spawn": [0, 102, 0]
   },
   {
     "worldName": "gate_35",
-    "localizedName": "локация за 35 пчел",
+    "localizedName": "beeswarm.world.gate35.localizedname",
     "spawn": [0, 102, 0]
   }
 ]

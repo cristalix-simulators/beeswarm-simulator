@@ -1,7 +1,7 @@
 [
   {
     "name": "belt_pocket",
-    "localizedName": "ремень с карманом",
+    "localizedName": "beeswarm.item.shopitem.armor.belt.beltpocket.localizedname",
     "description": "",
     "wordDescription": "крепится к талии, чтобы увеличить размер контейнера",
     "part": "BELT",

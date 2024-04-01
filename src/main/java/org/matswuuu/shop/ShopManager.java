@@ -91,7 +91,7 @@ public final class ShopManager implements Listener {
         val shopItems = shop.getItems();
         val item = (ShopItem) shopItems.get(index);
 
-        val buttonName = user.getItems().containsKey(item) ? "Экипироовать" : "Купить";
+        val buttonName = user.getItems().containsKey(item) ? "beeswarm.shop.equip" : "beeswarm.shop.buy";
         val data = new ModTransfer()
                 .writeString(shop.getName())
                 .writeString(buttonName)
@@ -143,12 +143,12 @@ public final class ShopManager implements Listener {
         if (items.containsKey(shopItem)) {
             new PlayerEquipShopItemEvent(player, shopItem).callEvent();
 
-            Anime.killboardMessage(player, "§aВы экипировали предмет");
+            Anime.killboardMessage(player, "beeswarm.shop.playerquipeditem");
             return;
         }
 
         if (user.getHoney() < price) {
-            Anime.killboardMessage(player, "§cНедостаточно мёда");
+            Anime.killboardMessage(player, "beeswarm.shop.notenoughhoney");
             return;
         }
 
@@ -157,12 +157,12 @@ public final class ShopManager implements Listener {
             val amount = entry.getValue();
 
             if (!items.containsKey(item) || (items.get(item) < amount)) {
-                Anime.killboardMessage(player, "§cНедостаточно предметов");
+                Anime.killboardMessage(player, "beeswarm.singleshop.notenoughitems");
                 return;
             }
         }
 
-        Anime.killboardMessage(player, "§aВы купили предмет");
+        Anime.killboardMessage(player, "beeswarm.singleshop.success");
 
         user.setHoney(user.getHoney() - price);
         val entries = shopCost.entrySet();

@@ -1,7 +1,7 @@
 [
   {
     "name": "glitter",
-    "localizedName": "блестящий порошок",
+    "localizedName": "beeswarm.item.craftable.usable.glitter.glitter.localizedname",
     "description": "",
     "wordDescription": "При использовании дает 100% к пыльце на текущем поле",
     "duration": 600,

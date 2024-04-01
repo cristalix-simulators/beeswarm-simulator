@@ -1,28 +1,28 @@
 [
   {
     "name": "basic_egg",
-    "localizedName": "базовое яйцо",
+    "localizedName": "beeswarm.item.egg.basic.localizedname",
     "description": "",
     "wordDescription": "",
     "rarity": "COMMON"
   },
   {
     "name": "silver_egg",
-    "localizedName": "серебряное яйцо",
+    "localizedName": "beeswarm.item.egg.silver.localizedname",
     "description": "",
     "wordDescription": "",
     "rarity": "RARE"
   },
   {
     "name": "gold_egg",
-    "localizedName": "золотое яйцо",
+    "localizedName": "beeswarm.item.egg.gold.localizedname",
     "description": "",
     "wordDescription": "",
     "rarity": "EPIC"
   },
   {
     "name": "diamond_egg",
-    "localizedName": "алмазное яйцо",
+    "localizedName": "beeswarm.item.egg.diamond.localizedname",
     "description": "",
     "wordDescription": "",
     "rarity": "LEGENDARY"

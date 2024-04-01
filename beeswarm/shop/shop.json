@@ -1,14 +1,14 @@
 [
   {
     "name": "noob_shop",
-    "localizedName": "начальный магазин",
+    "localizedName": "beeswarm.shop.noobshop.localizedname",
     "world": "start",
     "loc": [-21, 102, 14],
     "uuid": "b05e4b16-2b9c-11ee-8a22-a620890c036c"
   },
   {
     "name": "sprinkler_shop",
-    "localizedName": "магазин распылителей",
+    "localizedName": "beeswarm.shop.sprinklershop.localizedname",
     "world": "gate_15",
     "loc": [-21, 102, 14],
     "uuid": "b05e4b16-2b9c-11ee-8a22-a620890c036c"

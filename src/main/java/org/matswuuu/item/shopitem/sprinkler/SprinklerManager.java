@@ -59,7 +59,7 @@ public class SprinklerManager implements Listener {
         val sprinkler = (Sprinkler) user.getEquipment().get(User.Equipment.SPRINKLER);
 
         if (sprinkler == null) {
-            Anime.killboardMessage(player, "§cУ Вас нет разбрызгивателя");
+            Anime.killboardMessage(player, "beeswarm.sprinkler.nosprinkler");
             return;
         }
 
@@ -68,7 +68,7 @@ public class SprinklerManager implements Listener {
         val fb = fieldManager.getFlowerBlock(pLoc.clone().add(0, -1, 0).getBlock());
 
         if (fb == null) {
-            Anime.killboardMessage(player, "§cВы должны находиться на полe");
+            Anime.killboardMessage(player, "beeswarm.field.notification");
             return;
         }
 
@@ -81,7 +81,7 @@ public class SprinklerManager implements Listener {
         else {
             for (val b : blocks) {
                 if (b.getLocation().distanceSquared(block.getLocation()) < 49) {
-                    Anime.killboardMessage(player, "§cСлишком близко!");
+                    Anime.killboardMessage(player, "beeswarm.sprinkler.tooclose");
                     return;
                 }
             }
@@ -92,7 +92,7 @@ public class SprinklerManager implements Listener {
             blocks.add(block);
         }
 
-        Anime.killboardMessage(player, "§aВы установили разбрызгиватель!");
+        Anime.killboardMessage(player, "beeswarm.sprinkler.success");
         block.setType(sprinkler.getMaterial());
     }
 

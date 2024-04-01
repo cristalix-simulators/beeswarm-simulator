@@ -1,7 +1,7 @@
 [
   {
     "name": "sunflower",
-    "localizedName": "подсолнечное",
+    "localizedName": "beeswarm.field.sunflower.localizedname",
     "fieldColor": "WHITE",
     "world": "start",
     "pos1": [ -47, 101, -27 ],
@@ -15,7 +15,7 @@
   },
   {
     "name": "dandelion",
-    "localizedName": "одуванчиковое",
+    "localizedName": "beeswarm.field.dandelion.localizedname",
     "fieldColor": "WHITE",
     "world": "start",
     "pos1": [ -21, 101, -27 ],
@@ -29,7 +29,7 @@
   },
   {
     "name": "mushroom",
-    "localizedName": "грибное",
+    "localizedName": "beeswarm.field.mushroom.localizedname",
     "fieldColor": "RED",
     "world": "start",
     "pos1": [ 5, 101, -27 ],
@@ -44,7 +44,7 @@
   },
   {
     "name": "blue_flower",
-    "localizedName": "сине-цветочное",
+    "localizedName": "beeswarm.field.blueflower.localizedname",
     "fieldColor": "BLUE",
     "world": "start",
     "pos1": [ -47, 101, -1 ],
@@ -59,7 +59,7 @@
   },
   {
     "name": "clover",
-    "localizedName": "клеверное",
+    "localizedName": "beeswarm.field.clover.localizedname",
     "fieldColor": "WHITE",
     "world": "start",
     "pos1": [ -21, 101, -1 ],
@@ -75,7 +75,7 @@
 
   {
     "name": "strawberry",
-    "localizedName": "клубничое",
+    "localizedName": "beeswarm.field.strawberry.localizedname",
     "fieldColor": "RED",
     "world": "gate_5",
     "pos1": [ -47, 101, -27 ],
@@ -90,7 +90,7 @@
   },
   {
     "name": "spider",
-    "localizedName": "пауковое",
+    "localizedName": "beeswarm.field.spider.localizedname",
     "fieldColor": "WHITE",
     "world": "gate_5",
     "pos1": [ -21, 101, -27 ],
@@ -105,7 +105,7 @@
   },
   {
     "name": "bamboo",
-    "localizedName": "бамбуковое",
+    "localizedName": "beeswarm.field.bamboo.localizedname",
     "fieldColor": "BLUE",
     "world": "gate_5",
     "pos1": [ 5, 101, -27 ],
@@ -121,7 +121,7 @@
 
   {
     "name": "pineapple",
-    "localizedName": "ананасовое",
+    "localizedName": "beeswarm.field.pineapple.localizedname",
     "fieldColor": "WHITE",
     "world": "gate_10",
     "pos1": [ -47, 101, -27 ],
@@ -136,7 +136,7 @@
   },
   {
     "name": "stump",
-    "localizedName": "пеньковое",
+    "localizedName": "beeswarm.field.stump.localizedname",
     "fieldColor": "BLUE",
     "world": "gate_10",
     "pos1": [ -21, 101, -27 ],
@@ -152,7 +152,7 @@
 
   {
     "name": "cactus",
-    "localizedName": "кактусовое",
+    "localizedName": "beeswarm.field.cactus.localizedname",
     "fieldColor": "WHITE",
     "world": "gate_15",
     "pos1": [ -47, 101, -27 ],
@@ -167,7 +167,7 @@
   },
   {
     "name": "pumpkin",
-    "localizedName": "тыквенное",
+    "localizedName": "beeswarm.field.pumpkin.localizedname",
     "fieldColor": "WHITE",
     "world": "gate_15",
     "pos1": [ -21, 101, -27 ],
@@ -181,7 +181,7 @@
   },
   {
     "name": "pine_tree",
-    "localizedName": "еловое",
+    "localizedName": "beeswarm.field.pinetree.localizedname",
     "fieldColor": "BLUE",
     "world": "gate_15",
     "pos1": [ 5, 101, -27 ],
@@ -196,7 +196,7 @@
   },
   {
     "name": "rose",
-    "localizedName": "красно-цветочное",
+    "localizedName": "beeswarm.field.rose.localizedname",
     "fieldColor": "RED",
     "world": "gate_15",
     "pos1": [ -47, 101, -1 ],
@@ -212,7 +212,7 @@
 
   {
     "name": "mountain",
-    "localizedName": "горное",
+    "localizedName": "beeswarm.field.mountain.localizedname",
     "fieldColor": "WHITE",
     "world": "gate_25",
     "pos1": [ -47, 101, -27 ],
@@ -227,7 +227,7 @@
 
   {
     "name": "pepper",
-    "localizedName": "перечное",
+    "localizedName": "beeswarm.field.pepper.localizedname",
     "fieldColor": "RED",
     "world": "gate_35",
     "pos1": [ -47, 101, -27 ],
@@ -244,7 +244,7 @@
 
   {
     "name": "ant",
-    "localizedName": "муравьиное",
+    "localizedName": "beeswarm.field.ant.localizedname",
     "fieldColor": "INFINITY",
     "world": "gate_20",
     "pos1": [ -35, 101, 47 ],

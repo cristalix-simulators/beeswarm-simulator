@@ -1,7 +1,7 @@
 [
   {
     "name": "moon_charm",
-    "localizedName": "полумесяц",
+    "localizedName": "beeswarm.item.craftable.mooncharm.localizedname",
     "description": "",
     "wordDescription": "",
     "cost": {

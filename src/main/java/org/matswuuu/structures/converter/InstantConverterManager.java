@@ -34,7 +34,7 @@ public class InstantConverterManager implements Listener {
         val ticket = itemManager.getItem("ticket");
 
         if (!items.containsKey(ticket)) {
-            Anime.killboardMessage(player, "§cУ Вас нет билетов!");
+            Anime.killboardMessage(player, "beeswarm.instantconverter.notenoughttickets");
             return;
         }
 
@@ -49,7 +49,7 @@ public class InstantConverterManager implements Listener {
         val pollen = user.getPollen();
 
         if (pollen == 0) {
-            Anime.killboardMessage(player, "§cУ Вас нет пыльцы!");
+            Anime.killboardMessage(player, "beeswarm.instantconverter.notenoughtpollen");
             return false;
         }
 
