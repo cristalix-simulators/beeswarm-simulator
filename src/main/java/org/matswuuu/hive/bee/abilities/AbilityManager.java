@@ -1,5 +1,6 @@
 package org.matswuuu.hive.bee.abilities;
 
+import com.google.gson.JsonElement;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
@@ -29,19 +30,12 @@ import java.util.*;
 @Manager
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-//todo: remade token collection with PlayerTokenCollectEvent
 public class AbilityManager {
-    Map<String, AbstractAbility> allAbilities = new HashMap<>();
-
     @Inject
     public AbilityManager() {
         val files = FileUtils.listFiles(new File(BeeSwarm.CONFIG_PATH, "hive/abilities"), new String[]{"json"}, true);
-
-        for (val file : files) {
-            List<AbstractAbility> gsonList = GsonUtility.getGsonList(file);
-            for (val g : gsonList)
-                allAbilities.put(g.getName(), g);
-        }
+        for (val f : files)
+            GsonUtility.loadCacheJson(f);
     }
 
     private boolean checkCooldown(Bee bee, Player player) {
@@ -59,26 +53,6 @@ public class AbilityManager {
         return false;
     }
 
-    private void createPollenToken(Bee bee, Player player) {
-        val random = new Random();
-        val abilities = bee.getAbilities();
-        val pollenAbilities = abilities.stream()
-                .filter(a -> allAbilities.get(a).getType() == AbstractAbility.AbilityType.POLLEN)
-                .toList();
-        if (pollenAbilities.isEmpty()) return;
-
-        val abilityName = pollenAbilities.get(random.nextInt(pollenAbilities.size()));
-        val ability = allAbilities.get(abilityName);
-
-        val uuid = UUID.randomUUID();
-        new ModTransfer()
-                .writeItem(ability.getTexture())
-                .writeUUID(uuid)
-                .writeUUID(bee.getUuid())
-                .send("bss:create_bee_token", player);
-
-    }
-
     @RepeatingTask(period = 20)
     public class PollenTokenSpawner extends BukkitRunnable {
         @Override
@@ -93,8 +67,7 @@ public class AbilityManager {
 
                 for (val bee : bees) {
                     if (checkCooldown(bee, player)) continue;
-
-                    createPollenToken(bee, player);
+                    bee.createPollenToken(player);
                 }
             }
         }

@@ -11,7 +11,6 @@ import org.matswuuu.hud.amulet.AmuletConfirmation;
 import org.matswuuu.inventory.InventoryManager;
 import org.matswuuu.inventory.quest.QuestManager;
 import org.matswuuu.inventory.stats.StatsManager;
-import org.matswuuu.item.jellybeans.JellyBeansManager;
 import org.matswuuu.mob.enemy.EnemyMobManager;
 import org.matswuuu.mob.enemy.field.FieldMobManager;
 import org.matswuuu.structure.StructureManager;
@@ -48,7 +47,6 @@ public class Mod extends JavaMod {
         val bindManager = new BindManager(inventoryManager);
         new SlotManager(inventoryManager);
         new StructureManager(worldsManager, bindManager);
-        new JellyBeansManager(tokenManager);
         new HealthBar();
         new Statics();
         new EffectsManager();

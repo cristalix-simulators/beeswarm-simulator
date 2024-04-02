@@ -31,9 +31,8 @@ public final class EggManager {
 
         val jsonArray = (JsonArray) GsonUtility.getGsonArray("hive/beeType.json");
         for (val j : jsonArray) {
-            val obj = (JsonObject)j;
             val rarity = Bee.Rarity.valueOf(
-                    obj.get("rarity").getAsString());
+                    j.getAsJsonObject().get("rarity").getAsString());
 
             beeTypes.get(rarity).add(j);
         }

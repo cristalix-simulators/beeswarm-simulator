@@ -23,18 +23,18 @@ public class BombManager implements Listener {
 
     @EventHandler
     public void onPlayerCollectToken(PlayerCollectTokenEvent event) {
-        val ability = event.getToken();
-        if (!(ability instanceof Bomb bomb)) return;
-
-        val player = event.getPlayer();
-        User user = player.getBungeePlayer();
-        val fb = event.getFlowerBlock();
-
-        fb.decrease();
-
-        val base = user.getStats().get(Stats.BOMB_POLLEN);
-        val collected = base + base * bee.getLevel() * 0.1;
-
-        fieldManager.addPollen(player, fb, collected);
+//        val ability = event.getToken();
+//        if (!(ability instanceof Bomb bomb)) return;
+//
+//        val player = event.getPlayer();
+//        User user = player.getBungeePlayer();
+//        val fb = event.getFlowerBlock();
+//
+//        fb.decrease();
+//
+//        val base = user.getStats().get(Stats.BOMB_POLLEN);
+//        val collected = base + base * bee.getLevel() * 0.1;
+//
+//        fieldManager.addPollen(player, fb, collected);
     }
 }

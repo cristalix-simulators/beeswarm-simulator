@@ -8,6 +8,7 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.matswuuu.events.token.PlayerCollectTokenEvent;
 import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.events.bee.PlayerCollectTokenEvent;
 import org.matswuuu.hive.bee.abilities.AbstractBoostAbility;
@@ -23,11 +24,11 @@ public class BoostManager implements Listener {
 
     @EventHandler
     public void onPlayerCollectToken(PlayerCollectTokenEvent event) {
-        val ability = event.getAbility();
-        if (!(ability instanceof AbstractBoostAbility boostAbility)) return;
-
-        val player = event.getPlayer();
-        User user = player.getBungeePlayer();
-        boostItemManager.execute(user, boostAbility);
+//        val ability = event.getAbility();
+//        if (!(ability instanceof AbstractBoostAbility boostAbility)) return;
+//
+//        val player = event.getPlayer();
+//        User user = player.getBungeePlayer();
+//        boostItemManager.execute(user, boostAbility);
     }
 }

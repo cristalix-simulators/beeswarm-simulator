@@ -4,14 +4,18 @@ import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import lombok.val;
+import net.minecraft.server.v1_12_R1.NBTTagCompound;
+import org.bukkit.Material;
+import org.bukkit.inventory.ItemStack;
 import org.matswuuu.utils.annotations.GsonDeserializer;
 import org.matswuuu.hive.bee.abilities.AbstractAbility;
+import ru.cristalix.core.item.ItemModifier;
 
 import java.lang.reflect.Type;
 
 public class TokenLink extends AbstractAbility {
-    public TokenLink(String name, String localizedName, double duration) {
-        super(name, localizedName, AbilityType.OTHER, duration);
+    public TokenLink(String name, ItemStack texture, String localizedName, double duration) {
+        super(name, texture, localizedName, AbilityType.POLLEN, duration);
     }
 
     @GsonDeserializer(clazz = TokenLink.class, files = {"tokenLink"})
@@ -25,7 +29,14 @@ public class TokenLink extends AbstractAbility {
             val localizedName = jsonObject.get("localizedName").getAsString();
             val duration = jsonObject.get("duration").getAsDouble();
 
-            return new TokenLink(name, localizedName, duration);
+            val nbt = new NBTTagCompound();
+            nbt.setString("beeswarm", name);
+            val texture = ItemModifier
+                    .modifier(new ItemStack(Material.STONE))
+                    .nbt(nbt)
+                    .get();
+
+            return new TokenLink(name, texture, localizedName, duration);
         }
     }
 }

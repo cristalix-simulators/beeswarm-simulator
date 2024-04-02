@@ -52,7 +52,7 @@ java {
 tasks.withType(JavaCompile).tap {
     configureEach {
         options.encoding = "UTF-8"
-        sourceCompatibility = targetCompatibility = "21"
+        sourceCompatibility = targetCompatibility = JavaVersion.VERSION_21
     }
 }
 

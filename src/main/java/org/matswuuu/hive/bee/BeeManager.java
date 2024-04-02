@@ -45,7 +45,6 @@ public final class BeeManager implements Listener {
         this.abilityManager = abilityManager;
 
         ModTransfer.registerChannel("bss:gather", this::gather);
-        ModTransfer.registerChannel("bss:bee_attack_mob", this::attackMob);
     }
 
     @EventHandler
@@ -110,34 +109,5 @@ public final class BeeManager implements Listener {
 
         val pollen = bee.getGatherAmount() * user.getStats().get(Stats.BEE_POLLEN);
         fieldManager.addPollen(player, fb, pollen);
-    }
-
-    private void collectToken(Player player, ModTransfer data) {
-        val tokenUuid = data.readUUID();
-        val beeUuid = data.readUUID();
-        val x = data.readDouble();
-        val y = data.readDouble();
-        val z = data.readDouble();
-
-        val bee = getBee(player, beeUuid);
-        val block = new Location(player.getWorld(), x, y, z).getBlock();
-        val fb = fieldManager.getFlowerBlock(block);
-        if (fb == null) return;
-
-        abilityManager.collectToken(player, tokenUuid, bee, fb);
-    }
-
-    private void attackMob(Player player, ModTransfer data) {
-        val beeUuid = data.readUUID();
-        val mobUuid = data.readUUID();
-        val bee = getBee(player, beeUuid);
-
-        val damage = bee.getDamage(); // todo: count damage
-
-        new ModTransfer()
-                .writeUUID(mobUuid)
-                .writeInt(damage)
-                .send("bss:bee_deal_damage", player);
-
     }
 }

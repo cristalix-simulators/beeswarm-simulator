@@ -6,11 +6,13 @@ import com.google.gson.JsonElement;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.entity.Player;
+import org.matswuuu.hive.bee.abilities.AbstractAbility;
 import org.matswuuu.item.base.treat.Treat;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.annotations.GsonDeserializer;
 import org.matswuuu.user.Stats;
 import org.matswuuu.utils.GsonUtility;
+import ru.cristalix.wada.util.ModTransfer;
 
 import java.lang.reflect.Type;
 import java.util.*;
@@ -19,7 +21,7 @@ import java.util.*;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public final class Bee {
-    private static final TreeMap<Long, Integer> LEVEL_BOND = new TreeMap<>() {{
+    final TreeMap<Long, Integer> LEVEL_BOND = new TreeMap<>() {{
         put(0L, 1);
         put(10L, 2);
         put(50L, 3);
@@ -36,7 +38,7 @@ public final class Bee {
     final String localizedName;
     final Color color;
     final Rarity rarity;
-    final Set<String> abilities;
+    final Set<AbstractAbility> abilities;
     final Map<Stats, Double> giftedBonus;
     int gatherAmount;
     int productionAmount;
@@ -49,7 +51,7 @@ public final class Bee {
 
     long lastToken = 0;
 
-    public Bee(String name, String localizedName, Color color, Rarity rarity, Set<String> abilities,
+    public Bee(String name, String localizedName, Color color, Rarity rarity, Set<AbstractAbility> abilities,
                Map<Stats, Double> giftedBonus, int gatherAmount, int productionAmount, int damage) {
         this.name = name;
         this.localizedName = localizedName;
@@ -93,11 +95,28 @@ public final class Bee {
                 stats.get(Stats.HONEY_PER_POLLEN));
     }
 
+    public void createPollenToken(Player player) {
+        val pollenAbilities = abilities.stream()
+                .filter(a -> a.getType() == AbstractAbility.AbilityType.POLLEN)
+                .toList();
+        if (pollenAbilities.isEmpty()) return;
+
+        val random = new Random();
+        val ability = pollenAbilities.get(random.nextInt(pollenAbilities.size()));
+
+        val uuid = UUID.randomUUID();
+        new ModTransfer()
+                .writeItem(ability.getTexture())
+                .writeUUID(uuid)
+                .writeUUID(uuid)
+                .send("bss:create_bee_token", player);
+    }
+
     @Getter
     @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
     @AllArgsConstructor
     public enum Rarity {
-        COMMON("Обычная"),
+        COMMON("Обычная"), // todo: move to localization
         RARE("Редкая"),
         EPIC("Эпическая"),
         LEGENDARY("Легендарная");
@@ -109,7 +128,7 @@ public final class Bee {
     @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
     @AllArgsConstructor
     public enum Color {
-        COLORLESS(List.of("sunflower", "pineapple")),
+        COLORLESS(List.of("sunflower_seed", "pineapple")),
         BLUE(List.of("blueberry")),
         RED(List.of("strawberry"));
 
@@ -134,10 +153,12 @@ public final class Bee {
             val damage = jsonObject.get("damage").getAsInt();
             val giftedBonus = GsonUtility.getBuffsMap(jsonObject.get("giftedBonus"));
 
-            Set<String> abilities = jsonObject.has("abilities") ?
-                    context.deserialize(jsonObject.get("abilities"), Set.class) :
-                    new HashSet<>();
-
+            Set<AbstractAbility> abilities = new HashSet<>();
+            val jsonCache = GsonUtility.getJsonCache();
+            for (val j : jsonObject.get("abilities").getAsJsonArray()) {
+                abilities.add(jsonCache.get(j.getAsString()));
+                // todo: create map with adapters with name key
+            }
             return new Bee(name, localizedName, color, rarity, abilities, giftedBonus,
                     gatherAmount, productionAmount, damage);
         }

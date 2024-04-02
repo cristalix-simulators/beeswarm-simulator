@@ -3,6 +3,7 @@ package org.matswuuu.utils;
 import com.google.gson.*;
 import com.google.gson.reflect.TypeToken;
 import lombok.AccessLevel;
+import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.UtilityClass;
 import lombok.val;
@@ -10,6 +11,7 @@ import org.apache.commons.io.IOUtils;
 import org.bukkit.Bukkit;
 import org.matswuuu.utils.annotations.GsonDeserializer;
 import org.matswuuu.user.Stats;
+import org.matswuuu.utils.annotations.JsonCache;
 import org.reflections.Reflections;
 
 import java.io.File;
@@ -25,15 +27,16 @@ import static org.matswuuu.BeeSwarm.CONFIG_PATH;
 @UtilityClass
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class GsonUtility {
-    final Map<String, Class<?>> adapters = new HashMap<>();
-    final Gson gson;
+    Map<String, Class<?>> adapters = new HashMap<>();
+    @Getter
+    Map<String, JsonObject> jsonCache = new HashMap<>();
+    Gson gson;
 
     static  {
         val reflections = new Reflections("org.matswuuu");
         val builder = new GsonBuilder();
 
-        val deserializers = reflections.getTypesAnnotatedWith(GsonDeserializer.class);
-        for (val c : deserializers) {
+        for (val c : reflections.getTypesAnnotatedWith(GsonDeserializer.class)) {
             val annotation = c.getAnnotation(GsonDeserializer.class);
 
             try {
@@ -50,6 +53,17 @@ public class GsonUtility {
         }
 
         gson = builder.create();
+    }
+
+    public void loadCacheJson(File file) {
+        for (val j : getGsonArray(file)) {
+            val obj = j.getAsJsonObject();
+            jsonCache.put(obj.get("name").getAsString(), obj);
+        }
+    }
+
+    public void loadCacheJson(String fileName) {
+        loadCacheJson(new File(fileName));
     }
 
     public String readJson(File file) {

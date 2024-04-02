@@ -17,9 +17,9 @@ import java.lang.reflect.Type;
 import java.util.Map;
 
 public class Bomb extends AbstractBoostAbility {
-    protected Bomb(String name, ItemStack texture, String localizedName, AbilityType type,
-                   double duration, int max, Map<Stats, Double> buffs) {
-        super(name, texture, localizedName, type, duration, max, buffs);
+    protected Bomb(String name, ItemStack texture, String localizedName, double duration,
+                   int max, Map<Stats, Double> buffs) {
+        super(name, texture, localizedName, AbilityType.POLLEN, duration, max, buffs);
     }
 
     @GsonDeserializer(clazz = Bomb.class, files = {"bomb"})
@@ -31,8 +31,6 @@ public class Bomb extends AbstractBoostAbility {
 
             val name = jsonObject.get("name").getAsString();
             val localizedName = jsonObject.get("localizedName").getAsString();
-            val abilityType = AbilityType.valueOf(
-                    jsonObject.get("type").getAsString());
             val duration = jsonObject.get("duration").getAsDouble();
             val max = jsonObject.get("max").getAsInt();
             val buffs = GsonUtility.getBuffsMap(jsonObject.get("buffs"));
@@ -44,7 +42,7 @@ public class Bomb extends AbstractBoostAbility {
                     .nbt(nbt)
                     .get();
 
-            return new Bomb(name, texture, localizedName, abilityType, duration, max, buffs);
+            return new Bomb(name, texture, localizedName, duration, max, buffs);
         }
     }
 }
