@@ -83,13 +83,6 @@ public class BeeManager implements EntityManager {
         bees.put(bee, new V3(0, 0, 0));
     }
 
-    public BeeEntity getBee(UUID uuid) {
-        return bees.keySet().stream()
-                .filter(b -> b.getUuid().equals(uuid))
-                .findFirst()
-                .get();
-    }
-
     private void shufflePositions() {
         val player = Enginex.getPlayer();
         val positions = new ArrayList<>(possiblePositions);

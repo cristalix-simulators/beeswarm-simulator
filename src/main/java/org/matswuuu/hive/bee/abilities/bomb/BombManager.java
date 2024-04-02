@@ -8,8 +8,8 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.matswuuu.events.token.PlayerCollectTokenEvent;
 import org.matswuuu.utils.annotations.Manager;
-import org.matswuuu.events.bee.PlayerCollectTokenEvent;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
@@ -23,12 +23,11 @@ public class BombManager implements Listener {
 
     @EventHandler
     public void onPlayerCollectToken(PlayerCollectTokenEvent event) {
-        val ability = event.getAbility();
-        if (ability.getClass() != Bomb.class) return;
+        val ability = event.getToken();
+        if (!(ability instanceof Bomb bomb)) return;
 
         val player = event.getPlayer();
         User user = player.getBungeePlayer();
-        val bee = event.getBee();
         val fb = event.getFlowerBlock();
 
         fb.decrease();

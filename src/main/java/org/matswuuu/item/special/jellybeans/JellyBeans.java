@@ -7,10 +7,14 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import net.minecraft.server.v1_12_R1.NBTTagCompound;
+import org.bukkit.Material;
+import org.bukkit.inventory.ItemStack;
 import org.matswuuu.item.AbstractItem;
 import org.matswuuu.item.craftable.usable.repeatable.RepeatableUsableItem;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.annotations.GsonDeserializer;
+import ru.cristalix.core.item.ItemModifier;
 
 import java.lang.reflect.Type;
 import java.util.HashSet;
@@ -47,8 +51,14 @@ public final class JellyBeans extends AbstractItem implements RepeatableUsableIt
 
                 val beanName = obj.get("name").getAsString();
                 val buffs = GsonUtility.getBuffsMap(obj.get("buffs"));
+                val nbt = new NBTTagCompound();
+                nbt.setString("beeswarm", beanName);
+                val texture = ItemModifier
+                        .modifier(new ItemStack(Material.STONE))
+                        .nbt(nbt)
+                        .get();
 
-                beans.add(new Bean(beanName, buffs));
+                beans.add(new Bean(beanName, texture, buffs));
             }
 
             return new JellyBeans(name, localizedName, description, wordDescription, amount, beans);

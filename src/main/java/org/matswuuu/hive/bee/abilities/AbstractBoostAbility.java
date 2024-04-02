@@ -3,6 +3,7 @@ package org.matswuuu.hive.bee.abilities;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
+import org.bukkit.inventory.ItemStack;
 import org.matswuuu.effect.Effect;
 import org.matswuuu.user.Stats;
 
@@ -16,9 +17,9 @@ public abstract class AbstractBoostAbility extends AbstractAbility implements Ef
     double duration;
     int max;
 
-    protected AbstractBoostAbility(String name, String localizedName, AbilityType type, double duration,
-                                   int max, Map<Stats, Double> buffs) {
-        super(name, localizedName, type, duration);
+    protected AbstractBoostAbility(String name, ItemStack texture, String localizedName, AbilityType type,
+                                   double duration, int max, Map<Stats, Double> buffs) {
+        super(name, texture, localizedName, type, duration);
         this.name = name;
         this.buffs = buffs;
         this.duration = duration;

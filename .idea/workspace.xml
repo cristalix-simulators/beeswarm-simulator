@@ -10,12 +10,82 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="7b5e8f33-97c0-498e-beea-939b1d93f94f" name="Changes" comment=".">
+      <change afterPath="$PROJECT_DIR$/beeswarm/challenge/ant/antChallenge.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/beeswarm/mob/enemymob/ant.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/antchallenge/Ant.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/antchallenge/AntChallengeManager.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/antchallenge/Lawnmower.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/antchallenge/TextInfo.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/entity/EntityUtil.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/inventory/quest/DropDownQuestElement.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/inventory/quest/DropDownQuestList.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/inventory/quest/QuestManager.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/inventory/stats/Stat.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/inventory/stats/StatsManager.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/mob/enemy/EnemyMobManager.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ru_RU.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/events/PlayerCollectPollenEvent.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/events/mob/EnemyMobAttackPlayerEvent.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/events/mob/EnemyMobKillPlayerEvent.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/events/mob/PlayerDefeatEnemyMobEvent.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/mob/enemymob/ant/Ant.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/mob/enemymob/ant/Lawnmower.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/structures/antaccessor/AntAccessor.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/structures/antaccessor/AntChallengeInfoContainer.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/structures/antaccessor/AntChallengeManager.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/beeswarm/fields.json" beforeDir="false" afterPath="$PROJECT_DIR$/beeswarm/fields.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/beeswarm/item/amulet/antChallenge.json" beforeDir="false" afterPath="$PROJECT_DIR$/beeswarm/item/amulet/antChallenge.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/beeswarm/item/base/other.json" beforeDir="false" afterPath="$PROJECT_DIR$/beeswarm/item/base/other.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/beeswarm/worlds.json" beforeDir="false" afterPath="$PROJECT_DIR$/beeswarm/worlds.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/Mod.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/Mod.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/amulet/Amulet.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/amulet/Amulet.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/amulet/AmuletManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/amulet/AmuletManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/entity/AbstractEntity.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/entity/AbstractEntity.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/entity/EntityManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/entity/EntityManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/entity/EntityManagerImpl.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/hive/bee/BeeEntity.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/hive/bee/BeeEntity.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/hive/bee/BeeManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/hive/bee/BeeManager.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/hive/bee/abilities/Token.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/hive/bee/abilities/Token.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/hive/bee/abilities/TokenManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/hive/bee/abilities/TokenManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/worlditem/WorldItem.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/worlditem/WorldObject.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/worlditem/WorldItemManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/worlditem/WorldObjectManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/hud/BindManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/hud/BindManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/hud/Statics.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/hud/Statics.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/inventory/InventoryManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/inventory/InventoryManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/inventory/InventoryScreen.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/inventory/InventoryScreen.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/mob/MobEntity.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/mob/enemy/EnemyMob.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/mob/enemy/EnemyMob.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/mob/enemy/field/FieldMobEntity.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/mob/enemy/field/FieldMobEntity.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/mob/enemy/field/FieldMobManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/mob/enemy/field/FieldMobManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/structure/StructureManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/structure/StructureManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/BeeSwarm.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/BeeSwarm.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/bear/BearManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/bear/BearManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/bear/Quest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/bear/Quest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/field/Field.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/field/Field.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/field/FieldManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/field/FieldManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/field/FlowerBlock.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/field/FlowerBlock.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/hive/bee/BeeManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/hive/bee/BeeManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/mob/AbstractMob.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/mob/AbstractMob.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/mob/enemymob/EnemyMob.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/mob/enemymob/EnemyMob.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/mob/enemymob/EnemyMobManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/mob/enemymob/EnemyMobManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/mob/enemymob/MobSpawner.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/mob/enemymob/MobSpawner.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/mob/enemymob/fieldmob/FieldMob.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/mob/enemymob/fieldmob/FieldMob.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/mob/enemymob/fieldmob/FieldMobManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/mob/enemymob/fieldmob/FieldMobManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/structures/StructureManager.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/structures/WorldsManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/structures/WorldsManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/structures/blender/Blender.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/structures/blender/Blender.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/structures/blender/BlenderManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/structures/blender/BlenderManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/structures/booster/Booster.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/structures/booster/Booster.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/structures/booster/BoosterManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/structures/booster/BoosterManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/structures/converter/InstantConverter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/structures/converter/InstantConverter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/structures/converter/InstantConverterManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/structures/converter/InstantConverterManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/structures/singleshop/SingleShopManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/structures/singleshop/SingleShopManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/structures/singleshop/amuletshop/bee/StarAmuletShopManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/structures/singleshop/amuletshop/bee/StarAmuletShopManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/structures/singleshop/amuletshop/item/AmuletShopManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/structures/singleshop/amuletshop/item/AmuletShopManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/user/Stats.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/user/Stats.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/user/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/user/User.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/user/UserManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/user/UserManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/utils/GsonUtility.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/utils/GsonUtility.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/utils/annotations/EventListener.java" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -175,7 +245,7 @@
     "git-widget-placeholder": "current",
     "jdk.selected.JAVA_MODULE": "corretto-1.8",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/Users/matsw/IdeaProjects/beeswarm/beeswarm/item/special",
+    "last_opened_file_path": "C:/Users/matsw/IdeaProjects/Cristalix-SkyBlock-Macros/autoclick",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -197,11 +267,11 @@
       <recent name="org.matswuuu.commands" />
     </key>
     <key name="CopyFile.RECENT_KEYS">
-      <recent name="C:\Users\matsw\IdeaProjects\beeswarm\beeswarm\item\special" />
       <recent name="C:\Users\matsw\IdeaProjects\beeswarm\src\main\java\org\matswuuu\structures\antaccessor" />
       <recent name="C:\Users\matsw\IdeaProjects\beeswarm\beeswarm\bear" />
       <recent name="C:\Users\matsw\IdeaProjects\beeswarm\beeswarm\mob\enemymob" />
       <recent name="C:\Users\matsw\IdeaProjects\beeswarm\beeswarm\hive\abilities" />
+      <recent name="C:\Users\matsw\IdeaProjects\beeswarm\mod\src\main\java\org\matswuuu\amulet" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\Users\matsw\IdeaProjects\beeswarm\beeswarm\item" />
@@ -211,11 +281,11 @@
       <recent name="C:\Users\matsw\IdeaProjects\beeswarm\beeswarm\craftable\usable" />
     </key>
     <key name="CopyClassDialog.RECENTS_KEY">
-      <recent name="org.matswuuu.item.special.jellybeans" />
-      <recent name="org.matswuuu.item.special.magicbean" />
-      <recent name="org.matswuuu.item.craftable.usable.special.buffitem" />
-      <recent name="org.matswuuu.item.craftable.usable.special.stinger" />
       <recent name="org.matswuuu.events.place" />
+      <recent name="org.matswuuu.utils" />
+      <recent name="org.matswuuu.hive.bee.abilities.boost" />
+      <recent name="org.matswuuu.structures.singleshop" />
+      <recent name="org.matswuuu.annotations" />
     </key>
   </component>
   <component name="RunManager" selected="Gradle.cristalix-bee-swarm [uploadMod]">
@@ -429,7 +499,6 @@
       <workItem from="1711249925590" duration="8267000" />
       <workItem from="1711264216920" duration="104244000" />
       <workItem from="1711532370559" duration="62670000" />
-      <workItem from="1711789624436" duration="47080000" />
     </task>
     <task id="LOCAL-00001" summary="initial">
       <option name="closed" value="true" />
@@ -479,15 +548,7 @@
       <option name="project" value="LOCAL" />
       <updated>1711389023530</updated>
     </task>
-    <task id="LOCAL-00007" summary=".">
-      <option name="closed" value="true" />
-      <created>1711888558433</created>
-      <option name="number" value="00007" />
-      <option name="presentableId" value="LOCAL-00007" />
-      <option name="project" value="LOCAL" />
-      <updated>1711888558433</updated>
-    </task>
-    <option name="localTasksCounter" value="8" />
+    <option name="localTasksCounter" value="7" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">

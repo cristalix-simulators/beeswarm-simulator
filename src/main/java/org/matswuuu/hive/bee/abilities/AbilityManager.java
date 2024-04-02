@@ -1,7 +1,5 @@
 package org.matswuuu.hive.bee.abilities;
 
-import com.google.common.cache.Cache;
-import com.google.common.cache.CacheBuilder;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
@@ -15,10 +13,9 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.BeeSwarm;
+import org.matswuuu.token.TokenManager;
 import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.utils.annotations.RepeatingTask;
-import org.matswuuu.events.bee.PlayerCollectTokenEvent;
-import org.matswuuu.field.FlowerBlock;
 import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
@@ -28,19 +25,16 @@ import ru.cristalix.wada.util.ModTransfer;
 
 import java.io.File;
 import java.util.*;
-import java.util.concurrent.TimeUnit;
 
 @Manager
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class TokenManager {
+//todo: remade token collection with PlayerTokenCollectEvent
+public class AbilityManager {
     Map<String, AbstractAbility> allAbilities = new HashMap<>();
-    Cache<UUID, AbstractAbility> currentTokens = CacheBuilder.newBuilder()
-            .expireAfterWrite(5, TimeUnit.SECONDS)
-            .build();
 
     @Inject
-    public TokenManager() {
+    public AbilityManager() {
         val files = FileUtils.listFiles(new File(BeeSwarm.CONFIG_PATH, "hive/abilities"), new String[]{"json"}, true);
 
         for (val file : files) {
@@ -73,30 +67,16 @@ public class TokenManager {
                 .toList();
         if (pollenAbilities.isEmpty()) return;
 
-        val ability = pollenAbilities.get(random.nextInt(pollenAbilities.size()));
+        val abilityName = pollenAbilities.get(random.nextInt(pollenAbilities.size()));
+        val ability = allAbilities.get(abilityName);
 
-        val tokenUuid = UUID.randomUUID();
-        currentTokens.put(tokenUuid, allAbilities.get(ability));
-
-        val nbt = new NBTTagCompound();
-        nbt.setString("beeswarm", ability.toLowerCase());
-        val texture = ItemModifier
-                .modifier(new ItemStack(Material.STONE))
-                .nbt(nbt)
-                .get();
-
+        val uuid = UUID.randomUUID();
         new ModTransfer()
-                .writeItem(texture)
-                .writeUUID(tokenUuid)
+                .writeItem(ability.getTexture())
+                .writeUUID(uuid)
                 .writeUUID(bee.getUuid())
-                .send("bss:create_token", player);
-    }
+                .send("bss:create_bee_token", player);
 
-    public void collectToken(Player player, UUID tokenUuid, Bee bee, FlowerBlock fb) {
-        val ability = currentTokens.getIfPresent(tokenUuid);
-        currentTokens.invalidate(tokenUuid);
-
-        new PlayerCollectTokenEvent(player, ability, bee, fb).callEvent();
     }
 
     @RepeatingTask(period = 20)

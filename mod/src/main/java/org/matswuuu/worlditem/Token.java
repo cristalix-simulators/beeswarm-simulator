@@ -7,28 +7,29 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import lombok.var;
 import org.matswuuu.entity.AbstractEntity;
-import ru.cristalix.enginex.util.V3;
 
 import java.util.UUID;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public abstract class WorldObject extends AbstractEntity {
+public class Token extends AbstractEntity {
     long timeCreated = System.currentTimeMillis();
-    int expiresAfter;
-    V3 loc;
+    double x;
+    double y;
+    double z;
 
-    public WorldObject(ItemStack texture, UUID uuid, int expiresAfter, V3 loc, double x, double y, double z) {
+    public Token(ItemStack texture, UUID uuid, double x, double y, double z) {
         super(uuid, 0, texture, 2f, 2f);
-        this.expiresAfter = expiresAfter;
-        this.loc = loc;
+        this.x = x;
+        this.y = y;
+        this.z = z;
 
         entity.teleport(x, y + 1, z);
     }
 
     public void rotate() {
         val current = System.currentTimeMillis();
-        if (timeCreated < current - expiresAfter * 1_000L) remove();
+        if (timeCreated < current - 5 * 1_000L) remove();
 
         var yaw = entity.getPrevRotationYaw() + 5;
         if (yaw > 360) yaw = 0;

@@ -15,8 +15,7 @@ import org.bukkit.inventory.ItemStack;
 import org.matswuuu.events.PlayerStatsChangeEvent;
 import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.field.FieldManager;
-import org.matswuuu.field.FlowerBlock;
-import org.matswuuu.hive.bee.abilities.TokenManager;
+import org.matswuuu.hive.bee.abilities.AbilityManager;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
@@ -35,18 +34,17 @@ public final class BeeManager implements Listener {
     UserManager userManager;
     ItemManager itemManager;
     FieldManager fieldManager;
-    TokenManager tokenManager;
+    AbilityManager abilityManager;
 
     @Inject
     public BeeManager(UserManager userManager, ItemManager itemManager,
-                      FieldManager fieldManager, TokenManager tokenManager) {
+                      FieldManager fieldManager, AbilityManager abilityManager) {
         this.userManager = userManager;
         this.itemManager = itemManager;
         this.fieldManager = fieldManager;
-        this.tokenManager = tokenManager;
+        this.abilityManager = abilityManager;
 
         ModTransfer.registerChannel("bss:gather", this::gather);
-        ModTransfer.registerChannel("bss:collect_token", this::collectToken);
         ModTransfer.registerChannel("bss:bee_attack_mob", this::attackMob);
     }
 
@@ -126,7 +124,7 @@ public final class BeeManager implements Listener {
         val fb = fieldManager.getFlowerBlock(block);
         if (fb == null) return;
 
-        tokenManager.collectToken(player, tokenUuid, bee, fb);
+        abilityManager.collectToken(player, tokenUuid, bee, fb);
     }
 
     private void attackMob(Player player, ModTransfer data) {
