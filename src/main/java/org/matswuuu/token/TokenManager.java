@@ -20,7 +20,6 @@ import java.util.UUID;
 @Manager
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-
 public class TokenManager {
     Map<UUID, AbstractToken> active = new HashMap<>();
 

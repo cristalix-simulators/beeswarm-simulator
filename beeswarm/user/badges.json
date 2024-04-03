@@ -1,0 +1,21 @@
+[
+  {
+    "name": "test1",
+    "localizedName": "test1",
+    "levels": [
+      {
+        "type": "CADET",
+        "itemReward": {
+          "ticket": 200
+        },
+        "buffsReward": {
+        },
+        "requirements": {
+          "COLLECT_ANY_POLLEN_FROM_FIELD": {
+            "sunflower": 100
+          }
+        }
+      }
+    ]
+  }
+]

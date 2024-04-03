@@ -11,7 +11,6 @@ import org.apache.commons.io.IOUtils;
 import org.bukkit.Bukkit;
 import org.matswuuu.utils.annotations.GsonDeserializer;
 import org.matswuuu.user.Stats;
-import org.matswuuu.utils.annotations.JsonCache;
 import org.reflections.Reflections;
 
 import java.io.File;
@@ -27,9 +26,9 @@ import static org.matswuuu.BeeSwarm.CONFIG_PATH;
 @UtilityClass
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class GsonUtility {
-    Map<String, Class<?>> adapters = new HashMap<>();
+    Map<String, Class<?>> fileAdapters = new HashMap<>();
     @Getter
-    Map<String, JsonObject> jsonCache = new HashMap<>();
+    Map<String, Pair<JsonObject, Class<?>>> jsonCache = new HashMap<>();
     Gson gson;
 
     static  {
@@ -45,7 +44,7 @@ public class GsonUtility {
 
                 val files = annotation.files();
                 for (val f : files)
-                    adapters.put(f, clazz);
+                    fileAdapters.put(f, clazz);
 
                 builder.registerTypeAdapter(clazz, adapter);
             } catch (InstantiationException | InvocationTargetException | NoSuchMethodException |
@@ -56,9 +55,12 @@ public class GsonUtility {
     }
 
     public void loadCacheJson(File file) {
+        Bukkit.getLogger().info("§ajson cache initialization: " + file.getName());
+        val clazz = fileAdapters.get(file.getName().replace(".json", ""));
+
         for (val j : getGsonArray(file)) {
             val obj = j.getAsJsonObject();
-            jsonCache.put(obj.get("name").getAsString(), obj);
+            jsonCache.put(obj.get("name").getAsString(), new Pair<>(obj, clazz));
         }
     }
 
@@ -93,7 +95,7 @@ public class GsonUtility {
 
     @SuppressWarnings("unchecked")
     public <T> T getGson(JsonElement json, String string) {
-        return (T) gson.fromJson(json, adapters.get(string));
+        return (T) gson.fromJson(json, fileAdapters.get(string));
     }
 
     public <T> T getGson(File file, Class<T> tClass) {
@@ -135,7 +137,7 @@ public class GsonUtility {
     @SuppressWarnings("unchecked")
     public <T> List<T> getGsonList(File file) {
         val name = file.getName().replace(".json", "");
-        val type = adapters.get(name);
+        val type = fileAdapters.get(name);
 
         val list = new ArrayList<T>();
         val jsonArray = getGsonArray(file);

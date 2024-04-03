@@ -12,6 +12,7 @@ import org.bukkit.event.Listener;
 import org.matswuuu.events.item.PlayerActivateUsableItemEvent;
 import org.matswuuu.events.token.PlayerCollectTokenEvent;
 import org.matswuuu.field.FieldManager;
+import org.matswuuu.item.craftable.usable.boostitem.BoostItemManager;
 import org.matswuuu.token.TokenManager;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
@@ -27,6 +28,7 @@ import java.util.*;
 public final class JellyBeansManager implements Listener {
     FieldManager fieldManager;
     TokenManager tokenManager;
+    BoostItemManager boostItemManager;
 
     @EventHandler
     public void onPlayerActivateUsableItem(PlayerActivateUsableItemEvent event) {
@@ -75,12 +77,7 @@ public final class JellyBeansManager implements Listener {
 
         val player = event.getPlayer();
         User user = player.getBungeePlayer();
-        updateStats(user, bean.getBuffs(), 1);
-    }
 
-    private void updateStats(User user, Map<Stats, Double> buffs, int m) {
-        val entries = buffs.entrySet();
-        for (val e : entries)
-            user.changeStats(e.getKey(), e.getValue() * m);
+        boostItemManager.execute(user, bean);
     }
 }

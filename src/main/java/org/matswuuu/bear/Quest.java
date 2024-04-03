@@ -6,6 +6,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.reflect.TypeToken;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.annotations.GsonDeserializer;
 
@@ -13,19 +14,20 @@ import java.lang.reflect.Type;
 import java.util.*;
 
 @Getter
-@FieldDefaults(level = AccessLevel.PRIVATE)
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class Quest {
-    final String name;
-    final String start;
-    final String during;
-    final String completion;
-    final long honeyReward;
-    final Map<String, Integer> itemReward;
-    final Map<Requirement, Map<String, Double>> requirements;
-    final Map<Requirement, Map<String, Double>> completed;
+    String name;
+    String start;
+    String during;
+    String completion;
+    long honeyReward;
+    Map<String, Integer> itemReward;
+    Map<Requirement, Map<String, Double>> requirements;
+    Map<Requirement, Map<String, Double>> completed;
 
     @Setter
+    @NonFinal
     State state = State.IN_PROGRESS;
 
     public void complete(Requirement requirement, Map<String, Double> map) {

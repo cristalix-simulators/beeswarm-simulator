@@ -6,6 +6,7 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import ru.cristalix.enginex.util.ModTransfer;
 
+import java.text.DecimalFormat;
 import java.util.*;
 
 @Getter
@@ -24,7 +25,9 @@ public class StatsManager {
             val statName = data.readString();
             val percent = data.readDouble();
 
-            statsMap.put(index, new Stat(index, statName, percent));
+            val df = new DecimalFormat("#.##");
+
+            statsMap.put(index, new Stat(index, statName, Double.parseDouble(df.format(percent))));
         }
     }
 

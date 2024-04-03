@@ -12,7 +12,7 @@
     "width": 2.0,
     "height": 2.0,
     "respawnCooldown": 600,
-    "honeyReward": 75,
+    "itemReward": 75,
     "battlePointsReward": 1,
     "itemReward": {
       "blueberry": 3
@@ -31,7 +31,7 @@
     "width": 3.0,
     "height": 3.0,
     "respawnCooldown": 600,
-    "honeyReward": 75,
+    "itemReward": 75,
     "battlePointsReward": 1,
     "itemReward": {
       "strawberry": 3
@@ -49,7 +49,7 @@
     "width": 2.0,
     "height": 2.0,
     "respawnCooldown": 600,
-    "honeyReward": 75,
+    "itemReward": 75,
     "battlePointsReward": 1,
     "itemReward": {
       "strawberry": 3
@@ -67,7 +67,7 @@
     "width": 2.0,
     "height": 2.0,
     "respawnCooldown": 1200,
-    "honeyReward": 250,
+    "itemReward": 250,
     "battlePointsReward": 5,
     "itemReward": {
       "strawberry": 3,
@@ -87,7 +87,7 @@
     "width": 3.0,
     "height": 3.0,
     "respawnCooldown": 1200,
-    "honeyReward": 5000,
+    "itemReward": 5000,
     "battlePointsReward": 25,
     "itemReward": {
       "ticket": 1,
@@ -108,7 +108,7 @@
     "width": 3.0,
     "height": 3.0,
     "respawnCooldown": 1200,
-    "honeyReward": 1000,
+    "itemReward": 1000,
     "battlePointsReward": 5,
     "itemReward": {
       "strawberry": 5,
@@ -128,7 +128,7 @@
     "width": 10.0,
     "height": 10.0,
     "respawnCooldown": 345600,
-    "honeyReward": 30000000,
+    "itemReward": 30000000,
     "battlePointsReward": 500,
     "itemReward": {
       "ticket": 50,
@@ -152,7 +152,7 @@
     "width": 3.0,
     "height": 3.0,
     "respawnCooldown": 86400,
-    "honeyReward": 5000,
+    "itemReward": 5000,
     "battlePointsReward": 150,
     "itemReward": {
       "ticket": 5,
@@ -181,7 +181,7 @@
     "width": 2.0,
     "height": 6.0,
     "respawnCooldown": 172800,
-    "honeyReward": 5000000,
+    "itemReward": 5000000,
     "battlePointsReward": 200,
     "itemReward": {
       "ticket": 10,

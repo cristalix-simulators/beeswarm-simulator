@@ -33,7 +33,6 @@ import java.util.concurrent.TimeUnit;
 public final class AmuletManager {
     UserManager userManager;
     ItemManager itemManager;
-    Map<String, JsonElement> amuletsTypes = new HashMap<>();
 
     Cache<UUID, Amulet> newAmuletsCache = CacheBuilder.newBuilder()
             .expireAfterWrite(60, TimeUnit.SECONDS)
@@ -45,12 +44,8 @@ public final class AmuletManager {
         this.itemManager = itemManager;
 
         val files = FileUtils.listFiles(new File(BeeSwarm.CONFIG_PATH, "item/amulet"), new String[]{"json"}, true);
-
-        for (val file : files) {
-            val gsonList = GsonUtility.getGsonArray(file);
-            for (val j : gsonList)
-                amuletsTypes.put(j.getAsJsonObject().get("name").getAsString(), j);
-        }
+        for (val file : files)
+            GsonUtility.loadCacheJson(file);
 
         ModTransfer.registerChannel("bss:amulet_confirm", (p, data) -> {
             val uuid = p.getUniqueId();
@@ -66,7 +61,8 @@ public final class AmuletManager {
     }
 
     public void createAmulet(String name, User user) {
-        val amulet = GsonUtility.getGson(amuletsTypes.get(name), Amulet.class);
+        val jsonCache = GsonUtility.getJsonCache();
+        val amulet = GsonUtility.getGson(jsonCache.get(name).first(), Amulet.class);
 
         val previousAmulet = user.getAmulets().get(amulet.getAmuletType());
         if (previousAmulet == null)

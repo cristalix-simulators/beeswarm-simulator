@@ -71,8 +71,7 @@ public final class BoostItemManager implements Listener, EffectManager {
         updateStats(user, effect.getBuffs(), -1);
 
         val name = effect.getEffectName();
-        val effects = user.getEffects();
-        effects.remove(name);
+        user.getEffects().remove(name);
 
         new ModTransfer()
                 .writeString(name)
@@ -80,8 +79,7 @@ public final class BoostItemManager implements Listener, EffectManager {
     }
 
     private void updateStats(User user, Map<Stats, Double> buffs, int m) {
-        val entries = buffs.entrySet();
-        for (val e : entries)
+        for (val e : buffs.entrySet())
             user.changeStats(e.getKey(), e.getValue() * m);
     }
 
@@ -100,8 +98,9 @@ public final class BoostItemManager implements Listener, EffectManager {
                 remove(container, user);
         }
 
+        val itemName = boostItem.getName();
         for (val i : boostItems) {
-            if (i.getStop().contains(boostItem.getName()) &&
+            if (i.getStop().contains(itemName) &&
                     effects.containsKey(i.getName())) {
                 Anime.killboardMessage(player, "beeswarm.boostitem.parallelusage");
                 return;

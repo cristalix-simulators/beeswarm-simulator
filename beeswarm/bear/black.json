@@ -8,7 +8,7 @@
       "start": "start1",
       "during": "during1",
       "completion": "completion1",
-      "honeyReward": 200,
+      "itemReward": 200,
       "requirements": {
         "COLLECT_ANY_POLLEN_FROM_FIELD": {
           "sunflower": 100
@@ -20,7 +20,7 @@
       "start": "start2",
       "during": "during2",
       "completion": "completion2",
-      "honeyReward": 400,
+      "itemReward": 400,
       "requirements": {
         "COLLECT_ANY_POLLEN_FROM_FIELD": {
           "dandelion": 250

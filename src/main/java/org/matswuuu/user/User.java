@@ -11,6 +11,8 @@ import org.matswuuu.effect.EffectContainer;
 import org.matswuuu.item.AbstractItem;
 import org.matswuuu.item.amulet.Amulet;
 import org.matswuuu.mob.enemymob.EnemyMob;
+import org.matswuuu.user.badge.Badge;
+import org.matswuuu.user.badge.BadgeLevel;
 import ru.cristalix.wada.util.ModTransfer;
 
 
@@ -29,6 +31,7 @@ public class User {
     final Map<UUID, Long> cooldowns = new HashMap<>();
     final Map<UUID, EnemyMob> mobs = new HashMap<>();
     final Map<String, Quest> quests = new HashMap<>();
+    final Map<String, BadgeLevel> badges = new HashMap<>();
     final UUID uuid;
 
     double pollen = 0L;
@@ -91,9 +94,12 @@ public class User {
         new PlayerStatsChangeEvent(player, stat, value);
     }
 
-    public void completeQuests(Quest.Requirement requirement, Map<String, Double> map) {
+    public void complete(Quest.Requirement requirement, Map<String, Double> map) {
         for (val quest : quests.values())
             quest.complete(requirement, map);
+
+        for (val badge : badges.values())
+            badge.complete(requirement, map);
     }
 
     public void setCooldown(UUID key) {

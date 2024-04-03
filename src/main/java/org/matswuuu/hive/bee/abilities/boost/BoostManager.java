@@ -10,7 +10,6 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.matswuuu.events.token.PlayerCollectTokenEvent;
 import org.matswuuu.utils.annotations.Manager;
-import org.matswuuu.events.bee.PlayerCollectTokenEvent;
 import org.matswuuu.hive.bee.abilities.AbstractBoostAbility;
 import org.matswuuu.item.craftable.usable.boostitem.BoostItemManager;
 import org.matswuuu.user.User;

@@ -11,6 +11,7 @@ import net.minecraft.server.v1_12_R1.NBTTagCompound;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 import org.matswuuu.item.AbstractItem;
+import org.matswuuu.item.craftable.usable.UsableItem;
 import org.matswuuu.item.craftable.usable.repeatable.RepeatableUsableItem;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.annotations.GsonDeserializer;
@@ -22,7 +23,7 @@ import java.util.Set;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public final class JellyBeans extends AbstractItem implements RepeatableUsableItem {
+public final class JellyBeans extends AbstractItem implements UsableItem {
     int amount;
     Set<Bean> beans;
 

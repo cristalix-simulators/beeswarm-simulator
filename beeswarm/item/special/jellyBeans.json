@@ -3,7 +3,7 @@
     "name": "jelly_beans",
     "localizedName": "beeswarm.item.special.jellybeans.jellybeans.localizedname",
     "description": "",
-    "wordDescription": "Дает 50% к урону пчел на 30 секунд.",
+    "wordDescription": "",
     "amount": 4,
     "beans": [
       {

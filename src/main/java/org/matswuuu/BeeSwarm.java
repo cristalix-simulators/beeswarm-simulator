@@ -43,8 +43,7 @@ public class BeeSwarm extends JavaPlugin {
         badges,
         fireflies,
         badges,
-
-        jelly beans
+        windshrine
         magic bean
      */
 }

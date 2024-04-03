@@ -176,10 +176,10 @@ public final class FieldManager {
         double pollen = collected + fb.getValue() * stats.get(Stats.POLLEN) * stats.get(colorPollen) * percent;
         new PlayerCollectPollenEvent(player, pollen).callEvent();
 
-        user.completeQuests(COLLECT_ANY_POLLEN_FROM_FIELD, Map.of(field.getName(), pollen));
-        user.completeQuests(COLLECT_COLOR_POLLEN_FROM_FIELD, Map.of(field.getName() + fbColor, pollen));
-        user.completeQuests(COLLECT_ANY_POLLEN, Map.of("pollen", pollen));
-        user.completeQuests(COLLECT_COLOR_POLLEN, Map.of(fbColor.toString(), pollen));
+        user.complete(COLLECT_ANY_POLLEN_FROM_FIELD, Map.of(field.getName(), pollen));
+        user.complete(COLLECT_COLOR_POLLEN_FROM_FIELD, Map.of(field.getName() + fbColor, pollen));
+        user.complete(COLLECT_ANY_POLLEN, Map.of("pollen", pollen));
+        user.complete(COLLECT_COLOR_POLLEN, Map.of(fbColor.toString(), pollen));
 
         if (fb.isInfinity()) {
             user.changeHoneyAmount((long) pollen);
@@ -198,8 +198,8 @@ public final class FieldManager {
         if (fb.getGoo() != 0) {
             honey += pollen * (0.4 + stats.get(Stats.GOO));
 
-            user.completeQuests(COLLECT_GOO_FROM_FIELD, Map.of(field.getName(), pollen));
-            user.completeQuests(COLLECT_GOO, Map.of("goo", pollen));
+            user.complete(COLLECT_GOO_FROM_FIELD, Map.of(field.getName(), pollen));
+            user.complete(COLLECT_GOO, Map.of("goo", pollen));
         }
 
         double instantHoney = pollen * stats.get(Stats.INSTANT_CONVERSION);

@@ -156,9 +156,12 @@ public final class Bee {
             Set<AbstractAbility> abilities = new HashSet<>();
             val jsonCache = GsonUtility.getJsonCache();
             for (val j : jsonObject.get("abilities").getAsJsonArray()) {
-                abilities.add(jsonCache.get(j.getAsString()));
-                // todo: create map with adapters with name key
+                val pair = jsonCache.get(j.getAsString());
+                AbstractAbility ability = (AbstractAbility) GsonUtility.getGson(pair.first(), pair.second());
+
+                abilities.add(ability);
             }
+
             return new Bee(name, localizedName, color, rarity, abilities, giftedBonus,
                     gatherAmount, productionAmount, damage);
         }

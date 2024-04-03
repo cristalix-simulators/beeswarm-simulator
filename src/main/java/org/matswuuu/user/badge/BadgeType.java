@@ -1,6 +1,6 @@
-package org.matswuuu.user;
+package org.matswuuu.user.badge;
 
-public enum Badge {
+public enum BadgeType {
     CADET,
     HOTSHOT,
     ACE,
