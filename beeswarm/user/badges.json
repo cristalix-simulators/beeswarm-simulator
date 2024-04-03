@@ -9,6 +9,7 @@
           "ticket": 200
         },
         "buffsReward": {
+          "CONVERT_RATE": 0.1
         },
         "requirements": {
           "COLLECT_ANY_POLLEN_FROM_FIELD": {

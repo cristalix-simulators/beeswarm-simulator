@@ -20,8 +20,10 @@ public final class EffectTimer extends BukkitRunnable {
         for (val player : Bukkit.getOnlinePlayers()) {
             User user = player.getBungeePlayer();
 
-            val userEffects = user.getEffects();
-            for (val container : new HashSet<>(userEffects.values())) {
+            val array = user.getEffects().values().stream().toList();
+            val size = array.size();
+            for (int i = 0; i < size; i++) {
+                val container = array.get(i);
                 val effect = container.getEffect();
 
                 val current = System.currentTimeMillis();

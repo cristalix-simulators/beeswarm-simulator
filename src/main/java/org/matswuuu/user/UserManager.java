@@ -22,6 +22,7 @@ import org.matswuuu.item.craftable.usable.repeatable.RepeatableUsableItem;
 import org.matswuuu.item.craftable.usable.UsableItem;
 import org.matswuuu.mob.enemymob.EnemyMobManager;
 import org.matswuuu.structures.WorldsManager;
+import org.matswuuu.user.badge.BadgeManager;
 import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import org.matswuuu.events.PlayerBeeSwarmLoadedEvent;
@@ -43,14 +44,18 @@ public final class UserManager implements Listener {
     WorldsManager worldsManager;
     ItemManager itemManager;
     EnemyMobManager mobManager;
+    BadgeManager badgeManager;
 
     @EventHandler
     public void onAsyncPlayerJoin(AsyncPlayerJoinEvent event) {
         val player = event.getPlayer();
         val user = new User(player.getUniqueId());
+
         val mobs = user.getMobs();
         for (val mob : mobManager.createMobs())
            mobs.put(UUID.randomUUID(), mob);
+
+        user.getBadges().putAll(badgeManager.createBadges());
 
         player.setBungeePlayer(user);
         //todo: remove later

@@ -9,6 +9,7 @@ import lombok.experimental.UtilityClass;
 import lombok.val;
 import org.apache.commons.io.IOUtils;
 import org.bukkit.Bukkit;
+import org.checkerframework.checker.units.qual.C;
 import org.matswuuu.utils.annotations.GsonDeserializer;
 import org.matswuuu.user.Stats;
 import org.reflections.Reflections;
@@ -54,18 +55,22 @@ public class GsonUtility {
         gson = builder.create();
     }
 
-    public void loadCacheJson(File file) {
+    public Map<String, Pair<JsonObject, Class<?>>> loadCacheJson(File file) {
         Bukkit.getLogger().info("§ajson cache initialization: " + file.getName());
         val clazz = fileAdapters.get(file.getName().replace(".json", ""));
 
+        val map = new HashMap<String, Pair<JsonObject, Class<?>>>();
         for (val j : getGsonArray(file)) {
             val obj = j.getAsJsonObject();
-            jsonCache.put(obj.get("name").getAsString(), new Pair<>(obj, clazz));
+            map.put(obj.get("name").getAsString(), new Pair<>(obj, clazz));
         }
+
+        jsonCache.putAll(map);
+        return map;
     }
 
-    public void loadCacheJson(String fileName) {
-        loadCacheJson(new File(fileName));
+    public Map<String, Pair<JsonObject, Class<?>>> loadCacheJson(String fileName) {
+        return loadCacheJson(new File(CONFIG_PATH, fileName));
     }
 
     public String readJson(File file) {

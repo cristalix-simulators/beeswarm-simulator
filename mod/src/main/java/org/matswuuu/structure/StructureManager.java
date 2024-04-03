@@ -4,6 +4,7 @@ import dev.xdark.clientapi.event.lifecycle.GameLoop;
 import dev.xdark.clientapi.math.AxisAlignedBB;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 import lombok.val;
 import org.matswuuu.hud.BindManager;
 import ru.cristalix.enginex.Enginex;
@@ -19,12 +20,12 @@ import ru.cristalix.enginex.util.V3;
 
 import java.util.*;
 
-@FieldDefaults(level = AccessLevel.PRIVATE)
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class StructureManager {
-    final Map<String, Map<UUID, AxisAlignedBB>> aabbs = new HashMap<>();
-    final AbstractElement text = new Text("Нажмите §lB §rдля использования")
+    Map<String, Map<UUID, AxisAlignedBB>> aabbs = new HashMap<>();
+    AbstractElement text = new Text("Нажмите §lB §rдля использования")
             .setOriginAndAlign(Relative.CENTER);
-    final AbstractElement element = new CarvedRectangle(5, 1)
+    AbstractElement element = new CarvedRectangle(5, 1)
             .setSize(new V3(340, 50))
             .setPos(new V3(0, 65))
             .setColor(Palette.GREY_DARK.alpha(0.7))
@@ -32,6 +33,7 @@ public class StructureManager {
             .addChild(text)
             .setEnabled(false);
 
+    @NonFinal
     boolean enabled;
 
     public StructureManager(WorldsManager worldsManager, BindManager bindManager) {
