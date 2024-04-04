@@ -1,30 +1,26 @@
 package org.matswuuu.user.badge;
 
-import com.google.gson.JsonObject;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
-import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import org.apache.commons.io.FileUtils;
-import org.matswuuu.BeeSwarm;
-import org.matswuuu.item.shopitem.ShopItem;
-import org.matswuuu.shop.Shop;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.matswuuu.events.PlayerBeeSwarmLoadedEvent;
+import org.matswuuu.user.User;
 import org.matswuuu.utils.GsonUtility;
-import org.matswuuu.utils.Pair;
 import org.matswuuu.utils.annotations.Manager;
+import ru.cristalix.wada.util.ModTransfer;
 
-import java.io.File;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
 
 @Manager
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class BadgeManager {
+public class BadgeManager implements Listener {
     Map<String, Badge> badges = new HashMap<>();
 
     @Inject
@@ -45,5 +41,35 @@ public class BadgeManager {
         }
 
         return map;
+    }
+
+    @EventHandler
+    public void onPlayerBeeSwarmLoaded(PlayerBeeSwarmLoadedEvent event) {
+        val player = event.getPlayer();
+        User user = player.getBungeePlayer();
+
+        val outData = new ModTransfer();
+        for (val e : user.getBadges().entrySet()) {
+            val name = e.getKey();
+            val badge = badges.get(name);
+            val badgeLevel = e.getValue();
+            val levels = badge.levels();
+            val requirement = badgeLevel.getRequirement();
+
+            outData.writeString(name)
+                    .writeString(badge.localizedName())
+                    .writeString(requirement.first().name())
+                    .writeString(badgeLevel.getRequirement().first().name())
+                    .writeInt(levels.size());
+
+            for (val level : levels) {
+                val value = GsonUtility.getBuffsMap(level.getAsJsonObject().get("buff"))
+                        .values().stream().toList().getFirst();
+
+                outData.writeDouble(value);
+            }
+        }
+
+        outData.send("bss:add_badge", player);
     }
 }

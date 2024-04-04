@@ -10,30 +10,38 @@ import lombok.experimental.NonFinal;
 import org.matswuuu.bear.Quest;
 import org.matswuuu.user.Stats;
 import org.matswuuu.utils.GsonUtility;
+import org.matswuuu.utils.Pair;
 import org.matswuuu.utils.annotations.GsonDeserializer;
 
 import java.lang.reflect.Type;
-import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.Map;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor
 public class BadgeLevel {
     Badge.BadgeType type;
-    Map<String, Integer> itemReward;
-    Map<Stats, Double> buffs;
-    Map<Quest.Requirement, Map<String, Double>> requirements;
-    Map<Quest.Requirement, Map<String, Double>> completed = new HashMap<>();
+    int tickets;
+    Map<Stats, Double> buff;
+    Pair<Quest.Requirement, Map<String, Double>> requirement;
+    Pair<Quest.Requirement, Map<String, Double>> completed;
 
     @NonFinal
     Quest.State state = Quest.State.IN_PROGRESS;
 
-    public void complete(Quest.Requirement requirement, Map<String, Double> map) {
-        if (!completed.containsKey(requirement) || (state != Quest.State.IN_PROGRESS)) return;
+    public BadgeLevel(Badge.BadgeType type, int tickets, Map<Stats, Double> buff, Pair<Quest.Requirement, Map<String, Double>> requirement) {
+        this.type = type;
+        this.tickets = tickets;
+        this.buff = buff;
+        this.requirement = requirement;
 
-        val completedMap = completed.get(requirement);
+        completed = new Pair<>(requirement.first(), new HashMap<>());
+    }
+
+    public void complete(Quest.Requirement requirement, Map<String, Double> map) {
+        if ((completed.first() != requirement) || (state != Quest.State.IN_PROGRESS)) return;
+
+        val completedMap = completed.second();
         for (val e : map.entrySet())
             completedMap.merge(e.getKey(), e.getValue(), Double::sum);
 
@@ -41,21 +49,19 @@ public class BadgeLevel {
     }
 
     private Quest.State checkCompletion() {
-        for (val requirementEntry : requirements.entrySet()) {
-            val requirementMap = requirementEntry.getValue();
-            val completedMap = completed.get(requirementEntry.getKey());
+        val requirementMap = requirement.second();
+        val completedMap = completed.second();
 
-            for (val e : requirementMap.entrySet()) {
-                val key = e.getKey();
-                if (!completedMap.containsKey(key) ||
-                        (completedMap.get(key) < e.getValue())) return Quest.State.COMPLETED;
-            }
+        for (val e : requirementMap.entrySet()) {
+            val key = e.getKey();
+            if (!completedMap.containsKey(key) ||
+                    (completedMap.get(key) < e.getValue())) return Quest.State.COMPLETED;
         }
 
         return Quest.State.IN_PROGRESS;
     }
 
-    @GsonDeserializer(clazz = Badge.class, files = {"badges"})
+    @GsonDeserializer(clazz = BadgeLevel.class, files = {"badges"})
     public static class Deserializer implements JsonDeserializer<BadgeLevel> {
         @Override
         public BadgeLevel deserialize(JsonElement json, Type type,
@@ -64,19 +70,19 @@ public class BadgeLevel {
 
             val badgeType = Badge.BadgeType.valueOf(
                     jsonObject.get("type").getAsString());
-            val itemReward = GsonUtility.getItemMap(jsonObject.get("itemReward"));
-            val buffs = GsonUtility.getBuffsMap(jsonObject.get("buffsReward"));
+            val tickets = jsonObject.get("tickets").getAsInt();
+            val buff = GsonUtility.getBuffsMap(jsonObject.get("buff"));
 
-            val requirements = new EnumMap<Quest.Requirement, Map<String, Double>>(Quest.Requirement.class);
-            for (val e : jsonObject.get("requirements").getAsJsonObject().entrySet()) {
-                val requirement = Quest.Requirement.valueOf(e.getKey());
-                Map<String, Double> map = GsonUtility.getGson(e.getValue(),
+            val requirementEntry = jsonObject.get("requirement").getAsJsonObject()
+                    .entrySet().stream().toList().getFirst();
+
+            val r = Quest.Requirement.valueOf(requirementEntry.getKey());
+            Map<String, Double> map = GsonUtility.getGsonMap(requirementEntry.getValue(),
                         new TypeToken<Map<String, Double>>() {}.getType());
 
-                requirements.put(requirement, map);
-            }
+            val requirement = new Pair<>(r, map);
 
-            return new BadgeLevel(badgeType, itemReward, buffs, requirements);
+            return new BadgeLevel(badgeType, tickets, buff, requirement);
         }
     }
 }

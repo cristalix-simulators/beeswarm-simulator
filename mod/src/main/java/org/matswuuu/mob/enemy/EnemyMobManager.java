@@ -23,7 +23,7 @@ public class EnemyMobManager {
         this.beeManager = beeManager;
 
         Enginex.registerEvent(GameLoop.class, event -> {
-            for (val mob : mobs.values()) {
+            for (val mob : new HashSet<>(mobs.values())) {
                 if (mob.getHealth() <= 0) {
                     new ModTransfer()
                             .writeUUID(mob.getUuid())

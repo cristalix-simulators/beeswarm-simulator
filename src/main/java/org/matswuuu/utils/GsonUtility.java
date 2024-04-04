@@ -9,7 +9,6 @@ import lombok.experimental.UtilityClass;
 import lombok.val;
 import org.apache.commons.io.IOUtils;
 import org.bukkit.Bukkit;
-import org.checkerframework.checker.units.qual.C;
 import org.matswuuu.utils.annotations.GsonDeserializer;
 import org.matswuuu.user.Stats;
 import org.reflections.Reflections;
@@ -55,7 +54,7 @@ public class GsonUtility {
         gson = builder.create();
     }
 
-    public Map<String, Pair<JsonObject, Class<?>>> loadCacheJson(File file) {
+    public void loadCacheJson(File file) {
         Bukkit.getLogger().info("§ajson cache initialization: " + file.getName());
         val clazz = fileAdapters.get(file.getName().replace(".json", ""));
 
@@ -66,11 +65,10 @@ public class GsonUtility {
         }
 
         jsonCache.putAll(map);
-        return map;
     }
 
-    public Map<String, Pair<JsonObject, Class<?>>> loadCacheJson(String fileName) {
-        return loadCacheJson(new File(CONFIG_PATH, fileName));
+    public void loadCacheJson(String fileName) {
+        loadCacheJson(new File(CONFIG_PATH, fileName));
     }
 
     public String readJson(File file) {
@@ -90,12 +88,16 @@ public class GsonUtility {
         return readJsonObject(new File(CONFIG_PATH, fileName));
     }
 
-    public <K, V> Map<K, V> getGson(JsonElement json, Type type) {
+    public <K, V> Map<K, V> getGsonMap(JsonElement json, Type type) {
         return gson.fromJson(json, type);
     }
 
-    public <T> T getGson(JsonElement json, Class<T> tClass) {
-        return gson.fromJson(json, tClass);
+    public <K, V> Pair<K, V> getGsonPair(JsonElement json, Type type) {
+        return gson.fromJson(json, type);
+    }
+
+    public <T> T getGson(JsonElement json, Class<T> clazz) {
+        return gson.fromJson(json, clazz);
     }
 
     @SuppressWarnings("unchecked")
@@ -124,7 +126,7 @@ public class GsonUtility {
     }
 
     public Map<String, Integer> getItemMap(JsonElement json) {
-        Map<String, Integer> shopCost = GsonUtility.getGson(json,
+        Map<String, Integer> shopCost = GsonUtility.getGsonMap(json,
                 new TypeToken<Map<String, Integer>>(){}.getType());
         return shopCost == null ? new HashMap<>() : shopCost;
     }

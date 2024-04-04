@@ -42,9 +42,9 @@ public final class Amulet extends AbstractItem {
             val wordDescription = jsonObject.get("wordDescription").getAsString();
 
             val amuletType = jsonObject.get("type").getAsString();
-            Map<Stats, double[]> possibleGuaranteedBuffs = GsonUtility.getGson(jsonObject.get("guaranteedBuffs"),
+            Map<Stats, double[]> possibleGuaranteedBuffs = GsonUtility.getGsonMap(jsonObject.get("guaranteedBuffs"),
                     new TypeToken<EnumMap<Stats, double[]>>(){}.getType());
-            Map<Stats, double[]> possibleBuffs = GsonUtility.getGson(jsonObject.get("buffs"),
+            Map<Stats, double[]> possibleBuffs = GsonUtility.getGsonMap(jsonObject.get("buffs"),
                     new TypeToken<EnumMap<Stats, double[]>>(){}.getType());
 
             val buffs = new EnumMap<Stats, Double>(Stats.class);

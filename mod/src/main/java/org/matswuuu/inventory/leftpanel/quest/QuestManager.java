@@ -1,4 +1,4 @@
-package org.matswuuu.inventory.quest;
+package org.matswuuu.inventory.leftpanel.quest;
 
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;

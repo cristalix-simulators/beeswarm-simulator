@@ -28,22 +28,26 @@ public class InventoryScreen extends GuiScreen {
             .setOriginAndAlign(Relative.BOTTOM_LEFT)
             .setEnabled(false);
 
-    VerticalScrollView<?> scrollView = (VerticalScrollView<?>) new VerticalScrollView<>()
-            .setDisableBarOnInactive(true)
-            .setSize(new V3(600, 400))
-            .setPos(new V3(10, 10))
-            .setColor(Palette.GREY_MIDDLE.alpha(0.5))
-            .setOriginAndAlign(Relative.TOP);;
+    Flex flex = new Flex(LayoutPriority.HORIZONTAL, 600, 10);
+
     CarvedRectangle statsBgRectangle = (CarvedRectangle) new CarvedRectangle(2)
             .setPos(new V3(-50, 10))
             .setSize(new V3(500, 900))
             .setColor(Palette.GREY_DARK.alpha(0.3))
-            .setOriginAndAlign(Relative.RIGHT);;
+            .setOriginAndAlign(Relative.RIGHT);
 
     public InventoryScreen() {
         val label = new Text("Инвентарь")
                 .setPos(new V3(0, -30))
                 .setOriginAndAlign(Relative.TOP_LEFT);
+
+        val scrollView = (VerticalScrollView<?>) new VerticalScrollView<>()
+                .setDisableBarOnInactive(true)
+                .setSize(new V3(600, 400))
+                .setPos(new V3(10, 10))
+                .setColor(Palette.GREY_MIDDLE.alpha(0.5))
+                .setOriginAndAlign(Relative.TOP)
+                .addChild(flex);
 
         val inventoryBgRectangle = new CarvedRectangle(2)
                 .setSize(new V3(635, 420))
@@ -65,12 +69,9 @@ public class InventoryScreen extends GuiScreen {
     }
 
     public void open(List<InventoryItem> items, Text text) {
-        val flex = new Flex(LayoutPriority.HORIZONTAL, 600, 10);
+        flex.clearChilds();
         for (val item : items)
             flex.addChild(createItemRect(item));
-
-        scrollView.clearChilds();
-        scrollView.addChild(flex);
 
         statsBgRectangle.clearChilds();
         statsBgRectangle.addChild(text);

@@ -1,6 +1,7 @@
-package org.matswuuu.inventory.badges;
+package org.matswuuu.screens.badges;
 
 import lombok.AccessLevel;
+import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import ru.cristalix.enginex.element.*;
@@ -8,9 +9,9 @@ import ru.cristalix.enginex.util.Palette;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.V3;
 
-import java.util.ArrayList;
 import java.util.List;
 
+@Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class BadgeElement extends CarvedRectangle {
     ProgressBar progressBar = (ProgressBar) new ProgressBar()
@@ -19,15 +20,17 @@ public class BadgeElement extends CarvedRectangle {
             .setPos(new V3(0, -15))
             .setOriginAndAlign(Relative.BOTTOM);
 
-    public BadgeElement(String badgeName, String stats, List<Integer> buffValues) {
+    public BadgeElement(String localizedName, String statLocalizedName, List<Double> values) {
         super(5, 0);
+        setSize(new V3(400, 150));
+        setColor(Palette.BLACK.alpha(0.62));
 
-        val badgeNameText = new Text(badgeName)
+        val badgeNameText = new Text(localizedName)
                 .setLineHeight(24.0)
                 .setPos(new V3(20, 20))
                 .setOriginAndAlign(Relative.TOP_LEFT);
 
-        val statsText = new Text(stats)
+        val statNameText = new Text(statLocalizedName)
                 .setLineHeight(24.0)
                 .setPos(new V3(-20, 0))
                 .setOriginAndAlign(Relative.RIGHT);
@@ -35,15 +38,13 @@ public class BadgeElement extends CarvedRectangle {
         val layout = new HorizontalLayout(10)
                 .setPos(new V3(10, 50))
                 .setOriginAndAlign(Relative.TOP_LEFT);
-        for (val value : buffValues)
+        for (val value : values)
             layout.addChild(createBuffRectangle(value));
 
-        setSize(new V3(400, 150));
-        setColor(Palette.BLACK.alpha(0.62));
-        addChild(progressBar, badgeNameText, statsText, layout);
+        addChild(progressBar, badgeNameText, statNameText, layout);
     }
 
-    private AbstractElement createBuffRectangle(int value) {
+    private AbstractElement createBuffRectangle(double value) {
         val text = new Text(String.valueOf(value))
                 .setOriginAndAlign(Relative.CENTER);
 

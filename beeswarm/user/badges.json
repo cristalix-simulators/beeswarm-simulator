@@ -5,13 +5,11 @@
     "levels": [
       {
         "type": "CADET",
-        "itemReward": {
-          "ticket": 200
-        },
-        "buffsReward": {
+        "tickets": 200,
+        "buff": {
           "CONVERT_RATE": 0.1
         },
-        "requirements": {
+        "requirement": {
           "COLLECT_ANY_POLLEN_FROM_FIELD": {
             "sunflower": 100
           }

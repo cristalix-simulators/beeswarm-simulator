@@ -11,6 +11,7 @@ import lombok.val;
 import org.lwjgl.input.Keyboard;
 import org.matswuuu.hud.selection.Selection;
 import org.matswuuu.inventory.InventoryManager;
+import org.matswuuu.screens.badges.BadgesManager;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.CarvedRectangle;
 import ru.cristalix.enginex.element.Text;
@@ -28,6 +29,7 @@ import java.util.UUID;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class BindManager {
     final InventoryManager inventoryManager;
+    final BadgesManager badgesManager = new BadgesManager();
     Selection worldSelection;
 
     UUID structureUuid;
@@ -39,11 +41,18 @@ public class BindManager {
 
         Enginex.registerEvent(KeyPress.class, event -> {
             switch (event.getKey()) {
-                case Keyboard.KEY_1:
-                    new ModTransfer().send("bss:place_sprinkler");
+                case Keyboard.KEY_1: // quests
                     break;
-                case Keyboard.KEY_2:
+                case Keyboard.KEY_2: // badges
+                    badgesManager.open();
+                    break;
+                case Keyboard.KEY_3:
                     worldSelection.open();
+                    break;
+                case Keyboard.KEY_4: // stats
+                    break;
+                case Keyboard.KEY_5:
+                    new ModTransfer().send("bss:place_sprinkler");
                     break;
                 case Keyboard.KEY_E:
                     openInventory();

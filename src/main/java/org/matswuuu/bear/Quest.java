@@ -89,7 +89,7 @@ public class Quest {
             val requirements = new EnumMap<Requirement, Map<String, Double>>(Requirement.class);
             for (val e : jsonObject.get("requirements").getAsJsonObject().entrySet()) {
                 val requirement = Requirement.valueOf(e.getKey());
-                Map<String, Double> map = GsonUtility.getGson(e.getValue(),
+                Map<String, Double> map = GsonUtility.getGsonMap(e.getValue(),
                         new TypeToken<Map<String, Double>>(){}.getType());
 
                 requirements.put(requirement, map);

@@ -4,7 +4,7 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import org.matswuuu.inventory.quest.QuestManager;
+import org.matswuuu.inventory.leftpanel.quest.QuestManager;
 import org.matswuuu.inventory.stats.StatsManager;
 import ru.cristalix.enginex.element.Text;
 import ru.cristalix.enginex.util.ModTransfer;
