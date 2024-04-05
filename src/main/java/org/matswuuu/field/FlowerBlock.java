@@ -55,8 +55,10 @@ public class FlowerBlock {
         val state = block.getState();
         val data = state.getRawData();
 
-        if (data == color.getIds()[0]) block.setType(Material.GRASS);
-        else state.setRawData((byte) (data - 1));
+        if (data == color.getIds()[0])
+            block.setType(Material.GRASS);
+        else
+            state.setRawData((byte) (data - 1));
 
         state.update();
     }

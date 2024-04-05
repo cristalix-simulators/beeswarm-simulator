@@ -61,15 +61,24 @@ public class Quest {
         FINISHED
     }
 
+    @Getter
+    @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+    @AllArgsConstructor
     public enum Requirement {
-        COLLECT_ANY_POLLEN_FROM_FIELD, // field: amount
-        COLLECT_COLOR_POLLEN_FROM_FIELD, // fieldCOLOR: amount
-        COLLECT_GOO_FROM_FIELD, // field: amount
-        COLLECT_ANY_POLLEN, // POLLEN: amount
-        COLLECT_COLOR_POLLEN, // color: amount
-        COLLECT_GOO, // GOO: amount
+        COLLECT_ANY_POLLEN_FROM_FIELD("beeswarm.quest.collectanypollenfromfield.template"),
+        COLLECT_RED_POLLEN_FROM_FIELD("beeswarm.quest.collectredpollenfromfield.template"),
+        COLLECT_BLUE_POLLEN_FROM_FIELD("beeswarm.quest.collectbluepollenfromfield.template"),
+        COLLECT_WHITE_POLLEN_FROM_FIELD("beeswarm.quest.collectwhitepollenfromfield.template"),
+        COLLECT_GOO_FROM_FIELD("beeswarm.quest.collectgoofromfield.template"),
+        COLLECT_ANY_POLLEN("beeswarm.quest.collectanypollen.template"),
+        COLLECT_RED_POLLEN("beeswarm.quest.collectredpollen.template"),
+        COLLECT_BLUE_POLLEN("beeswarm.quest.collectbluepollen.template"),
+        COLLECT_WHITE_POLLEN("beeswarm.quest.collectwhitepollen.template"),
+        COLLECT_GOO("beeswarm.quest.collectgoo.template"),
 
-        KILL_MOB
+        KILL_MOB("beeswarm.quest.killmob.template");
+
+        String template;
     }
 
     @GsonDeserializer(clazz = Quest.class, files = {"quest"})

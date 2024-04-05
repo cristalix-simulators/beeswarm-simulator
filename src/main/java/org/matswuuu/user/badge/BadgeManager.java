@@ -11,11 +11,13 @@ import org.matswuuu.events.PlayerBeeSwarmLoadedEvent;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.annotations.Manager;
+import ru.cristalix.core.i18n.I18n;
 import ru.cristalix.wada.util.ModTransfer;
 
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 @Manager
 @Singleton
@@ -54,22 +56,31 @@ public class BadgeManager implements Listener {
             val badge = badges.get(name);
             val badgeLevel = e.getValue();
             val levels = badge.levels();
-            val requirement = badgeLevel.getRequirement();
+            val pair = badgeLevel.getRequirement().getSecond();
+            val value = pair.getSecond();
+            val requirementType = badgeLevel.getRequirement().getFirst();
+
+            Object[] args;
+            if (pair.getFirst().isEmpty()) // single value
+                args = new Object[]{value};
+            else
+                args = new Object[]{pair.getFirst(), value};
 
             outData.writeString(name)
                     .writeString(badge.localizedName())
-                    .writeString(requirement.first().name())
-                    .writeString(badgeLevel.getRequirement().first().name())
+                    .writeString(I18n.of(requirementType.getTemplate(), args))
+                    .writeDouble(value)
+                    .writeDouble(badgeLevel.getCompleted().getSecond().getSecond())
                     .writeInt(levels.size());
 
             for (val level : levels) {
-                val value = GsonUtility.getBuffsMap(level.getAsJsonObject().get("buff"))
+                val v = GsonUtility.getBuffsMap(level.getAsJsonObject().get("buff"))
                         .values().stream().toList().getFirst();
 
-                outData.writeDouble(value);
+                outData.writeDouble(v);
             }
         }
 
-        outData.send("bss:add_badge", player);
+        outData.send("bss:add_badges", player);
     }
 }

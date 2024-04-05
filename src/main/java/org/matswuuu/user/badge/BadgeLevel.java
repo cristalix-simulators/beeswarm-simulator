@@ -23,42 +23,39 @@ public class BadgeLevel {
     Badge.BadgeType type;
     int tickets;
     Map<Stats, Double> buff;
-    Pair<Quest.Requirement, Map<String, Double>> requirement;
-    Pair<Quest.Requirement, Map<String, Double>> completed;
+    Pair<Quest.Requirement, Pair<String, Double>> requirement;
+    Pair<Quest.Requirement, Pair<String, Double>> completed;
 
     @NonFinal
     Quest.State state = Quest.State.IN_PROGRESS;
 
-    public BadgeLevel(Badge.BadgeType type, int tickets, Map<Stats, Double> buff, Pair<Quest.Requirement, Map<String, Double>> requirement) {
+    public BadgeLevel(Badge.BadgeType type, int tickets, Map<Stats, Double> buff,
+                      Pair<Quest.Requirement, Pair<String, Double>> requirement) {
         this.type = type;
         this.tickets = tickets;
         this.buff = buff;
         this.requirement = requirement;
 
-        completed = new Pair<>(requirement.first(), new HashMap<>());
+        completed = new Pair<>(requirement.getFirst(),
+                new Pair<>(requirement.getSecond().getFirst(), 0.0));
     }
 
     public void complete(Quest.Requirement requirement, Map<String, Double> map) {
-        if ((completed.first() != requirement) || (state != Quest.State.IN_PROGRESS)) return;
+        if ((completed.getFirst() != requirement) || (state != Quest.State.IN_PROGRESS)) return;
 
-        val completedMap = completed.second();
-        for (val e : map.entrySet())
-            completedMap.merge(e.getKey(), e.getValue(), Double::sum);
+        val completedPair = completed.getSecond();
+        for (val v : map.values())
+            completedPair.merge(v, Double::sum);
 
         state = checkCompletion();
     }
 
     private Quest.State checkCompletion() {
-        val requirementMap = requirement.second();
-        val completedMap = completed.second();
+        val requirementPair = requirement.getSecond();
+        val completedPair = completed.getSecond();
 
-        for (val e : requirementMap.entrySet()) {
-            val key = e.getKey();
-            if (!completedMap.containsKey(key) ||
-                    (completedMap.get(key) < e.getValue())) return Quest.State.COMPLETED;
-        }
-
-        return Quest.State.IN_PROGRESS;
+        return completedPair.getSecond() < requirementPair.getSecond() ?
+                Quest.State.COMPLETED : Quest.State.IN_PROGRESS;
     }
 
     @GsonDeserializer(clazz = BadgeLevel.class, files = {"badges"})
@@ -77,10 +74,10 @@ public class BadgeLevel {
                     .entrySet().stream().toList().getFirst();
 
             val r = Quest.Requirement.valueOf(requirementEntry.getKey());
-            Map<String, Double> map = GsonUtility.getGsonMap(requirementEntry.getValue(),
-                        new TypeToken<Map<String, Double>>() {}.getType());
+            Pair<String, Double> pair = GsonUtility.getGsonPair(requirementEntry.getValue(),
+                        new TypeToken<Pair<String, Double>>(){}.getType());
 
-            val requirement = new Pair<>(r, map);
+            val requirement = new Pair<>(r, pair);
 
             return new BadgeLevel(badgeType, tickets, buff, requirement);
         }

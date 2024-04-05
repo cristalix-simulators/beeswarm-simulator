@@ -40,15 +40,15 @@ public class BearManager {
         for (val file : files) {
             val gson = GsonUtility.getGson(file, Bear.class);
             createNpc(gson);
-            bears.put(gson.getName(), gson);
+            bears.put(gson.name(), gson);
         }
     }
 
     private void createNpc(Bear bear) {
         val npcModule = Wada.get().getFlexibleNPCManager();
         val npc = npcModule.npcBuilder()
-                .name(bear.getName())
-                .location(bear.getLoc())
+                .name(bear.name())
+                .location(bear.loc())
                 .onPlayerRightClick(p -> npcClick(p, bear))
                 .build();
         npcModule.addNpc(npc);
@@ -56,19 +56,23 @@ public class BearManager {
 
     private void npcClick(Player player, Bear bear) {
         User user = player.getBungeePlayer();
-        val quest = user.getQuests().get(bear.getName());
+        val quest = user.getQuests().get(bear.name());
 
-        val questsNames = new ArrayList<>(bear.getQuests().keySet());
+        val questsNames = new ArrayList<>(bear.quests().keySet());
 
-        if (quest == null) startQuest(player, bear, 0);
-        else if (quest.getState() == Quest.State.FINISHED) startQuest(player, bear, questsNames.indexOf(quest.getName()) + 1);
-        else if (quest.getState() == Quest.State.COMPLETED) endQuest(player, quest);
-        else showDuring(player, quest);
+        if (quest == null)
+            startQuest(player, bear, 0);
+        else if (quest.getState() == Quest.State.FINISHED)
+            startQuest(player, bear, questsNames.indexOf(quest.getName()) + 1);
+        else if (quest.getState() == Quest.State.COMPLETED)
+            endQuest(player, quest);
+        else
+            showDuring(player, quest);
     }
 
     private void startQuest(Player player, Bear bear, int index) {
         User user = player.getBungeePlayer();
-        val quests = new ArrayList<>(bear.getQuests().values());
+        val quests = new ArrayList<>(bear.quests().values());
         val quest = GsonUtility.getGson(quests.get(index), Quest.class);
 
         val dialog = dialogModule.dialogBuilder()
@@ -79,7 +83,7 @@ public class BearManager {
                 .build();
         dialog.send(player);
 
-        user.getQuests().put(bear.getName(), quest);
+        user.getQuests().put(bear.name(), quest);
     }
 
     private void endQuest(Player player, Quest quest) {

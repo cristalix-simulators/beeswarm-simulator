@@ -2,8 +2,10 @@ package org.matswuuu.screens.badges;
 
 import lombok.AccessLevel;
 import lombok.Getter;
+import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import org.matswuuu.utils.Utils;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.util.Palette;
 import ru.cristalix.enginex.util.Relative;
@@ -12,18 +14,28 @@ import ru.cristalix.enginex.util.V3;
 import java.util.List;
 
 @Getter
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@FieldDefaults(level = AccessLevel.PRIVATE)
 public class BadgeElement extends CarvedRectangle {
-    ProgressBar progressBar = (ProgressBar) new ProgressBar()
+    final ProgressBar progressBar = (ProgressBar) new ProgressBar()
             .setColor(Palette.GREEN_LIGHT)
             .setSize(new V3(380, 30))
             .setPos(new V3(0, -15))
             .setOriginAndAlign(Relative.BOTTOM);
+    final double required;
 
-    public BadgeElement(String localizedName, String statLocalizedName, List<Double> values) {
+    @Setter
+    double completed;
+
+    public BadgeElement(String localizedName, String statLocalizedName, List<Double> values,
+                        double required, double completed) {
         super(5, 0);
+        this.completed = completed;
+        this.required = required;
+
         setSize(new V3(400, 150));
         setColor(Palette.BLACK.alpha(0.62));
+
+        update(completed);
 
         val badgeNameText = new Text(localizedName)
                 .setLineHeight(24.0)
@@ -52,5 +64,10 @@ public class BadgeElement extends CarvedRectangle {
                 .setSize(new V3(40, 30))
                 .setColor(Palette.BLUE_LIGHT)
                 .addChild(text);
+    }
+
+    public void update(double completed) {
+        progressBar.setText(Utils.format(completed) + "/" + Utils.format(required));
+        progressBar.setProgress(completed / required);
     }
 }

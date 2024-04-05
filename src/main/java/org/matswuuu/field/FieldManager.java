@@ -13,6 +13,7 @@ import org.bukkit.block.Block;
 import org.bukkit.craftbukkit.v1_12_R1.CraftWorld;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.matswuuu.bear.Quest;
 import org.matswuuu.events.PlayerCollectPollenEvent;
 import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.utils.annotations.RepeatingTask;
@@ -153,18 +154,26 @@ public final class FieldManager {
 
         Stats colorPollen;
         Stats instantColorPollen;
+        Quest.Requirement fieldRequirementColorPollen;
+        Quest.Requirement requirementColorPollen;
         switch (fbColor) {
             case RED -> {
                 colorPollen = Stats.RED_POLLEN;
                 instantColorPollen = Stats.INSTANT_RED_CONVERSION;
+                fieldRequirementColorPollen = COLLECT_RED_POLLEN_FROM_FIELD;
+                requirementColorPollen = COLLECT_RED_POLLEN;
             }
             case BLUE -> {
                 colorPollen = Stats.BLUE_POLLEN;
                 instantColorPollen = Stats.INSTANT_BLUE_CONVERSION;
+                fieldRequirementColorPollen = COLLECT_BLUE_POLLEN_FROM_FIELD;
+                requirementColorPollen = COLLECT_BLUE_POLLEN;
             }
             case WHITE -> {
                 colorPollen = Stats.WHITE_POLLEN;
                 instantColorPollen = Stats.INSTANT_WHITE_CONVERSION;
+                fieldRequirementColorPollen = COLLECT_WHITE_POLLEN_FROM_FIELD;
+                requirementColorPollen = COLLECT_WHITE_POLLEN;
             }
             default -> throw new RuntimeException("should not get here");
         }
@@ -176,10 +185,11 @@ public final class FieldManager {
         double pollen = collected + fb.getValue() * stats.get(Stats.POLLEN) * stats.get(colorPollen) * percent;
         new PlayerCollectPollenEvent(player, pollen).callEvent();
 
-        user.complete(COLLECT_ANY_POLLEN_FROM_FIELD, Map.of(field.getName(), pollen));
-        user.complete(COLLECT_COLOR_POLLEN_FROM_FIELD, Map.of(field.getName() + fbColor, pollen));
-        user.complete(COLLECT_ANY_POLLEN, Map.of("pollen", pollen));
-        user.complete(COLLECT_COLOR_POLLEN, Map.of(fbColor.toString(), pollen));
+        val fieldName = field.getName();
+        user.complete(fieldRequirementColorPollen, Map.of(fieldName, pollen));
+        user.complete(COLLECT_ANY_POLLEN_FROM_FIELD, Map.of(fieldName, pollen));
+        user.complete(COLLECT_ANY_POLLEN, Map.of("", pollen));
+        user.complete(requirementColorPollen, Map.of("", pollen));
 
         if (fb.isInfinity()) {
             user.changeHoneyAmount((long) pollen);
@@ -199,7 +209,7 @@ public final class FieldManager {
             honey += pollen * (0.4 + stats.get(Stats.GOO));
 
             user.complete(COLLECT_GOO_FROM_FIELD, Map.of(field.getName(), pollen));
-            user.complete(COLLECT_GOO, Map.of("goo", pollen));
+            user.complete(COLLECT_GOO, Map.of("", pollen));
         }
 
         double instantHoney = pollen * stats.get(Stats.INSTANT_CONVERSION);

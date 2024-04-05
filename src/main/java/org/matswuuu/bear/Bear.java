@@ -16,19 +16,15 @@ import org.matswuuu.utils.annotations.GsonDeserializer;
 import java.lang.reflect.Type;
 import java.util.*;
 
-@Getter
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor
-public class Bear {
-    String name;
-    Location loc;
-    Map<String, JsonElement> quests;
+public record Bear(String name,
+                   Location loc,
+                   Map<String, JsonElement> quests) {
 
     @GsonDeserializer(clazz = Bear.class, files = {"black"})
     public static class Deserializer implements JsonDeserializer<Bear> {
         @Override
         public Bear deserialize(JsonElement json, Type type,
-                                   JsonDeserializationContext context) {
+                                JsonDeserializationContext context) {
             val jsonObject = json.getAsJsonObject();
 
             val name = jsonObject.get("name").getAsString();

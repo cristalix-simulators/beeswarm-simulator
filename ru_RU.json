@@ -189,4 +189,16 @@
   "beeswarm.bee.type.music.localizedname": "музыкальная",
   "beeswarm.bee.type.ninja.localizedname": "ниндзя",
   "beeswarm.bee.type.shy.localizedname": "застенчивая",
+
+  "beeswarm.quest.collectanypollenfromfield.template": "соберите %d пыльцы с %s поля",
+  "beeswarm.quest.collectredpollenfromfield.template": "соберите %d красной пыльцы с %s поля",
+  "beeswarm.quest.collectbluepollenfromfield.template": "соберите %d синей пыльцы с %s поля",
+  "beeswarm.quest.collectwhitepollenfromfield.template": "соберите %d белой пыльцы с %s поля",
+  "beeswarm.quest.collectgoofromfield.template": "соберите %d липкой слизи с %s поля",
+  "beeswarm.quest.collectanypollen.template": "соберите %d пыльцы",
+  "beeswarm.quest.collectredpollen.template": "соберите %d красной пыльцы",
+  "beeswarm.quest.collectbluepollen.template": "соберите %d синей пыльцы",
+  "beeswarm.quest.collectwhitepollen.template": "соберите %d белой пыльцы",
+  "beeswarm.quest.collectgoo.template": "соберите %d липкой слизи",
+  "beeswarm.quest.killmob.template": "todo...",
 }
