@@ -11,7 +11,7 @@ import lombok.val;
 import org.lwjgl.input.Keyboard;
 import org.matswuuu.hud.selection.Selection;
 import org.matswuuu.inventory.InventoryManager;
-import org.matswuuu.screens.badges.BadgesManager;
+import org.matswuuu.screens.badges.BadgeManager;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.CarvedRectangle;
 import ru.cristalix.enginex.element.Text;
@@ -29,7 +29,7 @@ import java.util.UUID;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class BindManager {
     final InventoryManager inventoryManager;
-    final BadgesManager badgesManager = new BadgesManager();
+    final BadgeManager badgeManager = new BadgeManager();
     Selection worldSelection;
 
     UUID structureUuid;
@@ -44,7 +44,7 @@ public class BindManager {
                 case Keyboard.KEY_1: // quests
                     break;
                 case Keyboard.KEY_2: // badges
-                    badgesManager.open();
+                    badgeManager.open();
                     break;
                 case Keyboard.KEY_3:
                     worldSelection.open();

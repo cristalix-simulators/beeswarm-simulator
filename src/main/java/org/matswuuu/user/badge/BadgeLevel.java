@@ -55,7 +55,7 @@ public class BadgeLevel {
         val completedPair = completed.getSecond();
 
         return completedPair.getSecond() < requirementPair.getSecond() ?
-                Quest.State.COMPLETED : Quest.State.IN_PROGRESS;
+                Quest.State.IN_PROGRESS : Quest.State.COMPLETED;
     }
 
     @GsonDeserializer(clazz = BadgeLevel.class, files = {"badges"})
@@ -74,10 +74,10 @@ public class BadgeLevel {
                     .entrySet().stream().toList().getFirst();
 
             val r = Quest.Requirement.valueOf(requirementEntry.getKey());
-            Pair<String, Double> pair = GsonUtility.getGsonPair(requirementEntry.getValue(),
-                        new TypeToken<Pair<String, Double>>(){}.getType());
+            val entry = requirementEntry.getValue().getAsJsonObject()
+                    .entrySet().stream().toList().getFirst();
 
-            val requirement = new Pair<>(r, pair);
+            val requirement = new Pair<>(r, new Pair<>(entry.getKey(), entry.getValue().getAsDouble()));
 
             return new BadgeLevel(badgeType, tickets, buff, requirement);
         }

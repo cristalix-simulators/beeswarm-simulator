@@ -5,11 +5,11 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import org.lwjgl.input.Cursor;
+import org.lwjgl.input.Mouse;
 import org.matswuuu.utils.Utils;
 import ru.cristalix.enginex.element.*;
-import ru.cristalix.enginex.util.Palette;
-import ru.cristalix.enginex.util.Relative;
-import ru.cristalix.enginex.util.V3;
+import ru.cristalix.enginex.util.*;
 
 import java.util.List;
 
@@ -26,7 +26,7 @@ public class BadgeElement extends CarvedRectangle {
     @Setter
     double completed;
 
-    public BadgeElement(String localizedName, String statLocalizedName, List<Double> values,
+    public BadgeElement(String name, String localizedName, String statLocalizedName, List<Double> values,
                         double required, double completed) {
         super(5, 0);
         this.completed = completed;
@@ -34,6 +34,7 @@ public class BadgeElement extends CarvedRectangle {
 
         setSize(new V3(400, 150));
         setColor(Palette.BLACK.alpha(0.62));
+        progressBar.getBar().setColor(ButtonColor.RED.getDefaultColor());
 
         update(completed);
 
@@ -53,6 +54,14 @@ public class BadgeElement extends CarvedRectangle {
         for (val value : values)
             layout.addChild(createBuffRectangle(value));
 
+        progressBar.onLeftClick(e -> {
+            e.setInteractive(false);
+
+            new ModTransfer()
+                    .writeString(name)
+                    .send("bss:reward_badge");
+        });
+
         addChild(progressBar, badgeNameText, statNameText, layout);
     }
 
@@ -66,8 +75,21 @@ public class BadgeElement extends CarvedRectangle {
                 .addChild(text);
     }
 
+    public void finish() {
+        progressBar.setInteractive(true);
+        progressBar.onHover((e, state) -> progressBar.getBar().setColor(state ?
+                ButtonColor.RED.getHoverColor() : ButtonColor.RED.getDefaultColor()));
+    }
+
+    public void complete() {
+        progressBar.setText("Завершен");
+        progressBar.setProgress(100);
+    }
+
     public void update(double completed) {
         progressBar.setText(Utils.format(completed) + "/" + Utils.format(required));
         progressBar.setProgress(completed / required);
+
+        if (completed == required) finish();
     }
 }

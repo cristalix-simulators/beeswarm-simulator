@@ -14,6 +14,18 @@
             "sunflower": 100
           }
         }
+      },
+      {
+        "type": "HOTSHOT",
+        "tickets": 200,
+        "buff": {
+          "CONVERT_RATE": 0.1
+        },
+        "requirement": {
+          "COLLECT_ANY_POLLEN_FROM_FIELD": {
+            "sunflower": 150
+          }
+        }
       }
     ]
   }

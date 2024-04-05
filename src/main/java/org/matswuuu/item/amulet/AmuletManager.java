@@ -62,7 +62,7 @@ public final class AmuletManager {
 
     public void createAmulet(String name, User user) {
         val jsonCache = GsonUtility.getJsonCache();
-        val amulet = GsonUtility.getGson(jsonCache.get(name).first(), Amulet.class);
+        val amulet = GsonUtility.getGson(jsonCache.get(name).getFirst(), Amulet.class);
 
         val previousAmulet = user.getAmulets().get(amulet.getAmuletType());
         if (previousAmulet == null)

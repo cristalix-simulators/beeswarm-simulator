@@ -157,7 +157,7 @@ public final class Bee {
             val jsonCache = GsonUtility.getJsonCache();
             for (val j : jsonObject.get("abilities").getAsJsonArray()) {
                 val pair = jsonCache.get(j.getAsString());
-                AbstractAbility ability = (AbstractAbility) GsonUtility.getGson(pair.first(), pair.second());
+                AbstractAbility ability = (AbstractAbility) GsonUtility.getGson(pair.getFirst(), pair.getSecond());
 
                 abilities.add(ability);
             }

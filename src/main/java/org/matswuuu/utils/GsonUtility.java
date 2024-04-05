@@ -92,10 +92,6 @@ public class GsonUtility {
         return gson.fromJson(json, type);
     }
 
-    public <K, V> Pair<K, V> getGsonPair(JsonElement json, Type type) {
-        return gson.fromJson(json, type);
-    }
-
     public <T> T getGson(JsonElement json, Class<T> clazz) {
         return gson.fromJson(json, clazz);
     }
