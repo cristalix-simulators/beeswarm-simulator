@@ -12,6 +12,7 @@ import org.matswuuu.field.Field;
 import org.matswuuu.structures.Structure;
 
 import java.lang.reflect.Type;
+import java.util.concurrent.TimeUnit;
 
 
 @Getter
@@ -20,7 +21,7 @@ public class Booster extends Structure {
     Field.FieldColor color;
 
     private Booster(int[] loc, Field.FieldColor color) {
-        super(loc, 60 * 60);
+        super(loc, 1, TimeUnit.HOURS);
         this.color = color;
     }
 

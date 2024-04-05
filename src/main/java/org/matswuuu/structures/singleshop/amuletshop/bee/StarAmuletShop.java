@@ -11,6 +11,7 @@ import org.matswuuu.utils.annotations.GsonDeserializer;
 import org.matswuuu.structures.Structure;
 
 import java.lang.reflect.Type;
+import java.util.concurrent.TimeUnit;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -19,7 +20,7 @@ public final class StarAmuletShop extends Structure {
     int giftedBeesRequired;
 
     public StarAmuletShop(int[] loc, String item, int giftedBeesRequired) {
-        super(loc, 1);
+        super(loc, 5, TimeUnit.SECONDS);
         this.item = item;
         this.giftedBeesRequired = giftedBeesRequired;
     }

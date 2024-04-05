@@ -9,11 +9,12 @@ import org.matswuuu.utils.annotations.GsonDeserializer;
 import org.matswuuu.structures.Structure;
 
 import java.lang.reflect.Type;
+import java.util.concurrent.TimeUnit;
 
 @Getter
 public class InstantConverter extends Structure {
     private InstantConverter(int[] loc) {
-        super(loc, 15 * 60);
+        super(loc, 15, TimeUnit.SECONDS);
     }
 
     @GsonDeserializer(clazz = InstantConverter.class, files = {"instantConverter"})

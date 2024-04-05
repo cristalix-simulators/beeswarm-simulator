@@ -47,7 +47,7 @@ public final class WorldsManager implements Listener {
             val time = user.getCooldowns().get(structure.getKey());
 
             if (time != null) {
-                if (time > System.currentTimeMillis() - structure.getCooldown() * 1_000) {
+                if (time > System.currentTimeMillis() - structure.getCooldown()) {
                     Anime.killboardMessage(p, "§cПерезарядка...");
                     return;
                 }

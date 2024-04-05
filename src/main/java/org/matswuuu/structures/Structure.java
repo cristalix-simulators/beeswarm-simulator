@@ -4,6 +4,7 @@ import lombok.*;
 import lombok.experimental.FieldDefaults;
 
 import java.util.UUID;
+import java.util.concurrent.TimeUnit;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -19,7 +20,7 @@ public abstract class Structure {
 
     long cooldown;
 
-    protected Structure(int[] loc, long cooldown) {
+    protected Structure(int[] loc, long cooldown, TimeUnit timeUnit) {
         this.x1 = loc[0];
         this.y1 = loc[1];
         this.z1 = loc[2];
@@ -28,6 +29,6 @@ public abstract class Structure {
         y2 = y1 + 3;
         z2 = z1 + 1;
 
-        this.cooldown = cooldown;
+        this.cooldown = timeUnit.toMillis(cooldown);;
     }
 }

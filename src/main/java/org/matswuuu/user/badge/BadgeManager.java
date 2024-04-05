@@ -55,9 +55,15 @@ public class BadgeManager implements Listener {
         User user = player.getBungeePlayer();
 
         val outData = new ModTransfer();
-        for (val e : user.getBadges().entrySet())
-            outData.writeString(e.getKey())
-                    .writeDouble(e.getValue().getCompleted().getSecond().getSecond());
+        for (val e : user.getBadges().entrySet()) {
+            val name = e.getKey();
+            val level = e.getValue();
+            if (badges.get(name).levels().size() == level.getType().ordinal())
+                continue;
+
+            outData.writeString(name)
+                    .writeDouble(level.getCompleted().getSecond().getSecond());
+        }
 
         outData.send("bss:open_badge_menu", player);
     }
@@ -76,7 +82,7 @@ public class BadgeManager implements Listener {
         if (nextIndex == levels.size()) {
             new ModTransfer()
                     .writeString(name)
-                    .send("bss:complete_badge");
+                    .send("bss:complete_badge", player);
         } else {
             val nextLevel = GsonUtility.getGson(levels.get(nextIndex), BadgeLevel.class);
             user.getBadges().put(name, nextLevel);

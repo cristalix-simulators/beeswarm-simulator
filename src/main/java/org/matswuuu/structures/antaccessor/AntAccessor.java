@@ -9,12 +9,13 @@ import org.matswuuu.structures.Structure;
 import org.matswuuu.utils.annotations.GsonDeserializer;
 
 import java.lang.reflect.Type;
+import java.util.concurrent.TimeUnit;
 
 
 @Getter
 public class AntAccessor extends Structure {
     private AntAccessor(int[] loc) {
-        super(loc, 1);
+        super(loc, 20, TimeUnit.SECONDS);
     }
 
     @GsonDeserializer(clazz = AntAccessor.class, files = {"antAccessor"})
