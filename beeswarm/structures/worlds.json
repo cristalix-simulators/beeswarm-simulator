@@ -1,0 +1,110 @@
+[
+  {
+    "worldName": "start",
+    "localizedName": "beeswarm.world.start.localizedname",
+    "spawn": [0, 102, 0],
+    "structures": {
+      "instantConverter": [
+        {
+          "loc": [3, 101, 3]
+        }
+      ]
+    }
+  },
+  {
+    "worldName": "gate_5",
+    "localizedName": "beeswarm.world.gate5.localizedname",
+    "spawn": [0, 102, 0],
+    "structures": {
+      "booster": [
+        {
+          "loc": [3, 101, 3],
+          "color": "RED"
+        },
+        {
+          "loc": [6, 101, 6],
+          "color": "BLUE"
+        }
+      ],
+      "amuletShop": [
+        {
+          "loc": [ 10, 101, 10 ],
+          "item": "moon_amulet",
+          "priceItem": "moon_charm",
+          "amount": 100
+        }
+      ]
+    }
+  },
+  {
+    "worldName": "gate_10",
+    "localizedName": "beeswarm.world.gate10.localizedname",
+    "spawn": [0, 102, 0],
+    "structures": {
+      "instantConverter": [
+        {
+          "loc": [3, 101, 3]
+        }
+      ]
+    }
+  },
+  {
+    "worldName": "gate_15",
+    "localizedName": "beeswarm.world.gate15.localizedname",
+    "spawn": [0, 102, 0],
+    "structures": {
+      "blender": [
+        {
+          "loc": [5, 101, 5]
+        }
+      ]
+    }
+  },
+  {
+    "worldName": "gate_20",
+    "localizedName": "beeswarm.world.gate20.localizedname",
+    "spawn": [0, 102, 0],
+    "structures": {
+      "antAccessor": [
+        {
+          "loc": [-32, 101, 17]
+        }
+      ]
+    }
+  },
+  {
+    "worldName": "gate_25",
+    "localizedName": "beeswarm.world.gate25.localizedname",
+    "spawn": [0, 102, 0],
+    "structures": {
+      "instantConverter": [
+        {
+          "loc": [3, 101, 3]
+        }
+      ],
+      "booster": [
+        {
+          "loc": [6, 101, 6],
+          "color": "WHITE"
+        }
+      ]
+    }
+  },
+  {
+    "worldName": "gate_30",
+    "localizedName": "beeswarm.world.gate30.localizedname",
+    "spawn": [0, 102, 0]
+  },
+  {
+    "worldName": "gate_35",
+    "localizedName": "beeswarm.world.gate35.localizedname",
+    "spawn": [0, 102, 0],
+    "structures": {
+      "windShrine": [
+        {
+          "loc": [3, 101, 3]
+        }
+      ]
+    }
+  }
+]

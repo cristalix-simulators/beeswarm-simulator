@@ -26,14 +26,12 @@ import java.util.Map;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class BearManager {
-    IDialogModule dialogModule = Wada.get().getDialogModule();
-
     Map<String, Bear> bears = new HashMap<>();
-    ItemManager itemManger;
+    QuestManager questManager;
 
     @Inject
-    public BearManager(ItemManager itemManager) {
-        this.itemManger = itemManager;
+    public BearManager(QuestManager questManager) {
+        this.questManager = questManager;
 
         val files = FileUtils.listFiles(new File(BeeSwarm.CONFIG_PATH, "bear"), new String[]{"json"}, true);
 
@@ -61,56 +59,12 @@ public class BearManager {
         val questsNames = new ArrayList<>(bear.quests().keySet());
 
         if (quest == null)
-            startQuest(player, bear, 0);
+            questManager.startQuest(player, bear, 0);
         else if (quest.getState() == Quest.State.FINISHED)
-            startQuest(player, bear, questsNames.indexOf(quest.getName()) + 1);
+            questManager.startQuest(player, bear, questsNames.indexOf(quest.getName()) + 1);
         else if (quest.getState() == Quest.State.COMPLETED)
-            endQuest(player, quest);
+            questManager.endQuest(player, quest);
         else
-            showDuring(player, quest);
-    }
-
-    private void startQuest(Player player, Bear bear, int index) {
-        User user = player.getBungeePlayer();
-        val quests = new ArrayList<>(bear.quests().values());
-        val quest = GsonUtility.getGson(quests.get(index), Quest.class);
-
-        val dialog = dialogModule.dialogBuilder()
-                .title(quest.getName())
-                .focused(true)
-                .delayBeforeAnswer(0)
-                .addDialog("\uE09A", quest.getStart())
-                .build();
-        dialog.send(player);
-
-        user.getQuests().put(bear.name(), quest);
-    }
-
-    private void endQuest(Player player, Quest quest) {
-        User user = player.getBungeePlayer();
-
-        user.changeHoneyAmount(quest.getHoneyReward());
-        for (val e : quest.getItemReward().entrySet())
-            user.changeItemAmount(itemManger.getItem(e.getKey()), e.getValue());
-
-        val dialog = dialogModule.dialogBuilder()
-                .title(quest.getName())
-                .focused(true)
-                .delayBeforeAnswer(0)
-                .addDialog("\uE09A", quest.getCompletion())
-                .build();
-        dialog.send(player);
-
-        quest.setState(Quest.State.FINISHED);
-    }
-
-    private void showDuring(Player player, Quest quest) {
-        val dialog = dialogModule.dialogBuilder()
-                .title(quest.getName())
-                .focused(true)
-                .delayBeforeAnswer(0)
-                .addDialog("\uE09A", quest.getDuring())
-                .build();
-        dialog.send(player);
+            questManager.showDuring(player, quest);
     }
 }

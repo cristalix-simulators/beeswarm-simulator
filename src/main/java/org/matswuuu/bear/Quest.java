@@ -18,6 +18,7 @@ import java.util.*;
 @RequiredArgsConstructor
 public class Quest {
     String name;
+    String localizedName;
     String start;
     String during;
     String completion;
@@ -48,11 +49,11 @@ public class Quest {
             for (val e : requirementMap.entrySet()) {
                 val key = e.getKey();
                 if (!completedMap.containsKey(key) ||
-                        (completedMap.get(key) < e.getValue())) return State.COMPLETED;
+                        (completedMap.get(key) < e.getValue())) return State.IN_PROGRESS;
             }
         }
 
-        return State.IN_PROGRESS;
+        return State.COMPLETED;
     }
 
     public enum State {
@@ -89,6 +90,7 @@ public class Quest {
             val jsonObject = json.getAsJsonObject();
 
             val name = jsonObject.get("name").getAsString();
+            val localizedName = jsonObject.get("localizedName").getAsString();
             val start = jsonObject.get("start").getAsString();
             val during = jsonObject.get("during").getAsString();
             val completion = jsonObject.get("completion").getAsString();
@@ -107,7 +109,7 @@ public class Quest {
             for (val r : requirements.keySet())
                 completed.put(r, new HashMap<>());
 
-            return new Quest(name, start, during, completion, honeyReward, itemReward, requirements, completed);
+            return new Quest(name, localizedName, start, during, completion, honeyReward, itemReward, requirements, completed);
         }
     }
 }

@@ -52,11 +52,11 @@ public class User {
         return Bukkit.getPlayer(uuid);
     }
 
-    public void changeHoneyAmount(long amount) {
+    public void changeHoneyAmount(double amount) {
         honey += amount;
     }
 
-    public void changePollenAmount(long amount) {
+    public void changePollenAmount(double amount) {
         pollen += amount;
     }
 

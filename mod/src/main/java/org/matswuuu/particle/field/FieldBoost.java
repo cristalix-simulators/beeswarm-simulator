@@ -1,5 +1,6 @@
 package org.matswuuu.particle.field;
 
+import dev.xdark.clientapi.event.lifecycle.GameLoop;
 import dev.xdark.clientapi.event.lifecycle.GameTickPre;
 import gg.cristalix.particle.system.Curve;
 import gg.cristalix.particle.system.ParticleData;
@@ -46,7 +47,7 @@ public class FieldBoost {
         ModTransfer.registerChannel("bss:field_boost_add", this::add);
         ModTransfer.registerChannel("bss:field_boost_rem", this::remove);
 
-        Enginex.registerEvent(GameTickPre.class, event -> {
+        Enginex.registerEvent(GameLoop.class, event -> {
             val entries = active.entrySet();
 
             for (val e : entries) {

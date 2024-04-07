@@ -44,16 +44,12 @@ public final class JellyBeansManager implements Listener {
         }
 
         val amount = jellyBeans.getAmount();
-        val area = new ArrayList<>(field.getArea());
-        Collections.shuffle(area);
-
-        val blocks = area.stream().limit(amount).toList();
         val beans = new ArrayList<>(jellyBeans.getBeans());
         Collections.shuffle(beans);
 
         for (int i = 0; i < amount; i++) {
             val bean = beans.get(i);
-            val block = blocks.get(i);
+            val block = field.getRandomFlowerBlock().getBlock();
 
             val uuid = UUID.randomUUID();
             new ModTransfer()

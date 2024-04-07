@@ -35,8 +35,10 @@ public class StructureManager {
 
     @NonFinal
     boolean enabled;
+    @NonFinal
+    UUID structureUuid;
 
-    public StructureManager(WorldsManager worldsManager, BindManager bindManager) {
+    public StructureManager(WorldsManager worldsManager) {
         ModTransfer.registerChannel("bss:load_structures", this::loadStructures);
 
         Enginex.registerEvent(GameLoop.class, event -> {
@@ -49,13 +51,13 @@ public class StructureManager {
             for (val e : currentAabbs) {
                 if (pBox.intersects(e.getValue())) {
                     show();
-                    bindManager.setStructureUuid(e.getKey());
+                    structureUuid = e.getKey();
                     return;
                 }
             }
 
             hide();
-            bindManager.setStructureUuid(null);
+            structureUuid = null;
         });
 
         Overlay.add(element);
@@ -103,5 +105,12 @@ public class StructureManager {
         }
 
         aabbs.put(world, structures);
+    }
+
+    public void open() {
+        if (structureUuid != null)
+            new ModTransfer()
+                    .writeUUID(structureUuid)
+                    .send("bss:structure_press");
     }
 }

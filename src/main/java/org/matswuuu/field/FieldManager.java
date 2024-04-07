@@ -46,7 +46,7 @@ public final class FieldManager {
         }
     }
 
-    private Set<FlowerBlock> createArea(Field field) {
+    private List<FlowerBlock> createArea(Field field) {
         val value = field.getValue();
 
         val pos1 = field.getPos1();
@@ -58,7 +58,7 @@ public final class FieldManager {
         val loc2 = new Location(world, pos2[0], pos2[1], pos2[2]);
 
         val random = new Random();
-        val area = new HashSet<FlowerBlock>();
+        val area = new ArrayList<FlowerBlock>();
         val blocks = Utils.getVolume(loc1, loc2);
 
         for (val b : blocks) {
@@ -119,34 +119,6 @@ public final class FieldManager {
         throw new RuntimeException("should not get here");
     }
 
-
-    public Location getMid(Block block) {
-        val field = getField(block);
-        val pos1 = field.getPos1();
-        val pos2 = field.getPos2();
-
-        val x = (pos1[0] + pos2[0]) / 2;
-        val z = (pos1[2] + pos2[2]) / 2;
-
-        val world = worldsManager.getWorld(
-                field.getWorld()).getWorld();
-
-        return new Location(world, x, pos1[1], z);
-    }
-
-    public Location getMid(Field field) {
-        val pos1 = field.getPos1();
-        val pos2 = field.getPos2();
-
-        val x = (pos1[0] + pos2[0]) / 2;
-        val z = (pos1[2] + pos2[2]) / 2;
-
-        val world = worldsManager.getWorld(
-                field.getWorld()).getWorld();
-
-        return new Location(world, x, pos1[1], z);
-    }
-
     public void addPollen(Player player, FlowerBlock fb, double collected) {
         User user = player.getBungeePlayer();
         val fbColor = fb.getColor();
@@ -182,7 +154,7 @@ public final class FieldManager {
         val fieldBoostPercent = field.getBoostPercent().get(player.getUniqueId());
         val percent = fieldBoostPercent == null ? 1 : fieldBoostPercent + 1;
 
-        double pollen = collected + fb.getValue() * stats.get(Stats.POLLEN) * stats.get(colorPollen) * percent;
+        double pollen = (collected + fb.getValue()) * stats.get(Stats.POLLEN) * stats.get(colorPollen) * percent;
         new PlayerCollectPollenEvent(player, pollen).callEvent();
 
         val fieldName = field.getName();
@@ -226,8 +198,8 @@ public final class FieldManager {
 
         honey *= stats.get(Stats.HONEY_PER_POLLEN);
 
-        user.changeHoneyAmount((long) honey);
-        user.changePollenAmount((long) pollen);
+        user.changeHoneyAmount(honey);
+        user.changePollenAmount(pollen);
     }
 
     @RepeatingTask(period = 20 * 3)

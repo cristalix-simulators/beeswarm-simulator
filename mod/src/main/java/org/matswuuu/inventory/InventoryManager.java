@@ -4,8 +4,8 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import org.matswuuu.inventory.leftpanel.quest.QuestManager;
 import org.matswuuu.inventory.stats.StatsManager;
+import org.matswuuu.screens.quests.QuestManager;
 import ru.cristalix.enginex.element.Text;
 import ru.cristalix.enginex.util.ModTransfer;
 
@@ -17,11 +17,9 @@ import java.util.stream.Collectors;
 public class InventoryManager {
     Map<String, InventoryItem> itemMap = new HashMap<>();
     InventoryScreen inventoryScreen = new InventoryScreen();
-    QuestManager questManager;
     StatsManager statsManager;
 
-    public InventoryManager(QuestManager questManager, StatsManager statsManager) {
-        this.questManager = questManager;
+    public InventoryManager(StatsManager statsManager) {
         this.statsManager = statsManager;
 
         ModTransfer.registerChannel("bss:add_item", this::addItem);

@@ -78,7 +78,19 @@ public class BadgeManager implements Listener {
 
         val levels =  badges.get(name).levels();
 
-        val nextIndex = currentLevel.getType().ordinal() + 1;
+        val currentIndex = currentLevel.getType().ordinal();
+        if (currentIndex != 0) {
+            val previousLevel = levels.get(currentIndex - 1);
+
+            val buff = GsonUtility.getBuffsMap(previousLevel.getAsJsonObject().get("buff"));
+            for (val e : buff.entrySet())
+                user.changeStats(e.getKey(), -e.getValue());
+        }
+
+        for (val e : currentLevel.getBuff().entrySet())
+            user.changeStats(e.getKey(), e.getValue());
+
+        val nextIndex = currentIndex + 1;
         if (nextIndex == levels.size()) {
             new ModTransfer()
                     .writeString(name)
@@ -98,20 +110,18 @@ public class BadgeManager implements Listener {
         val levels = badge.levels();
         val pair = badgeLevel.getRequirement().getSecond();
         val value = pair.getSecond();
+        val key = pair.getFirst();
         val requirementType = badgeLevel.getRequirement().getFirst();
 
-        Object[] args;
-        if (pair.getFirst().isEmpty()) // single value
-            args = new Object[]{value};
-        else
-            args = new Object[]{pair.getFirst(), value};
+        val args = key.isEmpty() ? new Object[]{value} : new Object[]{key, value};
 
         outData.writeString(name)
                 .writeString(badge.localizedName())
                 .writeString(I18n.of(requirementType.getTemplate(), args))
                 .writeDouble(value)
                 .writeDouble(badgeLevel.getCompleted().getSecond().getSecond())
-                .writeInt(levels.size());
+                .writeInt(levels.size())
+                .writeInt(badgeLevel.getType().ordinal());
 
         for (val level : levels) {
             val v = GsonUtility.getBuffsMap(level.getAsJsonObject().get("buff"))

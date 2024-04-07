@@ -5,10 +5,11 @@
   "quests": [
     {
       "name": "test1",
+      "localizedName": "asd",
       "start": "start1",
       "during": "during1",
       "completion": "completion1",
-      "itemReward": 200,
+      "honeyReward": 200,
       "requirements": {
         "COLLECT_ANY_POLLEN_FROM_FIELD": {
           "sunflower": 100
@@ -17,10 +18,11 @@
     },
     {
       "name": "test2",
+      "localizedName": "asd",
       "start": "start2",
       "during": "during2",
       "completion": "completion2",
-      "itemReward": 400,
+      "honeyReward": 400,
       "requirements": {
         "COLLECT_ANY_POLLEN_FROM_FIELD": {
           "dandelion": 250

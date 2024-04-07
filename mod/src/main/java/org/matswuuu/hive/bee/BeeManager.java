@@ -7,11 +7,9 @@ import dev.xdark.clientapi.world.World;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
-import org.matswuuu.entity.AbstractEntity;
 import org.matswuuu.entity.EntityUtil;
-import org.matswuuu.mob.enemy.EnemyMob;
+import org.matswuuu.entity.mob.enemy.EnemyMob;
 import org.matswuuu.structure.WorldsManager;
-import org.matswuuu.entity.EntityManager;
 import org.matswuuu.hive.slot.SlotManager;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.util.ModTransfer;
@@ -22,7 +20,7 @@ import java.util.concurrent.TimeUnit;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class BeeManager implements EntityManager {
+public class BeeManager {
     List<Integer> POLLEN_ID = Arrays.asList(2, 35);
     List<V3> possiblePositions = new ArrayList<>();
     Map<BeeEntity, V3> bees = new HashMap<>();
@@ -73,7 +71,6 @@ public class BeeManager implements EntityManager {
         shufflePositions();
     }
 
-    @Override
     public void createEntity(ModTransfer data) {
         val uuid = data.readUUID();
         val damage = data.readInt();

@@ -38,8 +38,7 @@ public class BeeSwarm extends JavaPlugin {
         mobs + bosses, // 70%
         sprouts,
         boards,
-        quests, // 50%
-        badges, // 50%
+        quests, // 70%
         fireflies,
         windshrine
         magic bean

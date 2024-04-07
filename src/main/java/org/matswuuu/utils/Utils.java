@@ -3,6 +3,7 @@ package org.matswuuu.utils;
 import lombok.experimental.UtilityClass;
 import lombok.val;
 import org.bukkit.Location;
+import org.bukkit.block.Block;
 
 import java.util.*;
 
@@ -50,5 +51,20 @@ public class Utils {
         val truncated = value / (divideBy / 10);
         val hasDecimal = truncated < 100 && (truncated / 10d) != ((double) truncated / 10);
         return hasDecimal ? (truncated / 10d) + suffix : (truncated / 10) + suffix;
+    }
+
+    public List<Block> getRelativeBlocks(Block block, int radius, int amount) {
+        val blocks = new ArrayList<Block>();
+
+        val random = new Random();
+        for (int i = 0; i < amount; i++) {
+            val x = radius - random.nextInt(radius);
+            val y = radius - random.nextInt(radius);
+            val z = radius - random.nextInt(radius);
+
+            blocks.add(block.getRelative(x, y, z));
+        }
+
+        return blocks;
     }
 }

@@ -156,6 +156,7 @@
   "beeswarm.item.shopitem.tool.magnet.localizedname": "магнит",
   "beeswarm.item.shopitem.tool.vacuum.localizedname": "пылесос",
   "beeswarm.item.special.buffitem.stinger.localizedname": "шип",
+  "beeswarm.item.special.cloudvial.cloudvial.localizedname": "флакон с облаком",
   "beeswarm.item.special.gumdrops.gumdrops.localizedname": "липкая слизь",
   "beeswarm.item.special.jellybeans.jellybeans.localizedname": "мармеладки",
   "beeswarm.item.special.microconverter.microconverter.localizedname": "микро-конвертер",
@@ -200,5 +201,5 @@
   "beeswarm.quest.collectbluepollen.template": "соберите %d синей пыльцы",
   "beeswarm.quest.collectwhitepollen.template": "соберите %d белой пыльцы",
   "beeswarm.quest.collectgoo.template": "соберите %d липкой слизи",
-  "beeswarm.quest.killmob.template": "todo...",
+  "beeswarm.quest.killmob.template": "todo..."
 }

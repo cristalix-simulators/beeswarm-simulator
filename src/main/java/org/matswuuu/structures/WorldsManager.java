@@ -30,7 +30,7 @@ public final class WorldsManager implements Listener {
 
     @Inject
     public WorldsManager() {
-        List<LocationWorld> gsonList = GsonUtility.getGsonList("worlds.json");
+        List<LocationWorld> gsonList = GsonUtility.getGsonList("structures/worlds.json");
         for (val g : gsonList)
             worlds.put(g.getWorldName(), g);
 
@@ -38,23 +38,7 @@ public final class WorldsManager implements Listener {
             val w = worlds.get(data.readString());
             p.teleport(w.getSpawn());
         });
-
-        ModTransfer.registerChannel("bss:structure_press", (p, data) -> {
-            val uuid = data.readUUID();
-            val structure = getStructure(uuid);
-
-            User user = p.getBungeePlayer();
-            val time = user.getCooldowns().get(structure.getKey());
-
-            if (time != null) {
-                if (time > System.currentTimeMillis() - structure.getCooldown()) {
-                    Anime.killboardMessage(p, "§cПерезарядка...");
-                    return;
-                }
-            }
-
-            new PlayerPressStructureEvent(p, structure).callEvent();
-        });
+        ModTransfer.registerChannel("bss:structure_press", this::structurePress);
     }
 
     public void teleportToSpawn(Player player, World world) {
@@ -117,6 +101,22 @@ public final class WorldsManager implements Listener {
         outData.send("bss:load_worlds_gui");
     }
 
+    private void structurePress(Player player, ModTransfer data) {
+        val uuid = data.readUUID();
+        val structure = getStructure(uuid);
+
+        User user = player.getBungeePlayer();
+        val time = user.getCooldowns().get(structure.getKey());
+
+        if (time != null) {
+            if (time > System.currentTimeMillis() - structure.getCooldown()) {
+                Anime.killboardMessage(player, "§cПерезарядка...");
+                return;
+            }
+        }
+
+        new PlayerPressStructureEvent(player, structure).callEvent();
+    }
 
     @EventHandler
     public void onBeeSwarmLoaded(PlayerBeeSwarmLoadedEvent event) {

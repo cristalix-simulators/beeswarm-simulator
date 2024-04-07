@@ -43,8 +43,8 @@ public final class GooManager implements Listener {
 
     private void useGumdrops(Player player, Gumdrops gumdrops) {
         User user = player.getBungeePlayer();
-        val loc = player.getLocation().clone().subtract(0, 1, 0);
 
+        val loc = player.getLocation().clone().subtract(0, 1, 0);
         val field = fieldManager.getField(loc.getBlock());
         if (field == null) {
             Anime.killboardMessage(player, "beeswarm.field.notification");

@@ -166,8 +166,7 @@ public class AntChallengeManager implements Listener {
     private void start(Player player) {
         active.put(player.getUniqueId(), new AntChallengeInfoContainer());
 
-        val mid = fieldManager.getMid(antField).clone().add(0, 1, 0);
-
+        val mid = antField.getMid().clone().add(0, 1, 0);
         player.teleport(mid);
 
         new ModTransfer().send("bss:ant_start", player);

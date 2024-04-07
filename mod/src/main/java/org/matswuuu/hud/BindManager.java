@@ -7,11 +7,14 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 import lombok.val;
 import org.lwjgl.input.Keyboard;
 import org.matswuuu.hud.selection.Selection;
 import org.matswuuu.inventory.InventoryManager;
 import org.matswuuu.screens.badges.BadgeManager;
+import org.matswuuu.screens.quests.QuestManager;
+import org.matswuuu.structure.StructureManager;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.CarvedRectangle;
 import ru.cristalix.enginex.element.Text;
@@ -24,30 +27,32 @@ import ru.cristalix.enginex.util.V3;
 import java.util.LinkedList;
 import java.util.UUID;
 
-@Setter
 @Getter
-@FieldDefaults(level = AccessLevel.PRIVATE)
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class BindManager {
-    final InventoryManager inventoryManager;
-    final BadgeManager badgeManager = new BadgeManager();
+    InventoryManager inventoryManager;
+    BadgeManager badgeManager = new BadgeManager();
+    QuestManager questManager = new QuestManager();
+
+    @NonFinal
     Selection worldSelection;
 
-    UUID structureUuid;
-
-    public BindManager(InventoryManager inventoryManager) {
+    public BindManager(InventoryManager inventoryManager, StructureManager structureManager) {
         this.inventoryManager = inventoryManager;
 
-        for (int i = 1; i <= 5; i++) createBind(i);
+        for (int i = 1; i <= 5; i++)
+            createBind(i);
 
         Enginex.registerEvent(KeyPress.class, event -> {
             switch (event.getKey()) {
-                case Keyboard.KEY_1: // quests
+                case Keyboard.KEY_1:
+                    worldSelection.open();
                     break;
-                case Keyboard.KEY_2: // badges
-                    badgeManager.open();
+                case Keyboard.KEY_2:
+                    questManager.open();
                     break;
                 case Keyboard.KEY_3:
-                    worldSelection.open();
+                    badgeManager.open();
                     break;
                 case Keyboard.KEY_4: // stats
                     break;
@@ -58,21 +63,17 @@ public class BindManager {
                     openInventory();
                     break;
                 case Keyboard.KEY_B:
-                    if (structureUuid != null)
-                        new ModTransfer()
-                                .writeUUID(structureUuid)
-                                .send("bss:structure_press");
+                    structureManager.open();
                     break;
             }
         });
 
         Enginex.registerEvent(ScreenDisplay.class, event -> {
-            if ((event.getScreen() instanceof InventorySurvivalScreen)) {
-                if (!Enginex.getPlayer().isCreative()) {
-                    event.setCancelled(true);
-                    openInventory();
-                }
-            }
+            if (!(event.getScreen() instanceof InventorySurvivalScreen) ||
+                    Enginex.getPlayer().isCreative()) return;
+
+            event.setCancelled(true);
+            openInventory();
         });
 
         ModTransfer.registerChannel("bss:load_worlds_gui", data -> {

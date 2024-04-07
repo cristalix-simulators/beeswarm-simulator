@@ -11,12 +11,11 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
-@FieldDefaults(level = AccessLevel.PRIVATE)
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class BadgeManager {
-    final Map<String, BadgeElement> badges = new HashMap<>();
-    final Flex flex = new Flex(LayoutPriority.HORIZONTAL, 900, 10);
-
-    BadgeScreen screen;
+    Map<String, BadgeElement> badges = new HashMap<>();
+    Flex flex = new Flex(LayoutPriority.HORIZONTAL, 900, 10);
+    BadgeScreen screen = new BadgeScreen(flex);
 
     public BadgeManager() {
         ModTransfer.registerChannel("bss:add_badges", this::addBadges);
@@ -31,10 +30,11 @@ public class BadgeManager {
         val required = data.readDouble();
         val completed = data.readDouble();
         val levelsAmount = data.readInt();
+        val current = data.readInt();
 
-        val values = new ArrayList<Double>();
+        val values = new HashMap<Double, Boolean>();
         for (int i = 0; i < levelsAmount; i++)
-            values.add(data.readDouble());
+            values.put(data.readDouble(), i == current);
 
         return new BadgeElement(name, localizedName, requirement, values, required, completed);
     }
@@ -47,8 +47,6 @@ public class BadgeManager {
             flex.addChild(badgeElement);
             badges.put(name, badgeElement);
         }
-
-        screen = new BadgeScreen(flex);
     }
 
     private void nextBadge(ModTransfer data) {
@@ -56,8 +54,8 @@ public class BadgeManager {
         val previousBadge = badges.get(name);
         val badgeElement = createBadge(name, data);
 
-        flex.removeChild(previousBadge)
-                .addChild(flex.getChilds().indexOf(previousBadge), badgeElement);
+        flex.addChild(flex.getChilds().indexOf(previousBadge), badgeElement)
+                .removeChild(previousBadge);
         badges.put(name, badgeElement);
     }
 
@@ -65,7 +63,7 @@ public class BadgeManager {
         val name = data.readString();
         val badgeElement = badges.get(name);
 
-        badgeElement.complete();
+        badgeElement.end();
     }
 
     private void open(ModTransfer data) {

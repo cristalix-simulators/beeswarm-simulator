@@ -1,0 +1,12 @@
+{
+  "amount": 8,
+  "fields": ["spider", "bamboo", "strawberry"],
+  "itemRewards": {
+    "sunflower_seed": 10,
+    "strawberry": 10,
+    "pineapple": 10,
+    "blueberry": 10,
+    "treat": 10,
+    "moon_charm": 3
+  }
+}

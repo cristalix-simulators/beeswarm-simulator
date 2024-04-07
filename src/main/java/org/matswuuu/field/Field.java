@@ -6,6 +6,8 @@ import com.google.gson.JsonElement;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
+import org.bukkit.Bukkit;
+import org.bukkit.Location;
 import org.matswuuu.utils.annotations.GsonDeserializer;
 
 import java.lang.reflect.Type;
@@ -29,7 +31,19 @@ public class Field {
 
     @Setter
     @NonFinal
-    Set<FlowerBlock> area;
+    List<FlowerBlock> area;
+
+    public Location getMid() {
+        val x = (pos1[0] + pos2[0]) / 2;
+        val z = (pos1[2] + pos2[2]) / 2;
+
+        return new Location(Bukkit.getWorld(world), x, pos1[1], z);
+    }
+
+    public FlowerBlock getRandomFlowerBlock() {
+        val random = new Random();
+        return area.get(random.nextInt(area.size()));
+    }
 
     public enum FieldColor {
         RED,

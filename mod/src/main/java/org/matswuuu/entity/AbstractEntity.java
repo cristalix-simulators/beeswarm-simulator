@@ -8,7 +8,10 @@ import lombok.*;
 import lombok.experimental.FieldDefaults;
 import ru.cristalix.enginex.Enginex;
 
+import java.util.HashSet;
+import java.util.Set;
 import java.util.UUID;
+import java.util.function.Consumer;
 
 @Setter
 @Getter
@@ -16,11 +19,14 @@ import java.util.UUID;
 public abstract class AbstractEntity {
     final UUID uuid;
     final double speed;
+    final Set<Consumer<AbstractEntity>> entityMoveConsumers = new HashSet<>();
 
     ItemStack texture;
     float width;
     float height;
     EntityArmorStand entity;
+
+    boolean alive;
 
     protected AbstractEntity(UUID uuid, double speed, ItemStack texture, float width, float height) {
         this.uuid = uuid;
@@ -34,6 +40,7 @@ public abstract class AbstractEntity {
 
     public void remove() {
         Enginex.getWorld().removeEntity(entity);
+        alive = false;
     }
 
     public void createEntity() {
@@ -48,5 +55,18 @@ public abstract class AbstractEntity {
         entity.setSize(width, height);
 
         Enginex.getWorld().spawnEntity(entity);
+        alive = true;
+    }
+
+    public boolean playerIntersects() {
+        val bb = entity.getEntityBoundingBox();
+        val pBb = Enginex.getPlayer().getEntityBoundingBox();
+
+        return pBb.intersects(bb);
+    }
+
+    public AbstractEntity onEntityMove(Consumer<AbstractEntity> consumer) {
+        entityMoveConsumers.add(consumer);
+        return this;
     }
 }
