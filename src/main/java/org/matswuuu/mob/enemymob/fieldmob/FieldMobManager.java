@@ -43,8 +43,7 @@ public class FieldMobManager implements Listener {
 
     @EventHandler
     public void onPlayerEnemyMobSpawn(PlayerEnemyMobSpawnEvent event) {
-        val mob = event.getMob();
-        if (mob.getClass() != FieldMob.class) return;
+        if (!(event.getMob() instanceof FieldMob fieldMob)) return;
 
         val player = event.getPlayer();
         val uuid = event.getMobUuid();
@@ -53,7 +52,7 @@ public class FieldMobManager implements Listener {
         val z = event.getZ();
 
         val nbt = new NBTTagCompound();
-        nbt.setString("beeswarm", mob.getName());
+        nbt.setString("beeswarm", fieldMob.getName());
         val texture = ItemModifier
                 .modifier(new ItemStack(Material.DIAMOND_BLOCK))
                 .nbt(nbt)
@@ -65,11 +64,11 @@ public class FieldMobManager implements Listener {
                 .writeInt(x)
                 .writeInt(y)
                 .writeInt(z)
-                .writeInt(mob.getMaxHealth())
-                .writeInt(mob.getDespawnRadius())
-                .writeDouble(mob.getSpeed())
-                .writeFloat(mob.getWidth())
-                .writeFloat(mob.getHeight())
+                .writeInt(fieldMob.getMaxHealth())
+                .writeInt(fieldMob.getDespawnRadius())
+                .writeDouble(fieldMob.getSpeed())
+                .writeFloat(fieldMob.getWidth())
+                .writeFloat(fieldMob.getHeight())
                 .send("bss:create_field_mob", player);
     }
 

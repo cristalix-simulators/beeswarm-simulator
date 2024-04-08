@@ -6,6 +6,7 @@ import lombok.experimental.FieldDefaults;
 import org.bukkit.entity.Player;
 import org.bukkit.event.HandlerList;
 import org.bukkit.event.player.PlayerEvent;
+import org.matswuuu.mob.enemymob.EnemyMob;
 import org.matswuuu.mob.enemymob.fieldmob.FieldMob;
 
 import java.util.UUID;
@@ -15,13 +16,13 @@ import java.util.UUID;
 public class PlayerEnemyMobSpawnEvent extends PlayerEvent {
     public static final HandlerList handlers = new HandlerList();
 
-    FieldMob mob;
+    EnemyMob mob;
     UUID mobUuid;
     int x;
     int y;
     int z;
 
-    public PlayerEnemyMobSpawnEvent(Player who, FieldMob mob, UUID mobUuid, int x, int y, int z) {
+    public PlayerEnemyMobSpawnEvent(Player who, EnemyMob mob, UUID mobUuid, int x, int y, int z) {
         super(who);
         this.mob = mob;
         this.mobUuid = mobUuid;
