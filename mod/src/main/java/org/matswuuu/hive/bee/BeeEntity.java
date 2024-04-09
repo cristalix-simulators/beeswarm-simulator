@@ -1,6 +1,8 @@
 package org.matswuuu.hive.bee;
 
+import dev.xdark.clientapi.entity.EntityArmorStand;
 import dev.xdark.clientapi.item.ItemStack;
+import dev.xdark.clientapi.math.AxisAlignedBB;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import org.matswuuu.entity.AbstractEntity;
@@ -21,7 +23,7 @@ public final class BeeEntity extends AbstractEntity {
     long lastAttack = 0;
 
     public BeeEntity(UUID uuid, ItemStack texture, int damage) {
-        super(uuid,0.02, texture, 2f, 2f);
+        super(uuid,null,0.02, texture, 2f, 2f);
         this.damage = damage;
 
         teleportToPlayer();
@@ -36,5 +38,41 @@ public final class BeeEntity extends AbstractEntity {
     public void createEntity() {
         super.createEntity();
         teleportToPlayer();
+    }
+
+    public void followPlayer(V3 beeV3) {
+        val player = Enginex.getPlayer();
+        val targetV3 = EntityUtil.getEntityV3(player).add(beeV3);
+
+        moveTo(targetV3);
+    }
+
+    public void moveTo(V3 targetV3) {
+        val loc = EntityUtil.getEntityV3(entity);
+
+        val yaw = getYaw(targetV3);
+        entity.setYaw(yaw);
+        entity.setRotationYawHead(yaw);
+
+        if (loc.squaredDistance(targetV3) < 0.01) return;
+
+        val vector = loc.clone().subtract(targetV3).normalize().multiply(-speed);
+        vector.add(loc);
+        entity.teleport(vector.getX(), vector.getY(), vector.getZ());
+    }
+
+    public void moveTo(V3 targetV3, AxisAlignedBB bb) {
+        val loc = getEntityV3();
+
+        val yaw = getYaw(targetV3);
+        entity.setYaw(yaw);
+        entity.setRotationYawHead(yaw);
+
+        val beeBb = entity.getEntityBoundingBox();
+        if (bb.intersects(beeBb)) return;
+
+        val vector = loc.clone().subtract(targetV3).normalize().multiply(-speed);
+        vector.add(loc);
+        entity.teleport(vector.getX(), vector.getY(), vector.getZ());
     }
 }

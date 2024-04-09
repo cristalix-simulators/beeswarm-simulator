@@ -53,13 +53,14 @@ public final class JellyBeansManager implements Listener {
 
             val uuid = UUID.randomUUID();
             new ModTransfer()
+                    .writeString(field.getWorld())
                     .writeItem(bean.getTexture())
                     .writeUUID(uuid)
                     .writeDouble(block.getX())
                     .writeDouble(block.getY())
                     .writeDouble(block.getZ())
                     .send("bss:spawn_token", player);
-
+            // todo: make it public
             tokenManager.put(uuid, bean);
         }
 

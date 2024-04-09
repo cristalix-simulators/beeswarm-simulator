@@ -7,6 +7,7 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import lombok.var;
 import org.matswuuu.entity.AbstractEntity;
+import ru.cristalix.enginex.util.ModTransfer;
 
 import java.util.UUID;
 
@@ -18,13 +19,25 @@ public class Token extends AbstractEntity {
     double y;
     double z;
 
-    public Token(ItemStack texture, UUID uuid, double x, double y, double z) {
-        super(uuid, 0, texture, 2f, 2f);
+    public Token(String world, ItemStack texture, UUID uuid, double x, double y, double z) {
+        super(uuid, world, 0, texture, 2f, 2f);
         this.x = x;
         this.y = y;
         this.z = z;
 
         entity.teleport(x, y + 1, z);
+
+        onEntityMoves(e -> rotate());
+        onCollisionChanges((e, state) -> {
+            remove();
+
+            new ModTransfer()
+                    .writeUUID(uuid)
+                    .writeDouble(x)
+                    .writeDouble(y)
+                    .writeDouble(z)
+                    .send("bss:collect_token");
+        });
     }
 
     public void rotate() {

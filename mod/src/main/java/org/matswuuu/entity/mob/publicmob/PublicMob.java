@@ -1,4 +1,4 @@
-package org.matswuuu.entity.publicmob;
+package org.matswuuu.entity.mob.publicmob;
 
 import dev.xdark.clientapi.item.ItemStack;
 import lombok.AccessLevel;
@@ -14,21 +14,22 @@ import java.util.UUID;
 
 @Setter
 @Getter
-@FieldDefaults(level = AccessLevel.PRIVATE)
+@FieldDefaults(level = AccessLevel.PROTECTED)
 public class PublicMob extends AbstractEntity {
     final List<V3> targets = new ArrayList<>();
 
     V3 lastLoc;
 
-    protected PublicMob(UUID uuid, double speed, ItemStack texture, float width, float height) {
-        super(uuid, speed, texture, width, height);
+    protected PublicMob(UUID uuid, String world, double speed, ItemStack texture, float width, float height) {
+        super(uuid, world, speed, texture, width, height);
     }
 
     @Override
     public void createEntity() {
         super.createEntity();
 
-        if (lastLoc == null) lastLoc = new V3(0, 100, 0);
+        if (lastLoc == null)
+            lastLoc = new V3(0, 100, 0);
         entity.teleport(lastLoc.getX(), lastLoc.getY(), lastLoc.getZ());
     }
 }

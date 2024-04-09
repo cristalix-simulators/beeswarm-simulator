@@ -70,17 +70,10 @@ public final class CloudManager implements Listener {
         val uuid = UUID.randomUUID();
         clouds.add(uuid);
 
-        val nbt = new NBTTagCompound();
-        nbt.setString("beeswarm", "invisible");
-        val texture = ItemModifier
-                .modifier(new ItemStack(Material.STONE))
-                .nbt(nbt)
-                .get();
-
         val b = field.getRandomFlowerBlock().getBlock();
         val outData = new ModTransfer()
                 .writeUUID(uuid)
-                .writeItem(texture)
+                .writeString(field.getWorld())
                 .writeInt(300)
                 .writeInt(b.getY());
 

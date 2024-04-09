@@ -25,9 +25,9 @@ public abstract class EnemyMob extends AbstractEntity {
     ProgressBar progressBar;
     long lastAttack = 0;
 
-    public EnemyMob(UUID uuid, double speed, ItemStack texture, float width, float height,
+    public EnemyMob(UUID uuid, String world, double speed, ItemStack texture, float width, float height,
                     V3 spawnLoc, int despawnRadius, int maxHealth) {
-        super(uuid, speed, texture, width, height);
+        super(uuid, world, speed, texture, width, height);
         this.spawnLoc = spawnLoc;
         this.despawnRadius = despawnRadius;
         this.maxHealth = maxHealth;
@@ -61,15 +61,14 @@ public abstract class EnemyMob extends AbstractEntity {
                     .setX(-renderViewEntity.getPrevRotationPitch());
 
             val thirdPerson = (int) Enginex.getClientApi().settingsManager().getOptionValue("thirdPersonView");
-            if (thirdPerson == 3)
+            if (thirdPerson == 2)
                 element.getRotation().add(0.0, 180.0, 0.0).multiply(new V3(-1.0, 1.0, 1.0));
         });
 
         progressBar.onPreTick((element) -> {
             progressBar.setProgress((double) health / maxHealth);
 
-            var formattedHealth = Utils.format(Math.ceil(health));
-            formattedHealth = formattedHealth + "/" + Utils.format(maxHealth);
+            val formattedHealth = Utils.format(Math.ceil(health)) + "/" + Utils.format(maxHealth);
 
             progressBar.getText().setValue(formattedHealth);
             progressBar.getBar().setColor(Palette.RED.getColor().progressTo(Palette.GREEN.getColor(), progressBar.getRenderProgress()).setA(1.0));

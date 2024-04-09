@@ -16,8 +16,8 @@ import java.util.function.BiConsumer;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class WorldsManager {
-    final Set<BiConsumer<World, World>> onWorldChangeConsumers = new HashSet<>();
-    final Set<BiConsumer<String, String>> onWorldChangeByByNameConsumers = new HashSet<>();
+    final Set<BiConsumer<World, World>> onWorldChangesConsumers = new HashSet<>();
+    final Set<BiConsumer<String, String>> onWorldChangesByByNameConsumers = new HashSet<>();
 
     @Setter
     World world;
@@ -28,10 +28,10 @@ public class WorldsManager {
             val currentWorld = Enginex.getWorld();
             val currentWorldName = data.readString();
 
-            for (val consumer : onWorldChangeConsumers)
+            for (val consumer : onWorldChangesConsumers)
                 consumer.accept(world, currentWorld);
 
-            for (val consumer : onWorldChangeByByNameConsumers)
+            for (val consumer : onWorldChangesByByNameConsumers)
                 consumer.accept(worldName, currentWorldName);
 
             world = currentWorld;
@@ -39,11 +39,11 @@ public class WorldsManager {
         });
     }
 
-    public void onWorldChange(BiConsumer<World, World> consumer) {
-        onWorldChangeConsumers.add(consumer);
+    public void onWorldChanges(BiConsumer<World, World> consumer) {
+        onWorldChangesConsumers.add(consumer);
     }
 
-    public void onWorldChangeByName(BiConsumer<String, String> consumer) {
-        onWorldChangeByByNameConsumers.add(consumer);
+    public void onWorldChangesByName(BiConsumer<String, String> consumer) {
+        onWorldChangesByByNameConsumers.add(consumer);
     }
 }

@@ -1,10 +1,11 @@
-package org.matswuuu.entity.antchallenge;
+package org.matswuuu.entity.mob.enemy.antchallenge;
 
 import dev.xdark.clientapi.event.lifecycle.GameLoop;
 import dev.xdark.clientapi.math.AxisAlignedBB;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import org.matswuuu.entity.EntityManager;
 import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.entity.mob.enemy.EnemyMob;
 import org.matswuuu.entity.mob.enemy.EnemyMobManager;
@@ -21,8 +22,9 @@ import java.util.concurrent.TimeUnit;
 public class AntChallengeManager {
     final TextInfo info = new TextInfo();
     final Set<Ant> ants = new HashSet<>();
-    final BeeManager beeManager;
+    final EntityManager entityManager;
     final EnemyMobManager enemyMobManager;
+    final BeeManager beeManager;
 
     AxisAlignedBB aabb;
     ScheduledFuture<?> timer;
@@ -33,37 +35,17 @@ public class AntChallengeManager {
     long required;
     Lawnmower lawnmower;
 
-    public AntChallengeManager(BeeManager beeManager, EnemyMobManager enemyMobManager) {
-        this.beeManager = beeManager;
+    public AntChallengeManager(EntityManager entityManager, EnemyMobManager enemyMobManager,
+                               BeeManager beeManager) {
+        this.entityManager = entityManager;
         this.enemyMobManager = enemyMobManager;
-
-        Enginex.registerEvent(GameLoop.class, event -> {
-            for (val ant : ants)
-                ant.attack();
-
-            if ((lawnmower != null) &&
-                    (lawnmower.getTimeCreated() < System.currentTimeMillis() - 3_000)) {
-                if (lawnmower.isArrived()) {
-                    lawnmower.remove();
-
-                    new ModTransfer()
-                            .writeUUID(lawnmower.getUuid())
-                            .send("bss:lawnmower_arrive");
-                } else
-                    lawnmower.move();
-            }
-        });
+        this.beeManager = beeManager;
 
         ModTransfer.registerChannel("bss:ant_field_load", this::loadField);
         ModTransfer.registerChannel("bss:ant_start", data -> start());
         ModTransfer.registerChannel("bss:ant_new_round", this::startNewRound);
         ModTransfer.registerChannel("bss:ant_update", data -> collected = data.readLong());
         ModTransfer.registerChannel("bss:spawn_lawnmower", this::spawnLawnmower);
-
-        enemyMobManager.onMobDies(mob -> {
-            score++;
-            removeMob(mob);
-        });
     }
 
     private void removeMob(EnemyMob mob) {
@@ -149,8 +131,13 @@ public class AntChallengeManager {
             val height = data.readFloat();
 
             val ant = new Ant(uuid, speed, texture, width, height, new V3(x, y, z), despawnRadius, maxHealth);
+            ant.onEntityDies(mob -> {
+                score++;
+                removeMob(ant);
+            });
+
             ants.add(ant);
-            enemyMobManager.addMob(ant);
+            entityManager.addEntity(ant);
 
             val targetMobs = beeManager.getTargetMobs();
             targetMobs.add(ant);
@@ -171,5 +158,6 @@ public class AntChallengeManager {
         val z2 = data.readInt();
 
         lawnmower = new Lawnmower(uuid, speed, texture, width, height, x1, y1, z1, new V3(x2, y2, z2));
+        entityManager.addEntity(lawnmower);
     }
 }

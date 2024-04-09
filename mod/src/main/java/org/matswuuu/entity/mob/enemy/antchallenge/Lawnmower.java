@@ -1,4 +1,4 @@
-package org.matswuuu.entity.antchallenge;
+package org.matswuuu.entity.mob.enemy.antchallenge;
 
 import dev.xdark.clientapi.item.ItemStack;
 import lombok.AccessLevel;
@@ -6,7 +6,6 @@ import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.matswuuu.entity.AbstractEntity;
-import org.matswuuu.entity.EntityUtil;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.util.ModTransfer;
 import ru.cristalix.enginex.util.V3;
@@ -24,10 +23,23 @@ public final class Lawnmower extends AbstractEntity {
 
     public Lawnmower(UUID uuid, double speed, ItemStack texture, float width, float height,
                      int x, int y, int z, V3 targetDoor) {
-        super(uuid, speed, texture, width, height);
+        super(uuid, null, speed, texture, width, height);
         this.targetDoor = targetDoor.add(0.5, -1, 0.5);
 
         entity.teleport(x + 0.5, y, z + 0.5);
+
+        onEntityMoves(e -> {
+            if (timeCreated > System.currentTimeMillis() - 3_000) return;
+
+            if (arrived) {
+                remove();
+
+                new ModTransfer()
+                        .writeUUID(uuid)
+                        .send("bss:lawnmower_arrive");
+            } else
+                move();
+        });
     }
 
     @Override
@@ -40,9 +52,9 @@ public final class Lawnmower extends AbstractEntity {
     }
 
     public void move() {
-        val loc = EntityUtil.getEntityV3(entity);
+        val loc = getEntityV3();
 
-        val yaw = EntityUtil.getYaw(loc, targetDoor);
+        val yaw = getYaw(targetDoor);
         entity.setYaw(yaw);
         entity.setRotationYawHead(yaw);
 
@@ -64,8 +76,7 @@ public final class Lawnmower extends AbstractEntity {
             }
         }
 
-        val vector = loc.clone().subtract(targetDoor).normalize().multiply(-speed);
-        vector.add(loc);
+        val vector = loc.clone().subtract(targetDoor).normalize().multiply(-speed).add(loc);
         entity.teleport(vector.getX(), vector.getY(), vector.getZ());
     }
 }

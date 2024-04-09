@@ -1,4 +1,4 @@
-package org.matswuuu.entity.antchallenge;
+package org.matswuuu.entity.mob.enemy.antchallenge;
 
 import dev.xdark.clientapi.item.ItemStack;
 import lombok.val;
@@ -12,14 +12,16 @@ import java.util.UUID;
 
 public class Ant extends EnemyMob {
     public Ant(UUID uuid, double speed, ItemStack texture, float width, float height, V3 spawnLoc, int despawnRadius, int maxHealth) {
-        super(uuid, speed, texture, width, height, spawnLoc, despawnRadius, maxHealth);
+        super(uuid, null, speed, texture, width, height, spawnLoc, despawnRadius, maxHealth);
+
+        onEntityMoves(e -> attack());
     }
 
     public void attack() {
-        val loc = EntityUtil.getEntityV3(entity);
+        val loc = getEntityV3();
         val targetV3 = EntityUtil.getEntityV3(Enginex.getPlayer());
 
-        val yaw = EntityUtil.getYaw(loc, targetV3);
+        val yaw = getYaw(targetV3);
         entity.setYaw(yaw);
         entity.setRotationYawHead(yaw);
 
@@ -37,8 +39,7 @@ public class Ant extends EnemyMob {
             return;
         }
 
-        val vector = loc.clone().subtract(targetV3).normalize().multiply(-speed);
-        vector.add(loc);
+        val vector = loc.clone().subtract(targetV3).normalize().multiply(-speed).add(loc);
         entity.teleport(vector.getX(), vector.getY(), vector.getZ());
     }
 }

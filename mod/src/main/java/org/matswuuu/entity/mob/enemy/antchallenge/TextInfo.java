@@ -1,4 +1,4 @@
-package org.matswuuu.entity.antchallenge;
+package org.matswuuu.entity.mob.enemy.antchallenge;
 
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;

@@ -16,36 +16,18 @@ public final class TokenManager {
     Map<UUID, Token> tokens = new HashMap<>();
 
     public TokenManager() {
-        Enginex.registerEvent(GameLoop.class, (event) -> {
-            val pAabb = Enginex.getPlayer().getEntityBoundingBox();
-
-            for (val token : tokens.values()) {
-                token.rotate();
-
-                if (token.getEntity().getEntityBoundingBox().intersects(pAabb)) {
-                    token.remove();
-
-                    new ModTransfer()
-                            .writeUUID(token.getUuid())
-                            .writeDouble(token.getX())
-                            .writeDouble(token.getY())
-                            .writeDouble(token.getZ())
-                            .send("bss:collect_token");
-                }
-            }
-        });
-
         ModTransfer.registerChannel("bss:spawn_token", this::spawnToken);
     }
 
     public void spawnToken(ModTransfer data) {
         val texture = data.readItem();
+        val world = data.readString();
         val uuid = data.readUUID();
         val x = data.readDouble();
         val y = data.readDouble();
         val z = data.readDouble();
 
-        val token = new Token(texture, uuid, x, y, z);
+        val token = new Token(world, texture, uuid, x, y, z);
         tokens.put(uuid, token);
     }
 }
