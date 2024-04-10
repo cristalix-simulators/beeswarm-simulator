@@ -29,13 +29,10 @@ public class Utils {
         val botZ = Math.min(loc1.getBlockZ(), loc2.getBlockZ());
 
         val volume = new ArrayList<Location>();
-        for (int x = botX; x <= topX; x++) {
-            for (int y = botY; y <= topY; y++) {
-                for (int z = botZ; z <= topZ; z++) {
+        for (int x = botX; x <= topX; x++)
+            for (int y = botY; y <= topY; y++)
+                for (int z = botZ; z <= topZ; z++)
                     volume.add(new Location(world, x, y, z));
-                }
-            }
-        }
 
         return volume;
     }

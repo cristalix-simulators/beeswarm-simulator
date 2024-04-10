@@ -9,6 +9,7 @@ import lombok.experimental.NonFinal;
 import lombok.val;
 import net.md_5.bungee.api.chat.TranslatableComponent;
 import net.minecraft.server.v1_12_R1.NBTTagCompound;
+import net.minecraft.server.v1_12_R1.RecipeArmorDye;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -16,6 +17,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.Recipe;
 import org.matswuuu.events.DayTimeChangeEvent;
 import org.matswuuu.events.PlayerBeeSwarmLoadedEvent;
 import org.matswuuu.events.mob.EventMobSpawnEvent;
@@ -24,6 +26,7 @@ import org.matswuuu.field.FlowerBlock;
 import org.matswuuu.mob.enemymob.event.EventMobManager;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.annotations.Manager;
+import ru.cristalix.core.display.messages.Mod;
 import ru.cristalix.core.item.ItemModifier;
 import ru.cristalix.wada.util.ModTransfer;
 
@@ -65,11 +68,22 @@ public class RogueViciousBeeManager implements Listener {
                 player.getName(), field.getName());
         Bukkit.broadcast(component);
 
+        removeSpike();
+
         rogueViciousBee = new RogueViciousBee(eventMobManager.countMobHealth());
         rogueViciousBee.setField(field);
+
         eventMobManager.spawnEventMob(rogueViciousBee, field);
 
-        removeSpike();
+        val pos1 = field.getPos1();
+        val pos2 = field.getPos2();
+        new ModTransfer()
+                .writeInt(pos1[0])
+                .writeInt(pos1[2])
+                .writeInt(pos2[0])
+                .writeInt(pos2[2])
+                .writeInt(pos1[1])
+                .send("bss:spike_area");
     }
 
     private void removeSpike() {
@@ -99,5 +113,6 @@ public class RogueViciousBeeManager implements Listener {
 
         val player = event.getPlayer();
         spawnSpike(List.of(player));
+        // todo: spawn a vicious bee if it's alive
     }
 }
