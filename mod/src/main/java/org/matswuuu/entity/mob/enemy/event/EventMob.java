@@ -49,7 +49,6 @@ public class EventMob extends EnemyMob {
         if (targets.isEmpty()) return;
 
         val originalTarget = targets.get(0);
-        System.out.println(originalTarget);
         val target = originalTarget.clone().add(0, 3, 0);
         val loc = getEntityV3();
 
