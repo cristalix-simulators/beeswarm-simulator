@@ -47,6 +47,7 @@ public class FieldMobEntity extends EnemyMob {
                         .writeUUID(uuid)
                         .send("bss:mobattack_player");
             }
+
             return;
         }
 

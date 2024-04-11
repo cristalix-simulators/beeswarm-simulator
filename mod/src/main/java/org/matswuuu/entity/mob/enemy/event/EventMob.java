@@ -25,14 +25,10 @@ public class EventMob extends EnemyMob {
         super(uuid, world, speed, texture, width, height, spawnLoc, despawnRadius, maxHealth);
 
         onEntityMoves(e -> move());
-        onCollisionChanges((e, state) -> {
-//            if ((targets.size() > 3) || day) return;
-//
-//            new ModTransfer()
-//                    .writeUUID(uuid)
-//                    .writeBoolean(state)
-//                    .send("bss:bb_intersects");
-        });
+        onCollisionChanges((e, state) ->
+                new ModTransfer()
+                        .writeUUID(uuid)
+                        .send("bss:mobattack_player"));
         onWorldChanges((e, previousWorldName, currentWorldName) -> {
             if (currentWorldName.equals(world))
                 createEntity();

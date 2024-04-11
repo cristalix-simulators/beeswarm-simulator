@@ -21,6 +21,7 @@ import org.matswuuu.events.mob.PlayerDefeatEnemyMobEvent;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.mob.AbstractMob;
+import org.matswuuu.mob.enemymob.event.EventMobManager;
 import org.matswuuu.mob.enemymob.fieldmob.FieldMob;
 import org.matswuuu.structures.WorldsManager;
 import org.matswuuu.user.User;
@@ -40,13 +41,15 @@ public class EnemyMobManager implements Listener {
     WorldsManager worldsManager;
     ItemManager itemManager;
     FieldManager fieldManager;
+    EventMobManager eventMobManager;
 
     @Inject
     public EnemyMobManager(WorldsManager worldsManager, ItemManager itemManager,
-                           FieldManager fieldManager) {
+                           FieldManager fieldManager, EventMobManager eventMobManager) {
         this.worldsManager = worldsManager;
         this.itemManager = itemManager;
         this.fieldManager = fieldManager;
+        this.eventMobManager = eventMobManager;
 
         val files = FileUtils.listFiles(new File(BeeSwarm.CONFIG_PATH, "mob"), new String[]{"json"}, true);
 
@@ -60,7 +63,7 @@ public class EnemyMobManager implements Listener {
         ModTransfer.registerChannel("bss:mobattack_player", (p, data) -> {
             User user = p.getBungeePlayer();
             val uuid = data.readUUID();
-            val mob = user.getMobs().get(uuid);
+            val mob = user.getMobs().getOrDefault(uuid, eventMobManager.getMob(uuid));
 
             p.damage(mob.getDamage());
             if (p.getHealth() < 2)
@@ -74,7 +77,7 @@ public class EnemyMobManager implements Listener {
 
             new PlayerDefeatEnemyMobEvent(p, mob).callEvent();
         });
-        ModTransfer.registerChannel("bss:despawn_mob", this::despawnMob);
+        ModTransfer.registerChannel("bss:despawn_mob", this::removeMob);
     }
 
     public JsonObject getMobJson(String name) {
@@ -137,7 +140,7 @@ public class EnemyMobManager implements Listener {
         }
     }
 
-    private void despawnMob(Player player, ModTransfer data) {
+    private void removeMob(Player player, ModTransfer data) {
         User user = player.getBungeePlayer();
         val mobUuid = data.readUUID();
 

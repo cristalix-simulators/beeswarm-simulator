@@ -30,6 +30,10 @@ public class EventMobManager {
         ModTransfer.registerChannel("bss:event_rem_target", this::removeTargetLocation);
     }
 
+    public EventMob getMob(UUID uuid) {
+        return eventMobs.get(uuid);
+    }
+
     public void spawnEventMob(EventMob mob, Field field) {
         val uuid = UUID.randomUUID();
         eventMobs.put(uuid, mob);
