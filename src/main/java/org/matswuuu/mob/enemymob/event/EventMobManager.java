@@ -34,10 +34,11 @@ public class EventMobManager {
         return eventMobs.get(uuid);
     }
 
-    public void spawnEventMob(EventMob mob, Field field) {
-        val uuid = UUID.randomUUID();
-        eventMobs.put(uuid, mob);
+    public void putMob(EventMob mob) {
+        eventMobs.put(mob.getUuid(), mob);
+    }
 
+    public void spawnEventMob(EventMob mob, Collection<? extends Player> players) {
         val nbt = new NBTTagCompound();
         nbt.setString("beeswarm", mob.getName());
         val texture = ItemModifier
@@ -45,10 +46,11 @@ public class EventMobManager {
                 .nbt(nbt)
                 .get();
 
+        val field = mob.getField();
         val mid = field.getMid();
 
         new ModTransfer()
-                .writeUUID(uuid)
+                .writeUUID(mob.getUuid())
                 .writeString(field.getWorld())
                 .writeItem(texture)
                 .writeInt(mob.getMaxHealth())
@@ -59,12 +61,10 @@ public class EventMobManager {
                 .writeInt(mid.getBlockX())
                 .writeInt(mid.getBlockY())
                 .writeInt(mid.getBlockZ())
-                .send("bss:spawn_eventmob");
-
-        addTargetLocation(uuid);
+                .send("bss:spawn_event_mob", players);
     }
 
-    private void addTargetLocation(UUID uuid) {
+    public void addTargetLocation(UUID uuid, Collection<? extends Player> players) {
         val mob = eventMobs.get(uuid);
         val targetLocation = mob.getField().getRandomFlowerBlock();
         mob.setTargetLocation(targetLocation);
@@ -74,10 +74,10 @@ public class EventMobManager {
                 .writeInt(targetLocation.getX())
                 .writeInt(targetLocation.getY())
                 .writeInt(targetLocation.getZ())
-                .send("bss:event_add_target");
+                .send("bss:event_add_target", players);
     }
 
-    private void updateTargetLocation(UUID uuid, Player player) {
+    public void updateTargetLocation(UUID uuid, Player player) {
         val mob = eventMobs.get(uuid);
         val targetLocation = mob.getTargetLocation();
 
@@ -99,7 +99,7 @@ public class EventMobManager {
         val targetLocation = mob.getTargetLocation();
         if ((targetLocation.getX() == x) && (targetLocation.getY() == y) &&
                 (targetLocation.getZ() == z))
-            addTargetLocation(uuid);
+            addTargetLocation(uuid, Bukkit.getOnlinePlayers());
         else
             updateTargetLocation(uuid, player);
     }
@@ -120,5 +120,14 @@ public class EventMobManager {
         }
 
         return health;
+    }
+
+    public void removeEventMob(EventMob mob) {
+        val uuid = mob.getUuid();
+        eventMobs.remove(uuid);
+
+        new ModTransfer()
+                .writeUUID(uuid)
+                .send("bss:remove_event_mob");
     }
 }

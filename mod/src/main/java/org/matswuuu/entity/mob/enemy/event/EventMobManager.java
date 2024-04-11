@@ -20,7 +20,7 @@ public class EventMobManager {
     public EventMobManager(EntityManager entityManager) {
         this.entityManager = entityManager;
 
-        ModTransfer.registerChannel("bss:spawn_eventmob", this::spawnEventMob);
+        ModTransfer.registerChannel("bss:spawn_event_mob", this::spawnEventMob);
         ModTransfer.registerChannel("bss:event_add_target", this::addTargetLocation);
     }
 

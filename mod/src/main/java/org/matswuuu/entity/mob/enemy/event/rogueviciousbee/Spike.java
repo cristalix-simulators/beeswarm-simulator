@@ -15,12 +15,14 @@ public class Spike extends AbstractEntity {
     double z;
 
     protected Spike(String world, ItemStack texture, double x, double y, double z) {
-        super(null, world,0, texture, 2, 2);
+        super(null, world, 0, texture, 2, 2);
         this.x = x;
         this.y = y;
         this.z = z;
 
-        onCollisionChanges((e, state) -> die());
+        createEntity();
+
+        onCollisionChanges((e, state) -> new ModTransfer().send("bss:spike_damage"));
         onWorldChanges((e, previousWorldName, currentWorldName) -> {
             if (currentWorldName.equals(world))
                 createEntity();

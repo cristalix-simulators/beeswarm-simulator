@@ -51,6 +51,7 @@ public class RogueViciousBeeManager implements Listener {
         this.eventMobManager = eventMobManager;
 
         ModTransfer.registerChannel("bss:spike_found", this::spikeFound);
+        ModTransfer.registerChannel("bss:spike_damage", this::spikeDamage);
     }
 
     private void spawnSpike(Collection<? extends Player> players) {
@@ -73,7 +74,10 @@ public class RogueViciousBeeManager implements Listener {
         rogueViciousBee = new RogueViciousBee(eventMobManager.countMobHealth());
         rogueViciousBee.setField(field);
 
-        eventMobManager.spawnEventMob(rogueViciousBee, field);
+        eventMobManager.putMob(rogueViciousBee);
+        val players = Bukkit.getOnlinePlayers();
+        eventMobManager.spawnEventMob(rogueViciousBee, players);
+        eventMobManager.addTargetLocation(rogueViciousBee.getUuid(), players);
 
         val pos1 = field.getPos1();
         val pos2 = field.getPos2();
@@ -91,13 +95,26 @@ public class RogueViciousBeeManager implements Listener {
         new ModTransfer().send("bss:remove_spike");
     }
 
+    private void spikeDamage(Player player, ModTransfer data) {
+        User user = player.getBungeePlayer();
+        user.damage(20);
+    }
+
     @EventHandler
-    public void onDayTimeChange(DayTimeChangeEvent event) {
-        if (event.isDay()) {
-            if (spikeBlock != null)
-                removeSpike();
-            return;
+    public void onDay(DayTimeChangeEvent event) {
+        if (!event.isDay()) return;
+
+        if (spikeBlock != null)
+            removeSpike();
+        else if (rogueViciousBee != null) {
+            eventMobManager.removeEventMob(rogueViciousBee);
+            rogueViciousBee = null;
         }
+    }
+
+    @EventHandler
+    public void onNight(DayTimeChangeEvent event) {
+        if (event.isDay()) return;
 
         val fields = new String[]{"clover", "spider", "cactus", "rose", "mountain", "pepper"};
         val random = new Random();
@@ -109,10 +126,14 @@ public class RogueViciousBeeManager implements Listener {
 
     @EventHandler
     public void onPlayerBeeSwarmLoaded(PlayerBeeSwarmLoadedEvent event) {
-        if (spikeBlock == null) return;
-
         val player = event.getPlayer();
-        spawnSpike(List.of(player));
-        // todo: spawn a vicious bee if it's alive
+        val players = List.of(player);
+
+        if (spikeBlock != null)
+            spawnSpike(players);
+        else if (rogueViciousBee != null) {
+            eventMobManager.spawnEventMob(rogueViciousBee, players);
+            eventMobManager.updateTargetLocation(rogueViciousBee.getUuid(), player);
+        }
     }
 }

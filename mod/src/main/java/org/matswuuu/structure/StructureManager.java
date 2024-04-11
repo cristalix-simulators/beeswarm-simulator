@@ -43,7 +43,7 @@ public class StructureManager {
 
         Enginex.registerEvent(GameLoop.class, event -> {
             val worldName = worldsManager.getWorldName();
-            if (worldName == null) return;
+            if (!aabbs.containsKey(worldName)) return;
 
             val pBox = Enginex.getPlayer().getEntityBoundingBox();
             val currentAabbs = aabbs.get(worldName).entrySet();
@@ -108,9 +108,10 @@ public class StructureManager {
     }
 
     public void open() {
-        if (structureUuid != null)
-            new ModTransfer()
-                    .writeUUID(structureUuid)
-                    .send("bss:structure_press");
+        if (structureUuid == null) return;
+
+        new ModTransfer()
+                .writeUUID(structureUuid)
+                .send("bss:structure_press");
     }
 }

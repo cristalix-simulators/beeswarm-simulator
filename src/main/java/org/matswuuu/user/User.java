@@ -94,6 +94,13 @@ public class User {
         new PlayerStatsChangeEvent(player, stat, value);
     }
 
+    public void damage(double damage) {
+        val player = getPlayer();
+        player.damage(damage);
+
+        // todo: count damage including defense stats
+    }
+
     public void complete(Quest.Requirement requirement, Map<String, Double> map) {
         for (val quest : quests.values())
             quest.complete(requirement, map);

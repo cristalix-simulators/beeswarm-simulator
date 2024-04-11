@@ -25,7 +25,7 @@ public class EntityManager {
     public EntityManager(WorldsManager worldsManager) {
         new CloudManager(this);
         new FireflyManager(worldsManager, this);
-        new RogueViciousBeeManager(this);
+        new RogueViciousBeeManager(this, worldsManager);
         new AmuletManager(this);
 
         Enginex.getClientApi().syncExecutorService().scheduleAtFixedRate(() -> {

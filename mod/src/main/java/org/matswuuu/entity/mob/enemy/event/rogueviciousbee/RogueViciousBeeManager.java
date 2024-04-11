@@ -1,6 +1,5 @@
 package org.matswuuu.entity.mob.enemy.event.rogueviciousbee;
 
-import com.google.common.cache.Cache;
 import dev.xdark.clientapi.event.render.RenderPass;
 import dev.xdark.clientapi.item.Item;
 import dev.xdark.clientapi.item.ItemStack;
@@ -14,10 +13,9 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.lwjgl.opengl.GL11;
 import org.matswuuu.entity.EntityManager;
-import org.matswuuu.utils.Triple;
+import org.matswuuu.structure.WorldsManager;
 import org.matswuuu.utils.Utils;
 import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.renderer.SimpleDrawer;
 import ru.cristalix.enginex.util.ModTransfer;
 import ru.cristalix.enginex.util.V3;
 
@@ -27,20 +25,31 @@ import java.util.concurrent.TimeUnit;
 
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class RogueViciousBeeManager {
-    final Map<V3, List<Triple<Double, Double, Double>>> circlesCache = new HashMap<>();
+    final Set<V3> circlesCache = new HashSet<>();
+    final Set<Spike> spikes = new HashSet<>();
     final EntityManager entityManager;
+    final WorldsManager worldsManager;
 
-    Spike spike;
+    SmallSpike smallSpike;
     List<V3> area;
+    int alpha = 1;
+    long last;
 
-    public RogueViciousBeeManager(EntityManager entityManager) {
+    public RogueViciousBeeManager(EntityManager entityManager, WorldsManager worldsManager) {
         this.entityManager = entityManager;
+        this.worldsManager = worldsManager;
 
         val random = new Random();
-        val angles = 25;
-        val radius = 1;
+        val radius = 0.5;
 
         Enginex.registerEvent(RenderPass.class, event -> {
+            if (last == 0) return;
+
+            val world = smallSpike.getWorld();
+            if (!world.equals(worldsManager.getWorldName())) return;
+
+            alpha = alpha >= 100 ? 1 : (int) ((System.currentTimeMillis() - last) / 30);
+
             val minecraft = Enginex.getMinecraft();
             val entity = minecraft.getRenderViewEntity();
 
@@ -54,35 +63,25 @@ public class RogueViciousBeeManager {
             GlStateManager.disableAlpha();
             GlStateManager.shadeModel(GL11.GL_SMOOTH);
             GlStateManager.enableBlend();
-            GlStateManager.blendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE);
+            GlStateManager.blendFunc(GL11.GL_SRC_ALPHA, GL11.GL_CONSTANT_COLOR);
             GlStateManager.disableCull();
             GlStateManager.depthMask(false);
 
-            for (val e : circlesCache.entrySet()) {
-                val loc = e.getKey();
-                val cache = e.getValue();
-
+            for (val loc : circlesCache) {
                 val spikeX = loc.getX() - (entity.getX() - prevX) * pt - prevX;
                 val spikeY = loc.getY() - (entity.getY() - prevY) * pt - prevY;
                 val spikeZ = loc.getZ() - (entity.getZ() - prevZ) * pt - prevZ;
 
                 val tessellator = Enginex.getClientApi().tessellator();
                 val bufferBuilder = tessellator.getBufferBuilder();
-                bufferBuilder.begin(GL11.GL_TRIANGLE_STRIP, DefaultVertexFormats.POSITION_COLOR);
 
-                for (int index = 0; index < angles * 2 + 2; index++) {
-                    if (cache.size() <= index) {
-                        val radians = Math.toRadians(index * 360.0 / angles / 2 - 1 + 45);
-                        val x = Math.sin(radians) * radius;
-                        val y = index % 2 == 1 ? 0.1 : 0;
-                        val z = Math.cos(radians) * radius;
+                bufferBuilder.begin(GL11.GL_TRIANGLE_FAN, DefaultVertexFormats.POSITION_COLOR);
+                for (int i = 0; i <= 360; i++) {
+                    val x = radius * Math.cos(Math.PI * i / 180);
+                    val z = radius * Math.sin(Math.PI * i / 180);
 
-                        cache.add(new Triple<>(x, y, z));
-                    }
-
-                    val triple = cache.get(index);
-                    bufferBuilder.pos(spikeX + triple.getFirst(), spikeY + triple.getSecond(), spikeZ + triple.getThird())
-                            .color(235, 64, 52, 1)
+                    bufferBuilder.pos(spikeX + x, spikeY, spikeZ + z)
+                            .color(235, 64, 52, alpha)
                             .endVertex();
                 }
 
@@ -99,8 +98,30 @@ public class RogueViciousBeeManager {
         Enginex.getClientApi().syncExecutorService().scheduleAtFixedRate(() -> {
             if (area == null) return;
 
+            val world = smallSpike.getWorld();
+            if (!world.equals(worldsManager.getWorldName())) return;
+
+            val nbtMap = new HashMap<String, NBTBase>(){{
+                put("beeswarm", NBTTagString.of("spike"));
+            }};
+            val nbt = NBTTagCompound.of(nbtMap);
+            val texture = ItemStack.of(Item.of(1), 0, 0);
+            texture.setTagCompound(nbt);
+
+            for (val spike : spikes)
+                entityManager.removeEntity(spike);
+            spikes.clear();
+
+            for (val loc : circlesCache) {
+                val spike = new Spike(world, texture, loc.getX(), loc.getY(), loc.getZ());
+
+                spikes.add(spike);
+                entityManager.addEntity(spike);
+            }
+
             circlesCache.clear();
             Collections.shuffle(area);
+            last = System.currentTimeMillis();
 
             for (int i = 0; i < 20; i++) {
                 val loc = area.get(i);
@@ -109,7 +130,7 @@ public class RogueViciousBeeManager {
                 val y = loc.getY();
                 val z = loc.getZ() + random.nextDouble();
 
-                circlesCache.put(new V3(x, y, z), new ArrayList<>());
+                circlesCache.add(new V3(x, y, z));
             }
         }, 0, 3, TimeUnit.SECONDS);
 
@@ -125,24 +146,24 @@ public class RogueViciousBeeManager {
         val z = data.readInt() + 0.5;
 
         val nbtMap = new HashMap<String, NBTBase>(){{
-            put("beeswarm", NBTTagString.of("spike"));
+            put("beeswarm", NBTTagString.of("small_spike"));
         }};
         val nbt = NBTTagCompound.of(nbtMap);
         val texture = ItemStack.of(Item.of(1), 0, 0);
         texture.setTagCompound(nbt);
 
-        spike = new Spike(world, texture, x, y, z);
-        spike.onEntityDies(e -> {
-            entityManager.removeEntity(spike);
+        smallSpike = new SmallSpike(world, texture, x, y, z);
+        smallSpike.onEntityDies(e -> {
+            entityManager.removeEntity(smallSpike);
             new ModTransfer().send("bss:spike_found");
         });
 
-        entityManager.addEntity(spike);
+        entityManager.addEntity(smallSpike);
     }
 
     private void removeSpike(ModTransfer data) {
-        spike.remove();
-        entityManager.removeEntity(spike);
+        smallSpike.remove();
+        entityManager.removeEntity(smallSpike);
     }
 
     private void loadSpikeArea(ModTransfer data) {
@@ -150,7 +171,7 @@ public class RogueViciousBeeManager {
         val z1 = data.readInt();
         val x2 = data.readInt();
         val z2 = data.readInt();
-        val y = data.readInt() + 1;
+        val y = data.readInt() + 1.1;
 
         area = Utils.getVolume(new V3(x1, y, z1), new V3(x2, y, z2));
     }
