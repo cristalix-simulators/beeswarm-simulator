@@ -96,9 +96,7 @@ public class User {
 
     public void damage(double damage) {
         val player = getPlayer();
-        player.damage(damage);
-
-        // todo: count damage including defense stats
+        player.damage(damage - damage * stats.get(Stats.DEFENSE));
     }
 
     public void complete(Quest.Requirement requirement, Map<String, Double> map) {

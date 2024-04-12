@@ -28,7 +28,6 @@ public class RogueViciousBeeManager {
     final Set<V3> circlesCache = new HashSet<>();
     final Set<Spike> spikes = new HashSet<>();
     final EntityManager entityManager;
-    final WorldsManager worldsManager;
 
     SmallSpike smallSpike;
     List<V3> area;
@@ -37,10 +36,9 @@ public class RogueViciousBeeManager {
 
     public RogueViciousBeeManager(EntityManager entityManager, WorldsManager worldsManager) {
         this.entityManager = entityManager;
-        this.worldsManager = worldsManager;
 
         val random = new Random();
-        val radius = 0.5;
+        val radius = 1;
 
         Enginex.registerEvent(RenderPass.class, event -> {
             if (last == 0) return;
@@ -171,7 +169,7 @@ public class RogueViciousBeeManager {
         val z1 = data.readInt();
         val x2 = data.readInt();
         val z2 = data.readInt();
-        val y = data.readInt() + 1.1;
+        val y = data.readInt() + 1.05;
 
         area = Utils.getVolume(new V3(x1, y, z1), new V3(x2, y, z2));
     }

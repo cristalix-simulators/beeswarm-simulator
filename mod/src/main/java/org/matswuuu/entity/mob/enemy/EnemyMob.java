@@ -23,10 +23,11 @@ public abstract class EnemyMob extends AbstractEntity {
     final int despawnRadius;
     final int maxHealth;
 
-    long health;
+    int health;
     ProgressBar progressBar;
     long lastAttack = 0;
     boolean isThirdPerson;
+    int doneDamage = 0;
 
     public EnemyMob(UUID uuid, String world, double speed, ItemStack texture, float width, float height,
                     V3 spawnLoc, int despawnRadius, int maxHealth) {

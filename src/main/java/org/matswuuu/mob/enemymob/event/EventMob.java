@@ -12,11 +12,13 @@ import org.matswuuu.mob.enemymob.EnemyMob;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public abstract class EventMob extends EnemyMob {
+    int health;
     Field field;
     FlowerBlock targetLocation;
 
     public EventMob(String name, String localizedName, String description, int maxHealth, int damage, int despawnRadius,
                     double speed, float width, float height) {
         super(name, localizedName, description, maxHealth, damage, despawnRadius, speed, width, height);
+        this.health = maxHealth;
     }
 }

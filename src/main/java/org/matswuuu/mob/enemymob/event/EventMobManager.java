@@ -28,6 +28,7 @@ public class EventMobManager {
     @Inject
     public EventMobManager() {
         ModTransfer.registerChannel("bss:event_rem_target", this::removeTargetLocation);
+        ModTransfer.registerChannel("bss:event_damage", this::updateEventMobHealth);
     }
 
     public EventMob getMob(UUID uuid) {
@@ -120,6 +121,20 @@ public class EventMobManager {
         }
 
         return health;
+    }
+
+    private void updateEventMobHealth(Player player, ModTransfer data) {
+        val uuid = data.readUUID();
+        val damage = data.readInt();
+
+        val mob = eventMobs.get(uuid);
+        mob.setHealth(mob.getHealth() - damage);
+
+        if (mob.getHealth() <= 0) {
+            removeEventMob(mob);
+
+            // todo: give rewards
+        }
     }
 
     public void removeEventMob(EventMob mob) {

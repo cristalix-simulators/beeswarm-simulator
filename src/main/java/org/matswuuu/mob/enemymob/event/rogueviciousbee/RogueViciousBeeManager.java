@@ -71,7 +71,10 @@ public class RogueViciousBeeManager implements Listener {
 
         removeSpike();
 
-        rogueViciousBee = new RogueViciousBee(eventMobManager.countMobHealth());
+        val random = new Random();
+        val gifted = 5 <= random.nextInt(100);
+
+        rogueViciousBee = new RogueViciousBee(eventMobManager.countMobHealth(), gifted);
         rogueViciousBee.setField(field);
 
         eventMobManager.putMob(rogueViciousBee);
@@ -109,6 +112,9 @@ public class RogueViciousBeeManager implements Listener {
         else if (rogueViciousBee != null) {
             eventMobManager.removeEventMob(rogueViciousBee);
             rogueViciousBee = null;
+
+            val component = new TranslatableComponent("beeswarm.rogueviciousbee.left");
+            Bukkit.broadcast(component);
         }
     }
 

@@ -25,14 +25,16 @@ public class BeeManager {
     Map<BeeEntity, V3> bees = new HashMap<>();
     List<EnemyMob> targetMobs = new ArrayList<>();
     WorldsManager worldsManager;
+    SlotManager slotManager;
 
     @NonFinal
     boolean converting;
     @NonFinal
     double damageMultiplier = 1;
 
-    public BeeManager(WorldsManager worldsManager) {
+    public BeeManager(WorldsManager worldsManager, SlotManager slotManager) {
         this.worldsManager = worldsManager;
+        this.slotManager = slotManager;
 
         for (int x = -5; x < 5; x++)
             for (int z = -5; z < 5; z++)
@@ -57,7 +59,7 @@ public class BeeManager {
         bee.onEntityMoves(e -> {
             if (converting) convert(bee);
             else if (!targetMobs.isEmpty()) attackMob(bee);
-            else if (bee.getGatheringBlock() != null) gather();
+            else if (bee.getGatheringBlock() != null) gather(bee);
             else bee.followPlayer(bees.get(bee));
         });
         bee.onWorldChanges((e, previousWorldName, currentWorldName) -> {
@@ -142,7 +144,6 @@ public class BeeManager {
 
         val radius = 5;
         val blocks = new ArrayList<V3>();
-
         for (double x = px - radius; x <= px + radius; x++) {
             for (double z = pz - radius; z <= pz + radius; z++) {
                 if (POLLEN_ID.contains(getBlockId(x, py, z)))
@@ -198,7 +199,10 @@ public class BeeManager {
 
             if (bee.getLastAttack() < current - 1_000) {
                 bee.setLastAttack(current);
-                mob.setHealth((long) (mob.getHealth() - bee.getDamage() * damageMultiplier));
+
+                val damage = (int) (mob.getHealth() - bee.getDamage() * damageMultiplier);
+                mob.setHealth(damage);
+                mob.setDoneDamage(damage);
             }
         }
     }
@@ -233,7 +237,6 @@ public class BeeManager {
             return;
         }
 
-        val slotManager = SlotManager.getSlotManager();
         val slot = slotManager.getSlot(uuid);
         val sLoc = slot.getMidV3();
         val mid = slot.getMid();

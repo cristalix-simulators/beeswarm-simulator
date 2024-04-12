@@ -19,16 +19,11 @@ import java.util.*;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class SlotManager {
-    @Getter
-    private static SlotManager slotManager;
-
     Map<UUID, SlotElement> slots = new HashMap<>();
     EmptySlot emptySlot;
     BeeSlot beeSlot;
 
     public SlotManager(InventoryManager inventoryManager) {
-        slotManager = this;
-
         emptySlot = new EmptySlot(inventoryManager);
         beeSlot = new BeeSlot(inventoryManager);
 

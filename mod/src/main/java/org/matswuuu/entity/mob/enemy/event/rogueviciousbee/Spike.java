@@ -15,7 +15,7 @@ public class Spike extends AbstractEntity {
     double z;
 
     protected Spike(String world, ItemStack texture, double x, double y, double z) {
-        super(null, world, 0, texture, 2, 2);
+        super(null, world, 0, texture, 3, 3);
         this.x = x;
         this.y = y;
         this.z = z;

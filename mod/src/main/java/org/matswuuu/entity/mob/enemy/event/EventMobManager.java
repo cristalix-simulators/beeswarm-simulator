@@ -5,12 +5,15 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.matswuuu.Mod;
 import org.matswuuu.entity.EntityManager;
+import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.util.ModTransfer;
 import ru.cristalix.enginex.util.V3;
 
+import java.sql.Time;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.TimeUnit;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class EventMobManager {
@@ -20,16 +23,29 @@ public class EventMobManager {
     public EventMobManager(EntityManager entityManager) {
         this.entityManager = entityManager;
 
+        Enginex.getClientApi().syncExecutorService().scheduleAtFixedRate(() -> {
+            for (val e : eventMobs.entrySet()) {
+                val uuid = e.getKey();
+                val mob = e.getValue();
+
+                new ModTransfer()
+                        .writeUUID(uuid)
+                        .writeInt(mob.getDoneDamage())
+                        .send("bss:event_damage");
+            }
+        }, 0, 1, TimeUnit.SECONDS);
+
         ModTransfer.registerChannel("bss:spawn_event_mob", this::spawnEventMob);
         ModTransfer.registerChannel("bss:event_add_target", this::addTargetLocation);
+        ModTransfer.registerChannel("bss:event_health", this::updateEventMobHealth);
     }
 
-    public void addMob(EventMob mob) {
-        eventMobs.put(mob.getUuid(), mob);
-    }
+    public void removeMob(ModTransfer data) {
+        val uuid = data.readUUID();
+        val mob = eventMobs.get(uuid);
 
-    public void removeMob(EventMob mob) {
-        eventMobs.remove(mob.getUuid());
+        eventMobs.remove(uuid);
+        entityManager.removeEntity(mob);
     }
 
     private void spawnEventMob(ModTransfer data) {
@@ -60,5 +76,12 @@ public class EventMobManager {
 
         val mob = eventMobs.get(uuid);
         mob.getTargets().add(new V3(x, y, z));
+    }
+
+    private void updateEventMobHealth(ModTransfer data) {
+        val uuid = data.readUUID();
+        val health = data.readInt();
+
+        eventMobs.get(uuid).setHealth(health);
     }
 }

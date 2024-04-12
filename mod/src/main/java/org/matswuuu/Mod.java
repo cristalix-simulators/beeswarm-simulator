@@ -37,16 +37,16 @@ public class Mod extends JavaMod {
 
         new TokenManager();
         val worldsManager = new WorldsManager();
-        val beeManager = new BeeManager(worldsManager);
+        val statsManager = new StatsManager();
+        val inventoryManager = new InventoryManager(statsManager);
+        val slotManager = new SlotManager(inventoryManager);
+        val beeManager = new BeeManager(worldsManager, slotManager);
         val entityManager = new EntityManager(worldsManager);
         val enemyMobManager = new EnemyMobManager(entityManager, beeManager);
         new FieldMobManager(entityManager, beeManager, enemyMobManager);
         new AntChallengeManager(entityManager, enemyMobManager, beeManager);
-        val statsManager = new StatsManager();
-        val inventoryManager = new InventoryManager(statsManager);
         val structureManager = new StructureManager(worldsManager);
         new BindManager(inventoryManager, structureManager);
-        new SlotManager(inventoryManager);
         new HealthBar();
         new Statics();
         new EffectsManager();
