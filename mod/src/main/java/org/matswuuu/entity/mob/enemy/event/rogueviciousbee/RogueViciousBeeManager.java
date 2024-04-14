@@ -31,14 +31,14 @@ public class RogueViciousBeeManager {
 
     SmallSpike smallSpike;
     List<V3> area;
-    int alpha = 1;
     long last;
+    int alpha = 1;
 
-    public RogueViciousBeeManager(EntityManager entityManager, WorldsManager worldsManager) {
+    public RogueViciousBeeManager(WorldsManager worldsManager, EntityManager entityManager) {
         this.entityManager = entityManager;
 
         val random = new Random();
-        val radius = 1;
+        val radius = 0.7;
 
         Enginex.registerEvent(RenderPass.class, event -> {
             if (last == 0) return;
@@ -79,7 +79,7 @@ public class RogueViciousBeeManager {
                     val z = radius * Math.sin(Math.PI * i / 180);
 
                     bufferBuilder.pos(spikeX + x, spikeY, spikeZ + z)
-                            .color(235, 64, 52, alpha)
+                            .color(255, 0, 0, alpha)
                             .endVertex();
                 }
 
@@ -106,9 +106,7 @@ public class RogueViciousBeeManager {
             val texture = ItemStack.of(Item.of(1), 0, 0);
             texture.setTagCompound(nbt);
 
-            for (val spike : spikes)
-                entityManager.removeEntity(spike);
-            spikes.clear();
+            clearSpikes();
 
             for (val loc : circlesCache) {
                 val spike = new Spike(world, texture, loc.getX(), loc.getY(), loc.getZ());
@@ -133,8 +131,9 @@ public class RogueViciousBeeManager {
         }, 0, 3, TimeUnit.SECONDS);
 
         ModTransfer.registerChannel("bss:spawn_spike", this::spawnSpike);
-        ModTransfer.registerChannel("bss:remove_spike", this::removeSpike);
-        ModTransfer.registerChannel("bss:spike_area", this::loadSpikeArea);
+        ModTransfer.registerChannel("bss:remove_spike", data -> removeSpike());
+        ModTransfer.registerChannel("bss:load_spike_area", this::loadSpikeArea);
+        ModTransfer.registerChannel("bss:vicious_left", this::left);
     }
 
     private void spawnSpike(ModTransfer data) {
@@ -151,16 +150,15 @@ public class RogueViciousBeeManager {
         texture.setTagCompound(nbt);
 
         smallSpike = new SmallSpike(world, texture, x, y, z);
-        smallSpike.onEntityDies(e -> {
-            entityManager.removeEntity(smallSpike);
+        smallSpike.onCollisionStateChanges((e, state) -> {
+            removeSpike();
             new ModTransfer().send("bss:spike_found");
         });
 
         entityManager.addEntity(smallSpike);
     }
 
-    private void removeSpike(ModTransfer data) {
-        smallSpike.remove();
+    private void removeSpike() {
         entityManager.removeEntity(smallSpike);
     }
 
@@ -172,5 +170,19 @@ public class RogueViciousBeeManager {
         val y = data.readInt() + 1.05;
 
         area = Utils.getVolume(new V3(x1, y, z1), new V3(x2, y, z2));
+    }
+
+    private void clearSpikes() {
+        for (val spike : spikes)
+            entityManager.removeEntity(spike);
+
+        spikes.clear();
+    }
+
+    private void left(ModTransfer data) {
+        clearSpikes();
+
+        last = 0;
+        area = null;
     }
 }

@@ -21,6 +21,7 @@ import java.util.Map;
 @Getter
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
 public class FieldMob extends EnemyMob {
+    boolean saveHealth;
     int respawnCooldown;
     int honeyReward;
     int battlePointsReward;
@@ -30,9 +31,10 @@ public class FieldMob extends EnemyMob {
     Collection<Location> spawnArea;
 
     public FieldMob(String name, String localizedName, String description, int maxHealth, int damage, int despawnRadius,
-                    double speed, float width, float height, int respawnCooldown, int honeyReward, int battlePointsReward,
-                    Map<String, Integer> itemReward) {
+                    double speed, float width, float height, boolean saveHealth, int respawnCooldown, int honeyReward,
+                    int battlePointsReward, Map<String, Integer> itemReward) {
         super(name, localizedName, description, maxHealth, damage, despawnRadius, speed, width, height);
+        this.saveHealth = saveHealth;
         this.respawnCooldown = respawnCooldown;
         this.honeyReward = honeyReward;
         this.battlePointsReward = battlePointsReward;
@@ -40,9 +42,9 @@ public class FieldMob extends EnemyMob {
     }
 
     public FieldMob(String name, String localizedName, String description, int maxHealth, int damage, int despawnRadius,
-                    double speed, float width, float height,  int respawnCooldown, int honeyReward, int battlePointsReward, Map<String, Integer> itemReward,
-                    Collection<Location> spawnArea) {
-        this(name, localizedName, description, maxHealth, damage, despawnRadius, speed, width, height,
+                    double speed, float width, float height, boolean saveHealth, int respawnCooldown, int honeyReward,
+                    int battlePointsReward, Map<String, Integer> itemReward, Collection<Location> spawnArea) {
+        this(name, localizedName, description, maxHealth, damage, despawnRadius, speed, width, height, saveHealth,
                 respawnCooldown, honeyReward, battlePointsReward, itemReward);
         this.spawnArea = spawnArea;
     }
@@ -57,13 +59,13 @@ public class FieldMob extends EnemyMob {
             val name = jsonObject.get("name").getAsString();
             val localizedName = jsonObject.get("localizedName").getAsString();
             val description = jsonObject.get("description").getAsString();
-
             val health = jsonObject.get("health").getAsInt();
             val damage = jsonObject.get("damage").getAsInt();
             val despawnRadius = jsonObject.get("despawnRadius").getAsInt();
             val speed = jsonObject.get("speed").getAsDouble();
             val width = jsonObject.get("width").getAsFloat();
             val height = jsonObject.get("height").getAsFloat();
+            val saveHealth = jsonObject.get("saveHealth").getAsBoolean();
             val respawnCooldown = jsonObject.get("respawnCooldown").getAsInt();
             val honeyReward = jsonObject.get("honeyReward").getAsInt();
             val battlePointsReward = jsonObject.get("battlePointsReward").getAsInt();
@@ -80,11 +82,11 @@ public class FieldMob extends EnemyMob {
                 val spawnArea = Utils.getVolume(loc1, loc2);
 
                 return new FieldMob(name, localizedName, description, health, damage, despawnRadius, speed,
-                        width, height, respawnCooldown, honeyReward, battlePointsReward, itemReward, spawnArea);
+                        width, height, saveHealth, respawnCooldown, honeyReward, battlePointsReward, itemReward, spawnArea);
             }
 
             return new FieldMob(name, localizedName, description, health, damage, despawnRadius, speed,
-                    width, height, respawnCooldown, honeyReward, battlePointsReward, itemReward);
+                    width, height, saveHealth, respawnCooldown, honeyReward, battlePointsReward, itemReward);
         }
     }
 }

@@ -11,9 +11,11 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.field.Field;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.annotations.Manager;
+import org.matswuuu.utils.annotations.RepeatingTask;
 import ru.cristalix.core.item.ItemModifier;
 import ru.cristalix.wada.util.ModTransfer;
 
@@ -144,5 +146,18 @@ public class EventMobManager {
         new ModTransfer()
                 .writeUUID(uuid)
                 .send("bss:remove_event_mob");
+    }
+
+    @RepeatingTask(period = 20)
+    public class HealthUpdater extends BukkitRunnable {
+
+        @Override
+        public void run() {
+            for (val e : eventMobs.entrySet())
+                new ModTransfer()
+                        .writeUUID(e.getKey())
+                        .writeInt(e.getValue().getHealth())
+                        .send("bss:event_health");
+        }
     }
 }

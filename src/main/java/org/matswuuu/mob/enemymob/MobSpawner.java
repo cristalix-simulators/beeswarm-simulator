@@ -15,17 +15,13 @@ public class MobSpawner extends BukkitRunnable {
     @Override
     public void run() {
         val current = System.currentTimeMillis();
-        val players = Bukkit.getOnlinePlayers();
-        for (val player : players) {
+        for (val player : Bukkit.getOnlinePlayers()) {
             val pLoc = player.getLocation();
 
             User user = player.getBungeePlayer();
-            val entries = user.getMobs().entrySet();
-            for (val e : entries) {
-                val mob = e.getValue();
+            for (val mob : user.getMobs().values()) {
                 if (!(mob instanceof FieldMob fieldMob)) continue;
 
-                val uuid = e.getKey();
                 val spawnArea = fieldMob.getSpawnArea();
                 val isOnArea = spawnArea.stream()
                         .anyMatch(l -> (l.getWorld() == pLoc.getWorld()) &&
@@ -39,7 +35,7 @@ public class MobSpawner extends BukkitRunnable {
                     val x = pLoc.getBlockX() + random.nextInt(8) - 4;
                     val z = pLoc.getBlockZ() + random.nextInt(8) - 4;
 
-                    new PlayerEnemyMobSpawnEvent(player, fieldMob, uuid, x, pLoc.getBlockY(), z).callEvent();
+                    new PlayerEnemyMobSpawnEvent(player, fieldMob, x, pLoc.getBlockY(), z).callEvent();
                     fieldMob.setAlive(true);
                     fieldMob.setTimeCreated(System.currentTimeMillis());
                 }

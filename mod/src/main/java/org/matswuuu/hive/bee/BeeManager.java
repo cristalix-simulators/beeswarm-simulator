@@ -6,8 +6,10 @@ import dev.xdark.clientapi.math.AxisAlignedBB;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
+import org.matswuuu.entity.EntityManager;
 import org.matswuuu.entity.EntityUtil;
 import org.matswuuu.entity.mob.enemy.EnemyMob;
+import org.matswuuu.entity.mob.enemy.EnemyMobManager;
 import org.matswuuu.structure.WorldsManager;
 import org.matswuuu.hive.slot.SlotManager;
 import ru.cristalix.enginex.Enginex;
@@ -25,6 +27,7 @@ public class BeeManager {
     Map<BeeEntity, V3> bees = new HashMap<>();
     List<EnemyMob> targetMobs = new ArrayList<>();
     WorldsManager worldsManager;
+    EntityManager entityManager;
     SlotManager slotManager;
 
     @NonFinal
@@ -32,8 +35,10 @@ public class BeeManager {
     @NonFinal
     double damageMultiplier = 1;
 
-    public BeeManager(WorldsManager worldsManager, SlotManager slotManager) {
+    public BeeManager(WorldsManager worldsManager, EntityManager entityManager,
+                      SlotManager slotManager) {
         this.worldsManager = worldsManager;
+        this.entityManager = entityManager;
         this.slotManager = slotManager;
 
         for (int x = -5; x < 5; x++)
@@ -62,11 +67,8 @@ public class BeeManager {
             else if (bee.getGatheringBlock() != null) gather(bee);
             else bee.followPlayer(bees.get(bee));
         });
-        bee.onWorldChanges((e, previousWorldName, currentWorldName) -> {
-            bee.createEntity();
-            shufflePositions();
-        });
 
+        entityManager.addEntity(bee);
         bees.put(bee, new V3(0, 0, 0));
     }
 

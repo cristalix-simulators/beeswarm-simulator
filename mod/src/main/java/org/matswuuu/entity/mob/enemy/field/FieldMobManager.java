@@ -4,29 +4,23 @@ import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.matswuuu.entity.EntityManager;
-import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.entity.mob.enemy.EnemyMobManager;
 import ru.cristalix.enginex.util.ModTransfer;
 import ru.cristalix.enginex.util.V3;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class FieldMobManager {
-    EntityManager entityManager;
-    BeeManager beeManager;
     EnemyMobManager enemyMobManager;
 
-    public FieldMobManager(EntityManager entityManager, BeeManager beeManager,
-                           EnemyMobManager enemyMobManager) {
-        this.entityManager = entityManager;
-        this.beeManager = beeManager;
+    public FieldMobManager(EntityManager entityManager, EnemyMobManager enemyMobManager) {
         this.enemyMobManager = enemyMobManager;
 
-        ModTransfer.registerChannel("bss:create_field_mob", this::createEntity);
+        ModTransfer.registerChannel("bss:create_field_mob", this::spawnEntity);
         ModTransfer.registerChannel("bss:remove_field_mob", data ->
-                entityManager.getEntity(data.readUUID()).die());
+                entityManager.getEntity(data.readUUID()).entityDies());
     }
 
-    public void createEntity(ModTransfer data) {
+    public void spawnEntity(ModTransfer data) {
         val uuid = data.readUUID();
         val texture = data.readItem();
         val x = data.readInt();
@@ -39,9 +33,8 @@ public class FieldMobManager {
         val height = data.readFloat();
 
         val mob = new FieldMobEntity(uuid, speed, texture, width, height, new V3(x, y, z), despawnRadius, maxHealth);
-        mob.onEntityDies(e -> enemyMobManager.removeMob(mob));
+        mob.onEntityDies(e -> enemyMobManager.removeEntity(mob));
 
-        entityManager.addEntity(mob);
-        beeManager.getTargetMobs().add(mob);
+        enemyMobManager.addEntity(mob);
     }
 }

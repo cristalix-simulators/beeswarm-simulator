@@ -23,21 +23,21 @@ public final class BeeEntity extends AbstractEntity {
     long lastAttack = 0;
 
     public BeeEntity(UUID uuid, ItemStack texture, int damage) {
-        super(uuid,null,0.02, texture, 2f, 2f);
+        super(uuid,null,0.02, texture, 2, 2);
         this.damage = damage;
 
-        teleportToPlayer();
-    }
-
-    private void teleportToPlayer() {
-        val loc = EntityUtil.getEntityV3(Enginex.getPlayer());
-        entity.teleport(loc.getX(), loc.getY(), loc.getZ());
+        onWorldChanges((e, previousWorldName, currentWorldName) -> {
+            gatheringBlock = null;
+            createEntity();
+        });
     }
 
     @Override
     public void createEntity() {
         super.createEntity();
-        teleportToPlayer();
+
+        val loc = EntityUtil.getEntityV3(Enginex.getPlayer());
+        entity.teleport(loc.getX(), loc.getY(), loc.getZ());
     }
 
     public void followPlayer(V3 beeV3) {
@@ -56,8 +56,7 @@ public final class BeeEntity extends AbstractEntity {
 
         if (loc.squaredDistance(targetV3) < 0.01) return;
 
-        val vector = loc.clone().subtract(targetV3).normalize().multiply(-speed);
-        vector.add(loc);
+        val vector = loc.clone().subtract(targetV3).normalize().multiply(-speed).add(loc);
         entity.teleport(vector.getX(), vector.getY(), vector.getZ());
     }
 
@@ -71,8 +70,7 @@ public final class BeeEntity extends AbstractEntity {
         val beeBb = entity.getEntityBoundingBox();
         if (bb.intersects(beeBb)) return;
 
-        val vector = loc.clone().subtract(targetV3).normalize().multiply(-speed);
-        vector.add(loc);
+        val vector = loc.clone().subtract(targetV3).normalize().multiply(-speed).add(loc);
         entity.teleport(vector.getX(), vector.getY(), vector.getZ());
     }
 }

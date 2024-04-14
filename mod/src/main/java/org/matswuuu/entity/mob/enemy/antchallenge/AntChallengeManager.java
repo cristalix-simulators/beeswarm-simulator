@@ -1,6 +1,5 @@
 package org.matswuuu.entity.mob.enemy.antchallenge;
 
-import dev.xdark.clientapi.event.lifecycle.GameLoop;
 import dev.xdark.clientapi.math.AxisAlignedBB;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
@@ -24,7 +23,6 @@ public class AntChallengeManager {
     final Set<Ant> ants = new HashSet<>();
     final EntityManager entityManager;
     final EnemyMobManager enemyMobManager;
-    final BeeManager beeManager;
 
     AxisAlignedBB aabb;
     ScheduledFuture<?> timer;
@@ -35,11 +33,9 @@ public class AntChallengeManager {
     long required;
     Lawnmower lawnmower;
 
-    public AntChallengeManager(EntityManager entityManager, EnemyMobManager enemyMobManager,
-                               BeeManager beeManager) {
+    public AntChallengeManager(EntityManager entityManager, EnemyMobManager enemyMobManager) {
         this.entityManager = entityManager;
         this.enemyMobManager = enemyMobManager;
-        this.beeManager = beeManager;
 
         ModTransfer.registerChannel("bss:ant_field_load", this::loadField);
         ModTransfer.registerChannel("bss:ant_start", data -> start());
@@ -49,12 +45,12 @@ public class AntChallengeManager {
     }
 
     private void removeMob(EnemyMob mob) {
-        enemyMobManager.removeMob(mob);
+        enemyMobManager.removeEntity(mob);
         ants.removeIf(m -> m.equals(mob));
 
         new ModTransfer()
                 .writeUUID(mob.getUuid())
-                .send("bss:despawn_mob");
+                .send("bss:remove_ant");
     }
 
     private void loadField(ModTransfer data) {
@@ -103,7 +99,7 @@ public class AntChallengeManager {
             removeMob(ant);
 
         if (lawnmower != null)
-            lawnmower.remove();
+            lawnmower.removeEntity();
 
         timer.cancel(true);
         WorldContext.remove(info);
@@ -137,10 +133,7 @@ public class AntChallengeManager {
             });
 
             ants.add(ant);
-            entityManager.addEntity(ant);
-
-            val targetMobs = beeManager.getTargetMobs();
-            targetMobs.add(ant);
+            enemyMobManager.addEntity(ant);
         }
     }
 

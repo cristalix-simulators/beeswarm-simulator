@@ -21,47 +21,58 @@ import java.util.concurrent.TimeUnit;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class EntityManager {
     Map<UUID, AbstractEntity> entities = new HashMap<>();
+    WorldsManager worldsManager;
 
     public EntityManager(WorldsManager worldsManager) {
+        this.worldsManager = worldsManager;
+
         new CloudManager(this);
-        new FireflyManager(worldsManager, this);
-        new RogueViciousBeeManager(this, worldsManager);
+        new FireflyManager(this);
+        new RogueViciousBeeManager(worldsManager, this);
         new AmuletManager(this);
 
         Enginex.getClientApi().syncExecutorService().scheduleAtFixedRate(() -> {
             for (val e : new HashSet<>(entities.values())) {
-                for (val consumer : e.getEntityMovesConsumers())
-                    consumer.accept(e);
+                e.entityMoves();
 
-                val intersectsPlayer = e.intersectsPlayer();
-                if (!e.isWasIntersected() && intersectsPlayer) {
-                    e.setWasIntersected(true);
+                val entityWorld = e.getWorld();
+                if ((entityWorld == null) || worldsManager.getWorldName().equals(entityWorld)) {
+                    val playerV3 = EntityUtil.getEntityV3(Enginex.getPlayer());
+                    val far = e.getEntityV3().squaredDistance(playerV3) > 512;
+                    val alive = e.isAlive();
+                    if (alive && far)
+                        e.visibilityStateChanges(false);
+                    else if (!alive && !far)
+                        e.visibilityStateChanges(true);
 
-                    for (val consumer : e.getOnCollisionChangesConsumers())
-                        consumer.accept(e, true);
-                } else if (e.isWasIntersected() && !intersectsPlayer) {
-                    e.setWasIntersected(false);
-
-                    for (val consumer : e.getOnCollisionChangesConsumers())
-                        consumer.accept(e, false);
+                    val intersectsPlayer = e.intersectsPlayer();
+                    val wasIntersected = e.isWasIntersected();
+                    if (!wasIntersected && intersectsPlayer)
+                        e.collisionStateChanges(true);
+                    else if (wasIntersected && !intersectsPlayer)
+                        e.collisionStateChanges(false);
                 }
             }
         }, 0, 5, TimeUnit.MILLISECONDS);
 
-        worldsManager.onWorldChangesByName((previousWorldName, currentWorldName) -> {
-            for (val e : entities.values())
-                for (val consumer : e.getOnWorldChangeConsumers())
-                    consumer.accept(e, previousWorldName, currentWorldName);
+        worldsManager.onWorldChanges((previousWorldName, currentWorldName) -> {
+            for (val e : new HashSet<>(entities.values()))
+                e.worldChanges(previousWorldName, currentWorldName);
         });
     }
 
     public void addEntity(AbstractEntity entity) {
         entities.put(entity.getUuid(), entity);
+        entity.createEntity();
+
+        val entityWorld = entity.getWorld();
+        if ((entityWorld != null) &&  !worldsManager.getWorldName().equals(entityWorld))
+            entity.removeEntity();
     }
 
     public void removeEntity(AbstractEntity entity) {
         entities.remove(entity.getUuid());
-        entity.remove();
+        entity.removeEntity();
     }
 
     public AbstractEntity getEntity(UUID uuid) {

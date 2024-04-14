@@ -20,18 +20,4 @@ public abstract class AbstractMob {
     double speed;
     float width;
     float height;
-
-    @Getter
-    @RequiredArgsConstructor
-    @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-    public enum MobType {
-        FRIEND(true),
-        FIELD(false),
-        BOSS(false),
-        EVENT(true),
-        ANT(false),
-        OTHER(false);
-
-        boolean forEveryone;
-    }
 }

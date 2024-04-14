@@ -30,6 +30,7 @@ public class PublicMob extends AbstractEntity {
 
         if (lastLoc == null)
             lastLoc = new V3(0, 100, 0);
+
         entity.teleport(lastLoc.getX(), lastLoc.getY(), lastLoc.getZ());
     }
 }

@@ -1,4 +1,4 @@
-package org.matswuuu.events;
+package org.matswuuu.events.player;
 
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -6,17 +6,20 @@ import lombok.experimental.FieldDefaults;
 import org.bukkit.entity.Player;
 import org.bukkit.event.HandlerList;
 import org.bukkit.event.player.PlayerEvent;
+import org.matswuuu.user.Stats;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class PlayerCollectPollenEvent extends PlayerEvent {
+public class PlayerStatsChangeEvent extends PlayerEvent {
     public static final HandlerList handlers = new HandlerList();
 
-    double pollen;
+    Stats stats;
+    double value;
 
-    public PlayerCollectPollenEvent(Player who, double pollen) {
+    public PlayerStatsChangeEvent(Player who, Stats stats, double value) {
         super(who);
-        this.pollen = pollen;
+        this.stats = stats;
+        this.value = value;
     }
 
     public static HandlerList getHandlerList() {

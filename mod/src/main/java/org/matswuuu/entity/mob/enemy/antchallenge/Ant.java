@@ -28,14 +28,7 @@ public class Ant extends EnemyMob {
         val antBb = entity.getEntityBoundingBox();
         val pBb = Enginex.getPlayer().getEntityBoundingBox();
         if (pBb.intersects(antBb)) {
-            val current = System.currentTimeMillis();
-
-            if (lastAttack < current - 1_000) {
-                lastAttack = current;
-                new ModTransfer()
-                        .writeUUID(uuid)
-                        .send("bss:mobattack_player");
-            }
+            attack();
             return;
         }
 

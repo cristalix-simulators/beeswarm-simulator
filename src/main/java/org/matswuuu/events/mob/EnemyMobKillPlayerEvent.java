@@ -16,12 +16,10 @@ public class EnemyMobKillPlayerEvent extends PlayerEvent {
     public static final HandlerList handlers = new HandlerList();
 
     EnemyMob mob;
-    UUID mobUuid;
 
-    public EnemyMobKillPlayerEvent(Player who, EnemyMob mob, UUID mobUuid) {
+    public EnemyMobKillPlayerEvent(Player who, EnemyMob mob) {
         super(who);
         this.mob = mob;
-        this.mobUuid = mobUuid;
     }
 
     public static HandlerList getHandlerList() {

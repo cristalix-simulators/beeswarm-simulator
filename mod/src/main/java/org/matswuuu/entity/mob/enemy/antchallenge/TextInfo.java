@@ -16,21 +16,21 @@ import ru.cristalix.enginex.util.V3;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class TextInfo extends VerticalLayout {
     Text text = (Text) new Text()
-            .setLineHeight(24.0)
+            .setLineHeight(24)
             .setOrigin(Relative.CENTER)
             .setAlign(new V3(0.5, 0.5, 0.5))
-            .setPos(new V3(0.0, 0.0, -0.05));
+            .setPos(new V3(0, 0, -0.5));
 
     ProgressBar progressBar = (ProgressBar) new ProgressBar()
             .setColor(Palette.GREEN_LIGHT)
             .setSize(new V3(200, 30))
             .setAlign(new V3(0.5, 0.5, 0.5))
-            .setPos(new V3(0.0, 0.0, -0.05))
+            .setPos(new V3(0, 0, -0.5))
             .setOriginAndAlign(Relative.BOTTOM);
     
     public TextInfo() {
         setPos(new V3(-47, 106, 31));
-        setInset(new V3(14.0, 14.0));
+        setInset(new V3(14, 14));
         setOrigin(new V3(0.5, 0.5, 0.5));
         setRotation(new V3(0, 180));
         setScale(new V3(0.15, 0.15, 0.15).multiply(5));
@@ -41,11 +41,11 @@ public class TextInfo extends VerticalLayout {
         setRenderSize(new V3(super.size.getX(), super.size.getY(), super.size.getX()));
 
         progressBar.getBar()
-                .setPos(new V3(0.0, 0.0, -0.05))
+                .setPos(new V3(0, 0, -0.5))
                 .setColor(Palette.RED_LIGHT);
         progressBar.getText()
                 .setAlign(new V3(0.5, 0.5, 0.5))
-                .setPos(new V3(0.0, 0.0, -0.05));
+                .setPos(new V3(0, 0, -0.5));
 
         onPreTransform((element) -> {
             val renderViewEntity = Enginex.getMinecraft().getRenderViewEntity();
@@ -54,7 +54,7 @@ public class TextInfo extends VerticalLayout {
                     .setY(renderViewEntity.getPrevRotationYaw());
 
             if (Enginex.getGameSettings().getThirdPersonView() == 2)
-                rotation.add(0.0, 180.0, 0.0).multiply(new V3(-1.0, 1.0, 1.0));
+                rotation.add(0, 180, 0).multiply(new V3(-1, 1, 1));
         });
     }
 

@@ -4,14 +4,14 @@ import lombok.*;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
+import org.bukkit.util.Vector;
 import org.matswuuu.bear.Quest;
-import org.matswuuu.events.PlayerStatsChangeEvent;
+import org.matswuuu.events.player.PlayerStatsChangeEvent;
 import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.effect.EffectContainer;
 import org.matswuuu.item.AbstractItem;
 import org.matswuuu.item.amulet.Amulet;
 import org.matswuuu.mob.enemymob.EnemyMob;
-import org.matswuuu.user.badge.Badge;
 import org.matswuuu.user.badge.BadgeLevel;
 import ru.cristalix.wada.util.ModTransfer;
 
@@ -97,6 +97,9 @@ public class User {
     public void damage(double damage) {
         val player = getPlayer();
         player.damage(damage - damage * stats.get(Stats.DEFENSE));
+
+        val vector = player.getLocation().getDirection().multiply(-0.3);
+        player.setVelocity(vector);
     }
 
     public void complete(Quest.Requirement requirement, Map<String, Double> map) {

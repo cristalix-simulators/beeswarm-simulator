@@ -33,7 +33,7 @@ public class Cloud extends AbstractEntity {
         this.locs = locs;
 
         onEntityMoves(e -> move());
-        onCollisionChanges((e, state) ->
+        onCollisionStateChanges((e, state) ->
                 new ModTransfer()
                         .writeUUID(uuid)
                         .writeBoolean(state)
@@ -42,7 +42,7 @@ public class Cloud extends AbstractEntity {
 
     public void move() {
         if (timeCreated < System.currentTimeMillis() - duration) {
-            die();
+            removeEntity();
             return;
         }
 

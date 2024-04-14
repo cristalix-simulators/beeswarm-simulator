@@ -17,15 +17,13 @@ public class PlayerEnemyMobSpawnEvent extends PlayerEvent {
     public static final HandlerList handlers = new HandlerList();
 
     EnemyMob mob;
-    UUID mobUuid;
     int x;
     int y;
     int z;
 
-    public PlayerEnemyMobSpawnEvent(Player who, EnemyMob mob, UUID mobUuid, int x, int y, int z) {
+    public PlayerEnemyMobSpawnEvent(Player who, EnemyMob mob, int x, int y, int z) {
         super(who);
         this.mob = mob;
-        this.mobUuid = mobUuid;
         this.x = x;
         this.y = y;
         this.z = z;

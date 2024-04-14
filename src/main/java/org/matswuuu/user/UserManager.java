@@ -11,21 +11,21 @@ import net.diamondden.api.AsyncPlayerJoinEvent;
 import org.bukkit.Bukkit;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.FoodLevelChangeEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
-import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.BeeSwarm;
 import org.matswuuu.item.amulet.Amulet;
 import org.matswuuu.item.craftable.usable.repeatable.RepeatableUsableItem;
 import org.matswuuu.item.craftable.usable.UsableItem;
-import org.matswuuu.mob.enemymob.EnemyMobManager;
+import org.matswuuu.mob.enemymob.fieldmob.FieldMobManager;
 import org.matswuuu.structures.WorldsManager;
 import org.matswuuu.user.badge.BadgeManager;
 import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.utils.annotations.RepeatingTask;
-import org.matswuuu.events.PlayerBeeSwarmLoadedEvent;
+import org.matswuuu.events.player.PlayerBeeSwarmLoadedEvent;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.item.shopitem.ShopItem;
 import org.matswuuu.utils.Utils;
@@ -43,17 +43,17 @@ public final class UserManager implements Listener {
     BeeSwarm beeSwarm;
     WorldsManager worldsManager;
     ItemManager itemManager;
-    EnemyMobManager mobManager;
+    FieldMobManager fieldMobManager;
     BadgeManager badgeManager;
 
-    @EventHandler
+    @EventHandler(priority = EventPriority.LOWEST)
     public void onAsyncPlayerJoin(AsyncPlayerJoinEvent event) {
         val player = event.getPlayer();
         val user = new User(player.getUniqueId());
 
         val mobs = user.getMobs();
-        for (val mob : mobManager.createMobs())
-           mobs.put(UUID.randomUUID(), mob);
+        for (val mob : fieldMobManager.createMobs())
+           mobs.put(mob.getUuid(), mob);
 
         user.getBadges().putAll(badgeManager.createBadges());
 
@@ -71,10 +71,10 @@ public final class UserManager implements Listener {
         event.allow();
     }
 
-    @EventHandler
+    @EventHandler(priority = EventPriority.LOWEST)
     public void onPlayerJoin(PlayerJoinEvent event) {
         val player = event.getPlayer();
-        val world = worldsManager.getWorld("start").getWorld();
+        val world = Bukkit.getWorld("start");
 
         val attribute = player.getAttribute(Attribute.GENERIC_MAX_HEALTH);
         attribute.setBaseValue(100);

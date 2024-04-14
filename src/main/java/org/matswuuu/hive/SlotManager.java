@@ -12,7 +12,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerChangedWorldEvent;
 import org.matswuuu.utils.annotations.Manager;
-import org.matswuuu.events.PlayerBeeSwarmLoadedEvent;
+import org.matswuuu.events.player.PlayerBeeSwarmLoadedEvent;
 import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.item.base.egg.Egg;
@@ -20,7 +20,6 @@ import org.matswuuu.item.base.egg.EggManager;
 import org.matswuuu.item.base.treat.Treat;
 import org.matswuuu.structures.WorldsManager;
 import org.matswuuu.user.User;
-import org.matswuuu.user.UserManager;
 import org.matswuuu.utils.Utils;
 import ru.cristalix.wada.util.ModTransfer;
 

@@ -17,7 +17,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'ru.cristalix:wada:3.0.0-beta.7'
+    implementation 'ru.cristalix:wada:3.0.0-beta.5'
     implementation 'gg.cristalix.visual-driver:api:3.7.37'
 
     compileOnly 'ru.cristalix:diamondpaper:1.12.2-20230311.070456-3'
@@ -39,7 +39,8 @@ configurations.configureEach {
 }
 
 jar {
-    from {configurations.runtimeClasspath.collect { it.directory ? it : zipTree(it) }
+    from {configurations.runtimeClasspath.collect {
+        it.directory ? it : zipTree(it) }
     }
     duplicatesStrategy DuplicatesStrategy.EXCLUDE
 }
@@ -51,6 +52,7 @@ java {
 
 tasks.withType(JavaCompile).tap {
     configureEach {
+        it.options.compilerArgs.add('--enable-preview')
         options.encoding = "UTF-8"
         sourceCompatibility = targetCompatibility = JavaVersion.VERSION_21
     }

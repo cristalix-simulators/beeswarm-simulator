@@ -1,6 +1,5 @@
     package org.matswuuu.entity.amulet;
 
-import dev.xdark.clientapi.event.lifecycle.GameLoop;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
@@ -29,7 +28,7 @@ public class AmuletManager {
         val texture = data.readItem();
 
         if (amulets.containsKey(type))
-            amulets.remove(type).remove();
+            amulets.remove(type).removeEntity();
 
         val amulet = new Amulet(texture);
         amulet.onEntityMoves(this::move);

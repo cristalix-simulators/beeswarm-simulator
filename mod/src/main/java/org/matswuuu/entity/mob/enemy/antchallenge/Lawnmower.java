@@ -17,6 +17,9 @@ import java.util.UUID;
 public final class Lawnmower extends AbstractEntity {
     final long timeCreated = System.currentTimeMillis();
     final V3 targetDoor;
+    final int x;
+    final int y;
+    final int z;
 
     boolean arrived;
     long lastAttack = 0;
@@ -24,15 +27,16 @@ public final class Lawnmower extends AbstractEntity {
     public Lawnmower(UUID uuid, double speed, ItemStack texture, float width, float height,
                      int x, int y, int z, V3 targetDoor) {
         super(uuid, null, speed, texture, width, height);
+        this.x = x;
+        this.y = y;
+        this.z = z;
         this.targetDoor = targetDoor.add(0.5, -1, 0.5);
-
-        entity.teleport(x + 0.5, y, z + 0.5);
 
         onEntityMoves(e -> {
             if (timeCreated > System.currentTimeMillis() - 3_000) return;
 
             if (arrived) {
-                remove();
+                removeEntity();
 
                 new ModTransfer()
                         .writeUUID(uuid)
@@ -43,8 +47,14 @@ public final class Lawnmower extends AbstractEntity {
     }
 
     @Override
-    public void remove() {
-        super.remove();
+    public void createEntity() {
+        super.createEntity();
+        entity.teleport(x + 0.5, y, z + 0.5);
+    }
+
+    @Override
+    public void removeEntity() {
+        super.removeEntity();
 
         new ModTransfer()
                 .writeUUID(uuid)
@@ -72,7 +82,8 @@ public final class Lawnmower extends AbstractEntity {
                 lastAttack = current;
                 new ModTransfer()
                         .writeUUID(uuid)
-                        .send("bss:mobattack_player");
+                        .writeInt(0)
+                        .send("bss:lawnmower_attack");
             }
         }
 

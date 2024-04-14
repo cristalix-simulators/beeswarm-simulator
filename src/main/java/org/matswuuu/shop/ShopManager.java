@@ -12,7 +12,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.matswuuu.utils.annotations.Manager;
-import org.matswuuu.events.PlayerBeeSwarmLoadedEvent;
+import org.matswuuu.events.player.PlayerBeeSwarmLoadedEvent;
 import org.matswuuu.events.item.PlayerEquipShopItemEvent;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.item.shopitem.ShopItem;
@@ -22,6 +22,7 @@ import org.matswuuu.user.UserManager;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.Utils;
 import ru.cristalix.wada.Wada;
+import ru.cristalix.wada.module.flexiblenpc.FlexibleNPC;
 import ru.cristalix.wada.module.npc.Npc;
 import ru.cristalix.wada.util.ModTransfer;
 

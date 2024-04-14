@@ -15,8 +15,8 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitRunnable;
-import org.matswuuu.events.PlayerBeeSwarmLoadedEvent;
-import org.matswuuu.events.PlayerCollectPollenEvent;
+import org.matswuuu.events.player.PlayerBeeSwarmLoadedEvent;
+import org.matswuuu.events.player.PlayerCollectPollenEvent;
 import org.matswuuu.events.mob.EnemyMobAttackPlayerEvent;
 import org.matswuuu.events.structure.PlayerPressStructureEvent;
 import org.matswuuu.field.Field;
@@ -47,21 +47,20 @@ public class AntChallengeManager implements Listener {
     WorldsManager worldsManager;
     ItemManager itemManager;
     FieldManager fieldManager;
-    EnemyMobManager enemyMobManager;
     AmuletManager amuletManager;
     Field antField;
 
     @Inject
     public AntChallengeManager(WorldsManager worldsManager, ItemManager itemManager,
-                               FieldManager fieldManager, EnemyMobManager enemyMobManager,
-                               AmuletManager amuletManager) {
+                               FieldManager fieldManager, AmuletManager amuletManager) {
         this.worldsManager = worldsManager;
         this.itemManager = itemManager;
         this.fieldManager = fieldManager;
-        this.enemyMobManager = enemyMobManager;
 
-        antField = fieldManager.getField("ant");
+        this.antField = fieldManager.getField("ant");
         this.amuletManager = amuletManager;
+
+        GsonUtility.loadCacheJson("mob/enemymob/ant.json");
 
         val configObject = GsonUtility.readJsonObject("challenge/ant/antChallenge.json");
         for (val j : configObject.get("waves").getAsJsonArray()) {
@@ -70,7 +69,7 @@ public class AntChallengeManager implements Listener {
             val ants = new HashMap<JsonObject, Integer>();
 
             for (val e : jsonObject.get("ants").getAsJsonObject().entrySet())
-                ants.put(enemyMobManager.getMobJson(e.getKey()), e.getValue().getAsInt());
+                ants.put(GsonUtility.getJsonCache().get(e.getKey()).getFirst(), e.getValue().getAsInt());
 
             antPerRound.put(round, ants);
         }
@@ -89,6 +88,7 @@ public class AntChallengeManager implements Listener {
 
         ModTransfer.registerChannel("bss:ant_end", this::end);
         ModTransfer.registerChannel("bss:lawnmower_arrive", this::lawnmowerArrive);
+        ModTransfer.registerChannel("bss:remove_ant", this::removeAnt);
     }
 
     @EventHandler
@@ -180,26 +180,28 @@ public class AntChallengeManager implements Listener {
         User user = player.getBungeePlayer();
         val score = data.readInt();
         val amulet = rewards.floorEntry(score).getValue();
+
         amuletManager.createAmulet(amulet, user);
     }
 
     private void startNewRound(Player player) {
         User user = player.getBungeePlayer();
-        val uuid = player.getUniqueId();
-        val container = active.get(uuid);
+        val container = active.get(player.getUniqueId());
         val round = container.getRound();
         val required = container.getRequired();
 
         val random = new Random();
-        val area = new ArrayList<>(antField.getArea());
+        val area = antField.getArea();
         val mobs = createAnts(round);
         user.getMobs().putAll(mobs);
 
         val outData = new ModTransfer()
                 .writeInt(round)
                 .writeLong(required);
+
         for (val e : mobs.entrySet()) {
             val mob = e.getValue();
+
             val nbt = new NBTTagCompound();
             nbt.setString("beeswarm", mob.getName());
             val texture = ItemModifier
@@ -214,7 +216,7 @@ public class AntChallengeManager implements Listener {
                     .writeInt(loc.getY() + 1)
                     .writeInt(loc.getZ())
                     .writeInt(mob.getMaxHealth())
-                    .writeInt(mob.getDespawnRadius())
+                    .writeInt(mob.getDespawnRadius()) // todo: maybe remove
                     .writeDouble(mob.getSpeed())
                     .writeFloat(mob.getWidth())
                     .writeFloat(mob.getHeight());
@@ -232,20 +234,26 @@ public class AntChallengeManager implements Listener {
         for (val e : antPerRound.entrySet()) {
             if (round % e.getKey() != 0) continue;
 
-            for (val e1 : e.getValue().entrySet()) {
+            for (val e1 : e.getValue().entrySet())
                 for (int i = 0; i < e1.getValue(); i++)
                     ants.put(UUID.randomUUID(), GsonUtility.getGson(e1.getKey(), Ant.class));
-            }
         }
 
         return ants;
+    }
+
+    private void removeAnt(Player player, ModTransfer data) {
+        User user = player.getBungeePlayer();
+        val mobUuid = data.readUUID();
+
+        user.getMobs().remove(mobUuid);
     }
 
     private void spawnLawnmower(Player player) {
         User user = player.getBungeePlayer();
         val uuid = player.getUniqueId();
         val container = active.get(uuid);
-        val lawnmower = GsonUtility.getGson(enemyMobManager.getMobJson("lawnmower"), Lawnmower.class);
+        val lawnmower = GsonUtility.getGson(GsonUtility.getJsonCache().get("lawnmower").getFirst(), Lawnmower.class);
         val lawnmowerUuid = UUID.randomUUID();
 
         user.getMobs().put(lawnmowerUuid, lawnmower);
@@ -303,7 +311,7 @@ public class AntChallengeManager implements Listener {
     }
 
     @RepeatingTask(period = 20)
-    public class DataSender extends BukkitRunnable {
+    public class AntUpdater extends BukkitRunnable {
         @Override
         public void run() {
             for (val e : new HashMap<>(active).entrySet()) {

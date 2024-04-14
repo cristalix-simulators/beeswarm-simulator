@@ -15,11 +15,9 @@ import java.util.UUID;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class FireflyManager {
     Map<UUID, Firefly> fireflies = new HashMap<>();
-    WorldsManager worldsManager;
     EntityManager entityManager;
 
-    public FireflyManager(WorldsManager worldsManager, EntityManager entityManager) {
-        this.worldsManager = worldsManager;
+    public FireflyManager(EntityManager entityManager) {
         this.entityManager = entityManager;
 
         ModTransfer.registerChannel("bss:spawn_fireflies", this::spawnFireflies);
@@ -41,11 +39,9 @@ public class FireflyManager {
             firefly.onEntityDies(entityManager::removeEntity);
             firefly.getTargets().add(new V3(x, y, z));
 
-            if (!world.equals(worldsManager.getWorldName()))
-                firefly.remove();
-
             fireflies.put(uuid, firefly);
             entityManager.addEntity(firefly);
+
         }
     }
 

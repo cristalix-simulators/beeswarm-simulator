@@ -153,11 +153,11 @@ public final class Bee {
             val damage = jsonObject.get("damage").getAsInt();
             val giftedBonus = GsonUtility.getBuffsMap(jsonObject.get("giftedBonus"));
 
-            Set<AbstractAbility> abilities = new HashSet<>();
+            val abilities = new HashSet<AbstractAbility>();
             val jsonCache = GsonUtility.getJsonCache();
             for (val j : jsonObject.get("abilities").getAsJsonArray()) {
                 val pair = jsonCache.get(j.getAsString());
-                AbstractAbility ability = (AbstractAbility) GsonUtility.getGson(pair.getFirst(), pair.getSecond());
+                val ability = (AbstractAbility) GsonUtility.getGson(pair.getFirst(), pair.getSecond());
 
                 abilities.add(ability);
             }

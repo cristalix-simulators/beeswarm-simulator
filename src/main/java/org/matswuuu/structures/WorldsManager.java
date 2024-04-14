@@ -13,7 +13,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerChangedWorldEvent;
 import org.matswuuu.utils.annotations.Manager;
-import org.matswuuu.events.PlayerBeeSwarmLoadedEvent;
+import org.matswuuu.events.player.PlayerBeeSwarmLoadedEvent;
 import org.matswuuu.events.structure.PlayerPressStructureEvent;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.GsonUtility;

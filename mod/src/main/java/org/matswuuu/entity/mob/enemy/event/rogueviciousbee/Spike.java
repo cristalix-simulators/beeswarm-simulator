@@ -7,6 +7,8 @@ import lombok.experimental.FieldDefaults;
 import org.matswuuu.entity.AbstractEntity;
 import ru.cristalix.enginex.util.ModTransfer;
 
+import java.util.UUID;
+
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class Spike extends AbstractEntity {
@@ -15,19 +17,16 @@ public class Spike extends AbstractEntity {
     double z;
 
     protected Spike(String world, ItemStack texture, double x, double y, double z) {
-        super(null, world, 0, texture, 3, 3);
+        super(UUID.randomUUID(), world, 0, texture, 3, 3);
         this.x = x;
         this.y = y;
         this.z = z;
 
-        createEntity();
-
-        onCollisionChanges((e, state) -> new ModTransfer().send("bss:spike_damage"));
-        onWorldChanges((e, previousWorldName, currentWorldName) -> {
-            if (currentWorldName.equals(world))
-                createEntity();
-            else
-                remove();
+        onCollisionStateChanges((e, state) -> new ModTransfer().send("bss:spike_damage"));
+        onWorldChanges((e, previousWorldName, currentWorldName) -> removeEntity());
+        onVisibilityStateChanges((e, state) -> {
+            if (state) createEntity();
+            else removeEntity();
         });
     }
 

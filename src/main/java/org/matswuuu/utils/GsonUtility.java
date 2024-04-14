@@ -72,6 +72,8 @@ public class GsonUtility {
     }
 
     public String readJson(File file) {
+        Bukkit.getLogger().info("§dfile initialization: " + file.getName());
+
         try (val is = new FileInputStream(file)) {
             return IOUtils.toString(is, StandardCharsets.UTF_8);
         } catch (IOException e) {
@@ -129,7 +131,6 @@ public class GsonUtility {
 
 
     public JsonArray getGsonArray(File file) {
-        Bukkit.getLogger().info("§dfile initialization: " + file.getName());
         return gson.fromJson(readJson(file), JsonArray.class);
     }
 

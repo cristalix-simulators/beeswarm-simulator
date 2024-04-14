@@ -14,7 +14,7 @@ import org.bukkit.craftbukkit.v1_12_R1.CraftWorld;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.bear.Quest;
-import org.matswuuu.events.PlayerCollectPollenEvent;
+import org.matswuuu.events.player.PlayerCollectPollenEvent;
 import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import org.matswuuu.structures.WorldsManager;

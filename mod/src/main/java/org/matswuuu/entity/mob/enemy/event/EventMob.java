@@ -3,7 +3,6 @@ package org.matswuuu.entity.mob.enemy.event;
 import dev.xdark.clientapi.item.ItemStack;
 import lombok.AccessLevel;
 import lombok.Getter;
-import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.matswuuu.entity.mob.enemy.EnemyMob;
@@ -25,21 +24,10 @@ public class EventMob extends EnemyMob {
                     V3 spawnLoc, int despawnRadius, int maxHealth) {
         super(uuid, world, speed, texture, width, height, spawnLoc, despawnRadius, maxHealth);
 
-        onEntityMoves(e -> move());
-        onCollisionChanges((e, state) ->
-                new ModTransfer()
-                        .writeUUID(uuid)
-                        .send("bss:mobattack_player"));
-        onWorldChanges((e, previousWorldName, currentWorldName) -> {
-            if (currentWorldName.equals(world))
-                createEntity();
-            else {
-                 new ModTransfer()
-                         .writeUUID(uuid)
-                         .send("bss:remove_attacker");
-                remove();
-            }
+        onCollisionStateChanges((e, state) -> {
+            if (state) attack();
         });
+        onWorldChanges((e, previousWorldName, currentWorldName) -> removeEntity());
     }
 
     public void move() {

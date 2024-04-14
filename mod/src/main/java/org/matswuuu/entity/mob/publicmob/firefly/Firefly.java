@@ -21,10 +21,9 @@ public class Firefly extends PublicMob {
 
     protected Firefly(UUID uuid, String world, ItemStack texture) {
         super(uuid, world, 0.02, texture, 2, 2);
-        entity.teleport(0, 150, 0);
 
         onEntityMoves(e -> move());
-        onCollisionChanges((e, state) -> {
+        onCollisionStateChanges((e, state) -> {
             if ((targets.size() > 3) || day) return;
 
             new ModTransfer()
@@ -36,8 +35,14 @@ public class Firefly extends PublicMob {
             if (currentWorldName.equals(world))
                 createEntity();
             else
-                remove();
+                removeEntity();
         });
+    }
+
+    @Override
+    public void createEntity() {
+        super.createEntity();
+        entity.teleport(0, 150, 0);
     }
 
     public void move() {

@@ -3,37 +3,27 @@ package org.matswuuu.mob.enemymob.event.rogueviciousbee;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
-import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import lombok.experimental.NonFinal;
 import lombok.val;
 import net.md_5.bungee.api.chat.TranslatableComponent;
-import net.minecraft.server.v1_12_R1.NBTTagCompound;
-import net.minecraft.server.v1_12_R1.RecipeArmorDye;
 import org.bukkit.Bukkit;
-import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.bukkit.event.player.PlayerJoinEvent;
-import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.Recipe;
 import org.matswuuu.events.DayTimeChangeEvent;
-import org.matswuuu.events.PlayerBeeSwarmLoadedEvent;
-import org.matswuuu.events.mob.EventMobSpawnEvent;
+import org.matswuuu.events.player.PlayerBeeSwarmLoadedEvent;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.field.FlowerBlock;
 import org.matswuuu.mob.enemymob.event.EventMobManager;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.annotations.Manager;
-import ru.cristalix.core.display.messages.Mod;
-import ru.cristalix.core.item.ItemModifier;
 import ru.cristalix.wada.util.ModTransfer;
 
 import java.util.Collection;
 import java.util.List;
 import java.util.Random;
-import java.util.UUID;
+
+import static java.lang.StringTemplate.STR;
 
 @Manager
 @Singleton
@@ -90,7 +80,7 @@ public class RogueViciousBeeManager implements Listener {
                 .writeInt(pos2[0])
                 .writeInt(pos2[2])
                 .writeInt(pos1[1])
-                .send("bss:spike_area");
+                .send("bss:load_spike_area");
     }
 
     private void removeSpike() {
@@ -110,6 +100,8 @@ public class RogueViciousBeeManager implements Listener {
         if (spikeBlock != null)
             removeSpike();
         else if (rogueViciousBee != null) {
+            new ModTransfer().send("bss:vicious_left");
+
             eventMobManager.removeEventMob(rogueViciousBee);
             rogueViciousBee = null;
 
@@ -127,6 +119,8 @@ public class RogueViciousBeeManager implements Listener {
         val field = fieldManager.getField(fields[random.nextInt(fields.length)]);
 
         spikeBlock = field.getRandomFlowerBlock();
+
+        Bukkit.getLogger().info(STR."§5rogue vicious bee: \{spikeBlock}");
         spawnSpike(Bukkit.getOnlinePlayers());
     }
 

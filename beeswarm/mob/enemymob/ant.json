@@ -6,7 +6,7 @@
     "type": "ANT",
     "health": 25,
     "damage": 40,
-    "despawnRadius": 8,
+    "despawnRadius": 32,
     "speed": 0.01,
     "width": 2.0,
     "height": 2.0
@@ -18,7 +18,7 @@
     "type": "ANT",
     "health": 25,
     "damage": 40,
-    "despawnRadius": 8,
+    "despawnRadius": 32,
     "speed": 0.01,
     "width": 2.0,
     "height": 2.0
@@ -30,7 +30,7 @@
     "type": "ANT",
     "health": 50,
     "damage": 40,
-    "despawnRadius": 8,
+    "despawnRadius": 32,
     "speed": 0.015,
     "width": 2.0,
     "height": 2.0
@@ -42,7 +42,7 @@
     "type": "ANT",
     "health": 100,
     "damage": 40,
-    "despawnRadius": 8,
+    "despawnRadius": 32,
     "speed": 0.015,
     "width": 2.0,
     "height": 2.0
@@ -54,7 +54,7 @@
     "type": "ANT",
     "health": 1500,
     "damage": 60,
-    "despawnRadius": 8,
+    "despawnRadius": 32,
     "speed": 0.01,
     "width": 4.0,
     "height": 4.0

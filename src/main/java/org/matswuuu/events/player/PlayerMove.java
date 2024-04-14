@@ -1,4 +1,4 @@
-package org.matswuuu.events;
+package org.matswuuu.events.player;
 
 import lombok.val;
 import org.bukkit.Bukkit;

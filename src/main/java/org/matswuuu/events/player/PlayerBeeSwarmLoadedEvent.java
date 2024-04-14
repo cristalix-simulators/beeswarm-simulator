@@ -1,4 +1,4 @@
-package org.matswuuu.events;
+package org.matswuuu.events.player;
 
 import org.bukkit.entity.Player;
 import org.bukkit.event.HandlerList;

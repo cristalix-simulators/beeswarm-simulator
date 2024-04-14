@@ -33,21 +33,39 @@ public abstract class EnemyMob extends AbstractEntity {
                     V3 spawnLoc, int despawnRadius, int maxHealth) {
         super(uuid, world, speed, texture, width, height);
         this.spawnLoc = spawnLoc;
-        this.despawnRadius = despawnRadius;
+        this.despawnRadius = (int) Math.pow(despawnRadius, 2);
         this.maxHealth = maxHealth;
         this.health = maxHealth;
-        
-        entity.teleport(spawnLoc.getX(), spawnLoc.getY(), spawnLoc.getZ());
-        addEntityBar();
+
+        onWorldChanges((e, previousWorldName, currentWorldName) -> entityDies());
 
         Enginex.registerEvent(RenderTickPost.class, (event) ->
                 isThirdPerson = (int) Enginex.getClientApi().settingsManager().getOptionValue("thirdPersonView") == 2);
     }
 
     @Override
-    public void remove() {
-        super.remove();
+    public void createEntity() {
+        super.createEntity();
+        entity.teleport(spawnLoc.getX(), spawnLoc.getY(), spawnLoc.getZ());
+        addEntityBar();
+    }
+
+    @Override
+    public void removeEntity() {
+        super.removeEntity();
         WorldContext.remove(progressBar);
+    }
+
+    protected void attack() {
+        val current = System.currentTimeMillis();
+        if (lastAttack > current - 1_000) return;
+
+        System.out.println(this);
+        lastAttack = current;
+        new ModTransfer()
+                .writeUUID(uuid)
+                .writeInt(health)
+                .send("bss:mobattack_player");
     }
 
     private void addEntityBar() {
@@ -74,7 +92,7 @@ public abstract class EnemyMob extends AbstractEntity {
         progressBar.onPreTick((element) -> {
             progressBar.setProgress((double) health / maxHealth);
 
-            val formattedHealth = Utils.format(Math.ceil(health)) + "/" + Utils.format(maxHealth);
+            val formattedHealth = Utils.format(health) + "/" + Utils.format(maxHealth);
 
             progressBar.getText().setValue(formattedHealth);
             progressBar.getBar().setColor(Palette.RED.getColor().progressTo(Palette.GREEN.getColor(), progressBar.getRenderProgress()).setA(1.0));

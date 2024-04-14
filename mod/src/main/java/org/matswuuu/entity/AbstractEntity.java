@@ -1,6 +1,5 @@
 package org.matswuuu.entity;
 
-import dev.xdark.clientapi.entity.Entity;
 import dev.xdark.clientapi.entity.EntityArmorStand;
 import dev.xdark.clientapi.entity.EntityProvider;
 import dev.xdark.clientapi.inventory.EntityEquipmentSlot;
@@ -24,14 +23,16 @@ public abstract class AbstractEntity {
     final UUID uuid;
     final String world;
     final double speed;
+    final float width;
+    final float height;
+
     final Set<Consumer<AbstractEntity>> entityMovesConsumers = new HashSet<>();
     final Set<Consumer<AbstractEntity>> entityDiesConsumers = new HashSet<>();
-    final Set<BiConsumer<AbstractEntity, Boolean>> onCollisionChangesConsumers = new HashSet<>();
-    final Set<TriConsumer<AbstractEntity, String, String>> onWorldChangeConsumers = new HashSet<>();
+    final Set<BiConsumer<AbstractEntity, Boolean>> collisionStateChangesConsumers = new HashSet<>();
+    final Set<BiConsumer<AbstractEntity, Boolean>> visibilityStateChangesConsumers = new HashSet<>();
+    final Set<TriConsumer<AbstractEntity, String, String>> worldChangesConsumers = new HashSet<>();
 
     ItemStack texture;
-    float width;
-    float height;
     EntityArmorStand entity;
 
     boolean alive;
@@ -44,17 +45,6 @@ public abstract class AbstractEntity {
         this.texture = texture;
         this.width = width;
         this.height = height;
-
-        createEntity();
-    }
-
-    public void remove() {
-        Enginex.getWorld().removeEntity(entity);
-        alive = false;
-    }
-
-    public V3 getEntityV3() {
-        return new V3(entity.getX(), entity.getY(), entity.getZ());
     }
 
     public void createEntity() {
@@ -72,6 +62,15 @@ public abstract class AbstractEntity {
         alive = true;
     }
 
+    public void removeEntity() {
+        Enginex.getWorld().removeEntity(entity);
+        alive = false;
+    }
+
+    public V3 getEntityV3() {
+        return new V3(entity.getX(), entity.getY(), entity.getZ());
+    }
+
     public float getYaw(V3 loc) {
         val dx = entity.getX() - loc.getX();
         val dz = entity.getZ() - loc.getZ();
@@ -86,11 +85,6 @@ public abstract class AbstractEntity {
         return pBb.intersects(bb);
     }
 
-    public void die() {
-        for (val consumer : entityDiesConsumers)
-            consumer.accept(this);
-    }
-
     public void onEntityMoves(Consumer<AbstractEntity> consumer) {
         entityMovesConsumers.add(consumer);
     }
@@ -99,11 +93,42 @@ public abstract class AbstractEntity {
         entityDiesConsumers.add(consumer);
     }
 
-    public void onCollisionChanges(BiConsumer<AbstractEntity, Boolean> consumer) {
-        onCollisionChangesConsumers.add(consumer);
+    public void onCollisionStateChanges(BiConsumer<AbstractEntity, Boolean> consumer) {
+        collisionStateChangesConsumers.add(consumer);
+    }
+
+    public void onVisibilityStateChanges(BiConsumer<AbstractEntity, Boolean> consumer) {
+        visibilityStateChangesConsumers.add(consumer);
     }
 
     public void onWorldChanges(TriConsumer<AbstractEntity, String, String> consumer) {
-        onWorldChangeConsumers.add(consumer);
+        worldChangesConsumers.add(consumer);
+    }
+
+    public void entityMoves() {
+        for (val consumer : entityMovesConsumers)
+            consumer.accept(this);
+    }
+
+    public void entityDies() {
+        for (val consumer : entityDiesConsumers)
+            consumer.accept(this);
+    }
+
+    public void collisionStateChanges(boolean state) {
+        wasIntersected = state;
+
+        for (val consumer : collisionStateChangesConsumers)
+            consumer.accept(this, state);
+    }
+
+    public void visibilityStateChanges(boolean state) {
+        for (val consumer : visibilityStateChangesConsumers)
+            consumer.accept(this, state);
+    }
+
+    public void worldChanges(String previousWorldName, String currentWorldName) {
+        for (val consumer : worldChangesConsumers)
+            consumer.accept(this, previousWorldName, currentWorldName);
     }
 }
