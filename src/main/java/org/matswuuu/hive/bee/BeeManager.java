@@ -58,9 +58,8 @@ public final class BeeManager implements Listener {
                 .send("bss:dmg_multiplier", player);
     }
 
-    public Bee createBee(UUID uuid, JsonElement json, User user) {
+    public Bee createBee(User user, int index, JsonElement json) {
         val bee = GsonUtility.getGson(json, Bee.class);
-        bee.setUuid(uuid);
 
         val stats = user.getStats();
         val additionalDamage = switch (bee.getColor()) {
@@ -70,15 +69,15 @@ public final class BeeManager implements Listener {
         };
         bee.setDamage((int) (bee.getDamage() + stats.get(additionalDamage)));
 
-        user.getBees().put(uuid, bee);
+        user.getBees().put(index, bee);
         createEntity(bee, user.getPlayer());
 
         return bee;
     }
 
-    public Bee getBee(Player player, UUID uuid) {
+    public Bee getBee(Player player, int index) {
         User user = player.getBungeePlayer();
-        return user.getBees().get(uuid);
+        return user.getBees().get(index);
     }
 
     private void createEntity(Bee bee, Player player) {
@@ -98,7 +97,7 @@ public final class BeeManager implements Listener {
 
     private void gather(Player player, ModTransfer data) {
         User user = player.getBungeePlayer();
-        val bee = getBee(player, data.readUUID());
+        val bee = getBee(player, data.readInt());
         val worldName = data.readString();
         val x = data.readDouble();
         val y = data.readDouble();

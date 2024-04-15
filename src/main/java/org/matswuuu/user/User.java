@@ -26,7 +26,7 @@ public class User {
     final Map<Equipment, AbstractItem> equipment = new EnumMap<>(Equipment.class);
     final Map<String, Amulet> amulets = new HashMap<>();
     final Map<AbstractItem, Integer> items = new HashMap<>();
-    final Map<UUID, Bee> bees = new HashMap<>();
+    final Map<Integer, Bee> bees = new HashMap<>();
     final Map<String, EffectContainer> effects = new HashMap<>();
     final Map<UUID, Long> cooldowns = new HashMap<>();
     final Map<UUID, EnemyMob> mobs = new HashMap<>();

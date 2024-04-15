@@ -5,12 +5,18 @@ import com.google.inject.Singleton;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import net.minecraft.server.v1_12_R1.NBTTagCompound;
 import org.bukkit.Location;
+import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.bukkit.event.player.PlayerChangedWorldEvent;
+import org.bukkit.event.block.Action;
+import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.inventory.ItemStack;
+import org.matswuuu.hive.bee.Bee;
+import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.events.player.PlayerBeeSwarmLoadedEvent;
 import org.matswuuu.hive.bee.BeeManager;
@@ -21,6 +27,7 @@ import org.matswuuu.item.base.treat.Treat;
 import org.matswuuu.structures.WorldsManager;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.Utils;
+import ru.cristalix.core.item.ItemModifier;
 import ru.cristalix.wada.util.ModTransfer;
 
 import java.util.*;
@@ -29,7 +36,6 @@ import java.util.*;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public final class SlotManager implements Listener {
-    World world;
     ItemManager itemManager;
     BeeManager beeManager;
     EggManager eggManager;
@@ -42,25 +48,36 @@ public final class SlotManager implements Listener {
         this.beeManager = beeManager;
         this.eggManager = eggManager;
 
-        world = worldsManager.getWorld("start").getWorld();
-        val loc1 = new Location(world, -9, 101, 14);
-        val loc2 = new Location(world, -13, 109, 14);
+        val json = GsonUtility.readJsonObject("hive/slots.json");
+        val pos1 = GsonUtility.getGson(json.get("pos1"), int[].class);
+        val pos2 = GsonUtility.getGson(json.get("pos2"), int[].class);
+
+        val world = worldsManager.getWorld("start").getWorld();
+        val loc1 = new Location(world, pos1[0], pos1[1], pos1[2]);
+        val loc2 = new Location(world, pos2[0], pos2[1], pos2[2]);
 
         hiveBlocks = new ArrayList<>(Utils.getVolume(loc1, loc2));
 
-        ModTransfer.registerChannel("bss:slot_click", (p, data) ->
-                openSlot(p, data.readUUID()));
         ModTransfer.registerChannel("bss:slot_item_use", this::useItem);
     }
 
-    public void createSlot(Player player, int index) {
+    public void createSlot(Player player, Bee bee) {
         val loc = hiveBlocks.get(index);
 
+        val nbt = new NBTTagCompound();
+        nbt.setString("beeswarm", STR."\{bee.getName()}_slot");
+        val texture = ItemModifier
+                .modifier(new ItemStack(Material.STONE))
+                .nbt(nbt)
+                .get();
+
         new ModTransfer()
-                .writeUUID(UUID.randomUUID())
-                .writeDouble(loc.getX())
-                .writeDouble(loc.getY())
-                .writeDouble(loc.getZ())
+                .writeInt(index)
+                .writeItem(texture)
+                .writeInt(loc.getX())
+                .writeInt(loc.getY())
+                .writeInt(loc.getZ())
+                .writeInt(0)
                 .send("bss:create_slot", player);
     }
 
@@ -108,14 +125,23 @@ public final class SlotManager implements Listener {
             createSlot(player, i);
     }
 
-
     @EventHandler
-    public void onPlayerChangedWorld(PlayerChangedWorldEvent event) {
-        val player = event.getPlayer();
-        val playerWorld = player.getWorld();
+    public void onPlayerInteract(PlayerInteractEvent event) {
+        if (event.getAction() != Action.RIGHT_CLICK_BLOCK) return;
 
-        new ModTransfer()
-                .writeBoolean(playerWorld.equals(world))
-                .send("bss:slot_control", player);
+        val block = event.getClickedBlock();
+        val optional = hiveBlocks.stream()
+                .filter(l -> l.getWorld().equals(block.getWorld()) &&
+                        (l.getX() == block.getX()) &&
+                        (l.getY() == block.getY()) &&
+                        (l.getZ() == block.getZ()))
+                .findFirst();
+
+        if (optional.isEmpty()) return;
+
+        val player = event.getPlayer();
+        User user = player.getBungeePlayer();
+        val index = hiveBlocks.indexOf(optional.get());
+        val bee = user.getBees().get(index);
     }
 }

@@ -62,6 +62,11 @@ public abstract class AbstractEntity {
         alive = true;
     }
 
+    public void setTexture(ItemStack texture) {
+        this.texture = texture;
+        entity.setItemInSlot(EntityEquipmentSlot.HEAD, texture);
+    }
+
     public void removeEntity() {
         Enginex.getWorld().removeEntity(entity);
         alive = false;

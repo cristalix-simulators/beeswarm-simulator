@@ -4,7 +4,6 @@ import dev.xdark.clientapi.event.input.MousePress;
 import dev.xdark.clientapi.math.Vec3d;
 import dev.xdark.clientapi.resource.ResourceLocation;
 import lombok.AccessLevel;
-import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import lombok.var;
@@ -19,7 +18,7 @@ import java.util.*;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class SlotManager {
-    Map<UUID, SlotElement> slots = new HashMap<>();
+    Map<Integer, Slot> slots = new HashMap<>();
     EmptySlot emptySlot;
     BeeSlot beeSlot;
 
@@ -28,54 +27,28 @@ public class SlotManager {
         beeSlot = new BeeSlot(inventoryManager);
 
         ModTransfer.registerChannel("bss:create_slot", this::createSlot);
-        ModTransfer.registerChannel("bss:slot_control", this::changeWorld);
-        ModTransfer.registerChannel("bss:open_slot", this::openSlot);
+        ModTransfer.registerChannel("bss:update_slot", this::updateSlot);
         ModTransfer.registerChannel("bss:open_empty_slot", this::emptySlot);
-
-        Enginex.registerEvent(MousePress.class, (event) -> {
-            if (!event.getState() || (event.getButton() != 1)) return;
-
-            val player = Enginex.getPlayer();
-            var pos2 = player.getLookVec();
-            val pos1 = Vec3d.of(player.getX(), player.getY() + 1.75, player.getZ());
-            pos2 = Vec3d.of((pos1).getX() + pos2.getX() * 4.0, pos1.getY() + pos2.getY() * 4.0, pos1.getZ() + pos2.getZ() * 4.0);
-
-            val iterator = slots.entrySet().iterator();
-            Map.Entry<UUID, SlotElement> entry;
-            do {
-                if (!iterator.hasNext()) return;
-            } while (BoundingBoxUtils.calculateIntercept((entry = iterator.next()).getValue().getBox(), pos1, pos2) == null);
-
-            new ModTransfer()
-                    .writeUUID(entry.getKey())
-                    .send("bss:slot_click");
-        });
     }
 
-    public SlotElement getSlot(UUID uuid) {
-        return slots.get(uuid);
+    private void createSlot(ModTransfer data) {
+        val worldName = "start";
+        val index = data.readInt();
+        val texture = data.readItem();
+        val x = data.readInt();
+        val y = data.readInt();
+        val z = data.readInt();
+        val yaw = data.readInt();
+
+        val slot = new Slot(worldName, texture, x, y, z, yaw);
+        slots.put(index, slot);
     }
 
-    public void createSlot(ModTransfer data) {
-        val uuid = data.readUUID();
-        val slot = new SlotElement(
-                data.readDouble(),
-                data.readDouble(),
-                data.readDouble()
-        );
+    private void updateSlot(ModTransfer data) {
+        val index = data.readInt();
+        val texture = data.readItem();
 
-        WorldContext.add(slot);
-        slots.put(uuid, slot);
-    }
-
-    public void changeWorld(ModTransfer data) {
-        val hiveWorld = data.readBoolean();
-
-        val values = slots.values();
-        for (val s : values) {
-            if (hiveWorld) WorldContext.add(s);
-            else WorldContext.remove(s);
-        }
+        slots.get(index).setTexture(texture);
     }
 
     public void openSlot(ModTransfer data) {

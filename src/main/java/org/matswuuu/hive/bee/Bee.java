@@ -40,6 +40,7 @@ public final class Bee {
     final Rarity rarity;
     final Set<AbstractAbility> abilities;
     final Map<Stats, Double> giftedBonus;
+
     int gatherAmount;
     int productionAmount;
     int damage;

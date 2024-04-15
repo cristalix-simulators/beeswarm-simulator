@@ -71,8 +71,8 @@ public final class HiveManager implements Listener {
 
     public void finishConversion(Player player, ModTransfer data) {
         User user = player.getBungeePlayer();
-        val uuid = data.readUUID();
-        val bee = beeManager.getBee(player, uuid);
+        val index = data.readInt();
+        val bee = beeManager.getBee(player, index);
 
         if (user.getPollen() == 0) {
             user.setConverting(false);
