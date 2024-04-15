@@ -18,7 +18,7 @@ import java.util.*;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class SlotManager {
-    Map<Integer, Slot> slots = new HashMap<>();
+    List<Slot> slots = new ArrayList<>();
     EmptySlot emptySlot;
     BeeSlot beeSlot;
 
@@ -27,21 +27,27 @@ public class SlotManager {
         beeSlot = new BeeSlot(inventoryManager);
 
         ModTransfer.registerChannel("bss:create_slot", this::createSlot);
+        ModTransfer.registerChannel("bss:create_slots", this::createSlots);
         ModTransfer.registerChannel("bss:update_slot", this::updateSlot);
+        ModTransfer.registerChannel("bss:open_slot", this::emptySlot);
         ModTransfer.registerChannel("bss:open_empty_slot", this::emptySlot);
     }
 
     private void createSlot(ModTransfer data) {
         val worldName = "start";
-        val index = data.readInt();
         val texture = data.readItem();
-        val x = data.readInt();
-        val y = data.readInt();
-        val z = data.readInt();
+        val x = data.readDouble();
+        val y = data.readDouble();
+        val z = data.readDouble();
         val yaw = data.readInt();
 
         val slot = new Slot(worldName, texture, x, y, z, yaw);
-        slots.put(index, slot);
+        slots.add(slot);
+    }
+
+    private void createSlots(ModTransfer data) {
+        while (data.isReadable())
+            createSlot(data);
     }
 
     private void updateSlot(ModTransfer data) {
@@ -52,7 +58,7 @@ public class SlotManager {
     }
 
     public void openSlot(ModTransfer data) {
-        val uuid = data.readUUID();
+        val index = data.readInt();
         val name = data.readString();
         val text = new String[]{
                 "§7Урон: §c" + data.readInt(),
@@ -66,12 +72,10 @@ public class SlotManager {
         // todo: replace link
         val rl = ResourceLocation.of("textures/test_ui/image0.png");
 
-        if (Enginex.getScreen() == null)
-            beeSlot.open(uuid, rl, text);
+        beeSlot.open(index, rl, text);
     }
 
     public void emptySlot(ModTransfer data) {
-        if (Enginex.getScreen() == null)
-            emptySlot.open(data.readUUID());
+        emptySlot.open(data.readInt());
     }
 }

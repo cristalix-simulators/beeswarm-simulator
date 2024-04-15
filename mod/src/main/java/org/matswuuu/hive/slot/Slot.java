@@ -11,12 +11,12 @@ import java.util.UUID;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public final class Slot extends AbstractEntity {
-    int x;
-    int y;
-    int z;
+    double x;
+    double y;
+    double z;
     int yaw;
 
-    public Slot(String world, ItemStack texture, int x, int y, int z, int yaw) {
+    public Slot(String world, ItemStack texture, double x, double y, double z, int yaw) {
         super(UUID.randomUUID(), world, 0, texture, 0.1f, 0.1f);
         this.x = x;
         this.y = y;

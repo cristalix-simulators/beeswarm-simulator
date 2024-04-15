@@ -39,24 +39,27 @@ public final class EggManager {
     }
 
     private JsonElement getJsonType(Egg egg) {
-        val types = beeTypes.entrySet().stream()
+        val optional = beeTypes.entrySet().stream()
                 .filter(e -> e.getKey().equals(egg.getRarity()))
                 .map(Map.Entry::getValue)
-                .findFirst()
-                .get();
+                .findFirst();
 
+        if (optional.isEmpty())
+            throw new RuntimeException(STR."no types found for \{egg.getRarity()}");
+
+        val types = optional.get();
         val random = new Random();
         return types.get(random.nextInt(types.size()));
     }
 
-    public void hatch(Egg egg, User user, UUID slotUUID) {
+    public void hatch(Egg egg, User user, int index) {
         val json = getJsonType(egg);
-        beeManager.createBee(slotUUID, json, user);
+        beeManager.createBee(user, json);
     }
 
     public void hatch(Egg egg, User user, Bee bee) {
         val json = getJsonType(egg);
-        val newBee = beeManager.createBee(bee.getUuid(), json, user);
+        val newBee = beeManager.createBee(user, json);
 
         newBee.increaseBond(bee.getBond());
     }

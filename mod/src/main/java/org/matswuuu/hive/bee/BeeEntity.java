@@ -16,14 +16,17 @@ import java.util.UUID;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public final class BeeEntity extends AbstractEntity {
+    final int index;
+
     int damage;
     V3 gatheringBlock;
     boolean movingToPlayer;
     int rotations = 0;
     long lastAttack = 0;
 
-    public BeeEntity(UUID uuid, ItemStack texture, int damage) {
-        super(uuid,null,0.02, texture, 2, 2);
+    public BeeEntity(ItemStack texture, int index, int damage) {
+        super(UUID.randomUUID(),null,0.02, texture, 2, 2);
+        this.index = index;
         this.damage = damage;
 
         onWorldChanges((e, previousWorldName, currentWorldName) -> {

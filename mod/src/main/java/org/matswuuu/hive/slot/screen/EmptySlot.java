@@ -45,17 +45,17 @@ public class EmptySlot extends GuiScreen {
         addChild(bgRectangle);
     }
 
-    public void open(UUID uuid) {
+    public void open(int index) {
         flex.clearChilds();
 
         val items = inventoryManager.getItems(InventoryItem.Type.EGG);
         for (val i : items)
-            flex.addChild(createItemRect(i, uuid));
+            flex.addChild(createItemRect(i, index));
 
         super.open();
     }
 
-    private AbstractElement createItemRect(InventoryItem item, UUID uuid) {
+    private AbstractElement createItemRect(InventoryItem item, int index) {
         val rl = ResourceLocation.of("minecraft", "mcpatcher/cit/" + item.getName() + ".png");
         val image = (Image) new Image(rl)
                 .setSize(new V3(45, 45))
@@ -65,7 +65,7 @@ public class EmptySlot extends GuiScreen {
             close();
 
             new ModTransfer()
-                    .writeUUID(uuid)
+                    .writeInt(index)
                     .writeString(item.getName())
                     .writeInt(1)
                     .send("bss:slot_item_use");

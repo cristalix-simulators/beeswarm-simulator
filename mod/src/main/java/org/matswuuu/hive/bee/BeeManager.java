@@ -56,11 +56,11 @@ public class BeeManager {
     }
 
     public void createBee(ModTransfer data) {
-        val uuid = data.readUUID();
+        val index = data.readInt();
         val damage = data.readInt();
         val texture = data.readItem();
 
-        val bee = new BeeEntity(uuid, texture, damage);
+        val bee = new BeeEntity(texture, index, damage);
         bee.onEntityMoves(e -> {
             if (converting) convert(bee);
             else if (!targetMobs.isEmpty()) attackMob(bee);
@@ -220,7 +220,7 @@ public class BeeManager {
     private void convert(BeeEntity bee) {
         val player = Enginex.getPlayer();
         val entity = (EntityArmorStand) bee.getEntity();
-        val uuid = bee.getUuid();
+        val index = bee.getIndex();
 
         val bLoc = EntityUtil.getEntityV3(entity);
         val pLoc = EntityUtil.getEntityV3(player);
@@ -232,14 +232,14 @@ public class BeeManager {
                 bee.setMovingToPlayer(false);
 
                 new ModTransfer()
-                        .writeUUID(uuid)
+                        .writeInt(index)
                         .send("bss:produce");
             }
 
             return;
         }
 
-        val slot = slotManager.getSlot(uuid);
+        val slot = slotManager.getSlot(index);
         val sLoc = slot.getMidV3();
         val mid = slot.getMid();
 

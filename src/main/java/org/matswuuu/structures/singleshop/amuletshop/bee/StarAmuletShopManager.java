@@ -30,7 +30,7 @@ public class StarAmuletShopManager implements Listener {
         if (!(structure instanceof StarAmuletShop shop)) return;
 
         User user = player.getBungeePlayer();
-        val giftedBeesAmount = user.getBees().values().stream()
+        val giftedBeesAmount = user.getBees().stream()
                 .filter(Bee::isGifted)
                 .toList()
                 .size();

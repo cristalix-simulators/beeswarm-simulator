@@ -63,7 +63,7 @@ public class AbilityManager {
                 if (block.getType() != Material.WOOL) continue;
 
                 User user = player.getBungeePlayer();
-                val bees = user.getBees().values();
+                val bees = user.getBees();
 
                 for (val bee : bees) {
                     if (checkCooldown(bee, player)) continue;

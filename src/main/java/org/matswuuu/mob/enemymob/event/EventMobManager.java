@@ -113,7 +113,7 @@ public class EventMobManager {
         val players = Bukkit.getOnlinePlayers();
         for (val p : players) {
             User user = p.getBungeePlayer();
-            val bees = user.getBees().values();
+            val bees = user.getBees();
 
             int total = 0;
             for (val b : bees)
