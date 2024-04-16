@@ -60,7 +60,6 @@ public abstract class EnemyMob extends AbstractEntity {
         val current = System.currentTimeMillis();
         if (lastAttack > current - 1_000) return;
 
-        System.out.println(this);
         lastAttack = current;
         new ModTransfer()
                 .writeUUID(uuid)

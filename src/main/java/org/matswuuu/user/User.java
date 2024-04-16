@@ -24,6 +24,7 @@ import java.util.*;
 public class User {
     final Map<Stats, Double> stats = new EnumMap<>(Stats.class);
     final Map<Equipment, AbstractItem> equipment = new EnumMap<>(Equipment.class);
+    final Map<Integer, Bee> bees = new HashMap<>();
     final Map<String, Amulet> amulets = new HashMap<>();
     final Map<AbstractItem, Integer> items = new HashMap<>();
     final Map<String, EffectContainer> effects = new HashMap<>();
@@ -31,7 +32,6 @@ public class User {
     final Map<UUID, EnemyMob> mobs = new HashMap<>();
     final Map<String, Quest> quests = new HashMap<>();
     final Map<String, BadgeLevel> badges = new HashMap<>();
-    final List<Bee> bees = new ArrayList<>();
     final UUID uuid;
 
     double pollen = 0L;

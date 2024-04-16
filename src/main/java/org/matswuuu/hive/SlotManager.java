@@ -64,7 +64,7 @@ public final class SlotManager implements Listener {
     public ModTransfer getSlotData(Player player, int index) {
         User user = player.getBungeePlayer();
         val bee = user.getBees().get(index);
-        val loc = hiveBlocks.get(index).toCenterLocation();
+        val loc = hiveBlocks.get(index);
 
         val name = bee == null ? "empty" : bee.getName();
         val nbt = new NBTTagCompound();
@@ -76,15 +76,17 @@ public final class SlotManager implements Listener {
 
         return new ModTransfer()
                 .writeItem(texture)
-                .writeDouble(loc.getX())
-                .writeDouble(loc.getY())
-                .writeDouble(loc.getZ())
+                .writeDouble(loc.getX() + 0.5)
+                .writeDouble(loc.getY() - 0.5)
+                .writeDouble(loc.getZ() + 0.5)
                 .writeInt(0); // yaw
     }
 
     public void openSlot(Player player, int index) {
         User user = player.getBungeePlayer();
-        val bee = user.getBees().get(index);
+        val bees = user.getBees();
+        if (bees.size() - 1 < index) return;
+        val bee = bees.get(index);
 
         val outData = new ModTransfer().writeInt(index);
         if (bee == null)
@@ -113,7 +115,7 @@ public final class SlotManager implements Listener {
             bee.feed(treat, amount);
         else if (item instanceof Egg egg) {
             if (bee == null) eggManager.hatch(egg, user, index);
-            else eggManager.hatch(egg, user, bee);
+            else eggManager.hatch(egg, user, index, bee);
         }
 
         user.changeItemAmount(item, -amount);

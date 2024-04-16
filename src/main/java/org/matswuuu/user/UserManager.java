@@ -51,10 +51,11 @@ public final class UserManager implements Listener {
         val player = event.getPlayer();
         val user = new User(player.getUniqueId());
 
-        val mobs = user.getMobs();
-        for (val mob : fieldMobManager.createMobs())
-           mobs.put(mob.getUuid(), mob);
+        val bees = user.getBees();
+        for (int i = 0; i < 25; i++)
+            bees.put(i, null);
 
+        user.getMobs().putAll(fieldMobManager.createMobs());
         user.getBadges().putAll(badgeManager.createBadges());
 
         player.setBungeePlayer(user);
@@ -74,12 +75,12 @@ public final class UserManager implements Listener {
     @EventHandler(priority = EventPriority.LOWEST)
     public void onPlayerJoin(PlayerJoinEvent event) {
         val player = event.getPlayer();
-        val world = Bukkit.getWorld("start");
 
         val attribute = player.getAttribute(Attribute.GENERIC_MAX_HEALTH);
         attribute.setBaseValue(100);
         player.setHealth(100);
 
+        val world = Bukkit.getWorld("start");
         worldsManager.teleportToSpawn(player, world);
     }
 

@@ -35,6 +35,8 @@ public class EventMobManager {
                         .writeUUID(uuid)
                         .writeInt(mob.getDoneDamage())
                         .send("bss:event_damage");
+
+                mob.setDoneDamage(0);
             }
         }, 0, 1, TimeUnit.SECONDS);
 

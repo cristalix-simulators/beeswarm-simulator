@@ -54,12 +54,12 @@ public final class EggManager {
 
     public void hatch(Egg egg, User user, int index) {
         val json = getJsonType(egg);
-        beeManager.createBee(user, json);
+        beeManager.createBee(user, index, json);
     }
 
-    public void hatch(Egg egg, User user, Bee bee) {
+    public void hatch(Egg egg, User user, int index, Bee bee) {
         val json = getJsonType(egg);
-        val newBee = beeManager.createBee(user, json);
+        val newBee = beeManager.createBee(user, index, json);
 
         newBee.increaseBond(bee.getBond());
     }

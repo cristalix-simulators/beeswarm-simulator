@@ -116,7 +116,7 @@ public class EventMobManager {
             val bees = user.getBees();
 
             int total = 0;
-            for (val b : bees)
+            for (val b : bees.values())
                 total += b.getLevel();
 
             health += total * bees.size();
@@ -132,11 +132,7 @@ public class EventMobManager {
         val mob = eventMobs.get(uuid);
         mob.setHealth(mob.getHealth() - damage);
 
-        if (mob.getHealth() <= 0) {
-            removeEventMob(mob);
-
-            // todo: give rewards
-        }
+        checkMobHealth(mob);
     }
 
     public void removeEventMob(EventMob mob) {
@@ -146,6 +142,21 @@ public class EventMobManager {
         new ModTransfer()
                 .writeUUID(uuid)
                 .send("bss:remove_event_mob");
+    }
+
+    private void checkMobHealth(EventMob mob) {
+        if (mob.getHealth() > 0) return;
+
+        removeEventMob(mob);
+
+        // todo: give rewards
+        for (val e : mob.getAttackers().entrySet()) {
+            val player = Bukkit.getPlayer(e.getKey());
+            if (!player.isOnline()) continue;
+
+            val damage = e.getValue();
+            if (mob.getMaxHealth() * 0.05 )
+        }
     }
 
     @RepeatingTask(period = 20)

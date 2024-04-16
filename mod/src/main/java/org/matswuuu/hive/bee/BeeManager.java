@@ -241,7 +241,7 @@ public class BeeManager {
 
         val slot = slotManager.getSlot(index);
         val sLoc = slot.getMidV3();
-        val mid = slot.getMid();
+        val mid = slot.getMidBB();
 
         if (entity.getEntityBoundingBox().intersects(mid)) {
             val yaw = entity.getPrevRotationYaw();

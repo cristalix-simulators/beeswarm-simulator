@@ -66,14 +66,14 @@ public class FieldMobManager implements Listener {
         fieldMob.setHealth(fieldMob.isSaveHealth() ? health : fieldMob.getMaxHealth());
     }
 
-    public Set<FieldMob> createMobs() {
-        val mobs = new HashSet<FieldMob>();
+    public Map<UUID, FieldMob> createMobs() {
+        val mobs = new HashMap<UUID, FieldMob>();
 
         val fields = fieldManager.getFields().values();
         for (val json : mobTypes) {
             if (json.has("world")) {
                 val mob = GsonUtility.getGson(json, FieldMob.class);
-                mobs.add(mob);
+                mobs.put(mob.getUuid(), mob);
             } else {
                 val name = json.get("name").getAsString();
                 val fieldMobs = fields.stream()
@@ -92,7 +92,7 @@ public class FieldMobManager implements Listener {
                                 .map(fb -> fb.getBlock().getLocation())
                                 .toList());
 
-                        mobs.add(mob);
+                        mobs.put(mob.getUuid(), mob);
                     }
                 }
             }

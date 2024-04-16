@@ -65,7 +65,7 @@ public class AbilityManager {
                 User user = player.getBungeePlayer();
                 val bees = user.getBees();
 
-                for (val bee : bees) {
+                for (val bee : bees.values()) {
                     if (checkCooldown(bee, player)) continue;
                     bee.createPollenToken(player);
                 }
