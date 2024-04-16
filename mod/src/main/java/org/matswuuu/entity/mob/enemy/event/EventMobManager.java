@@ -28,12 +28,13 @@ public class EventMobManager {
 
         Enginex.getClientApi().syncExecutorService().scheduleAtFixedRate(() -> {
             for (val e : eventMobs.entrySet()) {
-                val uuid = e.getKey();
                 val mob = e.getValue();
+                val damage = mob.getDoneDamage();
+                if (damage == 0) continue;
 
                 new ModTransfer()
-                        .writeUUID(uuid)
-                        .writeInt(mob.getDoneDamage())
+                        .writeUUID(e.getKey())
+                        .writeInt(damage)
                         .send("bss:event_damage");
 
                 mob.setDoneDamage(0);

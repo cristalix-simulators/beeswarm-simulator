@@ -9,9 +9,13 @@ import net.minecraft.server.v1_12_R1.NBTTagCompound;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.command.CommandSender;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.matswuuu.events.mob.EventMobDefeatedEvent;
+import org.matswuuu.events.mob.PlayerDefeatEnemyMobEvent;
 import org.matswuuu.field.Field;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.annotations.Manager;
@@ -115,9 +119,10 @@ public class EventMobManager {
             User user = p.getBungeePlayer();
             val bees = user.getBees();
 
-            int total = 0;
-            for (val b : bees.values())
-                total += b.getLevel();
+            var total = 0;
+            for (val b : bees.values()) {
+                if (b != null) total += b.getLevel();
+            }
 
             health += total * bees.size();
         }
@@ -148,14 +153,18 @@ public class EventMobManager {
         if (mob.getHealth() > 0) return;
 
         removeEventMob(mob);
+        new EventMobDefeatedEvent(mob).callEvent();
+    }
 
-        // todo: give rewards
+    public void giveRewards(EventMob mob, NavigableMap<Double, Integer> itemReward) {
         for (val e : mob.getAttackers().entrySet()) {
             val player = Bukkit.getPlayer(e.getKey());
             if (!player.isOnline()) continue;
 
             val damage = e.getValue();
-            if (mob.getMaxHealth() * 0.05 )
+            if (mob.getMaxHealth() * 0.01 < damage) continue;
+
+
         }
     }
 

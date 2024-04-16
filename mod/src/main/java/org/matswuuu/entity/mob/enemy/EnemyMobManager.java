@@ -6,6 +6,7 @@ import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.matswuuu.entity.EntityManager;
+import org.matswuuu.entity.mob.enemy.event.EventMob;
 import org.matswuuu.hive.bee.BeeManager;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.util.ModTransfer;
@@ -29,6 +30,8 @@ public class EnemyMobManager {
 
         Enginex.registerEvent(GameLoop.class, event -> {
             for (val mob : new HashSet<>(mobs.values())) {
+                if (mob instanceof EventMob) continue;
+
                 if (mob.getHealth() <= 0) {
                     new ModTransfer()
                             .writeUUID(mob.getUuid())

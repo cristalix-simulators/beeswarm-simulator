@@ -11,6 +11,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.matswuuu.events.DayTimeChangeEvent;
+import org.matswuuu.events.mob.EventMobDefeatedEvent;
 import org.matswuuu.events.player.PlayerBeeSwarmLoadedEvent;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.field.FlowerBlock;
@@ -93,21 +94,24 @@ public class RogueViciousBeeManager implements Listener {
         user.damage(20);
     }
 
+    private void defeat(String message) {
+        new ModTransfer().send("bss:vicious_left");
+
+        eventMobManager.removeEventMob(rogueViciousBee);
+        rogueViciousBee = null;
+
+        val component = new TranslatableComponent(message);
+        Bukkit.broadcast(component);
+    }
+
     @EventHandler
     public void onDay(DayTimeChangeEvent event) {
         if (!event.isDay()) return;
 
         if (spikeBlock != null)
             removeSpike();
-        else if (rogueViciousBee != null) {
-            new ModTransfer().send("bss:vicious_left");
-
-            eventMobManager.removeEventMob(rogueViciousBee);
-            rogueViciousBee = null;
-
-            val component = new TranslatableComponent("beeswarm.rogueviciousbee.left");
-            Bukkit.broadcast(component);
-        }
+        else if (rogueViciousBee != null)
+            defeat("beeswarm.rogueviciousbee.left");
     }
 
     @EventHandler
@@ -122,6 +126,13 @@ public class RogueViciousBeeManager implements Listener {
 
         Bukkit.getLogger().info(STR."§5rogue vicious bee: \{spikeBlock}");
         spawnSpike(Bukkit.getOnlinePlayers());
+    }
+
+    @EventHandler
+    public void onEventMobDefeated(EventMobDefeatedEvent event) {
+        if (!event.getMob().equals(rogueViciousBee)) return;
+
+        defeat("beeswarm.rogueviciousbee.defeated");
     }
 
     @EventHandler

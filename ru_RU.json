@@ -204,5 +204,6 @@
   "beeswarm.quest.killmob.template": "todo...",
 
   "beeswarm.rogueviciousbee.found": "Злобная пчела атакует игрока §c%s §rна §c%s §rполе",
-  "beeswarm.rogueviciousbee.left": "Злобная пчела улетела..."
+  "beeswarm.rogueviciousbee.left": "Злобная пчела улетела...",
+  "beeswarm.rogueviciousbee.defeated": "Злобная пчела побеждена!"
 }

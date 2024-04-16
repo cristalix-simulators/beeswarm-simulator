@@ -2,8 +2,9 @@
   "rewards": [
     {
       "damagePercent": 0.1,
-      "honeyReward": [],
-      "stingers": []
+      "stingers": {
+
+      }
     }
   ]
 }

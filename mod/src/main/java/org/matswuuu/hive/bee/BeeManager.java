@@ -1,15 +1,12 @@
 package org.matswuuu.hive.bee;
 
 import dev.xdark.clientapi.entity.*;
-import dev.xdark.clientapi.event.lifecycle.GameLoop;
-import dev.xdark.clientapi.math.AxisAlignedBB;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import org.matswuuu.entity.EntityManager;
 import org.matswuuu.entity.EntityUtil;
 import org.matswuuu.entity.mob.enemy.EnemyMob;
-import org.matswuuu.entity.mob.enemy.EnemyMobManager;
 import org.matswuuu.structure.WorldsManager;
 import org.matswuuu.hive.slot.SlotManager;
 import ru.cristalix.enginex.Enginex;
@@ -110,7 +107,7 @@ public class BeeManager {
 
         if (rotations == 10) {
             new ModTransfer()
-                    .writeUUID(bee.getUuid())
+                    .writeInt(bee.getIndex())
                     .writeString(worldsManager.getWorldName())
                     .writeDouble(block.getX())
                     .writeDouble(block.getY())
@@ -202,8 +199,8 @@ public class BeeManager {
             if (bee.getLastAttack() < current - 1_000) {
                 bee.setLastAttack(current);
 
-                val damage = (int) (mob.getHealth() - bee.getDamage() * damageMultiplier);
-                mob.setHealth(damage);
+                val damage = (int) (bee.getDamage() * damageMultiplier);
+                mob.setHealth(mob.getHealth() - damage);
                 mob.setDoneDamage(damage);
             }
         }
@@ -219,10 +216,9 @@ public class BeeManager {
 
     private void convert(BeeEntity bee) {
         val player = Enginex.getPlayer();
-        val entity = (EntityArmorStand) bee.getEntity();
         val index = bee.getIndex();
 
-        val bLoc = EntityUtil.getEntityV3(entity);
+        val bLoc = bee.getEntityV3();
         val pLoc = EntityUtil.getEntityV3(player);
 
         if (bee.isMovingToPlayer()) {
@@ -240,17 +236,17 @@ public class BeeManager {
         }
 
         val slot = slotManager.getSlot(index);
-        val sLoc = slot.getMidV3();
-        val mid = slot.getMidBB();
+        val sLoc = slot.getMid();
 
-        if (entity.getEntityBoundingBox().intersects(mid)) {
+        if (bLoc.squaredDistance(sLoc) <= 0.01) {
+            val entity = (EntityArmorStand) bee.getEntity();
             val yaw = entity.getPrevRotationYaw();
 
             if (yaw >= 360 * 2)
                 bee.setMovingToPlayer(true);
             else
-                entity.setYaw(entity.getPrevRotationYaw() + 20);
+                entity.setYaw(yaw + 20);
         } else
-            bee.moveTo(sLoc, mid);
+            bee.moveTo(sLoc);
     }
 }
