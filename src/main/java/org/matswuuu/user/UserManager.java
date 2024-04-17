@@ -127,8 +127,7 @@ public final class UserManager implements Listener {
     public class OverlayUpdater extends BukkitRunnable {
         @Override
         public void run() {
-            val onlinePlayers = Bukkit.getOnlinePlayers();
-            for (val player : onlinePlayers) {
+            for (val player : Bukkit.getOnlinePlayers()) {
                 User user = player.getBungeePlayer();
 
                 new ModTransfer()

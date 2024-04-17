@@ -9,6 +9,7 @@ import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.apache.commons.io.FileUtils;
+import org.bukkit.Bukkit;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -71,7 +72,8 @@ public class EnemyMobManager implements Listener {
 
     private void defeatMob(Player player, ModTransfer data) {
         User user = player.getBungeePlayer();
-        val mob = user.getMobs().get(data.readUUID());
+        val uuid = data.readUUID();
+        val mob = user.getMobs().get(uuid);
 
         new PlayerDefeatEnemyMobEvent(player, mob).callEvent();
     }
@@ -88,7 +90,7 @@ public class EnemyMobManager implements Listener {
             User user = player.getBungeePlayer();
             user.setPollen(0);
 
-            val world = worldsManager.getWorld("start").getWorld();
+            val world = Bukkit.getWorld("start");
             worldsManager.teleportToSpawn(player, world);
 
             player.setHealth(player.getAttribute(Attribute.GENERIC_MAX_HEALTH).getValue());

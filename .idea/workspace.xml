@@ -10,20 +10,18 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="7b5e8f33-97c0-498e-beea-939b1d93f94f" name="Changes" comment=".">
-      <change afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/utils/AxisAlignedBBDrawer.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/events/mob/EventMobDefeatedEvent.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/beeswarm/mob/enemymob/rogueViciousBee.json" beforeDir="false" afterPath="$PROJECT_DIR$/beeswarm/mob/enemymob/rogueViciousBee.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/Mod.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/Mod.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/entity/mob/enemy/EnemyMobManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/entity/mob/enemy/EnemyMobManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/entity/mob/enemy/event/EventMob.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/entity/mob/enemy/event/EventMob.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/entity/mob/enemy/event/EventMobManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/entity/mob/enemy/event/EventMobManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/hive/bee/BeeManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/hive/bee/BeeManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/hive/slot/Slot.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/hive/slot/Slot.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/utils/Triple.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/utils/Triple.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ru_RU.json" beforeDir="false" afterPath="$PROJECT_DIR$/ru_RU.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/hive/bee/abilities/AbilityManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/hive/bee/abilities/AbilityManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/entity/mob/enemy/event/rogueviciousbee/RogueViciousBeeManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/entity/mob/enemy/event/rogueviciousbee/RogueViciousBeeManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/mob/enemymob/EnemyMobManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/mob/enemymob/EnemyMobManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/mob/enemymob/event/EventMob.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/mob/enemymob/event/EventMob.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/mob/enemymob/event/EventMobManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/mob/enemymob/event/EventMobManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/mob/enemymob/event/rogueviciousbee/RogueViciousBee.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/mob/enemymob/event/rogueviciousbee/RogueViciousBee.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/mob/enemymob/event/rogueviciousbee/RogueViciousBeeManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/mob/enemymob/event/rogueviciousbee/RogueViciousBeeManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/structures/WorldsManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/structures/WorldsManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/user/UserManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/user/UserManager.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -112,7 +110,7 @@
   <component name="GitLabMergeRequestsSettings">{
   &quot;selectedUrlAndAccountId&quot;: {
     &quot;first&quot;: &quot;https://gitlab.com/Cristalix/butowka/matswuuu/beeswarm.git&quot;,
-    &quot;second&quot;: &quot;4f99975b-9344-43c2-8b1e-01c87be44338&quot;
+    &quot;second&quot;: &quot;729f48a1-0ac0-4cf1-9043-9823b4febf12&quot;
   }
 }</component>
   <component name="HighlightingSettingsPerFile">
@@ -184,9 +182,10 @@
     &quot;WebServerToolWindowFactoryState&quot;: &quot;false&quot;,
     &quot;git-widget-placeholder&quot;: &quot;current&quot;,
     &quot;ignore.preview.features.used&quot;: &quot;true&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
     &quot;jdk.selected.JAVA_MODULE&quot;: &quot;corretto-1.8&quot;,
     &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/matsw/IdeaProjects/beeswarm/rp/assets/minecraft/mcpatcher/cit/test&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/matsw/IdeaProjects/beeswarm/beeswarm/item/special&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
@@ -198,7 +197,7 @@
     &quot;project.structure.side.proportion&quot;: &quot;0.2947977&quot;,
     &quot;run.code.analysis.last.selected.profile&quot;: &quot;pProject Default&quot;,
     &quot;settings.build.tools.auto.reload&quot;: &quot;SELECTIVE&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;reference.settingsdialog.project.grazie&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;reference.settings.project.statistic.project.settings&quot;,
     &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
 }</component>
@@ -208,11 +207,11 @@
       <recent name="org.matswuuu.commands" />
     </key>
     <key name="CopyFile.RECENT_KEYS">
-      <recent name="C:\Users\matsw\IdeaProjects\beeswarm\rp\assets\minecraft\mcpatcher\cit\test" />
       <recent name="C:\Users\matsw\IdeaProjects\beeswarm\beeswarm\item\special" />
       <recent name="C:\Users\matsw\IdeaProjects\beeswarm\src\main\java\org\matswuuu\structures\antaccessor" />
       <recent name="C:\Users\matsw\IdeaProjects\beeswarm\beeswarm\bear" />
       <recent name="C:\Users\matsw\IdeaProjects\beeswarm\beeswarm\mob\enemymob" />
+      <recent name="C:\Users\matsw\IdeaProjects\beeswarm\beeswarm\hive\abilities" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\Users\matsw\IdeaProjects\beeswarm\beeswarm\item" />
@@ -341,10 +340,10 @@
       <method v="2" />
     </configuration>
     <list>
-      <item itemvalue="Gradle.cristalix-bee-swarm [uploadMod]" />
       <item itemvalue="Gradle.cristalix-bee-swarm [assemble]" />
       <item itemvalue="Gradle.cristalix-bee-swarm [build]" />
       <item itemvalue="Gradle.cristalix-bee-swarm [bundle]" />
+      <item itemvalue="Gradle.cristalix-bee-swarm [uploadMod]" />
       <item itemvalue="Gradle.cristalix-bee-swarm [uploadPlugin]" />
     </list>
     <recent_temporary>
@@ -442,9 +441,13 @@
       <workItem from="1711532370559" duration="62670000" />
       <workItem from="1711789624436" duration="47080000" />
       <workItem from="1712532040221" duration="2719000" />
-      <workItem from="1713071763289" duration="2166000" />
-      <workItem from="1713074400009" duration="6832000" />
-      <workItem from="1713257848356" duration="11414000" />
+      <workItem from="1712846336826" duration="3388000" />
+      <workItem from="1712891027412" duration="1773000" />
+      <workItem from="1713236224619" duration="2145000" />
+      <workItem from="1713238398353" duration="7000" />
+      <workItem from="1713238420766" duration="8000" />
+      <workItem from="1713238445298" duration="188000" />
+      <workItem from="1713241260602" duration="5103000" />
     </task>
     <task id="LOCAL-00001" summary="initial">
       <option name="closed" value="true" />
@@ -510,7 +513,23 @@
       <option name="project" value="LOCAL" />
       <updated>1712241789638</updated>
     </task>
-    <option name="localTasksCounter" value="9" />
+    <task id="LOCAL-00009" summary=".">
+      <option name="closed" value="true" />
+      <created>1712806259489</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1712806259489</updated>
+    </task>
+    <task id="LOCAL-00010" summary=".">
+      <option name="closed" value="true" />
+      <created>1713238367653</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1713238367653</updated>
+    </task>
+    <option name="localTasksCounter" value="11" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">

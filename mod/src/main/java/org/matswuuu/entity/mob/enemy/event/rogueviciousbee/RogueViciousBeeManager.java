@@ -99,8 +99,9 @@ public class RogueViciousBeeManager {
             val world = smallSpike.getWorld();
             if (!world.equals(worldsManager.getWorldName())) return;
 
+            val value =
             val nbtMap = new HashMap<String, NBTBase>(){{
-                put("beeswarm", NBTTagString.of("spike"));
+                put("beeswarm", NBTTagString.of(value));
             }};
             val nbt = NBTTagCompound.of(nbtMap);
             val texture = ItemStack.of(Item.of(1), 0, 0);

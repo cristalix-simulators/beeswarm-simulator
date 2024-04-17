@@ -17,12 +17,11 @@ import org.matswuuu.field.FieldManager;
 import org.matswuuu.field.FlowerBlock;
 import org.matswuuu.mob.enemymob.event.EventMobManager;
 import org.matswuuu.user.User;
+import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.annotations.Manager;
 import ru.cristalix.wada.util.ModTransfer;
 
-import java.util.Collection;
-import java.util.List;
-import java.util.Random;
+import java.util.*;
 
 import static java.lang.StringTemplate.STR;
 
@@ -30,6 +29,8 @@ import static java.lang.StringTemplate.STR;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class RogueViciousBeeManager implements Listener {
+    Map<String, int[]> reward = new HashMap<>();
+    final int giftedBonus;
     final FieldManager fieldManager;
     final EventMobManager eventMobManager;
 
@@ -40,6 +41,16 @@ public class RogueViciousBeeManager implements Listener {
     public RogueViciousBeeManager(FieldManager fieldManager, EventMobManager eventMobManager) {
         this.fieldManager = fieldManager;
         this.eventMobManager = eventMobManager;
+
+        val jsonObject = GsonUtility.readJsonObject("mob/enemymob/rogueViciousBee.json");
+        giftedBonus = jsonObject.get("giftedBonus").getAsInt();
+        for (val j : jsonObject.get("reward").getAsJsonArray()) {
+            val obj = j.getAsJsonObject();
+            val item = obj.get("item").getAsString();
+            val amount = GsonUtility.getGson(obj.get("amount"), int[].class);
+
+            reward.put(item, amount);
+        }
 
         ModTransfer.registerChannel("bss:spike_found", this::spikeFound);
         ModTransfer.registerChannel("bss:spike_damage", this::spikeDamage);
@@ -62,10 +73,7 @@ public class RogueViciousBeeManager implements Listener {
 
         removeSpike();
 
-        val random = new Random();
-        val gifted = 5 <= random.nextInt(100);
-
-        rogueViciousBee = new RogueViciousBee(eventMobManager.countMobHealth(), gifted);
+        rogueViciousBee = new RogueViciousBee(eventMobManager.countMobHealth());
         rogueViciousBee.setField(field);
 
         eventMobManager.putMob(rogueViciousBee);
@@ -97,7 +105,6 @@ public class RogueViciousBeeManager implements Listener {
     private void defeat(String message) {
         new ModTransfer().send("bss:vicious_left");
 
-        eventMobManager.removeEventMob(rogueViciousBee);
         rogueViciousBee = null;
 
         val component = new TranslatableComponent(message);
@@ -133,6 +140,7 @@ public class RogueViciousBeeManager implements Listener {
         if (!event.getMob().equals(rogueViciousBee)) return;
 
         defeat("beeswarm.rogueviciousbee.defeated");
+        eventMobManager.giveReward(rogueViciousBee, reward, giftedBonus);
     }
 
     @EventHandler

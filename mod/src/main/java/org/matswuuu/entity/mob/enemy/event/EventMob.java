@@ -16,13 +16,15 @@ import java.util.UUID;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class EventMob extends EnemyMob {
+    final boolean gifted;
     final List<V3> targets = new ArrayList<>();
 
     V3 lastLoc;
 
     public EventMob(UUID uuid, String world, double speed, ItemStack texture, float width, float height,
-                    V3 spawnLoc, int despawnRadius, int maxHealth) {
+                    V3 spawnLoc, int despawnRadius, int maxHealth, boolean gifted) {
         super(uuid, world, speed, texture, width, height, spawnLoc, despawnRadius, maxHealth);
+        this.gifted = gifted;
 
         onCollisionStateChanges((e, state) -> {
             if (state) attack();

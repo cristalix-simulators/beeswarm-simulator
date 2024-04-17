@@ -59,9 +59,10 @@ public class EventMobManager {
         val x = data.readInt();
         val y = data.readInt();
         val z = data.readInt();
+        val gifted = data.readBoolean();
 
         val mob = new EventMob(uuid, world, speed, texture, width, height, new V3(x, y, z),
-                despawnRadius, maxHealth);
+                despawnRadius, maxHealth, gifted);
         mob.onEntityMoves(e -> {
             if (worldsManager.getWorldName().equals(world)) mob.move();
         });

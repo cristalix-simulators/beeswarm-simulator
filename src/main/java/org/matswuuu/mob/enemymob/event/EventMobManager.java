@@ -17,6 +17,7 @@ import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.events.mob.EventMobDefeatedEvent;
 import org.matswuuu.events.mob.PlayerDefeatEnemyMobEvent;
 import org.matswuuu.field.Field;
+import org.matswuuu.item.ItemManager;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.utils.annotations.RepeatingTask;
@@ -30,9 +31,12 @@ import java.util.*;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class EventMobManager {
     Map<UUID, EventMob> eventMobs = new HashMap<>();
+    ItemManager itemManager;
 
     @Inject
-    public EventMobManager() {
+    public EventMobManager(ItemManager itemManager) {
+        this.itemManager = itemManager;
+
         ModTransfer.registerChannel("bss:event_rem_target", this::removeTargetLocation);
         ModTransfer.registerChannel("bss:event_damage", this::updateEventMobHealth);
     }
@@ -68,6 +72,7 @@ public class EventMobManager {
                 .writeInt(mid.getBlockX())
                 .writeInt(mid.getBlockY())
                 .writeInt(mid.getBlockZ())
+                .writeBoolean(mob.isGifted())
                 .send("bss:spawn_event_mob", players);
     }
 
@@ -156,15 +161,27 @@ public class EventMobManager {
         new EventMobDefeatedEvent(mob).callEvent();
     }
 
-    public void giveRewards(EventMob mob, NavigableMap<Double, Integer> itemReward) {
+    public void giveReward(EventMob mob, Map<String, int[]> reward, int giftedBonus) {
         for (val e : mob.getAttackers().entrySet()) {
             val player = Bukkit.getPlayer(e.getKey());
             if (!player.isOnline()) continue;
 
             val damage = e.getValue();
-            if (mob.getMaxHealth() * 0.01 < damage) continue;
+            for (val e1 : reward.entrySet()) {
+                val amount = e1.getValue();
+                val percent = 100 / amount.length;
 
+                val map = new TreeMap<Integer, Integer>();
+                for (int i = 0; i < amount.length; i++)
+                    map.put(percent * (i + 1), amount[i]);
 
+                val entry = map.floorEntry(damage);
+                if (entry != null) {
+                    User user = player.getBungeePlayer();
+                    user.addBattlePoints(500);
+                    user.changeItemAmount(itemManager.getItem(e1.getKey()), entry.getValue() + giftedBonus);
+                }
+            }
         }
     }
 

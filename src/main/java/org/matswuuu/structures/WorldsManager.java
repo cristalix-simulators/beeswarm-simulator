@@ -46,6 +46,11 @@ public final class WorldsManager implements Listener {
         player.teleport(worldLocation.getSpawn().toCenterLocation());
     }
 
+    public void teleportToSpawn(Player player, String worldName) {
+        val worldLocation = getWorld(worldName);
+        player.teleport(worldLocation.getSpawn().toCenterLocation());
+    }
+
     public LocationWorld getWorld(World world) {
         return worlds.get(world.getName());
     }
