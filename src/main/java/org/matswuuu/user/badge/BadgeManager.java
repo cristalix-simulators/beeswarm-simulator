@@ -57,6 +57,7 @@ public class BadgeManager implements Listener {
         for (val e : user.getBadges().entrySet()) {
             val name = e.getKey();
             val level = e.getValue();
+
             if (badges.get(name).levels().size() == level.getType().ordinal())
                 continue;
 

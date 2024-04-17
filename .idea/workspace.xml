@@ -10,18 +10,28 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="7b5e8f33-97c0-498e-beea-939b1d93f94f" name="Changes" comment=".">
+      <change afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/hud/bind/Bind.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/utils/ZeroConsumer.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/beeswarm/mob/enemymob/rogueViciousBee.json" beforeDir="false" afterPath="$PROJECT_DIR$/beeswarm/mob/enemymob/rogueViciousBee.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/build.gradle" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/Mod.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/Mod.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/entity/AbstractEntity.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/entity/AbstractEntity.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/entity/EntityManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/entity/EntityManager.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/entity/mob/enemy/event/EventMob.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/entity/mob/enemy/event/EventMob.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/entity/mob/enemy/event/EventMobManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/entity/mob/enemy/event/EventMobManager.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/entity/mob/enemy/event/rogueviciousbee/RogueViciousBeeManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/entity/mob/enemy/event/rogueviciousbee/RogueViciousBeeManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/entity/mob/publicmob/firefly/Firefly.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/entity/mob/publicmob/firefly/Firefly.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/hive/bee/BeeManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/hive/bee/BeeManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/hud/BindManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/hud/bind/BindManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/structure/StructureManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/structure/StructureManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/utils/TriConsumer.java" beforeDir="false" afterPath="$PROJECT_DIR$/mod/src/main/java/org/matswuuu/utils/TriConsumer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/BeeSwarm.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/BeeSwarm.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/field/FieldManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/field/FieldManager.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/mob/enemymob/EnemyMobManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/mob/enemymob/EnemyMobManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/mob/enemymob/event/EventMob.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/mob/enemymob/event/EventMob.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/mob/enemymob/event/EventMobManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/mob/enemymob/event/EventMobManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/mob/enemymob/event/rogueviciousbee/RogueViciousBee.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/mob/enemymob/event/rogueviciousbee/RogueViciousBee.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/mob/enemymob/event/rogueviciousbee/RogueViciousBeeManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/mob/enemymob/event/rogueviciousbee/RogueViciousBeeManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/structures/WorldsManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/structures/WorldsManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/structures/antaccessor/AntChallengeManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/structures/antaccessor/AntChallengeManager.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/user/UserManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/user/UserManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/user/badge/BadgeLevel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/user/badge/BadgeLevel.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/matswuuu/user/badge/BadgeManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/matswuuu/user/badge/BadgeManager.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -110,7 +120,7 @@
   <component name="GitLabMergeRequestsSettings">{
   &quot;selectedUrlAndAccountId&quot;: {
     &quot;first&quot;: &quot;https://gitlab.com/Cristalix/butowka/matswuuu/beeswarm.git&quot;,
-    &quot;second&quot;: &quot;729f48a1-0ac0-4cf1-9043-9823b4febf12&quot;
+    &quot;second&quot;: &quot;4f99975b-9344-43c2-8b1e-01c87be44338&quot;
   }
 }</component>
   <component name="HighlightingSettingsPerFile">
@@ -155,63 +165,62 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ASKED_ADD_EXTERNAL_FILES&quot;: &quot;true&quot;,
-    &quot;ASKED_MARK_IGNORED_FILES_AS_EXCLUDED&quot;: &quot;true&quot;,
-    &quot;Downloaded.Files.Path.Enabled&quot;: &quot;false&quot;,
-    &quot;Gradle.Build bee-swarm.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Build cristalix-bee-swarm.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Download Sources.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.bee-swarm [uploadPlugin].executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.bee-swarm.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.beeswarm [uploadPlugin].executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.cristalix-bee-swarm [assemble].executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.cristalix-bee-swarm [build].executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.cristalix-bee-swarm [bundle].executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.cristalix-bee-swarm [jar].executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.cristalix-bee-swarm [uploadMod].executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.cristalix-bee-swarm [uploadPlugin].executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.cristalix-bee-swarm.executor&quot;: &quot;Run&quot;,
-    &quot;Repository.Attach.Annotations&quot;: &quot;false&quot;,
-    &quot;Repository.Attach.JavaDocs&quot;: &quot;false&quot;,
-    &quot;Repository.Attach.Sources&quot;: &quot;false&quot;,
-    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
-    &quot;WebServerToolWindowFactoryState&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;current&quot;,
-    &quot;ignore.preview.features.used&quot;: &quot;true&quot;,
-    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
-    &quot;jdk.selected.JAVA_MODULE&quot;: &quot;corretto-1.8&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/matsw/IdeaProjects/beeswarm/beeswarm/item/special&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;onboarding.tips.debug.path&quot;: &quot;C:/Users/matsw/IdeaProjects/cristalix-bee-swarm/mod/src/main/java/org/matswuuu/Main.java&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.15429688&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.2947977&quot;,
-    &quot;run.code.analysis.last.selected.profile&quot;: &quot;pProject Default&quot;,
-    &quot;settings.build.tools.auto.reload&quot;: &quot;SELECTIVE&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;reference.settings.project.statistic.project.settings&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ASKED_ADD_EXTERNAL_FILES": "true",
+    "ASKED_MARK_IGNORED_FILES_AS_EXCLUDED": "true",
+    "Downloaded.Files.Path.Enabled": "false",
+    "Gradle.Build bee-swarm.executor": "Run",
+    "Gradle.Build cristalix-bee-swarm.executor": "Run",
+    "Gradle.Download Sources.executor": "Run",
+    "Gradle.bee-swarm [uploadPlugin].executor": "Run",
+    "Gradle.bee-swarm.executor": "Run",
+    "Gradle.beeswarm [uploadPlugin].executor": "Run",
+    "Gradle.cristalix-bee-swarm [assemble].executor": "Run",
+    "Gradle.cristalix-bee-swarm [build].executor": "Run",
+    "Gradle.cristalix-bee-swarm [bundle].executor": "Run",
+    "Gradle.cristalix-bee-swarm [jar].executor": "Run",
+    "Gradle.cristalix-bee-swarm [uploadMod].executor": "Run",
+    "Gradle.cristalix-bee-swarm [uploadPlugin].executor": "Run",
+    "Gradle.cristalix-bee-swarm.executor": "Run",
+    "Repository.Attach.Annotations": "false",
+    "Repository.Attach.JavaDocs": "false",
+    "Repository.Attach.Sources": "false",
+    "RunOnceActivity.OpenProjectViewOnStart": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "WebServerToolWindowFactoryState": "false",
+    "git-widget-placeholder": "current",
+    "ignore.preview.features.used": "true",
+    "jdk.selected.JAVA_MODULE": "corretto-1.8",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/Users/matsw/.gradle/caches/modules-2/files-2.1/gg.cristalix.visual-driver/api/3.7.37/7020ac1e31c433b012807f9644d66c2e637c424/api-3.7.37.jar",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "onboarding.tips.debug.path": "C:/Users/matsw/IdeaProjects/cristalix-bee-swarm/mod/src/main/java/org/matswuuu/Main.java",
+    "project.structure.last.edited": "Project",
+    "project.structure.proportion": "0.15429688",
+    "project.structure.side.proportion": "0.2947977",
+    "run.code.analysis.last.selected.profile": "pProject Default",
+    "settings.build.tools.auto.reload": "SELECTIVE",
+    "settings.editor.selected.configurable": "org.jetbrains.plugins.gitlab.GitLabSettingsConfigurable",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CreateClassDialog.RecentsKey">
       <recent name="org.matswuuu.item.shopItem.armor" />
       <recent name="org.matswuuu.commands" />
     </key>
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\matsw\IdeaProjects\beeswarm\rp\assets\minecraft\mcpatcher\cit\test" />
       <recent name="C:\Users\matsw\IdeaProjects\beeswarm\beeswarm\item\special" />
       <recent name="C:\Users\matsw\IdeaProjects\beeswarm\src\main\java\org\matswuuu\structures\antaccessor" />
       <recent name="C:\Users\matsw\IdeaProjects\beeswarm\beeswarm\bear" />
       <recent name="C:\Users\matsw\IdeaProjects\beeswarm\beeswarm\mob\enemymob" />
-      <recent name="C:\Users\matsw\IdeaProjects\beeswarm\beeswarm\hive\abilities" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\Users\matsw\IdeaProjects\beeswarm\beeswarm\item" />
@@ -221,11 +230,11 @@
       <recent name="C:\Users\matsw\IdeaProjects\beeswarm\beeswarm\craftable\usable" />
     </key>
     <key name="CopyClassDialog.RECENTS_KEY">
+      <recent name="org.matswuuu.utils" />
       <recent name="org.matswuuu.events.mob" />
       <recent name="org.matswuuu.bear.quest" />
       <recent name="org.matswuuu.item.special.jellybeans" />
       <recent name="org.matswuuu.item.special.magicbean" />
-      <recent name="org.matswuuu.item.craftable.usable.special.buffitem" />
     </key>
   </component>
   <component name="RunManager" selected="Gradle.cristalix-bee-swarm [uploadMod]">
@@ -340,18 +349,12 @@
       <method v="2" />
     </configuration>
     <list>
+      <item itemvalue="Gradle.cristalix-bee-swarm [uploadMod]" />
       <item itemvalue="Gradle.cristalix-bee-swarm [assemble]" />
       <item itemvalue="Gradle.cristalix-bee-swarm [build]" />
       <item itemvalue="Gradle.cristalix-bee-swarm [bundle]" />
-      <item itemvalue="Gradle.cristalix-bee-swarm [uploadMod]" />
       <item itemvalue="Gradle.cristalix-bee-swarm [uploadPlugin]" />
     </list>
-    <recent_temporary>
-      <list>
-        <item itemvalue="Gradle.cristalix-bee-swarm [uploadMod]" />
-        <item itemvalue="Gradle.cristalix-bee-swarm [uploadPlugin]" />
-      </list>
-    </recent_temporary>
   </component>
   <component name="SharedIndexes">
     <attachedChunks>
@@ -441,13 +444,10 @@
       <workItem from="1711532370559" duration="62670000" />
       <workItem from="1711789624436" duration="47080000" />
       <workItem from="1712532040221" duration="2719000" />
-      <workItem from="1712846336826" duration="3388000" />
-      <workItem from="1712891027412" duration="1773000" />
-      <workItem from="1713236224619" duration="2145000" />
-      <workItem from="1713238398353" duration="7000" />
-      <workItem from="1713238420766" duration="8000" />
-      <workItem from="1713238445298" duration="188000" />
-      <workItem from="1713241260602" duration="5103000" />
+      <workItem from="1713071763289" duration="2166000" />
+      <workItem from="1713074400009" duration="6832000" />
+      <workItem from="1713257848356" duration="11414000" />
+      <workItem from="1713360574332" duration="121000" />
     </task>
     <task id="LOCAL-00001" summary="initial">
       <option name="closed" value="true" />
@@ -513,23 +513,7 @@
       <option name="project" value="LOCAL" />
       <updated>1712241789638</updated>
     </task>
-    <task id="LOCAL-00009" summary=".">
-      <option name="closed" value="true" />
-      <created>1712806259489</created>
-      <option name="number" value="00009" />
-      <option name="presentableId" value="LOCAL-00009" />
-      <option name="project" value="LOCAL" />
-      <updated>1712806259489</updated>
-    </task>
-    <task id="LOCAL-00010" summary=".">
-      <option name="closed" value="true" />
-      <created>1713238367653</created>
-      <option name="number" value="00010" />
-      <option name="presentableId" value="LOCAL-00010" />
-      <option name="project" value="LOCAL" />
-      <updated>1713238367653</updated>
-    </task>
-    <option name="localTasksCounter" value="11" />
+    <option name="localTasksCounter" value="9" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">

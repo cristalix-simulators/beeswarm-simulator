@@ -80,8 +80,7 @@ public final class UserManager implements Listener {
         attribute.setBaseValue(100);
         player.setHealth(100);
 
-        val world = Bukkit.getWorld("start");
-        worldsManager.teleportToSpawn(player, world);
+        worldsManager.teleportToSpawn(player, "start");
     }
 
     @EventHandler

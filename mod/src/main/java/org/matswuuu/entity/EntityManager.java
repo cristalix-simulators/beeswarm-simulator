@@ -33,25 +33,25 @@ public class EntityManager {
 
         Enginex.getClientApi().syncExecutorService().scheduleAtFixedRate(() -> {
             for (val e : new HashSet<>(entities.values())) {
+                val entityWorld = e.getWorld();
+                if ((entityWorld != null) && !worldsManager.getWorldName().equals(entityWorld)) return;
+
                 e.entityMoves();
 
-                val entityWorld = e.getWorld();
-                if ((entityWorld == null) || worldsManager.getWorldName().equals(entityWorld)) {
-                    val playerV3 = EntityUtil.getEntityV3(Enginex.getPlayer());
-                    val far = e.getEntityV3().squaredDistance(playerV3) > 512;
-                    val alive = e.isAlive();
-                    if (alive && far)
-                        e.visibilityStateChanges(false);
-                    else if (!alive && !far)
-                        e.visibilityStateChanges(true);
+                val playerV3 = EntityUtil.getEntityV3(Enginex.getPlayer());
+                val far = e.getEntityV3().squaredDistance(playerV3) > 512;
+                val alive = e.isAlive();
+                if (alive && far)
+                    e.visibilityStateChanges(false);
+                else if (!alive && !far)
+                    e.visibilityStateChanges(true);
 
-                    val intersectsPlayer = e.intersectsPlayer();
-                    val wasIntersected = e.isWasIntersected();
-                    if (!wasIntersected && intersectsPlayer)
-                        e.collisionStateChanges(true);
-                    else if (wasIntersected && !intersectsPlayer)
-                        e.collisionStateChanges(false);
-                }
+                val intersectsPlayer = e.intersectsPlayer();
+                val wasIntersected = e.isWasIntersected();
+                if (!wasIntersected && intersectsPlayer)
+                    e.collisionStateChanges(true);
+                else if (wasIntersected && !intersectsPlayer)
+                    e.collisionStateChanges(false);
             }
         }, 0, 5, TimeUnit.MILLISECONDS);
 

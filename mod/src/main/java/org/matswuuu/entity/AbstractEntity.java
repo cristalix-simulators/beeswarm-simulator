@@ -26,11 +26,11 @@ public abstract class AbstractEntity {
     final float width;
     final float height;
 
-    final Set<Consumer<AbstractEntity>> entityMovesConsumers = new HashSet<>();
-    final Set<Consumer<AbstractEntity>> entityDiesConsumers = new HashSet<>();
-    final Set<BiConsumer<AbstractEntity, Boolean>> collisionStateChangesConsumers = new HashSet<>();
-    final Set<BiConsumer<AbstractEntity, Boolean>> visibilityStateChangesConsumers = new HashSet<>();
-    final Set<TriConsumer<AbstractEntity, String, String>> worldChangesConsumers = new HashSet<>();
+    final Set<Consumer<AbstractEntity>> entityMovesListeners = new HashSet<>();
+    final Set<Consumer<AbstractEntity>> entityDiesListeners = new HashSet<>();
+    final Set<BiConsumer<AbstractEntity, Boolean>> collisionStateChangesListeners = new HashSet<>();
+    final Set<BiConsumer<AbstractEntity, Boolean>> visibilityStateChangesListeners = new HashSet<>();
+    final Set<TriConsumer<AbstractEntity, String, String>> worldChangesListeners = new HashSet<>();
 
     ItemStack texture;
     EntityArmorStand entity;
@@ -91,49 +91,49 @@ public abstract class AbstractEntity {
     }
 
     public void onEntityMoves(Consumer<AbstractEntity> consumer) {
-        entityMovesConsumers.add(consumer);
+        entityMovesListeners.add(consumer);
     }
 
     public void onEntityDies(Consumer<AbstractEntity> consumer) {
-        entityDiesConsumers.add(consumer);
+        entityDiesListeners.add(consumer);
     }
 
     public void onCollisionStateChanges(BiConsumer<AbstractEntity, Boolean> consumer) {
-        collisionStateChangesConsumers.add(consumer);
+        collisionStateChangesListeners.add(consumer);
     }
 
     public void onVisibilityStateChanges(BiConsumer<AbstractEntity, Boolean> consumer) {
-        visibilityStateChangesConsumers.add(consumer);
+        visibilityStateChangesListeners.add(consumer);
     }
 
     public void onWorldChanges(TriConsumer<AbstractEntity, String, String> consumer) {
-        worldChangesConsumers.add(consumer);
+        worldChangesListeners.add(consumer);
     }
 
     public void entityMoves() {
-        for (val consumer : entityMovesConsumers)
+        for (val consumer : entityMovesListeners)
             consumer.accept(this);
     }
 
     public void entityDies() {
-        for (val consumer : entityDiesConsumers)
+        for (val consumer : entityDiesListeners)
             consumer.accept(this);
     }
 
     public void collisionStateChanges(boolean state) {
         wasIntersected = state;
 
-        for (val consumer : collisionStateChangesConsumers)
+        for (val consumer : collisionStateChangesListeners)
             consumer.accept(this, state);
     }
 
     public void visibilityStateChanges(boolean state) {
-        for (val consumer : visibilityStateChangesConsumers)
+        for (val consumer : visibilityStateChangesListeners)
             consumer.accept(this, state);
     }
 
     public void worldChanges(String previousWorldName, String currentWorldName) {
-        for (val consumer : worldChangesConsumers)
+        for (val consumer : worldChangesListeners)
             consumer.accept(this, previousWorldName, currentWorldName);
     }
 }

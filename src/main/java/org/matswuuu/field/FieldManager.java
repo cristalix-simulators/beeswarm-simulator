@@ -147,15 +147,23 @@ public final class FieldManager {
                 fieldRequirementColorPollen = COLLECT_WHITE_POLLEN_FROM_FIELD;
                 requirementColorPollen = COLLECT_WHITE_POLLEN;
             }
-            default -> throw new RuntimeException("should not get here");
+            default -> throw new RuntimeException();
         }
 
         val field = getField(fb);
         val fieldBoostPercent = field.getBoostPercent().get(player.getUniqueId());
         val percent = fieldBoostPercent == null ? 1 : fieldBoostPercent + 1;
 
-        double pollen = (collected + fb.getValue()) * stats.get(Stats.POLLEN) * stats.get(colorPollen) * percent;
+        var pollen = (collected + fb.getValue()) * stats.get(Stats.POLLEN) * stats.get(colorPollen) * percent;
         new PlayerCollectPollenEvent(player, pollen).callEvent();
+
+        val userPollen = user.getPollen();
+        val userCapacity = user.getCapacity();
+        if (userPollen + pollen > userCapacity) {
+            user.setPollen(userCapacity);
+            Anime.killboardMessage(user.getPlayer(), "beeswarm.field.backpackisfull");
+            return;
+        }
 
         val fieldName = field.getName();
         user.complete(fieldRequirementColorPollen, Map.of(fieldName, pollen));
@@ -165,14 +173,6 @@ public final class FieldManager {
 
         if (fb.isInfinity()) {
             user.changeHoneyAmount((long) pollen);
-            return;
-        }
-
-        val userPollen = user.getPollen();
-        val userCapacity = user.getCapacity();
-        if (userPollen + pollen > userCapacity) {
-            user.setPollen(userCapacity);
-            Anime.killboardMessage(user.getPlayer(), "beeswarm.field.backpackisfull");
             return;
         }
 

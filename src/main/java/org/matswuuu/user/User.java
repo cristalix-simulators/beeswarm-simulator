@@ -67,7 +67,7 @@ public class User {
     public void changeItemAmount(AbstractItem item, int amount) {
         items.merge(item, amount, Integer::sum);
         val itemAmount = items.get(item);
-
+        // todo: send additem packet if item was null
         if (itemAmount <= 0) {
             items.remove(item);
 

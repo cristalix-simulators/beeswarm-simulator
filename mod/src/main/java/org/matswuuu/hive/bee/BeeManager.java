@@ -201,7 +201,7 @@ public class BeeManager {
 
                 val damage = (int) (bee.getDamage() * damageMultiplier);
                 mob.setHealth(mob.getHealth() - damage);
-                mob.setDoneDamage(damage);
+                mob.setDoneDamage(mob.getDoneDamage() + damage);
             }
         }
     }

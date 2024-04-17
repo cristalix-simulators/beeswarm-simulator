@@ -175,7 +175,7 @@ public class AntChallengeManager implements Listener {
 
     private void end(Player player, ModTransfer data) {
         active.remove(player.getUniqueId());
-        worldsManager.teleportToSpawn(player, Bukkit.getWorld("start"));
+        worldsManager.teleportToSpawn(player, "start");
 
         User user = player.getBungeePlayer();
         val score = data.readInt();

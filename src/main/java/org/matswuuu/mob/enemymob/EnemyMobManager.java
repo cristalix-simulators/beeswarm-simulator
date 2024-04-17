@@ -90,8 +90,7 @@ public class EnemyMobManager implements Listener {
             User user = player.getBungeePlayer();
             user.setPollen(0);
 
-            val world = Bukkit.getWorld("start");
-            worldsManager.teleportToSpawn(player, world);
+            worldsManager.teleportToSpawn(player, "start");
 
             player.setHealth(player.getAttribute(Attribute.GENERIC_MAX_HEALTH).getValue());
         }

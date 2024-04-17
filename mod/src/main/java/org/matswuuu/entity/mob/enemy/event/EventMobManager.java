@@ -3,6 +3,7 @@ package org.matswuuu.entity.mob.enemy.event;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import lombok.var;
 import org.matswuuu.entity.EntityManager;
 import org.matswuuu.entity.mob.enemy.EnemyMobManager;
 import org.matswuuu.hive.bee.BeeManager;
@@ -29,12 +30,10 @@ public class EventMobManager {
         Enginex.getClientApi().syncExecutorService().scheduleAtFixedRate(() -> {
             for (val e : eventMobs.entrySet()) {
                 val mob = e.getValue();
-                val damage = mob.getDoneDamage();
-                if (damage == 0) continue;
 
                 new ModTransfer()
                         .writeUUID(e.getKey())
-                        .writeInt(damage)
+                        .writeInt(mob.getDoneDamage())
                         .send("bss:event_damage");
 
                 mob.setDoneDamage(0);

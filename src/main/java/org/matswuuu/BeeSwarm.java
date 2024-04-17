@@ -34,11 +34,10 @@ public class BeeSwarm extends JavaPlugin {
 
     /*
     todo:
-        mobs + bosses, // 70%
+        mobs + bosses, // 80%
         sprouts,
         boards,
         quests, // 70%
-        fireflies,
         windshrine
         magic bean
      */

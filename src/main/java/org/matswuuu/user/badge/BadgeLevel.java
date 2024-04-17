@@ -44,8 +44,10 @@ public class BadgeLevel {
         if ((completed.getFirst() != requirement) || (state != Quest.State.IN_PROGRESS)) return;
 
         val completedPair = completed.getSecond();
-        for (val v : map.values())
-            completedPair.merge(v, Double::sum);
+        for (val e : map.entrySet()) {
+            if (!completedPair.getFirst().equals(e.getKey())) return;
+            completedPair.merge(e.getValue(), Double::sum);
+        }
 
         state = checkCompletion();
     }

@@ -56,7 +56,7 @@ public class Firefly extends PublicMob {
                 targets.remove(0);
 
             if (day) {
-                for (val consumer : entityDiesConsumers)
+                for (val consumer : entityDiesListeners)
                     consumer.accept(this);
             }
 
