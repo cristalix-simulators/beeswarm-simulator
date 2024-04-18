@@ -5,15 +5,14 @@ import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.matswuuu.entity.EntityManager;
-import org.matswuuu.hive.bee.BeeManager;
-import org.matswuuu.entity.mob.enemy.EnemyMob;
 import org.matswuuu.entity.mob.enemy.EnemyMobManager;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.renderer.contexts.WorldContext;
 import ru.cristalix.enginex.util.ModTransfer;
 import ru.cristalix.enginex.util.V3;
 
-import java.util.*;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 
@@ -44,9 +43,9 @@ public class AntChallengeManager {
         ModTransfer.registerChannel("bss:spawn_lawnmower", this::spawnLawnmower);
     }
 
-    private void removeMob(EnemyMob mob) {
+    private void removeMob(Ant mob) {
         enemyMobManager.removeEntity(mob);
-        ants.removeIf(m -> m.equals(mob));
+        ants.remove(mob);
 
         new ModTransfer()
                 .writeUUID(mob.getUuid())
@@ -67,11 +66,14 @@ public class AntChallengeManager {
         timeStarted = System.currentTimeMillis();
         round = 1;
         score = 0;
+        collected = 0;
         required = 2_000;
+
+        info.update(5, 0, round, score, collected, required);
+        WorldContext.add(info);
+
         timer = Enginex.getClientApi().syncExecutorService()
                 .scheduleAtFixedRate(this::update, 0, 1, TimeUnit.SECONDS);
-
-        WorldContext.add(info);
     }
 
     private void update() {
@@ -98,8 +100,7 @@ public class AntChallengeManager {
         for (val ant : new HashSet<>(ants))
             removeMob(ant);
 
-        if (lawnmower != null)
-            lawnmower.removeEntity();
+        if (lawnmower != null) lawnmower.entityDies();
 
         timer.cancel(true);
         WorldContext.remove(info);
@@ -150,6 +151,8 @@ public class AntChallengeManager {
         val z2 = data.readInt();
 
         lawnmower = new Lawnmower(uuid, speed, texture, width, height, x1, y1, z1, new V3(x2, y2, z2));
+        lawnmower.onEntityDies(entityManager::removeEntity);
+
         entityManager.addEntity(lawnmower);
     }
 }

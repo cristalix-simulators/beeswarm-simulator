@@ -128,6 +128,8 @@ public abstract class AbstractEntity {
     }
 
     public void visibilityStateChanges(boolean state) {
+        alive = state;
+
         for (val consumer : visibilityStateChangesListeners)
             consumer.accept(this, state);
     }

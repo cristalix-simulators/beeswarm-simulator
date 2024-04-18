@@ -59,6 +59,7 @@ public class BeeManager {
 
         val bee = new BeeEntity(texture, index, damage);
         bee.onEntityMoves(e -> {
+            System.out.println(e);
             if (converting) convert(bee);
             else if (!targetMobs.isEmpty()) attackMob(bee);
             else if (bee.getGatheringBlock() != null) gather(bee);

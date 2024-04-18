@@ -14,6 +14,7 @@ import org.apache.commons.io.FileUtils;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 import org.matswuuu.BeeSwarm;
+import org.matswuuu.utils.Utils;
 import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.user.Stats;
@@ -35,7 +36,7 @@ public final class AmuletManager {
     ItemManager itemManager;
 
     Cache<UUID, Amulet> newAmuletsCache = CacheBuilder.newBuilder()
-            .expireAfterWrite(60, TimeUnit.SECONDS)
+            .expireAfterWrite(300, TimeUnit.SECONDS)
             .build();
 
     @Inject
@@ -48,15 +49,15 @@ public final class AmuletManager {
             GsonUtility.loadCacheJson(file);
 
         ModTransfer.registerChannel("bss:amulet_confirm", (p, data) -> {
+            User user = p.getBungeePlayer();
             val uuid = p.getUniqueId();
             val amulet = newAmuletsCache.getIfPresent(uuid);
-            User user = p.getBungeePlayer();
 
             equipAmulet(data.readString(), amulet, user);
             newAmuletsCache.invalidate(uuid);
         });
 
-        ModTransfer.registerChannel("bss:amulet_decline", (p, data) ->
+        ModTransfer.registerChannel("bss:amulet_decline", (p, _) ->
                 newAmuletsCache.invalidate(p.getUniqueId()));
     }
 
@@ -64,9 +65,11 @@ public final class AmuletManager {
         val jsonCache = GsonUtility.getJsonCache();
         val amulet = GsonUtility.getGson(jsonCache.get(name).getFirst(), Amulet.class);
 
-        val previousAmulet = user.getAmulets().get(amulet.getAmuletType());
+        val amuletType = amulet.getAmuletType();
+        val previousAmulet = user.getAmulets().get(amuletType);
+
         if (previousAmulet == null)
-            equipAmulet(amulet.getAmuletType(), amulet, user);
+            equipAmulet(amuletType, amulet, user);
         else
             confirmAmulet(previousAmulet, amulet, user);
     }
@@ -108,12 +111,15 @@ public final class AmuletManager {
         updateStats(user, amulet.getBuffs(), 1);
         user.getAmulets().put(amuletType, amulet);
 
+        val texture = Utils.getTexturedItemStack(amulet.getName());
+
+        val player = user.getPlayer();
         new ModTransfer()
                 .writeString(amuletType)
-                .writeItem(new ItemStack(Material.STONE))
-                .send("bss:equip_amulet", user.getPlayer());
+                .writeItem(texture)
+                .send("bss:equip_amulet", player);
 
-        Anime.killboardMessage(user.getPlayer(), "beeswarm.amulet.playerquipedamulet");
+        Anime.killboardMessage(player, "beeswarm.amulet.playerquipedamulet");
     }
 
     private void updateStats(User user, Map<Stats, Double> buffs, int m) {

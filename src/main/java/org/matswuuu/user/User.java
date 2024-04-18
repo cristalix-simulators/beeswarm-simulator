@@ -110,7 +110,8 @@ public class User {
         val player = getPlayer();
         player.damage(damage - damage * stats.get(Stats.DEFENSE));
 
-        val vector = player.getLocation().getDirection().multiply(-0.3);
+        val vector = player.getLocation().toVector().multiply(-0.01);
+        vector.setY(vector.getY() * -0.01);
         player.setVelocity(vector);
     }
 

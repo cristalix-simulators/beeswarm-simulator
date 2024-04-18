@@ -47,11 +47,6 @@ public class EnemyMobManager {
         mobs.put(mob.getUuid(), mob);
         entityManager.addEntity(mob);
         targets.add(mob);
-//
-//        mob.onVisibilityStateChanges((e, state) -> {
-//            if (state && !targets.contains(mob)) targets.add(mob);
-//            else targets.remove(mob);
-//        });
     }
 
     public void removeEntity(EnemyMob mob) {

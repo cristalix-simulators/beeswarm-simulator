@@ -26,6 +26,7 @@ import org.matswuuu.structure.WorldsManager;
 import org.matswuuu.structure.blender.BlenderCraft;
 import org.matswuuu.structure.blender.BlenderStart;
 import ru.cristalix.clientapi.JavaMod;
+import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.util.ModTransfer;
 
 public class Mod extends JavaMod {

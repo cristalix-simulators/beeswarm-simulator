@@ -55,9 +55,9 @@ public class SprinklerManager {
 
         val zone = new CubeParticleZone(new V3(24, 16, 24));
 
-        Enginex.registerEvent(GameTickPre.class, event -> {
-            particleSystem.spawnParticles(cherryParticle, snowZone, V3.playerPos.clone().add(0, 6, 0), 6);
-        });
+//        Enginex.registerEvent(GameTickPre.class, event -> {
+//            particleSystem.spawnParticles(cherryParticle, snowZone, V3.playerPos.clone().add(0, 6, 0), 6);
+//        });
 
         ModTransfer.registerChannel("bss:sprinkler_area", this::loadSprinklerArea);
     }

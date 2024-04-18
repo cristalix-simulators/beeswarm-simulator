@@ -36,7 +36,7 @@ public final class Lawnmower extends AbstractEntity {
             if (timeCreated > System.currentTimeMillis() - 3_000) return;
 
             if (arrived) {
-                removeEntity();
+                entityDies();
 
                 new ModTransfer()
                         .writeUUID(uuid)
@@ -50,15 +50,6 @@ public final class Lawnmower extends AbstractEntity {
     public void createEntity() {
         super.createEntity();
         entity.teleport(x + 0.5, y, z + 0.5);
-    }
-
-    @Override
-    public void removeEntity() {
-        super.removeEntity();
-
-        new ModTransfer()
-                .writeUUID(uuid)
-                .send("bss:remove_enemy_mob");
     }
 
     public void move() {

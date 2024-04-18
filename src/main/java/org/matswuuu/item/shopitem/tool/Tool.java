@@ -67,7 +67,7 @@ public class Tool extends ShopItem {
 
             val patches = jsonObject.get("patches").getAsInt();
             val pollen = jsonObject.get("pollen").getAsInt();
-            val cooldown = jsonObject.get("cooldown").getAsDouble();
+            val cooldown = jsonObject.get("cooldown").getAsDouble() * 1_000;
             val pattern = Pattern.PatternEnum.valueOf(
                     jsonObject.get("pattern").getAsString()).getPattern();
 

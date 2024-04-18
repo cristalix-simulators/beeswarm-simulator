@@ -8,8 +8,10 @@ import org.matswuuu.entity.amulet.AmuletManager;
 import org.matswuuu.entity.cloud.CloudManager;
 import org.matswuuu.entity.mob.enemy.event.rogueviciousbee.RogueViciousBeeManager;
 import org.matswuuu.entity.mob.publicmob.firefly.FireflyManager;
+import org.matswuuu.hive.bee.BeeEntity;
 import org.matswuuu.structure.WorldsManager;
 import ru.cristalix.enginex.Enginex;
+import ru.cristalix.enginex.util.V3;
 
 import java.util.HashMap;
 import java.util.HashSet;
@@ -32,14 +34,14 @@ public class EntityManager {
         new AmuletManager(this);
 
         Enginex.getClientApi().syncExecutorService().scheduleAtFixedRate(() -> {
+            val worldName = worldsManager.getWorldName();
             for (val e : new HashSet<>(entities.values())) {
                 val entityWorld = e.getWorld();
-                if ((entityWorld != null) && !worldsManager.getWorldName().equals(entityWorld)) return;
+                if ((entityWorld != null) && !worldName.equals(entityWorld)) continue;
 
                 e.entityMoves();
 
-                val playerV3 = EntityUtil.getEntityV3(Enginex.getPlayer());
-                val far = e.getEntityV3().squaredDistance(playerV3) > 512;
+                val far = e.getEntityV3().squaredDistance(V3.playerPos) > 512;
                 val alive = e.isAlive();
                 if (alive && far)
                     e.visibilityStateChanges(false);
@@ -66,7 +68,7 @@ public class EntityManager {
         entity.createEntity();
 
         val entityWorld = entity.getWorld();
-        if ((entityWorld != null) &&  !worldsManager.getWorldName().equals(entityWorld))
+        if ((entityWorld != null) && !worldsManager.getWorldName().equals(entityWorld))
             entity.removeEntity();
     }
 

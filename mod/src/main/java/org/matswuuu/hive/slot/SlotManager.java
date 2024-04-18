@@ -44,6 +44,7 @@ public class SlotManager {
         val yaw = data.readInt();
 
         val slot = new Slot(worldName, texture, x, y, z, yaw);
+
         entityManager.addEntity(slot);
         slots.add(slot);
     }

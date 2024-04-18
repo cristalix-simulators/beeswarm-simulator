@@ -8,10 +8,11 @@ import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.util.V3;
 
 import java.util.ArrayList;
+import java.util.UUID;
 
 public final class Amulet extends AbstractEntity {
     public Amulet(ItemStack texture) {
-        super(null,null, 0, texture,0.1f, 0.1f);
+        super(UUID.randomUUID(),null, 0, texture,0.1f, 0.1f);
 
         onWorldChanges((e, previousWorldName, currentWorldName) -> createEntity());
     }

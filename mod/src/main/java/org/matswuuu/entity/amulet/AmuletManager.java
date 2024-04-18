@@ -27,8 +27,10 @@ public class AmuletManager {
         val type = data.readString();
         val texture = data.readItem();
 
-        if (amulets.containsKey(type))
-            amulets.remove(type).removeEntity();
+        if (amulets.containsKey(type)) {
+            val amulet = amulets.remove(type);
+            entityManager.removeEntity(amulet);
+        }
 
         val amulet = new Amulet(texture);
         amulet.onEntityMoves(this::move);
@@ -65,7 +67,11 @@ public class AmuletManager {
         for (int i = 0; i < size; i++) {
             val amuletYaw = (yaw + 245 - (25 * size) + 35 * i) % 360;
 
-            val sideOffset = multiply(amuletYaw,0.5);
+            val radians = Math.toRadians(amuletYaw);
+            val xSin = -Math.sin(radians);
+            val zCos = Math.cos(radians);
+
+            val sideOffset = new V3(xSin, 0, zCos).multiply(0.5);
             val currentX = x + sideOffset.getX();
             val currentY = y + sideOffset.getY() + 1;
             val currentZ = z + sideOffset.getZ();
@@ -74,13 +80,5 @@ public class AmuletManager {
             entity.teleport(currentX, currentY, currentZ);
             entity.setYaw(yaw);
         }
-    }
-
-    public V3 multiply(float yaw, double m) {
-        val radians = Math.toRadians(yaw);
-        val x = -Math.sin(radians);
-        val z = Math.cos(radians);
-
-        return new V3(x, 0, z).multiply(m);
     }
 }

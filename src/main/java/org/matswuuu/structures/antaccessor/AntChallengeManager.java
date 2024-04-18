@@ -87,8 +87,8 @@ public class AntChallengeManager implements Listener {
         }
 
         ModTransfer.registerChannel("bss:ant_end", this::end);
-        ModTransfer.registerChannel("bss:lawnmower_arrive", this::lawnmowerArrive);
         ModTransfer.registerChannel("bss:remove_ant", this::removeAnt);
+        ModTransfer.registerChannel("bss:lawnmower_arrive", this::lawnmowerArrive);
     }
 
     @EventHandler

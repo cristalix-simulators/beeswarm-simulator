@@ -19,7 +19,7 @@ public final class Slot extends AbstractEntity {
     V3 mid;
 
     public Slot(String world, ItemStack texture, double x, double y, double z, int yaw) {
-        super(UUID.randomUUID(), world, 0, texture, 0.1f, 0.1f);
+        super(UUID.randomUUID(), world, 0, texture, 0, 0);
         this.x = x;
         this.y = y;
         this.z = z;

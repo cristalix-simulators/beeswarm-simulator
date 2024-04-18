@@ -11,6 +11,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerChangedWorldEvent;
 import org.matswuuu.utils.annotations.Manager;
@@ -122,7 +123,7 @@ public final class WorldsManager implements Listener {
         new PlayerPressStructureEvent(player, structure).callEvent();
     }
 
-    @EventHandler
+    @EventHandler(priority = EventPriority.LOWEST)
     public void onBeeSwarmLoaded(PlayerBeeSwarmLoadedEvent event) {
         val player = event.getPlayer();
 
