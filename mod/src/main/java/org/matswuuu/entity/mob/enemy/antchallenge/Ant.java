@@ -11,8 +11,8 @@ import ru.cristalix.enginex.util.V3;
 import java.util.UUID;
 
 public class Ant extends EnemyMob {
-    public Ant(UUID uuid, double speed, ItemStack texture, float width, float height, V3 spawnLoc, int despawnRadius, int maxHealth) {
-        super(uuid, null, speed, texture, width, height, spawnLoc, despawnRadius, maxHealth);
+    public Ant(UUID uuid, double speed, ItemStack texture, float width, float height, V3 spawnLoc, int maxHealth) {
+        super(uuid, null, speed, texture, width, height, spawnLoc, 16, maxHealth);
 
         onEntityMoves(e -> attack());
     }

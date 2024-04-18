@@ -26,7 +26,8 @@ public class TokenManager {
     @Inject
     public TokenManager(FieldManager fieldManager) {
         ModTransfer.registerChannel("bss:collect_token", (p, data) -> {
-            val uuid = data.readUUID();
+            val tokenUuid = data.readUUID();
+            val ownerUuid = data.readUUID();
             val x = data.readDouble();
             val y = data.readDouble();
             val z = data.readDouble();
@@ -34,7 +35,7 @@ public class TokenManager {
             val loc = new Location(p.getWorld(), x, y, z);
             val fb = fieldManager.getFlowerBlock(loc.getBlock());
 
-            new PlayerCollectTokenEvent(p.getPlayer(), active.get(uuid), fb).callEvent();
+            new PlayerCollectTokenEvent(p.getPlayer(), ownerUuid, active.get(tokenUuid), fb).callEvent();
         });
     }
 

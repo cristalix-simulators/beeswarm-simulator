@@ -192,6 +192,11 @@
   "beeswarm.bee.type.ninja.localizedname": "ниндзя",
   "beeswarm.bee.type.shy.localizedname": "застенчивая",
 
+  "beeswarm.bee.rarity.common.localizedname": "Обычная",
+  "beeswarm.bee.rarity.rare.localizedname": "Редкая",
+  "beeswarm.bee.rarity.epic.localizedname": "Эпическая",
+  "beeswarm.bee.rarity.legendary.localizedname": "Легендарная",
+
   "beeswarm.quest.collectanypollenfromfield.template": "соберите %d пыльцы с %s поля",
   "beeswarm.quest.collectredpollenfromfield.template": "соберите %d красной пыльцы с %s поля",
   "beeswarm.quest.collectbluepollenfromfield.template": "соберите %d синей пыльцы с %s поля",

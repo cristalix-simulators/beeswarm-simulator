@@ -20,14 +20,15 @@ public final class TokenManager {
     }
 
     public void spawnToken(ModTransfer data) {
-        val texture = data.readItem();
+        val tokenUuid = data.readUUID();
         val world = data.readString();
-        val uuid = data.readUUID();
+        val texture = data.readItem();
+        val ownerUuid = data.readUUID();
         val x = data.readDouble();
         val y = data.readDouble();
         val z = data.readDouble();
 
-        val token = new Token(world, texture, uuid, x, y, z);
-        tokens.put(uuid, token);
+        val token = new Token(tokenUuid, world, texture, ownerUuid, x, y, z);
+        tokens.put(tokenUuid, token);
     }
 }

@@ -216,7 +216,6 @@ public class AntChallengeManager implements Listener {
                     .writeInt(loc.getY() + 1)
                     .writeInt(loc.getZ())
                     .writeInt(mob.getMaxHealth())
-                    .writeInt(mob.getDespawnRadius()) // todo: maybe remove
                     .writeDouble(mob.getSpeed())
                     .writeFloat(mob.getWidth())
                     .writeFloat(mob.getHeight());

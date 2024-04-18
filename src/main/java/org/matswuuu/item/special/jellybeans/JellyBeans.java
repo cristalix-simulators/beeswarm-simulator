@@ -12,8 +12,8 @@ import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 import org.matswuuu.item.AbstractItem;
 import org.matswuuu.item.craftable.usable.UsableItem;
-import org.matswuuu.item.craftable.usable.repeatable.RepeatableUsableItem;
 import org.matswuuu.utils.GsonUtility;
+import org.matswuuu.utils.Utils;
 import org.matswuuu.utils.annotations.GsonDeserializer;
 import ru.cristalix.core.item.ItemModifier;
 
@@ -52,12 +52,7 @@ public final class JellyBeans extends AbstractItem implements UsableItem {
 
                 val beanName = obj.get("name").getAsString();
                 val buffs = GsonUtility.getBuffsMap(obj.get("buffs"));
-                val nbt = new NBTTagCompound();
-                nbt.setString("beeswarm", beanName);
-                val texture = ItemModifier
-                        .modifier(new ItemStack(Material.STONE))
-                        .nbt(nbt)
-                        .get();
+                val texture = Utils.getTexturedItemStack(beanName);
 
                 beans.add(new Bean(beanName, texture, buffs));
             }

@@ -16,11 +16,13 @@ import java.util.UUID;
 public class PlayerCollectTokenEvent extends PlayerEvent {
     public static final HandlerList handlers = new HandlerList();
 
+    UUID ownerUuid;
     AbstractToken token;
     FlowerBlock fb;
 
-    public PlayerCollectTokenEvent(Player who, AbstractToken token, FlowerBlock fb) {
+    public PlayerCollectTokenEvent(Player who, UUID ownerUuid, AbstractToken token, FlowerBlock fb) {
         super(who);
+        this.ownerUuid = ownerUuid;
         this.token = token;
         this.fb = fb;
     }

@@ -18,19 +18,22 @@ public class Token extends AbstractEntity {
     double x;
     double y;
     double z;
+    UUID ownerUuid;
 
-    public Token(String world, ItemStack texture, UUID uuid, double x, double y, double z) {
-        super(uuid, world, 0, texture, 2f, 2f);
+    public Token(UUID tokenUuid, String world, ItemStack texture, UUID ownerUuid, double x, double y, double z) {
+        super(tokenUuid, world, 0, texture, 2, 2);
         this.x = x;
         this.y = y;
         this.z = z;
+        this.ownerUuid = ownerUuid;
 
         onEntityMoves(e -> rotate());
         onCollisionStateChanges((e, state) -> {
             removeEntity();
 
             new ModTransfer()
-                    .writeUUID(uuid)
+                    .writeUUID(tokenUuid)
+                    .writeUUID(ownerUuid)
                     .writeDouble(x)
                     .writeDouble(y)
                     .writeDouble(z)

@@ -7,6 +7,7 @@ import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import me.func.mod.Anime;
+import org.bukkit.Bukkit;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -47,8 +48,7 @@ public final class WorldsManager implements Listener {
     }
 
     public void teleportToSpawn(Player player, String worldName) {
-        val worldLocation = getWorld(worldName);
-        player.teleport(worldLocation.getSpawn().toCenterLocation());
+        teleportToSpawn(player, Bukkit.getWorld(worldName));
     }
 
     public LocationWorld getWorld(World world) {
@@ -97,11 +97,10 @@ public final class WorldsManager implements Listener {
         val outData = new ModTransfer();
         val values = worlds.values();
 
-        for (val w : values) {
-            outData.writeString(w.getWorldName());
-            outData.writeString(w.getWorldName());
-            outData.writeString(w.getLocalizedName());
-        }
+        for (val w : values)
+            outData.writeString(w.getWorldName())
+                    .writeString(w.getWorldName())
+                    .writeString(w.getLocalizedName());
 
         outData.send("bss:load_worlds_gui");
     }

@@ -117,10 +117,10 @@ public final class Bee {
     @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
     @AllArgsConstructor
     public enum Rarity {
-        COMMON("Обычная"), // todo: move to localization
-        RARE("Редкая"),
-        EPIC("Эпическая"),
-        LEGENDARY("Легендарная");
+        COMMON("beeswarm.bee.rarity.common.localizedname"),
+        RARE("beeswarm.bee.rarity.rare.localizedname"),
+        EPIC("beeswarm.bee.rarity.epic.localizedname"),
+        LEGENDARY("beeswarm.bee.rarity.legendary.localizedname");
 
         String name;
     }

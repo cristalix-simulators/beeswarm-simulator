@@ -121,12 +121,11 @@ public class AntChallengeManager {
             val y = data.readInt();
             val z = data.readInt();
             val maxHealth = data.readInt() + (round * 10);
-            val despawnRadius = data.readInt();
             val speed = data.readDouble();
             val width = data.readFloat();
             val height = data.readFloat();
 
-            val ant = new Ant(uuid, speed, texture, width, height, new V3(x, y, z), despawnRadius, maxHealth);
+            val ant = new Ant(uuid, speed, texture, width, height, new V3(x, y, z), maxHealth);
             ant.onEntityDies(mob -> {
                 score++;
                 removeMob(ant);

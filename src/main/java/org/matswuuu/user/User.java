@@ -11,8 +11,11 @@ import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.effect.EffectContainer;
 import org.matswuuu.item.AbstractItem;
 import org.matswuuu.item.amulet.Amulet;
+import org.matswuuu.item.craftable.usable.UsableItem;
+import org.matswuuu.item.craftable.usable.repeatable.RepeatableUsableItem;
 import org.matswuuu.mob.enemymob.EnemyMob;
 import org.matswuuu.user.badge.BadgeLevel;
+import ru.cristalix.core.display.messages.Mod;
 import ru.cristalix.wada.util.ModTransfer;
 
 
@@ -65,20 +68,29 @@ public class User {
     }
 
     public void changeItemAmount(AbstractItem item, int amount) {
+        val contained = items.containsKey(item);
         items.merge(item, amount, Integer::sum);
+
         val itemAmount = items.get(item);
-        // todo: send additem packet if item was null
+        val outData = new ModTransfer().writeString(item.getName());
+        val player = getPlayer();
+
         if (itemAmount <= 0) {
             items.remove(item);
 
-            new ModTransfer()
-                    .writeString(item.getName())
-                    .send("bss:remove_item", getPlayer());
-        } else
-            new ModTransfer()
-                    .writeString(item.getName())
-                    .writeInt(itemAmount)
-                    .send("bss:update_item", getPlayer());
+            outData.send("bss:remove_item", player);
+        } else if (!contained)
+            outData.writeInt(item.getIndex())
+                    .writeString(item.getLocalizedName())
+                    .writeString(item.getDescription())
+                    .writeString(item.getClass().getSimpleName())
+                    .writeBoolean(item instanceof UsableItem)
+                    .writeBoolean(item instanceof RepeatableUsableItem)
+                    .writeInt(items.get(item))
+                    .send("bss:add_item", player);
+        else
+            outData.writeInt(itemAmount)
+                    .send("bss:update_item", player);
     }
 
     public void changeStats(Stats stat, double percent) {
