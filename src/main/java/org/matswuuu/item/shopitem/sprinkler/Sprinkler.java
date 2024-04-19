@@ -27,10 +27,9 @@ public class Sprinkler extends ShopItem {
     int power;
     int rate;
     Badge.BadgeType badge;
-    Material material;
 
     public Sprinkler(String name, String localizedName, String description, String wordDescription,
-                     long price, int count, int radius, int power, int rate, Badge.BadgeType badge, Material material) {
+                     long price, int count, int radius, int power, int rate, Badge.BadgeType badge) {
         super(name, localizedName, description, wordDescription, shop, price,
                 new HashMap<>(), new EnumMap<>(Stats.class), User.Equipment.SPRINKLER);
         this.count = count;
@@ -38,7 +37,6 @@ public class Sprinkler extends ShopItem {
         this.power = power;
         this.rate = rate;
         this.badge = badge;
-        this.material = material;
     }
 
     @GsonDeserializer(clazz = Sprinkler.class, files = {"sprinkler"})
@@ -61,11 +59,9 @@ public class Sprinkler extends ShopItem {
             val rate = jsonObject.get("rate").getAsInt();
             val badge = Badge.BadgeType.valueOf(
                     jsonObject.get("badge").getAsString());
-            val material = Material.valueOf(
-                    jsonObject.get("material").getAsString());
 
             return new Sprinkler(name, localizedName, description, wordDescription,
-                    price, count, radius, power, rate, badge, material);
+                    price, count, radius, power, rate, badge);
         }
     }
 }
