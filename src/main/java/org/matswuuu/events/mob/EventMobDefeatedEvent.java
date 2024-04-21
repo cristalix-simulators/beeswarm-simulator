@@ -4,11 +4,8 @@ import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
-import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
 import org.bukkit.event.HandlerList;
-import org.bukkit.event.player.PlayerEvent;
-import org.matswuuu.mob.enemymob.EnemyMob;
 import org.matswuuu.mob.enemymob.event.EventMob;
 
 @Getter

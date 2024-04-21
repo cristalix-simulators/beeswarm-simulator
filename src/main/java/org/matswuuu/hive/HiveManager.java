@@ -6,10 +6,16 @@ import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import me.func.mod.Anime;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.bukkit.entity.ArmorStand;
+import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerJoinEvent;
 import org.matswuuu.structures.WorldsManager;
+import org.matswuuu.utils.Utils;
 import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.user.User;
@@ -24,10 +30,10 @@ public final class HiveManager implements Listener {
     BeeManager beeManager;
 
     @Inject
-    public HiveManager(WorldsManager worldsManager, BeeManager beeManager) {
+    public HiveManager(BeeManager beeManager) {
         this.beeManager = beeManager;
 
-        val loc = new Location(worldsManager.getWorld("start").getWorld(), -10.5, 101, 18.5);
+        val loc = new Location(Bukkit.getWorld("start"), -10.5, 101, 18.5);
         val zoneManager = Wada.get().getZoneManager();
         val zone = zoneManager.zoneBuilder()
                 .size(5)
@@ -39,6 +45,14 @@ public final class HiveManager implements Listener {
                 })
                 .build();
         zoneManager.addZone(zone);
+
+        val texture = Utils.getTexturedItemStack("default_hive_slot");
+        val world = Bukkit.getWorld("gate_25");
+        val entityLoc = new Location(world, 0, 101, -3).toCenterLocation();
+        val entity = (ArmorStand) world.spawnEntity(entityLoc, EntityType.ARMOR_STAND);
+        entity.setVisible(false);
+        entity.setHelmet(texture);
+        entity.setGravity(false);
 
         ModTransfer.registerChannel("bss:produce", this::finishConversion);
     }

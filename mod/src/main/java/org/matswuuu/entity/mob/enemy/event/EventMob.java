@@ -3,7 +3,6 @@ package org.matswuuu.entity.mob.enemy.event;
 import dev.xdark.clientapi.item.ItemStack;
 import lombok.AccessLevel;
 import lombok.Getter;
-import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.matswuuu.entity.mob.enemy.EnemyMob;

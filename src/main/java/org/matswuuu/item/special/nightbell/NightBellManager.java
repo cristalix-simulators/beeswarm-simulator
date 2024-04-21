@@ -10,7 +10,6 @@ import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.matswuuu.events.item.PlayerActivateUsableItemEvent;
-import org.matswuuu.structures.converter.InstantConverterManager;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.annotations.Manager;
 
@@ -23,8 +22,12 @@ public final class NightBellManager implements Listener {
     @EventHandler
     public void onPlayerActivateUsableItem(PlayerActivateUsableItemEvent event) {
         val item = event.getItem();
-        if (!(item instanceof NightBell)) return;
+        if (!(item instanceof NightBell nightBell)) return;
 
         Bukkit.getWorld("start").setTime(12_250);
+
+        val player = event.getPlayer();
+        User user = player.getBungeePlayer();
+        user.changeItemAmount(nightBell, -1);
     }
 }

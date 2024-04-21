@@ -19,14 +19,13 @@ import org.matswuuu.user.User;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
-public class AmuletShopManager implements Listener {
+public final class AmuletShopManager implements Listener {
     ItemManager itemManager;
     AmuletManager amuletManager;
 
     @EventHandler
     public void onPlayerPressStructure(PlayerPressStructureEvent event) {
-        val structure = event.getStructure();
-        if (!(structure instanceof AmuletShop shop)) return;
+        if (!(event.getStructure() instanceof AmuletShop shop)) return;
 
         val player = event.getPlayer();
         User user = player.getBungeePlayer();

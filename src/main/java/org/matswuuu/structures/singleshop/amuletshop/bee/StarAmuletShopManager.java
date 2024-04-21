@@ -19,16 +19,14 @@ import org.matswuuu.user.User;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
-public class StarAmuletShopManager implements Listener {
+public final class StarAmuletShopManager implements Listener {
     AmuletManager amuletManager;
 
     @EventHandler
     public void onPlayerPressStructure(PlayerPressStructureEvent event) {
+        if (!(event.getStructure() instanceof StarAmuletShop shop)) return;
+
         val player = event.getPlayer();
-        val structure = event.getStructure();
-
-        if (!(structure instanceof StarAmuletShop shop)) return;
-
         User user = player.getBungeePlayer();
         val giftedBeesAmount = user.getBees().values().stream()
                 .filter(Bee::isGifted)

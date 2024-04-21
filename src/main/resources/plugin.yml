@@ -4,3 +4,16 @@ version: 0.0.1
 api-version: 1.12.2
 author: matswuuu
 depend: [CoreAPI]
+
+commands:
+  sethoney:
+    description: Добавить мёд
+    usage: /<command> [amount]
+    permission: adm
+  setpollen:
+    description: Добавить пыльцу
+    usage: /<command> [amount]
+    permission: adm
+permissions:
+  adm:
+    description: adm

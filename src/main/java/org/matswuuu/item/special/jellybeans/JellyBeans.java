@@ -7,15 +7,11 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import net.minecraft.server.v1_12_R1.NBTTagCompound;
-import org.bukkit.Material;
-import org.bukkit.inventory.ItemStack;
 import org.matswuuu.item.AbstractItem;
 import org.matswuuu.item.craftable.usable.UsableItem;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.utils.annotations.GsonDeserializer;
-import ru.cristalix.core.item.ItemModifier;
 
 import java.lang.reflect.Type;
 import java.util.HashSet;

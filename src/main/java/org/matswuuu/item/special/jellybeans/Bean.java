@@ -2,7 +2,6 @@ package org.matswuuu.item.special.jellybeans;
 
 import lombok.AccessLevel;
 import lombok.Getter;
-import lombok.ToString;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.inventory.ItemStack;
 import org.matswuuu.effect.Effect;

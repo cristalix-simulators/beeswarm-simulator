@@ -6,8 +6,6 @@ import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.Location;
-import org.bukkit.block.Block;
-import org.bukkit.entity.Player;
 import org.matswuuu.events.token.PlayerCollectTokenEvent;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.utils.annotations.Manager;
@@ -35,7 +33,17 @@ public class TokenManager {
             val loc = new Location(p.getWorld(), x, y, z);
             val fb = fieldManager.getFlowerBlock(loc.getBlock());
 
+            new ModTransfer()
+                    .writeUUID(tokenUuid)
+                    .send("bss:remove_token");
+
             new PlayerCollectTokenEvent(p.getPlayer(), ownerUuid, active.get(tokenUuid), fb).callEvent();
+        });
+
+        ModTransfer.registerChannel("bss:token_despawn", (_, data) -> {
+            val tokenUuid = data.readUUID();
+
+            active.remove(tokenUuid);
         });
     }
 

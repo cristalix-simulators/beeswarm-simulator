@@ -7,7 +7,6 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import org.bukkit.Material;
 import org.matswuuu.utils.annotations.GsonDeserializer;
 import org.matswuuu.item.shopitem.ShopItem;
 import org.matswuuu.user.badge.Badge;
@@ -20,8 +19,6 @@ import java.util.*;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class Sprinkler extends ShopItem {
-    private final static String shop = "sprinkler_shop";
-
     int count;
     int radius;
     int power;
@@ -30,7 +27,7 @@ public class Sprinkler extends ShopItem {
 
     public Sprinkler(String name, String localizedName, String description, String wordDescription,
                      long price, int count, int radius, int power, int rate, Badge.BadgeType badge) {
-        super(name, localizedName, description, wordDescription, shop, price,
+        super(name, localizedName, description, wordDescription, "sprinkler_shop", price,
                 new HashMap<>(), new EnumMap<>(Stats.class), User.Equipment.SPRINKLER);
         this.count = count;
         this.radius = radius;

@@ -27,6 +27,9 @@ public class LocationWorld {
         this.structures = structures;
         this.world = new WorldCreator(worldName).createWorld();
         this.spawn = new Location(world, s[0], s[1], s[2]);
+
+        for (val e : world.getEntities())
+            e.remove();
     }
 
     @GsonDeserializer(clazz = LocationWorld.class, files = {"worlds"})

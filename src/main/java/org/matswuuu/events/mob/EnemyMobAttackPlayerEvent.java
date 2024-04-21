@@ -8,8 +8,6 @@ import org.bukkit.event.HandlerList;
 import org.bukkit.event.player.PlayerEvent;
 import org.matswuuu.mob.enemymob.EnemyMob;
 
-import java.util.UUID;
-
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class EnemyMobAttackPlayerEvent extends PlayerEvent {

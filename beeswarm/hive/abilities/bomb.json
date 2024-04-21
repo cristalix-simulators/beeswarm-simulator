@@ -1,9 +1,44 @@
 [
   {
-    "name": "bomb",
-    "localizedName": "1",
-    "duration": "1",
-    "max": "1",
-    "buffs": {}
+    "name": "buzzBomb",
+    "localizedName": "beeswarm.bee.ability.buzzbomb.localizedname",
+    "pollenAmount": 7,
+    "pollenBlocks": 9,
+    "color": "ANY"
+  },
+  {
+    "name": "redBomb",
+    "localizedName": "beeswarm.bee.ability.redbomb.localizedname",
+    "pollenAmount": 10,
+    "pollenBlocks": 9,
+    "color": "RED"
+  },
+  {
+    "name": "blueBomb",
+    "localizedName": "beeswarm.bee.ability.bluebomb.localizedname",
+    "pollenAmount": 10,
+    "pollenBlocks": 9,
+    "color": "BLUE"
+  },
+  {
+    "name": "buzzBombPlus",
+    "localizedName": "beeswarm.bee.ability.buzzbombplus.localizedname",
+    "pollenAmount": 7,
+    "pollenBlocks": 25,
+    "color": "ANY"
+  },
+  {
+    "name": "redBombPlus",
+    "localizedName": "beeswarm.bee.ability.redbombplus.localizedname",
+    "pollenAmount": 10,
+    "pollenBlocks": 25,
+    "color": "RED"
+  },
+  {
+    "name": "blueBombPlus",
+    "localizedName": "beeswarm.bee.ability.bluebombplus.localizedname",
+    "pollenAmount": 10,
+    "pollenBlocks": 25,
+    "color": "BLUE"
   }
 ]

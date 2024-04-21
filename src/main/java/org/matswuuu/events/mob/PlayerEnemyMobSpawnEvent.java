@@ -7,9 +7,6 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.HandlerList;
 import org.bukkit.event.player.PlayerEvent;
 import org.matswuuu.mob.enemymob.EnemyMob;
-import org.matswuuu.mob.enemymob.fieldmob.FieldMob;
-
-import java.util.UUID;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

@@ -5,7 +5,6 @@ import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.matswuuu.inventory.stats.StatsManager;
-import org.matswuuu.screens.quests.QuestManager;
 import ru.cristalix.enginex.element.Text;
 import ru.cristalix.enginex.util.ModTransfer;
 
@@ -23,9 +22,9 @@ public class InventoryManager {
         this.statsManager = statsManager;
 
         ModTransfer.registerChannel("bss:add_item", this::addItem);
+        ModTransfer.registerChannel("bss:add_items", this::addItems);
         ModTransfer.registerChannel("bss:remove_item", this::removeItem);
         ModTransfer.registerChannel("bss:update_item", this::updateItem);
-        ModTransfer.registerChannel("bss:add_items", this::addItems);
     }
 
     private void addItem(ModTransfer data) {

@@ -29,7 +29,7 @@ import static java.lang.StringTemplate.STR;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class RogueViciousBeeManager implements Listener {
-    Map<String, int[]> reward = new HashMap<>();
+    final Map<String, int[]> reward = new HashMap<>();
     final int giftedBonus;
     final FieldManager fieldManager;
     final EventMobManager eventMobManager;

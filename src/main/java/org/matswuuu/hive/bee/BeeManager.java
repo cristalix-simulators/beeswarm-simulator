@@ -12,6 +12,9 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.inventory.ItemStack;
 import org.matswuuu.events.player.PlayerStatsChangeEvent;
+import org.matswuuu.hive.bee.abilities.AbstractAbility;
+import org.matswuuu.token.TokenManager;
+import org.matswuuu.utils.Utils;
 import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.hive.bee.abilities.AbilityManager;
@@ -23,13 +26,16 @@ import org.matswuuu.utils.GsonUtility;
 import ru.cristalix.core.item.ItemModifier;
 import ru.cristalix.wada.util.ModTransfer;
 
-import java.util.*;
+import java.util.Objects;
+import java.util.Random;
+import java.util.UUID;
 
 @Manager
 @Singleton
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public final class BeeManager implements Listener {
+
     UserManager userManager;
     ItemManager itemManager;
     FieldManager fieldManager;
@@ -76,14 +82,10 @@ public final class BeeManager implements Listener {
     }
 
     private void createEntity(int index, Bee bee, Player player) {
-        val nbt = new NBTTagCompound();
-        nbt.setString("beeswarm", bee.getName());
-        val texture = ItemModifier
-                .modifier(new ItemStack(Material.STONE))
-                .nbt(nbt)
-                .get();
+        val texture = Utils.getTexturedItemStack(bee.getName());
 
         new ModTransfer()
+                .writeUUID(bee.getUuid())
                 .writeInt(index)
                 .writeInt(bee.getDamage())
                 .writeItem(texture)
@@ -93,6 +95,22 @@ public final class BeeManager implements Listener {
     public Bee getBee(Player player, int index) {
         User user = player.getBungeePlayer();
         return user.getBees().get(index);
+    }
+
+    public long getAverage(Player player) {
+        User user = player.getBungeePlayer();
+        val bees = user.getBees();
+
+        val beesAmount = bees.values().stream()
+                .filter(Objects::nonNull)
+                .count();
+
+        var total = 0;
+        for (val b : bees.values()) {
+            if (b != null) total += b.getLevel();
+        }
+
+        return total / beesAmount;
     }
 
     private void gather(Player player, ModTransfer data) {
@@ -108,4 +126,5 @@ public final class BeeManager implements Listener {
         val pollen = bee.getGatherAmount() * user.getStats().get(Stats.BEE_POLLEN);
         fieldManager.addPollen(player, fb, pollen);
     }
+
 }

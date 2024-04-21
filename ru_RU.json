@@ -40,6 +40,8 @@
   "beeswarm.singleshop.notenoughitems": "§cУ Вас недостаточно предметов!",
   "beeswarm.singleshop.star.notenoughgiftedbees": "§cУ Вас недостаточно одаренных пчел!",
   "beeswarm.singleshop.success": "§aВы приобрели предмет!",
+  "beeswarm.singleshop.hiveslot.max": "§сВы приобрели максимум ячеек!",
+  "beeswarm.singleshop.hiveslot.name": "Слот улья",
   "beeswarm.instantconverter.notenoughttickets": "§cУ Вас нет билетов!",
   "beeswarm.instantconverter.notenoughtpollen": "§cУ Вас нет пыльцы!",
 
@@ -191,6 +193,15 @@
   "beeswarm.bee.type.music.localizedname": "музыкальная",
   "beeswarm.bee.type.ninja.localizedname": "ниндзя",
   "beeswarm.bee.type.shy.localizedname": "застенчивая",
+
+  "beeswarm.bee.ability.buzzbomb.localizedname": "шумная бомба",
+  "beeswarm.bee.ability.redbomb.localizedname": "красная бомба",
+  "beeswarm.bee.ability.bluebomb.localizedname": "синяя бомба",
+  "beeswarm.bee.ability.buzzbombplus.localizedname": "улучшенная шумная бомба",
+  "beeswarm.bee.ability.redbombplus.localizedname": "улучшенная красная бомба",
+  "beeswarm.bee.ability.bluebombplus.localizedname": "улучшенная синяя бомба",
+  "beeswarm.bee.ability.redsyncbomb.localizedname": "синхронная красная бомба",
+  "beeswarm.bee.ability.bluesyncbomb.localizedname": "синхронная синяя бомба",
 
   "beeswarm.bee.rarity.common.localizedname": "Обычная",
   "beeswarm.bee.rarity.rare.localizedname": "Редкая",

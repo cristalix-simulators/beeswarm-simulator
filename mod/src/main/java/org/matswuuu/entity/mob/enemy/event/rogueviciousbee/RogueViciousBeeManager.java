@@ -13,7 +13,6 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.lwjgl.opengl.GL11;
 import org.matswuuu.entity.EntityManager;
-import org.matswuuu.hive.bee.BeeEntity;
 import org.matswuuu.structure.WorldsManager;
 import org.matswuuu.utils.Utils;
 import ru.cristalix.enginex.Enginex;

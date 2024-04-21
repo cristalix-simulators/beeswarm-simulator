@@ -29,6 +29,6 @@ public abstract class Structure {
         y2 = y1 + 3;
         z2 = z1 + 1;
 
-        this.cooldown = timeUnit.toMillis(cooldown);;
+        this.cooldown = timeUnit.toMillis(cooldown);
     }
 }

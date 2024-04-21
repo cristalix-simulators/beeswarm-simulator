@@ -1,27 +1,24 @@
 package org.matswuuu.hive.bee.abilities;
 
-import com.google.gson.JsonElement;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import net.minecraft.server.v1_12_R1.NBTTagCompound;
 import org.apache.commons.io.FileUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
-import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.BeeSwarm;
 import org.matswuuu.token.TokenManager;
+import org.matswuuu.utils.Utils;
 import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.GsonUtility;
-import ru.cristalix.core.item.ItemModifier;
 import ru.cristalix.wada.util.ModTransfer;
 
 import java.io.File;
@@ -31,8 +28,13 @@ import java.util.*;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class AbilityManager {
+
+    TokenManager tokenManager;
+
     @Inject
-    public AbilityManager() {
+    public AbilityManager(TokenManager tokenManager) {
+        this.tokenManager = tokenManager;
+
         val files = FileUtils.listFiles(new File(BeeSwarm.CONFIG_PATH, "hive/abilities"), new String[]{"json"}, true);
         for (val f : files)
             GsonUtility.loadCacheJson(f);
@@ -53,8 +55,29 @@ public class AbilityManager {
         return false;
     }
 
+    public void createPollenToken(Bee bee, Player player) {
+        val pollenAbilities = bee.getAbilities().stream()
+                .filter(a -> a.getType() == AbstractAbility.AbilityType.POLLEN)
+                .toList();
+        if (pollenAbilities.isEmpty()) return;
+
+        val random = new Random();
+        val ability = pollenAbilities.get(random.nextInt(pollenAbilities.size()));
+
+        val tokenUuid = UUID.randomUUID();
+        new ModTransfer()
+                .writeUUID(tokenUuid)
+                .writeString(player.getWorld().getName())
+                .writeItem(ability.getTexture())
+                .writeUUID(bee.getUuid())
+                .send("bss:spawn_bee_token", player);
+
+        tokenManager.put(tokenUuid, ability);
+    }
+
     @RepeatingTask(period = 20)
     public class PollenTokenSpawner extends BukkitRunnable {
+
         @Override
         public void run() {
             val onlinePlayers = Bukkit.getOnlinePlayers();
@@ -63,15 +86,13 @@ public class AbilityManager {
                 if (block.getType() != Material.WOOL) continue;
 
                 User user = player.getBungeePlayer();
-                val bees = user.getBees();
+                for (val bee : user.getBees().values()) {
+                    if ((bee == null) || checkCooldown(bee, player)) continue;
 
-                for (val bee : bees.values()) {
-                    if (bee == null) continue;
-
-                    if (checkCooldown(bee, player)) continue;
-                    bee.createPollenToken(player);
+                    createPollenToken(bee, player);
                 }
             }
         }
     }
+
 }

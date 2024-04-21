@@ -23,7 +23,7 @@
     "giftedBonus": {
       "BOMB_POLLEN": 0.15
     },
-    "abilities": ["bomb"]
+    "abilities": ["buzzBomb"]
   },
   {
     "name": "brave",
@@ -48,7 +48,7 @@
     "giftedBonus": {
       "CAPACITY_MULTIPLIER": 0.1
     },
-    "abilities": ["bomb"]
+    "abilities": ["blueBomb"]
   },
   {
     "name": "cool",
@@ -113,7 +113,7 @@
     "giftedBonus": {
       "BOMB_POLLEN": 0.25
     },
-    "abilities": ["redBoost"]
+    "abilities": ["redBoost, redBomb"]
   },
   {
     "name": "stubborn",
@@ -140,7 +140,7 @@
     "giftedBonus": {
       "BLUE_POLLEN": 0.15
     },
-    "abilities": ["bomb"]
+    "abilities": ["blueBomb"]
   },
   {
     "name": "bucko",
@@ -166,7 +166,7 @@
     "giftedBonus": {
       "CRITICAL_CHANCE": 0.03
     },
-    "abilities": ["focus", "bomb"]
+    "abilities": ["focus", "buzzBomb"]
   },
   {
     "name": "demo",
@@ -179,7 +179,7 @@
     "giftedBonus": {
       "BOMB_POLLEN": 0.25
     },
-    "abilities": ["bomb"]
+    "abilities": ["buzzBombPlus"]
   },
   {
     "name": "exhausted",
@@ -192,7 +192,7 @@
     "giftedBonus": {
       "WHITE_FIELD_CAPACITY": 0.2
     },
-    "abilities": ["bomb", "tokenLink"]
+    "abilities": ["buzzBomb", "tokenLink"]
   },
   {
     "name": "fire",
@@ -205,7 +205,7 @@
     "giftedBonus": {
       "RED_POLLEN": 0.15
     },
-    "abilities": ["bomb"]
+    "abilities": ["redBombPlus"]
   },
   {
     "name": "frosty",
@@ -218,7 +218,7 @@
     "giftedBonus": {
       "BOMB_POLLEN": 0.25
     },
-    "abilities": ["bomb", "blueBoost"]
+    "abilities": ["blueBombPlus", "blueBoost"]
   },
   {
     "name": "honey",
@@ -310,7 +310,7 @@
     "giftedBonus": {
       "INSTANT_BOMB_CONVERSION": 0.15
     },
-    "abilities": ["pollenMark"]
+    "abilities": ["pollenMark", "redBomb", "redBombPlus"]
   },
   {
     "name": "diamond",
@@ -336,7 +336,7 @@
     "giftedBonus": {
       "BEE_COLORLESS_ATTACK": 2.0
     },
-    "abilities": ["bomb"]
+    "abilities": ["buzzBombPlus"]
   },
   {
     "name": "music",
@@ -362,7 +362,7 @@
     "giftedBonus": {
       "MOVE_SPEED": 0.2
     },
-    "abilities": ["haste", "bomb"]
+    "abilities": ["haste", "blueBombPlus"]
   },
   {
     "name": "shy",
@@ -375,6 +375,6 @@
     "giftedBonus": {
       "BEE_POLLEN": 0.25
     },
-    "abilities": ["redBoost", "bomb"]
+    "abilities": ["redBoost", "redBomb"]
   }
 ]

@@ -10,8 +10,6 @@ import org.matswuuu.utils.AmountScreen;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.util.*;
 
-import java.util.UUID;
-
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class BeeSlot extends GuiScreen {
     InventoryManager inventoryManager;

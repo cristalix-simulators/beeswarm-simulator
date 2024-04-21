@@ -7,19 +7,15 @@ import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import me.func.mod.Anime;
-import org.bukkit.Bukkit;
-import org.bukkit.Material;
-import org.bukkit.World;
-import org.bukkit.block.Block;
 import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerArmorStandManipulateEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.BeeSwarm;
-import org.matswuuu.events.player.PlayerBeeSwarmLoadedEvent;
 import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import org.matswuuu.events.item.PlayerEquipShopItemEvent;
@@ -41,7 +37,7 @@ public class SprinklerManager implements Listener {
     UserManager userManager;
     ItemManager itemManager;
     FieldManager fieldManager;
-    Map<Sprinkler, Map<UUID, SprinklerData>> active = new HashMap<>();
+    Map<Sprinkler, Map<UUID, List<SprinklerData>>> active = new HashMap<>();
 
     @Inject
     public SprinklerManager(BeeSwarm beeSwarm, UserManager userManager,
@@ -77,60 +73,54 @@ public class SprinklerManager implements Listener {
         }
 
         val sprinklers = active.get(sprinkler);
-        sprinklers.computeIfAbsent(uuid, k -> new SprinklerData());
-        val sprinklerData = sprinklers.get(uuid);
+        sprinklers.computeIfAbsent(uuid, _ -> new ArrayList<>());
+        val list = sprinklers.get(uuid);
 
-        val map = sprinklerData.getBlocks();
-        val blocks = map.keySet();
-        for (val b : blocks) {
-            if (b.getLocation().distanceSquared(block.getLocation()) < 49) {
+        for (val data : list) {
+            val loc1 = data.block().getLocation();
+            val loc2 = block.getLocation();
+            if (loc1.getWorld().equals(loc2.getWorld()) && loc1.distanceSquared(loc2) < 49) {
                 Anime.killboardMessage(player, "beeswarm.sprinkler.tooclose");
                 return;
             }
         }
 
-        if (blocks.size() == sprinkler.getCount())
-            remove(sprinkler, blocks.getFirst(), player);
-
-        sprinklerData.getBlocks().add(block);
+        if (list.size() == sprinkler.getCount())
+            remove(sprinkler, list.getFirst(), player);
 
         Anime.killboardMessage(player, "beeswarm.sprinkler.success");
 
         val texture = Utils.getTexturedItemStack(sprinkler.getName());
-        val entity = (ArmorStand) fb.getWorld().spawnEntity(block.getLocation(), EntityType.ARMOR_STAND);
+        val entityLoc = block.getLocation().clone().subtract(0, 1, 0);
+        val entity = (ArmorStand) fb.getWorld().spawnEntity(entityLoc, EntityType.ARMOR_STAND);
         entity.setVisible(false);
         entity.setHelmet(texture);
         entity.setGravity(false);
 
-        sendSprinkler(block, Bukkit.getOnlinePlayers());
-    }
-
-    private void sendSprinkler(Block block, Collection<? extends Player> players) {
-        val field = fieldManager.getField(block);
-        val pos1 = field.getPos1();
-        val pos2 = field.getPos2();
-
+        val sprinklerUuid = UUID.randomUUID();
         new ModTransfer()
-                .writeInt(block.getX())
-                .writeInt(block.getZ())
-                .writeInt(pos1[0])
-                .writeInt(pos1[2])
-                .writeInt(pos2[0])
-                .writeInt(pos2[2])
-                .writeInt(pos1[1])
-                .send("bss:add_sprinkler", players);
-    }
-
-    private void remove(Sprinkler sprinkler, Block block, Player player) {
-        val uuid = player.getUniqueId();
-        val sprinklers = active.get(sprinkler).get(uuid);
-
-        sprinklers.remove(block);
-        new ModTransfer()
+                .writeUUID(sprinklerUuid)
+                .writeString(fb.getWorld().getName())
+                .writeInt(sprinkler.getRate())
                 .writeInt(block.getX())
                 .writeInt(block.getY())
                 .writeInt(block.getZ())
-                .send("bss:remove_sprinkler");
+                .writeInt(sprinkler.getRadius())
+                .send("bss:add_sprinkler", player);
+
+        list.add(new SprinklerData(sprinklerUuid, block, entity));
+    }
+
+    private void remove(Sprinkler sprinkler, SprinklerData sprinklerData, Player player) {
+        val uuid = player.getUniqueId();
+        val sprinklers = active.get(sprinkler).get(uuid);
+
+        sprinklerData.entity().remove();
+        sprinklers.remove(sprinklerData);
+
+        new ModTransfer()
+                .writeUUID(sprinklerData.uuid())
+                .send("bss:remove_sprinkler", player);
     }
 
     public void removeAll(Sprinkler sprinkler, Player player) {
@@ -138,21 +128,11 @@ public class SprinklerManager implements Listener {
         val uuid = player.getUniqueId();
         if (!map.containsKey(uuid)) return;
 
-        val blocks = new HashSet<>(map.get(uuid));
-        for (val block : blocks)
-            remove(sprinkler, block, player);
+        val list = new HashSet<>(map.get(uuid));
+        for (val sprinklerData : list)
+            remove(sprinkler, sprinklerData, player);
 
         map.remove(uuid);
-    }
-4
-    @EventHandler
-    public void onPlayerBeeSwarmLoaded(PlayerBeeSwarmLoadedEvent event) {
-        val player = event.getPlayer();
-
-        for (val v : active.values())
-            for (val list : v.values())
-                for (val b : list)
-                    sendSprinkler(b, List.of(player));
     }
 
     @EventHandler
@@ -163,7 +143,7 @@ public class SprinklerManager implements Listener {
         val player = event.getPlayer();
         User user = player.getBungeePlayer();
 
-        removeAll(sprinkler, user.getPlayer());
+        removeAll(sprinkler, player);
         user.getEquipment().put(User.Equipment.SPRINKLER, sprinkler);
     }
 
@@ -176,6 +156,11 @@ public class SprinklerManager implements Listener {
         if (sprinkler != null) removeAll(sprinkler, player);
     }
 
+    @EventHandler
+    public void onPlayerArmorStandManipulate(PlayerArmorStandManipulateEvent event) {
+        event.setCancelled(true);
+    }
+
     @RepeatingTask(period = 20)
     @FieldDefaults(level = AccessLevel.PRIVATE)
     public class SprinklerExecutor extends BukkitRunnable {
@@ -183,15 +168,13 @@ public class SprinklerManager implements Listener {
         int tick = 1;
 
         public SprinklerExecutor() {
-            val sprinklers = active.keySet();
-            for (val s : sprinklers)
+            for (val s : active.keySet())
                 rateMap.put(s.getRate(), s);
         }
 
         @Override
         public void run() {
-            val entries = rateMap.entrySet();
-            for (val e : entries) {
+            for (val e : rateMap.entrySet()) {
                 val k = e.getKey();
                 val v = e.getValue();
 
@@ -205,18 +188,16 @@ public class SprinklerManager implements Listener {
         private void execute(Sprinkler sprinkler) {
             val map = active.get(sprinkler).values();
 
-            for (val blocks : map) {
-                for (val b : blocks) {
+            for (val list : map) {
+                for (val sprinklerData : list) {
                     val radius = sprinkler.getRadius();
-                    val mid = b.getLocation().getBlock();
+                    val mid = sprinklerData.block().getLocation().getBlock();
                     val loc1 = mid.getRelative(radius, -1, radius).getLocation();
                     val loc2 = mid.getRelative(-radius, -1, -radius).getLocation();
 
-                    val volume = Utils.getVolume(loc1, loc2);
-                    for (val l : volume) {
+                    for (val l : Utils.getVolume(loc1, loc2)) {
                         val fb = fieldManager.getFlowerBlock(l.getBlock());
                         if (fb != null) fb.increase();
-                        // todo: spawn particles
                     }
                 }
             }

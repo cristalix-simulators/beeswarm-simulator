@@ -14,16 +14,16 @@ import java.lang.reflect.InvocationTargetException;
 @Manager
 @Singleton
 public class CommandsManager {
+
     @Inject
     public CommandsManager(BeeSwarm beeSwarm) {
         val reflections = new Reflections("org.matswuuu");
 
-        val classes = reflections.getTypesAnnotatedWith(Cmd.class);
-        for (val c : classes) {
+        for (val c : reflections.getTypesAnnotatedWith(Cmd.class)) {
             try {
                 val cmd = c.getAnnotation(Cmd.class);
                 val executor = (CommandExecutor) c.getDeclaredConstructor().newInstance();
-
+                System.out.println(beeSwarm.getCommand(cmd.name()));
                 beeSwarm.getCommand(cmd.name()).setExecutor(executor);
             } catch (InstantiationException | IllegalAccessException | InvocationTargetException |
                      NoSuchMethodException ignore) {}

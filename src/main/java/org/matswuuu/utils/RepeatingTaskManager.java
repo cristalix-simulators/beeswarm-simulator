@@ -18,8 +18,7 @@ public class RepeatingTaskManager {
     public RepeatingTaskManager(BeeSwarm beeSwarm) {
         val reflections = new Reflections("org.matswuuu");
 
-        val classes = reflections.getTypesAnnotatedWith(RepeatingTask.class);
-        for (val c : classes) {
+        for (val c : reflections.getTypesAnnotatedWith(RepeatingTask.class)) {
             try {
                 val runnable = (BukkitRunnable) c.getDeclaredConstructor().newInstance();
                 val task = c.getAnnotation(RepeatingTask.class);

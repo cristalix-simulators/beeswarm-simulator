@@ -7,26 +7,33 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.annotations.GsonDeserializer;
 import org.matswuuu.structures.Structure;
 
 import java.lang.reflect.Type;
+import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public final class SingleShop extends Structure {
-    String item;
-    String priceItem;
-    int amount;
-    boolean multiple;
 
-    public SingleShop(int[] loc, String item, String priceItem, int amount, boolean multiple) {
+    String name;
+    String title;
+    String description;
+    String imageUrl;
+    long honeyCost;
+    Map<String, Integer> itemCost;
+
+    public SingleShop(int[] loc, String name, String title, String description, String imageUrl, long honeyCost, Map<String, Integer> itemCost) {
         super(loc, 5, TimeUnit.SECONDS);
-        this.item = item;
-        this.priceItem = priceItem;
-        this.amount = amount;
-        this.multiple = multiple;
+        this.name = name;
+        this.title = title;
+        this.description = description;
+        this.imageUrl = imageUrl;
+        this.honeyCost = honeyCost;
+        this.itemCost = itemCost;
     }
 
     @GsonDeserializer(clazz = SingleShop.class, files = {"singleShop"})
@@ -37,12 +44,14 @@ public final class SingleShop extends Structure {
             val jsonObject = json.getAsJsonObject();
 
             int[] loc = context.deserialize(jsonObject.get("loc"), int[].class);
-            val item = jsonObject.get("item").getAsString();
-            val priceItem = jsonObject.get("priceItem").getAsString();
-            val amount = jsonObject.get("amount").getAsInt();
-            val multiple = jsonObject.get("multiple").getAsBoolean();
+            val name = jsonObject.get("name").getAsString();
+            val title = jsonObject.get("title").getAsString();
+            val description = jsonObject.get("description").getAsString();
+            val imageUrl = jsonObject.get("imageUrl").getAsString();
+            val honeyCost = jsonObject.get("honeyCost").getAsLong();
+            val itemCost = GsonUtility.getItemMap(jsonObject.get("itemCost"));
 
-            return new SingleShop(loc, item, priceItem, amount, multiple);
+            return new SingleShop(loc, name, title, description, imageUrl, honeyCost, itemCost);
         }
     }
 }

@@ -1,18 +1,14 @@
 package org.matswuuu.screens.quests;
 
-import com.google.gson.Gson;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import org.matswuuu.screens.badges.BadgeElement;
-import org.matswuuu.screens.badges.BadgeScreen;
 import ru.cristalix.enginex.element.Flex;
 import ru.cristalix.enginex.util.LayoutPriority;
 import ru.cristalix.enginex.util.ModTransfer;
 
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.LinkedList;
 import java.util.Map;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

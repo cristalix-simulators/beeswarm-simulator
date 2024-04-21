@@ -7,6 +7,7 @@ import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import me.func.mod.Anime;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -22,8 +23,6 @@ import org.matswuuu.user.UserManager;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.Utils;
 import ru.cristalix.wada.Wada;
-import ru.cristalix.wada.module.flexiblenpc.FlexibleNPC;
-import ru.cristalix.wada.module.npc.Npc;
 import ru.cristalix.wada.util.ModTransfer;
 
 import java.util.*;
@@ -54,8 +53,7 @@ public final class ShopManager implements Listener {
                     .filter(i -> ((ShopItem) i).getShop().equals(shopName))
                     .collect(Collectors.toSet());
 
-            val sortedItems = itemManager.sortItems(items);
-            for (val i : sortedItems)
+            for (val i : itemManager.sortItems(items))
                 g.getItems().add((ShopItem) i);
 
             createNpc(g);
@@ -69,17 +67,16 @@ public final class ShopManager implements Listener {
     }
 
     private void createNpc(Shop shop) {
-        val loc = shop.getLoc();
-        val npcModule = Wada.get().getNpcModule();
-        val locationWorld = worldsManager.getWorld(shop.getWorld());
+        val pos = shop.getLoc();
+        val loc = new Location(Bukkit.getWorld(shop.getWorld()), pos[0], pos[1], pos[2]).add(0.5, 0, 0.5);
 
-        npcModule.createGlobalNpc(
-                new Location(locationWorld.getWorld(), loc[0], loc[1], loc[2]),
-                "Продавец",
-                "https://pw.cristalix.gg/data/technical/kostyl_get_skin?uuid=" + shop.getUuid(),
-                Npc.SkinType.DEFAULT,
-                true,
-                (p) -> open(shop, p, 0));
+        val npcModule = Wada.get().getFlexibleNPCManager();
+        val npc = npcModule.npcBuilder()
+                .name("Продавец")
+                .location(loc)
+                .onPlayerRightClick(p -> open(shop, p, 0))
+                .build();
+        npcModule.addNpc(npc);
     }
 
     public Shop getShop(String name) {
@@ -99,22 +96,18 @@ public final class ShopManager implements Listener {
                 .writeInt(index)
                 .writeString(item.getLocalizedName())
                 .writeString(item.getWordDescription())
-                .writeString(Utils.format(item.getPrice()));
+                .writeString(Utils.formatNumber(item.getPrice()));
 
         val stats = new StringBuilder();
-        for (val entry : item.getStats().entrySet()) {
-            stats.append("§7")
-                    .append(entry.getKey().getName())
-                    .append(" §c")
-                    .append(entry.getValue() * 100)
-                    .append("%\n");
-        }
+        for (val entry : item.getStats().entrySet())
+            stats.append(STR."§7\{entry.getKey().getName()} §c\{entry.getValue() * 100}%\n");
+
         data.writeString(stats.toString());
 
         val entries = item.getShopCost().entrySet();
         for (val e : entries) {
-            data.writeString(e.getKey());
-            data.writeInt(e.getValue());
+            data.writeString(e.getKey())
+                    .writeInt(e.getValue());
         }
 
         data.send("bss:shop_open", player);
@@ -134,7 +127,7 @@ public final class ShopManager implements Listener {
 
     public void buy(Shop shop, Player player, int index) {
         val shopItems = shop.getItems();
-        val shopItem = (ShopItem) shopItems.get(index);
+        val shopItem = shopItems.get(index);
         val price = shopItem.getPrice();
         val shopCost = shopItem.getShopCost();
 
@@ -179,7 +172,7 @@ public final class ShopManager implements Listener {
     public void onPlayerBeeSwarmLoaded(PlayerBeeSwarmLoadedEvent event) {
         val player = event.getPlayer();
         User user = player.getBungeePlayer();
-
+        // todo: rewrite
         val items = user.getItems();
         val kitStart = new String[]{"scooper", "pouch"};
         for (val i : kitStart) {

@@ -7,7 +7,6 @@ import lombok.val;
 import net.minecraft.server.v1_12_R1.NBTTagCompound;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
-import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.annotations.GsonDeserializer;
 import org.matswuuu.hive.bee.abilities.AbstractAbility;
 import ru.cristalix.core.item.ItemModifier;

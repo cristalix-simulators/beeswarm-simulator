@@ -17,7 +17,6 @@ import ru.cristalix.wada.module.dialog.IDialogModule;
 import ru.cristalix.wada.util.ModTransfer;
 
 import java.util.ArrayList;
-import java.util.Enumeration;
 
 @Manager
 @Singleton

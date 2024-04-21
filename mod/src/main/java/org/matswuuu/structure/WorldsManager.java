@@ -3,7 +3,6 @@ package org.matswuuu.structure;
 import dev.xdark.clientapi.world.World;
 import lombok.AccessLevel;
 import lombok.Getter;
-import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import ru.cristalix.enginex.Enginex;

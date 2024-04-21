@@ -87,6 +87,17 @@
           "loc": [6, 101, 6],
           "color": "WHITE"
         }
+      ],
+      "singleShop": [
+        {
+          "loc": [0, 101, -1],
+          "name": "hiveSlotShop",
+          "title": "beeswarm.singleshop.hiveslot.name",
+          "description": "",
+          "imageUrl": "",
+          "honeyCost": 0,
+          "itemCost": {}
+        }
       ]
     }
   },

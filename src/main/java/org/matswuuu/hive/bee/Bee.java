@@ -34,6 +34,7 @@ public final class Bee {
         put(800_000L, 10);
     }};
 
+    final UUID uuid = UUID.randomUUID();
     final String name;
     final String localizedName;
     final Color color;
@@ -44,7 +45,6 @@ public final class Bee {
     int gatherAmount;
     int productionAmount;
     int damage;
-    UUID uuid;
 
     int level = 1;
     long bond = 0L;
@@ -96,23 +96,6 @@ public final class Bee {
                 stats.get(Stats.HONEY_PER_POLLEN));
     }
 
-    public void createPollenToken(Player player) {
-        val pollenAbilities = abilities.stream()
-                .filter(a -> a.getType() == AbstractAbility.AbilityType.POLLEN)
-                .toList();
-        if (pollenAbilities.isEmpty()) return;
-
-        val random = new Random();
-        val ability = pollenAbilities.get(random.nextInt(pollenAbilities.size()));
-
-        val uuid = UUID.randomUUID();
-        new ModTransfer()
-                .writeItem(ability.getTexture())
-                .writeUUID(uuid)
-                .writeUUID(uuid)
-                .send("bss:create_bee_token", player);
-    }
-
     @Getter
     @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
     @AllArgsConstructor
@@ -161,6 +144,7 @@ public final class Bee {
                 val ability = (AbstractAbility) GsonUtility.getGson(pair.getFirst(), pair.getSecond());
 
                 abilities.add(ability);
+                break;
             }
 
             return new Bee(name, localizedName, color, rarity, abilities, giftedBonus,

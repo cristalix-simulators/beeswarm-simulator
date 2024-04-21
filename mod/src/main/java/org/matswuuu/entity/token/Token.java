@@ -27,9 +27,20 @@ public class Token extends AbstractEntity {
         this.z = z;
         this.ownerUuid = ownerUuid;
 
-        onEntityMoves(e -> rotate());
+        onEntityMoves(e -> {
+            rotate();
+
+            val current = System.currentTimeMillis();
+            if (timeCreated < current - 5 * 1_000L) {
+                entityDies();
+
+                new ModTransfer()
+                        .writeUUID(tokenUuid)
+                        .send("bss:token_despawn");
+            }
+        });
         onCollisionStateChanges((e, state) -> {
-            removeEntity();
+            entityDies();
 
             new ModTransfer()
                     .writeUUID(tokenUuid)
@@ -38,10 +49,6 @@ public class Token extends AbstractEntity {
                     .writeDouble(y)
                     .writeDouble(z)
                     .send("bss:collect_token");
-        });
-        onVisibilityStateChanges((e, state) -> {
-            if (state) createEntity();
-            else removeEntity();
         });
     }
 
@@ -52,9 +59,6 @@ public class Token extends AbstractEntity {
     }
 
     public void rotate() {
-        val current = System.currentTimeMillis();
-        if (timeCreated < current - 5 * 1_000L) removeEntity();
-
         var yaw = entity.getPrevRotationYaw() + 5;
         if (yaw > 360) yaw = 0;
 

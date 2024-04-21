@@ -58,7 +58,8 @@ public class Field {
     public enum FlowerColor {
         RED(new int[]{0, 1, 2, 3, 4}),
         BLUE(new int[]{5, 6, 7, 8, 9}),
-        WHITE(new int[]{10, 11, 12, 13, 14});
+        WHITE(new int[]{10, 11, 12, 13, 14}),
+        ANY(new int[0]);
 
         int[] ids;
     }

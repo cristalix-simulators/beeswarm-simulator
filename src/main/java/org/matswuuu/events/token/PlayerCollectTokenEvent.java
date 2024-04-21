@@ -18,13 +18,13 @@ public class PlayerCollectTokenEvent extends PlayerEvent {
 
     UUID ownerUuid;
     AbstractToken token;
-    FlowerBlock fb;
+    FlowerBlock flowerBlock;
 
-    public PlayerCollectTokenEvent(Player who, UUID ownerUuid, AbstractToken token, FlowerBlock fb) {
+    public PlayerCollectTokenEvent(Player who, UUID ownerUuid, AbstractToken token, FlowerBlock flowerBlock) {
         super(who);
         this.ownerUuid = ownerUuid;
         this.token = token;
-        this.fb = fb;
+        this.flowerBlock = flowerBlock;
     }
 
     public static HandlerList getHandlerList() {

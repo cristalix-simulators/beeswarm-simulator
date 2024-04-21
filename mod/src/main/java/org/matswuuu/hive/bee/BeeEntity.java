@@ -1,6 +1,5 @@
 package org.matswuuu.hive.bee;
 
-import dev.xdark.clientapi.entity.EntityArmorStand;
 import dev.xdark.clientapi.item.ItemStack;
 import dev.xdark.clientapi.math.AxisAlignedBB;
 import lombok.*;
@@ -25,8 +24,8 @@ public final class BeeEntity extends AbstractEntity {
     int rotations = 0;
     long lastAttack = 0;
 
-    public BeeEntity(ItemStack texture, int index, int damage) {
-        super(UUID.randomUUID(),null,0.02, texture, 2, 2);
+    public BeeEntity(UUID uuid, ItemStack texture, int index, int damage) {
+        super(uuid,null,0.02, texture, 2, 2);
         this.index = index;
         this.damage = damage;
 

@@ -7,7 +7,6 @@ import ru.cristalix.enginex.element.Flex;
 import ru.cristalix.enginex.util.LayoutPriority;
 import ru.cristalix.enginex.util.ModTransfer;
 
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 

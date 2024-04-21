@@ -6,17 +6,17 @@ import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import net.minecraft.server.v1_12_R1.NBTTagCompound;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
-import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.ItemStack;
-import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.utils.GsonUtility;
+import org.matswuuu.utils.Pair;
 import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.events.player.PlayerBeeSwarmLoadedEvent;
 import org.matswuuu.hive.bee.BeeManager;
@@ -36,10 +36,10 @@ import java.util.*;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public final class SlotManager implements Listener {
+    List<Pair<Location, Integer>> hiveBlocks = new ArrayList<>();
     ItemManager itemManager;
     BeeManager beeManager;
     EggManager eggManager;
-    List<Location> hiveBlocks;
 
     @Inject
     public SlotManager(WorldsManager worldsManager, ItemManager itemManager,
@@ -48,15 +48,20 @@ public final class SlotManager implements Listener {
         this.beeManager = beeManager;
         this.eggManager = eggManager;
 
-        val json = GsonUtility.readJsonObject("hive/slots.json");
-        val pos1 = GsonUtility.getGson(json.get("pos1"), int[].class);
-        val pos2 = GsonUtility.getGson(json.get("pos2"), int[].class);
+        val array = GsonUtility.getGsonArray("hive/slots.json");
+        for (val j : array) {
+            val obj = j.getAsJsonObject();
+            val pos1 = GsonUtility.getGson(obj.get("pos1"), int[].class);
+            val pos2 = GsonUtility.getGson(obj.get("pos2"), int[].class);
+            val yaw = obj.get("yaw").getAsInt();
 
-        val world = worldsManager.getWorld("start").getWorld();
-        val loc1 = new Location(world, pos1[0], pos1[1], pos1[2]);
-        val loc2 = new Location(world, pos2[0], pos2[1], pos2[2]);
+            val world = Bukkit.getWorld("start");
+            val loc1 = new Location(world, pos1[0], pos1[1], pos1[2]);
+            val loc2 = new Location(world, pos2[0], pos2[1], pos2[2]);
 
-        hiveBlocks = new ArrayList<>(Utils.getVolume(loc1, loc2));
+            for (val l : Utils.getVolume(loc1, loc2))
+                hiveBlocks.add(new Pair<>(l, yaw));
+        }
 
         ModTransfer.registerChannel("bss:slot_item_use", this::useItem);
     }
@@ -64,7 +69,9 @@ public final class SlotManager implements Listener {
     public ModTransfer getSlotData(Player player, int index) {
         User user = player.getBungeePlayer();
         val bee = user.getBees().get(index);
-        val loc = hiveBlocks.get(index);
+        val pair = hiveBlocks.get(index);
+        val loc = pair.getFirst();
+        val yaw = pair.getSecond();
 
         val name = bee == null ? "empty" : bee.getName();
         val nbt = new NBTTagCompound();
@@ -79,7 +86,7 @@ public final class SlotManager implements Listener {
                 .writeDouble(loc.getX() + 0.5)
                 .writeDouble(loc.getY() - 0.5)
                 .writeDouble(loc.getZ() + 0.5)
-                .writeInt(0); // yaw
+                .writeInt(yaw);
     }
 
     public void openSlot(Player player, int index) {
@@ -140,10 +147,13 @@ public final class SlotManager implements Listener {
 
         val block = event.getClickedBlock();
         val optional = hiveBlocks.stream()
-                .filter(l -> l.getWorld().equals(block.getWorld()) &&
-                        (l.getX() == block.getX()) &&
-                        (l.getY() == block.getY()) &&
-                        (l.getZ() == block.getZ()))
+                .filter(pair -> {
+                    val l = pair.getFirst();
+                    return l.getWorld().equals(block.getWorld()) &&
+                            (l.getX() == block.getX()) &&
+                            (l.getY() == block.getY()) &&
+                            (l.getZ() == block.getZ());
+                })
                 .findFirst();
 
         if (optional.isEmpty()) return;

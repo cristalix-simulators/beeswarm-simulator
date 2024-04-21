@@ -3,23 +3,41 @@ package org.matswuuu.hive.bee.abilities.bomb;
 import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.experimental.FieldDefaults;
 import lombok.val;
 import net.minecraft.server.v1_12_R1.NBTTagCompound;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
+import org.matswuuu.field.Field;
 import org.matswuuu.utils.GsonUtility;
+import org.matswuuu.utils.Utils;
 import org.matswuuu.utils.annotations.GsonDeserializer;
 import org.matswuuu.hive.bee.abilities.AbstractBoostAbility;
 import org.matswuuu.user.Stats;
 import ru.cristalix.core.item.ItemModifier;
 
 import java.lang.reflect.Type;
+import java.util.EnumMap;
 import java.util.Map;
 
-public class Bomb extends AbstractBoostAbility {
-    protected Bomb(String name, ItemStack texture, String localizedName, double duration,
-                   int max, Map<Stats, Double> buffs) {
-        super(name, texture, localizedName, AbilityType.POLLEN, duration, max, buffs);
+@Getter
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+public final class Bomb extends AbstractBoostAbility {
+
+    int pollenAmount;
+    int pollenBlocks;
+    Field.FlowerColor color;
+
+    private Bomb(String name, ItemStack texture, String localizedName,
+                   int pollenAmount, int pollenBlocks, Field.FlowerColor color) {
+        super(name, texture, localizedName, AbilityType.POLLEN, 5, 10, new EnumMap<>(Stats.class) {{
+            put(Stats.BOMB_POLLEN, 0.25);
+        }});
+        this.pollenAmount = pollenAmount;
+        this.pollenBlocks = pollenBlocks;
+        this.color = color;
     }
 
     @GsonDeserializer(clazz = Bomb.class, files = {"bomb"})
@@ -31,18 +49,14 @@ public class Bomb extends AbstractBoostAbility {
 
             val name = jsonObject.get("name").getAsString();
             val localizedName = jsonObject.get("localizedName").getAsString();
-            val duration = jsonObject.get("duration").getAsDouble();
-            val max = jsonObject.get("max").getAsInt();
-            val buffs = GsonUtility.getBuffsMap(jsonObject.get("buffs"));
+            val pollenAmount = jsonObject.get("pollenAmount").getAsInt();
+            val pollenBlocks = jsonObject.get("pollenBlocks").getAsInt();
+            val color = Field.FlowerColor.valueOf(
+                    jsonObject.get("color").getAsString());
 
-            val nbt = new NBTTagCompound();
-            nbt.setString("beeswarm", name);
-            val texture = ItemModifier
-                    .modifier(new ItemStack(Material.STONE))
-                    .nbt(nbt)
-                    .get();
+            val texture = Utils.getTexturedItemStack(name);
 
-            return new Bomb(name, texture, localizedName, duration, max, buffs);
+            return new Bomb(name, texture, localizedName, pollenAmount, pollenBlocks, color);
         }
     }
 }

@@ -80,8 +80,8 @@ public class StructureManager {
         enabled = false;
 
         val clip = Animation.play(element, "close", 0.2, (e, progress) -> {
-            element.getScale().set(1.0 - 0.25 * progress);
-            element.setAlpha(1.0 - progress);
+            element.getScale().set(1 - 0.25 * progress);
+            element.setAlpha(1 - progress);
         });
         clip.onComplete((e) -> e.setEnabled(false));
     }

@@ -24,12 +24,11 @@ import java.util.*;
 import static org.matswuuu.BeeSwarm.CONFIG_PATH;
 
 @UtilityClass
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class GsonUtility {
-    Map<String, Class<?>> fileAdapters = new HashMap<>();
+    private final Map<String, Class<?>> fileAdapters = new HashMap<>();
     @Getter
-    Map<String, Pair<JsonObject, Class<?>>> jsonCache = new HashMap<>();
-    Gson gson;
+    private final Map<String, Pair<JsonObject, Class<?>>> jsonCache = new HashMap<>();
+    private final Gson gson;
 
     static  {
         val reflections = new Reflections("org.matswuuu");
@@ -55,7 +54,7 @@ public class GsonUtility {
     }
 
     public void loadCacheJson(File file) {
-        Bukkit.getLogger().info("§ajson cache initialization: " + file.getName());
+        Bukkit.getLogger().info(STR."§ajson cache initialization: \{file.getName()}");
         val clazz = fileAdapters.get(file.getName().replace(".json", ""));
 
         val map = new HashMap<String, Pair<JsonObject, Class<?>>>();
@@ -72,7 +71,7 @@ public class GsonUtility {
     }
 
     public String readJson(File file) {
-        Bukkit.getLogger().info("§dfile initialization: " + file.getName());
+        Bukkit.getLogger().info(STR."§dfile initialization: \{file.getName()}");
 
         try (val is = new FileInputStream(file)) {
             return IOUtils.toString(is, StandardCharsets.UTF_8);

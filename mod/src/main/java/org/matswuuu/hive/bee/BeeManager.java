@@ -4,9 +4,12 @@ import dev.xdark.clientapi.entity.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
+import org.matswuuu.entity.AbstractEntity;
 import org.matswuuu.entity.EntityManager;
 import org.matswuuu.entity.EntityUtil;
 import org.matswuuu.entity.mob.enemy.EnemyMob;
+import org.matswuuu.entity.token.Token;
+import org.matswuuu.entity.token.TokenManager;
 import org.matswuuu.structure.WorldsManager;
 import org.matswuuu.hive.slot.SlotManager;
 import ru.cristalix.enginex.Enginex;
@@ -23,9 +26,11 @@ public class BeeManager {
     List<V3> possiblePositions = new ArrayList<>();
     Map<BeeEntity, V3> bees = new HashMap<>();
     List<EnemyMob> targetMobs = new ArrayList<>();
+    Collection<AbstractEntity> tokens = new HashSet<>();
     WorldsManager worldsManager;
     EntityManager entityManager;
     SlotManager slotManager;
+    TokenManager tokenManager;
 
     @NonFinal
     boolean converting;
@@ -33,10 +38,11 @@ public class BeeManager {
     double damageMultiplier = 1;
 
     public BeeManager(WorldsManager worldsManager, EntityManager entityManager,
-                      SlotManager slotManager) {
+                      SlotManager slotManager, TokenManager tokenManager) {
         this.worldsManager = worldsManager;
         this.entityManager = entityManager;
         this.slotManager = slotManager;
+        this.tokenManager = tokenManager;
 
         for (int x = -5; x < 5; x++)
             for (int z = -5; z < 5; z++)
@@ -47,19 +53,22 @@ public class BeeManager {
         syncExecutorService.scheduleAtFixedRate(this::gather, 0, 3, TimeUnit.SECONDS);
 
         ModTransfer.registerChannel("bss:create_bee", this::createBee);
-        ModTransfer.registerChannel("bss:convert", data -> converting = data.readBoolean());
+        ModTransfer.registerChannel("bss:convert", data ->
+                converting = data.readBoolean());
         ModTransfer.registerChannel("bss:dmg_multiplier", data ->
                 damageMultiplier = data.readDouble());
+        ModTransfer.registerChannel("bss:spawn_bee_token", this::createToken);
+        ModTransfer.registerChannel("bss:token_link", this::tokenLink);
     }
 
     public void createBee(ModTransfer data) {
+        val uuid = data.readUUID();
         val index = data.readInt();
         val damage = data.readInt();
         val texture = data.readItem();
 
-        val bee = new BeeEntity(texture, index, damage);
+        val bee = new BeeEntity(uuid, texture, index, damage);
         bee.onEntityMoves(e -> {
-            System.out.println(e);
             if (converting) convert(bee);
             else if (!targetMobs.isEmpty()) attackMob(bee);
             else if (bee.getGatheringBlock() != null) gather(bee);
@@ -70,8 +79,14 @@ public class BeeManager {
         bees.put(bee, new V3(0, 0, 0));
     }
 
+    public BeeEntity getBee(UUID beeUuid) {
+        return bees.keySet().stream()
+                .filter(b -> b.getUuid().equals(beeUuid))
+                .findFirst()
+                .orElse(null);
+    }
+
     private void shufflePositions() {
-        val player = Enginex.getPlayer();
         val positions = new ArrayList<>(possiblePositions);
         Collections.shuffle(positions);
 
@@ -79,9 +94,7 @@ public class BeeManager {
         while (iterator.hasNext()) {
             val bee = iterator.next();
             val loc = bee.getEntityV3();
-            val targetV3 = EntityUtil.getEntityV3(player);
-
-            if (loc.squaredDistance(targetV3) > 64) continue;
+            if (loc.squaredDistance(V3.playerPos) > 64) continue;
 
             bees.replace(bee, positions.get(iterator.nextIndex()));
         }
@@ -89,9 +102,8 @@ public class BeeManager {
 
     private void gather() {
         val iterator = getBlocks().iterator();
-        val keys = bees.keySet();
 
-        for (val bee : keys) {
+        for (val bee : bees.keySet()) {
             if (!iterator.hasNext()) return;
 
             val block = iterator.next();
@@ -249,5 +261,26 @@ public class BeeManager {
                 entity.setYaw(yaw + 20);
         } else
             bee.moveTo(sLoc);
+    }
+
+    private void createToken(ModTransfer data) {
+        val tokenUuid = data.readUUID();
+        val world = data.readString();
+        val texture = data.readItem();
+        val beeUuid = data.readUUID();
+        val playerUuid = Enginex.getPlayer().getUniqueID();
+        val bee = getBee(beeUuid);
+        val loc = bee.getEntityV3();
+
+        val token = tokenManager.spawnToken(tokenUuid, world, texture, playerUuid,
+                loc.getX(), V3.playerPos.getY() - 1, loc.getZ());
+        token.onEntityDies(tokens::remove);
+
+        tokens.add(token);
+    }
+
+    private void tokenLink(ModTransfer data) {
+        for (val t : new HashSet<>(tokens))
+            t.collisionStateChanges(true);
     }
 }

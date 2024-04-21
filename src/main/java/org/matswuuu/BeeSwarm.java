@@ -19,7 +19,8 @@ public class BeeSwarm extends JavaPlugin {
         val wada = Wada.initialize(this);
         wada.getModLoader().loadModsFromFolder(true);
 
-        ModTransfer.registerChannel("bss:loaded", (p, data) -> new PlayerBeeSwarmLoadedEvent(p).callEvent());
+        ModTransfer.registerChannel("bss:loaded", (p, _) ->
+                new PlayerBeeSwarmLoadedEvent(p).callEvent());
 
         val realmInfo = IRealmService.get().getCurrentRealmInfo();
         realmInfo.setStatus(RealmStatus.WAITING_FOR_PLAYERS);

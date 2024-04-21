@@ -49,8 +49,9 @@ public class CloudManager {
         val cloud = new Cloud(uuid, world, texture, duration, locs);
         cloud.onEntityDies(entityManager::removeEntity);
 
+        entityManager.addEntity(cloud);
+
         val spawnLoc = locs.get(0);
         cloud.getEntity().teleport(spawnLoc.getX(), spawnLoc.getY(), spawnLoc.getZ());
-        entityManager.addEntity(cloud);
     }
 }

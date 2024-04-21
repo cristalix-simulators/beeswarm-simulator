@@ -37,8 +37,8 @@ public final class BoostItemManager implements Listener, EffectManager {
         val effects = user.getEffects();
         val name = effect.getEffectName();
 
-        effects.computeIfPresent(name, (k, v) -> update(v, user));
-        effects.computeIfAbsent(name, k -> update(new EffectContainer(effect), user));
+        effects.computeIfPresent(name, (_, v) -> update(v, user));
+        effects.computeIfAbsent(name, _ -> update(new EffectContainer(effect), user));
 
         val amount = effects.get(name).getAmount();
         val duration = effect.getDuration();

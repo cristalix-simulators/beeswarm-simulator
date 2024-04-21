@@ -1,37 +1,26 @@
 package org.matswuuu.mob.enemymob;
 
-import com.google.gson.JsonArray;
-import com.google.gson.JsonObject;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import org.apache.commons.io.FileUtils;
-import org.bukkit.Bukkit;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageEvent;
-import org.matswuuu.BeeSwarm;
 import org.matswuuu.events.mob.EnemyMobAttackPlayerEvent;
 import org.matswuuu.events.mob.EnemyMobKillPlayerEvent;
 import org.matswuuu.events.mob.PlayerDefeatEnemyMobEvent;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.item.ItemManager;
-import org.matswuuu.mob.AbstractMob;
 import org.matswuuu.mob.enemymob.event.EventMobManager;
-import org.matswuuu.mob.enemymob.fieldmob.FieldMob;
 import org.matswuuu.structures.WorldsManager;
 import org.matswuuu.user.User;
-import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.annotations.Manager;
 import ru.cristalix.wada.util.ModTransfer;
-
-import java.io.File;
-import java.util.*;
 
 @Manager
 @Singleton

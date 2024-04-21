@@ -8,7 +8,6 @@ import org.matswuuu.entity.amulet.AmuletManager;
 import org.matswuuu.entity.cloud.CloudManager;
 import org.matswuuu.entity.mob.enemy.event.rogueviciousbee.RogueViciousBeeManager;
 import org.matswuuu.entity.mob.publicmob.firefly.FireflyManager;
-import org.matswuuu.hive.bee.BeeEntity;
 import org.matswuuu.structure.WorldsManager;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.util.V3;

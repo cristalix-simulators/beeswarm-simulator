@@ -9,8 +9,6 @@ import org.matswuuu.utils.annotations.RepeatingTask;
 import org.matswuuu.events.item.PlayerEffectEndsEvent;
 import org.matswuuu.user.User;
 
-import java.util.HashSet;
-
 @RepeatingTask(period = 20)
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public final class EffectTimer extends BukkitRunnable {

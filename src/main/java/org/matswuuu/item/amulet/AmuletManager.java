@@ -2,7 +2,6 @@ package org.matswuuu.item.amulet;
 
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
-import com.google.gson.JsonElement;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
@@ -11,8 +10,6 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import me.func.mod.Anime;
 import org.apache.commons.io.FileUtils;
-import org.bukkit.Material;
-import org.bukkit.inventory.ItemStack;
 import org.matswuuu.BeeSwarm;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.utils.annotations.Manager;

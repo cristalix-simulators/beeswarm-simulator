@@ -1,7 +1,6 @@
 package org.matswuuu.particle.field;
 
 import dev.xdark.clientapi.event.lifecycle.GameLoop;
-import dev.xdark.clientapi.event.lifecycle.GameTickPre;
 import gg.cristalix.particle.system.Curve;
 import gg.cristalix.particle.system.ParticleData;
 import gg.cristalix.particle.system.ParticleSystem;
