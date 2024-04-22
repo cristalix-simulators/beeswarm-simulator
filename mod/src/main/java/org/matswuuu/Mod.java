@@ -1,8 +1,6 @@
 package org.matswuuu;
 
 
-import dev.xdark.clientapi.event.lifecycle.GameTickPre;
-import dev.xdark.clientapi.event.render.*;
 import gg.cristalix.particle.system.ParticleSystem;
 import lombok.val;
 import org.matswuuu.entity.EntityManager;
@@ -12,7 +10,7 @@ import org.matswuuu.entity.mob.enemy.event.EventMobManager;
 import org.matswuuu.entity.mob.enemy.field.FieldMobManager;
 import org.matswuuu.entity.token.TokenManager;
 import org.matswuuu.hive.bee.BeeManager;
-import org.matswuuu.hive.bee.ability.tokenlink.Line;
+import org.matswuuu.utils.line.LineDrawer;
 import org.matswuuu.hive.slot.SlotManager;
 import org.matswuuu.hud.bind.BindManager;
 import org.matswuuu.hud.ClickManager;
@@ -31,13 +29,7 @@ import org.matswuuu.structure.WorldsManager;
 import org.matswuuu.structure.blender.BlenderCraft;
 import org.matswuuu.structure.blender.BlenderStart;
 import ru.cristalix.clientapi.JavaMod;
-import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.element.CarvedRectangle;
-import ru.cristalix.enginex.renderer.SimpleDrawer;
-import ru.cristalix.enginex.renderer.contexts.WorldContext;
 import ru.cristalix.enginex.util.ModTransfer;
-import ru.cristalix.enginex.util.Palette;
-import ru.cristalix.enginex.util.V3;
 
 public class Mod extends JavaMod {
     @Override
@@ -70,7 +62,7 @@ public class Mod extends JavaMod {
         new SprinklerManager(worldsManager);
         new SingleShopManager();
 
-        new Line();
+        val line = new LineDrawer();
 
         ModTransfer.registerChannel("bss:shop_open", Shop::new);
         ModTransfer.registerChannel("bss:blender_start", BlenderStart::new);

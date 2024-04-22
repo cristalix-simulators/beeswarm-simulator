@@ -8,12 +8,15 @@ import org.matswuuu.entity.AbstractEntity;
 import org.matswuuu.entity.EntityManager;
 import org.matswuuu.entity.EntityUtil;
 import org.matswuuu.entity.mob.enemy.EnemyMob;
-import org.matswuuu.entity.token.Token;
 import org.matswuuu.entity.token.TokenManager;
+import org.matswuuu.hive.bee.ability.tokenlink.AbilityManager;
 import org.matswuuu.structure.WorldsManager;
 import org.matswuuu.hive.slot.SlotManager;
+import org.matswuuu.utils.line.Line;
+import org.matswuuu.utils.line.LineDrawer;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.util.ModTransfer;
+import ru.cristalix.enginex.util.Palette;
 import ru.cristalix.enginex.util.V3;
 
 import java.util.*;
@@ -44,6 +47,8 @@ public class BeeManager {
         this.slotManager = slotManager;
         this.tokenManager = tokenManager;
 
+        new AbilityManager(this);
+
         for (int x = -5; x < 5; x++)
             for (int z = -5; z < 5; z++)
                 possiblePositions.add(new V3(x, 0, z));
@@ -57,8 +62,6 @@ public class BeeManager {
                 converting = data.readBoolean());
         ModTransfer.registerChannel("bss:dmg_multiplier", data ->
                 damageMultiplier = data.readDouble());
-        ModTransfer.registerChannel("bss:spawn_bee_token", this::createToken);
-        ModTransfer.registerChannel("bss:token_link", this::tokenLink);
     }
 
     public void createBee(ModTransfer data) {
@@ -263,24 +266,4 @@ public class BeeManager {
             bee.moveTo(sLoc);
     }
 
-    private void createToken(ModTransfer data) {
-        val tokenUuid = data.readUUID();
-        val world = data.readString();
-        val texture = data.readItem();
-        val beeUuid = data.readUUID();
-        val playerUuid = Enginex.getPlayer().getUniqueID();
-        val bee = getBee(beeUuid);
-        val loc = bee.getEntityV3();
-
-        val token = tokenManager.spawnToken(tokenUuid, world, texture, playerUuid,
-                loc.getX(), V3.playerPos.getY() - 1, loc.getZ());
-        token.onEntityDies(tokens::remove);
-
-        tokens.add(token);
-    }
-
-    private void tokenLink(ModTransfer data) {
-        for (val t : new HashSet<>(tokens))
-            t.collisionStateChanges(true);
-    }
 }

@@ -4,6 +4,7 @@ import dev.xdark.clientapi.event.render.RenderPass;
 import dev.xdark.clientapi.math.AxisAlignedBB;
 import dev.xdark.clientapi.opengl.GlStateManager;
 import dev.xdark.clientapi.render.DefaultVertexFormats;
+import lombok.experimental.UtilityClass;
 import lombok.val;
 import org.lwjgl.opengl.GL11;
 import ru.cristalix.enginex.Enginex;
@@ -12,8 +13,9 @@ import ru.cristalix.enginex.util.Palette;
 import java.util.HashMap;
 import java.util.Map;
 
+@UtilityClass
 public class AxisAlignedBBDrawer {
-    private static final Map<Triple<Integer, Integer, Integer>, AxisAlignedBB> points = new HashMap<>();
+    private final Map<Triple<Integer, Integer, Integer>, AxisAlignedBB> points = new HashMap<>();
 
     static {
         Enginex.registerEvent(RenderPass.class, event -> {
@@ -85,11 +87,11 @@ public class AxisAlignedBBDrawer {
         });
     }
 
-    public static void addPoint(int x, int y, int z, AxisAlignedBB box) {
+    public void addPoint(int x, int y, int z, AxisAlignedBB box) {
         points.put(new Triple<>(x, y, z), box);
     }
 
-    public static void removePoint(int x, int y, int z) {
+    public void removePoint(int x, int y, int z) {
         for (val k : points.keySet()) {
             if (k.getFirst() == x && k.getSecond() == y && k.getThird() == z)
                 points.remove(k);
