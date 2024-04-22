@@ -47,7 +47,7 @@ public class BeeManager {
         this.slotManager = slotManager;
         this.tokenManager = tokenManager;
 
-        new AbilityManager(this);
+        new AbilityManager(this, tokenManager);
 
         for (int x = -5; x < 5; x++)
             for (int z = -5; z < 5; z++)

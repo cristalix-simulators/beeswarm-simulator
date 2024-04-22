@@ -32,7 +32,7 @@ public class AbilityManager {
         val playerUuid = Enginex.getPlayer().getUniqueID();
         val bee = beeManager.getBee(beeUuid);
         val loc = bee.getEntityV3();
-        val tok
+        val tokens = beeManager.getTokens();
 
         val token = tokenManager.spawnToken(tokenUuid, world, texture, playerUuid,
                 loc.getX(), V3.playerPos.getY() - 1, loc.getZ());
