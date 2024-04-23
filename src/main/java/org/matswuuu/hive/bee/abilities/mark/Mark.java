@@ -7,6 +7,7 @@ import lombok.val;
 import net.minecraft.server.v1_12_R1.NBTTagCompound;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
+import org.matswuuu.utils.Utils;
 import org.matswuuu.utils.annotations.GsonDeserializer;
 import org.matswuuu.hive.bee.abilities.AbstractAbility;
 import ru.cristalix.core.item.ItemModifier;
@@ -30,12 +31,7 @@ public class Mark extends AbstractAbility {
             val localizedName = jsonObject.get("localizedName").getAsString();
             val duration = jsonObject.get("duration").getAsDouble();
 
-            val nbt = new NBTTagCompound();
-            nbt.setString("beeswarm", name);
-            val texture = ItemModifier
-                    .modifier(new ItemStack(Material.STONE))
-                    .nbt(nbt)
-                    .get();
+            val texture = Utils.getTexturedItemStack(name);
 
             return new Mark(name, texture, localizedName, duration);
         }

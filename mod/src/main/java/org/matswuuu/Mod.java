@@ -62,8 +62,6 @@ public class Mod extends JavaMod {
         new SprinklerManager(worldsManager);
         new SingleShopManager();
 
-        val line = new LineDrawer();
-
         ModTransfer.registerChannel("bss:shop_open", Shop::new);
         ModTransfer.registerChannel("bss:blender_start", BlenderStart::new);
         ModTransfer.registerChannel("bss:blender_craft", BlenderCraft::new);

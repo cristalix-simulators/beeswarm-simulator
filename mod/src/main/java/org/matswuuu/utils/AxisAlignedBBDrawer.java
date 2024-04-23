@@ -93,7 +93,7 @@ public class AxisAlignedBBDrawer {
 
     public void removePoint(int x, int y, int z) {
         for (val k : points.keySet()) {
-            if (k.getFirst() == x && k.getSecond() == y && k.getThird() == z)
+            if ((k.getFirst() == x) && (k.getSecond() == y) && (k.getThird() == z))
                 points.remove(k);
         }
     }
