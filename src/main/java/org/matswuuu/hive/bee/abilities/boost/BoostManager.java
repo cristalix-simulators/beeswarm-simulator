@@ -9,7 +9,7 @@ import lombok.val;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.matswuuu.effect.Effect;
-import org.matswuuu.events.token.PlayerCollectTokenEvent;
+import org.matswuuu.event.token.PlayerCollectTokenEvent;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.item.craftable.usable.boostitem.BoostItemManager;
@@ -24,13 +24,12 @@ public class BoostManager implements Listener {
 
     @EventHandler
     public void onPlayerCollectToken(PlayerCollectTokenEvent event) {
-        val token = event.getToken();
-        if (token.getClass() != BoostAbility.class) return;
+        if (!(event.getToken() instanceof BoostAbility boostAbility)) return;
 
         val player = event.getPlayer();
         User user = player.getBungeePlayer();
 
-        boostItemManager.execute(user, (Effect) token);
+        boostItemManager.execute(user, boostAbility);
     }
 
 }

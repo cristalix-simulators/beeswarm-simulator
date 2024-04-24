@@ -18,7 +18,7 @@ import org.bukkit.inventory.ItemStack;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.Pair;
 import org.matswuuu.utils.annotations.Manager;
-import org.matswuuu.events.player.PlayerBeeSwarmLoadedEvent;
+import org.matswuuu.event.player.PlayerBeeSwarmLoadedEvent;
 import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.item.base.egg.Egg;

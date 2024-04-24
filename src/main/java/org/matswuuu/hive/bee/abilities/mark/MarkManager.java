@@ -6,12 +6,11 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.scheduler.BukkitRunnable;
-import org.matswuuu.events.token.PlayerCollectTokenEvent;
+import org.matswuuu.event.token.PlayerCollectTokenEvent;
 import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
@@ -23,7 +22,6 @@ import ru.cristalix.wada.util.Color;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Set;
 import java.util.UUID;
 
 @Manager

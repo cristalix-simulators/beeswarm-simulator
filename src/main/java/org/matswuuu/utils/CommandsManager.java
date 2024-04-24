@@ -23,10 +23,10 @@ public class CommandsManager {
             try {
                 val cmd = c.getAnnotation(Cmd.class);
                 val executor = (CommandExecutor) c.getDeclaredConstructor().newInstance();
-                System.out.println(beeSwarm.getCommand(cmd.name()));
                 beeSwarm.getCommand(cmd.name()).setExecutor(executor);
             } catch (InstantiationException | IllegalAccessException | InvocationTargetException |
                      NoSuchMethodException ignore) {}
         }
     }
+
 }

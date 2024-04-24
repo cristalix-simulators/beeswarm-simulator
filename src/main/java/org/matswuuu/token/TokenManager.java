@@ -6,7 +6,7 @@ import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.Location;
-import org.matswuuu.events.token.PlayerCollectTokenEvent;
+import org.matswuuu.event.token.PlayerCollectTokenEvent;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.utils.annotations.Manager;
 import ru.cristalix.wada.util.ModTransfer;

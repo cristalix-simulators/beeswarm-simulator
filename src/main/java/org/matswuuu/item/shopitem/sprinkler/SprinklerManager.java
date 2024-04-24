@@ -18,7 +18,7 @@ import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.BeeSwarm;
 import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.utils.annotations.RepeatingTask;
-import org.matswuuu.events.item.PlayerEquipShopItemEvent;
+import org.matswuuu.event.item.PlayerEquipShopItemEvent;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.user.User;

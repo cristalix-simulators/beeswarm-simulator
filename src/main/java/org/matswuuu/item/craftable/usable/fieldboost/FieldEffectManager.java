@@ -14,7 +14,7 @@ import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.effect.Effect;
 import org.matswuuu.effect.EffectContainer;
 import org.matswuuu.effect.EffectManager;
-import org.matswuuu.events.item.PlayerEffectEndsEvent;
+import org.matswuuu.event.item.PlayerEffectEndsEvent;
 import org.matswuuu.field.Field;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.structures.WorldsManager;

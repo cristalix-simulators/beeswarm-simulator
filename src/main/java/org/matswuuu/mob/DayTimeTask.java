@@ -5,7 +5,7 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.Bukkit;
 import org.bukkit.scheduler.BukkitRunnable;
-import org.matswuuu.events.DayTimeChangeEvent;
+import org.matswuuu.event.DayTimeChangeEvent;
 import org.matswuuu.utils.annotations.RepeatingTask;
 
 @RepeatingTask(period = 20)

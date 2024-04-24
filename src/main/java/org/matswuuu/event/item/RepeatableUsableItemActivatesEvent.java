@@ -1,4 +1,4 @@
-package org.matswuuu.events.item;
+package org.matswuuu.event.item;
 
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -11,6 +11,7 @@ import org.matswuuu.item.craftable.usable.repeatable.RepeatableUsableItem;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class RepeatableUsableItemActivatesEvent extends PlayerEvent {
+
     public static final HandlerList handlers = new HandlerList();
 
     RepeatableUsableItem item;
@@ -24,7 +25,9 @@ public class RepeatableUsableItemActivatesEvent extends PlayerEvent {
         return handlers;
     }
 
+    @Override
     public HandlerList getHandlers() {
         return handlers;
     }
+
 }

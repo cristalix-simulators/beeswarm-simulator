@@ -11,7 +11,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.matswuuu.utils.annotations.Manager;
-import org.matswuuu.events.structure.PlayerPressStructureEvent;
+import org.matswuuu.event.structure.PlayerPressStructureEvent;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;

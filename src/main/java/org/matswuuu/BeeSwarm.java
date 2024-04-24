@@ -4,7 +4,7 @@ import lombok.val;
 import me.func.mod.Anime;
 import me.func.mod.Kit;
 import org.bukkit.plugin.java.JavaPlugin;
-import org.matswuuu.events.player.PlayerBeeSwarmLoadedEvent;
+import org.matswuuu.event.player.PlayerBeeSwarmLoadedEvent;
 import org.matswuuu.utils.GuiceInjector;
 import ru.cristalix.core.realm.IRealmService;
 import ru.cristalix.core.realm.RealmStatus;

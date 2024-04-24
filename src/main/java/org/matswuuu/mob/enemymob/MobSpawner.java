@@ -3,7 +3,7 @@ package org.matswuuu.mob.enemymob;
 import lombok.val;
 import org.bukkit.Bukkit;
 import org.bukkit.scheduler.BukkitRunnable;
-import org.matswuuu.events.mob.PlayerEnemyMobSpawnEvent;
+import org.matswuuu.event.mob.PlayerEnemyMobSpawnEvent;
 import org.matswuuu.mob.enemymob.fieldmob.FieldMob;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.annotations.RepeatingTask;

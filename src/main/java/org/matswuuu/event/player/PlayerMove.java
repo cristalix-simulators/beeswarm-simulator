@@ -1,4 +1,4 @@
-package org.matswuuu.events.player;
+package org.matswuuu.event.player;
 
 import lombok.val;
 import org.bukkit.Bukkit;
@@ -16,9 +16,9 @@ public class PlayerMove extends BukkitRunnable {
 
     @Override
     public void run() {
-        val players = Bukkit.getOnlinePlayers();
-        for (val p : players)
+        for (val p : Bukkit.getOnlinePlayers())
             for (val consumer : moveConsumers)
                 consumer.accept(p);
     }
+
 }

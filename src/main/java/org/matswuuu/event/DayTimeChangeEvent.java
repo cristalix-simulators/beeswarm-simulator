@@ -1,4 +1,4 @@
-package org.matswuuu.events;
+package org.matswuuu.event;
 
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
@@ -11,6 +11,7 @@ import org.bukkit.event.HandlerList;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @AllArgsConstructor
 public class DayTimeChangeEvent extends Event {
+
     public static final HandlerList handlers = new HandlerList();
 
     boolean day;
@@ -19,7 +20,9 @@ public class DayTimeChangeEvent extends Event {
         return handlers;
     }
 
+    @Override
     public HandlerList getHandlers() {
         return handlers;
     }
+
 }

@@ -10,7 +10,7 @@ import me.func.mod.Anime;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.matswuuu.utils.annotations.Manager;
-import org.matswuuu.events.item.PlayerActivateUsableItemEvent;
+import org.matswuuu.event.item.PlayerActivateUsableItemEvent;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.item.craftable.usable.fieldboost.FieldEffectManager;
 import org.matswuuu.user.User;

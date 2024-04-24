@@ -9,7 +9,7 @@ import lombok.val;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.matswuuu.utils.annotations.Manager;
-import org.matswuuu.events.item.PlayerActivateUsableItemEvent;
+import org.matswuuu.event.item.PlayerActivateUsableItemEvent;
 import org.matswuuu.field.Field;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.item.craftable.usable.fieldboost.FieldEffectManager;

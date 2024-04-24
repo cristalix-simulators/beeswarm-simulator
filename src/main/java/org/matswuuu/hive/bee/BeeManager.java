@@ -5,15 +5,10 @@ import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
-import net.minecraft.server.v1_12_R1.NBTTagCompound;
-import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.bukkit.inventory.ItemStack;
-import org.matswuuu.events.player.PlayerStatsChangeEvent;
-import org.matswuuu.hive.bee.abilities.AbstractAbility;
-import org.matswuuu.token.TokenManager;
+import org.matswuuu.event.player.PlayerStatsChangeEvent;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.field.FieldManager;
@@ -23,12 +18,9 @@ import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
 import org.matswuuu.user.UserManager;
 import org.matswuuu.utils.GsonUtility;
-import ru.cristalix.core.item.ItemModifier;
 import ru.cristalix.wada.util.ModTransfer;
 
 import java.util.Objects;
-import java.util.Random;
-import java.util.UUID;
 
 @Manager
 @Singleton

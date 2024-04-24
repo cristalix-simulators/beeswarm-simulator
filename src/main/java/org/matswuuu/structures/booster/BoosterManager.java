@@ -11,7 +11,7 @@ import org.bukkit.event.Listener;
 import org.matswuuu.item.craftable.usable.fieldboost.FieldBoostItem;
 import org.matswuuu.item.craftable.usable.fieldboost.FieldEffectManager;
 import org.matswuuu.utils.annotations.Manager;
-import org.matswuuu.events.structure.PlayerPressStructureEvent;
+import org.matswuuu.event.structure.PlayerPressStructureEvent;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.user.User;
 

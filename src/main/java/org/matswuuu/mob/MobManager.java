@@ -3,7 +3,7 @@ package org.matswuuu.mob;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.val;
-import org.matswuuu.events.mob.PlayerIntersectsEntityBBEvent;
+import org.matswuuu.event.mob.PlayerIntersectsEntityBBEvent;
 import org.matswuuu.utils.annotations.Manager;
 import ru.cristalix.wada.util.ModTransfer;
 

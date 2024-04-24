@@ -5,13 +5,9 @@ import com.google.inject.Singleton;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.matswuuu.events.shop.PlayerSingleShopBuyEvent;
+import org.matswuuu.event.shop.PlayerSingleShopBuyEvent;
 import org.matswuuu.utils.annotations.Manager;
-import org.matswuuu.events.structure.PlayerPressStructureEvent;
-import org.matswuuu.item.ItemManager;
 import ru.cristalix.wada.util.ModTransfer;
 
 @Manager

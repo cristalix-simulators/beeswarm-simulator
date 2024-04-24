@@ -1,4 +1,4 @@
-package org.matswuuu.events.mob;
+package org.matswuuu.event.shop;
 
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -6,26 +6,27 @@ import lombok.experimental.FieldDefaults;
 import org.bukkit.entity.Player;
 import org.bukkit.event.HandlerList;
 import org.bukkit.event.player.PlayerEvent;
-import org.matswuuu.mob.enemymob.EnemyMob;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class EnemyMobAttackPlayerEvent extends PlayerEvent {
+public class PlayerSingleShopBuyEvent extends PlayerEvent {
+
     public static final HandlerList handlers = new HandlerList();
 
-    EnemyMob mob;
+    String name;
 
-    public EnemyMobAttackPlayerEvent(Player who, EnemyMob mob) {
+    public PlayerSingleShopBuyEvent(Player who, String name) {
         super(who);
-        this.mob = mob;
+        this.name = name;
     }
 
     public static HandlerList getHandlerList() {
         return handlers;
     }
 
+    @Override
     public HandlerList getHandlers() {
         return handlers;
     }
-}
 
+}

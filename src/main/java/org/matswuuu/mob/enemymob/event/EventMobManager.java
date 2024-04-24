@@ -11,7 +11,7 @@ import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitRunnable;
-import org.matswuuu.events.mob.EventMobDefeatedEvent;
+import org.matswuuu.event.mob.EventMobDefeatedEvent;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.annotations.Manager;

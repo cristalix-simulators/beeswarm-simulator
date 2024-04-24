@@ -1,4 +1,4 @@
-package org.matswuuu.events.item;
+package org.matswuuu.event.item;
 
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -6,25 +6,28 @@ import lombok.experimental.FieldDefaults;
 import org.bukkit.entity.Player;
 import org.bukkit.event.HandlerList;
 import org.bukkit.event.player.PlayerEvent;
-import org.matswuuu.item.craftable.usable.UsableItem;
+import org.matswuuu.effect.EffectContainer;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class PlayerActivateUsableItemEvent extends PlayerEvent {
+public class PlayerEffectEndsEvent extends PlayerEvent {
+
     public static final HandlerList handlers = new HandlerList();
 
-    UsableItem item;
+    EffectContainer effectContainer;
 
-    public PlayerActivateUsableItemEvent(Player who, UsableItem item) {
+    public PlayerEffectEndsEvent(Player who, EffectContainer effectContainer) {
         super(who);
-        this.item = item;
+        this.effectContainer = effectContainer;
     }
 
     public static HandlerList getHandlerList() {
         return handlers;
     }
 
+    @Override
     public HandlerList getHandlers() {
         return handlers;
     }
+
 }

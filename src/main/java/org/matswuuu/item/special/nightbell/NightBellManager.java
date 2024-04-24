@@ -9,7 +9,7 @@ import lombok.val;
 import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.matswuuu.events.item.PlayerActivateUsableItemEvent;
+import org.matswuuu.event.item.PlayerActivateUsableItemEvent;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.annotations.Manager;
 

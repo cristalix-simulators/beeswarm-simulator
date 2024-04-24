@@ -28,7 +28,7 @@ import org.matswuuu.structures.WorldsManager;
 import org.matswuuu.user.badge.BadgeManager;
 import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.utils.annotations.RepeatingTask;
-import org.matswuuu.events.player.PlayerBeeSwarmLoadedEvent;
+import org.matswuuu.event.player.PlayerBeeSwarmLoadedEvent;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.item.shopitem.ShopItem;
 import org.matswuuu.utils.Utils;

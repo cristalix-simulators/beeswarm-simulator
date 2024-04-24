@@ -10,7 +10,7 @@ import me.func.mod.Anime;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.matswuuu.utils.annotations.Manager;
-import org.matswuuu.events.structure.PlayerPressStructureEvent;
+import org.matswuuu.event.structure.PlayerPressStructureEvent;
 import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.item.amulet.AmuletManager;
 import org.matswuuu.user.User;

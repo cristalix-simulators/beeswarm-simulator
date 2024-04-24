@@ -8,7 +8,7 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.matswuuu.events.structure.PlayerPressStructureEvent;
+import org.matswuuu.event.structure.PlayerPressStructureEvent;
 import org.matswuuu.utils.annotations.Manager;
 
 @Manager

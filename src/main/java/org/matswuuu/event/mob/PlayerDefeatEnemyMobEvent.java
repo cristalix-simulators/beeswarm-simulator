@@ -1,27 +1,34 @@
-package org.matswuuu.events.mob;
+package org.matswuuu.event.mob;
 
 import lombok.AccessLevel;
-import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
-import org.bukkit.event.Event;
+import org.bukkit.entity.Player;
 import org.bukkit.event.HandlerList;
-import org.matswuuu.mob.enemymob.event.EventMob;
+import org.bukkit.event.player.PlayerEvent;
+import org.matswuuu.mob.enemymob.EnemyMob;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@AllArgsConstructor
-public class EventMobDefeatedEvent extends Event {
+public class PlayerDefeatEnemyMobEvent extends PlayerEvent {
+
     public static final HandlerList handlers = new HandlerList();
 
-    EventMob mob;
+    EnemyMob mob;
+
+    public PlayerDefeatEnemyMobEvent(Player who, EnemyMob mob) {
+        super(who);
+        this.mob = mob;
+    }
 
     public static HandlerList getHandlerList() {
         return handlers;
     }
 
+    @Override
     public HandlerList getHandlers() {
         return handlers;
     }
+
 }
 

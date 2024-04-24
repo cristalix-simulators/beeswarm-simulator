@@ -1,4 +1,4 @@
-package org.matswuuu.events.mob;
+package org.matswuuu.event.player;
 
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -6,28 +6,30 @@ import lombok.experimental.FieldDefaults;
 import org.bukkit.entity.Player;
 import org.bukkit.event.HandlerList;
 import org.bukkit.event.player.PlayerEvent;
-
-import java.util.UUID;
+import org.matswuuu.user.Stats;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class PlayerIntersectsEntityBBEvent extends PlayerEvent {
+public class PlayerStatsChangeEvent extends PlayerEvent {
+
     public static final HandlerList handlers = new HandlerList();
 
-    UUID mobUuid;
-    boolean intersects;
+    Stats stats;
+    double value;
 
-    public PlayerIntersectsEntityBBEvent(Player who, UUID mobUuid, boolean intersects) {
+    public PlayerStatsChangeEvent(Player who, Stats stats, double value) {
         super(who);
-        this.mobUuid = mobUuid;
-        this.intersects = intersects;
+        this.stats = stats;
+        this.value = value;
     }
 
     public static HandlerList getHandlerList() {
         return handlers;
     }
 
+    @Override
     public HandlerList getHandlers() {
         return handlers;
     }
+
 }

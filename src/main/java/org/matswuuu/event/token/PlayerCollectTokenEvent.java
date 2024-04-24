@@ -1,4 +1,4 @@
-package org.matswuuu.events.structure;
+package org.matswuuu.event.token;
 
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -6,25 +6,35 @@ import lombok.experimental.FieldDefaults;
 import org.bukkit.entity.Player;
 import org.bukkit.event.HandlerList;
 import org.bukkit.event.player.PlayerEvent;
-import org.matswuuu.structures.Structure;
+import org.matswuuu.field.FlowerBlock;
+import org.matswuuu.token.AbstractToken;
+
+import java.util.UUID;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class PlayerPressStructureEvent extends PlayerEvent {
+public class PlayerCollectTokenEvent extends PlayerEvent {
+
     public static final HandlerList handlers = new HandlerList();
 
-    Structure structure;
+    UUID ownerUuid;
+    AbstractToken token;
+    FlowerBlock flowerBlock;
 
-    public PlayerPressStructureEvent(Player who, Structure structure) {
+    public PlayerCollectTokenEvent(Player who, UUID ownerUuid, AbstractToken token, FlowerBlock flowerBlock) {
         super(who);
-        this.structure = structure;
+        this.ownerUuid = ownerUuid;
+        this.token = token;
+        this.flowerBlock = flowerBlock;
     }
 
     public static HandlerList getHandlerList() {
         return handlers;
     }
 
+    @Override
     public HandlerList getHandlers() {
         return handlers;
     }
+
 }

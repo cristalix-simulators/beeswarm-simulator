@@ -15,7 +15,7 @@ import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.utils.Pair;
 import org.matswuuu.utils.annotations.Manager;
-import org.matswuuu.events.item.PlayerEquipShopItemEvent;
+import org.matswuuu.event.item.PlayerEquipShopItemEvent;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;

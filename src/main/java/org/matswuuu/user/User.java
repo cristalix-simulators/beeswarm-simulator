@@ -5,7 +5,7 @@ import lombok.experimental.FieldDefaults;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.matswuuu.bear.Quest;
-import org.matswuuu.events.player.PlayerStatsChangeEvent;
+import org.matswuuu.event.player.PlayerStatsChangeEvent;
 import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.effect.EffectContainer;
 import org.matswuuu.item.AbstractItem;

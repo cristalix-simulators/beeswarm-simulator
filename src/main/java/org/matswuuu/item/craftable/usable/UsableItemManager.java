@@ -7,7 +7,7 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.annotations.Manager;
-import org.matswuuu.events.item.PlayerActivateUsableItemEvent;
+import org.matswuuu.event.item.PlayerActivateUsableItemEvent;
 import org.matswuuu.item.ItemManager;
 import ru.cristalix.wada.util.ModTransfer;
 
