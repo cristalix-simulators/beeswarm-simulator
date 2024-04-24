@@ -16,27 +16,24 @@ import java.util.Map;
 
 public class BearMorph extends BoostAbility {
 
-    private BearMorph(String name, ItemStack texture, String localizedName,
-                        double duration, int max, Map<Stats, Double> buffs) {
-        super(name, texture, localizedName, AbilityType.POLLEN, duration, max, buffs);
+    private BearMorph(String name, ItemStack texture, String localizedName, Map<Stats, Double> buffs) {
+        super(name, texture, localizedName, AbilityType.POLLEN, 30, 1, buffs);
     }
 
     @GsonDeserializer(clazz = BoostAbility.class, files = {"bearMorph"})
     public static class Deserializer implements JsonDeserializer<BearMorph> {
 
         public BearMorph deserialize(JsonElement json, Type type,
-                                        JsonDeserializationContext context) {
+                                     JsonDeserializationContext context) {
             val jsonObject = json.getAsJsonObject();
 
             val name = jsonObject.get("name").getAsString();
             val localizedName = jsonObject.get("localizedName").getAsString();
-            val duration = jsonObject.get("duration").getAsDouble();
-            val max = jsonObject.get("max").getAsInt();
             val buffs = GsonUtility.getBuffsMap(jsonObject.get("buffs"));
 
             val texture = Utils.getTexturedItemStack(name);
 
-            return new BearMorph(name, texture, localizedName, duration, max, buffs);
+            return new BearMorph(name, texture, localizedName, buffs);
         }
     }
 
