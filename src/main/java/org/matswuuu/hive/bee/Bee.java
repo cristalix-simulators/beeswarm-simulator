@@ -76,6 +76,8 @@ public final class Bee {
         bond += b;
 
         val entry = LEVEL_BOND.floorEntry(bond);
+        if (entry == null)
+            throw new IllegalStateException("Bee bond is out of range");
 
         if (entry.getKey() <= bond) {
             gatherAmount = gatherAmount - gatherAmount * level;
@@ -105,6 +107,8 @@ public final class Bee {
         EPIC("beeswarm.bee.rarity.epic.localizedname"),
         LEGENDARY("beeswarm.bee.rarity.legendary.localizedname");
 
+        public static final Rarity[] VALUES = values();
+
         String name;
     }
 
@@ -115,6 +119,8 @@ public final class Bee {
         COLORLESS(List.of("sunflower_seed", "pineapple")),
         BLUE(List.of("blueberry")),
         RED(List.of("strawberry"));
+
+        public static final Color[] VALUES = values();
 
         List<String> favoriteTreats;
     }

@@ -65,14 +65,11 @@ public class User {
         battlePoints += amount;
     }
 
-    public void changeItemAmount(AbstractItem item, int amount) {
+    public void setItem(AbstractItem item, int itemAmount) {
         val contained = items.containsKey(item);
-        items.merge(item, amount, Integer::sum);
-
-        val itemAmount = items.get(item);
-        val outData = new ModTransfer().writeString(item.getName());
         val player = getPlayer();
 
+        val outData = new ModTransfer().writeString(item.getName());
         if (itemAmount <= 0) {
             items.remove(item);
 
@@ -89,6 +86,13 @@ public class User {
         else
             outData.writeInt(itemAmount)
                     .send("bss:update_item", player);
+    }
+
+    public void changeItemAmount(AbstractItem item, int amount) {
+        items.merge(item, amount, Integer::sum);
+        val itemAmount = items.get(item);
+
+        setItem(item, itemAmount);
     }
 
     public void changeStats(Stats stat, double percent) {
@@ -123,6 +127,10 @@ public class User {
 
     public void setCooldown(UUID key) {
         cooldowns.put(key, System.currentTimeMillis());
+    }
+
+    public void sendMessage(String message) {
+        getPlayer().sendMessage(message);
     }
 
     public enum Equipment {

@@ -12,7 +12,7 @@ public class BeamStormManager {
     }
 
     private void summonBeamStorm(ModTransfer data) {
-        val blocks = new HashSet<>()
+//        val blocks = new HashSet<>()
     }
 
 }

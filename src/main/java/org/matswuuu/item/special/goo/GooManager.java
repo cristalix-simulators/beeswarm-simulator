@@ -38,7 +38,7 @@ public final class GooManager implements Listener {
         if (!(event.getItem() instanceof Gumdrops gumdrops)) return;
 
         val player = event.getPlayer();
-        useGumdrops(player, gumdrops, 3);
+        useGumdrops(player, gumdrops);
     }
 
     private void useGumdrops(Player player, Gumdrops gumdrops) {

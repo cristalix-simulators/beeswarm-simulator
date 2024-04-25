@@ -12,6 +12,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.BeeSwarm;
 import org.matswuuu.token.TokenManager;
+import org.matswuuu.utils.UserModTransfer;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.utils.annotations.RepeatingTask;
@@ -55,7 +56,7 @@ public class AbilityManager {
         return false;
     }
 
-    public void createPollenToken(Bee bee, Player player) {
+    public void createPollenToken(Bee bee, User user) {
         val pollenAbilities = bee.getAbilities().stream()
                 .filter(a -> a.getType() == AbstractAbility.AbilityType.POLLEN)
                 .toList();
@@ -64,13 +65,17 @@ public class AbilityManager {
         val random = new Random();
         val ability = pollenAbilities.get(random.nextInt(pollenAbilities.size()));
 
+        createToken(bee, user, ability);
+    }
+
+    public void createToken(Bee bee, User user, AbstractAbility ability) {
         val tokenUuid = UUID.randomUUID();
-        new ModTransfer()
+        new UserModTransfer()
                 .writeUUID(tokenUuid)
-                .writeString(player.getWorld().getName())
+                .writeString(user.getPlayer().getWorld().getName())
                 .writeItem(ability.getTexture())
                 .writeUUID(bee.getUuid())
-                .send("bss:spawn_bee_token", player);
+                .send("bss:spawn_bee_token", user);
 
         tokenManager.put(tokenUuid, ability);
     }
@@ -89,7 +94,7 @@ public class AbilityManager {
                 for (val bee : user.getBees().values()) {
                     if ((bee == null) || checkCooldown(bee, player)) continue;
 
-                    createPollenToken(bee, player);
+                    createPollenToken(bee, user);
                 }
             }
         }

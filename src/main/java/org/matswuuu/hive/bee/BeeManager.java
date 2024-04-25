@@ -57,6 +57,7 @@ public final class BeeManager implements Listener {
     }
 
     public Bee createBee(User user, int index, JsonElement json) {
+        if (index >= 50) throw new IllegalArgumentException("Bee index is out of range");
         val bee = GsonUtility.getGson(json, Bee.class);
 
         val stats = user.getStats();

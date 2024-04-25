@@ -1,4 +1,8 @@
 {
+  "beeswarm.command.nopermission": "§cУ Вас нет прав использовать данную команду!",
+  "beeswarm.command.error": "§cОшибка в использовании команды!",
+  "beeswarm.command.playernotfound": "§cИгрок не найден!",
+
   "beeswarm.user.stats.mobrespawntime": "Время возрождения мобов",
   "beeswarm.user.stats.lootluck": "Удача",
   "beeswarm.user.stats.bondtreats": "Опыта за лакомство",

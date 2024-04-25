@@ -40,6 +40,16 @@
     }
   },
   {
+    "name": "babyLove",
+    "localizedName": "",
+    "type": "POLLEN",
+    "duration": 30,
+    "max": 1,
+    "buffs": {
+      "POLLEN": 1
+    }
+  },
+  {
     "name": "focus",
     "localizedName": "критический шанс",
     "type": "OTHER",
@@ -86,9 +96,9 @@
     "duration": 30,
     "max": 1,
     "buffs": {
-      "POLLEN": 2,
-      "BEE_POLLEN": 2,
-      "TOOL_POLLEN": 2
+      "POLLEN": 1,
+      "BEE_POLLEN": 1,
+      "TOOL_POLLEN": 1
     }
   }
 ]

@@ -6,10 +6,10 @@ import com.google.inject.Singleton;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import org.matswuuu.user.User;
 import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.hive.bee.BeeManager;
-import org.matswuuu.user.User;
 import org.matswuuu.utils.GsonUtility;
 
 import java.util.*;
@@ -25,11 +25,10 @@ public final class EggManager {
     public EggManager(BeeManager beeManager) {
         this.beeManager = beeManager;
 
-        val values = Bee.Rarity.values();
-        for (val v : values)
+        for (val v : Bee.Rarity.VALUES)
             beeTypes.put(v, new ArrayList<>());
 
-        val jsonArray = (JsonArray) GsonUtility.getGsonArray("hive/beeType.json");
+        val jsonArray = GsonUtility.getGsonArray("hive/beeType.json");
         for (val j : jsonArray) {
             val rarity = Bee.Rarity.valueOf(
                     j.getAsJsonObject().get("rarity").getAsString());
@@ -38,7 +37,7 @@ public final class EggManager {
         }
     }
 
-    private JsonElement getJsonType(Egg egg) {
+    private JsonElement getRandomJsonType(Egg egg) {
         val optional = beeTypes.entrySet().stream()
                 .filter(e -> e.getKey().equals(egg.getRarity()))
                 .map(Map.Entry::getValue)
@@ -52,13 +51,32 @@ public final class EggManager {
         return types.get(random.nextInt(types.size()));
     }
 
+    private JsonElement getJsonType(String beeType) {
+        for (val v : beeTypes.values()) {
+            for (val t : v) {
+                System.out.println(t.getAsJsonObject().get("name").getAsString());
+                if (t.getAsJsonObject().get("name").getAsString().equals(beeType))
+                    return t;
+            }
+        }
+
+        throw new RuntimeException(STR."no types found for \{beeType}");
+    }
+
+    public void hatch(String beeType, User user, int index, long bond) {
+        val json = getJsonType(beeType);
+        val newBee = beeManager.createBee(user, index, json);
+
+        newBee.increaseBond(bond);
+    }
+
     public void hatch(Egg egg, User user, int index) {
-        val json = getJsonType(egg);
+        val json = getRandomJsonType(egg);
         beeManager.createBee(user, index, json);
     }
 
     public void hatch(Egg egg, User user, int index, Bee bee) {
-        val json = getJsonType(egg);
+        val json = getRandomJsonType(egg);
         val newBee = beeManager.createBee(user, index, json);
 
         newBee.increaseBond(bee.getBond());
