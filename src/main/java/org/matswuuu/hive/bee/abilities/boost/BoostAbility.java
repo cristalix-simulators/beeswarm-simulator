@@ -43,6 +43,7 @@ public class BoostAbility extends AbstractBoostAbility {
 
             return new BoostAbility(name, texture, localizedName, abilityType, duration, max, buffs);
         }
+
     }
 
 }

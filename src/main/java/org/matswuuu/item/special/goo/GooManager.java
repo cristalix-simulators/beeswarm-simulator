@@ -38,20 +38,20 @@ public final class GooManager implements Listener {
         if (!(event.getItem() instanceof Gumdrops gumdrops)) return;
 
         val player = event.getPlayer();
-        useGumdrops(player, gumdrops);
+        useGumdrops(player, gumdrops, 3);
     }
 
     private void useGumdrops(Player player, Gumdrops gumdrops) {
+        if (setGooArea(player, 3)) return;
+
         User user = player.getBungeePlayer();
+        user.changeItemAmount(gumdrops, -1);
+    }
+
+    public boolean setGooArea(Player player, int radius) {
+        if (fieldManager.isPlayerOnField(player)) return true;
 
         val loc = player.getLocation().clone().subtract(0, 1, 0);
-        val field = fieldManager.getField(loc.getBlock());
-        if (field == null) {
-            Anime.killboardMessage(player, "beeswarm.field.notification");
-            return;
-        }
-
-        val radius = 3;
         val pos1 = loc.clone().add(radius, 0, radius);
         val pos2 = loc.clone().add(-radius, 0, -radius);
 
@@ -64,11 +64,12 @@ public final class GooManager implements Listener {
         for (val l : blocks)
             setGoo(l);
 
-        user.changeItemAmount(gumdrops, -1);
+        return false;
     }
 
     public void setGoo(Location loc) {
         val fb = fieldManager.getFlowerBlock(loc.getBlock());
         if (fb != null) fb.setGoo();
     }
+
 }

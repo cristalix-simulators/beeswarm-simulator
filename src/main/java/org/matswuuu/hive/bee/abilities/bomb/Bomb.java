@@ -42,6 +42,7 @@ public final class Bomb extends AbstractBoostAbility {
 
     @GsonDeserializer(clazz = Bomb.class, files = {"bomb"})
     public static class Deserializer implements JsonDeserializer<Bomb> {
+
         @Override
         public Bomb deserialize(JsonElement json, Type type,
                                 JsonDeserializationContext context) {
@@ -58,5 +59,7 @@ public final class Bomb extends AbstractBoostAbility {
 
             return new Bomb(name, texture, localizedName, pollenAmount, pollenBlocks, color);
         }
+
     }
+
 }

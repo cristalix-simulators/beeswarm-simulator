@@ -22,6 +22,7 @@ public class TokenLink extends AbstractAbility {
 
     @GsonDeserializer(clazz = TokenLink.class, files = {"tokenLink"})
     public static class Deserializer implements JsonDeserializer<TokenLink> {
+
         @Override
         public TokenLink deserialize(JsonElement json, Type type,
                                 JsonDeserializationContext context) {

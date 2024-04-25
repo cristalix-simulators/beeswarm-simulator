@@ -1,10 +1,11 @@
-package org.matswuuu.hive.bee.ability.tokenlink;
+package org.matswuuu.hive.bee.ability;
 
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.matswuuu.entity.token.TokenManager;
 import org.matswuuu.hive.bee.BeeManager;
+import org.matswuuu.hive.bee.ability.tokenlink.TokenLinkManager;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.util.ModTransfer;
 import ru.cristalix.enginex.util.V3;

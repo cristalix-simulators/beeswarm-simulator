@@ -119,6 +119,21 @@ public final class FieldManager {
         throw new RuntimeException("should not get here");
     }
 
+    public Field getField(Player player) {
+        val loc = player.getLocation().clone().subtract(0, 1, 0);
+        return getField(loc.getBlock());
+    }
+
+    public boolean isPlayerOnField(Player player) {
+        val field = getField(player);
+        if (field == null) {
+            Anime.killboardMessage(player, "beeswarm.field.notification");
+            return true;
+        }
+
+        return false;
+    }
+
     public void addPollen(Player player, FlowerBlock fb, double collected) {
         User user = player.getBungeePlayer();
         val fbColor = fb.getColor();

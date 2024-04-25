@@ -61,4 +61,5 @@ public final class BombManager implements Listener {
 
         boostItemManager.execute(user, bomb);
     }
+
 }

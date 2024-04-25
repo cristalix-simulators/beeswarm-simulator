@@ -202,6 +202,8 @@
   "beeswarm.bee.ability.bluebombplus.localizedname": "улучшенная синяя бомба",
   "beeswarm.bee.ability.redsyncbomb.localizedname": "синхронная красная бомба",
   "beeswarm.bee.ability.bluesyncbomb.localizedname": "синхронная синяя бомба",
+  "beeswarm.bee.ability.glob.localizedname": "шарик липпкой слизи",
+  "beeswarm.bee.ability.beamstorm.localizedname": "лучевой шторм",
 
   "beeswarm.bee.rarity.common.localizedname": "Обычная",
   "beeswarm.bee.rarity.rare.localizedname": "Редкая",
