@@ -12,6 +12,7 @@ import java.util.Map;
 @Getter
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
 public abstract class ShopItem extends AbstractItem {
+
     String shop;
     long price;
     Map<String, Integer> shopCost;
@@ -27,4 +28,5 @@ public abstract class ShopItem extends AbstractItem {
         this.stats = stats;
         this.part = part;
     }
+
 }

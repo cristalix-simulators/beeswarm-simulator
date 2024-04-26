@@ -1,24 +1,27 @@
-package org.matswuuu.event.item;
+package org.matswuuu.event.mob;
 
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
-import org.bukkit.entity.Player;
 import org.bukkit.event.HandlerList;
-import org.bukkit.event.player.PlayerEvent;
-import org.matswuuu.item.shopitem.ShopItem;
+import org.matswuuu.event.UserEvent;
+import org.matswuuu.user.User;
+
+import java.util.UUID;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class PlayerEquipShopItemEvent extends PlayerEvent {
+public class UserIntersectEntityBBEvent extends UserEvent {
 
     public static final HandlerList handlers = new HandlerList();
 
-    ShopItem item;
+    UUID mobUuid;
+    boolean intersects;
 
-    public PlayerEquipShopItemEvent(Player who, ShopItem item) {
-        super(who);
-        this.item = item;
+    public UserIntersectEntityBBEvent(User user, UUID mobUuid, boolean intersects) {
+        super(user);
+        this.mobUuid = mobUuid;
+        this.intersects = intersects;
     }
 
     public static HandlerList getHandlerList() {

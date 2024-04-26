@@ -11,6 +11,7 @@ import org.bukkit.block.Block;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @Data
 public class FlowerBlock {
+
     World world;
     int x;
     int y;
@@ -21,7 +22,6 @@ public class FlowerBlock {
 
     @NonFinal
     long goo;
-
 
     public Block getBlock() {
         return new Location(world, x, y, z).getBlock();
@@ -78,4 +78,5 @@ public class FlowerBlock {
         val gooBlock = new Location(world, x, y + 1, z).getBlock();
         gooBlock.setType(Material.AIR);
     }
+
 }

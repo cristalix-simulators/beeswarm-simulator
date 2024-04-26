@@ -6,26 +6,27 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.val;
 import lombok.experimental.FieldDefaults;
-import org.bukkit.entity.Player;
+import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerChangedWorldEvent;
+import org.matswuuu.utils.UserModTransfer;
 import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.effect.Effect;
 import org.matswuuu.effect.EffectContainer;
 import org.matswuuu.effect.EffectManager;
-import org.matswuuu.event.item.PlayerEffectEndsEvent;
+import org.matswuuu.event.item.UserEffectEndsEvent;
 import org.matswuuu.field.Field;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.structures.WorldsManager;
 import org.matswuuu.user.User;
-import ru.cristalix.wada.util.ModTransfer;
 
 @Manager
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
 public final class FieldEffectManager implements EffectManager, Listener {
+
     WorldsManager worldsManager;
     FieldManager fieldManager;
 
@@ -33,31 +34,30 @@ public final class FieldEffectManager implements EffectManager, Listener {
     public void execute(User user, Effect effect) {}
 
     @Override
-    public EffectContainer update(EffectContainer container, User user) {
+    public EffectContainer update(User user, EffectContainer container) {
         return container;
     }
 
     @Override
-    public void remove(EffectContainer container, User user) {
-        val fContainer = ((FieldEffectContainer) container);
-        val effectName = fContainer.getEffect().getEffectName();
+    public void remove(User user, EffectContainer container) {
+        val fieldContainer = ((FieldEffectContainer) container);
+        val effectName = fieldContainer.getEffect().getEffectName();
         val player = user.getPlayer();
         val effects = user.getEffects();
 
         effects.remove(effectName);
 
-        val field = fContainer.getField();
+        val field = fieldContainer.getField();
         field.getBoostPercent().remove(user.getUuid());
 
-        new ModTransfer()
+        new UserModTransfer()
                 .writeString(effectName)
                 .send("bss:remove_effect", player);
 
-        removeParticles(field, player);
+        removeParticles(field, user);
     }
 
     public void execute(User user, Field field, FieldBoostItem fieldBoostItem) {
-        val player = user.getPlayer();
         val percent = fieldBoostItem.getPercent();
         val duration = fieldBoostItem.getDuration();
         val effectName = fieldBoostItem.getEffectName();
@@ -65,25 +65,25 @@ public final class FieldEffectManager implements EffectManager, Listener {
         val effects = user.getEffects();
         val container = effects.get(effectName);
         if (container != null)
-            remove(container, user);
+            remove(user, container);
 
         effects.put(effectName, new FieldEffectContainer(fieldBoostItem, field));
 
         field.getBoostPercent().put(user.getUuid(), percent);
 
-        new ModTransfer()
+        new UserModTransfer()
                 .writeString(fieldBoostItem.getEffectName())
                 .writeString(field.getName() + "_field")
                 .writeInt((int) (percent * 100))
                 .writeDouble(duration)
-                .send("bss:add_effect", player);
+                .send("bss:add_effect", user);
 
-        val fWorld = worldsManager.getWorld(
-                field.getWorld()).getWorld();
-        val pWorld = player.getWorld();
+        val player = user.getPlayer();
+        val fieldWorld = Bukkit.getWorld(field.getWorld());
+        val playerWorld = player.getWorld();
 
-        if (fWorld.equals(pWorld))
-            addParticles(field, player);
+        if (fieldWorld.equals(playerWorld))
+            addParticles(field, user);
     }
 
     @EventHandler
@@ -102,39 +102,41 @@ public final class FieldEffectManager implements EffectManager, Listener {
         for (val container : containers) {
             val field = ((FieldEffectContainer) container).getField();
 
-            if (fields.contains(field)) addParticles(field, player);
-            else removeParticles(field, player);
+            if (fields.contains(field))
+                addParticles(field, user);
+            else
+                removeParticles(field, user);
         }
     }
 
-    private void addParticles(Field field, Player player) {
+    private void addParticles(Field field, User user) {
         val pos1 = field.getPos1();
         val pos2 = field.getPos2();
 
-        new ModTransfer()
+        new UserModTransfer()
                 .writeString(field.getName())
                 .writeInt(pos1[0])
                 .writeInt(pos1[2])
                 .writeInt(pos2[0])
                 .writeInt(pos2[2])
                 .writeInt(pos1[1])
-                .send("bss:field_boost_add", player);
+                .send("bss:field_boost_add", user);
     }
 
-    private void removeParticles(Field field, Player player) {
-        new ModTransfer()
+    private void removeParticles(Field field, User user) {
+        new UserModTransfer()
                 .writeString(field.getName())
-                .send("bss:field_boost_rem", player);
+                .send("bss:field_boost_rem", user);
     }
 
     @EventHandler
-    public void onPlayerEffectEnds(PlayerEffectEndsEvent event) {
+    public void onUserEffectEnds(UserEffectEndsEvent event) {
         val container = event.getEffectContainer();
         if (container.getClass() != FieldEffectContainer.class) return;
 
-        val player = event.getPlayer();
-        User user = player.getBungeePlayer();
+        val user = event.getUser();
 
-        remove(container, user);
+        remove(user, container);
     }
+
 }

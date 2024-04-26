@@ -8,7 +8,7 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.matswuuu.event.structure.PlayerPressStructureEvent;
+import org.matswuuu.event.structure.UserPressStructureEvent;
 import org.matswuuu.utils.annotations.Manager;
 
 @Manager
@@ -16,12 +16,13 @@ import org.matswuuu.utils.annotations.Manager;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
 public class WindShrineManager implements Listener {
+
     @EventHandler
-    public void onPlayerPressStructure(PlayerPressStructureEvent event) {
+    public void onPlayerPressStructure(UserPressStructureEvent event) {
         val structure = event.getStructure();
         if (!(structure instanceof WindShrine)) return;
-        val player = event.getPlayer();
 
 
     }
+
 }

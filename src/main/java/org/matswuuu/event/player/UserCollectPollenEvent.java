@@ -3,20 +3,20 @@ package org.matswuuu.event.player;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
-import org.bukkit.entity.Player;
 import org.bukkit.event.HandlerList;
-import org.bukkit.event.player.PlayerEvent;
+import org.matswuuu.event.UserEvent;
+import org.matswuuu.user.User;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class PlayerCollectPollenEvent extends PlayerEvent {
+public class UserCollectPollenEvent extends UserEvent {
 
     public static final HandlerList handlers = new HandlerList();
 
     double pollen;
 
-    public PlayerCollectPollenEvent(Player who, double pollen) {
-        super(who);
+    public UserCollectPollenEvent(User user, double pollen) {
+        super(user);
         this.pollen = pollen;
     }
 

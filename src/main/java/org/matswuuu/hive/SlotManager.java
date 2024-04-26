@@ -9,7 +9,6 @@ import net.minecraft.server.v1_12_R1.NBTTagCompound;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
-import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
@@ -17,8 +16,9 @@ import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.ItemStack;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.Pair;
+import org.matswuuu.utils.UserModTransfer;
 import org.matswuuu.utils.annotations.Manager;
-import org.matswuuu.event.player.PlayerBeeSwarmLoadedEvent;
+import org.matswuuu.event.player.UserBeeSwarmLoadedEvent;
 import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.item.base.egg.Egg;
@@ -28,7 +28,6 @@ import org.matswuuu.structures.WorldsManager;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.Utils;
 import ru.cristalix.core.item.ItemModifier;
-import ru.cristalix.wada.util.ModTransfer;
 
 import java.util.*;
 
@@ -36,6 +35,7 @@ import java.util.*;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public final class SlotManager implements Listener {
+
     List<Pair<Location, Integer>> hiveBlocks = new ArrayList<>();
     ItemManager itemManager;
     BeeManager beeManager;
@@ -63,11 +63,10 @@ public final class SlotManager implements Listener {
                 hiveBlocks.add(new Pair<>(l, yaw));
         }
 
-        ModTransfer.registerChannel("bss:slot_item_use", this::useItem);
+        UserModTransfer.registerUserChannel("bss:slot_item_use", this::useItem);
     }
 
-    public ModTransfer getSlotData(Player player, int index) {
-        User user = player.getBungeePlayer();
+    public UserModTransfer getSlotData(User user, int index) {
         val bee = user.getBees().get(index);
         val pair = hiveBlocks.get(index);
         val loc = pair.getFirst();
@@ -81,7 +80,7 @@ public final class SlotManager implements Listener {
                 .nbt(nbt)
                 .get();
 
-        return new ModTransfer()
+        return new UserModTransfer()
                 .writeItem(texture)
                 .writeDouble(loc.getX() + 0.5)
                 .writeDouble(loc.getY() - 0.5)
@@ -89,15 +88,14 @@ public final class SlotManager implements Listener {
                 .writeInt(yaw);
     }
 
-    public void openSlot(Player player, int index) {
-        User user = player.getBungeePlayer();
+    public void openSlot(User user, int index) {
         val bees = user.getBees();
         if (bees.size() - 1 < index) return;
         val bee = bees.get(index);
 
-        val outData = new ModTransfer().writeInt(index);
+        val outData = new UserModTransfer().writeInt(index);
         if (bee == null)
-            outData.send("bss:open_empty_slot", player);
+            outData.send("bss:open_empty_slot", user);
         else
             outData.writeString(bee.getName())
                     .writeInt(bee.getDamage())
@@ -106,16 +104,15 @@ public final class SlotManager implements Listener {
                     .writeInt(bee.getLevel())
                     .writeLong(bee.getBond())
                     .writeBoolean(bee.isGifted())
-                    .send("bss:open_slot", player);
+                    .send("bss:open_slot", user);
     }
 
-    public void useItem(Player player, ModTransfer data) {
+    public void useItem(User user, UserModTransfer data) {
         val index = data.readInt();
         val name = data.readString();
         val amount = data.readInt();
 
-        User user = player.getBungeePlayer();
-        val bee = beeManager.getBee(player, index);
+        val bee = beeManager.getBee(user, index);
         val item = itemManager.getItem(name);
 
         if (item instanceof Treat treat)
@@ -129,16 +126,16 @@ public final class SlotManager implements Listener {
     }
 
     @EventHandler
-    public void onPlayerBeeSwarmLoaded(PlayerBeeSwarmLoadedEvent event) {
-        val player = event.getPlayer();
+    public void onPlayerBeeSwarmLoaded(UserBeeSwarmLoadedEvent event) {
+        val user = event.getUser();
 
-        val outData = new ModTransfer();
+        val outData = new UserModTransfer();
         for (int i = 0; i < 25; i++) {
-            val slotData = getSlotData(player, i);
+            val slotData = getSlotData(user, i);
             outData.getBuffer().writeBytes(slotData.getBuffer());
         }
 
-        outData.send("bss:create_slots", player);
+        outData.send("bss:create_slots", user);
     }
 
     @EventHandler
@@ -159,8 +156,10 @@ public final class SlotManager implements Listener {
         if (optional.isEmpty()) return;
 
         val player = event.getPlayer();
+        User user = player.getBungeePlayer();
         val index = hiveBlocks.indexOf(optional.get());
 
-        openSlot(player, index);
+        openSlot(user, index);
     }
+
 }

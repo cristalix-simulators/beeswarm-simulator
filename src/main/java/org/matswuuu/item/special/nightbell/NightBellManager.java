@@ -9,8 +9,7 @@ import lombok.val;
 import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.matswuuu.event.item.PlayerActivateUsableItemEvent;
-import org.matswuuu.user.User;
+import org.matswuuu.event.item.UserActivatesUsableItemEvent;
 import org.matswuuu.utils.annotations.Manager;
 
 @Manager
@@ -20,14 +19,13 @@ import org.matswuuu.utils.annotations.Manager;
 public final class NightBellManager implements Listener {
 
     @EventHandler
-    public void onPlayerActivateUsableItem(PlayerActivateUsableItemEvent event) {
-        val item = event.getItem();
-        if (!(item instanceof NightBell nightBell)) return;
+    public void onPlayerActivateUsableItem(UserActivatesUsableItemEvent event) {
+        if (!(event.getItem() instanceof NightBell nightBell)) return;
 
         Bukkit.getWorld("start").setTime(12_250);
 
-        val player = event.getPlayer();
-        User user = player.getBungeePlayer();
+        val user = event.getUser();
         user.changeItemAmount(nightBell, -1);
     }
+
 }

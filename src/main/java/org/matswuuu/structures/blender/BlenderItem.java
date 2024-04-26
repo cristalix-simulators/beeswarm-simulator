@@ -10,7 +10,9 @@ import org.matswuuu.item.craftable.CraftableItem;
 @RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class BlenderItem {
+
     long started = System.currentTimeMillis();
     CraftableItem item;
     int amount;
+
 }

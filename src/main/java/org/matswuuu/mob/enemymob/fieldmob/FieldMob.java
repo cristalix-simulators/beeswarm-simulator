@@ -21,6 +21,7 @@ import java.util.Map;
 @Getter
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
 public class FieldMob extends EnemyMob {
+
     boolean saveHealth;
     int respawnCooldown;
     int honeyReward;
@@ -51,6 +52,7 @@ public class FieldMob extends EnemyMob {
 
     @GsonDeserializer(clazz = FieldMob.class, files = {"fieldMob"})
     public static class Deserializer implements JsonDeserializer<FieldMob> {
+
         @Override
         public FieldMob deserialize(JsonElement json, Type type,
                                     JsonDeserializationContext context) {
@@ -88,5 +90,7 @@ public class FieldMob extends EnemyMob {
             return new FieldMob(name, localizedName, description, health, damage, despawnRadius, speed,
                     width, height, saveHealth, respawnCooldown, honeyReward, battlePointsReward, itemReward);
         }
+
     }
+
 }

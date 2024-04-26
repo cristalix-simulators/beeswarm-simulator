@@ -3,22 +3,22 @@ package org.matswuuu.event.item;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
-import org.bukkit.entity.Player;
 import org.bukkit.event.HandlerList;
-import org.bukkit.event.player.PlayerEvent;
-import org.matswuuu.item.craftable.usable.UsableItem;
+import org.matswuuu.effect.EffectContainer;
+import org.matswuuu.event.UserEvent;
+import org.matswuuu.user.User;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class PlayerActivateUsableItemEvent extends PlayerEvent {
+public class UserEffectEndsEvent extends UserEvent {
 
     public static final HandlerList handlers = new HandlerList();
 
-    UsableItem item;
+    EffectContainer effectContainer;
 
-    public PlayerActivateUsableItemEvent(Player who, UsableItem item) {
-        super(who);
-        this.item = item;
+    public UserEffectEndsEvent(User user, EffectContainer effectContainer) {
+        super(user);
+        this.effectContainer = effectContainer;
     }
 
     public static HandlerList getHandlerList() {

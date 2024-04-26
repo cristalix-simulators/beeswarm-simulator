@@ -14,8 +14,9 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.utils.Pair;
+import org.matswuuu.utils.UserModTransfer;
 import org.matswuuu.utils.annotations.Manager;
-import org.matswuuu.event.item.PlayerEquipShopItemEvent;
+import org.matswuuu.event.item.UserEquipShopItemEvent;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
@@ -30,6 +31,7 @@ import java.util.*;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class ToolManager implements Listener {
+
     Map<UUID, Pair<Long, Boolean>> active = new HashMap<>();
     UserManager userManager;
     FieldManager fieldManager;
@@ -53,28 +55,27 @@ public class ToolManager implements Listener {
         val tool = (Tool) user.getEquipment().get(User.Equipment.TOOL);
         if (tool == null) return;
 
-        val player = user.getPlayer();
         val pollen = tool.getPollen();
         val patches = tool.getPatches();
         val pattern = tool.getPattern();
 
-        val blocks = pattern.getBlocks(patches, player);
+        val blocks = pattern.getBlocks(patches, user.getPlayer());
         for (val l : blocks) {
             val fb = fieldManager.getFlowerBlock(l.getBlock());
             if ((fb == null) || (fb.getBlock().getType() != Material.WOOL)) continue;
 
             fb.decrease();
-            fieldManager.addPollen(player, fb, pollen * user.getStats().get(Stats.TOOL_POLLEN));
+            fieldManager.addPollen(user, fb, pollen * user.getStats().get(Stats.TOOL_POLLEN));
         }
     }
 
     @EventHandler
-    public void onPlayerEquipShopItem(PlayerEquipShopItemEvent event) {
+    public void onPlayerEquipShopItem(UserEquipShopItemEvent event) {
         val item = event.getItem();
         if (!(item instanceof Tool tool)) return;
 
-        val player = event.getPlayer();
-        User user = player.getBungeePlayer();
+        val user = event.getUser();
+        val player = user.getPlayer();
 
         user.getEquipment().put(User.Equipment.TOOL, tool);
 
@@ -84,7 +85,7 @@ public class ToolManager implements Listener {
         for (int i = 0; i < 9; i++)
             inventory.setItem(i, itemStack);
 
-        new ModTransfer()
+        new UserModTransfer()
                 .writeDouble(tool.getCooldown())
                 .send("bss:update_cooldown", player);
     }
@@ -116,12 +117,14 @@ public class ToolManager implements Listener {
                 val tool = (Tool) user.getEquipment().get(User.Equipment.TOOL);
                 val cooldown = tool.getCooldown();
                 if (last < current - cooldown) {
-                    new ModTransfer().send("bss:mouse_click", player);
+                    new UserModTransfer().send("bss:mouse_click", player);
                     dig(user);
                     active.put(uuid, new Pair<>(current, true));
                 }
             }
         }
+
     }
+
 }
 

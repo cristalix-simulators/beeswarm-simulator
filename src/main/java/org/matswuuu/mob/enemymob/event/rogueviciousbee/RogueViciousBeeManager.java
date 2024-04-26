@@ -12,12 +12,12 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.matswuuu.event.DayTimeChangeEvent;
 import org.matswuuu.event.mob.EventMobDefeatedEvent;
-import org.matswuuu.event.player.PlayerBeeSwarmLoadedEvent;
+import org.matswuuu.event.player.UserBeeSwarmLoadedEvent;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.field.FlowerBlock;
 import org.matswuuu.mob.enemymob.event.EventMobManager;
-import org.matswuuu.user.User;
 import org.matswuuu.utils.GsonUtility;
+import org.matswuuu.utils.UserModTransfer;
 import org.matswuuu.utils.annotations.Manager;
 import ru.cristalix.wada.util.ModTransfer;
 
@@ -29,6 +29,7 @@ import static java.lang.StringTemplate.STR;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class RogueViciousBeeManager implements Listener {
+
     final Map<String, int[]> reward = new HashMap<>();
     final int giftedBonus;
     final FieldManager fieldManager;
@@ -52,20 +53,20 @@ public class RogueViciousBeeManager implements Listener {
             reward.put(item, amount);
         }
 
-        ModTransfer.registerChannel("bss:spike_found", this::spikeFound);
-        ModTransfer.registerChannel("bss:spike_damage", this::spikeDamage);
+        UserModTransfer.registerPlayerChannel("bss:spike_found", this::spikeFound);
+        UserModTransfer.registerUserChannel("bss:spike_damage", (u, _) -> u.damage(20));
     }
 
     private void spawnSpike(Collection<? extends Player> players) {
-        new ModTransfer()
+        new UserModTransfer()
                 .writeString(spikeBlock.getWorld().getName())
                 .writeInt(spikeBlock.getX())
                 .writeInt(spikeBlock.getY())
                 .writeInt(spikeBlock.getZ())
-                .send("bss:spawn_spike", players);
+                .sendToPlayers("bss:spawn_spike", players);
     }
 
-    private void spikeFound(Player player, ModTransfer data) {
+    private void spikeFound(Player player, UserModTransfer data) {
         val field = fieldManager.getField(spikeBlock);
         val component = new TranslatableComponent("beeswarm.rogueviciousbee.found",
                 player.getName(), field.getName());
@@ -95,11 +96,6 @@ public class RogueViciousBeeManager implements Listener {
     private void removeSpike() {
         spikeBlock = null;
         new ModTransfer().send("bss:remove_spike");
-    }
-
-    private void spikeDamage(Player player, ModTransfer data) {
-        User user = player.getBungeePlayer();
-        user.damage(20);
     }
 
     private void defeat(String message) {
@@ -144,8 +140,9 @@ public class RogueViciousBeeManager implements Listener {
     }
 
     @EventHandler
-    public void onPlayerBeeSwarmLoaded(PlayerBeeSwarmLoadedEvent event) {
-        val player = event.getPlayer();
+    public void onUserBeeSwarmLoaded(UserBeeSwarmLoadedEvent event) {
+        val user = event.getUser();
+        val player = user.getPlayer();
         val players = List.of(player);
 
         if (spikeBlock != null)

@@ -6,18 +6,16 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import me.func.mod.Anime;
-import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.matswuuu.event.item.PlayerActivateUsableItemEvent;
-import org.matswuuu.event.mob.PlayerIntersectsEntityBBEvent;
+import org.matswuuu.event.item.UserActivatesUsableItemEvent;
+import org.matswuuu.event.mob.UserIntersectEntityBBEvent;
 import org.matswuuu.field.Field;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
+import org.matswuuu.utils.UserModTransfer;
 import org.matswuuu.utils.annotations.Manager;
-import ru.cristalix.wada.util.ModTransfer;
 
 import java.util.*;
 
@@ -26,46 +24,37 @@ import java.util.*;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
 public final class CloudManager implements Listener {
+
     FieldManager fieldManager;
     Set<UUID> clouds = new HashSet<>();
 
     @EventHandler
-    public void onPlayerActivateUsableItem(PlayerActivateUsableItemEvent event) {
-        val item = event.getItem();
-        if (!(item instanceof CloudVial cloudVial)) return;
+    public void onUserActivatesUsableItem(UserActivatesUsableItemEvent event) {
+        if (!(event.getItem() instanceof CloudVial cloudVial)) return;
 
-        val player = event.getPlayer();
-        User user = player.getBungeePlayer();
+        val user = event.getUser();
+        val field = fieldManager.getField(user);
 
-        val loc = player.getLocation().clone().subtract(0, 1, 0);
-        val field = fieldManager.getField(loc.getBlock());
-        if (field == null) {
-            Anime.killboardMessage(player, "beeswarm.field.notification");
-            return;
-        }
-
-        spawnCloud(player, field);
-
+        spawnCloud(user, field);
         user.changeItemAmount(cloudVial, -1);
     }
 
     @EventHandler
-    public void onPlayerIntersectEntityBB(PlayerIntersectsEntityBBEvent event) {
+    public void onUserIntersectsEntityBB(UserIntersectEntityBBEvent event) {
         val uuid = event.getMobUuid();
         if (!clouds.contains(uuid)) return;
 
-        val player = event.getPlayer();
-        User user = player.getBungeePlayer();
+        val user = event.getUser();
 
         user.changeStats(Stats.POLLEN, event.isIntersects() ? 0.25 : -0.25);
     }
 
-    private void spawnCloud(Player player, Field field) {
+    private void spawnCloud(User user, Field field) {
         val uuid = UUID.randomUUID();
         clouds.add(uuid);
 
         val b = field.getRandomFlowerBlock().getBlock();
-        val outData = new ModTransfer()
+        val outData = new UserModTransfer()
                 .writeUUID(uuid)
                 .writeString(field.getWorld())
                 .writeInt(300)
@@ -78,6 +67,7 @@ public final class CloudManager implements Listener {
                     .writeInt(block.getZ());
         }
 
-        outData.send("bss:create_cloud", player);
+        outData.send("bss:create_cloud", user);
     }
+
 }

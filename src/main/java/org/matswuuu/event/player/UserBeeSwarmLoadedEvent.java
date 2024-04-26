@@ -1,15 +1,15 @@
 package org.matswuuu.event.player;
 
-import org.bukkit.entity.Player;
 import org.bukkit.event.HandlerList;
-import org.bukkit.event.player.PlayerEvent;
+import org.matswuuu.event.UserEvent;
+import org.matswuuu.user.User;
 
-public class PlayerBeeSwarmLoadedEvent extends PlayerEvent {
+public class UserBeeSwarmLoadedEvent extends UserEvent {
 
     public static final HandlerList handlers = new HandlerList();
 
-    public PlayerBeeSwarmLoadedEvent(Player who) {
-        super(who);
+    public UserBeeSwarmLoadedEvent(User user) {
+        super(user);
     }
 
     public static HandlerList getHandlerList() {

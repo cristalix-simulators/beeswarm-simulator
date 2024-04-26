@@ -5,23 +5,18 @@ import com.google.inject.Singleton;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import me.func.mod.Anime;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.EntityType;
-import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.bukkit.event.player.PlayerJoinEvent;
-import org.matswuuu.structures.WorldsManager;
+import org.matswuuu.utils.UserModTransfer;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.user.User;
 import ru.cristalix.wada.Wada;
 import ru.cristalix.wada.util.Color;
-import ru.cristalix.wada.util.ModTransfer;
 
 @Manager
 @Singleton
@@ -41,8 +36,10 @@ public final class HiveManager implements Listener {
                 .color(new Color("#e29eff"))
                 .location(loc)
                 .onCollisionStateChange((p, state) -> {
-                    if (state) playerEnterZone(p);
-                    else playerLeaveZone(p);
+                    User user = p.getBungeePlayer();
+
+                    if (state) userEntersZone(user);
+                    else userLeavesZone(user);
                 })
                 .build();
         zoneManager.addZone(zone);
@@ -55,48 +52,42 @@ public final class HiveManager implements Listener {
         entity.setHelmet(texture);
         entity.setGravity(false);
 
-        ModTransfer.registerChannel("bss:produce", this::finishConversion);
+        UserModTransfer.registerUserChannel("bss:produce", this::finishConversion);
     }
 
-    private void playerEnterZone(Player player) {
-        User user = player.getBungeePlayer();
-
+    private void userEntersZone(User user) {
         if (user.getPollen() <= 0) {
-            Anime.killboardMessage(player, "beeswarm.instantconverter.notenoughtpollen");
+            Utils.sendMessage(user, "beeswarm.instantconverter.notenoughtpollen");
             return;
         }
 
         user.setConverting(true);
-        new ModTransfer()
+        new UserModTransfer()
                 .writeBoolean(true)
-                .send("bss:convert", player);
+                .send("bss:convert", user);
     }
 
-    private void playerLeaveZone(Player player) {
-        User user = player.getBungeePlayer();
-        if (!user.isConverting()) return;
-
-        Anime.killboardMessage(player, "§cКонвертация прекращена.");
+    private void userLeavesZone(User user) {
+        Utils.sendMessage(user, "beeswarm.hive.stopconvert");
 
         user.setConverting(false);
-        new ModTransfer()
+        new UserModTransfer()
                 .writeBoolean(false)
-                .send("bss:convert", player);
+                .send("bss:convert", user);
     }
 
-    public void finishConversion(Player player, ModTransfer data) {
-        User user = player.getBungeePlayer();
+    public void finishConversion(User user, UserModTransfer data) {
         val index = data.readInt();
-        val bee = beeManager.getBee(player, index);
+        val bee = beeManager.getBee(user, index);
 
         if (user.getPollen() == 0) {
             user.setConverting(false);
-            new ModTransfer()
+            new UserModTransfer()
                     .writeBoolean(false)
-                    .send("bss:convert", player);
+                    .send("bss:convert", user);
         }
 
-        var honey = bee.produce(player);
+        var honey = bee.produce(user);
         val pollen = user.getPollen() - honey;
 
         if (pollen < 1) {
@@ -107,4 +98,5 @@ public final class HiveManager implements Listener {
 
         user.setHoney(user.getHoney() + honey);
     }
+
 }

@@ -4,7 +4,6 @@ import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
 import lombok.Getter;
-import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import net.diamondden.api.AsyncPlayerJoinEvent;
@@ -26,9 +25,10 @@ import org.matswuuu.item.craftable.usable.UsableItem;
 import org.matswuuu.mob.enemymob.fieldmob.FieldMobManager;
 import org.matswuuu.structures.WorldsManager;
 import org.matswuuu.user.badge.BadgeManager;
+import org.matswuuu.utils.UserModTransfer;
 import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.utils.annotations.RepeatingTask;
-import org.matswuuu.event.player.PlayerBeeSwarmLoadedEvent;
+import org.matswuuu.event.player.UserBeeSwarmLoadedEvent;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.item.shopitem.ShopItem;
 import org.matswuuu.utils.Utils;
@@ -41,13 +41,25 @@ import java.util.*;
 @Singleton
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor = @__(@Inject))
 public final class UserManager implements Listener {
+
     BeeSwarm beeSwarm;
     WorldsManager worldsManager;
     ItemManager itemManager;
     FieldMobManager fieldMobManager;
     BadgeManager badgeManager;
+
+    @Inject
+    public UserManager(BeeSwarm beeSwarm, WorldsManager worldsManager, ItemManager itemManager, FieldMobManager fieldMobManager, BadgeManager badgeManager) {
+        this.beeSwarm = beeSwarm;
+        this.worldsManager = worldsManager;
+        this.itemManager = itemManager;
+        this.fieldMobManager = fieldMobManager;
+        this.badgeManager = badgeManager;
+
+        UserModTransfer.registerUserChannel("bss:loaded", (u, _) ->
+                new UserBeeSwarmLoadedEvent(u).callEvent());
+    }
 
     @EventHandler(priority = EventPriority.LOWEST)
     public void onAsyncPlayerJoin(AsyncPlayerJoinEvent event) {
@@ -87,12 +99,10 @@ public final class UserManager implements Listener {
     }
 
     @EventHandler
-    public void onPlayerBeeSwarmLoaded(PlayerBeeSwarmLoadedEvent event) {
-        val player = event.getPlayer();
-        User user = player.getBungeePlayer();
-
+    public void onPlayerBeeSwarmLoaded(UserBeeSwarmLoadedEvent event) {
+        val user = event.getUser();
         val items = user.getItems();
-        val itemData = new ModTransfer();
+        val itemData = new UserModTransfer();
         for (val e : items.entrySet()) {
             val item = e.getKey();
             if (!(item instanceof ShopItem) && !(item instanceof Amulet))
@@ -106,10 +116,10 @@ public final class UserManager implements Listener {
                         .writeInt(items.get(item));
         }
 
-        itemData.send("bss:add_items", player);
+        itemData.send("bss:add_items", user);
 
         val stats = user.getStats();
-        val statsData = new ModTransfer();
+        val statsData = new UserModTransfer();
         for (val e : stats.entrySet()) {
             val s = e.getKey();
             statsData.writeInt(s.getIndex())
@@ -117,7 +127,7 @@ public final class UserManager implements Listener {
                     .writeDouble(e.getValue());
         }
 
-        statsData.send("bss:add_stats", player);
+        statsData.send("bss:add_stats", user);
     }
 
     @EventHandler
@@ -139,6 +149,7 @@ public final class UserManager implements Listener {
 
     @RepeatingTask(period = 20)
     public class OverlayUpdater extends BukkitRunnable {
+
         @Override
         public void run() {
             for (val player : Bukkit.getOnlinePlayers()) {
@@ -158,5 +169,7 @@ public final class UserManager implements Listener {
                         .send("bss:update_pollen", player);
             }
         }
+
     }
+
 }

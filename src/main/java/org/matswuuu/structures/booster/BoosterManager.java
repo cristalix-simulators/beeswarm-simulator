@@ -11,9 +11,8 @@ import org.bukkit.event.Listener;
 import org.matswuuu.item.craftable.usable.fieldboost.FieldBoostItem;
 import org.matswuuu.item.craftable.usable.fieldboost.FieldEffectManager;
 import org.matswuuu.utils.annotations.Manager;
-import org.matswuuu.event.structure.PlayerPressStructureEvent;
+import org.matswuuu.event.structure.UserPressStructureEvent;
 import org.matswuuu.field.FieldManager;
-import org.matswuuu.user.User;
 
 import java.util.HashMap;
 import java.util.Random;
@@ -23,16 +22,16 @@ import java.util.Random;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
 public class BoosterManager implements Listener {
+
     FieldManager fieldManager;
     FieldEffectManager fieldEffectManager;
 
     @EventHandler
-    public void onPlayerPressStructure(PlayerPressStructureEvent event) {
+    public void onUserPressStructure(UserPressStructureEvent event) {
         val structure = event.getStructure();
         if (!(structure instanceof Booster booster)) return;
 
-        val player = event.getPlayer();
-        User user = player.getBungeePlayer();
+        val user = event.getUser();
         user.setCooldown(structure.getKey());
 
         val random = new Random();
@@ -44,4 +43,5 @@ public class BoosterManager implements Listener {
         val boost = new FieldBoostItem("", "", "", "", new HashMap<>(), 60 * 15, 1, 1);
         fieldEffectManager.execute(user, field, boost);
     }
+
 }

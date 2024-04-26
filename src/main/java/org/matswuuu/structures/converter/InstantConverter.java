@@ -13,12 +13,14 @@ import java.util.concurrent.TimeUnit;
 
 @Getter
 public class InstantConverter extends Structure {
+
     private InstantConverter(int[] loc) {
         super(loc, 15, TimeUnit.SECONDS);
     }
 
     @GsonDeserializer(clazz = InstantConverter.class, files = {"instantConverter"})
     public static class Deserializer implements JsonDeserializer<InstantConverter> {
+
         @Override
         public InstantConverter deserialize(JsonElement json, Type type,
                                    JsonDeserializationContext context) {
@@ -28,5 +30,7 @@ public class InstantConverter extends Structure {
 
             return new InstantConverter(loc);
         }
+
     }
+
 }

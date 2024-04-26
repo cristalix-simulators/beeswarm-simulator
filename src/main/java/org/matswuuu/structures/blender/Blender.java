@@ -13,12 +13,14 @@ import java.util.concurrent.TimeUnit;
 
 @Getter
 public class Blender extends Structure {
+
     public Blender(int[] loc) {
         super(loc, 5, TimeUnit.SECONDS);
     }
 
     @GsonDeserializer(clazz = Blender.class, files = {"blender"})
     public static class Deserializer implements JsonDeserializer<Blender> {
+
         @Override
         public Blender deserialize(JsonElement json, Type type,
                                             JsonDeserializationContext context) {
@@ -28,5 +30,7 @@ public class Blender extends Structure {
 
             return new Blender(loc);
         }
+
     }
+
 }

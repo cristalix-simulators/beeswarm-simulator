@@ -5,19 +5,19 @@ import com.google.inject.Singleton;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import me.func.mod.Anime;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.matswuuu.user.Stats;
+import org.matswuuu.utils.UserModTransfer;
+import org.matswuuu.utils.Utils;
 import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.effect.Effect;
 import org.matswuuu.effect.EffectContainer;
 import org.matswuuu.effect.EffectManager;
-import org.matswuuu.event.item.PlayerActivateUsableItemEvent;
-import org.matswuuu.event.item.PlayerEffectEndsEvent;
+import org.matswuuu.event.item.UserActivatesUsableItemEvent;
+import org.matswuuu.event.item.UserEffectEndsEvent;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.user.User;
-import ru.cristalix.wada.util.ModTransfer;
 
 import java.util.*;
 
@@ -25,6 +25,7 @@ import java.util.*;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public final class BoostItemManager implements Listener, EffectManager {
+
     List<BoostItem> boostItems;
 
     @Inject
@@ -37,22 +38,22 @@ public final class BoostItemManager implements Listener, EffectManager {
         val effects = user.getEffects();
         val name = effect.getEffectName();
 
-        effects.computeIfPresent(name, (_, v) -> update(v, user));
-        effects.computeIfAbsent(name, _ -> update(new EffectContainer(effect), user));
+        effects.computeIfPresent(name, (_, v) -> update(user, v));
+        effects.computeIfAbsent(name, _ -> update(user, new EffectContainer(effect)));
 
         val amount = effects.get(name).getAmount();
         val duration = effect.getDuration();
 
-        new ModTransfer()
+        new UserModTransfer()
                 .writeString(name)
                 .writeString(name)
                 .writeInt(amount)
                 .writeDouble(duration)
-                .send("bss:add_effect", user.getPlayer());
+                .send("bss:add_effect", user);
     }
 
     @Override
-    public EffectContainer update(EffectContainer container, User user) {
+    public EffectContainer update(User user, EffectContainer container) {
         val effect = container.getEffect();
         container.setTime(System.currentTimeMillis());
 
@@ -66,16 +67,16 @@ public final class BoostItemManager implements Listener, EffectManager {
     }
 
     @Override
-    public void remove(EffectContainer container, User user) {
+    public void remove(User user, EffectContainer container) {
         val effect = container.getEffect();
         updateStats(user, effect.getBuffs(), -1);
 
         val name = effect.getEffectName();
         user.getEffects().remove(name);
 
-        new ModTransfer()
+        new UserModTransfer()
                 .writeString(name)
-                .send("bss:remove_effect", user.getPlayer());
+                .send("bss:remove_effect", user);
     }
 
     private void updateStats(User user, Map<Stats, Double> buffs, int m) {
@@ -84,25 +85,24 @@ public final class BoostItemManager implements Listener, EffectManager {
     }
 
     @EventHandler
-    public void onPlayerActivateUsableItem(PlayerActivateUsableItemEvent event) {
+    public void onUserActivatesUsableItem(UserActivatesUsableItemEvent event) {
         if (!(event.getItem() instanceof BoostItem boostItem)) return;
 
-        val player = event.getPlayer();
-        User user = player.getBungeePlayer();
+        val user = event.getUser();
         val effects = user.getEffects();
 
         val stop = boostItem.getStop();
         for (val i : stop) {
             val container = effects.get(i);
             if (container != null)
-                remove(container, user);
+                remove(user, container);
         }
 
         val itemName = boostItem.getName();
         for (val i : boostItems) {
             if (i.getStop().contains(itemName) &&
                     effects.containsKey(i.getName())) {
-                Anime.killboardMessage(player, "beeswarm.boostitem.parallelusage");
+                Utils.sendMessage(user, "beeswarm.boostitem.parallelusage");
                 return;
             }
         }
@@ -112,13 +112,12 @@ public final class BoostItemManager implements Listener, EffectManager {
     }
 
     @EventHandler
-    public void onPlayerEffectEnds(PlayerEffectEndsEvent event) {
+    public void onUserEffectEnds(UserEffectEndsEvent event) {
         val container = event.getEffectContainer();
         if (container.getClass() != EffectContainer.class) return;
 
-        val player = event.getPlayer();
-        User user = player.getBungeePlayer();
+        val user = event.getUser();
 
-        remove(container, user);
+        remove(user, container);
     }
 }

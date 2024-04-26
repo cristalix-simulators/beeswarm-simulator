@@ -11,6 +11,7 @@ import org.matswuuu.utils.annotations.RepeatingTask;
 @RepeatingTask(period = 20)
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class DayTimeTask extends BukkitRunnable {
+
     boolean wasDay;
 
     @Override
@@ -30,4 +31,5 @@ public class DayTimeTask extends BukkitRunnable {
             new DayTimeChangeEvent(true).callEvent();
         }
     }
+
 }

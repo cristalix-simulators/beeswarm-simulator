@@ -12,12 +12,12 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.inventory.ItemStack;
 import org.matswuuu.event.DayTimeChangeEvent;
-import org.matswuuu.event.mob.PlayerIntersectsEntityBBEvent;
+import org.matswuuu.event.mob.UserIntersectEntityBBEvent;
 import org.matswuuu.field.Field;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.item.ItemManager;
-import org.matswuuu.user.User;
 import org.matswuuu.utils.GsonUtility;
+import org.matswuuu.utils.UserModTransfer;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.utils.annotations.Manager;
 import ru.cristalix.core.item.ItemModifier;
@@ -29,6 +29,7 @@ import java.util.*;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class FireflyManager implements Listener {
+
     Set<UUID> fireflies = new HashSet<>();
     ItemManager itemManager;
     FieldManager fieldManager;
@@ -89,13 +90,11 @@ public class FireflyManager implements Listener {
     }
 
     @EventHandler
-    public void onPlayerIntersectEntityBB(PlayerIntersectsEntityBBEvent event) {
+    public void onUserIntersectEntityBB(UserIntersectEntityBBEvent event) {
         val uuid = event.getMobUuid();
         if (!fireflies.contains(uuid)) return;
 
-        val player = event.getPlayer();
-        User user = player.getBungeePlayer();
-
+        val user = event.getUser();
         val random = new Random();
         val itemEntry = new ArrayList<>(itemReward.entrySet()).get(random.nextInt(itemReward.size()));
         user.changeItemAmount(itemManager.getItem(itemEntry.getKey()), itemEntry.getValue());
@@ -104,7 +103,7 @@ public class FireflyManager implements Listener {
         val radius = (int) Math.sqrt(currentField.getArea().size());
         val blocks = Utils.getRelativeBlocks(mid, radius, 1);
 
-        val outData = new ModTransfer().writeUUID(uuid);
+        val outData = new UserModTransfer().writeUUID(uuid);
         for (val b : blocks)
             outData.writeInt(b.getX())
                     .writeInt(b.getY())
@@ -114,6 +113,6 @@ public class FireflyManager implements Listener {
         outData.writeInt(block.getX())
                 .writeInt(block.getY())
                 .writeInt(block.getZ())
-                .send("bss:move_firefly", player);
+                .send("bss:move_firefly", user);
     }
 }

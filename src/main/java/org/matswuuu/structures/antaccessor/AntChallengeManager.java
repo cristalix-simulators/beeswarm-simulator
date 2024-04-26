@@ -6,19 +6,17 @@ import com.google.inject.Singleton;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import me.func.mod.Anime;
 import net.minecraft.server.v1_12_R1.NBTTagCompound;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
-import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitRunnable;
-import org.matswuuu.event.player.PlayerBeeSwarmLoadedEvent;
-import org.matswuuu.event.player.PlayerCollectPollenEvent;
-import org.matswuuu.event.mob.EnemyMobAttackPlayerEvent;
-import org.matswuuu.event.structure.PlayerPressStructureEvent;
+import org.matswuuu.event.player.UserBeeSwarmLoadedEvent;
+import org.matswuuu.event.player.UserCollectPollenEvent;
+import org.matswuuu.event.mob.EnemyMobAttackUserEvent;
+import org.matswuuu.event.structure.UserPressStructureEvent;
 import org.matswuuu.field.Field;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.item.ItemManager;
@@ -28,6 +26,8 @@ import org.matswuuu.mob.enemymob.ant.Lawnmower;
 import org.matswuuu.structures.WorldsManager;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.GsonUtility;
+import org.matswuuu.utils.UserModTransfer;
+import org.matswuuu.utils.Utils;
 import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import ru.cristalix.core.item.ItemModifier;
@@ -39,6 +39,7 @@ import java.util.*;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class AntChallengeManager implements Listener {
+
     Map<int[], int[]> doors = new HashMap<>();
     Map<Integer, Map<JsonObject, Integer>> antPerRound = new HashMap<>();
     NavigableMap<Integer, String> rewards = new TreeMap<>();
@@ -85,53 +86,51 @@ public class AntChallengeManager implements Listener {
             doors.put(first, opposite);
         }
 
-        ModTransfer.registerChannel("bss:ant_end", this::end);
-        ModTransfer.registerChannel("bss:remove_ant", this::removeAnt);
-        ModTransfer.registerChannel("bss:lawnmower_arrive", this::lawnmowerArrive);
+        UserModTransfer.registerUserChannel("bss:ant_end", this::end);
+        UserModTransfer.registerUserChannel("bss:remove_ant", this::removeAnt);
+        UserModTransfer.registerUserChannel("bss:lawnmower_arrive", this::lawnmowerArrive);
     }
 
     @EventHandler
-    public void onPlayerBeeSwarmLoaded(PlayerBeeSwarmLoadedEvent event) {
-        val player = event.getPlayer();
+    public void onUserBeeSwarmLoaded(UserBeeSwarmLoadedEvent event) {
+        val user = event.getUser();
 
         val field = fieldManager.getField("ant");
         val pos1 = field.getPos1();
         val pos2 = field.getPos2();
 
-        new ModTransfer()
+        new UserModTransfer()
                 .writeInt(pos1[0])
                 .writeInt(pos1[2])
                 .writeInt(pos2[0])
                 .writeInt(pos2[2])
                 .writeInt(pos1[1])
-                .send("bss:ant_field_load", player);
+                .send("bss:ant_field_load", user);
     }
 
     @EventHandler
-    public void onPlayerPressStructure(PlayerPressStructureEvent event) {
+    public void onUserPressStructure(UserPressStructureEvent event) {
         val structure = event.getStructure();
         if (!(structure instanceof AntAccessor)) return;
 
-        val player = event.getPlayer();
-        User user = player.getBungeePlayer();
-
+        val user = event.getUser();
         val items = user.getItems();
         val antPass = itemManager.getItem("ant_pass");
 
         if (!items.containsKey(antPass)) {
-            Anime.killboardMessage(player, "beeswarm.antchallenge.notenoughpasses");
+            Utils.sendMessage(user, "beeswarm.antchallenge.notenoughpasses");
             return;
         }
 
-        start(player);
+        start(user);
 
         user.setCooldown(structure.getKey());
     }
 
     @EventHandler
-    public void onPlayerCollectPollen(PlayerCollectPollenEvent event) {
-        val player = event.getPlayer();
-        val uuid = player.getUniqueId();
+    public void onUserCollectPollen(UserCollectPollenEvent event) {
+        val user = event.getUser();
+        val uuid = user.getUuid();
         val container = active.get(uuid);
         if (container == null) return;
 
@@ -147,45 +146,45 @@ public class AntChallengeManager implements Listener {
             container.setRequired(newRequired);
             container.setCollected(0);
 
-            startNewRound(player);
+            startNewRound(user);
         } else
             container.setCollected((long) (collected + pollen));
     }
 
     @EventHandler
-    public void onEnemyMobAttackPlayer(EnemyMobAttackPlayerEvent event) {
+    public void onEnemyMobAttackUser(EnemyMobAttackUserEvent event) {
         val mob = event.getMob();
         if (!(mob instanceof Ant)) return;
 
-        val player = event.getPlayer();
+        val user = event.getUser();
+        val player = user.getPlayer();
         if (mob.getName().equals("fire_ant"))
             player.setFireTicks(20 * 3);
     }
 
-    private void start(Player player) {
-        active.put(player.getUniqueId(), new AntChallengeInfoContainer());
+    private void start(User user) {
+        active.put(user.getUuid(), new AntChallengeInfoContainer());
 
+        val player = user.getPlayer();
         val mid = antField.getMid().clone().add(0, 1, 0);
         player.teleport(mid);
 
-        new ModTransfer().send("bss:ant_start", player);
-        startNewRound(player);
+        new UserModTransfer().send("bss:ant_start", player);
+        startNewRound(user);
     }
 
-    private void end(Player player, ModTransfer data) {
-        active.remove(player.getUniqueId());
-        worldsManager.teleportToSpawn(player, "start");
+    private void end(User user, UserModTransfer data) {
+        active.remove(user.getUuid());
+        worldsManager.teleportToSpawn(user, "start");
 
-        User user = player.getBungeePlayer();
         val score = data.readInt();
         val amulet = rewards.floorEntry(score).getValue();
 
         amuletManager.createAmulet(amulet, user);
     }
 
-    private void startNewRound(Player player) {
-        User user = player.getBungeePlayer();
-        val container = active.get(player.getUniqueId());
+    private void startNewRound(User user) {
+        val container = active.get(user.getUuid());
         val round = container.getRound();
         val required = container.getRequired();
 
@@ -194,7 +193,7 @@ public class AntChallengeManager implements Listener {
         val mobs = createAnts(round);
         user.getMobs().putAll(mobs);
 
-        val outData = new ModTransfer()
+        val outData = new UserModTransfer()
                 .writeInt(round)
                 .writeLong(required);
 
@@ -220,10 +219,10 @@ public class AntChallengeManager implements Listener {
                     .writeFloat(mob.getHeight());
         }
 
-        outData.send("bss:ant_new_round", player);
+        outData.send("bss:ant_new_round", user);
 
         if (!container.isLawnmowerAlive() && (round >= 8))
-            spawnLawnmower(player);
+            spawnLawnmower(user);
     }
 
     private Map<UUID, Ant> createAnts(int round) {
@@ -240,16 +239,14 @@ public class AntChallengeManager implements Listener {
         return ants;
     }
 
-    private void removeAnt(Player player, ModTransfer data) {
-        User user = player.getBungeePlayer();
+    private void removeAnt(User user, UserModTransfer data) {
         val mobUuid = data.readUUID();
 
         user.getMobs().remove(mobUuid);
     }
 
-    private void spawnLawnmower(Player player) {
-        User user = player.getBungeePlayer();
-        val uuid = player.getUniqueId();
+    private void spawnLawnmower(User user) {
+        val uuid = user.getUuid();
         val container = active.get(uuid);
         val lawnmower = GsonUtility.getGson(GsonUtility.getJsonCache().get("lawnmower").getFirst(), Lawnmower.class);
         val lawnmowerUuid = UUID.randomUUID();
@@ -283,7 +280,7 @@ public class AntChallengeManager implements Listener {
         val baseSpeed = lawnmower.getSpeed();
         val speedMultiplier = container.getRound() / 15;
 
-        new ModTransfer()
+        new UserModTransfer()
                 .writeUUID(lawnmowerUuid)
                 .writeItem(texture)
                 .writeDouble(baseSpeed + baseSpeed * speedMultiplier)
@@ -295,21 +292,22 @@ public class AntChallengeManager implements Listener {
                 .writeInt(l2[0])
                 .writeInt(l2[1])
                 .writeInt(l2[2])
-                .send("bss:spawn_lawnmower", player);
+                .send("bss:spawn_lawnmower", user);
     }
 
-    private void lawnmowerArrive(Player player, ModTransfer data) {
-        val uuid = player.getUniqueId();
+    private void lawnmowerArrive(User user, UserModTransfer data) {
+        val uuid = user.getUuid();
         if (!active.containsKey(uuid)) return;
 
         val container = active.get(uuid);
 
         container.setLawnmowerAlive(false);
-        spawnLawnmower(player);
+        spawnLawnmower(user);
     }
 
     @RepeatingTask(period = 20)
     public class AntUpdater extends BukkitRunnable {
+
         @Override
         public void run() {
             for (val e : new HashMap<>(active).entrySet()) {
@@ -319,5 +317,7 @@ public class AntChallengeManager implements Listener {
                         .send("bss:ant_update", Bukkit.getPlayer(e.getKey()));
             }
         }
+
     }
+
 }

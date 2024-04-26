@@ -5,16 +5,15 @@ import com.google.inject.Singleton;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.matswuuu.event.player.PlayerBeeSwarmLoadedEvent;
+import org.matswuuu.event.player.UserBeeSwarmLoadedEvent;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.GsonUtility;
+import org.matswuuu.utils.UserModTransfer;
 import org.matswuuu.utils.annotations.Manager;
 import ru.cristalix.core.i18n.I18n;
-import ru.cristalix.wada.util.ModTransfer;
 
 import java.util.*;
 
@@ -22,6 +21,7 @@ import java.util.*;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class BadgeManager implements Listener {
+
     Map<String, Badge> badges = new HashMap<>();
     ItemManager itemManager;
 
@@ -33,8 +33,8 @@ public class BadgeManager implements Listener {
         for (val g : gsonList)
             badges.put(g.name(), g);
 
-        ModTransfer.registerChannel("bss:request_badges", this::updateBadges);
-        ModTransfer.registerChannel("bss:reward_badge", this::reward);
+        UserModTransfer.registerUserChannel("bss:request_badges", this::updateBadges);
+        UserModTransfer.registerUserChannel("bss:reward_badge", this::reward);
     }
 
     public Map<String, BadgeLevel> createBadges() {
@@ -50,10 +50,8 @@ public class BadgeManager implements Listener {
         return map;
     }
 
-    private void updateBadges(Player player, ModTransfer data) {
-        User user = player.getBungeePlayer();
-
-        val outData = new ModTransfer();
+    private void updateBadges(User user, UserModTransfer data) {
+        val outData = new UserModTransfer();
         for (val e : user.getBadges().entrySet()) {
             val name = e.getKey();
             val level = e.getValue();
@@ -65,11 +63,10 @@ public class BadgeManager implements Listener {
                     .writeDouble(level.getCompleted().getSecond().getSecond());
         }
 
-        outData.send("bss:open_badge_menu", player);
+        outData.send("bss:open_badge_menu", user);
     }
 
-    private void reward(Player player, ModTransfer data) {
-        User user = player.getBungeePlayer();
+    private void reward(User user, UserModTransfer data) {
         val userBadges = user.getBadges();
         val name = data.readString();
         val currentLevel = userBadges.get(name);
@@ -92,19 +89,19 @@ public class BadgeManager implements Listener {
 
         val nextIndex = currentIndex + 1;
         if (nextIndex == levels.size()) {
-            new ModTransfer()
+            new UserModTransfer()
                     .writeString(name)
-                    .send("bss:complete_badge", player);
+                    .send("bss:complete_badge", user);
         } else {
             val nextLevel = GsonUtility.getGson(levels.get(nextIndex), BadgeLevel.class);
             user.getBadges().put(name, nextLevel);
 
-            addBadge(name, nextLevel).send("bss:next_badge", player);
+            addBadge(name, nextLevel).send("bss:next_badge", user);
         }
     }
 
-    private ModTransfer addBadge(String name, BadgeLevel badgeLevel) {
-        val outData = new ModTransfer();
+    private UserModTransfer addBadge(String name, BadgeLevel badgeLevel) {
+        val outData = new UserModTransfer();
         val badge = badges.get(name);
 
         val levels = badge.levels();
@@ -134,14 +131,13 @@ public class BadgeManager implements Listener {
     }
 
     @EventHandler
-    public void onPlayerBeeSwarmLoaded(PlayerBeeSwarmLoadedEvent event) {
-        val player = event.getPlayer();
-        User user = player.getBungeePlayer();
+    public void onUserBeeSwarmLoaded(UserBeeSwarmLoadedEvent event) {
+        val user = event.getUser();
 
-        val outData = new ModTransfer();
+        val outData = new UserModTransfer();
         for (val e : user.getBadges().entrySet())
             outData.getBuffer().writeBytes(addBadge(e.getKey(), e.getValue()).getBuffer());
 
-        outData.send("bss:add_badges", player);
+        outData.send("bss:add_badges", user);
     }
 }

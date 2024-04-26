@@ -5,19 +5,16 @@ import com.google.inject.Singleton;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import net.minecraft.server.v1_12_R1.NBTTagCompound;
 import org.bukkit.Bukkit;
-import org.bukkit.Material;
 import org.bukkit.entity.Player;
-import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.event.mob.EventMobDefeatedEvent;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.user.User;
+import org.matswuuu.utils.UserModTransfer;
+import org.matswuuu.utils.Utils;
 import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.utils.annotations.RepeatingTask;
-import ru.cristalix.core.item.ItemModifier;
-import ru.cristalix.wada.util.ModTransfer;
 
 import java.util.*;
 
@@ -25,6 +22,7 @@ import java.util.*;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class EventMobManager {
+
     Map<UUID, EventMob> eventMobs = new HashMap<>();
     ItemManager itemManager;
 
@@ -32,8 +30,8 @@ public class EventMobManager {
     public EventMobManager(ItemManager itemManager) {
         this.itemManager = itemManager;
 
-        ModTransfer.registerChannel("bss:event_rem_target", this::removeTargetLocation);
-        ModTransfer.registerChannel("bss:event_damage", this::updateEventMobHealth);
+        UserModTransfer.registerPlayerChannel("bss:event_rem_target", this::removeTargetLocation);
+        UserModTransfer.registerPlayerChannel("bss:event_damage", this::updateEventMobHealth);
     }
 
     public EventMob getMob(UUID uuid) {
@@ -45,17 +43,11 @@ public class EventMobManager {
     }
 
     public void spawnEventMob(EventMob mob, Collection<? extends Player> players) {
-        val nbt = new NBTTagCompound();
-        nbt.setString("beeswarm", mob.getName());
-        val texture = ItemModifier
-                .modifier(new ItemStack(Material.GOLD_BLOCK))
-                .nbt(nbt)
-                .get();
-
+        val texture = Utils.getTexturedItemStack(mob.getName());
         val field = mob.getField();
         val mid = field.getMid();
 
-        new ModTransfer()
+        new UserModTransfer()
                 .writeUUID(mob.getUuid())
                 .writeString(field.getWorld())
                 .writeItem(texture)
@@ -68,7 +60,7 @@ public class EventMobManager {
                 .writeInt(mid.getBlockY())
                 .writeInt(mid.getBlockZ())
                 .writeBoolean(mob.isGifted())
-                .send("bss:spawn_event_mob", players);
+                .sendToPlayers("bss:spawn_event_mob", players);
     }
 
     public void addTargetLocation(UUID uuid, Collection<? extends Player> players) {
@@ -76,19 +68,19 @@ public class EventMobManager {
         val targetLocation = mob.getField().getRandomFlowerBlock();
         mob.setTargetLocation(targetLocation);
 
-        new ModTransfer()
+        new UserModTransfer()
                 .writeUUID(uuid)
                 .writeInt(targetLocation.getX())
                 .writeInt(targetLocation.getY())
                 .writeInt(targetLocation.getZ())
-                .send("bss:event_add_target", players);
+                .sendToPlayers("bss:event_add_target", players);
     }
 
     public void updateTargetLocation(UUID uuid, Player player) {
         val mob = eventMobs.get(uuid);
         val targetLocation = mob.getTargetLocation();
 
-        new ModTransfer()
+        new UserModTransfer()
                 .writeUUID(uuid)
                 .writeInt(targetLocation.getX())
                 .writeInt(targetLocation.getY())
@@ -96,7 +88,7 @@ public class EventMobManager {
                 .send("bss:event_add_target", player);
     }
 
-    private void removeTargetLocation(Player player, ModTransfer data) {
+    private void removeTargetLocation(Player player, UserModTransfer data) {
         val uuid = data.readUUID();
         val x = data.readInt();
         val y = data.readInt();
@@ -114,8 +106,7 @@ public class EventMobManager {
     public int countMobHealth() {
         var health = 2_000;
 
-        val players = Bukkit.getOnlinePlayers();
-        for (val p : players) {
+        for (val p : Bukkit.getOnlinePlayers()) {
             User user = p.getBungeePlayer();
             val bees = user.getBees();
 
@@ -130,7 +121,7 @@ public class EventMobManager {
         return health;
     }
 
-    private void updateEventMobHealth(Player player, ModTransfer data) {
+    private void updateEventMobHealth(Player player, UserModTransfer data) {
         val uuid = data.readUUID();
         val damage = data.readInt();
 
@@ -144,7 +135,7 @@ public class EventMobManager {
         val uuid = mob.getUuid();
         eventMobs.remove(uuid);
 
-        new ModTransfer()
+        new UserModTransfer()
                 .writeUUID(uuid)
                 .send("bss:remove_event_mob");
     }
@@ -186,10 +177,11 @@ public class EventMobManager {
         @Override
         public void run() {
             for (val e : eventMobs.entrySet())
-                new ModTransfer()
+                new UserModTransfer()
                         .writeUUID(e.getKey())
                         .writeInt(e.getValue().getHealth())
                         .send("bss:event_health");
         }
     }
+
 }

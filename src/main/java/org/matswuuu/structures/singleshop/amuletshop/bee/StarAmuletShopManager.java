@@ -6,14 +6,13 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import me.func.mod.Anime;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.matswuuu.utils.Utils;
 import org.matswuuu.utils.annotations.Manager;
-import org.matswuuu.event.structure.PlayerPressStructureEvent;
+import org.matswuuu.event.structure.UserPressStructureEvent;
 import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.item.amulet.AmuletManager;
-import org.matswuuu.user.User;
 
 @Manager
 @Singleton
@@ -23,21 +22,21 @@ public final class StarAmuletShopManager implements Listener {
     AmuletManager amuletManager;
 
     @EventHandler
-    public void onPlayerPressStructure(PlayerPressStructureEvent event) {
+    public void onUserPressStructure(UserPressStructureEvent event) {
         if (!(event.getStructure() instanceof StarAmuletShop shop)) return;
 
-        val player = event.getPlayer();
-        User user = player.getBungeePlayer();
+        val user = event.getUser();
         val giftedBeesAmount = user.getBees().values().stream()
                 .filter(Bee::isGifted)
                 .toList()
                 .size();
 
         if (giftedBeesAmount < shop.getGiftedBeesRequired()) {
-            Anime.killboardMessage(player, "beeswarm.singleshop.star.notenoughgiftedbees");
+            Utils.sendMessage(user, "beeswarm.singleshop.star.notenoughgiftedbees");
             return;
         }
 
         amuletManager.createAmulet(shop.getItem(), user);
     }
+
 }

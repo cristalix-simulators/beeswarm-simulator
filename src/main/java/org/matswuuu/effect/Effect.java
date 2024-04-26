@@ -6,6 +6,7 @@ import java.util.EnumMap;
 import java.util.Map;
 
 public interface Effect {
+
     String effectName = "";
     Map<Stats, Double> buffs = new EnumMap<>(Stats.class);
     double duration = 0;
@@ -26,4 +27,5 @@ public interface Effect {
     default int getMax() {
         return max;
     }
+
 }

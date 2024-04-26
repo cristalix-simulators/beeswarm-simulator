@@ -11,12 +11,14 @@ import org.matswuuu.utils.annotations.GsonDeserializer;
 import java.lang.reflect.Type;
 
 public final class Gumdrops extends AbstractItem implements RepeatableUsableItem {
+
     public Gumdrops(String name, String localizedName, String description, String wordDescription) {
         super(name, localizedName, description, wordDescription);
     }
 
     @GsonDeserializer(clazz = Gumdrops.class, files = {"gumdrops"})
     public static class Deserializer implements JsonDeserializer<Gumdrops> {
+
         @Override
         public Gumdrops deserialize(JsonElement json, Type type,
                                           JsonDeserializationContext context) {
@@ -29,5 +31,7 @@ public final class Gumdrops extends AbstractItem implements RepeatableUsableItem
 
             return new Gumdrops(name, localizedName, description, wordDescription);
         }
+
     }
+
 }

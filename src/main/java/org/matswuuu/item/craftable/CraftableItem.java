@@ -17,6 +17,7 @@ import java.util.Map;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class CraftableItem extends AbstractItem {
+
     Map<String, Integer> cost;
 
     public CraftableItem(String name, String localizedName, String description, String wordDescription,
@@ -27,6 +28,7 @@ public class CraftableItem extends AbstractItem {
 
     @GsonDeserializer(clazz = CraftableItem.class, files = {"craftableItem"})
     public static class Deserializer implements JsonDeserializer<CraftableItem> {
+        
         @Override
         public CraftableItem deserialize(JsonElement json, Type type,
                                          JsonDeserializationContext context) {
@@ -41,5 +43,7 @@ public class CraftableItem extends AbstractItem {
 
             return new CraftableItem(name, localizedName, description, wordDescription, cost);
         }
+
     }
+
 }

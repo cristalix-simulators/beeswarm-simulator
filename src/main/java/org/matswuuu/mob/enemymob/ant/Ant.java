@@ -10,6 +10,7 @@ import org.matswuuu.utils.annotations.GsonDeserializer;
 import java.lang.reflect.Type;
 
 public class Ant extends EnemyMob {
+
     public Ant(String name, String localizedName, String description, int maxHealth, int damage, int despawnRadius,
                double speed, float width, float height) {
         super(name, localizedName, description, maxHealth, damage, despawnRadius, speed, width, height);
@@ -17,6 +18,7 @@ public class Ant extends EnemyMob {
 
     @GsonDeserializer(clazz = Ant.class, files = {"ant"})
     public static class Deserializer implements JsonDeserializer<Ant> {
+
         @Override
         public Ant deserialize(JsonElement json, Type type,
                                          JsonDeserializationContext context) {
@@ -35,5 +37,7 @@ public class Ant extends EnemyMob {
             return new Ant(name, localizedName, description, maxHealth, damage, despawnRadius,
                     speed, width, height);
         }
+
     }
+
 }

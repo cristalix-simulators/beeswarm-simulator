@@ -9,11 +9,10 @@ import lombok.val;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.matswuuu.utils.annotations.Manager;
-import org.matswuuu.event.item.PlayerActivateUsableItemEvent;
+import org.matswuuu.event.item.UserActivatesUsableItemEvent;
 import org.matswuuu.field.Field;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.item.craftable.usable.fieldboost.FieldEffectManager;
-import org.matswuuu.user.User;
 
 import java.util.Random;
 
@@ -22,17 +21,16 @@ import java.util.Random;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
 public final class DiceItemManager implements Listener {
+
     FieldManager fieldManager;
     FieldEffectManager fieldEffectManager;
 
     @EventHandler
-    public void onPlayerActivateUsableItem(PlayerActivateUsableItemEvent event) {
+    public void onUserActivatesUsableItem(UserActivatesUsableItemEvent event) {
         val item = event.getItem();
         if (!(item instanceof DiceItem diceItem)) return;
 
-        val player = event.getPlayer();
-        User user = player.getBungeePlayer();
-
+        val user = event.getUser();
         val random = new Random();
         val fields = fieldManager.getFields().values().toArray();
         val field = (Field) fields[random.nextInt(fields.length)];
@@ -40,4 +38,5 @@ public final class DiceItemManager implements Listener {
         fieldEffectManager.execute(user, field, diceItem);
         user.changeItemAmount(diceItem, -1);
     }
+
 }

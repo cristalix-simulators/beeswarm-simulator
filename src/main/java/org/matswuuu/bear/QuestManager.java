@@ -10,11 +10,11 @@ import org.bukkit.entity.Player;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.GsonUtility;
+import org.matswuuu.utils.UserModTransfer;
 import org.matswuuu.utils.annotations.Manager;
 import ru.cristalix.core.i18n.I18n;
 import ru.cristalix.wada.Wada;
 import ru.cristalix.wada.module.dialog.IDialogModule;
-import ru.cristalix.wada.util.ModTransfer;
 
 import java.util.ArrayList;
 
@@ -30,11 +30,11 @@ public class QuestManager {
     public QuestManager(ItemManager itemManager) {
         this.itemManager = itemManager;
 
-        ModTransfer.registerChannel("bss:request_quests", this::updateQuests);
+        UserModTransfer.registerUserChannel("bss:request_quests", this::updateQuests);
     }
 
-    private void addQuest(Quest quest, Player player) {
-        val outData = new ModTransfer()
+    private void addQuest(User user, Quest quest) {
+        val outData = new UserModTransfer()
                 .writeString(quest.getName())
                 .writeString(quest.getLocalizedName());
 
@@ -55,14 +55,12 @@ public class QuestManager {
             }
         }
 
-        outData.send("bss:add_quest", player);
+        outData.send("bss:add_quest", user);
     }
 
-    private void updateQuests(Player player, ModTransfer data) {
-        User user = player.getBungeePlayer();
-
+    private void updateQuests(User user, UserModTransfer data) {
         for (val quest : user.getQuests().values()) {
-            val outData = new ModTransfer().writeString(quest.getName());
+            val outData = new UserModTransfer().writeString(quest.getName());
 
             for (val e : quest.getCompleted().entrySet()) {
                 int i = 0;
@@ -74,20 +72,19 @@ public class QuestManager {
                 }
             }
 
-            outData.send("bss:update_quest", player);
+            outData.send("bss:update_quest", user);
         }
 
-        new ModTransfer().send("bss:open_quest_menu", player);
+        new UserModTransfer().send("bss:open_quest_menu", user);
     }
 
-    private void removeQuest(Player player, Quest quest) {
-        new ModTransfer()
+    private void removeQuest(User user, Quest quest) {
+        new UserModTransfer()
                 .writeString(quest.getName())
-                .send("bss:remove_quest", player);
+                .send("bss:remove_quest", user);
     }
 
-    public void startQuest(Player player, Bear bear, int index) {
-        User user = player.getBungeePlayer();
+    public void startQuest(User user, Bear bear, int index) {
         val quests = new ArrayList<>(bear.quests().values());
         val quest = GsonUtility.getGson(quests.get(index), Quest.class);
 
@@ -97,17 +94,15 @@ public class QuestManager {
                 .delayBeforeAnswer(0)
                 .addDialog("\uE09A", quest.getStart())
                 .build()
-                .send(player);
+                .send(user.getPlayer());
 
         val bearName = bear.name();
         user.getQuests().put(bearName, quest);
 
-        addQuest(quest, player);
+        addQuest(user, quest);
     }
 
-    public void endQuest(Player player, Quest quest) {
-        User user = player.getBungeePlayer();
-
+    public void endQuest(User user, Quest quest) {
         user.changeHoneyAmount(quest.getHoneyReward());
         for (val e : quest.getItemReward().entrySet())
             user.changeItemAmount(itemManager.getItem(e.getKey()), e.getValue());
@@ -118,10 +113,10 @@ public class QuestManager {
                 .delayBeforeAnswer(0)
                 .addDialog("\uE09A", quest.getCompletion())
                 .build()
-                .send(player);
+                .send(user.getPlayer());
 
         quest.setState(Quest.State.FINISHED);
-        removeQuest(player, quest);
+        removeQuest(user, quest);
     }
 
     public void showDuring(Player player, Quest quest) {

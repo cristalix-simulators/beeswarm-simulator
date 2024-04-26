@@ -17,8 +17,8 @@ import java.util.*;
 @RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class Field {
-    Map<UUID, Double> boostPercent = new HashMap<>();
 
+    Map<UUID, Double> boostPercent = new HashMap<>();
     String name;
     String localizedName;
     FieldColor fieldColor;
@@ -66,6 +66,7 @@ public class Field {
 
     @GsonDeserializer(clazz = Field.class, files = {"fields"})
     public static class Deserializer implements JsonDeserializer<Field> {
+
         @Override
         public Field deserialize(JsonElement json, Type type,
                                          JsonDeserializationContext context) {
@@ -93,5 +94,7 @@ public class Field {
 
             return new Field(name, localizedName, fieldColor, world, pos1, pos2, value, colors, mobs);
         }
+
     }
+
 }

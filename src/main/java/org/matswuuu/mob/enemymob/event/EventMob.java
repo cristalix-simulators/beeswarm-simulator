@@ -17,6 +17,7 @@ import java.util.UUID;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public abstract class EventMob extends EnemyMob {
+
     final Map<UUID, Integer> attackers = new HashMap<>();
     final boolean gifted = 5 <= new Random().nextInt(100);
 
@@ -29,4 +30,5 @@ public abstract class EventMob extends EnemyMob {
         super(name, localizedName, description, maxHealth, damage, despawnRadius, speed, width, height);
         this.health = maxHealth;
     }
+
 }

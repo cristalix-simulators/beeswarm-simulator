@@ -1,15 +1,16 @@
-package org.matswuuu.command;
+package org.matswuuu.command.admin;
 
-import com.google.gson.Gson;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import org.bukkit.command.CommandSender;
+import org.matswuuu.command.AbstractUserCommand;
+import org.matswuuu.command.CommandHandler;
+import org.matswuuu.command.CommandPermission;
 import org.matswuuu.hive.bee.abilities.AbilityManager;
-import org.matswuuu.item.base.egg.EggManager;
 import org.matswuuu.user.User;
-import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.annotations.Manager;
 
 import java.util.concurrent.TimeUnit;
@@ -29,17 +30,17 @@ public class CreateAbilityTokenCommand extends AbstractUserCommand {
     }
 
     @Override
-    boolean execute(User user, String s, String[] args) {
-        val bee = user.getBees().get(Integer.parseInt(args[2]));
+    public boolean execute(CommandSender sender, User target, String[] args) {
+        val bee = target.getBees().get(Integer.parseInt(args[2]));
         if (bee == null)
             throw new IllegalArgumentException("Bee is null");
+        System.out.println(bee.getAbilities());
         val ability = bee.getAbilities().get(args[1]);
         if (ability == null)
             throw new IllegalArgumentException("Ability not found");
 
-        abilityManager.createToken(bee, user, ability);
+        abilityManager.createToken(bee, target, ability);
 
         return true;
     }
-
 }

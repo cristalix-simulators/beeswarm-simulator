@@ -29,6 +29,7 @@ public final class AmuletShop extends Structure {
 
     @GsonDeserializer(clazz = AmuletShop.class, files = {"amuletShop"})
     public static class Deserializer implements JsonDeserializer<AmuletShop> {
+
         @Override
         public AmuletShop deserialize(JsonElement json, Type type,
                                       JsonDeserializationContext context) {
@@ -41,5 +42,7 @@ public final class AmuletShop extends Structure {
 
             return new AmuletShop(loc, item, priceItem, amount);
         }
+
     }
+
 }

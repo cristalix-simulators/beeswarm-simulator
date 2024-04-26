@@ -5,7 +5,6 @@ import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.util.*;
 
 import java.util.Map;
-import java.util.UUID;
 
 public class SingleShopScreen extends GuiScreen {
 

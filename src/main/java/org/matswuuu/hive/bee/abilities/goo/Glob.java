@@ -6,7 +6,6 @@ import com.google.gson.JsonElement;
 import lombok.val;
 import org.bukkit.inventory.ItemStack;
 import org.matswuuu.hive.bee.abilities.AbstractAbility;
-import org.matswuuu.hive.bee.abilities.tokenlink.TokenLink;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.utils.annotations.GsonDeserializer;
 

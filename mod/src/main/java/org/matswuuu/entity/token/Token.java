@@ -5,7 +5,6 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import lombok.var;
 import org.matswuuu.entity.AbstractEntity;
 import ru.cristalix.enginex.util.ModTransfer;
 

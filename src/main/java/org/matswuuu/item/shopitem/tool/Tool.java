@@ -24,6 +24,7 @@ import java.util.*;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class Tool extends ShopItem {
+
     int patches;
     int pollen;
     Pattern pattern;
@@ -50,6 +51,7 @@ public class Tool extends ShopItem {
 
     @GsonDeserializer(clazz = Tool.class, files = {"tool"})
     public static class Deserializer implements JsonDeserializer<Tool> {
+
         @Override
         public Tool deserialize(JsonElement json, Type type,
                                 JsonDeserializationContext context) {
@@ -74,5 +76,7 @@ public class Tool extends ShopItem {
             return new Tool(name, localizedName, description, wordDescription,
                     shop, price, cost, buffs, patches, pollen, pattern, cooldown);
         }
+
     }
+
 }

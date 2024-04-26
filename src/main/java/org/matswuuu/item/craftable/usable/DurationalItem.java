@@ -10,6 +10,7 @@ import java.util.Map;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public abstract class DurationalItem extends CraftableItem {
+
     double duration;
 
     public DurationalItem(String name, String localizedName, String description, String wordDescription,
@@ -17,4 +18,5 @@ public abstract class DurationalItem extends CraftableItem {
         super(name, localizedName, description, wordDescription, cost);
         this.duration = duration;
     }
+
 }

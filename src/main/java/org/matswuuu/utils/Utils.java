@@ -2,11 +2,13 @@ package org.matswuuu.utils;
 
 import lombok.experimental.UtilityClass;
 import lombok.val;
+import me.func.mod.Anime;
 import net.minecraft.server.v1_12_R1.NBTTagCompound;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.inventory.ItemStack;
+import org.matswuuu.user.User;
 import ru.cristalix.core.item.ItemModifier;
 
 import java.util.*;
@@ -76,5 +78,9 @@ public class Utils {
                 .modifier(new ItemStack(Material.STONE))
                 .nbt(nbt)
                 .get();
+    }
+
+    public void sendMessage(User user, String message) {
+        Anime.killboardMessage(user.getPlayer(), message);
     }
 }

@@ -2,7 +2,6 @@ package org.matswuuu.command;
 
 import lombok.val;
 import org.bukkit.Bukkit;
-import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.matswuuu.user.User;
 
@@ -12,19 +11,21 @@ public abstract class AbstractUserCommand extends AbstractCommand {
 
     public AbstractUserCommand(String name, long cooldown, TimeUnit timeUnit, CommandHandler handler) {
         super(name, cooldown, timeUnit, handler);
+        this.usageMessage += "<player> ";
     }
 
     public AbstractUserCommand(String name, long cooldown, TimeUnit timeUnit,
                                CommandHandler handler, String permission) {
-        super(name, cooldown, timeUnit, handler, permission);
+        this(name, cooldown, timeUnit, handler);
+        this.permission = permission;
     }
 
     public AbstractUserCommand(String name, long cooldown, TimeUnit timeUnit,
                                CommandHandler handler, CommandPermission commandPermission) {
-        super(name, cooldown, timeUnit, handler, commandPermission.getPermission());
+        this(name, cooldown, timeUnit, handler, commandPermission.getPermission());
     }
 
-    abstract boolean execute(CommandSender sender, User target, String[] args);
+    public abstract boolean execute(CommandSender sender, User target, String[] args);
 
     @Override
     public boolean execute(CommandSender commandSender, String[] args) {

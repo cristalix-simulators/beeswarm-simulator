@@ -12,6 +12,7 @@ import java.util.Map;
 @Getter
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
 public abstract class AbstractBoostAbility extends AbstractAbility implements Effect {
+
     String name;
     Map<Stats, Double> buffs;
     double duration;
@@ -25,4 +26,5 @@ public abstract class AbstractBoostAbility extends AbstractAbility implements Ef
         this.duration = duration;
         this.max = max;
     }
+
 }

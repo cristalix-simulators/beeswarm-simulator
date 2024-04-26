@@ -3,20 +3,22 @@ package org.matswuuu.mob;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.val;
-import org.matswuuu.event.mob.PlayerIntersectsEntityBBEvent;
+import org.matswuuu.event.mob.UserIntersectEntityBBEvent;
+import org.matswuuu.utils.UserModTransfer;
 import org.matswuuu.utils.annotations.Manager;
-import ru.cristalix.wada.util.ModTransfer;
 
 @Manager
 @Singleton
 public class MobManager {
+
     @Inject
     public MobManager() {
-        ModTransfer.registerChannel("bss:bb_intersects", (p, data) -> {
+        UserModTransfer.registerUserChannel("bss:bb_intersects", (u, data) -> {
             val uuid = data.readUUID();
             val state = data.readBoolean();
 
-            new PlayerIntersectsEntityBBEvent(p, uuid, state).callEvent();
+            new UserIntersectEntityBBEvent(u, uuid, state).callEvent();
         });
     }
+
 }

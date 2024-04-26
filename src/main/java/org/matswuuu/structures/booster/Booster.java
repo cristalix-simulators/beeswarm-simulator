@@ -18,6 +18,7 @@ import java.util.concurrent.TimeUnit;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class Booster extends Structure {
+
     Field.FieldColor color;
 
     private Booster(int[] loc, Field.FieldColor color) {
@@ -27,6 +28,7 @@ public class Booster extends Structure {
 
     @GsonDeserializer(clazz = Booster.class, files = {"booster"})
     public static class Deserializer implements JsonDeserializer<Booster> {
+
         @Override
         public Booster deserialize(JsonElement json, Type type,
                                    JsonDeserializationContext context) {
@@ -38,5 +40,7 @@ public class Booster extends Structure {
 
             return new Booster(loc, color);
         }
+
     }
+
 }

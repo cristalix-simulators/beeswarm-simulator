@@ -11,12 +11,14 @@ import org.matswuuu.utils.annotations.GsonDeserializer;
 import java.lang.reflect.Type;
 
 public final class MicroConverter extends AbstractItem implements UsableItem {
+
     public MicroConverter(String name, String localizedName, String description, String wordDescription) {
         super(name, localizedName, description, wordDescription);
     }
 
     @GsonDeserializer(clazz = MicroConverter.class, files = {"microConverter"})
     public static class Deserializer implements JsonDeserializer<MicroConverter> {
+
         @Override
         public MicroConverter deserialize(JsonElement json, Type type,
                                    JsonDeserializationContext context) {
@@ -29,5 +31,7 @@ public final class MicroConverter extends AbstractItem implements UsableItem {
 
             return new MicroConverter(name, localizedName, description, wordDescription);
         }
+
     }
+
 }

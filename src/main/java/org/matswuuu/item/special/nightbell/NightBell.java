@@ -11,12 +11,14 @@ import org.matswuuu.utils.annotations.GsonDeserializer;
 import java.lang.reflect.Type;
 
 public final class NightBell extends AbstractItem implements UsableItem {
+
     public NightBell(String name, String localizedName, String description, String wordDescription) {
         super(name, localizedName, description, wordDescription);
     }
 
     @GsonDeserializer(clazz = NightBell.class, files = {"nightBell"})
     public static class Deserializer implements JsonDeserializer<NightBell> {
+
         @Override
         public NightBell deserialize(JsonElement json, Type type,
                                      JsonDeserializationContext context) {
@@ -29,5 +31,7 @@ public final class NightBell extends AbstractItem implements UsableItem {
 
             return new NightBell(name, localizedName, description, wordDescription);
         }
+
     }
+
 }

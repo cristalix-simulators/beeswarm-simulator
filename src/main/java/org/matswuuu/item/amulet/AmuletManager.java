@@ -8,9 +8,9 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import me.func.mod.Anime;
 import org.apache.commons.io.FileUtils;
 import org.matswuuu.BeeSwarm;
+import org.matswuuu.utils.UserModTransfer;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.item.ItemManager;
@@ -18,7 +18,6 @@ import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
 import org.matswuuu.user.UserManager;
 import org.matswuuu.utils.GsonUtility;
-import ru.cristalix.wada.util.ModTransfer;
 
 import java.io.File;
 import java.util.*;
@@ -29,6 +28,7 @@ import java.util.concurrent.TimeUnit;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public final class AmuletManager {
+
     UserManager userManager;
     ItemManager itemManager;
 
@@ -45,17 +45,16 @@ public final class AmuletManager {
         for (val file : files)
             GsonUtility.loadCacheJson(file);
 
-        ModTransfer.registerChannel("bss:amulet_confirm", (p, data) -> {
-            User user = p.getBungeePlayer();
-            val uuid = p.getUniqueId();
+        UserModTransfer.registerUserChannel("bss:amulet_confirm", (u, data) -> {
+            val uuid = u.getUuid();
             val amulet = newAmuletsCache.getIfPresent(uuid);
 
-            equipAmulet(data.readString(), amulet, user);
+            equipAmulet(data.readString(), amulet, u);
             newAmuletsCache.invalidate(uuid);
         });
 
-        ModTransfer.registerChannel("bss:amulet_decline", (p, _) ->
-                newAmuletsCache.invalidate(p.getUniqueId()));
+        UserModTransfer.registerUserChannel("bss:amulet_decline", (u, _) ->
+                newAmuletsCache.invalidate(u.getUuid()));
     }
 
     public void createAmulet(String name, User user) {
@@ -77,19 +76,17 @@ public final class AmuletManager {
         val previousBuffs = getBuffsString(previousAmulet.getBuffs());
         val newBuffs = getBuffsString(amulet.getBuffs());
 
-        new ModTransfer()
+        new UserModTransfer()
                 .writeString(amulet.getAmuletType())
                 .writeString(amulet.getLocalizedName())
                 .writeString(previousBuffs)
                 .writeString(newBuffs)
-                .send("bss:amulet_menu", user.getPlayer());
+                .send("bss:amulet_menu", user);
     }
 
     private String getBuffsString(Map<Stats, Double> buffs) {
         val builder = new StringBuilder();
-        val entries = buffs.entrySet();
-
-        for (val b : entries)
+        for (val b : buffs.entrySet())
             builder.append("§a")
                     .append(b.getKey().getName())
                     .append(" §c")
@@ -110,18 +107,17 @@ public final class AmuletManager {
 
         val texture = Utils.getTexturedItemStack(amulet.getName());
 
-        val player = user.getPlayer();
-        new ModTransfer()
+        new UserModTransfer()
                 .writeString(amuletType)
                 .writeItem(texture)
-                .send("bss:equip_amulet", player);
+                .send("bss:equip_amulet", user);
 
-        Anime.killboardMessage(player, "beeswarm.amulet.playerquipedamulet");
+        Utils.sendMessage(user, "beeswarm.amulet.playerquipedamulet");
     }
 
     private void updateStats(User user, Map<Stats, Double> buffs, int m) {
-        val entries = buffs.entrySet();
-        for (val e : entries)
+        for (val e : buffs.entrySet())
             user.changeStats(e.getKey(), e.getValue() * m);
     }
+
 }

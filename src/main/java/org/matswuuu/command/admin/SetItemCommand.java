@@ -1,10 +1,14 @@
-package org.matswuuu.command;
+package org.matswuuu.command.admin;
 
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import org.bukkit.command.CommandSender;
+import org.matswuuu.command.AbstractUserCommand;
+import org.matswuuu.command.CommandHandler;
+import org.matswuuu.command.CommandPermission;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.annotations.Manager;
@@ -26,12 +30,12 @@ public class SetItemCommand extends AbstractUserCommand {
     }
 
     @Override
-    boolean execute(User user, String s, String[] args) {
+    public boolean execute(CommandSender sender, User target, String[] args) {
         val item = itemManager.getItem(args[1]);
         if (item == null) return false;
 
         val amount = Integer.parseInt(args[2]);
-        user.setItem(item, amount);
+        target.setItem(item, amount);
 
         return true;
     }

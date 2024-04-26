@@ -6,7 +6,7 @@ import lombok.val;
 import org.bukkit.Bukkit;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.utils.annotations.RepeatingTask;
-import org.matswuuu.event.item.PlayerEffectEndsEvent;
+import org.matswuuu.event.item.UserEffectEndsEvent;
 import org.matswuuu.user.User;
 
 @RepeatingTask(period = 20)
@@ -15,6 +15,8 @@ public final class EffectTimer extends BukkitRunnable {
 
     @Override
     public void run() {
+        val current = System.currentTimeMillis();
+
         for (val player : Bukkit.getOnlinePlayers()) {
             User user = player.getBungeePlayer();
 
@@ -24,10 +26,10 @@ public final class EffectTimer extends BukkitRunnable {
                 val container = array.get(i);
                 val effect = container.getEffect();
 
-                val current = System.currentTimeMillis();
                 if (container.getTime() < current - effect.getDuration() * 1_000L)
-                    new PlayerEffectEndsEvent(player, container).callEvent();
+                    new UserEffectEndsEvent(user, container).callEvent();
             }
         }
     }
+
 }

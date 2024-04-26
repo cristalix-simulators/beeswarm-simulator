@@ -5,26 +5,26 @@ import com.google.inject.Singleton;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import org.matswuuu.user.User;
+import org.matswuuu.utils.UserModTransfer;
 import org.matswuuu.utils.annotations.Manager;
-import org.matswuuu.event.item.PlayerActivateUsableItemEvent;
+import org.matswuuu.event.item.UserActivatesUsableItemEvent;
 import org.matswuuu.item.ItemManager;
-import ru.cristalix.wada.util.ModTransfer;
 
 @Manager
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class UsableItemManager {
+
     @Inject
     public UsableItemManager(ItemManager itemManager) {
-        ModTransfer.registerChannel("bss:usable_activate", (p, data) -> {
+        UserModTransfer.registerUserChannel("bss:usable_activate", (u, data) -> {
             val itemName = data.readString();
             val item = (UsableItem) itemManager.getItem(itemName);
 
-            User user = p.getBungeePlayer();
-            if (!user.getItems().containsKey(item)) return;
+            if (!u.getItems().containsKey(item)) return;
 
-            new PlayerActivateUsableItemEvent(p, item).callEvent();
+            new UserActivatesUsableItemEvent(u, item).callEvent();
         });
     }
+
 }

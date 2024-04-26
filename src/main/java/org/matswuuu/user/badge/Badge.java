@@ -15,6 +15,7 @@ public record Badge(String name,
 
     @GsonDeserializer(clazz = Badge.class, files = {"badges"})
     public static class Deserializer implements JsonDeserializer<Badge> {
+
         @Override
         public Badge deserialize(JsonElement json, Type type,
                                  JsonDeserializationContext context) {
@@ -29,6 +30,7 @@ public record Badge(String name,
 
             return new Badge(name, localizedName, levels);
         }
+
     }
 
     public enum BadgeType {
@@ -38,4 +40,5 @@ public record Badge(String name,
         MASTER,
         GRANDMASTER
     }
+
 }

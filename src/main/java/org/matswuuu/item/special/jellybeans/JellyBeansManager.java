@@ -5,20 +5,19 @@ import com.google.inject.Singleton;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import me.func.mod.Anime;
 import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.matswuuu.event.item.PlayerActivateUsableItemEvent;
-import org.matswuuu.event.token.PlayerCollectTokenEvent;
+import org.matswuuu.event.item.UserActivatesUsableItemEvent;
+import org.matswuuu.event.token.UserCollectsTokenEvent;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.item.craftable.usable.boostitem.BoostItemManager;
 import org.matswuuu.token.TokenManager;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
+import org.matswuuu.utils.UserModTransfer;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.utils.annotations.Manager;
-import ru.cristalix.wada.util.ModTransfer;
 
 import java.util.*;
 
@@ -26,6 +25,7 @@ import java.util.*;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public final class JellyBeansManager implements Listener {
+
     FieldManager fieldManager;
     TokenManager tokenManager;
     BoostItemManager boostItemManager;
@@ -50,17 +50,13 @@ public final class JellyBeansManager implements Listener {
     }
 
     @EventHandler
-    public void onPlayerActivateUsableItem(PlayerActivateUsableItemEvent event) {
+    public void onUserActivatesUsableItem(UserActivatesUsableItemEvent event) {
         if (!(event.getItem() instanceof JellyBeans jellyBeans)) return;
 
-        val player = event.getPlayer();
-        val location = player.getLocation().clone().subtract(0, 1, 0);
+        val user = event.getUser();
+        if (!fieldManager.isUserOnField(user)) return;
 
-        val field = fieldManager.getField(location.getBlock());
-        if (field == null) {
-            Anime.killboardMessage(player, "beeswarm.field.notification");
-            return;
-        }
+        val field = fieldManager.getField(user);
 
         val amount = jellyBeans.getAmount();
         val beans = new ArrayList<>(jellyBeans.getBeans());
@@ -71,11 +67,11 @@ public final class JellyBeansManager implements Listener {
             val block = field.getRandomFlowerBlock().getBlock();
 
             val tokenUuid = UUID.randomUUID();
-            new ModTransfer()
+            new UserModTransfer()
                     .writeUUID(tokenUuid)
                     .writeString(field.getWorld())
                     .writeItem(bean.getTexture())
-                    .writeUUID(player.getUniqueId())
+                    .writeUUID(user.getUuid())
                     .writeDouble(block.getX())
                     .writeDouble(block.getY())
                     .writeDouble(block.getZ())
@@ -84,16 +80,15 @@ public final class JellyBeansManager implements Listener {
             tokenManager.put(tokenUuid, bean);
         }
 
-        User user = player.getBungeePlayer();
         user.changeItemAmount(jellyBeans, -1);
     }
 
     @EventHandler
-    public void onPlayerCollectToken(PlayerCollectTokenEvent event) {
+    public void onUserCollectsToken(UserCollectsTokenEvent event) {
         if (!(event.getToken() instanceof Bean bean)) return;
 
-        val player = event.getPlayer();
-        User user = player.getBungeePlayer();
+        val user = event.getUser();
+        val player = user.getPlayer();
 
         val ownerPlayer = Bukkit.getPlayer(event.getOwnerUuid());
         if (ownerPlayer.isOnline() && !player.equals(ownerPlayer)) {
@@ -103,4 +98,5 @@ public final class JellyBeansManager implements Listener {
 
         boostItemManager.execute(user, bean);
     }
+
 }

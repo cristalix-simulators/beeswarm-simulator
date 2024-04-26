@@ -18,6 +18,7 @@ import java.util.Map;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class BadgeLevel {
+
     Badge.BadgeType type;
     int tickets;
     Map<Stats, Double> buff;
@@ -60,6 +61,7 @@ public class BadgeLevel {
 
     @GsonDeserializer(clazz = BadgeLevel.class, files = {"badges"})
     public static class Deserializer implements JsonDeserializer<BadgeLevel> {
+
         @Override
         public BadgeLevel deserialize(JsonElement json, Type type,
                                  JsonDeserializationContext context) {
@@ -81,5 +83,7 @@ public class BadgeLevel {
 
             return new BadgeLevel(badgeType, tickets, buff, requirement);
         }
+
     }
+
 }

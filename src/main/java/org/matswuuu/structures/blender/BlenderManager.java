@@ -5,11 +5,11 @@ import com.google.inject.Singleton;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.matswuuu.utils.UserModTransfer;
 import org.matswuuu.utils.annotations.Manager;
-import org.matswuuu.event.structure.PlayerPressStructureEvent;
+import org.matswuuu.event.structure.UserPressStructureEvent;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.item.craftable.CraftableItem;
 import org.matswuuu.user.User;
@@ -23,6 +23,7 @@ import java.util.Map;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class BlenderManager implements Listener {
+
     ItemManager itemManager;
     Map<User, BlenderItem> active = new HashMap<>();
 
@@ -30,31 +31,26 @@ public class BlenderManager implements Listener {
     public BlenderManager(ItemManager itemManager) {
         this.itemManager = itemManager;
 
-        ModTransfer.registerChannel("bss:blender_new", this::craft);
-        ModTransfer.registerChannel("bss:blender_stop", (p, data) -> stop(p));
-        ModTransfer.registerChannel("bss:blender_end", (p, data) -> end(p));
-        ModTransfer.registerChannel("bss:blender_speed", (p, data) -> speed(p));
+        UserModTransfer.registerUserChannel("bss:blender_new", this::craft);
+        UserModTransfer.registerUserChannel("bss:blender_stop", (u, _) -> stop(u));
+        UserModTransfer.registerUserChannel("bss:blender_end", (u, _) -> end(u));
+        UserModTransfer.registerUserChannel("bss:blender_speed", (u, _) -> speed(u));
     }
 
     @EventHandler
-    public void onPlayerPressStructure(PlayerPressStructureEvent event) {
-        val player = event.getPlayer();
-        val structure = event.getStructure();
+    public void oUserPressStructure(UserPressStructureEvent event) {
+        if (!(event.getStructure() instanceof Blender)) return;
 
-        if (!(structure instanceof Blender)) return;
-
-        User user = player.getBungeePlayer();
-        val outData = new ModTransfer();
+        User user = event.getUser();
+        val outData = new UserModTransfer();
 
         List<CraftableItem> values = itemManager.getItems(CraftableItem.class);
         for (val item : values) {
             val craftCost = item.getCost();
 
             outData.writeString(item.getName())
-                    .writeString(item.getName());
-
-            val description = String.format("§7 %s", item.getWordDescription());
-            outData.writeString(description);
+                    .writeString(item.getName())
+                    .writeString(String.format("§7 %s", item.getWordDescription()));
 
             val craftItems = new StringBuilder();
             val craftValues = new StringBuilder();
@@ -82,11 +78,10 @@ public class BlenderManager implements Listener {
             outData.writeInt(total);
         }
 
-        outData.send("bss:blender_start", player);
+        outData.send("bss:blender_start", user);
     }
 
-    public void craft(Player player, ModTransfer data) {
-        User user = player.getBungeePlayer();
+    public void craft(User user, UserModTransfer data) {
         val item = (CraftableItem) itemManager.getItem(data.readString());
         val amount = data.readInt();
 
@@ -101,9 +96,7 @@ public class BlenderManager implements Listener {
         active.put(user, new BlenderItem(item, amount));
     }
 
-    public void stop(Player player) {
-        User user = player.getBungeePlayer();
-
+    public void stop(User user) {
         val blenderItem = active.get(user);
         val entries = blenderItem.getItem().getCost().entrySet();
         for (val e : entries) {
@@ -116,18 +109,14 @@ public class BlenderManager implements Listener {
         active.remove(user);
     }
 
-    public void end(Player player) {
-        User user = player.getBungeePlayer();
-
+    public void end(User user) {
         val blenderItem = active.get(user);
         user.changeItemAmount(blenderItem.getItem(), blenderItem.getAmount());
 
         active.remove(user);
     }
 
-    public void speed(Player player) {
-        User user = player.getBungeePlayer();
-
+    public void speed(User user) {
         val blenderItem = active.get(user);
         val item = blenderItem.getItem();
         val amount = blenderItem.getAmount();
@@ -157,4 +146,5 @@ public class BlenderManager implements Listener {
                 .writeBoolean(tickets >= amount)
                 .send("bss:blender_craft", user.getPlayer());
     }
+
 }

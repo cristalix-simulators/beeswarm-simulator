@@ -15,9 +15,9 @@ import org.matswuuu.event.item.RepeatableUsableItemActivatesEvent;
 import org.matswuuu.item.AbstractItem;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.user.User;
+import org.matswuuu.utils.UserModTransfer;
 import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.utils.annotations.RepeatingTask;
-import ru.cristalix.wada.util.ModTransfer;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -27,6 +27,7 @@ import java.util.UUID;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class RepeatableUsableItemManager implements Listener {
+
     Map<UUID, RepeatableUsableItem> active = new HashMap<>();
     ItemManager itemManager;
 
@@ -34,46 +35,52 @@ public class RepeatableUsableItemManager implements Listener {
     public RepeatableUsableItemManager(ItemManager itemManager) {
         this.itemManager = itemManager;
 
-        ModTransfer.registerChannel("bss:repeatable_item", this::switchRepeatable);
+        UserModTransfer.registerPlayerChannel("bss:repeatable_item", this::switchRepeatable);
     }
 
-    private void switchRepeatable(Player player, ModTransfer data) {
-        val pUuid = player.getUniqueId();
-        if (active.containsKey(pUuid))
-            active.remove(pUuid);
+    private void switchRepeatable(Player player, UserModTransfer data) {
+        val playerUuid = player.getUniqueId();
+        if (active.containsKey(playerUuid))
+            active.remove(playerUuid);
         else {
             val itemName = data.readString();
             val item = (RepeatableUsableItem) itemManager.getItem(itemName);
 
-            active.put(pUuid, item);
+            active.put(playerUuid, item);
         }
     }
 
     @EventHandler
     public void onPlayerQuit(PlayerQuitEvent event) {
         val player = event.getPlayer();
-        val pUuid = player.getUniqueId();
+        val playerUuid = player.getUniqueId();
 
-        active.remove(pUuid);
+        active.remove(playerUuid);
     }
 
     @RepeatingTask(period = 20 * 3)
     public class RepeatableUsableItemEventExecutor extends BukkitRunnable {
+
         @Override
         public void run() {
-            for (val e : new HashMap<>(active).entrySet()) {
+            val iterator = active.entrySet().iterator();
+
+            while (iterator.hasNext()) {
+                val e = iterator.next();
                 val uuid = e.getKey();
+                val item = e.getValue();
                 val player = Bukkit.getPlayer(uuid);
                 User user = player.getBungeePlayer();
-                val item = e.getValue();
 
                 if (!user.getItems().containsKey((AbstractItem) item)) {
-                    active.remove(uuid);
+                    iterator.remove();
                     return;
                 }
 
-                new RepeatableUsableItemActivatesEvent(player, item).callEvent();
+                new RepeatableUsableItemActivatesEvent(user, item).callEvent();
             }
         }
+
     }
+
 }

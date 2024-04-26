@@ -20,6 +20,7 @@ import java.util.*;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public final class BoostItem extends DurationalItem implements Effect, UsableItem {
+
     String effectName;
     Map<Stats, Double> buffs;
     double duration;
@@ -40,6 +41,7 @@ public final class BoostItem extends DurationalItem implements Effect, UsableIte
 
     @GsonDeserializer(clazz = BoostItem.class, files = {"boostItem"})
     public static class Deserializer implements JsonDeserializer<BoostItem> {
+
         @Override
         public BoostItem deserialize(JsonElement json, Type type,
                                      JsonDeserializationContext context) {
@@ -62,5 +64,7 @@ public final class BoostItem extends DurationalItem implements Effect, UsableIte
             return new BoostItem(name, localizedName, description, wordDescription, cost,
                     duration, buffs, stop);
         }
+
     }
+
 }

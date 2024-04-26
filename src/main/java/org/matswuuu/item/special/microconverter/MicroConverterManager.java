@@ -8,9 +8,8 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.matswuuu.event.item.PlayerActivateUsableItemEvent;
+import org.matswuuu.event.item.UserActivatesUsableItemEvent;
 import org.matswuuu.structures.converter.InstantConverterManager;
-import org.matswuuu.user.User;
 import org.matswuuu.utils.annotations.Manager;
 
 @Manager
@@ -18,17 +17,17 @@ import org.matswuuu.utils.annotations.Manager;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
 public final class MicroConverterManager implements Listener {
+
     InstantConverterManager instantConverterManager;
 
     @EventHandler
-    public void onPlayerActivateUsableItem(PlayerActivateUsableItemEvent event) {
-        val item = event.getItem();
-        if (!(item instanceof MicroConverter microConverter)) return;
+    public void onPlayerActivateUsableItem(UserActivatesUsableItemEvent event) {
+        if (!(event.getItem() instanceof MicroConverter microConverter)) return;
 
-        val player = event.getPlayer();
-        User user = player.getBungeePlayer();
+        val user = event.getUser();
 
-        if (instantConverterManager.convert(player))
+        if (instantConverterManager.convert(user))
             user.changeItemAmount(microConverter, -1);
     }
+
 }

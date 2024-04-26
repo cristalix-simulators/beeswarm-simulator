@@ -6,22 +6,18 @@ import com.google.inject.Singleton;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import net.minecraft.server.v1_12_R1.NBTTagCompound;
-import org.bukkit.Material;
-import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.bukkit.inventory.ItemStack;
-import org.matswuuu.event.mob.EnemyMobKillPlayerEvent;
-import org.matswuuu.event.mob.PlayerDefeatEnemyMobEvent;
-import org.matswuuu.event.mob.PlayerEnemyMobSpawnEvent;
+import org.matswuuu.event.mob.EnemyMobKillUserEvent;
+import org.matswuuu.event.mob.UserDefeatEnemyMobEvent;
+import org.matswuuu.event.mob.UserEnemyMobSpawnEvent;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.GsonUtility;
+import org.matswuuu.utils.UserModTransfer;
+import org.matswuuu.utils.Utils;
 import org.matswuuu.utils.annotations.Manager;
-import ru.cristalix.core.item.ItemModifier;
-import ru.cristalix.wada.util.ModTransfer;
 
 import java.util.*;
 import java.util.stream.Collectors;
@@ -30,6 +26,7 @@ import java.util.stream.Collectors;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class FieldMobManager implements Listener {
+
     Set<JsonObject> mobTypes = new HashSet<>();
     ItemManager itemManager;
     FieldManager fieldManager;
@@ -42,11 +39,10 @@ public class FieldMobManager implements Listener {
         for (val j : GsonUtility.getGsonArray("mob/enemymob/fieldMob.json"))
             mobTypes.add(j.getAsJsonObject());
 
-        ModTransfer.registerChannel("bss:mob_despawn", this::mobDespawn);
+        UserModTransfer.registerUserChannel("bss:mob_despawn", this::mobDespawn);
     }
 
-    private void mobDespawn(Player player, ModTransfer data) {
-        User user = player.getBungeePlayer();
+    private void mobDespawn(User user, UserModTransfer data) {
         val uuid = data.readUUID();
         if (!(user.getMobs().get(uuid) instanceof FieldMob fieldMob)) return;
 
@@ -93,35 +89,29 @@ public class FieldMobManager implements Listener {
     }
 
     @EventHandler
-    private void onEnemyMobKillPlayerEvent(EnemyMobKillPlayerEvent event) {
+    private void onEnemyMobKillUserEvent(EnemyMobKillUserEvent event) {
         if (!(event.getMob() instanceof FieldMob fieldMob)) return;
 
         fieldMob.setTimeCreated(0);
         fieldMob.setAlive(false);
 
-        val player = event.getPlayer();
-        new ModTransfer()
+        val user = event.getUser();
+        new UserModTransfer()
                 .writeUUID(fieldMob.getUuid())
-                .send("bss:remove_field_mob", player);
+                .send("bss:remove_field_mob", user);
     }
 
     @EventHandler
-    public void onPlayerEnemyMobSpawn(PlayerEnemyMobSpawnEvent event) {
+    public void onPlayerEnemyMobSpawn(UserEnemyMobSpawnEvent event) {
         if (!(event.getMob() instanceof FieldMob fieldMob)) return;
 
-        val player = event.getPlayer();
+        val user = event.getUser();
         val x = event.getX();
         val y = event.getY();
         val z = event.getZ();
+        val texture = Utils.getTexturedItemStack(fieldMob.getName());
 
-        val nbt = new NBTTagCompound();
-        nbt.setString("beeswarm", fieldMob.getName());
-        val texture = ItemModifier
-                .modifier(new ItemStack(Material.DIAMOND_BLOCK))
-                .nbt(nbt)
-                .get();
-
-        new ModTransfer()
+        new UserModTransfer()
                 .writeUUID(fieldMob.getUuid())
                 .writeItem(texture)
                 .writeInt(x)
@@ -132,15 +122,14 @@ public class FieldMobManager implements Listener {
                 .writeDouble(fieldMob.getSpeed())
                 .writeFloat(fieldMob.getWidth())
                 .writeFloat(fieldMob.getHeight())
-                .send("bss:create_field_mob", player);
+                .send("bss:create_field_mob", user);
     }
 
     @EventHandler
-    private void onPlayerDefeatEnemyMob(PlayerDefeatEnemyMobEvent event) {
+    private void onPlayerDefeatEnemyMob(UserDefeatEnemyMobEvent event) {
         if (!(event.getMob() instanceof FieldMob fieldMob)) return;
 
-        val player = event.getPlayer();
-        User user = player.getBungeePlayer();
+        val user = event.getUser();
 
         user.addBattlePoints(fieldMob.getBattlePointsReward());
         user.changeHoneyAmount(fieldMob.getHoneyReward());
@@ -148,4 +137,5 @@ public class FieldMobManager implements Listener {
         for (val e : fieldMob.getItemReward().entrySet())
             user.changeItemAmount(itemManager.getItem(e.getKey()), e.getValue());
     }
+
 }

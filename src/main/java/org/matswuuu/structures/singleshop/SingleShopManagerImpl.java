@@ -6,19 +6,20 @@ import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.event.Listener;
-import org.matswuuu.event.shop.PlayerSingleShopBuyEvent;
+import org.matswuuu.event.shop.UserSingleShopBuyEvent;
+import org.matswuuu.utils.UserModTransfer;
 import org.matswuuu.utils.annotations.Manager;
-import ru.cristalix.wada.util.ModTransfer;
 
 @Manager
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class SingleShopManagerImpl implements Listener {
+
     @Inject
     public SingleShopManagerImpl() {
-        ModTransfer.registerChannel("bss:singleshop_buy", (p, data) -> {
+        UserModTransfer.registerUserChannel("bss:singleshop_buy", (u, data) -> {
             val name = data.readString();
-            new PlayerSingleShopBuyEvent(p, name).callEvent();
+            new UserSingleShopBuyEvent(u, name).callEvent();
         });
     }
 

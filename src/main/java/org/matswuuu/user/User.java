@@ -5,7 +5,7 @@ import lombok.experimental.FieldDefaults;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.matswuuu.bear.Quest;
-import org.matswuuu.event.player.PlayerStatsChangeEvent;
+import org.matswuuu.event.player.UserStatsChangeEvent;
 import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.effect.EffectContainer;
 import org.matswuuu.item.AbstractItem;
@@ -14,6 +14,7 @@ import org.matswuuu.item.craftable.usable.UsableItem;
 import org.matswuuu.item.craftable.usable.repeatable.RepeatableUsableItem;
 import org.matswuuu.mob.enemymob.EnemyMob;
 import org.matswuuu.user.badge.BadgeLevel;
+import org.matswuuu.utils.UserModTransfer;
 import ru.cristalix.wada.util.ModTransfer;
 
 
@@ -23,6 +24,7 @@ import java.util.*;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class User {
+
     final Map<Stats, Double> stats = new EnumMap<>(Stats.class);
     final Map<Equipment, AbstractItem> equipment = new EnumMap<>(Equipment.class);
     final Map<Integer, Bee> bees = new HashMap<>();
@@ -98,14 +100,13 @@ public class User {
     public void changeStats(Stats stat, double percent) {
         stats.merge(stat, percent, Double::sum);
 
-        val player = getPlayer();
         val value = stats.get(stat);
-        new ModTransfer()
+        new UserModTransfer()
                 .writeInt(stat.getIndex())
                 .writeDouble(value)
-                .send("bss:update_stat", player);
+                .send("bss:update_stat", this);
 
-        new PlayerStatsChangeEvent(player, stat, value);
+        new UserStatsChangeEvent(this, stat, value);
     }
 
     public void damage(double damage) {
@@ -129,10 +130,6 @@ public class User {
         cooldowns.put(key, System.currentTimeMillis());
     }
 
-    public void sendMessage(String message) {
-        getPlayer().sendMessage(message);
-    }
-
     public enum Equipment {
         HAT,
         BAG,
@@ -141,4 +138,5 @@ public class User {
         TOOL,
         SPRINKLER
     }
+
 }

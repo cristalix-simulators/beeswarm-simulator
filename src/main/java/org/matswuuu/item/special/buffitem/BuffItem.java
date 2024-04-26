@@ -20,6 +20,7 @@ import java.util.Map;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public final class BuffItem extends AbstractItem implements UsableItem, Effect {
+
     String effectName;
     Map<Stats, Double> buffs;
     double duration;
@@ -34,6 +35,7 @@ public final class BuffItem extends AbstractItem implements UsableItem, Effect {
 
     @GsonDeserializer(clazz = BuffItem.class, files = {"buffItem"})
     public static class Deserializer implements JsonDeserializer<BuffItem> {
+
         @Override
         public BuffItem deserialize(JsonElement json, Type type,
                                     JsonDeserializationContext context) {
@@ -49,5 +51,7 @@ public final class BuffItem extends AbstractItem implements UsableItem, Effect {
 
             return new BuffItem(name, localizedName, description, wordDescription, buffs, duration);
         }
+
     }
+
 }

@@ -20,6 +20,7 @@ import java.util.Set;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public final class JellyBeans extends AbstractItem implements UsableItem {
+
     int amount;
     Set<Bean> beans;
 
@@ -31,6 +32,7 @@ public final class JellyBeans extends AbstractItem implements UsableItem {
 
     @GsonDeserializer(clazz = JellyBeans.class, files = {"jellyBeans"})
     public static class Deserializer implements JsonDeserializer<JellyBeans> {
+
         @Override
         public JellyBeans deserialize(JsonElement json, Type type,
                                       JsonDeserializationContext context) {
@@ -55,5 +57,7 @@ public final class JellyBeans extends AbstractItem implements UsableItem {
 
             return new JellyBeans(name, localizedName, description, wordDescription, amount, beans);
         }
+
     }
+
 }

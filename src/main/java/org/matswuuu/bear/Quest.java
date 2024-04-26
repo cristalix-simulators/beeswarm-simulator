@@ -17,6 +17,7 @@ import java.util.*;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class Quest {
+
     String name;
     String localizedName;
     String start;
@@ -84,6 +85,7 @@ public class Quest {
 
     @GsonDeserializer(clazz = Quest.class, files = {"quest"})
     public static class Deserializer implements JsonDeserializer<Quest> {
+
         @Override
         public Quest deserialize(JsonElement json, Type type,
                                 JsonDeserializationContext context) {
@@ -111,5 +113,7 @@ public class Quest {
 
             return new Quest(name, localizedName, start, during, completion, honeyReward, itemReward, requirements, completed);
         }
+
     }
+
 }

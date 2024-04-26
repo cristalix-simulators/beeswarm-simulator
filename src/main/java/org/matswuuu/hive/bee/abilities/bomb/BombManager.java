@@ -9,12 +9,11 @@ import lombok.val;
 import org.bukkit.Location;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.matswuuu.event.token.PlayerCollectTokenEvent;
+import org.matswuuu.event.token.UserCollectsTokenEvent;
 import org.matswuuu.field.Field;
 import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.item.craftable.usable.boostitem.BoostItemManager;
 import org.matswuuu.user.Stats;
-import org.matswuuu.user.User;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.field.FieldManager;
@@ -30,11 +29,10 @@ public final class BombManager implements Listener {
     BoostItemManager boostItemManager;
 
     @EventHandler
-    public void onPlayerCollectToken(PlayerCollectTokenEvent event) {
+    public void onPlayerCollectToken(UserCollectsTokenEvent event) {
         if (!(event.getToken() instanceof Bomb bomb)) return;
 
-        val player = event.getPlayer();
-        User user = player.getBungeePlayer();
+        val user = event.getUser();
         val mid = event.getFlowerBlock();
         if (mid == null) return;
         val bombColor = bomb.getColor();
@@ -53,9 +51,9 @@ public final class BombManager implements Listener {
             fb.decrease();
             if ((bombColor == Field.FlowerColor.ANY) || (bombColor == fb.getColor())) {
                 val collected = user.getStats().get(Stats.BOMB_POLLEN) * (fb.getValue()  +
-                        (bomb.getPollenAmount() * beeManager.getAverage(player)));
+                        (bomb.getPollenAmount() * beeManager.getAverage(user)));
 
-                fieldManager.addPollen(player, fb, collected);
+                fieldManager.addPollen(user, fb, collected);
             }
         }
 

@@ -2,9 +2,7 @@ package org.matswuuu.utils;
 
 import com.google.gson.*;
 import com.google.gson.reflect.TypeToken;
-import lombok.AccessLevel;
 import lombok.Getter;
-import lombok.experimental.FieldDefaults;
 import lombok.experimental.UtilityClass;
 import lombok.val;
 import org.apache.commons.io.IOUtils;
@@ -21,6 +19,7 @@ import java.lang.reflect.Type;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
 
+import static java.lang.StringTemplate.STR;
 import static org.matswuuu.BeeSwarm.CONFIG_PATH;
 
 @UtilityClass

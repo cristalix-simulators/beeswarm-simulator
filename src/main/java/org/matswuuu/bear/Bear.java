@@ -18,6 +18,7 @@ public record Bear(String name,
 
     @GsonDeserializer(clazz = Bear.class, files = {"black"})
     public static class Deserializer implements JsonDeserializer<Bear> {
+
         @Override
         public Bear deserialize(JsonElement json, Type type,
                                 JsonDeserializationContext context) {
@@ -35,5 +36,7 @@ public record Bear(String name,
 
             return new Bear(name, loc, quests);
         }
+
     }
+
 }

@@ -10,6 +10,7 @@ import io.netty.buffer.Unpooled;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
+import lombok.val;
 import net.minecraft.server.v1_12_R1.EntityPlayer;
 import net.minecraft.server.v1_12_R1.PacketDataSerializer;
 import net.minecraft.server.v1_12_R1.PacketPlayOutCustomPayload;
@@ -21,7 +22,6 @@ import org.bukkit.inventory.ItemStack;
 import org.matswuuu.user.User;
 import ru.cristalix.core.GlobalSerializers;
 import ru.cristalix.wada.Wada;
-import ru.cristalix.wada.util.ModTransfer;
 
 import java.lang.reflect.Method;
 import java.util.Collection;
@@ -68,9 +68,16 @@ public class UserModTransfer {
         serializer = new PacketDataSerializer(buffer);
     }
 
-    public static void registerChannel(String channel, BiConsumer<Player, ModTransfer> consumer) {
+    public static void registerPlayerChannel(String channel, BiConsumer<Player, UserModTransfer> consumer) {
         Bukkit.getMessenger().registerIncomingPluginChannel(Wada.get().getBukkitPlugin(), channel, (s, player, data) ->
-                consumer.accept(player, new ModTransfer(Unpooled.wrappedBuffer(data))));
+                consumer.accept(player, new UserModTransfer(Unpooled.wrappedBuffer(data))));
+    }
+
+    public static void registerUserChannel(String channel, BiConsumer<User, UserModTransfer> consumer) {
+        Bukkit.getMessenger().registerIncomingPluginChannel(Wada.get().getBukkitPlugin(), channel, (s, player, data) -> {
+            User user = player.getBungeePlayer();
+            consumer.accept(user, new UserModTransfer(Unpooled.wrappedBuffer(data)));
+        });
     }
 
     public UserModTransfer copy() {
@@ -83,8 +90,6 @@ public class UserModTransfer {
     }
 
     public void send(String channel, EntityPlayer entityPlayer) {
-        if(channel.startsWith("w2:") && Wada.IS_TEST_ENV)
-            channel = "wt:" + channel.substring(3);
         entityPlayer.playerConnection.sendPacket(new PacketPlayOutCustomPayload(channel, new PacketDataSerializer(serializer.copy())));
     }
 
@@ -96,18 +101,23 @@ public class UserModTransfer {
         send(channel, user.getPlayer());
     }
 
-    public void send(String channel, Collection<? extends Player> players) {
-        for (Player player : players)
+    public void sendToPlayers(String channel, Collection<? extends Player> players) {
+        for (val player : players)
+            send(channel, player);
+    }
+
+    public void sendToUsers(String channel, Collection<User> users) {
+        for (val player : users)
             send(channel, player);
     }
 
     public void send(String channel, Player... players) {
-        for (Player player : players)
+        for (val player : players)
             send(channel, player);
     }
 
     public void send(String channel) {
-        send(channel, Bukkit.getOnlinePlayers());
+        sendToPlayers(channel, Bukkit.getOnlinePlayers());
     }
 
     public UserModTransfer writeItem(ItemStack item) {

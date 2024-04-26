@@ -18,6 +18,7 @@ import java.util.*;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public final class EggManager {
+
     BeeManager beeManager;
     Map<Bee.Rarity, List<JsonElement>> beeTypes = new HashMap<>();
 
@@ -81,4 +82,5 @@ public final class EggManager {
 
         newBee.increaseBond(bee.getBond());
     }
+
 }

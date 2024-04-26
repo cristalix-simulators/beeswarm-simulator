@@ -6,39 +6,38 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import me.func.mod.Anime;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.matswuuu.utils.Utils;
 import org.matswuuu.utils.annotations.Manager;
-import org.matswuuu.event.item.PlayerActivateUsableItemEvent;
+import org.matswuuu.event.item.UserActivatesUsableItemEvent;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.item.craftable.usable.fieldboost.FieldEffectManager;
-import org.matswuuu.user.User;
 
 @Manager
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
 public class GlitterManager implements Listener {
+
     FieldManager fieldManager;
     FieldEffectManager fieldEffectManager;
 
     @EventHandler
-    public void onPlayerActivateUsableItem(PlayerActivateUsableItemEvent event) {
+    public void onPlayerActivateUsableItem(UserActivatesUsableItemEvent event) {
         val item = event.getItem();
         if (!(item instanceof Glitter glitter)) return;
 
-        val player = event.getPlayer();
-        User user = player.getBungeePlayer();
-        val location = player.getLocation().clone().subtract(0, 1, 0);
+        val user = event.getUser();
 
-        val field = fieldManager.getField(location.getBlock());
+        val field = fieldManager.getField(user);
         if (field == null) {
-            Anime.killboardMessage(player, "beeswarm.field.notification");
+            Utils.sendMessage(user, "beeswarm.field.notification");
             return;
         }
 
         fieldEffectManager.execute(user, field, glitter);
         user.changeItemAmount(glitter, -1);
     }
+
 }

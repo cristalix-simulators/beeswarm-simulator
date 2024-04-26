@@ -20,6 +20,7 @@ import java.util.Map;
 @Getter
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
 public class ArmorItem extends ShopItem {
+
     long capacity;
 
     public ArmorItem(String name, String localizedName, String description, String wordDescription,
@@ -31,6 +32,7 @@ public class ArmorItem extends ShopItem {
 
     @GsonDeserializer(clazz = ArmorItem.class, files = {"hat", "bag", "belt", "boots"})
     public static class Deserializer implements JsonDeserializer<ArmorItem> {
+
         @Override
         public ArmorItem deserialize(JsonElement json, Type type,
                                      JsonDeserializationContext context) {
@@ -53,5 +55,7 @@ public class ArmorItem extends ShopItem {
             return new ArmorItem(name, localizedName, description, wordDescription,
                     shop, price, capacity, part, cost, buffs);
         }
+
     }
+
 }

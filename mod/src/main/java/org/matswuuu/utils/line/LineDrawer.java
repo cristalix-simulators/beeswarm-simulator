@@ -8,8 +8,6 @@ import lombok.experimental.UtilityClass;
 import lombok.val;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.renderer.SimpleDrawer;
-import ru.cristalix.enginex.util.Palette;
-import ru.cristalix.enginex.util.V3;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -19,7 +17,7 @@ import java.util.UUID;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class LineDrawer {
 
-    Map<UUID, Line> points = new HashMap<>();
+    final Map<UUID, Line> points = new HashMap<>();
 
     static {
         Enginex.registerEvent(RenderPass.class, event -> {

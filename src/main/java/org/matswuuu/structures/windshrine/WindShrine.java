@@ -13,12 +13,14 @@ import java.util.concurrent.TimeUnit;
 
 @Getter
 public class WindShrine extends Structure {
+
     private WindShrine(int[] loc) {
         super(loc, 1, TimeUnit.HOURS);
     }
 
     @GsonDeserializer(clazz = WindShrine.class, files = {"windShrine"})
     public static class Deserializer implements JsonDeserializer<WindShrine> {
+
         @Override
         public WindShrine deserialize(JsonElement json, Type type,
                                       JsonDeserializationContext context) {
@@ -28,5 +30,7 @@ public class WindShrine extends Structure {
 
             return new WindShrine(loc);
         }
+
     }
+
 }

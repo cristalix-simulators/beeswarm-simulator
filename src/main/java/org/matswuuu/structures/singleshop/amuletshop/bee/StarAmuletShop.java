@@ -16,6 +16,7 @@ import java.util.concurrent.TimeUnit;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public final class StarAmuletShop extends Structure {
+
     String item;
     int giftedBeesRequired;
 
@@ -27,6 +28,7 @@ public final class StarAmuletShop extends Structure {
 
     @GsonDeserializer(clazz = StarAmuletShop.class, files = {"starAmuletShop"})
     public static class Deserializer implements JsonDeserializer<StarAmuletShop> {
+
         @Override
         public StarAmuletShop deserialize(JsonElement json, Type type,
                                           JsonDeserializationContext context) {
@@ -38,5 +40,7 @@ public final class StarAmuletShop extends Structure {
 
             return new StarAmuletShop(loc, item, giftedBeesRequired);
         }
+
     }
 }
+

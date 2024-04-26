@@ -13,6 +13,7 @@ import java.util.Map;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public final class Bean extends AbstractToken implements Effect {
+
     String effectName;
     Map<Stats, Double> buffs;
     double duration = 30;
@@ -23,4 +24,5 @@ public final class Bean extends AbstractToken implements Effect {
         this.buffs = buffs;
         this.effectName = name;
     }
+
 }

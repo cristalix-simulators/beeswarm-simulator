@@ -12,6 +12,7 @@ import java.util.Map;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class FieldBoostItem extends DurationalItem implements Effect {
+
     double percent;
 
     String effectName;

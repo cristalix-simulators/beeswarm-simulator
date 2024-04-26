@@ -19,6 +19,7 @@ import java.util.*;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public final class ItemManager {
+
     Map<String, AbstractItem> itemMap = new HashMap<>();
 
     @Inject
@@ -28,6 +29,7 @@ public final class ItemManager {
         var index = 0;
         for (val file : files) {
             List<AbstractItem> gsonList = GsonUtility.getGsonList(file);
+
             for (val g : gsonList) {
                 g.setIndex(index);
                 itemMap.put(g.getName(), g);
@@ -58,4 +60,5 @@ public final class ItemManager {
     public List<AbstractItem> sortItems(Set<AbstractItem> items) {
         return sortItems(new ArrayList<>(items));
     }
+
 }

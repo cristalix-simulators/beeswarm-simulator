@@ -1,6 +1,5 @@
 package org.matswuuu.hud;
 
-import dev.xdark.clientapi.event.input.MousePress;
 import dev.xdark.clientapi.event.lifecycle.GameLoop;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;

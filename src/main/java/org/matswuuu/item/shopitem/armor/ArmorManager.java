@@ -11,7 +11,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.matswuuu.user.UserManager;
 import org.matswuuu.utils.annotations.Manager;
-import org.matswuuu.event.item.PlayerEquipShopItemEvent;
+import org.matswuuu.event.item.UserEquipShopItemEvent;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.item.shopitem.ShopItem;
 import org.matswuuu.user.User;
@@ -22,17 +22,16 @@ import org.matswuuu.user.User;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
 public class ArmorManager implements Listener {
+
     UserManager userManager;
     ItemManager itemManager;
 
     @EventHandler
-    public void onPlayerEquipShopItem(PlayerEquipShopItemEvent event) {
+    public void onUserEquipsShopItem(UserEquipShopItemEvent event) {
         val item = event.getItem();
         if (!(item instanceof ArmorItem armor)) return;
 
-        val player = event.getPlayer();
-        User user = player.getBungeePlayer();
-
+        val user = event.getUser();
         unequip(item, user);
 
         val equipment = user.getEquipment();
@@ -59,4 +58,5 @@ public class ArmorManager implements Listener {
         for (val e : entries)
             user.changeStats(e.getKey(), -e.getValue());
     }
+
 }

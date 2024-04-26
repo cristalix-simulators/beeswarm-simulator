@@ -9,6 +9,7 @@ import java.util.concurrent.TimeUnit;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public abstract class Structure {
+
     UUID key = UUID.randomUUID();
     double x1;
     double y1;
@@ -31,4 +32,5 @@ public abstract class Structure {
 
         this.cooldown = timeUnit.toMillis(cooldown);
     }
+
 }

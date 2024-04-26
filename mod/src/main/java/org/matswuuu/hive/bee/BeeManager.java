@@ -21,7 +21,7 @@ import java.util.concurrent.TimeUnit;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class BeeManager {
+public final class BeeManager {
     List<Integer> POLLEN_ID = Arrays.asList(2, 35);
     List<V3> possiblePositions = new ArrayList<>();
     Map<BeeEntity, V3> bees = new HashMap<>();
@@ -55,13 +55,14 @@ public class BeeManager {
         syncExecutorService.scheduleAtFixedRate(this::gather, 0, 3, TimeUnit.SECONDS);
 
         ModTransfer.registerChannel("bss:create_bee", this::createBee);
+        ModTransfer.registerChannel("bss:remove_bee", this::removeBee);
         ModTransfer.registerChannel("bss:convert", data ->
                 converting = data.readBoolean());
         ModTransfer.registerChannel("bss:dmg_multiplier", data ->
                 damageMultiplier = data.readDouble());
     }
 
-    public void createBee(ModTransfer data) {
+    private void createBee(ModTransfer data) {
         val uuid = data.readUUID();
         val index = data.readInt();
         val damage = data.readInt();
@@ -74,9 +75,20 @@ public class BeeManager {
             else if (bee.getGatheringBlock() != null) gather(bee);
             else bee.followPlayer(bees.get(bee));
         });
+        bee.onEntityDies(e -> {
+            bees.remove(bee);
+            entityManager.removeEntity(bee);
+        });
 
         entityManager.addEntity(bee);
         bees.put(bee, new V3(0, 0, 0));
+    }
+
+    private void removeBee(ModTransfer data) {
+        val uuid = data.readUUID();
+        val bee = getBee(uuid);
+
+        bee.entityDies();
     }
 
     public BeeEntity getBee(UUID beeUuid) {

@@ -10,6 +10,7 @@ import org.matswuuu.mob.AbstractMob;
 @Getter
 @FieldDefaults(level = AccessLevel.PROTECTED)
 public abstract class EnemyMob extends AbstractMob {
+
     final int maxHealth;
     final int damage;
 
@@ -24,5 +25,6 @@ public abstract class EnemyMob extends AbstractMob {
         this.health = maxHealth;
         this.damage = damage;
     }
+
 }
 

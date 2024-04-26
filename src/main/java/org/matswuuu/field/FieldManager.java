@@ -11,10 +11,9 @@ import net.minecraft.server.v1_12_R1.BlockPosition;
 import org.bukkit.Location;
 import org.bukkit.block.Block;
 import org.bukkit.craftbukkit.v1_12_R1.CraftWorld;
-import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.bear.Quest;
-import org.matswuuu.event.player.PlayerCollectPollenEvent;
+import org.matswuuu.event.player.UserCollectPollenEvent;
 import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import org.matswuuu.structures.WorldsManager;
@@ -32,6 +31,7 @@ import static org.matswuuu.bear.Quest.Requirement.*;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public final class FieldManager {
+
     WorldsManager worldsManager;
     Map<String, Field> fields = new HashMap<>();
 
@@ -119,13 +119,17 @@ public final class FieldManager {
         throw new RuntimeException("should not get here");
     }
 
-    public Field getField(Player player) {
+    public Field getField(User user) {
+        val player = user.getPlayer();
         val loc = player.getLocation().clone().subtract(0, 1, 0);
+
         return getField(loc.getBlock());
     }
 
-    public boolean isPlayerOnField(Player player) {
-        val field = getField(player);
+    public boolean isUserOnField(User user) {
+        val player = user.getPlayer();
+        val field = getField(user);
+
         if (field == null) {
             Anime.killboardMessage(player, "beeswarm.field.notification");
             return true;
@@ -134,8 +138,7 @@ public final class FieldManager {
         return false;
     }
 
-    public void addPollen(Player player, FlowerBlock fb, double collected) {
-        User user = player.getBungeePlayer();
+    public void addPollen(User user, FlowerBlock fb, double collected) {
         val fbColor = fb.getColor();
         val stats = user.getStats();
 
@@ -166,11 +169,11 @@ public final class FieldManager {
         }
 
         val field = getField(fb);
-        val fieldBoostPercent = field.getBoostPercent().get(player.getUniqueId());
+        val fieldBoostPercent = field.getBoostPercent().get(user.getUuid());
         val percent = fieldBoostPercent == null ? 1 : fieldBoostPercent + 1;
 
         var pollen = (collected + fb.getValue()) * stats.get(Stats.POLLEN) * stats.get(colorPollen) * percent;
-        new PlayerCollectPollenEvent(player, pollen).callEvent();
+        new UserCollectPollenEvent(user, pollen).callEvent();
 
         val userPollen = user.getPollen();
         val userCapacity = user.getCapacity();
@@ -219,25 +222,25 @@ public final class FieldManager {
 
     @RepeatingTask(period = 20 * 3)
     public class BlockUpdater extends BukkitRunnable {
+
         @Override
         public void run() {
-            for (val field : fields.values()) {
-                val area = field.getArea();
-                for (val fb : area)
+            for (val field : fields.values())
+                for (val fb : field.getArea())
                     fb.increase();
-            }
         }
+
     }
 
     @RepeatingTask(period = 20)
     public class GooRemover extends BukkitRunnable {
+
         @Override
         public void run() {
-            for (val field : fields.values()) {
-                val area = field.getArea();
-                for (val fb : area)
+            for (val field : fields.values())
+                for (val fb : field.getArea())
                     fb.removeGoo();
-            }
         }
+
     }
 }

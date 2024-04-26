@@ -19,6 +19,7 @@ import java.util.*;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class Sprinkler extends ShopItem {
+
     int count;
     int radius;
     int power;
@@ -38,6 +39,7 @@ public class Sprinkler extends ShopItem {
 
     @GsonDeserializer(clazz = Sprinkler.class, files = {"sprinkler"})
     public static class Deserializer implements JsonDeserializer<Sprinkler> {
+
         @Override
         public Sprinkler deserialize(JsonElement json, Type type,
                                      JsonDeserializationContext context) {
@@ -60,5 +62,7 @@ public class Sprinkler extends ShopItem {
             return new Sprinkler(name, localizedName, description, wordDescription,
                     price, count, radius, power, rate, badge);
         }
+
     }
+
 }

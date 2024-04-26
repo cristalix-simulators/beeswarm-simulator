@@ -6,15 +6,14 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import me.func.mod.Anime;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
-import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.matswuuu.utils.UserModTransfer;
 import org.matswuuu.utils.annotations.Manager;
-import org.matswuuu.event.player.PlayerBeeSwarmLoadedEvent;
-import org.matswuuu.event.item.PlayerEquipShopItemEvent;
+import org.matswuuu.event.player.UserBeeSwarmLoadedEvent;
+import org.matswuuu.event.item.UserEquipShopItemEvent;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.item.shopitem.ShopItem;
 import org.matswuuu.structures.WorldsManager;
@@ -23,7 +22,6 @@ import org.matswuuu.user.UserManager;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.Utils;
 import ru.cristalix.wada.Wada;
-import ru.cristalix.wada.util.ModTransfer;
 
 import java.util.*;
 import java.util.stream.Collectors;
@@ -33,6 +31,7 @@ import java.util.stream.Collectors;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public final class ShopManager implements Listener {
+
     Map<String, Shop> shops = new HashMap<>();
     WorldsManager worldsManager;
     UserManager userManager;
@@ -60,10 +59,8 @@ public final class ShopManager implements Listener {
             shops.put(shopName, g);
         }
 
-        ModTransfer.registerChannel("bss:shop_scroll", (p, data) ->
-                scroll(getShop(data.readString()), p, data.readInt()));
-        ModTransfer.registerChannel("bss:shop_buy", (p, data) ->
-                buy(getShop(data.readString()), p, data.readInt()));
+        UserModTransfer.registerUserChannel("bss:shop_scroll", this::scroll);
+        UserModTransfer.registerUserChannel("bss:shop_buy", this::buy);
     }
 
     private void createNpc(Shop shop) {
@@ -74,7 +71,10 @@ public final class ShopManager implements Listener {
         val npc = npcModule.npcBuilder()
                 .name("Продавец")
                 .location(loc)
-                .onPlayerRightClick(p -> open(shop, p, 0))
+                .onPlayerRightClick(p -> {
+                    User user = p.getBungeePlayer();
+                    open(shop, user, 0);
+                })
                 .build();
         npcModule.addNpc(npc);
     }
@@ -83,14 +83,12 @@ public final class ShopManager implements Listener {
         return shops.get(name);
     }
 
-    public void open(Shop shop, Player player, int index) {
-        User user = player.getBungeePlayer();
-
+    public void open(Shop shop, User user, int index) {
         val shopItems = shop.getItems();
         val item = (ShopItem) shopItems.get(index);
 
         val buttonName = user.getItems().containsKey(item) ? "beeswarm.shop.equip" : "beeswarm.shop.buy";
-        val data = new ModTransfer()
+        val outData = new UserModTransfer()
                 .writeString(shop.getName())
                 .writeString(buttonName)
                 .writeInt(index)
@@ -102,47 +100,50 @@ public final class ShopManager implements Listener {
         for (val entry : item.getStats().entrySet())
             stats.append(STR."§7\{entry.getKey().getName()} §c\{entry.getValue() * 100}%\n");
 
-        data.writeString(stats.toString());
+        outData.writeString(stats.toString());
 
         val entries = item.getShopCost().entrySet();
         for (val e : entries) {
-            data.writeString(e.getKey())
+            outData.writeString(e.getKey())
                     .writeInt(e.getValue());
         }
 
-        data.send("bss:shop_open", player);
+        outData.send("bss:shop_open", user);
     }
 
-    public void scroll(Shop shop, Player player, int index) {
+    public void scroll(User user, UserModTransfer data) {
+        val shop = getShop(data.readString());
+        val index = data.readInt();
         val shopItems = shop.getItems();
 
         val size = shopItems.size();
         if (index == size)
-            open(shop, player, 0);
+            open(shop, user, 0);
         else if (index < 0)
-            open(shop, player, size - 1);
+            open(shop, user, size - 1);
         else
-            open(shop, player, index);
+            open(shop, user, index);
     }
 
-    public void buy(Shop shop, Player player, int index) {
+    public void buy(User user, UserModTransfer data) {
+        val shop = getShop(data.readString());
+        val index = data.readInt();
         val shopItems = shop.getItems();
         val shopItem = shopItems.get(index);
         val price = shopItem.getPrice();
         val shopCost = shopItem.getShopCost();
 
-        User user = player.getBungeePlayer();
         val items = user.getItems();
 
         if (items.containsKey(shopItem)) {
-            new PlayerEquipShopItemEvent(player, shopItem).callEvent();
+            new UserEquipShopItemEvent(user, shopItem).callEvent();
 
-            Anime.killboardMessage(player, "beeswarm.shop.playerquipeditem");
+            Utils.sendMessage(user, "beeswarm.shop.playerquipeditem");
             return;
         }
 
         if (user.getHoney() < price) {
-            Anime.killboardMessage(player, "beeswarm.shop.notenoughhoney");
+            Utils.sendMessage(user, "beeswarm.shop.notenoughhoney");
             return;
         }
 
@@ -151,12 +152,12 @@ public final class ShopManager implements Listener {
             val amount = entry.getValue();
 
             if (!items.containsKey(item) || (items.get(item) < amount)) {
-                Anime.killboardMessage(player, "beeswarm.singleshop.notenoughitems");
+                Utils.sendMessage(user, "beeswarm.singleshop.notenoughitems");
                 return;
             }
         }
 
-        Anime.killboardMessage(player, "beeswarm.singleshop.success");
+        Utils.sendMessage(user, "beeswarm.singleshop.success");
 
         user.setHoney(user.getHoney() - price);
         val entries = shopCost.entrySet();
@@ -165,13 +166,12 @@ public final class ShopManager implements Listener {
 
         user.getItems().put(shopItem, 1);
 
-        new PlayerEquipShopItemEvent(player, shopItem).callEvent();
+        new UserEquipShopItemEvent(user, shopItem).callEvent();
     }
 
     @EventHandler
-    public void onPlayerBeeSwarmLoaded(PlayerBeeSwarmLoadedEvent event) {
-        val player = event.getPlayer();
-        User user = player.getBungeePlayer();
+    public void onUserBeeSwarmLoaded(UserBeeSwarmLoadedEvent event) {
+        val user = event.getUser();
         // todo: rewrite
         val items = user.getItems();
         val kitStart = new String[]{"scooper", "pouch"};
@@ -179,7 +179,8 @@ public final class ShopManager implements Listener {
             val item = (ShopItem) itemManager.getItem(i);
 
             items.put(item, 1);
-            new PlayerEquipShopItemEvent(player, item).callEvent();
+            new UserEquipShopItemEvent(user, item).callEvent();
         }
     }
+
 }

@@ -10,10 +10,12 @@ import org.matswuuu.field.Field;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public final class FieldEffectContainer extends EffectContainer {
+
     Field field;
 
     public FieldEffectContainer(Effect effect, Field field) {
         super(effect);
         this.field = field;
     }
+
 }

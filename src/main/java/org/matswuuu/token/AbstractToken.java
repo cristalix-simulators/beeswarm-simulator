@@ -10,6 +10,8 @@ import org.bukkit.inventory.ItemStack;
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
 @AllArgsConstructor
 public abstract class AbstractToken {
+
     String name;
     ItemStack texture;
+
 }

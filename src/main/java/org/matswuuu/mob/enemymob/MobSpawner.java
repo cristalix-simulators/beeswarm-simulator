@@ -3,7 +3,7 @@ package org.matswuuu.mob.enemymob;
 import lombok.val;
 import org.bukkit.Bukkit;
 import org.bukkit.scheduler.BukkitRunnable;
-import org.matswuuu.event.mob.PlayerEnemyMobSpawnEvent;
+import org.matswuuu.event.mob.UserEnemyMobSpawnEvent;
 import org.matswuuu.mob.enemymob.fieldmob.FieldMob;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.annotations.RepeatingTask;
@@ -12,6 +12,7 @@ import java.util.Random;
 
 @RepeatingTask(period = 20)
 public class MobSpawner extends BukkitRunnable {
+
     @Override
     public void run() {
         val current = System.currentTimeMillis();
@@ -35,11 +36,12 @@ public class MobSpawner extends BukkitRunnable {
                     val x = pLoc.getBlockX() + random.nextInt(8) - 4;
                     val z = pLoc.getBlockZ() + random.nextInt(8) - 4;
 
-                    new PlayerEnemyMobSpawnEvent(player, fieldMob, x, pLoc.getBlockY(), z).callEvent();
+                    new UserEnemyMobSpawnEvent(user, fieldMob, x, pLoc.getBlockY(), z).callEvent();
                     fieldMob.setAlive(true);
                     fieldMob.setTimeCreated(System.currentTimeMillis());
                 }
             }
         }
     }
+
 }

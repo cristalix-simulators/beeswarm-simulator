@@ -5,14 +5,12 @@ import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
-import org.bukkit.entity.Player;
 import org.matswuuu.hive.bee.abilities.AbstractAbility;
 import org.matswuuu.item.base.treat.Treat;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.annotations.GsonDeserializer;
 import org.matswuuu.user.Stats;
 import org.matswuuu.utils.GsonUtility;
-import ru.cristalix.wada.util.ModTransfer;
 
 import java.lang.reflect.Type;
 import java.util.*;
@@ -89,8 +87,7 @@ public final class  Bee {
         }
     }
 
-    public long produce(Player player) {
-        User user = player.getBungeePlayer();
+    public long produce(User user) {
         val stats = user.getStats();
 
         return (long) (productionAmount *
@@ -127,6 +124,7 @@ public final class  Bee {
 
     @GsonDeserializer(clazz = Bee.class, files = {"beeType"})
     public static class Deserializer implements JsonDeserializer<Bee> {
+
         @Override
         public Bee deserialize(JsonElement json, Type type,
                                 JsonDeserializationContext context) {
@@ -158,5 +156,7 @@ public final class  Bee {
             return new Bee(name, localizedName, color, rarity, abilities, giftedBonus,
                     gatherAmount, productionAmount, damage);
         }
+
     }
+
 }

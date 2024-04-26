@@ -11,6 +11,7 @@ import java.util.UUID;
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
 @AllArgsConstructor
 public abstract class AbstractMob {
+
     UUID uuid = UUID.randomUUID();
     String name;
     String localizedName;
@@ -19,4 +20,5 @@ public abstract class AbstractMob {
     double speed;
     float width;
     float height;
+
 }

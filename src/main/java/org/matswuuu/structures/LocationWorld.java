@@ -15,6 +15,7 @@ import java.util.*;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class LocationWorld {
+
     String worldName;
     String localizedName;
     Location spawn;
@@ -34,6 +35,7 @@ public class LocationWorld {
 
     @GsonDeserializer(clazz = LocationWorld.class, files = {"worlds"})
     public static class Deserializer implements JsonDeserializer<LocationWorld> {
+
         @Override
         public LocationWorld deserialize(JsonElement json, Type type,
                                          JsonDeserializationContext context) {
@@ -57,5 +59,7 @@ public class LocationWorld {
 
             return new LocationWorld(worldName, localizedName, spawn, structures);
         }
+
     }
+
 }

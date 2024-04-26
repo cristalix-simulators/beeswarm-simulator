@@ -1,24 +1,24 @@
-package org.matswuuu.event.structure;
+package org.matswuuu.event.mob;
 
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
-import org.bukkit.entity.Player;
 import org.bukkit.event.HandlerList;
-import org.bukkit.event.player.PlayerEvent;
-import org.matswuuu.structures.Structure;
+import org.matswuuu.event.UserEvent;
+import org.matswuuu.mob.enemymob.EnemyMob;
+import org.matswuuu.user.User;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class PlayerPressStructureEvent extends PlayerEvent {
+public class EnemyMobAttackUserEvent extends UserEvent {
 
     public static final HandlerList handlers = new HandlerList();
 
-    Structure structure;
+    EnemyMob mob;
 
-    public PlayerPressStructureEvent(Player who, Structure structure) {
-        super(who);
-        this.structure = structure;
+    public EnemyMobAttackUserEvent(User user, EnemyMob mob) {
+        super(user);
+        this.mob = mob;
     }
 
     public static HandlerList getHandlerList() {
@@ -31,3 +31,4 @@ public class PlayerPressStructureEvent extends PlayerEvent {
     }
 
 }
+

@@ -18,6 +18,7 @@ import java.util.Map;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public final class Glitter extends FieldBoostItem implements UsableItem {
+
     public Glitter(String name, String localizedName, String description, String wordDescription,
                     Map<String, Integer> cost, double duration, double percent) {
         super(name, localizedName, description, wordDescription, cost, duration, 1, percent);
@@ -25,6 +26,7 @@ public final class Glitter extends FieldBoostItem implements UsableItem {
 
     @GsonDeserializer(clazz = Glitter.class, files = {"glitter"})
     public static class Deserializer implements JsonDeserializer<Glitter> {
+
         @Override
         public Glitter deserialize(JsonElement json, Type type,
                                    JsonDeserializationContext context) {
@@ -41,5 +43,7 @@ public final class Glitter extends FieldBoostItem implements UsableItem {
 
             return new Glitter(name, localizedName, description, wordDescription, cost, duration, percent);
         }
+
     }
+
 }

@@ -38,6 +38,7 @@ public final class SingleShop extends Structure {
 
     @GsonDeserializer(clazz = SingleShop.class, files = {"singleShop"})
     public static class Deserializer implements JsonDeserializer<SingleShop> {
+
         @Override
         public SingleShop deserialize(JsonElement json, Type type,
                                             JsonDeserializationContext context) {
@@ -53,5 +54,7 @@ public final class SingleShop extends Structure {
 
             return new SingleShop(loc, name, title, description, imageUrl, honeyCost, itemCost);
         }
+
     }
+
 }

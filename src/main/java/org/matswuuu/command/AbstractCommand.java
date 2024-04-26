@@ -22,6 +22,7 @@ public abstract class AbstractCommand extends Command {
 
     public AbstractCommand(String name, long cooldown, TimeUnit timeUnit, CommandHandler handler) {
         super(name);
+        this.usageMessage = "/" + name + " ";
         this.cooldown = timeUnit.toMillis(cooldown);
 
         handler.register(this);
@@ -49,12 +50,13 @@ public abstract class AbstractCommand extends Command {
 
         if (commandSender instanceof Player player) {
             val uuid = player.getUniqueId();
-            if (!active.containsKey(uuid)) return true;
-
             val current = System.currentTimeMillis();
-            if (active.get(uuid) > current - cooldown) {
-                player.sendMessage("beeswarm.command.cooldown");
-                return false;
+
+            if (active.containsKey(uuid)) {
+                if (active.get(uuid) > current - cooldown) {
+                    player.sendMessage("beeswarm.command.cooldown");
+                    return false;
+                }
             }
 
             active.put(uuid, current);
@@ -68,8 +70,6 @@ public abstract class AbstractCommand extends Command {
             commandSender.sendMessage("§c" + getUsage());
             return false;
         }
-
-        return true;
     }
 
 }

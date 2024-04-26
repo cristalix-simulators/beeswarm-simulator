@@ -1,8 +1,12 @@
-package org.matswuuu.command;
+package org.matswuuu.command.admin;
 
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.val;
+import org.bukkit.command.CommandSender;
+import org.matswuuu.command.AbstractUserCommand;
+import org.matswuuu.command.CommandHandler;
+import org.matswuuu.command.CommandPermission;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.annotations.Manager;
 
@@ -19,9 +23,9 @@ public class SetHoneyCommand extends AbstractUserCommand {
     }
 
     @Override
-    boolean execute(User user, String s, String[] args) {
+    public boolean execute(CommandSender sender, User target, String[] args) {
         val amount = args[1];
-        user.setHoney(Long.parseLong(amount));
+        target.setHoney(Long.parseLong(amount));
 
         return true;
     }

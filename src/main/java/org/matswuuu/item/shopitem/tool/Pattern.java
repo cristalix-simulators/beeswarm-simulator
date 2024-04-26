@@ -15,6 +15,7 @@ import java.util.List;
 
 @FunctionalInterface
 public interface Pattern {
+
     List<Location> getBlocks(int patches, Player player);
 
     static List<Location> line(int patches, Player player) {
@@ -70,9 +71,9 @@ public interface Pattern {
     @AllArgsConstructor
     enum PatternEnum {
         LINE(Pattern::line),
-        SURROUND(Pattern::surround)
-        ;
+        SURROUND(Pattern::surround);
 
         Pattern pattern;
     }
+
 }

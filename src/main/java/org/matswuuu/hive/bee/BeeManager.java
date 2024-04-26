@@ -5,10 +5,10 @@ import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
-import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.matswuuu.event.player.PlayerStatsChangeEvent;
+import org.matswuuu.event.player.UserStatsChangeEvent;
+import org.matswuuu.utils.UserModTransfer;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.field.FieldManager;
@@ -18,7 +18,6 @@ import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
 import org.matswuuu.user.UserManager;
 import org.matswuuu.utils.GsonUtility;
-import ru.cristalix.wada.util.ModTransfer;
 
 import java.util.Objects;
 
@@ -41,19 +40,21 @@ public final class BeeManager implements Listener {
         this.fieldManager = fieldManager;
         this.abilityManager = abilityManager;
 
-        ModTransfer.registerChannel("bss:gather", this::gather);
+        UserModTransfer.registerUserChannel("bss:gather", this::gather);
     }
 
     @EventHandler
-    public void onPlayerStatsChange(PlayerStatsChangeEvent event) {
-        if (event.getStats() != Stats.BEE_ATTACK) return;
-
-        val value = event.getValue();
-        val player = event.getPlayer();
-
-        new ModTransfer()
-                .writeDouble(value)
-                .send("bss:dmg_multiplier", player);
+    public void onPlayerStatsChange(UserStatsChangeEvent event) {
+//        if (event.getStats() == Stats.BEE_ATTACK) {
+//            val player = event.getPlayer();
+////            val additionalDamage = switch (bee.getColor()) {
+////                case COLORLESS -> Stats.BEE_COLORLESS_ATTACK;
+////                case BLUE -> Stats.BEE_BLUE_ATTACK;
+////                case RED -> Stats.BEE_RED_ATTACK;
+//            new ModTransfer()
+//                    .writeDouble(event.getValue())
+//                    .send("bss:dmg_multiplier", player);
+//        }
     }
 
     public Bee createBee(User user, int index, JsonElement json) {
@@ -68,30 +69,35 @@ public final class BeeManager implements Listener {
         };
         bee.setDamage((int) (bee.getDamage() + stats.get(additionalDamage)));
 
-        user.getBees().put(index, bee);
-        createEntity(index, bee, user.getPlayer());
+        val bees = user.getBees();
+        val previousBee = bees.get(index);
+        if (previousBee != null)
+            new UserModTransfer()
+                    .writeUUID(previousBee.getUuid())
+                    .send("bss:remove_bee", user);
+
+        bees.put(index, bee);
+        createEntity(user, index, bee);
 
         return bee;
     }
 
-    private void createEntity(int index, Bee bee, Player player) {
+    private void createEntity(User user, int index, Bee bee) {
         val texture = Utils.getTexturedItemStack(bee.getName());
 
-        new ModTransfer()
+        new UserModTransfer()
                 .writeUUID(bee.getUuid())
                 .writeInt(index)
                 .writeInt(bee.getDamage())
                 .writeItem(texture)
-                .send("bss:create_bee", player);
+                .send("bss:create_bee", user);
     }
 
-    public Bee getBee(Player player, int index) {
-        User user = player.getBungeePlayer();
+    public Bee getBee(User user, int index) {
         return user.getBees().get(index);
     }
 
-    public long getAverage(Player player) {
-        User user = player.getBungeePlayer();
+    public long getAverage(User user) {
         val bees = user.getBees();
 
         val beesAmount = bees.values().stream()
@@ -106,9 +112,8 @@ public final class BeeManager implements Listener {
         return total / beesAmount;
     }
 
-    private void gather(Player player, ModTransfer data) {
-        User user = player.getBungeePlayer();
-        val bee = getBee(player, data.readInt());
+    private void gather(User user, UserModTransfer data) {
+        val bee = getBee(user, data.readInt());
         val worldName = data.readString();
         val x = data.readDouble();
         val y = data.readDouble();
@@ -117,7 +122,7 @@ public final class BeeManager implements Listener {
         val fb = fieldManager.getFlowerBlock(worldName, x, y, z);
 
         val pollen = bee.getGatherAmount() * user.getStats().get(Stats.BEE_POLLEN);
-        fieldManager.addPollen(player, fb, pollen);
+        fieldManager.addPollen(user, fb, pollen);
     }
 
 }

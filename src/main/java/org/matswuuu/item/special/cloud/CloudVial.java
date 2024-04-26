@@ -11,12 +11,14 @@ import org.matswuuu.utils.annotations.GsonDeserializer;
 import java.lang.reflect.Type;
 
 public final class CloudVial extends AbstractItem implements UsableItem {
+
     public CloudVial(String name, String localizedName, String description, String wordDescription) {
         super(name, localizedName, description, wordDescription);
     }
 
     @GsonDeserializer(clazz = CloudVial.class, files = {"cloudVial"})
     public static class Deserializer implements JsonDeserializer<CloudVial> {
+
         @Override
         public CloudVial deserialize(JsonElement json, Type type,
                                      JsonDeserializationContext context) {
@@ -29,6 +31,8 @@ public final class CloudVial extends AbstractItem implements UsableItem {
 
             return new CloudVial(name, localizedName, description, wordDescription);
         }
+
     }
+
 }
 

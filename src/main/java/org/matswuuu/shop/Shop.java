@@ -20,6 +20,7 @@ import java.util.UUID;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class Shop {
+
     String name;
     String localizedName;
     String world;
@@ -29,6 +30,7 @@ public class Shop {
 
     @GsonDeserializer(clazz = Shop.class, files = {"shop"})
     public static class Deserializer implements JsonDeserializer<Shop> {
+
         @Override
         public Shop deserialize(JsonElement json, Type type,
                                 JsonDeserializationContext context) {
@@ -44,5 +46,7 @@ public class Shop {
 
             return new Shop(name, localizedName, world, loc, uuid);
         }
+
     }
+
 }

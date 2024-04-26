@@ -15,6 +15,7 @@ import java.lang.reflect.Type;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class Treat extends AbstractItem {
+
     int bond;
 
     public Treat(String name, String localizedName, String description, String wordDescription, int bond) {
@@ -24,6 +25,7 @@ public class Treat extends AbstractItem {
 
     @GsonDeserializer(clazz = Treat.class, files = {"treat"})
     public static class Deserializer implements JsonDeserializer<Treat> {
+
         @Override
         public Treat deserialize(JsonElement json, Type type,
                                JsonDeserializationContext context) {
@@ -38,5 +40,7 @@ public class Treat extends AbstractItem {
 
             return new Treat(name, localizedName, description, wordDescription, bond);
         }
+
     }
+
 }

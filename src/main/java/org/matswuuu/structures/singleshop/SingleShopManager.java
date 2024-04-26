@@ -1,12 +1,12 @@
 package org.matswuuu.structures.singleshop;
 
-import org.matswuuu.event.shop.PlayerSingleShopBuyEvent;
-import org.matswuuu.event.structure.PlayerPressStructureEvent;
+import org.matswuuu.event.shop.UserSingleShopBuyEvent;
+import org.matswuuu.event.structure.UserPressStructureEvent;
 
 public interface SingleShopManager {
 
-    void onPlayerSingleShopBuy(PlayerSingleShopBuyEvent event);
+    void onUserSingleShopBuy(UserSingleShopBuyEvent event);
 
-    void onPlayerPressStructure(PlayerPressStructureEvent event);
+    void onUserPressStructure(UserPressStructureEvent event);
 
 }

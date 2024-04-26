@@ -10,10 +10,9 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.scheduler.BukkitRunnable;
-import org.matswuuu.event.token.PlayerCollectTokenEvent;
+import org.matswuuu.event.token.UserCollectsTokenEvent;
 import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.user.Stats;
-import org.matswuuu.user.User;
 import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import ru.cristalix.wada.Wada;
@@ -34,28 +33,27 @@ public class MarkManager implements Listener {
     BeeManager beeManager;
 
     @EventHandler
-    public void onPlayerCollectToken(PlayerCollectTokenEvent event) {
+    public void onPlayerCollectToken(UserCollectsTokenEvent event) {
         if (!(event.getToken() instanceof Mark mark)) return;
 
-        val player = event.getPlayer();
+        val user = event.getUser();
         val loc = event.getFlowerBlock().getBlock().getLocation();
 
         val zoneManager = Wada.get().getZoneManager();
         val zone = zoneManager.zoneBuilder()
                 .location(loc)
-                .whoCanView(player)
+                .whoCanView(user.getPlayer())
                 .color(Color.WHITE)
                 .size(3.5)
-                .onCollisionStateChange((p, state) -> {
-                    User user = p.getBungeePlayer();
+                .onCollisionStateChange((_, state) -> {
                     user.changeStats(Stats.POLLEN, state ? 0.5 : -0.5);
                 })
                 .build();
 
         zoneManager.addZone(zone);
 
-        val duration = mark.getDuration() + beeManager.getAverage(player) * 0.1;
-        val uuid = player.getUniqueId();
+        val duration = mark.getDuration() + beeManager.getAverage(user) * 0.1;
+        val uuid = user.getUuid();
         active.computeIfAbsent(uuid, _ -> new HashMap<>());
         active.computeIfPresent(uuid, (_, v) -> {
             v.put(zone, System.currentTimeMillis() + duration * 1_000);

@@ -5,17 +5,15 @@ import com.google.inject.Singleton;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import me.func.mod.Anime;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.matswuuu.event.shop.PlayerSingleShopBuyEvent;
-import org.matswuuu.event.structure.PlayerPressStructureEvent;
+import org.matswuuu.event.shop.UserSingleShopBuyEvent;
+import org.matswuuu.event.structure.UserPressStructureEvent;
 import org.matswuuu.hive.SlotManager;
-import org.matswuuu.user.User;
 import org.matswuuu.utils.GsonUtility;
+import org.matswuuu.utils.UserModTransfer;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.utils.annotations.Manager;
-import ru.cristalix.wada.util.ModTransfer;
 
 @Manager
 @Singleton
@@ -35,44 +33,42 @@ public final class HiveSlotShopManager implements SingleShopManager, Listener {
 
     @EventHandler
     @Override
-    public void onPlayerSingleShopBuy(PlayerSingleShopBuyEvent event) {
-        val player = event.getPlayer();
-        User user = player.getBungeePlayer();
+    public void onUserSingleShopBuy(UserSingleShopBuyEvent event) {
+        val user = event.getUser();
         val bees = user.getBees();
         val amount = bees.size();
 
         val price = prices[amount - 25];
         if (user.getHoney() < price) {
-            Anime.killboardMessage(player, "beeswarm.shop.notenoughhoney");
+            Utils.sendMessage(user, "beeswarm.shop.notenoughhoney");
             return;
         }
 
         user.changeHoneyAmount(-price);
         bees.put(amount, null);
-        slotManager.getSlotData(player, amount).send("bss:create_slot", player);
+        slotManager.getSlotData(user, amount).send("bss:create_slot", user);
     }
 
     @EventHandler
     @Override
-    public void onPlayerPressStructure(PlayerPressStructureEvent event) {
+    public void onUserPressStructure(UserPressStructureEvent event) {
         if (!(event.getStructure() instanceof SingleShop shop)) return;
 
-        val player = event.getPlayer();
-        User user = player.getBungeePlayer();
+        val user = event.getUser();
         val amount = user.getBees().size();
         val index = amount - 25;
         if (index >= prices.length) {
-            Anime.killboardMessage(player, "beeswarm.singleshop.hiveslot.max");
+            Utils.sendMessage(user, "beeswarm.singleshop.hiveslot.max");
             return;
         }
 
-        new ModTransfer()
+        new UserModTransfer()
                 .writeString(shop.getName())
                 .writeString(shop.getTitle())
                 .writeString(shop.getDescription())
                 .writeString(shop.getImageUrl())
                 .writeString(Utils.formatNumber(prices[index]))
-                .send("bss:singleshop_open", player);
+                .send("bss:singleshop_open", user);
     }
 
 }

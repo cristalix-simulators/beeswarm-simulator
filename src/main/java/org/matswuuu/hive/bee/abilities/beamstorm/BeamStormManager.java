@@ -11,12 +11,10 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.matswuuu.BeeSwarm;
-import org.matswuuu.event.token.PlayerCollectTokenEvent;
+import org.matswuuu.event.token.UserCollectsTokenEvent;
 import org.matswuuu.field.Field;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.hive.bee.BeeManager;
-import org.matswuuu.hive.bee.abilities.goo.Glob;
-import org.matswuuu.item.special.goo.GooManager;
 import org.matswuuu.utils.annotations.Manager;
 import ru.cristalix.wada.util.ModTransfer;
 
@@ -31,14 +29,15 @@ public class BeamStormManager implements Listener {
     BeeManager beeManager;
 
     @EventHandler
-    public void onPlayerCollectToken(PlayerCollectTokenEvent event) {
+    public void onPlayerCollectToken(UserCollectsTokenEvent event) {
         if (!(event.getToken() instanceof BeamStorm)) return;
 
-        val player = event.getPlayer();
-        val field = fieldManager.getField(player);
+        val user = event.getUser();
+        val player = user.getPlayer();
+        val field = fieldManager.getField(user);
         if (field == null) return;
 
-        val amount = 15 + beeManager.getAverage(player);
+        val amount = 15 + beeManager.getAverage(user);
 
         summonBeamStorm(player, field, amount);
         Bukkit.getScheduler().scheduleSyncDelayedTask(beeSwarm, () ->

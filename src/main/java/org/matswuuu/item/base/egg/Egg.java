@@ -16,6 +16,7 @@ import java.lang.reflect.Type;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class Egg extends AbstractItem {
+
     Bee.Rarity rarity;
 
     public Egg(String name, String localizedName, String description,
@@ -26,6 +27,7 @@ public class Egg extends AbstractItem {
 
     @GsonDeserializer(clazz = Egg.class, files = {"egg"})
     public static class Deserializer implements JsonDeserializer<Egg> {
+
         @Override
         public Egg deserialize(JsonElement json, Type type,
                                JsonDeserializationContext context) {
@@ -41,5 +43,7 @@ public class Egg extends AbstractItem {
 
             return new Egg(name, localizedName, description, wordDescription, rarity);
         }
+
     }
+
 }

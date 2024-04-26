@@ -8,19 +8,16 @@ import lombok.val;
 import org.apache.commons.io.FileUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
-import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.BeeSwarm;
 import org.matswuuu.token.TokenManager;
 import org.matswuuu.utils.UserModTransfer;
-import org.matswuuu.utils.Utils;
 import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.GsonUtility;
-import ru.cristalix.wada.util.ModTransfer;
 
 import java.io.File;
 import java.util.*;
@@ -41,10 +38,9 @@ public class AbilityManager {
             GsonUtility.loadCacheJson(f);
     }
 
-    private boolean checkCooldown(Bee bee, Player player) {
+    private boolean checkCooldown(Bee bee, User user) {
         val random = new Random();
 
-        User user = player.getBungeePlayer();
         val rate = user.getStats().get(Stats.BEE_ABILITY_RATE);
         val randomTime = 30 + random.nextInt(10);
         val cooldown = randomTime * 1_000 - 30 * 1_000 * rate;
@@ -85,19 +81,19 @@ public class AbilityManager {
 
         @Override
         public void run() {
-            val onlinePlayers = Bukkit.getOnlinePlayers();
-            for (val player : onlinePlayers) {
+            for (val player : Bukkit.getOnlinePlayers()) {
                 val block = player.getLocation().clone().subtract(0, 1,0).getBlock();
                 if (block.getType() != Material.WOOL) continue;
 
                 User user = player.getBungeePlayer();
                 for (val bee : user.getBees().values()) {
-                    if ((bee == null) || checkCooldown(bee, player)) continue;
+                    if ((bee == null) || checkCooldown(bee, user)) continue;
 
                     createPollenToken(bee, user);
                 }
             }
         }
+
     }
 
 }

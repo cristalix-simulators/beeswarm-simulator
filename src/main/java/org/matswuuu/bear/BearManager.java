@@ -24,6 +24,7 @@ import java.util.Map;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class BearManager {
+
     Map<String, Bear> bears = new HashMap<>();
     QuestManager questManager;
 
@@ -32,7 +33,6 @@ public class BearManager {
         this.questManager = questManager;
 
         val files = FileUtils.listFiles(new File(BeeSwarm.CONFIG_PATH, "bear"), new String[]{"json"}, true);
-
         for (val file : files) {
             val gson = GsonUtility.getGson(file, Bear.class);
             createNpc(gson);
@@ -57,12 +57,13 @@ public class BearManager {
         val questsNames = new ArrayList<>(bear.quests().keySet());
 
         if (quest == null)
-            questManager.startQuest(player, bear, 0);
+            questManager.startQuest(user, bear, 0);
         else if (quest.getState() == Quest.State.FINISHED)
-            questManager.startQuest(player, bear, questsNames.indexOf(quest.getName()) + 1);
+            questManager.startQuest(user, bear, questsNames.indexOf(quest.getName()) + 1);
         else if (quest.getState() == Quest.State.COMPLETED)
-            questManager.endQuest(player, quest);
+            questManager.endQuest(user, quest);
         else
             questManager.showDuring(player, quest);
     }
+
 }

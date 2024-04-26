@@ -9,6 +9,7 @@ import lombok.experimental.NonFinal;
 @RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
 public abstract class AbstractItem {
+
     String name;
     String localizedName;
     String description;
@@ -16,4 +17,5 @@ public abstract class AbstractItem {
 
     @NonFinal
     int index;
+
 }

@@ -10,12 +10,14 @@ import org.matswuuu.utils.annotations.GsonDeserializer;
 import java.lang.reflect.Type;
 
 public class OtherItem extends AbstractItem {
+
     public OtherItem(String name, String localizedName, String description, String wordDescription) {
         super(name, localizedName, description, wordDescription);
     }
 
     @GsonDeserializer(clazz = OtherItem.class, files = {"other"})
     public static class Deserializer implements JsonDeserializer<OtherItem> {
+
         @Override
         public OtherItem deserialize(JsonElement json, Type type,
                                          JsonDeserializationContext context) {
@@ -28,5 +30,7 @@ public class OtherItem extends AbstractItem {
 
             return new OtherItem(name, localizedName, description, wordDescription);
         }
+
     }
+
 }

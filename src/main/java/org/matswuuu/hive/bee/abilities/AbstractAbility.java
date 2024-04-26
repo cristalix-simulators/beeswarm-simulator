@@ -2,17 +2,14 @@ package org.matswuuu.hive.bee.abilities;
 
 import lombok.AccessLevel;
 import lombok.Getter;
-import lombok.Setter;
 import lombok.experimental.FieldDefaults;
-import lombok.experimental.NonFinal;
 import org.bukkit.inventory.ItemStack;
 import org.matswuuu.token.AbstractToken;
-
-import java.util.UUID;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
 public abstract class AbstractAbility extends AbstractToken {
+
     String localizedName;
     AbilityType type;
     double duration;

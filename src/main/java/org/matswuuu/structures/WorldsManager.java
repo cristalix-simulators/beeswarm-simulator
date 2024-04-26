@@ -6,7 +6,6 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import me.func.mod.Anime;
 import org.bukkit.Bukkit;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
@@ -14,9 +13,11 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerChangedWorldEvent;
+import org.matswuuu.utils.UserModTransfer;
+import org.matswuuu.utils.Utils;
 import org.matswuuu.utils.annotations.Manager;
-import org.matswuuu.event.player.PlayerBeeSwarmLoadedEvent;
-import org.matswuuu.event.structure.PlayerPressStructureEvent;
+import org.matswuuu.event.player.UserBeeSwarmLoadedEvent;
+import org.matswuuu.event.structure.UserPressStructureEvent;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.GsonUtility;
 import ru.cristalix.wada.util.ModTransfer;
@@ -28,6 +29,7 @@ import java.util.*;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public final class WorldsManager implements Listener {
+
     Map<String, LocationWorld> worlds = new LinkedHashMap<>();
 
     @Inject
@@ -40,7 +42,7 @@ public final class WorldsManager implements Listener {
             val w = worlds.get(data.readString());
             p.teleport(w.getSpawn());
         });
-        ModTransfer.registerChannel("bss:structure_press", this::structurePress);
+        UserModTransfer.registerUserChannel("bss:structure_press", this::structurePress);
     }
 
     public void teleportToSpawn(Player player, World world) {
@@ -50,6 +52,15 @@ public final class WorldsManager implements Listener {
 
     public void teleportToSpawn(Player player, String worldName) {
         teleportToSpawn(player, Bukkit.getWorld(worldName));
+    }
+
+    public void teleportToSpawn(User user, World world) {
+        val player = user.getPlayer();
+        teleportToSpawn(player, world);
+    }
+
+    public void teleportToSpawn(User user, String worldName) {
+        teleportToSpawn(user, Bukkit.getWorld(worldName));
     }
 
     public LocationWorld getWorld(World world) {
@@ -69,15 +80,11 @@ public final class WorldsManager implements Listener {
         throw new RuntimeException("should not get here");
     }
 
-    private void loadStructures(Player player) {
-        val entries = worlds.entrySet();
-        for (val e : entries) {
-            val outData = new ModTransfer();
+    private void loadStructures(User user) {
+        for (val e : worlds.entrySet()) {
+            val outData = new UserModTransfer().writeString(e.getKey());
 
-            outData.writeString(e.getKey());
-
-            val structuresEntries = e.getValue().getStructures().entrySet();
-            for (val e2 : structuresEntries) {
+            for (val e2 : e.getValue().getStructures().entrySet()) {
                 val k = e2.getKey();
                 val v = e2.getValue();
 
@@ -90,12 +97,12 @@ public final class WorldsManager implements Listener {
                         .writeDouble(v.getZ2());
             }
 
-            outData.send("bss:load_structures", player);
+            outData.send("bss:load_structures", user);
         }
     }
 
     private void loadWorldsGui() {
-        val outData = new ModTransfer();
+        val outData = new UserModTransfer();
         val values = worlds.values();
 
         for (val w : values)
@@ -106,32 +113,30 @@ public final class WorldsManager implements Listener {
         outData.send("bss:load_worlds_gui");
     }
 
-    private void structurePress(Player player, ModTransfer data) {
+    private void structurePress(User user, UserModTransfer data) {
         val uuid = data.readUUID();
         val structure = getStructure(uuid);
 
-        User user = player.getBungeePlayer();
         val time = user.getCooldowns().get(structure.getKey());
-
         if (time != null) {
             if (time > System.currentTimeMillis() - structure.getCooldown()) {
-                Anime.killboardMessage(player, "§cПерезарядка...");
+                Utils.sendMessage(user, "beeswarm.command.cooldown");
                 return;
             }
         }
 
-        new PlayerPressStructureEvent(player, structure).callEvent();
+        new UserPressStructureEvent(user, structure).callEvent();
     }
 
     @EventHandler(priority = EventPriority.LOWEST)
-    public void onBeeSwarmLoaded(PlayerBeeSwarmLoadedEvent event) {
-        val player = event.getPlayer();
+    public void onUserBeeSwarmLoaded(UserBeeSwarmLoadedEvent event) {
+        val user = event.getUser();
 
-        new ModTransfer()
+        new UserModTransfer()
                 .writeString("start")
-                .send("bss:change_world", player);
+                .send("bss:change_world", user);
 
-        loadStructures(player);
+        loadStructures(user);
         loadWorldsGui();
     }
 
@@ -140,10 +145,11 @@ public final class WorldsManager implements Listener {
         val player = event.getPlayer();
         val playerWorld = player.getWorld();
 
-        new ModTransfer()
+        new UserModTransfer()
                 .writeString(playerWorld.getName())
                 .send("bss:change_world", player);
 
         teleportToSpawn(player, playerWorld);
     }
+
 }

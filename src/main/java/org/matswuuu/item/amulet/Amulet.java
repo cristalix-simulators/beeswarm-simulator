@@ -19,6 +19,7 @@ import java.util.*;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public final class Amulet extends AbstractItem {
+
     String amuletType;
     Map<Stats, Double> buffs;
 
@@ -31,6 +32,7 @@ public final class Amulet extends AbstractItem {
 
     @GsonDeserializer(clazz = Amulet.class, files = {"moonAmulet", "antChallenge", "kingBeetle", "stumpSnail", "stickBug"})
     public static class Deserializer implements JsonDeserializer<Amulet> {
+
         @Override
         public Amulet deserialize(JsonElement json, Type type,
                                      JsonDeserializationContext context) {
@@ -74,5 +76,7 @@ public final class Amulet extends AbstractItem {
 
             return new Amulet(name, localizedName, description, wordDescription, amuletType, buffs);
         }
+
     }
+
 }
