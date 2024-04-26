@@ -27,6 +27,7 @@ import ru.cristalix.wada.util.ModTransfer;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public final class HiveManager implements Listener {
+
     BeeManager beeManager;
 
     @Inject

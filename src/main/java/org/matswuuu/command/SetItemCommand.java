@@ -9,6 +9,8 @@ import org.matswuuu.item.ItemManager;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.annotations.Manager;
 
+import java.util.concurrent.TimeUnit;
+
 @Manager
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -18,7 +20,7 @@ public class SetItemCommand extends AbstractUserCommand {
 
     @Inject
     public SetItemCommand(CommandHandler handler, ItemManager itemManager) {
-        super("setitem", handler, CommandPermission.ADMIN);
+        super("setitem", 1, TimeUnit.SECONDS, handler, CommandPermission.ADMIN);
         this.usageMessage += "<item> <amount>";
         this.itemManager = itemManager;
     }

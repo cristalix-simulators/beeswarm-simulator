@@ -57,7 +57,7 @@ public class AbilityManager {
     }
 
     public void createPollenToken(Bee bee, User user) {
-        val pollenAbilities = bee.getAbilities().stream()
+        val pollenAbilities = bee.getAbilities().values().stream()
                 .filter(a -> a.getType() == AbstractAbility.AbilityType.POLLEN)
                 .toList();
         if (pollenAbilities.isEmpty()) return;

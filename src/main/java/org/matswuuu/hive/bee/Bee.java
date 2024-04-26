@@ -20,7 +20,7 @@ import java.util.*;
 @Setter
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public final class Bee {
+public final class  Bee {
     final TreeMap<Long, Integer> LEVEL_BOND = new TreeMap<>() {{
         put(0L, 1);
         put(10L, 2);
@@ -39,7 +39,7 @@ public final class Bee {
     final String localizedName;
     final Color color;
     final Rarity rarity;
-    final Set<AbstractAbility> abilities;
+    final Map<String, AbstractAbility> abilities;
     final Map<Stats, Double> giftedBonus;
 
     int gatherAmount;
@@ -52,7 +52,7 @@ public final class Bee {
 
     long lastToken = 0;
 
-    public Bee(String name, String localizedName, Color color, Rarity rarity, Set<AbstractAbility> abilities,
+    public Bee(String name, String localizedName, Color color, Rarity rarity, Map<String, AbstractAbility> abilities,
                Map<Stats, Double> giftedBonus, int gatherAmount, int productionAmount, int damage) {
         this.name = name;
         this.localizedName = localizedName;
@@ -143,14 +143,14 @@ public final class Bee {
             val damage = jsonObject.get("damage").getAsInt();
             val giftedBonus = GsonUtility.getBuffsMap(jsonObject.get("giftedBonus"));
 
-            val abilities = new HashSet<AbstractAbility>();
+            val abilities = new HashMap<String, AbstractAbility>();
             if (jsonObject.has("abilities")) {
                 val jsonCache = GsonUtility.getJsonCache();
                 for (val j : jsonObject.get("abilities").getAsJsonArray()) {
                     val pair = jsonCache.get(j.getAsString());
                     val ability = (AbstractAbility) GsonUtility.getGson(pair.getFirst(), pair.getSecond());
 
-                    abilities.add(ability);
+                    abilities.put(ability.getName(), ability);
                     break;
                 }
             }

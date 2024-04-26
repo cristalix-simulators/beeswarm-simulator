@@ -9,6 +9,8 @@ import org.matswuuu.item.base.egg.EggManager;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.annotations.Manager;
 
+import java.util.concurrent.TimeUnit;
+
 @Manager
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -18,7 +20,7 @@ public class CreateBeeCommand extends AbstractUserCommand {
 
     @Inject
     public CreateBeeCommand(CommandHandler handler, EggManager eggManager) {
-        super("createbee", handler, CommandPermission.ADMIN);
+        super("createbee", 1, TimeUnit.SECONDS, handler, CommandPermission.ADMIN);
         this.usageMessage += "<type> <slot> <bond>";
         this.eggManager = eggManager;
     }

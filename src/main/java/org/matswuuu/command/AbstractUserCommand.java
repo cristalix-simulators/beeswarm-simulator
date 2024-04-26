@@ -6,32 +6,28 @@ import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.matswuuu.user.User;
 
-public abstract class AbstractUserCommand extends Command {
+import java.util.concurrent.TimeUnit;
 
-    public AbstractUserCommand(String name, CommandHandler handler) {
-        super(name);
-        this.usageMessage = "/" + name + " <player> ";
-        handler.register(this);
+public abstract class AbstractUserCommand extends AbstractCommand {
+
+    public AbstractUserCommand(String name, long cooldown, TimeUnit timeUnit, CommandHandler handler) {
+        super(name, cooldown, timeUnit, handler);
     }
 
-    public AbstractUserCommand(String name, CommandHandler handler, String permission) {
-        this(name, handler);
-        this.permission = permission;
+    public AbstractUserCommand(String name, long cooldown, TimeUnit timeUnit,
+                               CommandHandler handler, String permission) {
+        super(name, cooldown, timeUnit, handler, permission);
     }
 
-    public AbstractUserCommand(String name, CommandHandler handler, CommandPermission commandPermission) {
-        this(name, handler, commandPermission.getPermission());
+    public AbstractUserCommand(String name, long cooldown, TimeUnit timeUnit,
+                               CommandHandler handler, CommandPermission commandPermission) {
+        super(name, cooldown, timeUnit, handler, commandPermission.getPermission());
     }
 
-    abstract boolean execute(User user, String s, String[] args);
+    abstract boolean execute(CommandSender sender, User target, String[] args);
 
     @Override
-    public boolean execute(CommandSender commandSender, String s, String[] args) {
-        if (permission != null && !commandSender.hasPermission(permission)) {
-            commandSender.sendMessage("beeswarm.command.nopermission");
-            return false;
-        }
-
+    public boolean execute(CommandSender commandSender, String[] args) {
         if (args.length == 0) {
             commandSender.sendMessage("beeswarm.command.playernotfound");
             return false;
@@ -43,16 +39,8 @@ public abstract class AbstractUserCommand extends Command {
             return false;
         }
 
-        User user = player.getBungeePlayer();
-
-        try {
-            return execute(user, s, args);
-        } catch (Exception e) {
-            e.printStackTrace();
-            user.sendMessage("beeswarm.command.error");
-            user.sendMessage("§c" + getUsage());
-            return false;
-        }
+        User target = player.getBungeePlayer();
+        return execute(commandSender, target, args);
     }
 
 }
