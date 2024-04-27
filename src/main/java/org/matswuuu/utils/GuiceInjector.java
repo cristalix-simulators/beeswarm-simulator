@@ -20,6 +20,7 @@ import java.util.Arrays;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class GuiceInjector {
+
     BeeSwarm beeSwarm;
 
     public GuiceInjector(BeeSwarm beeSwarm) {
@@ -62,4 +63,5 @@ public class GuiceInjector {
             bind(BeeSwarm.class).toInstance(beeSwarm);
         }
     }
+
 }

@@ -16,9 +16,9 @@ import java.util.Map;
 
 public class BoostAbility extends AbstractBoostAbility {
 
-    protected BoostAbility(String name, ItemStack texture, String localizedName,
+    protected BoostAbility(String name, String localizedName,
                            AbilityType type, double duration, int max, Map<Stats, Double> buffs) {
-        super(name, texture, localizedName, type, duration, max, buffs);
+        super(name, localizedName, type, duration, max, buffs);
     }
 
     @GsonDeserializer(clazz = BoostAbility.class, files = {"boost"})
@@ -36,9 +36,7 @@ public class BoostAbility extends AbstractBoostAbility {
             val max = jsonObject.get("max").getAsInt();
             val buffs = GsonUtility.getBuffsMap(jsonObject.get("buffs"));
 
-            val texture = Utils.getTexturedItemStack(name);
-
-            return new BoostAbility(name, texture, localizedName, abilityType, duration, max, buffs);
+            return new BoostAbility(name, localizedName, abilityType, duration, max, buffs);
         }
 
     }

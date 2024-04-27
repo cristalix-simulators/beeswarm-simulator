@@ -50,9 +50,8 @@ public final class JellyBeans extends AbstractItem implements UsableItem {
 
                 val beanName = obj.get("name").getAsString();
                 val buffs = GsonUtility.getBuffsMap(obj.get("buffs"));
-                val texture = Utils.getTexturedItemStack(beanName);
 
-                beans.add(new Bean(beanName, texture, buffs));
+                beans.add(new Bean(beanName, buffs));
             }
 
             return new JellyBeans(name, localizedName, description, wordDescription, amount, beans);

@@ -34,7 +34,6 @@ public class CreateAbilityTokenCommand extends AbstractUserCommand {
         val bee = target.getBees().get(Integer.parseInt(args[2]));
         if (bee == null)
             throw new IllegalArgumentException("Bee is null");
-        System.out.println(bee.getAbilities());
         val ability = bee.getAbilities().get(args[1]);
         if (ability == null)
             throw new IllegalArgumentException("Ability not found");

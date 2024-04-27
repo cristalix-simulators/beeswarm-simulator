@@ -15,6 +15,8 @@ import org.matswuuu.event.token.UserCollectsTokenEvent;
 import org.matswuuu.field.Field;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.hive.bee.BeeManager;
+import org.matswuuu.user.User;
+import org.matswuuu.utils.UserModTransfer;
 import org.matswuuu.utils.annotations.Manager;
 import ru.cristalix.wada.util.ModTransfer;
 
@@ -33,19 +35,19 @@ public class BeamStormManager implements Listener {
         if (!(event.getToken() instanceof BeamStorm)) return;
 
         val user = event.getUser();
-        val player = user.getPlayer();
         val field = fieldManager.getField(user);
         if (field == null) return;
 
         val amount = 15 + beeManager.getAverage(user);
+        val gifted = beeManager.getBee(user, "photon").isGifted();
 
-        summonBeamStorm(player, field, amount);
+        summonBeamStorm(user, field, amount, gifted);
         Bukkit.getScheduler().scheduleSyncDelayedTask(beeSwarm, () ->
-                summonBeamStorm(player, field, amount), 20);
+                summonBeamStorm(user, field, amount, gifted), 20);
     }
 
-    private void summonBeamStorm(Player player, Field field, long amount) {
-        val outData = new ModTransfer();
+    private void summonBeamStorm(User user, Field field, long amount, boolean gifted) {
+        val outData = new UserModTransfer().writeBoolean(gifted);
 
         for (int i = 0; i < amount; i++) {
             val b = field.getRandomFlowerBlock();
@@ -54,7 +56,7 @@ public class BeamStormManager implements Listener {
                     .writeInt(b.getZ());
         }
 
-        outData.send("bss:beamstorm", player);
+        outData.send("bss:beamstorm", user);
     }
 
 }

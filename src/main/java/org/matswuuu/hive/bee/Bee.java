@@ -102,7 +102,8 @@ public final class  Bee {
         COMMON("beeswarm.bee.rarity.common.localizedname"),
         RARE("beeswarm.bee.rarity.rare.localizedname"),
         EPIC("beeswarm.bee.rarity.epic.localizedname"),
-        LEGENDARY("beeswarm.bee.rarity.legendary.localizedname");
+        LEGENDARY("beeswarm.bee.rarity.legendary.localizedname"),
+        EVENT("beeswarm.bee.rarity.event.localizedname");
 
         public static final Rarity[] VALUES = values();
 

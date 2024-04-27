@@ -3,6 +3,7 @@
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import lombok.var;
 import org.matswuuu.entity.AbstractEntity;
 import org.matswuuu.entity.EntityManager;
 import ru.cristalix.enginex.Enginex;

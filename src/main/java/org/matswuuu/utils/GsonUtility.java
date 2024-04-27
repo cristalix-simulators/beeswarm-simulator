@@ -24,6 +24,7 @@ import static org.matswuuu.BeeSwarm.CONFIG_PATH;
 
 @UtilityClass
 public class GsonUtility {
+
     private final Map<String, Class<?>> fileAdapters = new HashMap<>();
     @Getter
     private final Map<String, Pair<JsonObject, Class<?>>> jsonCache = new HashMap<>();
@@ -153,4 +154,5 @@ public class GsonUtility {
     public <T> List<T> getGsonList(String fileName) {
         return getGsonList(new File(CONFIG_PATH, fileName));
     }
+
 }

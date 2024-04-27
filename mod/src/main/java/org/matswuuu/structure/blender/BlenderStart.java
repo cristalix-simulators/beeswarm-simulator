@@ -2,6 +2,7 @@ package org.matswuuu.structure.blender;
 
 import dev.xdark.clientapi.resource.ResourceLocation;
 import lombok.val;
+import lombok.var;
 import org.matswuuu.utils.AmountScreen;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.util.*;

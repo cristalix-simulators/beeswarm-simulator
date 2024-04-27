@@ -198,6 +198,12 @@
   "beeswarm.bee.type.music.localizedname": "музыкальная",
   "beeswarm.bee.type.ninja.localizedname": "ниндзя",
   "beeswarm.bee.type.shy.localizedname": "застенчивая",
+  "beeswarm.bee.type.bear.localizedname": "медвежья",
+  "beeswarm.bee.type.cobalt.localizedname": "кобальтовая",
+  "beeswarm.bee.type.crimson.localizedname": "малиновая",
+  "beeswarm.bee.type.festive.localizedname": "фестивальня",
+  "beeswarm.bee.type.gummy.localizedname": "липкая",
+  "beeswarm.bee.type.photon.localizedname": "фотоновая",
 
   "beeswarm.bee.ability.buzzbomb.localizedname": "шумная бомба",
   "beeswarm.bee.ability.redbomb.localizedname": "красная бомба",
@@ -214,6 +220,7 @@
   "beeswarm.bee.rarity.rare.localizedname": "Редкая",
   "beeswarm.bee.rarity.epic.localizedname": "Эпическая",
   "beeswarm.bee.rarity.legendary.localizedname": "Легендарная",
+  "beeswarm.bee.rarity.event.localizedname": "Ивентовая",
 
   "beeswarm.quest.collectanypollenfromfield.template": "соберите %d пыльцы с %s поля",
   "beeswarm.quest.collectredpollenfromfield.template": "соберите %d красной пыльцы с %s поля",

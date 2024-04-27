@@ -97,6 +97,13 @@ public final class BeeManager implements Listener {
         return user.getBees().get(index);
     }
 
+    public Bee getBee(User user, String name) {
+        return user.getBees().values().stream()
+                .filter(b -> b.getName().equals(name))
+                .findAny()
+                .orElse(null);
+    }
+
     public long getAverage(User user) {
         val bees = user.getBees();
 

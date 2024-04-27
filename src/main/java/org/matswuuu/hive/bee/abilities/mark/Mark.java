@@ -13,8 +13,8 @@ import java.lang.reflect.Type;
 
 public class Mark extends AbstractAbility {
 
-    public Mark(String name, ItemStack texture, String localizedName, double duration) {
-        super(name, texture, localizedName, AbilityType.POLLEN, duration);
+    public Mark(String name, String localizedName, double duration) {
+        super(name, localizedName, AbilityType.POLLEN, duration);
     }
 
     @GsonDeserializer(clazz = Mark.class, files = {"mark"})
@@ -28,9 +28,7 @@ public class Mark extends AbstractAbility {
             val localizedName = jsonObject.get("localizedName").getAsString();
             val duration = jsonObject.get("duration").getAsDouble();
 
-            val texture = Utils.getTexturedItemStack(name);
-
-            return new Mark(name, texture, localizedName, duration);
+            return new Mark(name, localizedName, duration);
         }
     }
 }

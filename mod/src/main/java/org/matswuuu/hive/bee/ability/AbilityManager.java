@@ -5,6 +5,7 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.matswuuu.entity.token.TokenManager;
 import org.matswuuu.hive.bee.BeeManager;
+import org.matswuuu.hive.bee.ability.beamstorm.BeamStormManager;
 import org.matswuuu.hive.bee.ability.tokenlink.TokenLinkManager;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.util.ModTransfer;
@@ -21,6 +22,7 @@ public class AbilityManager {
         this.tokenManager = tokenManager;
 
         new TokenLinkManager(beeManager);
+        new BeamStormManager();
 
         ModTransfer.registerChannel("bss:spawn_bee_token", this::createToken);
     }

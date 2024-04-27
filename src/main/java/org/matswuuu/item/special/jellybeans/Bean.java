@@ -19,8 +19,8 @@ public final class Bean extends AbstractToken implements Effect {
     double duration = 30;
     int max = 1;
 
-    public Bean(String name, ItemStack texture, Map<Stats, Double> buffs) {
-        super(name, texture);
+    public Bean(String name, Map<Stats, Double> buffs) {
+        super(name);
         this.buffs = buffs;
         this.effectName = name;
     }

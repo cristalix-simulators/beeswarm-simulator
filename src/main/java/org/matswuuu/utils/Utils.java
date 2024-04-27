@@ -15,6 +15,7 @@ import java.util.*;
 
 @UtilityClass
 public class Utils {
+
     private final NavigableMap<Long, String> suffixes = new TreeMap<>(){{
         put(1_000L, "K");
         put(1_000_000L, "M");
@@ -74,6 +75,7 @@ public class Utils {
     public ItemStack getTexturedItemStack(String key) {
         val nbt = new NBTTagCompound();
         nbt.setString("beeswarm", key);
+
         return ItemModifier
                 .modifier(new ItemStack(Material.STONE))
                 .nbt(nbt)
@@ -83,4 +85,5 @@ public class Utils {
     public void sendMessage(User user, String message) {
         Anime.killboardMessage(user.getPlayer(), message);
     }
+
 }

@@ -6,16 +6,14 @@ import lombok.val;
 import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.utils.line.Line;
 import org.matswuuu.utils.line.LineDrawer;
-import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.util.ModTransfer;
 import ru.cristalix.enginex.util.Palette;
 import ru.cristalix.enginex.util.V3;
 
-import java.util.HashSet;
 import java.util.concurrent.TimeUnit;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class TokenLinkManager {
+public final class TokenLinkManager {
 
     BeeManager beeManager;
 
@@ -26,17 +24,12 @@ public class TokenLinkManager {
     }
 
     private void tokenLink(ModTransfer data) {
-        val tokens = beeManager.getTokens();
-        for (val t : tokens)
-            LineDrawer.add(t.getUuid(),
-                    new Line(V3.playerPos, t.getEntityV3(), 1.5f, Palette.WHITE.getColor()));
+        for (val t : beeManager.getTokens()) {
+            val line = new Line(V3.playerPos, t.getEntityV3(), 1.5f, Palette.WHITE.getColor(), 1, TimeUnit.SECONDS);
+            line.onRemove(l -> t.collisionStateChanges(true));
 
-        Enginex.getClientApi().syncExecutorService().schedule(() -> {
-            for (val t : new HashSet<>(tokens)) {
-                LineDrawer.remove(t.getUuid());
-                t.collisionStateChanges(true);
-            }
-        }, 10, TimeUnit.MILLISECONDS);
+            LineDrawer.add(line);
+        }
     }
 
 }

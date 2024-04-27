@@ -25,9 +25,9 @@ public final class Bomb extends AbstractBoostAbility {
     int pollenBlocks;
     Field.FlowerColor color;
 
-    private Bomb(String name, ItemStack texture, String localizedName,
+    private Bomb(String name, String localizedName,
                    int pollenAmount, int pollenBlocks, Field.FlowerColor color) {
-        super(name, texture, localizedName, AbilityType.POLLEN, 5, 10, new EnumMap<>(Stats.class) {{
+        super(name, localizedName, AbilityType.POLLEN, 5, 10, new EnumMap<>(Stats.class) {{
             put(Stats.BOMB_POLLEN, 0.25);
         }});
         this.pollenAmount = pollenAmount;
@@ -50,9 +50,7 @@ public final class Bomb extends AbstractBoostAbility {
             val color = Field.FlowerColor.valueOf(
                     jsonObject.get("color").getAsString());
 
-            val texture = Utils.getTexturedItemStack(name);
-
-            return new Bomb(name, texture, localizedName, pollenAmount, pollenBlocks, color);
+            return new Bomb(name, localizedName, pollenAmount, pollenBlocks, color);
         }
 
     }

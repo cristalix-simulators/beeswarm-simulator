@@ -13,8 +13,8 @@ import java.lang.reflect.Type;
 
 public class Glob extends AbstractAbility {
 
-    public Glob(String name, ItemStack texture, String localizedName) {
-        super(name, texture, localizedName, AbilityType.POLLEN, 0);
+    public Glob(String name, String localizedName) {
+        super(name, localizedName, AbilityType.POLLEN, 0);
     }
 
     @GsonDeserializer(clazz = Glob.class, files = {"glob"})
@@ -28,9 +28,7 @@ public class Glob extends AbstractAbility {
             val name = jsonObject.get("name").getAsString();
             val localizedName = jsonObject.get("localizedName").getAsString();
 
-            val texture = Utils.getTexturedItemStack(name);
-
-            return new Glob(name, texture, localizedName);
+            return new Glob(name, localizedName);
         }
 
     }

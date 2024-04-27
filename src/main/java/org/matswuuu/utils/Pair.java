@@ -11,10 +11,12 @@ import java.util.function.BiFunction;
 @AllArgsConstructor
 @Data
 public class Pair<K, V> {
+
     K first;
     V second;
 
     public void merge(V value, BiFunction<? super V, ? super V, ? extends V> function) {
         second = function.apply(second, value);
     }
+
 }

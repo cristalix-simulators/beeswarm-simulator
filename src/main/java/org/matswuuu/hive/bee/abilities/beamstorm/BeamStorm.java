@@ -13,8 +13,8 @@ import java.lang.reflect.Type;
 
 public class BeamStorm extends AbstractAbility {
 
-    public BeamStorm(String name, ItemStack texture, String localizedName) {
-        super(name, texture, localizedName, AbilityType.POLLEN, 0);
+    public BeamStorm(String name, String localizedName) {
+        super(name, localizedName, AbilityType.POLLEN, 0);
     }
 
     @GsonDeserializer(clazz = BeamStorm.class, files = {"beamStorm"})
@@ -28,9 +28,7 @@ public class BeamStorm extends AbstractAbility {
             val name = jsonObject.get("name").getAsString();
             val localizedName = jsonObject.get("localizedName").getAsString();
 
-            val texture = Utils.getTexturedItemStack(name);
-
-            return new BeamStorm(name, texture, localizedName);
+            return new BeamStorm(name, localizedName);
         }
 
     }

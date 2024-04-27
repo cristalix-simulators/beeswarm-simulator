@@ -376,5 +376,84 @@
       "BEE_POLLEN": 0.25
     },
     "abilities": ["redBoost", "redBomb"]
+  },
+
+  {
+    "name": "bear",
+    "localizedName": "beeswarm.bee.type.bear.localizedname",
+    "color": "COLORLESS",
+    "rarity": "EVENT",
+    "gatherAmount": 10,
+    "productionAmount": 100,
+    "damage": 5,
+    "giftedBonus": {
+      "POLLEN": 0.1
+    },
+    "abilities": ["bearMorph"]
+  },
+  {
+    "name": "cobalt",
+    "localizedName": "beeswarm.bee.type.cobalt.localizedname",
+    "color": "COLORLESS",
+    "rarity": "EVENT",
+    "gatherAmount": 3,
+    "productionAmount": 50,
+    "damage": 6,
+    "giftedBonus": {
+      "INSTANT_BLUE_CONVERSION": 0.1
+    },
+    "abilities": ["bluePulse"]
+  },
+  {
+    "name": "crimson",
+    "localizedName": "beeswarm.bee.type.crimson.localizedname",
+    "color": "RED",
+    "rarity": "EVENT",
+    "gatherAmount": 3,
+    "productionAmount": 50,
+    "damage": 6,
+    "giftedBonus": {
+      "INSTANT_RED_CONVERSION": 0.1
+    },
+    "abilities": ["redPulse"]
+  },
+  {
+    "name": "festive",
+    "localizedName": "beeswarm.bee.type.festive.localizedname",
+    "color": "RED",
+    "rarity": "EVENT",
+    "gatherAmount": 10,
+    "productionAmount": 150,
+    "damage": 1,
+    "giftedBonus": {
+      "RED_POLLEN": 0.15
+    },
+    "abilities": ["festiveGift", "redBomb", "redBombPlus"]
+  },
+  {
+    "name": "gummy",
+    "localizedName": "beeswarm.bee.type.gummy.localizedname",
+    "color": "COLORLESS",
+    "rarity": "EVENT",
+    "gatherAmount": 2,
+    "productionAmount": 200,
+    "damage": 3,
+    "giftedBonus": {
+      "HONEY_PER_POLLEN": 0.05
+    },
+    "abilities": ["glob"]
+  },
+  {
+    "name": "photon",
+    "localizedName": "beeswarm.bee.type.photon.localizedname",
+    "color": "COLORLESS",
+    "rarity": "EVENT",
+    "gatherAmount": 10,
+    "productionAmount": 120,
+    "damage": 3,
+    "giftedBonus": {
+      "INSTANT_CONVERSION": 0.05
+    },
+    "abilities": ["beamStorm", "haste"]
   }
 ]

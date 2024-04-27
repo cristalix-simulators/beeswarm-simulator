@@ -55,7 +55,6 @@ public final class EggManager {
     private JsonElement getJsonType(String beeType) {
         for (val v : beeTypes.values()) {
             for (val t : v) {
-                System.out.println(t.getAsJsonObject().get("name").getAsString());
                 if (t.getAsJsonObject().get("name").getAsString().equals(beeType))
                     return t;
             }

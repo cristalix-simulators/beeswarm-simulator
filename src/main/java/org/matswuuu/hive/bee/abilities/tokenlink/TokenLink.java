@@ -13,8 +13,8 @@ import java.lang.reflect.Type;
 
 public class TokenLink extends AbstractAbility {
 
-    public TokenLink(String name, ItemStack texture, String localizedName) {
-        super(name, texture, localizedName, AbilityType.POLLEN, 0);
+    public TokenLink(String name, String localizedName) {
+        super(name, localizedName, AbilityType.POLLEN, 0);
     }
 
     @GsonDeserializer(clazz = TokenLink.class, files = {"tokenLink"})
@@ -22,16 +22,15 @@ public class TokenLink extends AbstractAbility {
 
         @Override
         public TokenLink deserialize(JsonElement json, Type type,
-                                JsonDeserializationContext context) {
+                                     JsonDeserializationContext context) {
             val jsonObject = json.getAsJsonObject();
 
             val name = jsonObject.get("name").getAsString();
             val localizedName = jsonObject.get("localizedName").getAsString();
 
-            val texture = Utils.getTexturedItemStack(name);
-
-            return new TokenLink(name, texture, localizedName);
+            return new TokenLink(name, localizedName);
         }
+
     }
 
 }

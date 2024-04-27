@@ -8,16 +8,17 @@ import lombok.experimental.UtilityClass;
 import lombok.val;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.renderer.SimpleDrawer;
+import ru.cristalix.enginex.util.Color;
+import ru.cristalix.enginex.util.Palette;
+import ru.cristalix.enginex.util.V3;
 
-import java.util.HashMap;
-import java.util.Map;
-import java.util.UUID;
+import java.util.*;
 
 @UtilityClass
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class LineDrawer {
 
-    final Map<UUID, Line> points = new HashMap<>();
+    final Set<Line> points = new HashSet<>();
 
     static {
         Enginex.registerEvent(RenderPass.class, event -> {
@@ -29,23 +30,31 @@ public class LineDrawer {
             val prevY = entity.getPrevY();
             val prevZ = entity.getPrevZ();
 
-            val x = (entity.getX() - prevX) * pt - prevX;
-            val y = (entity.getY() - prevY) * pt - prevY;
-            val z = (entity.getZ() - prevZ) * pt - prevZ;
+            val x = -(entity.getX() - prevX) * pt - prevX;
+            val y = -(entity.getY() - prevY) * pt - prevY;
+            val z = -(entity.getZ() - prevZ) * pt - prevZ;
 
-            for (val line : points.values()) {
-                GlStateManager.translate(-x, -y, -z);
+            GlStateManager.translate(x, y, z);
+
+            val current = System.currentTimeMillis();
+            val iterator = points.iterator();
+            while (iterator.hasNext()) {
+                val line = iterator.next();
                 SimpleDrawer.drawLine(line.getPoint1(), line.getPoint2(), line.getWidth(), line.getColor());
+
+                if (line.getTimeCreated() < current - line.getRemoveAfter())
+                    iterator.remove();
             }
         });
     }
 
-    public void add(UUID uuid, Line line) {
-        points.put(uuid, line);
+    public void add(Line line) {
+        points.add(line);
     }
 
-    public void remove(UUID uuid) {
-        points.remove(uuid);
+    public void remove(Line line) {
+        points.remove(line);
+        line.remove();
     }
 
 }

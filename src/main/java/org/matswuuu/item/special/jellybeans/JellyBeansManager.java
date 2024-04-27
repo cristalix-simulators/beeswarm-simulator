@@ -44,9 +44,8 @@ public final class JellyBeansManager implements Listener {
             put(Stats.RED_POLLEN, 0.1);
             put(Stats.BLUE_POLLEN, 0.1);
         }};
-        val sharingBonusBeanTexture = Utils.getTexturedItemStack(sharingBonusBeanName);
 
-        sharingBonusBean = new Bean(sharingBonusBeanName, sharingBonusBeanTexture, sharingBonusBeanBuffs);
+        sharingBonusBean = new Bean(sharingBonusBeanName, sharingBonusBeanBuffs);
     }
 
     @EventHandler

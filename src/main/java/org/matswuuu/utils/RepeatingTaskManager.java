@@ -14,6 +14,7 @@ import java.lang.reflect.InvocationTargetException;
 @Manager
 @Singleton
 public class RepeatingTaskManager {
+
     @Inject
     public RepeatingTaskManager(BeeSwarm beeSwarm) {
         val reflections = new Reflections("org.matswuuu");
@@ -28,4 +29,5 @@ public class RepeatingTaskManager {
                      NoSuchMethodException ignore) {}
         }
     }
+
 }
