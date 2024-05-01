@@ -1,106 +1,83 @@
 package org.matswuuu.shop;
 
-import dev.xdark.clientapi.resource.ResourceLocation;
+import dev.xdark.clientapi.item.Item;
+import dev.xdark.clientapi.item.ItemStack;
+import dev.xdark.clientapi.nbt.NBTBase;
+import dev.xdark.clientapi.nbt.NBTTagCompound;
+import dev.xdark.clientapi.nbt.NBTTagString;
+import lombok.AccessLevel;
+import lombok.experimental.FieldDefaults;
 import lombok.val;
 import ru.cristalix.enginex.element.*;
-import ru.cristalix.enginex.renderer.contexts.Overlay;
 import ru.cristalix.enginex.util.*;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+
+@FieldDefaults(level = AccessLevel.PRIVATE)
 public class Shop extends GuiScreen {
-    private final String shop;
 
-    public Shop(ModTransfer data) {
-        open();
+    final List<AbstractElement> itemRenders = new ArrayList<>();
+    final AbstractElement itemLayout = new HorizontalLayout(150)
+                .setSize(new V3(1000, 1000))
+            .setOriginAndAlign(Relative.CENTER);
 
-        shop = data.readString();
-        val buttonName = data.readString();
-        val index = data.readInt();
+    int currentItemIndex;
 
-        val infoRectangle = (CarvedRectangle) new CarvedRectangle(5)
-                .setSize(new V3(500, 400))
-                .setColor(Palette.GREY_DARK.alpha(0.62))
-                .setOriginAndAlign(Relative.CENTER);
-
-        val labelText = (Text) new Text("§l" + data.readString())
-                .setPos(new V3(0, 15))
-                .setOriginAndAlign(Relative.TOP);
-
-        val infoText = (Text) new Text(data.readString())
-                .setAutoSkip(240)
-                .setPos(new V3(0, 60))
-                .setOriginAndAlign(Relative.TOP);
-
-        val priceText = (Text) new Text("§6" + data.readString())
-                .setPos(new V3(0, 40))
-                .setOriginAndAlign(Relative.TOP);
-
-        val descriptionText = (Text) new Text(data.readString())
-                .setAutoSkip(240)
-                .setLineHeight(20)
-                .setPos(new V3(0, 150))
-                .setOriginAndAlign(Relative.TOP);
-
-        int i = 0;
-        while (data.isReadable()) {
-            val itemName = data.readString().toLowerCase();
-            val amount = data.readInt();
-
-            val amountText = (Text) new Text(String.valueOf(amount))
-                    .setOriginAndAlign(Relative.BOTTOM_RIGHT);
-
-            val rl = ResourceLocation.of("minecraft", "mcpatcher/cit/" + itemName + ".png");
-            val image = (Image) new Image(rl)
-                    .setSize(new V3(50, 50))
-                    .setPos(new V3(15 + 60 * i, -15))
-                    .setOriginAndAlign(Relative.BOTTOM_LEFT)
-                    .addChild(amountText);
-
-            infoRectangle.addChild(image);
-
-            i++;
+    public Shop() {
+        for (int i = 0; i < 10; i++) {
+            createPreviewItem("123", i % 2 == 0 ? 1 : 3);
         }
 
-        infoRectangle.addChild(labelText, infoText, priceText, descriptionText);
+        itemLayout.onMouseWheel(this::scroll);
 
+        for (int i = 0; i < 5; i++)
+            itemLayout.addChild(itemRenders.get(i));
 
-        val closeButton = (Button) new Button("Закрыть")
-                .setPos(new V3(0, -80))
-                .setColor(Palette.RED)
-                .setOriginAndAlign(Relative.BOTTOM);
-        closeButton.onLeftClick(e -> close());
+        updatePreviewItems();
 
-        val previousButton = (Button) new Button("\uE42F")
-                .setPos(new V3(-130, -130))
-                .setColor(Palette.BLUE)
-                .setOriginAndAlign(Relative.BOTTOM);
-        previousButton.onLeftClick(e -> send(index - 1));
-
-        val nextButton = (Button) new Button("\uE430")
-                .setPos(new V3(130, -130))
-                .setColor(Palette.BLUE)
-                .setOriginAndAlign(Relative.BOTTOM);
-        nextButton.onLeftClick(e -> send(index + 1));
-
-        val buyButton = (Button) new Button(buttonName)
-                .setPos(new V3(0, -130))
-                .setColor(Palette.GREEN)
-                .setOriginAndAlign(Relative.BOTTOM);
-        buyButton.onLeftClick(e -> {
-            close();
-            new ModTransfer()
-                    .writeString(shop)
-                    .writeInt(index)
-                    .send("bss:shop_buy");
-        });
-
-        addChild(closeButton, previousButton, nextButton, buyButton, infoRectangle);
-        onClose(e -> Overlay.remove(previousButton, nextButton, buyButton, closeButton, infoRectangle));
+        addChild(itemLayout);
     }
 
-    private void send(int index) {
-        new ModTransfer()
-                .writeString(shop)
-                .writeInt(index)
-                .send("bss:shop_scroll");
+    private AbstractElement createPreviewItem(String name, int i ) {
+        val nbtMap = new HashMap<String, NBTBase>();
+        nbtMap.put("beeswarm", NBTTagString.of(name));
+
+        val nbt = NBTTagCompound.of(nbtMap);
+        val texture = ItemStack.of(Item.of(i), 1, 0);
+//        texture.setTagCompound(nbt);
+
+        val itemRender = new ItemRender(texture)
+                .setScale(new V3(3, 3))
+                .setSize(new V3(100, 100))
+                .setOriginAndAlign(Relative.CENTER);
+
+        itemRenders.add(itemRender);
+
+        return itemRender;
     }
+
+    private void scroll(AbstractElement e, int i) {
+        if ((i < 0) && (currentItemIndex == 0)) return;
+        if ((i > 0) && (currentItemIndex == itemRenders.size() - 1)) return;
+
+        if (i < 0) {
+            currentItemIndex = currentItemIndex == 0 ? 0 : currentItemIndex - 1;
+        } else {
+            currentItemIndex = currentItemIndex == itemRenders.size() - 1 ? currentItemIndex : currentItemIndex + 1;
+        }
+        updatePreviewItems();
+    }
+
+    private void updatePreviewItems() {
+        itemLayout.clearChilds();
+
+        val size = itemRenders.size();
+        for (int i = currentItemIndex - 2; i < currentItemIndex + 2; i++) {
+            if (i < 0 || i == size) continue;
+            itemLayout.addChild(itemRenders.get(i));
+        }
+    }
+
 }

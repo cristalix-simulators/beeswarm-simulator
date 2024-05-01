@@ -10,10 +10,11 @@ import net.minecraft.server.v1_12_R1.NBTTagCompound;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitRunnable;
-import org.matswuuu.event.player.UserBeeSwarmLoadedEvent;
 import org.matswuuu.event.player.UserCollectPollenEvent;
 import org.matswuuu.event.mob.EnemyMobAttackUserEvent;
 import org.matswuuu.event.structure.UserPressStructureEvent;
@@ -91,9 +92,10 @@ public class AntChallengeManager implements Listener {
         UserModTransfer.registerUserChannel("bss:lawnmower_arrive", this::lawnmowerArrive);
     }
 
-    @EventHandler
-    public void onUserBeeSwarmLoaded(UserBeeSwarmLoadedEvent event) {
-        val user = event.getUser();
+    @EventHandler(priority = EventPriority.LOWEST)
+    public void onPlayerJoin(PlayerJoinEvent event) {
+        val player = event.getPlayer();
+        User user = player.getBungeePlayer();
 
         val field = fieldManager.getField("ant");
         val pos1 = field.getPos1();

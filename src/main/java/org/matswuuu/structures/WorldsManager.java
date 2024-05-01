@@ -13,10 +13,10 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerChangedWorldEvent;
+import org.bukkit.event.player.PlayerJoinEvent;
 import org.matswuuu.utils.UserModTransfer;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.utils.annotations.Manager;
-import org.matswuuu.event.player.UserBeeSwarmLoadedEvent;
 import org.matswuuu.event.structure.UserPressStructureEvent;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.GsonUtility;
@@ -101,7 +101,7 @@ public final class WorldsManager implements Listener {
         }
     }
 
-    private void loadWorldsGui() {
+    private void loadWorldsGui(User user) {
         val outData = new UserModTransfer();
         val values = worlds.values();
 
@@ -110,7 +110,22 @@ public final class WorldsManager implements Listener {
                     .writeString(w.getWorldName())
                     .writeString(w.getLocalizedName());
 
-        outData.send("bss:load_worlds_gui");
+        outData.send("bss:load_worlds_gui", user);
+    }
+
+    public void unlockWorldsGui(User user) {
+        val outData = new UserModTransfer();
+        val values = worlds.values();
+
+        val amount = user.getBees().values().stream()
+                .filter(Objects::nonNull)
+                .count();
+
+        for (val w : values)
+            outData.writeString(w.getWorldName())
+                    .writeBoolean(amount >= w.getBeesRequired());
+
+        outData.send("bss:unlock_worlds", user);
     }
 
     private void structurePress(User user, UserModTransfer data) {
@@ -129,15 +144,17 @@ public final class WorldsManager implements Listener {
     }
 
     @EventHandler(priority = EventPriority.LOWEST)
-    public void onUserBeeSwarmLoaded(UserBeeSwarmLoadedEvent event) {
-        val user = event.getUser();
+    public void onPlayerJoin(PlayerJoinEvent event) {
+        val player = event.getPlayer();
+        User user = player.getBungeePlayer();
 
         new UserModTransfer()
                 .writeString("start")
                 .send("bss:change_world", user);
 
         loadStructures(user);
-        loadWorldsGui();
+        loadWorldsGui(user);
+        unlockWorldsGui(user);
     }
 
     @EventHandler

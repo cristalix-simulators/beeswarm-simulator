@@ -23,7 +23,14 @@ public class TokenLinkManager implements Listener {
         if (!(event.getToken() instanceof TokenLink)) return;
 
         val user = event.getUser();
-        new UserModTransfer().send("bss:token_link", user);
+        val fb = event.getFlowerBlock();
+        if (fb == null) return;
+
+        new UserModTransfer()
+                .writeInt(fb.getX())
+                .writeInt(fb.getY() + 1)
+                .writeInt(fb.getZ())
+                .send("bss:token_link", user);
     }
 
 }

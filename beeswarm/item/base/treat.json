@@ -47,5 +47,12 @@
     "description": "",
     "wordDescription": "",
     "bond": 10
+  },
+  {
+    "name": "star_treat",
+    "localizedName": "beeswarm.item.treat.startreat.localizedname",
+    "description": "",
+    "wordDescription": "",
+    "bond": 1000
   }
 ]

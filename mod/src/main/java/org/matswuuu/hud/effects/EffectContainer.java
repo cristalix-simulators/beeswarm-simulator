@@ -9,6 +9,7 @@ import ru.cristalix.enginex.element.*;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 @RequiredArgsConstructor
 public class EffectContainer {
+
     final String name;
     String texture;
     int amount;
@@ -24,4 +25,5 @@ public class EffectContainer {
         this.amount = amount;
         this.duration = duration;
     }
+
 }

@@ -8,11 +8,9 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
-import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.matswuuu.utils.UserModTransfer;
 import org.matswuuu.utils.annotations.Manager;
-import org.matswuuu.event.player.UserBeeSwarmLoadedEvent;
 import org.matswuuu.event.item.UserEquipShopItemEvent;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.item.shopitem.ShopItem;
@@ -167,20 +165,6 @@ public final class ShopManager implements Listener {
         user.getItems().put(shopItem, 1);
 
         new UserEquipShopItemEvent(user, shopItem).callEvent();
-    }
-
-    @EventHandler
-    public void onUserBeeSwarmLoaded(UserBeeSwarmLoadedEvent event) {
-        val user = event.getUser();
-        // todo: rewrite
-        val items = user.getItems();
-        val kitStart = new String[]{"scooper", "pouch"};
-        for (val i : kitStart) {
-            val item = (ShopItem) itemManager.getItem(i);
-
-            items.put(item, 1);
-            new UserEquipShopItemEvent(user, item).callEvent();
-        }
     }
 
 }

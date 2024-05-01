@@ -12,6 +12,7 @@ import java.util.UUID;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public final class Slot extends AbstractEntity {
+
     double x;
     double y;
     double z;
@@ -42,4 +43,5 @@ public final class Slot extends AbstractEntity {
         entity.setYaw(yaw);
         entity.teleport(x, y, z);
     }
+
 }

@@ -132,10 +132,10 @@ public final class FieldManager {
 
         if (field == null) {
             Anime.killboardMessage(player, "beeswarm.field.notification");
-            return true;
+            return false;
         }
 
-        return false;
+        return true;
     }
 
     public void addPollen(User user, FlowerBlock fb, double collected) {

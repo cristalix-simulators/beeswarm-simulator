@@ -6,7 +6,8 @@
     "wordDescription": "Дает 25% синей пыльцы на 10 минут.",
     "duration": 600,
     "cost": {
-      "blueberry": 50
+      "blueberry": 50,
+      "royal_jelly": 10
     },
     "buffs": {
       "BLUE_POLLEN": 0.25
@@ -19,7 +20,8 @@
     "wordDescription": "Дает 25% красной пыльцы на 10 минут.",
     "duration": 600,
     "cost": {
-      "strawberry": 50
+      "strawberry": 50,
+      "royal_jelly": 10
     },
     "buffs": {
       "RED_POLLEN": 0.25
@@ -32,7 +34,8 @@
     "wordDescription": "Дает +10% мгновенной конвертации и 25% конвертации на 10 минут.",
     "duration": 600,
     "cost": {
-      "pineapple": 50
+      "pineapple": 50,
+      "royal_jelly": 10
     },
     "buffs": {
       "INSTANT_CONVERSION": 0.1,
@@ -46,7 +49,8 @@
     "wordDescription": "Дает 20% скорости на 10 минут.",
     "duration": 600,
     "cost": {
-      "sunflower_seed": 50
+      "sunflower_seed": 50,
+      "royal_jelly": 10
     },
     "buffs": {
       "MOVE_SPEED": 0.1
@@ -59,7 +63,8 @@
     "wordDescription": "Дает 25% пыльцы с пчел и инструментов на 10 минут.",
     "duration": 600,
     "cost": {
-      "pineapple": 50
+      "pineapple": 50,
+      "royal_jelly": 10
     },
     "buffs": {
       "TOOL_POLLEN": 0.25,
@@ -113,7 +118,8 @@
     "cost": {
       "neon_berry": 3,
       "purple_potion": 3,
-      "tropical_drink": 3
+      "tropical_drink": 3,
+      "star_jelly": 3
     },
     "buffs": {
       "CAPACITY_MULTIPLIER": 0.5,

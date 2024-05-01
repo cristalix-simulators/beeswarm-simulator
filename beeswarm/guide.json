@@ -1,0 +1,49 @@
+{
+  "kitStart": ["scooper", "pouch"],
+
+  "firstNpcLocation": {
+    "world": "start",
+    "coordinates": [-1.5, 101, 1.5]
+  },
+  "hiveLocation": {
+    "world": "start",
+    "coordinates": [-6.5, 101, 14.5]
+  },
+
+  "beekeeperNPC": {
+    "localizedName": "123",
+    "location": {
+      "world": "start",
+      "coordinates": [-1.5, 101, 1.5]
+    },
+    "dialogues": [
+      "aaaaaaa aaaaaaaaaaaaaa aaaaaaaaaaaaa aaaaaaa aaaaaaaaaaaaa aaaaaaaaaaa aaaaaaaaa aaaaaaaaaa aaaaaaaaaaaaaaaa aaaaaaaaaa aaaaaaa aaaaaaaaa aaaaaaaa aaaaaaaaaaaa aaaaaa aaaaaaaaaa aaaaaa",
+      "aaaaaa aaaaaaaaa aaaaaaa aaaaaaa aaaaaaaaa aaaaaaa aaaaaa aaaaaaa aaaaaaaaaaa aaaaaaaaaaaaa aaaa aaaaa aaaaaaaaaa aaaaaaaaaa aaa aaaa aaaaaaaaa aaaaaaa aaaaaa aaaaa aaaaa aaaaaaaa aaaaaaaaaaa",
+      "aaaaaa aaaaa aaaaa aaaaa aaaaaa aaaa aaaaaaaaaaaa aaaaaaaaa aaaaaaaaaaaaaaaaaaaa aaaaaa aaaa aaaaaaaaa aaaaa aaaaaaaa aaaaaaaaa aaaaa aaaaaaaaa aaaa aaaaaaaaaaaaaa aaaaaaaaaa aaaaaaaa aaaaaa",
+      "aaaaaa aaaaa aaaaa aaaaa aaaaaa aaaa aaaaaaaaaaaa aaaaaaaaa aaaaaaaaaaaaaaaaaaaa aaaaaa aaaa aaaaaaaaa aaaaa aaaaaaaa aaaaaaaaa aaaaa aaaaaaaaa aaaa aaaaaaaaaaaaaa aaaaaaaaaa aaaaaaaa aaaaaa",
+      "aaaaaa aaaaa aaaaa aaaaa aaaaaa aaaa aaaaaaaaaaaa aaaaaaaaa aaaaaaaaaaaaaaaaaaaa aaaaaa aaaa aaaaaaaaa aaaaa aaaaaaaa aaaaaaaaa aaaaa aaaaaaaaa aaaa aaaaaaaaaaaaaa aaaaaaaaaa aaaaaaaa aaaaaa",
+      "aaaaaa aaaaa aaaaa aaaaa aaaaaa aaaa aaaaaaaaaaaa aaaaaaaaa aaaaaaaaaaaaaaaaaaaa aaaaaa aaaa aaaaaaaaa aaaaa aaaaaaaa aaaaaaaaa aaaaa aaaaaaaaa aaaa aaaaaaaaaaaaaa aaaaaaaaaa aaaaaaaa aaaaaa",
+      "aaaaaa aaaaa aaaaa aaaaa aaaaaa aaaa aaaaaaaaaaaa aaaaaaaaa aaaaaaaaaaaaaaaaaaaa aaaaaa aaaa aaaaaaaaa aaaaa aaaaaaaa aaaaaaaaa aaaaa aaaaaaaaa aaaa aaaaaaaaaaaaaa aaaaaaaaaa aaaaaaaa aaaaaa",
+      "aaaaaa aaaaa aaaaa aaaaa aaaaaa aaaa aaaaaaaaaaaa aaaaaaaaa aaaaaaaaaaaaaaaaaaaa aaaaaa aaaa aaaaaaaaa aaaaa aaaaaaaa aaaaaaaaa aaaaa aaaaaaaaa aaaa aaaaaaaaaaaaaa aaaaaaaaaa aaaaaaaa aaaaaa",
+      "aaaaaa aaaaa aaaaa aaaaa aaaaaa aaaa aaaaaaaaaaaa aaaaaaaaa aaaaaaaaaaaaaaaaaaaa aaaaaa aaaa aaaaaaaaa aaaaa aaaaaaaa aaaaaaaaa aaaaa aaaaaaaaa aaaa aaaaaaaaaaaaaa aaaaaaaaaa aaaaaaaa aaaaaa",
+      "aaaaaa aaaaa aaaaa aaaaa aaaaaa aaaa aaaaaaaaaaaa aaaaaaaaa aaaaaaaaaaaaaaaaaaaa aaaaaa aaaa aaaaaaaaa aaaaa aaaaaaaa aaaaaaaaa aaaaa aaaaaaaaa aaaa aaaaaaaaaaaaaa aaaaaaaaaa aaaaaaaa aaaaaa",
+      "aaaaaa aaaaa aaaaa aaaaa aaaaaa aaaa aaaaaaaaaaaa aaaaaaaaa aaaaaaaaaaaaaaaaaaaa aaaaaa aaaa aaaaaaaaa aaaaa aaaaaaaa aaaaaaaaa aaaaa aaaaaaaaa aaaa aaaaaaaaaaaaaa aaaaaaaaaa aaaaaaaa aaaaaa",
+      "aaaaaa aaaaa aaaaa aaaaa aaaaaa aaaa aaaaaaaaaaaa aaaaaaaaa aaaaaaaaaaaaaaaaaaaa aaaaaa aaaa aaaaaaaaa aaaaa aaaaaaaa aaaaaaaaa aaaaa aaaaaaaaa aaaa aaaaaaaaaaaaaa aaaaaaaaaa aaaaaaaa aaaaaa",
+      "aaaaaa aaaaa aaaaa aaaaa aaaaaa aaaa aaaaaaaaaaaa aaaaaaaaa aaaaaaaaaaaaaaaaaaaa aaaaaa aaaa aaaaaaaaa aaaaa aaaaaaaa aaaaaaaaa aaaaa aaaaaaaaa aaaa aaaaaaaaaaaaaa aaaaaaaaaa aaaaaaaa aaaaaa",
+      "aaaaaa aaaaa aaaaa aaaaa aaaaaa aaaa aaaaaaaaaaaa aaaaaaaaa aaaaaaaaaaaaaaaaaaaa aaaaaa aaaa aaaaaaaaa aaaaa aaaaaaaa aaaaaaaaa aaaaa aaaaaaaaa aaaa aaaaaaaaaaaaaa aaaaaaaaaa aaaaaaaa aaaaaa",
+      "aaaaaa aaaaa aaaaa aaaaa aaaaaa aaaa aaaaaaaaaaaa aaaaaaaaa aaaaaaaaaaaaaaaaaaaa aaaaaa aaaa aaaaaaaaa aaaaa aaaaaaaa aaaaaaaaa aaaaa aaaaaaaaa aaaa aaaaaaaaaaaaaa aaaaaaaaaa aaaaaaaa aaaaaa",
+      "aaaaaa aaaaa aaaaa aaaaa aaaaaa aaaa aaaaaaaaaaaa aaaaaaaaa aaaaaaaaaaaaaaaaaaaa aaaaaa aaaa aaaaaaaaa aaaaa aaaaaaaa aaaaaaaaa aaaaa aaaaaaaaa aaaa aaaaaaaaaaaaaa aaaaaaaaaa aaaaaaaa aaaaaa",
+      "aaaaaa aaaaa aaaaaa aaaaaaaaaaaaa aaaaaaaaaaa aaaaaaaaaa aaaaaaaaaaaaa aaaaaaaaaaaaaa aaaaaa aaaaaaaaaaaaaaaa aaaaaaaa aaaaaaaa aaaaaa aaaaaaaa aaaaaaaaaaaaaaaa aaaaaaa aaaaaaaaaaaaaa"
+    ]
+  },
+  "hiveNpc": {
+    "localizedName": "beeswarm.guide.guide",
+    "location": {
+      "world": "start",
+      "coordinates": [-6.5, 101, 14.5]
+    },
+    "dialogues": [
+      "beeswarm.guide.dialog1"
+    ]
+  }
+}

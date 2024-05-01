@@ -24,14 +24,14 @@ import ru.cristalix.core.GlobalSerializers;
 import ru.cristalix.wada.Wada;
 
 import java.lang.reflect.Method;
-import java.util.Collection;
-import java.util.UUID;
+import java.util.*;
 import java.util.function.BiConsumer;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class UserModTransfer {
 
+    private static Map<UUID, List<PacketPlayOutCustomPayload>> playersState = new HashMap<>();
     private static Method writeItem;
     private static Method readItem;
 
@@ -80,17 +80,34 @@ public class UserModTransfer {
         });
     }
 
+    public static void addPlayerToQueue(Player player) {
+        playersState.put(player.getUniqueId(), new ArrayList<>());
+    }
+
+    public static void removePlayerFromQueue(Player player) {
+        val packets = playersState.remove(player.getUniqueId());
+        val entityPlayer = ((CraftPlayer) player).getHandle();
+
+        for (val packet : packets)
+            send(packet, entityPlayer);
+    }
+
     public UserModTransfer copy() {
         return new UserModTransfer(buffer.copy());
     }
 
-    public void sendNMS(String channel, Collection<? extends EntityPlayer> players) {
-        for (EntityPlayer player : players)
-            send(channel, player);
+    private static void send(PacketPlayOutCustomPayload packet, EntityPlayer entityPlayer) {
+        entityPlayer.playerConnection.sendPacket(packet);
     }
 
     public void send(String channel, EntityPlayer entityPlayer) {
-        entityPlayer.playerConnection.sendPacket(new PacketPlayOutCustomPayload(channel, new PacketDataSerializer(serializer.copy())));
+        val packet = new PacketPlayOutCustomPayload(channel, new PacketDataSerializer(serializer.copy()));
+
+        val uuid = entityPlayer.getUniqueID();
+        if (playersState.containsKey(uuid))
+            playersState.get(uuid).add(packet);
+        else
+            send(packet, entityPlayer);
     }
 
     public void send(String channel, Player player) {
@@ -122,7 +139,7 @@ public class UserModTransfer {
 
     public UserModTransfer writeItem(ItemStack item) {
         try {
-            net.minecraft.server.v1_12_R1.ItemStack nmsItem = CraftItemStack.asNMSCopy(item);
+            val nmsItem = CraftItemStack.asNMSCopy(item);
             writeItem.invoke(serializer, nmsItem);
         } catch (Exception e) {
             throw new RuntimeException(e);
@@ -132,7 +149,7 @@ public class UserModTransfer {
 
     public ItemStack readItem() {
         try {
-            net.minecraft.server.v1_12_R1.ItemStack craftItemStack = (net.minecraft.server.v1_12_R1.ItemStack) readItem.invoke(serializer);
+            val craftItemStack = (net.minecraft.server.v1_12_R1.ItemStack) readItem.invoke(serializer);
             return craftItemStack.asBukkitCopy();
         } catch (Exception e) {
             throw new RuntimeException(e);
@@ -228,50 +245,6 @@ public class UserModTransfer {
 
     public UUID readUUID() {
         return new UUID(buffer.readLong(), buffer.readLong());
-    }
-
-    public UserModTransfer writeJson(Object json) {
-        return writeString(GlobalSerializers.toJson(json));
-    }
-
-    public UserModTransfer writeGameProfile(PlayerProfile playerProfile) {
-        return writeGameProfile(playerProfile.getGameProfile());
-    }
-
-    public UserModTransfer writeGameProfile(GameProfile gameProfile) {
-        writeUUID(gameProfile.getId());
-        writeString(gameProfile.getName());
-        PropertyMap propertyMap = gameProfile.getProperties();
-        buffer.writeInt(propertyMap.size());
-        for (Property property : propertyMap.values()) {
-            writeString(property.getName());
-            writeString(property.getValue());
-            buffer.writeBoolean(property.hasSignature());
-            if (property.hasSignature())
-                writeString(property.getSignature());
-        }
-        return this;
-    }
-
-    public GameProfile readGameProfile() {
-        UUID uuid = readUUID();
-        String name = readString();
-        GameProfile gameProfile = new GameProfile(uuid, name);
-
-        PropertyMap propertyMap = gameProfile.getProperties();
-        int size = buffer.readInt();
-        for (int i = 0; i < size; i++) {
-            Property property;
-            String propertyName = readString();
-            String value = readString();
-            if (buffer.readBoolean()) {
-                String signature = readString();
-                property = new Property(propertyName, value, signature);
-            } else
-                property = new Property(propertyName, value);
-            propertyMap.put(property.getName(), property);
-        }
-        return gameProfile;
     }
 
     public boolean isReadable() {

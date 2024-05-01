@@ -54,7 +54,6 @@ public class LineDrawer {
 
     public void remove(Line line) {
         points.remove(line);
-        line.remove();
     }
 
 }

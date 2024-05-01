@@ -5,11 +5,12 @@ import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import lombok.val;
 import org.matswuuu.item.AbstractItem;
+import org.matswuuu.item.InventoryItem;
 import org.matswuuu.utils.annotations.GsonDeserializer;
 
 import java.lang.reflect.Type;
 
-public class OtherItem extends AbstractItem {
+public class OtherItem extends AbstractItem implements InventoryItem {
 
     public OtherItem(String name, String localizedName, String description, String wordDescription) {
         super(name, localizedName, description, wordDescription);

@@ -18,13 +18,15 @@ public class LocationWorld {
 
     String worldName;
     String localizedName;
+    int beesRequired;
     Location spawn;
     World world;
     Map<UUID, Structure> structures;
 
-    public LocationWorld(String worldName, String localizedName, int[] s, Map<UUID, Structure> structures) {
+    public LocationWorld(String worldName, String localizedName, int beesRequired, int[] s, Map<UUID, Structure> structures) {
         this.worldName = worldName;
         this.localizedName = localizedName;
+        this.beesRequired = beesRequired;
         this.structures = structures;
         this.world = new WorldCreator(worldName).createWorld();
         this.spawn = new Location(world, s[0], s[1], s[2]);
@@ -43,6 +45,7 @@ public class LocationWorld {
 
             val worldName = jsonObject.get("worldName").getAsString();
             val localizedName = jsonObject.get("localizedName").getAsString();
+            val beesRequired = jsonObject.get("beesRequired").getAsInt();
             int[] spawn = context.deserialize(
                     jsonObject.get("spawn").getAsJsonArray(), int[].class);
 
@@ -57,7 +60,7 @@ public class LocationWorld {
                 }
             }
 
-            return new LocationWorld(worldName, localizedName, spawn, structures);
+            return new LocationWorld(worldName, localizedName, beesRequired, spawn, structures);
         }
 
     }

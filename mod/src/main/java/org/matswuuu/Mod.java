@@ -2,6 +2,10 @@ package org.matswuuu;
 
 
 import gg.cristalix.particle.system.ParticleSystem;
+import gg.cristalix.particle.system.texture.ParticleTextures;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.matswuuu.entity.EntityManager;
 import org.matswuuu.entity.mob.enemy.EnemyMobManager;
@@ -11,41 +15,46 @@ import org.matswuuu.entity.mob.enemy.field.FieldMobManager;
 import org.matswuuu.entity.token.TokenManager;
 import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.hive.slot.SlotManager;
-import org.matswuuu.hud.bind.BindManager;
 import org.matswuuu.hud.ClickManager;
 import org.matswuuu.hud.HealthBar;
 import org.matswuuu.hud.Statics;
 import org.matswuuu.hud.amulet.AmuletConfirmation;
+import org.matswuuu.hud.bind.BindManager;
 import org.matswuuu.hud.effects.EffectsManager;
 import org.matswuuu.inventory.InventoryManager;
 import org.matswuuu.inventory.stats.StatsManager;
 import org.matswuuu.particle.field.FieldBoost;
-import org.matswuuu.particle.field.sprinkler.SprinklerManager;
+import org.matswuuu.particle.sprinkler.SprinklerManager;
 import org.matswuuu.shop.Shop;
+import org.matswuuu.shop.ShopManager;
 import org.matswuuu.shop.singleshop.SingleShopManager;
 import org.matswuuu.structure.StructureManager;
 import org.matswuuu.structure.WorldsManager;
 import org.matswuuu.structure.blender.BlenderCraft;
 import org.matswuuu.structure.blender.BlenderStart;
-import org.matswuuu.utils.line.Line;
-import org.matswuuu.utils.line.LineDrawer;
 import ru.cristalix.clientapi.JavaMod;
+import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.util.ModTransfer;
-import ru.cristalix.enginex.util.Palette;
-import ru.cristalix.enginex.util.V3;
 
-import java.util.UUID;
-
+@Getter
+@FieldDefaults(level = AccessLevel.PRIVATE)
 public class Mod extends JavaMod {
+
+    @Getter
+    private static Mod instance;
+
+    boolean guideEnabled;
+
     @Override
-    public void onLoad() {}
+    public void onLoad() {
+        instance = this;
+    }
 
     @Override
     public void asyncOnLoad() {
         ParticleSystem.initialize();
 
         new HealthBar();
-
         val worldsManager = new WorldsManager();
         val statsManager = new StatsManager();
         val inventoryManager = new InventoryManager(statsManager);
@@ -66,11 +75,17 @@ public class Mod extends JavaMod {
         new AmuletConfirmation();
         new SprinklerManager(worldsManager);
         new SingleShopManager();
+        new ShopManager();
 
-        ModTransfer.registerChannel("bss:shop_open", Shop::new);
+//        ParticleTextures.GLOW
+
         ModTransfer.registerChannel("bss:blender_start", BlenderStart::new);
         ModTransfer.registerChannel("bss:blender_craft", BlenderCraft::new);
 
+        ModTransfer.registerChannel("bss:guide", data ->
+                guideEnabled = data.readBoolean());
+
         new ModTransfer().send("bss:loaded");
     }
+
 }

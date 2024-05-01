@@ -7,6 +7,7 @@ import lombok.val;
 import org.matswuuu.entity.EntityManager;
 import org.matswuuu.hive.slot.screen.BeeSlot;
 import org.matswuuu.hive.slot.screen.EmptySlot;
+import org.matswuuu.inventory.InventoryItem;
 import org.matswuuu.inventory.InventoryManager;
 import ru.cristalix.enginex.util.ModTransfer;
 
@@ -14,15 +15,14 @@ import java.util.*;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class SlotManager {
+
     List<Slot> slots = new ArrayList<>();
     EntityManager entityManager;
-    EmptySlot emptySlot;
-    BeeSlot beeSlot;
+    InventoryManager inventoryManager;
 
     public SlotManager(EntityManager entityManager, InventoryManager inventoryManager) {
         this.entityManager = entityManager;
-        emptySlot = new EmptySlot(inventoryManager);
-        beeSlot = new BeeSlot(inventoryManager);
+        this.inventoryManager = inventoryManager;
 
         ModTransfer.registerChannel("bss:create_slot", this::createSlot);
         ModTransfer.registerChannel("bss:create_slots", this::createSlots);
@@ -63,23 +63,31 @@ public class SlotManager {
 
     public void openSlot(ModTransfer data) {
         val index = data.readInt();
+        val rarity = data.readString();
         val name = data.readString();
-        val text = new String[]{
-                "§7Урон: §c" + data.readInt(),
-                "§7Добыча: §c" + data.readInt(),
-                "§7Конвертация: §c" + data.readInt(),
-                "§7Уровень: §c" + data.readInt(),
-                "§7Насыщенность: \n§c" + data.readLong(),
-                "§7Одарённая: §c" + (data.readBoolean() ? "да" : "нет")
-        };
+        val localizedName = data.readString();
+        val damage = data.readInt();
+        val gather = data.readInt();
+        val production = data.readInt();
+        val level = data.readInt();
+        val bond = data.readLong();
+        val nextBond = data.readLong();
+        val gifted = data.readBoolean();
 
-        // todo: replace link
-        val rl = ResourceLocation.of("textures/test_ui/image0.png");
+        val description = new LinkedHashMap<String, Object>(){{
+            put("Урон §c", damage);
+            put("Добыча §c", gather);
+            put("Конвертация §c", production);
+            put("Одарённая §c", (gifted ? "да" : "нет"));
+        }};
 
-        beeSlot.open(index, rl, text);
+        new BeeSlot(inventoryManager, index, rarity, name, localizedName, level, bond, nextBond, description).open();
     }
 
     public void openEmptySlot(ModTransfer data) {
-        emptySlot.open(data.readInt());
+        val index = data.readInt();
+
+        new EmptySlot(inventoryManager, index, "NONE").open();
     }
+
 }

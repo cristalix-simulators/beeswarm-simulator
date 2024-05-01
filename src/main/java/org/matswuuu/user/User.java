@@ -67,11 +67,10 @@ public class User {
         battlePoints += amount;
     }
 
-    public void setItem(AbstractItem item, int itemAmount) {
-        val contained = items.containsKey(item);
+    public void setItem(AbstractItem item, int itemAmount, boolean contained) {
         val player = getPlayer();
 
-        val outData = new ModTransfer().writeString(item.getName());
+        val outData = new UserModTransfer().writeString(item.getName());
         if (itemAmount <= 0) {
             items.remove(item);
 
@@ -91,10 +90,12 @@ public class User {
     }
 
     public void changeItemAmount(AbstractItem item, int amount) {
+        val contained = items.containsKey(item);
+
         items.merge(item, amount, Integer::sum);
         val itemAmount = items.get(item);
 
-        setItem(item, itemAmount);
+        setItem(item, itemAmount, contained);
     }
 
     public void changeStats(Stats stat, double percent) {

@@ -19,23 +19,21 @@ import org.bukkit.event.player.PlayerDropItemEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.BeeSwarm;
-import org.matswuuu.item.amulet.Amulet;
-import org.matswuuu.item.craftable.usable.repeatable.RepeatableUsableItem;
+import org.matswuuu.item.InventoryItem;
+import org.matswuuu.item.ItemManager;
 import org.matswuuu.item.craftable.usable.UsableItem;
+import org.matswuuu.item.craftable.usable.repeatable.RepeatableUsableItem;
 import org.matswuuu.mob.enemymob.fieldmob.FieldMobManager;
 import org.matswuuu.structures.WorldsManager;
 import org.matswuuu.user.badge.BadgeManager;
 import org.matswuuu.utils.UserModTransfer;
+import org.matswuuu.utils.Utils;
 import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.utils.annotations.RepeatingTask;
-import org.matswuuu.event.player.UserBeeSwarmLoadedEvent;
-import org.matswuuu.item.ItemManager;
-import org.matswuuu.item.shopitem.ShopItem;
-import org.matswuuu.utils.Utils;
 import ru.cristalix.core.permissions.IPermissionService;
-import ru.cristalix.wada.util.ModTransfer;
 
-import java.util.*;
+import java.util.List;
+import java.util.Random;
 
 @Manager
 @Singleton
@@ -57,13 +55,16 @@ public final class UserManager implements Listener {
         this.fieldMobManager = fieldMobManager;
         this.badgeManager = badgeManager;
 
-        UserModTransfer.registerUserChannel("bss:loaded", (u, _) ->
-                new UserBeeSwarmLoadedEvent(u).callEvent());
+        UserModTransfer.registerPlayerChannel("bss:loaded", (p, _) ->
+                UserModTransfer.removePlayerFromQueue(p));
     }
 
     @EventHandler(priority = EventPriority.LOWEST)
     public void onAsyncPlayerJoin(AsyncPlayerJoinEvent event) {
         val player = event.getPlayer();
+
+        UserModTransfer.addPlayerToQueue(player);
+
         val user = new User(player.getUniqueId());
 
         val bees = user.getBees();
@@ -77,7 +78,7 @@ public final class UserManager implements Listener {
         //todo: remove later
 
         itemManager.getItemMap().values().forEach(v ->
-            user.getItems().put(v, new Random().nextInt((10)) + 1));
+                user.getItems().put(v, new Random().nextInt((10)) + 1));
 
         val service = IPermissionService.get();
         service.getPermissionContext(player.getUniqueId()).thenAccept(context ->
@@ -96,16 +97,14 @@ public final class UserManager implements Listener {
         player.setHealth(100);
 
         worldsManager.teleportToSpawn(player, "start");
-    }
 
-    @EventHandler
-    public void onPlayerBeeSwarmLoaded(UserBeeSwarmLoadedEvent event) {
-        val user = event.getUser();
+        User user = player.getBungeePlayer();
         val items = user.getItems();
         val itemData = new UserModTransfer();
+
         for (val e : items.entrySet()) {
             val item = e.getKey();
-            if (!(item instanceof ShopItem) && !(item instanceof Amulet))
+            if (item instanceof InventoryItem)
                 itemData.writeString(item.getName())
                         .writeInt(item.getIndex())
                         .writeString(item.getLocalizedName())
@@ -155,14 +154,14 @@ public final class UserManager implements Listener {
             for (val player : Bukkit.getOnlinePlayers()) {
                 User user = player.getBungeePlayer();
 
-                new ModTransfer()
+                new UserModTransfer()
                         .writeString(Utils.formatNumber(user.getHoney()))
                         .send("bss:update_honey", player);
 
                 val pollen = user.getPollen();
                 val capacity = user.getCapacity();
 
-                new ModTransfer()
+                new UserModTransfer()
                         .writeDouble(pollen / capacity)
                         .writeString(Utils.formatNumber(pollen))
                         .writeString(Utils.formatNumber(capacity))

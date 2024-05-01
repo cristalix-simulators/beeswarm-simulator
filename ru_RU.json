@@ -132,6 +132,9 @@
   "beeswarm.item.treat.coconut.localizedname": "кокос",
   "beeswarm.item.treat.neonberry.localizedname": "неоновая ягода",
   "beeswarm.item.treat.treat.localizedname": "печенье",
+  "beeswarm.item.treat.startreat.localizedname": "звездное печенье",
+  "beeswarm.item.jelly.royaljelly.localizedname": "королевское желе",
+  "beeswarm.item.jelly.starjelly.localizedname": "звездное желе",
   "beeswarm.item.craftable.usable.blueextract.localizedname": "синий экстракт",
   "beeswarm.item.craftable.usable.redextract.localizedname": "красный экстракт",
   "beeswarm.item.craftable.usable.enzyme.localizedname": "фермент",
@@ -236,5 +239,8 @@
 
   "beeswarm.rogueviciousbee.found": "Злобная пчела атакует игрока §c%s §rна §c%s §rполе",
   "beeswarm.rogueviciousbee.left": "Злобная пчела улетела...",
-  "beeswarm.rogueviciousbee.defeated": "Злобная пчела побеждена!"
+  "beeswarm.rogueviciousbee.defeated": "Злобная пчела побеждена!",
+
+  "beeswarm.guide.guide": "Путеводитель",
+  "beeswarm.guide.dialog1": ""
 }

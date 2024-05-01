@@ -4,6 +4,7 @@ import dev.xdark.clientapi.item.ItemStack;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 import lombok.val;
 import lombok.var;
 import org.matswuuu.entity.AbstractEntity;
@@ -19,6 +20,9 @@ public class Token extends AbstractEntity {
     double y;
     double z;
     UUID ownerUuid;
+
+    @NonFinal
+    double animationStep;
 
     public Token(UUID tokenUuid, String world, ItemStack texture, UUID ownerUuid, double x, double y, double z) {
         super(tokenUuid, world, 0, texture, 2, 2);
@@ -55,7 +59,7 @@ public class Token extends AbstractEntity {
     @Override
     public void createEntity() {
         super.createEntity();
-        entity.teleport(x, y + 1, z);
+        entity.teleport(x, y, z);
     }
 
     public void rotate() {
@@ -63,5 +67,9 @@ public class Token extends AbstractEntity {
         if (yaw > 360) yaw = 0;
 
         entity.setYaw(yaw);
+        entity.teleport(x, y + 1 + Math.sin(animationStep / 3) * 0.2, z);
+
+        if (animationStep >= Math.PI * Math.PI * 2) animationStep = 1;
+        else animationStep += 0.01;
     }
 }

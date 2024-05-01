@@ -10,15 +10,18 @@ import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.inventory.ItemStack;
+import org.matswuuu.hive.bee.Bee;
+import org.matswuuu.item.base.jelly.Jelly;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.Pair;
 import org.matswuuu.utils.UserModTransfer;
 import org.matswuuu.utils.annotations.Manager;
-import org.matswuuu.event.player.UserBeeSwarmLoadedEvent;
 import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.item.base.egg.Egg;
@@ -95,14 +98,18 @@ public final class SlotManager implements Listener {
 
         val outData = new UserModTransfer().writeInt(index);
         if (bee == null)
-            outData.send("bss:open_empty_slot", user);
+            outData.writeString("NONE")
+                    .send("bss:open_empty_slot", user);
         else
-            outData.writeString(bee.getName())
+            outData.writeString(bee.getRarity().toString())
+                    .writeString(bee.getName())
+                    .writeString(bee.getLocalizedName())
                     .writeInt(bee.getDamage())
                     .writeInt(bee.getGatherAmount())
                     .writeInt(bee.getProductionAmount())
                     .writeInt(bee.getLevel())
                     .writeLong(bee.getBond())
+                    .writeLong(beeManager.getLEVEL_BOND().higherKey(bee.getBond()))
                     .writeBoolean(bee.isGifted())
                     .send("bss:open_slot", user);
     }
@@ -110,24 +117,71 @@ public final class SlotManager implements Listener {
     public void useItem(User user, UserModTransfer data) {
         val index = data.readInt();
         val name = data.readString();
-        val amount = data.readInt();
+        var amount = data.readInt();
 
         val bee = beeManager.getBee(user, index);
         val item = itemManager.getItem(name);
+        if (!user.getItems().containsKey(item)) return;
 
         if (item instanceof Treat treat)
-            bee.feed(treat, amount);
+            beeManager.feed(bee, treat, amount);
         else if (item instanceof Egg egg) {
             if (bee == null) eggManager.hatch(egg, user, index);
-            else eggManager.hatch(egg, user, index, bee);
+            else eggManager.transform(egg, user, index, bee);
+        } else if (item instanceof Jelly jelly) {
+            val requireRarity = data.readBoolean();
+            val rarityRequired = switch (data.readInt()) {
+                case 0 -> Bee.Rarity.RARE;
+                case 1 -> Bee.Rarity.EPIC;
+                case 2 -> Bee.Rarity.LEGENDARY;
+                default -> throw new IllegalStateException("Unexpected value: " + data.readInt());
+            };
+            val requireGiftedness = data.readBoolean();
+
+            for (int i = 1; i <= amount; i++) {
+                if (randomBee(jelly, requireGiftedness, requireRarity, rarityRequired, user, index, bee)) {
+                    amount = i;
+
+                    user.getPlayer().sendMessage(String.valueOf(i));
+                    break;
+                }
+
+                if (i == amount) {
+                    val gifted = Math.random() <= jelly.getGiftedChance();
+                    eggManager.transform(Bee.Rarity.RARE, user, index, bee, gifted);
+                }
+            }
         }
 
         user.changeItemAmount(item, -amount);
     }
 
-    @EventHandler
-    public void onPlayerBeeSwarmLoaded(UserBeeSwarmLoadedEvent event) {
-        val user = event.getUser();
+    private boolean randomBee(Jelly jelly, boolean requireGiftedness, boolean requireRarity,
+                              Bee.Rarity rarityRequired, User user, int index, Bee bee) {
+        val chances = jelly.getChances();
+        val random = new Random().nextInt(100);
+        for (val e : chances.entrySet()) {
+            val pair = e.getValue();
+
+            if ((pair.getFirst() <= random) && (random <= pair.getSecond())) {
+                val rarity = e.getKey();
+                val gifted = Math.random() <= jelly.getGiftedChance();
+
+                if (!gifted && requireGiftedness) continue;
+                if (requireRarity && (rarity != rarityRequired)) continue;
+
+                eggManager.transform(rarity, user, index, bee, gifted);
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST)
+    public void onPlayerJoin(PlayerJoinEvent event) {
+        val player = event.getPlayer();
+        User user = player.getBungeePlayer();
 
         val outData = new UserModTransfer();
         for (int i = 0; i < 25; i++) {

@@ -35,7 +35,7 @@ public class SetItemCommand extends AbstractUserCommand {
         if (item == null) return false;
 
         val amount = Integer.parseInt(args[2]);
-        target.setItem(item, amount);
+        target.changeItemAmount(item, amount);
 
         return true;
     }

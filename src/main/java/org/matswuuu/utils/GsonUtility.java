@@ -7,6 +7,7 @@ import lombok.experimental.UtilityClass;
 import lombok.val;
 import org.apache.commons.io.IOUtils;
 import org.bukkit.Bukkit;
+import org.bukkit.Location;
 import org.matswuuu.utils.annotations.GsonDeserializer;
 import org.matswuuu.user.Stats;
 import org.reflections.Reflections;
@@ -128,6 +129,13 @@ public class GsonUtility {
         return shopCost == null ? new HashMap<>() : shopCost;
     }
 
+    public Location getLocation(JsonElement json) {
+        val jsonObject = json.getAsJsonObject();
+        val world = Bukkit.getWorld(jsonObject.get("world").getAsString());
+        val coordinates = GsonUtility.getGson(jsonObject.get("coordinates"), double[].class);
+
+        return new Location(world, coordinates[0], coordinates[1], coordinates[2]);
+    }
 
     public JsonArray getGsonArray(File file) {
         return gson.fromJson(readJson(file), JsonArray.class);

@@ -7,7 +7,6 @@ import lombok.*;
 import lombok.experimental.FieldDefaults;
 import org.matswuuu.hive.bee.abilities.AbstractAbility;
 import org.matswuuu.item.base.treat.Treat;
-import org.matswuuu.user.User;
 import org.matswuuu.utils.annotations.GsonDeserializer;
 import org.matswuuu.user.Stats;
 import org.matswuuu.utils.GsonUtility;
@@ -19,19 +18,6 @@ import java.util.*;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public final class  Bee {
-    final TreeMap<Long, Integer> LEVEL_BOND = new TreeMap<>() {{
-        put(0L, 1);
-        put(10L, 2);
-        put(50L, 3);
-        put(250L, 4);
-        put(1_000L, 5);
-        put(5_000L, 6);
-        put(20_000L, 7);
-        put(80_000L, 8);
-        put(350_000L, 9);
-        put(800_000L, 10);
-    }};
-
     final UUID uuid = UUID.randomUUID();
     final String name;
     final String localizedName;
@@ -43,7 +29,6 @@ public final class  Bee {
     int gatherAmount;
     int productionAmount;
     int damage;
-
     int level = 1;
     long bond = 0L;
     boolean gifted = false;
@@ -63,36 +48,9 @@ public final class  Bee {
         this.damage = damage;
     }
 
-    public void feed(Treat treat, int amount) {
-        val favoriteTreats = color.getFavoriteTreats();
-
-        long bond = favoriteTreats.contains(treat.getName()) ? 50 : treat.getBond();
-        increaseBond(bond * amount);
-    }
-
-    public void increaseBond(long b) {
-        bond += b;
-
-        val entry = LEVEL_BOND.floorEntry(bond);
-        if (entry == null)
-            throw new IllegalStateException("Bee bond is out of range");
-
-        if (entry.getKey() <= bond) {
-            gatherAmount = gatherAmount - gatherAmount * level;
-            productionAmount = productionAmount - productionAmount * level;
-
-            gatherAmount = (int) (gatherAmount + gatherAmount * 0.1);
-            productionAmount =(int) (productionAmount + productionAmount * 0.1);
-            level = entry.getValue();
-        }
-    }
-
-    public long produce(User user) {
-        val stats = user.getStats();
-
-        return (long) (productionAmount *
-                stats.get(Stats.CONVERT_RATE) *
-                stats.get(Stats.HONEY_PER_POLLEN));
+    public void update() {
+        gatherAmount = (int) (gatherAmount + gatherAmount * 0.1);
+        productionAmount = (int) (productionAmount + productionAmount * 0.1);
     }
 
     @Getter
@@ -112,15 +70,18 @@ public final class  Bee {
 
     @Getter
     @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-    @AllArgsConstructor
     public enum Color {
-        COLORLESS(List.of("sunflower_seed", "pineapple")),
-        BLUE(List.of("blueberry")),
-        RED(List.of("strawberry"));
+        COLORLESS("sunflower_seed", "pineapple"),
+        BLUE("blueberry"),
+        RED("strawberry");
 
         public static final Color[] VALUES = values();
 
         List<String> favoriteTreats;
+
+        Color(String... favoriteTreats) {
+            this.favoriteTreats = List.of(favoriteTreats);
+        }
     }
 
     @GsonDeserializer(clazz = Bee.class, files = {"beeType"})
@@ -150,7 +111,6 @@ public final class  Bee {
                     val ability = (AbstractAbility) GsonUtility.getGson(pair.getFirst(), pair.getSecond());
 
                     abilities.put(ability.getName(), ability);
-                    break;
                 }
             }
 

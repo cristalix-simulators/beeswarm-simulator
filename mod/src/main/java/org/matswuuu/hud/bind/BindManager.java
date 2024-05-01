@@ -3,6 +3,7 @@ package org.matswuuu.hud.bind;
 import dev.xdark.clientapi.event.gui.ScreenDisplay;
 import dev.xdark.clientapi.event.input.KeyPress;
 import dev.xdark.clientapi.gui.ingame.InventorySurvivalScreen;
+import dev.xdark.clientapi.settings.KeyBinding;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
@@ -10,6 +11,7 @@ import lombok.experimental.NonFinal;
 import lombok.val;
 import org.lwjgl.input.Keyboard;
 import org.matswuuu.hud.selection.Selection;
+import org.matswuuu.hud.settings.SettingsManager;
 import org.matswuuu.inventory.InventoryManager;
 import org.matswuuu.screens.badges.BadgeManager;
 import org.matswuuu.screens.quests.QuestManager;
@@ -29,8 +31,10 @@ import java.util.Set;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class BindManager {
+
     BadgeManager badgeManager = new BadgeManager();
     QuestManager questManager = new QuestManager();
+    SettingsManager settingsManager = new SettingsManager();
     InventoryManager inventoryManager;
 
     Set<Bind> binds = new HashSet<>();
@@ -50,7 +54,7 @@ public class BindManager {
         createBind("1", Keyboard.KEY_1, () -> worldSelection.open());
         createBind("2", Keyboard.KEY_2, questManager::open);
         createBind("3", Keyboard.KEY_3, badgeManager::open);
-        createBind("4", Keyboard.KEY_4, () -> Enginex.sendChatMessage("stats"));
+        createBind("4", Keyboard.KEY_4, settingsManager::open);
         createBind("5", Keyboard.KEY_5, () -> new ModTransfer().send("bss:place_sprinkler"));
 
         Enginex.registerEvent(KeyPress.class, event -> {
@@ -75,6 +79,7 @@ public class BindManager {
         });
 
         ModTransfer.registerChannel("bss:load_worlds_gui", this::loadWorlds);
+        ModTransfer.registerChannel("bss:unlock_worlds", this::unlockWorlds);
     }
 
     private void createBind(String keyName, int key, ZeroConsumer onKeyPress) {
@@ -85,16 +90,26 @@ public class BindManager {
     }
 
     private void loadWorlds(ModTransfer data) {
-        val names = new LinkedList<String>();
-        val labels = new LinkedList<String>();
-        val descriptions = new LinkedList<String>();
+        worldSelection = new Selection();
 
         while (data.isReadable()) {
-            names.add(data.readString());
-            labels.add(data.readString());
-            descriptions.add(data.readString());
+            val worldName = data.readString();
+            val label = data.readString();
+            val description = data.readString();
+
+            worldSelection.addWorld(worldName, label, description);
         }
 
-        worldSelection = new Selection(names, labels, descriptions);
     }
+
+    private void unlockWorlds(ModTransfer data) {
+        while (data.isReadable()) {
+            val worldName = data.readString();
+            val available = data.readBoolean();
+
+            worldSelection.unlock(worldName, available);
+        }
+
+    }
+
 }

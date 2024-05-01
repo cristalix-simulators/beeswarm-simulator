@@ -14,6 +14,7 @@ import ru.cristalix.enginex.util.V3;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class Bind extends CarvedRectangle {
+
     int key;
     ZeroConsumer onKeyPress;
 
@@ -32,4 +33,5 @@ public class Bind extends CarvedRectangle {
 
         addChild(text);
     }
+
 }

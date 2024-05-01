@@ -52,7 +52,7 @@ public abstract class AbstractCommand extends Command {
             val uuid = player.getUniqueId();
             val current = System.currentTimeMillis();
 
-            if (active.containsKey(uuid)) {
+            if (active.containsKey(uuid) && !player.hasPermission(CommandPermission.ADMIN.getPermission())) {
                 if (active.get(uuid) > current - cooldown) {
                     player.sendMessage("beeswarm.command.cooldown");
                     return false;
@@ -66,6 +66,7 @@ public abstract class AbstractCommand extends Command {
             return execute(commandSender, args);
         } catch (Exception e) {
             System.err.println(e.getMessage());
+            e.printStackTrace();
             commandSender.sendMessage("beeswarm.command.error");
             commandSender.sendMessage("§c" + getUsage());
             return false;

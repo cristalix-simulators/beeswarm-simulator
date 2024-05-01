@@ -1,4 +1,4 @@
-package org.matswuuu.particle.field.sprinkler;
+package org.matswuuu.particle.sprinkler;
 
 import gg.cristalix.particle.system.Curve;
 import gg.cristalix.particle.system.ParticleData;
@@ -12,6 +12,7 @@ import gg.cristalix.particle.system.zone.CubeParticleZone;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import org.matswuuu.particle.sprinkler.SprinklerData;
 import org.matswuuu.structure.WorldsManager;
 import org.matswuuu.utils.Utils;
 import ru.cristalix.enginex.Enginex;

@@ -14,6 +14,7 @@ import java.util.stream.Collectors;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class InventoryManager {
+
     Map<String, InventoryItem> itemMap = new HashMap<>();
     InventoryScreen inventoryScreen = new InventoryScreen();
     StatsManager statsManager;
@@ -65,15 +66,7 @@ public class InventoryManager {
     public void openInventory() {
         val items = getItems(InventoryItem.Type.values());
 
-        val textBuilder = new StringBuilder();
-        for (val stat : statsManager.getStats())
-            textBuilder.append(stat.getLocalizedName())
-                    .append(" §c")
-                    .append(stat.getValue())
-                    .append("\n");
-        val text = new Text(textBuilder.toString());
-
-        inventoryScreen.open(items, text);
+        inventoryScreen.open(items);
     }
 
     public List<InventoryItem> getItems(InventoryItem.Type... type) {
@@ -88,4 +81,5 @@ public class InventoryManager {
 
         return sortedItems;
     }
+
 }

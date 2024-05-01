@@ -46,7 +46,7 @@ public final class GooManager implements Listener {
     }
 
     public boolean setGooArea(User user, int radius) {
-        if (fieldManager.isUserOnField(user)) return true;
+        if (!fieldManager.isUserOnField(user)) return true;
 
         val player = user.getPlayer();
         val loc = player.getLocation().clone().subtract(0, 1, 0);

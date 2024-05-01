@@ -14,6 +14,7 @@ import java.util.ArrayList;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class EffectsHud {
+
     EffectsManager effectsManager;
 
     AbstractElement flex = new Flex(LayoutPriority.HORIZONTAL, 500, 5, 5)
@@ -96,4 +97,5 @@ public class EffectsHud {
         val duration = (long) (container.getDuration() * 1_000L);
         container.getProgressBar().setTimer(duration);
     }
+
 }

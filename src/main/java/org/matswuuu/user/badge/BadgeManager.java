@@ -6,8 +6,9 @@ import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
-import org.matswuuu.event.player.UserBeeSwarmLoadedEvent;
+import org.bukkit.event.player.PlayerJoinEvent;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.GsonUtility;
@@ -130,9 +131,10 @@ public class BadgeManager implements Listener {
         return outData;
     }
 
-    @EventHandler
-    public void onUserBeeSwarmLoaded(UserBeeSwarmLoadedEvent event) {
-        val user = event.getUser();
+    @EventHandler(priority = EventPriority.LOWEST)
+    public void onPlayerJoin(PlayerJoinEvent event) {
+        val player = event.getPlayer();
+        User user = player.getBungeePlayer();
 
         val outData = new UserModTransfer();
         for (val e : user.getBadges().entrySet())

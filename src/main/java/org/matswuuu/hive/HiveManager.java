@@ -10,6 +10,7 @@ import org.bukkit.Location;
 import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.EntityType;
 import org.bukkit.event.Listener;
+import org.matswuuu.user.Stats;
 import org.matswuuu.utils.UserModTransfer;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.utils.annotations.Manager;
@@ -87,9 +88,11 @@ public final class HiveManager implements Listener {
                     .send("bss:convert", user);
         }
 
-        var honey = bee.produce(user);
-        val pollen = user.getPollen() - honey;
+        val stats = user.getStats();
+        var honey = (long) (bee.getProductionAmount() * stats.get(Stats.CONVERT_RATE) *
+                stats.get(Stats.HONEY_PER_POLLEN));
 
+        val pollen = user.getPollen() - honey;
         if (pollen < 1) {
             honey += (long) pollen;
             user.setPollen(0);

@@ -10,6 +10,8 @@ import gg.cristalix.particle.system.values.RandomDoubleValue;
 import gg.cristalix.particle.system.values.StableDoubleValue;
 import gg.cristalix.particle.system.values.StableIntValue;
 import gg.cristalix.particle.system.zone.CubeParticleZone;
+import lombok.AccessLevel;
+import lombok.experimental.FieldDefaults;
 import lombok.val;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.renderer.contexts.WorldContext;
@@ -19,9 +21,11 @@ import ru.cristalix.enginex.util.V3;
 import java.util.HashMap;
 import java.util.Map;
 
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class FieldBoost {
-    private final Map<String, Field> active = new HashMap<>();
-    private final ParticleData particle = ParticleData.builder()
+
+    Map<String, ParticleSystem> active = new HashMap<>();
+    ParticleData particle = ParticleData.builder()
             .size(new StableDoubleValue(0.1))
             .velocityY(new StableDoubleValue(0.005))
             .rotationZ(new RandomDoubleValue(0, 360))
@@ -45,21 +49,6 @@ public class FieldBoost {
     public FieldBoost() {
         ModTransfer.registerChannel("bss:field_boost_add", this::add);
         ModTransfer.registerChannel("bss:field_boost_rem", this::remove);
-
-        Enginex.registerEvent(GameLoop.class, event -> {
-            val entries = active.entrySet();
-
-            for (val e : entries) {
-                val field = e.getValue();
-
-                val particleSystem = field.getParticleSystem();
-                val zone = field.getZone();
-                val mid = field.getMid();
-                val amount = field.getAmount();
-
-                particleSystem.spawnParticles(particle, zone, mid, amount);
-            }
-        });
     }
 
     private void add(ModTransfer data) {
@@ -80,15 +69,14 @@ public class FieldBoost {
         val mid = new V3((double) (x1 + x2) / 2, y, (double) (z1 + z2) / 2);
         val amount = x * z / 2;
 
-        val field = new Field(particleSystem, zone, mid, amount);
-        active.put(name, field);
+        particleSystem.spawnParticleRepeat(particle, zone, mid, amount, 20);
+        active.put(name, particleSystem);
     }
 
     private void remove(ModTransfer data) {
         val name = data.readString();
 
-        val field = active.get(name);
-        if (field != null)
-            WorldContext.remove(field.getParticleSystem());
+        val particleSystem = active.get(name);
+        WorldContext.remove(particleSystem);
     }
 }

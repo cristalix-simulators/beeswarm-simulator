@@ -1,107 +1,280 @@
 package org.matswuuu.hive.slot.screen;
 
-import dev.xdark.clientapi.resource.ResourceLocation;
+import gg.cristalix.particle.system.Curve;
+import gg.cristalix.particle.system.ParticleData;
+import gg.cristalix.particle.system.ParticleSpawnTask;
+import gg.cristalix.particle.system.ParticleSystem;
+import gg.cristalix.particle.system.values.RandomDoubleValue;
+import gg.cristalix.particle.system.values.RandomIntValue;
+import gg.cristalix.particle.system.values.RandomPatternColorValue;
+import gg.cristalix.particle.system.values.StableDoubleValue;
+import gg.cristalix.particle.system.zone.CircleParticleZone;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 import lombok.val;
+import lombok.var;
+import org.matswuuu.Mod;
 import org.matswuuu.inventory.InventoryItem;
 import org.matswuuu.inventory.InventoryManager;
-import org.matswuuu.utils.AmountScreen;
+import org.matswuuu.utils.Utils;
+import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.element.*;
+import ru.cristalix.enginex.renderer.TooltipData;
 import ru.cristalix.enginex.util.*;
+
+import java.util.Map;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class BeeSlot extends GuiScreen {
-    InventoryManager inventoryManager;
-    Flex flex;
-    Image beeImage;
-    Text beeInfoText;
 
-    public BeeSlot(InventoryManager inventoryManager) {
-        this.inventoryManager = inventoryManager;
+    ParticleSystem particleSystem = (ParticleSystem) new ParticleSystem()
+            .setScale(new V3(1.6, 1.6))
+            .setPos(new V3(-200, 0))
+            .setOriginAndAlign(Relative.CENTER);
+    AbstractElement inputRectangle = new CarvedRectangle(5, 0)
+            .setColor(Palette.GREY_DARK.alpha(0.2))
+            .setSize(new V3(320, 35))
+            .setPos(new V3(0, 100))
+            .setOriginAndAlign(Relative.BOTTOM)
+            .setEnabled(false);
+    AbstractElement bgRectangle = new CarvedRectangle(5, 2)
+            .setSize(new V3(460, 100))
+            .setPos(new V3(250, 120))
+            .setColor(Palette.GREY_DARK.alpha(0.2))
+            .setOriginAndAlign(Relative.CENTER);
 
-        val closeText = new Text("\uE0EC")
-                .setOriginAndAlign(Relative.CENTER)
-                .setPos(new V3(3, 0))
-                .setScale(new V3(1.1, 1.1));
+    ParticleSpawnTask particleSpawnTask;
 
-        val closeButton = new Button(ButtonColor.RED)
+    @NonFinal
+    CarvedRectangle lastSelected;
+
+    public BeeSlot(InventoryManager inventoryManager, int index, String rarity, String name,
+                   String localizedName, int level, long bond, long nextBond,
+                   Map<String, Object> description) {
+        val beeRarity = BeeRarity.valueOf(rarity);
+
+        val beeNameText = (Text) new Text(beeRarity.getTextColor() + localizedName)
+                .setScale(new V3(1.4, 1.4))
+                .setPos(new V3(0, -65))
+                .setOriginAndAlign(Relative.TOP_LEFT);
+
+        val levelText = (Text) new Text("Уровень " + level)
+                .setPos(new V3(0, -25))
+                .setOriginAndAlign(Relative.TOP_LEFT);
+        val bondText = (Text) new Text("§8" + Utils.format(bond) + "/" + Utils.format(nextBond))
+                .setPos(new V3(0, -25))
+                .setOriginAndAlign(Relative.TOP_RIGHT);
+
+        val progressBar = (ProgressBar) new ProgressBar((double) bond / nextBond)
                 .setOutline(0)
-                .setSize(new V3(30, 30))
-                .setPos(new V3(-15, 15))
-                .setTooltip("Закрыть")
-                .setOriginAndAlign(Relative.TOP_RIGHT)
-                .addChild(closeText);
-        closeButton.onLeftClick(e -> close());
+                .setCarveSize(0)
+                .setScale(new V3(1.15, 1.15))
+                .setColor(Palette.GREY_DARK)
+                .setSize(new V3(400, 8))
+                .setPos(new V3(0, -190))
+                .setOriginAndAlign(Relative.TOP)
+                .addChild(beeNameText, levelText, bondText);
+        progressBar.getBar().setOutline(0);
 
-        flex = (Flex) new Flex(LayoutPriority.HORIZONTAL, 230, 10)
-                .setOriginAndAlign(Relative.CENTER);
+        val descriptionLayout = new VerticalLayout(0)
+                .setScale(new V3(1.15, 1.15))
+                .setPos(new V3(0, -160))
+                .setOriginAndAlign(Relative.TOP);
 
-        beeImage = (Image) new Image("textures/test_ui/image0.png")
-                .setSize(new V3(130, 130))
-                .setPos(new V3(20, 20))
-                .setOrigin(Relative.TOP_LEFT)
-                .setAlign(Relative.TOP_LEFT);
+        var descriptionIndex = 1;
+        for (val e : description.entrySet())
+            descriptionLayout.addChild(createDescription(e, descriptionIndex++));
 
-        beeInfoText = (Text) new Text()
-                .setLineHeight(25)
-                .setPos(new V3(20, -40))
-                .setOrigin(Relative.BOTTOM_LEFT)
-                .setAlign(Relative.BOTTOM_LEFT);
+        val items = inventoryManager.getItems(InventoryItem.Type.EGG,
+                InventoryItem.Type.JELLY, InventoryItem.Type.TREAT);
+        val itemLayout = (HorizontalLayout) new HorizontalLayout(10)
+                .setOriginAndAlign(Relative.TOP);
 
-        val bgRectangle = new CarvedRectangle(2)
-                .setSize(new V3(800, 600))
-                .setColor(Palette.GREY_DARK.alpha(0.5))
-                .setOriginAndAlign(Relative.CENTER)
-                .addChild(closeButton, flex, beeImage, beeInfoText);
-
-        addChild(bgRectangle);
-    }
-
-    public void open(int index, ResourceLocation rl, String[] text) {
-        flex.clearChilds();
-
-        val items = inventoryManager.getItems(InventoryItem.Type.EGG, InventoryItem.Type.TREAT);
         for (val i : items)
-            flex.addChild(createItemRect(i, index));
+            itemLayout.addChild(createItemRect(i, index));
 
-        beeImage.setTexture(rl);
-        beeInfoText.setValue(text);
+        val image = (Image) new Image("textures/items/apple.png") // todo: set image by name
+                .setSize(new V3(200, 200))
+                .setOriginAndAlign(Relative.CENTER);
+        particleSystem.addChild(image);
 
-        super.open();
+        val particleData = ParticleData.builder()
+                .size(new StableDoubleValue(5))
+                .color(new RandomPatternColorValue(beeRarity.getColors()))
+                .velocityX(new RandomDoubleValue(-5, 5))
+                .velocityY(new RandomDoubleValue(-5, 5))
+                .velocityZ(new RandomDoubleValue(-5, 5))
+                .sizeCurve(Curve.builder()
+                        .addPoint(0, 0.3)
+                        .addPoint(0.2, 1)
+                        .addPoint(1, 0)
+                        .build())
+                .lifeTicks(new RandomIntValue(35, 45))
+                .build();
+
+        particleSpawnTask = particleSystem.spawnParticleRepeat(
+                particleData, new CircleParticleZone(5), new V3(), beeRarity.getParticles(), 20);
+
+        val scrollView = (HorizontalScrollView<?>) new HorizontalScrollView<>()
+                .setSize(new V3(430, 100))
+                .setPos(new V3(0, 10))
+                .setColor(Palette.GREY_MIDDLE.alpha(0.5))
+                .setOriginAndAlign(Relative.CENTER)
+                .addChild(itemLayout);
+
+        bgRectangle.addChild(scrollView, progressBar, descriptionLayout, inputRectangle);
+
+        onLeftClick(e -> closeInput());
+        addChild(particleSystem, bgRectangle);
     }
 
-    private AbstractElement createItemRect(InventoryItem item, int index) {
-        val rl = ResourceLocation.of("minecraft", "mcpatcher/cit/" + item.getName() + ".png");
-        val image = (Image) new Image(rl)
-                .setSize(new V3(45, 45))
+    private AbstractElement createItemRect(InventoryItem item, int beeIndex) {
+        val tooltipData = TooltipData.builder()
+                .title(item.getLocalizedName())
+                .linesArray("\uE001 §7использовать")
+                .build();
+
+        val image = (Image) new Image("mcpatcher/cit/" + item.getName() + ".png")
+                .setSize(new V3(65, 65))
                 .setOriginAndAlign(Relative.CENTER)
-                .setTooltip("§a§l" + item.getLocalizedName());
+                .setTooltip(tooltipData);
 
-        if (item.getType() == InventoryItem.Type.TREAT) {
-            image.onLeftClick(e ->
-                    new AmountScreen(item.getAmount(), (e1, amount) ->
-                            new ModTransfer()
-                                    .writeInt(index)
-                                    .writeString(item.getName())
-                                    .writeInt(amount)
-                                    .send("bss:slot_item_use")).open());
-        } else {
-            image.onLeftClick(e -> {
-                close();
+        val carved = (CarvedRectangle) new CarvedRectangle(4, 0)
+                .setOutlineColor(Palette.GREY_LIGHT)
+                .setColor(Palette.BLACK.alpha(0.3))
+                .setSize(new V3(80, 80))
+                .addChild(image);
 
-                new ModTransfer()
-                        .writeInt(index)
-                        .writeString(item.getName())
-                        .writeInt(1)
-                        .send("bss:slot_item_use");
-            });
+        image.onHover((e, state) -> {
+            if (lastSelected == null)
+                carved.setOutline(state ? 2 : 0);
+        });
+        image.onLeftClick(e -> {
+            val itemName = item.getName();
+            val amount = item.getAmount();
+
+            switch (item.getType()) {
+                case EGG:
+                    close();
+
+                    new ModTransfer()
+                            .writeInt(beeIndex)
+                            .writeString(itemName)
+                            .writeInt(1)
+                            .send("bss:slot_item_use");
+                    break;
+                case JELLY:
+                    new JellyScreen().open(amount, itemName, beeIndex, itemName.contains("star"));
+                    break;
+                case TREAT:
+                    if (lastSelected == carved) {
+                        closeInput();
+                        lastSelected = null;
+                    } else if (lastSelected == null) {
+                        lastSelected = carved;
+                        openInput(amount, itemName, beeIndex);
+                    } else {
+                        inputRectangle.setEnabled(false);
+                        lastSelected.setOutline(0);
+
+                        lastSelected = carved;
+                        openInput(amount, itemName, beeIndex);
+                    }
+                    break;
+            }
+        });
+
+        return carved;
+    }
+
+    public void open() {
+        super.open();
+
+        Animation.play(bgRectangle, "show", 0.2, (e, progress) -> {
+            val scale = 0.75 + 0.25 * progress;
+
+            e.setAlpha(progress).getScale().set(scale);
+            particleSystem.setAlpha(progress);
+        });
+
+        val guideEnabled = Mod.getInstance().isGuideEnabled();
+        if (guideEnabled) {
+
+        }
+    }
+
+    private AbstractElement createDescription(Map.Entry<String, Object> entry, int index) {
+        val leftText = new Text(entry.getKey())
+                .setPos(new V3(5, 0))
+                .setOriginAndAlign(Relative.LEFT);
+        val rightText = new Text(String.valueOf(entry.getValue()))
+                .setPos(new V3(-5, 0))
+                .setOriginAndAlign(Relative.RIGHT);
+
+        return new Rectangle()
+                .setColor(index % 2 == 0 ? Palette.GREY.alpha(0.3) : Palette.GREY_DARK.alpha(0.1))
+                .setSize(new V3(400, 30))
+                .addChild(leftText, rightText);
+    }
+
+    private void openInput(int total, String itemName, int beeIndex) {
+        lastSelected.setOutline(2);
+        val state = inputRectangle.setEnabled(!inputRectangle.isEnabled()).isEnabled();
+
+        if (!state) {
+            closeInput();
+            return;
         }
 
-        return new CarvedRectangle(5, 0)
-                .setOutline(0)
-                .setColor(Palette.BLACK.alpha(0.62))
-                .setSize(new V3(50, 50))
-                .addChild(image);
+        val inputConfirmRectangle = (InputConfirmRectangle) new InputConfirmRectangle(total)
+                .setOriginAndAlign(Relative.CENTER);
+        inputConfirmRectangle.onConfirm(amount -> {
+            new ModTransfer()
+                    .writeInt(beeIndex)
+                    .writeString(itemName)
+                    .writeInt(amount)
+                    .send("bss:slot_item_use");
+
+            close();
+        });
+
+        inputRectangle.clearChilds();
+        inputRectangle.addChild(inputConfirmRectangle);
+
+        Animation.play(inputRectangle, "show", 0.2, (e1, progress) -> {
+            val scale = 0.75 + 0.25 * progress;
+
+            e1.setAlpha(progress).getScale().set(scale);
+        });
     }
+
+    private void closeInput() {
+        lastSelected.setOutline(0);
+
+        val clip = Animation.play(inputRectangle, "close", 0.15, (e1, progress) -> {
+            val alpha = 1 - progress;
+            val scale = 1 - 0.3 * progress;
+
+            e1.setAlpha(alpha).getScale().set(scale);
+        });
+
+        clip.onComplete(element -> inputRectangle.setEnabled(false));
+    }
+
+    @Override
+    public void close() {
+        particleSpawnTask.cancel();
+
+        val clip = Animation.play(bgRectangle, "close", 0.1, (e, progress) -> {
+            val alpha = 1 - progress;
+            val scale = 1 - 0.3 * progress;
+
+            e.setAlpha(alpha).getScale().set(scale);
+            particleSystem.setAlpha(alpha);
+        });
+
+        clip.onComplete(element -> super.close());
+    }
+
 }

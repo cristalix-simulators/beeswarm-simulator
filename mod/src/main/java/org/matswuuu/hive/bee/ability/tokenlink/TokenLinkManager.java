@@ -10,6 +10,7 @@ import ru.cristalix.enginex.util.ModTransfer;
 import ru.cristalix.enginex.util.Palette;
 import ru.cristalix.enginex.util.V3;
 
+import java.util.HashSet;
 import java.util.concurrent.TimeUnit;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -24,9 +25,11 @@ public final class TokenLinkManager {
     }
 
     private void tokenLink(ModTransfer data) {
-        for (val t : beeManager.getTokens()) {
-            val line = new Line(V3.playerPos, t.getEntityV3(), 1.5f, Palette.WHITE.getColor(), 1, TimeUnit.SECONDS);
-            line.onRemove(l -> t.collisionStateChanges(true));
+        val point1 = new V3(data.readInt() + 0.5, data.readInt(), data.readInt());
+
+        for (val t : new HashSet<>(beeManager.getTokens())) {
+            val line = new Line(point1, t.getEntityV3(), 3, Palette.WHITE.getColor(), 15, TimeUnit.MILLISECONDS);
+            t.collisionStateChanges(true);
 
             LineDrawer.add(line);
         }

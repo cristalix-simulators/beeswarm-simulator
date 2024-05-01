@@ -22,8 +22,6 @@ public class Line {
     Color color;
     long removeAfter;
 
-    List<Consumer<Line>> onRemoveListener = new ArrayList<>();
-
     public Line(V3 point1, V3 point2, float width, Color color, long removeAfter, TimeUnit timeUnit) {
         this.point1 = point1;
         this.point2 = point2;
@@ -32,12 +30,4 @@ public class Line {
         this.removeAfter = timeUnit.toMillis(removeAfter);
     }
 
-    public void onRemove(Consumer<Line> consumer) {
-       onRemoveListener.add(consumer);
-    }
-
-    public void remove() {
-        for (val consumer : onRemoveListener)
-            consumer.accept(this);
-    }
 }

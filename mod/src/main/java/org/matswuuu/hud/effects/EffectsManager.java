@@ -10,6 +10,7 @@ import java.util.Map;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class EffectsManager {
+
     Map<String, EffectContainer> effects = new HashMap<>();
     EffectsHud hud = new EffectsHud(this);
 
@@ -40,9 +41,8 @@ public class EffectsManager {
     }
 
     public void removeEffect(String name) {
-        val container = effects.get(name);
-
-        effects.remove(name);
+        val container = effects.remove(name);
         hud.remove(container);
     }
+
 }

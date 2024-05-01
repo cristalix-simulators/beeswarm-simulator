@@ -7,6 +7,7 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import org.matswuuu.item.InventoryItem;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.annotations.GsonDeserializer;
 import org.matswuuu.item.AbstractItem;
@@ -16,7 +17,7 @@ import java.util.Map;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class CraftableItem extends AbstractItem {
+public class CraftableItem extends AbstractItem implements InventoryItem {
 
     Map<String, Integer> cost;
 

@@ -7,6 +7,7 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import org.matswuuu.item.InventoryItem;
 import org.matswuuu.utils.annotations.GsonDeserializer;
 import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.item.AbstractItem;
@@ -15,7 +16,7 @@ import java.lang.reflect.Type;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class Egg extends AbstractItem {
+public class Egg extends AbstractItem implements InventoryItem {
 
     Bee.Rarity rarity;
 

@@ -38,18 +38,22 @@ public final class EggManager {
         }
     }
 
-    private JsonElement getRandomJsonType(Egg egg) {
+    private JsonElement getRandomJsonType(Bee.Rarity rarity) {
         val optional = beeTypes.entrySet().stream()
-                .filter(e -> e.getKey().equals(egg.getRarity()))
+                .filter(e -> e.getKey().equals(rarity))
                 .map(Map.Entry::getValue)
                 .findFirst();
 
         if (optional.isEmpty())
-            throw new RuntimeException(STR."no types found for \{egg.getRarity()}");
+            throw new RuntimeException(STR."no types found for \{rarity}");
 
         val types = optional.get();
         val random = new Random();
         return types.get(random.nextInt(types.size()));
+    }
+
+    private JsonElement getRandomJsonType(Egg egg) {
+        return getRandomJsonType(egg.getRarity());
     }
 
     private JsonElement getJsonType(String beeType) {
@@ -67,7 +71,7 @@ public final class EggManager {
         val json = getJsonType(beeType);
         val newBee = beeManager.createBee(user, index, json);
 
-        newBee.increaseBond(bond);
+        beeManager.increaseBond(newBee, bond);
     }
 
     public void hatch(Egg egg, User user, int index) {
@@ -75,11 +79,19 @@ public final class EggManager {
         beeManager.createBee(user, index, json);
     }
 
-    public void hatch(Egg egg, User user, int index, Bee bee) {
+    public void transform(Egg egg, User user, int index, Bee bee) {
         val json = getRandomJsonType(egg);
         val newBee = beeManager.createBee(user, index, json);
 
-        newBee.increaseBond(bee.getBond());
+        beeManager.increaseBond(newBee, bee.getBond());
+    }
+
+    public void transform(Bee.Rarity rarity, User user, int index, Bee bee, boolean gifted) {
+        val json = getRandomJsonType(rarity);
+        val newBee = beeManager.createBee(user, index, json);
+        newBee.setGifted(gifted);
+
+        beeManager.increaseBond(newBee, bee.getBond());
     }
 
 }

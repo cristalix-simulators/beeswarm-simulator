@@ -67,11 +67,13 @@ public class StructureManager {
         enabled = true;
         element.setEnabled(true);
 
-        val currentSizeY = element.getSize().getY();
+        val size = element.getSize();
+        val scale = element.getScale();
+        val currentSizeY = size.getY();
         Animation.play(element, "show", 0.2, (e, progress) -> {
             element.setAlpha(progress);
-            element.getScale().set(0.75 + 0.25 * progress);
-            element.getSize().setY(currentSizeY  * progress);
+            scale.set(0.75 + 0.25 * progress);
+            size.setY(currentSizeY  * progress);
         });
     }
 
@@ -79,8 +81,9 @@ public class StructureManager {
         if (!enabled) return;
         enabled = false;
 
+        val scale = element.getScale();
         val clip = Animation.play(element, "close", 0.2, (e, progress) -> {
-            element.getScale().set(1 - 0.25 * progress);
+            scale.set(1 - 0.25 * progress);
             element.setAlpha(1 - progress);
         });
         clip.onComplete((e) -> e.setEnabled(false));

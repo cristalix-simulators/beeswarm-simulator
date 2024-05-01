@@ -4,6 +4,7 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import org.matswuuu.effect.Effect;
+import org.matswuuu.item.InventoryItem;
 import org.matswuuu.item.craftable.usable.DurationalItem;
 import org.matswuuu.user.Stats;
 
@@ -11,7 +12,7 @@ import java.util.Map;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class FieldBoostItem extends DurationalItem implements Effect {
+public class FieldBoostItem extends DurationalItem implements InventoryItem, Effect {
 
     double percent;
 

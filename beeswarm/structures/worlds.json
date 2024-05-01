@@ -2,6 +2,7 @@
   {
     "worldName": "start",
     "localizedName": "beeswarm.world.start.localizedname",
+    "beesRequired": 0,
     "spawn": [0, 102, 0],
     "structures": {
       "instantConverter": [
@@ -14,6 +15,7 @@
   {
     "worldName": "gate_5",
     "localizedName": "beeswarm.world.gate5.localizedname",
+    "beesRequired": 5,
     "spawn": [0, 102, 0],
     "structures": {
       "booster": [
@@ -39,6 +41,7 @@
   {
     "worldName": "gate_10",
     "localizedName": "beeswarm.world.gate10.localizedname",
+    "beesRequired": 10,
     "spawn": [0, 102, 0],
     "structures": {
       "instantConverter": [
@@ -51,6 +54,7 @@
   {
     "worldName": "gate_15",
     "localizedName": "beeswarm.world.gate15.localizedname",
+    "beesRequired": 15,
     "spawn": [0, 102, 0],
     "structures": {
       "blender": [
@@ -63,6 +67,7 @@
   {
     "worldName": "gate_20",
     "localizedName": "beeswarm.world.gate20.localizedname",
+    "beesRequired": 20,
     "spawn": [0, 102, 0],
     "structures": {
       "antAccessor": [
@@ -75,6 +80,7 @@
   {
     "worldName": "gate_25",
     "localizedName": "beeswarm.world.gate25.localizedname",
+    "beesRequired": 25,
     "spawn": [0, 102, 0],
     "structures": {
       "instantConverter": [
@@ -104,11 +110,13 @@
   {
     "worldName": "gate_30",
     "localizedName": "beeswarm.world.gate30.localizedname",
+    "beesRequired": 30,
     "spawn": [0, 102, 0]
   },
   {
     "worldName": "gate_35",
     "localizedName": "beeswarm.world.gate35.localizedname",
+    "beesRequired": 35,
     "spawn": [0, 102, 0],
     "structures": {
       "windShrine": [

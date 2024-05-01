@@ -7,6 +7,7 @@ import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.V3;
 
 public class BadgeScreen extends GuiScreen {
+
     public BadgeScreen(Flex flex) {
         val label = new Text("Достижения")
                 .setPos(new V3(0, -30))
@@ -28,4 +29,5 @@ public class BadgeScreen extends GuiScreen {
 
         addChild(inventoryBgRectangle);
     }
+
 }

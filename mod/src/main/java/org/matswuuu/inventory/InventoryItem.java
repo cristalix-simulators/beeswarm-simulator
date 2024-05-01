@@ -12,6 +12,7 @@ import lombok.experimental.NonFinal;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @AllArgsConstructor
 public class InventoryItem {
+
     String name;
     int index;
     String localizedName;
@@ -26,7 +27,10 @@ public class InventoryItem {
     boolean enabled;
 
     public enum Type {
-        OTHER, TREAT, EGG;
+        OTHER,
+        TREAT,
+        EGG,
+        JELLY;
 
         public static Type getType(String string) {
             Type type;
@@ -38,6 +42,9 @@ public class InventoryItem {
                 case "egg":
                     type = Type.EGG;
                     break;
+                case "jelly":
+                    type = Type.JELLY;
+                    break;
                 default:
                     type = OTHER;
             }
@@ -45,4 +52,5 @@ public class InventoryItem {
             return type;
         }
     }
+
 }

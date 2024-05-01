@@ -1,4 +1,4 @@
-package org.matswuuu.particle.field.sprinkler;
+package org.matswuuu.particle.sprinkler;
 
 import lombok.AccessLevel;
 import lombok.Data;

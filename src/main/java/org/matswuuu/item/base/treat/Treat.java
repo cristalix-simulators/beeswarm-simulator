@@ -7,6 +7,7 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import org.matswuuu.item.InventoryItem;
 import org.matswuuu.utils.annotations.GsonDeserializer;
 import org.matswuuu.item.AbstractItem;
 
@@ -14,7 +15,7 @@ import java.lang.reflect.Type;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class Treat extends AbstractItem {
+public class Treat extends AbstractItem implements InventoryItem {
 
     int bond;
 

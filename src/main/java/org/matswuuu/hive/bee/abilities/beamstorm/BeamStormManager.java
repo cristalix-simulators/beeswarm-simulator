@@ -43,17 +43,20 @@ public class BeamStormManager implements Listener {
 
         summonBeamStorm(user, field, amount, gifted);
         Bukkit.getScheduler().scheduleSyncDelayedTask(beeSwarm, () ->
-                summonBeamStorm(user, field, amount, gifted), 20);
+                summonBeamStorm(user, field, amount, gifted), 15);
     }
 
     private void summonBeamStorm(User user, Field field, long amount, boolean gifted) {
         val outData = new UserModTransfer().writeBoolean(gifted);
 
         for (int i = 0; i < amount; i++) {
-            val b = field.getRandomFlowerBlock();
-            outData.writeInt(b.getX())
-                    .writeInt(b.getY())
-                    .writeInt(b.getZ());
+            val fb = field.getRandomFlowerBlock();
+
+            fieldManager.addPollen(user, fb, 10);
+
+            outData.writeInt(fb.getX())
+                    .writeInt(fb.getY())
+                    .writeInt(fb.getZ());
         }
 
         outData.send("bss:beamstorm", user);

@@ -1,4 +1,6 @@
 package org.matswuuu.item.craftable.usable;
 
-public interface UsableItem {
+import org.matswuuu.item.InventoryItem;
+
+public interface UsableItem extends InventoryItem {
 }
