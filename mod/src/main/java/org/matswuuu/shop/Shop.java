@@ -27,7 +27,7 @@ public class Shop extends GuiScreen {
 
     public Shop() {
         for (int i = 0; i < 10; i++) {
-            createPreviewItem("123", i % 2 == 0 ? 1 : 3);
+            createPreviewItem("123", i % 2 == 0 ? 1 : 3, i);
         }
 
         itemLayout.onMouseWheel(this::scroll);
@@ -40,7 +40,7 @@ public class Shop extends GuiScreen {
         addChild(itemLayout);
     }
 
-    private AbstractElement createPreviewItem(String name, int i ) {
+    private void createPreviewItem(String name, int i, int test) {
         val nbtMap = new HashMap<String, NBTBase>();
         nbtMap.put("beeswarm", NBTTagString.of(name));
 
@@ -53,31 +53,44 @@ public class Shop extends GuiScreen {
                 .setSize(new V3(100, 100))
                 .setOriginAndAlign(Relative.CENTER);
 
-        itemRenders.add(itemRender);
+        val itemNameText = new Text(String.valueOf(test))
+                .setPos(new V3(0, -20))
+                .setOriginAndAlign(Relative.BOTTOM);
 
-        return itemRender;
+        val carvedContainer = new CarvedRectangle(5, 2)
+                .setColor(Palette.GREY_DARK.alpha(0.2))
+                .setSize(new V3(300, 400))
+                .addChild(itemRender, itemNameText);
+
+        itemRenders.add(carvedContainer);
     }
 
     private void scroll(AbstractElement e, int i) {
-        if ((i < 0) && (currentItemIndex == 0)) return;
-        if ((i > 0) && (currentItemIndex == itemRenders.size() - 1)) return;
+        val lastIndex = itemRenders.size() - 1;
 
-        if (i < 0) {
-            currentItemIndex = currentItemIndex == 0 ? 0 : currentItemIndex - 1;
-        } else {
-            currentItemIndex = currentItemIndex == itemRenders.size() - 1 ? currentItemIndex : currentItemIndex + 1;
-        }
+        if (i > 0)
+            currentItemIndex = currentItemIndex == lastIndex ? 0 : currentItemIndex + 1;
+        else
+            currentItemIndex = currentItemIndex == 0 ? lastIndex : currentItemIndex - 1;
+
         updatePreviewItems();
     }
 
     private void updatePreviewItems() {
         itemLayout.clearChilds();
+        val lastIndex = itemRenders.size() - 1;
+        int limit = 5;
 
-        val size = itemRenders.size();
-        for (int i = currentItemIndex - 2; i < currentItemIndex + 2; i++) {
-            if (i < 0 || i == size) continue;
-            itemLayout.addChild(itemRenders.get(i));
-        }
+        if (currentItemIndex == 0)
+            for (int i = 0; i < limit; i++)
+                itemLayout.addChild(itemRenders.get(i));
+        else if (currentItemIndex == lastIndex)
+            for (int i = lastIndex; i == lastIndex - limit ; i--) {
+
+            }
+        else
+            for (int i = currentItemIndex - 2; i < currentItemIndex + 2; i++)
+                itemLayout.addChild(itemRenders.get(i));
     }
 
 }
