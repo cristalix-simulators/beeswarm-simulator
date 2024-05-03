@@ -1,5 +1,6 @@
 package org.matswuuu.shop;
 
+import dev.xdark.clientapi.gui.Screen;
 import dev.xdark.clientapi.item.Item;
 import dev.xdark.clientapi.item.ItemStack;
 import dev.xdark.clientapi.nbt.NBTBase;
@@ -8,6 +9,8 @@ import dev.xdark.clientapi.nbt.NBTTagString;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import org.lwjgl.input.Keyboard;
+import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.util.*;
 
@@ -30,14 +33,10 @@ public class Shop extends GuiScreen {
             createPreviewItem("123", i % 2 == 0 ? 1 : 3, i);
         }
 
-        itemLayout.onMouseWheel(this::scroll);
-
-        for (int i = 0; i < 5; i++)
-            itemLayout.addChild(itemRenders.get(i));
-
         updatePreviewItems();
 
         addChild(itemLayout);
+        onMouseWheel((e, i) -> scroll(i));
     }
 
     private void createPreviewItem(String name, int i, int test) {
@@ -65,32 +64,54 @@ public class Shop extends GuiScreen {
         itemRenders.add(carvedContainer);
     }
 
-    private void scroll(AbstractElement e, int i) {
+    private void scroll(int i) {
         val lastIndex = itemRenders.size() - 1;
 
-        if (i > 0)
-            currentItemIndex = currentItemIndex == lastIndex ? 0 : currentItemIndex + 1;
-        else
-            currentItemIndex = currentItemIndex == 0 ? lastIndex : currentItemIndex - 1;
+        if (i > 0) {
+            currentItemIndex++;
+            currentItemIndex = Math.min(currentItemIndex, lastIndex);
+        } else {
+            currentItemIndex--;
+            currentItemIndex = Math.max(currentItemIndex, 0);
+        }
 
+        System.out.println(currentItemIndex);
         updatePreviewItems();
+    }
+
+    @Override
+    public void keyTyped(Screen screen, char c, int code) {
+        if (code == 1) {
+            close();
+            return;
+        } else if (code == Keyboard.KEY_LEFT) {
+            scroll(-1);
+            return;
+        } else if (code == Keyboard.KEY_RIGHT) {
+            scroll(1);
+            return;
+        }
+
+        val focusedElement = Enginex.getHoverController().getFocusedElement();
+        if (focusedElement != null)
+            focusedElement.keyPress(code);
     }
 
     private void updatePreviewItems() {
         itemLayout.clearChilds();
         val lastIndex = itemRenders.size() - 1;
-        int limit = 5;
 
         if (currentItemIndex == 0)
-            for (int i = 0; i < limit; i++)
+            for (int i = 0; i < 3; i++)
                 itemLayout.addChild(itemRenders.get(i));
         else if (currentItemIndex == lastIndex)
-            for (int i = lastIndex; i == lastIndex - limit ; i--) {
-
-            }
-        else
-            for (int i = currentItemIndex - 2; i < currentItemIndex + 2; i++)
+            for (int i = lastIndex - 2; i <=     lastIndex ; i++)
                 itemLayout.addChild(itemRenders.get(i));
+        else
+            for (int i = currentItemIndex - 2; i <= currentItemIndex + 2; i++) {
+                if ((i >= 0) && (i <= lastIndex))
+                    itemLayout.addChild(itemRenders.get(i));
+            }
     }
 
 }
