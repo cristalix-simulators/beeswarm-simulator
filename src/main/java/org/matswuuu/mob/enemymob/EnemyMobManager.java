@@ -49,7 +49,11 @@ public class EnemyMobManager implements Listener {
         user.getTargetMobs().add(mob);
     }
 
-    public void removeTargetMob(User user, UserModTransfer data) {
+    public void removeTargetMob(User user, EnemyMob mob) {
+        user.getTargetMobs().remove(mob);
+    }
+
+    private void removeTargetMob(User user, UserModTransfer data) {
         val mobUuid = data.readUUID();
         val mob = user.getMobs().get(mobUuid);
 
@@ -58,7 +62,7 @@ public class EnemyMobManager implements Listener {
             return;
         }
 
-        user.getTargetMobs().remove(mob);
+        removeTargetMob(user, mob);
     }
 
     private void mobAttackPlayer(Player player, UserModTransfer data) {

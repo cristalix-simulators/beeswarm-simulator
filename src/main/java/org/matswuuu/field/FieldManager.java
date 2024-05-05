@@ -32,8 +32,8 @@ import static org.matswuuu.bear.Quest.Requirement.*;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public final class FieldManager {
 
-    WorldsManager worldsManager;
     Map<String, Field> fields = new HashMap<>();
+    WorldsManager worldsManager;
 
     @Inject
     public FieldManager(WorldsManager worldsManager) {

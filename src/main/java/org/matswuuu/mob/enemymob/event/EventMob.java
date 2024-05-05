@@ -8,10 +8,7 @@ import org.matswuuu.field.Field;
 import org.matswuuu.field.FlowerBlock;
 import org.matswuuu.mob.enemymob.EnemyMob;
 
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Random;
-import java.util.UUID;
+import java.util.*;
 
 @Setter
 @Getter
@@ -19,16 +16,18 @@ import java.util.UUID;
 public abstract class EventMob extends EnemyMob {
 
     final Map<UUID, Integer> attackers = new HashMap<>();
+    final Set<UUID> active = new HashSet<>();
     final boolean gifted = 5 <= new Random().nextInt(100);
+    final Field field;
 
     int health;
-    Field field;
     FlowerBlock targetLocation;
 
     public EventMob(String name, String localizedName, String description, int maxHealth, int damage, int despawnRadius,
-                    double speed, float width, float height) {
+                    double speed, float width, float height, Field field) {
         super(name, localizedName, description, maxHealth, damage, despawnRadius, speed, width, height);
         this.health = maxHealth;
+        this.field = field;
     }
 
 }

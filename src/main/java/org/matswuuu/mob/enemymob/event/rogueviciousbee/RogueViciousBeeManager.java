@@ -77,11 +77,11 @@ public class RogueViciousBeeManager implements Listener {
 
         removeSpike();
 
-        rogueViciousBee = new RogueViciousBee(eventMobManager.countMobHealth());
-        rogueViciousBee.setField(field);
+        rogueViciousBee = new RogueViciousBee(eventMobManager.countMobHealth(), field);
 
         eventMobManager.add(rogueViciousBee);
         val players = Bukkit.getOnlinePlayers();
+
         eventMobManager.spawnEventMob(rogueViciousBee, players);
         eventMobManager.addTargetLocation(rogueViciousBee.getUuid(), players);
 
@@ -143,11 +143,4 @@ public class RogueViciousBeeManager implements Listener {
         eventMobManager.giveReward(rogueViciousBee, reward, giftedBonus);
     }
 
-    @EventHandler(priority = EventPriority.LOWEST)
-    public void onPlayerJoin(PlayerJoinEvent event) {
-        val player = event.getPlayer();
-
-        if (rogueViciousBee != null)
-            eventMobManager.updateTargetLocation(rogueViciousBee.getUuid(), player);
-    }
 }

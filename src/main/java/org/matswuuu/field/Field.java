@@ -8,6 +8,7 @@ import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.annotations.GsonDeserializer;
 
 import java.lang.reflect.Type;
@@ -92,8 +93,8 @@ public class Field {
                 colors.put(e.getValue().getAsDouble(), FlowerColor.valueOf(e.getKey()));
 
             List<String> mobs = jsonObject.has("mobs") ?
-                context.deserialize(jsonObject.get("mobs"), List.class) :
-                new ArrayList<>();
+                    GsonUtility.getGsonList(jsonObject.get("mobs"), List.class) :
+                    new ArrayList<>();
 
             return new Field(name, localizedName, fieldColor, world, pos1, pos2, value, colors, mobs);
         }

@@ -3,7 +3,9 @@ package org.matswuuu.hive.bee;
 import lombok.val;
 import org.bukkit.Bukkit;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.matswuuu.event.mob.EventMobDefeatedEvent;
 import org.matswuuu.event.mob.UserDefeatEnemyMobEvent;
+import org.matswuuu.mob.enemymob.event.EventMob;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.UserModTransfer;
@@ -40,7 +42,10 @@ public class MobAttacker extends BukkitRunnable {
             target.setHealth(health);
 
             if (health <= 0) {
-                new UserDefeatEnemyMobEvent(user, target).callEvent();
+                if (target instanceof EventMob eventMob)
+                    new EventMobDefeatedEvent(eventMob).callEvent();
+                else
+                    new UserDefeatEnemyMobEvent(user, target).callEvent();
 
                 target.setHealth(target.getMaxHealth());
                 targetMobs.remove(target);

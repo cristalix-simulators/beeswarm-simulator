@@ -14,6 +14,7 @@ import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import org.reflections.Reflections;
 
+import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
 import java.util.Arrays;
 
@@ -32,28 +33,27 @@ public class GuiceInjector {
         val pm = Bukkit.getPluginManager();
 
         val types = reflections.getTypesAnnotatedWith(Manager.class);
-        for (val c : types) {
-            Bukkit.getLogger().info("§bguice initialization: " + c);
+        try {
+            for (val c : types) {
+                Bukkit.getLogger().info("§bguice initialization: " + c);
 
-            val manager = injector.getInstance(c);
-            val interfaces = Arrays.asList(c.getInterfaces());
+                val manager = injector.getInstance(c);
+                val interfaces = Arrays.asList(c.getInterfaces());
 
-            if (interfaces.contains(Listener.class))
-                pm.registerEvents((Listener) manager, beeSwarm);
+                if (interfaces.contains(Listener.class))
+                    pm.registerEvents((Listener) manager, beeSwarm);
 
-            val innerClasses = c.getDeclaredClasses();
-            for (val innerC : innerClasses) {
-                val task = innerC.getAnnotation(RepeatingTask.class);
-                if (task == null) continue;
+                val innerClasses = c.getDeclaredClasses();
+                for (val innerC : innerClasses) {
+                    val task = innerC.getAnnotation(RepeatingTask.class);
+                    if (task == null) continue;
 
-                try {
                     val runnable = (BukkitRunnable) innerC.getDeclaredConstructor(c).newInstance(manager);
                     runnable.runTaskTimer(beeSwarm, task.delay(), task.period());
-                } catch (InstantiationException | IllegalAccessException | InvocationTargetException |
-                         NoSuchMethodException e) {
-                    throw new RuntimeException(e);
                 }
             }
+        } catch (Exception e) {
+            throw new RuntimeException(e);
         }
     }
 

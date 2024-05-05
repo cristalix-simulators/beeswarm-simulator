@@ -18,6 +18,7 @@ import org.matswuuu.utils.annotations.GsonDeserializer;
 import java.lang.reflect.Type;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.TimeUnit;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -33,7 +34,7 @@ public final class Bean extends PublicToken implements Effect {
     UUID ownerUuid;
 
     public Bean(String name, Map<Stats, Double> buffs) {
-        super(name);
+        super(name, 5, TimeUnit.SECONDS);
         this.buffs = buffs;
         this.effectName = name;
     }

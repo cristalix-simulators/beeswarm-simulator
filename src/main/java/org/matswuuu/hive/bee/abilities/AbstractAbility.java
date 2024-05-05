@@ -5,6 +5,8 @@ import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import org.matswuuu.token.AbstractToken;
 
+import java.util.concurrent.TimeUnit;
+
 @Getter
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
 public abstract class AbstractAbility extends AbstractToken {
@@ -14,7 +16,7 @@ public abstract class AbstractAbility extends AbstractToken {
     double duration;
 
     public AbstractAbility(String name, String localizedName, AbilityType type, double duration) {
-        super(name);
+        super(name, 5, TimeUnit.SECONDS);
         this.localizedName = localizedName;
         this.type = type;
         this.duration = duration;

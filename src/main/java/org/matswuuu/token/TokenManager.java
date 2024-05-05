@@ -68,7 +68,7 @@ public class TokenManager implements Listener {
             val current = System.currentTimeMillis();
 
             for (val token : new HashSet<>(active.values())) {
-                if (token.getTimeCreated() > current - 5 * 1_000L) {
+                if (token.getTimeCreated() > current - token.getExpireAfter()) {
                     if (token instanceof PublicToken publicToken) {
                         publicToken.rotate();
 

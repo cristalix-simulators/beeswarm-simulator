@@ -24,19 +24,6 @@ public class EventMobManager {
         this.worldsManager = worldsManager;
         this.enemyMobManager = enemyMobManager;
 
-        Enginex.getClientApi().syncExecutorService().scheduleAtFixedRate(() -> {
-            for (val e : eventMobs.entrySet()) {
-                val mob = e.getValue();
-
-                new ModTransfer()
-                        .writeUUID(e.getKey())
-                        .writeInt(mob.getDoneDamage())
-                        .send("bss:event_damage");
-
-                mob.setDoneDamage(0);
-            }
-        }, 0, 1, TimeUnit.SECONDS);
-
         ModTransfer.registerChannel("bss:spawn_event_mob", this::spawnEventMob);
         ModTransfer.registerChannel("bss:remove_event_mob", this::removeEventMob);
         ModTransfer.registerChannel("bss:event_add_target", this::addTargetLocation);
@@ -74,6 +61,7 @@ public class EventMobManager {
     public void removeEventMob(ModTransfer data) {
         val uuid = data.readUUID();
         val mob = eventMobs.remove(uuid);
+        if (mob == null) return;
 
         enemyMobManager.removeEntity(mob);
     }

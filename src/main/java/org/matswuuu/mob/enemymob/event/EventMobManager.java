@@ -7,9 +7,15 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerJoinEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.event.mob.EventMobDefeatedEvent;
+import org.matswuuu.field.FieldManager;
 import org.matswuuu.item.ItemManager;
+import org.matswuuu.mob.enemymob.EnemyMobManager;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.UserModTransfer;
 import org.matswuuu.utils.Utils;
@@ -21,17 +27,21 @@ import java.util.*;
 @Manager
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class EventMobManager {
+public class EventMobManager implements Listener {
 
     Map<UUID, EventMob> eventMobs = new HashMap<>();
     ItemManager itemManager;
+    FieldManager fieldManager;
+    EnemyMobManager enemyMobManager;
 
     @Inject
-    public EventMobManager(ItemManager itemManager) {
+    public EventMobManager(ItemManager itemManager, FieldManager fieldManager,
+                           EnemyMobManager enemyMobManager) {
         this.itemManager = itemManager;
+        this.fieldManager = fieldManager;
+        this.enemyMobManager = enemyMobManager;
 
         UserModTransfer.registerPlayerChannel("bss:event_rem_target", this::removeTargetLocation);
-        UserModTransfer.registerPlayerChannel("bss:event_damage", this::updateEventMobHealth);
     }
 
     public EventMob getMob(UUID uuid) {
@@ -121,30 +131,23 @@ public class EventMobManager {
         return health;
     }
 
-    private void updateEventMobHealth(Player player, UserModTransfer data) {
-        val uuid = data.readUUID();
-        val damage = data.readInt();
+    public void removeEventMob(EventMob mob, Collection<? extends Player> players) {
+        for (val player : players) {
+            User user = player.getBungeePlayer();
+            enemyMobManager.removeTargetMob(user, mob);
+        }
 
-        val mob = eventMobs.get(uuid);
-        mob.setHealth(mob.getHealth() - damage);
-
-        checkMobHealth(mob);
-    }
-
-    public void removeEventMob(EventMob mob) {
         val uuid = mob.getUuid();
         eventMobs.remove(uuid);
 
         new UserModTransfer()
                 .writeUUID(uuid)
-                .send("bss:remove_event_mob");
+                .sendToPlayers("bss:remove_event_mob", players);
     }
 
-    private void checkMobHealth(EventMob mob) {
-        if (mob.getHealth() > 0) return;
-
-        removeEventMob(mob);
-        new EventMobDefeatedEvent(mob).callEvent();
+    @EventHandler
+    public void onEventModDefeated(EventMobDefeatedEvent event) {
+        removeEventMob(event.getMob(), Bukkit.getOnlinePlayers());
     }
 
     public void giveReward(EventMob mob, Map<String, int[]> reward, int giftedBonus) {
@@ -171,16 +174,58 @@ public class EventMobManager {
         }
     }
 
+    @EventHandler
+    public void onPlayerJoin(PlayerJoinEvent event) {
+        val player = event.getPlayer();
+
+        for (val mob : eventMobs.values())
+            updateTargetLocation(mob.getUuid(), player);
+    }
+
+    @EventHandler
+    public void onPlayerQuit(PlayerQuitEvent event) {
+        val player = event.getPlayer();
+        User user = player.getBungeePlayer();
+
+        for (val mob : eventMobs.values())
+            enemyMobManager.removeTargetMob(user, mob);
+    }
+
     @RepeatingTask(period = 20)
-    public class HealthUpdater extends BukkitRunnable {
+    public class Updater extends BukkitRunnable {
 
         @Override
         public void run() {
-            for (val e : eventMobs.entrySet())
+
+            for (val e : new HashSet<>(eventMobs.entrySet())) {
+                val mob = e.getValue();
                 new UserModTransfer()
                         .writeUUID(e.getKey())
-                        .writeInt(e.getValue().getHealth())
+                        .writeInt(mob.getHealth())
                         .send("bss:event_health");
+            }
+
+            for (val p : Bukkit.getOnlinePlayers()) {
+                User user = p.getBungeePlayer();
+                val field = fieldManager.getField(user);
+                if (field == null) continue;
+
+                for (val mob : new HashSet<>(eventMobs.values())) {
+                    val active = mob.getActive();
+                    val mobField = mob.getField();
+
+                    val uuid = user.getUuid();
+                    if (field.equals(mobField) && !active.contains(uuid)) {
+                        active.add(uuid);
+                        enemyMobManager.addTargetMob(user, mob);
+                        spawnEventMob(mob, List.of(p));
+                        updateTargetLocation(mob.getUuid(), p);
+                    } else if (!field.equals(mobField)) {
+                        active.remove(uuid);
+                        removeEventMob(mob, List.of(p));
+                    }
+                }
+            }
         }
     }
 

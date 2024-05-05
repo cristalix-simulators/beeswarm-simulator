@@ -8,6 +8,8 @@ import org.bukkit.Location;
 import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.EntityType;
 
+import java.util.concurrent.TimeUnit;
+
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public abstract class PublicToken extends AbstractToken {
@@ -16,8 +18,8 @@ public abstract class PublicToken extends AbstractToken {
     double animationStep;
     double y;
 
-    public PublicToken(String name) {
-        super(name);
+    public PublicToken(String name, long expireAfter, TimeUnit unit) {
+        super(name, expireAfter, unit);
     }
 
     public void create(Location location) {

@@ -32,10 +32,6 @@ public class EnemyMobManager {
         mobs.put(mob.getUuid(), mob);
         entityManager.addEntity(mob);
         targets.add(mob);
-
-        new ModTransfer()
-                .writeUUID(mob.getUuid())
-                .send("bss:add_target_mob");
     }
 
     public void removeEntity(EnemyMob mob) {
