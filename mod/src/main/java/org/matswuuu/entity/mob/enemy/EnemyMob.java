@@ -63,7 +63,6 @@ public abstract class EnemyMob extends AbstractEntity {
         lastAttack = current;
         new ModTransfer()
                 .writeUUID(uuid)
-                .writeInt(health)
                 .send("bss:mobattack_player");
     }
 

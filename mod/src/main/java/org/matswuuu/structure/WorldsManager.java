@@ -21,16 +21,18 @@ public class WorldsManager {
     String worldName = "";
 
     public WorldsManager() {
-        ModTransfer.registerChannel("bss:change_world", data -> {
-            val currentWorld = Enginex.getWorld();
-            val currentWorldName = data.readString();
+        ModTransfer.registerChannel("bss:change_world", this::changeWorld);
+    }
 
-            for (val consumer : onWorldChangesConsumers)
-                consumer.accept(worldName, currentWorldName);
+    private void changeWorld(ModTransfer data) {
+        val currentWorld = Enginex.getWorld();
+        val currentWorldName = data.readString();
 
-            world = currentWorld;
-            worldName = currentWorldName;
-        });
+        for (val consumer : onWorldChangesConsumers)
+            consumer.accept(worldName, currentWorldName);
+
+        world = currentWorld;
+        worldName = currentWorldName;
     }
 
     public void onWorldChanges(BiConsumer<String, String> consumer) {

@@ -10,11 +10,12 @@ import net.minecraft.server.v1_12_R1.NBTTagCompound;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.matswuuu.event.mob.UserDefeatEnemyMobEvent;
 import org.matswuuu.event.player.UserCollectPollenEvent;
 import org.matswuuu.event.mob.EnemyMobAttackUserEvent;
 import org.matswuuu.event.structure.UserPressStructureEvent;
@@ -22,6 +23,7 @@ import org.matswuuu.field.Field;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.item.amulet.AmuletManager;
+import org.matswuuu.mob.enemymob.EnemyMobManager;
 import org.matswuuu.mob.enemymob.ant.Ant;
 import org.matswuuu.mob.enemymob.ant.Lawnmower;
 import org.matswuuu.structures.WorldsManager;
@@ -48,18 +50,20 @@ public class AntChallengeManager implements Listener {
     WorldsManager worldsManager;
     ItemManager itemManager;
     FieldManager fieldManager;
+    EnemyMobManager enemyMobManager;
     AmuletManager amuletManager;
     Field antField;
 
     @Inject
     public AntChallengeManager(WorldsManager worldsManager, ItemManager itemManager,
-                               FieldManager fieldManager, AmuletManager amuletManager) {
+                               FieldManager fieldManager, EnemyMobManager enemyMobManager,
+                               AmuletManager amuletManager) {
         this.worldsManager = worldsManager;
         this.itemManager = itemManager;
         this.fieldManager = fieldManager;
-
-        this.antField = fieldManager.getField("ant");
+        this.enemyMobManager = enemyMobManager;
         this.amuletManager = amuletManager;
+        this.antField = fieldManager.getField("ant");
 
         GsonUtility.loadCacheJson("mob/enemymob/ant.json");
 
@@ -88,11 +92,10 @@ public class AntChallengeManager implements Listener {
         }
 
         UserModTransfer.registerUserChannel("bss:ant_end", this::end);
-        UserModTransfer.registerUserChannel("bss:remove_ant", this::removeAnt);
         UserModTransfer.registerUserChannel("bss:lawnmower_arrive", this::lawnmowerArrive);
     }
 
-    @EventHandler(priority = EventPriority.LOWEST)
+    @EventHandler
     public void onPlayerJoin(PlayerJoinEvent event) {
         val player = event.getPlayer();
         User user = player.getBungeePlayer();
@@ -176,10 +179,10 @@ public class AntChallengeManager implements Listener {
     }
 
     private void end(User user, UserModTransfer data) {
-        active.remove(user.getUuid());
+        val container = active.remove(user.getUuid());
         worldsManager.teleportToSpawn(user, "start");
 
-        val score = data.readInt();
+        val score = container.getScore();
         val amulet = rewards.floorEntry(score).getValue();
 
         amuletManager.createAmulet(amulet, user);
@@ -219,6 +222,8 @@ public class AntChallengeManager implements Listener {
                     .writeDouble(mob.getSpeed())
                     .writeFloat(mob.getWidth())
                     .writeFloat(mob.getHeight());
+
+            enemyMobManager.addTargetMob(user, mob);
         }
 
         outData.send("bss:ant_new_round", user);
@@ -241,10 +246,15 @@ public class AntChallengeManager implements Listener {
         return ants;
     }
 
-    private void removeAnt(User user, UserModTransfer data) {
-        val mobUuid = data.readUUID();
+    @EventHandler
+    private void onUserDefeatEnemyMob(UserDefeatEnemyMobEvent event) {
+        if (!(event.getMob() instanceof Ant ant)) return;
 
-        user.getMobs().remove(mobUuid);
+        val user = event.getUser();
+        val container = active.get(user.getUuid());
+        container.setScore(container.getScore() + 1);
+
+        user.getMobs().remove(ant.getUuid());
     }
 
     private void spawnLawnmower(User user) {
@@ -256,13 +266,7 @@ public class AntChallengeManager implements Listener {
         user.getMobs().put(lawnmowerUuid, lawnmower);
         container.setLawnmowerAlive(true);
 
-        val nbt = new NBTTagCompound();
-        nbt.setString("beeswarm", lawnmower.getName());
-        val texture = ItemModifier
-                .modifier(new ItemStack(Material.STONE))
-                .nbt(nbt)
-                .get();
-
+        val texture = Utils.getTexturedItemStack(lawnmower.getName());
         val entryList = new ArrayList<>(doors.entrySet());
         val random = new Random();
         val doorsEntry = entryList.get(random.nextInt(doors.size()));
@@ -298,6 +302,9 @@ public class AntChallengeManager implements Listener {
     }
 
     private void lawnmowerArrive(User user, UserModTransfer data) {
+        val lawnmowerUuid = data.readUUID();
+        user.getMobs().remove(lawnmowerUuid);
+
         val uuid = user.getUuid();
         if (!active.containsKey(uuid)) return;
 
@@ -307,6 +314,13 @@ public class AntChallengeManager implements Listener {
         spawnLawnmower(user);
     }
 
+    @EventHandler
+    public void onPlayerQuit(PlayerQuitEvent event) {
+        val player = event.getPlayer();
+
+        active.remove(player.getUniqueId());
+    }
+
     @RepeatingTask(period = 20)
     public class AntUpdater extends BukkitRunnable {
 
@@ -314,7 +328,7 @@ public class AntChallengeManager implements Listener {
         public void run() {
             for (val e : new HashMap<>(active).entrySet()) {
                 val container = e.getValue();
-                new ModTransfer()
+                new UserModTransfer()
                         .writeLong(container.getCollected())
                         .send("bss:ant_update", Bukkit.getPlayer(e.getKey()));
             }

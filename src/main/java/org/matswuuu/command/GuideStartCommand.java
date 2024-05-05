@@ -4,15 +4,11 @@ import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.matswuuu.guide.GuideManager;
-import org.matswuuu.structures.WorldsManager;
-import org.matswuuu.user.User;
 import org.matswuuu.utils.annotations.Manager;
 
-import java.util.Objects;
 import java.util.concurrent.TimeUnit;
 
 @Manager

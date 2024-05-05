@@ -3,14 +3,10 @@ package org.matswuuu.utils.line;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
 import ru.cristalix.enginex.util.Color;
 import ru.cristalix.enginex.util.V3;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.concurrent.TimeUnit;
-import java.util.function.Consumer;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

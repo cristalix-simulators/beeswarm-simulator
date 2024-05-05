@@ -65,15 +65,14 @@ public class AbilityManager {
     }
 
     public void createToken(Bee bee, User user, AbstractAbility ability) {
-        val tokenUuid = UUID.randomUUID();
         new UserModTransfer()
-                .writeUUID(tokenUuid)
+                .writeUUID(ability.getUuid())
                 .writeString(user.getPlayer().getWorld().getName())
                 .writeItem(ability.getTexture())
                 .writeUUID(bee.getUuid())
                 .send("bss:spawn_bee_token", user);
 
-        tokenManager.put(tokenUuid, ability);
+        tokenManager.add(ability);
     }
 
     @RepeatingTask(period = 20)

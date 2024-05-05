@@ -28,14 +28,9 @@ public class EffectsHud {
         Overlay.add(flex);
     }
 
-    public void add(EffectContainer container) {
+    public EffectContainer add(String name, String texture, int amount, double duration) {
         if (!flex.isEnabled())
             flex.setEnabled(true);
-
-        val name = container.getName();
-        val texture = container.getTexture();
-        val amount = container.getAmount();
-        val duration = container.getDuration();
 
         val text = (Text) new Text(String.valueOf(amount))
                 .setSize(new V3(15, 15))
@@ -78,12 +73,12 @@ public class EffectsHud {
 
         flex.addChild(bgRectangle);
 
-        container.setText(text);
-        container.setProgressBar(progressBar);
-        container.setBgRectangle(bgRectangle);
+        return new EffectContainer(name, text, progressBar, bgRectangle, texture, amount, duration);
     }
 
     public void remove(EffectContainer container) {
+        if (container == null) return;
+
         flex.removeChild(container.getBgRectangle());
 
         if (flex.getChildCount() == 0)

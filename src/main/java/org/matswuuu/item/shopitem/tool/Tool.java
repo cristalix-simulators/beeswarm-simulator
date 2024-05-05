@@ -7,15 +7,11 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import net.minecraft.server.v1_12_R1.NBTTagCompound;
-import org.bukkit.Material;
-import org.bukkit.inventory.ItemStack;
+import org.matswuuu.user.Equipment;
 import org.matswuuu.utils.annotations.GsonDeserializer;
 import org.matswuuu.item.shopitem.ShopItem;
 import org.matswuuu.user.Stats;
-import org.matswuuu.user.User;
 import org.matswuuu.utils.GsonUtility;
-import ru.cristalix.core.item.ItemModifier;
 
 
 import java.lang.reflect.Type;
@@ -30,23 +26,14 @@ public class Tool extends ShopItem {
     Pattern pattern;
     double cooldown;
 
-    ItemStack itemStack;
-
     public Tool(String name, String localizedName, String description, String wordDescription,
                 String shop, long price, Map<String, Integer> shopCost, Map<Stats, Double> stats,
                 int patches, int pollen, Pattern pattern, double cooldown) {
-        super(name, localizedName, description, wordDescription, shop, price, shopCost, stats, User.Equipment.TOOL);
+        super(name, localizedName, description, wordDescription, shop, price, shopCost, stats, Equipment.TOOL);
         this.patches = patches;
         this.pollen = pollen;
         this.pattern = pattern;
         this.cooldown = cooldown;
-
-        val nbt = new NBTTagCompound();
-        nbt.setString("beeswarm", name);
-        itemStack = ItemModifier
-                .modifier(new ItemStack(Material.WOOD_SPADE))
-                .nbt(nbt)
-                .get();
     }
 
     @GsonDeserializer(clazz = Tool.class, files = {"tool"})

@@ -98,8 +98,7 @@ public final class SlotManager implements Listener {
 
         val outData = new UserModTransfer().writeInt(index);
         if (bee == null)
-            outData.writeString("NONE")
-                    .send("bss:open_empty_slot", user);
+            outData.send("bss:open_empty_slot", user);
         else
             outData.writeString(bee.getRarity().toString())
                     .writeString(bee.getName())
@@ -119,13 +118,19 @@ public final class SlotManager implements Listener {
         val name = data.readString();
         var amount = data.readInt();
 
-        val bee = beeManager.getBee(user, index);
         val item = itemManager.getItem(name);
-        if (!user.getItems().containsKey(item)) return;
 
-        if (item instanceof Treat treat)
+        val userItems = user.getItems();
+        if (!userItems.containsKey(item) || (userItems.get(item) <= amount)) {
+            Utils.logCheater(user.getPlayer(), "hive slot use item");
+            return;
+        }
+
+        val bee = beeManager.getBee(user, index);
+
+        if (item instanceof Treat treat) {
             beeManager.feed(bee, treat, amount);
-        else if (item instanceof Egg egg) {
+        } else if (item instanceof Egg egg) {
             if (bee == null) eggManager.hatch(egg, user, index);
             else eggManager.transform(egg, user, index, bee);
         } else if (item instanceof Jelly jelly) {

@@ -1,13 +1,11 @@
 package org.matswuuu.hive.slot;
 
-import dev.xdark.clientapi.resource.ResourceLocation;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.matswuuu.entity.EntityManager;
 import org.matswuuu.hive.slot.screen.BeeSlot;
 import org.matswuuu.hive.slot.screen.EmptySlot;
-import org.matswuuu.inventory.InventoryItem;
 import org.matswuuu.inventory.InventoryManager;
 import ru.cristalix.enginex.util.ModTransfer;
 

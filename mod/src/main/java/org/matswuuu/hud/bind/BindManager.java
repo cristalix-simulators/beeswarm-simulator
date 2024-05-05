@@ -3,7 +3,6 @@ package org.matswuuu.hud.bind;
 import dev.xdark.clientapi.event.gui.ScreenDisplay;
 import dev.xdark.clientapi.event.input.KeyPress;
 import dev.xdark.clientapi.gui.ingame.InventorySurvivalScreen;
-import dev.xdark.clientapi.settings.KeyBinding;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
@@ -25,7 +24,6 @@ import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.V3;
 
 import java.util.HashSet;
-import java.util.LinkedList;
 import java.util.Set;
 
 @Getter

@@ -16,6 +16,7 @@ import java.util.UUID;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public final class BeeEntity extends AbstractEntity {
+
     final int index;
 
     int damage;
@@ -39,8 +40,7 @@ public final class BeeEntity extends AbstractEntity {
     public void createEntity() {
         super.createEntity();
 
-        val loc = EntityUtil.getEntityV3(Enginex.getPlayer());
-        entity.teleport(loc.getX(), loc.getY(), loc.getZ());
+        entity.teleport(V3.playerPos.getX(), V3.playerPos.getY(), V3.playerPos.getZ());
     }
 
     public void followPlayer(V3 beeV3) {
@@ -76,4 +76,5 @@ public final class BeeEntity extends AbstractEntity {
         val vector = loc.clone().subtract(targetV3).normalize().multiply(-speed).add(loc);
         entity.teleport(vector.getX(), vector.getY(), vector.getZ());
     }
+
 }

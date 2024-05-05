@@ -1,14 +1,11 @@
 package org.matswuuu.entity.mob.enemy;
 
-import dev.xdark.clientapi.event.lifecycle.GameLoop;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.matswuuu.entity.EntityManager;
-import org.matswuuu.entity.mob.enemy.event.EventMob;
 import org.matswuuu.hive.bee.BeeManager;
-import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.util.ModTransfer;
 
 import java.util.*;
@@ -28,30 +25,39 @@ public class EnemyMobManager {
 
         this.targets = beeManager.getTargetMobs();
 
-        Enginex.registerEvent(GameLoop.class, event -> {
-            for (val mob : new HashSet<>(mobs.values())) {
-                if (mob instanceof EventMob) continue;
-
-                if (mob.getHealth() <= 0) {
-                    new ModTransfer()
-                            .writeUUID(mob.getUuid())
-                            .send("bss:defeat_mob");
-
-                   mob.entityDies();
-                }
-            }
-        });
+        ModTransfer.registerChannel("bss:upd_mob_health", this::updateMobHealth);
     }
 
     public void addEntity(EnemyMob mob) {
         mobs.put(mob.getUuid(), mob);
         entityManager.addEntity(mob);
         targets.add(mob);
+
+        new ModTransfer()
+                .writeUUID(mob.getUuid())
+                .send("bss:add_target_mob");
     }
 
     public void removeEntity(EnemyMob mob) {
         mobs.remove(mob.getUuid());
         entityManager.removeEntity(mob);
         targets.remove(mob);
+
+        new ModTransfer()
+                .writeUUID(mob.getUuid())
+                .send("bss:rem_target_mob");
     }
+
+    private void updateMobHealth(ModTransfer data) {
+        val uuid = data.readUUID();
+        val health = data.readInt();
+
+        val mob = mobs.get(uuid);
+        if (mob != null) {
+            mob.setHealth(health);
+
+            if (health <= 0) mob.entityDies();
+        }
+    }
+
 }

@@ -8,7 +8,7 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.matswuuu.event.token.UserCollectsTokenEvent;
+import org.matswuuu.event.token.UserCollectTokenEvent;
 import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.item.craftable.usable.boostitem.BoostItemManager;
 
@@ -21,7 +21,7 @@ public class BoostManager implements Listener {
     BoostItemManager boostItemManager;
 
     @EventHandler
-    public void onPlayerCollectToken(UserCollectsTokenEvent event) {
+    public void onPlayerCollectToken(UserCollectTokenEvent event) {
         if (!(event.getToken() instanceof BoostAbility boostAbility)) return;
 
         val user = event.getUser();

@@ -9,14 +9,13 @@ import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.matswuuu.event.item.UserActivatesUsableItemEvent;
-import org.matswuuu.event.token.UserCollectsTokenEvent;
+import org.matswuuu.event.token.UserCollectTokenEvent;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.item.craftable.usable.boostitem.BoostItemManager;
 import org.matswuuu.token.TokenManager;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
-import org.matswuuu.utils.UserModTransfer;
-import org.matswuuu.utils.Utils;
+import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.annotations.Manager;
 
 import java.util.*;
@@ -53,7 +52,7 @@ public final class JellyBeansManager implements Listener {
         if (!(event.getItem() instanceof JellyBeans jellyBeans)) return;
 
         val user = event.getUser();
-        if (!fieldManager.isUserOnField(user)) return;
+        if (fieldManager.isUserOnField(user)) return;
 
         val field = fieldManager.getField(user);
 
@@ -62,34 +61,25 @@ public final class JellyBeansManager implements Listener {
         Collections.shuffle(beans);
 
         for (int i = 0; i < amount; i++) {
-            val bean = beans.get(i);
-            val block = field.getRandomFlowerBlock().getBlock();
+            Bean bean = GsonUtility.getGson(beans.get(i), "bean");
+            bean.setOwnerUuid(user.getUuid());
+            val loc = field.getRandomFlowerBlock().getBlock().getLocation();
+            bean.create(loc);
 
-            val tokenUuid = UUID.randomUUID();
-            new UserModTransfer()
-                    .writeUUID(tokenUuid)
-                    .writeString(field.getWorld())
-                    .writeItem(bean.getTexture())
-                    .writeUUID(user.getUuid())
-                    .writeDouble(block.getX())
-                    .writeDouble(block.getY())
-                    .writeDouble(block.getZ())
-                    .send("bss:spawn_token");
-
-            tokenManager.put(tokenUuid, bean);
+            tokenManager.add(bean);
         }
 
         user.changeItemAmount(jellyBeans, -1);
     }
 
     @EventHandler
-    public void onUserCollectsToken(UserCollectsTokenEvent event) {
+    public void onUserCollectsToken(UserCollectTokenEvent event) {
         if (!(event.getToken() instanceof Bean bean)) return;
 
         val user = event.getUser();
         val player = user.getPlayer();
 
-        val ownerPlayer = Bukkit.getPlayer(event.getOwnerUuid());
+        val ownerPlayer = Bukkit.getPlayer(bean.getOwnerUuid());
         if (ownerPlayer.isOnline() && !player.equals(ownerPlayer)) {
             User ownerUser = ownerPlayer.getBungeePlayer();
             boostItemManager.execute(ownerUser, sharingBonusBean);

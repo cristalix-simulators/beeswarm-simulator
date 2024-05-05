@@ -7,7 +7,6 @@ import org.matswuuu.entity.token.TokenManager;
 import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.hive.bee.ability.beamstorm.BeamStormManager;
 import org.matswuuu.hive.bee.ability.tokenlink.TokenLinkManager;
-import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.util.ModTransfer;
 import ru.cristalix.enginex.util.V3;
 
@@ -32,12 +31,11 @@ public class AbilityManager {
         val world = data.readString();
         val texture = data.readItem();
         val beeUuid = data.readUUID();
-        val playerUuid = Enginex.getPlayer().getUniqueID();
         val bee = beeManager.getBee(beeUuid);
         val loc = bee.getEntityV3();
         val tokens = beeManager.getTokens();
 
-        val token = tokenManager.spawnToken(tokenUuid, world, texture, playerUuid,
+        val token = tokenManager.spawnToken(tokenUuid, world, texture,
                 loc.getX(), V3.playerPos.getY() - 1, loc.getZ());
         token.onEntityDies(tokens::remove);
 

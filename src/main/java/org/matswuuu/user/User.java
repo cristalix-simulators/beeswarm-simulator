@@ -15,7 +15,6 @@ import org.matswuuu.item.craftable.usable.repeatable.RepeatableUsableItem;
 import org.matswuuu.mob.enemymob.EnemyMob;
 import org.matswuuu.user.badge.BadgeLevel;
 import org.matswuuu.utils.UserModTransfer;
-import ru.cristalix.wada.util.ModTransfer;
 
 
 import java.util.*;
@@ -35,11 +34,12 @@ public class User {
     final Map<UUID, EnemyMob> mobs = new HashMap<>();
     final Map<String, Quest> quests = new HashMap<>();
     final Map<String, BadgeLevel> badges = new HashMap<>();
+    final List<EnemyMob> targetMobs = new ArrayList<>();
     final UUID uuid;
 
-    double pollen = 0L;
-    double honey = 0L;
-    double capacity = 0L;
+    double pollen = 0;
+    double honey = 0;
+    double capacity = 0;
     int battlePoints = 0;
 
     boolean converting = false;
@@ -102,11 +102,6 @@ public class User {
         stats.merge(stat, percent, Double::sum);
 
         val value = stats.get(stat);
-        new UserModTransfer()
-                .writeInt(stat.getIndex())
-                .writeDouble(value)
-                .send("bss:update_stat", this);
-
         new UserStatsChangeEvent(this, stat, value);
     }
 
@@ -129,15 +124,6 @@ public class User {
 
     public void setCooldown(UUID key) {
         cooldowns.put(key, System.currentTimeMillis());
-    }
-
-    public enum Equipment {
-        HAT,
-        BAG,
-        BELT,
-        BOOTS,
-        TOOL,
-        SPRINKLER
     }
 
 }

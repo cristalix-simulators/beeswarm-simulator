@@ -1,0 +1,56 @@
+package org.matswuuu.hive.bee;
+
+import lombok.val;
+import org.bukkit.Bukkit;
+import org.bukkit.scheduler.BukkitRunnable;
+import org.matswuuu.event.mob.UserDefeatEnemyMobEvent;
+import org.matswuuu.user.Stats;
+import org.matswuuu.user.User;
+import org.matswuuu.utils.UserModTransfer;
+import org.matswuuu.utils.annotations.RepeatingTask;
+
+@RepeatingTask(period = 20)
+public class MobAttacker extends BukkitRunnable {
+
+    @Override
+    public void run() {
+        for (val player : Bukkit.getOnlinePlayers()) {
+            User user = player.getBungeePlayer();
+            val stats = user.getStats();
+            val targetMobs = user.getTargetMobs();
+
+            if (targetMobs.isEmpty()) continue;
+
+            var totalDamage = 0;
+            for (val bee : user.getBees().values()) {
+                if (bee == null) continue;
+
+                val additionalDamage = switch (bee.getColor()) {
+                    case COLORLESS -> Stats.BEE_COLORLESS_ATTACK;
+                    case BLUE -> Stats.BEE_BLUE_ATTACK;
+                    case RED -> Stats.BEE_RED_ATTACK;
+                };
+
+                totalDamage += (int) (bee.getDamage() * stats.get(additionalDamage) *
+                        stats.get(Stats.BEE_ATTACK));
+            }
+
+            val target = targetMobs.getFirst();
+            val health = target.getHealth() - totalDamage;
+            target.setHealth(health);
+
+            if (health <= 0) {
+                new UserDefeatEnemyMobEvent(user, target).callEvent();
+
+                target.setHealth(target.getMaxHealth());
+                targetMobs.remove(target);
+            }
+
+            new UserModTransfer()
+                    .writeUUID(target.getUuid())
+                    .writeInt(health)
+                    .send("bss:upd_mob_health");
+        }
+    }
+
+}

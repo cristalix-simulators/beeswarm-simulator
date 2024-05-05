@@ -15,6 +15,7 @@ import org.bukkit.event.player.PlayerArmorStandManipulateEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.BeeSwarm;
+import org.matswuuu.user.Equipment;
 import org.matswuuu.utils.UserModTransfer;
 import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.utils.annotations.RepeatingTask;
@@ -57,7 +58,7 @@ public class SprinklerManager implements Listener {
     public void use(User user) {
         val uuid = user.getUuid();
         val player = user.getPlayer();
-        val sprinkler = (Sprinkler) user.getEquipment().get(User.Equipment.SPRINKLER);
+        val sprinkler = (Sprinkler) user.getEquipment().get(Equipment.SPRINKLER);
 
         if (sprinkler == null) {
             Anime.killboardMessage(player, "beeswarm.sprinkler.nosprinkler");
@@ -144,7 +145,7 @@ public class SprinklerManager implements Listener {
         val user = event.getUser();
 
         removeAll(sprinkler, user);
-        user.getEquipment().put(User.Equipment.SPRINKLER, sprinkler);
+        user.getEquipment().put(Equipment.SPRINKLER, sprinkler);
     }
 
     @EventHandler
@@ -152,7 +153,7 @@ public class SprinklerManager implements Listener {
         val player = event.getPlayer();
         User user = player.getBungeePlayer();
 
-        val sprinkler = (Sprinkler) user.getEquipment().get(User.Equipment.SPRINKLER);
+        val sprinkler = (Sprinkler) user.getEquipment().get(Equipment.SPRINKLER);
         if (sprinkler != null)
             removeAll(sprinkler, user);
     }

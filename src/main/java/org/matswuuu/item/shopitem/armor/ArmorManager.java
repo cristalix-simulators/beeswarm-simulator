@@ -40,8 +40,7 @@ public class ArmorManager implements Listener {
 
         user.setCapacity(user.getCapacity() + armor.getCapacity());
 
-        val entries = armor.getStats().entrySet();
-        for (val e : entries)
+        for (val e : armor.getStats().entrySet())
             user.changeStats(e.getKey(), e.getValue());
     }
 

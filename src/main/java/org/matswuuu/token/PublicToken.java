@@ -1,0 +1,47 @@
+package org.matswuuu.token;
+
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.experimental.FieldDefaults;
+import lombok.val;
+import org.bukkit.Location;
+import org.bukkit.entity.ArmorStand;
+import org.bukkit.entity.EntityType;
+
+@Getter
+@FieldDefaults(level = AccessLevel.PRIVATE)
+public abstract class PublicToken extends AbstractToken {
+
+    ArmorStand entity;
+    double animationStep;
+    double y;
+
+    public PublicToken(String name) {
+        super(name);
+    }
+
+    public void create(Location location) {
+        y = location.getY();
+
+        entity = (ArmorStand) location.getWorld().spawnEntity(location, EntityType.ARMOR_STAND);
+        entity.setVisible(false);
+        entity.setHelmet(texture);
+        entity.setGravity(false);
+    }
+
+    public void remove() {
+        entity.remove();
+    }
+
+    public void rotate() {
+        val loc = entity.getLocation();
+        loc.setYaw(loc.getYaw() + 5);
+        loc.setY(y + Math.sin(animationStep / 3) * 0.2);
+
+        if (animationStep >= Math.PI * Math.PI * 2) animationStep = 1;
+        else animationStep += 0.1;
+
+        entity.teleport(loc);
+    }
+
+}

@@ -5,20 +5,15 @@ import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
-import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.matswuuu.event.player.UserStatsChangeEvent;
 import org.matswuuu.item.base.treat.Treat;
 import org.matswuuu.structures.WorldsManager;
 import org.matswuuu.utils.UserModTransfer;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.field.FieldManager;
-import org.matswuuu.hive.bee.abilities.AbilityManager;
-import org.matswuuu.item.ItemManager;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
-import org.matswuuu.user.UserManager;
 import org.matswuuu.utils.GsonUtility;
 
 import java.util.Objects;
@@ -53,32 +48,10 @@ public final class BeeManager implements Listener {
         UserModTransfer.registerUserChannel("bss:gather", this::gather);
     }
 
-    @EventHandler
-    public void onPlayerStatsChange(UserStatsChangeEvent event) {
-//        if (event.getStats() == Stats.BEE_ATTACK) {
-//            val player = event.getPlayer();
-////            val additionalDamage = switch (bee.getColor()) {
-////                case COLORLESS -> Stats.BEE_COLORLESS_ATTACK;
-////                case BLUE -> Stats.BEE_BLUE_ATTACK;
-////                case RED -> Stats.BEE_RED_ATTACK;
-//            new ModTransfer()
-//                    .writeDouble(event.getValue())
-//                    .send("bss:dmg_multiplier", player);
-//        }
-    }
-
     public Bee createBee(User user, int index, JsonElement json) {
         if (index >= 50)
             throw new IllegalArgumentException("Bee index is out of range");
         val bee = GsonUtility.getGson(json, Bee.class);
-
-        val stats = user.getStats();
-        val additionalDamage = switch (bee.getColor()) {
-            case COLORLESS -> Stats.BEE_COLORLESS_ATTACK;
-            case BLUE -> Stats.BEE_BLUE_ATTACK;
-            case RED -> Stats.BEE_RED_ATTACK;
-        };
-        bee.setDamage((int) (bee.getDamage() + stats.get(additionalDamage)));
 
         val bees = user.getBees();
         val previousBee = bees.get(index);

@@ -2,7 +2,6 @@ package org.matswuuu;
 
 
 import gg.cristalix.particle.system.ParticleSystem;
-import gg.cristalix.particle.system.texture.ParticleTextures;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
@@ -22,10 +21,8 @@ import org.matswuuu.hud.amulet.AmuletConfirmation;
 import org.matswuuu.hud.bind.BindManager;
 import org.matswuuu.hud.effects.EffectsManager;
 import org.matswuuu.inventory.InventoryManager;
-import org.matswuuu.inventory.stats.StatsManager;
 import org.matswuuu.particle.field.FieldBoost;
 import org.matswuuu.particle.sprinkler.SprinklerManager;
-import org.matswuuu.shop.Shop;
 import org.matswuuu.shop.ShopManager;
 import org.matswuuu.shop.singleshop.SingleShopManager;
 import org.matswuuu.structure.StructureManager;
@@ -33,7 +30,6 @@ import org.matswuuu.structure.WorldsManager;
 import org.matswuuu.structure.blender.BlenderCraft;
 import org.matswuuu.structure.blender.BlenderStart;
 import ru.cristalix.clientapi.JavaMod;
-import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.util.ModTransfer;
 
 @Getter
@@ -45,9 +41,12 @@ public class Mod extends JavaMod {
 
     boolean guideEnabled;
 
+    public Mod() {
+        instance = this;
+    }
+
     @Override
     public void onLoad() {
-        instance = this;
     }
 
     @Override
@@ -56,8 +55,7 @@ public class Mod extends JavaMod {
 
         new HealthBar();
         val worldsManager = new WorldsManager();
-        val statsManager = new StatsManager();
-        val inventoryManager = new InventoryManager(statsManager);
+        val inventoryManager = new InventoryManager();
         val entityManager = new EntityManager(worldsManager);
         val slotManager = new SlotManager(entityManager, inventoryManager);
         val tokenManager = new TokenManager(entityManager);
@@ -76,8 +74,6 @@ public class Mod extends JavaMod {
         new SprinklerManager(worldsManager);
         new SingleShopManager();
         new ShopManager();
-
-//        ParticleTextures.GLOW
 
         ModTransfer.registerChannel("bss:blender_start", BlenderStart::new);
         ModTransfer.registerChannel("bss:blender_craft", BlenderCraft::new);

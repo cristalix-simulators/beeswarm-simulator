@@ -53,9 +53,9 @@ public class InventoryScreen extends GuiScreen {
 
     @Override
     public void keyTyped(Screen screen, char c, int code) {
-        if ((code == 1) || (code == Keyboard.KEY_E))
+        if ((code == 1) || (code == Keyboard.KEY_E)) {
             close();
-        else {
+        } else {
             val focusedElement = Enginex.getHoverController().getFocusedElement();
             if (focusedElement != null) focusedElement.keyPress(code);
         }

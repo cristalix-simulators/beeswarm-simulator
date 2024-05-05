@@ -6,7 +6,6 @@ import com.google.gson.JsonElement;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import org.matswuuu.hive.bee.abilities.AbstractAbility;
-import org.matswuuu.item.base.treat.Treat;
 import org.matswuuu.utils.annotations.GsonDeserializer;
 import org.matswuuu.user.Stats;
 import org.matswuuu.utils.GsonUtility;

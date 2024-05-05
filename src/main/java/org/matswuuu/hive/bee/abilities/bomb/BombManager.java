@@ -9,7 +9,7 @@ import lombok.val;
 import org.bukkit.Location;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.matswuuu.event.token.UserCollectsTokenEvent;
+import org.matswuuu.event.token.UserCollectTokenEvent;
 import org.matswuuu.field.Field;
 import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.item.craftable.usable.boostitem.BoostItemManager;
@@ -29,7 +29,7 @@ public final class BombManager implements Listener {
     BoostItemManager boostItemManager;
 
     @EventHandler
-    public void onPlayerCollectToken(UserCollectsTokenEvent event) {
+    public void onPlayerCollectToken(UserCollectTokenEvent event) {
         if (!(event.getToken() instanceof Bomb bomb)) return;
 
         val user = event.getUser();

@@ -9,8 +9,6 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.matswuuu.item.AbstractItem;
 import org.matswuuu.item.craftable.usable.UsableItem;
-import org.matswuuu.utils.GsonUtility;
-import org.matswuuu.utils.Utils;
 import org.matswuuu.utils.annotations.GsonDeserializer;
 
 import java.lang.reflect.Type;
@@ -22,9 +20,10 @@ import java.util.Set;
 public final class JellyBeans extends AbstractItem implements UsableItem {
 
     int amount;
-    Set<Bean> beans;
+    Set<JsonElement> beans;
 
-    public JellyBeans(String name, String localizedName, String description, String wordDescription, int amount, Set<Bean> beans) {
+    public JellyBeans(String name, String localizedName, String description, String wordDescription,
+                      int amount, Set<JsonElement> beans) {
         super(name, localizedName, description, wordDescription);
         this.amount = amount;
         this.beans = beans;
@@ -44,15 +43,9 @@ public final class JellyBeans extends AbstractItem implements UsableItem {
             val wordDescription = jsonObject.get("wordDescription").getAsString();
 
             val amount = jsonObject.get("amount").getAsInt();
-            val beans = new HashSet<Bean>();
-            for (val j : jsonObject.get("beans").getAsJsonArray()) {
-                val obj = j.getAsJsonObject();
-
-                val beanName = obj.get("name").getAsString();
-                val buffs = GsonUtility.getBuffsMap(obj.get("buffs"));
-
-                beans.add(new Bean(beanName, buffs));
-            }
+            val beans = new HashSet<JsonElement>();
+            for (val j : jsonObject.get("beans").getAsJsonArray())
+                beans.add(j);
 
             return new JellyBeans(name, localizedName, description, wordDescription, amount, beans);
         }

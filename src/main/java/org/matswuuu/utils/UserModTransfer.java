@@ -1,9 +1,5 @@
 package org.matswuuu.utils;
 
-import com.destroystokyo.paper.profile.PlayerProfile;
-import com.mojang.authlib.GameProfile;
-import com.mojang.authlib.properties.Property;
-import com.mojang.authlib.properties.PropertyMap;
 import dev.xdark.feder.NetUtil;
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.Unpooled;
@@ -20,7 +16,6 @@ import org.bukkit.craftbukkit.v1_12_R1.inventory.CraftItemStack;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.matswuuu.user.User;
-import ru.cristalix.core.GlobalSerializers;
 import ru.cristalix.wada.Wada;
 
 import java.lang.reflect.Method;
@@ -31,7 +26,7 @@ import java.util.function.BiConsumer;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class UserModTransfer {
 
-    private static Map<UUID, List<PacketPlayOutCustomPayload>> playersState = new HashMap<>();
+    private static final Map<UUID, List<PacketPlayOutCustomPayload>> playersState = new HashMap<>();
     private static Method writeItem;
     private static Method readItem;
 
@@ -69,12 +64,12 @@ public class UserModTransfer {
     }
 
     public static void registerPlayerChannel(String channel, BiConsumer<Player, UserModTransfer> consumer) {
-        Bukkit.getMessenger().registerIncomingPluginChannel(Wada.get().getBukkitPlugin(), channel, (s, player, data) ->
+        Bukkit.getMessenger().registerIncomingPluginChannel(Wada.get().getBukkitPlugin(), channel, (_, player, data) ->
                 consumer.accept(player, new UserModTransfer(Unpooled.wrappedBuffer(data))));
     }
 
     public static void registerUserChannel(String channel, BiConsumer<User, UserModTransfer> consumer) {
-        Bukkit.getMessenger().registerIncomingPluginChannel(Wada.get().getBukkitPlugin(), channel, (s, player, data) -> {
+        Bukkit.getMessenger().registerIncomingPluginChannel(Wada.get().getBukkitPlugin(), channel, (_, player, data) -> {
             User user = player.getBungeePlayer();
             consumer.accept(user, new UserModTransfer(Unpooled.wrappedBuffer(data)));
         });
@@ -86,8 +81,9 @@ public class UserModTransfer {
 
     public static void removePlayerFromQueue(Player player) {
         val packets = playersState.remove(player.getUniqueId());
-        val entityPlayer = ((CraftPlayer) player).getHandle();
+        if (packets == null) return;
 
+        val entityPlayer = ((CraftPlayer) player).getHandle();
         for (val packet : packets)
             send(packet, entityPlayer);
     }

@@ -7,10 +7,10 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import org.matswuuu.user.Equipment;
 import org.matswuuu.utils.annotations.GsonDeserializer;
 import org.matswuuu.item.shopitem.ShopItem;
 import org.matswuuu.user.Stats;
-import org.matswuuu.user.User;
 import org.matswuuu.utils.GsonUtility;
 
 import java.lang.reflect.Type;
@@ -24,7 +24,7 @@ public class ArmorItem extends ShopItem {
     long capacity;
 
     public ArmorItem(String name, String localizedName, String description, String wordDescription,
-                     String shop, long price, long capacity, User.Equipment part, Map<String, Integer> shopCost,
+                     String shop, long price, long capacity, Equipment part, Map<String, Integer> shopCost,
                      Map<Stats, Double> stats) {
         super(name, localizedName, description, wordDescription, shop, price, shopCost, stats, part);
         this.capacity = capacity;
@@ -46,14 +46,14 @@ public class ArmorItem extends ShopItem {
             val shop = jsonObject.get("shop").getAsString();
             val price = jsonObject.get("price").getAsInt();
 
-            val part = User.Equipment.valueOf(
+            val part = Equipment.valueOf(
                     jsonObject.get("part").getAsString());
             val capacity = jsonObject.get("capacity").getAsInt();
             val buffs = GsonUtility.getBuffsMap(jsonObject.get("buffs"));
-            val cost = GsonUtility.getItemMap(jsonObject.get("cost"));
+            val shopCost = GsonUtility.getItemMap(jsonObject.get("shopCost"));
 
             return new ArmorItem(name, localizedName, description, wordDescription,
-                    shop, price, capacity, part, cost, buffs);
+                    shop, price, capacity, part, shopCost, buffs);
         }
 
     }

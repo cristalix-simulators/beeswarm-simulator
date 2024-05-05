@@ -1,6 +1,5 @@
 package org.matswuuu.particle.field;
 
-import dev.xdark.clientapi.event.lifecycle.GameLoop;
 import gg.cristalix.particle.system.Curve;
 import gg.cristalix.particle.system.ParticleData;
 import gg.cristalix.particle.system.ParticleSystem;
@@ -13,7 +12,6 @@ import gg.cristalix.particle.system.zone.CubeParticleZone;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.renderer.contexts.WorldContext;
 import ru.cristalix.enginex.util.ModTransfer;
 import ru.cristalix.enginex.util.V3;

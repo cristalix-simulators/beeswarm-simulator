@@ -7,18 +7,16 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.Bukkit;
-import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.matswuuu.BeeSwarm;
-import org.matswuuu.event.token.UserCollectsTokenEvent;
+import org.matswuuu.event.token.UserCollectTokenEvent;
 import org.matswuuu.field.Field;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.UserModTransfer;
 import org.matswuuu.utils.annotations.Manager;
-import ru.cristalix.wada.util.ModTransfer;
 
 @Manager
 @Singleton
@@ -31,7 +29,7 @@ public class BeamStormManager implements Listener {
     BeeManager beeManager;
 
     @EventHandler
-    public void onPlayerCollectToken(UserCollectsTokenEvent event) {
+    public void onPlayerCollectToken(UserCollectTokenEvent event) {
         if (!(event.getToken() instanceof BeamStorm)) return;
 
         val user = event.getUser();

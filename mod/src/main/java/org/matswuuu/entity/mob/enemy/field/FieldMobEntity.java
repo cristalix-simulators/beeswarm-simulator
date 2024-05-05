@@ -36,7 +36,6 @@ public class FieldMobEntity extends EnemyMob {
 
         new ModTransfer()
                 .writeUUID(uuid)
-                .writeInt(health)
                 .send("bss:mob_despawn");
     }
 

@@ -8,9 +8,6 @@ import lombok.experimental.UtilityClass;
 import lombok.val;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.renderer.SimpleDrawer;
-import ru.cristalix.enginex.util.Color;
-import ru.cristalix.enginex.util.Palette;
-import ru.cristalix.enginex.util.V3;
 
 import java.util.*;
 

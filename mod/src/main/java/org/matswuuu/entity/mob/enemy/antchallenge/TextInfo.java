@@ -15,6 +15,7 @@ import ru.cristalix.enginex.util.V3;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class TextInfo extends VerticalLayout {
+
     Text text = (Text) new Text()
             .setLineHeight(24)
             .setOrigin(Relative.CENTER)
@@ -71,4 +72,5 @@ public class TextInfo extends VerticalLayout {
         rescale();
         setRenderSize(new V3(super.size.getX(), super.size.getY(), super.size.getX()));
     }
+
 }

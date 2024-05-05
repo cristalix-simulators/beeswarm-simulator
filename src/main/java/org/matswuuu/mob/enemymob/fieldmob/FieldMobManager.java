@@ -13,6 +13,7 @@ import org.matswuuu.event.mob.UserDefeatEnemyMobEvent;
 import org.matswuuu.event.mob.UserEnemyMobSpawnEvent;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.item.ItemManager;
+import org.matswuuu.mob.enemymob.EnemyMobManager;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.UserModTransfer;
@@ -30,11 +31,14 @@ public class FieldMobManager implements Listener {
     Set<JsonObject> mobTypes = new HashSet<>();
     ItemManager itemManager;
     FieldManager fieldManager;
+    EnemyMobManager enemyMobManager;
 
     @Inject
-    public FieldMobManager(ItemManager itemManager, FieldManager fieldManager) {
+    public FieldMobManager(ItemManager itemManager, FieldManager fieldManager,
+                           EnemyMobManager enemyMobManager) {
         this.itemManager = itemManager;
         this.fieldManager = fieldManager;
+        this.enemyMobManager = enemyMobManager;
 
         for (val j : GsonUtility.getGsonArray("mob/enemymob/fieldMob.json"))
             mobTypes.add(j.getAsJsonObject());
@@ -46,11 +50,7 @@ public class FieldMobManager implements Listener {
         val uuid = data.readUUID();
         if (!(user.getMobs().get(uuid) instanceof FieldMob fieldMob)) return;
 
-        val health = data.readInt();
-
-        fieldMob.setTimeCreated(0);
-        fieldMob.setAlive(false);
-        fieldMob.setHealth(fieldMob.isSaveHealth() ? health : fieldMob.getMaxHealth());
+        fieldMob.restore();
     }
 
     public Map<UUID, FieldMob> createMobs() {
@@ -92,8 +92,7 @@ public class FieldMobManager implements Listener {
     private void onEnemyMobKillUserEvent(EnemyMobKillUserEvent event) {
         if (!(event.getMob() instanceof FieldMob fieldMob)) return;
 
-        fieldMob.setTimeCreated(0);
-        fieldMob.setAlive(false);
+        fieldMob.restore();
 
         val user = event.getUser();
         new UserModTransfer()
@@ -102,7 +101,7 @@ public class FieldMobManager implements Listener {
     }
 
     @EventHandler
-    public void onPlayerEnemyMobSpawn(UserEnemyMobSpawnEvent event) {
+    public void onUserEnemyMobSpawn(UserEnemyMobSpawnEvent event) {
         if (!(event.getMob() instanceof FieldMob fieldMob)) return;
 
         val user = event.getUser();
@@ -110,6 +109,8 @@ public class FieldMobManager implements Listener {
         val y = event.getY();
         val z = event.getZ();
         val texture = Utils.getTexturedItemStack(fieldMob.getName());
+
+        enemyMobManager.addTargetMob(user, fieldMob);
 
         new UserModTransfer()
                 .writeUUID(fieldMob.getUuid())
@@ -126,7 +127,7 @@ public class FieldMobManager implements Listener {
     }
 
     @EventHandler
-    private void onPlayerDefeatEnemyMob(UserDefeatEnemyMobEvent event) {
+    private void onUserDefeatEnemyMob(UserDefeatEnemyMobEvent event) {
         if (!(event.getMob() instanceof FieldMob fieldMob)) return;
 
         val user = event.getUser();

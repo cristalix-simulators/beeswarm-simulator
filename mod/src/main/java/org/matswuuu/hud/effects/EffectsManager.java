@@ -25,12 +25,10 @@ public class EffectsManager {
         val amount = data.readInt();
         val duration = data.readDouble();
 
-        if (effects.containsKey(name))
+        if (effects.containsKey(name)) {
             hud.update(effects.get(name));
-        else {
-            val container = new EffectContainer(name, texture, amount, duration);
-
-            hud.add(container);
+        } else {
+            val container = hud.add(name, texture, amount, duration);
             effects.put(name, container);
         }
     }

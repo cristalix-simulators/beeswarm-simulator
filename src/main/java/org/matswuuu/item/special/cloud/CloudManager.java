@@ -26,7 +26,7 @@ import java.util.*;
 public final class CloudManager implements Listener {
 
     FieldManager fieldManager;
-    Set<UUID> clouds = new HashSet<>();
+    Map<UUID, Boolean> clouds = new HashMap<>();
 
     @EventHandler
     public void onUserActivatesUsableItem(UserActivatesUsableItemEvent event) {
@@ -42,16 +42,18 @@ public final class CloudManager implements Listener {
     @EventHandler
     public void onUserIntersectsEntityBB(UserIntersectEntityBBEvent event) {
         val uuid = event.getMobUuid();
-        if (!clouds.contains(uuid)) return;
+        if (!clouds.containsKey(uuid) || clouds.get(uuid)) return;
 
         val user = event.getUser();
+        val state = event.isIntersects();
 
-        user.changeStats(Stats.POLLEN, event.isIntersects() ? 0.25 : -0.25);
+        clouds.put(uuid, state);
+        user.changeStats(Stats.POLLEN, state ? 0.25 : -0.25);
     }
 
     private void spawnCloud(User user, Field field) {
         val uuid = UUID.randomUUID();
-        clouds.add(uuid);
+        clouds.put(uuid, false);
 
         val b = field.getRandomFlowerBlock().getBlock();
         val outData = new UserModTransfer()

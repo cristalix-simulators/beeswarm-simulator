@@ -10,8 +10,6 @@ import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.util.*;
 
-import java.util.List;
-
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class Selection extends GuiScreen {
 
@@ -79,8 +77,10 @@ public class Selection extends GuiScreen {
 
         val mask = (Mask) flex.getElementById(worldName);
         mask.removeChild(mask.getElementById("lock"));
-        mask.onLeftClick(e ->
-                Enginex.getClientApi().chat().sendChatMessage("/spawn " + worldName));
+        mask.onLeftClick(e -> {
+            close();
+            Enginex.getClientApi().chat().sendChatMessage("/spawn " + worldName);
+        });
         mask.onHover((e, state) -> mask.smoothChangeColor(state ?
                 ButtonColor.GREY.getHoverColor() : Palette.BLACK.alpha(0), 0.15));
     }

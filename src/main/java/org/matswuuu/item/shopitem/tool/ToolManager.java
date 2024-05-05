@@ -13,6 +13,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.matswuuu.user.Equipment;
 import org.matswuuu.utils.Pair;
 import org.matswuuu.utils.UserModTransfer;
 import org.matswuuu.utils.annotations.Manager;
@@ -52,7 +53,7 @@ public class ToolManager implements Listener {
     }
 
     private void dig(User user) {
-        val tool = (Tool) user.getEquipment().get(User.Equipment.TOOL);
+        val tool = (Tool) user.getEquipment().get(Equipment.TOOL);
         if (tool == null) return;
 
         val pollen = tool.getPollen();
@@ -77,7 +78,7 @@ public class ToolManager implements Listener {
         val user = event.getUser();
         val player = user.getPlayer();
 
-        user.getEquipment().put(User.Equipment.TOOL, tool);
+        user.getEquipment().put(Equipment.TOOL, tool);
 
         val inventory = player.getInventory();
         val itemStack = tool.getItemStack();
@@ -114,7 +115,7 @@ public class ToolManager implements Listener {
                 if (!pair.getSecond()) continue;
 
                 val last = pair.getFirst();
-                val tool = (Tool) user.getEquipment().get(User.Equipment.TOOL);
+                val tool = (Tool) user.getEquipment().get(Equipment.TOOL);
                 val cooldown = tool.getCooldown();
                 if (last < current - cooldown) {
                     new UserModTransfer().send("bss:mouse_click", player);

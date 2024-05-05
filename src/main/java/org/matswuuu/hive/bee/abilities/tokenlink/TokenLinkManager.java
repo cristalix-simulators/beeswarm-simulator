@@ -8,7 +8,7 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.matswuuu.event.token.UserCollectsTokenEvent;
+import org.matswuuu.event.token.UserCollectTokenEvent;
 import org.matswuuu.utils.UserModTransfer;
 import org.matswuuu.utils.annotations.Manager;
 
@@ -19,7 +19,7 @@ import org.matswuuu.utils.annotations.Manager;
 public class TokenLinkManager implements Listener {
 
     @EventHandler
-    public void onPlayerCollectToken(UserCollectsTokenEvent event) {
+    public void onPlayerCollectToken(UserCollectTokenEvent event) {
         if (!(event.getToken() instanceof TokenLink)) return;
 
         val user = event.getUser();

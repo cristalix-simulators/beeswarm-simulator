@@ -18,6 +18,7 @@ import java.util.concurrent.TimeUnit;
 
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class AntChallengeManager {
+
     final TextInfo info = new TextInfo();
     final Set<Ant> ants = new HashSet<>();
     final EntityManager entityManager;
@@ -46,10 +47,6 @@ public class AntChallengeManager {
     private void removeMob(Ant mob) {
         enemyMobManager.removeEntity(mob);
         ants.remove(mob);
-
-        new ModTransfer()
-                .writeUUID(mob.getUuid())
-                .send("bss:remove_ant");
     }
 
     private void loadField(ModTransfer data) {
@@ -105,9 +102,7 @@ public class AntChallengeManager {
         timer.cancel(true);
         WorldContext.remove(info);
 
-        new ModTransfer()
-                .writeInt(score)
-                .send("bss:ant_end");
+        new ModTransfer().send("bss:ant_end");
     }
 
     private void startNewRound(ModTransfer data) {
@@ -155,4 +150,5 @@ public class AntChallengeManager {
 
         entityManager.addEntity(lawnmower);
     }
+
 }

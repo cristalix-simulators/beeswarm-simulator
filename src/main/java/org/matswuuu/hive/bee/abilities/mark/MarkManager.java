@@ -10,7 +10,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.scheduler.BukkitRunnable;
-import org.matswuuu.event.token.UserCollectsTokenEvent;
+import org.matswuuu.event.token.UserCollectTokenEvent;
 import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.user.Stats;
 import org.matswuuu.utils.annotations.Manager;
@@ -33,7 +33,7 @@ public class MarkManager implements Listener {
     BeeManager beeManager;
 
     @EventHandler
-    public void onPlayerCollectToken(UserCollectsTokenEvent event) {
+    public void onPlayerCollectToken(UserCollectTokenEvent event) {
         if (!(event.getToken() instanceof Mark mark)) return;
 
         val user = event.getUser();

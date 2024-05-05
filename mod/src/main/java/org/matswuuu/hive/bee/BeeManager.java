@@ -22,6 +22,7 @@ import java.util.concurrent.TimeUnit;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public final class BeeManager {
+
     List<Integer> POLLEN_ID = Arrays.asList(2, 35);
     List<V3> possiblePositions = new ArrayList<>();
     Map<BeeEntity, V3> bees = new HashMap<>();
@@ -34,8 +35,6 @@ public final class BeeManager {
 
     @NonFinal
     boolean converting;
-    @NonFinal
-    double damageMultiplier = 1;
 
     public BeeManager(WorldsManager worldsManager, EntityManager entityManager,
                       SlotManager slotManager, TokenManager tokenManager) {
@@ -58,8 +57,6 @@ public final class BeeManager {
         ModTransfer.registerChannel("bss:remove_bee", this::removeBee);
         ModTransfer.registerChannel("bss:convert", data ->
                 converting = data.readBoolean());
-        ModTransfer.registerChannel("bss:dmg_multiplier", data ->
-                damageMultiplier = data.readDouble());
     }
 
     private void createBee(ModTransfer data) {
@@ -215,20 +212,6 @@ public final class BeeManager {
         val currentZ = z + sideOffset.getZ();
 
         bee.moveTo(new V3(currentX, currentY, currentZ), mEntity.getEntityBoundingBox());
-
-        val bEntity = (EntityArmorStand) bee.getEntity();
-        val bAabb = bEntity.getEntityBoundingBox().copy().grow(0.1, 0.1, 0.1);
-        if (bAabb.intersects(mEntity.getEntityBoundingBox())) {
-            val current = System.currentTimeMillis();
-
-            if (bee.getLastAttack() < current - 1_000) {
-                bee.setLastAttack(current);
-
-                val damage = (int) (bee.getDamage() * damageMultiplier);
-                mob.setHealth(mob.getHealth() - damage);
-                mob.setDoneDamage(mob.getDoneDamage() + damage);
-            }
-        }
     }
 
     public V3 multiply(float yaw, double m) {

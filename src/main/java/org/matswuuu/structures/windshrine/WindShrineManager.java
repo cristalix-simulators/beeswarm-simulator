@@ -20,7 +20,8 @@ public class WindShrineManager implements Listener {
     @EventHandler
     public void onPlayerPressStructure(UserPressStructureEvent event) {
         val structure = event.getStructure();
-        if (!(structure instanceof WindShrine)) return;
+        if (!(structure instanceof WindShrine)) {
+        }
 
 
     }

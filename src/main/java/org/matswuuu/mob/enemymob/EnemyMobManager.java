@@ -13,13 +13,13 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.matswuuu.event.mob.EnemyMobAttackUserEvent;
 import org.matswuuu.event.mob.EnemyMobKillUserEvent;
-import org.matswuuu.event.mob.UserDefeatEnemyMobEvent;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.mob.enemymob.event.EventMobManager;
 import org.matswuuu.structures.WorldsManager;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.UserModTransfer;
+import org.matswuuu.utils.Utils;
 import org.matswuuu.utils.annotations.Manager;
 
 @Manager
@@ -42,29 +42,35 @@ public class EnemyMobManager implements Listener {
         this.eventMobManager = eventMobManager;
 
         UserModTransfer.registerPlayerChannel("bss:mobattack_player", this::mobAttackPlayer);
-        UserModTransfer.registerUserChannel("bss:defeat_mob", this::defeatMob);
+        UserModTransfer.registerUserChannel("bss:rem_target_mob", this::removeTargetMob);
+    }
+
+    public void addTargetMob(User user, EnemyMob mob) {
+        user.getTargetMobs().add(mob);
+    }
+
+    public void removeTargetMob(User user, UserModTransfer data) {
+        val mobUuid = data.readUUID();
+        val mob = user.getMobs().get(mobUuid);
+
+        if (mob == null) {
+            Utils.logCheater(user.getPlayer(), "remove target mob");
+            return;
+        }
+
+        user.getTargetMobs().remove(mob);
     }
 
     private void mobAttackPlayer(Player player, UserModTransfer data) {
         User user = player.getBungeePlayer();
         val uuid = data.readUUID();
-        val health = data.readInt();
         val mob = user.getMobs().getOrDefault(uuid, eventMobManager.getMob(uuid));
-
-        mob.setHealth(health);
 
         user.damage(mob.getDamage());
         if (player.getHealth() < 2)
             new EnemyMobKillUserEvent(user, mob).callEvent();
         else
             new EnemyMobAttackUserEvent(user, mob).callEvent();
-    }
-
-    private void defeatMob(User user, UserModTransfer data) {
-        val uuid = data.readUUID();
-        val mob = user.getMobs().get(uuid);
-
-        new UserDefeatEnemyMobEvent(user, mob).callEvent();
     }
 
     @EventHandler
@@ -81,7 +87,8 @@ public class EnemyMobManager implements Listener {
 
             worldsManager.teleportToSpawn(player, "start");
 
-            player.setHealth(player.getAttribute(Attribute.GENERIC_MAX_HEALTH).getValue());
+            val maxHealth = player.getAttribute(Attribute.GENERIC_MAX_HEALTH).getValue();
+            player.setHealth(maxHealth);
         }
     }
 

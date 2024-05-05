@@ -4,6 +4,7 @@ import dev.xdark.clientapi.item.ItemStack;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 import lombok.val;
 import org.matswuuu.entity.AbstractEntity;
 import ru.cristalix.enginex.Enginex;
@@ -13,16 +14,19 @@ import ru.cristalix.enginex.util.V3;
 import java.util.UUID;
 
 @Getter
-@FieldDefaults(level = AccessLevel.PRIVATE)
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public final class Lawnmower extends AbstractEntity {
-    final long timeCreated = System.currentTimeMillis();
-    final V3 targetDoor;
-    final int x;
-    final int y;
-    final int z;
 
+    long timeCreated = System.currentTimeMillis();
+    V3 targetDoor;
+    int x;
+    int y;
+    int z;
+
+    @NonFinal
     boolean arrived;
-    long lastAttack = 0;
+    @NonFinal
+    long lastAttack;
 
     public Lawnmower(UUID uuid, double speed, ItemStack texture, float width, float height,
                      int x, int y, int z, V3 targetDoor) {
@@ -41,8 +45,7 @@ public final class Lawnmower extends AbstractEntity {
                 new ModTransfer()
                         .writeUUID(uuid)
                         .send("bss:lawnmower_arrive");
-            } else
-                move();
+            } else move();
         });
     }
 
@@ -73,8 +76,7 @@ public final class Lawnmower extends AbstractEntity {
                 lastAttack = current;
                 new ModTransfer()
                         .writeUUID(uuid)
-                        .writeInt(0)
-                        .send("bss:lawnmower_attack");
+                        .send("bss:mobattack_player");
             }
         }
 

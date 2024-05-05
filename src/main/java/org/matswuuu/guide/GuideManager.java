@@ -9,10 +9,8 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
-import org.matswuuu.event.MovementManager;
 import org.matswuuu.event.item.UserEquipShopItemEvent;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.item.shopitem.ShopItem;
@@ -21,14 +19,12 @@ import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.UserModTransfer;
 import org.matswuuu.utils.annotations.Manager;
 import ru.cristalix.wada.Wada;
-import ru.cristalix.wada.module.dialog.DialogModule;
 import ru.cristalix.wada.module.dialog.IDialogModule;
 import ru.cristalix.wada.module.flexiblenpc.IFlexibleNPC;
 import ru.cristalix.wada.module.patharrows.PathArrow;
 import ru.cristalix.wada.util.Color;
 
 import java.util.*;
-import java.util.function.Consumer;
 
 @Manager
 @Singleton

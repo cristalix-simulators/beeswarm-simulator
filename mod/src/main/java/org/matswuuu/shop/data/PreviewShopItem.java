@@ -1,20 +1,19 @@
-package org.matswuuu.inventory.stats;
+package org.matswuuu.shop.data;
 
+import dev.xdark.clientapi.item.ItemStack;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
-import lombok.Setter;
 import lombok.experimental.FieldDefaults;
-import lombok.experimental.NonFinal;
 
-@Setter
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @AllArgsConstructor
-public class Stat {
+public class PreviewShopItem {
+
     int index;
     String localizedName;
+    String price;
+    ItemStack itemStack;
 
-    @NonFinal
-    double value;
 }

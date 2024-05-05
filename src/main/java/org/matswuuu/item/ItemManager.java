@@ -43,6 +43,13 @@ public final class ItemManager {
         return itemMap.get(name);
     }
 
+    public AbstractItem getItem(int index) {
+        return itemMap.values().stream()
+                .filter(i -> i.getIndex() == index)
+                .findFirst()
+                .orElse(null);
+    }
+
     @SuppressWarnings("unchecked")
     public <T extends AbstractItem> List<T> getItems(Class<T> clazz) {
         return (List<T>) itemMap.values().stream()

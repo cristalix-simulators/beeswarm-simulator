@@ -7,6 +7,7 @@ import net.minecraft.server.v1_12_R1.NBTTagCompound;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
+import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.matswuuu.user.User;
 import ru.cristalix.core.item.ItemModifier;
@@ -84,6 +85,10 @@ public class Utils {
 
     public void sendMessage(User user, String message) {
         Anime.killboardMessage(user.getPlayer(), message);
+    }
+
+    public void logCheater(Player player, String message) {
+        System.out.println("§cCHEAT: " + player.getName() + ": " + message);
     }
 
 }

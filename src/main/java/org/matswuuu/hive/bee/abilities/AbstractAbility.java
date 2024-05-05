@@ -3,10 +3,7 @@ package org.matswuuu.hive.bee.abilities;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
-import org.bukkit.inventory.ItemStack;
 import org.matswuuu.token.AbstractToken;
-import org.matswuuu.utils.Utils;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)

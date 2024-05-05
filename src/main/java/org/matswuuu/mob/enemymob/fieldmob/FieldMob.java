@@ -50,6 +50,13 @@ public class FieldMob extends EnemyMob {
         this.spawnArea = spawnArea;
     }
 
+    public void restore() {
+        timeCreated = 0;
+        alive = false;
+        if (!saveHealth)
+            health = maxHealth;
+    }
+
     @GsonDeserializer(clazz = FieldMob.class, files = {"fieldMob"})
     public static class Deserializer implements JsonDeserializer<FieldMob> {
 

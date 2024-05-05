@@ -4,20 +4,20 @@ import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 import lombok.val;
 import net.md_5.bungee.api.chat.TranslatableComponent;
 import org.bukkit.Bukkit;
-import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.matswuuu.event.DayTimeChangeEvent;
 import org.matswuuu.event.mob.EventMobDefeatedEvent;
+import org.matswuuu.event.token.UserCollectTokenEvent;
 import org.matswuuu.field.FieldManager;
-import org.matswuuu.field.FlowerBlock;
 import org.matswuuu.mob.enemymob.event.EventMobManager;
-import org.matswuuu.user.User;
+import org.matswuuu.token.TokenManager;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.UserModTransfer;
 import org.matswuuu.utils.annotations.Manager;
@@ -29,21 +29,26 @@ import static java.lang.StringTemplate.STR;
 
 @Manager
 @Singleton
-@FieldDefaults(level = AccessLevel.PRIVATE)
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class RogueViciousBeeManager implements Listener {
 
-    final Map<String, int[]> reward = new HashMap<>();
-    final int giftedBonus;
-    final FieldManager fieldManager;
-    final EventMobManager eventMobManager;
+    Map<String, int[]> reward = new HashMap<>();
+    int giftedBonus;
+    FieldManager fieldManager;
+    EventMobManager eventMobManager;
+    TokenManager tokenManager;
 
-    FlowerBlock spikeBlock;
+    @NonFinal
+    Spike spike;
+    @NonFinal
     RogueViciousBee rogueViciousBee;
 
     @Inject
-    public RogueViciousBeeManager(FieldManager fieldManager, EventMobManager eventMobManager) {
+    public RogueViciousBeeManager(FieldManager fieldManager, EventMobManager eventMobManager,
+                                  TokenManager tokenManager) {
         this.fieldManager = fieldManager;
         this.eventMobManager = eventMobManager;
+        this.tokenManager = tokenManager;
 
         val jsonObject = GsonUtility.readJsonObject("mob/enemymob/rogueViciousBee.json");
         giftedBonus = jsonObject.get("giftedBonus").getAsInt();
@@ -55,21 +60,17 @@ public class RogueViciousBeeManager implements Listener {
             reward.put(item, amount);
         }
 
-        UserModTransfer.registerPlayerChannel("bss:spike_found", this::spikeFound);
         UserModTransfer.registerUserChannel("bss:spike_damage", (u, _) -> u.damage(20));
     }
 
-    private void spawnSpike(Collection<? extends Player> players) {
-        new UserModTransfer()
-                .writeString(spikeBlock.getWorld().getName())
-                .writeInt(spikeBlock.getX())
-                .writeInt(spikeBlock.getY())
-                .writeInt(spikeBlock.getZ())
-                .sendToPlayers("bss:spawn_spike", players);
-    }
+    @EventHandler
+    private void onUserCollectToken(UserCollectTokenEvent event) {
+        if (!(event.getToken() instanceof Spike)) return;
 
-    private void spikeFound(Player player, UserModTransfer data) {
-        val field = fieldManager.getField(spikeBlock);
+        val user = event.getUser();
+        val player = user.getPlayer();
+        val field = spike.getField();
+
         val component = new TranslatableComponent("beeswarm.rogueviciousbee.found",
                 player.getName(), field.getName());
         Bukkit.broadcast(component);
@@ -79,7 +80,7 @@ public class RogueViciousBeeManager implements Listener {
         rogueViciousBee = new RogueViciousBee(eventMobManager.countMobHealth());
         rogueViciousBee.setField(field);
 
-        eventMobManager.putMob(rogueViciousBee);
+        eventMobManager.add(rogueViciousBee);
         val players = Bukkit.getOnlinePlayers();
         eventMobManager.spawnEventMob(rogueViciousBee, players);
         eventMobManager.addTargetLocation(rogueViciousBee.getUuid(), players);
@@ -96,8 +97,8 @@ public class RogueViciousBeeManager implements Listener {
     }
 
     private void removeSpike() {
-        spikeBlock = null;
-        new ModTransfer().send("bss:remove_spike");
+        spike.remove();
+        spike = null;
     }
 
     private void defeat(String message) {
@@ -113,7 +114,7 @@ public class RogueViciousBeeManager implements Listener {
     public void onDay(DayTimeChangeEvent event) {
         if (!event.isDay()) return;
 
-        if (spikeBlock != null)
+        if (spike != null)
             removeSpike();
         else if (rogueViciousBee != null)
             defeat("beeswarm.rogueviciousbee.left");
@@ -127,10 +128,11 @@ public class RogueViciousBeeManager implements Listener {
         val random = new Random();
         val field = fieldManager.getField(fields[random.nextInt(fields.length)]);
 
-        spikeBlock = field.getRandomFlowerBlock();
+        val loc = field.getRandomFlowerBlock().getBlock().getLocation();
+        spike = new Spike(field, loc);
+        tokenManager.add(spike);
 
-        Bukkit.getLogger().info(STR."§5rogue vicious bee: \{spikeBlock}");
-        spawnSpike(Bukkit.getOnlinePlayers());
+        Bukkit.getLogger().info(STR."§5rogue vicious bee: \{loc}");
     }
 
     @EventHandler
@@ -144,13 +146,8 @@ public class RogueViciousBeeManager implements Listener {
     @EventHandler(priority = EventPriority.LOWEST)
     public void onPlayerJoin(PlayerJoinEvent event) {
         val player = event.getPlayer();
-        val players = List.of(player);
 
-        if (spikeBlock != null)
-            spawnSpike(players);
-        else if (rogueViciousBee != null) {
-            eventMobManager.spawnEventMob(rogueViciousBee, players);
+        if (rogueViciousBee != null)
             eventMobManager.updateTargetLocation(rogueViciousBee.getUuid(), player);
-        }
     }
 }

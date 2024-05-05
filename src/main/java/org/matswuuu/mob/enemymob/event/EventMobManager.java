@@ -38,7 +38,7 @@ public class EventMobManager {
         return eventMobs.get(uuid);
     }
 
-    public void putMob(EventMob mob) {
+    public void add(EventMob mob) {
         eventMobs.put(mob.getUuid(), mob);
     }
 
