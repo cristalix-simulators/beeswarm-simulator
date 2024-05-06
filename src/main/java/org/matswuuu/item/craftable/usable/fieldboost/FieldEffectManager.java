@@ -8,10 +8,9 @@ import lombok.val;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
-import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerChangedWorldEvent;
+import org.matswuuu.AbstractManager;
 import org.matswuuu.utils.UserModTransfer;
-import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.effect.Effect;
 import org.matswuuu.effect.EffectContainer;
 import org.matswuuu.effect.EffectManager;
@@ -21,11 +20,10 @@ import org.matswuuu.field.FieldManager;
 import org.matswuuu.structures.WorldsManager;
 import org.matswuuu.user.User;
 
-@Manager
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
-public final class FieldEffectManager implements EffectManager, Listener {
+public final class FieldEffectManager implements AbstractManager, EffectManager {
 
     WorldsManager worldsManager;
     FieldManager fieldManager;

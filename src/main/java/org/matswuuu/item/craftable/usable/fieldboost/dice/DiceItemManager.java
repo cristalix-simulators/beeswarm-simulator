@@ -8,7 +8,7 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.matswuuu.utils.annotations.Manager;
+import org.matswuuu.AbstractManager;
 import org.matswuuu.event.item.UserActivatesUsableItemEvent;
 import org.matswuuu.field.Field;
 import org.matswuuu.field.FieldManager;
@@ -16,11 +16,10 @@ import org.matswuuu.item.craftable.usable.fieldboost.FieldEffectManager;
 
 import java.util.Random;
 
-@Manager
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
-public final class DiceItemManager implements Listener {
+public final class DiceItemManager implements AbstractManager {
 
     FieldManager fieldManager;
     FieldEffectManager fieldEffectManager;

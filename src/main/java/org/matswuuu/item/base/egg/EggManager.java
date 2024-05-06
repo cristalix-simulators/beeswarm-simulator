@@ -6,18 +6,17 @@ import com.google.inject.Singleton;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import org.matswuuu.AbstractManager;
 import org.matswuuu.user.User;
-import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.utils.GsonUtility;
 
 import java.util.*;
 
-@Manager
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public final class EggManager {
+public final class EggManager implements AbstractManager {
 
     BeeManager beeManager;
     Map<Bee.Rarity, List<JsonElement>> beeTypes = new HashMap<>();

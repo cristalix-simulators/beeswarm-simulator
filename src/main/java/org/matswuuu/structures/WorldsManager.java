@@ -11,12 +11,11 @@ import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
-import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerChangedWorldEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
+import org.matswuuu.AbstractManager;
 import org.matswuuu.utils.UserModTransfer;
 import org.matswuuu.utils.Utils;
-import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.event.structure.UserPressStructureEvent;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.GsonUtility;
@@ -24,11 +23,10 @@ import ru.cristalix.wada.util.ModTransfer;
 
 import java.util.*;
 
-@Manager
 @Singleton
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public final class WorldsManager implements Listener {
+public final class WorldsManager implements AbstractManager {
 
     Map<String, LocationWorld> worlds = new LinkedHashMap<>();
 
@@ -38,7 +36,7 @@ public final class WorldsManager implements Listener {
         for (val g : gsonList)
             worlds.put(g.getWorldName(), g);
 
-        ModTransfer.registerChannel("bss:tp_world", (p, data) -> {
+        UserModTransfer.registerPlayerChannel("bss:tp_world", (p, data) -> {
             val w = worlds.get(data.readString());
             p.teleport(w.getSpawn());
         });

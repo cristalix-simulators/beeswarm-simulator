@@ -10,19 +10,18 @@ import org.bukkit.Location;
 import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.EntityType;
 import org.bukkit.event.Listener;
+import org.matswuuu.AbstractManager;
 import org.matswuuu.user.Stats;
 import org.matswuuu.utils.UserModTransfer;
 import org.matswuuu.utils.Utils;
-import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.user.User;
 import ru.cristalix.wada.Wada;
 import ru.cristalix.wada.util.Color;
 
-@Manager
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public final class HiveManager implements Listener {
+public final class HiveManager implements AbstractManager {
 
     BeeManager beeManager;
 

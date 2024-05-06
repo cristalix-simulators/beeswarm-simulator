@@ -6,9 +6,12 @@ import com.google.gson.JsonElement;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
+import net.minecraft.server.v1_12_R1.BlockPosition;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.bukkit.craftbukkit.v1_12_R1.CraftWorld;
 import org.matswuuu.utils.GsonUtility;
+import org.matswuuu.utils.Utils;
 import org.matswuuu.utils.annotations.GsonDeserializer;
 
 import java.lang.reflect.Type;
@@ -29,9 +32,6 @@ public class Field {
     int value;
     TreeMap<Double, FlowerColor> colors;
     List<String> mobs;
-
-    @Setter
-    @NonFinal
     List<FlowerBlock> area;
 
     public Location getMid() {
@@ -80,7 +80,8 @@ public class Field {
             val localizedName = jsonObject.get("localizedName").getAsString();
             val fieldColor = FieldColor.valueOf(
                     jsonObject.get("fieldColor").getAsString());
-            val world = jsonObject.get("world").getAsString();
+            val worldName = jsonObject.get("world").getAsString();
+            val world = Bukkit.getWorld(worldName);
             int[] pos1 = context.deserialize(
                     jsonObject.get("pos1").getAsJsonArray(), int[].class);
             int[] pos2 = context.deserialize(
@@ -89,6 +90,32 @@ public class Field {
             val colors = new TreeMap<Double, FlowerColor>();
             val colorsJson = jsonObject.get("colors").getAsJsonObject().entrySet();
 
+            val loc1 = new Location(world, pos1[0], pos1[1], pos1[2]);
+            val loc2 = new Location(world, pos2[0], pos2[1], pos2[2]);
+
+            val random = new Random();
+            val area = new ArrayList<FlowerBlock>();
+            val blocks = Utils.getVolume(loc1, loc2);
+
+            for (val b : blocks) {
+                val entry = colors.higherEntry(
+                        random.nextDouble(colors.floorKey(1.0)));
+
+                val color = entry.getValue();
+                val x = b.getBlockX();
+                val y = b.getBlockY();
+                val z = b.getBlockZ();
+
+                area.add(new FlowerBlock(world, x, y, z, color, value,
+                        fieldColor == Field.FieldColor.INFINITY));
+
+                val nmsWorld = ((CraftWorld) world).getHandle();
+                val bp = new BlockPosition(x, y, z);
+                val ibd = net.minecraft.server.v1_12_R1.Block.getByCombinedId(35 + (color.getIds()[value] << 12));
+
+                nmsWorld.setTypeAndData(bp, ibd, 2);
+            }
+
             for (val e : colorsJson)
                 colors.put(e.getValue().getAsDouble(), FlowerColor.valueOf(e.getKey()));
 
@@ -96,7 +123,7 @@ public class Field {
                     GsonUtility.getGsonList(jsonObject.get("mobs"), List.class) :
                     new ArrayList<>();
 
-            return new Field(name, localizedName, fieldColor, world, pos1, pos2, value, colors, mobs);
+            return new Field(name, localizedName, fieldColor, worldName, pos1, pos2, value, colors, mobs, area);
         }
 
     }

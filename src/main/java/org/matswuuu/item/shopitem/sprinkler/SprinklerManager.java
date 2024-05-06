@@ -14,10 +14,10 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerArmorStandManipulateEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.matswuuu.AbstractManager;
 import org.matswuuu.BeeSwarm;
 import org.matswuuu.user.Equipment;
 import org.matswuuu.utils.UserModTransfer;
-import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import org.matswuuu.event.item.UserEquipShopItemEvent;
 import org.matswuuu.field.FieldManager;
@@ -29,10 +29,9 @@ import org.matswuuu.utils.Utils;
 import java.util.*;
 
 @Getter
-@Manager
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class SprinklerManager implements Listener {
+public class SprinklerManager implements AbstractManager {
 
     BeeSwarm beeSwarm;
     UserManager userManager;

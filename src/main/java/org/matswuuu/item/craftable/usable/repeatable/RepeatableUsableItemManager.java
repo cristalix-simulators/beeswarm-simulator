@@ -11,22 +11,21 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.matswuuu.AbstractManager;
 import org.matswuuu.event.item.RepeatableUsableItemActivatesEvent;
 import org.matswuuu.item.AbstractItem;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.UserModTransfer;
-import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.utils.annotations.RepeatingTask;
 
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
-@Manager
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class RepeatableUsableItemManager implements Listener {
+public class RepeatableUsableItemManager implements AbstractManager {
 
     Map<UUID, RepeatableUsableItem> active = new HashMap<>();
     ItemManager itemManager;

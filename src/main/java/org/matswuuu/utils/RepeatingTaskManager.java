@@ -4,16 +4,15 @@ import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.val;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.matswuuu.AbstractManager;
 import org.matswuuu.BeeSwarm;
-import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import org.reflections.Reflections;
 
 import java.lang.reflect.InvocationTargetException;
 
-@Manager
 @Singleton
-public class RepeatingTaskManager {
+public class RepeatingTaskManager implements AbstractManager {
 
     @Inject
     public RepeatingTaskManager(BeeSwarm beeSwarm) {

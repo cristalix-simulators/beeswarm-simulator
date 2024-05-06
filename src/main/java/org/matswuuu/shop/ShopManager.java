@@ -9,9 +9,8 @@ import lombok.val;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
-import org.bukkit.event.Listener;
+import org.matswuuu.AbstractManager;
 import org.matswuuu.utils.UserModTransfer;
-import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.event.item.UserEquipShopItemEvent;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.item.shopitem.ShopItem;
@@ -26,11 +25,10 @@ import ru.cristalix.wada.util.ModTransfer;
 import java.util.*;
 import java.util.stream.Collectors;
 
-@Manager
 @Singleton
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public final class ShopManager implements Listener {
+public final class ShopManager implements AbstractManager {
 
     Map<String, Shop> shops = new HashMap<>();
     WorldsManager worldsManager;

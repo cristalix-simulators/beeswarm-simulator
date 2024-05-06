@@ -9,20 +9,19 @@ import lombok.val;
 import org.bukkit.Location;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.matswuuu.AbstractManager;
 import org.matswuuu.event.token.UserCollectTokenEvent;
 import org.matswuuu.field.Field;
 import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.item.craftable.usable.boostitem.BoostItemManager;
 import org.matswuuu.user.Stats;
 import org.matswuuu.utils.Utils;
-import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.field.FieldManager;
 
-@Manager
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
-public final class BombManager implements Listener {
+public final class BombManager implements AbstractManager {
 
     FieldManager fieldManager;
     BeeManager beeManager;

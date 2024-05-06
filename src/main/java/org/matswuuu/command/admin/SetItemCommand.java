@@ -11,11 +11,9 @@ import org.matswuuu.command.CommandHandler;
 import org.matswuuu.command.CommandPermission;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.user.User;
-import org.matswuuu.utils.annotations.Manager;
 
 import java.util.concurrent.TimeUnit;
 
-@Manager
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class SetItemCommand extends AbstractUserCommand {

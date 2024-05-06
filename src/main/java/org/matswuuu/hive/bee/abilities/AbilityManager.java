@@ -9,10 +9,10 @@ import org.apache.commons.io.FileUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.matswuuu.AbstractManager;
 import org.matswuuu.BeeSwarm;
 import org.matswuuu.token.TokenManager;
 import org.matswuuu.utils.UserModTransfer;
-import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.user.Stats;
@@ -22,10 +22,9 @@ import org.matswuuu.utils.GsonUtility;
 import java.io.File;
 import java.util.*;
 
-@Manager
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class AbilityManager {
+public class AbilityManager implements AbstractManager {
 
     TokenManager tokenManager;
 

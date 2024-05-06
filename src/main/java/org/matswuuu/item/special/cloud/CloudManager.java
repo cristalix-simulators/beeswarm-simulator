@@ -8,6 +8,7 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.matswuuu.AbstractManager;
 import org.matswuuu.event.item.UserActivatesUsableItemEvent;
 import org.matswuuu.event.mob.UserIntersectEntityBBEvent;
 import org.matswuuu.field.Field;
@@ -15,15 +16,13 @@ import org.matswuuu.field.FieldManager;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.UserModTransfer;
-import org.matswuuu.utils.annotations.Manager;
 
 import java.util.*;
 
-@Manager
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
-public final class CloudManager implements Listener {
+public final class CloudManager implements AbstractManager {
 
     FieldManager fieldManager;
     Map<UUID, Boolean> clouds = new HashMap<>();

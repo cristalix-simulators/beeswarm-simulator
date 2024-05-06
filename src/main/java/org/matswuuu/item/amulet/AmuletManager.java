@@ -9,10 +9,10 @@ import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.apache.commons.io.FileUtils;
+import org.matswuuu.AbstractManager;
 import org.matswuuu.BeeSwarm;
 import org.matswuuu.utils.UserModTransfer;
 import org.matswuuu.utils.Utils;
-import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
@@ -23,11 +23,10 @@ import java.io.File;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
 
-@Manager
 @Singleton
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public final class AmuletManager {
+public final class AmuletManager implements AbstractManager {
 
     UserManager userManager;
     ItemManager itemManager;

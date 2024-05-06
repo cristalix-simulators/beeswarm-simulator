@@ -8,15 +8,14 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.matswuuu.AbstractManager;
 import org.matswuuu.event.item.UserActivatesUsableItemEvent;
 import org.matswuuu.structures.converter.InstantConverterManager;
-import org.matswuuu.utils.annotations.Manager;
 
-@Manager
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
-public final class MicroConverterManager implements Listener {
+public final class MicroConverterManager implements AbstractManager {
 
     InstantConverterManager instantConverterManager;
 

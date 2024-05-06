@@ -12,12 +12,12 @@ import org.bukkit.GameMode;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
-import org.bukkit.event.Listener;
 import org.bukkit.event.entity.FoodLevelChangeEvent;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.player.PlayerDropItemEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.matswuuu.AbstractManager;
 import org.matswuuu.BeeSwarm;
 import org.matswuuu.item.InventoryItem;
 import org.matswuuu.item.ItemManager;
@@ -28,18 +28,16 @@ import org.matswuuu.structures.WorldsManager;
 import org.matswuuu.user.badge.BadgeManager;
 import org.matswuuu.utils.UserModTransfer;
 import org.matswuuu.utils.Utils;
-import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import ru.cristalix.core.permissions.IPermissionService;
 
 import java.util.List;
 import java.util.Random;
 
-@Manager
 @Singleton
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public final class UserManager implements Listener {
+public final class UserManager implements AbstractManager {
 
     BeeSwarm beeSwarm;
     WorldsManager worldsManager;

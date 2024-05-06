@@ -7,18 +7,17 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.matswuuu.AbstractManager;
 import org.matswuuu.event.shop.UserSingleShopBuyEvent;
 import org.matswuuu.event.structure.UserPressStructureEvent;
 import org.matswuuu.hive.SlotManager;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.UserModTransfer;
 import org.matswuuu.utils.Utils;
-import org.matswuuu.utils.annotations.Manager;
 
-@Manager
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public final class HiveSlotShopManager implements SingleShopManager, Listener {
+public final class HiveSlotShopManager implements AbstractManager {
 
     SlotManager slotManager;
     long[] prices;
@@ -32,7 +31,6 @@ public final class HiveSlotShopManager implements SingleShopManager, Listener {
     }
 
     @EventHandler
-    @Override
     public void onUserSingleShopBuy(UserSingleShopBuyEvent event) {
         val user = event.getUser();
         val bees = user.getBees();
@@ -50,7 +48,6 @@ public final class HiveSlotShopManager implements SingleShopManager, Listener {
     }
 
     @EventHandler
-    @Override
     public void onUserPressStructure(UserPressStructureEvent event) {
         if (!(event.getStructure() instanceof SingleShop shop)) return;
 

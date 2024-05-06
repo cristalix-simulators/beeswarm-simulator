@@ -7,18 +7,17 @@ import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.apache.commons.io.FileUtils;
+import org.matswuuu.AbstractManager;
 import org.matswuuu.BeeSwarm;
-import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.utils.GsonUtility;
 
 import java.io.File;
 import java.util.*;
 
 @Getter
-@Manager
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public final class ItemManager {
+public final class ItemManager implements AbstractManager {
 
     Map<String, AbstractItem> itemMap = new HashMap<>();
 

@@ -3,11 +3,10 @@ package org.matswuuu.command;
 import com.google.inject.Singleton;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
-import org.matswuuu.utils.annotations.Manager;
+import org.matswuuu.AbstractManager;
 
 @Singleton
-@Manager
-public class CommandHandler {
+public class CommandHandler implements AbstractManager {
 
     public void register(Command command) {
         Bukkit.getCommandMap().register(command.getName(), command);

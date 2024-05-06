@@ -8,6 +8,7 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.matswuuu.AbstractManager;
 import org.matswuuu.event.mob.EnemyMobKillUserEvent;
 import org.matswuuu.event.mob.UserDefeatEnemyMobEvent;
 import org.matswuuu.event.mob.UserEnemyMobSpawnEvent;
@@ -18,15 +19,13 @@ import org.matswuuu.user.User;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.UserModTransfer;
 import org.matswuuu.utils.Utils;
-import org.matswuuu.utils.annotations.Manager;
 
 import java.util.*;
 import java.util.stream.Collectors;
 
-@Manager
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class FieldMobManager implements Listener {
+public class FieldMobManager implements AbstractManager {
 
     Set<JsonObject> mobTypes = new HashSet<>();
     ItemManager itemManager;

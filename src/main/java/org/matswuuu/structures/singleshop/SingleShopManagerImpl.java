@@ -6,14 +6,13 @@ import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.event.Listener;
+import org.matswuuu.AbstractManager;
 import org.matswuuu.event.shop.UserSingleShopBuyEvent;
 import org.matswuuu.utils.UserModTransfer;
-import org.matswuuu.utils.annotations.Manager;
 
-@Manager
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class SingleShopManagerImpl implements Listener {
+public class SingleShopManagerImpl implements AbstractManager {
 
     @Inject
     public SingleShopManagerImpl() {

@@ -11,13 +11,13 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
+import org.matswuuu.AbstractManager;
 import org.matswuuu.event.item.UserEquipShopItemEvent;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.item.shopitem.ShopItem;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.UserModTransfer;
-import org.matswuuu.utils.annotations.Manager;
 import ru.cristalix.wada.Wada;
 import ru.cristalix.wada.module.dialog.IDialogModule;
 import ru.cristalix.wada.module.flexiblenpc.IFlexibleNPC;
@@ -26,10 +26,9 @@ import ru.cristalix.wada.util.Color;
 
 import java.util.*;
 
-@Manager
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class GuideManager implements Listener {
+public class GuideManager implements AbstractManager {
 
     Set<UUID> active = new HashSet<>();
     List<PathArrow> paths = new ArrayList<>();

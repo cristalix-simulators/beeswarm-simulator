@@ -4,17 +4,19 @@ import com.google.gson.JsonObject;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 import lombok.val;
 import net.minecraft.server.v1_12_R1.NBTTagCompound;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.event.EventHandler;
-import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.matswuuu.AbstractManager;
 import org.matswuuu.event.mob.UserDefeatEnemyMobEvent;
 import org.matswuuu.event.player.UserCollectPollenEvent;
 import org.matswuuu.event.mob.EnemyMobAttackUserEvent;
@@ -31,17 +33,15 @@ import org.matswuuu.user.User;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.UserModTransfer;
 import org.matswuuu.utils.Utils;
-import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import ru.cristalix.core.item.ItemModifier;
-import ru.cristalix.wada.util.ModTransfer;
 
 import java.util.*;
 
-@Manager
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class AntChallengeManager implements Listener {
+@RequiredArgsConstructor(onConstructor_ = @__(@Inject))
+public class AntChallengeManager  {
 
     Map<int[], int[]> doors = new HashMap<>();
     Map<Integer, Map<JsonObject, Integer>> antPerRound = new HashMap<>();
@@ -52,48 +52,45 @@ public class AntChallengeManager implements Listener {
     FieldManager fieldManager;
     EnemyMobManager enemyMobManager;
     AmuletManager amuletManager;
+
+    @NonFinal
     Field antField;
 
-    @Inject
-    public AntChallengeManager(WorldsManager worldsManager, ItemManager itemManager,
-                               FieldManager fieldManager, EnemyMobManager enemyMobManager,
-                               AmuletManager amuletManager) {
-        this.worldsManager = worldsManager;
-        this.itemManager = itemManager;
-        this.fieldManager = fieldManager;
-        this.enemyMobManager = enemyMobManager;
-        this.amuletManager = amuletManager;
-        this.antField = fieldManager.getField("ant");
-
-        GsonUtility.loadCacheJson("mob/enemymob/ant.json");
-
-        val configObject = GsonUtility.readJsonObject("challenge/ant/antChallenge.json");
-        for (val j : configObject.get("waves").getAsJsonArray()) {
-            val jsonObject = j.getAsJsonObject();
-            val round = jsonObject.get("every").getAsInt();
-            val ants = new HashMap<JsonObject, Integer>();
-
-            for (val e : jsonObject.get("ants").getAsJsonObject().entrySet())
-                ants.put(GsonUtility.getJsonCache().get(e.getKey()).getFirst(), e.getValue().getAsInt());
-
-            antPerRound.put(round, ants);
-        }
-
-        for (val e : configObject.get("rewards").getAsJsonObject().entrySet())
-            rewards.put(e.getValue().getAsInt(), e.getKey());
-
-        for (val j : configObject.get("doors").getAsJsonArray()) {
-            val obj = j.getAsJsonObject();
-
-            val first = GsonUtility.getGson(obj.get("first").getAsJsonArray(), int[].class);
-            val opposite = GsonUtility.getGson(obj.get("opposite").getAsJsonArray(), int[].class);
-
-            doors.put(first, opposite);
-        }
-
-        UserModTransfer.registerUserChannel("bss:ant_end", this::end);
-        UserModTransfer.registerUserChannel("bss:lawnmower_arrive", this::lawnmowerArrive);
-    }
+//    @Override
+//    public void initialize() {
+//        AbstractManager.super.initialize();
+//
+//        antField = fieldManager.getField("ant");
+//
+//        GsonUtility.loadCacheJson("mob/enemymob/ant.json");
+//
+//        val configObject = GsonUtility.readJsonObject("challenge/ant/antChallenge.json");
+//        for (val j : configObject.get("waves").getAsJsonArray()) {
+//            val jsonObject = j.getAsJsonObject();
+//            val round = jsonObject.get("every").getAsInt();
+//            val ants = new HashMap<JsonObject, Integer>();
+//
+//            for (val e : jsonObject.get("ants").getAsJsonObject().entrySet())
+//                ants.put(GsonUtility.getJsonCache().get(e.getKey()).getFirst(), e.getValue().getAsInt());
+//
+//            antPerRound.put(round, ants);
+//        }
+//
+//        for (val e : configObject.get("rewards").getAsJsonObject().entrySet())
+//            rewards.put(e.getValue().getAsInt(), e.getKey());
+//
+//        for (val j : configObject.get("doors").getAsJsonArray()) {
+//            val obj = j.getAsJsonObject();
+//
+//            val first = GsonUtility.getGson(obj.get("first").getAsJsonArray(), int[].class);
+//            val opposite = GsonUtility.getGson(obj.get("opposite").getAsJsonArray(), int[].class);
+//
+//            doors.put(first, opposite);
+//        }
+//
+//        UserModTransfer.registerUserChannel("bss:ant_end", this::end);
+//        UserModTransfer.registerUserChannel("bss:lawnmower_arrive", this::lawnmowerArrive);
+//    }
 
     @EventHandler
     public void onPlayerJoin(PlayerJoinEvent event) {

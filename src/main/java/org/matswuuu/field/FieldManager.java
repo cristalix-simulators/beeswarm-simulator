@@ -4,6 +4,7 @@ import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
 import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import me.func.mod.Anime;
@@ -12,9 +13,9 @@ import org.bukkit.Location;
 import org.bukkit.block.Block;
 import org.bukkit.craftbukkit.v1_12_R1.CraftWorld;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.matswuuu.AbstractManager;
 import org.matswuuu.bear.Quest;
 import org.matswuuu.event.player.UserCollectPollenEvent;
-import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import org.matswuuu.structures.WorldsManager;
 import org.matswuuu.user.Stats;
@@ -27,61 +28,21 @@ import java.util.*;
 import static org.matswuuu.bear.Quest.Requirement.*;
 
 @Getter
-@Manager
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public final class FieldManager {
+@RequiredArgsConstructor(onConstructor_ = @__(@Inject))
+public final class FieldManager implements AbstractManager {
 
     Map<String, Field> fields = new HashMap<>();
     WorldsManager worldsManager;
 
-    @Inject
-    public FieldManager(WorldsManager worldsManager) {
-        this.worldsManager = worldsManager;
+    @Override
+    public void initialize() {
+        AbstractManager.super.initialize();
 
         List<Field> fieldsList = GsonUtility.getGsonList("fields.json");
-        for (val field : fieldsList) {
-            field.setArea(createArea(field));
+        for (val field : fieldsList)
             fields.put(field.getName(), field);
-        }
-    }
-
-    private List<FlowerBlock> createArea(Field field) {
-        val value = field.getValue();
-
-        val pos1 = field.getPos1();
-        val pos2 = field.getPos2();
-        val world = worldsManager.getWorld(
-                field.getWorld()).getWorld();
-
-        val loc1 = new Location(world, pos1[0], pos1[1], pos1[2]);
-        val loc2 = new Location(world, pos2[0], pos2[1], pos2[2]);
-
-        val random = new Random();
-        val area = new ArrayList<FlowerBlock>();
-        val blocks = Utils.getVolume(loc1, loc2);
-
-        for (val b : blocks) {
-            val colors = field.getColors();
-            val entry = colors.higherEntry(
-                    random.nextDouble(colors.floorKey(1.0)));
-
-            val color = entry.getValue();
-            val x = b.getBlockX();
-            val y = b.getBlockY();
-            val z = b.getBlockZ();
-
-            area.add(new FlowerBlock(world, x, y, z, color, value,
-                    field.getFieldColor() == Field.FieldColor.INFINITY));
-
-            val nmsWorld = ((CraftWorld) world).getHandle();
-            val bp = new BlockPosition(x, y, z);
-            val ibd = net.minecraft.server.v1_12_R1.Block.getByCombinedId(35 + (color.getIds()[value] << 12));
-
-            nmsWorld.setTypeAndData(bp, ibd, 2);
-        }
-
-        return area;
     }
 
     public Field getField(String fieldName) {

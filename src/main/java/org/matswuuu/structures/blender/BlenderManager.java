@@ -7,8 +7,8 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.matswuuu.AbstractManager;
 import org.matswuuu.utils.UserModTransfer;
-import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.event.structure.UserPressStructureEvent;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.item.craftable.CraftableItem;
@@ -19,10 +19,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-@Manager
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class BlenderManager implements Listener {
+public class BlenderManager implements AbstractManager {
 
     ItemManager itemManager;
     Map<User, BlenderItem> active = new HashMap<>();

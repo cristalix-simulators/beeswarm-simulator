@@ -9,12 +9,10 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.matswuuu.structures.WorldsManager;
 import org.matswuuu.user.User;
-import org.matswuuu.utils.annotations.Manager;
 
 import java.util.Objects;
 import java.util.concurrent.TimeUnit;
 
-@Manager
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class SpawnCommand extends AbstractCommand {

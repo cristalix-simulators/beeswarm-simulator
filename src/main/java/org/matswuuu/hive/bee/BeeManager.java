@@ -5,12 +5,11 @@ import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
-import org.bukkit.event.Listener;
+import org.matswuuu.AbstractManager;
 import org.matswuuu.item.base.treat.Treat;
 import org.matswuuu.structures.WorldsManager;
 import org.matswuuu.utils.UserModTransfer;
 import org.matswuuu.utils.Utils;
-import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
@@ -19,11 +18,11 @@ import org.matswuuu.utils.GsonUtility;
 import java.util.Objects;
 import java.util.TreeMap;
 
-@Manager
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public final class BeeManager implements Listener {
+public final class BeeManager implements AbstractManager {
 
+    // todo: move to json config
     @Getter
     TreeMap<Long, Integer> LEVEL_BOND = new TreeMap<>() {{
         put(0L, 1);

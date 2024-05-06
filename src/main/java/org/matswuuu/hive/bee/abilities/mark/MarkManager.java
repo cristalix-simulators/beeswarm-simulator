@@ -10,10 +10,10 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.matswuuu.AbstractManager;
 import org.matswuuu.event.token.UserCollectTokenEvent;
 import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.user.Stats;
-import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import ru.cristalix.wada.Wada;
 import ru.cristalix.wada.module.zone.IQuadZone;
@@ -23,11 +23,10 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
-@Manager
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
-public class MarkManager implements Listener {
+public class MarkManager implements AbstractManager {
 
     Map<UUID, Map<IQuadZone, Double>> active = new HashMap<>();
     BeeManager beeManager;

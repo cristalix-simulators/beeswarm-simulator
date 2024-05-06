@@ -11,6 +11,7 @@ import org.bukkit.Material;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.inventory.ItemStack;
+import org.matswuuu.AbstractManager;
 import org.matswuuu.event.DayTimeChangeEvent;
 import org.matswuuu.event.mob.UserIntersectEntityBBEvent;
 import org.matswuuu.field.Field;
@@ -19,16 +20,14 @@ import org.matswuuu.item.ItemManager;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.UserModTransfer;
 import org.matswuuu.utils.Utils;
-import org.matswuuu.utils.annotations.Manager;
 import ru.cristalix.core.item.ItemModifier;
 import ru.cristalix.wada.util.ModTransfer;
 
 import java.util.*;
 
-@Manager
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class FireflyManager implements Listener {
+public class FireflyManager implements AbstractManager {
 
     Set<UUID> fireflies = new HashSet<>();
     ItemManager itemManager;

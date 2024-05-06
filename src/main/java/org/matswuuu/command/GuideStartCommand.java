@@ -7,11 +7,9 @@ import lombok.experimental.FieldDefaults;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.matswuuu.guide.GuideManager;
-import org.matswuuu.utils.annotations.Manager;
 
 import java.util.concurrent.TimeUnit;
 
-@Manager
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class GuideStartCommand extends AbstractCommand {

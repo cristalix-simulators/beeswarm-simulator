@@ -7,22 +7,21 @@ import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.entity.Player;
+import org.matswuuu.AbstractManager;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.UserModTransfer;
-import org.matswuuu.utils.annotations.Manager;
 import ru.cristalix.core.i18n.I18n;
 import ru.cristalix.wada.Wada;
 import ru.cristalix.wada.module.dialog.IDialogModule;
 
 import java.util.ArrayList;
 
-@Manager
 @Singleton
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class QuestManager {
+public class QuestManager implements AbstractManager {
     IDialogModule dialogModule = Wada.get().getDialogModule();
     ItemManager itemManager;
 

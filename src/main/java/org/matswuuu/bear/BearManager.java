@@ -8,10 +8,10 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.apache.commons.io.FileUtils;
 import org.bukkit.entity.Player;
+import org.matswuuu.AbstractManager;
 import org.matswuuu.BeeSwarm;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.GsonUtility;
-import org.matswuuu.utils.annotations.Manager;
 import ru.cristalix.wada.Wada;
 
 import java.io.File;
@@ -19,11 +19,10 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
-@Manager
 @Singleton
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class BearManager {
+public class BearManager implements AbstractManager {
 
     Map<String, Bear> bears = new HashMap<>();
     QuestManager questManager;

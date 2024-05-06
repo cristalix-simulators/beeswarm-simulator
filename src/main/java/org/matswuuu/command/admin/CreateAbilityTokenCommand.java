@@ -11,11 +11,9 @@ import org.matswuuu.command.CommandHandler;
 import org.matswuuu.command.CommandPermission;
 import org.matswuuu.hive.bee.abilities.AbilityManager;
 import org.matswuuu.user.User;
-import org.matswuuu.utils.annotations.Manager;
 
 import java.util.concurrent.TimeUnit;
 
-@Manager
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class CreateAbilityTokenCommand extends AbstractUserCommand {

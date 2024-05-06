@@ -8,15 +8,14 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.matswuuu.AbstractManager;
 import org.matswuuu.event.token.UserCollectTokenEvent;
-import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.item.craftable.usable.boostitem.BoostItemManager;
 
-@Manager
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
-public class BoostManager implements Listener {
+public class BoostManager implements AbstractManager {
 
     BoostItemManager boostItemManager;
 

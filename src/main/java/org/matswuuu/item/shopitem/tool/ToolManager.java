@@ -13,10 +13,10 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.matswuuu.AbstractManager;
 import org.matswuuu.user.Equipment;
 import org.matswuuu.utils.Pair;
 import org.matswuuu.utils.UserModTransfer;
-import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.event.item.UserEquipShopItemEvent;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.user.Stats;
@@ -27,11 +27,10 @@ import ru.cristalix.wada.util.ModTransfer;
 
 import java.util.*;
 
-@Manager
 @Singleton
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class ToolManager implements Listener {
+public class ToolManager implements AbstractManager {
 
     Map<UUID, Pair<Long, Boolean>> active = new HashMap<>();
     UserManager userManager;

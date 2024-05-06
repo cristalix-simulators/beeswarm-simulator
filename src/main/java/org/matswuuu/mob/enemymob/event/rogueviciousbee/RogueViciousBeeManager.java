@@ -9,9 +9,8 @@ import lombok.val;
 import net.md_5.bungee.api.chat.TranslatableComponent;
 import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
-import org.bukkit.event.player.PlayerJoinEvent;
+import org.matswuuu.AbstractManager;
 import org.matswuuu.event.DayTimeChangeEvent;
 import org.matswuuu.event.mob.EventMobDefeatedEvent;
 import org.matswuuu.event.token.UserCollectTokenEvent;
@@ -20,17 +19,15 @@ import org.matswuuu.mob.enemymob.event.EventMobManager;
 import org.matswuuu.token.TokenManager;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.UserModTransfer;
-import org.matswuuu.utils.annotations.Manager;
 import ru.cristalix.wada.util.ModTransfer;
 
 import java.util.*;
 
 import static java.lang.StringTemplate.STR;
 
-@Manager
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class RogueViciousBeeManager implements Listener {
+public class RogueViciousBeeManager implements AbstractManager {
 
     Map<String, int[]> reward = new HashMap<>();
     int giftedBonus;

@@ -10,12 +10,11 @@ import org.bukkit.Location;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.matswuuu.AbstractManager;
 import org.matswuuu.event.token.UserCollectTokenEvent;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.UserModTransfer;
-import org.matswuuu.utils.Utils;
-import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.utils.annotations.RepeatingTask;
 
 import java.util.HashMap;
@@ -23,10 +22,9 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.UUID;
 
-@Manager
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class TokenManager implements Listener {
+public class TokenManager implements AbstractManager {
 
     Map<UUID, AbstractToken> active = new HashMap<>();
 

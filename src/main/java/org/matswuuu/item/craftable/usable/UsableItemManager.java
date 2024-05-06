@@ -5,15 +5,14 @@ import com.google.inject.Singleton;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import org.matswuuu.AbstractManager;
 import org.matswuuu.utils.UserModTransfer;
-import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.event.item.UserActivatesUsableItemEvent;
 import org.matswuuu.item.ItemManager;
 
-@Manager
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class UsableItemManager {
+public class UsableItemManager implements AbstractManager {
 
     @Inject
     public UsableItemManager(ItemManager itemManager) {

@@ -9,13 +9,11 @@ import lombok.val;
 import org.bukkit.Bukkit;
 import org.bukkit.event.Listener;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.matswuuu.AbstractManager;
 import org.matswuuu.BeeSwarm;
-import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import org.reflections.Reflections;
 
-import java.io.IOException;
-import java.lang.reflect.InvocationTargetException;
 import java.util.Arrays;
 
 @Getter
@@ -32,16 +30,15 @@ public class GuiceInjector {
 
         val pm = Bukkit.getPluginManager();
 
-        val types = reflections.getTypesAnnotatedWith(Manager.class);
-        try {
-            for (val c : types) {
-                Bukkit.getLogger().info("§bguice initialization: " + c);
+        val types = reflections.getSubTypesOf(AbstractManager.class);
+        for (val c : types) {
+            try {
+                Bukkit.getLogger().info("§bguice preinitialization: " + c);
 
                 val manager = injector.getInstance(c);
-                val interfaces = Arrays.asList(c.getInterfaces());
+                manager.initialize();
 
-                if (interfaces.contains(Listener.class))
-                    pm.registerEvents((Listener) manager, beeSwarm);
+                pm.registerEvents(manager, beeSwarm);
 
                 val innerClasses = c.getDeclaredClasses();
                 for (val innerC : innerClasses) {
@@ -51,17 +48,19 @@ public class GuiceInjector {
                     val runnable = (BukkitRunnable) innerC.getDeclaredConstructor(c).newInstance(manager);
                     runnable.runTaskTimer(beeSwarm, task.delay(), task.period());
                 }
+            } catch (Exception e) {
+                throw new RuntimeException(e);
             }
-        } catch (Exception e) {
-            throw new RuntimeException(e);
         }
     }
 
     private class Module extends AbstractModule {
+
         @Override
         protected void configure() {
             bind(BeeSwarm.class).toInstance(beeSwarm);
         }
+
     }
 
 }

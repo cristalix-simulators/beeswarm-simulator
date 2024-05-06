@@ -12,6 +12,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.matswuuu.AbstractManager;
 import org.matswuuu.event.mob.EventMobDefeatedEvent;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.item.ItemManager;
@@ -19,15 +20,13 @@ import org.matswuuu.mob.enemymob.EnemyMobManager;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.UserModTransfer;
 import org.matswuuu.utils.Utils;
-import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.utils.annotations.RepeatingTask;
 
 import java.util.*;
 
-@Manager
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class EventMobManager implements Listener {
+public class EventMobManager implements AbstractManager {
 
     Map<UUID, EventMob> eventMobs = new HashMap<>();
     ItemManager itemManager;

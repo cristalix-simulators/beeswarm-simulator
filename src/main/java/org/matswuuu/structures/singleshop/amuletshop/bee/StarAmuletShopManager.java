@@ -8,17 +8,16 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.matswuuu.AbstractManager;
 import org.matswuuu.utils.Utils;
-import org.matswuuu.utils.annotations.Manager;
 import org.matswuuu.event.structure.UserPressStructureEvent;
 import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.item.amulet.AmuletManager;
 
-@Manager
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
-public final class StarAmuletShopManager implements Listener {
+public final class StarAmuletShopManager implements AbstractManager {
     AmuletManager amuletManager;
 
     @EventHandler

@@ -8,15 +8,14 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.matswuuu.AbstractManager;
 import org.matswuuu.event.token.UserCollectTokenEvent;
 import org.matswuuu.utils.UserModTransfer;
-import org.matswuuu.utils.annotations.Manager;
 
-@Manager
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
-public class TokenLinkManager implements Listener {
+public class TokenLinkManager implements AbstractManager {
 
     @EventHandler
     public void onPlayerCollectToken(UserCollectTokenEvent event) {
