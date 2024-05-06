@@ -8,8 +8,7 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
-import org.bukkit.event.Listener;
-import org.matswuuu.AbstractManager;
+import org.matswuuu.injection.Manager;
 import org.matswuuu.BeeSwarm;
 import org.matswuuu.event.token.UserCollectTokenEvent;
 import org.matswuuu.field.Field;
@@ -21,7 +20,7 @@ import org.matswuuu.utils.UserModTransfer;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
-public class BeamStormManager implements AbstractManager {
+public class BeamStormManager implements Manager {
 
     BeeSwarm beeSwarm;
     FieldManager fieldManager;

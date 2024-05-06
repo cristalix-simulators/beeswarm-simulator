@@ -7,8 +7,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.event.EventHandler;
-import org.bukkit.event.Listener;
-import org.matswuuu.AbstractManager;
+import org.matswuuu.injection.Manager;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.event.structure.UserPressStructureEvent;
 import org.matswuuu.item.ItemManager;
@@ -18,7 +17,7 @@ import org.matswuuu.user.User;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
-public class InstantConverterManager implements AbstractManager {
+public class InstantConverterManager implements Manager {
 
     ItemManager itemManager;
 

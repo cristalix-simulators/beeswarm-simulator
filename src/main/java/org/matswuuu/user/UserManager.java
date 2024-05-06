@@ -4,6 +4,7 @@ import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
 import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import net.diamondden.api.AsyncPlayerJoinEvent;
@@ -17,7 +18,7 @@ import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.player.PlayerDropItemEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.scheduler.BukkitRunnable;
-import org.matswuuu.AbstractManager;
+import org.matswuuu.injection.Manager;
 import org.matswuuu.BeeSwarm;
 import org.matswuuu.item.InventoryItem;
 import org.matswuuu.item.ItemManager;
@@ -37,7 +38,8 @@ import java.util.Random;
 @Singleton
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public final class UserManager implements AbstractManager {
+@RequiredArgsConstructor(onConstructor_ = @__(@Inject))
+public final class UserManager implements Manager {
 
     BeeSwarm beeSwarm;
     WorldsManager worldsManager;
@@ -45,14 +47,8 @@ public final class UserManager implements AbstractManager {
     FieldMobManager fieldMobManager;
     BadgeManager badgeManager;
 
-    @Inject
-    public UserManager(BeeSwarm beeSwarm, WorldsManager worldsManager, ItemManager itemManager, FieldMobManager fieldMobManager, BadgeManager badgeManager) {
-        this.beeSwarm = beeSwarm;
-        this.worldsManager = worldsManager;
-        this.itemManager = itemManager;
-        this.fieldMobManager = fieldMobManager;
-        this.badgeManager = badgeManager;
-
+    @Override
+    public void initialize() {
         UserModTransfer.registerPlayerChannel("bss:loaded", (p, _) ->
                 UserModTransfer.removePlayerFromQueue(p));
     }

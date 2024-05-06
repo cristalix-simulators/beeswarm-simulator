@@ -4,17 +4,17 @@ import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
 import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import me.func.mod.Anime;
 import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.EntityType;
 import org.bukkit.event.EventHandler;
-import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerArmorStandManipulateEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.scheduler.BukkitRunnable;
-import org.matswuuu.AbstractManager;
+import org.matswuuu.injection.Manager;
 import org.matswuuu.BeeSwarm;
 import org.matswuuu.user.Equipment;
 import org.matswuuu.utils.UserModTransfer;
@@ -31,25 +31,23 @@ import java.util.*;
 @Getter
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class SprinklerManager implements AbstractManager {
+@RequiredArgsConstructor(onConstructor_ = @__(@Inject))
+public class SprinklerManager implements Manager {
 
+    Map<Sprinkler, Map<UUID, List<SprinklerData>>> active = new HashMap<>();
     BeeSwarm beeSwarm;
     UserManager userManager;
     ItemManager itemManager;
     FieldManager fieldManager;
-    Map<Sprinkler, Map<UUID, List<SprinklerData>>> active = new HashMap<>();
 
-    @Inject
-    public SprinklerManager(BeeSwarm beeSwarm, UserManager userManager,
-                            ItemManager itemManager, FieldManager fieldManager) {
-        this.beeSwarm = beeSwarm;
-        this.userManager = userManager;
-        this.itemManager = itemManager;
-        this.fieldManager = fieldManager;
-
+    @Override
+    public void initialize() {
+        System.out.println("!@#!@#!@#!@#");
         List<Sprinkler> sprinklers = itemManager.getItems(Sprinkler.class);
         for (val s : sprinklers)
             active.put(s, new HashMap<>());
+
+        System.out.println(active);
 
         UserModTransfer.registerUserChannel("bss:place_sprinkler", (u, _) -> use(u));
     }
@@ -60,15 +58,15 @@ public class SprinklerManager implements AbstractManager {
         val sprinkler = (Sprinkler) user.getEquipment().get(Equipment.SPRINKLER);
 
         if (sprinkler == null) {
-            Anime.killboardMessage(player, "beeswarm.sprinkler.nosprinkler");
+            Utils.sendMessage(user, "beeswarm.sprinkler.nosprinkler");
             return;
         }
-
+        
         val block = player.getLocation().getBlock();
         val fb = fieldManager.getFlowerBlock(block.getRelative(0, -1, 0));
 
         if (fb == null) {
-            Anime.killboardMessage(player, "beeswarm.field.notification");
+            Utils.sendMessage(user, "beeswarm.field.notification");
             return;
         }
 
@@ -81,7 +79,7 @@ public class SprinklerManager implements AbstractManager {
             val loc2 = block.getLocation();
 
             if (loc1.getWorld().equals(loc2.getWorld()) && loc1.distanceSquared(loc2) < 49) {
-                Anime.killboardMessage(player, "beeswarm.sprinkler.tooclose");
+                Utils.sendMessage(user, "beeswarm.sprinkler.tooclose");
                 return;
             }
         }
@@ -89,7 +87,7 @@ public class SprinklerManager implements AbstractManager {
         if (list.size() == sprinkler.getCount())
             remove(sprinkler, list.getFirst(), user);
 
-        Anime.killboardMessage(player, "beeswarm.sprinkler.success");
+        Utils.sendMessage(user, "beeswarm.sprinkler.success");
 
         val texture = Utils.getTexturedItemStack(sprinkler.getName());
         val entityLoc = block.getLocation().clone().subtract(0, 1, 0);

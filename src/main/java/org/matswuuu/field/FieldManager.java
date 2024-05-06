@@ -8,12 +8,10 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import me.func.mod.Anime;
-import net.minecraft.server.v1_12_R1.BlockPosition;
 import org.bukkit.Location;
 import org.bukkit.block.Block;
-import org.bukkit.craftbukkit.v1_12_R1.CraftWorld;
 import org.bukkit.scheduler.BukkitRunnable;
-import org.matswuuu.AbstractManager;
+import org.matswuuu.injection.Manager;
 import org.matswuuu.bear.Quest;
 import org.matswuuu.event.player.UserCollectPollenEvent;
 import org.matswuuu.utils.annotations.RepeatingTask;
@@ -21,7 +19,6 @@ import org.matswuuu.structures.WorldsManager;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.GsonUtility;
-import org.matswuuu.utils.Utils;
 
 import java.util.*;
 
@@ -31,15 +28,13 @@ import static org.matswuuu.bear.Quest.Requirement.*;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public final class FieldManager implements AbstractManager {
+public final class FieldManager implements Manager {
 
     Map<String, Field> fields = new HashMap<>();
     WorldsManager worldsManager;
 
     @Override
     public void initialize() {
-        AbstractManager.super.initialize();
-
         List<Field> fieldsList = GsonUtility.getGsonList("fields.json");
         for (val field : fieldsList)
             fields.put(field.getName(), field);

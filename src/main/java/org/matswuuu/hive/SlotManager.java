@@ -3,6 +3,7 @@ package org.matswuuu.hive;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import net.minecraft.server.v1_12_R1.NBTTagCompound;
@@ -15,7 +16,7 @@ import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.inventory.ItemStack;
-import org.matswuuu.AbstractManager;
+import org.matswuuu.injection.Manager;
 import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.item.base.jelly.Jelly;
 import org.matswuuu.utils.GsonUtility;
@@ -26,7 +27,6 @@ import org.matswuuu.item.ItemManager;
 import org.matswuuu.item.base.egg.Egg;
 import org.matswuuu.item.base.egg.EggManager;
 import org.matswuuu.item.base.treat.Treat;
-import org.matswuuu.structures.WorldsManager;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.Utils;
 import ru.cristalix.core.item.ItemModifier;
@@ -35,20 +35,16 @@ import java.util.*;
 
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public final class SlotManager implements AbstractManager {
+@RequiredArgsConstructor(onConstructor_ = @__(@Inject))
+public final class SlotManager implements Manager {
 
     List<Pair<Location, Integer>> hiveBlocks = new ArrayList<>();
     ItemManager itemManager;
     BeeManager beeManager;
     EggManager eggManager;
 
-    @Inject
-    public SlotManager(WorldsManager worldsManager, ItemManager itemManager,
-                       BeeManager beeManager, EggManager eggManager) {
-        this.itemManager = itemManager;
-        this.beeManager = beeManager;
-        this.eggManager = eggManager;
-
+    @Override
+    public void initialize() {
         val array = GsonUtility.getGsonArray("hive/slots.json");
         for (val j : array) {
             val obj = j.getAsJsonObject();
@@ -106,7 +102,7 @@ public final class SlotManager implements AbstractManager {
                     .writeInt(bee.getProductionAmount())
                     .writeInt(bee.getLevel())
                     .writeLong(bee.getBond())
-                    .writeLong(beeManager.getLEVEL_BOND().higherKey(bee.getBond()))
+                    .writeLong(beeManager.getBondPerLevel().higherKey(bee.getBond()))
                     .writeBoolean(bee.isGifted())
                     .send("bss:open_slot", user);
     }
@@ -119,7 +115,7 @@ public final class SlotManager implements AbstractManager {
         val item = itemManager.getItem(name);
 
         val userItems = user.getItems();
-        if (!userItems.containsKey(item) || (userItems.get(item) <= amount)) {
+        if (!userItems.containsKey(item) || (userItems.get(item) < amount)) {
             Utils.logCheater(user.getPlayer(), "hive slot use item");
             return;
         }

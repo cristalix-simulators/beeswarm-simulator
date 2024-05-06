@@ -2,16 +2,18 @@ package org.matswuuu.mob;
 
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
+import lombok.RequiredArgsConstructor;
 import lombok.val;
-import org.matswuuu.AbstractManager;
+import org.matswuuu.injection.Manager;
 import org.matswuuu.event.mob.UserIntersectEntityBBEvent;
 import org.matswuuu.utils.UserModTransfer;
 
 @Singleton
-public class MobManager implements AbstractManager {
+@RequiredArgsConstructor(onConstructor_ = @__(@Inject))
+public class MobManager implements Manager {
 
-    @Inject
-    public MobManager() {
+    @Override
+    public void initialize() {
         UserModTransfer.registerUserChannel("bss:bb_intersects", (u, data) -> {
             val uuid = data.readUUID();
             val state = data.readBoolean();

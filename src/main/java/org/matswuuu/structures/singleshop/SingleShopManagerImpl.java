@@ -3,19 +3,20 @@ package org.matswuuu.structures.singleshop;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import org.bukkit.event.Listener;
-import org.matswuuu.AbstractManager;
+import org.matswuuu.injection.Manager;
 import org.matswuuu.event.shop.UserSingleShopBuyEvent;
 import org.matswuuu.utils.UserModTransfer;
 
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class SingleShopManagerImpl implements AbstractManager {
+@RequiredArgsConstructor(onConstructor_ = @__(@Inject))
+public class SingleShopManagerImpl implements Manager {
 
-    @Inject
-    public SingleShopManagerImpl() {
+    @Override
+    public void initialize() {
         UserModTransfer.registerUserChannel("bss:singleshop_buy", (u, data) -> {
             val name = data.readString();
             new UserSingleShopBuyEvent(u, name).callEvent();

@@ -16,7 +16,7 @@ import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitRunnable;
-import org.matswuuu.AbstractManager;
+import org.matswuuu.injection.Manager;
 import org.matswuuu.event.mob.UserDefeatEnemyMobEvent;
 import org.matswuuu.event.player.UserCollectPollenEvent;
 import org.matswuuu.event.mob.EnemyMobAttackUserEvent;
@@ -41,7 +41,7 @@ import java.util.*;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public class AntChallengeManager  {
+public class AntChallengeManager implements Manager {
 
     Map<int[], int[]> doors = new HashMap<>();
     Map<Integer, Map<JsonObject, Integer>> antPerRound = new HashMap<>();
@@ -56,41 +56,39 @@ public class AntChallengeManager  {
     @NonFinal
     Field antField;
 
-//    @Override
-//    public void initialize() {
-//        AbstractManager.super.initialize();
-//
-//        antField = fieldManager.getField("ant");
-//
-//        GsonUtility.loadCacheJson("mob/enemymob/ant.json");
-//
-//        val configObject = GsonUtility.readJsonObject("challenge/ant/antChallenge.json");
-//        for (val j : configObject.get("waves").getAsJsonArray()) {
-//            val jsonObject = j.getAsJsonObject();
-//            val round = jsonObject.get("every").getAsInt();
-//            val ants = new HashMap<JsonObject, Integer>();
-//
-//            for (val e : jsonObject.get("ants").getAsJsonObject().entrySet())
-//                ants.put(GsonUtility.getJsonCache().get(e.getKey()).getFirst(), e.getValue().getAsInt());
-//
-//            antPerRound.put(round, ants);
-//        }
-//
-//        for (val e : configObject.get("rewards").getAsJsonObject().entrySet())
-//            rewards.put(e.getValue().getAsInt(), e.getKey());
-//
-//        for (val j : configObject.get("doors").getAsJsonArray()) {
-//            val obj = j.getAsJsonObject();
-//
-//            val first = GsonUtility.getGson(obj.get("first").getAsJsonArray(), int[].class);
-//            val opposite = GsonUtility.getGson(obj.get("opposite").getAsJsonArray(), int[].class);
-//
-//            doors.put(first, opposite);
-//        }
-//
-//        UserModTransfer.registerUserChannel("bss:ant_end", this::end);
-//        UserModTransfer.registerUserChannel("bss:lawnmower_arrive", this::lawnmowerArrive);
-//    }
+    @Override
+    public void initialize() {
+        antField = fieldManager.getField("ant");
+
+        GsonUtility.loadCacheJson("mob/enemymob/ant.json");
+
+        val configObject = GsonUtility.readJsonObject("challenge/ant/antChallenge.json");
+        for (val j : configObject.get("waves").getAsJsonArray()) {
+            val jsonObject = j.getAsJsonObject();
+            val round = jsonObject.get("every").getAsInt();
+            val ants = new HashMap<JsonObject, Integer>();
+
+            for (val e : jsonObject.get("ants").getAsJsonObject().entrySet())
+                ants.put(GsonUtility.getJsonCache().get(e.getKey()).getFirst(), e.getValue().getAsInt());
+
+            antPerRound.put(round, ants);
+        }
+
+        for (val e : configObject.get("rewards").getAsJsonObject().entrySet())
+            rewards.put(e.getValue().getAsInt(), e.getKey());
+
+        for (val j : configObject.get("doors").getAsJsonArray()) {
+            val obj = j.getAsJsonObject();
+
+            val first = GsonUtility.getGson(obj.get("first").getAsJsonArray(), int[].class);
+            val opposite = GsonUtility.getGson(obj.get("opposite").getAsJsonArray(), int[].class);
+
+            doors.put(first, opposite);
+        }
+
+        UserModTransfer.registerUserChannel("bss:ant_end", this::end);
+        UserModTransfer.registerUserChannel("bss:lawnmower_arrive", this::lawnmowerArrive);
+    }
 
     @EventHandler
     public void onPlayerJoin(PlayerJoinEvent event) {
@@ -149,8 +147,7 @@ public class AntChallengeManager  {
             container.setCollected(0);
 
             startNewRound(user);
-        } else
-            container.setCollected((long) (collected + pollen));
+        } else container.setCollected((long) (collected + pollen));
     }
 
     @EventHandler

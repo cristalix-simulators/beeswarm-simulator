@@ -7,8 +7,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.event.EventHandler;
-import org.bukkit.event.Listener;
-import org.matswuuu.AbstractManager;
+import org.matswuuu.injection.Manager;
 import org.matswuuu.event.item.UserActivatesUsableItemEvent;
 import org.matswuuu.field.Field;
 import org.matswuuu.field.FieldManager;
@@ -19,7 +18,7 @@ import java.util.Random;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
-public final class DiceItemManager implements AbstractManager {
+public final class DiceItemManager implements Manager {
 
     FieldManager fieldManager;
     FieldEffectManager fieldEffectManager;

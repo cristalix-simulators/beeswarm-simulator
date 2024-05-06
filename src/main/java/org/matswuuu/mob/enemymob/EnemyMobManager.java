@@ -4,43 +4,55 @@ import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
 import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.entity.EntityDamageEvent;
-import org.matswuuu.AbstractManager;
+import org.matswuuu.injection.Manager;
 import org.matswuuu.event.mob.EnemyMobAttackUserEvent;
 import org.matswuuu.event.mob.EnemyMobKillUserEvent;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.item.ItemManager;
-import org.matswuuu.mob.enemymob.event.EventMobManager;
+import org.matswuuu.mob.enemymob.event.EventMob;
 import org.matswuuu.structures.WorldsManager;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.UserModTransfer;
 import org.matswuuu.utils.Utils;
 
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
+
 @Singleton
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class EnemyMobManager implements AbstractManager {
+@RequiredArgsConstructor(onConstructor_ = @__(@Inject))
+public class EnemyMobManager implements Manager {
 
+    Map<UUID, EventMob> eventMobs = new HashMap<>();
     WorldsManager worldsManager;
     ItemManager itemManager;
     FieldManager fieldManager;
-    EventMobManager eventMobManager;
 
-    @Inject
-    public EnemyMobManager(WorldsManager worldsManager, ItemManager itemManager,
-                           FieldManager fieldManager, EventMobManager eventMobManager) {
-        this.worldsManager = worldsManager;
-        this.itemManager = itemManager;
-        this.fieldManager = fieldManager;
-        this.eventMobManager = eventMobManager;
-
+    @Override
+    public void initialize() {
         UserModTransfer.registerPlayerChannel("bss:mobattack_player", this::mobAttackPlayer);
         UserModTransfer.registerUserChannel("bss:rem_target_mob", this::removeTargetMob);
+    }
+
+    public EventMob getEventMob(UUID uuid) {
+        return eventMobs.get(uuid);
+    }
+
+    public void addEventMob(EventMob mob) {
+        eventMobs.put(mob.getUuid(), mob);
+    }
+
+    public void removeEventMob(EventMob mob) {
+        eventMobs.remove(mob.getUuid());
     }
 
     public void addTargetMob(User user, EnemyMob mob) {
@@ -66,7 +78,7 @@ public class EnemyMobManager implements AbstractManager {
     private void mobAttackPlayer(Player player, UserModTransfer data) {
         User user = player.getBungeePlayer();
         val uuid = data.readUUID();
-        val mob = user.getMobs().getOrDefault(uuid, eventMobManager.getMob(uuid));
+        val mob = user.getMobs().getOrDefault(uuid, getEventMob(uuid));
 
         user.damage(mob.getDamage());
         if (player.getHealth() < 2)

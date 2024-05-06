@@ -5,7 +5,6 @@ import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
-import lombok.experimental.NonFinal;
 import net.minecraft.server.v1_12_R1.BlockPosition;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -87,8 +86,11 @@ public class Field {
             int[] pos2 = context.deserialize(
                     jsonObject.get("pos2").getAsJsonArray(), int[].class);
             val value = jsonObject.get("value").getAsInt();
-            val colors = new TreeMap<Double, FlowerColor>();
             val colorsJson = jsonObject.get("colors").getAsJsonObject().entrySet();
+
+            val colors = new TreeMap<Double, FlowerColor>();
+            for (val e : colorsJson)
+                colors.put(e.getValue().getAsDouble(), FlowerColor.valueOf(e.getKey()));
 
             val loc1 = new Location(world, pos1[0], pos1[1], pos1[2]);
             val loc2 = new Location(world, pos2[0], pos2[1], pos2[2]);

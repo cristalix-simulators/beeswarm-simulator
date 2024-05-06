@@ -4,10 +4,11 @@ import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
 import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.entity.Player;
-import org.matswuuu.AbstractManager;
+import org.matswuuu.injection.Manager;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.GsonUtility;
@@ -21,14 +22,14 @@ import java.util.ArrayList;
 @Singleton
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class QuestManager implements AbstractManager {
+@RequiredArgsConstructor(onConstructor_ = @__(@Inject))
+public class QuestManager implements Manager {
+
     IDialogModule dialogModule = Wada.get().getDialogModule();
     ItemManager itemManager;
 
-    @Inject
-    public QuestManager(ItemManager itemManager) {
-        this.itemManager = itemManager;
-
+    @Override
+    public void initialize() {
         UserModTransfer.registerUserChannel("bss:request_quests", this::updateQuests);
     }
 

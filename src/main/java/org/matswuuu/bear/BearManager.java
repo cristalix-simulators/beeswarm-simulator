@@ -4,11 +4,12 @@ import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
 import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.apache.commons.io.FileUtils;
 import org.bukkit.entity.Player;
-import org.matswuuu.AbstractManager;
+import org.matswuuu.injection.Manager;
 import org.matswuuu.BeeSwarm;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.GsonUtility;
@@ -22,15 +23,14 @@ import java.util.Map;
 @Singleton
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class BearManager implements AbstractManager {
+@RequiredArgsConstructor(onConstructor_ = @__(@Inject))
+public class BearManager implements Manager {
 
     Map<String, Bear> bears = new HashMap<>();
     QuestManager questManager;
 
-    @Inject
-    public BearManager(QuestManager questManager) {
-        this.questManager = questManager;
-
+    @Override
+    public void initialize() {
         val files = FileUtils.listFiles(new File(BeeSwarm.CONFIG_PATH, "bear"), new String[]{"json"}, true);
         for (val file : files) {
             val gson = GsonUtility.getGson(file, Bear.class);

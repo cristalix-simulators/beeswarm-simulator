@@ -7,8 +7,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.event.EventHandler;
-import org.bukkit.event.Listener;
-import org.matswuuu.AbstractManager;
+import org.matswuuu.injection.Manager;
 import org.matswuuu.item.craftable.usable.fieldboost.FieldBoostItem;
 import org.matswuuu.item.craftable.usable.fieldboost.FieldEffectManager;
 import org.matswuuu.event.structure.UserPressStructureEvent;
@@ -20,7 +19,7 @@ import java.util.Random;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
-public class BoosterManager implements AbstractManager {
+public class BoosterManager implements Manager {
 
     FieldManager fieldManager;
     FieldEffectManager fieldEffectManager;

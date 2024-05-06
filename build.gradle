@@ -21,21 +21,16 @@ dependencies {
     implementation 'gg.cristalix.visual-driver:api:3.7.56'
 
     implementation 'org.reflections:reflections:0.10.2'
-    implementation 'com.google.guava:guava:33.0.0-jre'
+    implementation 'com.google.guava:guava:33.2.0-jre'
     implementation 'com.google.code.gson:gson:2.10.1'
     implementation 'com.google.inject:guice:5.1.0'
-    implementation 'commons-io:commons-io:2.15.1'
+    implementation 'commons-io:commons-io:2.16.1'
 
     compileOnly 'net.diamondden:diamondpaper:1.0.13'
     compileOnly 'ru.cristalix.core:bukkit-api:1.2.2'
 
     compileOnly 'org.projectlombok:lombok:1.18.30'
     annotationProcessor 'org.projectlombok:lombok:1.18.30'
-}
-
-configurations.configureEach {
-    resolutionStrategy.cacheChangingModulesFor 0, 'seconds'
-    resolutionStrategy.cacheDynamicVersionsFor 0, 'seconds'
 }
 
 jar {

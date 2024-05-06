@@ -7,7 +7,6 @@ import lombok.val;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
-import org.matswuuu.AbstractManager;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -16,7 +15,7 @@ import java.util.concurrent.TimeUnit;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public abstract class AbstractCommand extends Command implements AbstractManager {
+public abstract class AbstractCommand extends Command {
 
     Map<UUID, Long> active = new HashMap<>();
     long cooldown;

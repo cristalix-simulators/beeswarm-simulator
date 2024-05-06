@@ -8,8 +8,7 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.Location;
 import org.bukkit.event.EventHandler;
-import org.bukkit.event.Listener;
-import org.matswuuu.AbstractManager;
+import org.matswuuu.injection.Manager;
 import org.matswuuu.event.item.UserActivatesUsableItemEvent;
 import org.matswuuu.event.item.RepeatableUsableItemActivatesEvent;
 import org.matswuuu.field.FieldManager;
@@ -19,7 +18,7 @@ import org.matswuuu.utils.Utils;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
-public final class GooManager implements AbstractManager {
+public final class GooManager implements Manager {
 
     FieldManager fieldManager;
 

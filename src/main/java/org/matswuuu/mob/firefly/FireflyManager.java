@@ -3,15 +3,14 @@ package org.matswuuu.mob.firefly;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import lombok.experimental.NonFinal;
 import lombok.val;
 import net.minecraft.server.v1_12_R1.NBTTagCompound;
 import org.bukkit.Material;
 import org.bukkit.event.EventHandler;
-import org.bukkit.event.Listener;
 import org.bukkit.inventory.ItemStack;
-import org.matswuuu.AbstractManager;
+import org.matswuuu.injection.Manager;
 import org.matswuuu.event.DayTimeChangeEvent;
 import org.matswuuu.event.mob.UserIntersectEntityBBEvent;
 import org.matswuuu.field.Field;
@@ -26,24 +25,21 @@ import ru.cristalix.wada.util.ModTransfer;
 import java.util.*;
 
 @Singleton
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class FireflyManager implements AbstractManager {
+@FieldDefaults(level = AccessLevel.PRIVATE)
+@RequiredArgsConstructor(onConstructor_ = @__(@Inject))
+public class FireflyManager implements Manager {
 
-    Set<UUID> fireflies = new HashSet<>();
-    ItemManager itemManager;
-    FieldManager fieldManager;
+    final Set<UUID> fireflies = new HashSet<>();
+    final ItemManager itemManager;
+    final FieldManager fieldManager;
+
     int amount;
     String[] fields;
     Map<String, Integer> itemReward;
-
-    @NonFinal
     Field currentField;
 
-    @Inject
-    public FireflyManager(ItemManager itemManager, FieldManager fieldManager) {
-        this.itemManager = itemManager;
-        this.fieldManager = fieldManager;
-
+    @Override
+    public void initialize() {
         val jsonObject = GsonUtility.readJsonObject("challenge/firefly.json");
         amount = jsonObject.get("amount").getAsInt();
         fields = GsonUtility.getGson(jsonObject.get("fields"), String[].class);

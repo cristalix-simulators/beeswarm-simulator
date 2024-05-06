@@ -7,8 +7,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.event.EventHandler;
-import org.bukkit.event.Listener;
-import org.matswuuu.AbstractManager;
+import org.matswuuu.injection.Manager;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.event.item.UserActivatesUsableItemEvent;
 import org.matswuuu.field.FieldManager;
@@ -17,7 +16,7 @@ import org.matswuuu.item.craftable.usable.fieldboost.FieldEffectManager;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
-public class GlitterManager implements AbstractManager {
+public class GlitterManager implements Manager {
 
     FieldManager fieldManager;
     FieldEffectManager fieldEffectManager;

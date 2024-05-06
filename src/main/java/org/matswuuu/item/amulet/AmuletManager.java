@@ -6,10 +6,11 @@ import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
 import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.apache.commons.io.FileUtils;
-import org.matswuuu.AbstractManager;
+import org.matswuuu.injection.Manager;
 import org.matswuuu.BeeSwarm;
 import org.matswuuu.utils.UserModTransfer;
 import org.matswuuu.utils.Utils;
@@ -26,20 +27,17 @@ import java.util.concurrent.TimeUnit;
 @Singleton
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public final class AmuletManager implements AbstractManager {
-
-    UserManager userManager;
-    ItemManager itemManager;
+@RequiredArgsConstructor(onConstructor_ = @__(@Inject))
+public final class AmuletManager implements Manager {
 
     Cache<UUID, Amulet> newAmuletsCache = CacheBuilder.newBuilder()
             .expireAfterWrite(300, TimeUnit.SECONDS)
             .build();
+    UserManager userManager;
+    ItemManager itemManager;
 
-    @Inject
-    public AmuletManager(UserManager userManager, ItemManager itemManager) {
-        this.userManager = userManager;
-        this.itemManager = itemManager;
-
+    @Override
+    public void initialize() {
         val files = FileUtils.listFiles(new File(BeeSwarm.CONFIG_PATH, "item/amulet"), new String[]{"json"}, true);
         for (val file : files)
             GsonUtility.loadCacheJson(file);

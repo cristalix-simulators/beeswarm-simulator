@@ -3,14 +3,14 @@ package org.matswuuu.token;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.event.EventHandler;
-import org.bukkit.event.Listener;
 import org.bukkit.scheduler.BukkitRunnable;
-import org.matswuuu.AbstractManager;
+import org.matswuuu.injection.Manager;
 import org.matswuuu.event.token.UserCollectTokenEvent;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.user.User;
@@ -24,12 +24,14 @@ import java.util.UUID;
 
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class TokenManager implements AbstractManager {
+@RequiredArgsConstructor(onConstructor_ = @__(@Inject))
+public class TokenManager implements Manager {
 
     Map<UUID, AbstractToken> active = new HashMap<>();
+    FieldManager fieldManager;
 
-    @Inject
-    public TokenManager(FieldManager fieldManager) {
+    @Override
+    public void initialize() {
         UserModTransfer.registerUserChannel("bss:collect_token", (u, data) -> {
             val tokenUuid = data.readUUID();
             val token = active.get(tokenUuid);

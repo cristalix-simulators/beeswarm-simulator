@@ -8,14 +8,13 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
-import org.bukkit.event.Listener;
-import org.matswuuu.AbstractManager;
+import org.matswuuu.injection.Manager;
 import org.matswuuu.event.item.UserActivatesUsableItemEvent;
 
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
-public final class NightBellManager implements AbstractManager {
+public final class NightBellManager implements Manager {
 
     @EventHandler
     public void onPlayerActivateUsableItem(UserActivatesUsableItemEvent event) {

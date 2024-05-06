@@ -5,13 +5,14 @@ import com.google.gson.reflect.TypeToken;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 import lombok.val;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
-import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
-import org.matswuuu.AbstractManager;
+import org.matswuuu.injection.Manager;
 import org.matswuuu.event.item.UserEquipShopItemEvent;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.item.shopitem.ShopItem;
@@ -28,7 +29,8 @@ import java.util.*;
 
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class GuideManager implements AbstractManager {
+@RequiredArgsConstructor(onConstructor_ = @__(@Inject))
+public class GuideManager implements Manager {
 
     Set<UUID> active = new HashSet<>();
     List<PathArrow> paths = new ArrayList<>();
@@ -36,13 +38,13 @@ public class GuideManager implements AbstractManager {
 
     ItemManager itemManager;
 
+    @NonFinal
     List<String> kitStart;
+    @NonFinal
     PathArrow firstNpcPath;
 
-    @Inject
-    public GuideManager(ItemManager itemManager) {
-        this.itemManager = itemManager;
-
+    @Override
+    public void initialize() {
         val json = GsonUtility.readJsonObject("guide.json");
         kitStart = GsonUtility.getGsonList(json.get("kitStart"),
                 new TypeToken<List<String>>(){}.getType());

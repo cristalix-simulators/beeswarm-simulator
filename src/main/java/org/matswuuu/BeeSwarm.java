@@ -4,7 +4,7 @@ import lombok.val;
 import me.func.mod.Anime;
 import me.func.mod.Kit;
 import org.bukkit.plugin.java.JavaPlugin;
-import org.matswuuu.utils.GuiceInjector;
+import org.matswuuu.injection.GuiceInjector;
 import ru.cristalix.core.realm.IRealmService;
 import ru.cristalix.core.realm.RealmStatus;
 import ru.cristalix.wada.Wada;

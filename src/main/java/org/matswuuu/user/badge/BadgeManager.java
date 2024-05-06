@@ -3,13 +3,13 @@ package org.matswuuu.user.badge;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
-import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
-import org.matswuuu.AbstractManager;
+import org.matswuuu.injection.Manager;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.GsonUtility;
@@ -20,15 +20,14 @@ import java.util.*;
 
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class BadgeManager implements AbstractManager {
+@RequiredArgsConstructor(onConstructor_ = @__(@Inject))
+public class BadgeManager implements Manager {
 
     Map<String, Badge> badges = new HashMap<>();
     ItemManager itemManager;
 
-    @Inject
-    public BadgeManager(ItemManager itemManager) {
-        this.itemManager = itemManager;
-
+    @Override
+    public void initialize() {
         List<Badge> gsonList = GsonUtility.getGsonList("user/badges.json");
         for (val g : gsonList)
             badges.put(g.name(), g);

@@ -1,8 +1,10 @@
 package org.matswuuu.structures;
 
 import com.google.gson.*;
+import com.google.inject.Inject;
 import lombok.AccessLevel;
 import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.*;

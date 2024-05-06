@@ -3,18 +3,19 @@ package org.matswuuu.mob.enemymob.event.rogueviciousbee;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.val;
 import net.md_5.bungee.api.chat.TranslatableComponent;
 import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
-import org.bukkit.event.Listener;
-import org.matswuuu.AbstractManager;
+import org.matswuuu.injection.Manager;
 import org.matswuuu.event.DayTimeChangeEvent;
 import org.matswuuu.event.mob.EventMobDefeatedEvent;
 import org.matswuuu.event.token.UserCollectTokenEvent;
 import org.matswuuu.field.FieldManager;
+import org.matswuuu.mob.enemymob.EnemyMobManager;
 import org.matswuuu.mob.enemymob.event.EventMobManager;
 import org.matswuuu.token.TokenManager;
 import org.matswuuu.utils.GsonUtility;
@@ -27,26 +28,24 @@ import static java.lang.StringTemplate.STR;
 
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class RogueViciousBeeManager implements AbstractManager {
+@RequiredArgsConstructor(onConstructor_ = @__(@Inject))
+public class RogueViciousBeeManager implements Manager {
 
     Map<String, int[]> reward = new HashMap<>();
-    int giftedBonus;
     FieldManager fieldManager;
+    EnemyMobManager enemyMobManager;
     EventMobManager eventMobManager;
     TokenManager tokenManager;
 
+    @NonFinal
+    int giftedBonus;
     @NonFinal
     Spike spike;
     @NonFinal
     RogueViciousBee rogueViciousBee;
 
-    @Inject
-    public RogueViciousBeeManager(FieldManager fieldManager, EventMobManager eventMobManager,
-                                  TokenManager tokenManager) {
-        this.fieldManager = fieldManager;
-        this.eventMobManager = eventMobManager;
-        this.tokenManager = tokenManager;
-
+    @Override
+    public void initialize() {
         val jsonObject = GsonUtility.readJsonObject("mob/enemymob/rogueViciousBee.json");
         giftedBonus = jsonObject.get("giftedBonus").getAsInt();
         for (val j : jsonObject.get("reward").getAsJsonArray()) {
@@ -76,7 +75,7 @@ public class RogueViciousBeeManager implements AbstractManager {
 
         rogueViciousBee = new RogueViciousBee(eventMobManager.countMobHealth(), field);
 
-        eventMobManager.add(rogueViciousBee);
+        enemyMobManager.addEventMob(rogueViciousBee);
         val players = Bukkit.getOnlinePlayers();
 
         eventMobManager.spawnEventMob(rogueViciousBee, players);

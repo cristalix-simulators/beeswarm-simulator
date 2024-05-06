@@ -3,11 +3,11 @@ package org.matswuuu.structures.blender;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.event.EventHandler;
-import org.bukkit.event.Listener;
-import org.matswuuu.AbstractManager;
+import org.matswuuu.injection.Manager;
 import org.matswuuu.utils.UserModTransfer;
 import org.matswuuu.event.structure.UserPressStructureEvent;
 import org.matswuuu.item.ItemManager;
@@ -21,15 +21,14 @@ import java.util.Map;
 
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class BlenderManager implements AbstractManager {
+@RequiredArgsConstructor(onConstructor_ = @__(@Inject))
+public class BlenderManager implements Manager {
 
     ItemManager itemManager;
     Map<User, BlenderItem> active = new HashMap<>();
 
-    @Inject
-    public BlenderManager(ItemManager itemManager) {
-        this.itemManager = itemManager;
-
+    @Override
+    public void initialize() {
         UserModTransfer.registerUserChannel("bss:blender_new", this::craft);
         UserModTransfer.registerUserChannel("bss:blender_stop", (u, _) -> stop(u));
         UserModTransfer.registerUserChannel("bss:blender_end", (u, _) -> end(u));

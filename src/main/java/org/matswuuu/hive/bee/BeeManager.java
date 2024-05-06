@@ -5,7 +5,7 @@ import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
-import org.matswuuu.AbstractManager;
+import org.matswuuu.injection.Manager;
 import org.matswuuu.item.base.treat.Treat;
 import org.matswuuu.structures.WorldsManager;
 import org.matswuuu.utils.UserModTransfer;
@@ -20,29 +20,22 @@ import java.util.TreeMap;
 
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public final class BeeManager implements AbstractManager {
+@RequiredArgsConstructor(onConstructor_ = @__(@Inject))
+public final class BeeManager implements Manager {
 
-    // todo: move to json config
     @Getter
-    TreeMap<Long, Integer> LEVEL_BOND = new TreeMap<>() {{
-        put(0L, 1);
-        put(10L, 2);
-        put(50L, 3);
-        put(250L, 4);
-        put(1_000L, 5);
-        put(5_000L, 6);
-        put(20_000L, 7);
-        put(80_000L, 8);
-        put(350_000L, 9);
-        put(800_000L, 10);
-    }};
+    TreeMap<Long, Integer> bondPerLevel = new TreeMap<>();
     WorldsManager worldsManager;
     FieldManager fieldManager;
 
-    @Inject
-    public BeeManager(WorldsManager worldsManager, FieldManager fieldManager) {
-        this.worldsManager = worldsManager;
-        this.fieldManager = fieldManager;
+    @Override
+    public void initialize() {
+        val jsonObject = GsonUtility.readJsonObject("hive/bond.json");
+        var level = 1;
+        for (val bond : jsonObject.get("bond").getAsJsonArray()) {
+            bondPerLevel.put(bond.getAsLong(), level);
+            level++;
+        }
 
         UserModTransfer.registerUserChannel("bss:gather", this::gather);
     }
@@ -103,10 +96,10 @@ public final class BeeManager implements AbstractManager {
         bee.setBond(bee.getBond() + b);
         val bond = bee.getBond();
 
-        val floorEntry = LEVEL_BOND.floorEntry(bond);
+        val floorEntry = bondPerLevel.floorEntry(bond);
         bee.setLevel(floorEntry.getValue());
 
-        val higherEntry = LEVEL_BOND.higherEntry(bond);
+        val higherEntry = bondPerLevel.higherEntry(bond);
         if ((higherEntry != null) && (higherEntry.getKey() <= bond))
             bee.setLevel(higherEntry.getValue());
 

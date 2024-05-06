@@ -4,9 +4,10 @@ import com.google.gson.*;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import org.matswuuu.AbstractManager;
+import org.matswuuu.injection.Manager;
 import org.matswuuu.user.User;
 import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.hive.bee.BeeManager;
@@ -16,15 +17,14 @@ import java.util.*;
 
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public final class EggManager implements AbstractManager {
+@RequiredArgsConstructor(onConstructor_ = @__(@Inject))
+public final class EggManager implements Manager {
 
     BeeManager beeManager;
     Map<Bee.Rarity, List<JsonElement>> beeTypes = new HashMap<>();
 
-    @Inject
-    public EggManager(BeeManager beeManager) {
-        this.beeManager = beeManager;
-
+    @Override
+    public void initialize() {
         for (val v : Bee.Rarity.VALUES)
             beeTypes.put(v, new ArrayList<>());
 

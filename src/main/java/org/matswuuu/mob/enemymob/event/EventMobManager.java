@@ -3,16 +3,16 @@ package org.matswuuu.mob.enemymob.event;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
-import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.scheduler.BukkitRunnable;
-import org.matswuuu.AbstractManager;
+import org.matswuuu.injection.Manager;
 import org.matswuuu.event.mob.EventMobDefeatedEvent;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.item.ItemManager;
@@ -26,29 +26,16 @@ import java.util.*;
 
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class EventMobManager implements AbstractManager {
+@RequiredArgsConstructor(onConstructor_ = @__(@Inject))
+public class EventMobManager implements Manager {
 
-    Map<UUID, EventMob> eventMobs = new HashMap<>();
     ItemManager itemManager;
     FieldManager fieldManager;
     EnemyMobManager enemyMobManager;
 
-    @Inject
-    public EventMobManager(ItemManager itemManager, FieldManager fieldManager,
-                           EnemyMobManager enemyMobManager) {
-        this.itemManager = itemManager;
-        this.fieldManager = fieldManager;
-        this.enemyMobManager = enemyMobManager;
-
+    @Override
+    public void initialize() {
         UserModTransfer.registerPlayerChannel("bss:event_rem_target", this::removeTargetLocation);
-    }
-
-    public EventMob getMob(UUID uuid) {
-        return eventMobs.get(uuid);
-    }
-
-    public void add(EventMob mob) {
-        eventMobs.put(mob.getUuid(), mob);
     }
 
     public void spawnEventMob(EventMob mob, Collection<? extends Player> players) {
@@ -73,7 +60,7 @@ public class EventMobManager implements AbstractManager {
     }
 
     public void addTargetLocation(UUID uuid, Collection<? extends Player> players) {
-        val mob = eventMobs.get(uuid);
+        val mob = enemyMobManager.getEventMob(uuid);
         val targetLocation = mob.getField().getRandomFlowerBlock();
         mob.setTargetLocation(targetLocation);
 
@@ -86,7 +73,7 @@ public class EventMobManager implements AbstractManager {
     }
 
     public void updateTargetLocation(UUID uuid, Player player) {
-        val mob = eventMobs.get(uuid);
+        val mob = enemyMobManager.getEventMob(uuid);
         val targetLocation = mob.getTargetLocation();
 
         new UserModTransfer()
@@ -102,7 +89,7 @@ public class EventMobManager implements AbstractManager {
         val x = data.readInt();
         val y = data.readInt();
         val z = data.readInt();
-        val mob = eventMobs.get(uuid);
+        val mob = enemyMobManager.getEventMob(uuid);
 
         val targetLocation = mob.getTargetLocation();
         if ((targetLocation.getX() == x) && (targetLocation.getY() == y) &&
@@ -137,7 +124,7 @@ public class EventMobManager implements AbstractManager {
         }
 
         val uuid = mob.getUuid();
-        eventMobs.remove(uuid);
+        enemyMobManager.removeEventMob(mob);
 
         new UserModTransfer()
                 .writeUUID(uuid)
@@ -177,7 +164,7 @@ public class EventMobManager implements AbstractManager {
     public void onPlayerJoin(PlayerJoinEvent event) {
         val player = event.getPlayer();
 
-        for (val mob : eventMobs.values())
+        for (val mob : enemyMobManager.getEventMobs().values())
             updateTargetLocation(mob.getUuid(), player);
     }
 
@@ -186,7 +173,7 @@ public class EventMobManager implements AbstractManager {
         val player = event.getPlayer();
         User user = player.getBungeePlayer();
 
-        for (val mob : eventMobs.values())
+        for (val mob : enemyMobManager.getEventMobs().values())
             enemyMobManager.removeTargetMob(user, mob);
     }
 
@@ -195,7 +182,7 @@ public class EventMobManager implements AbstractManager {
 
         @Override
         public void run() {
-
+            val eventMobs = enemyMobManager.getEventMobs();
             for (val e : new HashSet<>(eventMobs.entrySet())) {
                 val mob = e.getValue();
                 new UserModTransfer()

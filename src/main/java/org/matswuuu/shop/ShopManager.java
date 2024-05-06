@@ -4,12 +4,13 @@ import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
 import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
-import org.matswuuu.AbstractManager;
+import org.matswuuu.injection.Manager;
 import org.matswuuu.utils.UserModTransfer;
 import org.matswuuu.event.item.UserEquipShopItemEvent;
 import org.matswuuu.item.ItemManager;
@@ -20,7 +21,6 @@ import org.matswuuu.user.UserManager;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.Utils;
 import ru.cristalix.wada.Wada;
-import ru.cristalix.wada.util.ModTransfer;
 
 import java.util.*;
 import java.util.stream.Collectors;
@@ -28,20 +28,16 @@ import java.util.stream.Collectors;
 @Singleton
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public final class ShopManager implements AbstractManager {
+@RequiredArgsConstructor(onConstructor_ = @__(@Inject))
+public final class ShopManager implements Manager {
 
     Map<String, Shop> shops = new HashMap<>();
     WorldsManager worldsManager;
     UserManager userManager;
     ItemManager itemManager;
 
-    @Inject
-    public ShopManager(WorldsManager worldsManager, UserManager userManager,
-                       ItemManager itemManager) {
-        this.worldsManager = worldsManager;
-        this.userManager = userManager;
-        this.itemManager = itemManager;
-
+    @Override
+    public void initialize() {
         List<Shop> gsonList = GsonUtility.getGsonList("shop/shop.json");
         for (val g : gsonList) {
             val shopName = g.getName();
@@ -119,7 +115,7 @@ public final class ShopManager implements AbstractManager {
             outData.writeString(e.getKey())
                     .writeInt(e.getValue());
 
-        outData.send("bss:shop_open_item");
+        outData.send("bss:shop_open_item", user);
     }
 
     private void updateItem(User user, UserModTransfer data) {
@@ -130,11 +126,11 @@ public final class ShopManager implements AbstractManager {
         val item = itemManager.getItem(itemIndex);
         val purchased = user.getItems().containsKey(item);
 
-        new ModTransfer()
+        new UserModTransfer()
                 .writeString(name)
                 .writeInt(childIndex)
                 .writeBoolean(purchased)
-                .send("bss:shop_update_item");
+                .send("bss:shop_update_item", user);
     }
 
     public void buy(User user, UserModTransfer data) {

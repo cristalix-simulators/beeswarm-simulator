@@ -3,11 +3,11 @@ package org.matswuuu.item.craftable.usable.boostitem;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.event.EventHandler;
-import org.bukkit.event.Listener;
-import org.matswuuu.AbstractManager;
+import org.matswuuu.injection.Manager;
 import org.matswuuu.user.Stats;
 import org.matswuuu.utils.UserModTransfer;
 import org.matswuuu.utils.Utils;
@@ -22,13 +22,16 @@ import org.matswuuu.user.User;
 import java.util.*;
 
 @Singleton
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public final class BoostItemManager implements AbstractManager, EffectManager {
+@FieldDefaults(level = AccessLevel.PRIVATE)
+@RequiredArgsConstructor(onConstructor_ = @__(@Inject))
+public final class BoostItemManager implements Manager, EffectManager {
+
+    final ItemManager itemManager;
 
     List<BoostItem> boostItems;
 
-    @Inject
-    public BoostItemManager(ItemManager itemManager) {
+    @Override
+    public void initialize() {
         boostItems = itemManager.getItems(BoostItem.class);
     }
 

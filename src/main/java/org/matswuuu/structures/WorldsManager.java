@@ -13,20 +13,19 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.player.PlayerChangedWorldEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
-import org.matswuuu.AbstractManager;
+import org.matswuuu.injection.Manager;
 import org.matswuuu.utils.UserModTransfer;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.event.structure.UserPressStructureEvent;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.GsonUtility;
-import ru.cristalix.wada.util.ModTransfer;
 
 import java.util.*;
 
 @Singleton
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public final class WorldsManager implements AbstractManager {
+public final class WorldsManager implements Manager {
 
     Map<String, LocationWorld> worlds = new LinkedHashMap<>();
 

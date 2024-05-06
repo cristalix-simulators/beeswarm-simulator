@@ -4,16 +4,16 @@ import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
 import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
-import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.scheduler.BukkitRunnable;
-import org.matswuuu.AbstractManager;
+import org.matswuuu.injection.Manager;
 import org.matswuuu.user.Equipment;
 import org.matswuuu.utils.Pair;
 import org.matswuuu.utils.UserModTransfer;
@@ -30,17 +30,15 @@ import java.util.*;
 @Singleton
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class ToolManager implements AbstractManager {
+@RequiredArgsConstructor(onConstructor_ = @__(@Inject))
+public class ToolManager implements Manager {
 
     Map<UUID, Pair<Long, Boolean>> active = new HashMap<>();
     UserManager userManager;
     FieldManager fieldManager;
 
-    @Inject
-    public ToolManager(UserManager userManager, FieldManager fieldManager) {
-        this.userManager = userManager;
-        this.fieldManager = fieldManager;
-
+    @Override
+    public void initialize() {
         ModTransfer.registerChannel("bss:mouse_update", this::mouseUpdate);
     }
 

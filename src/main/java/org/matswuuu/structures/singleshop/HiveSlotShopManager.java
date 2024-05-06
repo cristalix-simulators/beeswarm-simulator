@@ -3,11 +3,11 @@ package org.matswuuu.structures.singleshop;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.event.EventHandler;
-import org.bukkit.event.Listener;
-import org.matswuuu.AbstractManager;
+import org.matswuuu.injection.Manager;
 import org.matswuuu.event.shop.UserSingleShopBuyEvent;
 import org.matswuuu.event.structure.UserPressStructureEvent;
 import org.matswuuu.hive.SlotManager;
@@ -16,16 +16,16 @@ import org.matswuuu.utils.UserModTransfer;
 import org.matswuuu.utils.Utils;
 
 @Singleton
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public final class HiveSlotShopManager implements AbstractManager {
+@FieldDefaults(level = AccessLevel.PRIVATE)
+@RequiredArgsConstructor(onConstructor_ = @__(@Inject))
+public final class HiveSlotShopManager implements Manager {
 
-    SlotManager slotManager;
+    final SlotManager slotManager;
+
     long[] prices;
 
-    @Inject
-    public HiveSlotShopManager(SlotManager slotManager) {
-        this.slotManager = slotManager;
-
+    @Override
+    public void initialize() {
         val json = GsonUtility.readJsonObject("hive/hiveSlots.json");
         prices = GsonUtility.getGson(json.get("prices"), long[].class);
     }

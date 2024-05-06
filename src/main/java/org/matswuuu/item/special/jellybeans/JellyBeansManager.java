@@ -3,12 +3,13 @@ package org.matswuuu.item.special.jellybeans;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 import lombok.val;
 import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
-import org.bukkit.event.Listener;
-import org.matswuuu.AbstractManager;
+import org.matswuuu.injection.Manager;
 import org.matswuuu.event.item.UserActivatesUsableItemEvent;
 import org.matswuuu.event.token.UserCollectTokenEvent;
 import org.matswuuu.field.FieldManager;
@@ -22,19 +23,18 @@ import java.util.*;
 
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public final class JellyBeansManager implements AbstractManager {
+@RequiredArgsConstructor(onConstructor_ = @__(@Inject))
+public final class JellyBeansManager implements Manager {
 
     FieldManager fieldManager;
     TokenManager tokenManager;
     BoostItemManager boostItemManager;
+
+    @NonFinal
     Bean sharingBonusBean;
 
-    @Inject
-    public JellyBeansManager(FieldManager fieldManager, TokenManager tokenManager, BoostItemManager boostItemManager) {
-        this.fieldManager = fieldManager;
-        this.tokenManager = tokenManager;
-        this.boostItemManager = boostItemManager;
-
+    @Override
+    public void initialize() {
         val sharingBonusBeanName = "sharing_bonus";
         val sharingBonusBeanBuffs = new EnumMap<Stats, Double>(Stats.class){{
             put(Stats.CONVERT_RATE, 1.0);

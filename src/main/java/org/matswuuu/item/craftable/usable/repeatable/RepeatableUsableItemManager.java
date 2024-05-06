@@ -3,15 +3,15 @@ package org.matswuuu.item.craftable.usable.repeatable;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
-import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.scheduler.BukkitRunnable;
-import org.matswuuu.AbstractManager;
+import org.matswuuu.injection.Manager;
 import org.matswuuu.event.item.RepeatableUsableItemActivatesEvent;
 import org.matswuuu.item.AbstractItem;
 import org.matswuuu.item.ItemManager;
@@ -25,15 +25,14 @@ import java.util.UUID;
 
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class RepeatableUsableItemManager implements AbstractManager {
+@RequiredArgsConstructor(onConstructor_ = @__(@Inject))
+public class RepeatableUsableItemManager implements Manager {
 
     Map<UUID, RepeatableUsableItem> active = new HashMap<>();
     ItemManager itemManager;
 
-    @Inject
-    public RepeatableUsableItemManager(ItemManager itemManager) {
-        this.itemManager = itemManager;
-
+    @Override
+    public void initialize() {
         UserModTransfer.registerPlayerChannel("bss:repeatable_item", this::switchRepeatable);
     }
 

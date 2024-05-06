@@ -3,14 +3,14 @@ package org.matswuuu.hive;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.EntityType;
-import org.bukkit.event.Listener;
-import org.matswuuu.AbstractManager;
+import org.matswuuu.injection.Manager;
 import org.matswuuu.user.Stats;
 import org.matswuuu.utils.UserModTransfer;
 import org.matswuuu.utils.Utils;
@@ -21,14 +21,13 @@ import ru.cristalix.wada.util.Color;
 
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public final class HiveManager implements AbstractManager {
+@RequiredArgsConstructor(onConstructor_ = @__(@Inject))
+public final class HiveManager implements Manager {
 
     BeeManager beeManager;
 
-    @Inject
-    public HiveManager(BeeManager beeManager) {
-        this.beeManager = beeManager;
-
+    @Override
+    public void initialize() {
         val loc = new Location(Bukkit.getWorld("start"), -10.5, 101, 18.5);
         val zoneManager = Wada.get().getZoneManager();
         val zone = zoneManager.zoneBuilder()

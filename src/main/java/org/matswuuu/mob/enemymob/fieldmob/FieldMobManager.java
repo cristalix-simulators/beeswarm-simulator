@@ -4,11 +4,11 @@ import com.google.gson.JsonObject;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.event.EventHandler;
-import org.bukkit.event.Listener;
-import org.matswuuu.AbstractManager;
+import org.matswuuu.injection.Manager;
 import org.matswuuu.event.mob.EnemyMobKillUserEvent;
 import org.matswuuu.event.mob.UserDefeatEnemyMobEvent;
 import org.matswuuu.event.mob.UserEnemyMobSpawnEvent;
@@ -25,20 +25,16 @@ import java.util.stream.Collectors;
 
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class FieldMobManager implements AbstractManager {
+@RequiredArgsConstructor(onConstructor_ = @__(@Inject))
+public class FieldMobManager implements Manager {
 
     Set<JsonObject> mobTypes = new HashSet<>();
     ItemManager itemManager;
     FieldManager fieldManager;
     EnemyMobManager enemyMobManager;
 
-    @Inject
-    public FieldMobManager(ItemManager itemManager, FieldManager fieldManager,
-                           EnemyMobManager enemyMobManager) {
-        this.itemManager = itemManager;
-        this.fieldManager = fieldManager;
-        this.enemyMobManager = enemyMobManager;
-
+    @Override
+    public void initialize() {
         for (val j : GsonUtility.getGsonArray("mob/enemymob/fieldMob.json"))
             mobTypes.add(j.getAsJsonObject());
 

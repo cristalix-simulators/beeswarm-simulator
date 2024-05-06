@@ -8,8 +8,7 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.Location;
 import org.bukkit.event.EventHandler;
-import org.bukkit.event.Listener;
-import org.matswuuu.AbstractManager;
+import org.matswuuu.injection.Manager;
 import org.matswuuu.event.token.UserCollectTokenEvent;
 import org.matswuuu.field.Field;
 import org.matswuuu.hive.bee.BeeManager;
@@ -21,7 +20,7 @@ import org.matswuuu.field.FieldManager;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
-public final class BombManager implements AbstractManager {
+public final class BombManager implements Manager {
 
     FieldManager fieldManager;
     BeeManager beeManager;

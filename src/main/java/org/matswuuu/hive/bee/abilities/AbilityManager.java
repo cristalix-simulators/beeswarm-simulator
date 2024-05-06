@@ -3,13 +3,14 @@ package org.matswuuu.hive.bee.abilities;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.apache.commons.io.FileUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.scheduler.BukkitRunnable;
-import org.matswuuu.AbstractManager;
+import org.matswuuu.injection.Manager;
 import org.matswuuu.BeeSwarm;
 import org.matswuuu.token.TokenManager;
 import org.matswuuu.utils.UserModTransfer;
@@ -24,14 +25,13 @@ import java.util.*;
 
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class AbilityManager implements AbstractManager {
+@RequiredArgsConstructor(onConstructor_ = @__(@Inject))
+public class AbilityManager implements Manager {
 
     TokenManager tokenManager;
 
-    @Inject
-    public AbilityManager(TokenManager tokenManager) {
-        this.tokenManager = tokenManager;
-
+    @Override
+    public void initialize() {
         val files = FileUtils.listFiles(new File(BeeSwarm.CONFIG_PATH, "hive/abilities"), new String[]{"json"}, true);
         for (val f : files)
             GsonUtility.loadCacheJson(f);
