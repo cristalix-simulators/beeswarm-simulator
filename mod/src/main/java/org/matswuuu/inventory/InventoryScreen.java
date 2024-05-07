@@ -18,6 +18,8 @@ import java.util.List;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class InventoryScreen extends GuiScreen {
 
+    public static final int key = Keyboard.KEY_E;
+
     AbstractElement useItemLabel = new Text("\uE001 использовать предмет")
             .setScale(new V3(1.1, 1.1))
             .setPos(new V3(0, 30))
@@ -53,7 +55,7 @@ public class InventoryScreen extends GuiScreen {
 
     @Override
     public void keyTyped(Screen screen, char c, int code) {
-        if ((code == 1) || (code == Keyboard.KEY_E)) {
+        if ((code == 1) || (code == key)) {
             close();
         } else {
             val focusedElement = Enginex.getHoverController().getFocusedElement();

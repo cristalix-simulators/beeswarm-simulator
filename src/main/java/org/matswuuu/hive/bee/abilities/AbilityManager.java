@@ -10,6 +10,7 @@ import org.apache.commons.io.FileUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.BeeSwarm;
 import org.matswuuu.token.TokenManager;
@@ -26,7 +27,7 @@ import java.util.*;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public class AbilityManager implements Manager {
+public class AbilityManager implements InitializableManager {
 
     TokenManager tokenManager;
 

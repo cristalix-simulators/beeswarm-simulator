@@ -16,6 +16,7 @@ import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.inventory.ItemStack;
+import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.item.base.jelly.Jelly;
@@ -36,7 +37,7 @@ import java.util.*;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public final class SlotManager implements Manager {
+public final class SlotManager implements InitializableManager {
 
     List<Pair<Location, Integer>> hiveBlocks = new ArrayList<>();
     ItemManager itemManager;

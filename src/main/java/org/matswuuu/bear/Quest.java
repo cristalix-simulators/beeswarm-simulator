@@ -78,6 +78,8 @@ public class Quest {
         COLLECT_WHITE_POLLEN("beeswarm.quest.collectwhitepollen.template"),
         COLLECT_GOO("beeswarm.quest.collectgoo.template"),
 
+        MAKE_HONEY("beeswarm.quest.makehoney.template"),
+
         KILL_MOB("beeswarm.quest.killmob.template");
 
         String template;

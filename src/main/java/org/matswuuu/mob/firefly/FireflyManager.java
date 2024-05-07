@@ -10,6 +10,7 @@ import net.minecraft.server.v1_12_R1.NBTTagCompound;
 import org.bukkit.Material;
 import org.bukkit.event.EventHandler;
 import org.bukkit.inventory.ItemStack;
+import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.event.DayTimeChangeEvent;
 import org.matswuuu.event.mob.UserIntersectEntityBBEvent;
@@ -27,7 +28,7 @@ import java.util.*;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public class FireflyManager implements Manager {
+public class FireflyManager implements InitializableManager {
 
     final Set<UUID> fireflies = new HashSet<>();
     final ItemManager itemManager;

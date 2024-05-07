@@ -1,4 +1,4 @@
-package org.matswuuu.hud.selection;
+package org.matswuuu.hud.world;
 
 import dev.xdark.clientapi.gui.Screen;
 import lombok.AccessLevel;
@@ -11,7 +11,9 @@ import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.util.*;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class Selection extends GuiScreen {
+public class WorldSelection extends GuiScreen {
+
+    public static final int key = Keyboard.KEY_1;
 
     Flex flex = new Flex(LayoutPriority.HORIZONTAL, 1_080, 20, 30);
     AbstractElement bgRectangle = new Rectangle()
@@ -19,7 +21,7 @@ public class Selection extends GuiScreen {
             .setSize(new V3(1_080, 750))
             .setOriginAndAlign(Relative.CENTER);
 
-    public Selection() {
+    public WorldSelection() {
         val scrollView = (VerticalScrollView<?>) new VerticalScrollView<Flex>()
                 .setSize(new V3(1_080, 750))
                 .addChild(flex);
@@ -87,9 +89,9 @@ public class Selection extends GuiScreen {
 
     @Override
     public void keyTyped(Screen screen, char c, int code) {
-        if ((code == 1) || (code == Keyboard.KEY_1))
+        if ((code == 1) || (code == key)) {
             close();
-        else {
+        } else {
             val focusedElement = Enginex.getHoverController().getFocusedElement();
             if (focusedElement != null) focusedElement.keyPress(code);
         }
@@ -99,14 +101,21 @@ public class Selection extends GuiScreen {
     public void open() {
         super.open();
 
-        Animation.play(bgRectangle, "show", 0.2, (e, progress) ->
-                bgRectangle.setAlpha(progress).getScale().set(0.75 + 0.25 * progress));
+        Animation.play(bgRectangle, "show", 0.2, (e, progress) -> {
+            val scale = 0.75 + 0.25 * progress;
+
+            e.setAlpha(progress).getScale().set(scale);
+        });
     }
 
     @Override
     public void close() {
-        val clip = Animation.play(bgRectangle, "close", 0.15, (e, progress) ->
-                bgRectangle.setAlpha(progress).getScale().set(1 - 0.3 * progress));
+        val clip = Animation.play(bgRectangle, "close", 0.15, (e, progress) -> {
+            val alpha = 1 - progress;
+            val scale = 1 - 0.3 * progress;
+
+            e.setAlpha(alpha).getScale().set(scale);
+        });
 
         clip.onComplete(element -> super.close());
     }

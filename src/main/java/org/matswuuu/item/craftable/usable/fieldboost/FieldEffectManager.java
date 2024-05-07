@@ -13,7 +13,6 @@ import org.matswuuu.injection.Manager;
 import org.matswuuu.utils.UserModTransfer;
 import org.matswuuu.effect.Effect;
 import org.matswuuu.effect.EffectContainer;
-import org.matswuuu.effect.EffectManager;
 import org.matswuuu.event.item.UserEffectEndsEvent;
 import org.matswuuu.field.Field;
 import org.matswuuu.field.FieldManager;
@@ -23,20 +22,11 @@ import org.matswuuu.user.User;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
-public final class FieldEffectManager implements Manager, EffectManager {
+public final class FieldEffectManager implements Manager {
 
     WorldsManager worldsManager;
     FieldManager fieldManager;
 
-    @Override
-    public void execute(User user, Effect effect) {}
-
-    @Override
-    public EffectContainer update(User user, EffectContainer container) {
-        return container;
-    }
-
-    @Override
     public void remove(User user, EffectContainer container) {
         val fieldContainer = ((FieldEffectContainer) container);
         val effectName = fieldContainer.getEffect().getEffectName();

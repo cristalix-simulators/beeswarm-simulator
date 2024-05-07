@@ -7,13 +7,12 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.event.EventHandler;
-import org.matswuuu.injection.Manager;
+import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.user.Stats;
 import org.matswuuu.utils.UserModTransfer;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.effect.Effect;
 import org.matswuuu.effect.EffectContainer;
-import org.matswuuu.effect.EffectManager;
 import org.matswuuu.event.item.UserActivatesUsableItemEvent;
 import org.matswuuu.event.item.UserEffectEndsEvent;
 import org.matswuuu.item.ItemManager;
@@ -24,7 +23,7 @@ import java.util.*;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public final class BoostItemManager implements Manager, EffectManager {
+public final class BoostItemManager implements InitializableManager {
 
     final ItemManager itemManager;
 
@@ -35,7 +34,6 @@ public final class BoostItemManager implements Manager, EffectManager {
         boostItems = itemManager.getItems(BoostItem.class);
     }
 
-    @Override
     public void execute(User user, Effect effect) {
         val effects = user.getEffects();
         val name = effect.getEffectName();
@@ -54,7 +52,6 @@ public final class BoostItemManager implements Manager, EffectManager {
                 .send("bss:add_effect", user);
     }
 
-    @Override
     public EffectContainer update(User user, EffectContainer container) {
         val effect = container.getEffect();
         container.setTime(System.currentTimeMillis());
@@ -68,7 +65,6 @@ public final class BoostItemManager implements Manager, EffectManager {
         return container;
     }
 
-    @Override
     public void remove(User user, EffectContainer container) {
         val effect = container.getEffect();
         updateStats(user, effect.getBuffs(), -1);

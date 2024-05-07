@@ -4,6 +4,7 @@ import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import lombok.*;
+import lombok.experimental.FieldDefaults;
 import org.matswuuu.utils.annotations.GsonDeserializer;
 
 import java.lang.reflect.Type;
@@ -33,12 +34,17 @@ public record Badge(String name,
 
     }
 
+    @Getter
+    @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+    @AllArgsConstructor
     public enum BadgeType {
-        CADET,
-        HOTSHOT,
-        ACE,
-        MASTER,
-        GRANDMASTER
+        CADET(5),
+        HOTSHOT(10),
+        ACE(15),
+        MASTER(25),
+        GRANDMASTER(45);
+
+        int tickets;
     }
 
 }

@@ -1,4 +1,4 @@
-package org.matswuuu.screens.quests;
+package org.matswuuu.quests;
 
 import lombok.AccessLevel;
 import lombok.Getter;

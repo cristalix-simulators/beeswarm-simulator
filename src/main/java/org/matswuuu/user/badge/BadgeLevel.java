@@ -20,7 +20,6 @@ import java.util.Map;
 public class BadgeLevel {
 
     Badge.BadgeType type;
-    int tickets;
     Map<Stats, Double> buff;
     Pair<Quest.Requirement, Pair<String, Double>> requirement;
     Pair<Quest.Requirement, Pair<String, Double>> completed;
@@ -28,10 +27,9 @@ public class BadgeLevel {
     @NonFinal
     Quest.State state = Quest.State.IN_PROGRESS;
 
-    public BadgeLevel(Badge.BadgeType type, int tickets, Map<Stats, Double> buff,
+    public BadgeLevel(Badge.BadgeType type, Map<Stats, Double> buff,
                       Pair<Quest.Requirement, Pair<String, Double>> requirement) {
         this.type = type;
-        this.tickets = tickets;
         this.buff = buff;
         this.requirement = requirement;
 
@@ -69,7 +67,6 @@ public class BadgeLevel {
 
             val badgeType = Badge.BadgeType.valueOf(
                     jsonObject.get("type").getAsString());
-            val tickets = jsonObject.get("tickets").getAsInt();
             val buff = GsonUtility.getBuffsMap(jsonObject.get("buff"));
 
             val requirementEntry = jsonObject.get("requirement").getAsJsonObject()
@@ -81,7 +78,7 @@ public class BadgeLevel {
 
             val requirement = new Pair<>(r, new Pair<>(entry.getKey(), entry.getValue().getAsDouble()));
 
-            return new BadgeLevel(badgeType, tickets, buff, requirement);
+            return new BadgeLevel(badgeType, buff, requirement);
         }
 
     }

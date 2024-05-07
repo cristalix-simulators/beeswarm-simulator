@@ -9,6 +9,7 @@ import lombok.experimental.NonFinal;
 import lombok.val;
 import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
+import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.event.item.UserActivatesUsableItemEvent;
 import org.matswuuu.event.token.UserCollectTokenEvent;
@@ -24,7 +25,7 @@ import java.util.*;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public final class JellyBeansManager implements Manager {
+public final class JellyBeansManager implements InitializableManager {
 
     FieldManager fieldManager;
     TokenManager tokenManager;
@@ -35,7 +36,6 @@ public final class JellyBeansManager implements Manager {
 
     @Override
     public void initialize() {
-        val sharingBonusBeanName = "sharing_bonus";
         val sharingBonusBeanBuffs = new EnumMap<Stats, Double>(Stats.class){{
             put(Stats.CONVERT_RATE, 1.0);
             put(Stats.WHITE_POLLEN, 0.1);
@@ -43,7 +43,7 @@ public final class JellyBeansManager implements Manager {
             put(Stats.BLUE_POLLEN, 0.1);
         }};
 
-        sharingBonusBean = new Bean(sharingBonusBeanName, sharingBonusBeanBuffs);
+        sharingBonusBean = new Bean("sharing_bonus", sharingBonusBeanBuffs);
     }
 
     @EventHandler

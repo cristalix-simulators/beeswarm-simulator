@@ -5,6 +5,7 @@ import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
+import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.item.base.treat.Treat;
 import org.matswuuu.structures.WorldsManager;
@@ -21,7 +22,7 @@ import java.util.TreeMap;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public final class BeeManager implements Manager {
+public final class BeeManager implements InitializableManager {
 
     @Getter
     TreeMap<Long, Integer> bondPerLevel = new TreeMap<>();

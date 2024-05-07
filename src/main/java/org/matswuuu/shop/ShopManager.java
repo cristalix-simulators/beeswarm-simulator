@@ -10,6 +10,7 @@ import lombok.val;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
+import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.utils.UserModTransfer;
 import org.matswuuu.event.item.UserEquipShopItemEvent;
@@ -29,7 +30,7 @@ import java.util.stream.Collectors;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public final class ShopManager implements Manager {
+public final class ShopManager implements InitializableManager {
 
     Map<String, Shop> shops = new HashMap<>();
     WorldsManager worldsManager;

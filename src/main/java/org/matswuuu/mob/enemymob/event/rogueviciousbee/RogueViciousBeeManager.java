@@ -10,6 +10,7 @@ import lombok.val;
 import net.md_5.bungee.api.chat.TranslatableComponent;
 import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
+import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.event.DayTimeChangeEvent;
 import org.matswuuu.event.mob.EventMobDefeatedEvent;
@@ -29,7 +30,7 @@ import static java.lang.StringTemplate.STR;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public class RogueViciousBeeManager implements Manager {
+public class RogueViciousBeeManager implements InitializableManager {
 
     Map<String, int[]> reward = new HashMap<>();
     FieldManager fieldManager;

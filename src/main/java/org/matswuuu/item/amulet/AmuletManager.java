@@ -10,6 +10,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.apache.commons.io.FileUtils;
+import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.BeeSwarm;
 import org.matswuuu.utils.UserModTransfer;
@@ -28,7 +29,7 @@ import java.util.concurrent.TimeUnit;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public final class AmuletManager implements Manager {
+public final class AmuletManager implements InitializableManager {
 
     Cache<UUID, Amulet> newAmuletsCache = CacheBuilder.newBuilder()
             .expireAfterWrite(300, TimeUnit.SECONDS)

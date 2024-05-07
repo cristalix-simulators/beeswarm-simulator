@@ -1,4 +1,4 @@
-package org.matswuuu.screens.badges;
+package org.matswuuu.badges;
 
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
@@ -12,8 +12,9 @@ import java.util.Map;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class BadgeManager {
+
     Map<String, BadgeElement> badges = new HashMap<>();
-    Flex flex = new Flex(LayoutPriority.HORIZONTAL, 900, 10);
+    Flex flex = new Flex(LayoutPriority.HORIZONTAL, 900, 20);
     BadgeScreen screen = new BadgeScreen(flex);
 
     public BadgeManager() {
@@ -79,4 +80,5 @@ public class BadgeManager {
     public void open() {
         new ModTransfer().send("bss:request_badges");
     }
+
 }

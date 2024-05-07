@@ -13,6 +13,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.user.Equipment;
 import org.matswuuu.utils.Pair;
@@ -31,7 +32,7 @@ import java.util.*;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public class ToolManager implements Manager {
+public class ToolManager implements InitializableManager {
 
     Map<UUID, Pair<Long, Boolean>> active = new HashMap<>();
     UserManager userManager;

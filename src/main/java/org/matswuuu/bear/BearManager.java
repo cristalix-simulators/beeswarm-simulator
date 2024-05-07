@@ -9,6 +9,7 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.apache.commons.io.FileUtils;
 import org.bukkit.entity.Player;
+import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.BeeSwarm;
 import org.matswuuu.user.User;
@@ -24,7 +25,7 @@ import java.util.Map;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public class BearManager implements Manager {
+public class BearManager implements InitializableManager {
 
     Map<String, Bear> bears = new HashMap<>();
     QuestManager questManager;

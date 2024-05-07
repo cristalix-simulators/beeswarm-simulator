@@ -9,6 +9,7 @@ import lombok.val;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.player.PlayerJoinEvent;
+import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.user.User;
@@ -21,7 +22,7 @@ import java.util.*;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public class BadgeManager implements Manager {
+public class BadgeManager implements InitializableManager {
 
     Map<String, Badge> badges = new HashMap<>();
     ItemManager itemManager;
@@ -55,8 +56,7 @@ public class BadgeManager implements Manager {
             val name = e.getKey();
             val level = e.getValue();
 
-            if (badges.get(name).levels().size() == level.getType().ordinal())
-                continue;
+            if (badges.get(name).levels().size() == level.getType().ordinal()) continue;
 
             outData.writeString(name)
                     .writeDouble(level.getCompleted().getSecond().getSecond());
@@ -69,12 +69,13 @@ public class BadgeManager implements Manager {
         val userBadges = user.getBadges();
         val name = data.readString();
         val currentLevel = userBadges.get(name);
+        val badgeType = currentLevel.getType();
 
-        user.changeItemAmount(itemManager.getItem("ticket"), currentLevel.getTickets());
+        user.changeItemAmount(itemManager.getItem("ticket"), badgeType.getTickets());
 
         val levels =  badges.get(name).levels();
 
-        val currentIndex = currentLevel.getType().ordinal();
+        val currentIndex = badgeType.ordinal();
         if (currentIndex != 0) {
             val previousLevel = levels.get(currentIndex - 1);
 

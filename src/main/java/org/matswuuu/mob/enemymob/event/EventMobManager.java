@@ -12,6 +12,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.event.mob.EventMobDefeatedEvent;
 import org.matswuuu.field.FieldManager;
@@ -27,7 +28,7 @@ import java.util.*;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public class EventMobManager implements Manager {
+public class EventMobManager implements InitializableManager {
 
     ItemManager itemManager;
     FieldManager fieldManager;

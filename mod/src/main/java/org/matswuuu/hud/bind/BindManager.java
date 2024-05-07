@@ -9,11 +9,15 @@ import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.val;
 import org.lwjgl.input.Keyboard;
-import org.matswuuu.hud.selection.Selection;
+import org.matswuuu.badges.BadgeScreen;
+import org.matswuuu.hud.world.WorldSelection;
 import org.matswuuu.hud.settings.SettingsManager;
 import org.matswuuu.inventory.InventoryManager;
-import org.matswuuu.screens.badges.BadgeManager;
-import org.matswuuu.screens.quests.QuestManager;
+import org.matswuuu.badges.BadgeManager;
+import org.matswuuu.inventory.InventoryScreen;
+import org.matswuuu.particle.sprinkler.SprinklerManager;
+import org.matswuuu.quests.QuestManager;
+import org.matswuuu.quests.QuestScreen;
 import org.matswuuu.structure.StructureManager;
 import org.matswuuu.utils.ZeroConsumer;
 import ru.cristalix.enginex.Enginex;
@@ -41,19 +45,20 @@ public class BindManager {
             .setOriginAndAlign(Relative.BOTTOM);
 
     @NonFinal
-    Selection worldSelection;
+    WorldSelection worldSelection;
 
     public BindManager(InventoryManager inventoryManager, StructureManager structureManager) {
         this.inventoryManager = inventoryManager;
 
         Overlay.add(layout);
 
-        createBind("E", Keyboard.KEY_E, inventoryManager::openInventory);
-        createBind("1", Keyboard.KEY_1, () -> worldSelection.open());
-        createBind("2", Keyboard.KEY_2, questManager::open);
-        createBind("3", Keyboard.KEY_3, badgeManager::open);
+        createBind("E", InventoryScreen.key, inventoryManager::openInventory);
+        createBind("1", WorldSelection.key, () -> worldSelection.open());
+        createBind("2", QuestScreen.key, questManager::open);
+        createBind("3", BadgeScreen.key, badgeManager::open);
         createBind("4", Keyboard.KEY_4, settingsManager::open);
-        createBind("5", Keyboard.KEY_5, () -> new ModTransfer().send("bss:place_sprinkler"));
+        createBind("5", SprinklerManager.key, () ->
+                new ModTransfer().send("bss:place_sprinkler"));
 
         Enginex.registerEvent(KeyPress.class, event -> {
             val key = event.getKey();
@@ -88,7 +93,7 @@ public class BindManager {
     }
 
     private void loadWorlds(ModTransfer data) {
-        worldSelection = new Selection();
+        worldSelection = new WorldSelection();
 
         while (data.isReadable()) {
             val worldName = data.readString();

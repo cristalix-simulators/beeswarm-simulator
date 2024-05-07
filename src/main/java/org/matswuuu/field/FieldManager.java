@@ -11,6 +11,7 @@ import me.func.mod.Anime;
 import org.bukkit.Location;
 import org.bukkit.block.Block;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.bear.Quest;
 import org.matswuuu.event.player.UserCollectPollenEvent;
@@ -28,7 +29,7 @@ import static org.matswuuu.bear.Quest.Requirement.*;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public final class FieldManager implements Manager {
+public final class FieldManager implements InitializableManager {
 
     Map<String, Field> fields = new HashMap<>();
     WorldsManager worldsManager;
@@ -72,6 +73,7 @@ public final class FieldManager implements Manager {
         for (val f : fields.values()) {
             if (f.getArea().contains(fb)) return f;
         }
+
         throw new RuntimeException("should not get here");
     }
 

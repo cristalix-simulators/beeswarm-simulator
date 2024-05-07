@@ -14,6 +14,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.player.PlayerArmorStandManipulateEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.BeeSwarm;
 import org.matswuuu.user.Equipment;
@@ -32,7 +33,7 @@ import java.util.*;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public class SprinklerManager implements Manager {
+public class SprinklerManager implements InitializableManager {
 
     Map<Sprinkler, Map<UUID, List<SprinklerData>>> active = new HashMap<>();
     BeeSwarm beeSwarm;
@@ -42,12 +43,9 @@ public class SprinklerManager implements Manager {
 
     @Override
     public void initialize() {
-        System.out.println("!@#!@#!@#!@#");
         List<Sprinkler> sprinklers = itemManager.getItems(Sprinkler.class);
         for (val s : sprinklers)
             active.put(s, new HashMap<>());
-
-        System.out.println(active);
 
         UserModTransfer.registerUserChannel("bss:place_sprinkler", (u, _) -> use(u));
     }

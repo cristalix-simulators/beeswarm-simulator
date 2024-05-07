@@ -8,6 +8,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.entity.Player;
+import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.user.User;
@@ -23,7 +24,7 @@ import java.util.ArrayList;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public class QuestManager implements Manager {
+public class QuestManager implements InitializableManager {
 
     IDialogModule dialogModule = Wada.get().getDialogModule();
     ItemManager itemManager;

@@ -7,6 +7,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.event.EventHandler;
+import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.event.shop.UserSingleShopBuyEvent;
 import org.matswuuu.event.structure.UserPressStructureEvent;
@@ -18,7 +19,7 @@ import org.matswuuu.utils.Utils;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public final class HiveSlotShopManager implements Manager {
+public final class HiveSlotShopManager implements InitializableManager {
 
     final SlotManager slotManager;
 

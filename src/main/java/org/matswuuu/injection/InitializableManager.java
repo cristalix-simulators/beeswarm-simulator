@@ -1,6 +1,6 @@
 package org.matswuuu.injection;
 
-public interface InitializableManager  {
+public interface InitializableManager extends Manager {
 
     void initialize();
 

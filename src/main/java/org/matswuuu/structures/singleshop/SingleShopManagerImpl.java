@@ -6,6 +6,7 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.event.shop.UserSingleShopBuyEvent;
 import org.matswuuu.utils.UserModTransfer;
@@ -13,7 +14,7 @@ import org.matswuuu.utils.UserModTransfer;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public class SingleShopManagerImpl implements Manager {
+public class SingleShopManagerImpl implements InitializableManager {
 
     @Override
     public void initialize() {

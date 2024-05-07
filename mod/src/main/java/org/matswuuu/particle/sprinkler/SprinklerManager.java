@@ -12,6 +12,7 @@ import gg.cristalix.particle.system.zone.CubeParticleZone;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import org.lwjgl.input.Keyboard;
 import org.matswuuu.particle.sprinkler.SprinklerData;
 import org.matswuuu.structure.WorldsManager;
 import org.matswuuu.utils.Utils;
@@ -25,6 +26,9 @@ import java.util.concurrent.TimeUnit;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class SprinklerManager {
+
+    public static final int key = Keyboard.KEY_5;
+
     Map<UUID, SprinklerData> sprinklers = new HashMap<>();
     ParticleData particle = ParticleData.builder()
             .size(new StableDoubleValue(0.3))
@@ -104,4 +108,5 @@ public class SprinklerManager {
         val uuid = data.readUUID();
         sprinklers.remove(uuid);
     }
+
 }

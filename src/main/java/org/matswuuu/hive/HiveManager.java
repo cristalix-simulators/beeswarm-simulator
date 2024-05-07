@@ -10,6 +10,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.EntityType;
+import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.user.Stats;
 import org.matswuuu.utils.UserModTransfer;
@@ -22,7 +23,7 @@ import ru.cristalix.wada.util.Color;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public final class HiveManager implements Manager {
+public final class HiveManager implements InitializableManager {
 
     BeeManager beeManager;
 

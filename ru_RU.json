@@ -235,7 +235,12 @@
   "beeswarm.quest.collectbluepollen.template": "соберите %d синей пыльцы",
   "beeswarm.quest.collectwhitepollen.template": "соберите %d белой пыльцы",
   "beeswarm.quest.collectgoo.template": "соберите %d липкой слизи",
+  "beeswarm.quest.makehoney.template": "добудьте %d мёда",
   "beeswarm.quest.killmob.template": "todo...",
+
+  "beeswarm.badges.makehoney.localizedname": "Добыча мёда",
+  "beeswarm.badges.questcomplete.localizedname": "Выполнено квестов",
+  "beeswarm.badges.battlepoints.localizedname": "Боевых очков",
 
   "beeswarm.rogueviciousbee.found": "Злобная пчела атакует игрока §c%s §rна §c%s §rполе",
   "beeswarm.rogueviciousbee.left": "Злобная пчела улетела...",
