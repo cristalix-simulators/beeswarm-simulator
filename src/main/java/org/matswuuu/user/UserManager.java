@@ -18,6 +18,7 @@ import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.player.PlayerDropItemEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.matswuuu.bear.Quest;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.BeeSwarm;
@@ -34,6 +35,7 @@ import org.matswuuu.utils.annotations.RepeatingTask;
 import ru.cristalix.core.permissions.IPermissionService;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Random;
 
 @Singleton
@@ -67,7 +69,7 @@ public final class UserManager implements InitializableManager {
             bees.put(i, null);
 
         user.getMobs().putAll(fieldMobManager.createMobs());
-        user.getBadges().putAll(badgeManager.createBadges());
+        badgeManager.createAllBadges(user);
 
         player.setBungeePlayer(user);
         //todo: remove later
@@ -81,6 +83,10 @@ public final class UserManager implements InitializableManager {
                         context.setPermissions(List.of("*"))));
 
         event.allow();
+    }
+
+    public void complete(User user, Quest.Requirement requirement, Map<String, Double> map) {
+        badgeManager.completeBadges(user, requirement, map);
     }
 
     @EventHandler(priority = EventPriority.LOWEST)

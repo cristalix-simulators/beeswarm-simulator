@@ -1,185 +1,35 @@
 [
   {
     "name": "makehoney",
-    "localizedName": "beeswarm.badges.honey.localizedname",
-    "levels": [
-      {
-        "type": "CADET",
-        "buff": {
-          "CONVERT_RATE": 0.3
-        },
-        "requirement": {
-          "MAKE_HONEY": {
-            "honey": 1000000
-          }
-        }
-      },
-      {
-        "type": "HOTSHOT",
-        "buff": {
-          "CONVERT_RATE": 0.6
-        },
-        "requirement": {
-          "MAKE_HONEY": {
-            "honey": 10000000
-          }
-        }
-      },
-      {
-        "type": "ACE",
-        "buff": {
-          "CONVERT_RATE": 0.9
-        },
-        "requirement": {
-          "MAKE_HONEY": {
-            "honey": 100000000
-          }
-        }
-      },
-      {
-        "type": "MASTER",
-        "buff": {
-          "CONVERT_RATE": 1.2
-        },
-        "requirement": {
-          "MAKE_HONEY": {
-            "honey": 1000000000
-          }
-        }
-      },
-      {
-        "type": "GRANDMASTER",
-        "buff": {
-          "CONVERT_RATE": 1.5
-        },
-        "requirement": {
-          "MAKE_HONEY": {
-            "honey": 20000000000
-          }
-        }
-      }
-    ]
+    "localizedName": "beeswarm.badges.makehoney.localizedname",
+    "buff": "CONVERT_RATE",
+    "buffValues": [0.3, 0.6, 0.9, 1.2, 1.5],
+    "requirement": {
+      "name": "MAKE_HONEY",
+      "key": ""
+    },
+    "requirementValues": [1000000, 10000000, 100000000, 1000000000, 20000000000]
   },
   {
     "name": "questcomplete",
-    "localizedName": "beeswarm.quest.questcomplete.localizedname",
-    "levels": [
-      {
-        "type": "CADET",
-        "buff": {
-          "CAPACITY_MULTIPLIER": 0.25
-        },
-        "requirement": {
-          "MAKE_HONEY": {
-            "quests": 10
-          }
-        }
-      },
-      {
-        "type": "HOTSHOT",
-        "buff": {
-          "CAPACITY_MULTIPLIER": 0.5
-        },
-        "requirement": {
-          "MAKE_HONEY": {
-            "quests": 50
-          }
-        }
-      },
-      {
-        "type": "ACE",
-        "buff": {
-          "CAPACITY_MULTIPLIER": 0.75
-        },
-        "requirement": {
-          "MAKE_HONEY": {
-            "quests": 150
-          }
-        }
-      },
-      {
-        "type": "MASTER",
-        "buff": {
-          "CAPACITY_MULTIPLIER": 1
-        },
-        "requirement": {
-          "MAKE_HONEY": {
-            "quests": 300
-          }
-        }
-      },
-      {
-        "type": "GRANDMASTER",
-        "buff": {
-          "CAPACITY_MULTIPLIER": 1.25
-        },
-        "requirement": {
-          "MAKE_HONEY": {
-            "quests": 600
-          }
-        }
-      }
-    ]
+    "localizedName": "beeswarm.badges.questcomplete.localizedname",
+    "buff": "CAPACITY_MULTIPLIER",
+    "buffValues": [0.25, 0.5, 0.75, 1, 1.25],
+    "requirement": {
+      "name": "COMPLETE_QUEST",
+      "key": ""
+    },
+    "requirementValues": [10, 50, 150, 300, 600]
   },
   {
     "name": "battlepoints",
-    "localizedName": "beeswarm.quest.battlepoints.localizedname",
-    "levels": [
-      {
-        "type": "CADET",
-        "buff": {
-          "CRITICAL_POWER": 0.1
-        },
-        "requirement": {
-          "MAKE_HONEY": {
-            "battlePoints": 10
-          }
-        }
-      },
-      {
-        "type": "HOTSHOT",
-        "buff": {
-          "CRITICAL_POWER": 0.2
-        },
-        "requirement": {
-          "MAKE_HONEY": {
-            "quests": 50
-          }
-        }
-      },
-      {
-        "type": "ACE",
-        "buff": {
-          "CRITICAL_POWER": 0.4
-        },
-        "requirement": {
-          "MAKE_HONEY": {
-            "quests": 150
-          }
-        }
-      },
-      {
-        "type": "MASTER",
-        "buff": {
-          "CRITICAL_POWER": 0.7
-        },
-        "requirement": {
-          "MAKE_HONEY": {
-            "quests": 300
-          }
-        }
-      },
-      {
-        "type": "GRANDMASTER",
-        "buff": {
-          "CRITICAL_POWER": 1
-        },
-        "requirement": {
-          "MAKE_HONEY": {
-            "quests": 600
-          }
-        }
-      }
-    ]
+    "localizedName": "beeswarm.badges.battlepoints.localizedname",
+    "buff": "CRITICAL_POWER",
+    "buffValues": [0.1, 0.2, 0.4, 0.7, 1],
+    "requirement": {
+      "name": "ADD_BATTLEPOINT",
+      "key": ""
+    },
+    "requirementValues": [100, 1000, 10000, 50000, 100000]
   }
 ]

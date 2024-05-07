@@ -18,10 +18,9 @@ public class BadgeElement extends CarvedRectangle {
     final ProgressBar progressBar = (ProgressBar) new ProgressBar()
             .setOutline(2)
             .setColor(Palette.GREEN)
-            .setSize(new V3(360, 30))
+            .setSize(new V3(365, 30))
             .setPos(new V3(0, -20))
-            .setOriginAndAlign(Relative.BOTTOM)
-            .setInteractive(false);
+            .setOriginAndAlign(Relative.BOTTOM);
     final double required;
 
     @Setter
@@ -34,7 +33,7 @@ public class BadgeElement extends CarvedRectangle {
         this.completed = completed;
         this.required = required;
 
-        setSize(new V3(400, 200));
+        setSize(new V3(405, 200));
         setColor(Palette.BLACK.alpha(0.3));
         progressBar.getBar().setColor(ButtonColor.RED.getDefaultColor());
 
@@ -64,6 +63,7 @@ public class BadgeElement extends CarvedRectangle {
                     .writeString(name)
                     .send("bss:reward_badge");
         });
+        progressBar.setInteractive(false);
 
         addChild(progressBar, badgeNameText, statNameText, layout);
     }
@@ -73,7 +73,7 @@ public class BadgeElement extends CarvedRectangle {
                 .setOriginAndAlign(Relative.CENTER);
 
         return new CarvedRectangle(3, 2)
-                .setSize(new V3(40, 30))
+                .setSize(new V3(65, 30))
                 .setColor(current ? Palette.GREEN : Palette.RED_LIGHT)
                 .addChild(text);
     }

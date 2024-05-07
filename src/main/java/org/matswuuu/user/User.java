@@ -13,7 +13,7 @@ import org.matswuuu.item.amulet.Amulet;
 import org.matswuuu.item.craftable.usable.UsableItem;
 import org.matswuuu.item.craftable.usable.repeatable.RepeatableUsableItem;
 import org.matswuuu.mob.enemymob.EnemyMob;
-import org.matswuuu.user.badge.BadgeLevel;
+import org.matswuuu.user.badge.Badge;
 import org.matswuuu.utils.UserModTransfer;
 
 
@@ -33,7 +33,7 @@ public class User {
     final Map<UUID, Long> cooldowns = new HashMap<>();
     final Map<UUID, EnemyMob> mobs = new HashMap<>();
     final Map<String, Quest> quests = new HashMap<>();
-    final Map<String, BadgeLevel> badges = new HashMap<>();
+    final Map<String, Badge> badges = new HashMap<>();
     final List<EnemyMob> targetMobs = new ArrayList<>();
     final UUID uuid;
 
@@ -117,9 +117,6 @@ public class User {
     public void complete(Quest.Requirement requirement, Map<String, Double> map) {
         for (val quest : quests.values())
             quest.complete(requirement, map);
-
-        for (val badge : badges.values())
-            badge.complete(requirement, map);
     }
 
     public void setCooldown(UUID key) {

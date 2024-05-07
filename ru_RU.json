@@ -236,6 +236,8 @@
   "beeswarm.quest.collectwhitepollen.template": "соберите %d белой пыльцы",
   "beeswarm.quest.collectgoo.template": "соберите %d липкой слизи",
   "beeswarm.quest.makehoney.template": "добудьте %d мёда",
+  "beeswarm.quest.completequest.template": "выполните %d квестов",
+  "beeswarm.quest.addbattlepoint.template": "заработайте %d боевых очков",
   "beeswarm.quest.killmob.template": "todo...",
 
   "beeswarm.badges.makehoney.localizedname": "Добыча мёда",

@@ -26,15 +26,7 @@ public class BadgeManager {
 
     private BadgeElement createBadge(String name, ModTransfer data) {
         val localizedName = data.readString();
-        val requirement = data.readString();
-        val required = data.readDouble();
-        val completed = data.readDouble();
-        val levelsAmount = data.readInt();
-        val current = data.readInt();
 
-        val values = new HashMap<Double, Boolean>();
-        for (int i = 0; i < levelsAmount; i++)
-            values.put(data.readDouble(), i == current);
 
         return new BadgeElement(name, localizedName, requirement, values, required, completed);
     }

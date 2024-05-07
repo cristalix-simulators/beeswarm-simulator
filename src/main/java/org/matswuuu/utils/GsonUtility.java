@@ -54,9 +54,8 @@ public class GsonUtility {
         gson = builder.create();
     }
 
-    public void loadCacheJson(File file) {
+    public void loadCacheJson(File file, Class<?> clazz) {
         Bukkit.getLogger().info(STR."§ajson cache initialization: \{file.getName()}");
-        val clazz = fileAdapters.get(file.getName().replace(".json", ""));
 
         val map = new HashMap<String, Pair<JsonObject, Class<?>>>();
         for (val j : getGsonArray(file)) {
@@ -67,8 +66,22 @@ public class GsonUtility {
         jsonCache.putAll(map);
     }
 
+    public void loadCacheJson(String fileName, Class<?> clazz) {
+        loadCacheJson(new File(CONFIG_PATH, fileName), clazz);
+    }
+
+    public void loadCacheJson(File file) {
+        val clazz = fileAdapters.get(file.getName().replace(".json", ""));
+
+        loadCacheJson(file, clazz);
+    }
+
     public void loadCacheJson(String fileName) {
         loadCacheJson(new File(CONFIG_PATH, fileName));
+    }
+
+    public Pair<JsonObject, Class<?>> getCacheJson(String name) {
+        return jsonCache.get(name);
     }
 
     public String readJson(File file) {

@@ -8,6 +8,7 @@ import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.matswuuu.user.Equipment;
+import org.matswuuu.user.badge.BadgeType;
 import org.matswuuu.utils.annotations.GsonDeserializer;
 import org.matswuuu.item.shopitem.ShopItem;
 import org.matswuuu.user.badge.Badge;
@@ -24,10 +25,10 @@ public class Sprinkler extends ShopItem {
     int radius;
     int power;
     int rate;
-    Badge.BadgeType badge;
+    BadgeType badge;
 
     public Sprinkler(String name, String localizedName, String description, String wordDescription,
-                     long price, int count, int radius, int power, int rate, Badge.BadgeType badge) {
+                     long price, int count, int radius, int power, int rate, BadgeType badge) {
         super(name, localizedName, description, wordDescription, "sprinkler_shop", price,
                 new HashMap<>(), new EnumMap<>(Stats.class), Equipment.SPRINKLER);
         this.count = count;
@@ -56,7 +57,7 @@ public class Sprinkler extends ShopItem {
             val radius = jsonObject.get("radius").getAsInt();
             val power = jsonObject.get("power").getAsInt();
             val rate = jsonObject.get("rate").getAsInt();
-            val badge = Badge.BadgeType.valueOf(
+            val badge = BadgeType.valueOf(
                     jsonObject.get("badge").getAsString());
 
             return new Sprinkler(name, localizedName, description, wordDescription,

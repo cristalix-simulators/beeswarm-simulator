@@ -33,7 +33,7 @@ public class BadgeScreen extends GuiScreen {
                 .addChild(flex);
 
         bgRectangle = new CarvedRectangle(2)
-                .setSize(new V3(880, 520))
+                .setSize(new V3(880, 460))
                 .setColor(Palette.GREY_DARK.alpha(0.3))
                 .setOriginAndAlign(Relative.CENTER)
                 .addChild(scrollView, label);

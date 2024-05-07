@@ -79,6 +79,9 @@ public class Quest {
         COLLECT_GOO("beeswarm.quest.collectgoo.template"),
 
         MAKE_HONEY("beeswarm.quest.makehoney.template"),
+        ADD_BATTLEPOINT("beeswarm.quest.addbattlepoint.template"),
+
+        COMPLETE_QUEST("beeswarm.quest.completequest.template"),
 
         KILL_MOB("beeswarm.quest.killmob.template");
 
