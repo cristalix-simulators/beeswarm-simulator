@@ -14,10 +14,9 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.injection.Manager;
 import org.matswuuu.user.Equipment;
 import org.matswuuu.utils.Pair;
-import org.matswuuu.utils.UserModTransfer;
+import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.event.item.UserEquipShopItemEvent;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.user.Stats;
@@ -84,7 +83,7 @@ public class ToolManager implements InitializableManager {
         for (int i = 0; i < 9; i++)
             inventory.setItem(i, itemStack);
 
-        new UserModTransfer()
+        new AdvancedModTransfer()
                 .writeDouble(tool.getCooldown())
                 .send("bss:update_cooldown", player);
     }
@@ -116,7 +115,7 @@ public class ToolManager implements InitializableManager {
                 val tool = (Tool) user.getEquipment().get(Equipment.TOOL);
                 val cooldown = tool.getCooldown();
                 if (last < current - cooldown) {
-                    new UserModTransfer().send("bss:mouse_click", player);
+                    new AdvancedModTransfer().send("bss:mouse_click", player);
                     dig(user);
                     active.put(uuid, new Pair<>(current, true));
                 }

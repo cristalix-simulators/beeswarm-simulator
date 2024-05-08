@@ -17,12 +17,11 @@ import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.inventory.ItemStack;
 import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.injection.Manager;
 import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.item.base.jelly.Jelly;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.Pair;
-import org.matswuuu.utils.UserModTransfer;
+import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.item.base.egg.Egg;
@@ -61,10 +60,10 @@ public final class SlotManager implements InitializableManager {
                 hiveBlocks.add(new Pair<>(l, yaw));
         }
 
-        UserModTransfer.registerUserChannel("bss:slot_item_use", this::useItem);
+        AdvancedModTransfer.registerUserChannel("bss:slot_item_use", this::useItem);
     }
 
-    public UserModTransfer getSlotData(User user, int index) {
+    public AdvancedModTransfer getSlotData(User user, int index) {
         val bee = user.getBees().get(index);
         val pair = hiveBlocks.get(index);
         val loc = pair.getFirst();
@@ -78,7 +77,7 @@ public final class SlotManager implements InitializableManager {
                 .nbt(nbt)
                 .get();
 
-        return new UserModTransfer()
+        return new AdvancedModTransfer()
                 .writeItem(texture)
                 .writeDouble(loc.getX() + 0.5)
                 .writeDouble(loc.getY() - 0.5)
@@ -91,7 +90,7 @@ public final class SlotManager implements InitializableManager {
         if (bees.size() - 1 < index) return;
         val bee = bees.get(index);
 
-        val outData = new UserModTransfer().writeInt(index);
+        val outData = new AdvancedModTransfer().writeInt(index);
         if (bee == null)
             outData.send("bss:open_empty_slot", user);
         else
@@ -108,7 +107,7 @@ public final class SlotManager implements InitializableManager {
                     .send("bss:open_slot", user);
     }
 
-    public void useItem(User user, UserModTransfer data) {
+    public void useItem(User user, AdvancedModTransfer data) {
         val index = data.readInt();
         val name = data.readString();
         var amount = data.readInt();
@@ -183,7 +182,7 @@ public final class SlotManager implements InitializableManager {
         val player = event.getPlayer();
         User user = player.getBungeePlayer();
 
-        val outData = new UserModTransfer();
+        val outData = new AdvancedModTransfer();
         for (int i = 0; i < 25; i++) {
             val slotData = getSlotData(user, i);
             outData.getBuffer().writeBytes(slotData.getBuffer());

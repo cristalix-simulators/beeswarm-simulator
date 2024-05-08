@@ -11,8 +11,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.injection.Manager;
-import org.matswuuu.utils.UserModTransfer;
+import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.event.item.UserEquipShopItemEvent;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.item.shopitem.ShopItem;
@@ -54,10 +53,10 @@ public final class ShopManager implements InitializableManager {
             shops.put(shopName, g);
         }
 
-        UserModTransfer.registerUserChannel("bss:shop_buy", this::buy);
-        UserModTransfer.registerPlayerChannel("bss:request_preview", this::openPreview);
-        UserModTransfer.registerUserChannel("bss:request_item", this::open);
-        UserModTransfer.registerUserChannel("bss:request_upd_item", this::updateItem);
+        AdvancedModTransfer.registerUserChannel("bss:shop_buy", this::buy);
+        AdvancedModTransfer.registerPlayerChannel("bss:request_preview", this::openPreview);
+        AdvancedModTransfer.registerUserChannel("bss:request_item", this::open);
+        AdvancedModTransfer.registerUserChannel("bss:request_upd_item", this::updateItem);
     }
 
     private void createNpc(Shop shop) {
@@ -78,16 +77,16 @@ public final class ShopManager implements InitializableManager {
     }
 
     private void preOpen(Shop shop, Player player) {
-        new UserModTransfer()
+        new AdvancedModTransfer()
                 .writeString(shop.getName())
                 .send("bss:shop_pre_open", player);
     }
 
-    private void openPreview(Player player, UserModTransfer data) {
+    private void openPreview(Player player, AdvancedModTransfer data) {
         val name = data.readString();
         val shop = getShop(name);
 
-        val outData = new UserModTransfer().writeString(shop.getName());
+        val outData = new AdvancedModTransfer().writeString(shop.getName());
 
         for (val i : shop.getItems())
             outData.writeInt(i.getIndex())
@@ -98,7 +97,7 @@ public final class ShopManager implements InitializableManager {
         outData.send("bss:shop_preview_open", player);
     }
 
-    private void open(User user, UserModTransfer data) {
+    private void open(User user, AdvancedModTransfer data) {
         val name = data.readString();
         val itemIndex = data.readInt();
         val childIndex = data.readInt();
@@ -106,7 +105,7 @@ public final class ShopManager implements InitializableManager {
         val item = (ShopItem) itemManager.getItem(itemIndex);
         val purchased = user.getItems().containsKey(item);
 
-        val outData = new UserModTransfer()
+        val outData = new AdvancedModTransfer()
                 .writeString(name)
                 .writeInt(childIndex)
                 .writeString(item.getWordDescription())
@@ -119,7 +118,7 @@ public final class ShopManager implements InitializableManager {
         outData.send("bss:shop_open_item", user);
     }
 
-    private void updateItem(User user, UserModTransfer data) {
+    private void updateItem(User user, AdvancedModTransfer data) {
         val name = data.readString();
         val itemIndex = data.readInt();
         val childIndex = data.readInt();
@@ -127,14 +126,14 @@ public final class ShopManager implements InitializableManager {
         val item = itemManager.getItem(itemIndex);
         val purchased = user.getItems().containsKey(item);
 
-        new UserModTransfer()
+        new AdvancedModTransfer()
                 .writeString(name)
                 .writeInt(childIndex)
                 .writeBoolean(purchased)
                 .send("bss:shop_update_item", user);
     }
 
-    public void buy(User user, UserModTransfer data) {
+    public void buy(User user, AdvancedModTransfer data) {
         val index = data.readInt();
         val shopItem = (ShopItem) itemManager.getItem(index);
         val price = shopItem.getPrice();

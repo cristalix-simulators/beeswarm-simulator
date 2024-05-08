@@ -11,9 +11,8 @@ import org.bukkit.Location;
 import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.EntityType;
 import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.injection.Manager;
 import org.matswuuu.user.Stats;
-import org.matswuuu.utils.UserModTransfer;
+import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.user.User;
@@ -52,7 +51,7 @@ public final class HiveManager implements InitializableManager {
         entity.setHelmet(texture);
         entity.setGravity(false);
 
-        UserModTransfer.registerUserChannel("bss:produce", this::finishConversion);
+        AdvancedModTransfer.registerUserChannel("bss:produce", this::finishConversion);
     }
 
     private void userEntersZone(User user) {
@@ -62,7 +61,7 @@ public final class HiveManager implements InitializableManager {
         }
 
         user.setConverting(true);
-        new UserModTransfer()
+        new AdvancedModTransfer()
                 .writeBoolean(true)
                 .send("bss:convert", user);
     }
@@ -71,18 +70,18 @@ public final class HiveManager implements InitializableManager {
         Utils.sendMessage(user, "beeswarm.hive.stopconvert");
 
         user.setConverting(false);
-        new UserModTransfer()
+        new AdvancedModTransfer()
                 .writeBoolean(false)
                 .send("bss:convert", user);
     }
 
-    public void finishConversion(User user, UserModTransfer data) {
+    public void finishConversion(User user, AdvancedModTransfer data) {
         val index = data.readInt();
         val bee = beeManager.getBee(user, index);
 
         if (user.getPollen() == 0) {
             user.setConverting(false);
-            new UserModTransfer()
+            new AdvancedModTransfer()
                     .writeBoolean(false)
                     .send("bss:convert", user);
         }

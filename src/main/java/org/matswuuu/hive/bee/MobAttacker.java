@@ -8,7 +8,7 @@ import org.matswuuu.event.mob.UserDefeatEnemyMobEvent;
 import org.matswuuu.mob.enemymob.event.EventMob;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
-import org.matswuuu.utils.UserModTransfer;
+import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.annotations.RepeatingTask;
 
 @RepeatingTask(period = 20)
@@ -51,7 +51,7 @@ public class MobAttacker extends BukkitRunnable {
                 targetMobs.remove(target);
             }
 
-            new UserModTransfer()
+            new AdvancedModTransfer()
                     .writeUUID(target.getUuid())
                     .writeInt(health)
                     .send("bss:upd_mob_health");

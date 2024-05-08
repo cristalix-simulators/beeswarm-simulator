@@ -17,7 +17,6 @@ import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.injection.Manager;
 import org.matswuuu.event.mob.UserDefeatEnemyMobEvent;
 import org.matswuuu.event.player.UserCollectPollenEvent;
 import org.matswuuu.event.mob.EnemyMobAttackUserEvent;
@@ -32,7 +31,7 @@ import org.matswuuu.mob.enemymob.ant.Lawnmower;
 import org.matswuuu.structures.WorldsManager;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.GsonUtility;
-import org.matswuuu.utils.UserModTransfer;
+import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import ru.cristalix.core.item.ItemModifier;
@@ -87,8 +86,8 @@ public class AntChallengeManager implements InitializableManager {
             doors.put(first, opposite);
         }
 
-        UserModTransfer.registerUserChannel("bss:ant_end", this::end);
-        UserModTransfer.registerUserChannel("bss:lawnmower_arrive", this::lawnmowerArrive);
+        AdvancedModTransfer.registerUserChannel("bss:ant_end", this::end);
+        AdvancedModTransfer.registerUserChannel("bss:lawnmower_arrive", this::lawnmowerArrive);
     }
 
     @EventHandler
@@ -100,7 +99,7 @@ public class AntChallengeManager implements InitializableManager {
         val pos1 = field.getPos1();
         val pos2 = field.getPos2();
 
-        new UserModTransfer()
+        new AdvancedModTransfer()
                 .writeInt(pos1[0])
                 .writeInt(pos1[2])
                 .writeInt(pos2[0])
@@ -169,11 +168,11 @@ public class AntChallengeManager implements InitializableManager {
         val mid = antField.getMid().clone().add(0, 1, 0);
         player.teleport(mid);
 
-        new UserModTransfer().send("bss:ant_start", player);
+        new AdvancedModTransfer().send("bss:ant_start", player);
         startNewRound(user);
     }
 
-    private void end(User user, UserModTransfer data) {
+    private void end(User user, AdvancedModTransfer data) {
         val container = active.remove(user.getUuid());
         worldsManager.teleportToSpawn(user, "start");
 
@@ -193,7 +192,7 @@ public class AntChallengeManager implements InitializableManager {
         val mobs = createAnts(round);
         user.getMobs().putAll(mobs);
 
-        val outData = new UserModTransfer()
+        val outData = new AdvancedModTransfer()
                 .writeInt(round)
                 .writeLong(required);
 
@@ -281,7 +280,7 @@ public class AntChallengeManager implements InitializableManager {
         val baseSpeed = lawnmower.getSpeed();
         val speedMultiplier = container.getRound() / 15;
 
-        new UserModTransfer()
+        new AdvancedModTransfer()
                 .writeUUID(lawnmowerUuid)
                 .writeItem(texture)
                 .writeDouble(baseSpeed + baseSpeed * speedMultiplier)
@@ -296,7 +295,7 @@ public class AntChallengeManager implements InitializableManager {
                 .send("bss:spawn_lawnmower", user);
     }
 
-    private void lawnmowerArrive(User user, UserModTransfer data) {
+    private void lawnmowerArrive(User user, AdvancedModTransfer data) {
         val lawnmowerUuid = data.readUUID();
         user.getMobs().remove(lawnmowerUuid);
 
@@ -323,7 +322,7 @@ public class AntChallengeManager implements InitializableManager {
         public void run() {
             for (val e : new HashMap<>(active).entrySet()) {
                 val container = e.getValue();
-                new UserModTransfer()
+                new AdvancedModTransfer()
                         .writeLong(container.getCollected())
                         .send("bss:ant_update", Bukkit.getPlayer(e.getKey()));
             }

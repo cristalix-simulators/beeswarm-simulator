@@ -11,11 +11,10 @@ import org.bukkit.Location;
 import org.bukkit.event.EventHandler;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.injection.Manager;
 import org.matswuuu.event.token.UserCollectTokenEvent;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.user.User;
-import org.matswuuu.utils.UserModTransfer;
+import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.annotations.RepeatingTask;
 
 import java.util.HashMap;
@@ -33,7 +32,7 @@ public class TokenManager implements InitializableManager {
 
     @Override
     public void initialize() {
-        UserModTransfer.registerUserChannel("bss:collect_token", (u, data) -> {
+        AdvancedModTransfer.registerUserChannel("bss:collect_token", (u, data) -> {
             val tokenUuid = data.readUUID();
             val token = active.get(tokenUuid);
             val x = data.readDouble();

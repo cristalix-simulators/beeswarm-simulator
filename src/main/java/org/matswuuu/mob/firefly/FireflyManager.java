@@ -11,14 +11,13 @@ import org.bukkit.Material;
 import org.bukkit.event.EventHandler;
 import org.bukkit.inventory.ItemStack;
 import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.injection.Manager;
 import org.matswuuu.event.DayTimeChangeEvent;
 import org.matswuuu.event.mob.UserIntersectEntityBBEvent;
 import org.matswuuu.field.Field;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.utils.GsonUtility;
-import org.matswuuu.utils.UserModTransfer;
+import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.Utils;
 import ru.cristalix.core.item.ItemModifier;
 import ru.cristalix.wada.util.ModTransfer;
@@ -99,7 +98,7 @@ public class FireflyManager implements InitializableManager {
         val radius = (int) Math.sqrt(currentField.getArea().size());
         val blocks = Utils.getRelativeBlocks(mid, radius, 1);
 
-        val outData = new UserModTransfer().writeUUID(uuid);
+        val outData = new AdvancedModTransfer().writeUUID(uuid);
         for (val b : blocks)
             outData.writeInt(b.getX())
                     .writeInt(b.getY())

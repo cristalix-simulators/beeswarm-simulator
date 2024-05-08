@@ -4,34 +4,45 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 import lombok.val;
 import org.matswuuu.utils.Utils;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.util.*;
 
+import java.util.ArrayList;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 @Getter
-@FieldDefaults(level = AccessLevel.PRIVATE)
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class BadgeElement extends CarvedRectangle {
 
-    final ProgressBar progressBar = (ProgressBar) new ProgressBar()
+    ProgressBar progressBar = (ProgressBar) new ProgressBar()
             .setOutline(2)
             .setColor(Palette.GREEN)
             .setSize(new V3(365, 30))
             .setPos(new V3(0, -20))
             .setOriginAndAlign(Relative.BOTTOM);
-    final double required;
-
-    @Setter
+    double required;
     double completed;
+    String buff;
+    double[] buffValues;
+
+    @NonFinal
+    int currentIndex;
+    @NonFinal
     boolean ended;
 
-    public BadgeElement(String name, String localizedName, String statLocalizedName, Map<Double, Boolean> values,
-                        double required, double completed) {
+    public BadgeElement(String name, String localizedName, double required,
+                        double completed, String buff, double[] buffValues,
+                        int currentIndex) {
         super(5, 2);
         this.completed = completed;
         this.required = required;
+        this.buff = buff;
+        this.buffValues = buffValues;
+        this.currentIndex = currentIndex;
 
         setSize(new V3(405, 200));
         setColor(Palette.BLACK.alpha(0.3));
@@ -45,7 +56,7 @@ public class BadgeElement extends CarvedRectangle {
                 .setPos(new V3(20, 20))
                 .setOriginAndAlign(Relative.TOP_LEFT);
 
-        val statNameText = new Text(statLocalizedName)
+        val statNameText = new Text(buff)
                 .setLineHeight(25)
                 .setPos(new V3(-20, -30))
                 .setOriginAndAlign(Relative.LEFT);
@@ -53,8 +64,10 @@ public class BadgeElement extends CarvedRectangle {
         val layout = new HorizontalLayout(10)
                 .setPos(new V3(20, 20))
                 .setOriginAndAlign(Relative.LEFT);
-        for (val e : values.entrySet())
-            layout.addChild(createBuffRectangle(e.getKey(), e.getValue()));
+
+        val length = buffValues.length;
+        for (int i = 0; i < length; i++)
+            layout.addChild(createBuffRectangle(buffValues[i], currentIndex == i));
 
         progressBar.onLeftClick(e -> {
             e.setInteractive(false);

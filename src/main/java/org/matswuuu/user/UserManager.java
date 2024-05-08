@@ -20,7 +20,6 @@ import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.bear.Quest;
 import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.injection.Manager;
 import org.matswuuu.BeeSwarm;
 import org.matswuuu.item.InventoryItem;
 import org.matswuuu.item.ItemManager;
@@ -29,11 +28,12 @@ import org.matswuuu.item.craftable.usable.repeatable.RepeatableUsableItem;
 import org.matswuuu.mob.enemymob.fieldmob.FieldMobManager;
 import org.matswuuu.structures.WorldsManager;
 import org.matswuuu.user.badge.BadgeManager;
-import org.matswuuu.utils.UserModTransfer;
+import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import ru.cristalix.core.permissions.IPermissionService;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
@@ -52,15 +52,15 @@ public final class UserManager implements InitializableManager {
 
     @Override
     public void initialize() {
-        UserModTransfer.registerPlayerChannel("bss:loaded", (p, _) ->
-                UserModTransfer.removePlayerFromQueue(p));
+        AdvancedModTransfer.registerPlayerChannel("bss:loaded", (p, _) ->
+                AdvancedModTransfer.removePlayerFromQueue(p));
     }
 
     @EventHandler(priority = EventPriority.LOWEST)
     public void onAsyncPlayerJoin(AsyncPlayerJoinEvent event) {
         val player = event.getPlayer();
 
-        UserModTransfer.addPlayerToQueue(player);
+        AdvancedModTransfer.addPlayerToQueue(player);
 
         val user = new User(player.getUniqueId());
 
@@ -101,7 +101,7 @@ public final class UserManager implements InitializableManager {
 
         User user = player.getBungeePlayer();
         val items = user.getItems();
-        val itemData = new UserModTransfer();
+        val itemData = new AdvancedModTransfer();
 
         for (val e : items.entrySet()) {
             val item = e.getKey();
@@ -119,7 +119,7 @@ public final class UserManager implements InitializableManager {
         itemData.send("bss:add_items", user);
 
         val stats = user.getStats();
-        val statsData = new UserModTransfer();
+        val statsData = new AdvancedModTransfer();
         for (val e : stats.entrySet()) {
             val s = e.getKey();
             statsData.writeInt(s.getIndex())
@@ -155,14 +155,14 @@ public final class UserManager implements InitializableManager {
             for (val player : Bukkit.getOnlinePlayers()) {
                 User user = player.getBungeePlayer();
 
-                new UserModTransfer()
+                new AdvancedModTransfer()
                         .writeString(Utils.formatNumber(user.getHoney()))
                         .send("bss:update_honey", player);
 
                 val pollen = user.getPollen();
                 val capacity = user.getCapacity();
 
-                new UserModTransfer()
+                new AdvancedModTransfer()
                         .writeDouble(pollen / capacity)
                         .writeString(Utils.formatNumber(pollen))
                         .writeString(Utils.formatNumber(capacity))

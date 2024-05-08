@@ -8,12 +8,11 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.event.EventHandler;
 import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.injection.Manager;
 import org.matswuuu.event.shop.UserSingleShopBuyEvent;
 import org.matswuuu.event.structure.UserPressStructureEvent;
 import org.matswuuu.hive.SlotManager;
 import org.matswuuu.utils.GsonUtility;
-import org.matswuuu.utils.UserModTransfer;
+import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.Utils;
 
 @Singleton
@@ -60,7 +59,7 @@ public final class HiveSlotShopManager implements InitializableManager {
             return;
         }
 
-        new UserModTransfer()
+        new AdvancedModTransfer()
                 .writeString(shop.getName())
                 .writeString(shop.getTitle())
                 .writeString(shop.getDescription())

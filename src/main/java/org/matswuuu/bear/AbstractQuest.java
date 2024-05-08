@@ -6,6 +6,7 @@ import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.val;
+import org.matswuuu.utils.AdvancedModTransfer;
 
 import java.util.EnumMap;
 import java.util.HashMap;
@@ -30,8 +31,30 @@ public abstract class AbstractQuest {
         this.localizedName = localizedName;
         this.allRequirements = allRequirements;
 
-        for (val e : allRequirements.entrySet())
-            allCompleted.put(e.getKey(), new HashMap<>());
+        for (val e : allRequirements.entrySet()) {
+            val map = new HashMap<String, Double>();
+            for (val e1 : e.getValue().entrySet())
+                map.put(e1.getKey(), 0.0);
+
+            allCompleted.put(e.getKey(), map);
+        }
+    }
+
+    public AdvancedModTransfer getData() {
+        val data = new AdvancedModTransfer()
+                .writeString(name)
+                .writeString(localizedName)
+                .writeInt(allRequirements.size());
+
+        for (val v : allRequirements.values())
+            for (val e1 : v.entrySet())
+                data.writeString(e1.getKey()).writeDouble(e1.getValue());
+
+        for (val v : allCompleted.values())
+            for (val e1 : v.entrySet())
+                data.writeString(e1.getKey()).writeDouble(e1.getValue());
+
+        return data;
     }
 
     private Quest.State checkState() {

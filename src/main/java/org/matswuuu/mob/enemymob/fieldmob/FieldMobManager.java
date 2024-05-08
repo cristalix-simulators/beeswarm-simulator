@@ -9,7 +9,6 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.event.EventHandler;
 import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.injection.Manager;
 import org.matswuuu.event.mob.EnemyMobKillUserEvent;
 import org.matswuuu.event.mob.UserDefeatEnemyMobEvent;
 import org.matswuuu.event.mob.UserEnemyMobSpawnEvent;
@@ -18,7 +17,7 @@ import org.matswuuu.item.ItemManager;
 import org.matswuuu.mob.enemymob.EnemyMobManager;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.GsonUtility;
-import org.matswuuu.utils.UserModTransfer;
+import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.Utils;
 
 import java.util.*;
@@ -39,10 +38,10 @@ public class FieldMobManager implements InitializableManager {
         for (val j : GsonUtility.getGsonArray("mob/enemymob/fieldMob.json"))
             mobTypes.add(j.getAsJsonObject());
 
-        UserModTransfer.registerUserChannel("bss:mob_despawn", this::mobDespawn);
+        AdvancedModTransfer.registerUserChannel("bss:mob_despawn", this::mobDespawn);
     }
 
-    private void mobDespawn(User user, UserModTransfer data) {
+    private void mobDespawn(User user, AdvancedModTransfer data) {
         val uuid = data.readUUID();
         if (!(user.getMobs().get(uuid) instanceof FieldMob fieldMob)) return;
 
@@ -91,7 +90,7 @@ public class FieldMobManager implements InitializableManager {
         fieldMob.restore();
 
         val user = event.getUser();
-        new UserModTransfer()
+        new AdvancedModTransfer()
                 .writeUUID(fieldMob.getUuid())
                 .send("bss:remove_field_mob", user);
     }
@@ -108,7 +107,7 @@ public class FieldMobManager implements InitializableManager {
 
         enemyMobManager.addTargetMob(user, fieldMob);
 
-        new UserModTransfer()
+        new AdvancedModTransfer()
                 .writeUUID(fieldMob.getUuid())
                 .writeItem(texture)
                 .writeInt(x)

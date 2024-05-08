@@ -12,12 +12,11 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.injection.Manager;
 import org.matswuuu.event.item.RepeatableUsableItemActivatesEvent;
 import org.matswuuu.item.AbstractItem;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.user.User;
-import org.matswuuu.utils.UserModTransfer;
+import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.annotations.RepeatingTask;
 
 import java.util.HashMap;
@@ -34,10 +33,10 @@ public class RepeatableUsableItemManager implements InitializableManager {
 
     @Override
     public void initialize() {
-        UserModTransfer.registerPlayerChannel("bss:repeatable_item", this::switchRepeatable);
+        AdvancedModTransfer.registerPlayerChannel("bss:repeatable_item", this::switchRepeatable);
     }
 
-    private void switchRepeatable(Player player, UserModTransfer data) {
+    private void switchRepeatable(Player player, AdvancedModTransfer data) {
         val playerUuid = player.getUniqueId();
         if (active.containsKey(playerUuid))
             active.remove(playerUuid);

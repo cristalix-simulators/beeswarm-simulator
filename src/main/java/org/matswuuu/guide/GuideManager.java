@@ -13,13 +13,12 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.injection.Manager;
 import org.matswuuu.event.item.UserEquipShopItemEvent;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.item.shopitem.ShopItem;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.GsonUtility;
-import org.matswuuu.utils.UserModTransfer;
+import org.matswuuu.utils.AdvancedModTransfer;
 import ru.cristalix.wada.Wada;
 import ru.cristalix.wada.module.dialog.IDialogModule;
 import ru.cristalix.wada.module.flexiblenpc.IFlexibleNPC;
@@ -113,7 +112,7 @@ public class GuideManager implements InitializableManager {
     public void start(Player player) {
         active.add(player.getUniqueId());
 
-        new UserModTransfer()
+        new AdvancedModTransfer()
                 .writeBoolean(true)
                 .send("bss:guide");
 

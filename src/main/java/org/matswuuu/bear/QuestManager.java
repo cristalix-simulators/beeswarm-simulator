@@ -9,11 +9,10 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.entity.Player;
 import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.injection.Manager;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.GsonUtility;
-import org.matswuuu.utils.UserModTransfer;
+import org.matswuuu.utils.AdvancedModTransfer;
 import ru.cristalix.core.i18n.I18n;
 import ru.cristalix.wada.Wada;
 import ru.cristalix.wada.module.dialog.IDialogModule;
@@ -31,11 +30,11 @@ public class QuestManager implements InitializableManager {
 
     @Override
     public void initialize() {
-        UserModTransfer.registerUserChannel("bss:request_quests", this::updateQuests);
+        AdvancedModTransfer.registerUserChannel("bss:request_quests", this::updateQuests);
     }
 
     private void addQuest(User user, Quest quest) {
-        val outData = new UserModTransfer()
+        val outData = new AdvancedModTransfer()
                 .writeString(quest.getName())
                 .writeString(quest.getLocalizedName());
 
@@ -59,9 +58,9 @@ public class QuestManager implements InitializableManager {
         outData.send("bss:add_quest", user);
     }
 
-    private void updateQuests(User user, UserModTransfer data) {
+    private void updateQuests(User user, AdvancedModTransfer data) {
         for (val quest : user.getQuests().values()) {
-            val outData = new UserModTransfer().writeString(quest.getName());
+            val outData = new AdvancedModTransfer().writeString(quest.getName());
 
             for (val e : quest.getCompleted().entrySet()) {
                 int i = 0;
@@ -76,11 +75,11 @@ public class QuestManager implements InitializableManager {
             outData.send("bss:update_quest", user);
         }
 
-        new UserModTransfer().send("bss:open_quest_menu", user);
+        new AdvancedModTransfer().send("bss:open_quest_menu", user);
     }
 
     private void removeQuest(User user, Quest quest) {
-        new UserModTransfer()
+        new AdvancedModTransfer()
                 .writeString(quest.getName())
                 .send("bss:remove_quest", user);
     }

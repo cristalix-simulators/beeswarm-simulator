@@ -9,7 +9,7 @@ import lombok.val;
 import org.bukkit.event.EventHandler;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.event.token.UserCollectTokenEvent;
-import org.matswuuu.utils.UserModTransfer;
+import org.matswuuu.utils.AdvancedModTransfer;
 
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -24,7 +24,7 @@ public class TokenLinkManager implements Manager {
         val fb = event.getFlowerBlock();
         if (fb == null) return;
 
-        new UserModTransfer()
+        new AdvancedModTransfer()
                 .writeInt(fb.getX())
                 .writeInt(fb.getY() + 1)
                 .writeInt(fb.getZ())

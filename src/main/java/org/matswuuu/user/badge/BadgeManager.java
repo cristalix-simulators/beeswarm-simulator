@@ -8,23 +8,16 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.matswuuu.bear.Quest;
 import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.injection.Manager;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
-import org.matswuuu.user.UserManager;
 import org.matswuuu.utils.GsonUtility;
-import org.matswuuu.utils.Pair;
-import org.matswuuu.utils.UserModTransfer;
-import ru.cristalix.core.i18n.I18n;
-import ru.cristalix.core.oldcommand.Requirement;
+import org.matswuuu.utils.AdvancedModTransfer;
 
 import java.util.*;
-import java.util.stream.Collectors;
 
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -37,8 +30,8 @@ public class BadgeManager implements InitializableManager {
     public void initialize() {
         GsonUtility.loadCacheJson("user/badges.json", Badge.class);
 
-//        UserModTransfer.registerUserChannel("bss:request_badges", this::updateBadges);
-//        UserModTransfer.registerUserChannel("bss:reward_badge", this::reward);
+        AdvancedModTransfer.registerUserChannel("bss:request_badges", this::updateBadges);
+//        AdvancedModTransfer.registerUserChannel("bss:reward_badge", this::reward);
     }
 
     private Badge createBadge(JsonObject json, BadgeType type) {
@@ -67,7 +60,7 @@ public class BadgeManager implements InitializableManager {
         return new Badge(name, localizedName, allRequirements, type, buff);
     }
 
-    private Badge updateBadge(Badge badge) {
+    private Badge nextBadge(Badge badge) {
         val currentType = badge.getType();
         val currentOrdinal = currentType.ordinal();
 
@@ -101,9 +94,19 @@ public class BadgeManager implements InitializableManager {
             badge.complete(requirement, map);
 
             if (badge.getState() == Quest.State.COMPLETED) {
-                val nextBadge = updateBadge(badge);
+                val nextBadge = nextBadge(badge);
                 userBadges.replace(e.getKey(), nextBadge);
             }
+        }
+    }
+
+    private void updateBadges(User user, AdvancedModTransfer transfer) {
+        val userBadges = user.getBadges();
+
+        val outData = new AdvancedModTransfer();
+        for (val e : userBadges.entrySet()) {
+            val badge = e.getValue();
+            outData.writeDouble(badge.getc)
         }
     }
 
@@ -112,37 +115,18 @@ public class BadgeManager implements InitializableManager {
         val player = event.getPlayer();
         User user = player.getBungeePlayer();
 
-        val outData = new UserModTransfer();
-        for (val e : user.getBadges().entrySet()) {
-            val name = e.getKey();
-            val badge = e.getValue();
+        val outData = new AdvancedModTransfer();
+        for (val badge : user.getBadges().values()) {
+            val buffer = badge.getData().getBuffer();
+            outData.getBuffer().writeBytes(buffer);
 
-            val allRequirements = badge.getAllRequirements();
-            val allCompleted = badge.getAllCompleted();
-
-            outData.writeString(name)
-                    .writeString(badge.getLocalizedName())
-                    .writeInt(allRequirements.size())
-                    .writeInt(allCompleted.size());
-
-            for (val v : allRequirements.values())
-                for (val e1 : v.entrySet())
-                    outData.writeString(e1.getKey())
-                            .writeDouble(e1.getValue());
-
-            for (val v : allCompleted.values())
-                for (val e1 : v.entrySet())
-                    outData.writeString(e1.getKey())
-                            .writeDouble(e1.getValue());
+            for (val k : badge.getBuff().keySet())
+                outData.writeString(k.getName());
 
             val jsonBadge = GsonUtility.getCacheJson(badge.getName()).getFirst();
             val buffValues = GsonUtility.getGson(jsonBadge.get("buffValues"), double[].class);
 
-            outData.writeInt(buffValues.length);
-            for (val v : buffValues)
-                outData.writeDouble(v);
-
-            outData.writeInt(badge.getType().ordinal());
+            outData.writeDoubleArray(buffValues).writeInt(badge.getType().ordinal());
         }
 
         outData.send("bss:add_badges");

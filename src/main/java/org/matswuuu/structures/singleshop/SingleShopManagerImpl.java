@@ -7,9 +7,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.injection.Manager;
 import org.matswuuu.event.shop.UserSingleShopBuyEvent;
-import org.matswuuu.utils.UserModTransfer;
+import org.matswuuu.utils.AdvancedModTransfer;
 
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -18,7 +17,7 @@ public class SingleShopManagerImpl implements InitializableManager {
 
     @Override
     public void initialize() {
-        UserModTransfer.registerUserChannel("bss:singleshop_buy", (u, data) -> {
+        AdvancedModTransfer.registerUserChannel("bss:singleshop_buy", (u, data) -> {
             val name = data.readString();
             new UserSingleShopBuyEvent(u, name).callEvent();
         });

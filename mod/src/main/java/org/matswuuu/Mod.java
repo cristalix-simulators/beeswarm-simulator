@@ -29,8 +29,11 @@ import org.matswuuu.structure.StructureManager;
 import org.matswuuu.structure.WorldsManager;
 import org.matswuuu.structure.blender.BlenderCraft;
 import org.matswuuu.structure.blender.BlenderStart;
+import org.matswuuu.utils.AdvancedModTransfer;
 import ru.cristalix.clientapi.JavaMod;
 import ru.cristalix.enginex.util.ModTransfer;
+
+import java.util.Arrays;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE)

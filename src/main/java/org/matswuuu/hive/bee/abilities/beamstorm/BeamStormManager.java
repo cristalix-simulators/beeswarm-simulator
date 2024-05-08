@@ -15,7 +15,7 @@ import org.matswuuu.field.Field;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.user.User;
-import org.matswuuu.utils.UserModTransfer;
+import org.matswuuu.utils.AdvancedModTransfer;
 
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -43,7 +43,7 @@ public class BeamStormManager implements Manager {
     }
 
     private void summonBeamStorm(User user, Field field, long amount, boolean gifted) {
-        val outData = new UserModTransfer().writeBoolean(gifted);
+        val outData = new AdvancedModTransfer().writeBoolean(gifted);
 
         for (int i = 0; i < amount; i++) {
             val fb = field.getRandomFlowerBlock();

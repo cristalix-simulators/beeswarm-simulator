@@ -7,7 +7,6 @@ import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import me.func.mod.Anime;
 import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.EntityType;
 import org.bukkit.event.EventHandler;
@@ -15,10 +14,9 @@ import org.bukkit.event.player.PlayerArmorStandManipulateEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.injection.Manager;
 import org.matswuuu.BeeSwarm;
 import org.matswuuu.user.Equipment;
-import org.matswuuu.utils.UserModTransfer;
+import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import org.matswuuu.event.item.UserEquipShopItemEvent;
 import org.matswuuu.field.FieldManager;
@@ -47,7 +45,7 @@ public class SprinklerManager implements InitializableManager {
         for (val s : sprinklers)
             active.put(s, new HashMap<>());
 
-        UserModTransfer.registerUserChannel("bss:place_sprinkler", (u, _) -> use(u));
+        AdvancedModTransfer.registerUserChannel("bss:place_sprinkler", (u, _) -> use(u));
     }
 
     public void use(User user) {
@@ -95,7 +93,7 @@ public class SprinklerManager implements InitializableManager {
         entity.setGravity(false);
 
         val sprinklerUuid = UUID.randomUUID();
-        new UserModTransfer()
+        new AdvancedModTransfer()
                 .writeUUID(sprinklerUuid)
                 .writeString(fb.getWorld().getName())
                 .writeInt(sprinkler.getRate())
@@ -115,7 +113,7 @@ public class SprinklerManager implements InitializableManager {
         sprinklerData.entity().remove();
         sprinklers.remove(sprinklerData);
 
-        new UserModTransfer()
+        new AdvancedModTransfer()
                 .writeUUID(sprinklerData.uuid())
                 .send("bss:remove_sprinkler", user);
     }

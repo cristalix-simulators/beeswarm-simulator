@@ -11,7 +11,6 @@ import net.md_5.bungee.api.chat.TranslatableComponent;
 import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
 import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.injection.Manager;
 import org.matswuuu.event.DayTimeChangeEvent;
 import org.matswuuu.event.mob.EventMobDefeatedEvent;
 import org.matswuuu.event.token.UserCollectTokenEvent;
@@ -20,7 +19,7 @@ import org.matswuuu.mob.enemymob.EnemyMobManager;
 import org.matswuuu.mob.enemymob.event.EventMobManager;
 import org.matswuuu.token.TokenManager;
 import org.matswuuu.utils.GsonUtility;
-import org.matswuuu.utils.UserModTransfer;
+import org.matswuuu.utils.AdvancedModTransfer;
 import ru.cristalix.wada.util.ModTransfer;
 
 import java.util.*;
@@ -57,7 +56,7 @@ public class RogueViciousBeeManager implements InitializableManager {
             reward.put(item, amount);
         }
 
-        UserModTransfer.registerUserChannel("bss:spike_damage", (u, _) -> u.damage(20));
+        AdvancedModTransfer.registerUserChannel("bss:spike_damage", (u, _) -> u.damage(20));
     }
 
     @EventHandler

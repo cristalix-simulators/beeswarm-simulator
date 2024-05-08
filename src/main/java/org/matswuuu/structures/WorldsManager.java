@@ -14,7 +14,7 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.player.PlayerChangedWorldEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.matswuuu.injection.Manager;
-import org.matswuuu.utils.UserModTransfer;
+import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.event.structure.UserPressStructureEvent;
 import org.matswuuu.user.User;
@@ -35,11 +35,11 @@ public final class WorldsManager implements Manager {
         for (val g : gsonList)
             worlds.put(g.getWorldName(), g);
 
-        UserModTransfer.registerPlayerChannel("bss:tp_world", (p, data) -> {
+        AdvancedModTransfer.registerPlayerChannel("bss:tp_world", (p, data) -> {
             val w = worlds.get(data.readString());
             p.teleport(w.getSpawn());
         });
-        UserModTransfer.registerUserChannel("bss:structure_press", this::structurePress);
+        AdvancedModTransfer.registerUserChannel("bss:structure_press", this::structurePress);
     }
 
     public void teleportToSpawn(Player player, World world) {
@@ -79,7 +79,7 @@ public final class WorldsManager implements Manager {
 
     private void loadStructures(User user) {
         for (val e : worlds.entrySet()) {
-            val outData = new UserModTransfer().writeString(e.getKey());
+            val outData = new AdvancedModTransfer().writeString(e.getKey());
 
             for (val e2 : e.getValue().getStructures().entrySet()) {
                 val k = e2.getKey();
@@ -99,7 +99,7 @@ public final class WorldsManager implements Manager {
     }
 
     private void loadWorldsGui(User user) {
-        val outData = new UserModTransfer();
+        val outData = new AdvancedModTransfer();
         val values = worlds.values();
 
         for (val w : values)
@@ -111,7 +111,7 @@ public final class WorldsManager implements Manager {
     }
 
     public void unlockWorldsGui(User user) {
-        val outData = new UserModTransfer();
+        val outData = new AdvancedModTransfer();
         val values = worlds.values();
 
         val amount = user.getBees().values().stream()
@@ -125,7 +125,7 @@ public final class WorldsManager implements Manager {
         outData.send("bss:unlock_worlds", user);
     }
 
-    private void structurePress(User user, UserModTransfer data) {
+    private void structurePress(User user, AdvancedModTransfer data) {
         val uuid = data.readUUID();
         val structure = getStructure(uuid);
 
@@ -145,7 +145,7 @@ public final class WorldsManager implements Manager {
         val player = event.getPlayer();
         User user = player.getBungeePlayer();
 
-        new UserModTransfer()
+        new AdvancedModTransfer()
                 .writeString("start")
                 .send("bss:change_world", user);
 
@@ -159,7 +159,7 @@ public final class WorldsManager implements Manager {
         val player = event.getPlayer();
         val playerWorld = player.getWorld();
 
-        new UserModTransfer()
+        new AdvancedModTransfer()
                 .writeString(playerWorld.getName())
                 .send("bss:change_world", player);
 

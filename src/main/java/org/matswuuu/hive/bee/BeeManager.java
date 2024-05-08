@@ -6,10 +6,9 @@ import com.google.inject.Singleton;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.injection.Manager;
 import org.matswuuu.item.base.treat.Treat;
 import org.matswuuu.structures.WorldsManager;
-import org.matswuuu.utils.UserModTransfer;
+import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.user.Stats;
@@ -38,7 +37,7 @@ public final class BeeManager implements InitializableManager {
             level++;
         }
 
-        UserModTransfer.registerUserChannel("bss:gather", this::gather);
+        AdvancedModTransfer.registerUserChannel("bss:gather", this::gather);
     }
 
     public Bee createBee(User user, int index, JsonElement json) {
@@ -49,7 +48,7 @@ public final class BeeManager implements InitializableManager {
         val bees = user.getBees();
         val previousBee = bees.get(index);
         if (previousBee != null)
-            new UserModTransfer()
+            new AdvancedModTransfer()
                     .writeUUID(previousBee.getUuid())
                     .send("bss:remove_bee", user);
 
@@ -64,7 +63,7 @@ public final class BeeManager implements InitializableManager {
     private void createEntity(User user, int index, Bee bee) {
         val texture = Utils.getTexturedItemStack(bee.getName());
 
-        new UserModTransfer()
+        new AdvancedModTransfer()
                 .writeUUID(bee.getUuid())
                 .writeInt(index)
                 .writeInt(bee.getDamage())
@@ -122,7 +121,7 @@ public final class BeeManager implements InitializableManager {
         return total / beesAmount;
     }
 
-    private void gather(User user, UserModTransfer data) {
+    private void gather(User user, AdvancedModTransfer data) {
         val bee = getBee(user, data.readInt());
         val worldName = data.readString();
         val x = data.readDouble();

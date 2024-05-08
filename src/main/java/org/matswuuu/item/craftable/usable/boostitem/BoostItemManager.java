@@ -9,7 +9,7 @@ import lombok.val;
 import org.bukkit.event.EventHandler;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.user.Stats;
-import org.matswuuu.utils.UserModTransfer;
+import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.effect.Effect;
 import org.matswuuu.effect.EffectContainer;
@@ -44,7 +44,7 @@ public final class BoostItemManager implements InitializableManager {
         val amount = effects.get(name).getAmount();
         val duration = effect.getDuration();
 
-        new UserModTransfer()
+        new AdvancedModTransfer()
                 .writeString(name)
                 .writeString(name)
                 .writeInt(amount)
@@ -72,7 +72,7 @@ public final class BoostItemManager implements InitializableManager {
         val name = effect.getEffectName();
         user.getEffects().remove(name);
 
-        new UserModTransfer()
+        new AdvancedModTransfer()
                 .writeString(name)
                 .send("bss:remove_effect", user);
     }

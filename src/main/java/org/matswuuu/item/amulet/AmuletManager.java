@@ -11,9 +11,8 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.apache.commons.io.FileUtils;
 import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.injection.Manager;
 import org.matswuuu.BeeSwarm;
-import org.matswuuu.utils.UserModTransfer;
+import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.user.Stats;
@@ -32,7 +31,7 @@ import java.util.concurrent.TimeUnit;
 public final class AmuletManager implements InitializableManager {
 
     Cache<UUID, Amulet> newAmuletsCache = CacheBuilder.newBuilder()
-            .expireAfterWrite(300, TimeUnit.SECONDS)
+            .expireAfterWrite(5, TimeUnit.MINUTES)
             .build();
     UserManager userManager;
     ItemManager itemManager;
@@ -43,7 +42,7 @@ public final class AmuletManager implements InitializableManager {
         for (val file : files)
             GsonUtility.loadCacheJson(file);
 
-        UserModTransfer.registerUserChannel("bss:amulet_confirm", (u, data) -> {
+        AdvancedModTransfer.registerUserChannel("bss:amulet_confirm", (u, data) -> {
             val uuid = u.getUuid();
             val amulet = newAmuletsCache.getIfPresent(uuid);
 
@@ -51,7 +50,7 @@ public final class AmuletManager implements InitializableManager {
             newAmuletsCache.invalidate(uuid);
         });
 
-        UserModTransfer.registerUserChannel("bss:amulet_decline", (u, _) ->
+        AdvancedModTransfer.registerUserChannel("bss:amulet_decline", (u, _) ->
                 newAmuletsCache.invalidate(u.getUuid()));
     }
 
@@ -74,7 +73,7 @@ public final class AmuletManager implements InitializableManager {
         val previousBuffs = getBuffsString(previousAmulet.getBuffs());
         val newBuffs = getBuffsString(amulet.getBuffs());
 
-        new UserModTransfer()
+        new AdvancedModTransfer()
                 .writeString(amulet.getAmuletType())
                 .writeString(amulet.getLocalizedName())
                 .writeString(previousBuffs)
@@ -105,7 +104,7 @@ public final class AmuletManager implements InitializableManager {
 
         val texture = Utils.getTexturedItemStack(amulet.getName());
 
-        new UserModTransfer()
+        new AdvancedModTransfer()
                 .writeString(amuletType)
                 .writeItem(texture)
                 .send("bss:equip_amulet", user);

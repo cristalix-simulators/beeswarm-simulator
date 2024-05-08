@@ -8,8 +8,7 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.event.EventHandler;
 import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.injection.Manager;
-import org.matswuuu.utils.UserModTransfer;
+import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.event.structure.UserPressStructureEvent;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.item.craftable.CraftableItem;
@@ -30,10 +29,10 @@ public class BlenderManager implements InitializableManager {
 
     @Override
     public void initialize() {
-        UserModTransfer.registerUserChannel("bss:blender_new", this::craft);
-        UserModTransfer.registerUserChannel("bss:blender_stop", (u, _) -> stop(u));
-        UserModTransfer.registerUserChannel("bss:blender_end", (u, _) -> end(u));
-        UserModTransfer.registerUserChannel("bss:blender_speed", (u, _) -> speed(u));
+        AdvancedModTransfer.registerUserChannel("bss:blender_new", this::craft);
+        AdvancedModTransfer.registerUserChannel("bss:blender_stop", (u, _) -> stop(u));
+        AdvancedModTransfer.registerUserChannel("bss:blender_end", (u, _) -> end(u));
+        AdvancedModTransfer.registerUserChannel("bss:blender_speed", (u, _) -> speed(u));
     }
 
     @EventHandler
@@ -41,7 +40,7 @@ public class BlenderManager implements InitializableManager {
         if (!(event.getStructure() instanceof Blender)) return;
 
         User user = event.getUser();
-        val outData = new UserModTransfer();
+        val outData = new AdvancedModTransfer();
 
         List<CraftableItem> values = itemManager.getItems(CraftableItem.class);
         for (val item : values) {
@@ -80,7 +79,7 @@ public class BlenderManager implements InitializableManager {
         outData.send("bss:blender_start", user);
     }
 
-    public void craft(User user, UserModTransfer data) {
+    public void craft(User user, AdvancedModTransfer data) {
         val item = (CraftableItem) itemManager.getItem(data.readString());
         val amount = data.readInt();
 

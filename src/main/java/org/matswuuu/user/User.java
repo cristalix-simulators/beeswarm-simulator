@@ -14,7 +14,7 @@ import org.matswuuu.item.craftable.usable.UsableItem;
 import org.matswuuu.item.craftable.usable.repeatable.RepeatableUsableItem;
 import org.matswuuu.mob.enemymob.EnemyMob;
 import org.matswuuu.user.badge.Badge;
-import org.matswuuu.utils.UserModTransfer;
+import org.matswuuu.utils.AdvancedModTransfer;
 
 
 import java.util.*;
@@ -70,7 +70,7 @@ public class User {
     public void setItem(AbstractItem item, int itemAmount, boolean contained) {
         val player = getPlayer();
 
-        val outData = new UserModTransfer().writeString(item.getName());
+        val outData = new AdvancedModTransfer().writeString(item.getName());
         if (itemAmount <= 0) {
             items.remove(item);
 

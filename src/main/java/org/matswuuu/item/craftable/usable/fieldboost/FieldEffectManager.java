@@ -10,8 +10,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.player.PlayerChangedWorldEvent;
 import org.matswuuu.injection.Manager;
-import org.matswuuu.utils.UserModTransfer;
-import org.matswuuu.effect.Effect;
+import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.effect.EffectContainer;
 import org.matswuuu.event.item.UserEffectEndsEvent;
 import org.matswuuu.field.Field;
@@ -38,7 +37,7 @@ public final class FieldEffectManager implements Manager {
         val field = fieldContainer.getField();
         field.getBoostPercent().remove(user.getUuid());
 
-        new UserModTransfer()
+        new AdvancedModTransfer()
                 .writeString(effectName)
                 .send("bss:remove_effect", player);
 
@@ -59,7 +58,7 @@ public final class FieldEffectManager implements Manager {
 
         field.getBoostPercent().put(user.getUuid(), percent);
 
-        new UserModTransfer()
+        new AdvancedModTransfer()
                 .writeString(fieldBoostItem.getEffectName())
                 .writeString(field.getName() + "_field")
                 .writeInt((int) (percent * 100))
@@ -101,7 +100,7 @@ public final class FieldEffectManager implements Manager {
         val pos1 = field.getPos1();
         val pos2 = field.getPos2();
 
-        new UserModTransfer()
+        new AdvancedModTransfer()
                 .writeString(field.getName())
                 .writeInt(pos1[0])
                 .writeInt(pos1[2])
@@ -112,7 +111,7 @@ public final class FieldEffectManager implements Manager {
     }
 
     private void removeParticles(Field field, User user) {
-        new UserModTransfer()
+        new AdvancedModTransfer()
                 .writeString(field.getName())
                 .send("bss:field_boost_rem", user);
     }

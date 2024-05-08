@@ -14,7 +14,7 @@ import org.matswuuu.field.Field;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
-import org.matswuuu.utils.UserModTransfer;
+import org.matswuuu.utils.AdvancedModTransfer;
 
 import java.util.*;
 
@@ -54,7 +54,7 @@ public final class CloudManager implements Manager {
         clouds.put(uuid, false);
 
         val b = field.getRandomFlowerBlock().getBlock();
-        val outData = new UserModTransfer()
+        val outData = new AdvancedModTransfer()
                 .writeUUID(uuid)
                 .writeString(field.getWorld())
                 .writeInt(300)

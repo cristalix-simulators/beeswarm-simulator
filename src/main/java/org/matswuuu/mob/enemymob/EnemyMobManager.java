@@ -12,7 +12,6 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.injection.Manager;
 import org.matswuuu.event.mob.EnemyMobAttackUserEvent;
 import org.matswuuu.event.mob.EnemyMobKillUserEvent;
 import org.matswuuu.field.FieldManager;
@@ -20,7 +19,7 @@ import org.matswuuu.item.ItemManager;
 import org.matswuuu.mob.enemymob.event.EventMob;
 import org.matswuuu.structures.WorldsManager;
 import org.matswuuu.user.User;
-import org.matswuuu.utils.UserModTransfer;
+import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.Utils;
 
 import java.util.HashMap;
@@ -40,8 +39,8 @@ public class EnemyMobManager implements InitializableManager {
 
     @Override
     public void initialize() {
-        UserModTransfer.registerPlayerChannel("bss:mobattack_player", this::mobAttackPlayer);
-        UserModTransfer.registerUserChannel("bss:rem_target_mob", this::removeTargetMob);
+        AdvancedModTransfer.registerPlayerChannel("bss:mobattack_player", this::mobAttackPlayer);
+        AdvancedModTransfer.registerUserChannel("bss:rem_target_mob", this::removeTargetMob);
     }
 
     public EventMob getEventMob(UUID uuid) {
@@ -64,7 +63,7 @@ public class EnemyMobManager implements InitializableManager {
         user.getTargetMobs().remove(mob);
     }
 
-    private void removeTargetMob(User user, UserModTransfer data) {
+    private void removeTargetMob(User user, AdvancedModTransfer data) {
         val mobUuid = data.readUUID();
         val mob = user.getMobs().get(mobUuid);
 
@@ -76,7 +75,7 @@ public class EnemyMobManager implements InitializableManager {
         removeTargetMob(user, mob);
     }
 
-    private void mobAttackPlayer(Player player, UserModTransfer data) {
+    private void mobAttackPlayer(Player player, AdvancedModTransfer data) {
         User user = player.getBungeePlayer();
         val uuid = data.readUUID();
         val mob = user.getMobs().getOrDefault(uuid, getEventMob(uuid));

@@ -13,13 +13,12 @@ import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.injection.Manager;
 import org.matswuuu.event.mob.EventMobDefeatedEvent;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.mob.enemymob.EnemyMobManager;
 import org.matswuuu.user.User;
-import org.matswuuu.utils.UserModTransfer;
+import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.utils.annotations.RepeatingTask;
 
@@ -36,7 +35,7 @@ public class EventMobManager implements InitializableManager {
 
     @Override
     public void initialize() {
-        UserModTransfer.registerPlayerChannel("bss:event_rem_target", this::removeTargetLocation);
+        AdvancedModTransfer.registerPlayerChannel("bss:event_rem_target", this::removeTargetLocation);
     }
 
     public void spawnEventMob(EventMob mob, Collection<? extends Player> players) {
@@ -44,7 +43,7 @@ public class EventMobManager implements InitializableManager {
         val field = mob.getField();
         val mid = field.getMid();
 
-        new UserModTransfer()
+        new AdvancedModTransfer()
                 .writeUUID(mob.getUuid())
                 .writeString(field.getWorld())
                 .writeItem(texture)
@@ -65,7 +64,7 @@ public class EventMobManager implements InitializableManager {
         val targetLocation = mob.getField().getRandomFlowerBlock();
         mob.setTargetLocation(targetLocation);
 
-        new UserModTransfer()
+        new AdvancedModTransfer()
                 .writeUUID(uuid)
                 .writeInt(targetLocation.getX())
                 .writeInt(targetLocation.getY())
@@ -77,7 +76,7 @@ public class EventMobManager implements InitializableManager {
         val mob = enemyMobManager.getEventMob(uuid);
         val targetLocation = mob.getTargetLocation();
 
-        new UserModTransfer()
+        new AdvancedModTransfer()
                 .writeUUID(uuid)
                 .writeInt(targetLocation.getX())
                 .writeInt(targetLocation.getY())
@@ -85,7 +84,7 @@ public class EventMobManager implements InitializableManager {
                 .send("bss:event_add_target", player);
     }
 
-    private void removeTargetLocation(Player player, UserModTransfer data) {
+    private void removeTargetLocation(Player player, AdvancedModTransfer data) {
         val uuid = data.readUUID();
         val x = data.readInt();
         val y = data.readInt();
@@ -127,7 +126,7 @@ public class EventMobManager implements InitializableManager {
         val uuid = mob.getUuid();
         enemyMobManager.removeEventMob(mob);
 
-        new UserModTransfer()
+        new AdvancedModTransfer()
                 .writeUUID(uuid)
                 .sendToPlayers("bss:remove_event_mob", players);
     }
@@ -186,7 +185,7 @@ public class EventMobManager implements InitializableManager {
             val eventMobs = enemyMobManager.getEventMobs();
             for (val e : new HashSet<>(eventMobs.entrySet())) {
                 val mob = e.getValue();
-                new UserModTransfer()
+                new AdvancedModTransfer()
                         .writeUUID(e.getKey())
                         .writeInt(mob.getHealth())
                         .send("bss:event_health");

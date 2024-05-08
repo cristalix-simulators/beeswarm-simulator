@@ -11,10 +11,9 @@ import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.injection.Manager;
 import org.matswuuu.BeeSwarm;
 import org.matswuuu.token.TokenManager;
-import org.matswuuu.utils.UserModTransfer;
+import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.user.Stats;
@@ -65,7 +64,7 @@ public class AbilityManager implements InitializableManager {
     }
 
     public void createToken(Bee bee, User user, AbstractAbility ability) {
-        new UserModTransfer()
+        new AdvancedModTransfer()
                 .writeUUID(ability.getUuid())
                 .writeString(user.getPlayer().getWorld().getName())
                 .writeItem(ability.getTexture())
