@@ -5,6 +5,7 @@ import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.lwjgl.input.Keyboard;
+import org.matswuuu.utils.Utils;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.element.*;
@@ -81,7 +82,7 @@ public class WorldSelection extends GuiScreen {
         mask.removeChild(mask.getElementById("lock"));
         mask.onLeftClick(e -> {
             close();
-            Enginex.getClientApi().chat().sendChatMessage("/spawn " + worldName);
+            Utils.sendCommand("world", worldName);
         });
         mask.onHover((e, state) -> mask.smoothChangeColor(state ?
                 ButtonColor.GREY.getHoverColor() : Palette.BLACK.alpha(0), 0.15));

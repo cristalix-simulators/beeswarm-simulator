@@ -1,16 +1,37 @@
 [
   {
-    "name": "noob_shop",
+    "name": "noobshop",
     "localizedName": "beeswarm.shop.noobshop.localizedname",
-    "world": "start",
-    "loc": [-22, 102, 14],
     "uuid": "b05e4b16-2b9c-11ee-8a22-a620890c036c"
   },
   {
-    "name": "sprinkler_shop",
+    "name": "proshop",
+    "localizedName": "beeswarm.shop.proshop.localizedname",
+    "uuid": "b05e4b16-2b9c-11ee-8a22-a620890c036c"
+  },
+  {
+    "name": "topshop",
+    "localizedName": "beeswarm.shop.topshop.localizedname",
+    "uuid": "b05e4b16-2b9c-11ee-8a22-a620890c036c"
+  },
+  {
+    "name": "redshop",
+    "localizedName": "beeswarm.shop.redshop.localizedname",
+    "uuid": "b05e4b16-2b9c-11ee-8a22-a620890c036c"
+  },
+  {
+    "name": "blueshop",
+    "localizedName": "beeswarm.shop.blueshop.localizedname",
+    "uuid": "b05e4b16-2b9c-11ee-8a22-a620890c036c"
+  },
+  {
+    "name": "sprinklershop",
     "localizedName": "beeswarm.shop.sprinklershop.localizedname",
-    "world": "gate_15",
-    "loc": [-22, 102, 14],
+    "uuid": "b05e4b16-2b9c-11ee-8a22-a620890c036c"
+  },
+  {
+    "name": "petalshop",
+    "localizedName": "beeswarm.shop.petalshop.localizedname",
     "uuid": "b05e4b16-2b9c-11ee-8a22-a620890c036c"
   }
 ]

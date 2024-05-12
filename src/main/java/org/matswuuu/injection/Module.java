@@ -4,17 +4,18 @@ import com.google.inject.AbstractModule;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import org.matswuuu.BeeSwarm;
+import org.matswuuu.BeeSwarmPlugin;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @AllArgsConstructor
 public class Module extends AbstractModule {
 
-    BeeSwarm beeSwarm;
+    BeeSwarmPlugin beeSwarm;
 
     @Override
     protected void configure() {
-        bind(BeeSwarm.class).toInstance(beeSwarm);
+        bind(BeeSwarmPlugin.class).toInstance(beeSwarm);
+        bind(GsonManager.class).toInstance(new GsonManager());
     }
 
 }

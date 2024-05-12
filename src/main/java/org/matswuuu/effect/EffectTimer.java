@@ -6,7 +6,7 @@ import lombok.val;
 import org.bukkit.Bukkit;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.utils.annotations.RepeatingTask;
-import org.matswuuu.event.item.UserEffectEndsEvent;
+import org.matswuuu.event.item.UserEffectEndEvent;
 import org.matswuuu.user.User;
 
 @RepeatingTask(period = 20)
@@ -27,7 +27,7 @@ public final class EffectTimer extends BukkitRunnable {
                 val effect = container.getEffect();
 
                 if (container.getTime() < current - effect.getDuration() * 1_000L)
-                    new UserEffectEndsEvent(user, container).callEvent();
+                    new UserEffectEndEvent(user, container).callEvent();
             }
         }
     }

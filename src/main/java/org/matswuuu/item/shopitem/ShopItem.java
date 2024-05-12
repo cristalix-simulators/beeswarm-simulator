@@ -29,9 +29,10 @@ public abstract class ShopItem extends AbstractItem {
     Map<Stats, Double> stats;
     Equipment part;
 
-    public ShopItem(String name, String localizedName, String description, String wordDescription,
-                    String shop, long price, Map<String, Integer> shopCost, Map<Stats, Double> stats, Equipment part) {
-        super(name, localizedName, description, wordDescription);
+    public ShopItem(String name, String localizedName, String description, String shop,
+                    long price, Map<String, Integer> shopCost, Map<Stats, Double> stats,
+                    Equipment part) {
+        super(name, localizedName, description);
         this.shop = shop;
         this.price = price;
         this.shopCost = shopCost;

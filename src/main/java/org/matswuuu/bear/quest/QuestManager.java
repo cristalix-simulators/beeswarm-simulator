@@ -1,0 +1,192 @@
+package org.matswuuu.bear.quest;
+
+import com.google.gson.JsonDeserializationContext;
+import com.google.gson.JsonDeserializer;
+import com.google.gson.JsonElement;
+import com.google.gson.reflect.TypeToken;
+import com.google.inject.Inject;
+import com.google.inject.Singleton;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
+import lombok.val;
+import org.bukkit.entity.Player;
+import org.matswuuu.bear.AbstractBear;
+import org.matswuuu.injection.Manager;
+import org.matswuuu.item.ItemManager;
+import org.matswuuu.user.User;
+import org.matswuuu.user.UserRepository;
+import org.matswuuu.utils.AdvancedModTransfer;
+import org.matswuuu.utils.GsonUtility;
+import org.matswuuu.utils.Pair;
+import org.matswuuu.utils.annotations.GsonDeserializer;
+import ru.cristalix.core.i18n.I18n;
+import ru.cristalix.wada.Wada;
+import ru.cristalix.wada.module.dialog.IDialogModule;
+
+import java.lang.reflect.Type;
+import java.util.EnumMap;
+import java.util.HashMap;
+import java.util.Map;
+
+@GsonDeserializer(clazz = Quest.class, files = {"quest"})
+@Singleton
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor(onConstructor_ = @__(@Inject))
+public class QuestManager implements Manager, JsonDeserializer<Quest> {
+
+    IDialogModule dialogModule = Wada.get().getDialogModule();
+    UserRepository userRepository;
+    ItemManager itemManager;
+    @Getter
+    Quest endQuest = new Quest(
+            "endQuest",
+            "beeswarm.quest.endquest.localizedname",
+            new HashMap<>(),
+            "beeswarm.quest.endquest.start",
+            "beeswarm.quest.endquest.during",
+            "beeswarm.quest.endquest.completion",
+            0,
+            new HashMap<>()
+    );
+
+    private void addQuest(User user, Quest quest) {
+        if (quest == endQuest) return;
+
+        val outData = new AdvancedModTransfer()
+                .writeString(quest.getName())
+                .writeString(quest.getLocalizedName());
+
+        for (val e : quest.getAllRequirements().entrySet()) {
+            for (val e1 : e.getValue().entrySet()) {
+                val key = e1.getKey();
+                val value = e1.getValue();
+                val args = key.isEmpty() ? new Object[]{value} : new Object[]{key, value};
+
+                outData.writeString(I18n.of(e.getKey().getTemplate(), args))
+                        .writeString(e.getKey().toString() + key)
+                        .writeDouble(value);
+            }
+        }
+
+        outData.send("bss:add_quest", user);
+    }
+
+    public void complete(User user, Quest.Requirement requirement, Map<String, Double> map) {
+        for (val v : user.getQuests().values())
+            v.getSecond().complete(requirement, map);
+    }
+
+    public void startQuest(User user, AbstractBear bear, Quest quest) {
+        if (quest == endQuest) return;
+
+        dialogModule.dialogBuilder()
+                .title(quest.getName())
+                .focused(true)
+                .delayBeforeAnswer(0)
+                .addDialog("\uE09A", quest.getStart())
+                .build()
+                .send(user.getPlayer());
+
+        val bearName = bear.getName();
+        user.getQuests().compute(bearName, (_, previousPair) ->
+                new Pair<>(previousPair == null ? 0 : previousPair.getFirst(), quest));
+
+        if (quest.getAllRequirements().containsKey(Quest.Requirement.RAISE_BEE_LEVEL)) {
+            for (val bee : user.getBees().values()) {
+                if (bee == null) continue;
+
+                val level = bee.getLevel();
+                for (int i = 2; i <= level; i++)
+                    complete(user, Quest.Requirement.RAISE_BEE_LEVEL, Map.of(String.valueOf(i), 1.0));
+            }
+        }
+
+        addQuest(user, quest);
+    }
+
+    public void endQuest(User user, AbstractBear bear, Quest quest) {
+        user.changeHoneyAmount(quest.getHoneyReward());
+        for (val e : quest.getItemReward().entrySet())
+            userRepository.changeItemAmount(user, itemManager.getItem(e.getKey()), e.getValue());
+
+        val name = quest.getName();
+
+        val pair = user.getQuests().get(bear.getName());
+        pair.setFirst(pair.getFirst() + 1);
+
+        dialogModule.dialogBuilder()
+                .title(name)
+                .focused(true)
+                .delayBeforeAnswer(0)
+                .addDialog("\uE09A", quest.getCompletion())
+                .build()
+                .send(user.getPlayer());
+
+        quest.setState(Quest.State.FINISHED);
+
+        new AdvancedModTransfer()
+                .writeString(quest.getName())
+                .send("bss:remove_quest", user);
+    }
+
+    public void showDuring(Player player, Quest quest) {
+        dialogModule.dialogBuilder()
+                .title(quest.getName())
+                .focused(true)
+                .delayBeforeAnswer(0)
+                .addDialog("\uE09A", quest.getDuring())
+                .build()
+                .send(player);
+    }
+
+    public void updateQuests(User user) {
+        val outData = new AdvancedModTransfer();
+
+        for (val pair : user.getQuests().values()) {
+            val quest = pair.getSecond();
+            if (quest == endQuest) continue;
+
+            val size = quest.getAllCompleted().values().stream()
+                    .mapToInt(Map::size)
+                    .sum();
+
+            outData.writeString(quest.getName()).writeInt(size);
+
+            for (val e : quest.getAllCompleted().entrySet())
+                for (val e1 : e.getValue().entrySet())
+                    outData.writeString(e.getKey().toString() + e1.getKey())
+                            .writeDouble(e1.getValue());
+        }
+
+        outData.send("bss:update_quests", user);
+    }
+
+    @Override
+    public Quest deserialize(JsonElement json, Type type,
+                             JsonDeserializationContext context) {
+        val jsonObject = json.getAsJsonObject();
+
+        val name = jsonObject.get("name").getAsString();
+        val localizedName = jsonObject.get("localizedName").getAsString();
+        val start = jsonObject.get("start").getAsString();
+        val during = jsonObject.get("during").getAsString();
+        val completion = jsonObject.get("completion").getAsString();
+        val honeyReward = jsonObject.get("honeyReward").getAsLong();
+        val itemReward = GsonUtility.getItemMap(jsonObject.get("itemReward"));
+
+        val allRequirements = new EnumMap<Quest.Requirement, Map<String, Double>>(Quest.Requirement.class);
+        for (val e : jsonObject.get("requirements").getAsJsonObject().entrySet()) {
+            val requirement = Quest.Requirement.valueOf(e.getKey());
+            Map<String, Double> map = GsonUtility.getGsonMap(e.getValue(),
+                    new TypeToken<Map<String, Double>>(){}.getType());
+
+            allRequirements.put(requirement, map);
+        }
+
+        return new Quest(name, localizedName, allRequirements, start, during,
+                completion, honeyReward, itemReward);
+    }
+
+}

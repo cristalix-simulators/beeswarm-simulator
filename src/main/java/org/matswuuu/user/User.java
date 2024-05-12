@@ -4,17 +4,14 @@ import lombok.*;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
-import org.matswuuu.bear.Quest;
-import org.matswuuu.event.player.UserStatsChangeEvent;
+import org.matswuuu.bear.quest.Quest;
 import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.effect.EffectContainer;
 import org.matswuuu.item.AbstractItem;
 import org.matswuuu.item.amulet.Amulet;
-import org.matswuuu.item.craftable.usable.UsableItem;
-import org.matswuuu.item.craftable.usable.repeatable.RepeatableUsableItem;
 import org.matswuuu.mob.enemymob.EnemyMob;
 import org.matswuuu.user.badge.Badge;
-import org.matswuuu.utils.AdvancedModTransfer;
+import org.matswuuu.utils.Pair;
 
 
 import java.util.*;
@@ -32,8 +29,8 @@ public class User {
     final Map<String, EffectContainer> effects = new HashMap<>();
     final Map<UUID, Long> cooldowns = new HashMap<>();
     final Map<UUID, EnemyMob> mobs = new HashMap<>();
-    final Map<String, Quest> quests = new HashMap<>();
-    final Map<String, Badge> badges = new HashMap<>();
+    final Map<String, Pair<Integer, Quest>> quests = new LinkedHashMap<>();
+    final Map<String, Badge> badges = new LinkedHashMap<>();
     final List<EnemyMob> targetMobs = new ArrayList<>();
     final UUID uuid;
 
@@ -63,46 +60,8 @@ public class User {
         pollen += amount;
     }
 
-    public void addBattlePoints(int amount) {
-        battlePoints += amount;
-    }
-
-    public void setItem(AbstractItem item, int itemAmount, boolean contained) {
-        val player = getPlayer();
-
-        val outData = new AdvancedModTransfer().writeString(item.getName());
-        if (itemAmount <= 0) {
-            items.remove(item);
-
-            outData.send("bss:remove_item", player);
-        } else if (!contained)
-            outData.writeInt(item.getIndex())
-                    .writeString(item.getLocalizedName())
-                    .writeString(item.getDescription())
-                    .writeString(item.getClass().getSimpleName())
-                    .writeBoolean(item instanceof UsableItem)
-                    .writeBoolean(item instanceof RepeatableUsableItem)
-                    .writeInt(items.get(item))
-                    .send("bss:add_item", player);
-        else
-            outData.writeInt(itemAmount)
-                    .send("bss:update_item", player);
-    }
-
-    public void changeItemAmount(AbstractItem item, int amount) {
-        val contained = items.containsKey(item);
-
-        items.merge(item, amount, Integer::sum);
-        val itemAmount = items.get(item);
-
-        setItem(item, itemAmount, contained);
-    }
-
     public void changeStats(Stats stat, double percent) {
         stats.merge(stat, percent, Double::sum);
-
-        val value = stats.get(stat);
-        new UserStatsChangeEvent(this, stat, value);
     }
 
     public void damage(double damage) {
@@ -112,11 +71,6 @@ public class User {
         val vector = player.getLocation().toVector().multiply(-0.01);
         vector.setY(vector.getY() * -0.01);
         player.setVelocity(vector);
-    }
-
-    public void complete(Quest.Requirement requirement, Map<String, Double> map) {
-        for (val quest : quests.values())
-            quest.complete(requirement, map);
     }
 
     public void setCooldown(UUID key) {

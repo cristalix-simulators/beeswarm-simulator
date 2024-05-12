@@ -2,45 +2,48 @@ package org.matswuuu.item.amulet;
 
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
+import com.google.gson.JsonDeserializationContext;
+import com.google.gson.JsonDeserializer;
+import com.google.gson.JsonElement;
+import com.google.gson.reflect.TypeToken;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
-import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.apache.commons.io.FileUtils;
+import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.BeeSwarm;
+import org.matswuuu.BeeSwarmPlugin;
 import org.matswuuu.utils.AdvancedModTransfer;
+import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.Utils;
-import org.matswuuu.item.ItemManager;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
-import org.matswuuu.user.UserManager;
-import org.matswuuu.utils.GsonUtility;
+import org.matswuuu.utils.annotations.GsonDeserializer;
 
 import java.io.File;
+import java.lang.reflect.Type;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
 
+@GsonDeserializer(clazz = Amulet.class, files = {"moonAmulet", "antChallenge", "kingBeetle", "stumpSnail", "stickBug"})
 @Singleton
-@Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public final class AmuletManager implements InitializableManager {
+public final class AmuletManager implements InitializableManager, JsonDeserializer<Amulet> {
 
     Cache<UUID, Amulet> newAmuletsCache = CacheBuilder.newBuilder()
             .expireAfterWrite(5, TimeUnit.MINUTES)
             .build();
-    UserManager userManager;
-    ItemManager itemManager;
+    GsonManager gsonManager;
 
     @Override
     public void initialize() {
-        val files = FileUtils.listFiles(new File(BeeSwarm.CONFIG_PATH, "item/amulet"), new String[]{"json"}, true);
+        val files = FileUtils.listFiles(new File(BeeSwarmPlugin.CONFIG_PATH, "item/amulet"), new String[]{"json"}, true);
         for (val file : files)
-            GsonUtility.loadCacheJson(file);
+            gsonManager.loadCacheJson(file);
 
         AdvancedModTransfer.registerUserChannel("bss:amulet_confirm", (u, data) -> {
             val uuid = u.getUuid();
@@ -55,8 +58,8 @@ public final class AmuletManager implements InitializableManager {
     }
 
     public void createAmulet(String name, User user) {
-        val jsonCache = GsonUtility.getJsonCache();
-        val amulet = GsonUtility.getGson(jsonCache.get(name).getFirst(), Amulet.class);
+        val json = gsonManager.getCacheJson(name).getFirst();
+        val amulet = GsonUtility.getGson(json, Amulet.class);
 
         val amuletType = amulet.getAmuletType();
         val previousAmulet = user.getAmulets().get(amuletType);
@@ -115,6 +118,49 @@ public final class AmuletManager implements InitializableManager {
     private void updateStats(User user, Map<Stats, Double> buffs, int m) {
         for (val e : buffs.entrySet())
             user.changeStats(e.getKey(), e.getValue() * m);
+    }
+
+    @Override
+    public Amulet deserialize(JsonElement json, Type type,
+                              JsonDeserializationContext context) {
+        val jsonObject = json.getAsJsonObject();
+
+        val name = jsonObject.get("name").getAsString();
+        val localizedName = jsonObject.get("localizedName").getAsString();
+        val description = jsonObject.get("description").getAsString();
+
+        val amuletType = jsonObject.get("type").getAsString();
+        Map<Stats, double[]> possibleGuaranteedBuffs = GsonUtility.getGsonMap(jsonObject.get("guaranteedBuffs"),
+                new TypeToken<EnumMap<Stats, double[]>>(){}.getType());
+        Map<Stats, double[]> possibleBuffs = GsonUtility.getGsonMap(jsonObject.get("buffs"),
+                new TypeToken<EnumMap<Stats, double[]>>(){}.getType());
+
+        val buffs = new EnumMap<Stats, Double>(Stats.class);
+        val random = new Random();
+
+        for (val e : possibleGuaranteedBuffs.entrySet()) {
+            val bounds = e.getValue();
+            val b1 = bounds[0];
+            val b2 = bounds[1];
+
+            buffs.put(e.getKey(), b1 + Math.floor(random.nextDouble(b2) * 100) / 100);
+        }
+
+        val entries2 = new ArrayList<>(possibleBuffs.entrySet());
+        Collections.shuffle(entries2);
+        val amount = entries2.size() / 2;
+
+        for (int i = 0; i < amount; i++) {
+            val e = entries2.get(i);
+
+            val bounds = e.getValue();
+            val b1 = bounds[0];
+            val b2 = bounds[1];
+
+            buffs.put(e.getKey(), b1 + Math.floor(random.nextDouble(b2) * 100) / 100);
+        }
+
+        return new Amulet(name, localizedName, description, amuletType, buffs);
     }
 
 }

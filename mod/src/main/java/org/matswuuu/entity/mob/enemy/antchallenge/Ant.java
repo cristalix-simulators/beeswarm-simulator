@@ -10,6 +10,7 @@ import ru.cristalix.enginex.util.V3;
 import java.util.UUID;
 
 public class Ant extends EnemyMob {
+
     public Ant(UUID uuid, double speed, ItemStack texture, float width, float height, V3 spawnLoc, int maxHealth) {
         super(uuid, null, speed, texture, width, height, spawnLoc, 16, maxHealth);
 
@@ -34,4 +35,5 @@ public class Ant extends EnemyMob {
         val vector = loc.clone().subtract(targetV3).normalize().multiply(-speed).add(loc);
         entity.teleport(vector.getX(), vector.getY(), vector.getZ());
     }
+
 }

@@ -2,10 +2,9 @@
   {
     "name": "helmet",
     "localizedName": "beeswarm.item.shopitem.armor.hat.helmet.localizedname",
-    "description": "",
-    "wordDescription": "каска, дающая дополнительную пыльцу и помогающая предотвратить травмы головы",
+    "description": "каска, дающая дополнительную пыльцу и помогающая предотвратить травмы головы",
     "part": "HAT",
-    "shop": "noob_shop",
+    "shop": "noobshop",
     "price": 30000,
     "capacity": 200
   }

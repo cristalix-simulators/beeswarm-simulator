@@ -3,9 +3,10 @@ package org.matswuuu.hive.bee.ability.beamstorm;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import org.matswuuu.injection.InitializableManager;
+import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.line.Line;
 import org.matswuuu.utils.line.LineDrawer;
-import ru.cristalix.enginex.util.ModTransfer;
 import ru.cristalix.enginex.util.Palette;
 import ru.cristalix.enginex.util.V3;
 
@@ -13,13 +14,14 @@ import java.util.Random;
 import java.util.concurrent.TimeUnit;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public final class BeamStormManager {
+public final class BeamStormManager implements InitializableManager {
 
-    public BeamStormManager() {
-        ModTransfer.registerChannel("bss:beamstorm", this::summonBeamStorm);
+    @Override
+    public void initialize() {
+        AdvancedModTransfer.registerChannel("bss:beamstorm", this::summonBeamStorm);
     }
-
-    private void summonBeamStorm(ModTransfer data) {
+    
+    private void summonBeamStorm(AdvancedModTransfer data) {
         val gifted = data.readBoolean();
         val random = new Random();
 
@@ -31,5 +33,5 @@ public final class BeamStormManager {
             LineDrawer.add(new Line(point1, point2, 5, palette.getColor(), 1, TimeUnit.SECONDS));
         }
     }
-
+    
 }

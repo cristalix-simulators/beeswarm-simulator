@@ -1,32 +1,43 @@
 package org.matswuuu.item.craftable.usable.boostitem;
 
+import com.google.gson.JsonDeserializationContext;
+import com.google.gson.JsonDeserializer;
+import com.google.gson.JsonElement;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 import lombok.val;
 import org.bukkit.event.EventHandler;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.user.Stats;
+import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.AdvancedModTransfer;
+import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.effect.Effect;
 import org.matswuuu.effect.EffectContainer;
-import org.matswuuu.event.item.UserActivatesUsableItemEvent;
-import org.matswuuu.event.item.UserEffectEndsEvent;
+import org.matswuuu.event.item.UserActivateUsableItemEvent;
+import org.matswuuu.event.item.UserEffectEndEvent;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.user.User;
+import org.matswuuu.utils.annotations.GsonDeserializer;
 
+import java.lang.reflect.Type;
 import java.util.*;
 
+@GsonDeserializer(clazz = BoostItem.class, files = {"boostItem"})
 @Singleton
-@FieldDefaults(level = AccessLevel.PRIVATE)
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public final class BoostItemManager implements InitializableManager {
+public final class BoostItemManager implements InitializableManager, JsonDeserializer<BoostItem> {
 
-    final ItemManager itemManager;
+    UserRepository userRepository;
+    ItemManager itemManager;
 
+    @NonFinal
     List<BoostItem> boostItems;
 
     @Override
@@ -83,7 +94,7 @@ public final class BoostItemManager implements InitializableManager {
     }
 
     @EventHandler
-    public void onUserActivatesUsableItem(UserActivatesUsableItemEvent event) {
+    public void onUserActivatesUsableItem(UserActivateUsableItemEvent event) {
         if (!(event.getItem() instanceof BoostItem boostItem)) return;
 
         val user = event.getUser();
@@ -106,11 +117,11 @@ public final class BoostItemManager implements InitializableManager {
         }
 
         execute(user, boostItem);
-        user.changeItemAmount(boostItem, -1);
+        userRepository.changeItemAmount(user, boostItem, -1);
     }
 
     @EventHandler
-    public void onUserEffectEnds(UserEffectEndsEvent event) {
+    public void onUserEffectEnds(UserEffectEndEvent event) {
         val container = event.getEffectContainer();
         if (container.getClass() != EffectContainer.class) return;
 
@@ -118,4 +129,24 @@ public final class BoostItemManager implements InitializableManager {
 
         remove(user, container);
     }
+
+    @Override
+    public BoostItem deserialize(JsonElement json, Type type,
+                                 JsonDeserializationContext context) {
+        val jsonObject = json.getAsJsonObject();
+
+        val name = jsonObject.get("name").getAsString();
+        val localizedName = jsonObject.get("localizedName").getAsString();
+        val description = jsonObject.get("description").getAsString();
+        val duration = jsonObject.get("duration").getAsInt();
+        val buffs = GsonUtility.getBuffsMap(jsonObject.get("buffs"));
+        val cost = GsonUtility.getItemMap(jsonObject.get("cost"));
+
+        Set<String> stop = jsonObject.has("stop") ?
+                context.deserialize(jsonObject.get("stop").getAsJsonArray(), Set.class) :
+                new HashSet<>();
+
+        return new BoostItem(name, localizedName, description, cost, duration, buffs, stop);
+    }
+
 }

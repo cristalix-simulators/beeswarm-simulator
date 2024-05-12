@@ -14,7 +14,6 @@ import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.val;
 import lombok.var;
-import org.matswuuu.Mod;
 import org.matswuuu.inventory.InventoryItem;
 import org.matswuuu.inventory.InventoryManager;
 import org.matswuuu.utils.Utils;
@@ -198,10 +197,10 @@ public class BeeSlot extends GuiScreen {
             particleSystem.setAlpha(progress);
         });
 
-        val guideEnabled = Mod.getInstance().isGuideEnabled();
-        if (guideEnabled) {
-
-        }
+//        val guideEnabled = BeeSwarmMod.getInstance().isGuideEnabled();
+//        if (guideEnabled) {
+//
+//        }
     }
 
     private AbstractElement createDescription(Map.Entry<String, Object> entry, int index) {

@@ -18,6 +18,7 @@ import org.matswuuu.field.FieldManager;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.mob.enemymob.EnemyMobManager;
 import org.matswuuu.user.User;
+import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.utils.annotations.RepeatingTask;
@@ -29,6 +30,7 @@ import java.util.*;
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
 public class EventMobManager implements InitializableManager {
 
+    UserRepository userRepository;
     ItemManager itemManager;
     FieldManager fieldManager;
     EnemyMobManager enemyMobManager;
@@ -41,7 +43,7 @@ public class EventMobManager implements InitializableManager {
     public void spawnEventMob(EventMob mob, Collection<? extends Player> players) {
         val texture = Utils.getTexturedItemStack(mob.getName());
         val field = mob.getField();
-        val mid = field.getMid();
+        val mid = fieldManager.getMid(field);
 
         new AdvancedModTransfer()
                 .writeUUID(mob.getUuid())
@@ -153,8 +155,7 @@ public class EventMobManager implements InitializableManager {
                 val entry = map.floorEntry(damage);
                 if (entry != null) {
                     User user = player.getBungeePlayer();
-                    user.addBattlePoints(500);
-                    user.changeItemAmount(itemManager.getItem(e1.getKey()), entry.getValue() + giftedBonus);
+                    userRepository.changeItemAmount(user, itemManager.getItem(e1.getKey()), entry.getValue() + giftedBonus);
                 }
             }
         }

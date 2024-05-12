@@ -21,9 +21,8 @@ public class CraftableItem extends AbstractItem implements InventoryItem {
 
     Map<String, Integer> cost;
 
-    public CraftableItem(String name, String localizedName, String description, String wordDescription,
-                         Map<String, Integer> cost) {
-        super(name, localizedName, description, wordDescription);
+    public CraftableItem(String name, String localizedName, String description, Map<String, Integer> cost) {
+        super(name, localizedName, description);
         this.cost = cost;
     }
 
@@ -38,11 +37,9 @@ public class CraftableItem extends AbstractItem implements InventoryItem {
             val name = jsonObject.get("name").getAsString();
             val localizedName = jsonObject.get("localizedName").getAsString();
             val description = jsonObject.get("description").getAsString();
-            val wordDescription = jsonObject.get("wordDescription").getAsString();
-
             val cost = GsonUtility.getItemMap(jsonObject.get("cost"));
 
-            return new CraftableItem(name, localizedName, description, wordDescription, cost);
+            return new CraftableItem(name, localizedName, description, cost);
         }
 
     }

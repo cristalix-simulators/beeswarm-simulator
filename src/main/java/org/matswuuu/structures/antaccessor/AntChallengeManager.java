@@ -1,6 +1,6 @@
 package org.matswuuu.structures.antaccessor;
 
-import com.google.gson.JsonObject;
+import com.google.gson.*;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
@@ -16,9 +16,10 @@ import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.event.mob.UserDefeatEnemyMobEvent;
-import org.matswuuu.event.player.UserCollectPollenEvent;
+import org.matswuuu.event.user.UserCollectPollenEvent;
 import org.matswuuu.event.mob.EnemyMobAttackUserEvent;
 import org.matswuuu.event.structure.UserPressStructureEvent;
 import org.matswuuu.field.Field;
@@ -28,26 +29,30 @@ import org.matswuuu.item.amulet.AmuletManager;
 import org.matswuuu.mob.enemymob.EnemyMobManager;
 import org.matswuuu.mob.enemymob.ant.Ant;
 import org.matswuuu.mob.enemymob.ant.Lawnmower;
-import org.matswuuu.structures.WorldsManager;
+import org.matswuuu.structures.WorldManager;
 import org.matswuuu.user.User;
-import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.AdvancedModTransfer;
+import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.Utils;
+import org.matswuuu.utils.annotations.GsonDeserializer;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import ru.cristalix.core.item.ItemModifier;
 
+import java.lang.reflect.Type;
 import java.util.*;
 
+@GsonDeserializer(clazz = Ant.class, files = {"ant"})
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public class AntChallengeManager implements InitializableManager {
+public class AntChallengeManager implements InitializableManager, JsonDeserializer<Ant> {
 
     Map<int[], int[]> doors = new HashMap<>();
     Map<Integer, Map<JsonObject, Integer>> antPerRound = new HashMap<>();
     NavigableMap<Integer, String> rewards = new TreeMap<>();
     Map<UUID, AntChallengeInfoContainer> active = new HashMap<>();
-    WorldsManager worldsManager;
+    GsonManager gsonManager;
+    WorldManager worldManager;
     ItemManager itemManager;
     FieldManager fieldManager;
     EnemyMobManager enemyMobManager;
@@ -60,7 +65,7 @@ public class AntChallengeManager implements InitializableManager {
     public void initialize() {
         antField = fieldManager.getField("ant");
 
-        GsonUtility.loadCacheJson("mob/enemymob/ant.json");
+        gsonManager.loadCacheJson("mob/enemymob/ant.json");
 
         val configObject = GsonUtility.readJsonObject("challenge/ant/antChallenge.json");
         for (val j : configObject.get("waves").getAsJsonArray()) {
@@ -69,7 +74,7 @@ public class AntChallengeManager implements InitializableManager {
             val ants = new HashMap<JsonObject, Integer>();
 
             for (val e : jsonObject.get("ants").getAsJsonObject().entrySet())
-                ants.put(GsonUtility.getJsonCache().get(e.getKey()).getFirst(), e.getValue().getAsInt());
+                ants.put(gsonManager.getCacheJson(e.getKey()).getFirst(), e.getValue().getAsInt());
 
             antPerRound.put(round, ants);
         }
@@ -100,11 +105,11 @@ public class AntChallengeManager implements InitializableManager {
         val pos2 = field.getPos2();
 
         new AdvancedModTransfer()
-                .writeInt(pos1[0])
-                .writeInt(pos1[2])
-                .writeInt(pos2[0])
-                .writeInt(pos2[2])
-                .writeInt(pos1[1])
+                .writeDouble(pos1.getX())
+                .writeDouble(pos1.getZ())
+                .writeDouble(pos2.getX())
+                .writeDouble(pos2.getZ())
+                .writeDouble(pos1.getY())
                 .send("bss:ant_field_load", user);
     }
 
@@ -165,7 +170,7 @@ public class AntChallengeManager implements InitializableManager {
         active.put(user.getUuid(), new AntChallengeInfoContainer());
 
         val player = user.getPlayer();
-        val mid = antField.getMid().clone().add(0, 1, 0);
+        val mid = fieldManager.getMid(antField).clone().add(0, 1, 0);
         player.teleport(mid);
 
         new AdvancedModTransfer().send("bss:ant_start", player);
@@ -174,7 +179,7 @@ public class AntChallengeManager implements InitializableManager {
 
     private void end(User user, AdvancedModTransfer data) {
         val container = active.remove(user.getUuid());
-        worldsManager.teleportToSpawn(user, "start");
+        worldManager.teleportToSpawn(user, "start");
 
         val score = container.getScore();
         val amulet = rewards.floorEntry(score).getValue();
@@ -254,7 +259,7 @@ public class AntChallengeManager implements InitializableManager {
     private void spawnLawnmower(User user) {
         val uuid = user.getUuid();
         val container = active.get(uuid);
-        val lawnmower = GsonUtility.getGson(GsonUtility.getJsonCache().get("lawnmower").getFirst(), Lawnmower.class);
+        val lawnmower = GsonUtility.getGson(gsonManager.getCacheJson("lawnmower").getFirst(), Lawnmower.class);
         val lawnmowerUuid = UUID.randomUUID();
 
         user.getMobs().put(lawnmowerUuid, lawnmower);
@@ -313,6 +318,25 @@ public class AntChallengeManager implements InitializableManager {
         val player = event.getPlayer();
 
         active.remove(player.getUniqueId());
+    }
+
+    @Override
+    public Ant deserialize(JsonElement json, Type type,
+                           JsonDeserializationContext context) {
+        val jsonObject = json.getAsJsonObject();
+
+        val name = jsonObject.get("name").getAsString();
+        val localizedName = jsonObject.get("localizedName").getAsString();
+        val description = jsonObject.get("description").getAsString();
+        val maxHealth = jsonObject.get("health").getAsInt();
+        val damage = jsonObject.get("damage").getAsInt();
+        val despawnRadius = jsonObject.get("despawnRadius").getAsInt();
+        val speed = jsonObject.get("speed").getAsDouble();
+        val width = jsonObject.get("width").getAsFloat();
+        val height = jsonObject.get("height").getAsFloat();
+
+        return new Ant(name, localizedName, description, maxHealth, damage, despawnRadius,
+                speed, width, height);
     }
 
     @RepeatingTask(period = 20)

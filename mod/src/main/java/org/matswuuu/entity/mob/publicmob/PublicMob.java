@@ -16,6 +16,7 @@ import java.util.UUID;
 @Getter
 @FieldDefaults(level = AccessLevel.PROTECTED)
 public class PublicMob extends AbstractEntity {
+
     final List<V3> targets = new ArrayList<>();
 
     V3 lastLoc;
@@ -33,4 +34,5 @@ public class PublicMob extends AbstractEntity {
 
         entity.teleport(lastLoc.getX(), lastLoc.getY(), lastLoc.getZ());
     }
+
 }

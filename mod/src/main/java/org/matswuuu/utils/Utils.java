@@ -4,6 +4,8 @@ import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.UtilityClass;
 import lombok.val;
+import ru.cristalix.enginex.Enginex;
+import ru.cristalix.enginex.element.GuiScreen;
 import ru.cristalix.enginex.util.V3;
 
 import java.util.ArrayList;
@@ -14,12 +16,14 @@ import java.util.TreeMap;
 @UtilityClass
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class Utils {
-    final NavigableMap<Long, String> suffixes = new TreeMap<Long, String>(){{
+
+    private final NavigableMap<Long, String> suffixes = new TreeMap<Long, String>(){{
         put(1_000L, "K");
         put(1_000_000L, "M");
         put(1_000_000_000L, "B");
         put(1_000_000_000_000L, "T");
     }};
+    private final GuiScreen waitingScreen = new WaitingScreen();
 
     public String format(double v) {
         val value = (long) v;
@@ -87,4 +91,17 @@ public class Utils {
 
         return volume;
     }
+
+    public void sendCommand(String command, Object... args) {
+        val out = new StringBuilder("/" + command);
+        for (val arg : args)
+            out.append(" ").append(arg);
+
+        Enginex.getClientApi().chat().sendChatMessage(out.toString());
+    }
+
+    public void openWaitingScreen() {
+        waitingScreen.open();
+    }
+
 }

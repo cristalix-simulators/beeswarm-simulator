@@ -66,7 +66,7 @@ public class FlowerBlock {
         goo = System.currentTimeMillis();
 
         val gooBlock = new Location(world, x, y + 1, z).getBlock();
-        gooBlock.setType(Material.SNOW);
+        if (gooBlock.getType() == Material.AIR) gooBlock.setType(Material.SNOW);
     }
 
     public void removeGoo() {
@@ -76,7 +76,7 @@ public class FlowerBlock {
         goo = 0;
 
         val gooBlock = new Location(world, x, y + 1, z).getBlock();
-        gooBlock.setType(Material.AIR);
+        if (gooBlock.getType() == Material.SNOW) gooBlock.setType(Material.AIR);
     }
 
 }

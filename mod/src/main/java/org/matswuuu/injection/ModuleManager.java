@@ -1,0 +1,100 @@
+package org.matswuuu.injection;
+
+import lombok.AccessLevel;
+import lombok.experimental.FieldDefaults;
+import lombok.val;
+import org.matswuuu.badge.BadgeManager;
+import org.matswuuu.entity.EntityManager;
+import org.matswuuu.entity.amulet.AmuletManager;
+import org.matswuuu.entity.cloud.CloudManager;
+import org.matswuuu.entity.mob.enemy.EnemyMobManager;
+import org.matswuuu.entity.mob.enemy.antchallenge.AntChallengeManager;
+import org.matswuuu.entity.mob.enemy.event.EventMobManager;
+import org.matswuuu.entity.mob.enemy.event.rogueviciousbee.RogueViciousBeeManager;
+import org.matswuuu.entity.mob.enemy.field.FieldMobManager;
+import org.matswuuu.entity.mob.publicmob.firefly.FireflyManager;
+import org.matswuuu.entity.token.TokenManager;
+import org.matswuuu.hive.bee.BeeManager;
+import org.matswuuu.hive.bee.ability.AbilityManager;
+import org.matswuuu.hive.bee.ability.beamstorm.BeamStormManager;
+import org.matswuuu.hive.bee.ability.tokenlink.TokenLinkManager;
+import org.matswuuu.hive.slot.SlotManager;
+import org.matswuuu.hud.ClickManager;
+import org.matswuuu.hud.HealthBar;
+import org.matswuuu.hud.Statics;
+import org.matswuuu.hud.amulet.AmuletConfirmation;
+import org.matswuuu.hud.bind.BindManager;
+import org.matswuuu.hud.effects.EffectsManager;
+import org.matswuuu.inventory.InventoryManager;
+import org.matswuuu.particle.field.FieldBoostManager;
+import org.matswuuu.particle.sprinkler.SprinklerManager;
+import org.matswuuu.quest.QuestManager;
+import org.matswuuu.shop.ShopManager;
+import org.matswuuu.shop.singleshop.SingleShopManager;
+import org.matswuuu.structure.StructureManager;
+import org.matswuuu.structure.WorldsManager;
+
+import java.util.*;
+
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+public class ModuleManager {
+
+    Map<Class<?>, Manager> modules = new HashMap<>();
+
+    public void loadModules() {
+        val worldsManager = new WorldsManager();
+        val inventoryManager = new InventoryManager();
+        val badgeManager = new BadgeManager();
+        val questManager = new QuestManager();
+        val entityManager = new EntityManager(worldsManager);
+        val tokenManager = new TokenManager(entityManager);
+        val slotManager = new SlotManager(entityManager, inventoryManager);
+        val beeManager = new BeeManager(worldsManager, entityManager, slotManager, tokenManager);
+        val enemyMobManager = new EnemyMobManager(entityManager, beeManager);
+        val structureManager = new StructureManager(worldsManager);
+
+        new HealthBar();
+        new Statics();
+        new AmuletConfirmation();
+        new SingleShopManager();
+
+        registerModules(
+                worldsManager,
+                inventoryManager,
+                badgeManager,
+                questManager,
+                entityManager,
+                tokenManager,
+                slotManager,
+                beeManager,
+                enemyMobManager,
+                new EventMobManager(worldsManager, enemyMobManager),
+                new FieldMobManager(entityManager, enemyMobManager),
+                new AntChallengeManager(entityManager, enemyMobManager),
+                new BindManager(inventoryManager, structureManager, badgeManager, questManager),
+                new SprinklerManager(worldsManager),
+                new AbilityManager(beeManager, tokenManager),
+                new TokenLinkManager(beeManager),
+                new BeamStormManager(),
+                new CloudManager(entityManager),
+                new FireflyManager(entityManager),
+                new RogueViciousBeeManager(entityManager),
+                new AmuletManager(entityManager),
+                new ShopManager(),
+                new EffectsManager(),
+                new ClickManager(),
+                new FieldBoostManager()
+        );
+    }
+
+    public void initializeModules() {
+        for (val module : modules.values())
+            if (module instanceof InitializableManager) ((InitializableManager) module).initialize();
+    }
+
+    public void registerModules(Manager... modules) {
+        for (val module : modules)
+            this.modules.put(module.getClass(), module);
+    }
+
+}

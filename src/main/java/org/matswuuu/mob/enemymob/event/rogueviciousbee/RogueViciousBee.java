@@ -12,7 +12,7 @@ public class RogueViciousBee extends EventMob {
 
     public RogueViciousBee(int health, Field field) {
         super("vicious_bee", "шипастая пчела", "", health,
-                15, 8, 0.015, 2, 2, field);
+                15, 8, 0.015, 2, 2, 500, field);
     }
 
 }

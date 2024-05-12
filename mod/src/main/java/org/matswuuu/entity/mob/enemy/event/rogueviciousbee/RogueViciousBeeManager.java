@@ -9,14 +9,15 @@ import dev.xdark.clientapi.nbt.NBTTagString;
 import dev.xdark.clientapi.opengl.GlStateManager;
 import dev.xdark.clientapi.render.DefaultVertexFormats;
 import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.lwjgl.opengl.GL11;
 import org.matswuuu.entity.EntityManager;
-import org.matswuuu.structure.WorldsManager;
+import org.matswuuu.injection.InitializableManager;
+import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.Utils;
 import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.util.ModTransfer;
 import ru.cristalix.enginex.util.V3;
 
 import java.util.*;
@@ -24,27 +25,25 @@ import java.util.concurrent.TimeUnit;
 
 
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class RogueViciousBeeManager {
+@RequiredArgsConstructor
+public class RogueViciousBeeManager implements InitializableManager {
+    
     final Set<V3> circlesCache = new HashSet<>();
     final Set<Spike> spikes = new HashSet<>();
     final EntityManager entityManager;
 
-    SmallSpike smallSpike;
+    String world;
     List<V3> area;
     long last;
     int alpha = 1;
 
-    public RogueViciousBeeManager(WorldsManager worldsManager, EntityManager entityManager) {
-        this.entityManager = entityManager;
-
+    @Override
+    public void initialize() {
         val random = new Random();
         val radius = 0.7;
 
         Enginex.registerEvent(RenderPass.class, event -> {
             if (last == 0) return;
-
-            val world = smallSpike.getWorld();
-            if (!world.equals(worldsManager.getWorldName())) return;
 
             alpha = alpha >= 100 ? 1 : (int) ((System.currentTimeMillis() - last) / 30);
 
@@ -96,9 +95,6 @@ public class RogueViciousBeeManager {
         Enginex.getClientApi().syncExecutorService().scheduleAtFixedRate(() -> {
             if (area == null) return;
 
-            val world = smallSpike.getWorld();
-            if (!world.equals(worldsManager.getWorldName())) return;
-
             val nbtMap = new HashMap<String, NBTBase>(){{
                 put("beeswarm", NBTTagString.of("spike"));
             }};
@@ -130,44 +126,17 @@ public class RogueViciousBeeManager {
             }
         }, 0, 3, TimeUnit.SECONDS);
 
-        ModTransfer.registerChannel("bss:spawn_spike", this::spawnSpike);
-        ModTransfer.registerChannel("bss:remove_spike", data -> removeSpike());
-        ModTransfer.registerChannel("bss:load_spike_area", this::loadSpikeArea);
-        ModTransfer.registerChannel("bss:vicious_left", this::left);
+        AdvancedModTransfer.registerChannel("bss:load_spike_area", this::loadSpikeArea);
+        AdvancedModTransfer.registerChannel("bss:vicious_left", this::left);
     }
 
-    private void spawnSpike(ModTransfer data) {
-        val world = data.readString();
-        val x = data.readInt() + 0.5;
-        val y = data.readInt() + 0.5;
-        val z = data.readInt() + 0.5;
-
-        val nbtMap = new HashMap<String, NBTBase>(){{
-            put("beeswarm", NBTTagString.of("small_spike"));
-        }};
-        val nbt = NBTTagCompound.of(nbtMap);
-        val texture = ItemStack.of(Item.of(1), 0, 0);
-        texture.setTagCompound(nbt);
-
-        smallSpike = new SmallSpike(world, texture, x, y, z);
-        smallSpike.onCollisionStateChanges((e, state) -> {
-            removeSpike();
-            new ModTransfer().send("bss:spike_found");
-        });
-
-        entityManager.addEntity(smallSpike);
-    }
-
-    private void removeSpike() {
-        entityManager.removeEntity(smallSpike);
-    }
-
-    private void loadSpikeArea(ModTransfer data) {
-        val x1 = data.readInt();
-        val z1 = data.readInt();
-        val x2 = data.readInt();
-        val z2 = data.readInt();
-        val y = data.readInt() + 1.05;
+    private void loadSpikeArea(AdvancedModTransfer data) {
+        world = data.readString();
+        val x1 = data.readDouble();
+        val z1 = data.readDouble();
+        val x2 = data.readDouble();
+        val z2 = data.readDouble();
+        val y = data.readDouble() + 1.05;
 
         area = Utils.getVolume(new V3(x1, y, z1), new V3(x2, y, z2));
     }
@@ -179,10 +148,11 @@ public class RogueViciousBeeManager {
         spikes.clear();
     }
 
-    private void left(ModTransfer data) {
+    private void left(AdvancedModTransfer data) {
         clearSpikes();
 
         last = 0;
         area = null;
     }
+    
 }

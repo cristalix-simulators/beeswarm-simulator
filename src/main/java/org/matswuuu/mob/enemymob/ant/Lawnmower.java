@@ -12,10 +12,10 @@ import java.lang.reflect.Type;
 public class Lawnmower extends EnemyMob {
 
     public Lawnmower(String name, int damage, double speed, float width, float height) {
-        super(name, "", "", 0, damage, 0, speed, width, height);
+        super(name, "", "", 0, damage, 0, speed, width, height, 0);
     }
 
-    @GsonDeserializer(clazz = Lawnmower.class, files = {"ant"})
+    @GsonDeserializer(clazz = Lawnmower.class, files = {"lawnmower"})
     public static class Deserializer implements JsonDeserializer<Lawnmower> {
 
         @Override

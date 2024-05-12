@@ -91,7 +91,7 @@ public class InventoryScreen extends GuiScreen {
                 .setSize(new V3(80, 80))
                 .setPos(new V3(0, 7))
                 .setOriginAndAlign(Relative.TOP)
-                .setTooltip("§a§l" + item.getLocalizedName() + "\n\n" + item.getDescription());
+                .setTooltip(item.getLocalizedName() + "\n\n" + item.getDescription());
 
         val itemRectangle = (CarvedRectangle) new CarvedRectangle(4, 0)
                 .setOutlineColor(Palette.GREY_LIGHT)

@@ -1,18 +1,12 @@
 package org.matswuuu.item.special.jellybeans;
 
-import com.google.gson.JsonDeserializationContext;
-import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
 import org.matswuuu.item.AbstractItem;
 import org.matswuuu.item.craftable.usable.UsableItem;
-import org.matswuuu.utils.annotations.GsonDeserializer;
 
-import java.lang.reflect.Type;
-import java.util.HashSet;
 import java.util.Set;
 
 @Getter
@@ -22,34 +16,10 @@ public final class JellyBeans extends AbstractItem implements UsableItem {
     int amount;
     Set<JsonElement> beans;
 
-    public JellyBeans(String name, String localizedName, String description, String wordDescription,
-                      int amount, Set<JsonElement> beans) {
-        super(name, localizedName, description, wordDescription);
+    public JellyBeans(String name, String localizedName, String description, int amount, Set<JsonElement> beans) {
+        super(name, localizedName, description);
         this.amount = amount;
         this.beans = beans;
-    }
-
-    @GsonDeserializer(clazz = JellyBeans.class, files = {"jellyBeans"})
-    public static class Deserializer implements JsonDeserializer<JellyBeans> {
-
-        @Override
-        public JellyBeans deserialize(JsonElement json, Type type,
-                                      JsonDeserializationContext context) {
-            val jsonObject = json.getAsJsonObject();
-
-            val name = jsonObject.get("name").getAsString();
-            val localizedName = jsonObject.get("localizedName").getAsString();
-            val description = jsonObject.get("description").getAsString();
-            val wordDescription = jsonObject.get("wordDescription").getAsString();
-
-            val amount = jsonObject.get("amount").getAsInt();
-            val beans = new HashSet<JsonElement>();
-            for (val j : jsonObject.get("beans").getAsJsonArray())
-                beans.add(j);
-
-            return new JellyBeans(name, localizedName, description, wordDescription, amount, beans);
-        }
-
     }
 
 }

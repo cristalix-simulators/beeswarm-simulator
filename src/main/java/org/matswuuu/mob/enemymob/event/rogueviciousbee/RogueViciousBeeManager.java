@@ -18,9 +18,8 @@ import org.matswuuu.field.FieldManager;
 import org.matswuuu.mob.enemymob.EnemyMobManager;
 import org.matswuuu.mob.enemymob.event.EventMobManager;
 import org.matswuuu.token.TokenManager;
-import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.AdvancedModTransfer;
-import ru.cristalix.wada.util.ModTransfer;
+import org.matswuuu.utils.GsonUtility;
 
 import java.util.*;
 
@@ -83,12 +82,13 @@ public class RogueViciousBeeManager implements InitializableManager {
 
         val pos1 = field.getPos1();
         val pos2 = field.getPos2();
-        new ModTransfer()
-                .writeInt(pos1[0])
-                .writeInt(pos1[2])
-                .writeInt(pos2[0])
-                .writeInt(pos2[2])
-                .writeInt(pos1[1])
+        new AdvancedModTransfer()
+                .writeString(field.getWorld())
+                .writeDouble(pos1.getX())
+                .writeDouble(pos1.getZ())
+                .writeDouble(pos2.getX())
+                .writeDouble(pos2.getZ())
+                .writeDouble(pos1.getY())
                 .send("bss:load_spike_area");
     }
 
@@ -98,7 +98,7 @@ public class RogueViciousBeeManager implements InitializableManager {
     }
 
     private void defeat(String message) {
-        new ModTransfer().send("bss:vicious_left");
+        new AdvancedModTransfer().send("bss:vicious_left");
 
         rogueViciousBee = null;
 

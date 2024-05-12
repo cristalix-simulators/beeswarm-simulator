@@ -3,7 +3,6 @@
     "name": "moon_charm",
     "localizedName": "beeswarm.item.craftable.mooncharm.localizedname",
     "description": "",
-    "wordDescription": "",
     "cost": {
       "pineapple": 20,
       "blueberry": 20,

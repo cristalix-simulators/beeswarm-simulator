@@ -7,15 +7,15 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.player.PlayerJoinEvent;
-import org.matswuuu.bear.Quest;
+import org.matswuuu.bear.quest.Quest;
+import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
-import org.matswuuu.utils.GsonUtility;
+import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.AdvancedModTransfer;
+import org.matswuuu.utils.GsonUtility;
 
 import java.util.*;
 
@@ -24,40 +24,35 @@ import java.util.*;
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
 public class BadgeManager implements InitializableManager {
 
+    GsonManager gsonManager;
+    UserRepository userRepository;
     ItemManager itemManager;
 
     @Override
     public void initialize() {
-        GsonUtility.loadCacheJson("user/badges.json", Badge.class);
+        gsonManager.loadCacheJson("user/badges.json", Badge.class);
 
-        AdvancedModTransfer.registerUserChannel("bss:request_badges", this::updateBadges);
-//        AdvancedModTransfer.registerUserChannel("bss:reward_badge", this::reward);
+        AdvancedModTransfer.registerUserChannel("bss:reward_badge", this::reward);
     }
 
     private Badge createBadge(JsonObject json, BadgeType type) {
         val name = json.get("name").getAsString();
         val localizedName = json.get("localizedName").getAsString();
-        val buffName = Stats.valueOf(json.get("buff").getAsString());
-        val buffValues = GsonUtility.getGson(json.get("buffValues"), double[].class);
         val requirementJson = json.get("requirement").getAsJsonObject();
         val requirement = Quest.Requirement.valueOf(requirementJson.get("name").getAsString());
         val requirementKey = requirementJson.get("key").getAsString();
         val requirementValues = GsonUtility.getGson(json.get("requirementValues"), double[].class);
-
-        val ordinal = type.ordinal();
+        val buff = Stats.valueOf(json.get("buff").getAsString());
+        val buffValues = GsonUtility.getGson(json.get("buffValues"), double[].class);
 
         val allRequirements = new EnumMap<Quest.Requirement,
                 Map<String, Double>>(Quest.Requirement.class);
-        val requirementMap = new HashMap<String, Double>(){{
-            put(requirementKey, requirementValues[ordinal]);
-        }};
-        allRequirements.put(requirement, requirementMap);
+        allRequirements.put(requirement, new HashMap<>() {{
+            put(requirementKey, requirementValues[type.ordinal()]);
+        }});
 
-        val buff = new EnumMap<Stats, Double>(Stats.class){{
-            put(buffName, buffValues[ordinal]);
-        }};
-
-        return new Badge(name, localizedName, allRequirements, type, buff);
+        return new Badge(name, localizedName, allRequirements, type,
+                requirementValues, buff, buffValues);
     }
 
     private Badge nextBadge(Badge badge) {
@@ -70,12 +65,33 @@ public class BadgeManager implements InitializableManager {
         }
 
         val nextType = BadgeType.VALUES[currentOrdinal + 1];
-        val json = GsonUtility.getCacheJson(badge.getName()).getFirst();
+        val json = gsonManager.getCacheJson(badge.getName()).getFirst();
         return createBadge(json, nextType);
     }
 
+    private void reward(User user, AdvancedModTransfer data) {
+        val name = data.readString();
+        val userBadges = user.getBadges();
+        val badge = userBadges.get(name);
+
+        if (badge.getState() != Quest.State.COMPLETED) return;
+
+        val nextBadge = nextBadge(badge);
+        userBadges.replace(name, nextBadge);
+
+        val type = badge.getType();
+        val ordinal = type.ordinal();
+        val buff = badge.getBuff();
+        val buffValues = badge.getBuffValues();
+
+        if (ordinal > 0) user.changeStats(buff, -buffValues[ordinal - 1]);
+
+        user.changeStats(buff, buffValues[ordinal]);
+        userRepository.changeItemAmount(user, itemManager.getItem("ticket"), type.getTickets());
+    }
+
     public void createAllBadges(User user) {
-        val badgesCache = GsonUtility.getJsonCache().values().stream()
+        val badgesCache = gsonManager.getJsonCache().values().stream()
                 .filter(p -> p.getSecond() == Badge.class)
                 .toList();
 
@@ -86,50 +102,34 @@ public class BadgeManager implements InitializableManager {
         }
     }
 
-    public void completeBadges(User user, Quest.Requirement requirement, Map<String, Double> map) {
-        val userBadges = user.getBadges();
-
-        for (val e : userBadges.entrySet()) {
-            val badge = e.getValue();
-            badge.complete(requirement, map);
-
-            if (badge.getState() == Quest.State.COMPLETED) {
-                val nextBadge = nextBadge(badge);
-                userBadges.replace(e.getKey(), nextBadge);
-            }
-        }
+    public void complete(User user, Quest.Requirement requirement, Map<String, Double> map) {
+        for (val v : user.getBadges().values())
+            v.complete(requirement, map);
     }
 
-    private void updateBadges(User user, AdvancedModTransfer transfer) {
-        val userBadges = user.getBadges();
-
+    public void sendBadges(User user) {
         val outData = new AdvancedModTransfer();
-        for (val e : userBadges.entrySet()) {
-            val badge = e.getValue();
-            outData.writeDouble(badge.getc)
-        }
-    }
 
-    @EventHandler
-    private void onPlayerJoin(PlayerJoinEvent event) {
-        val player = event.getPlayer();
-        User user = player.getBungeePlayer();
-
-        val outData = new AdvancedModTransfer();
-        for (val badge : user.getBadges().values()) {
-            val buffer = badge.getData().getBuffer();
-            outData.getBuffer().writeBytes(buffer);
-
-            for (val k : badge.getBuff().keySet())
-                outData.writeString(k.getName());
-
-            val jsonBadge = GsonUtility.getCacheJson(badge.getName()).getFirst();
-            val buffValues = GsonUtility.getGson(jsonBadge.get("buffValues"), double[].class);
-
-            outData.writeDoubleArray(buffValues).writeInt(badge.getType().ordinal());
-        }
+        for (val badge : user.getBadges().values())
+            outData.writeString(badge.getName())
+                    .writeString(badge.getLocalizedName())
+                    .writeInt(badge.getType().ordinal())
+                    .writeDoubleArray(badge.getRequirementValues())
+                    .writeString(badge.getBuff().getName())
+                    .writeDoubleArray(badge.getBuffValues());
 
         outData.send("bss:add_badges");
+    }
+
+    public void updateBadges(User user) {
+        val outData = new AdvancedModTransfer();
+
+        for (val e : user.getBadges().entrySet()) {
+            val badge = e.getValue();
+            outData.writeString(badge.getName()).writeDouble(badge.getCompleted());
+        }
+
+        outData.send("bss:update_badges");
     }
 
 }

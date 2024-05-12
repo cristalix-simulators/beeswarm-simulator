@@ -16,6 +16,7 @@ import java.util.UUID;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class Firefly extends PublicMob {
+
     boolean intersected;
     boolean day;
 
@@ -76,4 +77,5 @@ public class Firefly extends PublicMob {
         entity.teleport(x, y, z);
         lastLoc = new V3(x, y, z);
     }
+
 }

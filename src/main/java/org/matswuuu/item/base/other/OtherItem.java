@@ -12,8 +12,8 @@ import java.lang.reflect.Type;
 
 public class OtherItem extends AbstractItem implements InventoryItem {
 
-    public OtherItem(String name, String localizedName, String description, String wordDescription) {
-        super(name, localizedName, description, wordDescription);
+    public OtherItem(String name, String localizedName, String description) {
+        super(name, localizedName, description);
     }
 
     @GsonDeserializer(clazz = OtherItem.class, files = {"other"})
@@ -27,9 +27,8 @@ public class OtherItem extends AbstractItem implements InventoryItem {
             val name = jsonObject.get("name").getAsString();
             val localizedName = jsonObject.get("localizedName").getAsString();
             val description = jsonObject.get("description").getAsString();
-            val wordDescription = jsonObject.get("wordDescription").getAsString();
 
-            return new OtherItem(name, localizedName, description, wordDescription);
+            return new OtherItem(name, localizedName, description);
         }
 
     }

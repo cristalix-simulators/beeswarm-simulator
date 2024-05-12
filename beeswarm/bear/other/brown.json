@@ -1,0 +1,108 @@
+{
+  "name": "brownbear",
+  "localizedName": "beeswarm.npc.brownbear.name",
+  "rewards": {
+    "5": {
+      "item": "field_dice",
+      "amount": 3
+    },
+    "10": {
+      "item": "micro_converter",
+      "amount": 5
+    },
+    "15": {
+      "item": "field_dice",
+      "amount": 5
+    },
+    "20": {
+      "item": "neonberry",
+      "amount": 10
+    },
+    "25": {
+      "item": "silver_egg",
+      "amount": 1
+    },
+    "30": {
+      "item": "micro_converter",
+      "amount": 5
+    },
+    "35": {
+      "item": "oil",
+      "amount": 1
+    },
+    "40": {
+      "item": "neonberry",
+      "amount": 20
+    },
+    "45": {
+      "item": "enzyme",
+      "amount": 1
+    },
+    "50": {
+      "item": "gold_egg",
+      "amount": 1
+    },
+    "60": {
+      "item": "neonberry",
+      "amount": 20
+    },
+    "65": {
+      "item": "field_dice",
+      "amount": 5
+    },
+    "70": {
+      "item": "micro_converter",
+      "amount": 5
+    },
+    "75": {
+      "item": "diamond_egg",
+      "amount": 1
+    },
+    "80": {
+      "item": "micro_converter",
+      "amount": 10
+    },
+    "85": {
+      "item": "tropical_drink",
+      "amount": 1
+    },
+    "90": {
+      "item": "star_jelly",
+      "amount": 1
+    },
+    "95": {
+      "item": "gumdrops",
+      "amount": 100
+    },
+    "105": {
+      "item": "oil",
+      "amount": 1
+    },
+    "115": {
+      "item": "enzyme",
+      "amount": 5
+    }
+  },
+  "patterns": [
+    {
+      "fields": 1,
+      "coloredPollen": 0
+    },
+    {
+      "fields": 2,
+      "coloredPollen": 0
+    },
+    {
+      "fields": 1,
+      "coloredPollen": 1
+    },
+    {
+      "fields": 2,
+      "coloredPollen": 1
+    },
+    {
+      "fields": 4,
+      "coloredPollen": 0
+    }
+  ]
+}

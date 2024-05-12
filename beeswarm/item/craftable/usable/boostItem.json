@@ -2,8 +2,7 @@
   {
     "name": "blue_extract",
     "localizedName": "beeswarm.item.craftable.usable.blueextract.localizedname",
-    "description": "",
-    "wordDescription": "Дает 25% синей пыльцы на 10 минут.",
+    "description": "beeswarm.item.craftable.usable.blueextract.description",
     "duration": 600,
     "cost": {
       "blueberry": 50,
@@ -16,8 +15,7 @@
   {
     "name": "red_extract",
     "localizedName": "beeswarm.item.craftable.usable.redextract.localizedname",
-    "description": "",
-    "wordDescription": "Дает 25% красной пыльцы на 10 минут.",
+    "description": "beeswarm.item.craftable.usable.redextract.description",
     "duration": 600,
     "cost": {
       "strawberry": 50,
@@ -30,8 +28,7 @@
   {
     "name": "enzyme",
     "localizedName": "beeswarm.item.craftable.usable.enzyme.localizedname",
-    "description": "",
-    "wordDescription": "Дает +10% мгновенной конвертации и 25% конвертации на 10 минут.",
+    "description": "beeswarm.item.craftable.usable.enzyme.description",
     "duration": 600,
     "cost": {
       "pineapple": 50,
@@ -45,8 +42,7 @@
   {
     "name": "oil",
     "localizedName": "beeswarm.item.craftable.usable.oil.localizedname",
-    "description": "",
-    "wordDescription": "Дает 20% скорости на 10 минут.",
+    "description": "Дает 20% скорости на 10 минут.",
     "duration": 600,
     "cost": {
       "sunflower_seed": 50,
@@ -59,8 +55,7 @@
   {
     "name": "glue",
     "localizedName": "beeswarm.item.craftable.usable.glue.localizedname",
-    "description": "",
-    "wordDescription": "Дает 25% пыльцы с пчел и инструментов на 10 минут.",
+    "description": "beeswarm.item.craftable.usable.glue.description",
     "duration": 600,
     "cost": {
       "pineapple": 50,
@@ -74,8 +69,7 @@
   {
     "name": "tropical_drink",
     "localizedName": "beeswarm.item.craftable.usable.tropicaldrink.localizedname",
-    "description": "",
-    "wordDescription": "Дает 25% белой пыльцы и 5% критического шанса на 10 минут.",
+    "description": "beeswarm.item.craftable.usable.tropicaldrink.description",
     "duration": 600,
     "cost": {
       "coconut": 10,
@@ -90,8 +84,7 @@
   {
     "name": "purple_potion",
     "localizedName": "beeswarm.item.craftable.usable.purplepotion.localizedname",
-    "description": "",
-    "wordDescription": "Дает 25% вместимости и улучшенные эффекты красного и синего экстрактов на 15 минут.",
+    "description": "beeswarm.item.craftable.usable.purplepotion.description",
     "duration": 900,
     "cost": {
       "red_extract": 3,
@@ -112,8 +105,7 @@
   {
     "name": "super_smoothie",
     "localizedName": "beeswarm.item.craftable.usable.supersmoothie.localizedname",
-    "description": "",
-    "wordDescription": "Дает многочисленные бусты на 20 минут.",
+    "description": "beeswarm.item.craftable.usable.supersmoothie.description",
     "duration": 1200,
     "cost": {
       "neon_berry": 3,

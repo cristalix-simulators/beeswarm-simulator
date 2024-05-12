@@ -60,14 +60,14 @@ public class PreviewItemScreen extends GuiScreen {
                 .setSize(new V3(80, 80))
                 .setOriginAndAlign(Relative.CENTER);
         itemRender.onMouseWheel((e, i) -> scroll(i));
-        itemRender.onLeftClick(e -> shop.preOpenItemScreen(index));
+        itemRender.onLeftClick(e -> preOpenItemScreen(index));
 
         val carvedContainer = (CarvedRectangle) new CarvedRectangle(5, 2)
                 .setColor(Palette.GREY_DARK.alpha(0.2))
                 .setSize(new V3(300, 400))
                 .addChild(itemNameText, itemRender);
         carvedContainer.onMouseWheel((e, i) -> scroll(i));
-        carvedContainer.onLeftClick(e -> shop.preOpenItemScreen(index));
+        carvedContainer.onLeftClick(e -> preOpenItemScreen(index));
 
         val childIndex = itemRenders.size();
         itemRender.onHover((e, state) -> updateColor(state, carvedContainer, childIndex));
@@ -84,6 +84,10 @@ public class PreviewItemScreen extends GuiScreen {
     private void resetColor(boolean state, CarvedRectangle rectangle) {
         if (state) rectangle.smoothChangeColor(Palette.GREY.alpha(0.2), 0.15);
         else rectangle.smoothChangeColor(Palette.GREY_DARK.alpha(0.2), 0.15);
+    }
+
+    private void preOpenItemScreen(int index) {
+        if (currentItemIndex == index) shop.preOpenItemScreen(index);
     }
 
     @Override

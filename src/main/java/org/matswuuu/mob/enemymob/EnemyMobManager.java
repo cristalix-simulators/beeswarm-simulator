@@ -17,10 +17,9 @@ import org.matswuuu.event.mob.EnemyMobKillUserEvent;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.mob.enemymob.event.EventMob;
-import org.matswuuu.structures.WorldsManager;
+import org.matswuuu.structures.WorldManager;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.AdvancedModTransfer;
-import org.matswuuu.utils.Utils;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -33,7 +32,7 @@ import java.util.UUID;
 public class EnemyMobManager implements InitializableManager {
 
     Map<UUID, EventMob> eventMobs = new HashMap<>();
-    WorldsManager worldsManager;
+    WorldManager worldManager;
     ItemManager itemManager;
     FieldManager fieldManager;
 
@@ -67,11 +66,6 @@ public class EnemyMobManager implements InitializableManager {
         val mobUuid = data.readUUID();
         val mob = user.getMobs().get(mobUuid);
 
-        if (mob == null) {
-            Utils.logCheater(user.getPlayer(), "remove target mob");
-            return;
-        }
-
         removeTargetMob(user, mob);
     }
 
@@ -99,7 +93,7 @@ public class EnemyMobManager implements InitializableManager {
             User user = player.getBungeePlayer();
             user.setPollen(0);
 
-            worldsManager.teleportToSpawn(player, "start");
+            worldManager.teleportToSpawn(player, "start");
 
             val maxHealth = player.getAttribute(Attribute.GENERIC_MAX_HEALTH).getValue();
             player.setHealth(maxHealth);

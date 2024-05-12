@@ -3,6 +3,7 @@ package org.matswuuu.structure.blender;
 import dev.xdark.clientapi.resource.ResourceLocation;
 import lombok.val;
 import lombok.var;
+import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.AmountScreen;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.util.*;
@@ -11,9 +12,10 @@ import java.util.LinkedList;
 import java.util.List;
 
 public class BlenderStart extends BlenderBase {
+
     private final List<BlenderItem> items = new LinkedList<>();
 
-    public BlenderStart(ModTransfer data) {
+    public BlenderStart(AdvancedModTransfer data) {
         closeButton.onLeftClick(e -> close());
 
         while (data.getBuffer().nioBuffer().limit() > 0) {

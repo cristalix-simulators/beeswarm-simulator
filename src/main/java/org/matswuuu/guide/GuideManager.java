@@ -16,9 +16,10 @@ import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.event.item.UserEquipShopItemEvent;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.item.shopitem.ShopItem;
+import org.matswuuu.structures.WorldManager;
 import org.matswuuu.user.User;
-import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.AdvancedModTransfer;
+import org.matswuuu.utils.GsonUtility;
 import ru.cristalix.wada.Wada;
 import ru.cristalix.wada.module.dialog.IDialogModule;
 import ru.cristalix.wada.module.flexiblenpc.IFlexibleNPC;
@@ -36,6 +37,7 @@ public class GuideManager implements InitializableManager {
     List<PathArrow> paths = new ArrayList<>();
     IDialogModule dialogModule = Wada.get().getDialogModule();
 
+    WorldManager worldManager;
     ItemManager itemManager;
 
     @NonFinal
@@ -48,6 +50,7 @@ public class GuideManager implements InitializableManager {
         val json = GsonUtility.readJsonObject("guide.json");
         kitStart = GsonUtility.getGsonList(json.get("kitStart"),
                 new TypeToken<List<String>>(){}.getType());
+        kitStart.add("bubblewand");
 
         firstNpcPath = createPath(json.get("firstNpcLocation"));
         val hivePath = createPath(json.get("hiveLocation"));
@@ -76,7 +79,7 @@ public class GuideManager implements InitializableManager {
     private IFlexibleNPC createNpc(JsonElement jsonElement) {
         val jsonObject = jsonElement.getAsJsonObject();
         val localizedName = jsonObject.get("localizedName").getAsString();
-        val location = GsonUtility.getLocation(jsonObject.get("location"));
+        val location = worldManager.getLocation(jsonObject.get("location"));
         List<String> dialogues = GsonUtility.getGsonList(jsonObject.get("dialogues"),
                 new TypeToken<List<String>>(){}.getType());
 
@@ -105,7 +108,7 @@ public class GuideManager implements InitializableManager {
     }
 
     private PathArrow createPath(JsonElement json) {
-        val location = GsonUtility.getLocation(json);
+        val location = worldManager.getLocation(json);
         return new PathArrow(location, Color.YELLOW);
     }
 

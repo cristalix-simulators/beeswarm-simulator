@@ -1,0 +1,15 @@
+[
+  {
+    "name": "magicbean",
+    "localizedName": "beeswarm.item.special.magicbean.magicbean.localizedname",
+    "description": "",
+    "sprouts": {
+      "commonsprout": 60,
+      "raresprout": 25,
+      "epicsprout": 6,
+      "legendarysprout": 3,
+      "emeraldsprout": 1,
+      "gummysprout": 5
+    }
+  }
+]

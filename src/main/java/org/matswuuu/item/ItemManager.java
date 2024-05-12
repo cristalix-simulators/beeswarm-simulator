@@ -3,71 +3,65 @@ package org.matswuuu.item;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
-import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.apache.commons.io.FileUtils;
+import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.injection.Manager;
-import org.matswuuu.BeeSwarm;
-import org.matswuuu.utils.GsonUtility;
+import org.matswuuu.BeeSwarmPlugin;
 
 import java.io.File;
 import java.util.*;
 
-@Getter
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
 public final class ItemManager implements InitializableManager {
 
-    Map<String, AbstractItem> itemMap = new HashMap<>();
+    List<AbstractItem> itemList = new ArrayList<>();
+    GsonManager gsonManager;
 
     @Override
     public void initialize() {
-        val files = FileUtils.listFiles(new File(BeeSwarm.CONFIG_PATH, "item"), new String[]{"json"}, true);
+        val files = FileUtils.listFiles(new File(BeeSwarmPlugin.CONFIG_PATH, "item"), new String[]{"json"}, true);
 
-        var index = 0;
         for (val file : files) {
-            List<AbstractItem> gsonList = GsonUtility.getGsonList(file);
-
-            for (val g : gsonList) {
-                g.setIndex(index);
-                itemMap.put(g.getName(), g);
-
-                index++;
-            }
+            List<AbstractItem> gsonList = gsonManager.getGsonList(file);
+            itemList.addAll(gsonList);
         }
     }
 
     public AbstractItem getItem(String name) {
-        return itemMap.get(name);
+        return itemList.stream()
+                .filter(i -> i.getName().equals(name))
+                .findFirst()
+                .orElse(null);
+    }
+
+    public int getIndex(AbstractItem item) {
+        return itemList.indexOf(item);
     }
 
     public AbstractItem getItem(int index) {
-        return itemMap.values().stream()
-                .filter(i -> i.getIndex() == index)
+        return itemList.stream()
+                .filter(i -> getIndex(i) == index)
                 .findFirst()
                 .orElse(null);
     }
 
     @SuppressWarnings("unchecked")
     public <T extends AbstractItem> List<T> getItems(Class<T> clazz) {
-        return (List<T>) itemMap.values().stream()
+        return (List<T>) itemList.stream()
                 .filter(clazz::isInstance)
                 .toList();
     }
 
-    public List<AbstractItem> sortItems(List<AbstractItem> sortItems) {
-        val comparator = Comparator.comparing(o -> ((AbstractItem) o).getIndex());
+    public <T extends AbstractItem> List<T> sortItems(List<T> sortItems) {
+        val comparator = Comparator.comparing(o -> getIndex((AbstractItem) o));
         sortItems.sort(comparator);
 
         return sortItems;
-    }
-
-    public List<AbstractItem> sortItems(Set<AbstractItem> items) {
-        return sortItems(new ArrayList<>(items));
     }
 
 }

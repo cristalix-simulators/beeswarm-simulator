@@ -1,5 +1,8 @@
 package org.matswuuu.field;
 
+import com.google.gson.JsonDeserializationContext;
+import com.google.gson.JsonDeserializer;
+import com.google.gson.JsonElement;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
@@ -7,37 +10,41 @@ import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import me.func.mod.Anime;
 import org.bukkit.Location;
+import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.injection.Manager;
-import org.matswuuu.bear.Quest;
-import org.matswuuu.event.player.UserCollectPollenEvent;
-import org.matswuuu.utils.annotations.RepeatingTask;
-import org.matswuuu.structures.WorldsManager;
-import org.matswuuu.user.Stats;
-import org.matswuuu.user.User;
+import org.matswuuu.structures.WorldData;
 import org.matswuuu.utils.GsonUtility;
+import org.matswuuu.utils.Pair;
+import org.matswuuu.utils.ProbabilityMap;
+import org.matswuuu.utils.Utils;
+import org.matswuuu.utils.annotations.GsonDeserializer;
+import org.matswuuu.utils.annotations.RepeatingTask;
+import org.matswuuu.structures.WorldManager;
+import org.matswuuu.user.User;
+import ru.cristalix.core.build.models.Box;
 
+import java.lang.reflect.Type;
 import java.util.*;
 
-import static org.matswuuu.bear.Quest.Requirement.*;
-
-@Getter
+@GsonDeserializer(clazz = Field.class, files = {"fields"})
 @Singleton
+@Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public final class FieldManager implements InitializableManager {
+public final class FieldManager implements InitializableManager, JsonDeserializer<Field> {
 
     Map<String, Field> fields = new HashMap<>();
-    WorldsManager worldsManager;
+    GsonManager gsonManager;
+    WorldManager worldManager;
 
     @Override
     public void initialize() {
-        List<Field> fieldsList = GsonUtility.getGsonList("fields.json");
-        for (val field : fieldsList)
+        List<Field> gsonList = gsonManager.getGsonList("fields.json");
+        for (val field : gsonList)
             fields.put(field.getName(), field);
     }
 
@@ -51,12 +58,14 @@ public final class FieldManager implements InitializableManager {
                 if (fb.getBlock().equals(block)) return fb;
             }
         }
+
         return null;
     }
 
     public FlowerBlock getFlowerBlock(String worldName, double x, double y, double z) {
-        val world = worldsManager.getWorld(worldName);
+        val world = worldManager.getWorldData(worldName);
         val block = new Location(world.getWorld(), x, y, z).getBlock();
+
         return getFlowerBlock(block);
     }
 
@@ -66,6 +75,7 @@ public final class FieldManager implements InitializableManager {
                 if (fb.getBlock().equals(block)) return f;
             }
         }
+
         return null;
     }
 
@@ -74,7 +84,7 @@ public final class FieldManager implements InitializableManager {
             if (f.getArea().contains(fb)) return f;
         }
 
-        throw new RuntimeException("should not get here");
+        return null;
     }
 
     public Field getField(User user) {
@@ -84,98 +94,80 @@ public final class FieldManager implements InitializableManager {
         return getField(loc.getBlock());
     }
 
-    public boolean isUserOnField(User user) {
-        val player = user.getPlayer();
-        val field = getField(user);
+    public Location getMid(Field field) {
+        val pos1 = field.getPos1();
+        val pos2 = field.getPos2();
+        val x = (pos1.getX() + pos2.getX()) / 2;
+        val z = (pos1.getZ() + pos2.getZ()) / 2;
 
+        val world = worldManager.getWorldData(field.getWorld()).getWorld();
+        return new Location(world, x, pos1.getY() , z);
+    }
+
+    public Field getRandomField(long beesRequired) {
+        val fieldList = fields.values().stream()
+                .filter(f -> f.getBeesRequired() <= beesRequired)
+                .toList();
+        val random = new Random();
+
+        return fieldList.get(random.nextInt(fieldList.size()));
+    }
+
+    public boolean isUserOnField(User user) {
+        val field = getField(user);
         if (field == null) {
-            Anime.killboardMessage(player, "beeswarm.field.notification");
+            Utils.sendMessage(user, "beeswarm.field.notification");
             return true;
         }
 
         return false;
     }
 
-    public void addPollen(User user, FlowerBlock fb, double collected) {
-        val fbColor = fb.getColor();
-        val stats = user.getStats();
+    @SuppressWarnings("deprecation")
+    @Override
+    public Field deserialize(JsonElement json, Type type,
+                             JsonDeserializationContext context) {
+        val jsonObject = json.getAsJsonObject();
 
-        Stats colorPollen;
-        Stats instantColorPollen;
-        Quest.Requirement fieldRequirementColorPollen;
-        Quest.Requirement requirementColorPollen;
-        switch (fbColor) {
-            case RED -> {
-                colorPollen = Stats.RED_POLLEN;
-                instantColorPollen = Stats.INSTANT_RED_CONVERSION;
-                fieldRequirementColorPollen = COLLECT_RED_POLLEN_FROM_FIELD;
-                requirementColorPollen = COLLECT_RED_POLLEN;
-            }
-            case BLUE -> {
-                colorPollen = Stats.BLUE_POLLEN;
-                instantColorPollen = Stats.INSTANT_BLUE_CONVERSION;
-                fieldRequirementColorPollen = COLLECT_BLUE_POLLEN_FROM_FIELD;
-                requirementColorPollen = COLLECT_BLUE_POLLEN;
-            }
-            case WHITE -> {
-                colorPollen = Stats.WHITE_POLLEN;
-                instantColorPollen = Stats.INSTANT_WHITE_CONVERSION;
-                fieldRequirementColorPollen = COLLECT_WHITE_POLLEN_FROM_FIELD;
-                requirementColorPollen = COLLECT_WHITE_POLLEN;
-            }
-            default -> throw new RuntimeException();
+        val name = jsonObject.get("name").getAsString();
+        val localizedName = jsonObject.get("localizedName").getAsString();
+        val fieldColor = Field.FieldColor.valueOf(
+                jsonObject.get("fieldColor").getAsString());
+        val beesRequired = jsonObject.get("beesRequired").getAsInt();
+        val value = jsonObject.get("value").getAsInt();
+
+        val colorsBuilder = new ProbabilityMap.Builder<Field.FlowerColor>();
+        for (val e : jsonObject.get("colors").getAsJsonObject().entrySet())
+            colorsBuilder.put(e.getValue().getAsInt(), Field.FlowerColor.valueOf(e.getKey()));
+        val colors = colorsBuilder.build();
+
+        Pair<WorldData, Box> pair = worldManager.getZoneAndWorld(name);
+        val world = pair.getFirst().getWorld();
+        val box = pair.getSecond();
+        val area = new ArrayList<FlowerBlock>();
+
+        for (val l : worldManager.getVolume(world, box)) {
+            val color = colors.get();
+            val x = l.getBlockX();
+            val y = l.getBlockY();
+            val z = l.getBlockZ();
+
+            area.add(new FlowerBlock(world, x, y, z, color, value,
+                    fieldColor == Field.FieldColor.INFINITY));
+
+            val block = l.getBlock();
+            block.setType(Material.WOOL);
+            block.setData((byte) color.getIds()[value]);
         }
 
-        val field = getField(fb);
-        val fieldBoostPercent = field.getBoostPercent().get(user.getUuid());
-        val percent = fieldBoostPercent == null ? 1 : fieldBoostPercent + 1;
+        List<String> mobs = jsonObject.has("mobs") ?
+                GsonUtility.getGsonList(jsonObject.get("mobs"), List.class) :
+                new ArrayList<>();
 
-        var pollen = (collected + fb.getValue()) * stats.get(Stats.POLLEN) * stats.get(colorPollen) * percent;
-        new UserCollectPollenEvent(user, pollen).callEvent();
+        val worldName = worldManager.getWorld(name).worldName();
 
-        val userPollen = user.getPollen();
-        val userCapacity = user.getCapacity();
-        if (userPollen + pollen > userCapacity) {
-            user.setPollen(userCapacity);
-            Anime.killboardMessage(user.getPlayer(), "beeswarm.field.backpackisfull");
-            return;
-        }
-
-        val fieldName = field.getName();
-        user.complete(fieldRequirementColorPollen, Map.of(fieldName, pollen));
-        user.complete(COLLECT_ANY_POLLEN_FROM_FIELD, Map.of(fieldName, pollen));
-        user.complete(COLLECT_ANY_POLLEN, Map.of("", pollen));
-        user.complete(requirementColorPollen, Map.of("", pollen));
-
-        if (fb.isInfinity()) {
-            user.changeHoneyAmount((long) pollen);
-            return;
-        }
-
-        double honey = 0;
-        if (fb.getGoo() != 0) {
-            honey += pollen * (0.4 + stats.get(Stats.GOO));
-
-            user.complete(COLLECT_GOO_FROM_FIELD, Map.of(field.getName(), pollen));
-            user.complete(COLLECT_GOO, Map.of("", pollen));
-        }
-
-        double instantHoney = pollen * stats.get(Stats.INSTANT_CONVERSION);
-        honey += instantHoney;
-        pollen -= instantHoney;
-
-        instantHoney = pollen * stats.get(instantColorPollen);
-        honey += instantHoney;
-        pollen -= instantHoney;
-
-        instantHoney = pollen * stats.get(Stats.GOO_CONVERSION);
-        honey += instantHoney;
-        pollen -= instantHoney;
-
-        honey *= stats.get(Stats.HONEY_PER_POLLEN);
-
-        user.changeHoneyAmount(honey);
-        user.changePollenAmount(pollen);
+        return new Field(name, localizedName, fieldColor, worldName, box.getA(), box.getB(), beesRequired,
+                value, mobs, area);
     }
 
     @RepeatingTask(period = 20 * 3)

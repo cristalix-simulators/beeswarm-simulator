@@ -1,14 +1,13 @@
 {
-  "name": "черный медведь",
-  "world": "start",
-  "pos": [-16, 102, 14],
+  "name": "blackbear",
+  "localizedName": "beeswarm.npc.blackbear.name",
   "quests": [
     {
-      "name": "test1",
-      "localizedName": "asd",
-      "start": "start1",
-      "during": "during1",
-      "completion": "completion1",
+      "name": "sunflowerStart",
+      "localizedName": "beeswarm.quest.sunflowerstart.localizedname",
+      "start": "beeswarm.quest.sunflowerstart.start",
+      "during": "beeswarm.quest.sunflowerstart.during",
+      "completion": "beeswarm.quest.sunflowerstart.completion",
       "honeyReward": 200,
       "requirements": {
         "COLLECT_ANY_POLLEN_FROM_FIELD": {
@@ -17,15 +16,72 @@
       }
     },
     {
-      "name": "test2",
-      "localizedName": "asd",
-      "start": "start2",
-      "during": "during2",
-      "completion": "completion2",
+      "name": "dandelionDeed",
+      "localizedName": "beeswarm.quest.dandeliondeed.localizedname",
+      "start": "beeswarm.quest.dandeliondeed.start",
+      "during": "beeswarm.quest.dandeliondeed.during",
+      "completion": "beeswarm.quest.dandeliondeed.completion",
       "honeyReward": 400,
       "requirements": {
         "COLLECT_ANY_POLLEN_FROM_FIELD": {
           "dandelion": 250
+        }
+      }
+    },
+    {
+      "name": "pollenFetcher",
+      "localizedName": "beeswarm.quest.pollenfetcher.localizedname",
+      "start": "beeswarm.quest.pollenfetcher.start",
+      "during": "beeswarm.quest.pollenfetcher.during",
+      "completion": "beeswarm.quest.pollenfetcher.completion",
+      "honeyReward": 500,
+      "requirements": {
+        "COLLECT_ANY_POLLEN": {
+          "": 500
+        }
+      }
+    },
+    {
+      "name": "redRequest",
+      "localizedName": "beeswarm.quest.redrequest.localizedname",
+      "start": "beeswarm.quest.redrequest.start",
+      "during": "beeswarm.quest.redrequest.during",
+      "completion": "beeswarm.quest.redrequest.completion",
+      "honeyReward": 650,
+      "requirements": {
+        "COLLECT_RED_POLLEN": {
+          "": 600
+        }
+      }
+    },
+    {
+      "name": "intoTheBlue",
+      "localizedName": "beeswarm.quest.intotheblue.localizedname",
+      "start": "beeswarm.quest.intotheblue.start",
+      "during": "beeswarm.quest.intotheblue.during",
+      "completion": "beeswarm.quest.intotheblue.completion",
+      "honeyReward": 750,
+      "requirements": {
+        "COLLECT_BLUE_POLLEN": {
+          "": 1000
+        }
+      }
+    },
+    {
+      "name": "varietyFetcher",
+      "localizedName": "beeswarm.quest.varietyfetcher.localizedname",
+      "start": "beeswarm.quest.varietyfetcher.start",
+      "during": "beeswarm.quest.varietyfetcher.during",
+      "completion": "beeswarm.quest.varietyfetcher.completion",
+      "honeyReward": 1000,
+      "itemReward": {
+        "silver_egg": 1
+      },
+      "requirements": {
+        "COLLECT_ANY_POLLEN_FROM_FIELD": {
+          "mushroom": 1000,
+          "blueflower": 1000,
+          "clover": 1000
         }
       }
     }

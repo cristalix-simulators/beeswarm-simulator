@@ -1,9 +1,11 @@
 package org.matswuuu.item.shopitem.tool;
 
+import com.google.gson.JsonDeserializationContext;
+import com.google.gson.JsonDeserializer;
+import com.google.gson.JsonElement;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
-import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
@@ -13,8 +15,10 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.matswuuu.field.Field;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.user.Equipment;
+import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.Pair;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.event.item.UserEquipShopItemEvent;
@@ -22,16 +26,18 @@ import org.matswuuu.field.FieldManager;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
 import org.matswuuu.user.UserManager;
+import org.matswuuu.utils.annotations.GsonDeserializer;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import ru.cristalix.wada.util.ModTransfer;
 
+import java.lang.reflect.Type;
 import java.util.*;
 
+@GsonDeserializer(clazz = Tool.class, files = {"tool"})
 @Singleton
-@Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public class ToolManager implements InitializableManager {
+public class ToolManager implements InitializableManager, JsonDeserializer<Tool> {
 
     Map<UUID, Pair<Long, Boolean>> active = new HashMap<>();
     UserManager userManager;
@@ -56,14 +62,18 @@ public class ToolManager implements InitializableManager {
         val pollen = tool.getPollen();
         val patches = tool.getPatches();
         val pattern = tool.getPattern();
+        val color = tool.getColor();
 
         val blocks = pattern.getBlocks(patches, user.getPlayer());
         for (val l : blocks) {
             val fb = fieldManager.getFlowerBlock(l.getBlock());
             if ((fb == null) || (fb.getBlock().getType() != Material.WOOL)) continue;
 
+            val multiplier = color == fb.getColor() ? 2 : 1;
+
             fb.decrease();
-            fieldManager.addPollen(user, fb, pollen * user.getStats().get(Stats.TOOL_POLLEN));
+            userManager.addPollen(user, fb, multiplier * pollen *
+                    user.getStats().get(Stats.TOOL_POLLEN));
         }
     }
 
@@ -94,6 +104,31 @@ public class ToolManager implements InitializableManager {
         val uuid = player.getUniqueId();
 
         active.remove(uuid);
+    }
+
+    @Override
+    public Tool deserialize(JsonElement json, Type type,
+                            JsonDeserializationContext context) {
+        val jsonObject = json.getAsJsonObject();
+
+        val name = jsonObject.get("name").getAsString();
+        val localizedName = jsonObject.get("localizedName").getAsString();
+        val description = jsonObject.get("description").getAsString();
+        val price = jsonObject.get("price").getAsLong();
+        val shop = jsonObject.get("shop").getAsString();
+        val buffs = GsonUtility.getBuffsMap(jsonObject.get("buffs"));
+        val shopCost = GsonUtility.getItemMap(jsonObject.get("shopCost"));
+        val patches = jsonObject.get("patches").getAsInt();
+        val pollen = jsonObject.get("pollen").getAsInt();
+        val cooldown = jsonObject.get("cooldown").getAsDouble() * 1_000;
+        val pattern = Pattern.PatternEnum.valueOf(
+                jsonObject.get("pattern").getAsString()).getPattern();
+        val color = jsonObject.has("color") ?
+                Field.FlowerColor.valueOf(jsonObject.get("color").getAsString()) :
+                Field.FlowerColor.ANY;
+
+        return new Tool(name, localizedName, description, shop, price,
+                shopCost, buffs, patches, pollen, pattern, cooldown, color);
     }
 
     @RepeatingTask(period = 1)

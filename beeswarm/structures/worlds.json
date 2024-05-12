@@ -2,128 +2,41 @@
   {
     "worldName": "start",
     "localizedName": "beeswarm.world.start.localizedname",
-    "beesRequired": 0,
-    "spawn": [0, 102, 0],
-    "structures": {
-      "instantConverter": [
-        {
-          "loc": [3, 101, 3]
-        }
-      ]
-    }
+    "beesRequired": 0
   },
   {
     "worldName": "gate_5",
     "localizedName": "beeswarm.world.gate5.localizedname",
-    "beesRequired": 5,
-    "spawn": [0, 102, 0],
-    "structures": {
-      "booster": [
-        {
-          "loc": [3, 101, 3],
-          "color": "RED"
-        },
-        {
-          "loc": [6, 101, 6],
-          "color": "BLUE"
-        }
-      ],
-      "amuletShop": [
-        {
-          "loc": [ 10, 101, 10 ],
-          "item": "moon_amulet",
-          "priceItem": "moon_charm",
-          "amount": 100
-        }
-      ]
-    }
+    "beesRequired": 5
   },
   {
     "worldName": "gate_10",
     "localizedName": "beeswarm.world.gate10.localizedname",
-    "beesRequired": 10,
-    "spawn": [0, 102, 0],
-    "structures": {
-      "instantConverter": [
-        {
-          "loc": [3, 101, 3]
-        }
-      ]
-    }
+    "beesRequired": 10
   },
   {
     "worldName": "gate_15",
     "localizedName": "beeswarm.world.gate15.localizedname",
-    "beesRequired": 15,
-    "spawn": [0, 102, 0],
-    "structures": {
-      "blender": [
-        {
-          "loc": [5, 101, 5]
-        }
-      ]
-    }
+    "beesRequired": 15
   },
   {
     "worldName": "gate_20",
     "localizedName": "beeswarm.world.gate20.localizedname",
-    "beesRequired": 20,
-    "spawn": [0, 102, 0],
-    "structures": {
-      "antAccessor": [
-        {
-          "loc": [-32, 101, 17]
-        }
-      ]
-    }
+    "beesRequired": 20
   },
   {
     "worldName": "gate_25",
     "localizedName": "beeswarm.world.gate25.localizedname",
-    "beesRequired": 25,
-    "spawn": [0, 102, 0],
-    "structures": {
-      "instantConverter": [
-        {
-          "loc": [3, 101, 3]
-        }
-      ],
-      "booster": [
-        {
-          "loc": [6, 101, 6],
-          "color": "WHITE"
-        }
-      ],
-      "singleShop": [
-        {
-          "loc": [0, 101, -1],
-          "name": "hiveSlotShop",
-          "title": "beeswarm.singleshop.hiveslot.name",
-          "description": "",
-          "imageUrl": "",
-          "honeyCost": 0,
-          "itemCost": {}
-        }
-      ]
-    }
+    "beesRequired": 25
   },
   {
     "worldName": "gate_30",
     "localizedName": "beeswarm.world.gate30.localizedname",
-    "beesRequired": 30,
-    "spawn": [0, 102, 0]
+    "beesRequired": 30
   },
   {
     "worldName": "gate_35",
     "localizedName": "beeswarm.world.gate35.localizedname",
-    "beesRequired": 35,
-    "spawn": [0, 102, 0],
-    "structures": {
-      "windShrine": [
-        {
-          "loc": [3, 101, 3]
-        }
-      ]
-    }
+    "beesRequired": 35
   }
 ]

@@ -8,7 +8,7 @@ import lombok.experimental.NonFinal;
 import lombok.val;
 import lombok.var;
 import org.matswuuu.entity.AbstractEntity;
-import ru.cristalix.enginex.util.ModTransfer;
+import org.matswuuu.utils.AdvancedModTransfer;
 
 import java.util.UUID;
 
@@ -39,7 +39,7 @@ public class Token extends AbstractEntity {
         onCollisionStateChanges((e, state) -> {
             entityDies();
 
-            new ModTransfer()
+            new AdvancedModTransfer()
                     .writeUUID(tokenUuid)
                     .writeDouble(x)
                     .writeDouble(y)

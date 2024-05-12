@@ -10,27 +10,36 @@ import org.matswuuu.command.AbstractUserCommand;
 import org.matswuuu.command.CommandHandler;
 import org.matswuuu.command.CommandPermission;
 import org.matswuuu.item.base.egg.EggManager;
+import org.matswuuu.structures.singleshop.HiveSlotShopManager;
 import org.matswuuu.user.User;
 
+import java.util.Objects;
 import java.util.concurrent.TimeUnit;
 
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class CreateBeeCommand extends AbstractUserCommand {
 
+    HiveSlotShopManager hiveSlotShopManager;
     EggManager eggManager;
 
     @Inject
-    public CreateBeeCommand(CommandHandler handler, EggManager eggManager) {
+    public CreateBeeCommand(CommandHandler handler, HiveSlotShopManager hiveSlotShopManager, EggManager eggManager) {
         super("createbee", 1, TimeUnit.SECONDS, handler, CommandPermission.ADMIN);
         this.usageMessage += "<type> <slot> <bond>";
         this.eggManager = eggManager;
+        this.hiveSlotShopManager = hiveSlotShopManager;
     }
 
     @Override
     public boolean execute(CommandSender sender, User target, String[] args) {
-        val index = args.length >= 3 ? Integer.parseInt(args[2]) : target.getBees().size() - 25;
+        val index = args.length >= 3 ? Integer.parseInt(args[2]) : (int) target.getBees().values().stream()
+                .filter(Objects::nonNull)
+                .count();
         val bond = args.length >= 4 ? Long.parseLong(args[3]) : 0;
+
+        if (index >= 50) throw new IllegalArgumentException("Bee index is out of range");
+        if (index >= target.getBees().size()) hiveSlotShopManager.createSlot(target, index);
 
         eggManager.hatch(args[1], target, index, bond);
 

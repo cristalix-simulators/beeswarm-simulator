@@ -23,10 +23,9 @@ public class Jelly extends AbstractItem implements InventoryItem {
     double giftedChance;
     Map<Bee.Rarity, Pair<Integer, Integer>> chances;
 
-    public Jelly(String name, String localizedName, String description,
-                 String wordDescription, double giftedChance,
+    public Jelly(String name, String localizedName, String description, double giftedChance,
                  Map<Bee.Rarity, Pair<Integer, Integer>> chances) {
-        super(name, localizedName, description, wordDescription);
+        super(name, localizedName, description);
         this.giftedChance = giftedChance;
         this.chances = chances;
     }
@@ -42,10 +41,8 @@ public class Jelly extends AbstractItem implements InventoryItem {
             val name = jsonObject.get("name").getAsString();
             val localizedName = jsonObject.get("localizedName").getAsString();
             val description = jsonObject.get("description").getAsString();
-            val wordDescription = jsonObject.get("wordDescription").getAsString();
 
             val giftedChance = jsonObject.get("giftedChance").getAsDouble();
-
             val chances = new EnumMap<Bee.Rarity, Pair<Integer, Integer>>(Bee.Rarity.class);
             val entryList = new ArrayList<>(jsonObject.get("chances").getAsJsonObject().entrySet());
             entryList.sort(Comparator.comparing(e -> e.getValue().getAsInt()));
@@ -64,7 +61,7 @@ public class Jelly extends AbstractItem implements InventoryItem {
                     chances.put(rarity, new Pair<>(entryList.get(i - 1).getValue().getAsInt(), value));
             }
 
-            return new Jelly(name, localizedName, description, wordDescription, giftedChance, chances);
+            return new Jelly(name, localizedName, description, giftedChance, chances);
         }
 
     }

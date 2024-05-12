@@ -4,7 +4,7 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import org.matswuuu.utils.ZeroConsumer;
+import org.matswuuu.utils.consumer.EmptyConsumer;
 import ru.cristalix.enginex.element.CarvedRectangle;
 import ru.cristalix.enginex.element.Text;
 import ru.cristalix.enginex.util.Palette;
@@ -16,9 +16,9 @@ import ru.cristalix.enginex.util.V3;
 public class Bind extends CarvedRectangle {
 
     int key;
-    ZeroConsumer onKeyPress;
+    EmptyConsumer onKeyPress;
 
-    public Bind(String keyName, int key, ZeroConsumer onKeyPress) {
+    public Bind(String keyName, int key, EmptyConsumer onKeyPress) {
         super(2);
         this.key = key;
         this.onKeyPress = onKeyPress;

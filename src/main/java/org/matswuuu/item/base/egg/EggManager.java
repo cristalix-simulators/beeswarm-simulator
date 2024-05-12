@@ -8,18 +8,20 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.injection.Manager;
 import org.matswuuu.user.User;
 import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.utils.GsonUtility;
+import org.matswuuu.utils.annotations.GsonDeserializer;
 
+import java.lang.reflect.Type;
 import java.util.*;
 
+@GsonDeserializer(clazz = Egg.class, files = {"egg"})
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public final class EggManager implements InitializableManager {
+public final class EggManager implements InitializableManager, JsonDeserializer<Egg>{
 
     BeeManager beeManager;
     Map<Bee.Rarity, List<JsonElement>> beeTypes = new HashMap<>();
@@ -71,7 +73,7 @@ public final class EggManager implements InitializableManager {
         val json = getJsonType(beeType);
         val newBee = beeManager.createBee(user, index, json);
 
-        beeManager.increaseBond(newBee, bond);
+        beeManager.increaseBond(user, newBee, bond);
     }
 
     public void hatch(Egg egg, User user, int index) {
@@ -83,7 +85,7 @@ public final class EggManager implements InitializableManager {
         val json = getRandomJsonType(egg);
         val newBee = beeManager.createBee(user, index, json);
 
-        beeManager.increaseBond(newBee, bee.getBond());
+        beeManager.increaseBond(user, newBee, bee.getBond());
     }
 
     public void transform(Bee.Rarity rarity, User user, int index, Bee bee, boolean gifted) {
@@ -91,7 +93,20 @@ public final class EggManager implements InitializableManager {
         val newBee = beeManager.createBee(user, index, json);
         newBee.setGifted(gifted);
 
-        beeManager.increaseBond(newBee, bee.getBond());
+        beeManager.increaseBond(user, newBee, bee.getBond());
+    }
+
+    @Override
+    public Egg deserialize(JsonElement json, Type type,
+                           JsonDeserializationContext context) {
+        val jsonObject = json.getAsJsonObject();
+
+        val name = jsonObject.get("name").getAsString();
+        val localizedName = jsonObject.get("localizedName").getAsString();
+        val description = jsonObject.get("description").getAsString();
+        val rarity = Bee.Rarity.valueOf(jsonObject.get("rarity").getAsString());
+
+        return new Egg(name, localizedName, description, rarity);
     }
 
 }

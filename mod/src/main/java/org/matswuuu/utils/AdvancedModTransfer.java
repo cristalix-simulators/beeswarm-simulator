@@ -9,12 +9,9 @@ import io.netty.buffer.Unpooled;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
 import lombok.var;
 import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.util.ModTransfer;
 
-import java.lang.reflect.Method;
 import java.util.*;
 import java.util.function.Consumer;
 
@@ -34,8 +31,8 @@ public class AdvancedModTransfer {
 
     public static void registerChannel(String channel, Consumer<AdvancedModTransfer> consumer) {
         Enginex.registerEvent(PluginMessage.class, event -> {
-            if (!event.getChannel().equals(channel)) return;
-            consumer.accept(new AdvancedModTransfer(event.getData().retain()));
+            if (event.getChannel().equals(channel))
+                consumer.accept(new AdvancedModTransfer(event.getData().retain()));
         });
     }
 
@@ -304,17 +301,17 @@ public class AdvancedModTransfer {
     }
 
     private Object readPrimitive(Class<?> clazz) {
-        if (clazz == Byte.class)
+        if (clazz == Byte.class || clazz == byte.class)
             return readByte();
-        else if (clazz == Short.class)
+        else if (clazz == Short.class || clazz == short.class)
             return readShort();
-        else if (clazz == Integer.class)
+        else if (clazz == Integer.class || clazz == int.class)
             return readInt();
-        else if (clazz == Long.class)
+        else if (clazz == Long.class || clazz == long.class)
             return readLong();
-        else if (clazz == Float.class)
+        else if (clazz == Float.class || clazz == float.class)
             return readFloat();
-        else if (clazz == Double.class)
+        else if (clazz == Double.class || clazz == double.class)
             return readDouble();
         else if (clazz == String.class)
             return readString();

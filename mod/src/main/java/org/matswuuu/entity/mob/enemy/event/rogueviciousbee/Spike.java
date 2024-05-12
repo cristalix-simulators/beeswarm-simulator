@@ -12,6 +12,7 @@ import java.util.UUID;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class Spike extends AbstractEntity {
+
     double x;
     double y;
     double z;
@@ -35,4 +36,5 @@ public class Spike extends AbstractEntity {
         super.createEntity();
         entity.teleport(x, y, z);
     }
+
 }

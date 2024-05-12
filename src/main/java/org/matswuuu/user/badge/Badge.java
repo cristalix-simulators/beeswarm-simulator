@@ -1,20 +1,11 @@
 package org.matswuuu.user.badge;
 
-import com.google.gson.JsonDeserializationContext;
-import com.google.gson.JsonDeserializer;
-import com.google.gson.JsonElement;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
-import lombok.experimental.NonFinal;
-import org.matswuuu.bear.AbstractQuest;
-import org.matswuuu.bear.Quest;
+import org.matswuuu.bear.quest.AbstractQuest;
+import org.matswuuu.bear.quest.Quest;
 import org.matswuuu.user.Stats;
-import org.matswuuu.utils.GsonUtility;
-import org.matswuuu.utils.Pair;
-import org.matswuuu.utils.annotations.GsonDeserializer;
 
-import java.lang.reflect.Type;
-import java.util.List;
 import java.util.Map;
 
 @Getter
@@ -22,14 +13,23 @@ import java.util.Map;
 public class Badge extends AbstractQuest {
 
     BadgeType type;
-    Map<Stats, Double> buff;
+    double[] requirementValues;
+    Stats buff;
+    double[] buffValues;
 
     public Badge(String name, String localizedName,
                  Map<Quest.Requirement, Map<String, Double>> allRequirements,
-                 BadgeType type, Map<Stats, Double> buff) {
+                 BadgeType type, double[] requirementValues, Stats buff, double[] buffValues) {
         super(name, localizedName, allRequirements);
         this.type = type;
+        this.requirementValues = requirementValues;
         this.buff = buff;
+        this.buffValues = buffValues;
+    }
+
+    public double getCompleted() {
+        return allCompleted.values().stream().toList()
+                .getFirst().values().stream().toList().getFirst();
     }
 
 }

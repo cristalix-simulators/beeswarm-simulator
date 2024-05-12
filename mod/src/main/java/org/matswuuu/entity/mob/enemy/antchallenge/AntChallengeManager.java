@@ -2,13 +2,15 @@ package org.matswuuu.entity.mob.enemy.antchallenge;
 
 import dev.xdark.clientapi.math.AxisAlignedBB;
 import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.matswuuu.entity.EntityManager;
 import org.matswuuu.entity.mob.enemy.EnemyMobManager;
+import org.matswuuu.injection.InitializableManager;
+import org.matswuuu.utils.AdvancedModTransfer;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.renderer.contexts.WorldContext;
-import ru.cristalix.enginex.util.ModTransfer;
 import ru.cristalix.enginex.util.V3;
 
 import java.util.HashSet;
@@ -17,7 +19,8 @@ import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class AntChallengeManager {
+@RequiredArgsConstructor
+public class AntChallengeManager implements InitializableManager {
 
     final TextInfo info = new TextInfo();
     final Set<Ant> ants = new HashSet<>();
@@ -33,15 +36,13 @@ public class AntChallengeManager {
     long required;
     Lawnmower lawnmower;
 
-    public AntChallengeManager(EntityManager entityManager, EnemyMobManager enemyMobManager) {
-        this.entityManager = entityManager;
-        this.enemyMobManager = enemyMobManager;
-
-        ModTransfer.registerChannel("bss:ant_field_load", this::loadField);
-        ModTransfer.registerChannel("bss:ant_start", data -> start());
-        ModTransfer.registerChannel("bss:ant_new_round", this::startNewRound);
-        ModTransfer.registerChannel("bss:ant_update", data -> collected = data.readLong());
-        ModTransfer.registerChannel("bss:spawn_lawnmower", this::spawnLawnmower);
+    @Override
+    public void initialize() {
+        AdvancedModTransfer.registerChannel("bss:ant_field_load", this::loadField);
+        AdvancedModTransfer.registerChannel("bss:ant_start", data -> start());
+        AdvancedModTransfer.registerChannel("bss:ant_new_round", this::startNewRound);
+        AdvancedModTransfer.registerChannel("bss:ant_update", data -> collected = data.readLong());
+        AdvancedModTransfer.registerChannel("bss:spawn_lawnmower", this::spawnLawnmower);
     }
 
     private void removeMob(Ant mob) {
@@ -49,12 +50,12 @@ public class AntChallengeManager {
         ants.remove(mob);
     }
 
-    private void loadField(ModTransfer data) {
-        val x1 = data.readInt();
-        val z1 = data.readInt();
-        val x2 = data.readInt();
-        val z2 = data.readInt();
-        val y = data.readInt();
+    private void loadField(AdvancedModTransfer data) {
+        val x1 = data.readDouble();
+        val z1 = data.readDouble();
+        val x2 = data.readDouble();
+        val z2 = data.readDouble();
+        val y = data.readDouble();
 
         aabb = AxisAlignedBB.of(x1, y, z1, x2, y + 15, z2);
     }
@@ -102,10 +103,10 @@ public class AntChallengeManager {
         timer.cancel(true);
         WorldContext.remove(info);
 
-        new ModTransfer().send("bss:ant_end");
+        new AdvancedModTransfer().send("bss:ant_end");
     }
 
-    private void startNewRound(ModTransfer data) {
+    private void startNewRound(AdvancedModTransfer data) {
         round = data.readInt();
         required = data.readLong();
         collected = 0;
@@ -132,7 +133,7 @@ public class AntChallengeManager {
         }
     }
 
-    private void spawnLawnmower(ModTransfer data) {
+    private void spawnLawnmower(AdvancedModTransfer data) {
         val uuid = data.readUUID();
         val texture = data.readItem();
         val speed = data.readDouble();

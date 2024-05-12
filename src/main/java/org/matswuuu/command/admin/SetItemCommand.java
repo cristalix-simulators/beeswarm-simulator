@@ -11,6 +11,7 @@ import org.matswuuu.command.CommandHandler;
 import org.matswuuu.command.CommandPermission;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.user.User;
+import org.matswuuu.user.UserRepository;
 
 import java.util.concurrent.TimeUnit;
 
@@ -18,12 +19,14 @@ import java.util.concurrent.TimeUnit;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class SetItemCommand extends AbstractUserCommand {
 
+    UserRepository userRepository;
     ItemManager itemManager;
 
     @Inject
-    public SetItemCommand(CommandHandler handler, ItemManager itemManager) {
+    public SetItemCommand(CommandHandler handler, UserRepository userRepository, ItemManager itemManager) {
         super("setitem", 1, TimeUnit.SECONDS, handler, CommandPermission.ADMIN);
         this.usageMessage += "<item> <amount>";
+        this.userRepository = userRepository;
         this.itemManager = itemManager;
     }
 
@@ -33,7 +36,7 @@ public class SetItemCommand extends AbstractUserCommand {
         if (item == null) return false;
 
         val amount = Integer.parseInt(args[2]);
-        target.changeItemAmount(item, amount);
+        userRepository.changeItemAmount(target, item, amount);
 
         return true;
     }

@@ -10,10 +10,11 @@ import gg.cristalix.particle.system.values.StableDoubleValue;
 import gg.cristalix.particle.system.values.StableIntValue;
 import gg.cristalix.particle.system.zone.CubeParticleZone;
 import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.lwjgl.input.Keyboard;
-import org.matswuuu.particle.sprinkler.SprinklerData;
+import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.structure.WorldsManager;
 import org.matswuuu.utils.Utils;
 import ru.cristalix.enginex.Enginex;
@@ -25,34 +26,38 @@ import java.util.*;
 import java.util.concurrent.TimeUnit;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class SprinklerManager {
+@RequiredArgsConstructor
+public class SprinklerManager implements InitializableManager {
 
-    public static final int key = Keyboard.KEY_5;
+    public static final int key = Keyboard.KEY_4;
 
     Map<UUID, SprinklerData> sprinklers = new HashMap<>();
-    ParticleData particle = ParticleData.builder()
-            .size(new StableDoubleValue(0.3))
-            .velocityY(new StableDoubleValue(-0.005))
-            .rotationZ(new RandomDoubleValue(0, 360))
-            .rotationZVelocity(new RandomDoubleValue(-2, 2))
-            .rotationZVelocityCurve(
-                    Curve.builder()
-                            .addPoint(0, 1)
-                            .addPoint(0.5, -1)
-                            .addPoint(1, 1)
-                            .build()
-            )
-            .lookAtPlayer(true)
-            .lifeTicks(new StableIntValue(10))
-            .textureStorage(new RandomTexture(
-                    ParticleTextures.BUBBLE_POP_0,
-                    ParticleTextures.BUBBLE_POP_1
-            ))
-            .build();
+    WorldsManager worldsManager;
 
-    public SprinklerManager(WorldsManager worldsManager) {
+    @Override
+    public void initialize() {
         val particleSystem = new ParticleSystem();
         WorldContext.add(particleSystem);
+
+        val particle = ParticleData.builder()
+                .size(new StableDoubleValue(0.3))
+                .velocityY(new StableDoubleValue(-0.005))
+                .rotationZ(new RandomDoubleValue(0, 360))
+                .rotationZVelocity(new RandomDoubleValue(-2, 2))
+                .rotationZVelocityCurve(
+                        Curve.builder()
+                                .addPoint(0, 1)
+                                .addPoint(0.5, -1)
+                                .addPoint(1, 1)
+                                .build()
+                )
+                .lookAtPlayer(true)
+                .lifeTicks(new StableIntValue(10))
+                .textureStorage(new RandomTexture(
+                        ParticleTextures.BUBBLE_POP_0,
+                        ParticleTextures.BUBBLE_POP_1
+                ))
+                .build();
 
         Enginex.getClientApi().syncExecutorService().scheduleAtFixedRate(() -> {
             val current = System.currentTimeMillis();

@@ -1,10 +1,12 @@
 package org.matswuuu.entity.mob.publicmob.firefly;
 
 import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.matswuuu.entity.EntityManager;
-import ru.cristalix.enginex.util.ModTransfer;
+import org.matswuuu.injection.InitializableManager;
+import org.matswuuu.utils.AdvancedModTransfer;
 import ru.cristalix.enginex.util.V3;
 
 import java.util.HashMap;
@@ -12,19 +14,20 @@ import java.util.Map;
 import java.util.UUID;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class FireflyManager {
+@RequiredArgsConstructor
+public class FireflyManager implements InitializableManager {
+    
     Map<UUID, Firefly> fireflies = new HashMap<>();
     EntityManager entityManager;
 
-    public FireflyManager(EntityManager entityManager) {
-        this.entityManager = entityManager;
-
-        ModTransfer.registerChannel("bss:spawn_fireflies", this::spawnFireflies);
-        ModTransfer.registerChannel("bss:move_firefly", this::moveFirefly);
-        ModTransfer.registerChannel("bss:remove_fireflies", this::removeFireflies);
+    @Override
+    public void initialize() {
+        AdvancedModTransfer.registerChannel("bss:spawn_fireflies", this::spawnFireflies);
+        AdvancedModTransfer.registerChannel("bss:move_firefly", this::moveFirefly);
+        AdvancedModTransfer.registerChannel("bss:remove_fireflies", this::removeFireflies);
     }
 
-    private void spawnFireflies(ModTransfer data) {
+    private void spawnFireflies(AdvancedModTransfer data) {
         val world = data.readString();
         val texture = data.readItem();
 
@@ -44,7 +47,7 @@ public class FireflyManager {
         }
     }
 
-    private void moveFirefly(ModTransfer data) {
+    private void moveFirefly(AdvancedModTransfer data) {
         val uuid = data.readUUID();
         val firefly = fireflies.get(uuid);
 
@@ -57,7 +60,7 @@ public class FireflyManager {
         }
     }
 
-    private void removeFireflies(ModTransfer data) {
+    private void removeFireflies(AdvancedModTransfer data) {
         for (val e : fireflies.values()) {
             e.setDay(true);
 

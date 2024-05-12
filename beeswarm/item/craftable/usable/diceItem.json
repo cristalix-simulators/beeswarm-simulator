@@ -2,8 +2,7 @@
   {
     "name": "field_dice",
     "localizedName": "beeswarm.item.craftable.usable.dice.fielddice.localizedname",
-    "description": "",
-    "wordDescription": "При использовании дает 100% к пыльце на случайном поле",
+    "description": "beeswarm.item.craftable.usable.dice.fielddice.description",
     "duration": 900,
     "percent": 1.0,
     "cost": {
@@ -15,8 +14,7 @@
   {
     "name": "smooth_dice",
     "localizedName": "beeswarm.item.craftable.usable.dice.smoothdice.localizedname",
-    "description": "",
-    "wordDescription": "При использовании дает 200% к пыльце на случайном поле",
+    "description": "beeswarm.item.craftable.usable.dice.smoothdice.description",
     "duration": 900,
     "percent": 2.0,
     "cost": {
@@ -28,8 +26,7 @@
   {
     "name": "loaded_dice",
     "localizedName": "beeswarm.item.craftable.usable.dice.loadeddice.localizedname",
-    "description": "",
-    "wordDescription": "При использовании дает 300% к пыльце на случайном поле",
+    "description": "beeswarm.item.craftable.usable.dice.loadeddice.description",
     "duration": 900,
     "percent": 3.0,
     "cost": {

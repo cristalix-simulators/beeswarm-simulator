@@ -16,7 +16,7 @@ public class DayTimeTask extends BukkitRunnable {
 
     @Override
     public void run() {
-        val defaultWorld = Bukkit.getWorld("start");
+        val defaultWorld = Bukkit.getWorlds().getFirst();
         val time = defaultWorld.getTime();
 
         for (val world : Bukkit.getWorlds())

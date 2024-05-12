@@ -9,9 +9,10 @@ import org.matswuuu.entity.EntityManager;
 import org.matswuuu.entity.EntityUtil;
 import org.matswuuu.entity.mob.enemy.EnemyMob;
 import org.matswuuu.entity.token.TokenManager;
-import org.matswuuu.hive.bee.ability.AbilityManager;
+import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.structure.WorldsManager;
 import org.matswuuu.hive.slot.SlotManager;
+import org.matswuuu.utils.AdvancedModTransfer;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.util.ModTransfer;
 import ru.cristalix.enginex.util.V3;
@@ -21,7 +22,8 @@ import java.util.concurrent.TimeUnit;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public final class BeeManager {
+@RequiredArgsConstructor
+public final class BeeManager implements InitializableManager {
 
     List<Integer> POLLEN_ID = Arrays.asList(2, 35);
     List<V3> possiblePositions = new ArrayList<>();
@@ -36,15 +38,8 @@ public final class BeeManager {
     @NonFinal
     boolean converting;
 
-    public BeeManager(WorldsManager worldsManager, EntityManager entityManager,
-                      SlotManager slotManager, TokenManager tokenManager) {
-        this.worldsManager = worldsManager;
-        this.entityManager = entityManager;
-        this.slotManager = slotManager;
-        this.tokenManager = tokenManager;
-
-        new AbilityManager(this, tokenManager);
-
+    @Override
+    public void initialize() {
         for (int x = -5; x < 5; x++)
             for (int z = -5; z < 5; z++)
                 possiblePositions.add(new V3(x, 0, z));
@@ -53,13 +48,13 @@ public final class BeeManager {
         syncExecutorService.scheduleAtFixedRate(this::shufflePositions, 0, 3, TimeUnit.SECONDS);
         syncExecutorService.scheduleAtFixedRate(this::gather, 0, 3, TimeUnit.SECONDS);
 
-        ModTransfer.registerChannel("bss:create_bee", this::createBee);
-        ModTransfer.registerChannel("bss:remove_bee", this::removeBee);
-        ModTransfer.registerChannel("bss:convert", data ->
+        AdvancedModTransfer.registerChannel("bss:create_bee", this::createBee);
+        AdvancedModTransfer.registerChannel("bss:remove_bee", this::removeBee);
+        AdvancedModTransfer.registerChannel("bss:convert", data ->
                 converting = data.readBoolean());
     }
 
-    private void createBee(ModTransfer data) {
+    private void createBee(AdvancedModTransfer data) {
         val uuid = data.readUUID();
         val index = data.readInt();
         val damage = data.readInt();
@@ -81,7 +76,7 @@ public final class BeeManager {
         bees.put(bee, new V3(0, 0, 0));
     }
 
-    private void removeBee(ModTransfer data) {
+    private void removeBee(AdvancedModTransfer data) {
         val uuid = data.readUUID();
         val bee = getBee(uuid);
 
@@ -158,19 +153,16 @@ public final class BeeManager {
         val pz = player.getZ();
 
         var bId = getBlockId(px, py, pz);
-        while (bId == 0) {
+        while ((bId == 0) && (py > 0)) {
             py--;
             bId = getBlockId(px, py, pz);
         }
 
         val radius = 5;
         val blocks = new ArrayList<V3>();
-        for (double x = px - radius; x <= px + radius; x++) {
-            for (double z = pz - radius; z <= pz + radius; z++) {
-                if (POLLEN_ID.contains(getBlockId(x, py, z)))
-                    blocks.add(new V3(x, py, z));
-            }
-        }
+        for (double x = px - radius; x <= px + radius; x++)
+            for (double z = pz - radius; z <= pz + radius; z++)
+                if (POLLEN_ID.contains(getBlockId(x, py, z))) blocks.add(new V3(x, py, z));
 
         Collections.shuffle(blocks);
         return blocks;

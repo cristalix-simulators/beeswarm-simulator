@@ -18,7 +18,7 @@ repositories {
 
 dependencies {
     implementation 'ru.cristalix:wada:3.1.0'
-    implementation 'gg.cristalix.visual-driver:api:3.7.56'
+    implementation 'gg.cristalix.visual-driver:api:3.7.63'
 
     implementation 'org.reflections:reflections:0.10.2'
     implementation 'com.google.guava:guava:33.2.0-jre'
@@ -28,9 +28,10 @@ dependencies {
 
     compileOnly 'net.diamondden:diamondpaper:1.0.13'
     compileOnly 'ru.cristalix.core:bukkit-api:1.2.2'
+//    implementation 'ru.cristalix.core:bukkit-api:1.2.2'
 
-    compileOnly 'org.projectlombok:lombok:1.18.30'
-    annotationProcessor 'org.projectlombok:lombok:1.18.30'
+    compileOnly 'org.projectlombok:lombok:1.18.32'
+    annotationProcessor 'org.projectlombok:lombok:1.18.32'
 }
 
 jar {
@@ -73,7 +74,7 @@ tasks.register('uploadPlugin') {
     doLast {
         ssh.run {
             session(remotes.webServer) {
-               put from: jar.archiveFile.get().asFile.path, into: "/home/matswuuu/server test/plugins"
+               put from: jar.archiveFile.get().asFile.path, into: "/home/matswuuu/beeswarm/plugins"
             }
         }
     }

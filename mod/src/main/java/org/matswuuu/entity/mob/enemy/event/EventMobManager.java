@@ -1,11 +1,13 @@
 package org.matswuuu.entity.mob.enemy.event;
 
 import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.matswuuu.entity.mob.enemy.EnemyMobManager;
+import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.structure.WorldsManager;
-import ru.cristalix.enginex.util.ModTransfer;
+import org.matswuuu.utils.AdvancedModTransfer;
 import ru.cristalix.enginex.util.V3;
 
 import java.util.HashMap;
@@ -13,22 +15,22 @@ import java.util.Map;
 import java.util.UUID;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class EventMobManager {
+@RequiredArgsConstructor
+public class EventMobManager implements InitializableManager {
+    
     Map<UUID, EventMob> eventMobs = new HashMap<>();
     WorldsManager worldsManager;
     EnemyMobManager enemyMobManager;
 
-    public EventMobManager(WorldsManager worldsManager, EnemyMobManager enemyMobManager) {
-        this.worldsManager = worldsManager;
-        this.enemyMobManager = enemyMobManager;
-
-        ModTransfer.registerChannel("bss:spawn_event_mob", this::spawnEventMob);
-        ModTransfer.registerChannel("bss:remove_event_mob", this::removeEventMob);
-        ModTransfer.registerChannel("bss:event_add_target", this::addTargetLocation);
-        ModTransfer.registerChannel("bss:event_health", this::updateEventMobHealth);
+    @Override
+    public void initialize() {
+        AdvancedModTransfer.registerChannel("bss:spawn_event_mob", this::spawnEventMob);
+        AdvancedModTransfer.registerChannel("bss:remove_event_mob", this::removeEventMob);
+        AdvancedModTransfer.registerChannel("bss:event_add_target", this::addTargetLocation);
+        AdvancedModTransfer.registerChannel("bss:event_health", this::updateEventMobHealth);  
     }
 
-    private void spawnEventMob(ModTransfer data) {
+    private void spawnEventMob(AdvancedModTransfer data) {
         val uuid = data.readUUID();
         val world = data.readString();
         val texture = data.readItem();
@@ -56,7 +58,7 @@ public class EventMobManager {
         enemyMobManager.addEntity(mob);
     }
 
-    public void removeEventMob(ModTransfer data) {
+    public void removeEventMob(AdvancedModTransfer data) {
         val uuid = data.readUUID();
         val mob = eventMobs.remove(uuid);
         if (mob == null) return;
@@ -64,7 +66,7 @@ public class EventMobManager {
         enemyMobManager.removeEntity(mob);
     }
 
-    private void addTargetLocation(ModTransfer data) {
+    private void addTargetLocation(AdvancedModTransfer data) {
         val uuid = data.readUUID();
         val x = data.readInt();
         val y = data.readInt();
@@ -74,11 +76,12 @@ public class EventMobManager {
         if (mob != null) mob.getTargets().add(new V3(x, y, z));
     }
 
-    private void updateEventMobHealth(ModTransfer data) {
+    private void updateEventMobHealth(AdvancedModTransfer data) {
         val uuid = data.readUUID();
         val health = data.readInt();
 
         val mob = eventMobs.get(uuid);
         if (mob != null) mob.setHealth(health);
     }
+    
 }

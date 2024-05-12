@@ -19,6 +19,7 @@ import java.util.UUID;
 @Getter
 @FieldDefaults(level = AccessLevel.PROTECTED)
 public abstract class EnemyMob extends AbstractEntity {
+
     final V3 spawnLoc;
     final int despawnRadius;
     final int maxHealth;
@@ -119,4 +120,5 @@ public abstract class EnemyMob extends AbstractEntity {
 
         progressBar.setPos(new V3(x, y, z));
     }
+
 }

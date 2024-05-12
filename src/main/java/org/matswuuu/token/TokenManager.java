@@ -35,6 +35,8 @@ public class TokenManager implements InitializableManager {
         AdvancedModTransfer.registerUserChannel("bss:collect_token", (u, data) -> {
             val tokenUuid = data.readUUID();
             val token = active.get(tokenUuid);
+            if (token == null) return;
+
             val x = data.readDouble();
             val y = data.readDouble();
             val z = data.readDouble();

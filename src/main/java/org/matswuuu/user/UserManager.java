@@ -18,25 +18,32 @@ import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.player.PlayerDropItemEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.scheduler.BukkitRunnable;
-import org.matswuuu.bear.Quest;
+import org.matswuuu.bear.quest.Quest;
+import org.matswuuu.bear.quest.QuestManager;
+import org.matswuuu.event.mob.UserDefeatEnemyMobEvent;
+import org.matswuuu.event.user.UserCollectPollenEvent;
+import org.matswuuu.field.FieldManager;
+import org.matswuuu.field.FlowerBlock;
 import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.BeeSwarm;
+import org.matswuuu.BeeSwarmPlugin;
+import org.matswuuu.item.AbstractItem;
 import org.matswuuu.item.InventoryItem;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.item.craftable.usable.UsableItem;
 import org.matswuuu.item.craftable.usable.repeatable.RepeatableUsableItem;
 import org.matswuuu.mob.enemymob.fieldmob.FieldMobManager;
-import org.matswuuu.structures.WorldsManager;
+import org.matswuuu.structures.WorldManager;
 import org.matswuuu.user.badge.BadgeManager;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.utils.annotations.RepeatingTask;
+import ru.cristalix.core.CoreApi;
+import ru.cristalix.core.p13n.BukkitP13nService;
 import ru.cristalix.core.permissions.IPermissionService;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Random;
+import java.util.*;
+
+import static org.matswuuu.bear.quest.Quest.Requirement.*;
 
 @Singleton
 @Getter
@@ -44,11 +51,13 @@ import java.util.Random;
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
 public final class UserManager implements InitializableManager {
 
-    BeeSwarm beeSwarm;
-    WorldsManager worldsManager;
+    BeeSwarmPlugin beeSwarm;
+    WorldManager worldManager;
     ItemManager itemManager;
+    FieldManager fieldManager;
     FieldMobManager fieldMobManager;
     BadgeManager badgeManager;
+    QuestManager questManager;
 
     @Override
     public void initialize() {
@@ -74,7 +83,7 @@ public final class UserManager implements InitializableManager {
         player.setBungeePlayer(user);
         //todo: remove later
 
-        itemManager.getItemMap().values().forEach(v ->
+        itemManager.getItems(AbstractItem.class).forEach(v ->
                 user.getItems().put(v, new Random().nextInt((10)) + 1));
 
         val service = IPermissionService.get();
@@ -85,8 +94,112 @@ public final class UserManager implements InitializableManager {
         event.allow();
     }
 
+    @EventHandler
+    public void onUserDefeatEnemyMob(UserDefeatEnemyMobEvent event) {
+        val user = event.getUser();
+        val mob = event.getMob();
+        val battlePoints = mob.getBattlePoints();
+        user.setBattlePoints(user.getBattlePoints() + battlePoints);
+
+        complete(user, ADD_BATTLEPOINT, Map.of("", (double) battlePoints));
+        complete(user, Quest.Requirement.KILL_MOB, Map.of(mob.getName(), 1.0));
+    }
+
     public void complete(User user, Quest.Requirement requirement, Map<String, Double> map) {
-        badgeManager.completeBadges(user, requirement, map);
+        badgeManager.complete(user, requirement, map);
+        questManager.complete(user, requirement, map);
+    }
+
+    public void addPollen(User user, FlowerBlock fb, double collected) {
+        val fbColor = fb.getColor();
+        val stats = user.getStats();
+
+        Stats colorPollen;
+        Stats instantColorPollen;
+        Quest.Requirement fieldRequirementColorPollen;
+        Quest.Requirement requirementColorPollen;
+        switch (fbColor) {
+            case RED -> {
+                colorPollen = Stats.RED_POLLEN;
+                instantColorPollen = Stats.INSTANT_RED_CONVERSION;
+                fieldRequirementColorPollen = COLLECT_RED_POLLEN_FROM_FIELD;
+                requirementColorPollen = COLLECT_RED_POLLEN;
+            }
+            case BLUE -> {
+                colorPollen = Stats.BLUE_POLLEN;
+                instantColorPollen = Stats.INSTANT_BLUE_CONVERSION;
+                fieldRequirementColorPollen = COLLECT_BLUE_POLLEN_FROM_FIELD;
+                requirementColorPollen = COLLECT_BLUE_POLLEN;
+            }
+            case WHITE -> {
+                colorPollen = Stats.WHITE_POLLEN;
+                instantColorPollen = Stats.INSTANT_WHITE_CONVERSION;
+                fieldRequirementColorPollen = COLLECT_WHITE_POLLEN_FROM_FIELD;
+                requirementColorPollen = COLLECT_WHITE_POLLEN;
+            }
+            default -> throw new RuntimeException();
+        }
+
+        val field = fieldManager.getField(fb);
+        if (field == null) return;
+
+        val amount = user.getBees().values().stream()
+                .filter(Objects::nonNull)
+                .count();
+         if (amount < field.getBeesRequired()) {
+             worldManager.teleportToSpawn(user, "start");
+             return;
+         }
+
+        val fieldBoostPercent = field.getBoostPercent().get(user.getUuid());
+        val percent = fieldBoostPercent == null ? 1 : fieldBoostPercent + 1;
+
+        var pollen = (collected + fb.getValue()) * stats.get(Stats.POLLEN) * stats.get(colorPollen) * percent;
+        new UserCollectPollenEvent(user, fb, pollen).callEvent();
+
+        val userPollen = user.getPollen();
+        val userCapacity = user.getCapacity();
+        if (userPollen + pollen > userCapacity) {
+            user.setPollen(userCapacity);
+            Utils.sendMessage(user, "beeswarm.field.backpackisfull");
+            return;
+        }
+
+        val fieldName = field.getName();
+        complete(user, fieldRequirementColorPollen, Map.of(fieldName, pollen));
+        complete(user, COLLECT_ANY_POLLEN_FROM_FIELD, Map.of(fieldName, pollen));
+        complete(user, COLLECT_ANY_POLLEN, Map.of("", pollen));
+        complete(user, requirementColorPollen, Map.of("", pollen));
+
+        if (fb.isInfinity()) {
+            user.changeHoneyAmount((long) pollen);
+            return;
+        }
+
+        double honey = 0;
+        if (fb.getGoo() != 0) {
+            honey += pollen * (0.4 + stats.get(Stats.GOO));
+
+            complete(user, COLLECT_GOO_FROM_FIELD, Map.of(field.getName(), pollen));
+            complete(user, COLLECT_GOO, Map.of("", pollen));
+        }
+
+        double instantHoney = pollen * stats.get(Stats.INSTANT_CONVERSION);
+        honey += instantHoney;
+        pollen -= instantHoney;
+
+        instantHoney = pollen * stats.get(instantColorPollen);
+        honey += instantHoney;
+        pollen -= instantHoney;
+
+        instantHoney = pollen * stats.get(Stats.GOO_CONVERSION);
+        honey += instantHoney;
+        pollen -= instantHoney;
+
+        honey *= stats.get(Stats.HONEY_PER_POLLEN);
+
+        user.changeHoneyAmount(honey);
+        user.changePollenAmount(pollen);
     }
 
     @EventHandler(priority = EventPriority.LOWEST)
@@ -97,17 +210,17 @@ public final class UserManager implements InitializableManager {
         attribute.setBaseValue(100);
         player.setHealth(100);
 
-        worldsManager.teleportToSpawn(player, "start");
+        worldManager.teleportToSpawn(player, "start");
 
         User user = player.getBungeePlayer();
         val items = user.getItems();
-        val itemData = new AdvancedModTransfer();
+        val outData = new AdvancedModTransfer();
 
         for (val e : items.entrySet()) {
             val item = e.getKey();
             if (item instanceof InventoryItem)
-                itemData.writeString(item.getName())
-                        .writeInt(item.getIndex())
+                outData.writeString(item.getName())
+                        .writeInt(itemManager.getIndex(item))
                         .writeString(item.getLocalizedName())
                         .writeString(item.getDescription())
                         .writeString(item.getClass().getSimpleName())
@@ -116,18 +229,7 @@ public final class UserManager implements InitializableManager {
                         .writeInt(items.get(item));
         }
 
-        itemData.send("bss:add_items", user);
-
-        val stats = user.getStats();
-        val statsData = new AdvancedModTransfer();
-        for (val e : stats.entrySet()) {
-            val s = e.getKey();
-            statsData.writeInt(s.getIndex())
-                    .writeString(s.getName())
-                    .writeDouble(e.getValue());
-        }
-
-        statsData.send("bss:add_stats", user);
+        outData.send("bss:add_items", user);
     }
 
     @EventHandler

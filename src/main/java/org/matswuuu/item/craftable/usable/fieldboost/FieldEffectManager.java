@@ -6,16 +6,15 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.val;
 import lombok.experimental.FieldDefaults;
-import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.player.PlayerChangedWorldEvent;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.effect.EffectContainer;
-import org.matswuuu.event.item.UserEffectEndsEvent;
+import org.matswuuu.event.item.UserEffectEndEvent;
 import org.matswuuu.field.Field;
 import org.matswuuu.field.FieldManager;
-import org.matswuuu.structures.WorldsManager;
+import org.matswuuu.structures.WorldManager;
 import org.matswuuu.user.User;
 
 @Singleton
@@ -23,7 +22,7 @@ import org.matswuuu.user.User;
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
 public final class FieldEffectManager implements Manager {
 
-    WorldsManager worldsManager;
+    WorldManager worldManager;
     FieldManager fieldManager;
 
     public void remove(User user, EffectContainer container) {
@@ -66,7 +65,7 @@ public final class FieldEffectManager implements Manager {
                 .send("bss:add_effect", user);
 
         val player = user.getPlayer();
-        val fieldWorld = Bukkit.getWorld(field.getWorld());
+        val fieldWorld = worldManager.getWorldData(field.getWorld()).getWorld();
         val playerWorld = player.getWorld();
 
         if (fieldWorld.equals(playerWorld))
@@ -77,9 +76,9 @@ public final class FieldEffectManager implements Manager {
     public void onPlayerChangedWorld(PlayerChangedWorldEvent event) {
         val player = event.getPlayer();
         User user = player.getBungeePlayer();
-        val pWorld = worldsManager.getWorld(player.getWorld());
+        val pWorld = worldManager.getWorldData(player.getWorld());
         val fields = fieldManager.getFields().values().stream()
-                .filter(f -> f.getWorld().equals(pWorld.getWorldName()))
+                .filter(f -> f.getWorld().equals(pWorld.worldName()))
                 .toList();
 
         val containers = user.getEffects().values().stream()
@@ -102,11 +101,11 @@ public final class FieldEffectManager implements Manager {
 
         new AdvancedModTransfer()
                 .writeString(field.getName())
-                .writeInt(pos1[0])
-                .writeInt(pos1[2])
-                .writeInt(pos2[0])
-                .writeInt(pos2[2])
-                .writeInt(pos1[1])
+                .writeDouble(pos1.getX())
+                .writeDouble(pos1.getZ())
+                .writeDouble(pos2.getX())
+                .writeDouble(pos2.getZ())
+                .writeDouble(pos1.getY())
                 .send("bss:field_boost_add", user);
     }
 
@@ -117,7 +116,7 @@ public final class FieldEffectManager implements Manager {
     }
 
     @EventHandler
-    public void onUserEffectEnds(UserEffectEndsEvent event) {
+    public void onUserEffectEnds(UserEffectEndEvent event) {
         val container = event.getEffectContainer();
         if (container.getClass() != FieldEffectContainer.class) return;
 

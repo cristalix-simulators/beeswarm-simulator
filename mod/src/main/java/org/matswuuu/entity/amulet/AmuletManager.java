@@ -1,29 +1,32 @@
     package org.matswuuu.entity.amulet;
 
 import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import lombok.var;
 import org.matswuuu.entity.AbstractEntity;
 import org.matswuuu.entity.EntityManager;
+import org.matswuuu.injection.InitializableManager;
+import org.matswuuu.utils.AdvancedModTransfer;
 import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.util.ModTransfer;
 import ru.cristalix.enginex.util.V3;
 
 import java.util.*;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class AmuletManager {
+@RequiredArgsConstructor
+public class AmuletManager implements InitializableManager {
+
     Map<String, Amulet> amulets = new HashMap<>();
     EntityManager entityManager;
 
-    public AmuletManager(EntityManager entityManager) {
-        this.entityManager = entityManager;
-
-        ModTransfer.registerChannel("bss:equip_amulet", this::createAmulet);
+    @Override
+    public void initialize() {
+        AdvancedModTransfer.registerChannel("bss:equip_amulet", this::createAmulet);
     }
 
-    public void createAmulet(ModTransfer data) {
+    public void createAmulet(AdvancedModTransfer data) {
         val type = data.readString();
         val texture = data.readItem();
 
@@ -81,4 +84,5 @@ public class AmuletManager {
             entity.setYaw(yaw);
         }
     }
+
 }

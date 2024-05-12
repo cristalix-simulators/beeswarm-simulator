@@ -7,7 +7,6 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import net.minecraft.server.v1_12_R1.NBTTagCompound;
-import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.event.EventHandler;
@@ -16,9 +15,13 @@ import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.inventory.ItemStack;
+import org.matswuuu.bear.quest.Quest;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.item.base.jelly.Jelly;
+import org.matswuuu.structures.WorldManager;
+import org.matswuuu.user.UserManager;
+import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.Pair;
 import org.matswuuu.utils.AdvancedModTransfer;
@@ -39,20 +42,22 @@ import java.util.*;
 public final class SlotManager implements InitializableManager {
 
     List<Pair<Location, Integer>> hiveBlocks = new ArrayList<>();
+    WorldManager worldManager;
+    UserRepository userRepository;
+    UserManager userManager;
     ItemManager itemManager;
     BeeManager beeManager;
     EggManager eggManager;
 
     @Override
     public void initialize() {
-        val array = GsonUtility.getGsonArray("hive/slots.json");
-        for (val j : array) {
+        for (val j : GsonUtility.getGsonArray("hive/slots.json")) {
             val obj = j.getAsJsonObject();
             val pos1 = GsonUtility.getGson(obj.get("pos1"), int[].class);
             val pos2 = GsonUtility.getGson(obj.get("pos2"), int[].class);
             val yaw = obj.get("yaw").getAsInt();
 
-            val world = Bukkit.getWorld("start");
+            val world = worldManager.getWorldData("start").getWorld();
             val loc1 = new Location(world, pos1[0], pos1[1], pos1[2]);
             val loc2 = new Location(world, pos2[0], pos2[1], pos2[2]);
 
@@ -109,10 +114,10 @@ public final class SlotManager implements InitializableManager {
 
     public void useItem(User user, AdvancedModTransfer data) {
         val index = data.readInt();
-        val name = data.readString();
+        val itemName = data.readString();
         var amount = data.readInt();
 
-        val item = itemManager.getItem(name);
+        val item = itemManager.getItem(itemName);
 
         val userItems = user.getItems();
         if (!userItems.containsKey(item) || (userItems.get(item) < amount)) {
@@ -123,11 +128,16 @@ public final class SlotManager implements InitializableManager {
         val bee = beeManager.getBee(user, index);
 
         if (item instanceof Treat treat) {
-            beeManager.feed(bee, treat, amount);
+            beeManager.feed(user, bee, treat, amount);
+            userManager.complete(user, Quest.Requirement.FEED_TREAT_TO_BEE,
+                    Map.of(itemName, (double) amount));
         } else if (item instanceof Egg egg) {
             if (bee == null) eggManager.hatch(egg, user, index);
             else eggManager.transform(egg, user, index, bee);
         } else if (item instanceof Jelly jelly) {
+            userManager.complete(user, Quest.Requirement.FEED_TREAT_TO_BEE,
+                    Map.of(itemName, (double) amount));
+
             val requireRarity = data.readBoolean();
             val rarityRequired = switch (data.readInt()) {
                 case 0 -> Bee.Rarity.RARE;
@@ -137,12 +147,22 @@ public final class SlotManager implements InitializableManager {
             };
             val requireGiftedness = data.readBoolean();
 
-            for (int i = 1; i <= amount; i++) {
-                if (randomBee(jelly, requireGiftedness, requireRarity, rarityRequired, user, index, bee)) {
-                    amount = i;
+            forAmount: for (int i = 1; i <= amount; i++) {
+                val chances = jelly.getChances();
+                val random = new Random().nextInt(100);
+                for (val e : chances.entrySet()) {
+                    val pair = e.getValue();
 
-                    user.getPlayer().sendMessage(String.valueOf(i));
-                    break;
+                    if ((pair.getFirst() <= random) && (random <= pair.getSecond())) {
+                        val rarity = e.getKey();
+                        val gifted = Math.random() <= jelly.getGiftedChance();
+
+                        if (!gifted && requireGiftedness) continue;
+                        if (requireRarity && (rarity != rarityRequired)) continue;
+
+                        eggManager.transform(rarity, user, index, bee, gifted);
+                        break forAmount;
+                    }
                 }
 
                 if (i == amount) {
@@ -152,29 +172,7 @@ public final class SlotManager implements InitializableManager {
             }
         }
 
-        user.changeItemAmount(item, -amount);
-    }
-
-    private boolean randomBee(Jelly jelly, boolean requireGiftedness, boolean requireRarity,
-                              Bee.Rarity rarityRequired, User user, int index, Bee bee) {
-        val chances = jelly.getChances();
-        val random = new Random().nextInt(100);
-        for (val e : chances.entrySet()) {
-            val pair = e.getValue();
-
-            if ((pair.getFirst() <= random) && (random <= pair.getSecond())) {
-                val rarity = e.getKey();
-                val gifted = Math.random() <= jelly.getGiftedChance();
-
-                if (!gifted && requireGiftedness) continue;
-                if (requireRarity && (rarity != rarityRequired)) continue;
-
-                eggManager.transform(rarity, user, index, bee, gifted);
-                return true;
-            }
-        }
-
-        return false;
+        userRepository.changeItemAmount(user, item, -amount);
     }
 
     @EventHandler(priority = EventPriority.LOWEST)

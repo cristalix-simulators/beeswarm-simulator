@@ -10,15 +10,15 @@ import org.apache.commons.io.FileUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.BeeSwarm;
+import org.matswuuu.BeeSwarmPlugin;
 import org.matswuuu.token.TokenManager;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
-import org.matswuuu.utils.GsonUtility;
 
 import java.io.File;
 import java.util.*;
@@ -28,19 +28,19 @@ import java.util.*;
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
 public class AbilityManager implements InitializableManager {
 
+    GsonManager gsonManager;
     TokenManager tokenManager;
 
     @Override
     public void initialize() {
-        val files = FileUtils.listFiles(new File(BeeSwarm.CONFIG_PATH, "hive/abilities"), new String[]{"json"}, true);
+        val files = FileUtils.listFiles(new File(BeeSwarmPlugin.CONFIG_PATH, "hive/abilities"), new String[]{"json"}, true);
         for (val f : files)
-            GsonUtility.loadCacheJson(f);
+            gsonManager.loadCacheJson(f);
     }
 
     private boolean checkCooldown(Bee bee, User user) {
-        val random = new Random();
-
         val rate = user.getStats().get(Stats.BEE_ABILITY_RATE);
+        val random = new Random();
         val randomTime = 30 + random.nextInt(10);
         val cooldown = randomTime * 1_000 - 30 * 1_000 * rate;
 

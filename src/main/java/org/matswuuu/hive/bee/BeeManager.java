@@ -1,37 +1,50 @@
 package org.matswuuu.hive.bee;
 
+import com.google.gson.JsonDeserializationContext;
+import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
+import org.matswuuu.bear.quest.Quest;
+import org.matswuuu.hive.bee.abilities.AbstractAbility;
+import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.item.base.treat.Treat;
-import org.matswuuu.structures.WorldsManager;
+import org.matswuuu.structures.WorldManager;
+import org.matswuuu.user.UserManager;
 import org.matswuuu.utils.AdvancedModTransfer;
+import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
-import org.matswuuu.utils.GsonUtility;
+import org.matswuuu.utils.annotations.GsonDeserializer;
 
+import java.lang.reflect.Type;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Objects;
 import java.util.TreeMap;
 
+@GsonDeserializer(clazz = Bee.class, files = {"beeType"})
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public final class BeeManager implements InitializableManager {
+public final class BeeManager implements InitializableManager, JsonDeserializer<Bee> {
 
     @Getter
     TreeMap<Long, Integer> bondPerLevel = new TreeMap<>();
-    WorldsManager worldsManager;
+    GsonManager gsonManager;
+    WorldManager worldManager;
+    UserManager userManager;
     FieldManager fieldManager;
 
     @Override
     public void initialize() {
         val jsonObject = GsonUtility.readJsonObject("hive/bond.json");
-        var level = 1;
+        var level = 2;
         for (val bond : jsonObject.get("bond").getAsJsonArray()) {
             bondPerLevel.put(bond.getAsLong(), level);
             level++;
@@ -41,9 +54,7 @@ public final class BeeManager implements InitializableManager {
     }
 
     public Bee createBee(User user, int index, JsonElement json) {
-        if (index >= 50)
-            throw new IllegalArgumentException("Bee index is out of range");
-        val bee = GsonUtility.getGson(json, Bee.class);
+        val bee = gsonManager.getGson(json, Bee.class);
 
         val bees = user.getBees();
         val previousBee = bees.get(index);
@@ -55,7 +66,7 @@ public final class BeeManager implements InitializableManager {
         bees.put(index, bee);
         createEntity(user, index, bee);
 
-        worldsManager.unlockWorldsGui(user);
+        worldManager.unlockWorldsGui(user);
 
         return bee;
     }
@@ -82,26 +93,36 @@ public final class BeeManager implements InitializableManager {
                 .orElse(null);
     }
 
-    public void feed(Bee bee, Treat treat, int amount) {
+    public void feed(User user, Bee bee, Treat treat, int amount) {
         val favoriteTreats = bee.getColor().getFavoriteTreats();
 
         if (treat.getName().equals("star_treat"))
             bee.setGifted(true);
 
         long bond = favoriteTreats.contains(treat.getName()) ? 50 : treat.getBond();
-        increaseBond(bee, bond * amount);
+        increaseBond(user, bee, bond * amount);
     }
 
-    public void increaseBond(Bee bee, long b) {
+    public void increaseBond(User user, Bee bee, long b) {
         bee.setBond(bee.getBond() + b);
         val bond = bee.getBond();
 
         val floorEntry = bondPerLevel.floorEntry(bond);
-        bee.setLevel(floorEntry.getValue());
+        val previousLevel = bee.getLevel();
+        if (floorEntry != null)
+            bee.setLevel(floorEntry.getValue());
 
         val higherEntry = bondPerLevel.higherEntry(bond);
         if ((higherEntry != null) && (higherEntry.getKey() <= bond))
             bee.setLevel(higherEntry.getValue());
+
+        val currentLevel = bee.getLevel();
+
+        if (previousLevel != currentLevel) {
+            for (int i = 1; i <= currentLevel; i++)
+                userManager.complete(user, Quest.Requirement.RAISE_BEE_LEVEL,
+                        Map.of(String.valueOf(i), 1.0));
+        }
 
         bee.update();
     }
@@ -131,7 +152,37 @@ public final class BeeManager implements InitializableManager {
         val fb = fieldManager.getFlowerBlock(worldName, x, y, z);
 
         val pollen = bee.getGatherAmount() * user.getStats().get(Stats.BEE_POLLEN);
-        fieldManager.addPollen(user, fb, pollen);
+        userManager.addPollen(user, fb, pollen);
+    }
+
+    @Override
+    public Bee deserialize(JsonElement json, Type type,
+                           JsonDeserializationContext context) {
+        val jsonObject = json.getAsJsonObject();
+
+        val name = jsonObject.get("name").getAsString();
+        val localizedName = jsonObject.get("localizedName").getAsString();
+        val color = Bee.Color.valueOf(
+                jsonObject.get("color").getAsString());
+        val rarity = Bee.Rarity.valueOf(
+                jsonObject.get("rarity").getAsString());
+        val gatherAmount = jsonObject.get("gatherAmount").getAsInt();
+        val productionAmount = jsonObject.get("productionAmount").getAsInt();
+        val damage = jsonObject.get("damage").getAsInt();
+        val giftedBonus = GsonUtility.getBuffsMap(jsonObject.get("giftedBonus"));
+
+        val abilities = new HashMap<String, AbstractAbility>();
+        if (jsonObject.has("abilities")) {
+            for (val j : jsonObject.get("abilities").getAsJsonArray()) {
+                val pair = gsonManager.getCacheJson(j.getAsString());
+                val ability = (AbstractAbility) gsonManager.getGson(pair.getFirst(), pair.getSecond());
+
+                abilities.put(ability.getName(), ability);
+            }
+        }
+
+        return new Bee(name, localizedName, color, rarity, abilities, giftedBonus,
+                gatherAmount, productionAmount, damage);
     }
 
 }

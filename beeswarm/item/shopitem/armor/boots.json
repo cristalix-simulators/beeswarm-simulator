@@ -3,9 +3,8 @@
     "name": "basic_boots",
     "localizedName": "beeswarm.item.shopitem.armor.boots.basicboots.localizedname",
     "description": "",
-    "wordDescription": "",
     "part": "BOOTS",
-    "shop": "noob_shop",
+    "shop": "noobshop",
     "price": 4400,
     "capacity": 0,
     "buffs": {

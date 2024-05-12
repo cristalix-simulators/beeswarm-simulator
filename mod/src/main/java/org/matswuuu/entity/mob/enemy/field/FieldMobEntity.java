@@ -19,6 +19,7 @@ import java.util.UUID;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class FieldMobEntity extends EnemyMob {
+
     V3 pos = new V3(getRandom(), 0, getRandom());
 
     public FieldMobEntity(UUID uuid, double speed, ItemStack texture, float width, float height, V3 spawnLoc, int despawnRadius, int maxHealth) {
@@ -66,6 +67,8 @@ public class FieldMobEntity extends EnemyMob {
     private double getRandom() {
         val bound = 2;
         val random = new Random();
+
         return random.nextInt(bound * 2) - (bound + random.nextDouble());
     }
+
 }

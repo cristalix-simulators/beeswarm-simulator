@@ -16,8 +16,9 @@ import org.matswuuu.event.mob.UserIntersectEntityBBEvent;
 import org.matswuuu.field.Field;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.item.ItemManager;
-import org.matswuuu.utils.GsonUtility;
+import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.AdvancedModTransfer;
+import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.Utils;
 import ru.cristalix.core.item.ItemModifier;
 import ru.cristalix.wada.util.ModTransfer;
@@ -30,6 +31,7 @@ import java.util.*;
 public class FireflyManager implements InitializableManager {
 
     final Set<UUID> fireflies = new HashSet<>();
+    final UserRepository userRepository;
     final ItemManager itemManager;
     final FieldManager fieldManager;
 
@@ -91,10 +93,11 @@ public class FireflyManager implements InitializableManager {
 
         val user = event.getUser();
         val random = new Random();
-        val itemEntry = new ArrayList<>(itemReward.entrySet()).get(random.nextInt(itemReward.size()));
-        user.changeItemAmount(itemManager.getItem(itemEntry.getKey()), itemEntry.getValue());
+        val itemEntry = new ArrayList<>(itemReward.entrySet())
+                .get(random.nextInt(itemReward.size()));
+        userRepository.changeItemAmount(user, itemManager.getItem(itemEntry.getKey()), itemEntry.getValue());
 
-        val mid = currentField.getMid().getBlock();
+        val mid = fieldManager.getMid(currentField).getBlock();
         val radius = (int) Math.sqrt(currentField.getArea().size());
         val blocks = Utils.getRelativeBlocks(mid, radius, 1);
 
@@ -110,4 +113,5 @@ public class FireflyManager implements InitializableManager {
                 .writeInt(block.getZ())
                 .send("bss:move_firefly", user);
     }
+
 }

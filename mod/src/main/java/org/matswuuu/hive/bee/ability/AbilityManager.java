@@ -1,32 +1,28 @@
 package org.matswuuu.hive.bee.ability;
 
 import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.matswuuu.entity.token.TokenManager;
 import org.matswuuu.hive.bee.BeeManager;
-import org.matswuuu.hive.bee.ability.beamstorm.BeamStormManager;
-import org.matswuuu.hive.bee.ability.tokenlink.TokenLinkManager;
-import ru.cristalix.enginex.util.ModTransfer;
+import org.matswuuu.injection.InitializableManager;
+import org.matswuuu.utils.AdvancedModTransfer;
 import ru.cristalix.enginex.util.V3;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class AbilityManager {
+@RequiredArgsConstructor
+public class AbilityManager implements InitializableManager {
 
     BeeManager beeManager;
     TokenManager tokenManager;
 
-    public AbilityManager(BeeManager beeManager, TokenManager tokenManager) {
-        this.beeManager = beeManager;
-        this.tokenManager = tokenManager;
-
-        new TokenLinkManager(beeManager);
-        new BeamStormManager();
-
-        ModTransfer.registerChannel("bss:spawn_bee_token", this::createToken);
+    @Override
+    public void initialize() {
+        AdvancedModTransfer.registerChannel("bss:spawn_bee_token", this::createToken);
     }
 
-    private void createToken(ModTransfer data) {
+    private void createToken(AdvancedModTransfer data) {
         val tokenUuid = data.readUUID();
         val world = data.readString();
         val texture = data.readItem();

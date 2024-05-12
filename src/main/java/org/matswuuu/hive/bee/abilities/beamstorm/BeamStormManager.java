@@ -1,5 +1,8 @@
 package org.matswuuu.hive.bee.abilities.beamstorm;
 
+import com.google.gson.JsonDeserializationContext;
+import com.google.gson.JsonDeserializer;
+import com.google.gson.JsonElement;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
@@ -9,20 +12,26 @@ import lombok.val;
 import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
 import org.matswuuu.injection.Manager;
-import org.matswuuu.BeeSwarm;
+import org.matswuuu.BeeSwarmPlugin;
 import org.matswuuu.event.token.UserCollectTokenEvent;
 import org.matswuuu.field.Field;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.user.User;
+import org.matswuuu.user.UserManager;
 import org.matswuuu.utils.AdvancedModTransfer;
+import org.matswuuu.utils.annotations.GsonDeserializer;
 
+import java.lang.reflect.Type;
+
+@GsonDeserializer(clazz = BeamStorm.class, files = {"beamStorm"})
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
-public class BeamStormManager implements Manager {
+public class BeamStormManager implements Manager, JsonDeserializer<BeamStorm> {
 
-    BeeSwarm beeSwarm;
+    BeeSwarmPlugin beeSwarm;
+    UserManager userManager;
     FieldManager fieldManager;
     BeeManager beeManager;
 
@@ -48,7 +57,7 @@ public class BeamStormManager implements Manager {
         for (int i = 0; i < amount; i++) {
             val fb = field.getRandomFlowerBlock();
 
-            fieldManager.addPollen(user, fb, 10);
+            userManager.addPollen(user, fb, 10);
 
             outData.writeInt(fb.getX())
                     .writeInt(fb.getY())
@@ -56,6 +65,17 @@ public class BeamStormManager implements Manager {
         }
 
         outData.send("bss:beamstorm", user);
+    }
+
+    @Override
+    public BeamStorm deserialize(JsonElement json, Type type,
+                                 JsonDeserializationContext context) {
+        val jsonObject = json.getAsJsonObject();
+
+        val name = jsonObject.get("name").getAsString();
+        val localizedName = jsonObject.get("localizedName").getAsString();
+
+        return new BeamStorm(name, localizedName);
     }
 
 }

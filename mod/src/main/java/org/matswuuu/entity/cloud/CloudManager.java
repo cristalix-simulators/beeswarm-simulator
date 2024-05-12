@@ -6,26 +6,29 @@ import dev.xdark.clientapi.nbt.NBTBase;
 import dev.xdark.clientapi.nbt.NBTTagCompound;
 import dev.xdark.clientapi.nbt.NBTTagString;
 import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.matswuuu.entity.EntityManager;
-import ru.cristalix.enginex.util.ModTransfer;
+import org.matswuuu.injection.InitializableManager;
+import org.matswuuu.utils.AdvancedModTransfer;
 import ru.cristalix.enginex.util.V3;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class CloudManager {
+@RequiredArgsConstructor
+public class CloudManager implements InitializableManager {
+
     EntityManager entityManager;
 
-    public CloudManager(EntityManager entityManager) {
-        this.entityManager = entityManager;
-
-        ModTransfer.registerChannel("bss:create_cloud", this::createCloud);
+    @Override
+    public void initialize() {
+        AdvancedModTransfer.registerChannel("bss:create_cloud", this::createCloud);
     }
 
-    private void createCloud(ModTransfer data) {
+    private void createCloud(AdvancedModTransfer data) {
         val uuid = data.readUUID();
         val world = data.readString();
         val duration = data.readInt();
@@ -54,4 +57,5 @@ public class CloudManager {
         val spawnLoc = locs.get(0);
         cloud.getEntity().teleport(spawnLoc.getX(), spawnLoc.getY(), spawnLoc.getZ());
     }
+
 }

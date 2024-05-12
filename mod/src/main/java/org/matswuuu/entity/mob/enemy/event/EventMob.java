@@ -4,6 +4,7 @@ import dev.xdark.clientapi.item.ItemStack;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 import lombok.val;
 import org.matswuuu.entity.mob.enemy.EnemyMob;
 import ru.cristalix.enginex.util.ModTransfer;
@@ -14,11 +15,13 @@ import java.util.List;
 import java.util.UUID;
 
 @Getter
-@FieldDefaults(level = AccessLevel.PRIVATE)
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class EventMob extends EnemyMob {
-    final boolean gifted;
-    final List<V3> targets = new ArrayList<>();
 
+    boolean gifted;
+    List<V3> targets = new ArrayList<>();
+
+    @NonFinal
     V3 lastLoc;
 
     public EventMob(UUID uuid, String world, double speed, ItemStack texture, float width, float height,
@@ -64,4 +67,5 @@ public class EventMob extends EnemyMob {
         entity.teleport(x, y, z);
         lastLoc = new V3(x, y, z);
     }
+
 }

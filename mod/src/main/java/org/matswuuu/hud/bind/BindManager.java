@@ -5,25 +5,27 @@ import dev.xdark.clientapi.event.input.KeyPress;
 import dev.xdark.clientapi.gui.ingame.InventorySurvivalScreen;
 import lombok.AccessLevel;
 import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.val;
 import org.lwjgl.input.Keyboard;
-import org.matswuuu.badges.BadgeScreen;
+import org.matswuuu.badge.BadgeScreen;
 import org.matswuuu.hud.world.WorldSelection;
-import org.matswuuu.hud.settings.SettingsManager;
+import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.inventory.InventoryManager;
-import org.matswuuu.badges.BadgeManager;
+import org.matswuuu.badge.BadgeManager;
 import org.matswuuu.inventory.InventoryScreen;
 import org.matswuuu.particle.sprinkler.SprinklerManager;
-import org.matswuuu.quests.QuestManager;
-import org.matswuuu.quests.QuestScreen;
+import org.matswuuu.quest.QuestManager;
+import org.matswuuu.quest.QuestScreen;
 import org.matswuuu.structure.StructureManager;
-import org.matswuuu.utils.ZeroConsumer;
+import org.matswuuu.utils.AdvancedModTransfer;
+import org.matswuuu.utils.Utils;
+import org.matswuuu.utils.consumer.EmptyConsumer;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.HorizontalLayout;
 import ru.cristalix.enginex.renderer.contexts.Overlay;
-import ru.cristalix.enginex.util.ModTransfer;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.V3;
 
@@ -32,33 +34,31 @@ import java.util.Set;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class BindManager {
-
-    BadgeManager badgeManager = new BadgeManager();
-    QuestManager questManager = new QuestManager();
-    SettingsManager settingsManager = new SettingsManager();
-    InventoryManager inventoryManager;
+@RequiredArgsConstructor
+public class BindManager implements InitializableManager {
 
     Set<Bind> binds = new HashSet<>();
     HorizontalLayout layout = (HorizontalLayout) new HorizontalLayout(10)
             .setPos(new V3(0, -10))
             .setOriginAndAlign(Relative.BOTTOM);
+    InventoryManager inventoryManager;
+    StructureManager structureManager;
+    BadgeManager badgeManager;
+    QuestManager questManager;
 
     @NonFinal
     WorldSelection worldSelection;
 
-    public BindManager(InventoryManager inventoryManager, StructureManager structureManager) {
-        this.inventoryManager = inventoryManager;
-
+    @Override
+    public void initialize() {
         Overlay.add(layout);
 
         createBind("E", InventoryScreen.key, inventoryManager::openInventory);
         createBind("1", WorldSelection.key, () -> worldSelection.open());
         createBind("2", QuestScreen.key, questManager::open);
         createBind("3", BadgeScreen.key, badgeManager::open);
-        createBind("4", Keyboard.KEY_4, settingsManager::open);
-        createBind("5", SprinklerManager.key, () ->
-                new ModTransfer().send("bss:place_sprinkler"));
+        createBind("4", SprinklerManager.key, () ->
+                Utils.sendCommand("placesprinkler"));
 
         Enginex.registerEvent(KeyPress.class, event -> {
             val key = event.getKey();
@@ -81,18 +81,18 @@ public class BindManager {
             inventoryManager.openInventory();
         });
 
-        ModTransfer.registerChannel("bss:load_worlds_gui", this::loadWorlds);
-        ModTransfer.registerChannel("bss:unlock_worlds", this::unlockWorlds);
+        AdvancedModTransfer.registerChannel("bss:load_worlds_gui", this::loadWorlds);
+        AdvancedModTransfer.registerChannel("bss:unlock_worlds", this::unlockWorlds);
     }
 
-    private void createBind(String keyName, int key, ZeroConsumer onKeyPress) {
+    private void createBind(String keyName, int key, EmptyConsumer onKeyPress) {
         val bind = new Bind(keyName, key, onKeyPress);
 
         binds.add(bind);
         layout.addChild(bind);
     }
 
-    private void loadWorlds(ModTransfer data) {
+    private void loadWorlds(AdvancedModTransfer data) {
         worldSelection = new WorldSelection();
 
         while (data.isReadable()) {
@@ -105,7 +105,7 @@ public class BindManager {
 
     }
 
-    private void unlockWorlds(ModTransfer data) {
+    private void unlockWorlds(AdvancedModTransfer data) {
         while (data.isReadable()) {
             val worldName = data.readString();
             val available = data.readBoolean();
@@ -114,5 +114,5 @@ public class BindManager {
         }
 
     }
-
+    
 }

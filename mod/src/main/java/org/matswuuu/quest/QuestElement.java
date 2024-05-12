@@ -1,0 +1,58 @@
+package org.matswuuu.quest;
+
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.experimental.FieldDefaults;
+import lombok.val;
+import org.matswuuu.utils.Utils;
+import ru.cristalix.enginex.element.CarvedRectangle;
+import ru.cristalix.enginex.element.ProgressBar;
+import ru.cristalix.enginex.element.Text;
+import ru.cristalix.enginex.util.ButtonColor;
+import ru.cristalix.enginex.util.Palette;
+import ru.cristalix.enginex.util.Relative;
+import ru.cristalix.enginex.util.V3;
+
+@Getter
+@FieldDefaults(level = AccessLevel.PRIVATE)
+public class QuestElement extends CarvedRectangle {
+
+    final ProgressBar progressBar = (ProgressBar) new ProgressBar()
+            .setOutline(2)
+            .setColor(Palette.GREEN)
+            .setSize(new V3(365, 30))
+            .setPos(new V3(0, -20))
+            .setOriginAndAlign(Relative.BOTTOM);
+    final double required;
+
+    Quest.State state = Quest.State.IN_PROGRESS;
+
+    public QuestElement(double required, String requirement) {
+        super(0, 0);
+        this.required = required;
+
+        progressBar.getBar().setColor(ButtonColor.RED.getDefaultColor());
+
+        val text = new Text(requirement)
+                .setAutoSkip(365)
+                .setPos(new V3(0, 20))
+                .setOriginAndAlign(Relative.TOP);
+
+        setSize(new V3(365, 120));
+        setColor(Palette.BLACK.alpha(0.3));
+        addChild(progressBar, text);
+    }
+
+    public void update(double completed) {
+        if (state != Quest.State.IN_PROGRESS) return;
+
+        progressBar.setText(Utils.format(completed) + "/" + Utils.format(required))
+                .setProgress(completed / required);
+
+        if (completed >= required) {
+            state = Quest.State.COMPLETED;
+            progressBar.setText("Завершено");
+        }
+    }
+
+}

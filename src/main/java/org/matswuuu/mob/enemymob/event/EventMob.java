@@ -24,8 +24,8 @@ public abstract class EventMob extends EnemyMob {
     FlowerBlock targetLocation;
 
     public EventMob(String name, String localizedName, String description, int maxHealth, int damage, int despawnRadius,
-                    double speed, float width, float height, Field field) {
-        super(name, localizedName, description, maxHealth, damage, despawnRadius, speed, width, height);
+                    double speed, float width, float height, int battlePoints, Field field) {
+        super(name, localizedName, description, maxHealth, damage, despawnRadius, speed, width, height, battlePoints);
         this.health = maxHealth;
         this.field = field;
     }

@@ -13,9 +13,9 @@ public abstract class DurationalItem extends CraftableItem {
 
     double duration;
 
-    public DurationalItem(String name, String localizedName, String description, String wordDescription,
+    public DurationalItem(String name, String localizedName, String description,
                           Map<String, Integer> cost, double duration) {
-        super(name, localizedName, description, wordDescription, cost);
+        super(name, localizedName, description, cost);
         this.duration = duration;
     }
 

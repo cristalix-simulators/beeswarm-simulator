@@ -8,6 +8,7 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.event.EventHandler;
 import org.matswuuu.injection.InitializableManager;
+import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.event.structure.UserPressStructureEvent;
 import org.matswuuu.item.ItemManager;
@@ -24,8 +25,9 @@ import java.util.Map;
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
 public class BlenderManager implements InitializableManager {
 
-    ItemManager itemManager;
     Map<User, BlenderItem> active = new HashMap<>();
+    UserRepository userRepository;
+    ItemManager itemManager;
 
     @Override
     public void initialize() {
@@ -48,7 +50,7 @@ public class BlenderManager implements InitializableManager {
 
             outData.writeString(item.getName())
                     .writeString(item.getName())
-                    .writeString(String.format("§7 %s", item.getWordDescription()));
+                    .writeString(String.format("§7 %s", item.getDescription()));
 
             val craftItems = new StringBuilder();
             val craftValues = new StringBuilder();
@@ -89,7 +91,7 @@ public class BlenderManager implements InitializableManager {
             val k = e.getKey();
             val v = e.getValue();
 
-            user.changeItemAmount(itemManager.getItem(k), v * amount);
+            userRepository.changeItemAmount(user, itemManager.getItem(k), v * amount);
         }
         active.put(user, new BlenderItem(item, amount));
     }
@@ -101,7 +103,7 @@ public class BlenderManager implements InitializableManager {
             val k = e.getKey();
             val v = e.getValue();
 
-            user.changeItemAmount(itemManager.getItem(k), v * blenderItem.getAmount());
+            userRepository.changeItemAmount(user, itemManager.getItem(k), v * blenderItem.getAmount());
         }
 
         active.remove(user);
@@ -109,7 +111,7 @@ public class BlenderManager implements InitializableManager {
 
     public void end(User user) {
         val blenderItem = active.get(user);
-        user.changeItemAmount(blenderItem.getItem(), blenderItem.getAmount());
+        userRepository.changeItemAmount(user, blenderItem.getItem(), blenderItem.getAmount());
 
         active.remove(user);
     }
@@ -120,8 +122,8 @@ public class BlenderManager implements InitializableManager {
         val amount = blenderItem.getAmount();
         val ticket = itemManager.getItem("ticket");
 
-        user.changeItemAmount(item, amount);
-        user.changeItemAmount(ticket, amount);
+        userRepository.changeItemAmount(user, item, amount);
+        userRepository.changeItemAmount(user, ticket, amount);
 
         active.remove(user);
     }

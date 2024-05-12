@@ -3,7 +3,6 @@
     "name": "moon_amulet",
     "localizedName": "beeswarm.item.amulet.moon.localizedname",
     "description": "",
-    "wordDescription": "",
     "type": "MOON",
     "guaranteedBuffs": {
       "CONVERT_RATE": [0.1, 0.2]

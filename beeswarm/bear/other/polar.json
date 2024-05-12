@@ -1,0 +1,369 @@
+{
+  "name": "polarbear",
+  "localizedName": "beeswarm.npc.polarbear.name",
+  "location": {
+    "world": "gate_15",
+    "coordinates": [ -16, 102, 14 ]
+  },
+  "quests": [
+    {
+      "name": "spookyStew",
+      "localizedName": "beeswarm.quest.spookystew.localizedname",
+      "start": "beeswarm.quest.spookystew.start",
+      "during": "beeswarm.quest.spookystew.during",
+      "completion": "beeswarm.quest.spookystew.completion",
+      "honeyReward": 125000,
+      "itemReward": {
+        "treat": 10,
+        "ticket": 1
+      },
+      "requirements": {
+        "COLLECT_ANY_POLLEN_FROM_FIELD": {
+          "spider": 90000,
+          "mushroom": 65000
+        },
+        "KILL_MOB": {
+          "spider": 2,
+          "werewolf": 1
+        }
+      }
+    },
+    {
+      "name": "scorpionSalad",
+      "localizedName": "beeswarm.quest.scorpionsalad.localizedname",
+      "start": "beeswarm.quest.scorpionsalad.start",
+      "during": "beeswarm.quest.scorpionsalad.during",
+      "completion": "beeswarm.quest.scorpionsalad.completion",
+      "honeyReward": 160000,
+      "itemReward": {
+        "treat": 10,
+        "ticket": 1
+      },
+      "requirements": {
+        "COLLECT_ANY_POLLEN_FROM_FIELD": {
+          "rose": 300000
+        },
+        "KILL_MOB": {
+          "scorpion": 12
+        }
+      }
+    },
+    {
+      "name": "strawberrySkewers",
+      "localizedName": "beeswarm.quest.strawberryskewers.localizedname",
+      "start": "beeswarm.quest.strawberryskewers.start",
+      "during": "beeswarm.quest.strawberryskewers.during",
+      "completion": "beeswarm.quest.strawberryskewers.completion",
+      "honeyReward": 132000,
+      "itemReward": {
+        "treat": 10,
+        "ticket": 1
+      },
+      "requirements": {
+        "COLLECT_ANY_POLLEN_FROM_FIELD": {
+          "strawberry": 120000,
+          "bamboo": 90000
+        },
+        "KILL_MOB": {
+          "scorpion": 8
+        }
+      }
+    },
+    {
+      "name": "trailMix",
+      "localizedName": "beeswarm.quest.trailmix.localizedname",
+      "start": "beeswarm.quest.trailmix.start",
+      "during": "beeswarm.quest.trailmix.during",
+      "completion": "beeswarm.quest.trailmix.completion",
+      "honeyReward": 120000,
+      "itemReward": {
+        "treat": 10
+      },
+      "requirements": {
+        "COLLECT_ANY_POLLEN_FROM_FIELD": {
+          "sunflower": 50000,
+          "pineapple": 160000
+        }
+      }
+    },
+    {
+      "name": "pumpkinPie",
+      "localizedName": "beeswarm.quest.pumpkinpie.localizedname",
+      "start": "beeswarm.quest.pumpkinpie.start",
+      "during": "beeswarm.quest.pumpkinpie.during",
+      "completion": "beeswarm.quest.pumpkinpie.completion",
+      "honeyReward": 132000,
+      "itemReward": {
+        "treat": 10
+      },
+      "requirements": {
+        "COLLECT_ANY_POLLEN_FROM_FIELD": {
+          "sunflower": 60000,
+          "pumpkin": 150000
+        },
+        "KILL_MOB": {
+          "mantis": 8
+        }
+      }
+    },
+    {
+      "name": "beetleBrew",
+      "localizedName": "beeswarm.quest.beetlebrew.localizedname",
+      "start": "beeswarm.quest.beetlebrew.start",
+      "during": "beeswarm.quest.beetlebrew.during",
+      "completion": "beeswarm.quest.beetlebrew.completion",
+      "honeyReward": 155000,
+      "itemReward": {
+        "treat": 10
+      },
+      "requirements": {
+        "COLLECT_ANY_POLLEN_FROM_FIELD": {
+          "dandelion": 40000,
+          "pineapple": 140000
+        },
+        "KILL_MOB": {
+          "ladybug": 8,
+          "rhino_beetle": 8
+        }
+      }
+    },
+    {
+      "name": "aromaticPie",
+      "localizedName": "beeswarm.quest.aromaticpie.localizedname",
+      "start": "beeswarm.quest.aromaticpie.start",
+      "during": "beeswarm.quest.aromaticpie.during",
+      "completion": "beeswarm.quest.aromaticpie.completion",
+      "honeyReward": 163000,
+      "itemReward": {
+        "treat": 10
+      },
+      "requirements": {
+        "COLLECT_ANY_POLLEN_FROM_FIELD": {
+          "rose": 120000,
+          "pinetree": 120000
+        },
+        "KILL_MOB": {
+          "ladybug": 6,
+          "mantis": 6
+        }
+      }
+    },
+    {
+      "name": "spicedKebab",
+      "localizedName": "beeswarm.quest.spicedkebab.localizedname",
+      "start": "beeswarm.quest.spicedkebab.start",
+      "during": "beeswarm.quest.spicedkebab.during",
+      "completion": "beeswarm.quest.spicedkebab.completion",
+      "honeyReward": 150000,
+      "itemReward": {
+        "treat": 10,
+        "ticket": 1
+      },
+      "requirements": {
+        "COLLECT_ANY_POLLEN_FROM_FIELD": {
+          "clover": 50000,
+          "bamboo": 120000
+        },
+        "KILL_MOB": {
+          "werewolf": 2
+        }
+      }
+    },
+    {
+      "name": "candiedBeetles",
+      "localizedName": "beeswarm.quest.candiedbeetles.localizedname",
+      "start": "beeswarm.quest.candiedbeetles.start",
+      "during": "beeswarm.quest.candiedbeetles.during",
+      "completion": "beeswarm.quest.candiedbeetles.completion",
+      "honeyReward": 150000,
+      "itemReward": {
+        "treat": 10
+      },
+      "requirements": {
+        "COLLECT_ANY_POLLEN_FROM_FIELD": {
+          "blueflower": 25000,
+          "strawberry": 150000
+        },
+        "KILL_MOB": {
+          "rhino_beetle": 16
+        }
+      }
+    },
+    {
+      "name": "mantisMeatballs",
+      "localizedName": "beeswarm.quest.mantismeatballs.localizedname",
+      "start": "beeswarm.quest.mantismeatballs.start",
+      "during": "beeswarm.quest.mantismeatballs.during",
+      "completion": "beeswarm.quest.mantismeatballs.completion",
+      "honeyReward": 160000,
+      "itemReward": {
+        "treat": 10
+      },
+      "requirements": {
+        "COLLECT_ANY_POLLEN_FROM_FIELD": {
+          "pinetree": 300000
+        },
+        "KILL_MOB": {
+          "mantis": 12
+        }
+      }
+    },
+    {
+      "name": "spiderPotPie",
+      "localizedName": "beeswarm.quest.spiderpotpie.localizedname",
+      "start": "beeswarm.quest.spiderpotpie.start",
+      "during": "beeswarm.quest.spiderpotpie.during",
+      "completion": "beeswarm.quest.spiderpotpie.completion",
+      "honeyReward": 100000,
+      "itemReward": {
+        "treat": 10,
+        "ticket": 1
+      },
+      "requirements": {
+        "COLLECT_ANY_POLLEN_FROM_FIELD": {
+          "mushroom": 160000
+        },
+        "KILL_MOB": {
+          "spider": 3
+        }
+      }
+    },
+    {
+      "name": "exoticSalad",
+      "localizedName": "beeswarm.quest.exoticsalad.localizedname",
+      "start": "beeswarm.quest.exoticsalad.start",
+      "during": "beeswarm.quest.exoticsalad.during",
+      "completion": "beeswarm.quest.exoticsalad.completion",
+      "honeyReward": 135000,
+      "itemReward": {
+        "treat": 10
+      },
+      "requirements": {
+        "COLLECT_ANY_POLLEN_FROM_FIELD": {
+          "clover": 40000,
+          "blueflower": 40000,
+          "rose": 60000,
+          "cactus": 80000
+        }
+      }
+    },
+    {
+      "name": "highProteinBugBar",
+      "localizedName": "beeswarm.quest.highproteinbugbar.localizedname",
+      "start": "beeswarm.quest.highproteinbugbar.start",
+      "during": "beeswarm.quest.highproteinbugbar.during",
+      "completion": "beeswarm.quest.highproteinbugbar.completion",
+      "honeyReward": 230000,
+      "itemReward": {
+        "treat": 10
+      },
+      "requirements": {
+        "COLLECT_ANY_POLLEN_FROM_FIELD": {
+          "sunflower": 180000
+        },
+        "KILL_MOB": {
+          "spider": 1,
+          "mantis": 4,
+          "scorpion": 4
+        }
+      }
+    },
+    {
+      "name": "teriyakiJerky",
+      "localizedName": "beeswarm.quest.teriyakijerky.localizedname",
+      "start": "beeswarm.quest.teriyakijerky.start",
+      "during": "beeswarm.quest.teriyakijerky.during",
+      "completion": "beeswarm.quest.teriyakijerky.completion",
+      "honeyReward": 190000,
+      "itemReward": {
+        "treat": 10
+      },
+      "requirements": {
+        "COLLECT_ANY_POLLEN_FROM_FIELD": {
+          "spider": 80000,
+          "pineapple": 110000
+        },
+        "KILL_MOB": {
+          "werewolf": 1
+        }
+      }
+    },
+    {
+      "name": "thickSmoothie",
+      "localizedName": "beeswarm.quest.thicksmoothie.localizedname",
+      "start": "beeswarm.quest.thicksmoothie.start",
+      "during": "beeswarm.quest.thicksmoothie.during",
+      "completion": "beeswarm.quest.thicksmoothie.completion",
+      "honeyReward": 85000,
+      "itemReward": {
+        "treat": 10
+      },
+      "requirements": {
+        "COLLECT_ANY_POLLEN_FROM_FIELD": {
+          "strawberry": 85000,
+          "pumpkin": 85000
+        }
+      }
+    },
+    {
+      "name": "ladybugPoppers",
+      "localizedName": "beeswarm.quest.ladybugpoppers.localizedname",
+      "start": "beeswarm.quest.ladybugpoppers.start",
+      "during": "beeswarm.quest.ladybugpoppers.during",
+      "completion": "beeswarm.quest.ladybugpoppers.completion",
+      "honeyReward": 182000,
+      "itemReward": {
+        "treat": 10,
+        "ticket": 1
+      },
+      "requirements": {
+        "COLLECT_ANY_POLLEN_FROM_FIELD": {
+          "blueflower": 220000
+        },
+        "KILL_MOB": {
+          "ladybug": 30
+        }
+      }
+    },
+    {
+      "name": "extremeStirFry",
+      "localizedName": "beeswarm.quest.extremestirfry.localizedname",
+      "start": "beeswarm.quest.extremestirfry.start",
+      "during": "beeswarm.quest.extremestirfry.during",
+      "completion": "beeswarm.quest.extremestirfry.completion",
+      "honeyReward": 260000,
+      "itemReward": {
+        "treat": 10,
+        "ticket": 2
+      },
+      "requirements": {
+        "COLLECT_ANY_POLLEN_FROM_FIELD": {
+          "dandelion": 80000,
+          "bamboo": 16000,
+          "cactus": 220000
+        },
+        "KILL_MOB": {
+          "spider": 2,
+          "scorpion": 6,
+          "werewolf": 2
+        }
+      }
+    },
+    {
+      "name": "pricklyPears",
+      "localizedName": "beeswarm.quest.pricklypears.localizedname",
+      "start": "beeswarm.quest.pricklypears.start",
+      "during": "beeswarm.quest.pricklypears.during",
+      "completion": "beeswarm.quest.pricklypears.completion",
+      "honeyReward": 155000,
+      "itemReward": {
+        "treat": 10
+      },
+      "requirements": {
+        "COLLECT_ANY_POLLEN_FROM_FIELD": {
+          "cactus": 430000
+        }
+      }
+    }
+  ]
+}

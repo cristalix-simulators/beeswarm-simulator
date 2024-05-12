@@ -17,7 +17,6 @@ import org.bukkit.craftbukkit.v1_12_R1.entity.CraftPlayer;
 import org.bukkit.craftbukkit.v1_12_R1.inventory.CraftItemStack;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
-import org.matswuuu.item.amulet.Amulet;
 import org.matswuuu.user.User;
 import ru.cristalix.wada.Wada;
 
@@ -408,17 +407,17 @@ public class AdvancedModTransfer {
     }
 
     private Object readPrimitive(Class<?> clazz) {
-        if (clazz == Byte.class)
+        if (clazz == Byte.class || clazz == byte.class)
             return readByte();
-        else if (clazz == Short.class)
+        else if (clazz == Short.class || clazz == short.class)
             return readShort();
-        else if (clazz == Integer.class)
+        else if (clazz == Integer.class || clazz == int.class)
             return readInt();
-        else if (clazz == Long.class)
+        else if (clazz == Long.class || clazz == long.class)
             return readLong();
-        else if (clazz == Float.class)
+        else if (clazz == Float.class || clazz == float.class)
             return readFloat();
-        else if (clazz == Double.class)
+        else if (clazz == Double.class || clazz == double.class)
             return readDouble();
         else if (clazz == String.class)
             return readString();
@@ -426,6 +425,11 @@ public class AdvancedModTransfer {
             return readUUID();
         else
             throw new RuntimeException("Unexpected class: " + clazz);
+    }
+
+    public AdvancedModTransfer writeData(AdvancedModTransfer modTransfer) {
+        getBuffer().writeBytes(modTransfer.getBuffer());
+        return this;
     }
 
     public boolean isReadable() {

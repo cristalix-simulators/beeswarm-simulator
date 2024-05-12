@@ -39,7 +39,6 @@ public final class BeeEntity extends AbstractEntity {
     @Override
     public void createEntity() {
         super.createEntity();
-
         entity.teleport(V3.playerPos.getX(), V3.playerPos.getY(), V3.playerPos.getZ());
     }
 

@@ -2,12 +2,10 @@ package org.matswuuu.entity;
 
 import lombok.AccessLevel;
 import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import org.matswuuu.entity.amulet.AmuletManager;
-import org.matswuuu.entity.cloud.CloudManager;
-import org.matswuuu.entity.mob.enemy.event.rogueviciousbee.RogueViciousBeeManager;
-import org.matswuuu.entity.mob.publicmob.firefly.FireflyManager;
+import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.structure.WorldsManager;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.util.V3;
@@ -20,18 +18,14 @@ import java.util.concurrent.TimeUnit;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class EntityManager {
+@RequiredArgsConstructor
+public class EntityManager implements InitializableManager {
+
     Map<UUID, AbstractEntity> entities = new HashMap<>();
     WorldsManager worldsManager;
 
-    public EntityManager(WorldsManager worldsManager) {
-        this.worldsManager = worldsManager;
-
-        new CloudManager(this);
-        new FireflyManager(this);
-        new RogueViciousBeeManager(worldsManager, this);
-        new AmuletManager(this);
-
+    @Override
+    public void initialize() {
         Enginex.getClientApi().syncExecutorService().scheduleAtFixedRate(() -> {
             val worldName = worldsManager.getWorldName();
             for (val e : new HashSet<>(entities.values())) {
@@ -79,4 +73,5 @@ public class EntityManager {
     public AbstractEntity getEntity(UUID uuid) {
         return entities.get(uuid);
     }
+
 }

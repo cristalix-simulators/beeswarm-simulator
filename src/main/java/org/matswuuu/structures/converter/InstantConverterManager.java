@@ -8,6 +8,7 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.event.EventHandler;
 import org.matswuuu.injection.Manager;
+import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.event.structure.UserPressStructureEvent;
 import org.matswuuu.item.ItemManager;
@@ -19,6 +20,7 @@ import org.matswuuu.user.User;
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
 public class InstantConverterManager implements Manager {
 
+    UserRepository userRepository;
     ItemManager itemManager;
 
     @EventHandler
@@ -36,7 +38,7 @@ public class InstantConverterManager implements Manager {
 
         if (convert(user)) {
             user.setCooldown(instantConverter.getKey());
-            user.changeItemAmount(ticket, -1);
+            userRepository.changeItemAmount(user, ticket, -1);
         }
     }
 

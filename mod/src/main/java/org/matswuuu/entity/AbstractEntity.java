@@ -6,7 +6,7 @@ import dev.xdark.clientapi.inventory.EntityEquipmentSlot;
 import dev.xdark.clientapi.item.ItemStack;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
-import org.matswuuu.utils.TriConsumer;
+import org.matswuuu.utils.consumer.TriConsumer;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.util.V3;
 
@@ -20,6 +20,7 @@ import java.util.function.Consumer;
 @Getter
 @FieldDefaults(level = AccessLevel.PROTECTED)
 public abstract class AbstractEntity {
+
     final UUID uuid;
     final String world;
     final double speed;
@@ -138,4 +139,5 @@ public abstract class AbstractEntity {
         for (val consumer : worldChangesListeners)
             consumer.accept(this, previousWorldName, currentWorldName);
     }
+
 }

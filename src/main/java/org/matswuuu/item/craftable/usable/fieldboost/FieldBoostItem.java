@@ -21,9 +21,9 @@ public class FieldBoostItem extends DurationalItem implements InventoryItem, Eff
     double duration;
     int max;
 
-    public FieldBoostItem(String name, String localizedName, String description, String wordDescription,
+    public FieldBoostItem(String name, String localizedName, String description,
                    Map<String, Integer> cost, double duration, int max, double percent) {
-        super(name, localizedName, description, wordDescription, cost, duration);
+        super(name, localizedName, description, cost, duration);
         this.effectName = "FIELD_BOOST";
         this.buffs = Map.of(Stats.POLLEN, percent);
         this.duration = duration;

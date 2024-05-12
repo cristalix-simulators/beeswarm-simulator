@@ -19,7 +19,7 @@ repositories {
 
 bundle {
     modName 'BeeSwarm'
-    mainClass 'org.matswuuu.Mod'
+    mainClass 'org.matswuuu.BeeSwarmMod'
     author 'matswuuu'
     asyncModLoad = true
     modVersion = '0.0.1'
@@ -29,8 +29,8 @@ dependencies {
     implementation 'ru.cristalix:enginex:3.7.6'
     implementation 'gg.cristalix:particle-system:1.1.0'
 
-    compileOnly 'org.projectlombok:lombok:1.18.30'
-    annotationProcessor 'org.projectlombok:lombok:1.18.30'
+    compileOnly 'org.projectlombok:lombok:1.18.32'
+    annotationProcessor 'org.projectlombok:lombok:1.18.32'
 }
 
 jar {
@@ -67,7 +67,7 @@ task uploadMod() {
     doLast {
         ssh.run {
             session(remotes.webServer) {
-                put from: jar.archiveFile.get().asFile.path.replace("mod-raw.jar", "mod-bundle.jar"), into: "/home/matswuuu/server test/mods"
+                put from: jar.archiveFile.get().asFile.path.replace("mod-raw.jar", "mod-bundle.jar"), into: "/home/matswuuu/beeswarm/mods"
             }
         }
     }

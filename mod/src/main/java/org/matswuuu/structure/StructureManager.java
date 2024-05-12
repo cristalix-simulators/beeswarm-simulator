@@ -3,16 +3,18 @@ package org.matswuuu.structure;
 import dev.xdark.clientapi.event.lifecycle.GameLoop;
 import dev.xdark.clientapi.math.AxisAlignedBB;
 import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.val;
+import org.matswuuu.injection.InitializableManager;
+import org.matswuuu.utils.AdvancedModTransfer;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.element.AbstractElement;
 import ru.cristalix.enginex.element.CarvedRectangle;
 import ru.cristalix.enginex.element.Text;
 import ru.cristalix.enginex.renderer.contexts.Overlay;
-import ru.cristalix.enginex.util.ModTransfer;
 import ru.cristalix.enginex.util.Palette;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.V3;
@@ -20,7 +22,9 @@ import ru.cristalix.enginex.util.V3;
 import java.util.*;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class StructureManager {
+@RequiredArgsConstructor
+public class StructureManager implements InitializableManager {
+    
     Map<String, Map<UUID, AxisAlignedBB>> aabbs = new HashMap<>();
     AbstractElement text = new Text("Нажмите §lB §rдля использования")
             .setOriginAndAlign(Relative.CENTER);
@@ -31,14 +35,16 @@ public class StructureManager {
             .setOriginAndAlign(Relative.TOP)
             .addChild(text)
             .setEnabled(false);
+    WorldsManager worldsManager;
 
     @NonFinal
     boolean enabled;
     @NonFinal
     UUID structureUuid;
 
-    public StructureManager(WorldsManager worldsManager) {
-        ModTransfer.registerChannel("bss:load_structures", this::loadStructures);
+    @Override
+    public void initialize() {
+        AdvancedModTransfer.registerChannel("bss:load_structures", this::loadStructures);
 
         Enginex.registerEvent(GameLoop.class, event -> {
             val worldName = worldsManager.getWorldName();
@@ -89,7 +95,7 @@ public class StructureManager {
         clip.onComplete((e) -> e.setEnabled(false));
     }
 
-    public void loadStructures(ModTransfer data) {
+    public void loadStructures(AdvancedModTransfer data) {
         val structures = new HashMap<UUID, AxisAlignedBB>();
         val world = data.readString();
 
@@ -112,8 +118,9 @@ public class StructureManager {
     public void open() {
         if (structureUuid == null) return;
 
-        new ModTransfer()
+        new AdvancedModTransfer()
                 .writeUUID(structureUuid)
                 .send("bss:structure_press");
     }
+    
 }

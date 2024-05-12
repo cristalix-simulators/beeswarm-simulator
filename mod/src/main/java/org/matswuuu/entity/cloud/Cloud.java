@@ -6,6 +6,7 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 import lombok.val;
 import org.matswuuu.entity.AbstractEntity;
 import ru.cristalix.enginex.Enginex;
@@ -18,13 +19,16 @@ import java.util.UUID;
 
 @Setter
 @Getter
-@FieldDefaults(level = AccessLevel.PRIVATE)
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class Cloud extends AbstractEntity {
-    final long timeCreated = System.currentTimeMillis();
-    final int duration;
-    final List<V3> locs;
 
+    long timeCreated = System.currentTimeMillis();
+    int duration;
+    List<V3> locs;
+
+    @NonFinal
     V3 target;
+    @NonFinal
     boolean intersected;
 
     protected Cloud(UUID uuid, String world, ItemStack texture, int duration, List<V3> locs) {
@@ -75,4 +79,5 @@ public class Cloud extends AbstractEntity {
         Enginex.getMinecraft().getParticleManager().spawnEffectParticle(
                 ParticleType.CLOUD, particleX, particleY, particleZ, 0, 0, 0);
     }
+
 }

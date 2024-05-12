@@ -2,11 +2,12 @@ package org.matswuuu.structure.blender;
 
 import dev.xdark.clientapi.resource.ResourceLocation;
 import lombok.val;
+import org.matswuuu.utils.AdvancedModTransfer;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.util.*;
 
 public class BlenderCraft extends BlenderBase {
-    public BlenderCraft(ModTransfer data) {
+    public BlenderCraft(AdvancedModTransfer data) {
         bgRectangle.clearChilds();
 
         craftItemImage.setTexture(

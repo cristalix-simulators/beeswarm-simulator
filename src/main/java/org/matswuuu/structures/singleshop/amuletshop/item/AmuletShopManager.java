@@ -8,6 +8,7 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.event.EventHandler;
 import org.matswuuu.injection.Manager;
+import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.event.structure.UserPressStructureEvent;
 import org.matswuuu.item.ItemManager;
@@ -18,6 +19,7 @@ import org.matswuuu.item.amulet.AmuletManager;
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
 public final class AmuletShopManager implements Manager {
 
+    UserRepository userRepository;
     ItemManager itemManager;
     AmuletManager amuletManager;
 
@@ -36,7 +38,7 @@ public final class AmuletShopManager implements Manager {
             return;
         }
 
-        user.changeItemAmount(priceItem, -amount);
+        userRepository.changeItemAmount(user, priceItem, -amount);
         amuletManager.createAmulet(shop.getItem(),  user);
     }
 

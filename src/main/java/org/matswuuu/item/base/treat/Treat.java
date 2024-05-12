@@ -19,8 +19,8 @@ public class Treat extends AbstractItem implements InventoryItem {
 
     int bond;
 
-    public Treat(String name, String localizedName, String description, String wordDescription, int bond) {
-        super(name, localizedName, description, wordDescription);
+    public Treat(String name, String localizedName, String description, int bond) {
+        super(name, localizedName, description);
         this.bond = bond;
     }
 
@@ -35,11 +35,9 @@ public class Treat extends AbstractItem implements InventoryItem {
             val name = jsonObject.get("name").getAsString();
             val localizedName = jsonObject.get("localizedName").getAsString();
             val description = jsonObject.get("description").getAsString();
-            val wordDescription = jsonObject.get("wordDescription").getAsString();
-
             val bond = jsonObject.get("bond").getAsInt();
 
-            return new Treat(name, localizedName, description, wordDescription, bond);
+            return new Treat(name, localizedName, description, bond);
         }
 
     }

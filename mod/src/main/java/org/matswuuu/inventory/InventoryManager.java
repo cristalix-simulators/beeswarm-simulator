@@ -4,26 +4,28 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import ru.cristalix.enginex.util.ModTransfer;
+import org.matswuuu.injection.InitializableManager;
+import org.matswuuu.utils.AdvancedModTransfer;
 
 import java.util.*;
 import java.util.stream.Collectors;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class InventoryManager {
+public class InventoryManager implements InitializableManager {
 
     Map<String, InventoryItem> itemMap = new HashMap<>();
     InventoryScreen inventoryScreen = new InventoryScreen();
 
-    public InventoryManager() {
-        ModTransfer.registerChannel("bss:add_item", this::addItem);
-        ModTransfer.registerChannel("bss:add_items", this::addItems);
-        ModTransfer.registerChannel("bss:remove_item", this::removeItem);
-        ModTransfer.registerChannel("bss:update_item", this::updateItem);
+    @Override
+    public void initialize() {
+        AdvancedModTransfer.registerChannel("bss:add_item", this::addItem);
+        AdvancedModTransfer.registerChannel("bss:add_items", this::addItems);
+        AdvancedModTransfer.registerChannel("bss:remove_item", this::removeItem);
+        AdvancedModTransfer.registerChannel("bss:update_item", this::updateItem);
     }
 
-    private void addItem(ModTransfer data) {
+    private void addItem(AdvancedModTransfer data) {
         val name = data.readString();
         val item = new InventoryItem(
                 name,
@@ -40,20 +42,20 @@ public class InventoryManager {
         itemMap.put(name, item);
     }
 
-    private void removeItem(ModTransfer data) {
+    private void removeItem(AdvancedModTransfer data) {
         val name = data.readString();
 
         itemMap.remove(name);
     }
 
-    private void updateItem(ModTransfer data) {
+    private void updateItem(AdvancedModTransfer data) {
         val name = data.readString();
         val amount = data.readInt();
 
         itemMap.get(name).setAmount(amount);
     }
 
-    private void addItems(ModTransfer data) {
+    private void addItems(AdvancedModTransfer data) {
         while (data.isReadable())
             addItem(data);
     }

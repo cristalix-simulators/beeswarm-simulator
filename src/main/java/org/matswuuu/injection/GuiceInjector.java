@@ -1,41 +1,35 @@
 package org.matswuuu.injection;
 
-import com.google.inject.AbstractModule;
 import com.google.inject.Guice;
 import com.google.inject.Injector;
 import lombok.AccessLevel;
-import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import me.func.protocol.Mod;
 import org.bukkit.Bukkit;
 import org.bukkit.scheduler.BukkitRunnable;
-import org.matswuuu.BeeSwarm;
+import org.matswuuu.BeeSwarmPlugin;
+import org.matswuuu.command.AbstractCommand;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import org.reflections.Reflections;
 
 import java.lang.reflect.Modifier;
-import java.sql.Ref;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Set;
 
-@Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class GuiceInjector {
 
     Reflections reflections = new Reflections("org.matswuuu");
     Injector injector;
-    BeeSwarm beeSwarm;
+    BeeSwarmPlugin beeSwarm;
+    GsonManager gsonManager;
 
-    public GuiceInjector(BeeSwarm beeSwarm) {
+    public GuiceInjector(BeeSwarmPlugin beeSwarm) {
         this.beeSwarm = beeSwarm;
 
         injector = Guice.createInjector(new Module(beeSwarm));
-
-        injectManagers();
-        initializeManagers();
-        initializeTasks();
+        gsonManager = injector.getInstance(GsonManager.class);
+        gsonManager.registerTypeAdapters();
     }
 
     private void injectManagers() {
@@ -43,9 +37,11 @@ public class GuiceInjector {
 
         val managers = reflections.getSubTypesOf(Manager.class);
         for (val clazz : filter(managers)) {
-            Bukkit.getLogger().info("§bguice initialization: " + clazz);
+            Bukkit.getLogger().info("§bGuice initialization: " + clazz);
 
             val manager = injector.getInstance(clazz);
+            gsonManager.registerTypeAdapter(manager);
+
             pm.registerEvents(manager, beeSwarm);
         }
     }
@@ -75,10 +71,25 @@ public class GuiceInjector {
         }
     }
 
+    private void registerCommands() {
+        val commands = reflections.getSubTypesOf(AbstractCommand.class);
+        for (val c : filter(commands))
+            injector.getInstance(c);
+    }
+
     private <T> List<Class<? extends T>> filter(Set<Class<? extends T>> set) {
         return set.stream()
                 .filter(c -> !c.isInterface() && !Modifier.isAbstract(c.getModifiers()))
                 .toList();
+    }
+
+    public void inject() {
+        injectManagers();
+        gsonManager.build();
+
+        initializeManagers();
+        initializeTasks();
+        registerCommands();
     }
 
 }

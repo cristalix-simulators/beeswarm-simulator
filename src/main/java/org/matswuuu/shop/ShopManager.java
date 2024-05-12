@@ -1,56 +1,55 @@
 package org.matswuuu.shop;
 
+import com.google.gson.JsonDeserializationContext;
+import com.google.gson.JsonDeserializer;
+import com.google.gson.JsonElement;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
-import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import org.bukkit.Bukkit;
-import org.bukkit.Location;
 import org.bukkit.entity.Player;
+import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
+import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.event.item.UserEquipShopItemEvent;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.item.shopitem.ShopItem;
-import org.matswuuu.structures.WorldsManager;
+import org.matswuuu.structures.WorldManager;
 import org.matswuuu.user.User;
-import org.matswuuu.user.UserManager;
-import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.Utils;
+import org.matswuuu.utils.annotations.GsonDeserializer;
 import ru.cristalix.wada.Wada;
 
+import java.lang.reflect.Type;
 import java.util.*;
 import java.util.stream.Collectors;
 
+@GsonDeserializer(clazz = Shop.class, files = {"shop"})
 @Singleton
-@Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public final class ShopManager implements InitializableManager {
+public final class ShopManager implements InitializableManager, JsonDeserializer<Shop> {
 
     Map<String, Shop> shops = new HashMap<>();
-    WorldsManager worldsManager;
-    UserManager userManager;
+    GsonManager gsonManager;
+    WorldManager worldManager;
+    UserRepository userRepository;
     ItemManager itemManager;
 
     @Override
     public void initialize() {
-        List<Shop> gsonList = GsonUtility.getGsonList("shop/shop.json");
-        for (val g : gsonList) {
-            val shopName = g.getName();
-            val items = itemManager.getItemMap().values().stream()
-                    .filter(i -> i instanceof ShopItem)
-                    .filter(i -> ((ShopItem) i).getShop().equals(shopName))
-                    .collect(Collectors.toSet());
+        List<Shop> gsonList = gsonManager.getGsonList("shop/shop.json");
+        for (val shop : gsonList) {
+            val shopName = shop.name();
+            val items = itemManager.getItems(ShopItem.class).stream()
+                    .filter(i -> i.getShop().equals(shopName))
+                    .collect(Collectors.toList());
 
-            for (val i : itemManager.sortItems(items))
-                g.getItems().add((ShopItem) i);
-
-            createNpc(g);
-            shops.put(shopName, g);
+            shop.items().addAll(itemManager.sortItems(items));
+            shops.put(shopName, shop);
         }
 
         AdvancedModTransfer.registerUserChannel("bss:shop_buy", this::buy);
@@ -59,26 +58,13 @@ public final class ShopManager implements InitializableManager {
         AdvancedModTransfer.registerUserChannel("bss:request_upd_item", this::updateItem);
     }
 
-    private void createNpc(Shop shop) {
-        val pos = shop.getLoc();
-        val loc = new Location(Bukkit.getWorld(shop.getWorld()), pos[0], pos[1], pos[2]).add(0.5, 0, 0.5);
-
-        val npcModule = Wada.get().getFlexibleNPCManager();
-        val npc = npcModule.npcBuilder()
-                .name("Продавец")
-                .location(loc)
-                .onPlayerRightClick(p -> preOpen(shop, p))
-                .build();
-        npcModule.addNpc(npc);
-    }
-
     private Shop getShop(String name) {
         return shops.get(name);
     }
 
     private void preOpen(Shop shop, Player player) {
         new AdvancedModTransfer()
-                .writeString(shop.getName())
+                .writeString(shop.name())
                 .send("bss:shop_pre_open", player);
     }
 
@@ -86,10 +72,10 @@ public final class ShopManager implements InitializableManager {
         val name = data.readString();
         val shop = getShop(name);
 
-        val outData = new AdvancedModTransfer().writeString(shop.getName());
+        val outData = new AdvancedModTransfer().writeString(shop.name());
 
-        for (val i : shop.getItems())
-            outData.writeInt(i.getIndex())
+        for (val i : shop.items())
+            outData.writeInt(itemManager.getIndex(i))
                     .writeString(i.getLocalizedName())
                     .writeString(Utils.formatNumber(i.getPrice()))
                     .writeItem(i.getItemStack());
@@ -108,7 +94,7 @@ public final class ShopManager implements InitializableManager {
         val outData = new AdvancedModTransfer()
                 .writeString(name)
                 .writeInt(childIndex)
-                .writeString(item.getWordDescription())
+                .writeString(item.getDescription())
                 .writeBoolean(purchased);
 
         for (val e : item.getShopCost().entrySet())
@@ -167,11 +153,34 @@ public final class ShopManager implements InitializableManager {
 
         user.setHoney(user.getHoney() - price);
         for (val e : shopCost.entrySet())
-                user.changeItemAmount(itemManager.getItem(e.getKey()), e.getValue());
+            userRepository.changeItemAmount(user, itemManager.getItem(e.getKey()), e.getValue());
 
         user.getItems().put(shopItem, 1);
 
         new UserEquipShopItemEvent(user, shopItem).callEvent();
+    }
+
+    @Override
+    public Shop deserialize(JsonElement json, Type type,
+                            JsonDeserializationContext context) {
+        val jsonObject = json.getAsJsonObject();
+
+        val name = jsonObject.get("name").getAsString();
+        val localizedName = jsonObject.get("localizedName").getAsString();
+        val uuid = UUID.fromString(jsonObject.get("uuid").getAsString());
+
+        val shop = new Shop(name, localizedName, new ArrayList<>());
+
+        val npcModule = Wada.get().getFlexibleNPCManager();
+        val npc = npcModule.npcBuilder()
+                .skinFromUrl("https://pw.cristalix.gg/data/technical/kostyl_get_skin?uuid=" + uuid)
+                .name("beeswarm.npc.seller.name")
+                .location(worldManager.getLocation(name))
+                .onPlayerRightClick(p -> preOpen(shop, p))
+                .build();
+        npcModule.addNpc(npc);
+
+        return shop;
     }
 
 }

@@ -11,10 +11,12 @@ import java.util.List;
 @Data
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class SprinklerData {
+
     final List<List<V3>> layers = new ArrayList<>();
     final String world;
     final int rate;
 
     int currentLayer;
     long last;
+
 }

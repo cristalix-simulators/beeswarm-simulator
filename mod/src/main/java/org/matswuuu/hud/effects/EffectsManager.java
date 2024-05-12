@@ -3,23 +3,25 @@ package org.matswuuu.hud.effects;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import ru.cristalix.enginex.util.*;
+import org.matswuuu.injection.InitializableManager;
+import org.matswuuu.utils.AdvancedModTransfer;
 
 import java.util.HashMap;
 import java.util.Map;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class EffectsManager {
+public class EffectsManager implements InitializableManager {
 
     Map<String, EffectContainer> effects = new HashMap<>();
     EffectsHud hud = new EffectsHud(this);
 
-    public EffectsManager() {
-        ModTransfer.registerChannel("bss:add_effect", this::addEffect);
-        ModTransfer.registerChannel("bss:remove_effect", this::removeEffect);
+    @Override
+    public void initialize() {
+        AdvancedModTransfer.registerChannel("bss:add_effect", this::addEffect);
+        AdvancedModTransfer.registerChannel("bss:remove_effect", this::removeEffect);
     }
 
-    private void addEffect(ModTransfer data) {
+    private void addEffect(AdvancedModTransfer data) {
         val name = data.readString();
         val texture = data.readString();
         val amount = data.readInt();
@@ -33,7 +35,7 @@ public class EffectsManager {
         }
     }
 
-    private void removeEffect(ModTransfer data) {
+    private void removeEffect(AdvancedModTransfer data) {
         val name = data.readString();
         removeEffect(name);
     }
@@ -42,5 +44,5 @@ public class EffectsManager {
         val container = effects.remove(name);
         hud.remove(container);
     }
-
+    
 }

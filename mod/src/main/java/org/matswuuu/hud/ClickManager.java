@@ -5,14 +5,17 @@ import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.lwjgl.input.Mouse;
+import org.matswuuu.injection.InitializableManager;
+import org.matswuuu.utils.AdvancedModTransfer;
 import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.util.ModTransfer;
 
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class ClickManager {
+public class ClickManager implements InitializableManager {
+    
     boolean previousState;
 
-    public ClickManager() {
+    @Override
+    public void initialize() {
         Enginex.registerEvent(GameLoop.class, event -> {
             if (Enginex.getPlayer().isCreative() || (Enginex.getCurrentScreen() != null)) return;
 
@@ -20,13 +23,14 @@ public class ClickManager {
             if (previousState != state) {
                 previousState = state;
 
-                new ModTransfer()
+                new AdvancedModTransfer()
                         .writeBoolean(state)
                         .send("bss:mouse_update");
             }
         });
 
-        ModTransfer.registerChannel("bss:mouse_click", data ->
+        AdvancedModTransfer.registerChannel("bss:mouse_click", data ->
                 Enginex.getMinecraft().leftClickMouse());
     }
+    
 }

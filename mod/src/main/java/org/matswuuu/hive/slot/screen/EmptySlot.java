@@ -12,7 +12,6 @@ import gg.cristalix.particle.system.zone.CircleParticleZone;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import org.matswuuu.Mod;
 import org.matswuuu.inventory.InventoryItem;
 import org.matswuuu.inventory.InventoryManager;
 import ru.cristalix.enginex.animation.Animation;
@@ -121,35 +120,35 @@ public class EmptySlot extends GuiScreen {
     public void open() {
         super.open();
 
-        if (Mod.getInstance().isGuideEnabled()) {
-            val arrow = new Text("\uE0BC")
-                    .setScale(new V3(7, 7))
-                    .setOriginAndAlign(Relative.LEFT);
-            animateArrow(arrow);
-
-            val information = new Text("Здесь Вы сможете взаимодействовать с Вашей будущей пчелой! Попробуйте вылупить ее, кликнув по яйцу!")
-                    .setLineHeight(30)
-                    .setAutoSkip(250)
-                    .setScale(new V3(1.5, 1.5))
-                    .setPos(new V3(-350, -200))
-                    .setOriginAndAlign(Relative.LEFT);
-            bgRectangle.addChild(arrow, information);
-
-            Animation.play(bgRectangle, "show", 0.2, (e, progress) -> {
-                val scale = 0.75 + 0.25 * progress;
-
-                e.setAlpha(progress).getScale().set(scale);
-                information.setAlpha(progress).getScale().set(scale);
-                particleSystem.setAlpha(progress);
-            });
-        } else {
-            Animation.play(bgRectangle, "show", 0.2, (e, progress) -> {
-                val scale = 0.75 + 0.25 * progress;
-
-                e.setAlpha(progress).getScale().set(scale);
-                particleSystem.setAlpha(progress);
-            });
-        }
+//        if (BeeSwarmMod.getInstance().isGuideEnabled()) {
+//            val arrow = new Text("\uE0BC")
+//                    .setScale(new V3(7, 7))
+//                    .setOriginAndAlign(Relative.LEFT);
+//            animateArrow(arrow);
+//
+//            val information = new Text("Здесь Вы сможете взаимодействовать с Вашей будущей пчелой! Попробуйте вылупить ее, кликнув по яйцу!")
+//                    .setLineHeight(30)
+//                    .setAutoSkip(250)
+//                    .setScale(new V3(1.5, 1.5))
+//                    .setPos(new V3(-350, -200))
+//                    .setOriginAndAlign(Relative.LEFT);
+//            bgRectangle.addChild(arrow, information);
+//
+//            Animation.play(bgRectangle, "show", 0.2, (e, progress) -> {
+//                val scale = 0.75 + 0.25 * progress;
+//
+//                e.setAlpha(progress).getScale().set(scale);
+//                information.setAlpha(progress).getScale().set(scale);
+//                particleSystem.setAlpha(progress);
+//            });
+//        } else {
+//            Animation.play(bgRectangle, "show", 0.2, (e, progress) -> {
+//                val scale = 0.75 + 0.25 * progress;
+//
+//                e.setAlpha(progress).getScale().set(scale);
+//                particleSystem.setAlpha(progress);
+//            });
+//        }
     }
 
     private void animateArrow(AbstractElement arrow) {

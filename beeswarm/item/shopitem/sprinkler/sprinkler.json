@@ -3,7 +3,6 @@
     "name": "basic",
     "localizedName": "beeswarm.item.shopitem.sprinkler.basic.localizedname",
     "description": "при посадке в землю близлежащие цветы быстрее отрастают",
-    "wordDescription": "",
     "price": 1111111,
     "count": 1,
     "radius": 4,
@@ -14,8 +13,7 @@
   {
     "name": "silver",
     "localizedName": "beeswarm.item.shopitem.sprinkler.silver.localizedname",
-    "description": "",
-    "wordDescription": "два разбрызгивателя, которые срабатывают быстрее",
+    "description": "два разбрызгивателя, которые срабатывают быстрее",
     "price": 22222222,
     "count": 2,
     "radius": 6,
@@ -26,8 +24,7 @@
   {
     "name": "golden",
     "localizedName": "beeswarm.item.shopitem.sprinkler.golden.localizedname",
-    "description": "",
-    "wordDescription": "три великолепных разбрызгивателя с огромным радиусом действия",
+    "description": "три великолепных разбрызгивателя с огромным радиусом действия",
     "price": 333333333,
     "count": 3,
     "radius": 8,
@@ -38,8 +35,7 @@
   {
     "name": "diamond",
     "localizedName": "beeswarm.item.shopitem.sprinkler.diamond.localizedname",
-    "description": "",
-    "wordDescription": "четыре усовершенствованных разбрызгивателя из прочного искусственного алмаза",
+    "description": "четыре усовершенствованных разбрызгивателя из прочного искусственного алмаза",
     "price": 4444444444,
     "count": 4,
     "radius": 10,
@@ -50,8 +46,7 @@
   {
     "name": "emerald",
     "localizedName": "beeswarm.item.shopitem.sprinkler.emerald.",
-    "description": "",
-    "wordDescription": "самый лучший разбрызгиватель. Никто не знает, как это работает и откуда оно взялось",
+    "description": "самый лучший разбрызгиватель. Никто не знает, как это работает и откуда оно взялось",
     "price": 55555555555,
     "count": 1,
     "radius": 14,

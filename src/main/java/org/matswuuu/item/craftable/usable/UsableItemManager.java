@@ -8,7 +8,7 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.utils.AdvancedModTransfer;
-import org.matswuuu.event.item.UserActivatesUsableItemEvent;
+import org.matswuuu.event.item.UserActivateUsableItemEvent;
 import org.matswuuu.item.ItemManager;
 
 @Singleton
@@ -26,7 +26,7 @@ public class UsableItemManager implements InitializableManager {
 
             if (!u.getItems().containsKey(item)) return;
 
-            new UserActivatesUsableItemEvent(u, item).callEvent();
+            new UserActivateUsableItemEvent(u, item).callEvent();
         });
     }
 

@@ -38,7 +38,7 @@ public class BoosterManager implements Manager {
                 .toList();
 
         val field = fields.get(random.nextInt(fields.size()));
-        val boost = new FieldBoostItem("", "", "", "", new HashMap<>(), 60 * 15, 1, 1);
+        val boost = new FieldBoostItem("", "", "", new HashMap<>(), 60 * 15, 1, 1);
         fieldEffectManager.execute(user, field, boost);
     }
 

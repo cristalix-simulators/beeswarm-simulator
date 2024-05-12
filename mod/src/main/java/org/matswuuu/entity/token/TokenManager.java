@@ -3,27 +3,28 @@ package org.matswuuu.entity.token;
 import dev.xdark.clientapi.item.ItemStack;
 import lombok.AccessLevel;
 import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.matswuuu.entity.EntityManager;
-import ru.cristalix.enginex.util.ModTransfer;
+import org.matswuuu.injection.InitializableManager;
+import org.matswuuu.utils.AdvancedModTransfer;
 
 import java.util.*;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public final class TokenManager {
+@RequiredArgsConstructor
+public final class TokenManager implements InitializableManager {
 
-    Map<UUID, Token> tokens = new HashMap<>();
     EntityManager entityManager;
 
-    public TokenManager(EntityManager entityManager) {
-        this.entityManager = entityManager;
-
-        ModTransfer.registerChannel("bss:spawn_token", this::spawnToken);
+    @Override
+    public void initialize() {
+        AdvancedModTransfer.registerChannel("bss:spawn_token", this::spawnToken);
     }
 
-    private void spawnToken(ModTransfer data) {
+    private void spawnToken(AdvancedModTransfer data) {
         val tokenUuid = data.readUUID();
         val world = data.readString();
         val texture = data.readItem();
@@ -35,17 +36,13 @@ public final class TokenManager {
     }
 
     public Token spawnToken(UUID tokenUuid, String world, ItemStack texture,
-                           double x, double y, double z) {
+                            double x, double y, double z) {
         val token = new Token(tokenUuid, world, texture, x, y, z);
-        token.onEntityDies(e -> {
-            tokens.remove(tokenUuid);
-            entityManager.removeEntity(token);
-        });
+        token.onEntityDies(e -> entityManager.removeEntity(token));
 
         entityManager.addEntity(token);
-        tokens.put(tokenUuid, token);
 
         return token;
     }
-
+    
 }

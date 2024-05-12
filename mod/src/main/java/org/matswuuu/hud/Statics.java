@@ -14,6 +14,7 @@ import ru.cristalix.enginex.util.V3;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class Statics {
+
     Text honeyText = (Text) new Text()
             .setValue("0")
             .setShadow(true)
@@ -49,4 +50,5 @@ public class Statics {
         pollenBar.setProgress(data.readDouble());
         pollenBar.setText(data.readString() + "/" + data.readString());
     }
+
 }

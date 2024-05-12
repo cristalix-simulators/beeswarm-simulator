@@ -2,8 +2,7 @@
   {
     "name": "stinger",
     "localizedName": "beeswarm.item.special.buffitem.stinger.localizedname",
-    "description": "",
-    "wordDescription": "Дает 50% к урону пчел на 30 секунд.",
+    "description": "beeswarm.item.special.buffitem.stinger.description",
     "duration": 30,
     "buffs": {
       "BEE_ATTACK": 0.5

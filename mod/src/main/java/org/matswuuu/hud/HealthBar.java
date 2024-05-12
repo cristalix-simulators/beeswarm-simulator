@@ -10,6 +10,7 @@ import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.V3;
 
 public class HealthBar {
+
     public HealthBar() {
         Enginex.registerEvent(HealthRender.class, event -> event.setCancelled(true));
         Enginex.registerEvent(AirBarRender.class, event -> event.setCancelled(true));
@@ -36,4 +37,5 @@ public class HealthBar {
 
         Overlay.add(healthBar);
     }
+
 }

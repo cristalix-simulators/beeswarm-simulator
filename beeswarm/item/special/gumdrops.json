@@ -2,7 +2,6 @@
   {
     "name": "gumdrops",
     "localizedName": "beeswarm.item.special.gumdrops.gumdrops.localizedname",
-    "description": "",
-    "wordDescription": "Применяется на поле, чтобы покрыть его часть липкой слизью."
+    "description": "beeswarm.item.special.gumdrops.gumdrops.description"
   }
 ]

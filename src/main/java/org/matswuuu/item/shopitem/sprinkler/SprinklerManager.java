@@ -1,12 +1,15 @@
 package org.matswuuu.item.shopitem.sprinkler;
 
+import com.google.gson.JsonDeserializationContext;
+import com.google.gson.JsonDeserializer;
+import com.google.gson.JsonElement;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
-import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import org.bukkit.GameMode;
 import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.EntityType;
 import org.bukkit.event.EventHandler;
@@ -14,28 +17,27 @@ import org.bukkit.event.player.PlayerArmorStandManipulateEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.BeeSwarm;
 import org.matswuuu.user.Equipment;
+import org.matswuuu.user.badge.BadgeType;
 import org.matswuuu.utils.AdvancedModTransfer;
+import org.matswuuu.utils.annotations.GsonDeserializer;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import org.matswuuu.event.item.UserEquipShopItemEvent;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.user.User;
-import org.matswuuu.user.UserManager;
 import org.matswuuu.utils.Utils;
 
+import java.lang.reflect.Type;
 import java.util.*;
 
-@Getter
+@GsonDeserializer(clazz = Sprinkler.class, files = {"sprinkler"})
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public class SprinklerManager implements InitializableManager {
+public class SprinklerManager implements InitializableManager, JsonDeserializer<Sprinkler> {
 
     Map<Sprinkler, Map<UUID, List<SprinklerData>>> active = new HashMap<>();
-    BeeSwarm beeSwarm;
-    UserManager userManager;
     ItemManager itemManager;
     FieldManager fieldManager;
 
@@ -44,11 +46,9 @@ public class SprinklerManager implements InitializableManager {
         List<Sprinkler> sprinklers = itemManager.getItems(Sprinkler.class);
         for (val s : sprinklers)
             active.put(s, new HashMap<>());
-
-        AdvancedModTransfer.registerUserChannel("bss:place_sprinkler", (u, _) -> use(u));
     }
 
-    public void use(User user) {
+    public void place(User user) {
         val uuid = user.getUuid();
         val player = user.getPlayer();
         val sprinkler = (Sprinkler) user.getEquipment().get(Equipment.SPRINKLER);
@@ -57,7 +57,7 @@ public class SprinklerManager implements InitializableManager {
             Utils.sendMessage(user, "beeswarm.sprinkler.nosprinkler");
             return;
         }
-        
+
         val block = player.getLocation().getBlock();
         val fb = fieldManager.getFlowerBlock(block.getRelative(0, -1, 0));
 
@@ -153,7 +153,29 @@ public class SprinklerManager implements InitializableManager {
 
     @EventHandler
     public void onPlayerArmorStandManipulate(PlayerArmorStandManipulateEvent event) {
-        event.setCancelled(true);
+        val player = event.getPlayer();
+        if (player.getGameMode() != GameMode.CREATIVE) event.setCancelled(true);
+    }
+
+
+    @Override
+    public Sprinkler deserialize(JsonElement json, Type type,
+                                 JsonDeserializationContext context) {
+        val jsonObject = json.getAsJsonObject();
+
+        val name = jsonObject.get("name").getAsString();
+        val localizedName = jsonObject.get("localizedName").getAsString();
+        val description = jsonObject.get("description").getAsString();
+        val price = jsonObject.get("price").getAsLong();
+        val count = jsonObject.get("count").getAsInt();
+        val radius = jsonObject.get("radius").getAsInt();
+        val power = jsonObject.get("power").getAsInt();
+        val rate = jsonObject.get("rate").getAsInt();
+        val badge = BadgeType.valueOf(
+                jsonObject.get("badge").getAsString());
+
+        return new Sprinkler(name, localizedName, description, price,
+                count, radius, power, rate, badge);
     }
 
     @RepeatingTask(period = 20)

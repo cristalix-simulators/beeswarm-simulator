@@ -83,4 +83,5 @@ public final class Lawnmower extends AbstractEntity {
         val vector = loc.clone().subtract(targetDoor).normalize().multiply(-speed).add(loc);
         entity.teleport(vector.getX(), vector.getY(), vector.getZ());
     }
+
 }

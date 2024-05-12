@@ -5,7 +5,7 @@ import com.google.inject.Singleton;
 import lombok.val;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.injection.Manager;
-import org.matswuuu.BeeSwarm;
+import org.matswuuu.BeeSwarmPlugin;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import org.reflections.Reflections;
 
@@ -15,7 +15,7 @@ import java.lang.reflect.InvocationTargetException;
 public class RepeatingTaskManager implements Manager {
 
     @Inject
-    public RepeatingTaskManager(BeeSwarm beeSwarm) {
+    public RepeatingTaskManager(BeeSwarmPlugin beeSwarm) {
         val reflections = new Reflections("org.matswuuu");
 
         for (val c : reflections.getTypesAnnotatedWith(RepeatingTask.class)) {

@@ -2,40 +2,36 @@
   {
     "name": "pouch",
     "localizedName": "beeswarm.item.shopitem.armor.bag.pouch.localizedname",
-    "description": "",
-    "wordDescription": "маленький мешочек",
+    "description": "маленький мешочек",
     "part": "BAG",
-    "shop": "noob_shop",
+    "shop": "noobshop",
     "price": 0,
     "capacity": 200
   },
   {
     "name": "jar",
     "localizedName": "beeswarm.item.shopitem.armor.bag.jar.localizedname",
-    "description": "",
-    "wordDescription": "прочная пластиковая банка. Вмещает в два раза больше, чем мешочек",
+    "description": "прочная пластиковая банка. Вмещает в два раза больше, чем мешочек",
     "part": "BAG",
-    "shop": "noob_shop",
+    "shop": "noobshop",
     "price": 650,
     "capacity": 750
   },
   {
     "name": "backpack",
     "localizedName": "beeswarm.item.shopitem.armor.bag.backpack.localizedname",
-    "description": "",
-    "wordDescription": "тяжелый рюкзак",
+    "description": "тяжелый рюкзак",
     "part": "BAG",
-    "shop": "noob_shop",
+    "shop": "noobshop",
     "price": 5500,
     "capacity": 3500
   },
   {
     "name": "canister",
     "localizedName": "beeswarm.item.shopitem.armor.bag.canister.localizedname",
-    "description": "",
-    "wordDescription": "высокотехнологичный контейнер, повышающий скорость конвертации",
+    "description": "высокотехнологичный контейнер, повышающий скорость конвертации",
     "part": "BAG",
-    "shop": "noob_shop",
+    "shop": "noobshop",
     "price": 14000,
     "capacity": 3500,
     "buffs": {

@@ -11,8 +11,9 @@ import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.event.shop.UserSingleShopBuyEvent;
 import org.matswuuu.event.structure.UserPressStructureEvent;
 import org.matswuuu.hive.SlotManager;
-import org.matswuuu.utils.GsonUtility;
+import org.matswuuu.user.User;
 import org.matswuuu.utils.AdvancedModTransfer;
+import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.Utils;
 
 @Singleton
@@ -43,8 +44,12 @@ public final class HiveSlotShopManager implements InitializableManager {
         }
 
         user.changeHoneyAmount(-price);
-        bees.put(amount, null);
-        slotManager.getSlotData(user, amount).send("bss:create_slot", user);
+        createSlot(user, amount);
+    }
+
+    public void createSlot(User user, int index) {
+        user.getBees().put(index, null);
+        slotManager.getSlotData(user, index).send("bss:create_slot", user);
     }
 
     @EventHandler

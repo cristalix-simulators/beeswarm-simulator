@@ -1,5 +1,8 @@
 package org.matswuuu.hive.bee.abilities.mark;
 
+import com.google.gson.JsonDeserializationContext;
+import com.google.gson.JsonDeserializer;
+import com.google.gson.JsonElement;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
@@ -13,19 +16,23 @@ import org.matswuuu.injection.Manager;
 import org.matswuuu.event.token.UserCollectTokenEvent;
 import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.user.Stats;
+import org.matswuuu.utils.annotations.GsonDeserializer;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import ru.cristalix.wada.Wada;
 import ru.cristalix.wada.module.zone.IQuadZone;
+import ru.cristalix.wada.module.zone.QuadZone;
 import ru.cristalix.wada.util.Color;
 
+import java.lang.reflect.Type;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
+@GsonDeserializer(clazz = Mark.class, files = {"mark"})
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
-public class MarkManager implements Manager {
+public class MarkManager implements Manager, JsonDeserializer<Mark> {
 
     Map<UUID, Map<IQuadZone, Double>> active = new HashMap<>();
     BeeManager beeManager;
@@ -37,8 +44,7 @@ public class MarkManager implements Manager {
         val user = event.getUser();
         val loc = event.getFlowerBlock().getBlock().getLocation();
 
-        val zoneManager = Wada.get().getZoneManager();
-        val zone = zoneManager.zoneBuilder()
+        val zone = QuadZone.builder()
                 .location(loc)
                 .whoCanView(user.getPlayer())
                 .color(Color.WHITE)
@@ -47,8 +53,7 @@ public class MarkManager implements Manager {
                     user.changeStats(Stats.POLLEN, state ? 0.5 : -0.5);
                 })
                 .build();
-
-        zoneManager.addZone(zone);
+        Wada.get().getZoneManager().addZone(zone);
 
         val duration = mark.getDuration() + beeManager.getAverage(user) * 0.1;
         val uuid = user.getUuid();
@@ -70,6 +75,18 @@ public class MarkManager implements Manager {
             zoneManager.removeZone(k);
 
         active.remove(uuid);
+    }
+
+    @Override
+    public Mark deserialize(JsonElement json, Type type,
+                            JsonDeserializationContext context) {
+        val jsonObject = json.getAsJsonObject();
+
+        val name = jsonObject.get("name").getAsString();
+        val localizedName = jsonObject.get("localizedName").getAsString();
+        val duration = jsonObject.get("duration").getAsDouble();
+
+        return new Mark(name, localizedName, duration);
     }
 
     @RepeatingTask(period = 20)

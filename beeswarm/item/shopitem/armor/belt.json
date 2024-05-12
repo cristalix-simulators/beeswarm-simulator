@@ -2,10 +2,9 @@
   {
     "name": "belt_pocket",
     "localizedName": "beeswarm.item.shopitem.armor.belt.beltpocket.localizedname",
-    "description": "",
-    "wordDescription": "крепится к талии, чтобы увеличить размер контейнера",
+    "description": "крепится к талии, чтобы увеличить размер контейнера",
     "part": "BELT",
-    "shop": "noob_shop",
+    "shop": "noobshop",
     "price": 14000,
     "capacity": 5000,
     "buffs": {
