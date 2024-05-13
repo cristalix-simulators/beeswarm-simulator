@@ -6,12 +6,12 @@ import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.Location;
-import org.bukkit.World;
 import org.bukkit.block.BlockFace;
 import org.bukkit.entity.Player;
 import org.matswuuu.utils.Utils;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 
 @FunctionalInterface
@@ -52,60 +52,54 @@ public interface Pattern {
         int radius = ((int) diameter - 1) / 2;
 
         val mid = player.getLocation().getBlock();
-        val loc1 = mid.getRelative(radius,-1, radius).getLocation();
-        val loc2 = mid.getRelative(-radius,-1, -radius).getLocation();
+        val loc1 = mid.getRelative(radius, -1, radius).getLocation();
+        val loc2 = mid.getRelative(-radius, -1, -radius).getLocation();
 
         val locs = Utils.getVolume(loc1, loc2);
 
         if (diameter - Math.floor(diameter) > 0) {
             radius += 1;
 
-            locs.add(mid.getRelative(radius,-1, 0).getLocation());
-            locs.add(mid.getRelative(-radius,-1, 0).getLocation());
-            locs.add(mid.getRelative(0,-1, radius).getLocation());
-            locs.add(mid.getRelative(0,-1, -radius).getLocation());
+            locs.add(mid.getRelative(radius, -1, 0).getLocation());
+            locs.add(mid.getRelative(-radius, -1, 0).getLocation());
+            locs.add(mid.getRelative(0, -1, radius).getLocation());
+            locs.add(mid.getRelative(0, -1, -radius).getLocation());
         }
 
         return locs;
     }
 
     private static List<Location> bubble(int patches, Player player) {
-        val locs = new ArrayList<Location>();
-
         val loc = player.getLocation();
-        World w = loc.getWorld();
+        val cx = loc.getBlockX();
+        val cy = loc.getBlockY();
+        val cz = loc.getBlockZ();
+        val world = loc.getWorld();
         val radius = 3;
+        val radiusSquared = radius * radius;
 
-        World world = loc.getWorld();
-        int X = loc.getBlockX();
-        int Y = loc.getBlockY() - 1;
-        int Z = loc.getBlockZ();
-        int radiusSquared = radius * radius;
+        val blocks = new HashSet<Location>();
+        for (var x = cx - radius; x <= cx + radius; x++)
+            for (var z = cz - radius; z <= cz + radius; z++)
+                if ((cx - x) * (cx - x) + (cz - z) * (cz - z) <= radiusSquared)
+                    blocks.add(new Location(world, x, cy, z));
 
-        for (int x = X - radius; x <= X + radius; x++) {
-            for (int z = Z - radius; z <= Z + radius; z++) {
-                if ((X - x) * (X - x) + (Z - z) * (Z - z) <= radiusSquared) {
-                    Location block = new Location(world, x, Y, z);
-                    locs.add(block);
-                }
-            }
+        val locs = new ArrayList<Location>();
+        for (val l : blocks) {
+            val x = l.getBlockX();
+            val y = l.getBlockY();
+            val z = l.getBlockZ();
+
+            val front = new Location(world, x + 1, y, z);
+            val back = new Location(world, x - 1, y, z);
+            val left = new Location(world, x, y, z + 1);
+            val right = new Location(world, x, y, z - 1);
+
+            if (!(blocks.contains(front) && blocks.contains(back) && blocks.contains(left) && blocks.contains(right)))
+                locs.add(l);
         }
 
-        val blocks = new ArrayList<Location>();
-        for(Location l : locs){
-            int x1 = l.getBlockX();
-            int y1 = l.getBlockY();
-            int z1 = l.getBlockZ();
-            Location front = new Location(w, x1 + 1, y1, z1);
-            Location back = new Location(w, x1 - 1, y1, z1);
-            Location left = new Location(w, x1, y1, z1 + 1);
-            Location right = new Location(w, x1, y1, z1 - 1);
-            if(!(blocks.contains(front) && blocks.contains(back) && blocks.contains(left) && blocks.contains(right))){
-                blocks.add(l);
-            }
-        }
-
-        return blocks;
+        return locs;
     }
 
     @Getter

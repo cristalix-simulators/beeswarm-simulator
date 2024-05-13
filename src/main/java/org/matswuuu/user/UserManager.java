@@ -37,8 +37,6 @@ import org.matswuuu.user.badge.BadgeManager;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.utils.annotations.RepeatingTask;
-import ru.cristalix.core.CoreApi;
-import ru.cristalix.core.p13n.BukkitP13nService;
 import ru.cristalix.core.permissions.IPermissionService;
 
 import java.util.*;

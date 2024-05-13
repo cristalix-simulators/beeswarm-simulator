@@ -16,8 +16,8 @@ public class Booster extends Structure {
 
     Field.FieldColor color;
 
-    public Booster(V3 loc, Field.FieldColor color) {
-        super(loc, 1, TimeUnit.HOURS);
+    public Booster(String world, V3 loc, Field.FieldColor color) {
+        super(world, loc, 1, TimeUnit.HOURS);
         this.color = color;
     }
 

@@ -7,11 +7,16 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.event.EventHandler;
+import org.matswuuu.field.Field;
+import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.item.craftable.usable.fieldboost.FieldBoostItem;
 import org.matswuuu.item.craftable.usable.fieldboost.FieldEffectManager;
 import org.matswuuu.event.structure.UserPressStructureEvent;
 import org.matswuuu.field.FieldManager;
+import org.matswuuu.structures.StructureManager;
+import org.matswuuu.structures.WorldManager;
+import org.matswuuu.structures.converter.InstantConverter;
 
 import java.util.HashMap;
 import java.util.Random;
@@ -19,10 +24,25 @@ import java.util.Random;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
-public class BoosterManager implements Manager {
+public class BoosterManager implements InitializableManager {
 
+    WorldManager worldManager;
+    StructureManager structureManager;
     FieldManager fieldManager;
     FieldEffectManager fieldEffectManager;
+
+    @Override
+    public void initialize() {
+        for (val world : worldManager.getWorlds().values()) {
+            val points = world.map().getBuildWorldState().getPoints().get("booster");
+
+            for (val point : points) {
+                val color = Field.FieldColor.valueOf(point.getTag().toUpperCase());
+                structureManager.addStructure(
+                        new Booster(world.worldName(), point.getV3(), color));
+            }
+        }
+    }
 
     @EventHandler
     public void onUserPressStructure(UserPressStructureEvent event) {
@@ -30,7 +50,7 @@ public class BoosterManager implements Manager {
         if (!(structure instanceof Booster booster)) return;
 
         val user = event.getUser();
-        user.setCooldown(structure.getKey());
+        user.setCooldown(structure.getUuid());
 
         val random = new Random();
         val fields = fieldManager.getFields().values().stream()

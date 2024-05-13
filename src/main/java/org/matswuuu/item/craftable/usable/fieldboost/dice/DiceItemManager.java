@@ -33,7 +33,7 @@ public final class DiceItemManager implements Manager, JsonDeserializer<DiceItem
     FieldEffectManager fieldEffectManager;
 
     @EventHandler
-    public void onUserActivatesUsableItem(UserActivateUsableItemEvent event) {
+    public void onUserActivateUsableItem(UserActivateUsableItemEvent event) {
         val item = event.getItem();
         if (!(item instanceof DiceItem diceItem)) return;
 

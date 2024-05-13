@@ -35,20 +35,18 @@ import ru.cristalix.core.map.MapService;
 import java.util.*;
 
 @Singleton
-@Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public final class WorldManager implements Manager {
 
     String type = "beeswarm";
+    @Getter
     Map<String, WorldData> worlds = new LinkedHashMap<>();
     Map<String, LoadedMap<World>> maps = new HashMap<>();
     GsonManager gsonManager;
-    StructureManager structureManager;
 
     @Inject
-    public WorldManager(GsonManager gsonManager, StructureManager structureManager) {
+    public WorldManager(GsonManager gsonManager) {
         this.gsonManager = gsonManager;
-        this.structureManager = structureManager;
 
         val api = CoreApi.get();
         api.registerService(IMapService.class, new MapService());
@@ -65,8 +63,6 @@ public final class WorldManager implements Manager {
             val world = deserialize(j);
             worlds.put(world.worldName(), world);
         }
-
-        AdvancedModTransfer.registerUserChannel("bss:structure_press", this::structurePress);
     }
 
     public WorldData getWorldData(String name) {
@@ -138,14 +134,14 @@ public final class WorldManager implements Manager {
 
     public void teleportToSpawn(Player player, World world) {
         val map = getWorldData(world).map();
-        val points = map.getBuildWorldState().getPoints().get("spawn");
-        if (points != null) {
-            val point = points.getFirst();
-            val v3 = point.getV3();
+        val point = map.getBuildWorldState().getPoints().get("spawn").getFirst();
+        val v3 = point.getV3();
+        val args = point.getTag().split("\\s+");
+        val yaw = Float.parseFloat(args[0]);
+        val pitch = Float.parseFloat(args[1]);
 
-            player.teleport(new Location(world, v3.getX() + 0.5, v3.getY(), v3.getZ() + 0.5,
-                    0, Float.parseFloat(point.getTag())));
-        }
+        player.teleport(new Location(
+                world, v3.getX() + 0.5, v3.getY(), v3.getZ() + 0.5, yaw, pitch));
     }
 
     public void teleportToSpawn(Player player, String worldName) {
@@ -168,46 +164,15 @@ public final class WorldManager implements Manager {
                 .orElse(null);
     }
 
-    public Structure getStructure(UUID uuid) {
-        for (val w : worlds.values()) {
-            val structures = w.structures();
-            if (structures.containsKey(uuid)) return structures.get(uuid);
-        }
-
-        return null;
-    }
-
-    private void loadStructures(User user) {
-        for (val e : worlds.entrySet()) {
-            val outData = new AdvancedModTransfer().writeString(e.getKey());
-
-            for (val e2 : e.getValue().structures().entrySet()) {
-                val k = e2.getKey();
-                val v = e2.getValue();
-
-                outData.writeUUID(k)
-                        .writeDouble(v.getX1())
-                        .writeDouble(v.getY1())
-                        .writeDouble(v.getZ1())
-                        .writeDouble(v.getX2())
-                        .writeDouble(v.getY2())
-                        .writeDouble(v.getZ2());
-            }
-
-            outData.send("bss:load_structures", user);
-        }
-    }
-
-    private void loadWorldsGui(User user) {
+    private void loadWorldsGui(Player player) {
         val outData = new AdvancedModTransfer();
-        val values = worlds.values();
 
-        for (val w : values)
+        for (val w : worlds.values())
             outData.writeString(w.worldName())
                     .writeString(w.worldName())
                     .writeString(w.localizedName());
 
-        outData.send("bss:load_worlds_gui", user);
+        outData.send("bss:load_worlds_gui", player);
     }
 
     public void unlockWorldsGui(User user) {
@@ -225,21 +190,6 @@ public final class WorldManager implements Manager {
         outData.send("bss:unlock_worlds", user);
     }
 
-    private void structurePress(User user, AdvancedModTransfer data) {
-        val uuid = data.readUUID();
-        val structure = getStructure(uuid);
-
-        val time = user.getCooldowns().get(structure.getKey());
-        if (time != null) {
-            if (time > System.currentTimeMillis() - structure.getCooldown()) {
-                Utils.sendMessage(user, "beeswarm.command.cooldown");
-                return;
-            }
-        }
-
-        new UserPressStructureEvent(user, structure).callEvent();
-    }
-
     @EventHandler(priority = EventPriority.LOWEST)
     public void onPlayerJoin(PlayerJoinEvent event) {
         val player = event.getPlayer();
@@ -249,8 +199,7 @@ public final class WorldManager implements Manager {
                 .writeString("start")
                 .send("bss:change_world", user);
 
-        loadStructures(user);
-        loadWorldsGui(user);
+        loadWorldsGui(player);
         unlockWorldsGui(user);
     }
 
@@ -274,11 +223,7 @@ public final class WorldManager implements Manager {
         val beesRequired = jsonObject.get("beesRequired").getAsInt();
         val map = maps.get(STR."\{type}_\{worldName}");
 
-        val structures = new HashMap<UUID, Structure>();
-        for (val e : map.getBuildWorldState().getPoints().entrySet())
-            structures.putAll(structureManager.createStructure(e));
-
-        return new WorldData(worldName, localizedName, beesRequired, structures, map);
+        return new WorldData(worldName, localizedName, beesRequired, map);
     }
 
 }

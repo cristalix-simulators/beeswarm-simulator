@@ -8,7 +8,6 @@ import java.util.*;
 public record WorldData(String worldName,
                         String localizedName,
                         int beesRequired,
-                        Map<UUID, Structure> structures,
                         LoadedMap<World> map) {
 
     public World getWorld() {

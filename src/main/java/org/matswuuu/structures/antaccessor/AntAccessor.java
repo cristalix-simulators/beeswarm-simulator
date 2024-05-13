@@ -7,8 +7,8 @@ import java.util.concurrent.TimeUnit;
 
 public class AntAccessor extends Structure {
 
-    public AntAccessor(V3 loc) {
-        super(loc, 20, TimeUnit.SECONDS);
+    public AntAccessor(String world, V3 loc) {
+        super(world, loc, 20, TimeUnit.SECONDS);
     }
 
 }

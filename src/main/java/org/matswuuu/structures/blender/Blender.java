@@ -7,8 +7,8 @@ import java.util.concurrent.TimeUnit;
 
 public class Blender extends Structure {
 
-    public Blender(V3 loc) {
-        super(loc, 5, TimeUnit.SECONDS);
+    public Blender(String world, V3 loc) {
+        super(world, loc, 5, TimeUnit.SECONDS);
     }
 
 }

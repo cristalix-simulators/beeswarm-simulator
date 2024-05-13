@@ -29,7 +29,9 @@ import org.matswuuu.item.amulet.AmuletManager;
 import org.matswuuu.mob.enemymob.EnemyMobManager;
 import org.matswuuu.mob.enemymob.ant.Ant;
 import org.matswuuu.mob.enemymob.ant.Lawnmower;
+import org.matswuuu.structures.StructureManager;
 import org.matswuuu.structures.WorldManager;
+import org.matswuuu.structures.booster.Booster;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.GsonUtility;
@@ -53,6 +55,7 @@ public class AntChallengeManager implements InitializableManager, JsonDeserializ
     Map<UUID, AntChallengeInfoContainer> active = new HashMap<>();
     GsonManager gsonManager;
     WorldManager worldManager;
+    StructureManager structureManager;
     ItemManager itemManager;
     FieldManager fieldManager;
     EnemyMobManager enemyMobManager;
@@ -63,8 +66,15 @@ public class AntChallengeManager implements InitializableManager, JsonDeserializ
 
     @Override
     public void initialize() {
-        antField = fieldManager.getField("ant");
+        for (val world : worldManager.getWorlds().values()) {
+            val points = world.map().getBuildWorldState().getPoints().get("booster");
 
+            for (val point : points)
+                structureManager.addStructure(
+                        new AntAccessor(world.worldName(), point.getV3()));
+        }
+
+        antField = fieldManager.getField("ant");
         gsonManager.loadCacheJson("mob/enemymob/ant.json");
 
         val configObject = GsonUtility.readJsonObject("challenge/ant/antChallenge.json");
@@ -98,8 +108,6 @@ public class AntChallengeManager implements InitializableManager, JsonDeserializ
     @EventHandler
     public void onPlayerJoin(PlayerJoinEvent event) {
         val player = event.getPlayer();
-        User user = player.getBungeePlayer();
-
         val field = fieldManager.getField("ant");
         val pos1 = field.getPos1();
         val pos2 = field.getPos2();
@@ -110,7 +118,7 @@ public class AntChallengeManager implements InitializableManager, JsonDeserializ
                 .writeDouble(pos2.getX())
                 .writeDouble(pos2.getZ())
                 .writeDouble(pos1.getY())
-                .send("bss:ant_field_load", user);
+                .send("bss:ant_field_load", player);
     }
 
     @EventHandler
@@ -129,7 +137,7 @@ public class AntChallengeManager implements InitializableManager, JsonDeserializ
 
         start(user);
 
-        user.setCooldown(structure.getKey());
+        user.setCooldown(structure.getUuid());
     }
 
     @EventHandler
@@ -344,12 +352,10 @@ public class AntChallengeManager implements InitializableManager, JsonDeserializ
 
         @Override
         public void run() {
-            for (val e : new HashMap<>(active).entrySet()) {
-                val container = e.getValue();
+            for (val e : new HashMap<>(active).entrySet())
                 new AdvancedModTransfer()
-                        .writeLong(container.getCollected())
+                        .writeLong(e.getValue().getCollected())
                         .send("bss:ant_update", Bukkit.getPlayer(e.getKey()));
-            }
         }
 
     }

@@ -2,9 +2,6 @@ package org.matswuuu.field;
 
 import lombok.*;
 import lombok.experimental.FieldDefaults;
-import lombok.experimental.NonFinal;
-import org.matswuuu.item.special.sprout.Sprout;
-import org.matswuuu.item.special.sprout.SproutData;
 import ru.cristalix.core.math.V3;
 
 import java.util.*;

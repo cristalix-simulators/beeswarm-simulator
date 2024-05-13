@@ -8,6 +8,9 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.event.EventHandler;
 import org.matswuuu.injection.InitializableManager;
+import org.matswuuu.structures.StructureManager;
+import org.matswuuu.structures.WorldManager;
+import org.matswuuu.structures.converter.InstantConverter;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.event.structure.UserPressStructureEvent;
@@ -26,11 +29,20 @@ import java.util.Map;
 public class BlenderManager implements InitializableManager {
 
     Map<User, BlenderItem> active = new HashMap<>();
+    WorldManager worldManager;
+    StructureManager structureManager;
     UserRepository userRepository;
     ItemManager itemManager;
 
     @Override
     public void initialize() {
+        for (val world : worldManager.getWorlds().values()) {
+            val points = world.map().getBuildWorldState().getPoints().get("blender");
+
+            for (val point : points)
+                structureManager.addStructure(new Blender(world.worldName(), point.getV3()));
+        }
+
         AdvancedModTransfer.registerUserChannel("bss:blender_new", this::craft);
         AdvancedModTransfer.registerUserChannel("bss:blender_stop", (u, _) -> stop(u));
         AdvancedModTransfer.registerUserChannel("bss:blender_end", (u, _) -> end(u));

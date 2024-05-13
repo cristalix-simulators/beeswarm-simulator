@@ -7,7 +7,9 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.event.EventHandler;
-import org.matswuuu.injection.Manager;
+import org.matswuuu.injection.InitializableManager;
+import org.matswuuu.structures.StructureManager;
+import org.matswuuu.structures.WorldManager;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.event.structure.UserPressStructureEvent;
@@ -18,10 +20,22 @@ import org.matswuuu.user.User;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
-public class InstantConverterManager implements Manager {
+public class InstantConverterManager implements InitializableManager {
 
+    WorldManager worldManager;
+    StructureManager structureManager;
     UserRepository userRepository;
     ItemManager itemManager;
+
+    @Override
+    public void initialize() {
+        for (val world : worldManager.getWorlds().values()) {
+            val points = world.map().getBuildWorldState().getPoints().get("converter");
+
+            for (val point : points)
+                structureManager.addStructure(new InstantConverter(world.worldName(), point.getV3()));
+        }
+    }
 
     @EventHandler
     public void onUserPressStructure(UserPressStructureEvent event) {
@@ -37,7 +51,7 @@ public class InstantConverterManager implements Manager {
         }
 
         if (convert(user)) {
-            user.setCooldown(instantConverter.getKey());
+            user.setCooldown(instantConverter.getUuid());
             userRepository.changeItemAmount(user, ticket, -1);
         }
     }

@@ -4,13 +4,10 @@ import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import org.bukkit.Location;
-import org.matswuuu.field.Field;
 import org.matswuuu.mob.enemymob.EnemyMob;
 import org.matswuuu.utils.ProbabilityMap;
 
 import java.util.Collection;
-import java.util.Map;
-import java.util.Set;
 
 @Setter
 @Getter

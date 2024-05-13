@@ -96,10 +96,8 @@ public class StructureManager implements InitializableManager {
     }
 
     public void loadStructures(AdvancedModTransfer data) {
-        val structures = new HashMap<UUID, AxisAlignedBB>();
-        val world = data.readString();
-
         while (data.isReadable()) {
+            val world = data.readString();
             val uuid = data.readUUID();
             val x1 = data.readDouble();
             val y1 = data.readDouble();
@@ -109,10 +107,9 @@ public class StructureManager implements InitializableManager {
             val z2 = data.readDouble();
 
             val aabb = AxisAlignedBB.of(x1, y1, z1, x2, y2, z2);
-            structures.put(uuid, aabb);
+            aabbs.computeIfAbsent(world, k -> new HashMap<>());
+            aabbs.get(world).put(uuid, aabb);
         }
-
-        aabbs.put(world, structures);
     }
 
     public void open() {

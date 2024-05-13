@@ -35,7 +35,7 @@ public final class CloudManager implements Manager, JsonDeserializer<CloudVial> 
     Map<UUID, Boolean> clouds = new HashMap<>();
 
     @EventHandler
-    public void onUserActivatesUsableItem(UserActivateUsableItemEvent event) {
+    public void onUserActivateUsableItem(UserActivateUsableItemEvent event) {
         if (!(event.getItem() instanceof CloudVial cloudVial)) return;
 
         val user = event.getUser();

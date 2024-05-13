@@ -6,26 +6,10 @@ import ru.cristalix.core.math.V3;
 
 import java.util.concurrent.TimeUnit;
 
-@Getter
 public class WindShrine extends Structure {
 
-    private WindShrine(V3 loc) {
-        super(loc, 1, TimeUnit.HOURS);
+    public WindShrine(String world, V3 loc) {
+        super(world, loc, 1, TimeUnit.HOURS);
     }
-
-//    @GsonDeserializer(clazz = WindShrine.class, files = {"windShrine"})
-//    public static class Deserializer implements JsonDeserializer<WindShrine> {
-//
-//        @Override
-//        public WindShrine deserialize(JsonElement json, Type type,
-//                                      JsonDeserializationContext context) {
-//            val jsonObject = json.getAsJsonObject();
-//
-//            int[] loc = context.deserialize(jsonObject.get("loc"), int[].class);
-//
-//            return new WindShrine(loc);
-//        }
-//
-//    }
 
 }

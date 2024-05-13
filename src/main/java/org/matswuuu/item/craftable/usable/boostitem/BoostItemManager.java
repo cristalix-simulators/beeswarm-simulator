@@ -94,7 +94,7 @@ public final class BoostItemManager implements InitializableManager, JsonDeseria
     }
 
     @EventHandler
-    public void onUserActivatesUsableItem(UserActivateUsableItemEvent event) {
+    public void onUserActivateUsableItem(UserActivateUsableItemEvent event) {
         if (!(event.getItem() instanceof BoostItem boostItem)) return;
 
         val user = event.getUser();

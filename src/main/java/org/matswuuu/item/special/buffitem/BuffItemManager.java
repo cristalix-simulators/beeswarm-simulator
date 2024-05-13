@@ -29,7 +29,7 @@ public final class BuffItemManager implements Manager, JsonDeserializer<BuffItem
     BoostItemManager boostItemManager;
 
     @EventHandler
-    public void onUserActivatesUsableItem(UserActivateUsableItemEvent event) {
+    public void onUserActivateUsableItem(UserActivateUsableItemEvent event) {
         if (!(event.getItem() instanceof BuffItem buffItem)) return;
 
         val user = event.getUser();

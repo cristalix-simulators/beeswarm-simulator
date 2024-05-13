@@ -5,30 +5,44 @@ import com.google.inject.Singleton;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 import lombok.val;
 import org.bukkit.event.EventHandler;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.event.shop.UserSingleShopBuyEvent;
 import org.matswuuu.event.structure.UserPressStructureEvent;
 import org.matswuuu.hive.SlotManager;
+import org.matswuuu.structures.StructureManager;
+import org.matswuuu.structures.WorldManager;
+import org.matswuuu.structures.converter.InstantConverter;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.Utils;
 
 @Singleton
-@FieldDefaults(level = AccessLevel.PRIVATE)
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
 public final class HiveSlotShopManager implements InitializableManager {
 
-    final SlotManager slotManager;
+    WorldManager worldManager;
+    StructureManager structureManager;
+    SlotManager slotManager;
 
+    @NonFinal
     long[] prices;
+    @NonFinal
+    SingleShop shop;
 
     @Override
     public void initialize() {
         val json = GsonUtility.readJsonObject("hive/hiveSlots.json");
         prices = GsonUtility.getGson(json.get("prices"), long[].class);
+
+        for (val world : worldManager.getWorlds().values()) {
+            val points = world.map().getBuildWorldState().getPoints().get("hiveslotshop").getFirst();
+            structureManager.addStructure(new InstantConverter(world.worldName(), point.getV3()));
+        }
     }
 
     @EventHandler

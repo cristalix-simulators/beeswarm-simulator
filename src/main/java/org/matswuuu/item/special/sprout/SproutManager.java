@@ -169,6 +169,7 @@ public final class SproutManager implements InitializableManager, JsonDeserializ
 
     private void sendWorldText(WorldText worldText) {
         val world = worldText.getLocation().getWorld();
+
         for (val p : Bukkit.getOnlinePlayers())
             if (p.getWorld().equals(world)) worldText.send(p);
     }

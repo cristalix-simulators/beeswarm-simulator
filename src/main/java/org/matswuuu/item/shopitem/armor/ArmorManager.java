@@ -27,17 +27,14 @@ import java.lang.reflect.Type;
 public class ArmorManager implements Manager, JsonDeserializer<ArmorItem> {
 
     @EventHandler
-    public void onUserEquipsShopItem(UserEquipShopItemEvent event) {
+    public void onUserEquipShopItem(UserEquipShopItemEvent event) {
         val item = event.getItem();
         if (!(item instanceof ArmorItem armor)) return;
 
         val user = event.getUser();
         unequip(item, user);
 
-        val equipment = user.getEquipment();
-        val part = item.getPart();
-        equipment.put(part, item);
-
+        user.getEquipment().put(item.getPart(), item);
         user.setCapacity(user.getCapacity() + armor.getCapacity());
 
         for (val e : armor.getStats().entrySet())
@@ -47,14 +44,12 @@ public class ArmorManager implements Manager, JsonDeserializer<ArmorItem> {
     private void unequip(ShopItem item, User user) {
         val equipment = user.getEquipment();
         val part = item.getPart();
-
         if (!equipment.containsKey(part)) return;
 
         val armor = (ArmorItem) equipment.get(part);
         user.setCapacity(user.getCapacity() - armor.getCapacity());
 
-        val entries = armor.getStats().entrySet();
-        for (val e : entries)
+        for (val e : armor.getStats().entrySet())
             user.changeStats(e.getKey(), -e.getValue());
     }
 

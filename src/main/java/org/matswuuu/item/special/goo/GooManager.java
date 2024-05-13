@@ -32,7 +32,7 @@ public final class GooManager implements Manager, JsonDeserializer<Gumdrops> {
     FieldManager fieldManager;
 
     @EventHandler
-    public void onUserActivatesUsableItem(UserActivateUsableItemEvent event) {
+    public void onUserActivateUsableItem(UserActivateUsableItemEvent event) {
         if (!(event.getItem() instanceof Gumdrops gumdrops)) return;
 
         val user = event.getUser();

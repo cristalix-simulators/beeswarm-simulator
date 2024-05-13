@@ -55,7 +55,7 @@ public final class JellyBeansManager implements InitializableManager, JsonDeseri
     }
 
     @EventHandler
-    public void onUserActivatesUsableItem(UserActivateUsableItemEvent event) {
+    public void onUserActivateUsableItem(UserActivateUsableItemEvent event) {
         if (!(event.getItem() instanceof JellyBeans jellyBeans)) return;
 
         val user = event.getUser();

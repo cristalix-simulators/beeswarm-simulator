@@ -1,6 +1,5 @@
 package org.matswuuu;
 
-import com.google.common.collect.ImmutableMap;
 import lombok.val;
 import me.func.mod.Anime;
 import me.func.mod.Kit;

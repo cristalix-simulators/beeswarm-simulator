@@ -11,7 +11,8 @@ import java.util.concurrent.TimeUnit;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public abstract class Structure {
 
-    UUID key = UUID.randomUUID();
+    UUID uuid = UUID.randomUUID();
+    String world;
     double x1;
     double y1;
     double z1;
@@ -22,7 +23,8 @@ public abstract class Structure {
 
     long cooldown;
 
-    protected Structure(V3 loc, long cooldown, TimeUnit timeUnit) {
+    protected Structure(String world, V3 loc, long cooldown, TimeUnit timeUnit) {
+        this.world = world;
         this.x1 = loc.getX();
         this.y1 = loc.getY();
         this.z1 = loc.getZ();
