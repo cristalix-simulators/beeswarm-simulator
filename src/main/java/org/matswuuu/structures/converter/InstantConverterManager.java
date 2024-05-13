@@ -31,6 +31,7 @@ public class InstantConverterManager implements InitializableManager {
     public void initialize() {
         for (val world : worldManager.getWorlds().values()) {
             val points = world.map().getBuildWorldState().getPoints().get("converter");
+            if (points == null) continue;
 
             for (val point : points)
                 structureManager.addStructure(new InstantConverter(world.worldName(), point.getV3()));

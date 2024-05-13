@@ -50,7 +50,7 @@ public abstract class ShopItem extends AbstractItem {
 
         val lore = new LinkedList<String>();
         for (val s : stats.entrySet())
-            lore.add(STR."§7\{s.getKey().getName()} §c\{s.getValue() * 100}%\n");
+            lore.add(STR."\{s.getKey().getName()} §c\{s.getValue() * 100}%\n");
 
         val nbt = new NBTTagCompound();
         nbt.setString("beeswarm", name);

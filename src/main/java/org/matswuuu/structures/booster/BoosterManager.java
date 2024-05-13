@@ -35,6 +35,7 @@ public class BoosterManager implements InitializableManager {
     public void initialize() {
         for (val world : worldManager.getWorlds().values()) {
             val points = world.map().getBuildWorldState().getPoints().get("booster");
+            if (points == null) continue;
 
             for (val point : points) {
                 val color = Field.FieldColor.valueOf(point.getTag().toUpperCase());

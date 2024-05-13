@@ -67,7 +67,8 @@ public class AntChallengeManager implements InitializableManager, JsonDeserializ
     @Override
     public void initialize() {
         for (val world : worldManager.getWorlds().values()) {
-            val points = world.map().getBuildWorldState().getPoints().get("booster");
+            val points = world.map().getBuildWorldState().getPoints().get("antaccessor");
+            if (points == null) continue;
 
             for (val point : points)
                 structureManager.addStructure(

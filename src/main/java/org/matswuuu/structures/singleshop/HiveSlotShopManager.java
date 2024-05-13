@@ -36,13 +36,22 @@ public final class HiveSlotShopManager implements InitializableManager {
 
     @Override
     public void initialize() {
-        val json = GsonUtility.readJsonObject("hive/hiveSlots.json");
+        val json = GsonUtility.readJsonObject("structures/singleshop/hiveSlotShop.json");
         prices = GsonUtility.getGson(json.get("prices"), long[].class);
 
-        for (val world : worldManager.getWorlds().values()) {
-            val points = world.map().getBuildWorldState().getPoints().get("hiveslotshop").getFirst();
-            structureManager.addStructure(new InstantConverter(world.worldName(), point.getV3()));
-        }
+        val pair = worldManager.getPointAndWorld("hiveslotshop");
+        val world = pair.getFirst();
+        val point = pair.getSecond();
+
+        shop = SingleShop.builder()
+                .world(world.worldName())
+                .loc(point.getV3())
+                .name("hiveslotshop")
+                .title()
+                .description()
+                .build();
+
+        structureManager.addStructure(shop);
     }
 
     @EventHandler
@@ -68,7 +77,7 @@ public final class HiveSlotShopManager implements InitializableManager {
 
     @EventHandler
     public void onUserPressStructure(UserPressStructureEvent event) {
-        if (!(event.getStructure() instanceof SingleShop shop)) return;
+        if (!(event.getStructure().equals(shop))) return;
 
         val user = event.getUser();
         val amount = user.getBees().size();

@@ -152,6 +152,7 @@ public class ToolManager implements InitializableManager, JsonDeserializer<Tool>
                 if (last < current - cooldown) {
                     new AdvancedModTransfer().send("bss:mouse_click", player);
                     dig(user);
+
                     active.put(uuid, new Pair<>(current, true));
                 }
             }

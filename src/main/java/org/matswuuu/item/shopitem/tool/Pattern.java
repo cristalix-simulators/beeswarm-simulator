@@ -72,7 +72,7 @@ public interface Pattern {
     private static List<Location> bubble(int patches, Player player) {
         val loc = player.getLocation();
         val cx = loc.getBlockX();
-        val cy = loc.getBlockY();
+        val cy = loc.getBlockY() - 1;
         val cz = loc.getBlockZ();
         val world = loc.getWorld();
         val radius = 3;

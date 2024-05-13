@@ -38,6 +38,7 @@ public class BlenderManager implements InitializableManager {
     public void initialize() {
         for (val world : worldManager.getWorlds().values()) {
             val points = world.map().getBuildWorldState().getPoints().get("blender");
+            if (points == null) continue;
 
             for (val point : points)
                 structureManager.addStructure(new Blender(world.worldName(), point.getV3()));

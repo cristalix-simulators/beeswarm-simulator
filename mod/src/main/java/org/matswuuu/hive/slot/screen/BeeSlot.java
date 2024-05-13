@@ -53,7 +53,7 @@ public class BeeSlot extends GuiScreen {
                    Map<String, Object> description) {
         val beeRarity = BeeRarity.valueOf(rarity);
 
-        val beeNameText = (Text) new Text(beeRarity.getTextColor() + localizedName)
+        val beeNameText = (Text) new Text(localizedName)
                 .setScale(new V3(1.4, 1.4))
                 .setPos(new V3(0, -65))
                 .setOriginAndAlign(Relative.TOP_LEFT);

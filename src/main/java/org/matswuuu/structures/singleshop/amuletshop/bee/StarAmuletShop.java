@@ -16,7 +16,7 @@ public final class StarAmuletShop extends Structure {
     int giftedBeesRequired;
 
     public StarAmuletShop(V3 loc, String item, int giftedBeesRequired) {
-        super(loc, 5, TimeUnit.SECONDS);
+        super("", loc, 5, TimeUnit.SECONDS);
         this.item = item;
         this.giftedBeesRequired = giftedBeesRequired;
     }

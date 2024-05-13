@@ -137,8 +137,8 @@ public final class WorldManager implements Manager {
         val point = map.getBuildWorldState().getPoints().get("spawn").getFirst();
         val v3 = point.getV3();
         val args = point.getTag().split("\\s+");
-        val yaw = Float.parseFloat(args[0]);
-        val pitch = Float.parseFloat(args[1]);
+        val yaw = args.length >= 1 ? Float.parseFloat(args[0]) : 0;
+        val pitch = args.length >= 2 ? Float.parseFloat(args[1]) : 0;
 
         player.teleport(new Location(
                 world, v3.getX() + 0.5, v3.getY(), v3.getZ() + 0.5, yaw, pitch));

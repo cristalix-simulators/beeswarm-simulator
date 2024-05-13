@@ -16,7 +16,7 @@ public final class AmuletShop extends Structure {
     int amount;
 
     public AmuletShop(V3 loc, String item, String priceItem, int amount) {
-        super(loc, 5, TimeUnit.SECONDS);
+        super("", loc, 5, TimeUnit.SECONDS);
         this.item = item;
         this.priceItem = priceItem;
         this.amount = amount;
