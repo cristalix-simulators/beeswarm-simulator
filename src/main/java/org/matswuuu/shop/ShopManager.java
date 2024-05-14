@@ -10,13 +10,14 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.entity.Player;
+import org.matswuuu.event.shop.UserBuyShopItemEvent;
 import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.user.UserRepository;
-import org.matswuuu.utils.AdvancedModTransfer;
-import org.matswuuu.event.item.UserEquipShopItemEvent;
-import org.matswuuu.item.ItemManager;
+import org.matswuuu.item.AbstractItem;
 import org.matswuuu.item.shopitem.ShopItem;
+import org.matswuuu.utils.AdvancedModTransfer;
+import org.matswuuu.item.ItemManager;
+import org.matswuuu.item.shopitem.AbstractShopItem;
 import org.matswuuu.structures.WorldManager;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.Utils;
@@ -36,7 +37,6 @@ public final class ShopManager implements InitializableManager, JsonDeserializer
     Map<String, Shop> shops = new HashMap<>();
     GsonManager gsonManager;
     WorldManager worldManager;
-    UserRepository userRepository;
     ItemManager itemManager;
 
     @Override
@@ -74,11 +74,13 @@ public final class ShopManager implements InitializableManager, JsonDeserializer
 
         val outData = new AdvancedModTransfer().writeString(shop.name());
 
-        for (val i : shop.items())
-            outData.writeInt(itemManager.getIndex(i))
-                    .writeString(i.getLocalizedName())
-                    .writeString(Utils.formatNumber(i.getPrice()))
+        for (val i : shop.items()) {
+            val abstractItem = (AbstractItem) i;
+            outData.writeInt(itemManager.getIndex(abstractItem))
+                    .writeString(abstractItem.getLocalizedName())
+                    .writeLong(i.getPrice())
                     .writeItem(i.getItemStack());
+        }
 
         outData.send("bss:shop_preview_open", player);
     }
@@ -88,7 +90,7 @@ public final class ShopManager implements InitializableManager, JsonDeserializer
         val itemIndex = data.readInt();
         val childIndex = data.readInt();
 
-        val item = (ShopItem) itemManager.getItem(itemIndex);
+        val item = (AbstractShopItem) itemManager.getItem(itemIndex);
         val purchased = user.getItems().containsKey(item);
 
         val outData = new AdvancedModTransfer()
@@ -121,43 +123,9 @@ public final class ShopManager implements InitializableManager, JsonDeserializer
 
     public void buy(User user, AdvancedModTransfer data) {
         val index = data.readInt();
-        val shopItem = (ShopItem) itemManager.getItem(index);
-        val price = shopItem.getPrice();
-        val shopCost = shopItem.getShopCost();
+        val item = itemManager.getItem(index);
 
-        val items = user.getItems();
-
-        if (items.containsKey(shopItem)) {
-            new UserEquipShopItemEvent(user, shopItem).callEvent();
-
-            Utils.sendMessage(user, "beeswarm.shop.playerquipeditem");
-            return;
-        }
-
-        if (user.getHoney() < price) {
-            Utils.sendMessage(user, "beeswarm.shop.notenoughhoney");
-            return;
-        }
-
-        for (val entry : shopCost.entrySet()) {
-            val item = itemManager.getItem(entry.getKey());
-            val amount = entry.getValue();
-
-            if (!items.containsKey(item) || (items.get(item) < amount)) {
-                Utils.sendMessage(user, "beeswarm.singleshop.notenoughitems");
-                return;
-            }
-        }
-
-        Utils.sendMessage(user, "beeswarm.singleshop.success");
-
-        user.setHoney(user.getHoney() - price);
-        for (val e : shopCost.entrySet())
-            userRepository.changeItemAmount(user, itemManager.getItem(e.getKey()), e.getValue());
-
-        user.getItems().put(shopItem, 1);
-
-        new UserEquipShopItemEvent(user, shopItem).callEvent();
+        new UserBuyShopItemEvent(user, (ShopItem) item);
     }
 
     @Override

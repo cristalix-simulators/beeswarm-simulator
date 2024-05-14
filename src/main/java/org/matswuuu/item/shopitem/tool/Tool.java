@@ -5,7 +5,7 @@ import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import org.matswuuu.field.Field;
 import org.matswuuu.user.Equipment;
-import org.matswuuu.item.shopitem.ShopItem;
+import org.matswuuu.item.shopitem.AbstractShopItem;
 import org.matswuuu.user.Stats;
 
 
@@ -13,7 +13,7 @@ import java.util.*;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class Tool extends ShopItem {
+public class Tool extends AbstractShopItem {
 
     int patches;
     int pollen;

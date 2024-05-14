@@ -120,6 +120,25 @@ public final class AmuletManager implements InitializableManager, JsonDeserializ
             user.changeStats(e.getKey(), e.getValue() * m);
     }
 
+    public Map<Stats, Double> deserializeBuffs(JsonElement json) {
+        val jsonObject = json.getAsJsonObject();
+        val originaList = jsonObject.entrySet().stream().toList();
+        val buffList = originaList.subList(0, originaList.size() / 2);
+
+        val random = new Random();
+        val map = new EnumMap<Stats, Double>(Stats.class);
+        for (val e : buffList) {
+            val stats = Stats.valueOf(e.getKey());
+            val obj = e.getValue().getAsJsonObject();
+            val min = obj.get("min").getAsDouble();
+            val max = obj.get("max").getAsDouble();
+
+            map.put(stats, random.nextDouble(min, max));
+        }
+
+        return map;
+    }
+
     @Override
     public Amulet deserialize(JsonElement json, Type type,
                               JsonDeserializationContext context) {
@@ -128,37 +147,10 @@ public final class AmuletManager implements InitializableManager, JsonDeserializ
         val name = jsonObject.get("name").getAsString();
         val localizedName = jsonObject.get("localizedName").getAsString();
         val description = jsonObject.get("description").getAsString();
-
         val amuletType = jsonObject.get("type").getAsString();
-        Map<Stats, double[]> possibleGuaranteedBuffs = GsonUtility.getGsonMap(jsonObject.get("guaranteedBuffs"),
-                new TypeToken<EnumMap<Stats, double[]>>(){}.getType());
-        Map<Stats, double[]> possibleBuffs = GsonUtility.getGsonMap(jsonObject.get("buffs"),
-                new TypeToken<EnumMap<Stats, double[]>>(){}.getType());
 
-        val buffs = new EnumMap<Stats, Double>(Stats.class);
-        val random = new Random();
-
-        for (val e : possibleGuaranteedBuffs.entrySet()) {
-            val bounds = e.getValue();
-            val b1 = bounds[0];
-            val b2 = bounds[1];
-
-            buffs.put(e.getKey(), b1 + Math.floor(random.nextDouble(b2) * 100) / 100);
-        }
-
-        val entries2 = new ArrayList<>(possibleBuffs.entrySet());
-        Collections.shuffle(entries2);
-        val amount = entries2.size() / 2;
-
-        for (int i = 0; i < amount; i++) {
-            val e = entries2.get(i);
-
-            val bounds = e.getValue();
-            val b1 = bounds[0];
-            val b2 = bounds[1];
-
-            buffs.put(e.getKey(), b1 + Math.floor(random.nextDouble(b2) * 100) / 100);
-        }
+        val buffs = deserializeBuffs(jsonObject.get("guaranteedBuffs"));
+        buffs.putAll(deserializeBuffs(jsonObject.get("possibleBuffs")));
 
         return new Amulet(name, localizedName, description, amuletType, buffs);
     }

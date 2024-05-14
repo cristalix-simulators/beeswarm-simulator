@@ -77,7 +77,7 @@ public class InventoryScreen extends GuiScreen {
     }
 
     private AbstractElement createItemRect(InventoryItem item) {
-        val text = new Text(Utils.format(item.getAmount()))
+        val text = new Text(Utils.formatNumber(item.getAmount()))
                 .setOriginAndAlign(Relative.CENTER);
 
         val textRectangle = new CarvedRectangle(2, 0)

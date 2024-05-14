@@ -61,7 +61,7 @@ public class BeeSlot extends GuiScreen {
         val levelText = (Text) new Text("Уровень " + level)
                 .setPos(new V3(0, -25))
                 .setOriginAndAlign(Relative.TOP_LEFT);
-        val bondText = (Text) new Text("§8" + Utils.format(bond) + "/" + Utils.format(nextBond))
+        val bondText = (Text) new Text("§8" + Utils.formatNumber(bond) + "/" + Utils.formatNumber(nextBond))
                 .setPos(new V3(0, -25))
                 .setOriginAndAlign(Relative.TOP_RIGHT);
 

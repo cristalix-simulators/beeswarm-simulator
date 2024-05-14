@@ -101,7 +101,7 @@ public class Badge extends CarvedRectangle {
         if (state != Quest.State.IN_PROGRESS) return;
 
         val required = requirementValues[current];
-        progressBar.setText(Utils.format(Math.min(completed, required)) + "/" + Utils.format(required))
+        progressBar.setText(Utils.formatNumber(Math.min(completed, required)) + "/" + Utils.formatNumber(required))
                 .setProgress(completed / required);
 
         if (completed >= required) {

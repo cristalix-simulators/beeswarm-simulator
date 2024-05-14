@@ -15,7 +15,7 @@ import org.bukkit.event.player.PlayerJoinEvent;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.event.item.UserEquipShopItemEvent;
 import org.matswuuu.item.ItemManager;
-import org.matswuuu.item.shopitem.ShopItem;
+import org.matswuuu.item.shopitem.AbstractShopItem;
 import org.matswuuu.structures.WorldManager;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.AdvancedModTransfer;
@@ -62,7 +62,7 @@ public class GuideManager implements InitializableManager {
 
             val items = user.getItems();
             for (val i : kitStart) {
-                val item = (ShopItem) itemManager.getItem(i);
+                val item = (AbstractShopItem) itemManager.getItem(i);
 
                 items.put(item, 1);
                 new UserEquipShopItemEvent(user, item).callEvent();
@@ -129,7 +129,7 @@ public class GuideManager implements InitializableManager {
 
         val items = user.getItems();
         for (val i : kitStart) {
-            val item = (ShopItem) itemManager.getItem(i);
+            val item = (AbstractShopItem) itemManager.getItem(i);
 
             items.put(item, 1);
             new UserEquipShopItemEvent(user, item).callEvent();

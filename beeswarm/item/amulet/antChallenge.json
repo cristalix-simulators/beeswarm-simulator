@@ -5,12 +5,24 @@
     "description": "",
     "type": "ANT",
     "guaranteedBuffs": {
-      "CONVERT_RATE": [ 0.15, 0.33 ]
+      "CONVERT_RATE": {
+        "min": 0.15,
+        "max": 0.33
+      }
     },
     "buffs": {
-      "RED_POLLEN": [ 0.01, 0.05 ],
-      "BLUE_POLLEN": [ 0.01, 0.05 ],
-      "WHITE_POLLEN": [ 0.01, 0.05 ]
+      "RED_POLLEN": {
+        "min": 0.01,
+        "max": 0.05
+      },
+      "BLUE_POLLEN": {
+        "min": 0.01,
+        "max": 0.05
+      },
+      "WHITE_POLLEN": {
+        "min": 0.01,
+        "max": 0.05
+      }
     }
   },
   {
@@ -19,15 +31,36 @@
     "description": "",
     "type": "ANT",
     "guaranteedBuffs": {
-      "CONVERT_RATE": [ 0.41, 0.59 ]
+      "CONVERT_RATE": {
+        "min": 0.41,
+        "max": 0.59
+      }
     },
     "buffs": {
-      "RED_POLLEN": [ 0.01, 0.05 ],
-      "BLUE_POLLEN": [ 0.01, 0.05 ],
-      "WHITE_POLLEN": [ 0.01, 0.05 ],
-      "CRITICAL_CHANCE": [ 0.01, 0.01 ],
-      "CRITICAL_POWER": [ 0.05, 0.09 ],
-      "MOVE_SPEED": [ 1.0, 1.0 ]
+      "RED_POLLEN": {
+        "min": 0.01,
+        "max": 0.05
+      },
+      "BLUE_POLLEN": {
+        "min": 0.01,
+        "max": 0.05
+      },
+      "WHITE_POLLEN": {
+        "min": 0.01,
+        "max": 0.05
+      },
+      "CRITICAL_CHANCE": {
+        "min": 0.01,
+        "max": 0.01
+      },
+      "CRITICAL_POWER": {
+        "min": 0.05,
+        "max": 0.09
+      },
+      "MOVE_SPEED": {
+        "min": 1,
+        "max": 1
+      }
     }
   },
   {
@@ -36,15 +69,36 @@
     "description": "",
     "type": "ANT",
     "guaranteedBuffs": {
-      "CONVERT_RATE": [ 0.61, 0.77 ]
+      "CONVERT_RATE": {
+        "min": 0.61,
+        "max": 0.77
+      }
     },
     "buffs": {
-      "RED_POLLEN": [ 0.1, 0.15 ],
-      "BLUE_POLLEN": [ 0.1, 0.15 ],
-      "WHITE_POLLEN": [ 0.1, 0.15 ],
-      "CRITICAL_CHANCE": [ 0.01, 0.02 ],
-      "CRITICAL_POWER": [ 0.14, 0.21 ],
-      "MOVE_SPEED": [ 1.0, 2.0 ]
+      "RED_POLLEN": {
+        "min": 0.05,
+        "max": 0.15
+      },
+      "BLUE_POLLEN": {
+        "min": 0.05,
+        "max": 0.15
+      },
+      "WHITE_POLLEN": {
+        "min": 0.05,
+        "max": 0.15
+      },
+      "CRITICAL_CHANCE": {
+        "min": 0.01,
+        "max": 0.02
+      },
+      "CRITICAL_POWER": {
+        "min": 0.14,
+        "max": 0.21
+      },
+      "MOVE_SPEED": {
+        "min": 1,
+        "max": 2
+      }
     }
   },
   {
@@ -53,16 +107,40 @@
     "description": "",
     "type": "ANT",
     "guaranteedBuffs": {
-      "CONVERT_RATE": [ 0.8, 1.0 ]
+      "CONVERT_RATE": {
+        "min": 0.8,
+        "max": 1
+      }
     },
     "buffs": {
-      "RED_POLLEN": [ 0.15, 0.25 ],
-      "BLUE_POLLEN": [ 0.15, 0.25 ],
-      "WHITE_POLLEN": [ 0.15, 0.25 ],
-      "CRITICAL_CHANCE": [ 0.01, 0.03 ],
-      "CRITICAL_POWER": [ 0.27, 0.5 ],
-      "MOVE_SPEED": [ 2.0, 3.0 ],
-      "BEE_ATTACK": [ 1.0, 1.0 ]
+      "RED_POLLEN": {
+        "min": 0.15,
+        "max": 0.25
+      },
+      "BLUE_POLLEN": {
+        "min": 0.15,
+        "max": 0.25
+      },
+      "WHITE_POLLEN": {
+        "min": 0.15,
+        "max": 0.25
+      },
+      "CRITICAL_CHANCE": {
+        "min": 0.01,
+        "max": 0.03
+      },
+      "CRITICAL_POWER": {
+        "min": 0.27,
+        "max": 0.5
+      },
+      "MOVE_SPEED": {
+        "min": 2,
+        "max": 3
+      },
+      "BEE_ATTACK": {
+        "min": 0.15,
+        "max": 0.25
+      }
     }
   },
   {
@@ -71,17 +149,44 @@
     "description": "",
     "type": "ANT",
     "guaranteedBuffs": {
-      "CONVERT_RATE": [ 0.91, 1.1 ]
+      "CONVERT_RATE": {
+        "min": 0.91,
+        "max": 1.1
+      }
     },
     "buffs": {
-      "RED_POLLEN": [ 0.2, 0.30 ],
-      "BLUE_POLLEN": [ 0.2, 0.30 ],
-      "WHITE_POLLEN": [ 0.2, 0.30 ],
-      "CRITICAL_CHANCE": [ 0.02, 0.03 ],
-      "CRITICAL_POWER": [ 0.35, 0.5 ],
-      "MOVE_SPEED": [ 2.0, 3.0 ],
-      "BEE_ATTACK": [ 1.0, 1.0 ],
-      "POLLEN": [ 0.01, 0.05 ]
+      "RED_POLLEN": {
+        "min": 0.2,
+        "max": 0.3
+      },
+      "BLUE_POLLEN": {
+        "min": 0.2,
+        "max": 0.3
+      },
+      "WHITE_POLLEN": {
+        "min": 0.2,
+        "max": 0.3
+      },
+      "CRITICAL_CHANCE": {
+        "min": 0.02,
+        "max": 0.03
+      },
+      "CRITICAL_POWER": {
+        "min": 0.35,
+        "max": 0.5
+      },
+      "MOVE_SPEED": {
+        "min": 2,
+        "max": 3
+      },
+      "BEE_ATTACK": {
+        "min": 0.20,
+        "max": 0.35
+      },
+      "POLLEN": {
+        "min": 0.01,
+        "max": 0.05
+      }
     }
   }
 ]

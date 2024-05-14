@@ -4,7 +4,7 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import org.matswuuu.user.Equipment;
-import org.matswuuu.item.shopitem.ShopItem;
+import org.matswuuu.item.shopitem.AbstractShopItem;
 import org.matswuuu.user.Stats;
 
 import java.util.Map;
@@ -12,7 +12,7 @@ import java.util.Map;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
-public class ArmorItem extends ShopItem {
+public class ArmorItem extends AbstractShopItem {
 
     long capacity;
 

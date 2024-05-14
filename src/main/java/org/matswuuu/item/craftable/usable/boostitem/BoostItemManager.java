@@ -50,7 +50,7 @@ public final class BoostItemManager implements InitializableManager, JsonDeseria
         val name = effect.getEffectName();
 
         effects.computeIfPresent(name, (_, v) -> update(user, v));
-        effects.computeIfAbsent(name, _ -> update(user, new EffectContainer(effect)));
+        effects.putIfAbsent(name, update(user, new EffectContainer(effect)));
 
         val amount = effects.get(name).getAmount();
         val duration = effect.getDuration();

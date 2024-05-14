@@ -25,7 +25,7 @@ public class Utils {
     }};
     private final GuiScreen waitingScreen = new WaitingScreen();
 
-    public String format(double v) {
+    public String formatNumber(double v) {
         val value = (long) v;
         if (value < 1_000) return String.valueOf(value);
 

@@ -67,7 +67,7 @@ public class SprinklerManager implements InitializableManager, JsonDeserializer<
         }
 
         val sprinklers = active.get(sprinkler);
-        sprinklers.computeIfAbsent(uuid, _ -> new ArrayList<>());
+        sprinklers.putIfAbsent(uuid, new ArrayList<>());
         val list = sprinklers.get(uuid);
 
         for (val data : list) {

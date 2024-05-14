@@ -57,7 +57,7 @@ public class MarkManager implements Manager, JsonDeserializer<Mark> {
 
         val duration = mark.getDuration() + beeManager.getAverage(user) * 0.1;
         val uuid = user.getUuid();
-        active.computeIfAbsent(uuid, _ -> new HashMap<>());
+        active.putIfAbsent(uuid, new HashMap<>());
         active.computeIfPresent(uuid, (_, v) -> {
             v.put(zone, System.currentTimeMillis() + duration * 1_000);
             return v;

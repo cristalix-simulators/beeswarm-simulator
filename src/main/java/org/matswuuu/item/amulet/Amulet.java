@@ -10,7 +10,7 @@ import java.util.*;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public final class Amulet extends AbstractItem {
+public class Amulet extends AbstractItem {
 
     String amuletType;
     Map<Stats, Double> buffs;

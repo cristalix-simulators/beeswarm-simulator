@@ -7,6 +7,7 @@ import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.shop.data.Shop;
 import org.matswuuu.shop.data.ShopItem;
 import org.matswuuu.utils.AdvancedModTransfer;
+import org.matswuuu.utils.Utils;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -42,10 +43,10 @@ public class ShopManager implements InitializableManager {
         while (data.isReadable()) {
             val index = data.readInt();
             val localizedName = data.readString();
-            val price = data.readString();
+            val price = data.readLong();
             val itemStack = data.readItem();
 
-            shop.addPreviewItem(index, localizedName, price, itemStack);
+            shop.addPreviewItem(index, localizedName, Utils.formatNumber(price), itemStack);
         }
 
         shop.openPreviewScreen();

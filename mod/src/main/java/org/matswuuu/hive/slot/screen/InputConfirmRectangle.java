@@ -30,7 +30,7 @@ public class InputConfirmRectangle extends Rectangle {
                 .setSize(new V3(35, 35))
                 .setOriginAndAlign(Relative.RIGHT);
 
-        input.setPlaceHolder("Количество §c(" + Utils.format(total) + ")").setEnabled(true);
+        input.setPlaceHolder("Количество §c(" + Utils.formatNumber(total) + ")").setEnabled(true);
         input.onTextChange((e, text) -> {
             val empty = text.isEmpty();
             if (text.startsWith("0")) e.setText("1");

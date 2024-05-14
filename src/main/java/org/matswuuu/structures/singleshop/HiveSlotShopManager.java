@@ -39,16 +39,17 @@ public final class HiveSlotShopManager implements InitializableManager {
         val json = GsonUtility.readJsonObject("structures/singleshop/hiveSlotShop.json");
         prices = GsonUtility.getGson(json.get("prices"), long[].class);
 
-        val pair = worldManager.getPointAndWorld("hiveslotshop");
+        val name = json.get("name").getAsString();
+        val pair = worldManager.getPointAndWorld(name);
         val world = pair.getFirst();
         val point = pair.getSecond();
 
         shop = SingleShop.builder()
                 .world(world.worldName())
                 .loc(point.getV3())
-                .name("hiveslotshop")
-                .title()
-                .description()
+                .name(name)
+                .title(json.get("title").getAsString())
+                .description(json.get("description").getAsString())
                 .build();
 
         structureManager.addStructure(shop);
@@ -91,7 +92,6 @@ public final class HiveSlotShopManager implements InitializableManager {
                 .writeString(shop.getName())
                 .writeString(shop.getTitle())
                 .writeString(shop.getDescription())
-                .writeString(shop.getImageUrl())
                 .writeString(Utils.formatNumber(prices[index]))
                 .send("bss:singleshop_open", user);
     }

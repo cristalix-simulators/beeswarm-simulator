@@ -107,7 +107,7 @@ public class StructureManager implements InitializableManager {
             val z2 = data.readDouble();
 
             val aabb = AxisAlignedBB.of(x1, y1, z1, x2, y2, z2);
-            aabbs.computeIfAbsent(world, k -> new HashMap<>());
+            aabbs.putIfAbsent(world, new HashMap<>());
             aabbs.get(world).put(uuid, aabb);
         }
     }

@@ -5,14 +5,14 @@ import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import org.matswuuu.user.Equipment;
 import org.matswuuu.user.badge.BadgeType;
-import org.matswuuu.item.shopitem.ShopItem;
+import org.matswuuu.item.shopitem.AbstractShopItem;
 import org.matswuuu.user.Stats;
 
 import java.util.*;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class Sprinkler extends ShopItem {
+public class Sprinkler extends AbstractShopItem {
 
     int count;
     int radius;

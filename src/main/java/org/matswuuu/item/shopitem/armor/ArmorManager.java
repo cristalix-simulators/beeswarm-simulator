@@ -13,7 +13,7 @@ import org.bukkit.event.EventHandler;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.user.Equipment;
 import org.matswuuu.event.item.UserEquipShopItemEvent;
-import org.matswuuu.item.shopitem.ShopItem;
+import org.matswuuu.item.shopitem.AbstractShopItem;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.annotations.GsonDeserializer;
@@ -28,20 +28,19 @@ public class ArmorManager implements Manager, JsonDeserializer<ArmorItem> {
 
     @EventHandler
     public void onUserEquipShopItem(UserEquipShopItemEvent event) {
-        val item = event.getItem();
-        if (!(item instanceof ArmorItem armor)) return;
+        if (!(event.getItem() instanceof ArmorItem armor)) return;
 
         val user = event.getUser();
-        unequip(item, user);
+        unequip(armor, user);
 
-        user.getEquipment().put(item.getPart(), item);
+        user.getEquipment().put(armor.getPart(), armor);
         user.setCapacity(user.getCapacity() + armor.getCapacity());
 
         for (val e : armor.getStats().entrySet())
             user.changeStats(e.getKey(), e.getValue());
     }
 
-    private void unequip(ShopItem item, User user) {
+    private void unequip(AbstractShopItem item, User user) {
         val equipment = user.getEquipment();
         val part = item.getPart();
         if (!equipment.containsKey(part)) return;

@@ -67,7 +67,7 @@ public class TextInfo extends VerticalLayout {
         text.setValue(String.format(template, time, round, score));
 
         progressBar.setProgress((double) collected / required)
-                .setText(Utils.format(collected) + "/" + Utils.format(required));
+                .setText(Utils.formatNumber(collected) + "/" + Utils.formatNumber(required));
 
         rescale();
         setRenderSize(new V3(super.size.getX(), super.size.getY(), super.size.getX()));

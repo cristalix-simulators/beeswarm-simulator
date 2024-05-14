@@ -46,7 +46,7 @@ public class QuestElement extends CarvedRectangle {
     public void update(double completed) {
         if (state != Quest.State.IN_PROGRESS) return;
 
-        progressBar.setText(Utils.format(completed) + "/" + Utils.format(required))
+        progressBar.setText(Utils.formatNumber(completed) + "/" + Utils.formatNumber(required))
                 .setProgress(completed / required);
 
         if (completed >= required) {

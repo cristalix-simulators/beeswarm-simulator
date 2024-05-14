@@ -51,13 +51,13 @@ public final class ItemManager implements InitializableManager {
     }
 
     @SuppressWarnings("unchecked")
-    public <T extends AbstractItem> List<T> getItems(Class<T> clazz) {
+    public <T> List<T> getItems(Class<T> clazz) {
         return (List<T>) itemList.stream()
                 .filter(clazz::isInstance)
                 .toList();
     }
 
-    public <T extends AbstractItem> List<T> sortItems(List<T> sortItems) {
+    public <T> List<T> sortItems(List<T> sortItems) {
         val comparator = Comparator.comparing(o -> getIndex((AbstractItem) o));
         sortItems.sort(comparator);
 

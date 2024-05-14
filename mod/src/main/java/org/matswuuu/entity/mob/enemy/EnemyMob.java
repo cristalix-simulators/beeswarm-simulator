@@ -90,7 +90,7 @@ public abstract class EnemyMob extends AbstractEntity {
         progressBar.onPreTick((element) -> {
             progressBar.setProgress((double) health / maxHealth);
 
-            val formattedHealth = Utils.format(health) + "/" + Utils.format(maxHealth);
+            val formattedHealth = Utils.formatNumber(health) + "/" + Utils.formatNumber(maxHealth);
 
             progressBar.getText().setValue(formattedHealth);
             progressBar.getBar().setColor(Palette.RED.getColor().progressTo(Palette.GREEN.getColor(), progressBar.getRenderProgress()).setA(1.0));
