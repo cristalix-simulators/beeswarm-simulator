@@ -22,7 +22,7 @@ public enum Stats {
 
     CONVERT_RATE("beeswarm.user.stats.convertrate", 1.0),
     HONEY_TOKENS("beeswarm.user.stats.honeytokens", 1.0),
-    HONEY_PER_POLLEN("beeswarm.user.stats.honeperpollen", 1.0),
+    HONEY_PER_POLLEN("beeswarm.user.stats.honeyperpollen", 1.0),
 
     POLLEN("beeswarm.user.stats.pollen", 1.0),
     WHITE_POLLEN("beeswarm.user.stats.whitepollen", 1.0),

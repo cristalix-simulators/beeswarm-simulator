@@ -7,9 +7,11 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.event.EventHandler;
+import org.matswuuu.field.Field;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.structures.StructureManager;
 import org.matswuuu.structures.WorldManager;
+import org.matswuuu.structures.booster.Booster;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.event.structure.UserPressStructureEvent;
@@ -33,8 +35,11 @@ public class InstantConverterManager implements InitializableManager {
             val points = world.map().getBuildWorldState().getPoints().get("converter");
             if (points == null) continue;
 
-            for (val point : points)
-                structureManager.addStructure(new InstantConverter(world.worldName(), point.getV3()));
+            for (val point : points) {
+                val location = worldManager.getLocation(world.getWorld(), point);
+
+                structureManager.addStructure(new InstantConverter(location));
+            }
         }
     }
 

@@ -87,6 +87,12 @@ public final class WorldManager implements Manager {
         throw new RuntimeException(STR."No point was found for \{pointName}");
     }
 
+    public Location getLocation(World world, Point point) {
+        val v3 = point.getV3();
+
+        return new Location(world, v3.getX(), v3.getY(), v3.getZ()).add(0.5, 0, 0.5);
+    }
+
     public Location getLocation(String pointName) {
         val pair = getPointAndWorld(pointName);
         val world = pair.getFirst().getWorld();

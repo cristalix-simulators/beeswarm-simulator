@@ -10,6 +10,7 @@ import org.bukkit.event.EventHandler;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.structures.StructureManager;
 import org.matswuuu.structures.WorldManager;
+import org.matswuuu.structures.antaccessor.AntAccessor;
 import org.matswuuu.structures.converter.InstantConverter;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.AdvancedModTransfer;
@@ -36,13 +37,10 @@ public class BlenderManager implements InitializableManager {
 
     @Override
     public void initialize() {
-        for (val world : worldManager.getWorlds().values()) {
-            val points = world.map().getBuildWorldState().getPoints().get("blender");
-            if (points == null) continue;
+        val location = worldManager.getLocation("blender");
+        val blender = new AntAccessor(location);
 
-            for (val point : points)
-                structureManager.addStructure(new Blender(world.worldName(), point.getV3()));
-        }
+        structureManager.addStructure(blender, "beeswarm.structure.blender.answer");
 
         AdvancedModTransfer.registerUserChannel("bss:blender_new", this::craft);
         AdvancedModTransfer.registerUserChannel("bss:blender_stop", (u, _) -> stop(u));

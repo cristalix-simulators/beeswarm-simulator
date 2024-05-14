@@ -55,8 +55,6 @@ public class AntChallengeManager implements InitializableManager, JsonDeserializ
     Map<UUID, AntChallengeInfoContainer> active = new HashMap<>();
     GsonManager gsonManager;
     WorldManager worldManager;
-    StructureManager structureManager;
-    ItemManager itemManager;
     FieldManager fieldManager;
     EnemyMobManager enemyMobManager;
     AmuletManager amuletManager;
@@ -66,15 +64,6 @@ public class AntChallengeManager implements InitializableManager, JsonDeserializ
 
     @Override
     public void initialize() {
-        for (val world : worldManager.getWorlds().values()) {
-            val points = world.map().getBuildWorldState().getPoints().get("antaccessor");
-            if (points == null) continue;
-
-            for (val point : points)
-                structureManager.addStructure(
-                        new AntAccessor(world.worldName(), point.getV3()));
-        }
-
         antField = fieldManager.getField("ant");
         gsonManager.loadCacheJson("mob/enemymob/ant.json");
 
@@ -123,25 +112,6 @@ public class AntChallengeManager implements InitializableManager, JsonDeserializ
     }
 
     @EventHandler
-    public void onUserPressStructure(UserPressStructureEvent event) {
-        val structure = event.getStructure();
-        if (!(structure instanceof AntAccessor)) return;
-
-        val user = event.getUser();
-        val items = user.getItems();
-        val antPass = itemManager.getItem("ant_pass");
-
-        if (!items.containsKey(antPass)) {
-            Utils.sendMessage(user, "beeswarm.antchallenge.notenoughpasses");
-            return;
-        }
-
-        start(user);
-
-        user.setCooldown(structure.getUuid());
-    }
-
-    @EventHandler
     public void onUserCollectPollen(UserCollectPollenEvent event) {
         val user = event.getUser();
         val uuid = user.getUuid();
@@ -175,7 +145,7 @@ public class AntChallengeManager implements InitializableManager, JsonDeserializ
             player.setFireTicks(20 * 3);
     }
 
-    private void start(User user) {
+    public void start(User user) {
         active.put(user.getUuid(), new AntChallengeInfoContainer());
 
         val player = user.getPlayer();

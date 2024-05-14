@@ -23,45 +23,26 @@ import org.matswuuu.utils.Utils;
 import ru.cristalix.core.build.models.Point;
 
 import javax.inject.Singleton;
+import java.sql.Struct;
 import java.util.*;
+import java.util.function.Consumer;
 
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
-public class StructureManager implements InitializableManager {
+public class StructureManager implements Manager {
 
     Map<UUID, Structure> structures = new HashMap<>();
 
-    @Override
-    public void initialize() {
-        AdvancedModTransfer.registerUserChannel("bss:structure_press", this::structurePress);
-    }
-
     public void addStructure(Structure structure) {
+        val answers = structure.getDialogue().getAnswers();
+        answers.add(1, new AbstractMap.SimpleEntry<>(structure.getAnswer(), p -> structurePress(p, structure)));
+
         structures.put(structure.getUuid(), structure);
     }
 
-    @EventHandler
-    private void onPlayerJoin(PlayerJoinEvent event) {
-        val player = event.getPlayer();
-        val outData = new AdvancedModTransfer();
-
-        for (val v : structures.values())
-            outData.writeString(v.getWorld())
-                    .writeUUID(v.getUuid())
-                    .writeDouble(v.getX1())
-                    .writeDouble(v.getY1())
-                    .writeDouble(v.getZ1())
-                    .writeDouble(v.getX2())
-                    .writeDouble(v.getY2())
-                    .writeDouble(v.getZ2());
-
-        outData.send("bss:load_structures", player);
-    }
-
-    private void structurePress(User user, AdvancedModTransfer data) {
-        val uuid = data.readUUID();
-        val structure = structures.get(uuid);
+    private void structurePress(Player player, Structure structure) {
+        User user = player.getBungeePlayer();
 
         val time = user.getCooldowns().get(structure.getUuid());
         if (time != null) {

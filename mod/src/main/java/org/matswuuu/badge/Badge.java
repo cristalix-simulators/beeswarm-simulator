@@ -26,8 +26,6 @@ public class Badge extends CarvedRectangle {
             .setPos(new V3(20, 20))
             .setOriginAndAlign(Relative.LEFT);
     double[] requirementValues;
-    String buff;
-    double[] buffValues;
 
     @NonFinal
     int current;
@@ -39,19 +37,17 @@ public class Badge extends CarvedRectangle {
         super(5, 2);
         this.current = current;
         this.requirementValues = requirementValues;
-        this.buff = buff;
-        this.buffValues = buffValues;
-
-        progressBar.getBar().setColor(ButtonColor.RED.getDefaultColor());
 
         val badgeNameText = new Text(localizedName)
             .setLineHeight(25)
-            .setScale(new V3(1.3, 1.3))
+            .setAutoSkip(280)
+            .setScale(new V3(1.15, 1.15))
             .setPos(new V3(20, 20))
             .setOriginAndAlign(Relative.TOP_LEFT);
 
         val buffText = new Text(buff)
                 .setLineHeight(25)
+                .setAutoSkip(380)
                 .setPos(new V3(20, -30))
                 .setOriginAndAlign(Relative.LEFT);
 
@@ -59,10 +55,9 @@ public class Badge extends CarvedRectangle {
             layout.addChild(createBuffRectangle(buffValue));
         updateColor();
 
-        progressBar.onHover((e, state) -> {
-            progressBar.getBar().setColor(state ?
-                    ButtonColor.RED.getHoverColor() : ButtonColor.RED.getDefaultColor());
-        });
+        progressBar.getBar().setColor(ButtonColor.RED.getDefaultColor());
+        progressBar.onHover((e, state) -> progressBar.getBar().setColor(state ?
+                ButtonColor.RED.getHoverColor() : ButtonColor.RED.getDefaultColor()));
         progressBar.onLeftClick(e -> {
             Enginex.getCurrentScreen().close();
 

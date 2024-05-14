@@ -22,22 +22,4 @@ public final class AmuletShop extends Structure {
         this.amount = amount;
     }
 
-//    @GsonDeserializer(clazz = AmuletShop.class, files = {"amuletShop"})
-//    public static class Deserializer implements JsonDeserializer<AmuletShop> {
-//
-//        @Override
-//        public AmuletShop deserialize(JsonElement json, Type type,
-//                                      JsonDeserializationContext context) {
-//            val jsonObject = json.getAsJsonObject();
-//
-//            int[] loc = context.deserialize(jsonObject.get("loc"), int[].class);
-//            val item = jsonObject.get("item").getAsString();
-//            val priceItem = jsonObject.get("priceItem").getAsString();
-//            val amount = jsonObject.get("amount").getAsInt();
-//
-//            return new AmuletShop(loc, item, priceItem, amount);
-//        }
-//
-//    }
-
 }

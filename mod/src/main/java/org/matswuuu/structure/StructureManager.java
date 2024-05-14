@@ -9,6 +9,7 @@ import lombok.experimental.NonFinal;
 import lombok.val;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.utils.AdvancedModTransfer;
+import org.matswuuu.utils.AxisAlignedBBDrawer;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.element.AbstractElement;
@@ -107,7 +108,7 @@ public class StructureManager implements InitializableManager {
             val z2 = data.readDouble();
 
             val aabb = AxisAlignedBB.of(x1, y1, z1, x2, y2, z2);
-            aabbs.putIfAbsent(world, new HashMap<>());
+                aabbs.putIfAbsent(world, new HashMap<>());
             aabbs.get(world).put(uuid, aabb);
         }
     }

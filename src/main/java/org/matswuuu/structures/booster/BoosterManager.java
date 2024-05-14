@@ -38,9 +38,10 @@ public class BoosterManager implements InitializableManager {
             if (points == null) continue;
 
             for (val point : points) {
+                val location = worldManager.getLocation(world.getWorld(), point);
                 val color = Field.FieldColor.valueOf(point.getTag().toUpperCase());
-                structureManager.addStructure(
-                        new Booster(world.worldName(), point.getV3(), color));
+
+                structureManager.addStructure(new Booster(location, color));
             }
         }
     }

@@ -125,7 +125,7 @@ public final class ShopManager implements InitializableManager, JsonDeserializer
         val index = data.readInt();
         val item = itemManager.getItem(index);
 
-        new UserBuyShopItemEvent(user, (ShopItem) item);
+        new UserBuyShopItemEvent(user, (ShopItem) item).callEvent();
     }
 
     @Override

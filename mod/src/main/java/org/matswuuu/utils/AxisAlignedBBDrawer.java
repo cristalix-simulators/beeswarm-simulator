@@ -15,7 +15,7 @@ import java.util.Map;
 
 @UtilityClass
 public class AxisAlignedBBDrawer {
-    private final Map<Triple<Integer, Integer, Integer>, AxisAlignedBB> points = new HashMap<>();
+    private final Map<Triple<Double, Double, Double>, AxisAlignedBB> points = new HashMap<>();
 
     static {
         Enginex.registerEvent(RenderPass.class, event -> {
@@ -87,7 +87,7 @@ public class AxisAlignedBBDrawer {
         });
     }
 
-    public void addPoint(int x, int y, int z, AxisAlignedBB box) {
+    public void addPoint(double x, double y, double z, AxisAlignedBB box) {
         points.put(new Triple<>(x, y, z), box);
     }
 

@@ -41,7 +41,7 @@ public final class AmuletManager implements InitializableManager, JsonDeserializ
 
     @Override
     public void initialize() {
-        val files = FileUtils.listFiles(new File(BeeSwarmPlugin.CONFIG_PATH, "item/amulet"), new String[]{"json"}, true);
+        val files = FileUtils.listFiles(new File(BeeSwarmPlugin.CONFIG_PATH, "amulet"), new String[]{"json"}, true);
         for (val file : files)
             gsonManager.loadCacheJson(file);
 
@@ -145,6 +145,7 @@ public final class AmuletManager implements InitializableManager, JsonDeserializ
         val jsonObject = json.getAsJsonObject();
 
         val name = jsonObject.get("name").getAsString();
+
         val localizedName = jsonObject.get("localizedName").getAsString();
         val description = jsonObject.get("description").getAsString();
         val amuletType = jsonObject.get("type").getAsString();

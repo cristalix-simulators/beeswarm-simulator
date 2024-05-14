@@ -15,8 +15,9 @@ public final class PreviewStarAmulet extends Amulet implements ShopItem {
     int giftedBeesRequired;
 
     public PreviewStarAmulet(String name, String localizedName, String description, String amuletType,
-                             Map<Stats, Double> buffs, int giftedBeesRequired) {
+                             Map<Stats, Double> buffs, String amuletName, int giftedBeesRequired) {
         super(name, localizedName, description, amuletType, buffs);
+        this.amuletName = amuletName;
         this.giftedBeesRequired = giftedBeesRequired;
     }
 

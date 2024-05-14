@@ -11,6 +11,7 @@ import org.bukkit.inventory.ItemStack;
 import org.matswuuu.item.AbstractItem;
 import org.matswuuu.user.Equipment;
 import org.matswuuu.user.Stats;
+import ru.cristalix.core.i18n.I18n;
 import ru.cristalix.core.item.ItemModifier;
 
 import java.util.LinkedList;
@@ -49,7 +50,7 @@ public abstract class AbstractShopItem extends AbstractItem implements ShopItem 
 
         val lore = new LinkedList<String>();
         for (val s : stats.entrySet())
-            lore.add(STR."\{s.getKey().getName()} §c\{s.getValue() * 100}%\n");
+            lore.add(I18n.of(s.getKey().getName()));
 
         val nbt = new NBTTagCompound();
         nbt.setString("beeswarm", name);

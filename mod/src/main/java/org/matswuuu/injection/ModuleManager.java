@@ -68,6 +68,7 @@ public class ModuleManager {
                 slotManager,
                 beeManager,
                 enemyMobManager,
+                structureManager,
                 new EventMobManager(worldsManager, enemyMobManager),
                 new FieldMobManager(entityManager, enemyMobManager),
                 new AntChallengeManager(entityManager, enemyMobManager),

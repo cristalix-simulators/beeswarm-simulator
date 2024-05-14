@@ -11,6 +11,7 @@ import org.matswuuu.utils.Utils;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.element.*;
+import ru.cristalix.enginex.renderer.TooltipData;
 import ru.cristalix.enginex.util.*;
 
 import java.util.List;
@@ -86,12 +87,18 @@ public class InventoryScreen extends GuiScreen {
                 .setOriginAndAlign(Relative.BOTTOM)
                 .addChild(text);
 
+        val tooltip = TooltipData.builder()
+                .title(item.getLocalizedName())
+                .linesArray(item.getDescription())
+                .autoSkip(400)
+                .build();
+
         val name = item.getName();
         val image = (Image) new Image("mcpatcher/cit/" + name + ".png")
                 .setSize(new V3(80, 80))
                 .setPos(new V3(0, 7))
                 .setOriginAndAlign(Relative.TOP)
-                .setTooltip(item.getLocalizedName() + "\n\n" + item.getDescription());
+                .setTooltip(tooltip);
 
         val itemRectangle = (CarvedRectangle) new CarvedRectangle(4, 0)
                 .setOutlineColor(Palette.GREY_LIGHT)
@@ -122,11 +129,8 @@ public class InventoryScreen extends GuiScreen {
         }
         if (item.isRepeatable()) {
             itemRectangle.setOutline(2);
-
-            if (item.isEnabled())
-                itemRectangle.setOutlineColor(Palette.GREEN_LIGHT.alpha(0.62));
-            else
-                itemRectangle.setOutlineColor(Palette.RED.alpha(0.62));
+            itemRectangle.setOutlineColor(item.isEnabled() ?
+                    Palette.GREEN_LIGHT.alpha(0.62) : Palette.RED.alpha(0.62));
 
             image.onRightClick(e -> {
                 item.setEnabled(!item.isEnabled());

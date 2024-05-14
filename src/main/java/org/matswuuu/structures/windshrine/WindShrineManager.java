@@ -24,13 +24,13 @@ public class WindShrineManager implements InitializableManager {
 
     @Override
     public void initialize() {
-        for (val world : worldManager.getWorlds().values()) {
-            val points = world.map().getBuildWorldState().getPoints().get("windshrine");
-            if (points == null) continue;
-
-            for (val point : points)
-                structureManager.addStructure(new WindShrine(world.worldName(), point.getV3()));
-        }
+//        for (val world : worldManager.getWorlds().values()) {
+//            val points = world.map().getBuildWorldState().getPoints().get("windshrine");
+//            if (points == null) continue;
+//
+//            for (val point : points)
+//                structureManager.addStructure(new WindShrine(world.worldName(), point.getV3()));
+//        }
     }
 
     @EventHandler
