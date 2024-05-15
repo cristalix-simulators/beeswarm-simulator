@@ -28,6 +28,8 @@ public class GsonUtility {
     private final Gson gson = new Gson();
 
     public String readJson(File file) {
+        if (!file.exists()) throw new RuntimeException(STR."File not found: \{file.getAbsolutePath()}");
+
         try (val is = new FileInputStream(file)) {
             return IOUtils.toString(is, StandardCharsets.UTF_8);
         } catch (IOException e) {

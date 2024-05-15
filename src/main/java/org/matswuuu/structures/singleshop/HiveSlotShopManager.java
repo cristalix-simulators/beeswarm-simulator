@@ -36,13 +36,13 @@ public final class HiveSlotShopManager implements InitializableManager {
 
     @Override
     public void initialize() {
-        val json = GsonUtility.readJsonObject("structures/singleshop/hiveSlotShop.json");
-        prices = GsonUtility.getGson(json.get("prices"), long[].class);
-
-        val name = json.get("name").getAsString();
-        val pair = worldManager.getPointAndWorld(name);
-        val world = pair.getFirst();
-        val point = pair.getSecond();
+//        val json = GsonUtility.readJsonObject("structures/singleshop/hiveSlotShop.json");
+//        prices = GsonUtility.getGson(json.get("prices"), long[].class);
+//
+//        val name = json.get("name").getAsString();
+//        val pair = worldManager.getPointAndWorld(name);
+//        val world = pair.getFirst();
+//        val point = pair.getSecond();
 
 //        shop = SingleShop.builder()
 //                .world(world.worldName())
@@ -78,15 +78,15 @@ public final class HiveSlotShopManager implements InitializableManager {
 
     @EventHandler
     public void onUserPressStructure(UserPressStructureEvent event) {
-        if (!(event.getStructure().equals(shop))) return;
-
-        val user = event.getUser();
-        val amount = user.getBees().size();
-        val index = amount - 25;
-        if (index >= prices.length) {
-            Utils.sendMessage(user, "beeswarm.singleshop.hiveslot.max");
-            return;
-        }
+//        if (!(event.getStructure().equals(shop))) return;
+//
+//        val user = event.getUser();
+//        val amount = user.getBees().size();
+//        val index = amount - 25;
+//        if (index >= prices.length) {
+//            Utils.sendMessage(user, "beeswarm.singleshop.hiveslot.max");
+//            return;
+//        }
 
 //        new AdvancedModTransfer()
 //                .writeString(shop.getName())

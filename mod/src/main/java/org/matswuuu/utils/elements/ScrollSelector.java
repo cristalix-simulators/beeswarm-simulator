@@ -4,11 +4,10 @@ import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.val;
+import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.animation.Animation;
-import ru.cristalix.enginex.element.Button;
-import ru.cristalix.enginex.element.CarvedRectangle;
-import ru.cristalix.enginex.element.Image;
-import ru.cristalix.enginex.element.Text;
+import ru.cristalix.enginex.element.*;
+import ru.cristalix.enginex.util.ButtonColor;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.V3;
 
@@ -29,28 +28,30 @@ public class ScrollSelector<T> extends CarvedRectangle {
         this.values = values;
         currentIndex = values.size() - 1;
 
-        val path = "assets/textures/drop_down_arrow.png";
         createText();
-        val leftImage = new Image(path)
-                .setSize(new V3(30, 30))
+        val leftImage = new Image("enginex:textures/drop_down_arrow")
+                .setSize(new V3(25, 25))
+                .setRotation(new V3(0, 0, 90))
                 .setOriginAndAlign(Relative.CENTER);
         val leftButton = new Button()
+                .setOutline(0)
                 .setSize(new V3(30, 30))
-                .setPos(new V3(20, 0))
                 .setOriginAndAlign(Relative.LEFT)
                 .addChild(leftImage);
         leftButton.onLeftClick(e -> scroll(-1));
 
-        val rightImage = new Image(path)
-                .setSize(new V3(30, 30))
+        val rightImage = new Image("enginex:textures/drop_down_arrow")
+                .setSize(new V3(25, 25))
+                .setRotation(new V3(0, 0, 270))
                 .setOriginAndAlign(Relative.CENTER);
         val rightButton = new Button()
+                .setOutline(0)
                 .setSize(new V3(30, 30))
-                .setPos(new V3(-20, 0))
                 .setOriginAndAlign(Relative.RIGHT)
                 .addChild(rightImage);
         rightButton.onRightClick(e -> scroll(1));
 
+        setColor(ButtonColor.BLUE.getDefaultColor());
         addChild(leftButton, rightButton);
     }
 

@@ -15,6 +15,7 @@ import java.util.Map;
 
 @UtilityClass
 public class AxisAlignedBBDrawer {
+
     private final Map<Triple<Double, Double, Double>, AxisAlignedBB> points = new HashMap<>();
 
     static {
@@ -97,4 +98,5 @@ public class AxisAlignedBBDrawer {
                 points.remove(k);
         }
     }
+
 }

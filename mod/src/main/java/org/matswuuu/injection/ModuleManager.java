@@ -31,7 +31,6 @@ import org.matswuuu.particle.sprinkler.SprinklerManager;
 import org.matswuuu.quest.QuestManager;
 import org.matswuuu.shop.base.ShopManager;
 import org.matswuuu.shop.singleshop.SingleShopManager;
-import org.matswuuu.structure.StructureManager;
 import org.matswuuu.structure.WorldsManager;
 
 import java.util.*;
@@ -42,6 +41,10 @@ public class ModuleManager {
     Map<Class<?>, Manager> modules = new HashMap<>();
 
     public void loadModules() {
+        new HealthBar();
+        new Statics();
+        new AmuletConfirmation();
+
         val worldsManager = new WorldsManager();
         val inventoryManager = new InventoryManager();
         val badgeManager = new BadgeManager();
@@ -51,11 +54,7 @@ public class ModuleManager {
         val slotManager = new SlotManager(entityManager, inventoryManager);
         val beeManager = new BeeManager(worldsManager, entityManager, slotManager, tokenManager);
         val enemyMobManager = new EnemyMobManager(entityManager, beeManager);
-        val structureManager = new StructureManager(worldsManager);
-
-        new HealthBar();
-        new Statics();
-        new AmuletConfirmation();
+        val singleShopManager = new SingleShopManager(worldsManager);
 
         registerModules(
                 worldsManager,
@@ -67,12 +66,11 @@ public class ModuleManager {
                 slotManager,
                 beeManager,
                 enemyMobManager,
-                structureManager,
-                new SingleShopManager(worldsManager),
+                singleShopManager,
                 new EventMobManager(worldsManager, enemyMobManager),
                 new FieldMobManager(entityManager, enemyMobManager),
                 new AntChallengeManager(entityManager, enemyMobManager),
-                new BindManager(inventoryManager, structureManager, badgeManager, questManager),
+                new BindManager(inventoryManager, singleShopManager, badgeManager, questManager),
                 new SprinklerManager(worldsManager),
                 new AbilityManager(beeManager, tokenManager),
                 new TokenLinkManager(beeManager),

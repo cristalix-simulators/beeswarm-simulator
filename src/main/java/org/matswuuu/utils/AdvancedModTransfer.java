@@ -108,10 +108,8 @@ public class AdvancedModTransfer {
 
         val uuid = entityPlayer.getUniqueID();
         val list = playersState.getIfPresent(uuid);
-        if (list == null)
-            send(packet, entityPlayer);
-        else
-            list.add(packet);
+        if (list == null) send(packet, entityPlayer);
+        else list.add(packet);
     }
 
     public void send(String channel, Player player) {
@@ -290,7 +288,7 @@ public class AdvancedModTransfer {
     public AdvancedModTransfer writeIntArray(int[] array) {
         writeInt(array.length);
         for (var i : array)
-            writeShort(i);
+            writeInt(i);
 
         return this;
     }

@@ -5,7 +5,9 @@ import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
+import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -26,14 +28,12 @@ import org.matswuuu.utils.annotations.GsonDeserializer;
 import ru.cristalix.wada.Wada;
 
 import java.lang.reflect.Type;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.UUID;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @GsonDeserializer(clazz = SingleShop.class, files = {"singleShop"})
 @Singleton
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
 public class SingleShopManager implements InitializableManager, JsonDeserializer<SingleShop> {
 
@@ -91,16 +91,16 @@ public class SingleShopManager implements InitializableManager, JsonDeserializer
         for (val shop : shops.values()) {
             val location = shop.getLocation();
 
-            outData.writeString(shop.getName())
+            outData.writeString(worldManager.getWorldData(location.getWorld()).worldName())
+                    .writeDouble(location.getX())
+                    .writeDouble(location.getY())
+                    .writeDouble(location.getZ())
+                    .writeString(shop.getName())
                     .writeString(shop.getLocalizedName())
                     .writeItem(shop.getItemStack())
                     .writeIntArray(shop.getAmounts())
                     .writeLong(shop.getHoneyCost())
-                    .writeMap(shop.getItemCost())
-                    .writeString(worldManager.getWorldData(location.getWorld()).worldName())
-                    .writeDouble(location.getX())
-                    .writeDouble(location.getY())
-                    .writeDouble(location.getZ());
+                    .writeMap(shop.getItemCost());
         }
 
         outData.send("bss:load_single_shop", player);

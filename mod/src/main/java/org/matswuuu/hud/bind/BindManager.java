@@ -19,7 +19,7 @@ import org.matswuuu.inventory.InventoryScreen;
 import org.matswuuu.particle.sprinkler.SprinklerManager;
 import org.matswuuu.quest.QuestManager;
 import org.matswuuu.quest.QuestScreen;
-import org.matswuuu.structure.StructureManager;
+import org.matswuuu.shop.singleshop.SingleShopManager;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.utils.consumer.EmptyConsumer;
@@ -42,7 +42,7 @@ public class BindManager implements InitializableManager {
             .setPos(new V3(0, -10))
             .setOriginAndAlign(Relative.BOTTOM);
     InventoryManager inventoryManager;
-    StructureManager structureManager;
+    SingleShopManager singleShopManager;
     BadgeManager badgeManager;
     QuestManager questManager;
 
@@ -63,8 +63,11 @@ public class BindManager implements InitializableManager {
         Enginex.registerEvent(KeyPress.class, event -> {
             val key = event.getKey();
 
+            if (key == Keyboard.KEY_Z)
+                singleShopManager.open(1);
+
             if (key == Keyboard.KEY_B) {
-                structureManager.open();
+                singleShopManager.open();
                 return;
             }
 

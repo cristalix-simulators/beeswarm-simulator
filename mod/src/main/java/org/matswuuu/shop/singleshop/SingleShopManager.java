@@ -10,6 +10,7 @@ import lombok.val;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.structure.WorldsManager;
 import org.matswuuu.utils.AdvancedModTransfer;
+import org.matswuuu.utils.AxisAlignedBBDrawer;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.element.AbstractElement;
@@ -28,7 +29,7 @@ import java.util.*;
 public class SingleShopManager implements InitializableManager {
 
     Map<String, Set<SingleShop>> shops = new HashMap<>();
-    AbstractElement text = new Text("Нажмите §lB §rдля использования")
+    AbstractElement text = new Text("Нажмите §lB §rдля открытия")
             .setOriginAndAlign(Relative.CENTER);
     AbstractElement element = new CarvedRectangle(5, 1)
             .setSize(new V3(340, 50))
@@ -46,8 +47,6 @@ public class SingleShopManager implements InitializableManager {
 
     @Override
     public void initialize() {
-        AdvancedModTransfer.registerChannel("bss:load_single_shop", this::loadSingleShop);
-
         Enginex.registerEvent(GameLoop.class, event -> {
             val worldName = worldsManager.getWorldName();
             val pBox = Enginex.getPlayer().getEntityBoundingBox();
@@ -67,20 +66,23 @@ public class SingleShopManager implements InitializableManager {
         });
 
         Overlay.add(element);
+
+        AdvancedModTransfer.registerChannel("bss:load_single_shop", this::loadSingleShop);
     }
 
     private void loadSingleShop(AdvancedModTransfer data) {
         while (data.isReadable()) {
+            val world = data.readString();
+            val x = data.readDouble();
+            val y = data.readDouble();
+            val z = data.readDouble();
             val name = data.readString();
             val localizedName = data.readString();
             val itemStack = data.readItem();
             val amounts = data.readIntArray();
             val honeyCost = data.readLong();
             val itemCost = data.readMap(String.class, int.class);
-            val world = data.readString();
-            val x = data.readDouble();
-            val y = data.readDouble();
-            val z = data.readDouble();
+
             val aabb = AxisAlignedBB.of(x - 1, y, z - 1, x + 1, y + 3, z + 1);
 
             shops.put(world, new HashSet<>());
@@ -119,6 +121,12 @@ public class SingleShopManager implements InitializableManager {
     public void open() {
         if (shop == null) return;
         shop.getScreen().open();
+    }
+
+    public void open(int i) {
+        for (val s : shops.values())
+            for (val e : s)
+                e.getScreen().open();
     }
 
 }

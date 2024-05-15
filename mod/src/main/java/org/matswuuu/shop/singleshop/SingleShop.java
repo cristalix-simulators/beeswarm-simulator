@@ -12,6 +12,7 @@ import lombok.experimental.FieldDefaults;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -31,7 +32,7 @@ public class SingleShop {
         this.name = name;
         this.localizedName = localizedName;
         this.itemStack = itemStack;
-        this.amounts = Ints.asList(amounts);
+        this.amounts = Arrays.stream(amounts).boxed().collect(Collectors.toList());;
         this.honeyCost = honeyCost;
         this.itemCost = itemCost;
         this.aabb = aabb;

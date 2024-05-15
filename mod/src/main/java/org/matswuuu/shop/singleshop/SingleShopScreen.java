@@ -22,13 +22,13 @@ public class SingleShopScreen extends GuiScreen {
             .setOriginAndAlign(Relative.CENTER);
 
     public SingleShopScreen(SingleShop shop) {
-        ScrollSelector<Integer> selector = new ScrollSelector<>(shop.getAmounts());
+        val selector = new ScrollSelector<>(shop.getAmounts());
         selector.setSize(new V3(200, 30))
                 .setPos(new V3(0, -20))
                 .setOriginAndAlign(Relative.BOTTOM);
 
         val button = new Button("beeswarm.shop.buy", ButtonColor.GREEN)
-                .setPos(new V3(0, -20))
+                .setPos(new V3(0, 20))
                 .setOriginAndAlign(Relative.BOTTOM);
         button.onLeftClick(e -> {
             close();
@@ -59,7 +59,6 @@ public class SingleShopScreen extends GuiScreen {
 
             val image = (Image) new Image("mcpatcher/cit/" + e.getKey() + ".png")
                     .setSize(new V3(65, 65))
-                    .setOriginAndAlign(Relative.BOTTOM_LEFT)
                     .addChild(amountText);
 
             itemLayout.addChild(image);

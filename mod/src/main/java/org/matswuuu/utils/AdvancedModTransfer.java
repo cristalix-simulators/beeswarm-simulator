@@ -184,7 +184,7 @@ public class AdvancedModTransfer {
     public AdvancedModTransfer writeIntArray(int[] array) {
         writeInt(array.length);
         for (var i : array)
-            writeShort(i);
+            writeInt(i);
 
         return this;
     }

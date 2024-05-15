@@ -1,5 +1,6 @@
 package org.matswuuu;
 
+import dev.xdark.clientapi.math.AxisAlignedBB;
 import gg.cristalix.particle.system.ParticleSystem;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -9,7 +10,9 @@ import org.matswuuu.injection.ModuleManager;
 import org.matswuuu.structure.blender.BlenderCraft;
 import org.matswuuu.structure.blender.BlenderStart;
 import org.matswuuu.utils.AdvancedModTransfer;
+import org.matswuuu.utils.AxisAlignedBBDrawer;
 import ru.cristalix.clientapi.JavaMod;
+import ru.cristalix.enginex.Enginex;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE)
