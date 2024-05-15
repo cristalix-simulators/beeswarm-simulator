@@ -1,4 +1,4 @@
-package org.matswuuu.shop;
+package org.matswuuu.shop.base;
 
 import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
@@ -20,7 +20,6 @@ import org.matswuuu.item.ItemManager;
 import org.matswuuu.item.shopitem.AbstractShopItem;
 import org.matswuuu.structures.WorldManager;
 import org.matswuuu.user.User;
-import org.matswuuu.utils.Utils;
 import org.matswuuu.utils.annotations.GsonDeserializer;
 import ru.cristalix.wada.Wada;
 
@@ -28,27 +27,27 @@ import java.lang.reflect.Type;
 import java.util.*;
 import java.util.stream.Collectors;
 
-@GsonDeserializer(clazz = Shop.class, files = {"shop"})
+@GsonDeserializer(clazz = BaseShop.class, files = {"shop"})
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public final class ShopManager implements InitializableManager, JsonDeserializer<Shop> {
+public final class BaseShopManager implements InitializableManager, JsonDeserializer<BaseShop> {
 
-    Map<String, Shop> shops = new HashMap<>();
+    Map<String, BaseShop> shops = new HashMap<>();
     GsonManager gsonManager;
     WorldManager worldManager;
     ItemManager itemManager;
 
     @Override
     public void initialize() {
-        List<Shop> gsonList = gsonManager.getGsonList("shop/shop.json");
+        List<BaseShop> gsonList = gsonManager.getGsonList("shop/shop.json");
         for (val shop : gsonList) {
-            val shopName = shop.name();
+            val shopName = shop.getName();
             val items = itemManager.getItems(ShopItem.class).stream()
                     .filter(i -> i.getShop().equals(shopName))
                     .collect(Collectors.toList());
 
-            shop.items().addAll(itemManager.sortItems(items));
+            shop.getItems().addAll(itemManager.sortItems(items));
             shops.put(shopName, shop);
         }
 
@@ -58,13 +57,13 @@ public final class ShopManager implements InitializableManager, JsonDeserializer
         AdvancedModTransfer.registerUserChannel("bss:request_upd_item", this::updateItem);
     }
 
-    private Shop getShop(String name) {
+    private BaseShop getShop(String name) {
         return shops.get(name);
     }
 
-    private void preOpen(Shop shop, Player player) {
+    private void preOpen(BaseShop shop, Player player) {
         new AdvancedModTransfer()
-                .writeString(shop.name())
+                .writeString(shop.getName())
                 .send("bss:shop_pre_open", player);
     }
 
@@ -72,9 +71,9 @@ public final class ShopManager implements InitializableManager, JsonDeserializer
         val name = data.readString();
         val shop = getShop(name);
 
-        val outData = new AdvancedModTransfer().writeString(shop.name());
+        val outData = new AdvancedModTransfer().writeString(shop.getName());
 
-        for (val i : shop.items()) {
+        for (val i : shop.getItems()) {
             val abstractItem = (AbstractItem) i;
             outData.writeInt(itemManager.getIndex(abstractItem))
                     .writeString(abstractItem.getLocalizedName())
@@ -125,19 +124,20 @@ public final class ShopManager implements InitializableManager, JsonDeserializer
         val index = data.readInt();
         val item = itemManager.getItem(index);
 
+        // todo: check usefulness of this event
         new UserBuyShopItemEvent(user, (ShopItem) item).callEvent();
     }
 
     @Override
-    public Shop deserialize(JsonElement json, Type type,
-                            JsonDeserializationContext context) {
+    public BaseShop deserialize(JsonElement json, Type type,
+                                JsonDeserializationContext context) {
         val jsonObject = json.getAsJsonObject();
 
         val name = jsonObject.get("name").getAsString();
         val localizedName = jsonObject.get("localizedName").getAsString();
         val uuid = UUID.fromString(jsonObject.get("uuid").getAsString());
 
-        val shop = new Shop(name, localizedName, new ArrayList<>());
+        val shop = new BaseShop(name, localizedName);
 
         val npcModule = Wada.get().getFlexibleNPCManager();
         val npc = npcModule.npcBuilder()

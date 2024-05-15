@@ -1,4 +1,4 @@
-package org.matswuuu.shop.data;
+package org.matswuuu.shop.base.data;
 
 import lombok.AccessLevel;
 import lombok.Getter;

@@ -37,7 +37,7 @@ public class GuiceInjector {
 
         val managers = reflections.getSubTypesOf(Manager.class);
         for (val clazz : filter(managers)) {
-            Bukkit.getLogger().info("§bGuice initialization: " + clazz);
+            Bukkit.getLogger().info(STR."§bGuice initialization: \{clazz}");
 
             val manager = injector.getInstance(clazz);
             gsonManager.registerTypeAdapter(manager);

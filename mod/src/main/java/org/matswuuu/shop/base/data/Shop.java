@@ -1,4 +1,4 @@
-package org.matswuuu.shop.data;
+package org.matswuuu.shop.base.data;
 
 import dev.xdark.clientapi.item.ItemStack;
 import lombok.AccessLevel;
@@ -6,8 +6,8 @@ import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import org.matswuuu.shop.ItemScreen;
-import org.matswuuu.shop.PreviewItemScreen;
+import org.matswuuu.shop.base.ItemScreen;
+import org.matswuuu.shop.base.PreviewItemScreen;
 import ru.cristalix.enginex.util.ModTransfer;
 
 import java.util.ArrayList;

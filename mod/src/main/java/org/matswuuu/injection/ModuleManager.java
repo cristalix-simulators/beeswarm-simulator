@@ -29,7 +29,7 @@ import org.matswuuu.inventory.InventoryManager;
 import org.matswuuu.particle.field.FieldBoostManager;
 import org.matswuuu.particle.sprinkler.SprinklerManager;
 import org.matswuuu.quest.QuestManager;
-import org.matswuuu.shop.ShopManager;
+import org.matswuuu.shop.base.ShopManager;
 import org.matswuuu.shop.singleshop.SingleShopManager;
 import org.matswuuu.structure.StructureManager;
 import org.matswuuu.structure.WorldsManager;
@@ -56,7 +56,6 @@ public class ModuleManager {
         new HealthBar();
         new Statics();
         new AmuletConfirmation();
-        new SingleShopManager();
 
         registerModules(
                 worldsManager,
@@ -69,6 +68,7 @@ public class ModuleManager {
                 beeManager,
                 enemyMobManager,
                 structureManager,
+                new SingleShopManager(worldsManager),
                 new EventMobManager(worldsManager, enemyMobManager),
                 new FieldMobManager(entityManager, enemyMobManager),
                 new AntChallengeManager(entityManager, enemyMobManager),

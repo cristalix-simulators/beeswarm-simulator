@@ -53,8 +53,8 @@ public final class AmuletManager implements InitializableManager, JsonDeserializ
             newAmuletsCache.invalidate(uuid);
         });
 
-        AdvancedModTransfer.registerUserChannel("bss:amulet_decline", (u, _) ->
-                newAmuletsCache.invalidate(u.getUuid()));
+        AdvancedModTransfer.registerPlayerChannel("bss:amulet_decline", (p, _) ->
+                newAmuletsCache.invalidate(p.getUniqueId()));
     }
 
     public void createAmulet(String name, User user) {
@@ -145,7 +145,6 @@ public final class AmuletManager implements InitializableManager, JsonDeserializ
         val jsonObject = json.getAsJsonObject();
 
         val name = jsonObject.get("name").getAsString();
-
         val localizedName = jsonObject.get("localizedName").getAsString();
         val description = jsonObject.get("description").getAsString();
         val amuletType = jsonObject.get("type").getAsString();

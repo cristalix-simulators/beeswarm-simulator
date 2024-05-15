@@ -38,9 +38,7 @@ public class BlenderManager implements InitializableManager {
     @Override
     public void initialize() {
         val location = worldManager.getLocation("blender");
-        val blender = new AntAccessor(location);
-
-        structureManager.addStructure(blender, "beeswarm.structure.blender.answer");
+        structureManager.addStructure(new AntAccessor(location));
 
         AdvancedModTransfer.registerUserChannel("bss:blender_new", this::craft);
         AdvancedModTransfer.registerUserChannel("bss:blender_stop", (u, _) -> stop(u));

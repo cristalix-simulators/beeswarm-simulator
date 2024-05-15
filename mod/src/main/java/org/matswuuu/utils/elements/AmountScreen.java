@@ -1,4 +1,4 @@
-package org.matswuuu.utils;
+package org.matswuuu.utils.elements;
 
 import lombok.Getter;
 import lombok.val;

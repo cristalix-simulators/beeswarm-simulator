@@ -3,17 +3,11 @@ package org.matswuuu.structures;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.Location;
-import org.bukkit.entity.Player;
-import ru.cristalix.core.math.V3;
 import ru.cristalix.wada.Wada;
 import ru.cristalix.wada.module.dialog.Dialog;
-import ru.cristalix.wada.module.flexiblenpc.IFlexibleNPC;
 
-import java.util.AbstractMap;
-import java.util.Locale;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
-import java.util.function.Consumer;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -58,7 +52,7 @@ public abstract class Structure {
         START("beeswarm.structure.answer.start"),
         USE("beeswarm.structure.answer.use");
 
-        String answer;
+        String string;
     }
 
 }

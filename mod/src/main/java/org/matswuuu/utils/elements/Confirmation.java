@@ -1,4 +1,4 @@
-package org.matswuuu.utils;
+package org.matswuuu.utils.elements;
 
 import lombok.val;
 import ru.cristalix.enginex.element.*;

@@ -1,0 +1,9 @@
+[
+  {
+    "name": "jellyshop",
+    "localizedName": "",
+    "item": "royal_jelly",
+    "amounts": [1, 10, 100, 1000, 10000, 10000],
+    "honeyCost": 1000000
+  }
+]

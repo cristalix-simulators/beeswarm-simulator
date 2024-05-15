@@ -4,7 +4,7 @@ import dev.xdark.clientapi.resource.ResourceLocation;
 import lombok.val;
 import lombok.var;
 import org.matswuuu.utils.AdvancedModTransfer;
-import org.matswuuu.utils.AmountScreen;
+import org.matswuuu.utils.elements.AmountScreen;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.util.*;
 

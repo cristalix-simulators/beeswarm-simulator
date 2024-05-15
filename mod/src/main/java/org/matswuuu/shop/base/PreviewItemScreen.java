@@ -1,4 +1,4 @@
-package org.matswuuu.shop;
+package org.matswuuu.shop.base;
 
 import dev.xdark.clientapi.gui.Screen;
 import lombok.AccessLevel;
@@ -6,8 +6,8 @@ import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.val;
 import org.lwjgl.input.Keyboard;
-import org.matswuuu.shop.data.PreviewShopItem;
-import org.matswuuu.shop.data.Shop;
+import org.matswuuu.shop.base.data.PreviewShopItem;
+import org.matswuuu.shop.base.data.Shop;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.element.*;

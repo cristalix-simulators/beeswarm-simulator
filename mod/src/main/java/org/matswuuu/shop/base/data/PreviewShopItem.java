@@ -1,4 +1,4 @@
-package org.matswuuu.shop.data;
+package org.matswuuu.shop.base.data;
 
 import dev.xdark.clientapi.item.ItemStack;
 import lombok.AccessLevel;

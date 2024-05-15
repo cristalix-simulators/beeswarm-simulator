@@ -1,9 +1,9 @@
-package org.matswuuu.shop;
+package org.matswuuu.shop.base;
 
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import org.matswuuu.shop.data.ShopItem;
+import org.matswuuu.shop.base.data.ShopItem;
 import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.util.*;

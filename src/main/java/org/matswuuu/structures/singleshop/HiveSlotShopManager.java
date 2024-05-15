@@ -12,9 +12,9 @@ import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.event.shop.UserSingleShopBuyEvent;
 import org.matswuuu.event.structure.UserPressStructureEvent;
 import org.matswuuu.hive.SlotManager;
+import org.matswuuu.shop.single.SingleShop;
 import org.matswuuu.structures.StructureManager;
 import org.matswuuu.structures.WorldManager;
-import org.matswuuu.structures.converter.InstantConverter;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.GsonUtility;
@@ -44,15 +44,15 @@ public final class HiveSlotShopManager implements InitializableManager {
         val world = pair.getFirst();
         val point = pair.getSecond();
 
-        shop = SingleShop.builder()
-                .world(world.worldName())
-                .loc(point.getV3())
-                .name(name)
-                .title(json.get("title").getAsString())
-                .description(json.get("description").getAsString())
-                .build();
-
-        structureManager.addStructure(shop);
+//        shop = SingleShop.builder()
+//                .world(world.worldName())
+//                .loc(point.getV3())
+//                .name(name)
+//                .title(json.get("title").getAsString())
+//                .description(json.get("description").getAsString())
+//                .build();
+//
+//        structureManager.addStructure(shop);
     }
 
     @EventHandler
@@ -88,12 +88,12 @@ public final class HiveSlotShopManager implements InitializableManager {
             return;
         }
 
-        new AdvancedModTransfer()
-                .writeString(shop.getName())
-                .writeString(shop.getTitle())
-                .writeString(shop.getDescription())
-                .writeString(Utils.formatNumber(prices[index]))
-                .send("bss:singleshop_open", user);
+//        new AdvancedModTransfer()
+//                .writeString(shop.getName())
+//                .writeString(shop.getTitle())
+//                .writeString(shop.getDescription())
+//                .writeString(Utils.formatNumber(prices[index]))
+//                .send("bss:singleshop_open", user);
     }
 
 }

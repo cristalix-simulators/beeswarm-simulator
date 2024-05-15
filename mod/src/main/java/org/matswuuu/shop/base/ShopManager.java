@@ -1,11 +1,11 @@
-package org.matswuuu.shop;
+package org.matswuuu.shop.base;
 
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.shop.data.Shop;
-import org.matswuuu.shop.data.ShopItem;
+import org.matswuuu.shop.base.data.Shop;
+import org.matswuuu.shop.base.data.ShopItem;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.Utils;
 

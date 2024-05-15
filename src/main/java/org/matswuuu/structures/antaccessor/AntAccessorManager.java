@@ -26,10 +26,8 @@ public class AntAccessorManager implements InitializableManager {
 
     @Override
     public void initialize() {
-        val location = worldManager.getLocation("antaccessor");
-        val antAccessor = new AntAccessor(location);
-
-        structureManager.addStructure(antAccessor, "beeswarm.structure.antaccessor.answer");
+//        val location = worldManager.getLocation("antaccessor");
+//        structureManager.addStructure(new AntAccessor(location));
     }
 
     @EventHandler

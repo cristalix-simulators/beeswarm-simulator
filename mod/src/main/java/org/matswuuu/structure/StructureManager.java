@@ -45,8 +45,6 @@ public class StructureManager implements InitializableManager {
 
     @Override
     public void initialize() {
-        AdvancedModTransfer.registerChannel("bss:load_structures", this::loadStructures);
-
         Enginex.registerEvent(GameLoop.class, event -> {
             val worldName = worldsManager.getWorldName();
             if (!aabbs.containsKey(worldName)) return;
@@ -96,23 +94,6 @@ public class StructureManager implements InitializableManager {
         clip.onComplete((e) -> e.setEnabled(false));
     }
 
-    public void loadStructures(AdvancedModTransfer data) {
-        while (data.isReadable()) {
-            val world = data.readString();
-            val uuid = data.readUUID();
-            val x1 = data.readDouble();
-            val y1 = data.readDouble();
-            val z1 = data.readDouble();
-            val x2 = data.readDouble();
-            val y2 = data.readDouble();
-            val z2 = data.readDouble();
-
-            val aabb = AxisAlignedBB.of(x1, y1, z1, x2, y2, z2);
-                aabbs.putIfAbsent(world, new HashMap<>());
-            aabbs.get(world).put(uuid, aabb);
-        }
-    }
-
     public void open() {
         if (structureUuid == null) return;
 
@@ -120,5 +101,5 @@ public class StructureManager implements InitializableManager {
                 .writeUUID(structureUuid)
                 .send("bss:structure_press");
     }
-    
+
 }
