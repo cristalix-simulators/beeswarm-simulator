@@ -9,9 +9,7 @@ import lombok.val;
 import org.bukkit.event.EventHandler;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.structures.StructureManager;
-import org.matswuuu.structures.WorldManager;
-import org.matswuuu.structures.antaccessor.AntAccessor;
-import org.matswuuu.structures.converter.InstantConverter;
+import org.matswuuu.world.WorldManager;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.event.structure.UserPressStructureEvent;
@@ -38,7 +36,7 @@ public class BlenderManager implements InitializableManager {
     @Override
     public void initialize() {
         val location = worldManager.getLocation("blender");
-        structureManager.addStructure(new Blender(location));
+        structureManager.createStructure(new Blender(location));
 
         AdvancedModTransfer.registerUserChannel("bss:blender_new", this::craft);
         AdvancedModTransfer.registerUserChannel("bss:blender_stop", (u, _) -> stop(u));

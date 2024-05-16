@@ -7,15 +7,12 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.event.EventHandler;
-import org.bukkit.event.player.PlayerChangedWorldEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
-import org.matswuuu.event.user.UserChangedWorldEvent;
-import org.matswuuu.event.user.UserJoinEvent;
 import org.matswuuu.event.shop.UserBuyShopItemEvent;
 import org.matswuuu.event.shop.UserLoadSingleShopEvent;
 import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.structures.WorldManager;
+import org.matswuuu.world.WorldManager;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.AdvancedModTransfer;
 
@@ -43,7 +40,7 @@ public final class SingleShopManager implements InitializableManager {
     public void loadSingleShop(User user, AdvancedModTransfer data) {
         val name = data.readString();
         val shop = shops.get(name);
-        if (beeManager.countBees(user) < shop.getBeesRequired()) return;
+//        if (beeManager.countBees(user) < shop.getBeesRequired()) return;
 
         new UserLoadSingleShopEvent(user, shop).callEvent();
     }

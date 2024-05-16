@@ -10,7 +10,7 @@ import org.bukkit.Location;
 import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.EntityType;
 import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.structures.WorldManager;
+import org.matswuuu.world.WorldManager;
 import org.matswuuu.user.Stats;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.Utils;

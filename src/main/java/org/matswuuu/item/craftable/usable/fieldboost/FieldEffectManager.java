@@ -14,7 +14,7 @@ import org.matswuuu.effect.EffectContainer;
 import org.matswuuu.event.item.UserEffectEndEvent;
 import org.matswuuu.field.Field;
 import org.matswuuu.field.FieldManager;
-import org.matswuuu.structures.WorldManager;
+import org.matswuuu.world.WorldManager;
 import org.matswuuu.user.User;
 
 @Singleton

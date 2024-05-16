@@ -45,7 +45,7 @@ public class RogueViciousBeeManager implements InitializableManager {
         Enginex.registerEvent(RenderPass.class, event -> {
             if (last == 0) return;
 
-            alpha = alpha >= 100 ? 1 : (int) ((System.currentTimeMillis() - last) / 30);
+            alpha = alpha >= 100 ? 100 : (int) ((System.currentTimeMillis() - last) / 30);
 
             val minecraft = Enginex.getMinecraft();
             val entity = minecraft.getRenderViewEntity();

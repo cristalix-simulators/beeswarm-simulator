@@ -14,35 +14,21 @@ import java.util.concurrent.TimeUnit;
 public abstract class Structure {
 
     UUID uuid = UUID.randomUUID();
+    String localizedName;
+    Location location;
     long cooldown;
     BaseAnswer answer;
-    Dialog dialogue;
+    String information;
+    String dialogueText;
 
     protected Structure(String localizedName, Location location, long cooldown, TimeUnit timeUnit,
                         BaseAnswer answer, String information, String dialogueText) {
-        this.answer = answer;
+        this.localizedName = localizedName;
+        this.location = location;
         this.cooldown = timeUnit.toMillis(cooldown);
-
-        val dialogueModule = Wada.get().getDialogModule();
-
-        val informationDialogue = dialogueModule.dialogBuilder()
-                .title(localizedName)
-                .addDialog(information)
-                .build();
-
-        dialogue = dialogueModule.dialogBuilder()
-                .title(localizedName)
-                .addDialog(dialogueText)
-                .addAnswer("beeswarm.structure.findoutmore", informationDialogue::send)
-                .build();
-
-        val npcModule = Wada.get().getFlexibleNPCManager();
-        val npc = npcModule.npcBuilder()
-                .name(localizedName)
-                .location(location)
-                .onPlayerRightClick(dialogue::send)
-                .build();
-        npcModule.addNpc(npc);
+        this.answer = answer;
+        this.information = information;
+        this.dialogueText = dialogueText;
     }
 
     @Getter
@@ -52,7 +38,7 @@ public abstract class Structure {
         START("beeswarm.structure.answer.start"),
         USE("beeswarm.structure.answer.use");
 
-        String string;
+        String text;
     }
 
 }

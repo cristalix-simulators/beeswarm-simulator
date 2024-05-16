@@ -16,14 +16,14 @@ import org.bukkit.block.Block;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.structures.WorldData;
+import org.matswuuu.world.WorldData;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.Pair;
 import org.matswuuu.utils.ProbabilityMap;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.utils.annotations.GsonDeserializer;
 import org.matswuuu.utils.annotations.RepeatingTask;
-import org.matswuuu.structures.WorldManager;
+import org.matswuuu.world.WorldManager;
 import org.matswuuu.user.User;
 import ru.cristalix.core.build.models.Box;
 

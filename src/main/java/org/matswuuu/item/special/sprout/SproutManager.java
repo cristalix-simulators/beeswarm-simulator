@@ -24,7 +24,7 @@ import org.matswuuu.field.FieldManager;
 import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.item.ItemManager;
-import org.matswuuu.structures.WorldManager;
+import org.matswuuu.world.WorldManager;
 import org.matswuuu.user.User;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.Utils;

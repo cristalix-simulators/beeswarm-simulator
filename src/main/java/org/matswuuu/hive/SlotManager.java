@@ -19,7 +19,7 @@ import org.matswuuu.bear.quest.Quest;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.item.base.jelly.Jelly;
-import org.matswuuu.structures.WorldManager;
+import org.matswuuu.world.WorldManager;
 import org.matswuuu.user.UserManager;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.GsonUtility;

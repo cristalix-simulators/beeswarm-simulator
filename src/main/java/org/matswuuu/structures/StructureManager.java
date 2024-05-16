@@ -1,35 +1,48 @@
 package org.matswuuu.structures;
 
 import com.google.inject.Inject;
-import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
-import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.entity.Player;
 import org.matswuuu.event.structure.UserPressStructureEvent;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.Utils;
+import ru.cristalix.wada.Wada;
 
 import javax.inject.Singleton;
-import java.util.*;
 
 @Singleton
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
 public class StructureManager implements Manager {
 
-    Map<UUID, Structure> structures = new HashMap<>();
+    public void createStructure(Structure structure) {
+        val localizedName = structure.getLocalizedName();
+        val dialogueModule = Wada.get().getDialogModule();
+        val informationDialogue = dialogueModule.dialogBuilder()
+                .title(localizedName)
+                .focused(true)
+                .addDialog(structure.getInformation())
+                .build();
 
-    public void addStructure(Structure structure) {
-        val answers = structure.getDialogue().getAnswers();
-        answers.add(1, new AbstractMap.SimpleEntry<>(
-                structure.getAnswer().getString(), p -> structurePress(p, structure)));
+        val dialogue = dialogueModule.dialogBuilder()
+                .title(localizedName)
+                .focused(true)
+                .addDialog(structure.getDialogueText())
+                .addAnswer("beeswarm.structure.findoutmore", informationDialogue::send)
+                .addAnswer(structure.getAnswer().getText(), p -> playerPressStructure(p, structure))
+                .build();
 
-        structures.put(structure.getUuid(), structure);
+        val npcModule = Wada.get().getFlexibleNPCManager();
+        val npc = npcModule.npcBuilder()
+                .name(localizedName)
+                .location(structure.getLocation())
+                .onPlayerRightClick(dialogue::send)
+                .build();
+        npcModule.addNpc(npc);
     }
 
-    private void structurePress(Player player, Structure structure) {
+    private void playerPressStructure(Player player, Structure structure) {
         User user = player.getBungeePlayer();
 
         val time = user.getCooldowns().get(structure.getUuid());

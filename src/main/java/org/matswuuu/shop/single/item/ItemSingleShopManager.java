@@ -20,7 +20,7 @@ import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.shop.single.SingleShopManager;
-import org.matswuuu.structures.WorldManager;
+import org.matswuuu.world.WorldManager;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.GsonUtility;
@@ -50,15 +50,19 @@ public class ItemSingleShopManager implements InitializableManager, JsonDeserial
     }
 
     @EventHandler
-    public void onUserUpdateSingleShop(UserLoadSingleShopEvent event) {
+    public void onUserLoadSingleShop(UserLoadSingleShopEvent event) {
         if (!(event.getShop() instanceof ItemSingleShop shop)) return;
 
         val user = event.getUser();
 
         new AdvancedModTransfer()
                 .writeString(shop.getName())
+                .writeString(shop.getLocalizedName())
+                .writeItem(shop.getItemStack())
+                .writeIntArray(shop.getAmounts())
                 .writeLong(shop.getHoneyCost())
-                .send("bss:update_sshop", user);
+                .writeMap(shop.getItemCost())
+                .send("bss:load_sshop", user);
     }
 
     @EventHandler
@@ -107,6 +111,7 @@ public class ItemSingleShopManager implements InitializableManager, JsonDeserial
         val honeyCost = jsonObject.has("honeyCost") ? jsonObject.get("honeyCost").getAsLong() : 0;
         val itemCost = GsonUtility.getItemMap(jsonObject.get("itemCost"));
         val location = worldManager.getLocation(name);
+        val world = worldManager.getWorldData(location.getWorld());
 
         val nbt = new NBTTagCompound();
         nbt.setString("beeswarm", name);
@@ -117,7 +122,7 @@ public class ItemSingleShopManager implements InitializableManager, JsonDeserial
                 .addFlags(ItemFlag.values())
                 .get();
 
-        return new ItemSingleShop(name, localizedName, location, itemStack, item,
+        return new ItemSingleShop(name, localizedName, location, itemStack, world.beesRequired(), item,
                 amounts, honeyCost, itemCost);
     }
 

@@ -17,7 +17,7 @@ import org.matswuuu.event.mob.EnemyMobKillUserEvent;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.mob.enemymob.event.EventMob;
-import org.matswuuu.structures.WorldManager;
+import org.matswuuu.world.WorldManager;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.AdvancedModTransfer;
 

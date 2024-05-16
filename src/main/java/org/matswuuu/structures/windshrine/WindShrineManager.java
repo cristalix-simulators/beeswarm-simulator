@@ -5,14 +5,11 @@ import com.google.inject.Singleton;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
 import org.bukkit.event.EventHandler;
 import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.injection.Manager;
 import org.matswuuu.event.structure.UserPressStructureEvent;
 import org.matswuuu.structures.StructureManager;
-import org.matswuuu.structures.WorldManager;
-import org.matswuuu.structures.converter.InstantConverter;
+import org.matswuuu.world.WorldManager;
 
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

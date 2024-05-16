@@ -18,13 +18,13 @@ public class Booster extends Structure {
     Field.FieldColor color;
 
     public Booster(Location location, Field.FieldColor color) {
-        super("beeswarm.structure.antaccessor.localizedname",
+        super("beeswarm.structure.booster.localizedname",
                 location,
-                30,
-                TimeUnit.SECONDS,
+                1,
+                TimeUnit.HOURS,
                 BaseAnswer.USE,
-                "beeswarm.structure.antaccessor.information",
-                "beeswarm.structure.antaccessor.dialogue");
+                "beeswarm.structure.booster.information",
+                "beeswarm.structure.booster.dialogue");
         this.color = color;
     }
 

@@ -18,11 +18,11 @@ public class StarAmuletManager implements Manager {
 
     @EventHandler
     public void onUserBuyShopItem(UserBuyShopItemEvent event) {
-        if (!(event.getShop() instanceof PreviewStarAmulet amulet)) return;
-
-        val user = event.getUser();
-
-        amuletManager.createAmulet(amulet.getName(), user);
+//        if (!(event.getShop() instanceof PreviewStarAmulet amulet)) return;
+//
+//        val user = event.getUser();
+//
+//        amuletManager.createAmulet(amulet.getName(), user);
     }
 
 }

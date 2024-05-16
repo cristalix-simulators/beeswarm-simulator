@@ -163,4 +163,12 @@ public class SingleShopManager implements InitializableManager {
         }
     }
 
+    public void open(int i) {
+        Utils.openWaitingScreen();
+
+        new AdvancedModTransfer()
+                .writeString("jellyshop")
+                .send("bss:sshop_request");
+    }
+
 }

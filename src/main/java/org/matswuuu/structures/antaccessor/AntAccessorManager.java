@@ -6,16 +6,13 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.matswuuu.event.structure.UserPressStructureEvent;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.structures.StructureManager;
-import org.matswuuu.structures.WorldManager;
+import org.matswuuu.world.WorldManager;
 import org.matswuuu.utils.Utils;
-import ru.cristalix.wada.Wada;
-import ru.cristalix.wada.module.dialog.DialogModule;
 
 @Singleton
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
@@ -30,7 +27,7 @@ public class AntAccessorManager implements InitializableManager {
     @Override
     public void initialize() {
         val location = worldManager.getLocation("antaccessor");
-        structureManager.addStructure(new AntAccessor(location));
+        structureManager.createStructure(new AntAccessor(location));
     }
 
     @EventHandler

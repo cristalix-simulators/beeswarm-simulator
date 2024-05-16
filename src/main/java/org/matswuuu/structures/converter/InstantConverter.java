@@ -12,8 +12,8 @@ public class InstantConverter extends Structure {
         super("beeswarm.structure.instantconverter.localizedname",
                 location,
                 15,
-                TimeUnit.SECONDS,
-                BaseAnswer.START,
+                TimeUnit.MINUTES,
+                BaseAnswer.USE,
                 "beeswarm.structure.instantconverter.information",
                 "beeswarm.structure.instantconverter.dialogue");
     }

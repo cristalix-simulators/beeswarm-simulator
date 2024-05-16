@@ -67,7 +67,7 @@ public class RogueViciousBeeManager implements InitializableManager {
         val field = spike.getField();
 
         val component = new TranslatableComponent("beeswarm.rogueviciousbee.found",
-                player.getName(), field.getName());
+                player.getName(), field.getLocalizedName());
         Bukkit.broadcast(component);
 
         removeSpike();

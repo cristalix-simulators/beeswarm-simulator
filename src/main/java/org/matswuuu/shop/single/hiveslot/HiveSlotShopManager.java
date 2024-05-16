@@ -20,7 +20,7 @@ import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.hive.SlotManager;
 import org.matswuuu.shop.single.SingleShopManager;
-import org.matswuuu.structures.WorldManager;
+import org.matswuuu.world.WorldManager;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.GsonUtility;
@@ -51,7 +51,7 @@ public final class HiveSlotShopManager implements InitializableManager, JsonDese
     }
 
     @EventHandler
-    public void onUserUpdateSingleShop(UserLoadSingleShopEvent event) {
+    public void onUserLoadSingleShop(UserLoadSingleShopEvent event) {
         if (!(event.getShop() instanceof HiveSlotShop shop)) return;
 
         val user = event.getUser();

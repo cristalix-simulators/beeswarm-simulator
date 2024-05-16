@@ -9,10 +9,13 @@ import org.bukkit.event.EventHandler;
 import org.matswuuu.event.token.UserCollectTokenEvent;
 import org.matswuuu.hive.bee.abilities.goo.Glob;
 import org.matswuuu.injection.Manager;
+import org.matswuuu.shop.single.item.ItemSingleShop;
 import org.matswuuu.utils.AdvancedModTransfer;
+import org.matswuuu.utils.annotations.GsonDeserializer;
 
 import java.lang.reflect.Type;
 
+@GsonDeserializer(clazz = ItemSingleShop.class, files = {"impale"})
 public class ImpaleManager implements Manager, JsonDeserializer<Impale> {
 
     @EventHandler

@@ -16,7 +16,7 @@ import org.matswuuu.bear.quest.QuestManager;
 import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.BeeSwarmPlugin;
-import org.matswuuu.structures.WorldManager;
+import org.matswuuu.world.WorldManager;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.annotations.GsonDeserializer;
 import ru.cristalix.wada.Wada;

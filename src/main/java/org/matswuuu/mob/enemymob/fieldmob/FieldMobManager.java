@@ -13,6 +13,7 @@ import lombok.val;
 import net.md_5.bungee.api.chat.BaseComponent;
 import net.md_5.bungee.api.chat.HoverEvent;
 import net.md_5.bungee.api.chat.TextComponent;
+import net.md_5.bungee.api.chat.TranslatableComponent;
 import org.bukkit.Location;
 import org.bukkit.event.EventHandler;
 import org.matswuuu.injection.GsonManager;
@@ -23,7 +24,7 @@ import org.matswuuu.event.mob.UserEnemyMobSpawnEvent;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.mob.enemymob.EnemyMobManager;
-import org.matswuuu.structures.WorldManager;
+import org.matswuuu.world.WorldManager;
 import org.matswuuu.user.User;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.AdvancedModTransfer;
@@ -166,9 +167,9 @@ public class FieldMobManager implements InitializableManager, JsonDeserializer<F
                     .append(amount);
         }
 
-        val component = new TextComponent("beeswarm.mob.enemy.defeated");
+        val component = new TranslatableComponent("beeswarm.mob.enemy.defeated");
         component.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,
-                new BaseComponent[]{new TextComponent(messageBuilder.toString())}));
+                new BaseComponent[]{new TranslatableComponent(messageBuilder.toString())}));
 
         user.getPlayer().sendMessage(component);
     }

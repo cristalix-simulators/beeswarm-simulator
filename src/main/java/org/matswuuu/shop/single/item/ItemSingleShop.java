@@ -26,13 +26,13 @@ public class ItemSingleShop extends AbstractSingleShop {
     Map<String, Integer> itemCost;
 
     public ItemSingleShop(String name, String localizedName, Location location, ItemStack itemStack,
-                          AbstractItem item, int[] amounts, long honeyCost, Map<String, Integer> itemCost) {
-        super(name, localizedName, location, itemStack);
+                          int beesRequired, AbstractItem item, int[] amounts, long honeyCost,
+                          Map<String, Integer> itemCost) {
+        super(name, localizedName, location, itemStack, beesRequired);
         this.item = item;
         this.amounts = amounts;
         this.honeyCost = honeyCost;
         this.itemCost = itemCost;
         this.data.writeIntArray(amounts).writeMap(itemCost);
     }
-
 }

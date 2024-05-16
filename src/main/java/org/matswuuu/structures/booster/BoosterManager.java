@@ -9,14 +9,12 @@ import lombok.val;
 import org.bukkit.event.EventHandler;
 import org.matswuuu.field.Field;
 import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.injection.Manager;
 import org.matswuuu.item.craftable.usable.fieldboost.FieldBoostItem;
 import org.matswuuu.item.craftable.usable.fieldboost.FieldEffectManager;
 import org.matswuuu.event.structure.UserPressStructureEvent;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.structures.StructureManager;
-import org.matswuuu.structures.WorldManager;
-import org.matswuuu.structures.converter.InstantConverter;
+import org.matswuuu.world.WorldManager;
 
 import java.util.HashMap;
 import java.util.Random;
@@ -33,7 +31,7 @@ public class BoosterManager implements InitializableManager {
 
     @Override
     public void initialize() {
-        for (val world : worldManager.getWorlds().values()) {
+        for (val world : worldManager.getWorlds()) {
             val points = world.map().getBuildWorldState().getPoints().get("booster");
             if (points == null) continue;
 
@@ -41,7 +39,7 @@ public class BoosterManager implements InitializableManager {
                 val location = worldManager.getLocation(world.getWorld(), point);
                 val color = Field.FieldColor.valueOf(point.getTag().toUpperCase());
 
-                structureManager.addStructure(new Booster(location, color));
+                structureManager.createStructure(new Booster(location, color));
             }
         }
     }

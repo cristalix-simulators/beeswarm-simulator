@@ -1,4 +1,4 @@
-package org.matswuuu.structures;
+package org.matswuuu.world;
 
 import com.google.gson.JsonElement;
 import com.google.inject.Inject;
@@ -20,7 +20,6 @@ import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.Pair;
 import org.matswuuu.utils.Utils;
-import org.matswuuu.event.structure.UserPressStructureEvent;
 import org.matswuuu.user.User;
 import ru.cristalix.core.CoreApi;
 import ru.cristalix.core.build.models.Box;
@@ -40,7 +39,7 @@ public final class WorldManager implements Manager {
 
     String type = "beeswarm";
     @Getter
-    Map<String, WorldData> worlds = new LinkedHashMap<>();
+    List<WorldData> worlds = new ArrayList<>();
     Map<String, LoadedMap<World>> maps = new HashMap<>();
     GsonManager gsonManager;
 
@@ -61,16 +60,19 @@ public final class WorldManager implements Manager {
 
         for (val j : GsonUtility.readJsonArray("structures/worlds.json")) {
             val world = deserialize(j);
-            worlds.put(world.worldName(), world);
+            worlds.add(world);
         }
     }
 
-    public WorldData getWorldData(String name) {
-        return worlds.get(name);
+    public WorldData getWorldData(String worldName) {
+        return worlds.stream()
+                .filter(w -> w.worldName().equals(worldName))
+                .findFirst()
+                .orElseThrow();
     }
 
     public WorldData getWorld(String zoneName) {
-        for (val world : worlds.values()) {
+        for (val world : worlds) {
             val points = world.map().getBuildWorldState().getZones().get(zoneName);
             if (points != null) return world;
         }
@@ -79,7 +81,7 @@ public final class WorldManager implements Manager {
     }
 
     public Pair<WorldData, Point> getPointAndWorld(String pointName) {
-        for (val world : worlds.values()) {
+        for (val world : worlds) {
             val points = world.map().getBuildWorldState().getPoints().get(pointName);
             if (points != null) return new Pair<>(world, points.getFirst());
         }
@@ -103,7 +105,7 @@ public final class WorldManager implements Manager {
 
     @SuppressWarnings("unchecked")
     public <T extends IZone> Pair<WorldData, T> getZoneAndWorld(String name) {
-        for (val world : worlds.values()) {
+        for (val world : worlds) {
             val zone = world.map().getBuildWorldState().getZones().get(name);
             if (zone != null) return new Pair<>(world, (T) zone);
         }
@@ -112,7 +114,7 @@ public final class WorldManager implements Manager {
     }
 
     public Pair<WorldData, Schematic> getSchematicAndWorld(String name) {
-        for (val world : worlds.values()) {
+        for (val world : worlds) {
             val schematic = world.map().getBuildWorldState().getSchematics().get(name);
             if (schematic != null) return new Pair<>(world, schematic);
         }
@@ -139,8 +141,7 @@ public final class WorldManager implements Manager {
     }
 
     public void teleportToSpawn(Player player, World world) {
-        val map = getWorldData(world).map();
-        val point = map.getBuildWorldState().getPoints().get("spawn").getFirst();
+        val point = getPointAndWorld("spawn").getSecond();
         val v3 = point.getV3();
         val args = point.getTag().split("\\s+");
         val yaw = args.length >= 1 ? Float.parseFloat(args[0]) : 0;
@@ -164,7 +165,7 @@ public final class WorldManager implements Manager {
     }
 
     public WorldData getWorldData(World world) {
-        return worlds.values().stream()
+        return worlds.stream()
                 .filter(w -> w.getWorld().equals(world))
                 .findFirst()
                 .orElse(null);
@@ -173,7 +174,7 @@ public final class WorldManager implements Manager {
     private void loadWorldsGui(Player player) {
         val outData = new AdvancedModTransfer();
 
-        for (val w : worlds.values())
+        for (val w : worlds)
             outData.writeString(w.worldName())
                     .writeString(w.worldName())
                     .writeString(w.localizedName());
@@ -182,14 +183,13 @@ public final class WorldManager implements Manager {
     }
 
     public void unlockWorldsGui(User user) {
-        val outData = new AdvancedModTransfer();
-        val values = worlds.values();
-
         val amount = user.getBees().values().stream()
                 .filter(Objects::nonNull)
                 .count();
 
-        for (val w : values)
+        val outData = new AdvancedModTransfer();
+
+        for (val w : worlds)
             outData.writeString(w.worldName())
                     .writeBoolean(amount >= w.beesRequired());
 
@@ -221,7 +221,7 @@ public final class WorldManager implements Manager {
         teleportToSpawn(player, playerWorld);
     }
 
-    public WorldData deserialize(JsonElement json) {
+    private WorldData deserialize(JsonElement json) {
         val jsonObject = json.getAsJsonObject();
 
         val worldName = jsonObject.get("worldName").getAsString();
