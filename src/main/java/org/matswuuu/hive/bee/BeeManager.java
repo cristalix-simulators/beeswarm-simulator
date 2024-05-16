@@ -155,6 +155,14 @@ public final class BeeManager implements InitializableManager, JsonDeserializer<
         userManager.addPollen(user, fb, pollen);
     }
 
+    // todo: found all usages of same code and
+    //  replace them with this method
+    public long countBees(User user) {
+        return user.getBees().values().stream()
+                .filter(Objects::nonNull)
+                .count();
+    }
+
     @Override
     public Bee deserialize(JsonElement json, Type type,
                            JsonDeserializationContext context) {

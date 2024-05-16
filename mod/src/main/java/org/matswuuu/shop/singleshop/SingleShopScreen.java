@@ -3,15 +3,11 @@ package org.matswuuu.shop.singleshop;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import org.matswuuu.shop.base.data.Shop;
-import org.matswuuu.shop.base.data.ShopItem;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.elements.ScrollSelector;
 import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.util.*;
-
-import java.util.Map;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class SingleShopScreen extends GuiScreen {
@@ -21,7 +17,7 @@ public class SingleShopScreen extends GuiScreen {
             .setSize(new V3(300, 400))
             .setOriginAndAlign(Relative.CENTER);
 
-    public SingleShopScreen(SingleShop shop) {
+    public SingleShopScreen(LoadedSingleShop shop) {
         val selector = new ScrollSelector<>(shop.getAmounts());
         selector.setSize(new V3(200, 30))
                 .setPos(new V3(0, -20))
@@ -35,7 +31,7 @@ public class SingleShopScreen extends GuiScreen {
             new AdvancedModTransfer()
                     .writeString(shop.getName())
                     .writeInt(selector.getSelected())
-                    .send("bss:single_shop_buy");
+                    .send("bss:sshop_buy");
         });
 
         val itemRender = new ItemRender(shop.getItemStack(), true, true)

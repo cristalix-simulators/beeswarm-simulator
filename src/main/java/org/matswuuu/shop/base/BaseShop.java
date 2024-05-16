@@ -15,8 +15,8 @@ public final class BaseShop extends AbstractShop {
 
     List<ShopItem> items = new ArrayList<>();
 
-    public BaseShop(String name, String localizedName) {
-        super(name, localizedName);
+    public BaseShop(String name, String localizedName, int beesRequired) {
+        super(name, localizedName, beesRequired);
     }
 
 }

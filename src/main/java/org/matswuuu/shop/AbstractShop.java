@@ -13,5 +13,6 @@ public abstract class AbstractShop {
 
     String name;
     String localizedName;
+    int beesRequired;
 
 }

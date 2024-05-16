@@ -5,8 +5,7 @@ import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.event.HandlerList;
 import org.matswuuu.event.UserEvent;
-import org.matswuuu.item.shopitem.AbstractShopItem;
-import org.matswuuu.item.shopitem.ShopItem;
+import org.matswuuu.shop.single.AbstractSingleShop;
 import org.matswuuu.user.User;
 
 @Getter
@@ -15,11 +14,13 @@ public class UserBuyShopItemEvent extends UserEvent {
 
     public static final HandlerList handlers = new HandlerList();
 
-    ShopItem item;
+    AbstractSingleShop shop;
+    int amount;
 
-    public UserBuyShopItemEvent(User user, ShopItem item) {
+    public UserBuyShopItemEvent(User user, AbstractSingleShop shop, int amount) {
         super(user);
-        this.item = item;
+        this.shop = shop;
+        this.amount = amount;
     }
 
     public static HandlerList getHandlerList() {

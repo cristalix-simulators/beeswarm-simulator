@@ -1,6 +1,7 @@
-package org.matswuuu.event;
+package org.matswuuu.event.user;
 
 import org.bukkit.event.HandlerList;
+import org.matswuuu.event.UserEvent;
 import org.matswuuu.user.User;
 
 public class UserJoinEvent extends UserEvent {

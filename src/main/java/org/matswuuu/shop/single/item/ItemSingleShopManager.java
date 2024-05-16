@@ -1,0 +1,124 @@
+package org.matswuuu.shop.single.item;
+
+import com.google.gson.JsonDeserializationContext;
+import com.google.gson.JsonDeserializer;
+import com.google.gson.JsonElement;
+import com.google.inject.Inject;
+import com.google.inject.Singleton;
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
+import lombok.val;
+import net.minecraft.server.v1_12_R1.NBTTagCompound;
+import org.bukkit.Material;
+import org.bukkit.event.EventHandler;
+import org.bukkit.inventory.ItemFlag;
+import org.bukkit.inventory.ItemStack;
+import org.matswuuu.event.shop.UserBuyShopItemEvent;
+import org.matswuuu.event.shop.UserLoadSingleShopEvent;
+import org.matswuuu.injection.GsonManager;
+import org.matswuuu.injection.InitializableManager;
+import org.matswuuu.item.ItemManager;
+import org.matswuuu.shop.single.SingleShopManager;
+import org.matswuuu.structures.WorldManager;
+import org.matswuuu.user.UserRepository;
+import org.matswuuu.utils.AdvancedModTransfer;
+import org.matswuuu.utils.GsonUtility;
+import org.matswuuu.utils.Utils;
+import org.matswuuu.utils.annotations.GsonDeserializer;
+import ru.cristalix.core.item.ItemModifier;
+
+import java.lang.reflect.Type;
+
+@GsonDeserializer(clazz = ItemSingleShop.class, files = {"singleShop"})
+@Singleton
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor(onConstructor_ = @__(@Inject))
+public class ItemSingleShopManager implements InitializableManager, JsonDeserializer<ItemSingleShop> {
+
+    GsonManager gsonManager;
+    WorldManager worldManager;
+    UserRepository userRepository;
+    ItemManager itemManager;
+    SingleShopManager singleShopManager;
+
+    @Override
+    public void initialize() {
+        val jsonObject = GsonUtility.readJsonObject("shop/singleShop.json");
+        for (val j : jsonObject.get("simple").getAsJsonArray())
+            singleShopManager.addShop(gsonManager.getGson(j, ItemSingleShop.class));
+    }
+
+    @EventHandler
+    public void onUserUpdateSingleShop(UserLoadSingleShopEvent event) {
+        if (!(event.getShop() instanceof ItemSingleShop shop)) return;
+
+        val user = event.getUser();
+
+        new AdvancedModTransfer()
+                .writeString(shop.getName())
+                .writeLong(shop.getHoneyCost())
+                .send("bss:update_sshop", user);
+    }
+
+    @EventHandler
+    public void onUserBuyShopItem(UserBuyShopItemEvent event) {
+        if (!(event.getShop() instanceof ItemSingleShop shop)) return;
+
+        val user = event.getUser();
+        val amount = event.getAmount();
+        val honeyCost = shop.getHoneyCost() * amount;
+        val itemCost = shop.getItemCost();
+        val userHoney = user.getHoney();
+        val userItems = user.getItems();
+
+        if (userHoney < honeyCost) {
+            Utils.sendMessage(user, "beeswarm.shop.notenoughhoney");
+            return;
+        }
+
+        for (val entry : itemCost.entrySet()) {
+            val item = itemManager.getItem(entry.getKey());
+
+            if (!userItems.containsKey(item) || (userItems.get(item) < entry.getValue() * amount)) {
+                Utils.sendMessage(user, "beeswarm.singleshop.notenoughitems");
+                return;
+            }
+        }
+
+        Utils.sendMessage(user, "beeswarm.singleshop.success");
+
+        user.setHoney(userHoney - honeyCost);
+        for (val e : itemCost.entrySet())
+            userRepository.changeItemAmount(user, e.getKey(), e.getValue() * amount);
+
+        userRepository.changeItemAmount(user, shop.getItem(), amount);
+    }
+
+    @Override
+    public ItemSingleShop deserialize(JsonElement json, Type type,
+                                          JsonDeserializationContext context) {
+        val jsonObject = json.getAsJsonObject();
+
+        val name = jsonObject.get("name").getAsString();
+        val localizedName = jsonObject.get("localizedName").getAsString();
+        val item = itemManager.getItem(jsonObject.get("item").getAsString());
+        val amounts = GsonUtility.getGson(jsonObject.get("amounts"), int[].class);
+        val honeyCost = jsonObject.has("honeyCost") ? jsonObject.get("honeyCost").getAsLong() : 0;
+        val itemCost = GsonUtility.getItemMap(jsonObject.get("itemCost"));
+        val location = worldManager.getLocation(name);
+
+        val nbt = new NBTTagCompound();
+        nbt.setString("beeswarm", name);
+
+        val itemStack = ItemModifier.modifier(new ItemStack(Material.STONE))
+                .nbt(nbt)
+                .name(item.getLocalizedName())
+                .addFlags(ItemFlag.values())
+                .get();
+
+        return new ItemSingleShop(name, localizedName, location, itemStack, item,
+                amounts, honeyCost, itemCost);
+    }
+
+}

@@ -10,7 +10,7 @@ import org.matswuuu.command.AbstractUserCommand;
 import org.matswuuu.command.CommandHandler;
 import org.matswuuu.command.CommandPermission;
 import org.matswuuu.item.base.egg.EggManager;
-import org.matswuuu.structures.singleshop.HiveSlotShopManager;
+import org.matswuuu.shop.single.hiveslot.HiveSlotShopManager;
 import org.matswuuu.user.User;
 
 import java.util.Objects;
