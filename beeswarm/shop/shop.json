@@ -15,6 +15,11 @@
     "uuid": "b05e4b16-2b9c-11ee-8a22-a620890c036c"
   },
   {
+    "name": "ticketshop",
+    "localizedName": "beeswarm.shop.ticketshop.localizedname",
+    "uuid": "b05e4b16-2b9c-11ee-8a22-a620890c036c"
+  },
+  {
     "name": "redshop",
     "localizedName": "beeswarm.shop.redshop.localizedname",
     "uuid": "b05e4b16-2b9c-11ee-8a22-a620890c036c"
@@ -30,8 +35,8 @@
     "uuid": "b05e4b16-2b9c-11ee-8a22-a620890c036c"
   },
   {
-    "name": "petalshop",
-    "localizedName": "beeswarm.shop.petalshop.localizedname",
+    "name": "gummyshop",
+    "localizedName": "beeswarm.shop.gummyshop.localizedname",
     "uuid": "b05e4b16-2b9c-11ee-8a22-a620890c036c"
   }
 ]

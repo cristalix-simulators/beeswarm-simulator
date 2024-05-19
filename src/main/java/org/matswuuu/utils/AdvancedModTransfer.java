@@ -13,11 +13,13 @@ import net.minecraft.server.v1_12_R1.EntityPlayer;
 import net.minecraft.server.v1_12_R1.PacketDataSerializer;
 import net.minecraft.server.v1_12_R1.PacketPlayOutCustomPayload;
 import org.bukkit.Bukkit;
+import org.bukkit.Location;
 import org.bukkit.craftbukkit.v1_12_R1.entity.CraftPlayer;
 import org.bukkit.craftbukkit.v1_12_R1.inventory.CraftItemStack;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.matswuuu.user.User;
+import ru.cristalix.core.math.V3;
 import ru.cristalix.wada.Wada;
 
 import java.lang.reflect.Method;
@@ -113,7 +115,8 @@ public class AdvancedModTransfer {
     }
 
     public void send(String channel, Player player) {
-        send(channel, ((CraftPlayer) player).getHandle());
+        val handle = ((CraftPlayer) player).getHandle();
+        if (handle != null) send(channel, handle);
     }
 
     public void send(String channel, User user) {
@@ -357,6 +360,42 @@ public class AdvancedModTransfer {
         return array;
     }
 
+    public AdvancedModTransfer writeStringArray(String[] array) {
+        writeInt(array.length);
+        for (var i : array)
+            writeString(i);
+
+        return this;
+    }
+
+    public String[] readStringArray() {
+        var length = readInt();
+        var array = new String[length];
+
+        for (int i = 0; i < length; i++)
+            array[i] = readString();
+
+        return array;
+    }
+
+    public AdvancedModTransfer writeStringCollection(Collection<String> collection) {
+        writeInt(collection.size());
+        for (var i : collection)
+            writeString(i);
+
+        return this;
+    }
+
+    public Collection<String> readStringCollection() {
+        var length = readInt();
+        var set = new HashSet<String>();
+
+        for (int i = 0; i < length; i++)
+            set.add(readString());
+
+        return set;
+    }
+
     public AdvancedModTransfer writeMap(Map<?, ?> map) {
         writeInt(map.size());
         for (var e : map.entrySet())
@@ -423,6 +462,26 @@ public class AdvancedModTransfer {
             return readUUID();
         else
             throw new RuntimeException("Unexpected class: " + clazz);
+    }
+
+    public AdvancedModTransfer writeV3(V3 v3) {
+        writeDouble(v3.getX());
+        writeDouble(v3.getY());
+        writeDouble(v3.getZ());
+
+        return this;
+    }
+
+    public AdvancedModTransfer writeV3(Location location) {
+        writeDouble(location.getX());
+        writeDouble(location.getY());
+        writeDouble(location.getZ());
+
+        return this;
+    }
+
+    public V3 readV3() {
+        return new V3(readDouble(), readDouble(), readDouble());
     }
 
     public AdvancedModTransfer writeData(AdvancedModTransfer modTransfer) {

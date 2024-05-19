@@ -9,9 +9,9 @@ import lombok.val;
 import org.bukkit.event.EventHandler;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.structures.StructureManager;
+import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.world.WorldManager;
 import org.matswuuu.user.UserRepository;
-import org.matswuuu.utils.Utils;
 import org.matswuuu.event.structure.UserPressStructureEvent;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.user.Stats;
@@ -50,7 +50,7 @@ public class InstantConverterManager implements InitializableManager {
         val ticket = itemManager.getItem("ticket");
 
         if (!items.containsKey(ticket)) {
-            Utils.sendMessage(user, "beeswarm.instantconverter.notenoughttickets");
+            MessageUtil.sendMessage(user, "beeswarm.instantconverter.notenoughttickets");
             return;
         }
 
@@ -64,7 +64,7 @@ public class InstantConverterManager implements InitializableManager {
         val pollen = user.getPollen();
 
         if (pollen == 0) {
-            Utils.sendMessage(user, "beeswarm.instantconverter.notenoughtpollen");
+            MessageUtil.sendMessage(user, "beeswarm.instantconverter.notenoughtpollen");
             return false;
         }
 

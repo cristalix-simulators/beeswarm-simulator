@@ -26,17 +26,17 @@ public abstract class AbstractShopItem extends AbstractItem implements ShopItem 
     long price;
 
     Map<String, Integer> shopCost;
-    Map<Stats, Double> stats;
+    Map<Stats, Double> buffs;
     Equipment part;
 
     public AbstractShopItem(String name, String localizedName, String description, String shop,
-                            long price, Map<String, Integer> shopCost, Map<Stats, Double> stats,
+                            long price, Map<String, Integer> shopCost, Map<Stats, Double> buffs,
                             Equipment part) {
         super(name, localizedName, description);
         this.shop = shop;
         this.price = price;
         this.shopCost = shopCost;
-        this.stats = stats;
+        this.buffs = buffs;
         this.part = part;
 
         val material = switch (part) {
@@ -49,8 +49,8 @@ public abstract class AbstractShopItem extends AbstractItem implements ShopItem 
         };
 
         val lore = new LinkedList<String>();
-        for (val s : stats.entrySet())
-            lore.add(I18n.of(s.getKey().getName()));
+        for (val s : buffs.entrySet())
+            lore.add(I18n.of(s.getKey().getName(), s.getValue()));
 
         val nbt = new NBTTagCompound();
         nbt.setString("beeswarm", name);

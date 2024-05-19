@@ -9,7 +9,7 @@ import lombok.val;
 import org.matswuuu.entity.EntityManager;
 import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.injection.InitializableManager;
-import ru.cristalix.enginex.util.ModTransfer;
+import org.matswuuu.utils.AdvancedModTransfer;
 
 import java.util.*;
 
@@ -29,7 +29,8 @@ public class EnemyMobManager implements InitializableManager {
     public void initialize() {
         this.targets = beeManager.getTargetMobs();
 
-        ModTransfer.registerChannel("bss:upd_mob_health", this::updateMobHealth);
+        AdvancedModTransfer.registerChannel("bss:upd_mob_health", this::updateMobHealth);
+        AdvancedModTransfer.registerChannel("bss:remove_mob", this::entityDie);
     }
 
     public void addEntity(EnemyMob mob) {
@@ -43,12 +44,12 @@ public class EnemyMobManager implements InitializableManager {
         entityManager.removeEntity(mob);
         targets.remove(mob);
 
-        new ModTransfer()
+        new AdvancedModTransfer()
                 .writeUUID(mob.getUuid())
                 .send("bss:rem_target_mob");
     }
 
-    private void updateMobHealth(ModTransfer data) {
+    private void updateMobHealth(AdvancedModTransfer data) {
         val uuid = data.readUUID();
         val health = data.readInt();
 
@@ -56,8 +57,15 @@ public class EnemyMobManager implements InitializableManager {
         if (mob != null) {
             mob.setHealth(health);
 
-            if (health <= 0) mob.entityDies();
+            if (health <= 0) mob.entityDie();
         }
+    }
+
+    private void entityDie(AdvancedModTransfer data) {
+        val mob = (EnemyMob) entityManager.getEntity(data.readUUID());
+
+        mob.entityDie();
+        removeEntity(mob);
     }
 
 }

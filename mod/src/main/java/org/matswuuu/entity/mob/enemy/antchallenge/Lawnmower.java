@@ -36,11 +36,11 @@ public final class Lawnmower extends AbstractEntity {
         this.z = z;
         this.targetDoor = targetDoor.add(0.5, -1, 0.5);
 
-        onEntityMoves(e -> {
+        onEntityMove(e -> {
             if (timeCreated > System.currentTimeMillis() - 3_000) return;
 
             if (arrived) {
-                entityDies();
+                entityDie();
 
                 new ModTransfer()
                         .writeUUID(uuid)

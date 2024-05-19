@@ -10,7 +10,7 @@ import org.matswuuu.command.AbstractUserCommand;
 import org.matswuuu.command.CommandHandler;
 import org.matswuuu.command.CommandPermission;
 import org.matswuuu.item.base.egg.EggManager;
-import org.matswuuu.shop.single.hiveslot.HiveSlotShopManager;
+import org.matswuuu.shop.single.hiveslot.HiveSlotSingleShopManager;
 import org.matswuuu.user.User;
 
 import java.util.Objects;
@@ -20,11 +20,11 @@ import java.util.concurrent.TimeUnit;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class CreateBeeCommand extends AbstractUserCommand {
 
-    HiveSlotShopManager hiveSlotShopManager;
+    HiveSlotSingleShopManager hiveSlotShopManager;
     EggManager eggManager;
 
     @Inject
-    public CreateBeeCommand(CommandHandler handler, HiveSlotShopManager hiveSlotShopManager, EggManager eggManager) {
+    public CreateBeeCommand(CommandHandler handler, HiveSlotSingleShopManager hiveSlotShopManager, EggManager eggManager) {
         super("createbee", 1, TimeUnit.SECONDS, handler, CommandPermission.ADMIN);
         this.usageMessage += "<type> <slot> <bond>";
         this.eggManager = eggManager;

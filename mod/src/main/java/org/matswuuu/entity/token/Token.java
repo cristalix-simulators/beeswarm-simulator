@@ -30,14 +30,14 @@ public class Token extends AbstractEntity {
         this.y = y;
         this.z = z;
 
-        onEntityMoves(e -> {
+        onEntityMove(e -> {
             rotate();
 
             val current = System.currentTimeMillis();
-            if (timeCreated < current - 5 * 1_000L) entityDies();
+            if (timeCreated < current - 5 * 1_000L) entityDie();
         });
-        onCollisionStateChanges((e, state) -> {
-            entityDies();
+        onCollisionStateChange((e, state) -> {
+            entityDie();
 
             new AdvancedModTransfer()
                     .writeUUID(tokenUuid)

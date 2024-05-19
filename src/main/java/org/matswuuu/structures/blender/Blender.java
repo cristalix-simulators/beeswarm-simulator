@@ -2,7 +2,6 @@ package org.matswuuu.structures.blender;
 
 import org.bukkit.Location;
 import org.matswuuu.structures.Structure;
-import ru.cristalix.core.math.V3;
 
 import java.util.concurrent.TimeUnit;
 
@@ -13,7 +12,7 @@ public class Blender extends Structure {
                 location,
                 3,
                 TimeUnit.SECONDS,
-                BaseAnswer.USE,
+                BaseAnswer.OPEN,
                 "beeswarm.structure.blender.information",
                 "beeswarm.structure.blender.dialogue");
     }

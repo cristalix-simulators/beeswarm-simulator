@@ -5,7 +5,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.event.mob.EventMobDefeatedEvent;
 import org.matswuuu.event.mob.UserDefeatEnemyMobEvent;
-import org.matswuuu.mob.enemymob.event.EventMob;
+import org.matswuuu.mob.enemymob.areamob.event.EventMob;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.AdvancedModTransfer;
@@ -18,10 +18,10 @@ public class MobAttacker extends BukkitRunnable {
     public void run() {
         for (val player : Bukkit.getOnlinePlayers()) {
             User user = player.getBungeePlayer();
-            val stats = user.getStats();
             val targetMobs = user.getTargetMobs();
-
             if (targetMobs.isEmpty()) continue;
+
+            val stats = user.getStats();
 
             var totalDamage = 0;
             for (val bee : user.getBees().values()) {
@@ -37,9 +37,15 @@ public class MobAttacker extends BukkitRunnable {
                         stats.get(Stats.BEE_ATTACK));
             }
 
+
             val target = targetMobs.getFirst();
             val health = target.getHealth() - totalDamage;
             target.setHealth(health);
+
+            new AdvancedModTransfer()
+                    .writeUUID(target.getUuid())
+                    .writeInt(health)
+                    .send("bss:upd_mob_health", user);
 
             if (health <= 0) {
                 if (target instanceof EventMob eventMob)
@@ -51,10 +57,6 @@ public class MobAttacker extends BukkitRunnable {
                 targetMobs.remove(target);
             }
 
-            new AdvancedModTransfer()
-                    .writeUUID(target.getUuid())
-                    .writeInt(health)
-                    .send("bss:upd_mob_health");
         }
     }
 

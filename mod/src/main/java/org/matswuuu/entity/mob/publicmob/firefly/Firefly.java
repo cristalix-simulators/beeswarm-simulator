@@ -23,8 +23,8 @@ public class Firefly extends PublicMob {
     protected Firefly(UUID uuid, String world, ItemStack texture) {
         super(uuid, world, 0.02, texture, 2, 2);
 
-        onEntityMoves(e -> move());
-        onCollisionStateChanges((e, state) -> {
+        onEntityMove(e -> move());
+        onCollisionStateChange((e, state) -> {
             if ((targets.size() > 3) || day) return;
 
             new ModTransfer()
@@ -32,7 +32,7 @@ public class Firefly extends PublicMob {
                     .writeBoolean(state)
                     .send("bss:bb_intersects");
         });
-        onWorldChanges((e, previousWorldName, currentWorldName) -> {
+        onWorldChange((e, previousWorldName, currentWorldName) -> {
             if (currentWorldName.equals(world))
                 createEntity();
             else
@@ -57,7 +57,7 @@ public class Firefly extends PublicMob {
                 targets.remove(0);
 
             if (day) {
-                for (val consumer : entityDiesListeners)
+                for (val consumer : entityDieListeners)
                     consumer.accept(this);
             }
 

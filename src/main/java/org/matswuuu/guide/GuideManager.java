@@ -50,7 +50,6 @@ public class GuideManager implements InitializableManager {
         val json = GsonUtility.readJsonObject("guide.json");
         kitStart = GsonUtility.getGsonList(json.get("kitStart"),
                 new TypeToken<List<String>>(){}.getType());
-        kitStart.add("bubblewand");
 
         firstNpcPath = createPath(json.get("firstNpcLocation"));
         val hivePath = createPath(json.get("hiveLocation"));

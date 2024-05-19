@@ -15,8 +15,6 @@ import ru.cristalix.enginex.util.V3;
 
 import java.util.HashSet;
 import java.util.Set;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
 
 @FieldDefaults(level = AccessLevel.PRIVATE)
 @RequiredArgsConstructor
@@ -28,7 +26,6 @@ public class AntChallengeManager implements InitializableManager {
     final EnemyMobManager enemyMobManager;
 
     AxisAlignedBB aabb;
-    ScheduledFuture<?> timer;
     long timeStarted;
     int round;
     int score;
@@ -43,6 +40,7 @@ public class AntChallengeManager implements InitializableManager {
         AdvancedModTransfer.registerChannel("bss:ant_new_round", this::startNewRound);
         AdvancedModTransfer.registerChannel("bss:ant_update", data -> collected = data.readLong());
         AdvancedModTransfer.registerChannel("bss:spawn_lawnmower", this::spawnLawnmower);
+        AdvancedModTransfer.registerChannel("bss:ant_time_end", data -> end());
     }
 
     private void removeMob(Ant mob) {
@@ -67,27 +65,20 @@ public class AntChallengeManager implements InitializableManager {
         collected = 0;
         required = 2_000;
 
-        info.update(5, 0, round, score, collected, required);
+        info.onPreTick(e -> update());
         WorldContext.add(info);
-
-        timer = Enginex.getClientApi().syncExecutorService()
-                .scheduleAtFixedRate(this::update, 0, 1, TimeUnit.SECONDS);
     }
 
     private void update() {
         val pAabb = Enginex.getPlayer().getEntityBoundingBox();
         if (!aabb.intersects(pAabb)) {
             end();
+            new AdvancedModTransfer().send("bss:ant_end");
             return;
         }
 
         val duration = 60 * 5;
         val timeLeft = duration - (System.currentTimeMillis() - timeStarted) / 1_000;
-        if (timeLeft == 0) {
-            end();
-            return;
-        }
-
         val minutes = (int) timeLeft / 60;
         val seconds = (int) timeLeft % 60;
 
@@ -98,12 +89,9 @@ public class AntChallengeManager implements InitializableManager {
         for (val ant : new HashSet<>(ants))
             removeMob(ant);
 
-        if (lawnmower != null) lawnmower.entityDies();
+        if (lawnmower != null) lawnmower.entityDie();
 
-        timer.cancel(true);
         WorldContext.remove(info);
-
-        new AdvancedModTransfer().send("bss:ant_end");
     }
 
     private void startNewRound(AdvancedModTransfer data) {
@@ -123,7 +111,7 @@ public class AntChallengeManager implements InitializableManager {
             val height = data.readFloat();
 
             val ant = new Ant(uuid, speed, texture, width, height, new V3(x, y, z), maxHealth);
-            ant.onEntityDies(mob -> {
+            ant.onEntityDie(mob -> {
                 score++;
                 removeMob(ant);
             });
@@ -147,7 +135,7 @@ public class AntChallengeManager implements InitializableManager {
         val z2 = data.readInt();
 
         lawnmower = new Lawnmower(uuid, speed, texture, width, height, x1, y1, z1, new V3(x2, y2, z2));
-        lawnmower.onEntityDies(entityManager::removeEntity);
+        lawnmower.onEntityDie(entityManager::removeEntity);
 
         entityManager.addEntity(lawnmower);
     }

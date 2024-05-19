@@ -36,8 +36,8 @@ public class Cloud extends AbstractEntity {
         this.duration = duration * 1_000;
         this.locs = locs;
 
-        onEntityMoves(e -> move());
-        onCollisionStateChanges((e, state) ->
+        onEntityMove(e -> move());
+        onCollisionStateChange((e, state) ->
                 new ModTransfer()
                         .writeUUID(uuid)
                         .writeBoolean(state)

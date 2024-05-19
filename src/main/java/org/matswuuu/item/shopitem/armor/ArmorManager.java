@@ -11,14 +11,18 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.event.EventHandler;
 import org.matswuuu.injection.Manager;
+import org.matswuuu.item.PassiveAbility;
 import org.matswuuu.user.Equipment;
 import org.matswuuu.event.item.UserEquipShopItemEvent;
 import org.matswuuu.item.shopitem.AbstractShopItem;
 import org.matswuuu.user.User;
+import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.annotations.GsonDeserializer;
+import ru.cristalix.core.i18n.I18n;
 
 import java.lang.reflect.Type;
+import java.util.ArrayList;
 
 @GsonDeserializer(clazz = ArmorItem.class, files = {"hat", "bag", "belt", "boots"})
 @Singleton
@@ -36,8 +40,10 @@ public class ArmorManager implements Manager, JsonDeserializer<ArmorItem> {
         user.getEquipment().put(armor.getPart(), armor);
         user.setCapacity(user.getCapacity() + armor.getCapacity());
 
-        for (val e : armor.getStats().entrySet())
+        for (val e : armor.getBuffs().entrySet())
             user.changeStats(e.getKey(), e.getValue());
+
+        addPassive(user, armor);
     }
 
     private void unequip(AbstractShopItem item, User user) {
@@ -48,8 +54,29 @@ public class ArmorManager implements Manager, JsonDeserializer<ArmorItem> {
         val armor = (ArmorItem) equipment.get(part);
         user.setCapacity(user.getCapacity() - armor.getCapacity());
 
-        for (val e : armor.getStats().entrySet())
+        for (val e : armor.getBuffs().entrySet())
             user.changeStats(e.getKey(), -e.getValue());
+
+        removePassive(user, armor);
+    }
+
+    public void addPassive(User user, PassiveAbility ability) {
+        val description = new ArrayList<String>();
+        for (val e : ability.getBuffs().entrySet())
+            description.add(I18n.of(e.getKey().getName(), e.getValue()));
+
+        new AdvancedModTransfer()
+                .writeString(ability.getName())
+                .writeString(ability.getLocalizedName())
+                .writeStringCollection(description)
+                .writeItem(ability.getTexture())
+                .send("bss:add_passive", user);
+    }
+
+    public void removePassive(User user, PassiveAbility ability) {
+        new AdvancedModTransfer()
+                .writeString(ability.getName())
+                .send("bss:remove_passive", user);
     }
 
     @Override

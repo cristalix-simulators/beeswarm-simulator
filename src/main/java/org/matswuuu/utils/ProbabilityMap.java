@@ -10,13 +10,13 @@ import java.util.*;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class ProbabilityMap<T> {
 
-    NavigableMap<Integer, T> objects = new TreeMap<>();
+    NavigableMap<Double, T> objects = new TreeMap<>();
     Random random = new Random();
 
     @NonFinal
-    int sum;
+    double sum;
 
-    private ProbabilityMap(Iterable<Pair<Integer, T>> entries) {
+    private ProbabilityMap(Iterable<Pair<Double, T>> entries) {
         for (val e : entries) {
             objects.put(sum, e.getSecond());
             sum += e.getFirst();
@@ -24,10 +24,10 @@ public class ProbabilityMap<T> {
     }
 
     public T get() {
-        val index = random.nextInt(sum) + 1;
+        val index = random.nextDouble(0, sum) + 1;
         val view = objects.headMap(index);
 
-        if (view.isEmpty()) return objects.higherEntry(0).getValue();
+        if (view.isEmpty()) return objects.higherEntry(0.0).getValue();
         else return view.get(view.lastKey());
     }
 
@@ -38,9 +38,9 @@ public class ProbabilityMap<T> {
     @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
     public static class Builder<T> {
 
-        List<Pair<Integer, T>> entries = new ArrayList<>();
+        List<Pair<Double, T>> entries = new ArrayList<>();
 
-        public Builder<T> put(int probability, T object) {
+        public Builder<T> put(double probability, T object) {
             if ((probability < 0) || (probability > 100))
                 throw new IllegalArgumentException("Probability must be between 0 and 100");
 

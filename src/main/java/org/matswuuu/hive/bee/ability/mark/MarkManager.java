@@ -1,0 +1,119 @@
+package org.matswuuu.hive.bee.ability.mark;
+
+import com.google.gson.JsonDeserializationContext;
+import com.google.gson.JsonDeserializer;
+import com.google.gson.JsonElement;
+import com.google.inject.Inject;
+import com.google.inject.Singleton;
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
+import lombok.val;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.scheduler.BukkitRunnable;
+import org.matswuuu.injection.Manager;
+import org.matswuuu.event.token.UserCollectTokenEvent;
+import org.matswuuu.hive.bee.BeeManager;
+import org.matswuuu.user.Stats;
+import org.matswuuu.utils.annotations.GsonDeserializer;
+import org.matswuuu.utils.annotations.RepeatingTask;
+import ru.cristalix.wada.Wada;
+import ru.cristalix.wada.module.zone.IQuadZone;
+import ru.cristalix.wada.module.zone.QuadZone;
+import ru.cristalix.wada.util.Color;
+
+import java.lang.reflect.Type;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
+
+@GsonDeserializer(clazz = Mark.class, files = {"mark"})
+@Singleton
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor(onConstructor = @__(@Inject))
+public class MarkManager implements Manager, JsonDeserializer<Mark> {
+
+    Map<UUID, Map<IQuadZone, Double>> active = new HashMap<>();
+    BeeManager beeManager;
+
+    @EventHandler
+    public void onPlayerCollectToken(UserCollectTokenEvent event) {
+        if (!(event.getToken() instanceof Mark mark)) return;
+
+        val user = event.getUser();
+        val loc = event.getFlowerBlock().getBlock().getLocation();
+
+        val zone = QuadZone.builder()
+                .location(loc)
+                .whoCanView(user.getPlayer())
+                .color(Color.WHITE)
+                .size(3.5)
+                .onCollisionStateChange((_, state) -> {
+                    user.changeStats(Stats.POLLEN, state ? 0.5 : -0.5);
+                })
+                .build();
+        Wada.get().getZoneManager().addZone(zone);
+
+        val duration = mark.getDuration() + beeManager.getAverage(user) * 0.1;
+        val uuid = user.getUuid();
+        active.putIfAbsent(uuid, new HashMap<>());
+        active.computeIfPresent(uuid, (_, v) -> {
+            v.put(zone, System.currentTimeMillis() + duration * 1_000);
+            return v;
+        });
+    }
+
+    @EventHandler
+    public void onPlayerQuit(PlayerQuitEvent event) {
+        val player = event.getPlayer();
+        val uuid = player.getUniqueId();
+        if (!active.containsKey(uuid)) return;
+
+        val zoneManager = Wada.get().getZoneManager();
+        for (val k : active.get(uuid).keySet())
+            zoneManager.removeZone(k);
+
+        active.remove(uuid);
+    }
+
+    @Override
+    public Mark deserialize(JsonElement json, Type type,
+                            JsonDeserializationContext context) {
+        val jsonObject = json.getAsJsonObject();
+
+        val name = jsonObject.get("name").getAsString();
+        val localizedName = jsonObject.get("localizedName").getAsString();
+        val duration = jsonObject.get("duration").getAsDouble();
+
+        return new Mark(name, localizedName, duration);
+    }
+
+    @RepeatingTask(period = 20)
+    public class Timer extends BukkitRunnable {
+
+        @Override
+        public void run() {
+            val zoneManager = Wada.get().getZoneManager();
+            val current = System.currentTimeMillis();
+
+            val iterator = active.entrySet().iterator();
+            while (iterator.hasNext()) {
+                val map = iterator.next().getValue();
+                val iterator1 = map.entrySet().iterator();
+
+                while (iterator1.hasNext()) {
+                    val entry = iterator1.next();
+                    if (entry.getValue() > current) continue;
+
+                    iterator1.remove();
+                    zoneManager.removeZone(entry.getKey());
+                }
+
+                if (map.isEmpty())
+                    iterator.remove();
+            }
+        }
+    }
+
+}

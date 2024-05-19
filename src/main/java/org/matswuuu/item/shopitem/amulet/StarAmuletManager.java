@@ -1,9 +1,8 @@
 package org.matswuuu.item.shopitem.amulet;
 
 import lombok.RequiredArgsConstructor;
-import lombok.val;
 import org.bukkit.event.EventHandler;
-import org.matswuuu.event.shop.UserBuyShopItemEvent;
+import org.matswuuu.event.shop.single.UserBuySingleItemEvent;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.item.amulet.AmuletManager;
 
@@ -17,7 +16,7 @@ public class StarAmuletManager implements Manager {
     AmuletManager amuletManager;
 
     @EventHandler
-    public void onUserBuyShopItem(UserBuyShopItemEvent event) {
+    public void onUserBuyShopItem(UserBuySingleItemEvent event) {
 //        if (!(event.getShop() instanceof PreviewStarAmulet amulet)) return;
 //
 //        val user = event.getUser();

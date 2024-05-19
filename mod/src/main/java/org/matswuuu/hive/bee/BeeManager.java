@@ -61,13 +61,13 @@ public final class BeeManager implements InitializableManager {
         val texture = data.readItem();
 
         val bee = new BeeEntity(uuid, texture, index, damage);
-        bee.onEntityMoves(e -> {
+        bee.onEntityMove(e -> {
             if (converting) convert(bee);
             else if (!targetMobs.isEmpty()) attackMob(bee);
             else if (bee.getGatheringBlock() != null) gather(bee);
             else bee.followPlayer(bees.get(bee));
         });
-        bee.onEntityDies(e -> {
+        bee.onEntityDie(e -> {
             bees.remove(bee);
             entityManager.removeEntity(bee);
         });
@@ -80,7 +80,7 @@ public final class BeeManager implements InitializableManager {
         val uuid = data.readUUID();
         val bee = getBee(uuid);
 
-        bee.entityDies();
+        bee.entityDie();
     }
 
     public BeeEntity getBee(UUID beeUuid) {
@@ -174,19 +174,19 @@ public final class BeeManager implements InitializableManager {
 
     private void attackMob(BeeEntity bee) {
         val mob = targetMobs.get(0);
-        val mEntity = mob.getEntity();
+        val mobEntity = mob.getEntity();
 
         val partialTicks = Enginex.getRenderPartialTicks();
-        val prevX = mEntity.getPrevX();
-        val prevY = mEntity.getPrevY();
-        val prevZ = mEntity.getPrevZ();
+        val prevX = mobEntity.getPrevX();
+        val prevY = mobEntity.getPrevY();
+        val prevZ = mobEntity.getPrevZ();
 
-        val totalYaw = mEntity.getRotationYaw();
-        val prevYaw = mEntity.getPrevRotationYaw();
+        val totalYaw = mobEntity.getRotationYaw();
+        val prevYaw = mobEntity.getPrevRotationYaw();
 
-        val x = (mEntity.getX() - prevX) * partialTicks + prevX;
-        val y = (mEntity.getY() - prevY) * partialTicks + prevY;
-        val z = (mEntity.getZ() - prevZ) * partialTicks + prevZ;
+        val x = (mobEntity.getX() - prevX) * partialTicks + prevX;
+        val y = (mobEntity.getY() - prevY) * partialTicks + prevY;
+        val z = (mobEntity.getZ() - prevZ) * partialTicks + prevZ;
         val rotationYaw = (totalYaw - prevYaw) * partialTicks + prevYaw;
         var yaw = rotationYaw % 360;
 
@@ -194,8 +194,8 @@ public final class BeeManager implements InitializableManager {
         else if (yaw < -180) yaw += 360;
 
         val beesList = new ArrayList<>(bees.keySet());
-        val size = bees.size();
         val index = beesList.indexOf(bee);
+        val size = bees.size();
         val yawBee = (yaw + 205 - (25 * size) + 50 * index) % 360;
 
         val sideOffset = multiply(yawBee, Math.random() * (0.7) + 0.3);
@@ -203,7 +203,7 @@ public final class BeeManager implements InitializableManager {
         val currentY = y + sideOffset.getY();
         val currentZ = z + sideOffset.getZ();
 
-        bee.moveTo(new V3(currentX, currentY, currentZ), mEntity.getEntityBoundingBox());
+        bee.moveTo(new V3(currentX, currentY, currentZ), mobEntity.getEntityBoundingBox());
     }
 
     public V3 multiply(float yaw, double m) {

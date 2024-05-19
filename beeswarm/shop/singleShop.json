@@ -1,17 +1,82 @@
 {
-  "simple": [
+  "item": [
     {
       "name": "jellyshop",
-      "localizedName": "",
       "item": "royal_jelly",
       "amounts": [1, 10, 100, 1000, 10000, 100000],
       "honeyCost": 1000000
+    },
+    {
+      "name": "treatshop",
+      "item": "treat",
+      "amounts": [1, 10, 100, 1000, 10000, 100000, 1000000, 10000000],
+      "honeyCost": 100
+    },
+    {
+      "name": "gumdropshop",
+      "item": "gumdrops",
+      "amounts": [3, 30, 300],
+      "itemCost": {
+        "ticket": 1
+      }
+    },
+    {
+      "name": "magicbeanshop",
+      "item": "magicbean",
+      "amounts": [1, 10],
+      "itemCost": {
+        "ticket": 20
+      }
+    },
+    {
+      "name": "stingershop",
+      "item": "stinger",
+      "amounts": [1, 10, 100],
+      "itemCost": {
+        "ticket": 10
+      }
+    },
+    {
+      "name": "antpassshop",
+      "item": "ant_pass",
+      "amounts": [1],
+      "itemCost": {
+        "ticket": 10
+      }
     }
   ],
   "other": {
+    "basiceggshop": {
+      "name": "basiceggshop",
+      "item": "basic_egg",
+      "prices": [
+        1000,
+        2500,
+        4250,
+        6708,
+        10313,
+        15669,
+        23670,
+        35648,
+        53596,
+        80506,
+        120858,
+        181378,
+        272151,
+        408304,
+        612527,
+        918857,
+        1378348,
+        2067580,
+        3101426,
+        4652191,
+        6978337,
+        10000000
+      ]
+    },
     "hiveslotshop": {
       "name": "hiveslotshop",
-      "localizedName": "",
+      "localizedName": "beeswarm.singleshop.hiveslot.name",
       "prices": [
         3000000,
         7750000,
@@ -39,6 +104,47 @@
         767503162196,
         2169203229760
       ]
-    }
+    },
+    "moonamuletshop": {
+      "name": "moonamuletshop",
+      "localizedName": "beeswarm.item.amulet.moon.localizedname"
+    },
+    "staramulet": [
+      {
+        "name": "starbronze",
+        "localizedName": "beeswarm.item.amulet.starbronze.localizedname",
+        "amulet": "star_bronze",
+        "honeyCost": 25000000,
+        "giftedRequired": 5
+      },
+      {
+        "name": "starsilver",
+        "localizedName": "beeswarm.item.amulet.starsilver.localizedname",
+        "amulet": "star_silver",
+        "honeyCost": 50000000,
+        "giftedRequired": 10
+      },
+      {
+        "name": "stargold",
+        "localizedName": "beeswarm.item.amulet.stargold.localizedname",
+        "amulet": "star_gold",
+        "honeyCost": 250000000,
+        "giftedRequired": 20
+      },
+      {
+        "name": "stardiamond",
+        "localizedName": "beeswarm.item.amulet.stardiamond.localizedname",
+        "amulet": "star_diamond",
+        "honeyCost": 1000000000,
+        "giftedRequired": 30
+      },
+      {
+        "name": "staremerald",
+        "localizedName": "beeswarm.item.amulet.staremerald.localizedname",
+        "amulet": "star_emerald",
+        "honeyCost": 10000000000,
+        "giftedRequired": 40
+      }
+    ]
   }
 }

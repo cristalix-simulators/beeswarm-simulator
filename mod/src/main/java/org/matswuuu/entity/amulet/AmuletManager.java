@@ -1,11 +1,11 @@
     package org.matswuuu.entity.amulet;
 
+import dev.xdark.clientapi.event.lifecycle.GameLoop;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import lombok.var;
-import org.matswuuu.entity.AbstractEntity;
 import org.matswuuu.entity.EntityManager;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.utils.AdvancedModTransfer;
@@ -36,13 +36,13 @@ public class AmuletManager implements InitializableManager {
         }
 
         val amulet = new Amulet(texture);
-        amulet.onEntityMoves(this::move);
+        Enginex.registerEvent(GameLoop.class, event -> move());
 
         amulets.put(type, amulet);
         entityManager.addEntity(amulet);
     }
 
-    private void move(AbstractEntity amulet) {
+    private void move() {
         val partialTicks = Enginex.getRenderPartialTicks();
 
         val player = Enginex.getPlayer();
@@ -67,7 +67,8 @@ public class AmuletManager implements InitializableManager {
         else if (yaw < -180) yaw += 360;
 
         val size = amulets.size();
-        for (int i = 0; i < size; i++) {
+        int i = 0;
+        for (val amulet : amulets.values()) {
             val amuletYaw = (yaw + 245 - (25 * size) + 35 * i) % 360;
 
             val radians = Math.toRadians(amuletYaw);
@@ -76,12 +77,14 @@ public class AmuletManager implements InitializableManager {
 
             val sideOffset = new V3(xSin, 0, zCos).multiply(0.5);
             val currentX = x + sideOffset.getX();
-            val currentY = y + sideOffset.getY() + 1;
+            val currentY = y + sideOffset.getY() + 1.5;
             val currentZ = z + sideOffset.getZ();
 
             val entity = amulet.getEntity();
             entity.teleport(currentX, currentY, currentZ);
             entity.setYaw(yaw);
+
+            i++;
         }
     }
 

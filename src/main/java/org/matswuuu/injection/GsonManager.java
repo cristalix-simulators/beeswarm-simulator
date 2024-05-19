@@ -3,6 +3,7 @@ package org.matswuuu.injection;
 import com.google.gson.*;
 import lombok.AccessLevel;
 import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.val;
@@ -18,6 +19,7 @@ import java.util.*;
 
 import static org.matswuuu.BeeSwarmPlugin.CONFIG_PATH;
 
+@RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class GsonManager {
 
@@ -25,6 +27,7 @@ public class GsonManager {
     @Getter
     Map<String, Pair<JsonObject, Class<?>>> jsonCache = new HashMap<>();
     GsonBuilder gsonBuilder = new GsonBuilder();
+    Reflections reflections = new Reflections("org.matswuuu");
 
     @NonFinal
     Gson gson;
@@ -48,8 +51,6 @@ public class GsonManager {
     }
 
     public void registerTypeAdapters() {
-        val reflections = new Reflections("org.matswuuu");
-
         for (val c : reflections.getTypesAnnotatedWith(GsonDeserializer.class)) {
             val interfaces = Arrays.stream(c.getInterfaces()).toList();
             if (interfaces.contains(Manager.class) || interfaces.contains(InitializableManager.class)) continue;

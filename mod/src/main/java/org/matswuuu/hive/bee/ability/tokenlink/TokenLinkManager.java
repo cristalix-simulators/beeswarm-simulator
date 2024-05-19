@@ -31,7 +31,7 @@ public final class TokenLinkManager implements InitializableManager {
 
         for (val t : new HashSet<>(beeManager.getTokens())) {
             val line = new Line(point1, t.getEntityV3(), 3, Palette.WHITE.getColor(), 15, TimeUnit.MILLISECONDS);
-            t.collisionStateChanges(true);
+            t.collisionStateChange(true);
 
             LineDrawer.add(line);
         }

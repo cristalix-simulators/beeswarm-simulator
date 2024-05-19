@@ -9,7 +9,7 @@ import org.bukkit.command.CommandSender;
 import org.matswuuu.command.AbstractUserCommand;
 import org.matswuuu.command.CommandHandler;
 import org.matswuuu.command.CommandPermission;
-import org.matswuuu.hive.bee.abilities.AbilityManager;
+import org.matswuuu.hive.bee.ability.AbilityManager;
 import org.matswuuu.user.User;
 
 import java.util.concurrent.TimeUnit;

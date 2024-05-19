@@ -10,6 +10,7 @@ import org.bukkit.Location;
 import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.EntityType;
 import org.matswuuu.injection.InitializableManager;
+import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.world.WorldManager;
 import org.matswuuu.user.Stats;
 import org.matswuuu.utils.AdvancedModTransfer;
@@ -61,7 +62,7 @@ public final class HiveManager implements InitializableManager {
 
     private void userEntersZone(User user) {
         if (user.getPollen() <= 0) {
-            Utils.sendMessage(user, "beeswarm.instantconverter.notenoughtpollen");
+            MessageUtil.sendMessage(user, "beeswarm.instantconverter.notenoughtpollen");
             return;
         }
 
@@ -72,7 +73,7 @@ public final class HiveManager implements InitializableManager {
     }
 
     private void userLeavesZone(User user) {
-        Utils.sendMessage(user, "beeswarm.hive.stopconvert");
+        MessageUtil.sendMessage(user, "beeswarm.hive.stopconvert");
 
         user.setConverting(false);
         new AdvancedModTransfer()

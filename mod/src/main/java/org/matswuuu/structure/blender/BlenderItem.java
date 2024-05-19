@@ -1,15 +1,22 @@
 package org.matswuuu.structure.blender;
 
-import lombok.AllArgsConstructor;
-import lombok.Getter;
+import lombok.AccessLevel;
+import lombok.Data;
+import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 
-@Getter
-@AllArgsConstructor
+import java.util.Map;
+
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@Data
 public class BlenderItem {
-    private final String name;
-    private final String displayName;
-    private final String description;
-    private final String[] craftItems;
-    private final String[] craftValues;
-    private final int total;
+
+    String name;
+    String localizedName;
+    String description;
+    Map<String, Integer> cost;
+
+    @NonFinal
+    int max;
+
 }

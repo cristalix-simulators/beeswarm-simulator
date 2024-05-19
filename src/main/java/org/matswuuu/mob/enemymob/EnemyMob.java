@@ -2,29 +2,56 @@ package org.matswuuu.mob.enemymob;
 
 import lombok.*;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 import org.matswuuu.mob.AbstractMob;
+import org.matswuuu.utils.AdvancedModTransfer;
+import org.matswuuu.utils.ProbabilityMap;
 
 @Setter
 @Getter
-@FieldDefaults(level = AccessLevel.PROTECTED)
+@FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
 public abstract class EnemyMob extends AbstractMob {
 
-    final int maxHealth;
-    final int damage;
-    final int battlePoints;
+    int maxHealth;
+    int damage;
+    int battlePoints;
+    int respawnCooldown;
+    int honeyReward;
+    ProbabilityMap<ItemReward> itemReward;
+    boolean saveHealth;
 
+    @NonFinal
     int health;
+    @NonFinal
     long timeCreated = 0;
+    @NonFinal
     boolean alive;
 
     public EnemyMob(String name, String localizedName, String description, int maxHealth, int damage, int despawnRadius,
-                    double speed, float width, float height, int battlePoints) {
+                    double speed, float width, float height, int battlePoints, int respawnCooldown, int honeyReward,
+                    ProbabilityMap<ItemReward> itemReward, boolean saveHealth) {
         super(name, localizedName, description, despawnRadius, speed, width, height);
         this.maxHealth = maxHealth;
         this.health = maxHealth;
         this.damage = damage;
         this.battlePoints = battlePoints;
+        this.respawnCooldown = respawnCooldown * 1_000;
+        this.honeyReward = honeyReward;
+        this.itemReward = itemReward;
+        this.saveHealth = saveHealth;
     }
+
+    public void restore() {
+        timeCreated = 0;
+        alive = false;
+        if (!saveHealth) health = maxHealth;
+
+        new AdvancedModTransfer()
+                .writeUUID(uuid)
+                .send("bss:remove_mob");
+    }
+
+    public record ItemReward(String itemName, int min, int max) {}
 
 }
 

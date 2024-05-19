@@ -1,6 +1,6 @@
 [
   {
-    "name": "basic_boots",
+    "name": "basicboots",
     "localizedName": "beeswarm.item.shopitem.armor.boots.basicboots.localizedname",
     "description": "",
     "part": "BOOTS",
@@ -8,12 +8,70 @@
     "price": 4400,
     "capacity": 0,
     "buffs": {
-      "POLLEN": 0.1,
-      "DEFENSE": 0.25
+      "POLLEN": 0.01,
+      "DEFENSE": 0.05
     },
     "shopCost": {
       "pineapple": 5,
       "moon_charm": 1
+    }
+  },
+  {
+    "name": "hikingboots",
+    "localizedName": "beeswarm.item.shopitem.armor.boots.hikingboots.localizedname",
+    "description": "beeswarm.item.shopitem.armor.boots.hikingboots.description",
+    "part": "BOOTS",
+    "shop": "proshop",
+    "price": 2200000,
+    "capacity": 0,
+    "buffs": {
+      "POLLEN": 0.02,
+      "DEFENSE": 0.1
+    },
+    "shopCost": {
+      "blueberry": 50,
+      "strawberry": 50
+    }
+  },
+  {
+    "name": "beekeepersboots",
+    "localizedName": "beeswarm.item.shopitem.armor.boots.beekeepersboots.localizedname",
+    "description": "beeswarm.item.shopitem.armor.boots.beekeepersboots.description",
+    "part": "BOOTS",
+    "shop": "topshop",
+    "price": 15000000,
+    "capacity": 0,
+    "buffs": {
+      "POLLEN": 0.05,
+      "DEFENSE": 0.2,
+      "BEE_POLLEN": 0.2
+    },
+    "shopCost": {
+      "oil": 5,
+      "red_extract": 3,
+      "blue_extract": 3
+    }
+  },
+  {
+    "name": "gummyboots",
+    "localizedName": "beeswarm.item.shopitem.armor.boots.gummyboots.localizedname",
+    "description": "beeswarm.item.shopitem.armor.boots.gummyboots.description",
+    "part": "BOOTS",
+    "shop": "gummyshop",
+    "price": 100000000000,
+    "capacity": 0,
+    "buffs": {
+      "GOO": 0.25,
+      "POLLEN": 0.1,
+      "CONVERT_RATE": 2,
+      "BEE_ATTACK": 0.1,
+      "DEFENSE": 0.3
+    },
+    "shopCost": {
+      "glue": 500,
+      "glitter": 250,
+      "red_extract": 250,
+      "blue_extract": 250
     }
   }
 ]

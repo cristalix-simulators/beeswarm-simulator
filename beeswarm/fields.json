@@ -34,7 +34,7 @@
       "RED": 69,
       "BLUE": 0
     },
-    "mobs": ["ladybug"]
+    "mobs": [ "ladybug" ]
   },
   {
     "name": "blueflower",
@@ -47,7 +47,7 @@
       "RED": 0,
       "BLUE": 73
     },
-    "mobs": ["rhino_beetle"]
+    "mobs": [ "rhino_beetle" ]
   },
   {
     "name": "clover",
@@ -60,9 +60,8 @@
       "RED": 34,
       "BLUE": 34
     },
-    "mobs": ["rhino_beetle", "ladybug"]
+    "mobs": [ "rhino_beetle", "ladybug" ]
   },
-
   {
     "name": "strawberry",
     "localizedName": "beeswarm.field.strawberry.localizedname",
@@ -74,7 +73,7 @@
       "RED": 69,
       "BLUE": 0
     },
-    "mobs": ["ladybug", "ladybug"]
+    "mobs": [ "ladybug", "ladybug" ]
   },
   {
     "name": "spider",
@@ -87,7 +86,7 @@
       "RED": 0,
       "BLUE": 0
     },
-    "mobs": ["spider"]
+    "mobs": [ "spider" ]
   },
   {
     "name": "bamboo",
@@ -100,9 +99,8 @@
       "RED": 0,
       "BLUE": 75
     },
-    "mobs": ["rhino_beetle", "rhino_beetle"]
+    "mobs": [ "rhino_beetle", "rhino_beetle" ]
   },
-
   {
     "name": "pineapple",
     "localizedName": "beeswarm.field.pineapple.localizedname",
@@ -114,7 +112,7 @@
       "RED": 6,
       "BLUE": 5
     },
-    "mobs": ["mantis", "rhino_beetle"]
+    "mobs": [ "mantis", "rhino_beetle" ]
   },
   {
     "name": "stump",
@@ -127,9 +125,8 @@
       "RED": 6,
       "BLUE": 75
     },
-    "mobs": ["stump_snail"]
+    "mobs": [ "stump_snail" ]
   },
-
   {
     "name": "cactus",
     "localizedName": "beeswarm.field.cactus.localizedname",
@@ -137,11 +134,11 @@
     "beesRequired": 15,
     "value": 2,
     "colors": {
-      "WHITE": 07,
+      "WHITE": 7,
       "RED": 43,
-      "BLUE": 5
+      "BLUE": 50
     },
-    "mobs": ["werewolf"]
+    "mobs": [ "werewolf" ]
   },
   {
     "name": "pumpkin",
@@ -166,7 +163,7 @@
       "RED": 0,
       "BLUE": 84
     },
-    "mobs": ["mantis", "mantis"]
+    "mobs": [ "mantis", "mantis" ]
   },
   {
     "name": "rose",
@@ -179,9 +176,8 @@
       "RED": 82,
       "BLUE": 0
     },
-    "mobs": ["scorpion", "scorpion"]
+    "mobs": [ "scorpion", "scorpion" ]
   },
-
   {
     "name": "mountain",
     "localizedName": "beeswarm.field.mountain.localizedname",
@@ -194,22 +190,6 @@
       "BLUE": 51
     }
   },
-
-  {
-    "name": "pepper",
-    "localizedName": "beeswarm.field.pepper.localizedname",
-    "fieldColor": "RED",
-    "beesRequired": 35,
-    "value": 4,
-    "colors": {
-      "WHITE": 08,
-      "RED": 92,
-      "BLUE": 0
-    }
-  },
-
-
-
   {
     "name": "ant",
     "localizedName": "beeswarm.field.ant.localizedname",

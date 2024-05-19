@@ -10,7 +10,7 @@
         "max": 0.33
       }
     },
-    "buffs": {
+    "possibleBuffs": {
       "RED_POLLEN": {
         "min": 0.01,
         "max": 0.05
@@ -36,7 +36,7 @@
         "max": 0.59
       }
     },
-    "buffs": {
+    "possibleBuffs": {
       "RED_POLLEN": {
         "min": 0.01,
         "max": 0.05
@@ -74,7 +74,7 @@
         "max": 0.77
       }
     },
-    "buffs": {
+    "possibleBuffs": {
       "RED_POLLEN": {
         "min": 0.05,
         "max": 0.15
@@ -112,7 +112,7 @@
         "max": 1
       }
     },
-    "buffs": {
+    "possibleBuffs": {
       "RED_POLLEN": {
         "min": 0.15,
         "max": 0.25
@@ -154,7 +154,7 @@
         "max": 1.1
       }
     },
-    "buffs": {
+    "possibleBuffs": {
       "RED_POLLEN": {
         "min": 0.2,
         "max": 0.3

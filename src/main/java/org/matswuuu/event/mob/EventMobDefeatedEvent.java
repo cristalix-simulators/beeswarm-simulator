@@ -6,7 +6,7 @@ import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.event.Event;
 import org.bukkit.event.HandlerList;
-import org.matswuuu.mob.enemymob.event.EventMob;
+import org.matswuuu.mob.enemymob.areamob.event.EventMob;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

@@ -1,29 +1,34 @@
 package org.matswuuu.mob.enemymob;
 
+import com.google.gson.JsonElement;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 import lombok.val;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.entity.EntityDamageEvent;
+import org.matswuuu.event.mob.UserDefeatEnemyMobEvent;
+import org.matswuuu.injection.GsonManager;
+import org.matswuuu.injection.GuiceInjector;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.event.mob.EnemyMobAttackUserEvent;
 import org.matswuuu.event.mob.EnemyMobKillUserEvent;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.item.ItemManager;
-import org.matswuuu.mob.enemymob.event.EventMob;
+import org.matswuuu.mob.enemymob.areamob.event.EventMob;
+import org.matswuuu.mob.enemymob.areamob.MobDeserializer;
+import org.matswuuu.utils.ProbabilityMap;
 import org.matswuuu.world.WorldManager;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.AdvancedModTransfer;
 
-import java.util.HashMap;
-import java.util.Map;
-import java.util.UUID;
+import java.util.*;
 
 @Singleton
 @Getter
@@ -32,12 +37,18 @@ import java.util.UUID;
 public class EnemyMobManager implements InitializableManager {
 
     Map<UUID, EventMob> eventMobs = new HashMap<>();
+    GsonManager gsonManager;
     WorldManager worldManager;
     ItemManager itemManager;
     FieldManager fieldManager;
 
+    @NonFinal
+    Set<MobDeserializer> mobDeserializers;
+
     @Override
     public void initialize() {
+        mobDeserializers = GuiceInjector.getInstances(MobDeserializer.class);
+
         AdvancedModTransfer.registerPlayerChannel("bss:mobattack_player", this::mobAttackPlayer);
         AdvancedModTransfer.registerUserChannel("bss:rem_target_mob", this::removeTargetMob);
     }
@@ -81,6 +92,25 @@ public class EnemyMobManager implements InitializableManager {
             new EnemyMobAttackUserEvent(user, mob).callEvent();
     }
 
+    public Map<UUID, EnemyMob> createMobs() {
+        val mobs = new HashMap<UUID, EnemyMob>();
+
+        for (val deserializer : mobDeserializers)
+            mobs.putAll(deserializer.deserializeMobs());
+
+        return mobs;
+    }
+
+    @EventHandler
+    public void onUserDefeatEnemyMob(UserDefeatEnemyMobEvent event) {
+        val user = event.getUser();
+        val mob = event.getMob();
+
+        new AdvancedModTransfer()
+                .writeUUID(mob.getUuid())
+                .send("bss:remove_mob", user);
+    }
+
     @EventHandler
     public void onEntityDamage(EntityDamageEvent event) {
         if (!(event.getEntity() instanceof Player player)) return;
@@ -98,6 +128,22 @@ public class EnemyMobManager implements InitializableManager {
             val maxHealth = player.getAttribute(Attribute.GENERIC_MAX_HEALTH).getValue();
             player.setHealth(maxHealth);
         }
+    }
+
+    public ProbabilityMap<EnemyMob.ItemReward> getItemReward(JsonElement json) {
+        val itemRewardBuilder = new ProbabilityMap.Builder<EnemyMob.ItemReward>();
+
+        for (val e : json.getAsJsonObject().entrySet()) {
+            val itemName = e.getKey();
+            val obj = e.getValue().getAsJsonObject();
+            val min = obj.get("min").getAsInt();
+            val max = obj.get("max").getAsInt();
+            val probability = obj.get("probability").getAsInt();
+
+            itemRewardBuilder.put(probability, new EnemyMob.ItemReward(itemName, min, max));
+        }
+
+        return itemRewardBuilder.build();
     }
 
 }

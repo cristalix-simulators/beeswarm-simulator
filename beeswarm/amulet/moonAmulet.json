@@ -10,7 +10,7 @@
         "max": 0.2
       }
     },
-    "buffs": {
+    "possibleBuffs": {
       "WHITE_POLLEN": {
         "min": 0.2,
         "max": 0.5

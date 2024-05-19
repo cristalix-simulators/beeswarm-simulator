@@ -50,7 +50,7 @@ public class CloudManager implements InitializableManager {
         texture.setTagCompound(nbt);
 
         val cloud = new Cloud(uuid, world, texture, duration, locs);
-        cloud.onEntityDies(entityManager::removeEntity);
+        cloud.onEntityDie(entityManager::removeEntity);
 
         entityManager.addEntity(cloud);
 

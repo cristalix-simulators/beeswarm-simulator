@@ -1,0 +1,27 @@
+package org.matswuuu.shop.single.amulet.moon;
+
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.experimental.FieldDefaults;
+import org.bukkit.Location;
+import org.bukkit.inventory.ItemStack;
+import org.matswuuu.shop.single.AbstractSingleShop;
+
+import java.util.HashMap;
+import java.util.Map;
+
+@Getter
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+public class MoonAmuletSingleShop extends AbstractSingleShop {
+
+    String amulet = "moon_amulet";
+    Map<String, Integer> itemCost = new HashMap<>(){{
+        put("moon_charm", 100);
+    }};
+
+    public MoonAmuletSingleShop(String name, String localizedName, Location location, ItemStack itemStack,
+                                int beesRequired) {
+        super(name, localizedName, location, itemStack, beesRequired);
+    }
+
+}

@@ -13,11 +13,15 @@ import org.matswuuu.utils.annotations.RepeatingTask;
 import org.reflections.Reflections;
 
 import java.lang.reflect.Modifier;
+import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class GuiceInjector {
+
+    private static GuiceInjector instance;
 
     Reflections reflections = new Reflections("org.matswuuu");
     Injector injector;
@@ -25,6 +29,7 @@ public class GuiceInjector {
     GsonManager gsonManager;
 
     public GuiceInjector(BeeSwarmPlugin beeSwarm) {
+        instance = this;
         this.beeSwarm = beeSwarm;
 
         injector = Guice.createInjector(new Module(beeSwarm));
@@ -32,14 +37,31 @@ public class GuiceInjector {
         gsonManager.registerTypeAdapters();
     }
 
+    @SuppressWarnings("unchecked")
+    public static <T> Set<T> getInstances(Class<T> clazz) {
+        val instances = new HashSet<T>();
+
+        for (val v : instance.injector.getAllBindings().values()) {
+            val c = v.getProvider().get().getClass();
+            if (Arrays.stream(c.getInterfaces()).toList().contains(clazz))
+                instances.add((T) instance.injector.getInstance(c));
+        }
+
+        return instances;
+    }
+
+    public <T> T getInstance(Class<T> clazz) {
+        return injector.getInstance(clazz);
+    }
+
     private void injectManagers() {
         val pm = Bukkit.getPluginManager();
 
         val managers = reflections.getSubTypesOf(Manager.class);
         for (val clazz : filter(managers)) {
-            Bukkit.getLogger().info(STR."§bGuice initialization: \{clazz}");
+            Bukkit.getLogger().info(STR."§bGuice injection: \{clazz}");
 
-            val manager = injector.getInstance(clazz);
+            val manager = getInstance(clazz);
             gsonManager.registerTypeAdapter(manager);
 
             pm.registerEvents(manager, beeSwarm);
@@ -49,13 +71,13 @@ public class GuiceInjector {
     private void initializeManagers() {
         val initializableManagers = reflections.getSubTypesOf(InitializableManager.class);
         for (val c : filter(initializableManagers))
-            injector.getInstance(c).initialize();
+            getInstance(c).initialize();
     }
 
     private void initializeTasks() {
         val managers = reflections.getSubTypesOf(Manager.class);
         for (val c : filter(managers)) {
-            val manager = injector.getInstance(c);
+            val manager = getInstance(c);
 
             for (val innerClazz : c.getDeclaredClasses()) {
                 val task = innerClazz.getAnnotation(RepeatingTask.class);

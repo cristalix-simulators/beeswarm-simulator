@@ -9,9 +9,9 @@ import org.matswuuu.entity.amulet.AmuletManager;
 import org.matswuuu.entity.cloud.CloudManager;
 import org.matswuuu.entity.mob.enemy.EnemyMobManager;
 import org.matswuuu.entity.mob.enemy.antchallenge.AntChallengeManager;
-import org.matswuuu.entity.mob.enemy.event.EventMobManager;
-import org.matswuuu.entity.mob.enemy.event.rogueviciousbee.RogueViciousBeeManager;
-import org.matswuuu.entity.mob.enemy.field.FieldMobManager;
+import org.matswuuu.entity.mob.enemy.area.event.EventMobManager;
+import org.matswuuu.entity.mob.enemy.area.event.rogueviciousbee.RogueViciousBeeManager;
+import org.matswuuu.entity.mob.enemy.area.field.FieldMobManager;
 import org.matswuuu.entity.mob.publicmob.firefly.FireflyManager;
 import org.matswuuu.entity.token.TokenManager;
 import org.matswuuu.hive.bee.BeeManager;
@@ -25,6 +25,7 @@ import org.matswuuu.hud.Statics;
 import org.matswuuu.hud.amulet.AmuletConfirmation;
 import org.matswuuu.hud.bind.BindManager;
 import org.matswuuu.hud.effects.EffectsManager;
+import org.matswuuu.hud.passiveabilities.PassiveAbilitiesManager;
 import org.matswuuu.inventory.InventoryManager;
 import org.matswuuu.particle.field.FieldBoostManager;
 import org.matswuuu.particle.sprinkler.SprinklerManager;
@@ -32,6 +33,8 @@ import org.matswuuu.quest.QuestManager;
 import org.matswuuu.shop.base.ShopManager;
 import org.matswuuu.shop.singleshop.SingleShopManager;
 import org.matswuuu.structure.WorldsManager;
+import org.matswuuu.structure.blender.BlenderManager;
+import org.matswuuu.utils.notification.NotificationManager;
 
 import java.util.*;
 
@@ -46,9 +49,10 @@ public class ModuleManager {
         new AmuletConfirmation();
 
         val worldsManager = new WorldsManager();
-        val inventoryManager = new InventoryManager();
         val badgeManager = new BadgeManager();
         val questManager = new QuestManager();
+        val notificationManager = new NotificationManager();
+        val inventoryManager = new InventoryManager(notificationManager);
         val entityManager = new EntityManager(worldsManager);
         val tokenManager = new TokenManager(entityManager);
         val slotManager = new SlotManager(entityManager, inventoryManager);
@@ -61,14 +65,15 @@ public class ModuleManager {
                 inventoryManager,
                 badgeManager,
                 questManager,
+                notificationManager,
                 entityManager,
                 tokenManager,
                 slotManager,
                 beeManager,
                 enemyMobManager,
                 singleShopManager,
-                new EventMobManager(worldsManager, enemyMobManager),
-                new FieldMobManager(entityManager, enemyMobManager),
+                new EventMobManager(enemyMobManager),
+                new FieldMobManager(enemyMobManager),
                 new AntChallengeManager(entityManager, enemyMobManager),
                 new BindManager(inventoryManager, singleShopManager, badgeManager, questManager),
                 new SprinklerManager(worldsManager),
@@ -77,12 +82,14 @@ public class ModuleManager {
                 new BeamStormManager(),
                 new CloudManager(entityManager),
                 new FireflyManager(entityManager),
-                new RogueViciousBeeManager(entityManager),
+                new RogueViciousBeeManager(worldsManager, entityManager),
                 new AmuletManager(entityManager),
                 new ShopManager(),
                 new EffectsManager(),
+                new PassiveAbilitiesManager(),
                 new ClickManager(),
-                new FieldBoostManager()
+                new FieldBoostManager(),
+                new BlenderManager()
         );
     }
 

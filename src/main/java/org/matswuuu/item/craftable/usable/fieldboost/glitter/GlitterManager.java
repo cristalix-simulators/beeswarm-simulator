@@ -13,7 +13,7 @@ import org.bukkit.event.EventHandler;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.GsonUtility;
-import org.matswuuu.utils.Utils;
+import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.event.item.UserActivateUsableItemEvent;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.item.craftable.usable.fieldboost.FieldEffectManager;
@@ -40,7 +40,7 @@ public class GlitterManager implements Manager, JsonDeserializer<Glitter> {
 
         val field = fieldManager.getField(user);
         if (field == null) {
-            Utils.sendMessage(user, "beeswarm.field.notification");
+            MessageUtil.sendMessage(user, "beeswarm.field.notification");
             return;
         }
 

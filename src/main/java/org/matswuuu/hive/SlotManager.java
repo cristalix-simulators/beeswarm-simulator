@@ -118,13 +118,6 @@ public final class SlotManager implements InitializableManager {
         var amount = data.readInt();
 
         val item = itemManager.getItem(itemName);
-
-        val userItems = user.getItems();
-        if (!userItems.containsKey(item) || (userItems.get(item) < amount)) {
-            Utils.logCheater(user.getPlayer(), "hive slot use item");
-            return;
-        }
-
         val bee = beeManager.getBee(user, index);
 
         if (item instanceof Treat treat) {

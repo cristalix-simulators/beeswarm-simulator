@@ -10,6 +10,7 @@ import org.matswuuu.effect.EffectContainer;
 import org.matswuuu.item.AbstractItem;
 import org.matswuuu.item.amulet.Amulet;
 import org.matswuuu.mob.enemymob.EnemyMob;
+import org.matswuuu.structures.blender.BlenderItem;
 import org.matswuuu.user.badge.Badge;
 import org.matswuuu.utils.Pair;
 
@@ -38,6 +39,8 @@ public class User {
     double honey = 0;
     double capacity = 0;
     int battlePoints = 0;
+
+    BlenderItem blenderItem;
 
     boolean converting = false;
 

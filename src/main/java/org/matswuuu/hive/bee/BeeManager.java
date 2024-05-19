@@ -8,7 +8,7 @@ import com.google.inject.Singleton;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import org.matswuuu.bear.quest.Quest;
-import org.matswuuu.hive.bee.abilities.AbstractAbility;
+import org.matswuuu.hive.bee.ability.AbstractAbility;
 import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.item.base.treat.Treat;
@@ -155,8 +155,6 @@ public final class BeeManager implements InitializableManager, JsonDeserializer<
         userManager.addPollen(user, fb, pollen);
     }
 
-    // todo: found all usages of same code and
-    //  replace them with this method
     public long countBees(User user) {
         return user.getBees().values().stream()
                 .filter(Objects::nonNull)

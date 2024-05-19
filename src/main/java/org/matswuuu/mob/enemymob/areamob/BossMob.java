@@ -1,0 +1,27 @@
+package org.matswuuu.mob.enemymob.areamob;
+
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.experimental.FieldDefaults;
+import org.bukkit.Location;
+import org.bukkit.World;
+import org.matswuuu.utils.AxisAlignedBB;
+import org.matswuuu.utils.ProbabilityMap;
+
+import java.util.List;
+
+@Getter
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+public final class BossMob extends AreaMob {
+
+    ProbabilityMap<String> amulets;
+
+    public BossMob(String name, String localizedName, String description, int maxHealth, int damage, int despawnRadius,
+                   double speed, float width, float height, int battlePoints, int respawnCooldown, int honeyReward,
+                   ProbabilityMap<ItemReward> itemReward, boolean saveHealth, AxisAlignedBB area, ProbabilityMap<String> amulets) {
+        super(name, localizedName, description, maxHealth, damage, despawnRadius, speed, width, height, battlePoints,
+                respawnCooldown, honeyReward, itemReward, saveHealth, area);
+        this.amulets = amulets;
+    }
+
+}

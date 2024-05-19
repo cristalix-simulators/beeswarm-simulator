@@ -23,7 +23,7 @@ public class AmountScreen extends GuiScreen {
         input.onTextChange((e, text) -> {
             if (text.startsWith("0")) e.setText("1");
             if (!text.isEmpty() && Integer.parseInt(text) > total)
-                e.setText(String.valueOf(total));
+                e.setText(total == 0 ? "" : String.valueOf(total));
         });
 
         val confirmButton = new Button("Подтвердить", ButtonColor.GREEN)
@@ -38,25 +38,11 @@ public class AmountScreen extends GuiScreen {
             close();
         });
 
-        val closeText = new Text("\uE0EC")
-                .setOriginAndAlign(Relative.CENTER)
-                .setPos(new V3(3, 0))
-                .setScale(new V3(1.1, 1.1));
-
-        val closeButton = new Button(ButtonColor.RED)
-                .setOutline(0)
-                .setSize(new V3(30, 30))
-                .setPos(new V3(-15, 15))
-                .setTooltip("Закрыть")
-                .setOriginAndAlign(Relative.TOP_RIGHT)
-                .addChild(closeText);
-        closeButton.onLeftClick(e -> close());
-
         val bgRectangle = new CarvedRectangle(2)
                 .setSize(new V3(400, 150))
                 .setColor(Palette.GREY_DARK.alpha(0.5))
                 .setOriginAndAlign(Relative.CENTER)
-                .addChild(input, confirmButton, closeButton);
+                .addChild(input, confirmButton);
 
         addChild(bgRectangle);
     }

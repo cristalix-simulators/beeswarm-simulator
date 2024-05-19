@@ -5,11 +5,11 @@ import dev.xdark.clientapi.item.ItemStack;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import org.matswuuu.entity.AbstractEntity;
+import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.Utils;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.ProgressBar;
 import ru.cristalix.enginex.renderer.contexts.WorldContext;
-import ru.cristalix.enginex.util.ModTransfer;
 import ru.cristalix.enginex.util.Palette;
 import ru.cristalix.enginex.util.V3;
 
@@ -37,7 +37,7 @@ public abstract class EnemyMob extends AbstractEntity {
         this.maxHealth = maxHealth;
         this.health = maxHealth;
 
-        onWorldChanges((e, previousWorldName, currentWorldName) -> entityDies());
+        onWorldChange((e, previousWorldName, currentWorldName) -> entityDie());
 
         Enginex.registerEvent(RenderTickPost.class, (event) ->
                 isThirdPerson = (int) Enginex.getClientApi().settingsManager().getOptionValue("thirdPersonView") == 2);
@@ -47,6 +47,7 @@ public abstract class EnemyMob extends AbstractEntity {
     public void createEntity() {
         super.createEntity();
         entity.teleport(spawnLoc.getX(), spawnLoc.getY(), spawnLoc.getZ());
+
         addEntityBar();
     }
 
@@ -61,7 +62,7 @@ public abstract class EnemyMob extends AbstractEntity {
         if (lastAttack > current - 1_000) return;
 
         lastAttack = current;
-        new ModTransfer()
+        new AdvancedModTransfer()
                 .writeUUID(uuid)
                 .send("bss:mobattack_player");
     }

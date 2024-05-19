@@ -1,5 +1,6 @@
 package org.matswuuu.entity;
 
+import dev.xdark.clientapi.math.AxisAlignedBB;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
@@ -32,27 +33,27 @@ public class EntityManager implements InitializableManager {
                 val entityWorld = e.getWorld();
                 if ((entityWorld != null) && !worldName.equals(entityWorld)) continue;
 
-                e.entityMoves();
+                e.entityMove();
 
                 val far = e.getEntityV3().squaredDistance(V3.playerPos) > 512;
                 val alive = e.isAlive();
                 if (alive && far)
-                    e.visibilityStateChanges(false);
+                    e.visibilityStateChange(false);
                 else if (!alive && !far)
-                    e.visibilityStateChanges(true);
+                    e.visibilityStateChange(true);
 
                 val intersectsPlayer = e.intersectsPlayer();
                 val wasIntersected = e.isWasIntersected();
                 if (!wasIntersected && intersectsPlayer)
-                    e.collisionStateChanges(true);
+                    e.collisionStateChange(true);
                 else if (wasIntersected && !intersectsPlayer)
-                    e.collisionStateChanges(false);
+                    e.collisionStateChange(false);
             }
         }, 0, 5, TimeUnit.MILLISECONDS);
 
         worldsManager.onWorldChanges((previousWorldName, currentWorldName) -> {
             for (val e : new HashSet<>(entities.values()))
-                e.worldChanges(previousWorldName, currentWorldName);
+                e.worldChange(previousWorldName, currentWorldName);
         });
     }
 

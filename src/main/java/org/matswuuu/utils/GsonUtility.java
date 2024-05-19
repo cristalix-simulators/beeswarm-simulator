@@ -55,8 +55,8 @@ public class GsonUtility {
         return readJsonArray(new File(CONFIG_PATH, fileName));
     }
 
-    public <T> T getGson(JsonElement json, Class<T> tClass) {
-        return gson.fromJson(json, tClass);
+    public <T> T getGson(JsonElement json, Class<T> clazz) {
+        return gson.fromJson(json, clazz);
     }
 
     public JsonArray getGsonArray(File file) {

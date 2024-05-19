@@ -63,9 +63,6 @@ public class BindManager implements InitializableManager {
         Enginex.registerEvent(KeyPress.class, event -> {
             val key = event.getKey();
 
-            if (key == Keyboard.KEY_Z)
-                singleShopManager.open(1);
-
             if (key == Keyboard.KEY_B) {
                 singleShopManager.open();
                 return;

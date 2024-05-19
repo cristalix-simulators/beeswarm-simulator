@@ -7,7 +7,7 @@ import org.bukkit.entity.Player;
 import org.matswuuu.event.structure.UserPressStructureEvent;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.user.User;
-import org.matswuuu.utils.Utils;
+import org.matswuuu.utils.MessageUtil;
 import ru.cristalix.wada.Wada;
 
 import javax.inject.Singleton;
@@ -28,6 +28,7 @@ public class StructureManager implements Manager {
         val dialogue = dialogueModule.dialogBuilder()
                 .title(localizedName)
                 .focused(true)
+                .delayBeforeAnswer(0)
                 .addDialog(structure.getDialogueText())
                 .addAnswer("beeswarm.structure.findoutmore", informationDialogue::send)
                 .addAnswer(structure.getAnswer().getText(), p -> playerPressStructure(p, structure))
@@ -48,7 +49,7 @@ public class StructureManager implements Manager {
         val time = user.getCooldowns().get(structure.getUuid());
         if (time != null) {
             if (time > System.currentTimeMillis() - structure.getCooldown()) {
-                Utils.sendMessage(user, "beeswarm.command.cooldown");
+                MessageUtil.sendMessage(user, "beeswarm.command.cooldown");
                 return;
             }
         }

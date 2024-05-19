@@ -1,9 +1,5 @@
 package org.matswuuu.world;
 
-import lombok.AccessLevel;
-import lombok.AllArgsConstructor;
-import lombok.RequiredArgsConstructor;
-import lombok.experimental.FieldDefaults;
 import org.bukkit.*;
 import ru.cristalix.core.map.LoadedMap;
 

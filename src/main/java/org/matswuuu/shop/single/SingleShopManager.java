@@ -8,8 +8,9 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.player.PlayerJoinEvent;
-import org.matswuuu.event.shop.UserBuyShopItemEvent;
-import org.matswuuu.event.shop.UserLoadSingleShopEvent;
+import org.matswuuu.event.shop.single.UserBuySingleItemEvent;
+import org.matswuuu.event.shop.single.UserLoadSingleShopEvent;
+import org.matswuuu.event.shop.single.UserUpdateSingleShopEvent;
 import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.world.WorldManager;
@@ -30,6 +31,7 @@ public final class SingleShopManager implements InitializableManager {
     @Override
     public void initialize() {
         AdvancedModTransfer.registerUserChannel("bss:sshop_request", this::loadSingleShop);
+        AdvancedModTransfer.registerUserChannel("bss:sshop_urequest", this::updateSingleShop);
         AdvancedModTransfer.registerUserChannel("bss:sshop_buy", this::buy);
     }
 
@@ -40,9 +42,17 @@ public final class SingleShopManager implements InitializableManager {
     public void loadSingleShop(User user, AdvancedModTransfer data) {
         val name = data.readString();
         val shop = shops.get(name);
-//        if (beeManager.countBees(user) < shop.getBeesRequired()) return;
+        if (beeManager.countBees(user) < shop.getBeesRequired()) return;
 
         new UserLoadSingleShopEvent(user, shop).callEvent();
+    }
+
+    private void updateSingleShop(User user, AdvancedModTransfer data) {
+        val name = data.readString();
+        val shop = shops.get(name);
+        if (beeManager.countBees(user) < shop.getBeesRequired()) return;
+
+        new UserUpdateSingleShopEvent(user, shop).callEvent();
     }
 
     private void buy(User user, AdvancedModTransfer data) {
@@ -50,7 +60,7 @@ public final class SingleShopManager implements InitializableManager {
         val shop = shops.get(name);
         val amount = data.readInt();
 
-        new UserBuyShopItemEvent(user, shop, amount).callEvent();
+        new UserBuySingleItemEvent(user, shop, amount).callEvent();
     }
 
     @EventHandler

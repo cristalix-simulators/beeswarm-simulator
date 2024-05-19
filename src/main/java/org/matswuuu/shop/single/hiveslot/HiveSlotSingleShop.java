@@ -1,0 +1,22 @@
+package org.matswuuu.shop.single.hiveslot;
+
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.experimental.FieldDefaults;
+import org.bukkit.Location;
+import org.bukkit.inventory.ItemStack;
+import org.matswuuu.shop.single.AbstractSingleShop;
+
+@Getter
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+public final class HiveSlotSingleShop extends AbstractSingleShop {
+
+    long[] prices;
+
+    public HiveSlotSingleShop(String name, String localizedName, Location location, ItemStack itemStack,
+                              long[] prices) {
+        super(name, localizedName, location, itemStack, 25);
+        this.prices = prices;
+    }
+
+}

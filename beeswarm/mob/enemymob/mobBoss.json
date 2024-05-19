@@ -1,0 +1,225 @@
+[
+  {
+    "name": "stumpsnail",
+    "localizedName": "beeswarm.mob.enemy.stumpsnail.localizedname",
+    "description": "",
+    "saveHealth": true,
+    "health": 30000000,
+    "damage": 30,
+    "despawnRadius": 32,
+    "speed": 0,
+    "width": 10,
+    "height": 10,
+    "respawnCooldown": 345600,
+    "honeyReward": 30000000,
+    "battlePointsReward": 500,
+    "itemReward": {
+      "enzyme": {
+        "min": 5,
+        "max": 10,
+        "probability": 30
+      },
+      "oil": {
+        "min": 1,
+        "max": 5,
+        "probability": 30
+      },
+      "ticket": {
+        "min": 100,
+        "max": 100,
+        "probability": 90
+      },
+      "glue": {
+        "min": 5,
+        "max": 10,
+        "probability": 30
+      },
+      "magicbean": {
+        "min": 1,
+        "max": 25,
+        "probability": 15
+      },
+      "glitter": {
+        "min": 1,
+        "max": 5,
+        "probability": 40
+      },
+      "gumdrops": {
+        "min": 1,
+        "max": 2500,
+        "probability": 15
+      }
+    },
+    "amulets": [
+      {
+        "name": "shellbronze",
+        "probability": 70
+      },
+      {
+        "name": "silverbronze",
+        "probability": 20
+      },
+      {
+        "name": "goldbronze",
+        "probability": 10
+      },
+      {
+        "name": "diamondbronze",
+        "probability": 5
+      },
+      {
+        "name": "emeraldbronze",
+        "probability": 1
+      }
+    ]
+  },
+  {
+    "name": "kingbeetle",
+    "localizedName": "beeswarm.mob.enemy.kingbeetle.localizedname",
+    "description": "",
+    "saveHealth": false,
+    "health": 2500,
+    "damage": 40,
+    "despawnRadius": 32,
+    "speed": 0.013,
+    "width": 3,
+    "height": 3,
+    "respawnCooldown": 86400,
+    "honeyReward": 5000,
+    "battlePointsReward": 150,
+    "itemReward": {
+      "enzyme": {
+        "min": 1,
+        "max": 3,
+        "probability": 30
+      },
+      "blue_extract": {
+        "min": 1,
+        "max": 3,
+        "probability": 30
+      },
+      "oil": {
+        "min": 1,
+        "max": 3,
+        "probability": 30
+      },
+      "ticket": {
+        "min": 3,
+        "max": 10,
+        "probability": 70
+      },
+      "glue": {
+        "min": 1,
+        "max": 3,
+        "probability": 30
+      },
+      "field_dice": {
+        "min": 1,
+        "max": 2,
+        "probability": 20
+      },
+      "magicbean": {
+        "min": 1,
+        "max": 3,
+        "probability": 15
+      },
+      "moon_charm": {
+        "min": 1,
+        "max": 3,
+        "probability": 80
+      },
+      "royal_jelly": {
+        "min": 1,
+        "max": 10,
+        "probability": 90
+      },
+      "red_extract": {
+        "min": 1,
+        "max": 3,
+        "probability": 30
+      }
+    },
+    "amulets": [
+      {
+        "name": null,
+        "probability": 90
+      },
+      {
+        "name": "kingbeetleamulet",
+        "probability": 10
+      }
+    ]
+  },
+  {
+    "name": "cavebear",
+    "localizedName": "beeswarm.mob.enemy.cavebear.localizedname",
+    "description": "",
+    "saveHealth": false,
+    "health": 10000,
+    "damage": 1000,
+    "despawnRadius": 32,
+    "speed": 0.01,
+    "width": 2,
+    "height": 6,
+    "respawnCooldown": 172800,
+    "honeyReward": 5000000,
+    "battlePointsReward": 200,
+    "itemReward": {
+      "enzyme": {
+        "min": 1,
+        "max": 3,
+        "probability": 30
+      },
+      "blue_extract": {
+        "min": 1,
+        "max": 3,
+        "probability": 30
+      },
+      "oil": {
+        "min": 1,
+        "max": 3,
+        "probability": 30
+      },
+      "ticket": {
+        "min": 5,
+        "max": 10,
+        "probability": 90
+      },
+      "glue": {
+        "min": 1,
+        "max": 3,
+        "probability": 30
+      },
+      "field_dice": {
+        "min": 1,
+        "max": 3,
+        "probability": 20
+      },
+      "magicbean": {
+        "min": 1,
+        "max": 5,
+        "probability": 25
+      },
+      "moon_charm": {
+        "min": 1,
+        "max": 5,
+        "probability": 0
+      },
+      "royal_jelly": {
+        "min": 1,
+        "max": 25,
+        "probability": 90
+      },
+      "red_extract": {
+        "min": 1,
+        "max": 3,
+        "probability": 30
+      },
+      "star_jelly": {
+        "min": 1,
+        "max": 1,
+        "probability": 1
+      }
+    }
+  }
+]

@@ -16,7 +16,7 @@ import org.matswuuu.user.Stats;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.GsonUtility;
-import org.matswuuu.utils.Utils;
+import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.effect.Effect;
 import org.matswuuu.effect.EffectContainer;
 import org.matswuuu.event.item.UserActivateUsableItemEvent;
@@ -111,7 +111,7 @@ public final class BoostItemManager implements InitializableManager, JsonDeseria
         for (val i : boostItems) {
             if (i.getStop().contains(itemName) &&
                     effects.containsKey(i.getName())) {
-                Utils.sendMessage(user, "beeswarm.boostitem.parallelusage");
+                MessageUtil.sendMessage(user, "beeswarm.boostitem.parallelusage");
                 return;
             }
         }

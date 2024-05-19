@@ -11,8 +11,8 @@ import org.matswuuu.event.structure.UserPressStructureEvent;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.structures.StructureManager;
+import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.world.WorldManager;
-import org.matswuuu.utils.Utils;
 
 @Singleton
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
@@ -40,7 +40,7 @@ public class AntAccessorManager implements InitializableManager {
         val antPass = itemManager.getItem("ant_pass");
 
         if (!items.containsKey(antPass)) {
-            Utils.sendMessage(user, "beeswarm.antchallenge.notenoughpasses");
+            MessageUtil.sendMessage(user, "beeswarm.antchallenge.notenoughpasses");
             return;
         }
 

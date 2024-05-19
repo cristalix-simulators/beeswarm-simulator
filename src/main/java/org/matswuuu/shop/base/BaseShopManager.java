@@ -20,9 +20,9 @@ import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.item.shopitem.AbstractShopItem;
+import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.world.WorldManager;
 import org.matswuuu.user.User;
-import org.matswuuu.utils.Utils;
 import org.matswuuu.utils.annotations.GsonDeserializer;
 import ru.cristalix.wada.Wada;
 
@@ -134,12 +134,12 @@ public final class BaseShopManager implements InitializableManager, JsonDeserial
         if (items.containsKey(shopItem)) {
             new UserEquipShopItemEvent(user, shopItem).callEvent();
 
-            Utils.sendMessage(user, "beeswarm.shop.playerquipeditem");
+            MessageUtil.sendMessage(user, "beeswarm.shop.playerquipeditem");
             return;
         }
 
         if (user.getHoney() < price) {
-            Utils.sendMessage(user, "beeswarm.shop.notenoughhoney");
+            MessageUtil.sendMessage(user, "beeswarm.shop.notenoughhoney");
             return;
         }
 
@@ -148,12 +148,12 @@ public final class BaseShopManager implements InitializableManager, JsonDeserial
             val amount = entry.getValue();
 
             if (!items.containsKey(item) || (items.get(item) < amount)) {
-                Utils.sendMessage(user, "beeswarm.singleshop.notenoughitems");
+                MessageUtil.sendMessage(user, "beeswarm.singleshop.notenoughitems");
                 return;
             }
         }
 
-        Utils.sendMessage(user, "beeswarm.singleshop.success");
+        MessageUtil.sendMessage(user, "beeswarm.singleshop.success");
 
         user.setHoney(user.getHoney() - price);
         for (val e : shopCost.entrySet())

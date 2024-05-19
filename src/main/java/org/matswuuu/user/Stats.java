@@ -21,7 +21,6 @@ public enum Stats {
     SUPER_CRITICAL_POWER("beeswarm.user.stats.criticalpower", 0.0),
 
     CONVERT_RATE("beeswarm.user.stats.convertrate", 1.0),
-    HONEY_TOKENS("beeswarm.user.stats.honeytokens", 1.0),
     HONEY_PER_POLLEN("beeswarm.user.stats.honeyperpollen", 1.0),
 
     POLLEN("beeswarm.user.stats.pollen", 1.0),

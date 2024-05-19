@@ -38,7 +38,7 @@ public final class TokenManager implements InitializableManager {
     public Token spawnToken(UUID tokenUuid, String world, ItemStack texture,
                             double x, double y, double z) {
         val token = new Token(tokenUuid, world, texture, x, y, z);
-        token.onEntityDies(e -> entityManager.removeEntity(token));
+        token.onEntityDie(e -> entityManager.removeEntity(token));
 
         entityManager.addEntity(token);
 

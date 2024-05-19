@@ -68,6 +68,7 @@ public class SingleShopManager implements InitializableManager {
 
         AdvancedModTransfer.registerChannel("bss:preload_ssshops", this::preLoadSingleShops);
         AdvancedModTransfer.registerChannel("bss:load_sshop", this::loadSingleShop);
+        AdvancedModTransfer.registerChannel("bss:update_sshop", this::updateSingleShop);
     }
 
     private PreLoadedSingleShop getShop(String name) {
@@ -95,12 +96,14 @@ public class SingleShopManager implements InitializableManager {
             val z = data.readDouble();
             val aabb = AxisAlignedBB.of(x - 1, y, z - 1, x + 1, y + 3, z + 1);
 
-            shops.put(world, new HashMap<>());
+            shops.putIfAbsent(world, new HashMap<>());
             shops.get(world).put(name, new PreLoadedSingleShop(name, aabb));
         }
     }
 
     private void loadSingleShop(AdvancedModTransfer data) {
+        if (Enginex.getCurrentScreen() == null) return;
+
         val name = data.readString();
         val preLoadedSingleShop = getShop(name);
         if (preLoadedSingleShop == null) return;
@@ -108,17 +111,30 @@ public class SingleShopManager implements InitializableManager {
         val localizedName = data.readString();
         val itemStack = data.readItem();
         val amounts = data.readIntArray();
-        val honeyCost = data.readLong();
         val itemCost = data.readMap(String.class, int.class);
+        val honeyCost = data.readLong();
 
         val world = getWorld(name);
         if (world == null) return;
 
         val loadedShop = new LoadedSingleShop(preLoadedSingleShop, localizedName, itemStack,
-                amounts, honeyCost, itemCost);
+                amounts, itemCost, honeyCost);
         shops.get(world).put(name, loadedShop);
 
-        loadedShop.getScreen().open();
+        loadedShop.open();
+    }
+
+    private void updateSingleShop(AdvancedModTransfer data) {
+        if (Enginex.getCurrentScreen() == null) return;
+
+        val name = data.readString();
+        val world = getWorld(name);
+        if (world == null) return;
+
+        val loadedShop = (LoadedSingleShop) shops.get(world).get(name);
+        val honeyCost = data.readLong();
+        loadedShop.setHoneyCost(honeyCost);
+        loadedShop.open();
     }
 
     private void show() {
@@ -150,25 +166,11 @@ public class SingleShopManager implements InitializableManager {
 
     public void open() {
         if (shop == null) return;
-
-        if (shop.getClass() == PreLoadedSingleShop.class) {
-            Utils.openWaitingScreen();
-
-            new AdvancedModTransfer()
-                    .writeString(shop.getName())
-                    .send("bss:sshop_request");
-        } else {
-            val loadedShop = (LoadedSingleShop) shop;
-            loadedShop.getScreen().open();
-        }
-    }
-
-    public void open(int i) {
         Utils.openWaitingScreen();
 
-        new AdvancedModTransfer()
-                .writeString("jellyshop")
-                .send("bss:sshop_request");
+        val outData = new AdvancedModTransfer().writeString(shop.getName());
+        if (shop.getClass() == PreLoadedSingleShop.class) outData.send("bss:sshop_request");
+        else outData.send("bss:sshop_urequest");
     }
 
 }

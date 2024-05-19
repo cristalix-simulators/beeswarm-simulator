@@ -2,14 +2,11 @@ package org.matswuuu.utils;
 
 import lombok.experimental.UtilityClass;
 import lombok.val;
-import me.func.mod.Anime;
 import net.minecraft.server.v1_12_R1.NBTTagCompound;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
-import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
-import org.matswuuu.user.User;
 import ru.cristalix.core.item.ItemModifier;
 
 import java.util.*;
@@ -77,18 +74,9 @@ public class Utils {
         val nbt = new NBTTagCompound();
         nbt.setString("beeswarm", key);
 
-        return ItemModifier
-                .modifier(new ItemStack(Material.STONE))
+        return ItemModifier.modifier(new ItemStack(Material.STONE))
                 .nbt(nbt)
                 .get();
-    }
-
-    public void sendMessage(User user, String message) {
-        Anime.killboardMessage(user.getPlayer(), message);
-    }
-
-    public void logCheater(Player player, String message) {
-        System.out.println("§cCHEAT: " + player.getName() + ": " + message);
     }
 
 }

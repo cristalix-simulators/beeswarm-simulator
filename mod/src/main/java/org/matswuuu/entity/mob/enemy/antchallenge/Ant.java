@@ -14,7 +14,7 @@ public class Ant extends EnemyMob {
     public Ant(UUID uuid, double speed, ItemStack texture, float width, float height, V3 spawnLoc, int maxHealth) {
         super(uuid, null, speed, texture, width, height, spawnLoc, 16, maxHealth);
 
-        onEntityMoves(e -> attack());
+        onEntityMove(e -> attack());
     }
 
     public void attack() {
@@ -28,7 +28,7 @@ public class Ant extends EnemyMob {
         val antBb = entity.getEntityBoundingBox();
         val pBb = Enginex.getPlayer().getEntityBoundingBox();
         if (pBb.intersects(antBb)) {
-            attack();
+            super.attack();
             return;
         }
 

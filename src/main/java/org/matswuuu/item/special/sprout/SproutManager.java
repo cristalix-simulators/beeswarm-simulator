@@ -24,12 +24,14 @@ import org.matswuuu.field.FieldManager;
 import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.item.ItemManager;
+import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.world.WorldManager;
 import org.matswuuu.user.User;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.utils.annotations.GsonDeserializer;
 import org.matswuuu.utils.annotations.RepeatingTask;
+import ru.cristalix.core.i18n.I18n;
 import ru.cristalix.wada.Wada;
 import ru.cristalix.wada.module.worldtext.WorldText;
 import ru.cristalix.wada.util.Color;
@@ -63,11 +65,11 @@ public final class SproutManager implements InitializableManager, JsonDeserializ
     public void spawnSprout(User sender, Field field, String sproutName) {
         val sprout = sprouts.get(sproutName);
         if (sprout.getActive().containsValue(field)) {
-            if (sender != null) Utils.sendMessage(sender, "beeswarm.sprout.hasalreadyspawned");
+            if (sender != null) MessageUtil.sendMessage(sender, "beeswarm.sprout.hasalreadyspawned");
             return;
         }
 
-        val fieldName = field.getName();
+        val fieldName = field.getLocalizedName();
         if (sender == null)
             Bukkit.broadcast(new TranslatableComponent("beeswarm.sprout.spawned", fieldName));
         else
@@ -147,21 +149,20 @@ public final class SproutManager implements InitializableManager, JsonDeserializ
             }
 
             User user = player.getBungeePlayer();
-            val messageBuilder = new StringBuilder();
+            val components = new ArrayList<BaseComponent>();
             for (val e1 : receivedRewards.entrySet()) {
                 val item = itemManager.getItem(e1.getKey());
                 val amount = e1.getValue();
 
                 userRepository.changeItemAmount(user, item, amount);
-                messageBuilder.append("\n§7")
-                        .append(item.getLocalizedName())
-                        .append(": §c")
-                        .append(amount);
+                components.add(new TranslatableComponent(
+                        I18n.of(item.getLocalizedName(), I18n.of("beeswarm.util.amount", amount))));
+
             }
 
-            val component = new TextComponent("beeswarm.sprout.pop");
+            val component = new TranslatableComponent("beeswarm.sprout.pop");
             component.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,
-                    new BaseComponent[]{new TextComponent(messageBuilder.toString())}));
+                    components.toArray(BaseComponent[]::new)));
 
             player.sendMessage(component);
         }
@@ -199,7 +200,6 @@ public final class SproutManager implements InitializableManager, JsonDeserializ
 
     @EventHandler
     public void onUserActivateUsableItem(UserActivateUsableItemEvent event) {
-        System.out.println(event.getItem());
         if (!(event.getItem() instanceof MagicBean magicBean)) return;
 
         val user = event.getUser();

@@ -20,6 +20,7 @@ import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.user.Equipment;
 import org.matswuuu.user.badge.BadgeType;
 import org.matswuuu.utils.AdvancedModTransfer;
+import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.utils.annotations.GsonDeserializer;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import org.matswuuu.event.item.UserEquipShopItemEvent;
@@ -54,7 +55,7 @@ public class SprinklerManager implements InitializableManager, JsonDeserializer<
         val sprinkler = (Sprinkler) user.getEquipment().get(Equipment.SPRINKLER);
 
         if (sprinkler == null) {
-            Utils.sendMessage(user, "beeswarm.sprinkler.nosprinkler");
+            MessageUtil.sendMessage(user, "beeswarm.sprinkler.nosprinkler");
             return;
         }
 
@@ -62,7 +63,7 @@ public class SprinklerManager implements InitializableManager, JsonDeserializer<
         val fb = fieldManager.getFlowerBlock(block.getRelative(0, -1, 0));
 
         if (fb == null) {
-            Utils.sendMessage(user, "beeswarm.field.notification");
+            MessageUtil.sendMessage(user, "beeswarm.field.notification");
             return;
         }
 
@@ -75,7 +76,7 @@ public class SprinklerManager implements InitializableManager, JsonDeserializer<
             val loc2 = block.getLocation();
 
             if (loc1.getWorld().equals(loc2.getWorld()) && loc1.distanceSquared(loc2) < 49) {
-                Utils.sendMessage(user, "beeswarm.sprinkler.tooclose");
+                MessageUtil.sendMessage(user, "beeswarm.sprinkler.tooclose");
                 return;
             }
         }
@@ -83,7 +84,7 @@ public class SprinklerManager implements InitializableManager, JsonDeserializer<
         if (list.size() == sprinkler.getCount())
             remove(sprinkler, list.getFirst(), user);
 
-        Utils.sendMessage(user, "beeswarm.sprinkler.success");
+        MessageUtil.sendMessage(user, "beeswarm.sprinkler.success");
 
         val texture = Utils.getTexturedItemStack(sprinkler.getName());
         val entityLoc = block.getLocation().clone().subtract(0, 1, 0);

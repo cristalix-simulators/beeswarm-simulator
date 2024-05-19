@@ -6,7 +6,6 @@ import lombok.experimental.FieldDefaults;
 import org.bukkit.Location;
 import org.matswuuu.field.Field;
 import org.matswuuu.structures.Structure;
-import ru.cristalix.core.math.V3;
 
 import java.util.concurrent.TimeUnit;
 

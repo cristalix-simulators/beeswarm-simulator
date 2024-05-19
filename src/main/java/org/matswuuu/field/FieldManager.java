@@ -16,11 +16,8 @@ import org.bukkit.block.Block;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
+import org.matswuuu.utils.*;
 import org.matswuuu.world.WorldData;
-import org.matswuuu.utils.GsonUtility;
-import org.matswuuu.utils.Pair;
-import org.matswuuu.utils.ProbabilityMap;
-import org.matswuuu.utils.Utils;
 import org.matswuuu.utils.annotations.GsonDeserializer;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import org.matswuuu.world.WorldManager;
@@ -116,7 +113,7 @@ public final class FieldManager implements InitializableManager, JsonDeserialize
     public boolean isUserOnField(User user) {
         val field = getField(user);
         if (field == null) {
-            Utils.sendMessage(user, "beeswarm.field.notification");
+            MessageUtil.sendMessage(user, "beeswarm.field.notification");
             return true;
         }
 

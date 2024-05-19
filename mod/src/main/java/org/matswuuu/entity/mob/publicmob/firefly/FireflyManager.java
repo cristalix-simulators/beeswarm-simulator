@@ -38,7 +38,7 @@ public class FireflyManager implements InitializableManager {
             val z = data.readInt();
 
             val firefly = new Firefly(uuid, world, texture);
-            firefly.onEntityDies(entityManager::removeEntity);
+            firefly.onEntityDie(entityManager::removeEntity);
             firefly.getTargets().add(new V3(x, y, z));
 
             fireflies.put(uuid, firefly);

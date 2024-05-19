@@ -30,7 +30,7 @@ public final class BeeEntity extends AbstractEntity {
         this.index = index;
         this.damage = damage;
 
-        onWorldChanges((e, previousWorldName, currentWorldName) -> {
+        onWorldChange((e, previousWorldName, currentWorldName) -> {
             gatheringBlock = null;
             createEntity();
         });
@@ -39,6 +39,7 @@ public final class BeeEntity extends AbstractEntity {
     @Override
     public void createEntity() {
         super.createEntity();
+        entity.scale(0.8, 0.8, 0.8);
         entity.teleport(V3.playerPos.getX(), V3.playerPos.getY(), V3.playerPos.getZ());
     }
 
@@ -50,21 +51,20 @@ public final class BeeEntity extends AbstractEntity {
     }
 
     public void moveTo(V3 targetV3) {
-        val loc = EntityUtil.getEntityV3(entity);
-
         val yaw = getYaw(targetV3);
         entity.setYaw(yaw);
         entity.setRotationYawHead(yaw);
 
+        val loc = getEntityV3();
+        val currentSpeed = speed + 0.007 * loc.squaredDistance(targetV3) / 100;
+
         if (loc.squaredDistance(targetV3) < 0.01) return;
 
-        val vector = loc.clone().subtract(targetV3).normalize().multiply(-speed).add(loc);
+        val vector = loc.clone().subtract(targetV3).normalize().multiply(-currentSpeed).add(loc);
         entity.teleport(vector.getX(), vector.getY(), vector.getZ());
     }
 
     public void moveTo(V3 targetV3, AxisAlignedBB bb) {
-        val loc = getEntityV3();
-
         val yaw = getYaw(targetV3);
         entity.setYaw(yaw);
         entity.setRotationYawHead(yaw);
@@ -72,7 +72,10 @@ public final class BeeEntity extends AbstractEntity {
         val beeBb = entity.getEntityBoundingBox();
         if (bb.intersects(beeBb)) return;
 
-        val vector = loc.clone().subtract(targetV3).normalize().multiply(-speed).add(loc);
+        val loc = getEntityV3();
+        val currentSpeed = speed + 0.005 * loc.squaredDistance(targetV3) / 100;
+
+        val vector = loc.clone().subtract(targetV3).normalize().multiply(-currentSpeed).add(loc);
         entity.teleport(vector.getX(), vector.getY(), vector.getZ());
     }
 

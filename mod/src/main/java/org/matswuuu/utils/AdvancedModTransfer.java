@@ -11,6 +11,7 @@ import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.var;
 import ru.cristalix.enginex.Enginex;
+import ru.cristalix.enginex.util.V3;
 
 import java.util.*;
 import java.util.function.Consumer;
@@ -253,6 +254,42 @@ public class AdvancedModTransfer {
         return array;
     }
 
+    public AdvancedModTransfer writeStringArray(String[] array) {
+        writeInt(array.length);
+        for (var i : array)
+            writeString(i);
+
+        return this;
+    }
+
+    public String[] readStringArray() {
+        var length = readInt();
+        var array = new String[length];
+
+        for (int i = 0; i < length; i++)
+            array[i] = readString();
+
+        return array;
+    }
+
+    public AdvancedModTransfer writeStringCollection(Collection<String> collection) {
+        writeInt(collection.size());
+        for (var i : collection)
+            writeString(i);
+
+        return this;
+    }
+
+    public Collection<String> readStringCollection() {
+        var length = readInt();
+        var set = new HashSet<String>();
+
+        for (int i = 0; i < length; i++)
+            set.add(readString());
+
+        return set;
+    }
+
     public AdvancedModTransfer writeMap(Map<Object, Object> map) {
         writeInt(map.size());
         for (var e : map.entrySet())
@@ -319,6 +356,18 @@ public class AdvancedModTransfer {
             return readUUID();
         else
             throw new RuntimeException("Unexpected class: " + clazz);
+    }
+
+    public AdvancedModTransfer writeV3(V3 v3) {
+        writeDouble(v3.getX());
+        writeDouble(v3.getY());
+        writeDouble(v3.getZ());
+
+        return this;
+    }
+
+    public V3 readV3() {
+        return new V3(readDouble(), readDouble(), readDouble());
     }
 
     public boolean isReadable() {

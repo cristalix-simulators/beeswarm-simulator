@@ -33,10 +33,5 @@
     "worldName": "gate_30",
     "localizedName": "beeswarm.world.gate30.localizedname",
     "beesRequired": 30
-  },
-  {
-    "worldName": "gate_35",
-    "localizedName": "beeswarm.world.gate35.localizedname",
-    "beesRequired": 35
   }
 ]

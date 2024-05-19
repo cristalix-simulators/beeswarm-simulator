@@ -31,7 +31,8 @@ import org.matswuuu.item.InventoryItem;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.item.craftable.usable.UsableItem;
 import org.matswuuu.item.craftable.usable.repeatable.RepeatableUsableItem;
-import org.matswuuu.mob.enemymob.fieldmob.FieldMobManager;
+import org.matswuuu.mob.enemymob.EnemyMobManager;
+import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.world.WorldManager;
 import org.matswuuu.user.badge.BadgeManager;
 import org.matswuuu.utils.AdvancedModTransfer;
@@ -53,7 +54,7 @@ public final class UserManager implements InitializableManager {
     WorldManager worldManager;
     ItemManager itemManager;
     FieldManager fieldManager;
-    FieldMobManager fieldMobManager;
+    EnemyMobManager enemyMobManager;
     BadgeManager badgeManager;
     QuestManager questManager;
 
@@ -75,21 +76,59 @@ public final class UserManager implements InitializableManager {
         for (int i = 0; i < 25; i++)
             bees.put(i, null);
 
-        user.getMobs().putAll(fieldMobManager.createMobs());
+        user.getMobs().putAll(enemyMobManager.createMobs());
         badgeManager.createAllBadges(user);
 
         player.setBungeePlayer(user);
-        //todo: remove later
 
+        //todo: remove later
         itemManager.getItems(AbstractItem.class).forEach(v ->
-                user.getItems().put(v, new Random().nextInt((10)) + 1));
+                user.getItems().put(v, new Random().nextInt((100)) + 10));
 
         val service = IPermissionService.get();
-        service.getPermissionContext(player.getUniqueId()).thenAccept(context ->
-                Bukkit.getScheduler().runTask(beeSwarm, () ->
-                        context.setPermissions(List.of("*"))));
+        service.getPermissionContext(player.getUniqueId()).thenAccept(context -> {
+            Bukkit.getScheduler().runTask(beeSwarm, () -> {
+                context.setPermissions(List.of("*"));
+
+//                Bukkit.getScheduler().runTaskLater(beeSwarm, () -> {
+//                    for (int i = 0; i < 50; i++) {
+//                        Bukkit.dispatchCommand(player, "createbee matswuuu photon");
+//                    }
+//                }, 40);
+            });
+        });
 
         event.allow();
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST)
+    public void onPlayerJoin(PlayerJoinEvent event) {
+        val player = event.getPlayer();
+
+        val attribute = player.getAttribute(Attribute.GENERIC_MAX_HEALTH);
+        attribute.setBaseValue(100);
+        player.setHealth(100);
+
+        worldManager.teleportToSpawn(player, "start");
+
+        User user = player.getBungeePlayer();
+        val items = user.getItems();
+        val outData = new AdvancedModTransfer();
+
+        for (val e : items.entrySet()) {
+            val item = e.getKey();
+            if (item instanceof InventoryItem)
+                outData.writeString(item.getName())
+                        .writeInt(itemManager.getIndex(item))
+                        .writeString(item.getLocalizedName())
+                        .writeString(item.getDescription())
+                        .writeString(item.getClass().getSimpleName())
+                        .writeBoolean(item instanceof UsableItem)
+                        .writeBoolean(item instanceof RepeatableUsableItem)
+                        .writeInt(items.get(item));
+        }
+
+        outData.send("bss:add_items", user);
     }
 
     @EventHandler
@@ -144,24 +183,24 @@ public final class UserManager implements InitializableManager {
         val amount = user.getBees().values().stream()
                 .filter(Objects::nonNull)
                 .count();
-         if (amount < field.getBeesRequired()) {
-             worldManager.teleportToSpawn(user, "start");
-             return;
-         }
+        if (amount < field.getBeesRequired()) {
+            worldManager.teleportToSpawn(user, "start");
+            return;
+        }
 
         val fieldBoostPercent = field.getBoostPercent().get(user.getUuid());
         val percent = fieldBoostPercent == null ? 1 : fieldBoostPercent + 1;
 
         var pollen = (collected + fb.getValue()) * stats.get(Stats.POLLEN) * stats.get(colorPollen) * percent;
-        new UserCollectPollenEvent(user, fb, pollen).callEvent();
-
         val userPollen = user.getPollen();
         val userCapacity = user.getCapacity();
         if (userPollen + pollen > userCapacity) {
             user.setPollen(userCapacity);
-            Utils.sendMessage(user, "beeswarm.field.backpackisfull");
+            MessageUtil.sendMessage(user, "beeswarm.field.backpackisfull");
             return;
         }
+
+        new UserCollectPollenEvent(user, fb, pollen).callEvent();
 
         val fieldName = field.getName();
         complete(user, fieldRequirementColorPollen, Map.of(fieldName, pollen));
@@ -198,36 +237,6 @@ public final class UserManager implements InitializableManager {
 
         user.changeHoneyAmount(honey);
         user.changePollenAmount(pollen);
-    }
-
-    @EventHandler(priority = EventPriority.LOWEST)
-    public void onPlayerJoin(PlayerJoinEvent event) {
-        val player = event.getPlayer();
-
-        val attribute = player.getAttribute(Attribute.GENERIC_MAX_HEALTH);
-        attribute.setBaseValue(100);
-        player.setHealth(100);
-
-        worldManager.teleportToSpawn(player, "start");
-
-        User user = player.getBungeePlayer();
-        val items = user.getItems();
-        val outData = new AdvancedModTransfer();
-
-        for (val e : items.entrySet()) {
-            val item = e.getKey();
-            if (item instanceof InventoryItem)
-                outData.writeString(item.getName())
-                        .writeInt(itemManager.getIndex(item))
-                        .writeString(item.getLocalizedName())
-                        .writeString(item.getDescription())
-                        .writeString(item.getClass().getSimpleName())
-                        .writeBoolean(item instanceof UsableItem)
-                        .writeBoolean(item instanceof RepeatableUsableItem)
-                        .writeInt(items.get(item));
-        }
-
-        outData.send("bss:add_items", user);
     }
 
     @EventHandler

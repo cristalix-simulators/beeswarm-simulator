@@ -6,7 +6,8 @@ public class Ant extends EnemyMob {
 
     public Ant(String name, String localizedName, String description, int maxHealth, int damage, int despawnRadius,
                double speed, float width, float height) {
-        super(name, localizedName, description, maxHealth, damage, despawnRadius, speed, width, height, 5);
+        super(name, localizedName, description, maxHealth, damage, despawnRadius,
+                speed, width, height, 0, 0, 0, null, false);
     }
 
 }

@@ -3,8 +3,6 @@ package org.matswuuu.structures;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.Location;
-import ru.cristalix.wada.Wada;
-import ru.cristalix.wada.module.dialog.Dialog;
 
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
@@ -36,7 +34,8 @@ public abstract class Structure {
     @RequiredArgsConstructor
     public enum BaseAnswer {
         START("beeswarm.structure.answer.start"),
-        USE("beeswarm.structure.answer.use");
+        USE("beeswarm.structure.answer.use"),
+        OPEN("beeswarm.structure.answer.open");
 
         String text;
     }

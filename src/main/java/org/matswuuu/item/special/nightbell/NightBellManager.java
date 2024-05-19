@@ -30,7 +30,7 @@ public final class NightBellManager implements Manager, JsonDeserializer<NightBe
     public void onUserActivateUsableItem(UserActivateUsableItemEvent event) {
         if (!(event.getItem() instanceof NightBell nightBell)) return;
 
-        for (val w  : Bukkit.getWorlds())
+        for (val w : Bukkit.getWorlds())
             w.setTime(12_250);
 
         val user = event.getUser();

@@ -10,9 +10,9 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.event.EventHandler;
+import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.event.item.UserActivateUsableItemEvent;
-import org.matswuuu.field.Field;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.item.craftable.usable.fieldboost.FieldEffectManager;
 import org.matswuuu.user.UserRepository;
@@ -30,6 +30,7 @@ public final class DiceItemManager implements Manager, JsonDeserializer<DiceItem
 
     UserRepository userRepository;
     FieldManager fieldManager;
+    BeeManager beeManager;
     FieldEffectManager fieldEffectManager;
 
     @EventHandler
@@ -38,9 +39,13 @@ public final class DiceItemManager implements Manager, JsonDeserializer<DiceItem
         if (!(item instanceof DiceItem diceItem)) return;
 
         val user = event.getUser();
+        val amount = beeManager.countBees(user);
         val random = new Random();
-        val fields = fieldManager.getFields().values().toArray();
-        val field = (Field) fields[random.nextInt(fields.length)];
+        val fields = fieldManager.getFields().values().stream()
+                .filter(f -> f.getBeesRequired() <= amount)
+                .toList();
+
+        val field = fields.get(random.nextInt(fields.size()));
 
         fieldEffectManager.execute(user, field, diceItem);
         userRepository.changeItemAmount(user, diceItem, -1);

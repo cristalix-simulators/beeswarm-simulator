@@ -2,7 +2,7 @@ package org.matswuuu.hive.bee;
 
 import lombok.*;
 import lombok.experimental.FieldDefaults;
-import org.matswuuu.hive.bee.abilities.AbstractAbility;
+import org.matswuuu.hive.bee.ability.AbstractAbility;
 import org.matswuuu.user.Stats;
 
 import java.util.*;

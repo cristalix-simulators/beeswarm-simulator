@@ -6,22 +6,17 @@ import com.google.inject.Singleton;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import lombok.experimental.NonFinal;
 import lombok.val;
-import net.minecraft.server.v1_12_R1.NBTTagCompound;
 import org.bukkit.Bukkit;
-import org.bukkit.Material;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
-import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.event.mob.UserDefeatEnemyMobEvent;
 import org.matswuuu.event.user.UserCollectPollenEvent;
 import org.matswuuu.event.mob.EnemyMobAttackUserEvent;
-import org.matswuuu.field.Field;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.item.amulet.AmuletManager;
 import org.matswuuu.mob.enemymob.EnemyMobManager;
@@ -34,7 +29,6 @@ import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.utils.annotations.GsonDeserializer;
 import org.matswuuu.utils.annotations.RepeatingTask;
-import ru.cristalix.core.item.ItemModifier;
 
 import java.lang.reflect.Type;
 import java.util.*;
@@ -55,12 +49,8 @@ public class AntChallengeManager implements InitializableManager, JsonDeserializ
     EnemyMobManager enemyMobManager;
     AmuletManager amuletManager;
 
-    @NonFinal
-    Field antField;
-
     @Override
     public void initialize() {
-        antField = fieldManager.getField("ant");
         gsonManager.loadCacheJson("mob/enemymob/ant.json");
 
         val configObject = GsonUtility.readJsonObject("challenge/ant/antChallenge.json");
@@ -87,7 +77,7 @@ public class AntChallengeManager implements InitializableManager, JsonDeserializ
             doors.put(first, opposite);
         }
 
-        AdvancedModTransfer.registerUserChannel("bss:ant_end", this::end);
+        AdvancedModTransfer.registerUserChannel("bss:ant_end", (u, _) -> end(u));
         AdvancedModTransfer.registerUserChannel("bss:lawnmower_arrive", this::lawnmowerArrive);
     }
 
@@ -145,6 +135,7 @@ public class AntChallengeManager implements InitializableManager, JsonDeserializ
         active.put(user.getUuid(), new AntChallengeInfoContainer());
 
         val player = user.getPlayer();
+        val antField = fieldManager.getField("ant");
         val mid = fieldManager.getMid(antField).clone().add(0, 1, 0);
         player.teleport(mid);
 
@@ -152,7 +143,7 @@ public class AntChallengeManager implements InitializableManager, JsonDeserializ
         startNewRound(user);
     }
 
-    private void end(User user, AdvancedModTransfer data) {
+    private void end(User user) {
         val container = active.remove(user.getUuid());
         worldManager.teleportToSpawn(user, "start");
 
@@ -168,6 +159,7 @@ public class AntChallengeManager implements InitializableManager, JsonDeserializ
         val required = container.getRequired();
 
         val random = new Random();
+        val antField = fieldManager.getField("ant");
         val area = antField.getArea();
         val mobs = createAnts(round);
         user.getMobs().putAll(mobs);
@@ -178,15 +170,9 @@ public class AntChallengeManager implements InitializableManager, JsonDeserializ
 
         for (val e : mobs.entrySet()) {
             val mob = e.getValue();
-
-            val nbt = new NBTTagCompound();
-            nbt.setString("beeswarm", mob.getName());
-            val texture = ItemModifier
-                    .modifier(new ItemStack(Material.STONE))
-                    .nbt(nbt)
-                    .get();
-
+            val texture = Utils.getTexturedItemStack(mob.getName());
             val loc = area.get(random.nextInt(area.size()));
+
             outData.writeUUID(e.getKey())
                     .writeItem(texture)
                     .writeInt(loc.getX())
@@ -213,8 +199,10 @@ public class AntChallengeManager implements InitializableManager, JsonDeserializ
             if (round % e.getKey() != 0) continue;
 
             for (val e1 : e.getValue().entrySet())
-                for (int i = 0; i < e1.getValue(); i++)
-                    ants.put(UUID.randomUUID(), GsonUtility.getGson(e1.getKey(), Ant.class));
+                for (int i = 0; i < e1.getValue(); i++) {
+                    val ant = gsonManager.getGson(e1.getKey(), Ant.class);
+                    ants.put(ant.getUuid(), ant);
+                }
         }
 
         return ants;
@@ -234,7 +222,7 @@ public class AntChallengeManager implements InitializableManager, JsonDeserializ
     private void spawnLawnmower(User user) {
         val uuid = user.getUuid();
         val container = active.get(uuid);
-        val lawnmower = GsonUtility.getGson(gsonManager.getCacheJson("lawnmower").getFirst(), Lawnmower.class);
+        val lawnmower = gsonManager.getGson(gsonManager.getCacheJson("lawnmower").getFirst(), Lawnmower.class);
         val lawnmowerUuid = UUID.randomUUID();
 
         user.getMobs().put(lawnmowerUuid, lawnmower);
@@ -319,10 +307,19 @@ public class AntChallengeManager implements InitializableManager, JsonDeserializ
 
         @Override
         public void run() {
-            for (val e : new HashMap<>(active).entrySet())
+            for (val e : new HashMap<>(active).entrySet()) {
+                val player = Bukkit.getPlayer(e.getKey());
+                val container = e.getValue();
+
                 new AdvancedModTransfer()
-                        .writeLong(e.getValue().getCollected())
-                        .send("bss:ant_update", Bukkit.getPlayer(e.getKey()));
+                        .writeLong(container.getCollected())
+                        .send("bss:ant_update", player);
+
+                if (container.isEnded()) {
+                    new AdvancedModTransfer().send("bss:ant_time_end", player);
+                    end(player.getBungeePlayer());
+                }
+            }
         }
 
     }

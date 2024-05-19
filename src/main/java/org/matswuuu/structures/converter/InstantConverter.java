@@ -2,7 +2,6 @@ package org.matswuuu.structures.converter;
 
 import org.bukkit.Location;
 import org.matswuuu.structures.Structure;
-import ru.cristalix.core.math.V3;
 
 import java.util.concurrent.TimeUnit;
 

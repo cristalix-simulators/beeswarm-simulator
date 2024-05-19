@@ -8,6 +8,7 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.event.EventHandler;
 import org.matswuuu.field.Field;
+import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.item.craftable.usable.fieldboost.FieldBoostItem;
 import org.matswuuu.item.craftable.usable.fieldboost.FieldEffectManager;
@@ -27,6 +28,7 @@ public class BoosterManager implements InitializableManager {
     WorldManager worldManager;
     StructureManager structureManager;
     FieldManager fieldManager;
+    BeeManager beeManager;
     FieldEffectManager fieldEffectManager;
 
     @Override
@@ -52,9 +54,11 @@ public class BoosterManager implements InitializableManager {
         val user = event.getUser();
         user.setCooldown(structure.getUuid());
 
+        val boosterColor = booster.getColor();
+        val amount = beeManager.countBees(user);
         val random = new Random();
         val fields = fieldManager.getFields().values().stream()
-                .filter(f -> f.getFieldColor().equals(booster.getColor()))
+                .filter(f -> f.getFieldColor().equals(boosterColor) && (f.getBeesRequired() <= amount))
                 .toList();
 
         val field = fields.get(random.nextInt(fields.size()));

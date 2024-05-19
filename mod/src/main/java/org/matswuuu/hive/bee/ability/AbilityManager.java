@@ -33,7 +33,7 @@ public class AbilityManager implements InitializableManager {
 
         val token = tokenManager.spawnToken(tokenUuid, world, texture,
                 loc.getX(), V3.playerPos.getY() - 1, loc.getZ());
-        token.onEntityDies(tokens::remove);
+        token.onEntityDie(tokens::remove);
 
         tokens.add(token);
     }
