@@ -7,6 +7,8 @@ import lombok.experimental.FieldDefaults;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.block.Block;
+import ru.cristalix.core.build.models.Box;
+import ru.cristalix.core.build.models.IZone;
 import ru.cristalix.core.math.V3;
 
 @FieldDefaults(level = AccessLevel.PRIVATE)
@@ -24,6 +26,18 @@ public class AxisAlignedBB {
 
     public AxisAlignedBB(World world, V3 min, V3 max) {
         this.world = world;
+        this.minX = min.getX();
+        this.minY = min.getY();
+        this.minZ = min.getZ();
+        this.maxX = max.getX();
+        this.maxY = max.getY();
+        this.maxZ = max.getZ();
+    }
+
+    public AxisAlignedBB(World world, Box box) {
+        this.world = world;
+        var min = box.getA();
+        var max = box.getB();
         this.minX = min.getX();
         this.minY = min.getY();
         this.minZ = min.getZ();
@@ -316,8 +330,12 @@ public class AxisAlignedBB {
                 z >= this.minZ && z < this.maxZ;
     }
 
-    public boolean contains(Location position) {
-        return this.contains(position.getWorld(), position.getX(), position.getY(), position.getZ());
+    public boolean contains(Block block) {
+        return this.contains(block.getWorld(), block.getX(), block.getY(), block.getZ());
+    }
+
+    public boolean contains(Location location) {
+        return this.contains(location.getWorld(), location.getX(), location.getY(), location.getZ());
     }
 
     private boolean contains(World world, double minX, double minY, double minZ,

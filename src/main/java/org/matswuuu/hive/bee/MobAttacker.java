@@ -37,7 +37,6 @@ public class MobAttacker extends BukkitRunnable {
                         stats.get(Stats.BEE_ATTACK));
             }
 
-
             val target = targetMobs.getFirst();
             val health = target.getHealth() - totalDamage;
             target.setHealth(health);

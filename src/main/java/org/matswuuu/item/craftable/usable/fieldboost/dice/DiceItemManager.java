@@ -40,12 +40,7 @@ public final class DiceItemManager implements Manager, JsonDeserializer<DiceItem
 
         val user = event.getUser();
         val amount = beeManager.countBees(user);
-        val random = new Random();
-        val fields = fieldManager.getFields().values().stream()
-                .filter(f -> f.getBeesRequired() <= amount)
-                .toList();
-
-        val field = fields.get(random.nextInt(fields.size()));
+        val field = fieldManager.getRandomField(amount);
 
         fieldEffectManager.execute(user, field, diceItem);
         userRepository.changeItemAmount(user, diceItem, -1);

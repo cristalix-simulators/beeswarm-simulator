@@ -32,7 +32,7 @@ import java.util.UUID;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
-public class MarkManager implements Manager, JsonDeserializer<Mark> {
+public final class MarkManager implements Manager, JsonDeserializer<Mark> {
 
     Map<UUID, Map<IQuadZone, Double>> active = new HashMap<>();
     BeeManager beeManager;
@@ -110,8 +110,7 @@ public class MarkManager implements Manager, JsonDeserializer<Mark> {
                     zoneManager.removeZone(entry.getKey());
                 }
 
-                if (map.isEmpty())
-                    iterator.remove();
+                if (map.isEmpty()) iterator.remove();
             }
         }
     }

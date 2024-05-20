@@ -22,8 +22,9 @@ public class RogueViciousBee extends EventMob {
     public void addActive(UUID uuid) {
         super.addActive(uuid);
 
-        val pos1 = field.getPos1();
-        val pos2 = field.getPos2();
+        val aabb = field.getAabb();
+        val pos1 = aabb.getMin();
+        val pos2 = aabb.getMax();
 
         new AdvancedModTransfer()
                 .writeString(field.getWorld())

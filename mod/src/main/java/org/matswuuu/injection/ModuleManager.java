@@ -17,6 +17,7 @@ import org.matswuuu.entity.token.TokenManager;
 import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.hive.bee.ability.AbilityManager;
 import org.matswuuu.hive.bee.ability.beamstorm.BeamStormManager;
+import org.matswuuu.hive.bee.ability.impale.ImpaleManager;
 import org.matswuuu.hive.bee.ability.tokenlink.TokenLinkManager;
 import org.matswuuu.hive.slot.SlotManager;
 import org.matswuuu.hud.ClickManager;
@@ -78,8 +79,9 @@ public class ModuleManager {
                 new BindManager(inventoryManager, singleShopManager, badgeManager, questManager),
                 new SprinklerManager(worldsManager),
                 new AbilityManager(beeManager, tokenManager),
-                new TokenLinkManager(beeManager),
                 new BeamStormManager(),
+                new ImpaleManager(beeManager),
+                new TokenLinkManager(beeManager),
                 new CloudManager(entityManager),
                 new FireflyManager(entityManager),
                 new RogueViciousBeeManager(worldsManager, entityManager),

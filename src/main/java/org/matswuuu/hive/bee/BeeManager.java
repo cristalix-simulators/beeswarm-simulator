@@ -7,11 +7,15 @@ import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
+import org.bukkit.Bukkit;
+import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.bear.quest.Quest;
+import org.matswuuu.field.FlowerBlock;
 import org.matswuuu.hive.bee.ability.AbstractAbility;
 import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.item.base.treat.Treat;
+import org.matswuuu.utils.annotations.RepeatingTask;
 import org.matswuuu.world.WorldManager;
 import org.matswuuu.user.UserManager;
 import org.matswuuu.utils.AdvancedModTransfer;
@@ -23,10 +27,7 @@ import org.matswuuu.user.User;
 import org.matswuuu.utils.annotations.GsonDeserializer;
 
 import java.lang.reflect.Type;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Objects;
-import java.util.TreeMap;
+import java.util.*;
 
 @GsonDeserializer(clazz = Bee.class, files = {"beeType"})
 @Singleton
@@ -49,8 +50,6 @@ public final class BeeManager implements InitializableManager, JsonDeserializer<
             bondPerLevel.put(bond.getAsLong(), level);
             level++;
         }
-
-        AdvancedModTransfer.registerUserChannel("bss:gather", this::gather);
     }
 
     public Bee createBee(User user, int index, JsonElement json) {
@@ -142,15 +141,7 @@ public final class BeeManager implements InitializableManager, JsonDeserializer<
         return total / beesAmount;
     }
 
-    private void gather(User user, AdvancedModTransfer data) {
-        val bee = getBee(user, data.readInt());
-        val worldName = data.readString();
-        val x = data.readDouble();
-        val y = data.readDouble();
-        val z = data.readDouble();
-
-        val fb = fieldManager.getFlowerBlock(worldName, x, y, z);
-
+    private void gather(User user, Bee bee, FlowerBlock fb) {
         val pollen = bee.getGatherAmount() * user.getStats().get(Stats.BEE_POLLEN);
         userManager.addPollen(user, fb, pollen);
     }
@@ -159,6 +150,18 @@ public final class BeeManager implements InitializableManager, JsonDeserializer<
         return user.getBees().values().stream()
                 .filter(Objects::nonNull)
                 .count();
+    }
+
+    public double multiplyCritical(User user, double base) {
+        val random = new Random();
+        val stats = user.getStats();
+
+        if (random.nextInt(100) <= stats.get(Stats.CRITICAL_CHANCE))
+            base *= stats.get(Stats.CRITICAL_POWER);
+        if (random.nextInt(100) <= stats.get(Stats.SUPER_CRITICAL_CHANCE))
+            base += base * stats.get(Stats.SUPER_CRITICAL_POWER);
+
+        return base;
     }
 
     @Override
@@ -189,6 +192,24 @@ public final class BeeManager implements InitializableManager, JsonDeserializer<
 
         return new Bee(name, localizedName, color, rarity, abilities, giftedBonus,
                 gatherAmount, productionAmount, damage);
+    }
+
+    @RepeatingTask(period = 20)
+    public class Gather extends BukkitRunnable {
+
+        @Override
+        public void run() {
+            val random = new Random();
+            for (val player : Bukkit.getOnlinePlayers()) {
+                val field = fieldManager.getField(player);
+                if (field == null) continue;
+
+                User user = player.getBungeePlayer();
+                for (val bee : user.getBees().values())
+                    if (random.nextBoolean()) gather(user, bee, field.getRandomFlowerBlock());
+            }
+        }
+
     }
 
 }

@@ -13,6 +13,7 @@ import lombok.val;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
+import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
@@ -59,19 +60,9 @@ public final class FieldManager implements InitializableManager, JsonDeserialize
         return null;
     }
 
-    public FlowerBlock getFlowerBlock(String worldName, double x, double y, double z) {
-        val world = worldManager.getWorldData(worldName);
-        val block = new Location(world.getWorld(), x, y, z).getBlock();
-
-        return getFlowerBlock(block);
-    }
-
     public Field getField(Block block) {
-        for (val f : fields.values()) {
-            for (val fb : f.getArea()) {
-                if (fb.getBlock().equals(block)) return f;
-            }
-        }
+        for (val f : fields.values())
+            if (f.getAabb().contains(block)) return f;
 
         return null;
     }
@@ -84,16 +75,19 @@ public final class FieldManager implements InitializableManager, JsonDeserialize
         return null;
     }
 
-    public Field getField(User user) {
-        val player = user.getPlayer();
+    public Field getField(Player player) {
         val loc = player.getLocation().clone().subtract(0, 1, 0);
-
         return getField(loc.getBlock());
     }
 
+    public Field getField(User user) {
+        return getField(user.getPlayer());
+    }
+
     public Location getMid(Field field) {
-        val pos1 = field.getPos1();
-        val pos2 = field.getPos2();
+        val aabb = field.getAabb();
+        val pos1 = aabb.getMin();
+        val pos2 = aabb.getMax();
         val x = (pos1.getX() + pos2.getX()) / 2;
         val z = (pos1.getZ() + pos2.getZ()) / 2;
 
@@ -110,7 +104,7 @@ public final class FieldManager implements InitializableManager, JsonDeserialize
         return fieldList.get(random.nextInt(fieldList.size()));
     }
 
-    public boolean isUserOnField(User user) {
+    public boolean isOnField(User user) {
         val field = getField(user);
         if (field == null) {
             MessageUtil.sendMessage(user, "beeswarm.field.notification");
@@ -139,10 +133,13 @@ public final class FieldManager implements InitializableManager, JsonDeserialize
         val colors = colorsBuilder.build();
 
         Pair<WorldData, Box> pair = worldManager.getZoneAndWorld(name);
-        val world = pair.getFirst().getWorld();
+        val worldData = pair.getFirst();
+        val world = worldData.getWorld();
+        val worldName = worldData.worldName();
         val box = pair.getSecond();
-        val area = new ArrayList<FlowerBlock>();
+        val aabb = new AxisAlignedBB(world, box);
 
+        val area = new ArrayList<FlowerBlock>();
         for (val l : worldManager.getVolume(world, box)) {
             val color = colors.get();
             val x = l.getBlockX();
@@ -157,14 +154,7 @@ public final class FieldManager implements InitializableManager, JsonDeserialize
             block.setData((byte) color.getIds()[value]);
         }
 
-        List<String> mobs = jsonObject.has("mobs") ?
-                GsonUtility.getGsonList(jsonObject.get("mobs"), List.class) :
-                new ArrayList<>();
-
-        val worldName = worldManager.getWorld(name).worldName();
-
-        return new Field(name, localizedName, fieldColor, worldName, box.getA(), box.getB(), beesRequired,
-                value, mobs, area);
+        return new Field(name, localizedName, fieldColor, worldName, aabb, beesRequired, value, area);
     }
 
     @RepeatingTask(period = 20 * 3)

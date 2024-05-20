@@ -2,6 +2,7 @@ package org.matswuuu.field;
 
 import lombok.*;
 import lombok.experimental.FieldDefaults;
+import org.matswuuu.utils.AxisAlignedBB;
 import ru.cristalix.core.math.V3;
 
 import java.util.*;
@@ -15,11 +16,9 @@ public class Field {
     String localizedName;
     FieldColor fieldColor;
     String world;
-    V3 pos1;
-    V3 pos2;
+    AxisAlignedBB aabb;
     int beesRequired;
     int value;
-    List<String> mobs;
     List<FlowerBlock> area;
 
     public FlowerBlock getRandomFlowerBlock() {

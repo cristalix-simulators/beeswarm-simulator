@@ -399,7 +399,7 @@
   "beeswarm.structure.blender.speed": "Ускорить",
   "beeswarm.structure.blender.speed2": "Завершить крафт за %d билетов",
   "beeswarm.structure.booster.localizedname": "Бустер пыльцы",
-  "beeswarm.structure.booster.information": "",
+  "beeswarm.structure.booster.information": "Блендер - это механизм, позволяющий создавать более сложные предметы. Каждая единица предмета требует 5 минут для создания. Время идет, если Вы находитесь в игре. В любой момент можно остановить крафт, получив назад все затраченные ингредиенты. За билеты можно ускорить крафт.",
   "beeswarm.structure.booster.dialogue": "",
   "beeswarm.structure.instantconverter.localizedname": "Моментальный конвертер",
   "beeswarm.structure.instantconverter.information": "",

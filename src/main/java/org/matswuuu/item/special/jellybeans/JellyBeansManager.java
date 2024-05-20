@@ -59,7 +59,7 @@ public final class JellyBeansManager implements InitializableManager, JsonDeseri
         if (!(event.getItem() instanceof JellyBeans jellyBeans)) return;
 
         val user = event.getUser();
-        if (fieldManager.isUserOnField(user)) return;
+        if (fieldManager.isOnField(user)) return;
 
         val field = fieldManager.getField(user);
 

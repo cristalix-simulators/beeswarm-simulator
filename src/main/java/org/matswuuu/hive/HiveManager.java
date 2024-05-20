@@ -6,11 +6,15 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.EntityType;
+import org.bukkit.scheduler.BukkitRunnable;
+import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.utils.MessageUtil;
+import org.matswuuu.utils.annotations.RepeatingTask;
 import org.matswuuu.world.WorldManager;
 import org.matswuuu.user.Stats;
 import org.matswuuu.utils.AdvancedModTransfer;
@@ -20,6 +24,8 @@ import org.matswuuu.user.User;
 import ru.cristalix.wada.Wada;
 import ru.cristalix.wada.module.zone.QuadZone;
 import ru.cristalix.wada.util.Color;
+
+import java.util.Random;
 
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -43,8 +49,8 @@ public final class HiveManager implements InitializableManager {
                 .onCollisionStateChange((p, state) -> {
                     User user = p.getBungeePlayer();
 
-                    if (state) userEntersZone(user);
-                    else userLeavesZone(user);
+                    if (state) userEnterZone(user);
+                    else userLeaveZone(user);
                 })
                 .build();
         Wada.get().getZoneManager().addZone(zone);
@@ -56,11 +62,9 @@ public final class HiveManager implements InitializableManager {
         entity.setVisible(false);
         entity.setHelmet(texture);
         entity.setGravity(false);
-
-        AdvancedModTransfer.registerUserChannel("bss:produce", this::finishConversion);
     }
 
-    private void userEntersZone(User user) {
+    private void userEnterZone(User user) {
         if (user.getPollen() <= 0) {
             MessageUtil.sendMessage(user, "beeswarm.instantconverter.notenoughtpollen");
             return;
@@ -72,8 +76,9 @@ public final class HiveManager implements InitializableManager {
                 .send("bss:convert", user);
     }
 
-    private void userLeavesZone(User user) {
-        MessageUtil.sendMessage(user, "beeswarm.hive.stopconvert");
+    private void userLeaveZone(User user) {
+        if (user.isConverting())
+            MessageUtil.sendMessage(user, "beeswarm.hive.stopconvert");
 
         user.setConverting(false);
         new AdvancedModTransfer()
@@ -81,11 +86,9 @@ public final class HiveManager implements InitializableManager {
                 .send("bss:convert", user);
     }
 
-    public void finishConversion(User user, AdvancedModTransfer data) {
-        val index = data.readInt();
-        val bee = beeManager.getBee(user, index);
-
-        if (user.getPollen() == 0) {
+    private void convert(User user, Bee bee) {
+        val userPollen = user.getPollen();
+        if (userPollen == 0) {
             user.setConverting(false);
             new AdvancedModTransfer()
                     .writeBoolean(false)
@@ -93,17 +96,33 @@ public final class HiveManager implements InitializableManager {
         }
 
         val stats = user.getStats();
-        var honey = (long) (bee.getProductionAmount() * stats.get(Stats.CONVERT_RATE) *
-                stats.get(Stats.HONEY_PER_POLLEN));
+        var honey = (long) (bee.getProductionAmount() * stats.get(Stats.CONVERT_RATE));
 
-        val pollen = user.getPollen() - honey;
+        val pollen = userPollen - honey;
         if (pollen < 1) {
-            honey += (long) pollen;
+            honey += (long) (pollen * stats.get(Stats.HONEY_PER_POLLEN));
             user.setPollen(0);
         } else
             user.setPollen(pollen);
 
         user.setHoney(user.getHoney() + honey);
+    }
+
+    @RepeatingTask(period = 30)
+    public class Converter extends BukkitRunnable {
+
+        @Override
+        public void run() {
+            val random = new Random();
+            for (val player : Bukkit.getOnlinePlayers()) {
+                User user = player.getBungeePlayer();
+                if (!user.isConverting()) continue;
+
+                for (val b : user.getBees().values())
+                    if (random.nextBoolean()) convert(user, b);
+            }
+        }
+
     }
 
 }

@@ -85,8 +85,9 @@ public class AntChallengeManager implements InitializableManager, JsonDeserializ
     public void onPlayerJoin(PlayerJoinEvent event) {
         val player = event.getPlayer();
         val field = fieldManager.getField("ant");
-        val pos1 = field.getPos1();
-        val pos2 = field.getPos2();
+        val aabb = field.getAabb();
+        val pos1 = aabb.getMin();
+        val pos2 = aabb.getMax();
 
         new AdvancedModTransfer()
                 .writeDouble(pos1.getX())

@@ -203,7 +203,7 @@ public final class SproutManager implements InitializableManager, JsonDeserializ
         if (!(event.getItem() instanceof MagicBean magicBean)) return;
 
         val user = event.getUser();
-        if (fieldManager.isUserOnField(user)) return;
+        if (fieldManager.isOnField(user)) return;
 
         val time = user.getPlayer().getWorld().getTime();
         val day = (time < 12_300) || (time > 23_850);

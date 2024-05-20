@@ -123,14 +123,6 @@ public final class BeeManager implements InitializableManager {
         val rotations = bee.getRotations();
 
         if (rotations == 10) {
-            new ModTransfer()
-                    .writeInt(bee.getIndex())
-                    .writeString(worldsManager.getWorldName())
-                    .writeDouble(block.getX())
-                    .writeDouble(block.getY())
-                    .writeDouble(block.getZ())
-                    .send("bss:gather");
-
             bee.setGatheringBlock(null);
             bee.setRotations(0);
         } else if (block.squaredDistance(EntityUtil.getEntityV3(entity)) > 0.25) {
@@ -153,15 +145,15 @@ public final class BeeManager implements InitializableManager {
         val pz = player.getZ();
 
         var bId = getBlockId(px, py, pz);
-        while ((bId == 0) && (py > 0)) {
+        while ((bId == 0) && (py > 0) && (player.getY() - py < 10)) {
             py--;
             bId = getBlockId(px, py, pz);
         }
 
         val radius = 5;
         val blocks = new ArrayList<V3>();
-        for (double x = px - radius; x <= px + radius; x++)
-            for (double z = pz - radius; z <= pz + radius; z++)
+        for (var x = px - radius; x <= px + radius; x++)
+            for (var z = pz - radius; z <= pz + radius; z++)
                 if (POLLEN_ID.contains(getBlockId(x, py, z))) blocks.add(new V3(x, py, z));
 
         Collections.shuffle(blocks);
@@ -223,14 +215,7 @@ public final class BeeManager implements InitializableManager {
 
         if (bee.isMovingToPlayer()) {
             bee.moveTo(pLoc);
-
-            if (bLoc.squaredDistance(pLoc) < 0.01) {
-                bee.setMovingToPlayer(false);
-
-                new ModTransfer()
-                        .writeInt(index)
-                        .send("bss:produce");
-            }
+            if (bLoc.squaredDistance(pLoc) < 0.01) bee.setMovingToPlayer(false);
 
             return;
         }
@@ -242,10 +227,8 @@ public final class BeeManager implements InitializableManager {
             val entity = (EntityArmorStand) bee.getEntity();
             val yaw = entity.getPrevRotationYaw();
 
-            if (yaw >= 360 * 2)
-                bee.setMovingToPlayer(true);
-            else
-                entity.setYaw(yaw + 20);
+            if (yaw >= 360 * 2) bee.setMovingToPlayer(true);
+            else entity.setYaw(yaw + 20);
         } else
             bee.moveTo(sLoc);
     }
