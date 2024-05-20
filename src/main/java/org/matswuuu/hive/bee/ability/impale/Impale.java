@@ -5,17 +5,10 @@ import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import org.matswuuu.hive.bee.ability.AbstractAbility;
 
-@Getter
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class Impale extends AbstractAbility {
+public final class Impale extends AbstractAbility {
 
-    int baseDamage;
-    int giftedDamage;
-
-    public Impale(String name, String localizedName, int baseDamage, int giftedDamage) {
+    public Impale(String name, String localizedName) {
         super(name, localizedName, AbilityType.ATTACK, 0);
-        this.baseDamage = baseDamage;
-        this.giftedDamage = giftedDamage;
     }
 
 }

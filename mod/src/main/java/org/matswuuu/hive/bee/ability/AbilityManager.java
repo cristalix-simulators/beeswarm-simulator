@@ -12,7 +12,7 @@ import ru.cristalix.enginex.util.V3;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class AbilityManager implements InitializableManager {
+public final class AbilityManager implements InitializableManager {
 
     BeeManager beeManager;
     TokenManager tokenManager;
@@ -32,7 +32,7 @@ public class AbilityManager implements InitializableManager {
         val tokens = beeManager.getTokens();
 
         val token = tokenManager.spawnToken(tokenUuid, world, texture,
-                loc.getX(), V3.playerPos.getY() - 1, loc.getZ());
+                loc.getX(), loc.getY(), loc.getZ());
         token.onEntityDie(tokens::remove);
 
         tokens.add(token);

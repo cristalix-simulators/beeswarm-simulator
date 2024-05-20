@@ -19,6 +19,7 @@ import org.matswuuu.utils.annotations.RepeatingTask;
 import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
+import org.matswuuu.world.WorldManager;
 
 import java.io.File;
 import java.util.*;
@@ -29,6 +30,7 @@ import java.util.*;
 public class AbilityManager implements InitializableManager {
 
     GsonManager gsonManager;
+    WorldManager worldManager;
     TokenManager tokenManager;
 
     @Override
@@ -51,9 +53,9 @@ public class AbilityManager implements InitializableManager {
         return false;
     }
 
-    public void createPollenToken(Bee bee, User user) {
+    public void createToken(Bee bee, User user, AbstractAbility.AbilityType type) {
         val pollenAbilities = bee.getAbilities().values().stream()
-                .filter(a -> a.getType() == AbstractAbility.AbilityType.POLLEN)
+                .filter(a -> (a.getType() == type) || (a.getType() == AbstractAbility.AbilityType.OTHER))
                 .toList();
         if (pollenAbilities.isEmpty()) return;
 
@@ -66,7 +68,7 @@ public class AbilityManager implements InitializableManager {
     public void createToken(Bee bee, User user, AbstractAbility ability) {
         new AdvancedModTransfer()
                 .writeUUID(ability.getUuid())
-                .writeString(user.getPlayer().getWorld().getName())
+                .writeString(worldManager.getWorldData(user.getPlayer().getWorld()).worldName())
                 .writeItem(ability.getTexture())
                 .writeUUID(bee.getUuid())
                 .send("bss:spawn_bee_token", user);
@@ -80,14 +82,22 @@ public class AbilityManager implements InitializableManager {
         @Override
         public void run() {
             for (val player : Bukkit.getOnlinePlayers()) {
-                val block = player.getLocation().clone().subtract(0, 1,0).getBlock();
-                if (block.getType() != Material.WOOL) continue;
-
                 User user = player.getBungeePlayer();
+
+                AbstractAbility.AbilityType type;
+                if (user.getTargetMobs().isEmpty()) {
+                    val block = player.getLocation().clone().subtract(0, 1, 0).getBlock();
+                    if (block.getType() != Material.WOOL) continue;
+
+                    type = AbstractAbility.AbilityType.POLLEN;
+                } else {
+                    type = AbstractAbility.AbilityType.ATTACK;
+                }
+
                 for (val bee : user.getBees().values()) {
                     if ((bee == null) || checkCooldown(bee, user)) continue;
 
-                    createPollenToken(bee, user);
+                    createToken(bee, user, type);
                 }
             }
         }

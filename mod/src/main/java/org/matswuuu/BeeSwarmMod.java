@@ -9,6 +9,7 @@ import org.matswuuu.injection.ModuleManager;
 import org.matswuuu.utils.AdvancedModTransfer;
 import ru.cristalix.clientapi.JavaMod;
 import ru.cristalix.enginex.Enginex;
+import ru.cristalix.enginex.element.GuiScreen;
 import ru.cristalix.enginex.element.ItemRender3d;
 import ru.cristalix.enginex.element.Model3D;
 
@@ -20,7 +21,6 @@ public class BeeSwarmMod extends JavaMod {
 
     @Override
     public void onLoad() {
-        Enginex.getClientApi().modelManager().getModel().
     }
 
     @Override

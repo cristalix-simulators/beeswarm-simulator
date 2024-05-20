@@ -61,10 +61,10 @@ public final class FieldMobManager implements InitializableManager, MobDeseriali
         val mobs = new HashMap<UUID, FieldMob>();
         for (val e : jsonObject.get("fields").getAsJsonObject().entrySet()) {
             val field = fieldManager.getField(e.getKey());
-            val fieldArea = field.getArea();
-            val area = new AxisAlignedBB(fieldArea.getFirst().getBlock(), fieldArea.getLast().getBlock());
-            val amount = e.getValue().getAsInt();
+            val fieldAabb = field.getAabb();
+            val area = new AxisAlignedBB(fieldAabb.getMin(), fieldAabb.getMax());
 
+            val amount = e.getValue().getAsInt();
             for (int i = 0; i < amount; i++) {
                 val mob = new FieldMob(name, localizedName, description, health, damage, despawnRadius, speed,
                         width, height, battlePoints, respawnCooldown, honeyReward, itemReward, area);

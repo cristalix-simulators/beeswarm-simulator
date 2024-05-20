@@ -154,7 +154,7 @@ public final class BeeManager implements InitializableManager {
         val blocks = new ArrayList<V3>();
         for (var x = px - radius; x <= px + radius; x++)
             for (var z = pz - radius; z <= pz + radius; z++)
-                if (POLLEN_ID.contains(getBlockId(x, py, z))) blocks.add(new V3(x, py, z));
+                if (POLLEN_ID.contains(getBlockId(x, py, z))) blocks.add(new V3(x, py + 1, z));
 
         Collections.shuffle(blocks);
         return blocks;

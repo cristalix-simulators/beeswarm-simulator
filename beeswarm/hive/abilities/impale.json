@@ -1,0 +1,8 @@
+[
+  {
+    "name": "impale",
+    "localizedName": "beeswarm.bee.ability.impale.localizedname",
+    "baseDamage": 100,
+    "giftedDamage": 150
+  }
+]

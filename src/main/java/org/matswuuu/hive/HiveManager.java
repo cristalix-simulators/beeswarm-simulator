@@ -87,17 +87,10 @@ public final class HiveManager implements InitializableManager {
     }
 
     private void convert(User user, Bee bee) {
-        val userPollen = user.getPollen();
-        if (userPollen == 0) {
-            user.setConverting(false);
-            new AdvancedModTransfer()
-                    .writeBoolean(false)
-                    .send("bss:convert", user);
-        }
-
         val stats = user.getStats();
         var honey = (long) (bee.getProductionAmount() * stats.get(Stats.CONVERT_RATE));
 
+        val userPollen = user.getPollen();
         val pollen = userPollen - honey;
         if (pollen < 1) {
             honey += (long) (pollen * stats.get(Stats.HONEY_PER_POLLEN));
@@ -106,9 +99,16 @@ public final class HiveManager implements InitializableManager {
             user.setPollen(pollen);
 
         user.setHoney(user.getHoney() + honey);
+
+        if (user.getPollen() == 0) {
+            user.setConverting(false);
+            new AdvancedModTransfer()
+                    .writeBoolean(false)
+                    .send("bss:convert", user);
+        }
     }
 
-    @RepeatingTask(period = 30)
+    @RepeatingTask(period = 20 * 6)
     public class Converter extends BukkitRunnable {
 
         @Override
@@ -119,7 +119,7 @@ public final class HiveManager implements InitializableManager {
                 if (!user.isConverting()) continue;
 
                 for (val b : user.getBees().values())
-                    if (random.nextBoolean()) convert(user, b);
+                    if (b != null && random.nextBoolean()) convert(user, b);
             }
         }
 

@@ -13,7 +13,6 @@ import ru.cristalix.core.math.V3;
 
 @FieldDefaults(level = AccessLevel.PRIVATE)
 @Data
-@AllArgsConstructor
 public class AxisAlignedBB {
 
     World world;
@@ -24,52 +23,31 @@ public class AxisAlignedBB {
     double maxY;
     double maxZ;
 
-    public AxisAlignedBB(World world, V3 min, V3 max) {
+    public AxisAlignedBB(World world, double minX, double minY, double minZ,
+                         double maxX, double maxY, double maxZ) {
         this.world = world;
-        this.minX = min.getX();
-        this.minY = min.getY();
-        this.minZ = min.getZ();
-        this.maxX = max.getX();
-        this.maxY = max.getY();
-        this.maxZ = max.getZ();
+        this.minX = Math.min(minX, maxX);
+        this.minY = Math.min(minY, maxY);
+        this.minZ = Math.min(minZ, maxZ);
+        this.maxX = Math.max(minX, maxX);
+        this.maxY = Math.max(minY, maxY);
+        this.maxZ = Math.max(minZ, maxZ);
+    }
+
+    public AxisAlignedBB(World world, V3 min, V3 max) {
+        this(world, min.getX(), min.getY(), min.getZ(), max.getX(), max.getY(), max.getZ());
     }
 
     public AxisAlignedBB(World world, Box box) {
-        this.world = world;
-        var min = box.getA();
-        var max = box.getB();
-        this.minX = min.getX();
-        this.minY = min.getY();
-        this.minZ = min.getZ();
-        this.maxX = max.getX();
-        this.maxY = max.getY();
-        this.maxZ = max.getZ();
+        this(world, box.getA(), box.getB());
     }
 
     public AxisAlignedBB(Location min, Location max) {
-        var minWorld = min.getWorld();
-        var maxWorld = max.getWorld();
-        if (!minWorld.equals(maxWorld)) throw new RuntimeException("Locations must have the same world!");
-        this.world = minWorld;
-        this.minX = min.getX();
-        this.minY = min.getY();
-        this.minZ = min.getZ();
-        this.maxX = max.getX();
-        this.maxY = max.getY();
-        this.maxZ = max.getZ();
+        this(min.getWorld(), min.getX(), min.getY(), min.getZ(), max.getX(), max.getY(), max.getZ());
     }
 
     public AxisAlignedBB(Block min, Block max) {
-        var minWorld = min.getWorld();
-        var maxWorld = max.getWorld();
-        if (!minWorld.equals(maxWorld)) throw new RuntimeException("Blocks must have the same world!");
-        this.world = minWorld;
-        this.minX = min.getX();
-        this.minY = min.getY();
-        this.minZ = min.getZ();
-        this.maxX = max.getX();
-        this.maxY = max.getY();
-        this.maxZ = max.getZ();
+        this(min.getWorld(), min.getX(), min.getY(), min.getZ(), max.getX(), max.getY(), max.getZ());
     }
 
     public AxisAlignedBB resize(double x1, double y1, double z1, double x2, double y2, double z2) {
@@ -302,9 +280,9 @@ public class AxisAlignedBB {
     }
 
     private boolean overlaps(double minX, double minY, double minZ, double maxX, double maxY, double maxZ) {
-        return this.minX < maxX && this.maxX > minX
-                && this.minY < maxY && this.maxY > minY
-                && this.minZ < maxZ && this.maxZ > minZ;
+        return this.minX < maxX && this.maxX > minX &&
+                this.minY < maxY && this.maxY > minY &&
+                this.minZ < maxZ && this.maxZ > minZ;
     }
 
     public boolean overlaps(AxisAlignedBB other) {
@@ -354,7 +332,7 @@ public class AxisAlignedBB {
     public boolean contains(Location min, Location max) {
         var minWorld = min.getWorld();
         var maxWorld = max.getWorld();
-        if (!minWorld.equals(maxWorld)) throw new RuntimeException("Blocks must have the same world!");
+        if (!minWorld.equals(maxWorld)) throw new RuntimeException("Locations must have the same world!");
         var x1 = min.getX();
         var y1 = min.getY();
         var z1 = min.getZ();

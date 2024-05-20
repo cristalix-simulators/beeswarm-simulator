@@ -80,7 +80,7 @@ public class ModuleManager {
                 new SprinklerManager(worldsManager),
                 new AbilityManager(beeManager, tokenManager),
                 new BeamStormManager(),
-                new ImpaleManager(beeManager),
+                new ImpaleManager(entityManager, beeManager),
                 new TokenLinkManager(beeManager),
                 new CloudManager(entityManager),
                 new FireflyManager(entityManager),

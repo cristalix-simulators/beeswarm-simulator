@@ -51,11 +51,9 @@ public final class FieldManager implements InitializableManager, JsonDeserialize
     }
 
     public FlowerBlock getFlowerBlock(Block block) {
-        for (val f : fields.values()) {
-            for (val fb : f.getArea()) {
+        for (val f : fields.values())
+            for (val fb : f.getArea())
                 if (fb.getBlock().equals(block)) return fb;
-            }
-        }
 
         return null;
     }
@@ -68,15 +66,14 @@ public final class FieldManager implements InitializableManager, JsonDeserialize
     }
 
     public Field getField(FlowerBlock fb) {
-        for (val f : fields.values()) {
+        for (val f : fields.values())
             if (f.getArea().contains(fb)) return f;
-        }
 
         return null;
     }
 
     public Field getField(Player player) {
-        val loc = player.getLocation().clone().subtract(0, 1, 0);
+        val loc = player.getLocation();
         return getField(loc.getBlock());
     }
 
@@ -137,7 +134,7 @@ public final class FieldManager implements InitializableManager, JsonDeserialize
         val world = worldData.getWorld();
         val worldName = worldData.worldName();
         val box = pair.getSecond();
-        val aabb = new AxisAlignedBB(world, box);
+        val aabb = new AxisAlignedBB(world, box).addMaxY(5);
 
         val area = new ArrayList<FlowerBlock>();
         for (val l : worldManager.getVolume(world, box)) {
@@ -180,4 +177,5 @@ public final class FieldManager implements InitializableManager, JsonDeserialize
         }
 
     }
+
 }

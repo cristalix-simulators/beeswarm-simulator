@@ -455,5 +455,18 @@
       "INSTANT_CONVERSION": 0.05
     },
     "abilities": ["beamStorm", "haste"]
+  },
+  {
+    "name": "vicious",
+    "localizedName": "beeswarm.bee.type.vicious.localizedname",
+    "color": "BLUE",
+    "rarity": "EVENT",
+    "gatherAmount": 2,
+    "productionAmount": 20,
+    "damage": 8,
+    "giftedBonus": {
+      "MOB_RESPAWN_TIME": 0.15
+    },
+    "abilities": ["impale", "blueBombPlus"]
   }
 ]

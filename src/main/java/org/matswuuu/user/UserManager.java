@@ -147,7 +147,20 @@ public final class UserManager implements InitializableManager {
         questManager.complete(user, requirement, map);
     }
 
+    public double multiplyCritical(User user, double base) {
+        val random = new Random();
+        val stats = user.getStats();
+
+        if (random.nextInt(100) <= stats.get(Stats.CRITICAL_CHANCE))
+            base *= stats.get(Stats.CRITICAL_POWER);
+        if (random.nextInt(100) <= stats.get(Stats.SUPER_CRITICAL_CHANCE))
+            base += base * stats.get(Stats.SUPER_CRITICAL_POWER);
+
+        return base;
+    }
+
     public void addPollen(User user, FlowerBlock fb, double collected) {
+        collected = multiplyCritical(user, collected);
         val fbColor = fb.getColor();
         val stats = user.getStats();
 
@@ -208,7 +221,7 @@ public final class UserManager implements InitializableManager {
         complete(user, COLLECT_ANY_POLLEN, Map.of("", pollen));
         complete(user, requirementColorPollen, Map.of("", pollen));
 
-        if (fb.isInfinity()) {
+        if (fb.isInfinitive()) {
             user.changeHoneyAmount((long) pollen);
             return;
         }

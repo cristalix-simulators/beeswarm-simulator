@@ -152,18 +152,6 @@ public final class BeeManager implements InitializableManager, JsonDeserializer<
                 .count();
     }
 
-    public double multiplyCritical(User user, double base) {
-        val random = new Random();
-        val stats = user.getStats();
-
-        if (random.nextInt(100) <= stats.get(Stats.CRITICAL_CHANCE))
-            base *= stats.get(Stats.CRITICAL_POWER);
-        if (random.nextInt(100) <= stats.get(Stats.SUPER_CRITICAL_CHANCE))
-            base += base * stats.get(Stats.SUPER_CRITICAL_POWER);
-
-        return base;
-    }
-
     @Override
     public Bee deserialize(JsonElement json, Type type,
                            JsonDeserializationContext context) {
@@ -194,7 +182,7 @@ public final class BeeManager implements InitializableManager, JsonDeserializer<
                 gatherAmount, productionAmount, damage);
     }
 
-    @RepeatingTask(period = 20)
+    @RepeatingTask(period = 20 * 3)
     public class Gather extends BukkitRunnable {
 
         @Override
@@ -205,8 +193,10 @@ public final class BeeManager implements InitializableManager, JsonDeserializer<
                 if (field == null) continue;
 
                 User user = player.getBungeePlayer();
+                if (!user.getTargetMobs().isEmpty()) continue;
+
                 for (val bee : user.getBees().values())
-                    if (random.nextBoolean()) gather(user, bee, field.getRandomFlowerBlock());
+                    if (bee != null && random.nextBoolean()) gather(user, bee, field.getRandomFlowerBlock());
             }
         }
 

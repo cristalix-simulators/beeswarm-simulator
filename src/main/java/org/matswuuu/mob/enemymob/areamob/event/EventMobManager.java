@@ -142,7 +142,7 @@ public class EventMobManager implements Manager {
                 val percent = 100 / amount.length;
 
                 val map = new TreeMap<Integer, Integer>();
-                for (int i = 0; i < amount.length; i++)
+                for (var i = 0; i < amount.length; i++)
                     map.put(percent * (i + 1), amount[i]);
 
                 val entry = map.floorEntry(damage);

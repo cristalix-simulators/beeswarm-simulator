@@ -20,30 +20,19 @@ import org.matswuuu.utils.annotations.GsonDeserializer;
 import java.lang.reflect.Type;
 import java.util.Random;
 
-@GsonDeserializer(clazz = ItemSingleShop.class, files = {"impale"})
+@GsonDeserializer(clazz = Impale.class, files = {"impale"})
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public class ImpaleManager implements Manager, JsonDeserializer<Impale> {
-
-    BeeManager beeManager;
+public final class ImpaleManager implements Manager, JsonDeserializer<Impale> {
 
     @EventHandler
     public void onPlayerCollectToken(UserCollectTokenEvent event) {
-        if (!(event.getToken() instanceof Impale impale)) return;
+        if (!(event.getToken() instanceof Impale)) return;
 
         val user = event.getUser();
-        val stats = user.getStats();
-        val viciousBee = beeManager.getBee(user, "vicious");
-
-        double damage = impale.getBaseDamage();
-        if (viciousBee.isGifted()) damage += impale.getBaseDamage();
-        damage *= stats.get(Stats.BEE_ATTACK);
-        damage = beeManager.multiplyCritical(user, damage);
-
         val targets = user.getTargetMobs();
-        val singleDamage = (int) (damage / targets.size());
         for (val target : targets)
-            target.setHealth(target.getHealth() - singleDamage);
+            target.setHealth((int) (target.getHealth() * 0.95));
 
         new AdvancedModTransfer().send("bss:impale", user);
     }
@@ -55,10 +44,8 @@ public class ImpaleManager implements Manager, JsonDeserializer<Impale> {
 
         val name = jsonObject.get("name").getAsString();
         val localizedName = jsonObject.get("localizedName").getAsString();
-        val baseDamage = jsonObject.get("baseDamage").getAsInt();
-        val giftedDamage = jsonObject.get("giftedDamage").getAsInt();
 
-        return new Impale(name, localizedName, baseDamage, giftedDamage);
+        return new Impale(name, localizedName);
     }
 
 }

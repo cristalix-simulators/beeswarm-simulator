@@ -18,7 +18,7 @@ public class FlowerBlock {
     int z;
     Field.FlowerColor color;
     int value;
-    boolean infinity;
+    boolean infinitive;
 
     @NonFinal
     long goo;
@@ -29,7 +29,7 @@ public class FlowerBlock {
 
     @SuppressWarnings("deprecation")
     public void increase() {
-        if (infinity) return;
+        if (infinitive) return;
 
         val block = getBlock();
         var state = block.getState();
@@ -48,7 +48,7 @@ public class FlowerBlock {
 
     @SuppressWarnings("deprecation")
     public void decrease() {
-        if (infinity) return;
+        if (infinitive) return;
 
         val block = getBlock();
         val state = block.getState();
