@@ -412,5 +412,6 @@
   "beeswarm.inventory.notificationtoggle": "Скрыть уведомления",
   "beeswarm.inventory.use": "\uE001 использовать предмет",
   "beeswarm.inventory.use2": "Использовать предмет?",
-  "beeswarm.inventory.autouse": "\uE003 переключить автоматическое применение"
+  "beeswarm.inventory.autouse": "\uE003 переключить автоматическое применение",
+  "beeswarm.invoice.purchased": "Куплено"
 }

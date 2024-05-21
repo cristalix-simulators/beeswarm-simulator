@@ -32,6 +32,7 @@ public class User {
     final Map<UUID, EnemyMob> mobs = new HashMap<>();
     final Map<String, Pair<Integer, Quest>> quests = new LinkedHashMap<>();
     final Map<String, Badge> badges = new LinkedHashMap<>();
+    final Set<String> purchasedInvoices = new HashSet<>();
     final List<EnemyMob> targetMobs = new ArrayList<>();
     final UUID uuid;
 

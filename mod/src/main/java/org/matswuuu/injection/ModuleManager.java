@@ -28,6 +28,7 @@ import org.matswuuu.hud.bind.BindManager;
 import org.matswuuu.hud.effects.EffectsManager;
 import org.matswuuu.hud.passiveabilities.PassiveAbilitiesManager;
 import org.matswuuu.inventory.InventoryManager;
+import org.matswuuu.invoice.InvoiceManager;
 import org.matswuuu.particle.field.FieldBoostManager;
 import org.matswuuu.particle.sprinkler.SprinklerManager;
 import org.matswuuu.quest.QuestManager;
@@ -52,6 +53,7 @@ public class ModuleManager {
         val worldsManager = new WorldsManager();
         val badgeManager = new BadgeManager();
         val questManager = new QuestManager();
+        val invoiceManager = new InvoiceManager();
         val notificationManager = new NotificationManager();
         val inventoryManager = new InventoryManager(notificationManager);
         val entityManager = new EntityManager(worldsManager);
@@ -66,6 +68,7 @@ public class ModuleManager {
                 inventoryManager,
                 badgeManager,
                 questManager,
+                invoiceManager,
                 notificationManager,
                 entityManager,
                 tokenManager,
@@ -76,7 +79,7 @@ public class ModuleManager {
                 new EventMobManager(enemyMobManager),
                 new FieldMobManager(enemyMobManager),
                 new AntChallengeManager(entityManager, enemyMobManager),
-                new BindManager(inventoryManager, singleShopManager, badgeManager, questManager),
+                new BindManager(inventoryManager, singleShopManager, badgeManager, questManager, invoiceManager),
                 new SprinklerManager(worldsManager),
                 new AbilityManager(entityManager, beeManager),
                 new BeamStormManager(),

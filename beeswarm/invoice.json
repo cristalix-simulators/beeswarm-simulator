@@ -1,5 +1,13 @@
 [
   {
-
+    "name": "test",
+    "localizedName": "description",
+    "category": "BOOSTER",
+    "description": "123",
+    "humanDescription": "456",
+    "prices": {
+      "1": 1,
+      "2": 2
+    }
   }
 ]

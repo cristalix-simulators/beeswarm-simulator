@@ -16,6 +16,8 @@ import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.inventory.InventoryManager;
 import org.matswuuu.badge.BadgeManager;
 import org.matswuuu.inventory.InventoryScreen;
+import org.matswuuu.invoice.InvoiceManager;
+import org.matswuuu.invoice.InvoiceScreen;
 import org.matswuuu.particle.sprinkler.SprinklerManager;
 import org.matswuuu.quest.QuestManager;
 import org.matswuuu.quest.QuestScreen;
@@ -45,6 +47,7 @@ public class BindManager implements InitializableManager {
     SingleShopManager singleShopManager;
     BadgeManager badgeManager;
     QuestManager questManager;
+    InvoiceManager invoiceManager;
 
     @NonFinal
     WorldSelection worldSelection;
@@ -59,6 +62,7 @@ public class BindManager implements InitializableManager {
         createBind("3", BadgeScreen.key, badgeManager::open);
         createBind("4", SprinklerManager.key, () ->
                 Utils.sendCommand("placesprinkler"));
+        createBind("5", InvoiceScreen.key, invoiceManager::open);
 
         Enginex.registerEvent(KeyPress.class, event -> {
             val key = event.getKey();

@@ -62,10 +62,8 @@ public final class TokenManager implements Manager {
                         .findFirst()
                         .orElse(null);
 
-                System.out.println(player);
-                System.out.println(ownerUuid);
                 if (player != null) {
-                    if ((ownerUuid != null) && ownerUuid.equals(player.getUniqueId())) return;
+                    if ((ownerUuid != null) && !ownerUuid.equals(player.getUniqueId())) return;
 
                     User user = player.getBungeePlayer();
                     val fb = fieldManager.getFlowerBlock(loc.getBlock());
