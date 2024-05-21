@@ -29,7 +29,7 @@ public final class TokenLinkManager implements InitializableManager {
     private void tokenLink(AdvancedModTransfer data) {
         val point1 = new V3(data.readInt() + 0.5, data.readInt(), data.readInt());
 
-        for (val t : new HashSet<>(beeManager.getTokens())) {
+        for (val t : new HashSet<>(beeManager.getTokens().values())) {
             val line = new Line(point1, t.getEntityV3(), 3, Palette.WHITE.getColor(), 15, TimeUnit.MILLISECONDS);
             t.collisionStateChange(true);
 

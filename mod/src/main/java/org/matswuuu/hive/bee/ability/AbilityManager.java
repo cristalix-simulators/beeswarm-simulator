@@ -4,6 +4,8 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import org.matswuuu.entity.EntityManager;
+import org.matswuuu.entity.token.Token;
 import org.matswuuu.entity.token.TokenManager;
 import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.injection.InitializableManager;
@@ -14,8 +16,8 @@ import ru.cristalix.enginex.util.V3;
 @RequiredArgsConstructor
 public final class AbilityManager implements InitializableManager {
 
+    EntityManager entityManager;
     BeeManager beeManager;
-    TokenManager tokenManager;
 
     @Override
     public void initialize() {
@@ -27,15 +29,20 @@ public final class AbilityManager implements InitializableManager {
         val world = data.readString();
         val texture = data.readItem();
         val beeUuid = data.readUUID();
-        val bee = beeManager.getBee(beeUuid);
-        val loc = bee.getEntityV3();
+        val x = data.readDouble();
+        val y = data.readDouble();
+        val z = data.readDouble();
         val tokens = beeManager.getTokens();
 
-        val token = tokenManager.spawnToken(tokenUuid, world, texture,
-                loc.getX(), loc.getY(), loc.getZ());
-        token.onEntityDie(tokens::remove);
+        val token = new Ability(tokenUuid, world, texture, x, y + 0.5, z);
+        val bee = beeManager.getBee(beeUuid);
 
-        tokens.add(token);
+        token.onEntityDie(e -> {
+            entityManager.removeEntity(e);
+            tokens.remove(bee);
+        });
+
+        tokens.put(bee, token);
     }
 
 }

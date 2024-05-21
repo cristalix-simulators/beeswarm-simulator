@@ -8,7 +8,9 @@ import org.matswuuu.entity.AbstractEntity;
 import org.matswuuu.entity.EntityManager;
 import org.matswuuu.entity.EntityUtil;
 import org.matswuuu.entity.mob.enemy.EnemyMob;
+import org.matswuuu.entity.token.Token;
 import org.matswuuu.entity.token.TokenManager;
+import org.matswuuu.hive.bee.ability.Ability;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.structure.WorldsManager;
 import org.matswuuu.hive.slot.SlotManager;
@@ -29,7 +31,7 @@ public final class BeeManager implements InitializableManager {
     List<V3> possiblePositions = new ArrayList<>();
     Map<BeeEntity, V3> bees = new HashMap<>();
     List<EnemyMob> targetMobs = new ArrayList<>();
-    Collection<AbstractEntity> tokens = new HashSet<>();
+    Map<BeeEntity, Ability> tokens = new HashMap<>();
     WorldsManager worldsManager;
     EntityManager entityManager;
     SlotManager slotManager;
@@ -62,8 +64,19 @@ public final class BeeManager implements InitializableManager {
 
         val bee = new BeeEntity(uuid, texture, index, damage);
         bee.onEntityMove(e -> {
+            val token = tokens.get(bee);
+
             if (converting) convert(bee);
             else if (!targetMobs.isEmpty()) attackMob(bee);
+            else if (token != null) {
+                if (bee.moveTo(token.getEntityV3())) {
+                    if (!token.isAlive()) {
+                        token.setTimeCreated(System.currentTimeMillis());
+                        entityManager.addEntity(token);
+                    }
+                    else if (token.isCollected()) tokens.remove(bee);
+                }
+            }
             else if (bee.getGatheringBlock() != null) gather(bee);
             else bee.followPlayer(bees.get(bee));
         });

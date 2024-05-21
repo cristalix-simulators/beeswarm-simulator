@@ -113,7 +113,7 @@ public class RogueViciousBeeManager implements InitializableManager {
 
         val loc = field.getRandomFlowerBlock().getBlock().getLocation();
         spike = new Spike(field, loc);
-        tokenManager.add(spike);
+        tokenManager.add(spike, null, loc);
 
         log.info("RogueViciousBee spawned: {}, {} {} {}", worldManager.getWorldData(loc.getWorld()).worldName(),
                 loc.getX(), loc.getY(), loc.getZ());

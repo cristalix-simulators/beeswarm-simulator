@@ -10,56 +10,40 @@ import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.event.EventHandler;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.matswuuu.field.FlowerBlock;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.event.token.UserCollectTokenEvent;
 import org.matswuuu.field.FieldManager;
+import org.matswuuu.injection.Manager;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.AdvancedModTransfer;
+import org.matswuuu.utils.Pair;
 import org.matswuuu.utils.annotations.RepeatingTask;
 
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.Flow;
 
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public class TokenManager implements InitializableManager {
+public final class TokenManager implements Manager {
 
-    Map<UUID, AbstractToken> active = new HashMap<>();
+    Map<AbstractToken, Pair<UUID, Location>> active = new HashMap<>();
     FieldManager fieldManager;
 
-    @Override
-    public void initialize() {
-        AdvancedModTransfer.registerUserChannel("bss:collect_token", (u, data) -> {
-            val tokenUuid = data.readUUID();
-            val token = active.get(tokenUuid);
-            if (token == null) return;
-
-            val x = data.readDouble();
-            val y = data.readDouble();
-            val z = data.readDouble();
-
-            val player = u.getPlayer();
-            val loc = new Location(player.getWorld(), x, y, z);
-            val fb = fieldManager.getFlowerBlock(loc.getBlock());
-
-            new UserCollectTokenEvent(u, token, fb).callEvent();
-        });
-    }
-
-    public void add(AbstractToken token) {
-        active.put(token.getUuid(), token);
+    public void add(AbstractToken token, UUID uuid, Location location) {
+        active.put(token, new Pair<>(uuid, location));
     }
 
     @EventHandler
     public void onUserCollectsToken(UserCollectTokenEvent event) {
         val token = event.getToken();
 
-        active.remove(token.getUuid());
-        if (token instanceof PublicToken publicToken)
-            publicToken.remove();
+        active.remove(token);
+        if (token instanceof PublicToken publicToken) publicToken.remove();
     }
 
     @RepeatingTask(period = 1)
@@ -67,29 +51,32 @@ public class TokenManager implements InitializableManager {
 
         @Override
         public void run() {
-            val current = System.currentTimeMillis();
+            for (val e : Map.copyOf(active).entrySet()) {
+                val token = e.getKey();
+                val pair = e.getValue();
+                val ownerUuid = pair.getFirst();
+                val loc = pair.getSecond();
+                val player = Bukkit.getOnlinePlayers().stream()
+                        .filter(p -> p.getWorld().equals(loc.getWorld()) &&
+                                (p.getLocation().distanceSquared(loc) <= 3))
+                        .findFirst()
+                        .orElse(null);
 
-            for (val token : new HashSet<>(active.values())) {
-                if (token.getTimeCreated() > current - token.getExpireAfter()) {
-                    if (token instanceof PublicToken publicToken) {
-                        publicToken.rotate();
+                System.out.println(player);
+                System.out.println(ownerUuid);
+                if (player != null) {
+                    if ((ownerUuid != null) && ownerUuid.equals(player.getUniqueId())) return;
 
-                        val loc = publicToken.getEntity().getLocation();
-                        val player = Bukkit.getOnlinePlayers().stream()
-                                .filter(p -> p.getWorld().equals(loc.getWorld()) && p.getLocation().distanceSquared(loc) <= 2)
-                                .findFirst()
-                                .orElse(null);
+                    User user = player.getBungeePlayer();
+                    val fb = fieldManager.getFlowerBlock(loc.getBlock());
+                    new UserCollectTokenEvent(user, token, fb).callEvent();
+                }
 
-                        if (player != null) {
-                            User user = player.getBungeePlayer();
-                            new UserCollectTokenEvent(user, token, null).callEvent();
-                        }
-                    }
+                if (token.getTimeCreated() > System.currentTimeMillis() - token.getExpireAfter()) {
+                    if (token instanceof PublicToken publicToken) publicToken.rotate();
                 } else {
-                    active.remove(token.getUuid());
-
-                    if (token instanceof PublicToken publicToken)
-                        publicToken.remove();
+                    active.remove(token);
+                    if (token instanceof PublicToken publicToken) publicToken.remove();
                 }
             }
         }

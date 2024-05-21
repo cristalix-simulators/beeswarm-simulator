@@ -12,6 +12,7 @@ import org.matswuuu.command.CommandPermission;
 import org.matswuuu.hive.bee.ability.AbilityManager;
 import org.matswuuu.user.User;
 
+import java.util.Objects;
 import java.util.concurrent.TimeUnit;
 
 @Singleton
@@ -30,13 +31,11 @@ public class CreateAbilityTokenCommand extends AbstractUserCommand {
     @Override
     public boolean execute(CommandSender sender, User target, String[] args) {
         val bee = target.getBees().get(Integer.parseInt(args[2]));
-        if (bee == null)
-            throw new IllegalArgumentException("Bee is null");
+        Objects.requireNonNull(bee, "Bee is null");
         val ability = bee.getAbilities().get(args[1]);
-        if (ability == null)
-            throw new IllegalArgumentException("Ability not found");
+        Objects.requireNonNull(ability, "Ability is null");
 
-        abilityManager.createToken(bee, target, ability);
+        abilityManager.createToken(bee, target, ability, target.getPlayer().getLocation());
 
         return true;
     }

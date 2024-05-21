@@ -1,26 +1,25 @@
 package org.matswuuu.entity.token;
 
 import dev.xdark.clientapi.item.ItemStack;
-import lombok.AccessLevel;
-import lombok.Getter;
+import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
-import lombok.val;
-import lombok.var;
 import org.matswuuu.entity.AbstractEntity;
 import org.matswuuu.utils.AdvancedModTransfer;
 
 import java.util.UUID;
 
 @Getter
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
 public class Token extends AbstractEntity {
 
-    long timeCreated = System.currentTimeMillis();
     double x;
     double y;
     double z;
 
+    @Setter
+    @NonFinal
+    long timeCreated = System.currentTimeMillis();
     @NonFinal
     double animationStep;
 
@@ -36,16 +35,7 @@ public class Token extends AbstractEntity {
             val current = System.currentTimeMillis();
             if (timeCreated < current - 5 * 1_000L) entityDie();
         });
-        onCollisionStateChange((e, state) -> {
-            entityDie();
-
-            new AdvancedModTransfer()
-                    .writeUUID(tokenUuid)
-                    .writeDouble(x)
-                    .writeDouble(y)
-                    .writeDouble(z)
-                    .send("bss:collect_token");
-        });
+        onCollisionStateChange((e, state) -> entityDie());
     }
 
     @Override

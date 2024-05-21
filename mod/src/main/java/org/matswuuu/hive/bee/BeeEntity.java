@@ -50,7 +50,7 @@ public final class BeeEntity extends AbstractEntity {
         moveTo(targetV3);
     }
 
-    public void moveTo(V3 targetV3) {
+    public boolean moveTo(V3 targetV3) {
         val yaw = getYaw(targetV3);
         entity.setYaw(yaw);
         entity.setRotationYawHead(yaw);
@@ -58,10 +58,12 @@ public final class BeeEntity extends AbstractEntity {
         val loc = getEntityV3();
         val currentSpeed = speed + 0.007 * loc.squaredDistance(targetV3) / 100;
 
-        if (loc.squaredDistance(targetV3) < 0.01) return;
+        if (loc.squaredDistance(targetV3) < 0.01) return true;
 
         val vector = loc.clone().subtract(targetV3).normalize().multiply(-currentSpeed).add(loc);
         entity.teleport(vector.getX(), vector.getY(), vector.getZ());
+
+        return false;
     }
 
     public void moveTo(V3 targetV3, AxisAlignedBB bb) {

@@ -16,7 +16,7 @@ public abstract class AbstractAbility extends AbstractToken {
     double duration;
 
     public AbstractAbility(String name, String localizedName, AbilityType type, double duration) {
-        super(name, 5, TimeUnit.SECONDS);
+        super(name, 15, TimeUnit.SECONDS);
         this.localizedName = localizedName;
         this.type = type;
         this.duration = duration;

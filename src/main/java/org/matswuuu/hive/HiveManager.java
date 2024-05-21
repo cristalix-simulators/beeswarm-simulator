@@ -119,7 +119,7 @@ public final class HiveManager implements InitializableManager {
                 if (!user.isConverting()) continue;
 
                 for (val b : user.getBees().values())
-                    if (b != null && random.nextBoolean()) convert(user, b);
+                    if ((b != null) && random.nextBoolean()) convert(user, b);
             }
         }
 

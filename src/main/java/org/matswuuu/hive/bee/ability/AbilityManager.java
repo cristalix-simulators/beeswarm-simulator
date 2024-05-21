@@ -8,8 +8,9 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.apache.commons.io.FileUtils;
 import org.bukkit.Bukkit;
-import org.bukkit.Material;
+import org.bukkit.Location;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.matswuuu.field.FieldManager;
 import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.BeeSwarmPlugin;
@@ -31,6 +32,7 @@ public class AbilityManager implements InitializableManager {
 
     GsonManager gsonManager;
     WorldManager worldManager;
+    FieldManager fieldManager;
     TokenManager tokenManager;
 
     @Override
@@ -47,13 +49,13 @@ public class AbilityManager implements InitializableManager {
         val cooldown = randomTime * 1_000 - 30 * 1_000 * rate;
 
         val current = System.currentTimeMillis();
-        if (bee.getLastToken() > current - cooldown) return true;
+        if (bee.getLastToken() > current - cooldown) return false;
 
         bee.setLastToken(current);
-        return false;
+        return true;
     }
 
-    public void createToken(Bee bee, User user, AbstractAbility.AbilityType type) {
+    public void createToken(Bee bee, User user, AbstractAbility.AbilityType type, Location location) {
         val pollenAbilities = bee.getAbilities().values().stream()
                 .filter(a -> (a.getType() == type) || (a.getType() == AbstractAbility.AbilityType.OTHER))
                 .toList();
@@ -62,42 +64,46 @@ public class AbilityManager implements InitializableManager {
         val random = new Random();
         val ability = pollenAbilities.get(random.nextInt(pollenAbilities.size()));
 
-        createToken(bee, user, ability);
+        createToken(bee, user, ability, location);
     }
 
-    public void createToken(Bee bee, User user, AbstractAbility ability) {
+    public void createToken(Bee bee, User user, AbstractAbility ability, Location location) {
+        ability.setTimeCreated(System.currentTimeMillis());
         new AdvancedModTransfer()
                 .writeUUID(ability.getUuid())
                 .writeString(worldManager.getWorldData(user.getPlayer().getWorld()).worldName())
                 .writeItem(ability.getTexture())
                 .writeUUID(bee.getUuid())
+                .writeDouble(location.getX())
+                .writeDouble(location.getY())
+                .writeDouble(location.getZ())
                 .send("bss:spawn_bee_token", user);
 
-        tokenManager.add(ability);
+        tokenManager.add(ability, user.getUuid(), location);
     }
 
     @RepeatingTask(period = 20)
-    public class PollenTokenSpawner extends BukkitRunnable {
+    public class TokenSpawner extends BukkitRunnable {
 
         @Override
         public void run() {
             for (val player : Bukkit.getOnlinePlayers()) {
                 User user = player.getBungeePlayer();
 
-                AbstractAbility.AbilityType type;
                 if (user.getTargetMobs().isEmpty()) {
-                    val block = player.getLocation().clone().subtract(0, 1, 0).getBlock();
-                    if (block.getType() != Material.WOOL) continue;
+                    val field = fieldManager.getField(player);
+                    if (field == null) continue;
 
-                    type = AbstractAbility.AbilityType.POLLEN;
+                    for (val bee : user.getBees().values()) {
+                        if ((bee != null) && checkCooldown(bee, user))
+                            createToken(bee, user, AbstractAbility.AbilityType.POLLEN,
+                                    field.getRandomFlowerBlock().getBlock().getLocation());
+                    }
                 } else {
-                    type = AbstractAbility.AbilityType.ATTACK;
-                }
-
-                for (val bee : user.getBees().values()) {
-                    if ((bee == null) || checkCooldown(bee, user)) continue;
-
-                    createToken(bee, user, type);
+                    for (val bee : user.getBees().values()) {
+                        if ((bee != null) && checkCooldown(bee, user))
+                            createToken(bee, user, AbstractAbility.AbilityType.ATTACK, player.getLocation());
+                    }
                 }
             }
         }

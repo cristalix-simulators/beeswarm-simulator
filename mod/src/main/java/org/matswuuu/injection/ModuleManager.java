@@ -78,7 +78,7 @@ public class ModuleManager {
                 new AntChallengeManager(entityManager, enemyMobManager),
                 new BindManager(inventoryManager, singleShopManager, badgeManager, questManager),
                 new SprinklerManager(worldsManager),
-                new AbilityManager(beeManager, tokenManager),
+                new AbilityManager(entityManager, beeManager),
                 new BeamStormManager(),
                 new ImpaleManager(entityManager, beeManager),
                 new TokenLinkManager(beeManager),

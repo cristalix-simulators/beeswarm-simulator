@@ -2,7 +2,9 @@ package org.matswuuu.token;
 
 import lombok.AccessLevel;
 import lombok.Getter;
+import lombok.Setter;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 import org.bukkit.inventory.ItemStack;
 import org.matswuuu.utils.Utils;
 
@@ -14,10 +16,13 @@ import java.util.concurrent.TimeUnit;
 public abstract class AbstractToken {
 
     UUID uuid = UUID.randomUUID();
-    long timeCreated = System.currentTimeMillis();
     long expireAfter;
     String name;
     ItemStack texture;
+
+    @Setter
+    @NonFinal
+    long timeCreated = System.currentTimeMillis();
 
     protected AbstractToken(String name, long expireAfter, TimeUnit unit) {
         this.name = name;

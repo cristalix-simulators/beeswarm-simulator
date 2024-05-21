@@ -73,7 +73,7 @@ public final class JellyBeansManager implements InitializableManager, JsonDeseri
             val loc = field.getRandomFlowerBlock().getBlock().getLocation();
             bean.create(loc);
 
-            tokenManager.add(bean);
+            tokenManager.add(bean, null, loc);
         }
 
         userRepository.changeItemAmount(user, jellyBeans, -1);
