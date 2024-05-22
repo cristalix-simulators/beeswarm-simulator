@@ -4,8 +4,9 @@ import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.inventory.InventoryScreen;
-import org.matswuuu.shop.singleshop.PreLoadedSingleShop;
+import org.matswuuu.invoice.category.AbstractInvoiceElement;
+import org.matswuuu.invoice.category.ItemInvoiceElement;
+import org.matswuuu.invoice.category.SubscriptionInvoiceElement;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.Utils;
 
@@ -16,8 +17,8 @@ import java.util.Map;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class InvoiceManager implements InitializableManager {
 
-    Map<String, InvoiceElement> invoices = new HashMap<>();
-    Map<String, InvoiceGroup> groups = new LinkedHashMap<>();
+    Map<String, AbstractInvoiceElement> invoices = new HashMap<>();
+    Map<InvoiceGroupType, InvoiceGroup> groups = new LinkedHashMap<>();
 
     @Override
     public void initialize() {
@@ -27,16 +28,16 @@ public class InvoiceManager implements InitializableManager {
 
     private void load(AdvancedModTransfer data) {
         while (data.isReadable()) {
-            val groupName = data.readString();
-            groups.putIfAbsent(groupName, new InvoiceGroup(groupName));
+            val group = InvoiceGroupType.valueOf(data.readString());
+            groups.putIfAbsent(group, new InvoiceGroup(group));
 
             val name = data.readString();
             val localizedName = data.readString();
             val prices = data.readMap(int.class, int.class);
             val state = data.readBoolean();
 
-            val element = new InvoiceElement(name, localizedName, prices, state);
-            groups.get(groupName).addInvoice(element);
+            val element = new ItemInvoiceElement(name, localizedName, prices, state);
+            groups.get(group).addInvoice(element);
             invoices.put(name, element);
         }
 
@@ -50,7 +51,8 @@ public class InvoiceManager implements InitializableManager {
             val name = data.readString();
             val state = data.readBoolean();
 
-            invoices.get(name).setState(state);
+            val element = (SubscriptionInvoiceElement) invoices.get(name);
+            element.setState(state);
         }
 
         new InvoiceScreen(balance, groups.values()).open();

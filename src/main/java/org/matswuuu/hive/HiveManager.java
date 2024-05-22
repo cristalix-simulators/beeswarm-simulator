@@ -33,7 +33,6 @@ import java.util.Random;
 public final class HiveManager implements InitializableManager {
 
     WorldManager worldManager;
-    BeeManager beeManager;
 
     @Override
     public void initialize() {
@@ -118,8 +117,9 @@ public final class HiveManager implements InitializableManager {
                 User user = player.getBungeePlayer();
                 if (!user.isConverting()) continue;
 
+                val hasSubscription = user.getSubscriptions().contains("honey_speed");
                 for (val b : user.getBees().values())
-                    if ((b != null) && random.nextBoolean()) convert(user, b);
+                    if ((b != null) && (hasSubscription || random.nextBoolean())) convert(user, b);
             }
         }
 

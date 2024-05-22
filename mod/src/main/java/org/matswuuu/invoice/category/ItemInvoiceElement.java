@@ -1,16 +1,12 @@
-package org.matswuuu.invoice;
+package org.matswuuu.invoice.category;
 
-import dev.xdark.clientapi.event.input.MousePress;
 import lombok.AccessLevel;
-import lombok.Getter;
-import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.val;
-import net.java.games.input.Mouse;
 import org.matswuuu.utils.AdvancedModTransfer;
+import org.matswuuu.utils.Utils;
 import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.HoverController;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.util.ButtonColor;
 import ru.cristalix.enginex.util.Palette;
@@ -20,19 +16,15 @@ import ru.cristalix.enginex.util.V3;
 import java.util.Map;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class InvoiceElement extends CarvedRectangle {
-
-    Button buyButton = new Button();
+public class ItemInvoiceElement extends AbstractInvoiceElement {
 
     @NonFinal
     Button last;
+    @NonFinal
+    Map.Entry<Integer, Integer> selected;
 
-    public InvoiceElement(String name, String localizedName, Map<Integer, Integer> prices, boolean state) {
+    public ItemInvoiceElement(String name, String localizedName, Map<Integer, Integer> prices, boolean state) {
         setState(state);
-
-        buyButton.setSize(new V3(100, 40))
-                .setPos(new V3(-20, -20))
-                .setOriginAndAlign(Relative.BOTTOM_RIGHT);
 
         val localizedNameText = new Text(localizedName)
                 .setAutoSkip(200)
@@ -47,11 +39,12 @@ public class InvoiceElement extends CarvedRectangle {
 
             new AdvancedModTransfer()
                     .writeString(name)
+                    .writeInt(selected == null ? 1 : selected.getKey())
                     .send("bss:donate");
         });
 
         setColor(Palette.GREY_DARK.alpha(0.62));
-        setSize(new V3(400, 200));
+        setSize(new V3(450, 200));
         addChild(buyButton, localizedNameText);
     }
 
@@ -64,9 +57,9 @@ public class InvoiceElement extends CarvedRectangle {
 
             val color = ButtonColor.BLUE;
             for (val e : prices.entrySet()) {
-                val button = new Button("x" + e.getKey())
+                val button = new Button("x" + Utils.formatNumber(e.getKey()))
                         .setHoverColor(color.getActiveColor())
-                        .setSize(new V3(45, 45));
+                        .setSize(new V3(60, 45));
                 button.onHover((element, state) -> {
                     if ((last != null) && !last.equals(element))
                         last.setColor(state ? color.getDefaultColor() : color.getActiveColor());
@@ -75,6 +68,7 @@ public class InvoiceElement extends CarvedRectangle {
                     if (last != null) last.setColor(color.getDefaultColor());
                     element.setColor(color.getActiveColor());
                     last = (Button) element;
+                    selected = e;
 
                     buyButton.setText(e.getValue() + "\uE03B");
                 });

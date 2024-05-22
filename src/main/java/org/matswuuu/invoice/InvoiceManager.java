@@ -1,5 +1,6 @@
 package org.matswuuu.invoice;
 
+import com.google.gson.Gson;
 import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
@@ -10,11 +11,15 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import org.bukkit.Bukkit;
+import org.matswuuu.BeeSwarmPlugin;
+import org.matswuuu.event.invoice.UserDonateEvent;
 import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.GsonUtility;
+import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.utils.annotations.GsonDeserializer;
 import ru.cristalix.core.CoreApi;
 import ru.cristalix.core.invoice.IInvoiceService;
@@ -24,10 +29,10 @@ import ru.cristalix.core.invoice.TransactionCategory;
 import ru.cristalix.core.network.ISocketClient;
 
 import java.lang.reflect.Type;
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.TreeMap;
 
 @GsonDeserializer(clazz = InvoiceData.class, files = {"invoice"})
 @Singleton
@@ -36,14 +41,17 @@ import java.util.Map;
 public final class InvoiceManager implements InitializableManager, JsonDeserializer<InvoiceData> {
 
     IInvoiceService invoiceService = new InvoiceService(ISocketClient.get());
-    List<InvoiceData> invoices = new ArrayList<>();
+    Map<String, InvoiceData> invoices = new HashMap<>();
+    BeeSwarmPlugin beeSwarm;
     GsonManager gsonManager;
 
     @Override
     public void initialize() {
         CoreApi.get().registerService(IInvoiceService.class, invoiceService);
 
-        invoices.addAll(gsonManager.getGsonList("invoice.json"));
+        List<InvoiceData> invoicesList = gsonManager.getGsonList("invoice.json");
+        for (val invoice : invoicesList)
+            invoices.put(invoice.name(), invoice);
 
         AdvancedModTransfer.registerUserChannel("bss:donate", this::donate);
         AdvancedModTransfer.registerUserChannel("bss:request_invoice", this::loadInvoiceMenu);
@@ -53,14 +61,14 @@ public final class InvoiceManager implements InitializableManager, JsonDeseriali
     private void loadInvoiceMenu(User user, AdvancedModTransfer data) {
         val outData = new AdvancedModTransfer();
 
-        for (val invoiceData : invoices) {
+        for (val invoiceData : invoices.values()) {
             val name = invoiceData.name();
 
-            outData.writeString(String.valueOf(invoiceData.category()))
+            outData.writeString(invoiceData.group())
                     .writeString(name)
                     .writeString(invoiceData.localizedName())
                     .writeMap(invoiceData.prices())
-                    .writeBoolean(user.getPurchasedInvoices().contains(name));
+                    .writeBoolean(user.getSubscriptions().contains(name));
         }
 
         outData.send("bss:load_invoice_menu", user);
@@ -70,11 +78,12 @@ public final class InvoiceManager implements InitializableManager, JsonDeseriali
         invoiceService.getBalanceData(user.getUuid()).thenAccept(balanceData -> {
             val outData = new AdvancedModTransfer().writeInt(balanceData.getTotalCrystals());
 
-            for (val invoiceData : invoices) {
-                val name = invoiceData.name();
+            for (val invoiceData : invoices.values()) {
+                if (invoiceData.category() != TransactionCategory.SUBSCRIPTION) return;
 
+                val name = invoiceData.name();
                 outData.writeString(name)
-                        .writeBoolean(user.getPurchasedInvoices().contains(name));
+                        .writeBoolean(user.getSubscriptions().contains(name));
             }
 
             outData.send("bss:update_invoice_menu", user);
@@ -83,12 +92,27 @@ public final class InvoiceManager implements InitializableManager, JsonDeseriali
 
     private void donate(User user, AdvancedModTransfer data) {
         val uuid = user.getUuid();
-        val id = data.readInt();
-//        val invoice = invoices.get(id);
+        val name = data.readString();
+        val amount = data.readInt();
+        val invoiceData = invoices.get(name);
+        if (invoiceData == null) {
+            MessageUtil.sendMessage(user, "beeswarm.util.error");
+            return;
+        }
 
-//        invoiceService.bill(uuid, invoice).thenAccept(result -> {
-//
-//        });
+        val invoice = invoiceData.invoices().get(amount);
+        if (invoice == null) {
+            MessageUtil.sendMessage(user, "beeswarm.util.error");
+            return;
+        }
+
+        invoiceService.bill(uuid, invoice).thenAccept(result -> Bukkit.getScheduler().runTask(beeSwarm, () -> {
+            System.out.println(result.getError());
+            System.out.println(result.getErrorMessage());
+            System.out.println(result.getTransactionResult().getCrystalsLeft());
+
+            new UserDonateEvent(user, invoiceData.name(), invoiceData.category(), amount).callEvent();
+        }));
     }
 
     @Override
@@ -102,7 +126,8 @@ public final class InvoiceManager implements InitializableManager, JsonDeseriali
         val description = jsonObject.get("description").getAsString();
         val humanDescription = jsonObject.get("humanDescription").getAsString();
         Map<Integer, Integer> prices = GsonUtility.getGsonMap(jsonObject.get("prices"),
-                new TypeToken<Map<Integer, Integer>>(){}.getType());
+                new TypeToken<TreeMap<Integer, Integer>>(){}.getType());
+        val group = jsonObject.get("group").getAsString();
 
         val invoices = new HashMap<Integer, Invoice>();
         for (val e : prices.entrySet()) {
@@ -117,7 +142,7 @@ public final class InvoiceManager implements InitializableManager, JsonDeseriali
             invoices.put(e.getKey(), invoice);
         }
 
-        return new InvoiceData(name, localizedName, category, prices, invoices);
+        return new InvoiceData(name, localizedName, category, prices, invoices, group);
     }
 
 }

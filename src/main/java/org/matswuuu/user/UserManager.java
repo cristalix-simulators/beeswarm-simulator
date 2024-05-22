@@ -160,6 +160,9 @@ public final class UserManager implements InitializableManager {
     }
 
     public void addPollen(User user, FlowerBlock fb, double collected) {
+        val hasSubscription = user.getSubscriptions().contains("double_pollen");
+        if (hasSubscription) collected *= 2;
+
         collected = multiplyCritical(user, collected);
         val fbColor = fb.getColor();
         val stats = user.getStats();

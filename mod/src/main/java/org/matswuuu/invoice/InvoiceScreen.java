@@ -7,30 +7,29 @@ import lombok.val;
 import org.lwjgl.input.Keyboard;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.animation.Animation;
-import ru.cristalix.enginex.element.AbstractElement;
-import ru.cristalix.enginex.element.GuiScreen;
-import ru.cristalix.enginex.element.VerticalScrollView;
+import ru.cristalix.enginex.element.*;
+import ru.cristalix.enginex.util.LayoutPriority;
 import ru.cristalix.enginex.util.Palette;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.V3;
 
 import java.util.Collection;
-import java.util.Set;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class InvoiceScreen extends GuiScreen {
 
     public static final int key = Keyboard.KEY_5;
 
+    VerticalLayout layout = new VerticalLayout(100);
     AbstractElement scroll = new VerticalScrollView<>()
-            .setSize(new V3(810, 800))
+            .setSize(new V3(1_000, 800))
             .setColor(Palette.GREY_MIDDLE.alpha(0.5))
-            .setOriginAndAlign(Relative.CENTER);
+            .setOriginAndAlign(Relative.CENTER)
+            .addChild(layout);
 
-    public InvoiceScreen(int balance, Collection<InvoiceGroup> groups) {
-        Enginex.sendChatMessage(balance);
-        for (val group : groups)
-            scroll.addChild(group);
+    public InvoiceScreen(int balance, Collection<InvoiceGroup> elements) {
+        for (val e : elements)
+            layout.addChild(e);
 
         addChild(scroll);
     }

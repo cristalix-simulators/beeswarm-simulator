@@ -1,13 +1,130 @@
 [
   {
-    "name": "test",
+    "name": "bear",
     "localizedName": "description",
-    "category": "BOOSTER",
-    "description": "123",
-    "humanDescription": "456",
+    "category": "PET",
+    "description": "",
+    "humanDescription": "",
     "prices": {
-      "1": 1,
-      "2": 2
-    }
+      "1": 899
+    },
+    "group": "OTHER"
+  },
+  {
+    "name": "honey_speed",
+    "localizedName": "description",
+    "category": "SUBSCRIPTION",
+    "description": "",
+    "humanDescription": "",
+    "prices": {
+      "1": 449
+    },
+    "group": "SUBSCRIPTION"
+  },
+  {
+    "name": "double_pollen",
+    "localizedName": "description",
+    "category": "SUBSCRIPTION",
+    "description": "",
+    "humanDescription": "",
+    "prices": {
+      "1": 649
+    },
+    "group": "SUBSCRIPTION"
+  },
+  {
+    "name": "silver_egg",
+    "localizedName": "description",
+    "category": "GAME_ITEM",
+    "description": "",
+    "humanDescription": "",
+    "prices": {
+      "1": 99
+    },
+    "group": "EGG"
+  },
+  {
+    "name": "gold_egg",
+    "localizedName": "description",
+    "category": "GAME_ITEM",
+    "description": "",
+    "humanDescription": "",
+    "prices": {
+      "1": 199
+    },
+    "group": "EGG"
+  },
+  {
+    "name": "diamond_egg",
+    "localizedName": "description",
+    "category": "GAME_ITEM",
+    "description": "",
+    "humanDescription": "",
+    "prices": {
+      "1": 399
+    },
+    "group": "EGG"
+  },
+  {
+    "name": "royal_jelly",
+    "localizedName": "description",
+    "category": "GAME_ITEM",
+    "description": "",
+    "humanDescription": "",
+    "prices": {
+      "1": 29,
+      "10": 259
+    },
+    "group": "EGG"
+  },
+  {
+    "name": "ticket",
+    "localizedName": "description",
+    "category": "GAME_ITEM",
+    "description": "",
+    "humanDescription": "",
+    "prices": {
+      "1": 10,
+      "100": 389,
+      "500": 1689
+    },
+    "group": "OTHER"
+  },
+  {
+    "name": "magicbean",
+    "localizedName": "description",
+    "category": "GAME_ITEM",
+    "description": "",
+    "humanDescription": "",
+    "prices": {
+      "1": 29,
+      "10": 189
+    },
+    "group": "OTHER"
+  },
+  {
+    "name": "nightbell",
+    "localizedName": "description",
+    "category": "GAME_ITEM",
+    "description": "",
+    "humanDescription": "",
+    "prices": {
+      "1": 59
+    },
+    "group": "OTHER"
+  },
+  {
+    "name": "honey",
+    "localizedName": "description",
+    "category": "GAME_CURRENCY",
+    "description": "",
+    "humanDescription": "",
+    "prices": {
+      "10000": 69,
+      "250000": 299,
+      "1000000": 799,
+      "5000000": 1699
+    },
+    "group": "CURRENCY"
   }
 ]

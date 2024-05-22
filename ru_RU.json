@@ -408,10 +408,15 @@
   "beeswarm.structure.dispenser.information": "",
   "beeswarm.structure.dispenser.dialogue": "",
   "beeswarm.util.amount": " §c%d\n",
+  "beeswarm.util.error": "§cОшибка",
   "beeswarm.inventory.name": "Инвентарь",
   "beeswarm.inventory.notificationtoggle": "Скрыть уведомления",
   "beeswarm.inventory.use": "\uE001 использовать предмет",
   "beeswarm.inventory.use2": "Использовать предмет?",
   "beeswarm.inventory.autouse": "\uE003 переключить автоматическое применение",
-  "beeswarm.invoice.purchased": "Куплено"
+  "beeswarm.invoice.purchased": "Куплено",
+  "beeswarm.invoice.group.subscription": "Подписки",
+  "beeswarm.invoice.group.egg": "Яйца с пчелами",
+  "beeswarm.invoice.group.currency": "Валюта",
+  "beeswarm.invoice.group.other": "Прочее"
 }

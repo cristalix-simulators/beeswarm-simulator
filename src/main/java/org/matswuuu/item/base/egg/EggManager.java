@@ -7,12 +7,15 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import org.bukkit.event.EventHandler;
+import org.matswuuu.event.invoice.UserDonateEvent;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.user.User;
 import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.annotations.GsonDeserializer;
+import ru.cristalix.core.invoice.TransactionCategory;
 
 import java.lang.reflect.Type;
 import java.util.*;
@@ -23,8 +26,8 @@ import java.util.*;
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
 public final class EggManager implements InitializableManager, JsonDeserializer<Egg>{
 
-    BeeManager beeManager;
     Map<Bee.Rarity, List<JsonElement>> beeTypes = new HashMap<>();
+    BeeManager beeManager;
 
     @Override
     public void initialize() {
@@ -94,6 +97,24 @@ public final class EggManager implements InitializableManager, JsonDeserializer<
         newBee.setGifted(gifted);
 
         beeManager.increaseBond(user, newBee, bee.getBond());
+    }
+
+    @EventHandler
+    public void onUserDonate(UserDonateEvent event) {
+        if (event.getCategory() != TransactionCategory.PET) return;
+
+        val user = event.getUser();
+        val name = event.getName();
+
+        // todo: add to the description: if user doesnt have any
+        //  empty slots replace bee in the first slot
+        val index = user.getBees().entrySet().stream()
+                .filter(Objects::nonNull)
+                .map(Map.Entry::getKey)
+                .findFirst()
+                .orElse(0);
+
+        hatch(name, user, index, 0);
     }
 
     @Override
