@@ -4,31 +4,41 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import org.matswuuu.invoice.category.ItemInvoiceElement;
-import ru.cristalix.enginex.element.*;
-import ru.cristalix.enginex.util.LayoutPriority;
+import org.matswuuu.invoice.element.AbstractInvoiceElement;
+import ru.cristalix.enginex.element.AbstractLayout;
+import ru.cristalix.enginex.element.Container;
+import ru.cristalix.enginex.element.Text;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.V3;
 
-@Getter
+import java.util.List;
+
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public final class InvoiceGroup extends Container {
+public class InvoiceGroup extends Container {
 
-    GridLayout layout = new GridLayout(LayoutPriority.HORIZONTAL, 0, 2, 20);
+    @Getter
+    int priority;
+    AbstractLayout layout;
 
-    public InvoiceGroup(InvoiceGroupType group) {
-        layout.setPos(new V3(0, 50));
+    public InvoiceGroup(String groupName, int priority, AbstractLayout layout) {
+        this.priority = priority;
+        this.layout = layout;
 
-        val text = new Text(group.getName())
+        val text = new Text(groupName)
                 .setScale(new V3(1.2, 1.2))
                 .setOriginAndAlign(Relative.TOP);
 
-        setSize(new V3(950, 400));
-        addChild(layout, text);
+        layout.setPos(new V3(0, 50)).setOriginAndAlign(Relative.CENTER);
+
+        setSize(new V3(950, 0));
+        addChild(text, layout);
     }
 
-    public void addInvoice(ItemInvoiceElement invoice) {
-        layout.addChild(invoice);
+    public void addInvoices(List<AbstractInvoiceElement> elements) {
+        for (val e : elements)
+            layout.addChild(e);
+
+        setSize(new V3(950, layout.getSize().getY() + 100));
     }
 
 }

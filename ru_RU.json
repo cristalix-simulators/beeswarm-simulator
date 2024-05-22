@@ -415,8 +415,9 @@
   "beeswarm.inventory.use2": "Использовать предмет?",
   "beeswarm.inventory.autouse": "\uE003 переключить автоматическое применение",
   "beeswarm.invoice.purchased": "Куплено",
-  "beeswarm.invoice.group.subscription": "Подписки",
+  "beeswarm.invoice.group.honey": "Мёд",
   "beeswarm.invoice.group.egg": "Яйца с пчелами",
   "beeswarm.invoice.group.currency": "Валюта",
+  "beeswarm.invoice.group.item": "Предметы",
   "beeswarm.invoice.group.other": "Прочее"
 }

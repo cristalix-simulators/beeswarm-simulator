@@ -8,7 +8,8 @@
     "prices": {
       "1": 899
     },
-    "group": "OTHER"
+    "groupType": "MEDIUM",
+    "groupName": "beeswarm.invoice.group.other"
   },
   {
     "name": "honey_speed",
@@ -19,7 +20,8 @@
     "prices": {
       "1": 449
     },
-    "group": "SUBSCRIPTION"
+    "groupType": "MEDIUM",
+    "groupName": "beeswarm.invoice.group.subscription"
   },
   {
     "name": "double_pollen",
@@ -30,7 +32,8 @@
     "prices": {
       "1": 649
     },
-    "group": "SUBSCRIPTION"
+    "groupType": "MEDIUM",
+    "groupName": "beeswarm.invoice.group.subscription"
   },
   {
     "name": "silver_egg",
@@ -41,7 +44,8 @@
     "prices": {
       "1": 99
     },
-    "group": "EGG"
+    "groupType": "SMALL",
+    "groupName": "beeswarm.invoice.group.egg"
   },
   {
     "name": "gold_egg",
@@ -52,7 +56,8 @@
     "prices": {
       "1": 199
     },
-    "group": "EGG"
+    "groupType": "SMALL",
+    "groupName": "beeswarm.invoice.group.egg"
   },
   {
     "name": "diamond_egg",
@@ -63,7 +68,8 @@
     "prices": {
       "1": 399
     },
-    "group": "EGG"
+    "groupType": "SMALL",
+    "groupName": "beeswarm.invoice.group.egg"
   },
   {
     "name": "royal_jelly",
@@ -75,7 +81,8 @@
       "1": 29,
       "10": 259
     },
-    "group": "EGG"
+    "groupType": "LARGE",
+    "groupName": "beeswarm.invoice.group.item"
   },
   {
     "name": "ticket",
@@ -88,7 +95,8 @@
       "100": 389,
       "500": 1689
     },
-    "group": "OTHER"
+    "groupType": "LARGE",
+    "groupName": "beeswarm.invoice.group.item"
   },
   {
     "name": "magicbean",
@@ -100,7 +108,8 @@
       "1": 29,
       "10": 189
     },
-    "group": "OTHER"
+    "groupType": "LARGE",
+    "groupName": "beeswarm.invoice.group.item"
   },
   {
     "name": "nightbell",
@@ -109,9 +118,11 @@
     "description": "",
     "humanDescription": "",
     "prices": {
-      "1": 59
+      "1": 59,
+      "3": 159
     },
-    "group": "OTHER"
+    "groupType": "LARGE",
+    "groupName": "beeswarm.invoice.group.item"
   },
   {
     "name": "honey",
@@ -125,6 +136,7 @@
       "1000000": 799,
       "5000000": 1699
     },
-    "group": "CURRENCY"
+    "groupType": "SMALL",
+    "groupName": "beeswarm.invoice.group.honey"
   }
 ]

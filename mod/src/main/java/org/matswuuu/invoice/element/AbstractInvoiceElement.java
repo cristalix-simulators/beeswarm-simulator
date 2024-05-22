@@ -1,4 +1,4 @@
-package org.matswuuu.invoice.category;
+package org.matswuuu.invoice.element;
 
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -21,12 +21,10 @@ public abstract class AbstractInvoiceElement extends CarvedRectangle {
 
     String name;
     String localizedName;
-    Map<Integer, Integer> prices;
 
-    protected AbstractInvoiceElement(String name, String localizedName, Map<Integer, Integer> prices) {
+    protected AbstractInvoiceElement(String name, String localizedName) {
         this.name = name;
         this.localizedName = localizedName;
-        this.prices = prices;
 
         buyButton.setSize(new V3(120, 40))
                 .setPos(new V3(-20, -20))

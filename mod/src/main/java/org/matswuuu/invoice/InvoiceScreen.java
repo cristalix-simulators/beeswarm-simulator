@@ -8,12 +8,13 @@ import org.lwjgl.input.Keyboard;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.element.*;
-import ru.cristalix.enginex.util.LayoutPriority;
 import ru.cristalix.enginex.util.Palette;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.V3;
 
+import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Comparator;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class InvoiceScreen extends GuiScreen {
@@ -28,7 +29,11 @@ public class InvoiceScreen extends GuiScreen {
             .addChild(layout);
 
     public InvoiceScreen(int balance, Collection<InvoiceGroup> elements) {
-        for (val e : elements)
+        val sorted = new ArrayList<>(elements);
+        val comparator = Comparator.comparing(o -> ((InvoiceGroup) o).getPriority());
+        sorted.sort(comparator);
+
+        for (val e : sorted)
             layout.addChild(e);
 
         addChild(scroll);
