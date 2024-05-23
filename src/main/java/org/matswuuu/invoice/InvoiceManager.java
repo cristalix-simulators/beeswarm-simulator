@@ -29,10 +29,7 @@ import ru.cristalix.core.invoice.TransactionCategory;
 import ru.cristalix.core.network.ISocketClient;
 
 import java.lang.reflect.Type;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.TreeMap;
+import java.util.*;
 
 @GsonDeserializer(clazz = InvoiceData.class, files = {"invoice"})
 @Singleton
@@ -41,7 +38,7 @@ import java.util.TreeMap;
 public final class InvoiceManager implements InitializableManager, JsonDeserializer<InvoiceData> {
 
     IInvoiceService invoiceService = new InvoiceService(ISocketClient.get());
-    Map<String, InvoiceData> invoices = new HashMap<>();
+    Map<String, InvoiceData> invoices = new LinkedHashMap<>();
     BeeSwarmPlugin beeSwarm;
     GsonManager gsonManager;
 
@@ -64,7 +61,8 @@ public final class InvoiceManager implements InitializableManager, JsonDeseriali
         for (val invoiceData : invoices.values()) {
             val name = invoiceData.name();
 
-            outData.writeString(invoiceData.group())
+            outData.writeString(invoiceData.groupType())
+                    .writeString(invoiceData.groupName())
                     .writeString(name)
                     .writeString(invoiceData.localizedName())
                     .writeMap(invoiceData.prices())
@@ -79,11 +77,10 @@ public final class InvoiceManager implements InitializableManager, JsonDeseriali
             val outData = new AdvancedModTransfer().writeInt(balanceData.getTotalCrystals());
 
             for (val invoiceData : invoices.values()) {
-                if (invoiceData.category() != TransactionCategory.SUBSCRIPTION) return;
+                if (invoiceData.category() != TransactionCategory.SUBSCRIPTION) continue;
 
                 val name = invoiceData.name();
-                outData.writeString(name)
-                        .writeBoolean(user.getSubscriptions().contains(name));
+                outData.writeString(name).writeBoolean(user.getSubscriptions().contains(name));
             }
 
             outData.send("bss:update_invoice_menu", user);
@@ -127,7 +124,8 @@ public final class InvoiceManager implements InitializableManager, JsonDeseriali
         val humanDescription = jsonObject.get("humanDescription").getAsString();
         Map<Integer, Integer> prices = GsonUtility.getGsonMap(jsonObject.get("prices"),
                 new TypeToken<TreeMap<Integer, Integer>>(){}.getType());
-        val group = jsonObject.get("group").getAsString();
+        val groupType = jsonObject.get("groupType").getAsString();
+        val groupName = jsonObject.get("groupName").getAsString();
 
         val invoices = new HashMap<Integer, Invoice>();
         for (val e : prices.entrySet()) {
@@ -142,7 +140,7 @@ public final class InvoiceManager implements InitializableManager, JsonDeseriali
             invoices.put(e.getKey(), invoice);
         }
 
-        return new InvoiceData(name, localizedName, category, prices, invoices, group);
+        return new InvoiceData(name, localizedName, category, prices, invoices, groupType, groupName);
     }
 
 }

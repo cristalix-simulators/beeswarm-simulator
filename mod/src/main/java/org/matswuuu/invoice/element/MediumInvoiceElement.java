@@ -1,4 +1,4 @@
-package org.matswuuu.invoice.category;
+package org.matswuuu.invoice.element;
 
 import lombok.AccessLevel;
 import lombok.Setter;
@@ -8,16 +8,13 @@ import ru.cristalix.enginex.util.V3;
 
 import java.util.Map;
 
-@Setter
-@FieldDefaults(level = AccessLevel.PRIVATE)
-public class SubscriptionInvoiceElement extends AbstractInvoiceElement {
+public class MediumInvoiceElement extends AbstractInvoiceElement {
 
-    boolean state;
+    public MediumInvoiceElement(String name, String localizedName, int price, boolean state) {
+        super(name, localizedName);
 
-    public SubscriptionInvoiceElement(String name, String localizedName, Map<Integer, Integer> prices) {
-        super(name, localizedName, prices);
+        setState(state);
 
-        val price = prices.get(1);
         buyButton.setText(price + "\uE03B");
 
         setSize(new V3(400, 200));

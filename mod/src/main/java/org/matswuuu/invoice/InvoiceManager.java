@@ -4,21 +4,22 @@ import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.invoice.category.AbstractInvoiceElement;
-import org.matswuuu.invoice.category.ItemInvoiceElement;
-import org.matswuuu.invoice.category.SubscriptionInvoiceElement;
+import org.matswuuu.invoice.element.AbstractInvoiceElement;
+import org.matswuuu.invoice.element.LargeInvoiceElement;
+import org.matswuuu.invoice.element.MediumInvoiceElement;
+import org.matswuuu.invoice.element.SmallInvoiceElement;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.Utils;
+import ru.cristalix.enginex.element.GridLayout;
+import ru.cristalix.enginex.util.LayoutPriority;
 
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-import java.util.Map;
+import java.util.*;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class InvoiceManager implements InitializableManager {
 
-    Map<String, AbstractInvoiceElement> invoices = new HashMap<>();
-    Map<InvoiceGroupType, InvoiceGroup> groups = new LinkedHashMap<>();
+    Map<String, List<AbstractInvoiceElement>> invoices = new HashMap<>();
+    Map<String, InvoiceGroup> groups = new HashMap<>();
 
     @Override
     public void initialize() {
@@ -28,17 +29,40 @@ public class InvoiceManager implements InitializableManager {
 
     private void load(AdvancedModTransfer data) {
         while (data.isReadable()) {
-            val group = InvoiceGroupType.valueOf(data.readString());
-            groups.putIfAbsent(group, new InvoiceGroup(group));
-
+            val groupType = data.readString();
+            val groupName = data.readString();
             val name = data.readString();
             val localizedName = data.readString();
-            val prices = data.readMap(int.class, int.class);
+            val prices = new TreeMap<>(data.readMap(int.class, int.class));
             val state = data.readBoolean();
 
-            val element = new ItemInvoiceElement(name, localizedName, prices, state);
-            groups.get(group).addInvoice(element);
-            invoices.put(name, element);
+            val elements = new ArrayList<AbstractInvoiceElement>();
+            InvoiceGroup group;
+            switch (groupType) {
+                case "SMALL": {
+                    group = new InvoiceGroup(groupName, 1, new GridLayout(LayoutPriority.HORIZONTAL, 1, 0, 20));
+                    for (val e : prices.entrySet())
+                        elements.add(new SmallInvoiceElement(name, localizedName, e.getKey(), e.getValue()));
+                    break;
+                }
+                case "MEDIUM": {
+                    group = new InvoiceGroup(groupName, 2, new GridLayout(LayoutPriority.HORIZONTAL, 0, 2, 20));
+                    val price = prices.get(1);
+                    elements.add(new MediumInvoiceElement(name, localizedName, price, state));
+                    break;
+                }
+                case "LARGE": {
+                    group = new InvoiceGroup(groupName, 0, new GridLayout(LayoutPriority.HORIZONTAL, 0, 2, 20));
+                    elements.add(new LargeInvoiceElement(name, localizedName, prices));
+                    break;
+                }
+                default:
+                    throw new IllegalStateException("Unexpected value: " + groupType);
+            }
+
+            groups.putIfAbsent(groupName, group);
+            groups.get(groupName).addInvoices(elements);
+            invoices.put(name, elements);
         }
 
         new AdvancedModTransfer().send("bss:urequest_invoice");
@@ -51,8 +75,9 @@ public class InvoiceManager implements InitializableManager {
             val name = data.readString();
             val state = data.readBoolean();
 
-            val element = (SubscriptionInvoiceElement) invoices.get(name);
-            element.setState(state);
+            val elements = invoices.get(name);
+            for (val e : elements)
+                ((MediumInvoiceElement) e).setState(state);
         }
 
         new InvoiceScreen(balance, groups.values()).open();

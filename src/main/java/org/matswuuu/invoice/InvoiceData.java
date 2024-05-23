@@ -13,5 +13,6 @@ public record InvoiceData(String name,
                           TransactionCategory category,
                           Map<Integer, Integer> prices,
                           Map<Integer, Invoice> invoices,
-                          String group) {
+                          String groupType,
+                          String groupName) {
 }
