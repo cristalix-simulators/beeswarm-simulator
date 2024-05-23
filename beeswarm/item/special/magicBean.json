@@ -2,7 +2,7 @@
   {
     "name": "magicbean",
     "localizedName": "beeswarm.item.special.magicbean.magicbean.localizedname",
-    "description": "",
+    "description": "beeswarm.item.special.magicbean.magicbean.description",
     "sprouts": {
       "commonsprout": 60,
       "raresprout": 25,

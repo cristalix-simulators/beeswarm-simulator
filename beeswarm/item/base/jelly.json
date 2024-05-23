@@ -2,7 +2,7 @@
   {
     "name": "royal_jelly",
     "localizedName": "beeswarm.item.jelly.royaljelly.localizedname",
-    "description": "",
+    "description": "beeswarm.item.jelly.royaljelly.description",
     "giftedChance": 0.003,
     "chances": {
       "RARE": 70,
@@ -13,7 +13,7 @@
   {
     "name": "star_jelly",
     "localizedName": "beeswarm.item.jelly.starjelly.localizedname",
-    "description": "",
+    "description": "beeswarm.item.jelly.starjelly.description",
     "giftedChance": 1,
     "chances": {
       "RARE": 70,

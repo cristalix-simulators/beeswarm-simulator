@@ -2,11 +2,11 @@
   {
     "name": "ticket",
     "localizedName": "beeswarm.item.other.ticket.localizedname",
-    "description": ""
+    "description": "beeswarm.item.other.ticket.description"
   },
   {
     "name": "ant_pass",
     "localizedName": "beeswarm.item.other.antpass.localizedname",
-    "description": ""
+    "description": "beeswarm.item.other.antpass.description"
   }
 ]

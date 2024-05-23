@@ -1,7 +1,7 @@
 [
   {
     "name": "bear",
-    "localizedName": "description",
+    "localizedName": "beeswarm.invoice.bear.localizedName",
     "category": "PET",
     "description": "",
     "humanDescription": "",
@@ -12,7 +12,7 @@
   },
   {
     "name": "honey_speed",
-    "localizedName": "description",
+    "localizedName": "beeswarm.invoice.honeyspeed.localizedName",
     "category": "SUBSCRIPTION",
     "description": "",
     "humanDescription": "",
@@ -23,7 +23,7 @@
   },
   {
     "name": "double_pollen",
-    "localizedName": "description",
+    "localizedName": "beeswarm.invoice.doublepollen.localizedName",
     "category": "SUBSCRIPTION",
     "description": "",
     "humanDescription": "",
@@ -33,41 +33,8 @@
     "group": "SUBSCRIPTION"
   },
   {
-    "name": "silver_egg",
-    "localizedName": "description",
-    "category": "GAME_ITEM",
-    "description": "",
-    "humanDescription": "",
-    "prices": {
-      "1": 99
-    },
-    "group": "EGG"
-  },
-  {
-    "name": "gold_egg",
-    "localizedName": "description",
-    "category": "GAME_ITEM",
-    "description": "",
-    "humanDescription": "",
-    "prices": {
-      "1": 199
-    },
-    "group": "EGG"
-  },
-  {
-    "name": "diamond_egg",
-    "localizedName": "description",
-    "category": "GAME_ITEM",
-    "description": "",
-    "humanDescription": "",
-    "prices": {
-      "1": 399
-    },
-    "group": "EGG"
-  },
-  {
     "name": "royal_jelly",
-    "localizedName": "description",
+    "localizedName": "beeswarm.item.jelly.royaljelly.description",
     "category": "GAME_ITEM",
     "description": "",
     "humanDescription": "",
@@ -79,7 +46,7 @@
   },
   {
     "name": "ticket",
-    "localizedName": "description",
+    "localizedName": "beeswarm.item.other.ticket.description",
     "category": "GAME_ITEM",
     "description": "",
     "humanDescription": "",
@@ -92,7 +59,7 @@
   },
   {
     "name": "magicbean",
-    "localizedName": "description",
+    "localizedName": "beeswarm.item.special.magicbean.magicbean.description",
     "category": "GAME_ITEM",
     "description": "",
     "humanDescription": "",
@@ -104,7 +71,7 @@
   },
   {
     "name": "nightbell",
-    "localizedName": "description",
+    "localizedName": "beeswarm.item.special.nightbell.nightbell.description",
     "category": "GAME_ITEM",
     "description": "",
     "humanDescription": "",
@@ -115,15 +82,15 @@
   },
   {
     "name": "honey",
-    "localizedName": "description",
+    "localizedName": "beeswarm.invoice.honey.localizedName",
     "category": "GAME_CURRENCY",
     "description": "",
     "humanDescription": "",
     "prices": {
-      "10000": 69,
-      "250000": 299,
-      "1000000": 799,
-      "5000000": 1699
+      "1000": 69,
+      "50000": 299,
+      "250000": 799,
+      "500000": 1489
     },
     "group": "CURRENCY"
   }

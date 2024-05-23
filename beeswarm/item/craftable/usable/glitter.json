@@ -2,8 +2,7 @@
   {
     "name": "glitter",
     "localizedName": "beeswarm.item.craftable.usable.glitter.glitter.localizedname",
-    "description": "",
-    "wordDescription": "beeswarm.item.craftable.usable.glitter.glitter.description",
+    "description": "beeswarm.item.craftable.usable.glitter.glitter.description",
     "duration": 600,
     "percent": 1.0,
     "cost": {
