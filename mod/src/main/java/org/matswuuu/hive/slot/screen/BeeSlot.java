@@ -87,8 +87,7 @@ public class BeeSlot extends GuiScreen {
 
         val items = inventoryManager.getItems(InventoryItem.Type.EGG,
                 InventoryItem.Type.JELLY, InventoryItem.Type.TREAT);
-        val itemLayout = (HorizontalLayout) new HorizontalLayout(10)
-                .setOriginAndAlign(Relative.TOP);
+        val itemLayout = (HorizontalLayout) new HorizontalLayout(10);
 
         for (val i : items)
             itemLayout.addChild(createItemRect(i, index));
@@ -131,7 +130,8 @@ public class BeeSlot extends GuiScreen {
     private AbstractElement createItemRect(InventoryItem item, int beeIndex) {
         val tooltipData = TooltipData.builder()
                 .title(item.getLocalizedName())
-                .linesArray("\uE001 §7использовать")
+                .linesArray(item.getDescription(), "\n", "beeswarm.inventory.use")
+                .autoSkip(400)
                 .build();
 
         val image = (Image) new Image("mcpatcher/cit/" + item.getName() + ".png")

@@ -3,7 +3,6 @@ package org.matswuuu.field;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import org.matswuuu.utils.AxisAlignedBB;
-import ru.cristalix.core.math.V3;
 
 import java.util.*;
 

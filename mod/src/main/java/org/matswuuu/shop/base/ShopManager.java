@@ -46,7 +46,7 @@ public class ShopManager implements InitializableManager {
             val price = data.readLong();
             val itemStack = data.readItem();
 
-            shop.addPreviewItem(index, localizedName, Utils.formatNumber(price), itemStack);
+            shop.addPreviewItem(index, localizedName, price, itemStack);
         }
 
         shop.openPreviewScreen();

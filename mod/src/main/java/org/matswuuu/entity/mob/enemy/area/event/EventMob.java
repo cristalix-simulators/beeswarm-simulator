@@ -4,14 +4,10 @@ import dev.xdark.clientapi.item.ItemStack;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
-import lombok.experimental.NonFinal;
 import lombok.val;
 import org.matswuuu.entity.mob.enemy.EnemyMob;
-import ru.cristalix.enginex.util.ModTransfer;
 import ru.cristalix.enginex.util.V3;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.UUID;
 
 @Getter

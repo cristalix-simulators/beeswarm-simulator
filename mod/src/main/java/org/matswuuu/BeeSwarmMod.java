@@ -7,11 +7,13 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.matswuuu.injection.ModuleManager;
 import org.matswuuu.utils.AdvancedModTransfer;
+import org.matswuuu.utils.line.Line;
+import org.matswuuu.utils.line.LineDrawer;
 import ru.cristalix.clientapi.JavaMod;
-import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.element.GuiScreen;
-import ru.cristalix.enginex.element.ItemRender3d;
-import ru.cristalix.enginex.element.Model3D;
+import ru.cristalix.enginex.util.Palette;
+import ru.cristalix.enginex.util.V3;
+
+import java.util.concurrent.TimeUnit;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE)
@@ -20,14 +22,13 @@ public class BeeSwarmMod extends JavaMod {
     boolean guideEnabled;
 
     @Override
-    public void onLoad() {
-    }
+    public void onLoad() {}
 
     @Override
     public void asyncOnLoad() {
         ParticleSystem.initialize();
 
-        val moduleManager = new ModuleManager();
+        val moduleManager = new ModuleManager(this);
         moduleManager.loadModules();
         moduleManager.initializeModules();
 

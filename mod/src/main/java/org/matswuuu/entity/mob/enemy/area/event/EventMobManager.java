@@ -6,7 +6,6 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.matswuuu.entity.mob.enemy.EnemyMobManager;
 import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.structure.WorldsManager;
 import org.matswuuu.utils.AdvancedModTransfer;
 import ru.cristalix.enginex.util.V3;
 

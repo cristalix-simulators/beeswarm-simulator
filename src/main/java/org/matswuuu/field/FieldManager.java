@@ -10,11 +10,13 @@ import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.matswuuu.event.field.UserIntersectFieldEvent;
 import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.utils.*;
@@ -155,7 +157,7 @@ public final class FieldManager implements InitializableManager, JsonDeserialize
     }
 
     @RepeatingTask(period = 20 * 3)
-    public class BlockUpdater extends BukkitRunnable {
+    public final class BlockUpdater extends BukkitRunnable {
 
         @Override
         public void run() {
@@ -167,13 +169,42 @@ public final class FieldManager implements InitializableManager, JsonDeserialize
     }
 
     @RepeatingTask(period = 20)
-    public class GooRemover extends BukkitRunnable {
+    public final class GooRemover extends BukkitRunnable {
 
         @Override
         public void run() {
             for (val field : fields.values())
                 for (val fb : field.getArea())
                     fb.removeGoo();
+        }
+
+    }
+
+    @RepeatingTask(period = 1)
+    @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+    public final class FieldIntersection extends BukkitRunnable {
+
+        Map<UUID, Field> intersected = new HashMap<>();
+
+        @Override
+        public void run() {
+            for (val player : Bukkit.getOnlinePlayers()) {
+                User user = player.getBungeePlayer();
+                val uuid = user.getUuid();
+
+                for (val field : fields.values()) {
+                    val isOnArea = field.getAabb().contains(player.getLocation());
+                    val intersects = intersected.get(uuid) != null;
+
+                    if (isOnArea && intersects) {
+                        new UserIntersectFieldEvent(user, field, true).callEvent();
+                        intersected.remove(uuid);
+                    } else if (!isOnArea && intersects) {
+                        new UserIntersectFieldEvent(user, field, false).callEvent();
+                        intersected.put(uuid, field);
+                    }
+                }
+            }
         }
 
     }

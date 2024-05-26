@@ -7,9 +7,9 @@ import java.util.Map;
 
 public class BoostAbility extends AbstractBoostAbility {
 
-    protected BoostAbility(String name, String localizedName,
+    protected BoostAbility(String name, String localizedName, String description,
                            AbilityType type, double duration, int max, Map<Stats, Double> buffs) {
-        super(name, localizedName, type, duration, max, buffs);
+        super(name, localizedName, description, type, duration, max, buffs);
     }
 
 }

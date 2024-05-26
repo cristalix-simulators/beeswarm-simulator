@@ -21,6 +21,7 @@ import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.hive.SlotManager;
 import org.matswuuu.shop.single.SingleShopManager;
+import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.world.WorldManager;
 import org.matswuuu.user.User;
@@ -40,6 +41,7 @@ public final class HiveSlotSingleShopManager implements InitializableManager, Js
 
     GsonManager gsonManager;
     WorldManager worldManager;
+    UserRepository userRepository;
     SingleShopManager singleShopManager;
     SlotManager slotManager;
 
@@ -102,7 +104,7 @@ public final class HiveSlotSingleShopManager implements InitializableManager, Js
             return;
         }
 
-        user.changeHoneyAmount(-price);
+        userRepository.changeHoneyAmount(user, -price);
         createSlot(user, amount);
     }
 

@@ -9,21 +9,27 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import net.minecraft.server.v1_12_R1.NBTTagCompound;
+import org.bukkit.Material;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemFlag;
+import org.bukkit.inventory.ItemStack;
 import org.matswuuu.event.item.UserEquipShopItemEvent;
 import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.item.AbstractItem;
-import org.matswuuu.item.shopitem.ShopItem;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.item.shopitem.AbstractShopItem;
+import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.world.WorldManager;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.annotations.GsonDeserializer;
+import ru.cristalix.core.i18n.I18n;
+import ru.cristalix.core.item.ItemModifier;
 import ru.cristalix.wada.Wada;
 
 import java.lang.reflect.Type;
@@ -48,11 +54,13 @@ public final class BaseShopManager implements InitializableManager, JsonDeserial
         List<BaseShop> gsonList = gsonManager.getGsonList("shop/shop.json");
         for (val shop : gsonList) {
             val shopName = shop.getName();
-            val items = itemManager.getItems(ShopItem.class).stream()
+            val items = itemManager.getItems(AbstractShopItem.class).stream()
                     .filter(i -> i.getShop().equals(shopName))
                     .collect(Collectors.toList());
 
-            shop.getItems().addAll(itemManager.sortItems(items));
+            val baseShopItemsData = itemManager.sortItems(items).stream()
+                    .map(AbstractShopItem::getBaseShopItemData).toList();
+            shop.getItems().addAll(baseShopItemsData);
             shops.put(shopName, shop);
         }
 
@@ -77,12 +85,12 @@ public final class BaseShopManager implements InitializableManager, JsonDeserial
 
         val outData = new AdvancedModTransfer().writeString(shop.getName());
 
-        for (val i : shop.getItems()) {
-            val abstractItem = (AbstractItem) i;
-            outData.writeInt(itemManager.getIndex(abstractItem))
-                    .writeString(abstractItem.getLocalizedName())
-                    .writeLong(i.getPrice())
-                    .writeItem(i.getItemStack());
+        for (val baseShopItemData : shop.getItems()) {
+            val item = itemManager.getItem(baseShopItemData.item());
+            outData.writeInt(shop.getItems().indexOf(baseShopItemData))
+                    .writeString(item.getLocalizedName())
+                    .writeLong(baseShopItemData.price())
+                    .writeItem(baseShopItemData.itemStack());
         }
 
         outData.send("bss:shop_preview_open", player);
@@ -93,8 +101,10 @@ public final class BaseShopManager implements InitializableManager, JsonDeserial
         val itemIndex = data.readInt();
         val childIndex = data.readInt();
 
-        val item = (AbstractShopItem) itemManager.getItem(itemIndex);
-        val purchased = user.getItems().containsKey(item);
+        val shop = shops.get(name);
+        val baseShopItemData = shop.getItems().get(itemIndex);
+        val item = itemManager.getItem(baseShopItemData.item());
+        val purchased = user.getItems().containsKey(item) && !shop.isMultiple();
 
         val outData = new AdvancedModTransfer()
                 .writeString(name)
@@ -102,7 +112,7 @@ public final class BaseShopManager implements InitializableManager, JsonDeserial
                 .writeString(item.getDescription())
                 .writeBoolean(purchased);
 
-        for (val e : item.getShopCost().entrySet())
+        for (val e : baseShopItemData.shopCost().entrySet())
             outData.writeString(e.getKey())
                     .writeInt(e.getValue());
 
@@ -114,8 +124,10 @@ public final class BaseShopManager implements InitializableManager, JsonDeserial
         val itemIndex = data.readInt();
         val childIndex = data.readInt();
 
-        val item = itemManager.getItem(itemIndex);
-        val purchased = user.getItems().containsKey(item);
+        val shop = shops.get(name);
+        val baseShopItemData = shop.getItems().get(itemIndex);
+        val item = itemManager.getItem(baseShopItemData.item());
+        val purchased = user.getItems().containsKey(item) && !shop.isMultiple();
 
         new AdvancedModTransfer()
                 .writeString(name)
@@ -125,13 +137,16 @@ public final class BaseShopManager implements InitializableManager, JsonDeserial
     }
 
     public void buy(User user, AdvancedModTransfer data) {
+        val name = data.readString();
+        val shop = shops.get(name);
         val index = data.readInt();
-        val shopItem = (AbstractShopItem) itemManager.getItem(index);
-        val price = shopItem.getPrice();
-        val shopCost = shopItem.getShopCost();
+        val baseShopData = shop.getItems().get(index);
+        val price = baseShopData.price();
+        val item = itemManager.getItem(baseShopData.item());
+        val shopCost = baseShopData.shopCost();
         val items = user.getItems();
 
-        if (items.containsKey(shopItem)) {
+        if (items.containsKey(item) && item instanceof AbstractShopItem shopItem) {
             new UserEquipShopItemEvent(user, shopItem).callEvent();
 
             MessageUtil.sendMessage(user, "beeswarm.shop.playerquipeditem");
@@ -144,10 +159,10 @@ public final class BaseShopManager implements InitializableManager, JsonDeserial
         }
 
         for (val entry : shopCost.entrySet()) {
-            val item = itemManager.getItem(entry.getKey());
+            val i = itemManager.getItem(entry.getKey());
             val amount = entry.getValue();
 
-            if (!items.containsKey(item) || (items.get(item) < amount)) {
+            if (!items.containsKey(i) || (items.get(i) < amount)) {
                 MessageUtil.sendMessage(user, "beeswarm.singleshop.notenoughitems");
                 return;
             }
@@ -159,9 +174,10 @@ public final class BaseShopManager implements InitializableManager, JsonDeserial
         for (val e : shopCost.entrySet())
             userRepository.changeItemAmount(user, itemManager.getItem(e.getKey()), e.getValue());
 
-        user.getItems().put(shopItem, 1);
+        userRepository.changeItemAmount(user, item, 1);
 
-        new UserEquipShopItemEvent(user, shopItem).callEvent();
+        if (item instanceof AbstractShopItem shopItem)
+            new UserEquipShopItemEvent(user, shopItem).callEvent();
     }
 
     @Override
@@ -172,10 +188,32 @@ public final class BaseShopManager implements InitializableManager, JsonDeserial
         val name = jsonObject.get("name").getAsString();
         val localizedName = jsonObject.get("localizedName").getAsString();
         val uuid = UUID.fromString(jsonObject.get("uuid").getAsString());
+        val multiple = jsonObject.has("multiple") && jsonObject.get("multiple").getAsBoolean();
         val location = worldManager.getLocation(name);
         val beesRequired = worldManager.getWorldData(location.getWorld()).beesRequired();
 
-        val shop = new BaseShop(name, localizedName, beesRequired);
+        val shop = new BaseShop(name, localizedName, beesRequired, multiple);
+
+        if (jsonObject.has("items")) {
+            val items = shop.getItems();
+            for (val j : jsonObject.get("items").getAsJsonArray()) {
+                val obj = j.getAsJsonObject();
+
+                val item = obj.get("name").getAsString();
+                val nbt = new NBTTagCompound();
+                nbt.setString("beeswarm", name);
+
+                val itemStack = ItemModifier.modifier(new ItemStack(Material.STONE))
+                        .nbt(nbt)
+                        .name(localizedName)
+                        .addFlags(ItemFlag.values())
+                        .get();
+                val price = obj.has("price") ? jsonObject.get("price").getAsLong() : 0;
+                val shopCost = GsonUtility.getItemMap(obj.get("shopCost"));
+
+                items.add(new BaseShopItemData(item, itemStack, price, shopCost));
+            }
+        }
 
         val npcModule = Wada.get().getFlexibleNPCManager();
         val npc = npcModule.npcBuilder()

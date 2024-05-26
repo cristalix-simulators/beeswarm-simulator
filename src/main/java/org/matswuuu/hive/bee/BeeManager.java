@@ -15,6 +15,7 @@ import org.matswuuu.hive.bee.ability.AbstractAbility;
 import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.item.base.treat.Treat;
+import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import org.matswuuu.world.WorldManager;
 import org.matswuuu.user.UserManager;
@@ -38,6 +39,7 @@ public final class BeeManager implements InitializableManager, JsonDeserializer<
     @Getter
     TreeMap<Long, Integer> bondPerLevel = new TreeMap<>();
     GsonManager gsonManager;
+    UserRepository userRepository;
     WorldManager worldManager;
     UserManager userManager;
     FieldManager fieldManager;
@@ -95,11 +97,20 @@ public final class BeeManager implements InitializableManager, JsonDeserializer<
     public void feed(User user, Bee bee, Treat treat, int amount) {
         val favoriteTreats = bee.getColor().getFavoriteTreats();
 
-        if (treat.getName().equals("star_treat"))
-            bee.setGifted(true);
+        if (treat.getName().equals("star_treat")) giftBee(user, bee, true);
 
         long bond = favoriteTreats.contains(treat.getName()) ? 50 : treat.getBond();
         increaseBond(user, bee, bond * amount);
+    }
+
+    public void giftBee(User user, Bee bee, boolean gifted) {
+        if (bee.isGifted() == gifted) return;
+        val similar = user.getBees().values().stream()
+                .anyMatch(b -> b.getName().equals(bee.getName()) && b.isGifted() == gifted);
+        if (similar) return;
+
+        bee.setGifted(gifted);
+        userRepository.changeStats(user, bee.getGiftedBonus(), gifted ? 1 : -1);
     }
 
     public void increaseBond(User user, Bee bee, long b) {
@@ -143,7 +154,7 @@ public final class BeeManager implements InitializableManager, JsonDeserializer<
 
     private void gather(User user, Bee bee, FlowerBlock fb) {
         val pollen = bee.getGatherAmount() * user.getStats().get(Stats.BEE_POLLEN);
-        userManager.addPollen(user, fb, pollen);
+        userManager.collectPollen(user, fb, pollen);
     }
 
     public long countBees(User user) {
@@ -159,10 +170,8 @@ public final class BeeManager implements InitializableManager, JsonDeserializer<
 
         val name = jsonObject.get("name").getAsString();
         val localizedName = jsonObject.get("localizedName").getAsString();
-        val color = Bee.Color.valueOf(
-                jsonObject.get("color").getAsString());
-        val rarity = Bee.Rarity.valueOf(
-                jsonObject.get("rarity").getAsString());
+        val color = Bee.Color.valueOf(jsonObject.get("color").getAsString());
+        val rarity = Bee.Rarity.valueOf(jsonObject.get("rarity").getAsString());
         val gatherAmount = jsonObject.get("gatherAmount").getAsInt();
         val productionAmount = jsonObject.get("productionAmount").getAsInt();
         val damage = jsonObject.get("damage").getAsInt();

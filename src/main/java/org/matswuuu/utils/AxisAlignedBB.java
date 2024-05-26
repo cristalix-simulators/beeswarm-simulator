@@ -1,14 +1,12 @@
 package org.matswuuu.utils;
 
 import lombok.AccessLevel;
-import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.block.Block;
 import ru.cristalix.core.build.models.Box;
-import ru.cristalix.core.build.models.IZone;
 import ru.cristalix.core.math.V3;
 
 @FieldDefaults(level = AccessLevel.PRIVATE)

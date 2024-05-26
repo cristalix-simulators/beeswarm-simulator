@@ -28,7 +28,7 @@ import java.lang.reflect.Type;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
-public class BeamStormManager implements Manager, JsonDeserializer<BeamStorm> {
+public final class BeamStormManager implements Manager, JsonDeserializer<BeamStorm> {
 
     BeeSwarmPlugin beeSwarm;
     UserManager userManager;
@@ -57,7 +57,7 @@ public class BeamStormManager implements Manager, JsonDeserializer<BeamStorm> {
         for (int i = 0; i < amount; i++) {
             val fb = field.getRandomFlowerBlock();
 
-            userManager.addPollen(user, fb, 10);
+            userManager.collectPollen(user, fb, 10);
 
             outData.writeInt(fb.getX())
                     .writeInt(fb.getY())
@@ -74,8 +74,9 @@ public class BeamStormManager implements Manager, JsonDeserializer<BeamStorm> {
 
         val name = jsonObject.get("name").getAsString();
         val localizedName = jsonObject.get("localizedName").getAsString();
+        val description = jsonObject.get("description").getAsString();
 
-        return new BeamStorm(name, localizedName);
+        return new BeamStorm(name, localizedName, description);
     }
 
 }

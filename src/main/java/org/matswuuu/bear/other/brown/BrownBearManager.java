@@ -16,6 +16,7 @@ import org.matswuuu.bear.quest.Quest;
 import org.matswuuu.bear.quest.QuestManager;
 import org.matswuuu.field.Field;
 import org.matswuuu.field.FieldManager;
+import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.user.User;
@@ -37,6 +38,7 @@ public class BrownBearManager implements InitializableManager, JsonDeserializer<
     FieldManager fieldManager;
     QuestManager questManager;
     BearManager bearManager;
+    BeeManager beeManager;
 
     @NonFinal
     BrownBear bear;
@@ -52,7 +54,7 @@ public class BrownBearManager implements InitializableManager, JsonDeserializer<
         val min = 1_000;
         val max = 1_000_000_000_000L;
 
-        return min + ((max - min) * Math.pow((double) questsCompleted / 800, 4));
+        return Math.floor(min + ((max - min) * Math.pow((double) questsCompleted / 800, 4)));
     }
 
     private Quest getQuest(User user) {
@@ -76,10 +78,7 @@ public class BrownBearManager implements InitializableManager, JsonDeserializer<
             put(COLLECT_ANY_POLLEN_FROM_FIELD, new HashMap<>());
         }};
 
-        val amount = user.getBees().values().stream()
-                .filter(Objects::nonNull)
-                .count();
-
+        val amount = beeManager.countBees(user);
         val fieldsAmount = pattern.getKey();
         for (int i = 0; i < fieldsAmount; i++) {
             val field = fieldManager.getRandomField(amount);

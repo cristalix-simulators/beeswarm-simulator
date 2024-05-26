@@ -4,11 +4,9 @@ import dev.xdark.clientapi.entity.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
-import org.matswuuu.entity.AbstractEntity;
 import org.matswuuu.entity.EntityManager;
 import org.matswuuu.entity.EntityUtil;
 import org.matswuuu.entity.mob.enemy.EnemyMob;
-import org.matswuuu.entity.token.Token;
 import org.matswuuu.entity.token.TokenManager;
 import org.matswuuu.hive.bee.ability.Ability;
 import org.matswuuu.injection.InitializableManager;
@@ -16,7 +14,6 @@ import org.matswuuu.structure.WorldsManager;
 import org.matswuuu.hive.slot.SlotManager;
 import org.matswuuu.utils.AdvancedModTransfer;
 import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.util.ModTransfer;
 import ru.cristalix.enginex.util.V3;
 
 import java.util.*;
@@ -70,14 +67,12 @@ public final class BeeManager implements InitializableManager {
             else if (!targetMobs.isEmpty()) attackMob(bee);
             else if (token != null) {
                 if (bee.moveTo(token.getEntityV3())) {
-                    if (!token.isAlive()) {
-                        token.setTimeCreated(System.currentTimeMillis());
-                        entityManager.addEntity(token);
-                    }
-                    else if (token.isCollected()) tokens.remove(bee);
+                    tokens.remove(bee);
+
+                    token.setTimeCreated(System.currentTimeMillis());
+                    entityManager.addEntity(token);
                 }
-            }
-            else if (bee.getGatheringBlock() != null) gather(bee);
+            } else if (bee.getGatheringBlock() != null) gather(bee);
             else bee.followPlayer(bees.get(bee));
         });
         bee.onEntityDie(e -> {

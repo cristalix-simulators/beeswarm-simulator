@@ -1,7 +1,8 @@
 [
   {
     "name": "pollenMark",
-    "localizedName": "пыльцевая метка",
+    "localizedName": "beeswarm.bee.ability.pollenmark.localizedname",
+    "description": "beeswarm.bee.ability.description.localizedname",
     "duration": 7
   }
 ]

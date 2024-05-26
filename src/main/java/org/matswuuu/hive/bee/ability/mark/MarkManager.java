@@ -16,8 +16,10 @@ import org.matswuuu.injection.Manager;
 import org.matswuuu.event.token.UserCollectTokenEvent;
 import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.user.Stats;
+import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.annotations.GsonDeserializer;
 import org.matswuuu.utils.annotations.RepeatingTask;
+import ru.cristalix.core.i18n.I18n;
 import ru.cristalix.wada.Wada;
 import ru.cristalix.wada.module.zone.IQuadZone;
 import ru.cristalix.wada.module.zone.QuadZone;
@@ -28,30 +30,52 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
+@RepeatingTask(period = 20)
 @GsonDeserializer(clazz = Mark.class, files = {"mark"})
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
-public final class MarkManager implements Manager, JsonDeserializer<Mark> {
+public final class MarkManager extends BukkitRunnable implements Manager, JsonDeserializer<Mark> {
 
     Map<UUID, Map<IQuadZone, Double>> active = new HashMap<>();
+    UserRepository userRepository;
     BeeManager beeManager;
+
+    @Override
+    public void run() {
+        val zoneManager = Wada.get().getZoneManager();
+        val current = System.currentTimeMillis();
+
+        val iterator = active.entrySet().iterator();
+        while (iterator.hasNext()) {
+            val map = iterator.next().getValue();
+            val iterator1 = map.entrySet().iterator();
+
+            while (iterator1.hasNext()) {
+                val entry = iterator1.next();
+                if (entry.getValue() > current) continue;
+
+                iterator1.remove();
+                zoneManager.removeZone(entry.getKey());
+            }
+
+            if (map.isEmpty()) iterator.remove();
+        }
+    }
 
     @EventHandler
     public void onPlayerCollectToken(UserCollectTokenEvent event) {
         if (!(event.getToken() instanceof Mark mark)) return;
 
         val user = event.getUser();
-        val loc = event.getFlowerBlock().getBlock().getLocation();
-
+        val loc = event.getFlowerBlock().getBlock().getLocation().clone().add(0, 1, 0);
         val zone = QuadZone.builder()
                 .location(loc)
                 .whoCanView(user.getPlayer())
                 .color(Color.WHITE)
-                .size(3.5)
-                .onCollisionStateChange((_, state) -> {
-                    user.changeStats(Stats.POLLEN, state ? 0.5 : -0.5);
-                })
+                .size(4.5)
+                .onCollisionStateChange((_, state) ->
+                        userRepository.changeStats(user, Stats.POLLEN, state ? 0.5 : -0.5))
                 .build();
         Wada.get().getZoneManager().addZone(zone);
 
@@ -84,35 +108,10 @@ public final class MarkManager implements Manager, JsonDeserializer<Mark> {
 
         val name = jsonObject.get("name").getAsString();
         val localizedName = jsonObject.get("localizedName").getAsString();
+        val description = I18n.of(jsonObject.get("description").getAsString(), "50%");
         val duration = jsonObject.get("duration").getAsDouble();
 
-        return new Mark(name, localizedName, duration);
-    }
-
-    @RepeatingTask(period = 20)
-    public class Timer extends BukkitRunnable {
-
-        @Override
-        public void run() {
-            val zoneManager = Wada.get().getZoneManager();
-            val current = System.currentTimeMillis();
-
-            val iterator = active.entrySet().iterator();
-            while (iterator.hasNext()) {
-                val map = iterator.next().getValue();
-                val iterator1 = map.entrySet().iterator();
-
-                while (iterator1.hasNext()) {
-                    val entry = iterator1.next();
-                    if (entry.getValue() > current) continue;
-
-                    iterator1.remove();
-                    zoneManager.removeZone(entry.getKey());
-                }
-
-                if (map.isEmpty()) iterator.remove();
-            }
-        }
+        return new Mark(name, localizedName, description, duration);
     }
 
 }

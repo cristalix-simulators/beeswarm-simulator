@@ -8,7 +8,6 @@ import dev.xdark.clientapi.nbt.NBTTagString;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import lombok.experimental.NonFinal;
 import lombok.val;
 import org.matswuuu.entity.EntityManager;
 import org.matswuuu.hive.bee.BeeManager;

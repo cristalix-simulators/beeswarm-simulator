@@ -1,10 +1,7 @@
 package org.matswuuu.mob.enemymob.areamob;
 
-import org.bukkit.Location;
 import org.matswuuu.utils.AxisAlignedBB;
 import org.matswuuu.utils.ProbabilityMap;
-
-import java.util.List;
 
 public final class FieldMob extends AreaMob {
 

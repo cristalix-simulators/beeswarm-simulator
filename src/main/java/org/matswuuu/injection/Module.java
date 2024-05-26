@@ -11,10 +11,12 @@ import org.matswuuu.BeeSwarmPlugin;
 public class Module extends AbstractModule {
 
     BeeSwarmPlugin beeSwarm;
+    GuiceInjector injector;
 
     @Override
     protected void configure() {
         bind(BeeSwarmPlugin.class).toInstance(beeSwarm);
+        bind(GuiceInjector.class).toInstance(injector);
         bind(GsonManager.class).toInstance(new GsonManager());
     }
 

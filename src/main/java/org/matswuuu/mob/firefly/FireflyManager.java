@@ -99,7 +99,7 @@ public class FireflyManager implements InitializableManager {
 
         val mid = fieldManager.getMid(currentField).getBlock();
         val radius = (int) Math.sqrt(currentField.getArea().size());
-        val blocks = Utils.getRelativeBlocks(mid, radius, 1);
+        val blocks = Utils.getRelativeBlocks(mid, radius, 1, true, true, true);
 
         val outData = new AdvancedModTransfer().writeUUID(uuid);
         for (val b : blocks)

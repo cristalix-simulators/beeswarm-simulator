@@ -14,7 +14,7 @@ import java.util.concurrent.TimeUnit;
 
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class GuideStartCommand extends AbstractCommand {
+public final class GuideStartCommand extends AbstractCommand {
 
     GuideManager guideManager;
 
@@ -32,4 +32,5 @@ public class GuideStartCommand extends AbstractCommand {
 
         return false;
     }
+
 }

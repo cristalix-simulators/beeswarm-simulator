@@ -1,10 +1,9 @@
 package org.matswuuu.invoice.element;
 
-import lombok.val;
+import org.matswuuu.utils.AdvancedModTransfer;
+import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.V3;
-
-import java.util.Map;
 
 public class SmallInvoiceElement extends AbstractInvoiceElement {
 
@@ -13,8 +12,16 @@ public class SmallInvoiceElement extends AbstractInvoiceElement {
 
         buyButton.setText(price + "\uE03B")
                 .setSize(new V3(120, 40))
-                .setPos(new V3(-20, -20))
+                .setPos(new V3(0, -20))
                 .setOriginAndAlign(Relative.BOTTOM);
+        buyButton.onLeftClick(e -> {
+            Enginex.getCurrentScreen().close();
+
+            new AdvancedModTransfer()
+                    .writeString(name)
+                    .writeInt(1)
+                    .send("bss:donate");
+        });
 
         setSize(new V3(215, 200));
     }

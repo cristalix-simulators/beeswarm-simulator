@@ -1,20 +1,45 @@
 package org.matswuuu.structures;
 
 import com.google.inject.Inject;
+import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.entity.Player;
-import org.matswuuu.event.structure.UserPressStructureEvent;
-import org.matswuuu.injection.Manager;
+import org.matswuuu.injection.GuiceInjector;
+import org.matswuuu.injection.InitializableManager;
+import org.matswuuu.user.CooldownManager;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.MessageUtil;
 import ru.cristalix.wada.Wada;
 
 import javax.inject.Singleton;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Objects;
 
 @Singleton
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
-public class StructureManager implements Manager {
+public class StructureManager implements InitializableManager {
+
+    Map<Class<? extends Structure>, StructureExecutor<Structure>> executors = new HashMap<>();
+    GuiceInjector guiceInjector;
+    CooldownManager cooldownManager;
+
+    @SuppressWarnings("unchecked")
+    @Override
+    public void initialize() {
+        for (val executor : guiceInjector.getInstances(StructureExecutor.class)) {
+            val annotation = executor.getClass().getAnnotation(RequiredStructure.class);
+            Objects.requireNonNull(annotation, "Missing required @RequiredStructure annotation");
+
+            val clazz = annotation.clazz();
+            if (executors.containsKey(clazz)) throw new RuntimeException(STR."Duplicate executor for class \{clazz}");
+
+            executors.put(clazz, executor);
+        }
+    }
 
     public void createStructure(Structure structure) {
         val localizedName = structure.getLocalizedName();
@@ -45,16 +70,16 @@ public class StructureManager implements Manager {
 
     private void playerPressStructure(Player player, Structure structure) {
         User user = player.getBungeePlayer();
+        val id = structure.getId();
 
-        val time = user.getCooldowns().get(structure.getUuid());
-        if (time != null) {
-            if (time > System.currentTimeMillis() - structure.getCooldown()) {
-                MessageUtil.sendMessage(user, "beeswarm.command.cooldown");
-                return;
-            }
+        if (cooldownManager.isOnCooldown(user, id)) {
+            MessageUtil.sendMessage(user, "beeswarm.command.cooldown");
+            return;
         }
 
-        new UserPressStructureEvent(user, structure).callEvent();
+        val executor = executors.get(structure.getClass());
+        val success = executor.execute(user, structure);
+        if (success) cooldownManager.cooldown(user, id, structure.getCooldown(), true);
     }
 
 }

@@ -28,7 +28,9 @@ public class EffectsManager implements InitializableManager {
         val duration = data.readDouble();
 
         if (effects.containsKey(name)) {
-            hud.update(effects.get(name));
+            val container = effects.get(name);
+            container.setAmount(amount);
+            hud.update(container);
         } else {
             val container = hud.add(name, texture, amount, duration);
             effects.put(name, container);

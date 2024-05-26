@@ -280,14 +280,13 @@ public class AdvancedModTransfer {
         return this;
     }
 
-    public Collection<String> readStringCollection() {
+    public <T extends Collection<String>> T readStringCollection(T collection) {
         var length = readInt();
-        var set = new HashSet<String>();
 
         for (int i = 0; i < length; i++)
-            set.add(readString());
+            collection.add(readString());
 
-        return set;
+        return collection;
     }
 
     public AdvancedModTransfer writeMap(Map<Object, Object> map) {

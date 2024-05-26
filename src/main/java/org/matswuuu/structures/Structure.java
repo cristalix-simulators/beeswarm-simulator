@@ -4,14 +4,13 @@ import lombok.*;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.Location;
 
-import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public abstract class Structure {
 
-    UUID uuid = UUID.randomUUID();
+    String id;
     String localizedName;
     Location location;
     long cooldown;
@@ -19,14 +18,19 @@ public abstract class Structure {
     String information;
     String dialogueText;
 
-    protected Structure(String localizedName, Location location, long cooldown, TimeUnit timeUnit,
+    protected Structure(String id, String localizedName, Location location, long cooldown, TimeUnit timeUnit,
                         BaseAnswer answer, String information, String dialogueText) {
+        this.id = id;
         this.localizedName = localizedName;
         this.location = location;
         this.cooldown = timeUnit.toMillis(cooldown);
         this.answer = answer;
         this.information = information;
         this.dialogueText = dialogueText;
+    }
+
+    protected Structure(String id, String localizedName, Location location, BaseAnswer answer, String information, String dialogueText) {
+        this(id, localizedName, location, 3, TimeUnit.SECONDS, answer, information, dialogueText);
     }
 
     @Getter

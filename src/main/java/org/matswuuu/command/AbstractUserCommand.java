@@ -1,6 +1,7 @@
 package org.matswuuu.command;
 
 import lombok.val;
+import net.md_5.bungee.api.chat.TranslatableComponent;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.matswuuu.user.User;
@@ -30,13 +31,15 @@ public abstract class AbstractUserCommand extends AbstractCommand {
     @Override
     public boolean execute(CommandSender commandSender, String[] args) {
         if (args.length == 0) {
-            commandSender.sendMessage("beeswarm.command.playernotfound");
+            val component = new TranslatableComponent("beeswarm.command.playernotfound");
+            commandSender.sendMessage(component);
             return false;
         }
 
         val player = Bukkit.getPlayerExact(args[0]);
         if (player == null) {
-            commandSender.sendMessage("beeswarm.command.playernotfound");
+            val component = new TranslatableComponent("beeswarm.command.playernotfound");
+            commandSender.sendMessage(component);
             return false;
         }
 

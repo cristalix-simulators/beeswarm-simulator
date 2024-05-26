@@ -4,18 +4,16 @@ import com.google.gson.*;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
+import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import org.bukkit.event.EventHandler;
-import org.matswuuu.event.invoice.UserDonateEvent;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.user.User;
 import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.annotations.GsonDeserializer;
-import ru.cristalix.core.invoice.TransactionCategory;
 
 import java.lang.reflect.Type;
 import java.util.*;
@@ -26,6 +24,7 @@ import java.util.*;
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
 public final class EggManager implements InitializableManager, JsonDeserializer<Egg>{
 
+    @Getter
     Map<Bee.Rarity, List<JsonElement>> beeTypes = new HashMap<>();
     BeeManager beeManager;
 
@@ -61,13 +60,10 @@ public final class EggManager implements InitializableManager, JsonDeserializer<
         return getRandomJsonType(egg.getRarity());
     }
 
-    private JsonElement getJsonType(String beeType) {
-        for (val v : beeTypes.values()) {
-            for (val t : v) {
-                if (t.getAsJsonObject().get("name").getAsString().equals(beeType))
-                    return t;
-            }
-        }
+    public JsonElement getJsonType(String beeType) {
+        for (val v : beeTypes.values())
+            for (val t : v)
+                if (t.getAsJsonObject().get("name").getAsString().equals(beeType)) return t;
 
         throw new RuntimeException(STR."no types found for \{beeType}");
     }
@@ -94,27 +90,9 @@ public final class EggManager implements InitializableManager, JsonDeserializer<
     public void transform(Bee.Rarity rarity, User user, int index, Bee bee, boolean gifted) {
         val json = getRandomJsonType(rarity);
         val newBee = beeManager.createBee(user, index, json);
-        newBee.setGifted(gifted);
+        beeManager.giftBee(user, bee, gifted);
 
         beeManager.increaseBond(user, newBee, bee.getBond());
-    }
-
-    @EventHandler
-    public void onUserDonate(UserDonateEvent event) {
-        if (event.getCategory() != TransactionCategory.PET) return;
-
-        val user = event.getUser();
-        val name = event.getName();
-
-        // todo: add to the description: if user doesnt have any
-        //  empty slots replace bee in the first slot
-        val index = user.getBees().entrySet().stream()
-                .filter(Objects::nonNull)
-                .map(Map.Entry::getKey)
-                .findFirst()
-                .orElse(0);
-
-        hatch(name, user, index, 0);
     }
 
     @Override

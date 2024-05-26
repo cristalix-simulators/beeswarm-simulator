@@ -72,7 +72,7 @@ public class ToolManager implements InitializableManager, JsonDeserializer<Tool>
             val multiplier = color == fb.getColor() ? 2 : 1;
 
             fb.decrease();
-            userManager.addPollen(user, fb, multiplier * pollen *
+            userManager.collectPollen(user, fb, multiplier * pollen *
                     user.getStats().get(Stats.TOOL_POLLEN));
         }
     }

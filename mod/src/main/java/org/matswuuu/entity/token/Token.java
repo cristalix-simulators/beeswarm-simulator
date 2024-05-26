@@ -5,7 +5,6 @@ import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import org.matswuuu.entity.AbstractEntity;
-import org.matswuuu.utils.AdvancedModTransfer;
 
 import java.util.UUID;
 
@@ -45,11 +44,13 @@ public class Token extends AbstractEntity {
     }
 
     public void rotate() {
+        if (!alive) return;
+
         var yaw = entity.getPrevRotationYaw() + 5;
         if (yaw > 360) yaw = 0;
 
         entity.setYaw(yaw);
-        entity.teleport(x, y + 1 + Math.sin(animationStep / 3) * 0.2, z);
+        entity.teleport(x, y + Math.sin(animationStep / 3) * 0.2, z);
 
         if (animationStep >= Math.PI * Math.PI * 2) animationStep = 1;
         else animationStep += 0.01;

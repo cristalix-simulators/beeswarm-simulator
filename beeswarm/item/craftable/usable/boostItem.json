@@ -49,7 +49,7 @@
       "royal_jelly": 10
     },
     "buffs": {
-      "MOVE_SPEED": 0.1
+      "MOVE_SPEED": 1
     }
   },
   {
@@ -124,7 +124,7 @@
       "INSTANT_CONVERSION": 0.12,
       "SUPER_CRITICAL_CHANCE": 0.01,
       "CRITICAL_CHANCE": 0.06,
-      "MOVE_SPEED": 2.00
+      "MOVE_SPEED": 2
     },
     "stop": ["red_extract", "blue_extract", "glue", "enzyme", "oil", "tropical_drink", "purple_potion"]
   }

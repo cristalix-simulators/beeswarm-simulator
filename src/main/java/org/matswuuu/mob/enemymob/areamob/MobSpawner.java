@@ -1,7 +1,6 @@
 package org.matswuuu.mob.enemymob.areamob;
 
 import lombok.val;
-import net.minecraft.server.v1_12_R1.AxisAlignedBB;
 import org.bukkit.Bukkit;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.event.mob.UserEnemyMobDespawnEvent;

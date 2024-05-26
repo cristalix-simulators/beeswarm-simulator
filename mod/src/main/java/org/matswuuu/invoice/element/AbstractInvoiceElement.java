@@ -11,8 +11,6 @@ import ru.cristalix.enginex.util.Palette;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.V3;
 
-import java.util.Map;
-
 @Getter
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
 public abstract class AbstractInvoiceElement extends CarvedRectangle {

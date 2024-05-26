@@ -5,7 +5,6 @@ import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.event.HandlerList;
 import org.matswuuu.event.UserEvent;
-import org.matswuuu.field.FlowerBlock;
 import org.matswuuu.user.User;
 import ru.cristalix.core.invoice.TransactionCategory;
 

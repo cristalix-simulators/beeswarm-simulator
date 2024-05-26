@@ -4,7 +4,9 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import org.matswuuu.entity.EntityManager;
 import org.matswuuu.hive.bee.BeeManager;
+import org.matswuuu.hive.bee.ability.Ability;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.line.Line;
@@ -19,7 +21,7 @@ import java.util.concurrent.TimeUnit;
 @RequiredArgsConstructor
 public final class TokenLinkManager implements InitializableManager {
 
-    BeeManager beeManager;
+    EntityManager entityManager;
 
     @Override
     public void initialize() {
@@ -27,13 +29,14 @@ public final class TokenLinkManager implements InitializableManager {
     }
 
     private void tokenLink(AdvancedModTransfer data) {
-        val point1 = new V3(data.readInt() + 0.5, data.readInt(), data.readInt());
+        val point1 = new V3(data.readInt(), data.readInt() + 0.5, data.readInt());
 
-        for (val t : new HashSet<>(beeManager.getTokens().values())) {
-            val line = new Line(point1, t.getEntityV3(), 3, Palette.WHITE.getColor(), 15, TimeUnit.MILLISECONDS);
-            t.collisionStateChange(true);
-
+        for (val t : entityManager.getEntities(Ability.class)) {
+            val line = new Line(point1, t.getEntityV3().add(0, 1, 0), 3,
+                    Palette.WHITE.getColor(), 500, TimeUnit.MILLISECONDS);
             LineDrawer.add(line);
+
+            t.collisionStateChange(true);
         }
     }
 

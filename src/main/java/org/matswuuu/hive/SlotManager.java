@@ -18,6 +18,8 @@ import org.bukkit.inventory.ItemStack;
 import org.matswuuu.bear.quest.Quest;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.hive.bee.Bee;
+import org.matswuuu.item.base.egg.CertainEgg;
+import org.matswuuu.item.base.egg.CertainEggManager;
 import org.matswuuu.item.base.jelly.Jelly;
 import org.matswuuu.world.WorldManager;
 import org.matswuuu.user.UserManager;
@@ -48,6 +50,7 @@ public final class SlotManager implements InitializableManager {
     ItemManager itemManager;
     BeeManager beeManager;
     EggManager eggManager;
+    CertainEggManager certainEggManager;
 
     @Override
     public void initialize() {
@@ -127,6 +130,9 @@ public final class SlotManager implements InitializableManager {
         } else if (item instanceof Egg egg) {
             if (bee == null) eggManager.hatch(egg, user, index);
             else eggManager.transform(egg, user, index, bee);
+        } else if (item instanceof CertainEgg egg) {
+            if (bee == null) certainEggManager.hatch(egg, user, index);
+            else certainEggManager.transform(egg, user, index, bee);
         } else if (item instanceof Jelly jelly) {
             userManager.complete(user, Quest.Requirement.FEED_TREAT_TO_BEE,
                     Map.of(itemName, (double) amount));

@@ -11,12 +11,15 @@ import java.util.concurrent.TimeUnit;
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
 public abstract class AbstractAbility extends AbstractToken {
 
+    String description;
     String localizedName;
     AbilityType type;
     double duration;
 
-    public AbstractAbility(String name, String localizedName, AbilityType type, double duration) {
+    public AbstractAbility(String name, String description, String localizedName,
+                           AbilityType type, double duration) {
         super(name, 15, TimeUnit.SECONDS);
+        this.description = description;
         this.localizedName = localizedName;
         this.type = type;
         this.duration = duration;

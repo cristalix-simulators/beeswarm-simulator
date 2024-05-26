@@ -15,7 +15,6 @@ import org.matswuuu.event.mob.EnemyMobKillUserEvent;
 import org.matswuuu.event.mob.UserDefeatEnemyMobEvent;
 import org.matswuuu.event.mob.UserEnemyMobDespawnEvent;
 import org.matswuuu.event.mob.UserEnemyMobSpawnEvent;
-import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.mob.enemymob.EnemyMob;
@@ -93,7 +92,7 @@ public class AreaMobManager implements Manager {
 
         fieldMob.setAlive(false);
         val user = event.getUser();
-        user.changeHoneyAmount(fieldMob.getHoneyReward());
+        userRepository.changeHoneyAmount(user, fieldMob.getHoneyReward());
 
         val rewards = new HashSet<EnemyMob.ItemReward>();
         val itemReward = fieldMob.getItemReward();

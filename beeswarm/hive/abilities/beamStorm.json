@@ -1,6 +1,7 @@
 [
   {
     "name": "beamStorm",
-    "localizedName": "beeswarm.bee.ability.beamstorm.localizedname"
+    "localizedName": "beeswarm.bee.ability.beamstorm.localizedname",
+    "description": "beeswarm.bee.ability.beamstorm.description"
   }
 ]

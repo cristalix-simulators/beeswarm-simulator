@@ -10,20 +10,20 @@ import lombok.extern.slf4j.Slf4j;
 import lombok.val;
 import net.md_5.bungee.api.chat.TranslatableComponent;
 import org.bukkit.Bukkit;
-import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.event.DayTimeChangeEvent;
 import org.matswuuu.event.mob.EventMobDefeatedEvent;
 import org.matswuuu.event.token.UserCollectTokenEvent;
 import org.matswuuu.field.FieldManager;
-import org.matswuuu.mob.enemymob.EnemyMobManager;
 import org.matswuuu.mob.enemymob.areamob.event.EventMobManager;
 import org.matswuuu.token.TokenManager;
+import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.AxisAlignedBB;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.world.WorldManager;
+import ru.cristalix.core.i18n.I18n;
 
 import java.util.*;
 
@@ -35,6 +35,7 @@ public class RogueViciousBeeManager implements InitializableManager {
 
     Map<String, int[]> reward = new HashMap<>();
     WorldManager worldManager;
+    UserRepository userRepository;
     FieldManager fieldManager;
     EventMobManager eventMobManager;
     TokenManager tokenManager;
@@ -58,7 +59,8 @@ public class RogueViciousBeeManager implements InitializableManager {
             reward.put(item, amount);
         }
 
-        AdvancedModTransfer.registerUserChannel("bss:spike_damage", (u, _) -> u.damage(20));
+        AdvancedModTransfer.registerUserChannel("bss:spike_damage", (user, _) ->
+                userRepository.damage(user, 20));
     }
 
     @EventHandler
@@ -69,8 +71,8 @@ public class RogueViciousBeeManager implements InitializableManager {
         val player = user.getPlayer();
         val field = spike.getField();
 
-        val component = new TranslatableComponent("beeswarm.rogueviciousbee.found",
-                player.getName(), field.getLocalizedName());
+        val component = new TranslatableComponent(I18n.of("beeswarm.rogueviciousbee.found",
+                player.getName(), field.getLocalizedName()));
         Bukkit.broadcast(component);
 
         removeSpike();

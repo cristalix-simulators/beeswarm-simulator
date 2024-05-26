@@ -16,6 +16,7 @@ import org.matswuuu.user.Equipment;
 import org.matswuuu.event.item.UserEquipShopItemEvent;
 import org.matswuuu.item.shopitem.AbstractShopItem;
 import org.matswuuu.user.User;
+import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.annotations.GsonDeserializer;
@@ -30,6 +31,8 @@ import java.util.ArrayList;
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
 public class ArmorManager implements Manager, JsonDeserializer<ArmorItem> {
 
+    UserRepository userRepository;;
+
     @EventHandler
     public void onUserEquipShopItem(UserEquipShopItemEvent event) {
         if (!(event.getItem() instanceof ArmorItem armor)) return;
@@ -40,8 +43,7 @@ public class ArmorManager implements Manager, JsonDeserializer<ArmorItem> {
         user.getEquipment().put(armor.getPart(), armor);
         user.setCapacity(user.getCapacity() + armor.getCapacity());
 
-        for (val e : armor.getBuffs().entrySet())
-            user.changeStats(e.getKey(), e.getValue());
+        userRepository.changeStats(user, armor.getBuffs(), 1);
 
         addPassive(user, armor);
     }
@@ -54,8 +56,7 @@ public class ArmorManager implements Manager, JsonDeserializer<ArmorItem> {
         val armor = (ArmorItem) equipment.get(part);
         user.setCapacity(user.getCapacity() - armor.getCapacity());
 
-        for (val e : armor.getBuffs().entrySet())
-            user.changeStats(e.getKey(), -e.getValue());
+        userRepository.changeStats(user, armor.getBuffs(), -1);
 
         removePassive(user, armor);
     }

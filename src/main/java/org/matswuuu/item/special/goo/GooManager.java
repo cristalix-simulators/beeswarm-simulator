@@ -9,7 +9,8 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import org.bukkit.Location;
+import org.bukkit.block.Block;
+import org.bukkit.block.BlockFace;
 import org.bukkit.event.EventHandler;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.event.item.UserActivateUsableItemEvent;
@@ -48,33 +49,28 @@ public final class GooManager implements Manager, JsonDeserializer<Gumdrops> {
     }
 
     private void useGumdrops(User user, Gumdrops gumdrops) {
-        if (!setGooArea(user, 3))
-            userRepository.changeItemAmount(user, gumdrops, -1);
+        if (gumdrop(user, 10, 10)) userRepository.changeItemAmount(user, gumdrops, -1);
     }
 
-    public boolean setGooArea(User user, int radius) {
-        if (fieldManager.isOnField(user)) return true;
+    public boolean gumdrop(User user, int radius, int amount) {
+        if (fieldManager.isOnField(user)) return false;
 
         val player = user.getPlayer();
         val loc = player.getLocation().clone().subtract(0, 1, 0);
-        val pos1 = loc.clone().add(radius, 0, radius);
-        val pos2 = loc.clone().add(-radius, 0, -radius);
+        val blocks = Utils.getRelativeBlocks(loc.getBlock(), radius, amount, true, false, true);
+        for (val b : blocks) {
+            setGoo(b, b.getRelative(BlockFace.NORTH), b.getRelative(BlockFace.SOUTH),
+                    b.getRelative(BlockFace.EAST), b.getRelative(BlockFace.WEST));
+        }
 
-        val blocks = Utils.getVolume(pos1, pos2);
-        blocks.removeFirst();
-        blocks.remove(radius * 2 - 1);
-        blocks.removeLast();
-        blocks.remove(blocks.size() - radius * 2);
-
-        for (val l : blocks)
-            setGoo(l);
-
-        return false;
+        return true;
     }
 
-    public void setGoo(Location loc) {
-        val fb = fieldManager.getFlowerBlock(loc.getBlock());
-        if (fb != null) fb.setGoo();
+    public void setGoo(Block... blocks) {
+        for (val b : blocks) {
+            val fb = fieldManager.getFlowerBlock(b);
+            if (fb != null) fb.setGoo();
+        }
     }
 
     @Override

@@ -70,11 +70,10 @@ public final class SproutManager implements InitializableManager, JsonDeserializ
         }
 
         val fieldName = field.getLocalizedName();
-        if (sender == null)
-            Bukkit.broadcast(new TranslatableComponent("beeswarm.sprout.spawned", fieldName));
-        else
-            Bukkit.broadcast(new TranslatableComponent("beeswarm.sprout.playerspawned",
-                    sender.getPlayer().getName(), fieldName));
+        val component = sender == null ?
+            new TranslatableComponent(I18n.of("beeswarm.sprout.spawned", fieldName)) :
+            new TranslatableComponent(I18n.of("beeswarm.sprout.playerspawned", sender.getPlayer().getName(), fieldName));
+        Bukkit.broadcast(component);
 
         val fieldMid = fieldManager.getMid(field);
         val sproutMid = sprout.getMid();

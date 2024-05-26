@@ -1,12 +1,8 @@
 package org.matswuuu.invoice.element;
 
-import lombok.AccessLevel;
-import lombok.Setter;
-import lombok.experimental.FieldDefaults;
-import lombok.val;
+import org.matswuuu.utils.AdvancedModTransfer;
+import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.util.V3;
-
-import java.util.Map;
 
 public class MediumInvoiceElement extends AbstractInvoiceElement {
 
@@ -16,6 +12,14 @@ public class MediumInvoiceElement extends AbstractInvoiceElement {
         setState(state);
 
         buyButton.setText(price + "\uE03B");
+        buyButton.onLeftClick(e -> {
+            Enginex.getCurrentScreen().close();
+
+            new AdvancedModTransfer()
+                    .writeString(name)
+                    .writeInt(1)
+                    .send("bss:donate");
+        });
 
         setSize(new V3(400, 200));
     }

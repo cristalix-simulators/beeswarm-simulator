@@ -7,8 +7,9 @@ import java.util.concurrent.TimeUnit;
 
 public class InstantConverter extends Structure {
 
-    public InstantConverter(Location location) {
-        super("beeswarm.structure.instantconverter.localizedname",
+    public InstantConverter(String id, Location location) {
+        super(id,
+                "beeswarm.structure.instantconverter.localizedname",
                 location,
                 15,
                 TimeUnit.MINUTES,

@@ -9,6 +9,7 @@ import org.bukkit.Material;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.matswuuu.item.AbstractItem;
+import org.matswuuu.shop.base.BaseShopItemData;
 import org.matswuuu.user.Equipment;
 import org.matswuuu.user.Stats;
 import ru.cristalix.core.i18n.I18n;
@@ -19,15 +20,16 @@ import java.util.Map;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
-public abstract class AbstractShopItem extends AbstractItem implements ShopItem {
+public abstract class AbstractShopItem extends AbstractItem {
 
     String shop;
     ItemStack itemStack;
     long price;
-
     Map<String, Integer> shopCost;
     Map<Stats, Double> buffs;
     Equipment part;
+
+    BaseShopItemData baseShopItemData;
 
     public AbstractShopItem(String name, String localizedName, String description, String shop,
                             long price, Map<String, Integer> shopCost, Map<Stats, Double> buffs,
@@ -61,6 +63,8 @@ public abstract class AbstractShopItem extends AbstractItem implements ShopItem 
                 .lore(lore)
                 .addFlags(ItemFlag.values())
                 .get();
+
+        baseShopItemData = new BaseShopItemData(name, itemStack, price, shopCost);
     }
 
 }

@@ -13,7 +13,7 @@ public class PreviewShopItem {
 
     int index;
     String localizedName;
-    String price;
+    long price;
     ItemStack itemStack;
 
 }

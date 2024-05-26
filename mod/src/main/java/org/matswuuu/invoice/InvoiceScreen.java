@@ -19,7 +19,7 @@ import java.util.Comparator;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class InvoiceScreen extends GuiScreen {
 
-    public static final int key = Keyboard.KEY_5;
+    public static final int key = Keyboard.KEY_I;
 
     VerticalLayout layout = new VerticalLayout(100);
     AbstractElement scroll = new VerticalScrollView<>()

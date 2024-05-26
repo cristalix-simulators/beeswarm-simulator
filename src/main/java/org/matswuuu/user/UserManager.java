@@ -6,8 +6,10 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import lombok.extern.slf4j.Slf4j;
 import lombok.val;
 import net.diamondden.api.AsyncPlayerJoinEvent;
+import net.md_5.bungee.api.chat.TranslatableComponent;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.attribute.Attribute;
@@ -17,7 +19,6 @@ import org.bukkit.event.entity.FoodLevelChangeEvent;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.player.PlayerDropItemEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
-import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.bear.quest.Quest;
 import org.matswuuu.bear.quest.QuestManager;
 import org.matswuuu.event.mob.UserDefeatEnemyMobEvent;
@@ -36,14 +37,15 @@ import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.world.WorldManager;
 import org.matswuuu.user.badge.BadgeManager;
 import org.matswuuu.utils.AdvancedModTransfer;
-import org.matswuuu.utils.Utils;
-import org.matswuuu.utils.annotations.RepeatingTask;
 import ru.cristalix.core.permissions.IPermissionService;
+import ru.cristalix.core.tide.ITideService;
 
 import java.util.*;
+import java.util.concurrent.TimeUnit;
 
 import static org.matswuuu.bear.quest.Quest.Requirement.*;
 
+@Slf4j
 @Singleton
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -52,16 +54,19 @@ public final class UserManager implements InitializableManager {
 
     BeeSwarmPlugin beeSwarm;
     WorldManager worldManager;
+    UserRepository userRepository;
     ItemManager itemManager;
     FieldManager fieldManager;
     EnemyMobManager enemyMobManager;
     BadgeManager badgeManager;
     QuestManager questManager;
+    CooldownManager cooldownManager;
 
     @Override
     public void initialize() {
         AdvancedModTransfer.registerPlayerChannel("bss:loaded", (p, _) ->
                 AdvancedModTransfer.removePlayerFromQueue(p));
+        AdvancedModTransfer.registerUserChannel("bss:hide_players", this::hidePlayers);
     }
 
     @EventHandler(priority = EventPriority.LOWEST)
@@ -81,7 +86,7 @@ public final class UserManager implements InitializableManager {
 
         player.setBungeePlayer(user);
 
-        //todo: remove later
+        // todo: remove later
         itemManager.getItems(AbstractItem.class).forEach(v ->
                 user.getItems().put(v, new Random().nextInt((100)) + 10));
 
@@ -90,11 +95,12 @@ public final class UserManager implements InitializableManager {
             Bukkit.getScheduler().runTask(beeSwarm, () -> {
                 context.setPermissions(List.of("*"));
 
-//                Bukkit.getScheduler().runTaskLater(beeSwarm, () -> {
-//                    for (int i = 0; i < 50; i++) {
-//                        Bukkit.dispatchCommand(player, "createbee matswuuu photon");
-//                    }
-//                }, 40);
+                Bukkit.getScheduler().runTaskLater(beeSwarm, () -> {
+                    Bukkit.dispatchCommand(player, "createbee matswuuu rage");
+                    for (int i = 0; i < 50; i++) {
+                        Bukkit.dispatchCommand(player, "createbee matswuuu hasty");
+                    }
+                }, 40);
             });
         });
 
@@ -131,6 +137,23 @@ public final class UserManager implements InitializableManager {
         outData.send("bss:add_items", user);
     }
 
+    private void hidePlayers(User user, AdvancedModTransfer data) {
+        val actionId = "hide";
+        if (cooldownManager.isOnCooldown(user, actionId)) return;
+
+        val player = user.getPlayer();
+        val hideState = data.readBoolean();
+        val tideService = ITideService.get();
+        Bukkit.broadcast(new TranslatableComponent(hideState ? "beeswarm.playersshown" : "beeswarm.playershiden"));
+
+        for (val p : Bukkit.getOnlinePlayers()) {
+            if (hideState) player.hidePlayer(beeSwarm, p);
+            else if (!tideService.isVanished(p.getUniqueId())) p.showPlayer(beeSwarm, p);
+        }
+
+        cooldownManager.cooldown(user, actionId, TimeUnit.SECONDS, 3, false);
+    }
+
     @EventHandler
     public void onUserDefeatEnemyMob(UserDefeatEnemyMobEvent event) {
         val user = event.getUser();
@@ -159,7 +182,10 @@ public final class UserManager implements InitializableManager {
         return base;
     }
 
-    public void addPollen(User user, FlowerBlock fb, double collected) {
+    public void collectPollen(User user, FlowerBlock fb, double collected) {
+        val field = fieldManager.getField(fb);
+        if (field == null) return;
+
         val hasSubscription = user.getSubscriptions().contains("double_pollen");
         if (hasSubscription) collected *= 2;
 
@@ -193,13 +219,12 @@ public final class UserManager implements InitializableManager {
             default -> throw new RuntimeException();
         }
 
-        val field = fieldManager.getField(fb);
-        if (field == null) return;
-
         val amount = user.getBees().values().stream()
                 .filter(Objects::nonNull)
                 .count();
         if (amount < field.getBeesRequired()) {
+            log.info("{}({}) collected pollen from unreachable field",
+                    user.getPlayer().getName(), user.getUuid());
             worldManager.teleportToSpawn(user, "start");
             return;
         }
@@ -225,7 +250,7 @@ public final class UserManager implements InitializableManager {
         complete(user, requirementColorPollen, Map.of("", pollen));
 
         if (fb.isInfinitive()) {
-            user.changeHoneyAmount((long) pollen);
+            userRepository.changeHoneyAmount(user, pollen);
             return;
         }
 
@@ -251,8 +276,8 @@ public final class UserManager implements InitializableManager {
 
         honey *= stats.get(Stats.HONEY_PER_POLLEN);
 
-        user.changeHoneyAmount(honey);
-        user.changePollenAmount(pollen);
+        userRepository.changeHoneyAmount(user, honey);
+        userRepository.changePollenAmount(user, pollen);
     }
 
     @EventHandler
@@ -270,31 +295,6 @@ public final class UserManager implements InitializableManager {
     public void onPlayerDropItem(PlayerDropItemEvent event) {
         val player = event.getPlayer();
         event.setCancelled(player.getGameMode() != GameMode.CREATIVE);
-    }
-
-    @RepeatingTask(period = 20)
-    public class OverlayUpdater extends BukkitRunnable {
-
-        @Override
-        public void run() {
-            for (val player : Bukkit.getOnlinePlayers()) {
-                User user = player.getBungeePlayer();
-
-                new AdvancedModTransfer()
-                        .writeString(Utils.formatNumber(user.getHoney()))
-                        .send("bss:update_honey", player);
-
-                val pollen = user.getPollen();
-                val capacity = user.getCapacity();
-
-                new AdvancedModTransfer()
-                        .writeDouble(pollen / capacity)
-                        .writeString(Utils.formatNumber(pollen))
-                        .writeString(Utils.formatNumber(capacity))
-                        .send("bss:update_pollen", player);
-            }
-        }
-
     }
 
 }

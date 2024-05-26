@@ -13,6 +13,7 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.entity.Player;
 import org.matswuuu.bear.AbstractBear;
+import org.matswuuu.field.FieldManager;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.user.User;
@@ -20,6 +21,7 @@ import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.Pair;
+import org.matswuuu.utils.Utils;
 import org.matswuuu.utils.annotations.GsonDeserializer;
 import ru.cristalix.core.i18n.I18n;
 import ru.cristalix.wada.Wada;
@@ -39,6 +41,8 @@ public class QuestManager implements Manager, JsonDeserializer<Quest> {
     IDialogModule dialogModule = Wada.get().getDialogModule();
     UserRepository userRepository;
     ItemManager itemManager;
+    FieldManager fieldManager;
+
     @Getter
     Quest endQuest = new Quest(
             "endQuest",
@@ -51,6 +55,16 @@ public class QuestManager implements Manager, JsonDeserializer<Quest> {
             new HashMap<>()
     );
 
+    private String getLocalizationKey(String key) {
+        val field = fieldManager.getField(key);
+        if (field != null) key = field.getLocalizedName();
+
+        val item = itemManager.getItem(key);
+        if (item != null) key = item.getLocalizedName();
+
+        return key.toLowerCase();
+    }
+
     private void addQuest(User user, Quest quest) {
         if (quest == endQuest) return;
 
@@ -60,9 +74,10 @@ public class QuestManager implements Manager, JsonDeserializer<Quest> {
 
         for (val e : quest.getAllRequirements().entrySet()) {
             for (val e1 : e.getValue().entrySet()) {
-                val key = e1.getKey();
+                val key = getLocalizationKey(e1.getKey());
                 val value = e1.getValue();
-                val args = key.isEmpty() ? new Object[]{value} : new Object[]{key, value};
+                val formatted = Utils.formatNumber(value);
+                val args = key.isEmpty() ? new Object[]{formatted} : new Object[]{formatted, key};
 
                 outData.writeString(I18n.of(e.getKey().getTemplate(), args))
                         .writeString(e.getKey().toString() + key)
@@ -107,7 +122,7 @@ public class QuestManager implements Manager, JsonDeserializer<Quest> {
     }
 
     public void endQuest(User user, AbstractBear bear, Quest quest) {
-        user.changeHoneyAmount(quest.getHoneyReward());
+        userRepository.changeHoneyAmount(user, quest.getHoneyReward());
         for (val e : quest.getItemReward().entrySet())
             userRepository.changeItemAmount(user, itemManager.getItem(e.getKey()), e.getValue());
 
@@ -154,10 +169,14 @@ public class QuestManager implements Manager, JsonDeserializer<Quest> {
 
             outData.writeString(quest.getName()).writeInt(size);
 
-            for (val e : quest.getAllCompleted().entrySet())
-                for (val e1 : e.getValue().entrySet())
-                    outData.writeString(e.getKey().toString() + e1.getKey())
+            for (val e : quest.getAllCompleted().entrySet()) {
+                for (val e1 : e.getValue().entrySet()) {
+                    val key = getLocalizationKey(e1.getKey());
+
+                    outData.writeString(e.getKey().toString() + key)
                             .writeDouble(e1.getValue());
+                }
+            }
         }
 
         outData.send("bss:update_quests", user);

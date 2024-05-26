@@ -23,13 +23,7 @@ import ru.cristalix.enginex.util.*;
 public class EmptySlot extends GuiScreen {
 
     ParticleSystem particleSystem = createImageWithParticleSystem();
-    HorizontalLayout layout = (HorizontalLayout) new HorizontalLayout(10)
-            .setOriginAndAlign(Relative.TOP);
-    HorizontalScrollView<?> scrollView = (HorizontalScrollView<?>) new HorizontalScrollView<>()
-            .setPos(new V3(0, 10))
-            .setColor(Palette.GREY_MIDDLE.alpha(0.5))
-            .setOriginAndAlign(Relative.CENTER)
-            .addChild(layout);
+    HorizontalScrollView<HorizontalLayout> scrollView = new HorizontalScrollView<>();
     AbstractElement bgRectangle = new CarvedRectangle(5, 2)
             .setPos(new V3(0, 150))
             .setColor(Palette.GREY_DARK.alpha(0.2))
@@ -43,6 +37,12 @@ public class EmptySlot extends GuiScreen {
         val items = inventoryManager.getItems(InventoryItem.Type.EGG);
         val empty = items.isEmpty();
         bgRectangle.setEnabled(!empty);
+
+        val layout = new HorizontalLayout(10);
+        scrollView.setPos(new V3(0, 10))
+                .setColor(Palette.GREY_MIDDLE.alpha(0.5))
+                .setOriginAndAlign(Relative.CENTER)
+                .addChild(layout);
 
         if (!items.isEmpty()) {
             val itemSize = items.size();
@@ -89,7 +89,8 @@ public class EmptySlot extends GuiScreen {
     private AbstractElement createItemRect(InventoryItem item, int index) {
         val tooltipData = TooltipData.builder()
                 .title(item.getLocalizedName())
-                .linesArray("\uE001 §7использовать")
+                .linesArray(item.getDescription(), "\n", "beeswarm.inventory.use")
+                .autoSkip(400)
                 .build();
 
         val image = (Image) new Image("mcpatcher/cit/" + item.getName() + ".png")

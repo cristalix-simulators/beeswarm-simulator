@@ -1,5 +1,6 @@
 package org.matswuuu.injection;
 
+import com.google.common.reflect.TypeToken;
 import com.google.gson.*;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -50,10 +51,11 @@ public class GsonManager {
         gsonBuilder.registerTypeAdapter(clazz, adapter);
     }
 
+    @SuppressWarnings("all")
     public void registerTypeAdapters() {
         for (val c : reflections.getTypesAnnotatedWith(GsonDeserializer.class)) {
-            val interfaces = Arrays.stream(c.getInterfaces()).toList();
-            if (interfaces.contains(Manager.class) || interfaces.contains(InitializableManager.class)) continue;
+            val interfaces = TypeToken.of(c).getTypes().interfaces();
+            if (interfaces.contains(TypeToken.of(Manager.class))) continue;
 
             try {
                 val adapter = c.getDeclaredConstructor().newInstance();

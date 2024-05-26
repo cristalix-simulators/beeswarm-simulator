@@ -55,14 +55,16 @@ public class Utils {
         return hasDecimal ? (truncated / 10d) + suffix : (truncated / 10) + suffix;
     }
 
-    public List<Block> getRelativeBlocks(Block block, int radius, int amount) {
+    public List<Block> getRelativeBlocks(Block block, int radius, int amount,
+                                         boolean randomX, boolean randomY, boolean randomZ) {
         val blocks = new ArrayList<Block>();
+        val r = radius  / 2;
 
         val random = new Random();
         for (int i = 0; i < amount; i++) {
-            val x = radius - random.nextInt(radius);
-            val y = radius - random.nextInt(radius);
-            val z = radius - random.nextInt(radius);
+            val x = randomX ? random.nextInt(radius) - r : 0;
+            val y = randomY ? random.nextInt(radius) - r : 0;
+            val z = randomZ ? random.nextInt(radius) - r : 0;
 
             blocks.add(block.getRelative(x, y, z));
         }

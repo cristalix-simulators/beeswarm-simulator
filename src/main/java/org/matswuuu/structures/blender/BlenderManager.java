@@ -6,14 +6,14 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import org.bukkit.event.EventHandler;
-import org.matswuuu.injection.InitializableManager;
+import org.matswuuu.structures.RequiredStructure;
+import org.matswuuu.structures.Structure;
+import org.matswuuu.structures.StructureExecutor;
 import org.matswuuu.structures.StructureManager;
 import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.world.WorldManager;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.AdvancedModTransfer;
-import org.matswuuu.event.structure.UserPressStructureEvent;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.item.craftable.CraftableItem;
 import org.matswuuu.user.User;
@@ -21,10 +21,11 @@ import org.matswuuu.user.User;
 import java.util.ArrayList;
 import java.util.List;
 
+@RequiredStructure(clazz = Blender.class)
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public class BlenderManager implements InitializableManager {
+public class BlenderManager implements StructureExecutor<Blender> {
 
     List<CraftableItem> craftableItems = new ArrayList<>();
     WorldManager worldManager;
@@ -46,16 +47,14 @@ public class BlenderManager implements InitializableManager {
         AdvancedModTransfer.registerUserChannel("bss:blender_speed", this::speed);
     }
 
-    @EventHandler
-    public void oUserPressStructure(UserPressStructureEvent event) {
-        if (!(event.getStructure() instanceof Blender)) return;
-
-        val user = event.getUser();
-
+    @Override
+    public boolean execute(User user, Blender structure) {
         val blenderItem = user.getBlenderItem();
         if ((blenderItem != null) && blenderItem.isEnded()) end(user);
 
         new AdvancedModTransfer().send("bss:open_blender", user);
+
+        return false;
     }
 
     private void load(User user, AdvancedModTransfer data) {

@@ -4,6 +4,7 @@ import lombok.*;
 import lombok.experimental.FieldDefaults;
 import org.matswuuu.hive.bee.ability.AbstractAbility;
 import org.matswuuu.user.Stats;
+import org.matswuuu.user.User;
 
 import java.util.*;
 
@@ -24,10 +25,10 @@ public final class  Bee {
     int productionAmount;
     int damage;
     int level = 1;
-    long bond = 0L;
-    boolean gifted = false;
+    long bond;
+    boolean gifted;
 
-    long lastToken = 0;
+    long lastToken;
 
     public Bee(String name, String localizedName, Color color, Rarity rarity, Map<String, AbstractAbility> abilities,
                Map<Stats, Double> giftedBonus, int gatherAmount, int productionAmount, int damage) {
@@ -65,15 +66,17 @@ public final class  Bee {
     @Getter
     @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
     public enum Color {
-        COLORLESS("sunflower_seed", "pineapple"),
-        BLUE("blueberry"),
-        RED("strawberry");
+        COLORLESS("beeswarm.bee.color.colorless.localizedname", "sunflower_seed", "pineapple"),
+        BLUE("beeswarm.bee.color.blue.localizedname", "blueberry"),
+        RED("beeswarm.bee.color.red.localizedname", "strawberry");
 
         public static final Color[] VALUES = values();
 
+        String name;
         List<String> favoriteTreats;
 
-        Color(String... favoriteTreats) {
+        Color(String name, String... favoriteTreats) {
+            this.name = name;
             this.favoriteTreats = List.of(favoriteTreats);
         }
     }

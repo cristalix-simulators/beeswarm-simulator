@@ -3,16 +3,14 @@ package org.matswuuu.item;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
+import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.apache.commons.io.FileUtils;
-import org.bukkit.event.EventHandler;
-import org.matswuuu.event.invoice.UserDonateEvent;
 import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.BeeSwarmPlugin;
-import ru.cristalix.core.invoice.TransactionCategory;
 
 import java.io.File;
 import java.util.*;
@@ -22,6 +20,7 @@ import java.util.*;
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
 public final class ItemManager implements InitializableManager {
 
+    @Getter
     List<AbstractItem> itemList = new ArrayList<>();
     GsonManager gsonManager;
 

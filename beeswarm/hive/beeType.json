@@ -72,7 +72,7 @@
     "productionAmount": 25,
     "damage": 1,
     "giftedBonus": {
-      "MOVE_SPEED": 0.2
+      "MOVE_SPEED": 1.5
     },
     "abilities": ["haste"]
   },
@@ -229,7 +229,7 @@
     "productionAmount": 180,
     "damage": 1,
     "giftedBonus": {
-      "HONEY_TOKENS": 0.5
+      "HONEY_PER_POLLEN": 0.05
     },
     "abilities": ["pollenMark"]
   },
@@ -360,7 +360,7 @@
     "productionAmount": 40,
     "damage": 4,
     "giftedBonus": {
-      "MOVE_SPEED": 0.2
+      "MOVE_SPEED": 2
     },
     "abilities": ["haste", "blueBombPlus"]
   },
@@ -441,7 +441,7 @@
     "giftedBonus": {
       "HONEY_PER_POLLEN": 0.05
     },
-    "abilities": ["glob"]
+    "abilities": ["glob", "gumdropBarrage"]
   },
   {
     "name": "photon",

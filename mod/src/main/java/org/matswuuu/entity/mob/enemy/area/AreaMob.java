@@ -1,14 +1,7 @@
 package org.matswuuu.entity.mob.enemy.area;
 
 import dev.xdark.clientapi.item.ItemStack;
-import dev.xdark.clientapi.math.AxisAlignedBB;
-import lombok.AccessLevel;
-import lombok.Getter;
-import lombok.experimental.FieldDefaults;
-import lombok.val;
 import org.matswuuu.entity.mob.enemy.EnemyMob;
-import org.matswuuu.utils.AdvancedModTransfer;
-import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.util.V3;
 
 import java.util.UUID;

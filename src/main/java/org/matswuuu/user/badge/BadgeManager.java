@@ -84,9 +84,9 @@ public class BadgeManager implements InitializableManager {
         val buff = badge.getBuff();
         val buffValues = badge.getBuffValues();
 
-        if (ordinal > 0) user.changeStats(buff, -buffValues[ordinal - 1]);
+        if (ordinal > 0) userRepository.changeStats(user, buff, -buffValues[ordinal - 1]);
 
-        user.changeStats(buff, buffValues[ordinal]);
+        userRepository.changeStats(user, buff, buffValues[ordinal]);
         userRepository.changeItemAmount(user, itemManager.getItem("ticket"), type.getTickets());
     }
 

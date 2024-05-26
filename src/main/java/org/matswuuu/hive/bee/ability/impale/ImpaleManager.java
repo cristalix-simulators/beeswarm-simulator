@@ -10,15 +10,12 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.event.EventHandler;
 import org.matswuuu.event.token.UserCollectTokenEvent;
-import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.injection.Manager;
-import org.matswuuu.shop.single.item.ItemSingleShop;
-import org.matswuuu.user.Stats;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.annotations.GsonDeserializer;
+import ru.cristalix.core.i18n.I18n;
 
 import java.lang.reflect.Type;
-import java.util.Random;
 
 @GsonDeserializer(clazz = Impale.class, files = {"impale"})
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -44,8 +41,9 @@ public final class ImpaleManager implements Manager, JsonDeserializer<Impale> {
 
         val name = jsonObject.get("name").getAsString();
         val localizedName = jsonObject.get("localizedName").getAsString();
+        val description = I18n.of(jsonObject.get("description").getAsString(), "5%");
 
-        return new Impale(name, localizedName);
+        return new Impale(name, localizedName, description);
     }
 
 }

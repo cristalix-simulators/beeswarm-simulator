@@ -3,13 +3,12 @@ package org.matswuuu.item.shopitem.amulet;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import org.matswuuu.item.amulet.Amulet;
-import org.matswuuu.item.shopitem.ShopItem;
 import org.matswuuu.user.Stats;
 
 import java.util.Map;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public final class PreviewStarAmulet extends Amulet implements ShopItem {
+public final class PreviewStarAmulet extends Amulet {
 
     String amuletName;
     int giftedBeesRequired;

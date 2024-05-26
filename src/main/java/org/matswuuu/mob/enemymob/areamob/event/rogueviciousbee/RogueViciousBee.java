@@ -1,8 +1,5 @@
 package org.matswuuu.mob.enemymob.areamob.event.rogueviciousbee;
 
-import lombok.AccessLevel;
-import lombok.Getter;
-import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.Bukkit;
 import org.matswuuu.field.Field;

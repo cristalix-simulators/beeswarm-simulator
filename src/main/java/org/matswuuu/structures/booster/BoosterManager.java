@@ -6,24 +6,26 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import org.bukkit.event.EventHandler;
 import org.matswuuu.field.Field;
 import org.matswuuu.hive.bee.BeeManager;
-import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.item.craftable.usable.fieldboost.FieldBoostItem;
 import org.matswuuu.item.craftable.usable.fieldboost.FieldEffectManager;
-import org.matswuuu.event.structure.UserPressStructureEvent;
 import org.matswuuu.field.FieldManager;
+import org.matswuuu.structures.RequiredStructure;
+import org.matswuuu.structures.Structure;
+import org.matswuuu.structures.StructureExecutor;
 import org.matswuuu.structures.StructureManager;
+import org.matswuuu.user.User;
 import org.matswuuu.world.WorldManager;
 
-import java.util.HashMap;
+import java.util.Map;
 import java.util.Random;
 
+@RequiredStructure(clazz = Booster.class)
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
-public class BoosterManager implements InitializableManager {
+public class BoosterManager implements StructureExecutor<Booster> {
 
     WorldManager worldManager;
     StructureManager structureManager;
@@ -46,15 +48,9 @@ public class BoosterManager implements InitializableManager {
         }
     }
 
-    @EventHandler
-    public void onUserPressStructure(UserPressStructureEvent event) {
-        val structure = event.getStructure();
-        if (!(structure instanceof Booster booster)) return;
-
-        val user = event.getUser();
-        user.setCooldown(structure.getUuid());
-
-        val boosterColor = booster.getColor();
+    @Override
+    public boolean execute(User user, Booster structure) {
+        val boosterColor = structure.getColor();
         val amount = beeManager.countBees(user);
         val random = new Random();
         val fields = fieldManager.getFields().values().stream()
@@ -62,8 +58,10 @@ public class BoosterManager implements InitializableManager {
                 .toList();
 
         val field = fields.get(random.nextInt(fields.size()));
-        val boost = new FieldBoostItem("", "", "", new HashMap<>(), 60 * 15, 1, 1);
+        val boost = new FieldBoostItem("", "", "", Map.of(), 60 * 15, 1, 1);
         fieldEffectManager.execute(user, field, boost);
+
+        return true;
     }
 
 }

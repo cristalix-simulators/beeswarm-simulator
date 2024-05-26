@@ -2,6 +2,7 @@
   {
     "name": "buzzBomb",
     "localizedName": "beeswarm.bee.ability.buzzbomb.localizedname",
+    "description": "beeswarm.bee.ability.buzzbomb.description",
     "pollenAmount": 7,
     "pollenBlocks": 9,
     "color": "ANY"
@@ -9,6 +10,7 @@
   {
     "name": "redBomb",
     "localizedName": "beeswarm.bee.ability.redbomb.localizedname",
+    "description": "beeswarm.bee.ability.redbomb.description",
     "pollenAmount": 10,
     "pollenBlocks": 9,
     "color": "RED"
@@ -16,6 +18,7 @@
   {
     "name": "blueBomb",
     "localizedName": "beeswarm.bee.ability.bluebomb.localizedname",
+    "description": "beeswarm.bee.ability.bluebomb.description",
     "pollenAmount": 10,
     "pollenBlocks": 9,
     "color": "BLUE"
@@ -23,6 +26,7 @@
   {
     "name": "buzzBombPlus",
     "localizedName": "beeswarm.bee.ability.buzzbombplus.localizedname",
+    "description": "beeswarm.bee.ability.buzzbombplus.description",
     "pollenAmount": 7,
     "pollenBlocks": 25,
     "color": "ANY"
@@ -30,6 +34,7 @@
   {
     "name": "redBombPlus",
     "localizedName": "beeswarm.bee.ability.redbombplus.localizedname",
+    "description": "beeswarm.bee.ability.redbombplus.description",
     "pollenAmount": 10,
     "pollenBlocks": 25,
     "color": "RED"
@@ -37,6 +42,7 @@
   {
     "name": "blueBombPlus",
     "localizedName": "beeswarm.bee.ability.bluebombplus.localizedname",
+    "description": "beeswarm.bee.ability.bluebombplus.description",
     "pollenAmount": 10,
     "pollenBlocks": 25,
     "color": "BLUE"

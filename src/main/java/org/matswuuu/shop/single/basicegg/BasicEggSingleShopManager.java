@@ -106,7 +106,7 @@ public final class BasicEggSingleShopManager implements InitializableManager, Js
             return;
         }
 
-        user.changeHoneyAmount(-price);
+        userRepository.changeHoneyAmount(user, -price);
         userRepository.changeItemAmount(user, shop.getItem(), 1);
     }
 

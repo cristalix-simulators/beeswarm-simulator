@@ -1,8 +1,5 @@
 package org.matswuuu.invoice;
 
-import lombok.AccessLevel;
-import lombok.Data;
-import lombok.experimental.FieldDefaults;
 import ru.cristalix.core.invoice.Invoice;
 import ru.cristalix.core.invoice.TransactionCategory;
 

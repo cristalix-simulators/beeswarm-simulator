@@ -4,6 +4,7 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import net.md_5.bungee.api.chat.TranslatableComponent;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
@@ -44,7 +45,8 @@ public abstract class AbstractCommand extends Command {
     @Override
     public boolean execute(CommandSender commandSender, String s, String[] args) {
         if (permission != null && !commandSender.hasPermission(permission)) {
-            commandSender.sendMessage("beeswarm.command.nopermission");
+            val component = new TranslatableComponent("beeswarm.command.nopermission");
+            commandSender.sendMessage(component);
             return false;
         }
 
@@ -54,7 +56,8 @@ public abstract class AbstractCommand extends Command {
 
             if (active.containsKey(uuid) && !player.hasPermission(CommandPermission.ADMIN.getPermission())) {
                 if (active.get(uuid) > current - cooldown) {
-                    player.sendMessage("beeswarm.command.cooldown");
+                    val component = new TranslatableComponent("beeswarm.command.cooldown");
+                    player.sendMessage(component);
                     return false;
                 }
             }
@@ -67,7 +70,8 @@ public abstract class AbstractCommand extends Command {
         } catch (Exception e) {
             System.err.println(e.getMessage());
             e.printStackTrace();
-            commandSender.sendMessage("beeswarm.command.error");
+            val component = new TranslatableComponent("beeswarm.command.error");
+            commandSender.sendMessage(component);
             commandSender.sendMessage("§c" + getUsage());
             return false;
         }

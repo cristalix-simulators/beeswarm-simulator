@@ -9,10 +9,13 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import org.bukkit.Location;
+import org.bukkit.block.Block;
 import org.bukkit.event.EventHandler;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.event.token.UserCollectTokenEvent;
 import org.matswuuu.item.special.goo.GooManager;
+import org.matswuuu.utils.Utils;
 import org.matswuuu.utils.annotations.GsonDeserializer;
 
 import java.lang.reflect.Type;
@@ -21,7 +24,7 @@ import java.lang.reflect.Type;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
-public class GlobManager implements Manager, JsonDeserializer<Glob> {
+public final class GlobManager implements Manager, JsonDeserializer<Glob> {
 
     GooManager gooManager;
 
@@ -30,7 +33,20 @@ public class GlobManager implements Manager, JsonDeserializer<Glob> {
         if (!(event.getToken() instanceof Glob)) return;
 
         val user = event.getUser();
-        gooManager.setGooArea(user, 4);
+        val player = user.getPlayer();
+        val radius = 3;
+        val loc = player.getLocation().clone().subtract(0, 1, 0);
+        val pos1 = loc.clone().add(radius, 0, radius);
+        val pos2 = loc.clone().add(-radius, 0, -radius);
+
+        val blocks = Utils.getVolume(pos1, pos2);
+        blocks.removeFirst();
+        blocks.remove(radius * 2 - 1);
+        blocks.removeLast();
+        blocks.remove(blocks.size() - radius * 2);
+
+        gooManager.setGoo(blocks.stream()
+                .map(Location::getBlock).toArray(Block[]::new));
     }
 
     @Override
@@ -40,8 +56,9 @@ public class GlobManager implements Manager, JsonDeserializer<Glob> {
 
         val name = jsonObject.get("name").getAsString();
         val localizedName = jsonObject.get("localizedName").getAsString();
+        val description = jsonObject.get("description").getAsString();
 
-        return new Glob(name, localizedName);
+        return new Glob(name, localizedName, description);
     }
 
 }

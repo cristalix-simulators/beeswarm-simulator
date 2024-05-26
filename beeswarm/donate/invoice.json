@@ -1,0 +1,190 @@
+[
+  {
+    "name": "bear",
+    "localizedName": "beeswarm.invoice.bear.localizedname",
+    "category": "PET",
+    "description": "",
+    "humanDescription": "",
+    "prices": {
+      "1": 899
+    },
+    "groupType": "MEDIUM",
+    "groupName": "beeswarm.invoice.group.other"
+  },
+  {
+    "name": "honey_speed",
+    "localizedName": "beeswarm.invoice.honeyspeed.localizedname",
+    "category": "SUBSCRIPTION",
+    "description": "",
+    "humanDescription": "",
+    "prices": {
+      "1": 449
+    },
+    "groupType": "MEDIUM",
+    "groupName": "beeswarm.invoice.group.subscription"
+  },
+  {
+    "name": "double_pollen",
+    "localizedName": "beeswarm.invoice.doublepollen.localizedname",
+    "category": "SUBSCRIPTION",
+    "description": "",
+    "humanDescription": "",
+    "prices": {
+      "1": 649
+    },
+    "groupType": "MEDIUM",
+    "groupName": "beeswarm.invoice.group.subscription"
+  },
+  {
+    "name": "royal_jelly",
+    "localizedName": "beeswarm.item.jelly.royaljelly.description",
+    "category": "GAME_ITEM",
+    "description": "",
+    "humanDescription": "",
+    "prices": {
+      "1": 29,
+      "10": 259
+    },
+    "groupType": "LARGE",
+    "groupName": "beeswarm.invoice.group.item"
+  },
+  {
+    "name": "ticket",
+    "localizedName": "beeswarm.item.other.ticket.description",
+    "category": "GAME_ITEM",
+    "description": "",
+    "humanDescription": "",
+    "prices": {
+      "1": 10,
+      "100": 389,
+      "500": 1689
+    },
+    "groupType": "LARGE",
+    "groupName": "beeswarm.invoice.group.item"
+  },
+  {
+    "name": "magicbean",
+    "localizedName": "beeswarm.item.special.magicbean.magicbean.description",
+    "category": "GAME_ITEM",
+    "description": "",
+    "humanDescription": "",
+    "prices": {
+      "1": 29,
+      "10": 189
+    },
+    "groupType": "LARGE",
+    "groupName": "beeswarm.invoice.group.item"
+  },
+  {
+    "name": "nightbell",
+    "localizedName": "beeswarm.item.special.nightbell.nightbell.description",
+    "category": "GAME_ITEM",
+    "description": "",
+    "humanDescription": "",
+    "prices": {
+      "1": 59,
+      "3": 159
+    },
+    "groupType": "LARGE",
+    "groupName": "beeswarm.invoice.group.item"
+  },
+  {
+    "name": "white_global_boost",
+    "localizedName": "beeswarm.invoice.booster.whiteglobalboost",
+    "category": "BOOSTER",
+    "description": "",
+    "humanDescription": "",
+    "prices": {
+      "1": 199,
+      "3": 549,
+      "5": 939
+    },
+    "groupType": "LARGE",
+    "groupName": "beeswarm.invoice.group.booster"
+  },
+  {
+    "name": "white_local_boost",
+    "localizedName": "beeswarm.invoice.booster.whitelocalboost",
+    "category": "BOOSTER",
+    "description": "",
+    "humanDescription": "",
+    "prices": {
+      "1": 149,
+      "3": 419,
+      "5": 709
+    },
+    "groupType": "LARGE",
+    "groupName": "beeswarm.invoice.group.booster"
+  },
+  {
+    "name": "red_global_boost",
+    "localizedName": "beeswarm.invoice.booster.redglobalboost",
+    "category": "BOOSTER",
+    "description": "",
+    "humanDescription": "",
+    "prices": {
+      "1": 199,
+      "3": 549,
+      "5": 939
+    },
+    "groupType": "LARGE",
+    "groupName": "beeswarm.invoice.group.booster"
+  },
+  {
+    "name": "red_local_boost",
+    "localizedName": "beeswarm.invoice.booster.redlocalboost",
+    "category": "BOOSTER",
+    "description": "",
+    "humanDescription": "",
+    "prices": {
+      "1": 149,
+      "3": 419,
+      "5": 709
+    },
+    "groupType": "LARGE",
+    "groupName": "beeswarm.invoice.group.booster"
+  },
+  {
+    "name": "blue_global_boost",
+    "localizedName": "beeswarm.invoice.booster.blueglobalboost",
+    "category": "BOOSTER",
+    "description": "",
+    "humanDescription": "",
+    "prices": {
+      "1": 199,
+      "3": 549,
+      "5": 939
+    },
+    "groupType": "LARGE",
+    "groupName": "beeswarm.invoice.group.booster"
+  },
+  {
+    "name": "blue_local_boost",
+    "localizedName": "beeswarm.invoice.booster.bluelocalboost",
+    "category": "BOOSTER",
+    "description": "",
+    "humanDescription": "",
+    "prices": {
+      "1": 149,
+      "3": 419,
+      "5": 709
+    },
+    "groupType": "LARGE",
+    "groupName": "beeswarm.invoice.group.booster"
+  },
+  {
+    "name": "honey",
+    "localizedName": "beeswarm.invoice.honey.localizedname",
+    "category": "GAME_CURRENCY",
+    "description": "",
+    "humanDescription": "",
+    "prices": {
+      "10000": 169,
+      "50000": 299,
+      "250000": 999,
+      "500000": 1789
+    },
+    "groupType": "SMALL",
+    "groupName": "beeswarm.invoice.group.honey"
+  }
+]

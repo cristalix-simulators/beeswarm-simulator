@@ -1,6 +1,5 @@
 package org.matswuuu.invoice;
 
-import com.google.gson.Gson;
 import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
@@ -11,7 +10,6 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import org.bukkit.Bukkit;
 import org.matswuuu.BeeSwarmPlugin;
 import org.matswuuu.event.invoice.UserDonateEvent;
 import org.matswuuu.injection.GsonManager;
@@ -46,8 +44,8 @@ public final class InvoiceManager implements InitializableManager, JsonDeseriali
     public void initialize() {
         CoreApi.get().registerService(IInvoiceService.class, invoiceService);
 
-        List<InvoiceData> invoicesList = gsonManager.getGsonList("invoice.json");
-        for (val invoice : invoicesList)
+        List<InvoiceData> list = gsonManager.getGsonList("donate/invoice.json");
+        for (val invoice : list)
             invoices.put(invoice.name(), invoice);
 
         AdvancedModTransfer.registerUserChannel("bss:donate", this::donate);
@@ -88,7 +86,6 @@ public final class InvoiceManager implements InitializableManager, JsonDeseriali
     }
 
     private void donate(User user, AdvancedModTransfer data) {
-        val uuid = user.getUuid();
         val name = data.readString();
         val amount = data.readInt();
         val invoiceData = invoices.get(name);
@@ -103,18 +100,22 @@ public final class InvoiceManager implements InitializableManager, JsonDeseriali
             return;
         }
 
-        invoiceService.bill(uuid, invoice).thenAccept(result -> Bukkit.getScheduler().runTask(beeSwarm, () -> {
-            System.out.println(result.getError());
-            System.out.println(result.getErrorMessage());
-            System.out.println(result.getTransactionResult().getCrystalsLeft());
+        new UserDonateEvent(user, invoiceData.name(), invoiceData.category(), amount).callEvent();
+        MessageUtil.sendMessage(user, "beeswarm.success");
 
-            new UserDonateEvent(user, invoiceData.name(), invoiceData.category(), amount).callEvent();
-        }));
+        val uuid = user.getUuid();
+//        invoiceService.bill(uuid, invoice).thenAccept(result -> Bukkit.getScheduler().runTask(beeSwarm, () -> {
+//            System.out.println(result.getError());
+//            System.out.println(result.getErrorMessage());
+//            System.out.println(result.getTransactionResult().getCrystalsLeft());
+//
+//            new UserDonateEvent(user, invoiceData.name(), invoiceData.category(), amount).callEvent();
+//        }));
     }
 
     @Override
     public InvoiceData deserialize(JsonElement json, Type type,
-                               JsonDeserializationContext context) {
+                                   JsonDeserializationContext context) {
         val jsonObject = json.getAsJsonObject();
         val name = jsonObject.get("name").getAsString();
         val localizedName = jsonObject.get("localizedName").getAsString();

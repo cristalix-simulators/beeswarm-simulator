@@ -42,6 +42,9 @@ public class InventoryItem {
                 case "egg":
                     type = Type.EGG;
                     break;
+                case "certainegg":
+                    type = Type.EGG;
+                    break;
                 case "jelly":
                     type = Type.JELLY;
                     break;

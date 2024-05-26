@@ -56,10 +56,10 @@ public abstract class AbstractEntity {
         entity.setEntityId((int) (-Math.random() * 100_000));
 //        entity.setInvisible(true);
         entity.setSmall(true);
-        entity.setItemInSlot(EntityEquipmentSlot.HEAD, texture);
+        setTexture(texture);
         entity.setSize(width, height);
 
-        Enginex.getWorld().spawnEntity(entity);
+        world.spawnEntity(entity);
         alive = true;
     }
 

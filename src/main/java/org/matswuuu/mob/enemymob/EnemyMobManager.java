@@ -23,6 +23,7 @@ import org.matswuuu.field.FieldManager;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.mob.enemymob.areamob.event.EventMob;
 import org.matswuuu.mob.enemymob.areamob.MobDeserializer;
+import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.ProbabilityMap;
 import org.matswuuu.world.WorldManager;
 import org.matswuuu.user.User;
@@ -37,8 +38,10 @@ import java.util.*;
 public class EnemyMobManager implements InitializableManager {
 
     Map<UUID, EventMob> eventMobs = new HashMap<>();
+    GuiceInjector guiceInjector;
     GsonManager gsonManager;
     WorldManager worldManager;
+    UserRepository userRepository;
     ItemManager itemManager;
     FieldManager fieldManager;
 
@@ -47,7 +50,7 @@ public class EnemyMobManager implements InitializableManager {
 
     @Override
     public void initialize() {
-        mobDeserializers = GuiceInjector.getInstances(MobDeserializer.class);
+        mobDeserializers = guiceInjector.getInstances(MobDeserializer.class);
 
         AdvancedModTransfer.registerPlayerChannel("bss:mobattack_player", this::mobAttackPlayer);
         AdvancedModTransfer.registerUserChannel("bss:rem_target_mob", this::removeTargetMob);
@@ -85,7 +88,7 @@ public class EnemyMobManager implements InitializableManager {
         val uuid = data.readUUID();
         val mob = user.getMobs().getOrDefault(uuid, getEventMob(uuid));
 
-        user.damage(mob.getDamage());
+        userRepository.damage(user, mob.getDamage());
         if (player.getHealth() < 2)
             new EnemyMobKillUserEvent(user, mob).callEvent();
         else

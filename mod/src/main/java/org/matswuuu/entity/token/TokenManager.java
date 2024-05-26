@@ -1,6 +1,5 @@
 package org.matswuuu.entity.token;
 
-import dev.xdark.clientapi.item.ItemStack;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
@@ -9,8 +8,6 @@ import lombok.val;
 import org.matswuuu.entity.EntityManager;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.utils.AdvancedModTransfer;
-
-import java.util.*;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

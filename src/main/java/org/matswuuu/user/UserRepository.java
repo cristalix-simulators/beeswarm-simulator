@@ -7,17 +7,14 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.event.EventHandler;
 import org.matswuuu.event.invoice.UserDonateEvent;
-import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.item.AbstractItem;
 import org.matswuuu.item.ItemManager;
-import org.matswuuu.item.base.egg.EggManager;
 import org.matswuuu.item.craftable.usable.UsableItem;
 import org.matswuuu.item.craftable.usable.repeatable.RepeatableUsableItem;
 import org.matswuuu.utils.AdvancedModTransfer;
 
 import java.util.Map;
-import java.util.Objects;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
@@ -25,12 +22,22 @@ public class UserRepository implements Manager {
 
     ItemManager itemManager;
 
-    public void changeHoneyAmount(User user, int amount) {
+    public void changeHoneyAmount(User user, double amount) {
         user.setHoney(user.getHoney() + amount);
     }
 
-    public void changePollenAmount(User user, int amount) {
+    public void changePollenAmount(User user, double amount) {
         user.setPollen(user.getPollen() + amount);
+    }
+
+    public void changeStats(User user, Stats stat, double percent) {
+        user.getStats().merge(stat, percent, Double::sum);
+    }
+
+    public void changeStats(User user, Map<Stats, Double> stats, double multiplier) {
+        val userStats = user.getStats();
+        for (val e : stats.entrySet())
+            userStats.merge(e.getKey(), e.getValue() * multiplier, Double::sum);
     }
 
     public void changeItemAmount(User user, AbstractItem item, int amount) {
@@ -61,6 +68,15 @@ public class UserRepository implements Manager {
 
     public void changeItemAmount(User user, String itemName, int amount) {
         changeItemAmount(user, itemManager.getItem(itemName), amount);
+    }
+
+    public void damage(User user, double damage) {
+        val player = user.getPlayer();
+        player.damage(damage - damage * user.getStats().get(Stats.DEFENSE));
+
+        val vector = player.getLocation().toVector().multiply(-0.01);
+        vector.setY(vector.getY() * -0.01);
+        player.setVelocity(vector);
     }
 
     @EventHandler

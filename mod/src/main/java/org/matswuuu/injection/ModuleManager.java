@@ -1,8 +1,10 @@
 package org.matswuuu.injection;
 
 import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import org.matswuuu.BeeSwarmMod;
 import org.matswuuu.badge.BadgeManager;
 import org.matswuuu.entity.EntityManager;
 import org.matswuuu.entity.amulet.AmuletManager;
@@ -14,6 +16,7 @@ import org.matswuuu.entity.mob.enemy.area.event.rogueviciousbee.RogueViciousBeeM
 import org.matswuuu.entity.mob.enemy.area.field.FieldMobManager;
 import org.matswuuu.entity.mob.publicmob.firefly.FireflyManager;
 import org.matswuuu.entity.token.TokenManager;
+import org.matswuuu.glossary.bee.BeeGlossaryManager;
 import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.hive.bee.ability.AbilityManager;
 import org.matswuuu.hive.bee.ability.beamstorm.BeamStormManager;
@@ -22,7 +25,8 @@ import org.matswuuu.hive.bee.ability.tokenlink.TokenLinkManager;
 import org.matswuuu.hive.slot.SlotManager;
 import org.matswuuu.hud.ClickManager;
 import org.matswuuu.hud.HealthBar;
-import org.matswuuu.hud.Statics;
+import org.matswuuu.hud.HudManager;
+import org.matswuuu.hud.OverlayManager;
 import org.matswuuu.hud.amulet.AmuletConfirmation;
 import org.matswuuu.hud.bind.BindManager;
 import org.matswuuu.hud.effects.EffectsManager;
@@ -41,13 +45,14 @@ import org.matswuuu.utils.notification.NotificationManager;
 import java.util.*;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor
 public class ModuleManager {
 
     Map<Class<?>, Manager> modules = new HashMap<>();
+    BeeSwarmMod beeSwarm;
 
     public void loadModules() {
         new HealthBar();
-        new Statics();
         new AmuletConfirmation();
 
         val worldsManager = new WorldsManager();
@@ -55,6 +60,8 @@ public class ModuleManager {
         val questManager = new QuestManager();
         val invoiceManager = new InvoiceManager();
         val notificationManager = new NotificationManager();
+        val beeGlossary = new BeeGlossaryManager();
+        val hudManager = new HudManager(invoiceManager, beeGlossary);
         val inventoryManager = new InventoryManager(notificationManager);
         val entityManager = new EntityManager(worldsManager);
         val tokenManager = new TokenManager(entityManager);
@@ -70,6 +77,8 @@ public class ModuleManager {
                 questManager,
                 invoiceManager,
                 notificationManager,
+                beeGlossary,
+                hudManager,
                 entityManager,
                 tokenManager,
                 slotManager,
@@ -79,12 +88,12 @@ public class ModuleManager {
                 new EventMobManager(enemyMobManager),
                 new FieldMobManager(enemyMobManager),
                 new AntChallengeManager(entityManager, enemyMobManager),
-                new BindManager(inventoryManager, singleShopManager, badgeManager, questManager, invoiceManager),
+                new BindManager(inventoryManager, hudManager, singleShopManager, badgeManager, questManager),
                 new SprinklerManager(worldsManager),
                 new AbilityManager(entityManager, beeManager),
                 new BeamStormManager(),
                 new ImpaleManager(entityManager, beeManager),
-                new TokenLinkManager(beeManager),
+                new TokenLinkManager(entityManager),
                 new CloudManager(entityManager),
                 new FireflyManager(entityManager),
                 new RogueViciousBeeManager(worldsManager, entityManager),
@@ -94,7 +103,8 @@ public class ModuleManager {
                 new PassiveAbilitiesManager(),
                 new ClickManager(),
                 new FieldBoostManager(),
-                new BlenderManager()
+                new BlenderManager(),
+                new OverlayManager()
         );
     }
 

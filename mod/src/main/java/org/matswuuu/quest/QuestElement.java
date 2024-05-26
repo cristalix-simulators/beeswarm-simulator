@@ -3,6 +3,7 @@ package org.matswuuu.quest;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 import lombok.val;
 import org.matswuuu.utils.Utils;
 import ru.cristalix.enginex.element.CarvedRectangle;
@@ -14,17 +15,18 @@ import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.V3;
 
 @Getter
-@FieldDefaults(level = AccessLevel.PRIVATE)
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class QuestElement extends CarvedRectangle {
 
-    final ProgressBar progressBar = (ProgressBar) new ProgressBar()
+    ProgressBar progressBar = (ProgressBar) new ProgressBar()
             .setOutline(2)
             .setColor(Palette.GREEN)
             .setSize(new V3(365, 30))
             .setPos(new V3(0, -20))
             .setOriginAndAlign(Relative.BOTTOM);
-    final double required;
+    double required;
 
+    @NonFinal
     Quest.State state = Quest.State.IN_PROGRESS;
 
     public QuestElement(double required, String requirement) {

@@ -6,18 +6,20 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import org.bukkit.event.EventHandler;
-import org.matswuuu.event.structure.UserPressStructureEvent;
-import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.item.ItemManager;
+import org.matswuuu.structures.RequiredStructure;
+import org.matswuuu.structures.Structure;
+import org.matswuuu.structures.StructureExecutor;
 import org.matswuuu.structures.StructureManager;
+import org.matswuuu.user.User;
 import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.world.WorldManager;
 
+@RequiredStructure(clazz = AntAccessor.class)
 @Singleton
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class AntAccessorManager implements InitializableManager {
+public class AntAccessorManager implements StructureExecutor<AntAccessor> {
 
     WorldManager worldManager;
     StructureManager structureManager;
@@ -30,23 +32,19 @@ public class AntAccessorManager implements InitializableManager {
         structureManager.createStructure(new AntAccessor(location));
     }
 
-    @EventHandler
-    public void onUserPressStructure(UserPressStructureEvent event) {
-        val structure = event.getStructure();
-        if (!(structure instanceof AntAccessor)) return;
-
-        val user = event.getUser();
+    @Override
+    public boolean execute(User user, AntAccessor structure) {
         val items = user.getItems();
         val antPass = itemManager.getItem("ant_pass");
 
         if (!items.containsKey(antPass)) {
             MessageUtil.sendMessage(user, "beeswarm.antchallenge.notenoughpasses");
-            return;
+            return false;
         }
 
         antChallengeManager.start(user);
 
-        user.setCooldown(structure.getUuid());
+        return false;
     }
 
 }

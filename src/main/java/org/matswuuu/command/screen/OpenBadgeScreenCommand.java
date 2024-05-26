@@ -41,4 +41,5 @@ public class OpenBadgeScreenCommand extends AbstractCommand {
 
         return false;
     }
+
 }

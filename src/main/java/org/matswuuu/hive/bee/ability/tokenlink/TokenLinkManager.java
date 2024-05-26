@@ -12,6 +12,7 @@ import lombok.val;
 import org.bukkit.event.EventHandler;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.event.token.UserCollectTokenEvent;
+import org.matswuuu.token.TokenManager;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.annotations.GsonDeserializer;
 
@@ -23,6 +24,8 @@ import java.lang.reflect.Type;
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
 public class TokenLinkManager implements Manager, JsonDeserializer<TokenLink> {
 
+    TokenManager tokenManager;
+
     @EventHandler
     public void onPlayerCollectToken(UserCollectTokenEvent event) {
         if (!(event.getToken() instanceof TokenLink)) return;
@@ -30,6 +33,8 @@ public class TokenLinkManager implements Manager, JsonDeserializer<TokenLink> {
         val user = event.getUser();
         val fb = event.getFlowerBlock();
         if (fb == null) return;
+
+        tokenManager.collectAll(user.getPlayer());
 
         new AdvancedModTransfer()
                 .writeInt(fb.getX())
@@ -45,8 +50,9 @@ public class TokenLinkManager implements Manager, JsonDeserializer<TokenLink> {
 
         val name = jsonObject.get("name").getAsString();
         val localizedName = jsonObject.get("localizedName").getAsString();
+        val description = jsonObject.get("description").getAsString();
 
-        return new TokenLink(name, localizedName);
+        return new TokenLink(name, localizedName, description);
     }
 
 }

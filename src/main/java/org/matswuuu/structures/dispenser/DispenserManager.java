@@ -7,10 +7,11 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import org.bukkit.event.EventHandler;
-import org.matswuuu.event.structure.UserPressStructureEvent;
-import org.matswuuu.injection.InitializableManager;
+import org.matswuuu.structures.RequiredStructure;
+import org.matswuuu.structures.Structure;
+import org.matswuuu.structures.StructureExecutor;
 import org.matswuuu.structures.StructureManager;
+import org.matswuuu.user.User;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.MessageUtil;
@@ -20,10 +21,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
+@RequiredStructure(clazz = Dispenser.class)
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
-public class DispenserManager implements InitializableManager {
+public final class DispenserManager implements StructureExecutor<Dispenser> {
 
     WorldManager worldManager;
     StructureManager structureManager;
@@ -37,16 +39,14 @@ public class DispenserManager implements InitializableManager {
                 structureManager.createStructure(dispenser);
     }
 
-    @EventHandler
-    public void onUserPressStructure(UserPressStructureEvent event) {
-        if (!(event.getStructure() instanceof Dispenser dispenser)) return;
-
-        val user = event.getUser();
-        user.setCooldown(dispenser.getUuid());
-        for (val e : dispenser.getItems().entrySet())
+    @Override
+    public boolean execute(User user, Dispenser structure) {
+        for (val e : structure.getItems().entrySet())
             userRepository.changeItemAmount(user, e.getKey(), e.getValue());
 
         MessageUtil.sendMessage(user, "beeswarm.success");
+
+        return true;
     }
 
     private List<Dispenser> deserialize(JsonElement json) {
@@ -67,7 +67,7 @@ public class DispenserManager implements InitializableManager {
                 if (!point.getTag().equals(name)) continue;
 
                 val location = worldManager.getLocation(world.getWorld(), point);
-                dispensers.add(new Dispenser(location, cooldown, timeUnit, items));
+                dispensers.add(new Dispenser(name, location, cooldown, timeUnit, items));
             }
         }
 

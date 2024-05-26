@@ -6,21 +6,22 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import org.bukkit.event.EventHandler;
-import org.matswuuu.injection.InitializableManager;
+import org.matswuuu.structures.RequiredStructure;
+import org.matswuuu.structures.Structure;
+import org.matswuuu.structures.StructureExecutor;
 import org.matswuuu.structures.StructureManager;
 import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.world.WorldManager;
 import org.matswuuu.user.UserRepository;
-import org.matswuuu.event.structure.UserPressStructureEvent;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
 
+@RequiredStructure(clazz = InstantConverter.class)
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
-public class InstantConverterManager implements InitializableManager {
+public final class InstantConverterManager implements StructureExecutor<InstantConverter> {
 
     WorldManager worldManager;
     StructureManager structureManager;
@@ -29,6 +30,7 @@ public class InstantConverterManager implements InitializableManager {
 
     @Override
     public void initialize() {
+        var id = 0;
         for (val world : worldManager.getWorlds()) {
             val points = world.map().getBuildWorldState().getPoints().get("converter");
             if (points == null) continue;
@@ -36,28 +38,28 @@ public class InstantConverterManager implements InitializableManager {
             for (val point : points) {
                 val location = worldManager.getLocation(world.getWorld(), point);
 
-                structureManager.createStructure(new InstantConverter(location));
+                structureManager.createStructure(new InstantConverter(String.valueOf(id), location));
+                id++;
             }
         }
     }
 
-    @EventHandler
-    public void onUserPressStructure(UserPressStructureEvent event) {
-        if (!(event.getStructure() instanceof InstantConverter instantConverter)) return;
-
-        val user = event.getUser();
+    @Override
+    public boolean execute(User user, InstantConverter structure) {
         val items = user.getItems();
         val ticket = itemManager.getItem("ticket");
 
         if (!items.containsKey(ticket)) {
             MessageUtil.sendMessage(user, "beeswarm.instantconverter.notenoughttickets");
-            return;
+            return false;
         }
 
         if (convert(user)) {
-            user.setCooldown(instantConverter.getUuid());
             userRepository.changeItemAmount(user, ticket, -1);
+            return true;
         }
+
+        return false;
     }
 
     public boolean convert(User user) {

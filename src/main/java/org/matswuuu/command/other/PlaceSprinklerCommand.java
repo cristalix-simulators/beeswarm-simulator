@@ -15,7 +15,7 @@ import java.util.concurrent.TimeUnit;
 
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class PlaceSprinklerCommand extends AbstractCommand {
+public final class PlaceSprinklerCommand extends AbstractCommand {
 
     SprinklerManager sprinklerManager;
 
@@ -34,4 +34,5 @@ public class PlaceSprinklerCommand extends AbstractCommand {
 
         return false;
     }
+
 }

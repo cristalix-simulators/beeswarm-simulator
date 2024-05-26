@@ -4,12 +4,14 @@ import lombok.val;
 import org.bukkit.event.Listener;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.matswuuu.injection.GuiceInjector;
-import org.matswuuu.utils.AdvancedModTransfer;
+import ru.cristalix.core.CoreApi;
 import ru.cristalix.core.realm.IRealmService;
 import ru.cristalix.core.realm.RealmStatus;
+import ru.cristalix.core.tide.BukkitTideService;
+import ru.cristalix.core.tide.ITideService;
 import ru.cristalix.wada.Wada;
 
-public final class BeeSwarmPlugin extends JavaPlugin implements Listener {
+public final class BeeSwarmPlugin extends JavaPlugin {
 
     public static final String CONFIG_PATH = "beeswarm/";
 
@@ -20,6 +22,8 @@ public final class BeeSwarmPlugin extends JavaPlugin implements Listener {
         realmInfo.setReadableName("MATS-TEST-1");
         realmInfo.setGroupName("mats-test");
         realmInfo.setMaxPlayers(10);
+
+        CoreApi.get().registerService(ITideService.class, new BukkitTideService(this, this.getServer()));
 
         val wada = Wada.initialize(this);
         wada.getModLoader().loadModsFromFolder(true);

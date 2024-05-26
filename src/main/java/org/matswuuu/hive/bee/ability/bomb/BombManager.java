@@ -21,6 +21,7 @@ import org.matswuuu.user.UserManager;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.utils.annotations.GsonDeserializer;
+import ru.cristalix.core.i18n.I18n;
 
 import java.lang.reflect.Type;
 
@@ -51,17 +52,15 @@ public final class BombManager implements Manager, JsonDeserializer<Bomb> {
         val loc1 = new Location(mid.getWorld(), x + radius, y, z + radius);
         val loc2 = new Location(mid.getWorld(), x - radius, y, z - radius);
 
+        val collected = user.getStats().get(Stats.BOMB_POLLEN) *
+                (bomb.getPollenAmount() * beeManager.getAverage(user));
         for (val l : Utils.getVolume(loc1, loc2)) {
             val fb = fieldManager.getFlowerBlock(l.getBlock());
             if (fb == null) continue;
 
             fb.decrease();
-            if ((bombColor == Field.FlowerColor.ANY) || (bombColor == fb.getColor())) {
-                val collected = user.getStats().get(Stats.BOMB_POLLEN) * (fb.getValue()  +
-                        (bomb.getPollenAmount() * beeManager.getAverage(user)));
-
-                userManager.addPollen(user, fb, collected);
-            }
+            if ((bombColor == Field.FlowerColor.ANY) || (bombColor == fb.getColor()))
+                userManager.collectPollen(user, fb, collected);
         }
 
         boostItemManager.execute(user, bomb);
@@ -76,10 +75,11 @@ public final class BombManager implements Manager, JsonDeserializer<Bomb> {
         val localizedName = jsonObject.get("localizedName").getAsString();
         val pollenAmount = jsonObject.get("pollenAmount").getAsInt();
         val pollenBlocks = jsonObject.get("pollenBlocks").getAsInt();
+        val description = I18n.of(jsonObject.get("description").getAsString(), pollenAmount, pollenBlocks);
         val color = Field.FlowerColor.valueOf(
                 jsonObject.get("color").getAsString());
 
-        return new Bomb(name, localizedName, pollenAmount, pollenBlocks, color);
+        return new Bomb(name, localizedName, description, pollenAmount, pollenBlocks, color);
     }
 
 }

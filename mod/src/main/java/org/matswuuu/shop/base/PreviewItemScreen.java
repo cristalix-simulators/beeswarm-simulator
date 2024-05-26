@@ -8,6 +8,7 @@ import lombok.val;
 import org.lwjgl.input.Keyboard;
 import org.matswuuu.shop.base.data.PreviewShopItem;
 import org.matswuuu.shop.base.data.Shop;
+import org.matswuuu.utils.Utils;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.element.*;
@@ -48,11 +49,14 @@ public class PreviewItemScreen extends GuiScreen {
     }
 
     public void addItem(PreviewShopItem item, int index) {
-        val itemNameText = new Text(item.getLocalizedName() + "\n§6" + item.getPrice())
+        val localizedName = item.getLocalizedName();
+        val itemNameText = (Text) new Text(localizedName)
                 .setLineHeight(35)
                 .setScale(new V3(1.1, 1.1))
                 .setPos(new V3(0, 20))
                 .setOriginAndAlign(Relative.TOP);
+        val price = item.getPrice();
+        if (price > 0) itemNameText.setValue(localizedName + "\n§6" + Utils.formatNumber(price));
 
         val itemRender = new ItemRender(item.getItemStack(), true, true)
                 .setScale(new V3(3, 3))

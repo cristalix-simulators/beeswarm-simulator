@@ -17,7 +17,7 @@ import java.util.concurrent.TimeUnit;
 
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class WorldCommand extends AbstractCommand {
+public final class WorldCommand extends AbstractCommand {
 
     WorldManager worldManager;
 
@@ -44,4 +44,5 @@ public class WorldCommand extends AbstractCommand {
 
         return false;
     }
+
 }

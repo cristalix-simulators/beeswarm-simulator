@@ -4,6 +4,7 @@ import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.matswuuu.shop.base.data.ShopItem;
+import org.matswuuu.utils.AdvancedModTransfer;
 import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.util.*;
@@ -22,13 +23,14 @@ public class ItemScreen extends GuiScreen {
             .setSize(new V3(500, 400))
             .setOriginAndAlign(Relative.CENTER);
 
-    public ItemScreen(ShopItem item) {
+    public ItemScreen(String shop, ShopItem item) {
         val button = new Button(item.isPurchased() ? "beeswarm.shop.equip" : "beeswarm.shop.buy", ButtonColor.GREEN)
                 .setPos(new V3(0, -20))
                 .setOriginAndAlign(Relative.BOTTOM);
         button.onLeftClick(e -> {
             close();
-            new ModTransfer()
+            new AdvancedModTransfer()
+                    .writeString(shop)
                     .writeInt(item.getIndex())
                     .send("bss:shop_buy");
         });
@@ -66,8 +68,8 @@ public class ItemScreen extends GuiScreen {
 
             itemLayout.addChild(image);
         }
-        rightRectangle.addChild(nameText, descriptionText, itemLayout);
 
+        rightRectangle.addChild(nameText, descriptionText, itemLayout);
         addChild(leftRectangle, rightRectangle);
     }
 

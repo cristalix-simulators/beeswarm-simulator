@@ -19,14 +19,14 @@ public class HealthBar {
         Enginex.registerEvent(HotbarRender.class, event -> event.setCancelled(true));
 
         val healthBar = (ProgressBar) new ProgressBar(0, 0, Palette.RED.getColor())
+                .setCarveSize(2)
                 .setPos(new V3(0, -65))
-                .setSize(new V3(365, 22))
+                .setSize(new V3(285, 22))
                 .setOriginAndAlign(Relative.BOTTOM);
         healthBar.getText().setShadow(true);
 
         healthBar.onPreTick(e -> {
             val player = Enginex.getPlayer();
-
             val health = (int) player.getHealth();
             val maxHealth = player.getMaxHealth();
             val progress = health / maxHealth;

@@ -54,7 +54,7 @@ public final class CloudManager implements Manager, JsonDeserializer<CloudVial> 
         val state = event.isIntersects();
 
         clouds.put(uuid, state);
-        user.changeStats(Stats.POLLEN, state ? 0.25 : -0.25);
+        userRepository.changeStats(user, Stats.POLLEN, state ? 0.25 : -0.25);
     }
 
     private void spawnCloud(User user, Field field) {

@@ -17,6 +17,7 @@ import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.BeeSwarmPlugin;
 import org.matswuuu.item.shopitem.armor.ArmorManager;
+import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.utils.Utils;
@@ -40,6 +41,7 @@ public final class AmuletManager implements InitializableManager, JsonDeserializ
             .expireAfterWrite(5, TimeUnit.MINUTES)
             .build();
     GsonManager gsonManager;
+    UserRepository userRepository;
     ArmorManager armorManager;
 
     @Override
@@ -104,11 +106,11 @@ public final class AmuletManager implements InitializableManager, JsonDeserializ
         val previousAmulet = amulets.get(amuletType);
         if (previousAmulet != null) {
             val buffs = previousAmulet.getBuffs();
-            updateStats(user, buffs, -1);
+            userRepository.changeStats(user, buffs, -1);
             armorManager.removePassive(user, amulet);
         }
 
-        updateStats(user, amulet.getBuffs(), 1);
+        userRepository.changeStats(user, amulet.getBuffs(), 1);
         user.getAmulets().put(amuletType, amulet);
 
         val texture = Utils.getTexturedItemStack(amulet.getName());
@@ -121,11 +123,6 @@ public final class AmuletManager implements InitializableManager, JsonDeserializ
         MessageUtil.sendMessage(user, "beeswarm.amulet.playerquipedamulet");
 
         armorManager.addPassive(user, amulet);
-    }
-
-    private void updateStats(User user, Map<Stats, Double> buffs, int m) {
-        for (val e : buffs.entrySet())
-            user.changeStats(e.getKey(), e.getValue() * m);
     }
 
     public Map<Stats, Double> deserializeBuffs(JsonElement json, int amount) {

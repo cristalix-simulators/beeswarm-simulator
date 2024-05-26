@@ -32,13 +32,13 @@ public class GuiceInjector {
         instance = this;
         this.beeSwarm = beeSwarm;
 
-        injector = Guice.createInjector(new Module(beeSwarm));
+        injector = Guice.createInjector(new Module(beeSwarm, this));
         gsonManager = injector.getInstance(GsonManager.class);
         gsonManager.registerTypeAdapters();
     }
 
     @SuppressWarnings("unchecked")
-    public static <T> Set<T> getInstances(Class<T> clazz) {
+    public <T> Set<T> getInstances(Class<T> clazz) {
         val instances = new HashSet<T>();
 
         for (val v : instance.injector.getAllBindings().values()) {
@@ -78,6 +78,11 @@ public class GuiceInjector {
         val managers = reflections.getSubTypesOf(Manager.class);
         for (val c : filter(managers)) {
             val manager = getInstance(c);
+            val managerTask = c.getAnnotation(RepeatingTask.class);
+            if (managerTask != null) {
+                val runnable = (BukkitRunnable) manager;
+                runnable.runTaskTimer(beeSwarm, managerTask.delay(), managerTask.period());
+            }
 
             for (val innerClazz : c.getDeclaredClasses()) {
                 val task = innerClazz.getAnnotation(RepeatingTask.class);

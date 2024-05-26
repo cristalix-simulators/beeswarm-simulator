@@ -1,6 +1,5 @@
 package org.matswuuu.entity;
 
-import dev.xdark.clientapi.math.AxisAlignedBB;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
@@ -11,11 +10,9 @@ import org.matswuuu.structure.WorldsManager;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.util.V3;
 
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Map;
-import java.util.UUID;
+import java.util.*;
 import java.util.concurrent.TimeUnit;
+import java.util.stream.Collectors;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -37,17 +34,13 @@ public class EntityManager implements InitializableManager {
 
                 val far = e.getEntityV3().squaredDistance(V3.playerPos) > 512;
                 val alive = e.isAlive();
-                if (alive && far)
-                    e.visibilityStateChange(false);
-                else if (!alive && !far)
-                    e.visibilityStateChange(true);
+                if (alive && far) e.visibilityStateChange(false);
+                else if (!alive && !far) e.visibilityStateChange(true);
 
                 val intersectsPlayer = e.intersectsPlayer();
                 val wasIntersected = e.isWasIntersected();
-                if (!wasIntersected && intersectsPlayer)
-                    e.collisionStateChange(true);
-                else if (wasIntersected && !intersectsPlayer)
-                    e.collisionStateChange(false);
+                if (!wasIntersected && intersectsPlayer) e.collisionStateChange(true);
+                else if (wasIntersected && !intersectsPlayer) e.collisionStateChange(false);
             }
         }, 0, 5, TimeUnit.MILLISECONDS);
 
@@ -73,6 +66,14 @@ public class EntityManager implements InitializableManager {
 
     public AbstractEntity getEntity(UUID uuid) {
         return entities.get(uuid);
+    }
+
+    @SafeVarargs
+    public final List<AbstractEntity> getEntities(Class<? extends AbstractEntity>... clazzes) {
+        val list = Arrays.asList(clazzes);
+        return entities.values().stream()
+                .filter(e -> list.contains(e.getClass()))
+                .collect(Collectors.toList());
     }
 
 }

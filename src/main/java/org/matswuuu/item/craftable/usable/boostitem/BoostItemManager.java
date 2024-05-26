@@ -12,7 +12,6 @@ import lombok.experimental.NonFinal;
 import lombok.val;
 import org.bukkit.event.EventHandler;
 import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.user.Stats;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.GsonUtility;
@@ -49,8 +48,8 @@ public final class BoostItemManager implements InitializableManager, JsonDeseria
         val effects = user.getEffects();
         val name = effect.getEffectName();
 
+        effects.putIfAbsent(name, new EffectContainer(effect));
         effects.computeIfPresent(name, (_, v) -> update(user, v));
-        effects.putIfAbsent(name, update(user, new EffectContainer(effect)));
 
         val amount = effects.get(name).getAmount();
         val duration = effect.getDuration();
@@ -70,7 +69,7 @@ public final class BoostItemManager implements InitializableManager, JsonDeseria
         val amount = container.getAmount();
         if (amount < effect.getMax()) {
             container.setAmount(amount + 1);
-            updateStats(user, effect.getBuffs(), 1);
+            userRepository.changeStats(user, effect.getBuffs(), 1);
         }
 
         return container;
@@ -78,7 +77,7 @@ public final class BoostItemManager implements InitializableManager, JsonDeseria
 
     public void remove(User user, EffectContainer container) {
         val effect = container.getEffect();
-        updateStats(user, effect.getBuffs(), -1);
+        userRepository.changeStats(user, effect.getBuffs(), -1 * container.getAmount());
 
         val name = effect.getEffectName();
         user.getEffects().remove(name);
@@ -86,11 +85,6 @@ public final class BoostItemManager implements InitializableManager, JsonDeseria
         new AdvancedModTransfer()
                 .writeString(name)
                 .send("bss:remove_effect", user);
-    }
-
-    private void updateStats(User user, Map<Stats, Double> buffs, int m) {
-        for (val e : buffs.entrySet())
-            user.changeStats(e.getKey(), e.getValue() * m);
     }
 
     @EventHandler
@@ -103,8 +97,7 @@ public final class BoostItemManager implements InitializableManager, JsonDeseria
         val stop = boostItem.getStop();
         for (val i : stop) {
             val container = effects.get(i);
-            if (container != null)
-                remove(user, container);
+            if (container != null) remove(user, container);
         }
 
         val itemName = boostItem.getName();
@@ -121,7 +114,7 @@ public final class BoostItemManager implements InitializableManager, JsonDeseria
     }
 
     @EventHandler
-    public void onUserEffectEnds(UserEffectEndEvent event) {
+    public void onUserEffectEnd(UserEffectEndEvent event) {
         val container = event.getEffectContainer();
         if (container.getClass() != EffectContainer.class) return;
 

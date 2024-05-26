@@ -7,6 +7,7 @@ import lombok.val;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.utils.AdvancedModTransfer;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -26,7 +27,7 @@ public class PassiveAbilitiesManager implements InitializableManager {
     private void add(AdvancedModTransfer data) {
         val name = data.readString();
         val localizedName = data.readString();
-        val description = data.readStringCollection();
+        val description = data.readStringCollection(new ArrayList<>());
         val texture = data.readItem();
 
         val container = hud.add(name, localizedName, description, texture);

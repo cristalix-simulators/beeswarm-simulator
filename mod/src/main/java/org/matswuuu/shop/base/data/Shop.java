@@ -22,7 +22,7 @@ public class Shop {
     List<PreviewShopItem> items = new ArrayList<>();
     String name;
 
-    public void addPreviewItem(int index, String localizedName, String price, ItemStack itemStack) {
+    public void addPreviewItem(int index, String localizedName, long price, ItemStack itemStack) {
         items.add(new PreviewShopItem(index, localizedName, price, itemStack));
     }
 
@@ -57,7 +57,7 @@ public class Shop {
     }
 
     public void openItemScreen(ShopItem item) {
-        new ItemScreen(item).open();
+        new ItemScreen(name, item).open();
     }
 
 }

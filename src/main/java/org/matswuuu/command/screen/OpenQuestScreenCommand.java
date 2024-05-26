@@ -35,4 +35,5 @@ public class OpenQuestScreenCommand extends AbstractCommand {
 
         return false;
     }
+
 }

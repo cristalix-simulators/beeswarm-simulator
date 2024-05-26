@@ -2,8 +2,6 @@ package org.matswuuu.utils.line;
 
 import dev.xdark.clientapi.event.render.RenderPass;
 import dev.xdark.clientapi.opengl.GlStateManager;
-import lombok.AccessLevel;
-import lombok.experimental.FieldDefaults;
 import lombok.experimental.UtilityClass;
 import lombok.val;
 import ru.cristalix.enginex.Enginex;
@@ -12,10 +10,9 @@ import ru.cristalix.enginex.renderer.SimpleDrawer;
 import java.util.*;
 
 @UtilityClass
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class LineDrawer {
 
-    final Set<Line> points = new HashSet<>();
+    private final Set<Line> lines = new HashSet<>();
 
     static {
         Enginex.registerEvent(RenderPass.class, event -> {
@@ -34,7 +31,7 @@ public class LineDrawer {
             GlStateManager.translate(x, y, z);
 
             val current = System.currentTimeMillis();
-            val iterator = points.iterator();
+            val iterator = lines.iterator();
             while (iterator.hasNext()) {
                 val line = iterator.next();
                 SimpleDrawer.drawLine(line.getPoint1(), line.getPoint2(), line.getWidth(), line.getColor());
@@ -46,11 +43,11 @@ public class LineDrawer {
     }
 
     public void add(Line line) {
-        points.add(line);
+        lines.add(line);
     }
 
     public void remove(Line line) {
-        points.remove(line);
+        lines.remove(line);
     }
 
 }

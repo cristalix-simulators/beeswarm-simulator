@@ -1,7 +1,8 @@
 [
   {
     "name": "whiteBoost",
-    "localizedName": "белый буст",
+    "localizedName": "beeswarm.bee.ability.whiteboost.localizedname",
+    "description": "beeswarm.bee.ability.whiteboost.description",
     "type": "POLLEN",
     "duration": 15,
     "max": 10,
@@ -11,7 +12,8 @@
   },
   {
     "name": "redBoost",
-    "localizedName": "красный буст",
+    "localizedName": "beeswarm.bee.ability.redboost.localizedname",
+    "description": "beeswarm.bee.ability.redboost.description",
     "type": "POLLEN",
     "duration": 15,
     "max": 10,
@@ -21,7 +23,8 @@
   },
   {
     "name": "blueBoost",
-    "localizedName": "синий буст",
+    "localizedName": "beeswarm.bee.ability.blueboost.localizedname",
+    "description": "beeswarm.bee.ability.blueboost.description",
     "type": "POLLEN",
     "duration": 15,
     "max": 10,
@@ -31,17 +34,19 @@
   },
   {
     "name": "haste",
-    "localizedName": "скорость",
+    "localizedName": "beeswarm.bee.ability.haste.localizedname",
+    "description": "beeswarm.bee.ability.haste.description",
     "type": "POLLEN",
     "duration": 20,
     "max": 10,
     "buffs": {
-      "MOVE_SPEED": 0.2
+      "MOVE_SPEED": 1
     }
   },
   {
     "name": "babyLove",
-    "localizedName": "",
+    "localizedName": "beeswarm.bee.ability.babylove.localizedname",
+    "description": "beeswarm.bee.ability.babylove.description",
     "type": "POLLEN",
     "duration": 30,
     "max": 1,
@@ -51,7 +56,8 @@
   },
   {
     "name": "focus",
-    "localizedName": "критический шанс",
+    "localizedName": "beeswarm.bee.ability.focus.localizedname",
+    "description": "beeswarm.bee.ability.focus.description",
     "type": "OTHER",
     "duration": 20,
     "max": 10,
@@ -61,7 +67,8 @@
   },
   {
     "name": "rage",
-    "localizedName": "ярость",
+    "localizedName": "beeswarm.bee.ability.rage.localizedname",
+    "description": "beeswarm.bee.ability.rage.description",
     "type": "ATTACK",
     "duration": 45,
     "max": 3,
@@ -71,7 +78,8 @@
   },
   {
     "name": "melody",
-    "localizedName": "критическая мощь",
+    "localizedName": "beeswarm.bee.ability.melody.localizedname",
+    "description": "beeswarm.bee.ability.melody.description",
     "type": "ATTACK",
     "duration": 30,
     "max": 1,
@@ -81,7 +89,8 @@
   },
   {
     "name": "inspire",
-    "localizedName": "усиление",
+    "localizedName": "beeswarm.bee.ability.inspire.localizedname",
+    "description": "beeswarm.bee.ability.inspire.description",
     "type": "POLLEN",
     "duration": 5,
     "max": 50,
@@ -91,7 +100,8 @@
   },
   {
     "name": "bearMorph",
-    "localizedName": "",
+    "localizedName": "beeswarm.bee.ability.bearmorph.localizedname",
+    "description": "beeswarm.bee.ability.bearmorph.description",
     "type": "POLLEN",
     "duration": 30,
     "max": 1,

@@ -18,7 +18,7 @@ public class EffectsHud {
     EffectsManager effectsManager;
 
     AbstractElement flex = new Flex(LayoutPriority.HORIZONTAL, 500, 5, 5)
-            .setOriginAndAlign(Relative.TOP_LEFT)
+            .setOriginAndAlign(Relative.TOP_RIGHT)
             .setPos(new V3(5, 5))
             .setEnabled(false);
 
@@ -29,8 +29,7 @@ public class EffectsHud {
     }
 
     public EffectContainer add(String name, String texture, int amount, double duration) {
-        if (!flex.isEnabled())
-            flex.setEnabled(true);
+        if (!flex.isEnabled()) flex.setEnabled(true);
 
         val text = (Text) new Text(String.valueOf(amount))
                 .setSize(new V3(15, 15))
@@ -72,6 +71,7 @@ public class EffectsHud {
                 .addChild(image);
 
         flex.addChild(bgRectangle);
+        flex.getSize().setX(50 * flex.getChildCount() + 10);
 
         return new EffectContainer(name, text, progressBar, bgRectangle, texture, amount, duration);
     }
@@ -79,10 +79,9 @@ public class EffectsHud {
     public void remove(EffectContainer container) {
         if (container == null) return;
 
-        flex.removeChild(container.getBgRectangle());
-
-        if (flex.getChildCount() == 0)
-            flex.setEnabled(false);
+        flex.removeChild(container.getBgRectangle())
+                .setEnabled(!flex.getChilds().isEmpty());
+        flex.getSize().setX(50 * flex.getChildCount() + 10);
     }
 
     public void update(EffectContainer container) {

@@ -35,8 +35,9 @@ public class CreateAbilityTokenCommand extends AbstractUserCommand {
         val ability = bee.getAbilities().get(args[1]);
         Objects.requireNonNull(ability, "Ability is null");
 
-        abilityManager.createToken(bee, target, ability, target.getPlayer().getLocation());
+        abilityManager.createToken(bee, target, ability, target.getPlayer().getLocation().subtract(0, 1, 0));
 
         return true;
     }
+
 }

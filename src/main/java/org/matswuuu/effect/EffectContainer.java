@@ -9,7 +9,7 @@ public class EffectContainer {
 
     final Effect effect;
 
-    int amount = 0;
     long time = System.currentTimeMillis();
+    int amount;
 
 }

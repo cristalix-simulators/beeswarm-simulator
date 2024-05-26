@@ -16,13 +16,12 @@ public class MessageUtil {
     public void sendMessage(User user, String message, Object... args) {
         var uuid = user.getUuid();
         var current = System.currentTimeMillis();
-        if (cooldown.containsKey(uuid) && cooldown.get(uuid) < current - 1_000) return;
+        if (cooldown.containsKey(uuid) && (current < cooldown.get(uuid))) return;
 
-        cooldown.put(uuid, current);
-
-//        new AdvancedModTransfer()
-//                .writeString(I18n.of(message, args))
-//                .send("bss:notify", user);
+        cooldown.put(uuid, current + 500);
+        new AdvancedModTransfer()
+                .writeString(I18n.of(message, args))
+                .send("bss:notify", user);
     }
 
 }

@@ -3,7 +3,6 @@ package org.matswuuu.hive.bee.ability.impale;
 import dev.xdark.clientapi.item.ItemStack;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
-import org.lwjgl.Sys;
 import org.matswuuu.entity.AbstractEntity;
 import ru.cristalix.enginex.util.V3;
 

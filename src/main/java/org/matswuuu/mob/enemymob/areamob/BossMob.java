@@ -3,12 +3,8 @@ package org.matswuuu.mob.enemymob.areamob;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
-import org.bukkit.Location;
-import org.bukkit.World;
 import org.matswuuu.utils.AxisAlignedBB;
 import org.matswuuu.utils.ProbabilityMap;
-
-import java.util.List;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

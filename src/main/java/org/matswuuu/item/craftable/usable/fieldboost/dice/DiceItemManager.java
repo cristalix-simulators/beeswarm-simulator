@@ -20,7 +20,6 @@ import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.annotations.GsonDeserializer;
 
 import java.lang.reflect.Type;
-import java.util.Random;
 
 @GsonDeserializer(clazz = DiceItem.class, files = {"diceItem"})
 @Singleton

@@ -9,6 +9,8 @@ import org.matswuuu.utils.annotations.RepeatingTask;
 import org.matswuuu.event.item.UserEffectEndEvent;
 import org.matswuuu.user.User;
 
+import java.util.Set;
+
 @RepeatingTask(period = 20)
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public final class EffectTimer extends BukkitRunnable {
@@ -20,10 +22,7 @@ public final class EffectTimer extends BukkitRunnable {
         for (val player : Bukkit.getOnlinePlayers()) {
             User user = player.getBungeePlayer();
 
-            val array = user.getEffects().values().stream().toList();
-            val size = array.size();
-            for (int i = 0; i < size; i++) {
-                val container = array.get(i);
+            for (val container : Set.copyOf(user.getEffects().values())) {
                 val effect = container.getEffect();
 
                 if (container.getTime() < current - effect.getDuration() * 1_000L)
