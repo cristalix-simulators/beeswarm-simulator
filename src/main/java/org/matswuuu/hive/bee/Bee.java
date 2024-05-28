@@ -4,7 +4,6 @@ import lombok.*;
 import lombok.experimental.FieldDefaults;
 import org.matswuuu.hive.bee.ability.AbstractAbility;
 import org.matswuuu.user.Stats;
-import org.matswuuu.user.User;
 
 import java.util.*;
 

@@ -5,7 +5,6 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.matswuuu.entity.EntityManager;
-import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.hive.bee.ability.Ability;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.utils.AdvancedModTransfer;
@@ -14,7 +13,6 @@ import org.matswuuu.utils.line.LineDrawer;
 import ru.cristalix.enginex.util.Palette;
 import ru.cristalix.enginex.util.V3;
 
-import java.util.HashSet;
 import java.util.concurrent.TimeUnit;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

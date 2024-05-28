@@ -9,13 +9,13 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.entity.Player;
 import org.matswuuu.hive.bee.Bee;
+import org.matswuuu.hive.bee.ability.AbstractAbility;
 import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.item.base.egg.EggManager;
 import org.matswuuu.user.Stats;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.GsonUtility;
-import ru.cristalix.wada.util.ModTransfer;
 
 import java.util.Collection;
 import java.util.Comparator;
@@ -80,15 +80,13 @@ public class BeeGlossaryManager implements InitializableManager {
         val abilities = data.readStringArray();
         val outData = new AdvancedModTransfer();
 
-        for (val ability : abilities) {
-            val jsonObject = gsonManager.getCacheJson(ability).getFirst().getAsJsonObject();
-            val name = jsonObject.get("name").getAsString();
-            val localizedName = jsonObject.get("localizedName").getAsString();
-            val description = jsonObject.get("description").getAsString();
+        for (val abilityName : abilities) {
+            val pair = gsonManager.getCacheJson(abilityName);
+            val ability = (AbstractAbility) gsonManager.getGson(pair.getFirst(), pair.getSecond());
 
-            outData.writeString(name)
-                    .writeString(localizedName)
-                    .writeString(description);
+            outData.writeString(ability.getName())
+                    .writeString(ability.getLocalizedName())
+                    .writeString(ability.getDescription());
         }
 
         outData.send("bss:load_bee_ability", player);

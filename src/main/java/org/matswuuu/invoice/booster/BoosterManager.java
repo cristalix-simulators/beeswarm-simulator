@@ -31,6 +31,7 @@ import ru.cristalix.wada.util.Color;
 
 import java.lang.reflect.Type;
 import java.util.*;
+import java.util.concurrent.TimeUnit;
 
 @RepeatingTask(period = 1)
 @GsonDeserializer(clazz = BoosterData.class, files = {"booster"})
@@ -137,8 +138,7 @@ public class BoosterManager extends BukkitRunnable implements InitializableManag
                 .boost("+100%")
                 .player(global ? playerName : "beeswarm.boost.local")
                 .color(Color.LIGHT_BLUE)
-//                    .time(TimeUnit.HOURS.toSeconds(boosterData.hours()))
-                .time(30)
+                .time(TimeUnit.HOURS.toSeconds(boosterData.hours()))
                 .canThx(global)
                 .build();
     }
@@ -185,13 +185,18 @@ public class BoosterManager extends BukkitRunnable implements InitializableManag
             userRepository.changeStats(user, k.buff(), 1);
 
         val uuid = user.getUuid();
-        for (val e : localActive.entrySet())
-            if (e.getValue().containsKey(uuid)) userRepository.changeStats(user, e.getKey().buff(), 1);
+        for (val e : localActive.entrySet()) {
+            val map = e.getValue();
+            if (map.containsKey(uuid)) {
+                userRepository.changeStats(user, e.getKey().buff(), 1);
+                map.get(uuid).send(player);
+            }
+        }
     }
 
     private void thx(User user, String message) {
-        var honey = user.getHoney();
-        var received = honey * 0.05;
+        val honey = user.getHoney();
+        val received = honey * 0.05;
 
         user.setHoney(honey + received);
         MessageUtil.sendMessage(user, message,

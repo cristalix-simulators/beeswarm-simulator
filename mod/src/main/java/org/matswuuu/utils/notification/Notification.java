@@ -18,13 +18,13 @@ import java.util.Date;
 public class Notification extends CarvedRectangle {
 
     public Notification(String message) {
-        super(3, 2);
-
         val text = new Text(message)
+                .setLineHeight(22)
                 .setAutoSkip(330)
                 .setOriginAndAlign(Relative.CENTER);
 
-        setSize(new V3(300, 40));
+        val textSize = text.getSize();
+        setSize(new V3(textSize.getX() + 25, textSize.getY() + 15));
         setColor(Palette.BLACK.alpha(0.62));
         addChild(text);
 

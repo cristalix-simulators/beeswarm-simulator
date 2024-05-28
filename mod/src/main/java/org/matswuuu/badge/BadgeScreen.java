@@ -20,19 +20,17 @@ public class BadgeScreen extends GuiScreen {
     AbstractElement bgRectangle;
 
     public BadgeScreen(AbstractElement flex) {
-        val label = new Text("Достижения")
+        val label = new Text("beeswarm.badges.screen.badges")
                 .setPos(new V3(0, -30))
                 .setOriginAndAlign(Relative.TOP_LEFT);
 
-        val scrollView = (VerticalScrollView<?>) new VerticalScrollView<>()
-                .setDisableBarOnInactive(true)
-                .setSize(new V3(855, 440))
-                .setPos(new V3(10, 20))
+        val scrollView = new VerticalScrollView<Flex>()
+                .setSize(new V3(840, 420))
                 .setColor(Palette.GREY_MIDDLE.alpha(0.5))
-                .setOriginAndAlign(Relative.TOP)
+                .setOriginAndAlign(Relative.CENTER)
                 .addChild(flex);
 
-        bgRectangle = new CarvedRectangle(2)
+        bgRectangle = new CarvedRectangle()
                 .setSize(new V3(880, 460))
                 .setColor(Palette.GREY_DARK.alpha(0.3))
                 .setOriginAndAlign(Relative.CENTER)

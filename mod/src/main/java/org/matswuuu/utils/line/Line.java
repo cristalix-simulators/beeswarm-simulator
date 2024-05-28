@@ -11,6 +11,7 @@ import java.util.concurrent.TimeUnit;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class Line {
+
     long timeCreated = System.currentTimeMillis();
     V3 point1;
     V3 point2;

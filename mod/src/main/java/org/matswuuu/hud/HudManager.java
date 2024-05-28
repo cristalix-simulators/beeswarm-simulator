@@ -60,7 +60,7 @@ public class HudManager implements InitializableManager {
 
         val keyElement = new Text("[" + keyName + "]")
                 .setPos(new V3(1, 0))
-                .setColor(Palette.YELLOW)
+                .setColor(Palette.YELLOW_LIGHT)
                 .setOriginAndAlign(Relative.CENTER);
 
         val carved = new CarvedRectangle(2)

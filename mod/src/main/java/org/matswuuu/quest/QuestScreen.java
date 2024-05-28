@@ -20,19 +20,17 @@ public class QuestScreen extends GuiScreen {
     AbstractElement bgRectangle;
 
     public QuestScreen(AbstractElement flex) {
-        val label = new Text("Задания")
+        val label = new Text("beeswarm.quest.screen.quests")
                 .setPos(new V3(0, -30))
                 .setOriginAndAlign(Relative.TOP_LEFT);
 
-        val scrollView = (VerticalScrollView<?>) new VerticalScrollView<>()
-                .setDisableBarOnInactive(true)
-                .setSize(new V3(855, 440))
-                .setPos(new V3(10, 20))
+        val scrollView = new VerticalScrollView<Flex>()
+                .setSize(new V3(840, 420))
                 .setColor(Palette.GREY_MIDDLE.alpha(0.5))
-                .setOriginAndAlign(Relative.TOP)
+                .setOriginAndAlign(Relative.CENTER)
                 .addChild(flex);
 
-        bgRectangle = new CarvedRectangle(2)
+        bgRectangle = new CarvedRectangle()
                 .setSize(new V3(880, 460))
                 .setColor(Palette.GREY_DARK.alpha(0.3))
                 .setOriginAndAlign(Relative.CENTER)

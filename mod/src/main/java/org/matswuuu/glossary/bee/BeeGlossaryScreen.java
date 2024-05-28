@@ -5,7 +5,6 @@ import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.lwjgl.input.Keyboard;
-import org.matswuuu.utils.AdvancedModTransfer;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.element.*;
@@ -45,10 +44,14 @@ public final class BeeGlossaryScreen extends GuiScreen {
                 .setOriginAndAlign(Relative.CENTER)
                 .addChild(grid);
 
+        val label = new Text("beeswarm.hud.beeglossary")
+                .setPos(new V3(0, -30))
+                .setOriginAndAlign(Relative.TOP_LEFT);
+
         bgRectangle.setColor(Palette.GREY_DARK.alpha(0.3))
                 .setSize(new V3(940, 620))
                 .setOriginAndAlign(Relative.CENTER)
-                .addChild(scroll);
+                .addChild(scroll, label);
 
         addChild(bgRectangle);
     }

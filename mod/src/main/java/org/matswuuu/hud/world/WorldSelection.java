@@ -19,12 +19,12 @@ public class WorldSelection extends GuiScreen {
     Flex flex = new Flex(LayoutPriority.HORIZONTAL, 1_080, 20, 30);
     AbstractElement bgRectangle = new Rectangle()
             .setColor(Palette.BLACK.alpha(0))
-            .setSize(new V3(1_080, 750))
+            .setSize(new V3(1_080, 850))
             .setOriginAndAlign(Relative.CENTER);
 
     public WorldSelection() {
         val scrollView = (VerticalScrollView<?>) new VerticalScrollView<Flex>()
-                .setSize(new V3(1_080, 750))
+                .setSize(new V3(1_080, 850))
                 .addChild(flex);
         scrollView.getBar()
                 .setColor(Palette.GREY_MIDDLE.alpha(0.5))
@@ -33,7 +33,7 @@ public class WorldSelection extends GuiScreen {
                 .setColor(Palette.GREY_MIDDLE.alpha(0.5))
                 .getSize().setX(7);
 
-        val label = new Text("Локации")
+        val label = new Text("beeswarm.world.screen.locations")
                 .setScale(new V3(1.2, 1.2))
                 .setPos(new V3(0, -40))
                 .setOriginAndAlign(Relative.TOP_LEFT);
@@ -42,14 +42,10 @@ public class WorldSelection extends GuiScreen {
         addChild(bgRectangle);
     }
 
-    public void addWorld(String worldName, String labelText, String descriptionText) {
-        val label = new Text(labelText)
+    public void addWorld(String worldName, String localizedName) {
+        val localizedNameElement = new Text(localizedName)
                 .setScale(new V3(1.2, 1.2))
                 .setPos(new V3(0, -40))
-                .setOriginAndAlign(Relative.BOTTOM_LEFT);
-
-        val description = new Text("§7" + descriptionText)
-                .setPos(new V3(0, -20))
                 .setOriginAndAlign(Relative.BOTTOM_LEFT);
 
         val image = new Image("textures/items/apple.png")
@@ -69,8 +65,8 @@ public class WorldSelection extends GuiScreen {
 
         val carved = new CarvedRectangle()
                 .setColor(Palette.BLACK.alpha(0))
-                .setSize(new V3(320 , 260))
-                .addChild(label, description, mask);
+                .setSize(new V3(320, 260))
+                .addChild(localizedNameElement, mask);
 
         flex.addChild(carved);
     }

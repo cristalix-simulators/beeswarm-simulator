@@ -52,9 +52,6 @@ public class FieldBoostManager implements InitializableManager {
     }
 
     private void add(AdvancedModTransfer data) {
-        val particleSystem = new ParticleSystem();
-        WorldContext.add(particleSystem);
-
         val name = data.readString();
         val x1 = data.readDouble() + 1;
         val z1 = data.readDouble() + 1;
@@ -69,15 +66,22 @@ public class FieldBoostManager implements InitializableManager {
         val mid = new V3((x1 + x2) / 2, y, (z1 + z2) / 2);
         val amount = (int) (x * z / 2);
 
+        val particleSystem = new ParticleSystem();
         particleSystem.spawnParticleRepeat(particle, zone, mid, amount, 20);
+        WorldContext.add(particleSystem);
+
+        if (active.containsKey(name)) remove(name);
         active.put(name, particleSystem);
+    }
+
+    private void remove(String name) {
+        val particleSystem = active.get(name);
+        WorldContext.remove(particleSystem);
     }
 
     private void remove(AdvancedModTransfer data) {
         val name = data.readString();
-
-        val particleSystem = active.get(name);
-        WorldContext.remove(particleSystem);
+        remove(name);
     }
 
 }

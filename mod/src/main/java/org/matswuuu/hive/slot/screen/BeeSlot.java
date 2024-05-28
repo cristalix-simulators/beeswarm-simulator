@@ -21,6 +21,7 @@ import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.renderer.TooltipData;
 import ru.cristalix.enginex.util.*;
+import ru.cristalix.i18n.I18n;
 
 import java.util.Map;
 
@@ -58,7 +59,7 @@ public class BeeSlot extends GuiScreen {
                 .setPos(new V3(0, -65))
                 .setOriginAndAlign(Relative.TOP_LEFT);
 
-        val levelText = (Text) new Text("Уровень " + level)
+        val levelText = (Text) new Text(I18n.of("beeswarm.bee.level", level))
                 .setPos(new V3(0, -25))
                 .setOriginAndAlign(Relative.TOP_LEFT);
         val bondText = (Text) new Text("§8" + Utils.formatNumber(bond) + "/" + Utils.formatNumber(nextBond))

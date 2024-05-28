@@ -18,7 +18,6 @@ import org.matswuuu.event.item.UserEquipShopItemEvent;
 import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.item.AbstractItem;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.item.ItemManager;
@@ -28,7 +27,6 @@ import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.world.WorldManager;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.annotations.GsonDeserializer;
-import ru.cristalix.core.i18n.I18n;
 import ru.cristalix.core.item.ItemModifier;
 import ru.cristalix.wada.Wada;
 
@@ -87,10 +85,24 @@ public final class BaseShopManager implements InitializableManager, JsonDeserial
 
         for (val baseShopItemData : shop.getItems()) {
             val item = itemManager.getItem(baseShopItemData.item());
+            val localizedName = item.getLocalizedName();
             outData.writeInt(shop.getItems().indexOf(baseShopItemData))
-                    .writeString(item.getLocalizedName())
-                    .writeLong(baseShopItemData.price())
-                    .writeItem(baseShopItemData.itemStack());
+                    .writeString(localizedName)
+                    .writeLong(baseShopItemData.price());
+
+            var itemStack = baseShopItemData.itemStack();
+            if (itemStack == null) {
+                val nbt = new NBTTagCompound();
+                nbt.setString("beeswarm", name);
+                itemStack = ItemModifier.modifier(new ItemStack(Material.STONE))
+                        .nbt(nbt)
+                        .name(localizedName)
+                        .addFlags(ItemFlag.values())
+                        .get();
+
+                outData.writeItem(itemStack);
+            } else
+                outData.writeItem(baseShopItemData.itemStack());
         }
 
         outData.send("bss:shop_preview_open", player);
@@ -198,20 +210,11 @@ public final class BaseShopManager implements InitializableManager, JsonDeserial
             val items = shop.getItems();
             for (val j : jsonObject.get("items").getAsJsonArray()) {
                 val obj = j.getAsJsonObject();
-
                 val item = obj.get("name").getAsString();
-                val nbt = new NBTTagCompound();
-                nbt.setString("beeswarm", name);
-
-                val itemStack = ItemModifier.modifier(new ItemStack(Material.STONE))
-                        .nbt(nbt)
-                        .name(localizedName)
-                        .addFlags(ItemFlag.values())
-                        .get();
                 val price = obj.has("price") ? jsonObject.get("price").getAsLong() : 0;
                 val shopCost = GsonUtility.getItemMap(obj.get("shopCost"));
 
-                items.add(new BaseShopItemData(item, itemStack, price, shopCost));
+                items.add(new BaseShopItemData(item, null, price, shopCost));
             }
         }
 

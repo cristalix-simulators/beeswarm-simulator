@@ -14,14 +14,11 @@ public class SmallInvoiceElement extends AbstractInvoiceElement {
                 .setSize(new V3(120, 40))
                 .setPos(new V3(0, -20))
                 .setOriginAndAlign(Relative.BOTTOM);
-        buyButton.onLeftClick(e -> {
-            Enginex.getCurrentScreen().close();
-
-            new AdvancedModTransfer()
-                    .writeString(name)
-                    .writeInt(1)
-                    .send("bss:donate");
-        });
+        buyButton.onLeftClick(e ->
+                new AdvancedModTransfer()
+                        .writeString(name)
+                        .writeInt(1)
+                        .send("bss:donate"));
 
         setSize(new V3(215, 200));
     }

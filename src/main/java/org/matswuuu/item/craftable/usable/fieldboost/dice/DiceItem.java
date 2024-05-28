@@ -12,9 +12,13 @@ import java.util.Map;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public final class DiceItem extends FieldBoostItem implements UsableItem  {
 
+    int fieldAmount;
+
     public DiceItem(String name, String localizedName, String description,
-                    Map<String, Integer> cost, double duration, double percent) {
-        super(name, localizedName, description, cost, duration, 1, percent);
+                    Map<String, Integer> cost, double duration, double percent,
+                    int fieldAmount) {
+        super(name, localizedName, description, cost, "dice_boost", duration, 1, percent);
+        this.fieldAmount = fieldAmount;
     }
 
 }

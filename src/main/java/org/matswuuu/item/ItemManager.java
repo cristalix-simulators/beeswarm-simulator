@@ -6,6 +6,7 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import lombok.extern.slf4j.Slf4j;
 import lombok.val;
 import org.apache.commons.io.FileUtils;
 import org.matswuuu.injection.GsonManager;
@@ -15,6 +16,7 @@ import org.matswuuu.BeeSwarmPlugin;
 import java.io.File;
 import java.util.*;
 
+@Slf4j
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
@@ -29,6 +31,7 @@ public final class ItemManager implements InitializableManager {
         val files = FileUtils.listFiles(new File(BeeSwarmPlugin.CONFIG_PATH, "item"), new String[]{"json"}, true);
 
         for (val file : files) {
+            log.info("Loading " + file.getName());
             List<AbstractItem> gsonList = gsonManager.getGsonList(file);
             itemList.addAll(gsonList);
         }

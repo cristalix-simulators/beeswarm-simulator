@@ -7,7 +7,6 @@ import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.shop.base.data.Shop;
 import org.matswuuu.shop.base.data.ShopItem;
 import org.matswuuu.utils.AdvancedModTransfer;
-import org.matswuuu.utils.Utils;
 
 import java.util.HashMap;
 import java.util.Map;

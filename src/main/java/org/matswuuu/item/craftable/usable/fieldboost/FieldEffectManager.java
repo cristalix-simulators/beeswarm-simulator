@@ -8,7 +8,9 @@ import lombok.val;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.player.PlayerChangedWorldEvent;
+import org.bukkit.event.player.PlayerJoinEvent;
 import org.matswuuu.injection.Manager;
+import org.matswuuu.item.craftable.usable.boostitem.BoostItemManager;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.effect.EffectContainer;
 import org.matswuuu.event.item.UserEffectEndEvent;
@@ -17,81 +19,116 @@ import org.matswuuu.field.FieldManager;
 import org.matswuuu.world.WorldManager;
 import org.matswuuu.user.User;
 
+import java.util.HashMap;
+import java.util.List;
+
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
 public final class FieldEffectManager implements Manager {
 
+    BoostItemManager boostItemManager;
     WorldManager worldManager;
     FieldManager fieldManager;
+
+    private void send(User user, FieldEffectContainer container) {
+        val name = container.getEffect().getEffectName();
+        val amount = boostItemManager.getUserEffects(user).get(name).getAmount();
+        val player = user.getPlayer();
+        val playerWorld = player.getWorld();
+
+        val outData = new AdvancedModTransfer()
+                .writeString(name)
+                .writeInt(amount)
+                .writeLong(container.getStart())
+                .writeLong(container.getEnd());
+
+        for (val field : container.getFields()) {
+            outData.writeString(field.getName() + "_field");
+
+            val fieldWorld = worldManager.getWorldData(field.getWorld()).getWorld();
+            if (fieldWorld.equals(playerWorld)) addParticles(field, user);
+        }
+
+        outData.send("bss:add_effects", user);
+    }
+
+    public void execute(User user, List<Field> fields, FieldBoostItem fieldBoostItem) {
+        val effectName = fieldBoostItem.getEffectName();
+
+        val effects = boostItemManager.getUserEffects(user);
+        if (effects.containsKey(effectName)) remove(user, effects.get(effectName));
+
+        val container = new FieldEffectContainer(fieldBoostItem, fields);
+        container.setAmount((int) (fieldBoostItem.getPercent() * 100));
+        effects.put(effectName, container);
+
+        val uuid = user.getUuid();
+        for (val field : fields) {
+            val fieldBoost = field.getBoostPercent();
+            fieldBoost.putIfAbsent(uuid, new HashMap<>());
+            fieldBoost.get(uuid).put(effectName, fieldBoostItem.getPercent());
+        }
+
+        send(user, container);
+    }
 
     public void remove(User user, EffectContainer container) {
         val fieldContainer = ((FieldEffectContainer) container);
         val effectName = fieldContainer.getEffect().getEffectName();
         val player = user.getPlayer();
-        val effects = user.getEffects();
+        val effects = boostItemManager.getUserEffects(user);
 
         effects.remove(effectName);
 
-        val field = fieldContainer.getField();
-        field.getBoostPercent().remove(user.getUuid());
+        val fields = fieldContainer.getFields();
+        val uuid = user.getUuid();
+        for (val field : fields) {
+            val map = field.getBoostPercent().get(uuid);
+            map.remove(effectName);
 
-        new AdvancedModTransfer()
-                .writeString(effectName)
-                .send("bss:remove_effect", player);
+            new AdvancedModTransfer()
+                    .writeString(effectName)
+                    .send("bss:remove_effect", player);
 
-        removeParticles(field, user);
+            if (map.isEmpty()) removeParticles(field, user);
+        }
     }
 
-    public void execute(User user, Field field, FieldBoostItem fieldBoostItem) {
-        val percent = fieldBoostItem.getPercent();
-        val duration = fieldBoostItem.getDuration();
-        val effectName = fieldBoostItem.getEffectName();
+    @EventHandler
+    public void onPlayerJoin(PlayerJoinEvent event) {
+        val player = event.getPlayer();
+        val uuid = player.getUniqueId();
 
-        val effects = user.getEffects();
-        val container = effects.get(effectName);
-        if (container != null)
-            remove(user, container);
-
-        effects.put(effectName, new FieldEffectContainer(fieldBoostItem, field));
-
-        field.getBoostPercent().put(user.getUuid(), percent);
-
-        new AdvancedModTransfer()
-                .writeString(fieldBoostItem.getEffectName())
-                .writeString(field.getName() + "_field")
-                .writeInt((int) (percent * 100))
-                .writeDouble(duration)
-                .send("bss:add_effect", user);
-
-        val player = user.getPlayer();
-        val fieldWorld = worldManager.getWorldData(field.getWorld()).getWorld();
-        val playerWorld = player.getWorld();
-
-        if (fieldWorld.equals(playerWorld))
-            addParticles(field, user);
+        val effects = boostItemManager.getActive().get(uuid);
+        if (effects != null) {
+            User user = player.getBungeePlayer();
+            for (val e : effects.values())
+                if (e instanceof FieldEffectContainer container)
+                        send(user, container);
+        }
     }
 
     @EventHandler
     public void onPlayerChangedWorld(PlayerChangedWorldEvent event) {
         val player = event.getPlayer();
-        User user = player.getBungeePlayer();
-        val pWorld = worldManager.getWorldData(player.getWorld());
+        val playerWorld = worldManager.getWorldData(player.getWorld());
         val fields = fieldManager.getFields().values().stream()
-                .filter(f -> f.getWorld().equals(pWorld.worldName()))
+                .filter(f -> f.getWorld().equals(playerWorld.worldName()))
                 .toList();
 
-        val containers = user.getEffects().values().stream()
+        User user = player.getBungeePlayer();
+        val containers = boostItemManager.getUserEffects(user).values().stream()
                 .filter(e -> e instanceof FieldEffectContainer)
                 .toList();
 
         for (val container : containers) {
-            val field = ((FieldEffectContainer) container).getField();
+            val fieldContainer = ((FieldEffectContainer) container);
 
-            if (fields.contains(field))
-                addParticles(field, user);
-            else
-                removeParticles(field, user);
+            for (val field : fieldContainer.getFields()) {
+                if (fields.contains(field)) addParticles(field, user);
+                else removeParticles(field, user);
+            }
         }
     }
 

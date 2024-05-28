@@ -25,10 +25,16 @@ public final class BeeAbilityElement extends CarvedRectangle {
         this.description = description;
 
         val nameElement = new Text(localizedName)
-                .setAutoSkip(150);
-        nameElement.setScale(new V3(1.4, 1.4))
+                .setAutoSkip(150)
+                .setScale(new V3(1.4, 1.4))
                 .setPos(new V3(20, 35))
                 .setOriginAndAlign(Relative.TOP_LEFT);
+
+        val descriptionElement = new Text(description)
+                .setLineHeight(22)
+                .setAutoSkip(400)
+                .setPos(new V3(20, 25))
+                .setOriginAndAlign(Relative.LEFT);
 
         val image = new Image(name + ".png")
                 .setSize(new V3(60, 60))
@@ -37,8 +43,8 @@ public final class BeeAbilityElement extends CarvedRectangle {
 
         setOutline(4);
         setColor(Palette.GREY_DARK.alpha(0.62));
-        setSize(new V3(440, 200));
+        setSize(new V3(440, 250));
         setOriginAndAlign(Relative.CENTER);
-        addChild(nameElement, image);
+        addChild(nameElement, descriptionElement, image);
     }
 }

@@ -51,7 +51,7 @@ public final class JellyBeansManager implements InitializableManager, JsonDeseri
             put(Stats.BLUE_POLLEN, 0.1);
         }};
 
-        sharingBonusBean = new Bean("sharing_bonus", sharingBonusBeanBuffs);
+        sharingBonusBean = new Bean("sharing_bonus_bean", sharingBonusBeanBuffs);
     }
 
     @EventHandler

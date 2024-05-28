@@ -12,12 +12,12 @@ import org.matswuuu.item.craftable.usable.fieldboost.FieldBoostItem;
 import org.matswuuu.item.craftable.usable.fieldboost.FieldEffectManager;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.structures.RequiredStructure;
-import org.matswuuu.structures.Structure;
 import org.matswuuu.structures.StructureExecutor;
 import org.matswuuu.structures.StructureManager;
 import org.matswuuu.user.User;
 import org.matswuuu.world.WorldManager;
 
+import java.util.List;
 import java.util.Map;
 import java.util.Random;
 
@@ -58,8 +58,8 @@ public class BoosterManager implements StructureExecutor<Booster> {
                 .toList();
 
         val field = fields.get(random.nextInt(fields.size()));
-        val boost = new FieldBoostItem("", "", "", Map.of(), 60 * 15, 1, 1);
-        fieldEffectManager.execute(user, field, boost);
+        val boost = new FieldBoostItem("", "", "", Map.of(), boosterColor + "_booster", 60 * 15, 1, 1);
+        fieldEffectManager.execute(user, List.of(field), boost);
 
         return true;
     }

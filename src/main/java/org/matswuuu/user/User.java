@@ -8,7 +8,6 @@ import lombok.val;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.matswuuu.bear.quest.Quest;
-import org.matswuuu.effect.EffectContainer;
 import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.item.AbstractItem;
 import org.matswuuu.item.amulet.Amulet;
@@ -28,7 +27,6 @@ public final class User {
     Map<Integer, Bee> bees = new HashMap<>();
     Map<String, Amulet> amulets = new HashMap<>();
     Map<AbstractItem, Integer> items = new HashMap<>();
-    Map<String, EffectContainer> effects = new HashMap<>();
     Map<String, Long> cooldowns = new HashMap<>();
     Map<UUID, EnemyMob> mobs = new HashMap<>();
     Map<String, Pair<Integer, Quest>> quests = new LinkedHashMap<>();
@@ -46,6 +44,8 @@ public final class User {
     double capacity;
     @NonFinal
     int battlePoints;
+    @NonFinal
+    long secondsPlayed;
 
     @NonFinal
     BlenderItem blenderItem;

@@ -10,6 +10,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.event.EventHandler;
+import org.matswuuu.field.Field;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.GsonUtility;
@@ -18,8 +19,10 @@ import org.matswuuu.event.item.UserActivateUsableItemEvent;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.item.craftable.usable.fieldboost.FieldEffectManager;
 import org.matswuuu.utils.annotations.GsonDeserializer;
+import ru.cristalix.core.i18n.I18n;
 
 import java.lang.reflect.Type;
+import java.util.List;
 
 @GsonDeserializer(clazz = Glitter.class, files = {"glitter"})
 @Singleton
@@ -33,8 +36,7 @@ public class GlitterManager implements Manager, JsonDeserializer<Glitter> {
 
     @EventHandler
     public void onPlayerActivateUsableItem(UserActivateUsableItemEvent event) {
-        val item = event.getItem();
-        if (!(item instanceof Glitter glitter)) return;
+        if (!(event.getItem() instanceof Glitter glitter)) return;
 
         val user = event.getUser();
 
@@ -44,7 +46,12 @@ public class GlitterManager implements Manager, JsonDeserializer<Glitter> {
             return;
         }
 
-        fieldEffectManager.execute(user, field, glitter);
+        if (field.getFieldColor() == Field.FieldColor.INFINITY) {
+            MessageUtil.sendMessage(user, "beeswarm.field.notification1");
+            return;
+        }
+
+        fieldEffectManager.execute(user, List.of(field), glitter);
         userRepository.changeItemAmount(user, glitter, -1);
     }
 
@@ -55,10 +62,11 @@ public class GlitterManager implements Manager, JsonDeserializer<Glitter> {
 
         val name = jsonObject.get("name").getAsString();
         val localizedName = jsonObject.get("localizedName").getAsString();
-        val description = jsonObject.get("description").getAsString();
         val duration = jsonObject.get("duration").getAsDouble();
         val percent = jsonObject.get("percent").getAsDouble();
         val cost = GsonUtility.getItemMap(jsonObject.get("cost"));
+        val description = I18n.of(jsonObject.get("description").getAsString(),
+                STR."\{(int) (percent * 100)}%");
 
         return new Glitter(name, localizedName, description, cost, duration, percent);
     }

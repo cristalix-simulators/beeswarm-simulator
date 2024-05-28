@@ -21,8 +21,6 @@ import java.util.List;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class NotificationManager implements InitializableManager {
 
-    @Getter
-    List<Notification> notifications = new ArrayList<>();
     VerticalLayout layout = new VerticalLayout(10);
 
     @Override
@@ -40,43 +38,22 @@ public class NotificationManager implements InitializableManager {
         val notification = new Notification(message);
         layout.addChild(0, notification);
 
-        val offsetX = notification.getSize().getX() + 50;
         Animation.play(notification, "play", 0.3, EasingFunc.EASE_OUT_BACK, (e, progress) ->
-                e.getPos().setX(offsetX * (1 - progress)));
+                e.getPos().setX(50 * (1 - progress)));
 
-        Animation.play(notification, "waiting", 5, (e1, p1) -> {
+        Animation.play(notification, "waiting", 5, (e, p) -> {
             val children = layout.getChilds();
             val size = children.size();
 
-            if ((p1 == 1) || ((size > 5 && children.indexOf(e1) < size - 5))) {
-                val clip = Animation.play(e1, "play", 0.3, EasingFunc.EASE_IN_BACK, (e2, p2) ->
-                        e2.getPos().setX(offsetX * p2));
-                clip.onComplete(this::remove);
+            if ((p == 1) || ((size > 5 && children.indexOf(e) < size - 5))) {
+                Animation.play(e, "play", 0.3, EasingFunc.EASE_IN_BACK, (e2, p2) -> {
+                    e2.getPos().setX(50 * p2);
+                    if (p2 == 1) layout.removeChild(e2);
+                });
 
-                Animation.stop(e1, "waiting");
+                Animation.stop(e, "waiting");
             }
         });
-
-        notifications.add(new Notification(message));
-        clearOld();
-    }
-
-    private void remove(AbstractElement element) {
-        layout.removeChild(element);
-        clearOld();
-    }
-
-    private void clearOld() {
-        val max = 50;
-        val size = notifications.size();
-        if (size < max) return;
-
-        val iterator = notifications.iterator();
-        var i = max;
-        while (i < size - max) {
-            iterator.remove();
-            i++;
-        }
     }
 
 }

@@ -9,10 +9,8 @@ import org.lwjgl.input.Keyboard;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.elements.Confirmation;
 import org.matswuuu.utils.Utils;
-import org.matswuuu.utils.notification.Notification;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.animation.Animation;
-import ru.cristalix.enginex.animation.EasingFunc;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.renderer.TooltipData;
 import ru.cristalix.enginex.util.*;
@@ -35,7 +33,6 @@ public class InventoryScreen extends GuiScreen {
             .setOriginAndAlign(Relative.BOTTOM_LEFT)
             .setEnabled(false);
     Flex itemFlex = new Flex(LayoutPriority.HORIZONTAL, 600, 10);
-    AbstractElement notificationLayout = new VerticalLayout(10);
     AbstractElement bgRectangle = new CarvedRectangle(2)
             .setSize(new V3(635, 420))
             .setColor(Palette.GREY_DARK.alpha(0.3))
@@ -54,42 +51,8 @@ public class InventoryScreen extends GuiScreen {
                 .setOriginAndAlign(Relative.TOP)
                 .addChild(itemFlex);
 
-        val notificationScroll = new VerticalScrollView<>()
-                .setDisableBarOnInactive(true)
-                .setSize(new V3(310, 600))
-                .setColor(Palette.GREY_MIDDLE.alpha(0.5))
-                .setOriginAndAlign(Relative.CENTER)
-                .addChild(notificationLayout);
-        val notificationText = new Text("beeswarm.inventory.notificationtoggle")
-                .setOriginAndAlign(Relative.LEFT);
-        val notificationToggle = new Toggle();
-        notificationToggle.setSize(new V3(40, 30))
-                .setOriginAndAlign(Relative.RIGHT);
-        notificationToggle.onToggle((e, state) -> {
-            if (state) {
-                val clip = Animation.play(notificationScroll, "play", 0.3, EasingFunc.EASE_IN_BACK, (e1, p) ->
-                        e1.getPos().setX(450 * p));
-                clip.onComplete(e1 -> e1.setEnabled(false));
-            } else {
-                notificationScroll.setEnabled(true);
-                Animation.play(notificationScroll, "play", 0.3, EasingFunc.EASE_OUT_BACK, (e1, progress) ->
-                        e1.getPos().setX(450 * (1 - progress)));
-            }
-        });
-        val notificationToggleContainer = new Container()
-                .setSize(new V3(310, 100))
-                .setPos(new V3(-10, -80))
-                .setOriginAndAlign(Relative.TOP)
-                .addChild(notificationText, notificationToggle);;
-        val container = new Container()
-                .setScale(new V3(1.3, 1.3))
-                .setSize(new V3(310, 600))
-                .setPos(new V3(-10, 30))
-                .setOriginAndAlign(Relative.RIGHT)
-                .addChild(notificationToggleContainer, notificationScroll);
-
         bgRectangle.addChild(label, useItemLabel, repeatItemLabel, itemScroll);
-        addChild(bgRectangle, container);
+        addChild(bgRectangle);
     }
 
     @Override
@@ -102,14 +65,10 @@ public class InventoryScreen extends GuiScreen {
         }
     }
 
-    public void open(List<InventoryItem> items, List<Notification> notifications) {
+    public void open(List<InventoryItem> items) {
         itemFlex.clearChilds();
         for (val item : items)
             itemFlex.addChild(createItemRect(item));
-
-        notificationLayout.clearChilds();
-        for (val notification : notifications)
-            notificationLayout.addChild(notification);
 
         super.open();
         Animation.play(bgRectangle, "show", 0.2, (e1, progress) -> {
@@ -136,8 +95,8 @@ public class InventoryScreen extends GuiScreen {
                 .build();
 
         val name = item.getName();
-        val image = (Image) new Image("mcpatcher/cit/" + name + ".png")
-                .setSize(new V3(80, 80))
+        val image = (Image) new Image(name)
+                .setSize(new V3(75, 75))
                 .setPos(new V3(0, 7))
                 .setOriginAndAlign(Relative.TOP)
                 .setTooltip(tooltip);

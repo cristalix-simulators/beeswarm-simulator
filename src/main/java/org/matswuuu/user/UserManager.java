@@ -97,7 +97,7 @@ public final class UserManager implements InitializableManager {
 
                 Bukkit.getScheduler().runTaskLater(beeSwarm, () -> {
                     Bukkit.dispatchCommand(player, "createbee matswuuu rage");
-                    for (int i = 0; i < 50; i++) {
+                    for (int i = 0; i < 49; i++) {
                         Bukkit.dispatchCommand(player, "createbee matswuuu hasty");
                     }
                 }, 40);
@@ -230,7 +230,8 @@ public final class UserManager implements InitializableManager {
         }
 
         val fieldBoostPercent = field.getBoostPercent().get(user.getUuid());
-        val percent = fieldBoostPercent == null ? 1 : fieldBoostPercent + 1;
+        val percent = fieldBoostPercent == null ? 1 :
+                fieldBoostPercent.values().stream().mapToDouble(Double::doubleValue).sum() + 1;
 
         var pollen = (collected + fb.getValue()) * stats.get(Stats.POLLEN) * stats.get(colorPollen) * percent;
         val userPollen = user.getPollen();

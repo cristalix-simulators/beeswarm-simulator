@@ -10,7 +10,7 @@ import java.util.*;
 @Data
 public class Field {
 
-    Map<UUID, Double> boostPercent = new HashMap<>();
+    Map<UUID, Map<String, Double>> boostPercent = new HashMap<>();
     String name;
     String localizedName;
     FieldColor fieldColor;

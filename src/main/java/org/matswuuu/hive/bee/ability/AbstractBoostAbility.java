@@ -17,8 +17,8 @@ public abstract class AbstractBoostAbility extends AbstractAbility implements Ef
     double duration;
     int max;
 
-    protected AbstractBoostAbility(String name, String localizedName, String description,
-                                   AbilityType type, double duration, int max, Map<Stats, Double> buffs) {
+    protected AbstractBoostAbility(String name, String localizedName, String description, AbilityType type,
+                                   double duration, int max, Map<Stats, Double> buffs) {
         super(name, localizedName, description, type, duration);
         this.effectName = name;
         this.buffs = buffs;

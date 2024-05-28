@@ -21,9 +21,11 @@ public class BeeAbilityScreen extends GuiScreen {
         for (val e : elements)
             grid.addChild(e);
 
-        val scroll = new VerticalScrollView<GridLayout>();
-        scroll.setColor(Palette.GREY_MIDDLE.alpha(0.5))
-                .setSize(new V3(900, 280))
+        val x = grid.getChildCount() > 1 ? 900 : 440;
+        val scroll = new VerticalScrollView<GridLayout>()
+                .setDisableBarOnInactive(true)
+                .setColor(Palette.GREY_MIDDLE.alpha(0.5))
+                .setSize(new V3(x, 250))
                 .setOriginAndAlign(Relative.CENTER)
                 .addChild(grid);
 
@@ -32,10 +34,14 @@ public class BeeAbilityScreen extends GuiScreen {
                 .setOriginAndAlign(Relative.BOTTOM);
         backButton.onLeftClick(e -> beeGlossaryScreen.open());
 
+        val label = new Text("beeswarm.hud.beeabilityglossary")
+                .setPos(new V3(0, -30))
+                .setOriginAndAlign(Relative.TOP_LEFT);
+
         bgRectangle.setColor(Palette.GREY_DARK.alpha(0.3))
-                .setSize(new V3(940, 320))
+                .setSize(new V3(x + 40, 290))
                 .setOriginAndAlign(Relative.CENTER)
-                .addChild(scroll, backButton);
+                .addChild(scroll, backButton, label);
 
         addChild(bgRectangle);
     }

@@ -4,7 +4,7 @@
     "localizedName": "beeswarm.item.craftable.usable.glitter.glitter.localizedname",
     "description": "beeswarm.item.craftable.usable.glitter.glitter.description",
     "duration": 600,
-    "percent": 1.0,
+    "percent": 1,
     "cost": {
       "moon_charm": 25
     }

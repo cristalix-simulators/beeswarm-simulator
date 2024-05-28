@@ -176,7 +176,6 @@ public final class WorldManager implements Manager {
 
         for (val w : worlds)
             outData.writeString(w.worldName())
-                    .writeString(w.worldName())
                     .writeString(w.localizedName());
 
         outData.send("bss:load_worlds_gui", player);

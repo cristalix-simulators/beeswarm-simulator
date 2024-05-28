@@ -20,7 +20,7 @@ public class Badge extends CarvedRectangle {
             .setColor(Palette.GREEN)
             .setSize(new V3(365, 30))
             .setPos(new V3(0, -20))
-            .setTooltip("§aПолучить награду!")
+            .setTooltip("beeswarm.badges.screen.receivereward")
             .setOriginAndAlign(Relative.BOTTOM);
     AbstractElement layout = new HorizontalLayout(10)
             .setPos(new V3(20, 20))
@@ -109,7 +109,7 @@ public class Badge extends CarvedRectangle {
         if (current + 1 == requirementValues.length) {
             state = Quest.State.FINISHED;
 
-            progressBar.setText("Завершено").setProgress(1);
+            progressBar.setText("beeswarm.quest.screen.done").setProgress(1);
         } else {
             current++;
             updateColor();

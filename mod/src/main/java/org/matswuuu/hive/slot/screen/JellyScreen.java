@@ -14,7 +14,11 @@ public class JellyScreen extends GuiScreen {
             .setScale(new V3(1.05, 1.05))
             .setPos(new V3(-60, 80))
             .setOriginAndAlign(Relative.TOP_RIGHT);
-    DropDownList dropDown = (DropDownList) new DropDownList("редкая", "эпическая", "легендарная")
+    DropDownList dropDown = (DropDownList) new DropDownList(
+            "beeswarm.bee.rarity.rare.localizedname",
+            "beeswarm.bee.rarity.epic.localizedname",
+            "beeswarm.bee.rarity.legendary.localizedname"
+    )
             .setScale(new V3(1.05, 1.05))
             .setColor(Palette.BLUE_DARK)
             .setSize(new V3(180, 30))
@@ -37,12 +41,12 @@ public class JellyScreen extends GuiScreen {
     }
 
     private AbstractElement[] createRarityComponents() {
-        val label = new Text("Редкость")
+        val label = new Text("beeswarm.bee.rarity")
                 .setScale(new V3(1.01, 1.01))
                 .setPos(new V3(60, 30))
                 .setOriginAndAlign(Relative.TOP_LEFT);
 
-        val description = new Text("Использовать желе, пока не вылупится пчела определенной редкости")
+        val description = new Text("beeswarm.bee.slot.screen.jelly.useuntil")
                 .setAutoSkip(350)
                 .setColor(Palette.GREY_LIGHT)
                 .setPos(new V3(60, 55))
@@ -59,12 +63,12 @@ public class JellyScreen extends GuiScreen {
     }
 
     private AbstractElement[] createGiftednessComponents() {
-        val label = new Text("Одарённость")
+        val label = new Text("beeswarm.bee.giftedness")
                 .setScale(new V3(1.01, 1.01))
                 .setPos(new V3(60, 150))
                 .setOriginAndAlign(Relative.TOP_LEFT);
 
-        val description = new Text("Использовать желе, пока не вылупится одарённая пчела")
+        val description = new Text("beeswarm.bee.slot.screen.jelly.useuntilgifted")
                 .setAutoSkip(350)
                 .setColor(Palette.GREY_LIGHT)
                 .setPos(new V3(60, 175))

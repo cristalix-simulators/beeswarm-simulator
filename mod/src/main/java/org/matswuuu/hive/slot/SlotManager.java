@@ -74,10 +74,10 @@ public class SlotManager implements InitializableManager {
         val gifted = data.readBoolean();
 
         val description = new LinkedHashMap<String, Object>(){{
-            put("Урон §c", damage);
-            put("Добыча §c", gather);
-            put("Конвертация §c", production);
-            put("Одарённая §c", (gifted ? "да" : "нет"));
+            put("beeswarm.bee.damage", damage);
+            put("beeswarm.bee.productionamount", gather);
+            put("beeswarm.bee.gatheramount", production);
+            put("beeswarm.bee.gifted", (gifted ? "beeswarm.util.yes" : "beeswarm.util.no"));
         }};
 
         new BeeSlot(inventoryManager, index, rarity, name, localizedName, level, bond, nextBond, description).open();

@@ -13,11 +13,12 @@ import java.util.Map;
 public class EffectsManager implements InitializableManager {
 
     Map<String, EffectContainer> effects = new HashMap<>();
-    EffectsHud hud = new EffectsHud(this);
+    EffectsHud hud = new EffectsHud();
 
     @Override
     public void initialize() {
         AdvancedModTransfer.registerChannel("bss:add_effect", this::addEffect);
+        AdvancedModTransfer.registerChannel("bss:add_effects", this::addEffects);
         AdvancedModTransfer.registerChannel("bss:remove_effect", this::removeEffect);
     }
 
@@ -25,15 +26,41 @@ public class EffectsManager implements InitializableManager {
         val name = data.readString();
         val texture = data.readString();
         val amount = data.readInt();
-        val duration = data.readDouble();
+        val start = data.readLong();
+        val end = data.readLong();
+        AdvancedTextureManager.load(texture, texture);
 
-        if (effects.containsKey(name)) {
-            val container = effects.get(name);
-            container.setAmount(amount);
-            hud.update(container);
+        if (effects.containsKey(texture)) {
+            val container = effects.get(texture);
+            container.add(name, amount, start, end);
         } else {
-            val container = hud.add(name, texture, amount, duration);
-            effects.put(name, container);
+            removeEffect(name);
+
+            val container = hud.add(texture);
+            container.add(name, amount, start, end);
+            effects.put(texture, container);
+        }
+    }
+
+    private void addEffects(AdvancedModTransfer data) {
+        val name = data.readString();
+        val amount = data.readInt();
+        val start = data.readLong();
+        val end = data.readLong();
+
+        removeEffect(name);
+
+        while (data.isReadable()) {
+            val texture = data.readString();
+
+            if (effects.containsKey(texture)) {
+                val container = effects.get(texture);
+                container.add(name, amount, start, end);
+            } else {
+                val container = hud.add(texture);
+                container.add(name, amount, start, end);
+                effects.put(texture, container);
+            }
         }
     }
 
@@ -42,9 +69,18 @@ public class EffectsManager implements InitializableManager {
         removeEffect(name);
     }
 
-    public void removeEffect(String name) {
-        val container = effects.remove(name);
-        hud.remove(container);
+    private void removeEffect(String name) {
+        val iterator = effects.values().iterator();
+
+        while (iterator.hasNext()) {
+            val container = iterator.next();
+            container.remove(name);
+
+            if (container.getSimilar().isEmpty()) {
+                hud.remove(container);
+                iterator.remove();
+            }
+        }
     }
-    
+
 }

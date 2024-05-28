@@ -99,10 +99,9 @@ public class BindManager implements InitializableManager {
 
         while (data.isReadable()) {
             val worldName = data.readString();
-            val label = data.readString();
             val description = data.readString();
 
-            worldSelection.addWorld(worldName, label, description);
+            worldSelection.addWorld(worldName, description);
         }
     }
 

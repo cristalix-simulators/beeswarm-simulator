@@ -12,14 +12,11 @@ public class MediumInvoiceElement extends AbstractInvoiceElement {
         setState(state);
 
         buyButton.setText(price + "\uE03B");
-        buyButton.onLeftClick(e -> {
-            Enginex.getCurrentScreen().close();
-
-            new AdvancedModTransfer()
-                    .writeString(name)
-                    .writeInt(1)
-                    .send("bss:donate");
-        });
+        buyButton.onLeftClick(e ->
+                new AdvancedModTransfer()
+                        .writeString(name)
+                        .writeInt(1)
+                        .send("bss:donate"));
 
         setSize(new V3(400, 200));
     }

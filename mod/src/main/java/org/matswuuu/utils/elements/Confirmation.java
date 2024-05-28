@@ -10,8 +10,9 @@ import ru.cristalix.enginex.util.V3;
 import java.util.function.Consumer;
 
 public class Confirmation extends GuiScreen {
+
     public Confirmation(Consumer<AbstractElement> confirm, String text) {
-        val confirmButton = new Button("Подтвердить", ButtonColor.GREEN)
+        val confirmButton = new Button("beeswarm.util.confirm", ButtonColor.GREEN)
                 .setCarveSize(5)
                 .setOutline(0)
                 .setOriginAndAlign(Relative.BOTTOM_LEFT)
@@ -20,7 +21,7 @@ public class Confirmation extends GuiScreen {
         confirmButton.onLeftClick(confirm);
         confirmButton.onLeftMouseReleased(e -> close());
 
-        val cancelButton = new Button("Отменить", ButtonColor.RED)
+        val cancelButton = new Button("beeswarm.util.deny", ButtonColor.RED)
                 .setCarveSize(5)
                 .setOutline(0)
                 .setOriginAndAlign(Relative.BOTTOM_RIGHT)

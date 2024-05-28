@@ -16,6 +16,7 @@ import org.matswuuu.item.craftable.usable.boostitem.BoostItemManager;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.annotations.GsonDeserializer;
+import ru.cristalix.core.i18n.I18n;
 
 import java.lang.reflect.Type;
 
@@ -45,9 +46,11 @@ public final class BuffItemManager implements Manager, JsonDeserializer<BuffItem
 
         val name = jsonObject.get("name").getAsString();
         val localizedName = jsonObject.get("localizedName").getAsString();
-        val description = jsonObject.get("description").getAsString();
         val duration = jsonObject.get("duration").getAsDouble();
         val buffs = GsonUtility.getBuffsMap(jsonObject.get("buffs"));
+
+        val args = buffs.values().stream().map(v -> STR."\{v * 100}%").toList();
+        val description = I18n.of(jsonObject.get("description").getAsString(), args);
 
         return new BuffItem(name, localizedName, description, buffs, duration);
     }

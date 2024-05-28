@@ -1,6 +1,7 @@
 package org.matswuuu.hud.effects;
 
-import dev.xdark.clientapi.resource.ResourceLocation;
+import dev.xdark.clientapi.gui.Screen;
+import dev.xdark.clientapi.gui.ingame.ChatScreen;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
@@ -10,60 +11,41 @@ import ru.cristalix.enginex.renderer.TooltipData;
 import ru.cristalix.enginex.renderer.contexts.Overlay;
 import ru.cristalix.enginex.util.*;
 
-import java.util.ArrayList;
-
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class EffectsHud {
-
-    EffectsManager effectsManager;
 
     AbstractElement flex = new Flex(LayoutPriority.HORIZONTAL, 500, 5, 5)
             .setOriginAndAlign(Relative.TOP_RIGHT)
             .setPos(new V3(5, 5))
             .setEnabled(false);
 
-    public EffectsHud(EffectsManager effectsManager) {
-        this.effectsManager = effectsManager;
-
+    public EffectsHud() {
         Overlay.add(flex);
     }
 
-    public EffectContainer add(String name, String texture, int amount, double duration) {
+    public EffectContainer add(String texture) {
         if (!flex.isEnabled()) flex.setEnabled(true);
 
-        val text = (Text) new Text(String.valueOf(amount))
-                .setSize(new V3(15, 15))
+        val text = new Text();
+        text.setSize(new V3(15, 15))
                 .setPos(new V3(10, 10))
                 .setOriginAndAlign(Relative.BOTTOM_RIGHT);
 
-        val progressBar = (ProgressBar) new ProgressBar(1)
-                .setCarveSize(0)
+        val progressBar = new ProgressBar(1);
+        progressBar.setCarveSize(0)
                 .setSize(new V3(38, 38))
                 .setOriginAndAlign(Relative.CENTER)
                 .setColor(new Color(0, 0, 0, 0))
                 .setRotation(new V3(0, 0, -90));
-
         progressBar.getBar()
                 .setCarveSize(1.5)
                 .setOutline(1)
                 .setColor(Palette.WHITE.alpha(0.3));
 
-        progressBar.onTimerTick((p, i) -> {
-            if (i == 0) effectsManager.removeEffect(name);
-        });
-        progressBar.setTimer((long) (duration * 1_000));
-
-        val rl = ResourceLocation.of("minecraft", "mcpatcher/cit/" + texture + ".png");
-        val image = (Image) new Image(rl)
-                .setSize(new V3(35, 35))
+        val image = new Image("textures/" + texture);
+        image.setSize(new V3(35, 35))
                 .setOriginAndAlign(Relative.CENTER)
                 .addChild(text, progressBar);
-        image.onPreRender(e -> {
-            val time = (int) (progressBar.getTimerEnd() - System.currentTimeMillis()) / 1_000;
-            val d = new TooltipData(new ArrayList<String>(), Enginex.formatSeconds(time), Palette.GREEN_LIGHT.getColor());
-
-            e.setTooltip(d);
-        });
 
         val bgRectangle = new CarvedRectangle(2, 0)
                 .setSize(new V3(45, 45))
@@ -73,7 +55,7 @@ public class EffectsHud {
         flex.addChild(bgRectangle);
         flex.getSize().setX(50 * flex.getChildCount() + 10);
 
-        return new EffectContainer(name, text, progressBar, bgRectangle, texture, amount, duration);
+        return new EffectContainer(texture, text, progressBar, bgRectangle);
     }
 
     public void remove(EffectContainer container) {
@@ -82,14 +64,6 @@ public class EffectsHud {
         flex.removeChild(container.getBgRectangle())
                 .setEnabled(!flex.getChilds().isEmpty());
         flex.getSize().setX(50 * flex.getChildCount() + 10);
-    }
-
-    public void update(EffectContainer container) {
-        val amount = String.valueOf(container.getAmount());
-        container.getText().setValue(amount);
-
-        val duration = (long) (container.getDuration() * 1_000L);
-        container.getProgressBar().setTimer(duration);
     }
 
 }

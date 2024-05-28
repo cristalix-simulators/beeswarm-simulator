@@ -14,7 +14,7 @@ public final class Glitter extends FieldBoostItem implements UsableItem {
 
     public Glitter(String name, String localizedName, String description,
                     Map<String, Integer> cost, double duration, double percent) {
-        super(name, localizedName, description, cost, duration, 1, percent);
+        super(name, localizedName, description, cost, "glitter_boost", duration, 1, percent);
     }
 
 }

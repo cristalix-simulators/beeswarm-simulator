@@ -6,11 +6,15 @@ import com.google.gson.JsonElement;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
+import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.val;
+import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.player.PlayerJoinEvent;
+import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.AdvancedModTransfer;
@@ -23,6 +27,8 @@ import org.matswuuu.event.item.UserEffectEndEvent;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.annotations.GsonDeserializer;
+import org.matswuuu.utils.annotations.RepeatingTask;
+import ru.cristalix.core.i18n.I18n;
 
 import java.lang.reflect.Type;
 import java.util.*;
@@ -33,6 +39,8 @@ import java.util.*;
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
 public final class BoostItemManager implements InitializableManager, JsonDeserializer<BoostItem> {
 
+    @Getter
+    Map<UUID, Map<String, EffectContainer>> active = new HashMap<>();
     UserRepository userRepository;
     ItemManager itemManager;
 
@@ -44,28 +52,40 @@ public final class BoostItemManager implements InitializableManager, JsonDeseria
         boostItems = itemManager.getItems(BoostItem.class);
     }
 
-    public void execute(User user, Effect effect) {
-        val effects = user.getEffects();
-        val name = effect.getEffectName();
+    public Map<String, EffectContainer> getUserEffects(User user) {
+        val uuid = user.getUuid();
+        active.putIfAbsent(uuid, new LinkedHashMap<>());
 
-        effects.putIfAbsent(name, new EffectContainer(effect));
-        effects.computeIfPresent(name, (_, v) -> update(user, v));
+        return active.get(uuid);
+    }
 
-        val amount = effects.get(name).getAmount();
-        val duration = effect.getDuration();
+    public void send(User user, EffectContainer container) {
+        val name = container.getEffect().getEffectName();
+        val amount = getUserEffects(user).get(name).getAmount();
 
         new AdvancedModTransfer()
                 .writeString(name)
-                .writeString(name)
+                .writeString(container.getTexture())
                 .writeInt(amount)
-                .writeDouble(duration)
+                .writeLong(container.getStart())
+                .writeLong(container.getEnd())
                 .send("bss:add_effect", user);
     }
 
-    public EffectContainer update(User user, EffectContainer container) {
-        val effect = container.getEffect();
-        container.setTime(System.currentTimeMillis());
+    public void execute(User user, Effect effect) {
+        val effects = getUserEffects(user);
+        val name = effect.getEffectName();
 
+        effects.putIfAbsent(name, new EffectContainer(effect, name));
+        effects.computeIfPresent(name, (_, v) -> update(user, v));
+
+        send(user, effects.get(name));
+    }
+
+    public EffectContainer update(User user, EffectContainer container) {
+        container.resetTime();
+
+        val effect = container.getEffect();
         val amount = container.getAmount();
         if (amount < effect.getMax()) {
             container.setAmount(amount + 1);
@@ -80,7 +100,7 @@ public final class BoostItemManager implements InitializableManager, JsonDeseria
         userRepository.changeStats(user, effect.getBuffs(), -1 * container.getAmount());
 
         val name = effect.getEffectName();
-        user.getEffects().remove(name);
+        getUserEffects(user).remove(name);
 
         new AdvancedModTransfer()
                 .writeString(name)
@@ -92,7 +112,7 @@ public final class BoostItemManager implements InitializableManager, JsonDeseria
         if (!(event.getItem() instanceof BoostItem boostItem)) return;
 
         val user = event.getUser();
-        val effects = user.getEffects();
+        val effects = getUserEffects(user);
 
         val stop = boostItem.getStop();
         for (val i : stop) {
@@ -123,6 +143,19 @@ public final class BoostItemManager implements InitializableManager, JsonDeseria
         remove(user, container);
     }
 
+    @EventHandler
+    public void onPlayerJoin(PlayerJoinEvent event) {
+        val player = event.getPlayer();
+        val uuid = player.getUniqueId();
+
+        val effects = active.get(uuid);
+        if (effects != null) {
+            User user = player.getBungeePlayer();
+            for (val e : effects.values())
+                if (e.getClass() == EffectContainer.class) send(user, e);
+        }
+    }
+
     @Override
     public BoostItem deserialize(JsonElement json, Type type,
                                  JsonDeserializationContext context) {
@@ -130,16 +163,40 @@ public final class BoostItemManager implements InitializableManager, JsonDeseria
 
         val name = jsonObject.get("name").getAsString();
         val localizedName = jsonObject.get("localizedName").getAsString();
-        val description = jsonObject.get("description").getAsString();
         val duration = jsonObject.get("duration").getAsInt();
         val buffs = GsonUtility.getBuffsMap(jsonObject.get("buffs"));
         val cost = GsonUtility.getItemMap(jsonObject.get("cost"));
+
+        val args = buffs.values().stream().map(v -> STR."\{(int) (v * 100)}%").toArray();
+        val description = I18n.of(jsonObject.get("description").getAsString(), args);
 
         Set<String> stop = jsonObject.has("stop") ?
                 context.deserialize(jsonObject.get("stop").getAsJsonArray(), Set.class) :
                 new HashSet<>();
 
         return new BoostItem(name, localizedName, description, cost, duration, buffs, stop);
+    }
+
+    @RepeatingTask(period = 20)
+    @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+    public final class EffectTimer extends BukkitRunnable {
+
+        @Override
+        public void run() {
+            val current = System.currentTimeMillis();
+
+            for (val player : Bukkit.getOnlinePlayers()) {
+                User user = player.getBungeePlayer();
+
+                for (val container : Set.copyOf(getUserEffects(user).values())) {
+                    val effect = container.getEffect();
+
+                    if (container.getStart() < current - effect.getDuration() * 1_000L)
+                        new UserEffectEndEvent(user, container).callEvent();
+                }
+            }
+        }
+
     }
 
 }

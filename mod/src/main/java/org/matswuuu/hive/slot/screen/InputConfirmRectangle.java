@@ -6,6 +6,7 @@ import lombok.val;
 import org.matswuuu.utils.Utils;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.util.*;
+import ru.cristalix.i18n.I18n;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -30,7 +31,8 @@ public class InputConfirmRectangle extends Rectangle {
                 .setSize(new V3(35, 35))
                 .setOriginAndAlign(Relative.RIGHT);
 
-        input.setPlaceHolder("Количество §c(" + Utils.formatNumber(total) + ")").setEnabled(true);
+        input.setPlaceHolder(I18n.of("beeswarm.util.amountscreen", Utils.formatNumber(total)))
+                .setEnabled(true);
         input.onTextChange((e, text) -> {
             val empty = text.isEmpty();
             if (text.startsWith("0")) e.setText("1");

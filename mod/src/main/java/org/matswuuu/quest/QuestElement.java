@@ -53,7 +53,7 @@ public class QuestElement extends CarvedRectangle {
 
         if (completed >= required) {
             state = Quest.State.COMPLETED;
-            progressBar.setText("Завершено");
+            progressBar.setText("beeswarm.quest.screen.done");
         }
     }
 

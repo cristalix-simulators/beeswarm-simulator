@@ -94,9 +94,12 @@ public final class FieldManager implements InitializableManager, JsonDeserialize
         return new Location(world, x, pos1.getY() , z);
     }
 
-    public Field getRandomField(long beesRequired) {
+    public Field getRandomField(long beesRequired, Field... except) {
+        val exceptList = List.of(except);
         val fieldList = fields.values().stream()
-                .filter(f -> f.getBeesRequired() <= beesRequired)
+                .filter(f -> (f.getBeesRequired() <= beesRequired) &&
+                        (f.getFieldColor() != Field.FieldColor.INFINITY) &&
+                        !exceptList.contains(f))
                 .toList();
         val random = new Random();
 

@@ -15,13 +15,10 @@ import org.matswuuu.injection.Manager;
 import org.matswuuu.event.token.UserCollectTokenEvent;
 import org.matswuuu.item.craftable.usable.boostitem.BoostItemManager;
 import org.matswuuu.utils.GsonUtility;
-import org.matswuuu.utils.Utils;
 import org.matswuuu.utils.annotations.GsonDeserializer;
 import ru.cristalix.core.i18n.I18n;
 
 import java.lang.reflect.Type;
-import java.sql.Array;
-import java.util.ArrayList;
 
 @GsonDeserializer(clazz = BoostAbility.class, files = {"boost"})
 @Singleton
@@ -52,10 +49,11 @@ public class BoostManager implements Manager, JsonDeserializer<BoostAbility> {
         val buffs = GsonUtility.getBuffsMap(jsonObject.get("buffs"));
 
         val value = buffs.values().stream()
-                .map(v -> STR."\{Math.floor(v * 100)}%")
-                .findFirst();
+                .map(v -> STR."\{(int) (v * 100)}%")
+                .findFirst()
+                .orElse(null);
         val description = I18n.of(jsonObject.get("description").getAsString(),
-                max, value, duration);
+                max, value, (int) duration);
 
         return new BoostAbility(name, localizedName, description, abilityType,
                 duration, max, buffs);

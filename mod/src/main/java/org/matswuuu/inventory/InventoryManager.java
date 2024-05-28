@@ -7,7 +7,6 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.utils.AdvancedModTransfer;
-import org.matswuuu.utils.notification.NotificationManager;
 
 import java.util.*;
 import java.util.stream.Collectors;
@@ -19,7 +18,6 @@ public class InventoryManager implements InitializableManager {
 
     Map<String, InventoryItem> itemMap = new HashMap<>();
     InventoryScreen inventoryScreen = new InventoryScreen();
-    NotificationManager notificationManager;
 
     @Override
     public void initialize() {
@@ -67,7 +65,7 @@ public class InventoryManager implements InitializableManager {
     public void openInventory() {
         val items = getItems(InventoryItem.Type.values());
 
-        inventoryScreen.open(items, notificationManager.getNotifications());
+        inventoryScreen.open(items);
     }
 
     public List<InventoryItem> getItems(InventoryItem.Type... type) {

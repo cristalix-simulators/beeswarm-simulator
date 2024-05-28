@@ -24,7 +24,7 @@ import org.matswuuu.hive.bee.ability.impale.ImpaleManager;
 import org.matswuuu.hive.bee.ability.tokenlink.TokenLinkManager;
 import org.matswuuu.hive.slot.SlotManager;
 import org.matswuuu.hud.ClickManager;
-import org.matswuuu.hud.HealthBar;
+import org.matswuuu.hud.HealthBarManager;
 import org.matswuuu.hud.HudManager;
 import org.matswuuu.hud.OverlayManager;
 import org.matswuuu.hud.amulet.AmuletConfirmation;
@@ -52,17 +52,15 @@ public class ModuleManager {
     BeeSwarmMod beeSwarm;
 
     public void loadModules() {
-        new HealthBar();
         new AmuletConfirmation();
 
         val worldsManager = new WorldsManager();
         val badgeManager = new BadgeManager();
         val questManager = new QuestManager();
         val invoiceManager = new InvoiceManager();
-        val notificationManager = new NotificationManager();
         val beeGlossary = new BeeGlossaryManager();
         val hudManager = new HudManager(invoiceManager, beeGlossary);
-        val inventoryManager = new InventoryManager(notificationManager);
+        val inventoryManager = new InventoryManager();
         val entityManager = new EntityManager(worldsManager);
         val tokenManager = new TokenManager(entityManager);
         val slotManager = new SlotManager(entityManager, inventoryManager);
@@ -76,7 +74,6 @@ public class ModuleManager {
                 badgeManager,
                 questManager,
                 invoiceManager,
-                notificationManager,
                 beeGlossary,
                 hudManager,
                 entityManager,
@@ -104,7 +101,9 @@ public class ModuleManager {
                 new ClickManager(),
                 new FieldBoostManager(),
                 new BlenderManager(),
-                new OverlayManager()
+                new OverlayManager(),
+                new NotificationManager(),
+                new HealthBarManager()
         );
     }
 

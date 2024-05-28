@@ -27,14 +27,11 @@ public class LargeInvoiceElement extends AbstractInvoiceElement {
 
         createAmountRectangles(prices);
 
-        buyButton.onLeftClick(e -> {
-            Enginex.getCurrentScreen().close();
-
-            new AdvancedModTransfer()
-                    .writeString(name)
-                    .writeInt(selected == null ? 1 : selected.getKey())
-                    .send("bss:donate");
-        });
+        buyButton.onLeftClick(e ->
+                new AdvancedModTransfer()
+                        .writeString(name)
+                        .writeInt(selected == null ? 1 : selected.getKey())
+                        .send("bss:donate"));
 
         setSize(new V3(450, 200));
     }

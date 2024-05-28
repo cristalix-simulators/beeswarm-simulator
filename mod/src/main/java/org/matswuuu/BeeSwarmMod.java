@@ -7,13 +7,8 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.matswuuu.injection.ModuleManager;
 import org.matswuuu.utils.AdvancedModTransfer;
-import org.matswuuu.utils.line.Line;
-import org.matswuuu.utils.line.LineDrawer;
 import ru.cristalix.clientapi.JavaMod;
-import ru.cristalix.enginex.util.Palette;
-import ru.cristalix.enginex.util.V3;
-
-import java.util.concurrent.TimeUnit;
+import ru.cristalix.enginex.Enginex;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE)
@@ -26,7 +21,10 @@ public class BeeSwarmMod extends JavaMod {
 
     @Override
     public void asyncOnLoad() {
+        Enginex.getCustomTooltip().setEnableCustomTooltip(true);
         ParticleSystem.initialize();
+
+        loadTextures();
 
         val moduleManager = new ModuleManager(this);
         moduleManager.loadModules();
@@ -36,6 +34,14 @@ public class BeeSwarmMod extends JavaMod {
                 guideEnabled = data.readBoolean());
 
         new AdvancedModTransfer().send("bss:loaded");
+    }
+
+    private void loadTextures() {
+        val jsonObject = Enginex.loadJsonFromJar("textures.json");
+        val textureManager = Enginex.getTextureManager();
+
+        for (val e : jsonObject.entrySet())
+            textureManager.loadTextureFromUrl(e.getValue().getAsString(), e.getKey());
     }
 
 }

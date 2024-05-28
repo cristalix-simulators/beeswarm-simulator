@@ -8,7 +8,6 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.structures.RequiredStructure;
-import org.matswuuu.structures.Structure;
 import org.matswuuu.structures.StructureExecutor;
 import org.matswuuu.structures.StructureManager;
 import org.matswuuu.user.User;

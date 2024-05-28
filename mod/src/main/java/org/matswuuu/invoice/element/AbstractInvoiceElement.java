@@ -4,6 +4,7 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.Button;
 import ru.cristalix.enginex.element.CarvedRectangle;
 import ru.cristalix.enginex.element.Text;
@@ -27,6 +28,7 @@ public abstract class AbstractInvoiceElement extends CarvedRectangle {
         buyButton.setSize(new V3(120, 40))
                 .setPos(new V3(-20, -20))
                 .setOriginAndAlign(Relative.BOTTOM_RIGHT);
+        buyButton.onLeftClick(e -> Enginex.getCurrentScreen().close());
 
         val localizedNameText = new Text(localizedName)
                 .setAutoSkip(200)

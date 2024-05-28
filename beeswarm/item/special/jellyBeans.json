@@ -2,53 +2,53 @@
   {
     "name": "jelly_beans",
     "localizedName": "beeswarm.item.special.jellybeans.jellybeans.localizedname",
-    "description": "",
-    "amount": 4,
+    "description": "beeswarm.item.special.jellybeans.jellybeans.description",
+    "amount": 6,
     "beans": [
       {
-        "name": "red",
+        "name": "red_bean",
         "buffs": {
           "RED_POLLEN": 0.25
         }
       },
       {
-        "name": "blue",
+        "name": "blue_bean",
         "buffs": {
           "BLUE_POLLEN": 0.25
         }
       },
       {
-        "name": "white",
+        "name": "white_bean",
         "buffs": {
           "WHITE_POLLEN": 0.25
         }
       },
       {
-        "name": "green",
+        "name": "green_bean",
         "buffs": {
           "CRITICAL_CHANCE": 0.03
         }
       },
       {
-        "name": "black",
+        "name": "black_bean",
         "buffs": {
           "BOMB_POLLEN": 0.25
         }
       },
       {
-        "name": "teal",
+        "name": "teal_bean",
         "buffs": {
           "TOOL_POLLEN": 0.25
         }
       },
       {
-        "name": "brown",
+        "name": "brown_bean",
         "buffs": {
           "INSTANT_BOMB_CONVERSION": 0.25
         }
       },
       {
-        "name": "yellow",
+        "name": "yellow_bean",
         "buffs": {
           "INSTANT_CONVERSION": 0.1
         }
