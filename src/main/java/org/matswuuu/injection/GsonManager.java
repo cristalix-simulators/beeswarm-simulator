@@ -2,20 +2,18 @@ package org.matswuuu.injection;
 
 import com.google.common.reflect.TypeToken;
 import com.google.gson.*;
-import lombok.AccessLevel;
-import lombok.Getter;
-import lombok.RequiredArgsConstructor;
+import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
-import lombok.val;
 import org.bukkit.Bukkit;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.Pair;
+import org.matswuuu.utils.annotations.GlobalSerializer;
 import org.matswuuu.utils.annotations.GsonDeserializer;
 import org.reflections.Reflections;
+import ru.cristalix.core.GlobalSerializers;
 
 import java.io.File;
-import java.lang.reflect.InvocationTargetException;
 import java.util.*;
 
 import static org.matswuuu.BeeSwarmPlugin.CONFIG_PATH;
@@ -51,19 +49,23 @@ public class GsonManager {
         gsonBuilder.registerTypeAdapter(clazz, adapter);
     }
 
+    @SneakyThrows
     @SuppressWarnings("all")
     public void registerTypeAdapters() {
         for (val c : reflections.getTypesAnnotatedWith(GsonDeserializer.class)) {
             val interfaces = TypeToken.of(c).getTypes().interfaces();
             if (interfaces.contains(TypeToken.of(Manager.class))) continue;
 
-            try {
-                val adapter = c.getDeclaredConstructor().newInstance();
-                registerTypeAdapter(adapter);
-            } catch (InstantiationException | InvocationTargetException | NoSuchMethodException |
-                     IllegalAccessException e) {
-                throw new RuntimeException(e);
-            }
+            val adapter = c.getDeclaredConstructor().newInstance();
+            registerTypeAdapter(adapter);
+        }
+
+        for (val c : reflections.getTypesAnnotatedWith(GlobalSerializer.class)) {
+            val annotation = c.getAnnotation(GlobalSerializer.class);
+            val adapter = c.getDeclaredConstructor().newInstance();
+
+            GlobalSerializers.configure(builder ->
+                    builder.registerTypeAdapter(annotation.clazz(), adapter));
         }
     }
 

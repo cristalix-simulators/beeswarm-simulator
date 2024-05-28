@@ -1,5 +1,6 @@
 package org.matswuuu.user;
 
+import com.google.gson.*;
 import lombok.AccessLevel;
 import lombok.Data;
 import lombok.experimental.FieldDefaults;
@@ -15,14 +16,15 @@ import org.matswuuu.mob.enemymob.EnemyMob;
 import org.matswuuu.structures.blender.BlenderItem;
 import org.matswuuu.user.badge.Badge;
 import org.matswuuu.utils.Pair;
+import org.matswuuu.utils.annotations.GlobalSerializer;
 
+import java.lang.reflect.Type;
 import java.util.*;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @Data
 public final class User {
 
-    Map<Stats, Double> stats = new EnumMap<>(Stats.class);
     Map<Equipment, AbstractItem> equipment = new EnumMap<>(Equipment.class);
     Map<Integer, Bee> bees = new HashMap<>();
     Map<String, Amulet> amulets = new HashMap<>();
@@ -34,6 +36,7 @@ public final class User {
     Set<String> subscriptions = new HashSet<>();
     UUID uuid;
 
+    Map<Stats, Double> stats = new EnumMap<>(Stats.class);
     List<EnemyMob> targetMobs = new ArrayList<>();
 
     @NonFinal
@@ -41,26 +44,52 @@ public final class User {
     @NonFinal
     double honey;
     @NonFinal
-    double capacity;
-    @NonFinal
     int battlePoints;
     @NonFinal
     long secondsPlayed;
-
     @NonFinal
     BlenderItem blenderItem;
+
+    @NonFinal
+    double capacity;
     @NonFinal
     boolean converting;
 
-    public User(UUID uuid) {
-        this.uuid = uuid;
-
-        for (val value : Stats.VALUES)
-            stats.put(value, value.getDefaultValue());
-    }
-
     public Player getPlayer() {
         return Bukkit.getPlayer(uuid);
+    }
+
+    @GlobalSerializer(clazz = User.class)
+    public static class Serializer implements JsonSerializer<User> {
+
+        public JsonElement serialize(User user, Type type,
+                                     JsonSerializationContext context) {
+            val jsonObject = new JsonObject();
+
+            jsonObject.addProperty("pollen", user.getPollen());
+            jsonObject.addProperty("honey", user.getHoney());
+            jsonObject.addProperty("battlePoints", user.getBattlePoints());
+            jsonObject.addProperty("secondsPlayed", user.getSecondsPlayed());
+            jsonObject.add("subscriptions",
+                    context.serialize(user.getSubscriptions(), JsonArray.class));
+            jsonObject.add("badges", context.serialize(user.getBadges(), JsonArray.class));
+
+            return jsonObject;
+        }
+
+    }
+
+    @GlobalSerializer(clazz = User.class)
+    public static class Deserializer implements JsonDeserializer<User> {
+
+        public User deserialize(JsonElement json, Type type,
+                                JsonDeserializationContext context) {
+            val jsonObject = new JsonObject();
+
+            val uuid = UUID.fromString(jsonObject.get("id").getAsString());
+
+            return new User(uuid);
+        }
     }
 
 }

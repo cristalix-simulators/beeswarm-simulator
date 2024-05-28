@@ -90,16 +90,18 @@ public class BadgeManager implements InitializableManager {
         userRepository.changeItemAmount(user, itemManager.getItem("ticket"), type.getTickets());
     }
 
-    public void createAllBadges(User user) {
+    public Map<String, Badge> createBadges() {
         val badgesCache = gsonManager.getJsonCache().values().stream()
                 .filter(p -> p.getSecond() == Badge.class)
                 .toList();
 
-        val userBadges = user.getBadges();
+        val badges = new HashMap<String, Badge>();
         for (val pair : badgesCache) {
             val badge = createBadge(pair.getFirst(), BadgeType.CADET);
-            userBadges.put(badge.getName(), badge);
+            badges.put(badge.getName(), badge);
         }
+
+        return badges;
     }
 
     public void complete(User user, Quest.Requirement requirement, Map<String, Double> map) {

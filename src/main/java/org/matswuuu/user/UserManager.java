@@ -69,45 +69,24 @@ public final class UserManager implements InitializableManager {
         AdvancedModTransfer.registerUserChannel("bss:hide_players", this::hidePlayers);
     }
 
-    @EventHandler(priority = EventPriority.LOWEST)
-    public void onAsyncPlayerJoin(AsyncPlayerJoinEvent event) {
-        val player = event.getPlayer();
+    public User createUser(UUID uuid) {
+        val user = new User(uuid);
 
-        AdvancedModTransfer.addPlayerToQueue(player);
-
-        val user = new User(player.getUniqueId());
+        val stats = user.getStats();
+        for (val value : Stats.VALUES)
+            stats.put(value, value.getDefaultValue());
 
         val bees = user.getBees();
         for (int i = 0; i < 25; i++)
             bees.put(i, null);
 
         user.getMobs().putAll(enemyMobManager.createMobs());
-        badgeManager.createAllBadges(user);
+        user.getBadges().putAll(badgeManager.createBadges());
 
-        player.setBungeePlayer(user);
-
-        // todo: remove later
-        itemManager.getItems(AbstractItem.class).forEach(v ->
-                user.getItems().put(v, new Random().nextInt((100)) + 10));
-
-        val service = IPermissionService.get();
-        service.getPermissionContext(player.getUniqueId()).thenAccept(context -> {
-            Bukkit.getScheduler().runTask(beeSwarm, () -> {
-                context.setPermissions(List.of("*"));
-
-                Bukkit.getScheduler().runTaskLater(beeSwarm, () -> {
-                    Bukkit.dispatchCommand(player, "createbee matswuuu rage");
-                    for (int i = 0; i < 49; i++) {
-                        Bukkit.dispatchCommand(player, "createbee matswuuu hasty");
-                    }
-                }, 40);
-            });
-        });
-
-        event.allow();
+        return user;
     }
 
-    @EventHandler(priority = EventPriority.LOWEST)
+    @EventHandler
     public void onPlayerJoin(PlayerJoinEvent event) {
         val player = event.getPlayer();
 

@@ -1,38 +1,49 @@
 package org.matswuuu.user.database;
 
+import com.google.gson.*;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
+import lombok.extern.slf4j.Slf4j;
 import lombok.val;
+import net.diamondden.api.AsyncPlayerJoinEvent;
 import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.player.PlayerJoinEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
+import org.checkerframework.checker.units.qual.N;
 import org.matswuuu.BeeSwarmPlugin;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.user.User;
-import ru.cristalix.core.CoreApi;
+import org.matswuuu.user.UserManager;
+import org.matswuuu.utils.AdvancedModTransfer;
 import ru.cristalix.core.GlobalSerializers;
 import ru.cristalix.core.data.PlayerDataService;
 import ru.cristalix.core.data.listener.PlayerChangeConnectionStateListener;
 import ru.cristalix.core.database.document.IDocument;
 import ru.cristalix.core.database.nosql.mongo.MongoDatabase;
 
-import java.io.FileInputStream;
 import java.io.IOException;
-import java.time.Duration;
 import java.util.Properties;
 import java.util.UUID;
+import java.util.function.Function;
+import java.util.logging.Level;
 
+@Slf4j
 @Singleton
-@FieldDefaults(level = AccessLevel.PRIVATE)
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
 public class MongoManager implements InitializableManager {
 
-    final BeeSwarmPlugin beeSwarm;
+    UserManager userManager;
 
+    @NonFinal
     MongoDatabase mongoDatabase;
+    @NonFinal
     PlayerDataService playerDataService;
 
     @Override
@@ -40,12 +51,7 @@ public class MongoManager implements InitializableManager {
         mongoDatabase = new MongoDatabase();
         connect();
         playerDataService = new PlayerDataService(mongoDatabase, "BSS");
-
-        val connectionListener = new PlayerChangeConnectionStateListener(playerDataService);
-        Bukkit.getServer().getPluginManager().registerEvents(connectionListener, beeSwarm);
-
         playerDataService.setCacheUpdateHandler(this::saveUser);
-
     }
 
     private void connect() {
@@ -72,25 +78,45 @@ public class MongoManager implements InitializableManager {
 
     private IDocument saveUser(UUID uuid) {
         User user = Bukkit.getPlayer(uuid).getBungeePlayer();
-        val document = mongoDatabase.createDocument();
-
-        GlobalSerializers.newJsonReader()
-        document.put("honey", user.getHoney());
-
-        return document;
+        return mongoDatabase.createDocument().fromObject(user);
     }
 
     @EventHandler
-    public void onPlayerJoin(PlayerJoinEvent event) {
+    public void onAsyncPlayerJoin(AsyncPlayerJoinEvent event) {
         val player = event.getPlayer();
-        val uuid = player.getUniqueId();
-        val document = playerDataService.requestCachedData(uuid);
-        if (document != null) {
-            val balance = document.getDouble("honey", 0d);
+        playerDataService.requestData(player).thenAccept((document) -> {
+            AdvancedModTransfer.addPlayerToQueue(player);
 
-            System.out.println(balance);
-        }
+            val uuid = player.getUniqueId();
+//            val document = playerDataService.requestCachedData(uuid);
+
+//            val user = document == null ?
+//                    userManager.createUser(uuid) : document.toObject(User.class);
+//            val user = document.toObject(User.class);
+            System.out.println(document);
+            player.setBungeePlayer(new User(uuid));
+
+            event.allow();
+        }).exceptionally((e) -> {
+            log.warn(e.getMessage(), e);
+            event.disconnect("Не удалось получить ваши данные, попробуйте зайти снова.");
+            return null;
+        });
     }
 
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onPlayerQuit(PlayerQuitEvent event) {
+        val player = event.getPlayer().getUniqueId();
+        val cacheUpdateHandler = this.playerDataService.getCacheUpdateHandler();
+        if (cacheUpdateHandler != null) {
+            val document = cacheUpdateHandler.apply(player);
+            if (document != null) this.playerDataService.updateCachedData(player, document);
+        }
+
+        playerDataService.updateData(player, false).exceptionally((e) -> {
+            log.warn(e.getMessage(), e);
+            return null;
+        });
+    }
 
 }
