@@ -16,7 +16,7 @@ import org.matswuuu.mob.enemymob.EnemyMob;
 import org.matswuuu.structures.blender.BlenderItem;
 import org.matswuuu.user.badge.Badge;
 import org.matswuuu.utils.Pair;
-import org.matswuuu.utils.annotations.GlobalSerializer;
+import ru.cristalix.core.GlobalSerializers;
 
 import java.lang.reflect.Type;
 import java.util.*;
@@ -55,11 +55,17 @@ public final class User {
     @NonFinal
     boolean converting;
 
+    public User(UUID uuid) {
+        this.uuid = uuid;
+
+        for (val value : Stats.VALUES)
+            stats.put(value, value.getDefaultValue());
+    }
+
     public Player getPlayer() {
         return Bukkit.getPlayer(uuid);
     }
 
-    @GlobalSerializer(clazz = User.class)
     public static class Serializer implements JsonSerializer<User> {
 
         public JsonElement serialize(User user, Type type,
@@ -70,8 +76,7 @@ public final class User {
             jsonObject.addProperty("honey", user.getHoney());
             jsonObject.addProperty("battlePoints", user.getBattlePoints());
             jsonObject.addProperty("secondsPlayed", user.getSecondsPlayed());
-            jsonObject.add("subscriptions",
-                    context.serialize(user.getSubscriptions(), JsonArray.class));
+            jsonObject.addProperty("subscriptions", GlobalSerializers.toJson(user.getSubscriptions()));
             jsonObject.add("badges", context.serialize(user.getBadges(), JsonArray.class));
 
             return jsonObject;
@@ -79,7 +84,6 @@ public final class User {
 
     }
 
-    @GlobalSerializer(clazz = User.class)
     public static class Deserializer implements JsonDeserializer<User> {
 
         public User deserialize(JsonElement json, Type type,

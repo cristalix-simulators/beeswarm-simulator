@@ -1,8 +1,10 @@
 package org.matswuuu.user.database;
 
+import com.google.common.collect.ImmutableMap;
 import com.google.gson.*;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
+import com.mongodb.MongoCommandException;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -10,7 +12,10 @@ import lombok.experimental.NonFinal;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
 import net.diamondden.api.AsyncPlayerJoinEvent;
+import net.minecraft.server.v1_12_R1.MinecraftServer;
 import org.bukkit.Bukkit;
+import org.bukkit.craftbukkit.v1_12_R1.entity.CraftPlayer;
+import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.player.PlayerJoinEvent;
@@ -23,13 +28,21 @@ import org.matswuuu.user.UserManager;
 import org.matswuuu.utils.AdvancedModTransfer;
 import ru.cristalix.core.GlobalSerializers;
 import ru.cristalix.core.data.PlayerDataService;
+import ru.cristalix.core.data.event.PlayerDataLoadEvent;
+import ru.cristalix.core.data.exception.MaxAttemptsReachedException;
 import ru.cristalix.core.data.listener.PlayerChangeConnectionStateListener;
 import ru.cristalix.core.database.document.IDocument;
 import ru.cristalix.core.database.nosql.mongo.MongoDatabase;
 
 import java.io.IOException;
+import java.time.Duration;
+import java.util.Iterator;
+import java.util.Optional;
 import java.util.Properties;
 import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CompletionException;
+import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.logging.Level;
 
@@ -77,7 +90,10 @@ public class MongoManager implements InitializableManager {
     }
 
     private IDocument saveUser(UUID uuid) {
-        User user = Bukkit.getPlayer(uuid).getBungeePlayer();
+        val player = Bukkit.getPlayer(uuid);
+        if (player == null) return null;
+
+        User user = player.getBungeePlayer();
         return mongoDatabase.createDocument().fromObject(user);
     }
 
@@ -93,7 +109,7 @@ public class MongoManager implements InitializableManager {
 //            val user = document == null ?
 //                    userManager.createUser(uuid) : document.toObject(User.class);
 //            val user = document.toObject(User.class);
-            System.out.println(document);
+            System.out.println(document.toJson());
             player.setBungeePlayer(new User(uuid));
 
             event.allow();

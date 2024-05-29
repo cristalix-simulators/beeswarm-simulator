@@ -22,12 +22,11 @@ import org.matswuuu.token.TokenManager;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
 import org.matswuuu.user.UserRepository;
-import org.matswuuu.utils.annotations.GsonDeserializer;
+import org.matswuuu.utils.annotations.GsonSerializer;
 
 import java.lang.reflect.Type;
 import java.util.*;
 
-@GsonDeserializer(clazz = JellyBeans.class, files = {"jellyBeans"})
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
@@ -68,7 +67,7 @@ public final class JellyBeansManager implements InitializableManager, JsonDeseri
         Collections.shuffle(beans);
 
         for (int i = 0; i < amount; i++) {
-            Bean bean = gsonManager.getGson(beans.get(i), "bean");
+            Bean bean = gsonManager.getGson(beans.get(i), Bean.class);
             bean.setOwnerUuid(user.getUuid());
             val loc = field.getRandomFlowerBlock().getBlock().getLocation();
             bean.create(loc);

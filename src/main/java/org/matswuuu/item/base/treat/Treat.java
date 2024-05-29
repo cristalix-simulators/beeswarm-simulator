@@ -8,7 +8,7 @@ import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.matswuuu.item.InventoryItem;
-import org.matswuuu.utils.annotations.GsonDeserializer;
+import org.matswuuu.utils.annotations.GsonSerializer;
 import org.matswuuu.item.AbstractItem;
 
 import java.lang.reflect.Type;
@@ -24,7 +24,7 @@ public class Treat extends AbstractItem implements InventoryItem {
         this.bond = bond;
     }
 
-    @GsonDeserializer(clazz = Treat.class, files = {"treat"})
+    @GsonSerializer(clazz = Treat.class)
     public static class Deserializer implements JsonDeserializer<Treat> {
 
         @Override

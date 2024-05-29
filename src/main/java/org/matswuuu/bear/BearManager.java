@@ -18,7 +18,7 @@ import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.BeeSwarmPlugin;
 import org.matswuuu.world.WorldManager;
 import org.matswuuu.user.User;
-import org.matswuuu.utils.annotations.GsonDeserializer;
+import org.matswuuu.utils.annotations.GsonSerializer;
 import ru.cristalix.wada.Wada;
 import ru.cristalix.wada.module.flexiblenpc.IFlexibleNPC;
 
@@ -26,7 +26,6 @@ import java.io.File;
 import java.lang.reflect.Type;
 import java.util.LinkedHashMap;
 
-@GsonDeserializer(clazz = Bear.class, files = {"bear"})
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))

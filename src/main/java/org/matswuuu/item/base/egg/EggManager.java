@@ -13,12 +13,11 @@ import org.matswuuu.user.User;
 import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.utils.GsonUtility;
-import org.matswuuu.utils.annotations.GsonDeserializer;
+import org.matswuuu.utils.annotations.GsonSerializer;
 
 import java.lang.reflect.Type;
 import java.util.*;
 
-@GsonDeserializer(clazz = Egg.class, files = {"egg"})
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))

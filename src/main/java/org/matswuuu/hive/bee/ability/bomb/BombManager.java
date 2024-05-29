@@ -20,12 +20,12 @@ import org.matswuuu.user.Stats;
 import org.matswuuu.user.UserManager;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.field.FieldManager;
-import org.matswuuu.utils.annotations.GsonDeserializer;
+import org.matswuuu.utils.annotations.GsonSerializer;
+import org.matswuuu.utils.annotations.JsonCache;
 import ru.cristalix.core.i18n.I18n;
 
 import java.lang.reflect.Type;
 
-@GsonDeserializer(clazz = Bomb.class, files = {"bomb"})
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))

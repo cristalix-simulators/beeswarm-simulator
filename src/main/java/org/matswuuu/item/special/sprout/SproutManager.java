@@ -29,7 +29,7 @@ import org.matswuuu.world.WorldManager;
 import org.matswuuu.user.User;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.Utils;
-import org.matswuuu.utils.annotations.GsonDeserializer;
+import org.matswuuu.utils.annotations.GsonSerializer;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import ru.cristalix.core.i18n.I18n;
 import ru.cristalix.wada.Wada;
@@ -41,7 +41,6 @@ import java.util.*;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
-@GsonDeserializer(clazz = Sprout.class, files = {"sprout"})
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
@@ -56,7 +55,7 @@ public final class SproutManager implements InitializableManager, JsonDeserializ
 
     @Override
     public void initialize() {
-        List<Sprout> gsonList = gsonManager.getGsonList("sprout.json");
+        List<Sprout> gsonList = gsonManager.getGsonList("sprout.json", Sprout.class);
         for (val sprout : gsonList)
             sprouts.put(sprout.getName(), sprout);
     }

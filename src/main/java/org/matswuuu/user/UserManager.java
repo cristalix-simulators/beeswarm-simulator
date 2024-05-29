@@ -72,10 +72,6 @@ public final class UserManager implements InitializableManager {
     public User createUser(UUID uuid) {
         val user = new User(uuid);
 
-        val stats = user.getStats();
-        for (val value : Stats.VALUES)
-            stats.put(value, value.getDefaultValue());
-
         val bees = user.getBees();
         for (int i = 0; i < 25; i++)
             bees.put(i, null);

@@ -9,7 +9,7 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.matswuuu.item.InventoryItem;
 import org.matswuuu.utils.GsonUtility;
-import org.matswuuu.utils.annotations.GsonDeserializer;
+import org.matswuuu.utils.annotations.GsonSerializer;
 import org.matswuuu.item.AbstractItem;
 
 import java.lang.reflect.Type;
@@ -26,7 +26,7 @@ public class CraftableItem extends AbstractItem implements InventoryItem {
         this.cost = cost;
     }
 
-    @GsonDeserializer(clazz = CraftableItem.class, files = {"craftableItem"})
+    @GsonSerializer(clazz = CraftableItem.class)
     public static class Deserializer implements JsonDeserializer<CraftableItem> {
         
         @Override

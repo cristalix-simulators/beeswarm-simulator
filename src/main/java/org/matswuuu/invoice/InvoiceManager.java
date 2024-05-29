@@ -18,7 +18,7 @@ import org.matswuuu.user.User;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.MessageUtil;
-import org.matswuuu.utils.annotations.GsonDeserializer;
+import org.matswuuu.utils.annotations.GsonSerializer;
 import ru.cristalix.core.CoreApi;
 import ru.cristalix.core.invoice.IInvoiceService;
 import ru.cristalix.core.invoice.Invoice;
@@ -29,7 +29,6 @@ import ru.cristalix.core.network.ISocketClient;
 import java.lang.reflect.Type;
 import java.util.*;
 
-@GsonDeserializer(clazz = InvoiceData.class, files = {"invoice"})
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
@@ -44,7 +43,7 @@ public final class InvoiceManager implements InitializableManager, JsonDeseriali
     public void initialize() {
         CoreApi.get().registerService(IInvoiceService.class, invoiceService);
 
-        List<InvoiceData> list = gsonManager.getGsonList("donate/invoice.json");
+        List<InvoiceData> list = gsonManager.getGsonList("donate/invoice.json", InvoiceData.class);
         for (val invoice : list)
             invoices.put(invoice.name(), invoice);
 

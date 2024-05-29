@@ -5,7 +5,7 @@ import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import lombok.val;
 import org.matswuuu.mob.enemymob.EnemyMob;
-import org.matswuuu.utils.annotations.GsonDeserializer;
+import org.matswuuu.utils.annotations.GsonSerializer;
 
 import java.lang.reflect.Type;
 
@@ -15,7 +15,7 @@ public class Lawnmower extends EnemyMob {
         super(name, "", "", 0, damage, 0, speed, width, height, 0, 0, 0, null, false);
     }
 
-    @GsonDeserializer(clazz = Lawnmower.class, files = {"lawnmower"})
+    @GsonSerializer(clazz = Lawnmower.class)
     public static class Deserializer implements JsonDeserializer<Lawnmower> {
 
         @Override

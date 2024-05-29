@@ -26,14 +26,13 @@ import org.matswuuu.event.item.UserActivateUsableItemEvent;
 import org.matswuuu.event.item.UserEffectEndEvent;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.user.User;
-import org.matswuuu.utils.annotations.GsonDeserializer;
+import org.matswuuu.utils.annotations.GsonSerializer;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import ru.cristalix.core.i18n.I18n;
 
 import java.lang.reflect.Type;
 import java.util.*;
 
-@GsonDeserializer(clazz = BoostItem.class, files = {"boostItem"})
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))

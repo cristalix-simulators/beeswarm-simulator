@@ -6,7 +6,7 @@ import com.google.gson.JsonElement;
 import lombok.val;
 import org.matswuuu.item.AbstractItem;
 import org.matswuuu.item.InventoryItem;
-import org.matswuuu.utils.annotations.GsonDeserializer;
+import org.matswuuu.utils.annotations.GsonSerializer;
 
 import java.lang.reflect.Type;
 
@@ -16,7 +16,7 @@ public class OtherItem extends AbstractItem implements InventoryItem {
         super(name, localizedName, description);
     }
 
-    @GsonDeserializer(clazz = OtherItem.class, files = {"other"})
+    @GsonSerializer(clazz = OtherItem.class)
     public static class Deserializer implements JsonDeserializer<OtherItem> {
 
         @Override

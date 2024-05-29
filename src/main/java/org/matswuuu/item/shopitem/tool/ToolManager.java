@@ -26,14 +26,13 @@ import org.matswuuu.field.FieldManager;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
 import org.matswuuu.user.UserManager;
-import org.matswuuu.utils.annotations.GsonDeserializer;
+import org.matswuuu.utils.annotations.GsonSerializer;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import ru.cristalix.wada.util.ModTransfer;
 
 import java.lang.reflect.Type;
 import java.util.*;
 
-@GsonDeserializer(clazz = Tool.class, files = {"tool"})
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))

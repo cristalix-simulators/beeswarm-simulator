@@ -18,13 +18,12 @@ import org.matswuuu.field.FieldManager;
 import org.matswuuu.item.craftable.usable.fieldboost.FieldEffectManager;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.GsonUtility;
-import org.matswuuu.utils.annotations.GsonDeserializer;
+import org.matswuuu.utils.annotations.GsonSerializer;
 import ru.cristalix.core.i18n.I18n;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
 
-@GsonDeserializer(clazz = DiceItem.class, files = {"diceItem"})
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))

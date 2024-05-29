@@ -14,11 +14,11 @@ import org.matswuuu.injection.Manager;
 import org.matswuuu.event.token.UserCollectTokenEvent;
 import org.matswuuu.token.TokenManager;
 import org.matswuuu.utils.AdvancedModTransfer;
-import org.matswuuu.utils.annotations.GsonDeserializer;
+import org.matswuuu.utils.annotations.GsonSerializer;
+import org.matswuuu.utils.annotations.JsonCache;
 
 import java.lang.reflect.Type;
 
-@GsonDeserializer(clazz = TokenLink.class, files = {"tokenLink"})
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))

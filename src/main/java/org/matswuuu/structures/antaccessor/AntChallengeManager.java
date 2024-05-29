@@ -27,13 +27,12 @@ import org.matswuuu.user.User;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.Utils;
-import org.matswuuu.utils.annotations.GsonDeserializer;
+import org.matswuuu.utils.annotations.GsonSerializer;
 import org.matswuuu.utils.annotations.RepeatingTask;
 
 import java.lang.reflect.Type;
 import java.util.*;
 
-@GsonDeserializer(clazz = Ant.class, files = {"ant"})
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
@@ -51,7 +50,7 @@ public class AntChallengeManager implements InitializableManager, JsonDeserializ
 
     @Override
     public void initialize() {
-        gsonManager.loadCacheJson("mob/enemymob/ant.json");
+        gsonManager.loadCacheJson("mob/enemymob/ant.json", Ant.class);
 
         val configObject = GsonUtility.readJsonObject("challenge/ant/antChallenge.json");
         for (val j : configObject.get("waves").getAsJsonArray()) {

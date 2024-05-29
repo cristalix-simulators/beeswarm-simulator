@@ -7,8 +7,9 @@ import java.lang.annotation.Target;
 
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)
-public @interface GlobalSerializer {
+public @interface JsonCache {
 
-    Class<?> clazz();
+    Class<?> type();
+    String[] files();
 
 }

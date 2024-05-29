@@ -11,7 +11,7 @@ import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.item.AbstractItem;
 import org.matswuuu.item.InventoryItem;
 import org.matswuuu.utils.Pair;
-import org.matswuuu.utils.annotations.GsonDeserializer;
+import org.matswuuu.utils.annotations.GsonSerializer;
 
 import java.lang.reflect.Type;
 import java.util.*;
@@ -30,7 +30,7 @@ public class Jelly extends AbstractItem implements InventoryItem {
         this.chances = chances;
     }
 
-    @GsonDeserializer(clazz = Jelly.class, files = {"jelly"})
+    @GsonSerializer(clazz = Jelly.class)
     public static class Deserializer implements JsonDeserializer<Jelly> {
 
         @Override
@@ -41,6 +41,8 @@ public class Jelly extends AbstractItem implements InventoryItem {
             val name = jsonObject.get("name").getAsString();
             val localizedName = jsonObject.get("localizedName").getAsString();
             val description = jsonObject.get("description").getAsString();
+
+            System.out.println(json);
 
             val giftedChance = jsonObject.get("giftedChance").getAsDouble();
             val chances = new EnumMap<Bee.Rarity, Pair<Integer, Integer>>(Bee.Rarity.class);
@@ -53,12 +55,15 @@ public class Jelly extends AbstractItem implements InventoryItem {
                 val rarity = Bee.Rarity.valueOf(e.getKey());
                 val value = e.getValue().getAsInt();
 
+                Pair<Integer, Integer> pair;
                 if (i == 0)
-                    chances.put(rarity, new Pair<>(0, value));
+                    pair = new Pair<>(0, value);
                 else if (i == size - 1)
-                    chances.put(rarity, new Pair<>(entryList.get(i - 1).getValue().getAsInt(), 100));
+                    pair = new Pair<>(entryList.get(i - 1).getValue().getAsInt(), 100);
                 else
-                    chances.put(rarity, new Pair<>(entryList.get(i - 1).getValue().getAsInt(), value));
+                    pair = new Pair<>(entryList.get(i - 1).getValue().getAsInt(), value);
+
+                chances.put(rarity, pair);
             }
 
             return new Jelly(name, localizedName, description, giftedChance, chances);

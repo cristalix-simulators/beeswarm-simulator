@@ -13,7 +13,7 @@ import org.matswuuu.effect.Effect;
 import org.matswuuu.token.PublicToken;
 import org.matswuuu.user.Stats;
 import org.matswuuu.utils.GsonUtility;
-import org.matswuuu.utils.annotations.GsonDeserializer;
+import org.matswuuu.utils.annotations.GsonSerializer;
 
 import java.lang.reflect.Type;
 import java.util.Map;
@@ -39,7 +39,7 @@ public final class Bean extends PublicToken implements Effect {
         this.effectName = name;
     }
 
-    @GsonDeserializer(clazz = Bean.class, files = {"bean"})
+    @GsonSerializer(clazz = Bean.class)
     public static class Deserializer implements JsonDeserializer<Bean> {
 
         @Override

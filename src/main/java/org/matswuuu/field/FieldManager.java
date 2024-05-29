@@ -21,7 +21,7 @@ import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.utils.*;
 import org.matswuuu.world.WorldData;
-import org.matswuuu.utils.annotations.GsonDeserializer;
+import org.matswuuu.utils.annotations.GsonSerializer;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import org.matswuuu.world.WorldManager;
 import org.matswuuu.user.User;
@@ -30,7 +30,6 @@ import ru.cristalix.core.build.models.Box;
 import java.lang.reflect.Type;
 import java.util.*;
 
-@GsonDeserializer(clazz = Field.class, files = {"fields"})
 @Singleton
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -43,7 +42,7 @@ public final class FieldManager implements InitializableManager, JsonDeserialize
 
     @Override
     public void initialize() {
-        List<Field> gsonList = gsonManager.getGsonList("fields.json");
+        List<Field> gsonList = gsonManager.getGsonList("fields.json", Field.class);
         for (val field : gsonList)
             fields.put(field.getName(), field);
     }

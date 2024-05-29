@@ -10,7 +10,7 @@ import lombok.val;
 import org.matswuuu.item.AbstractItem;
 import org.matswuuu.item.craftable.usable.UsableItem;
 import org.matswuuu.utils.ProbabilityMap;
-import org.matswuuu.utils.annotations.GsonDeserializer;
+import org.matswuuu.utils.annotations.GsonSerializer;
 
 import java.lang.reflect.Type;
 
@@ -25,7 +25,7 @@ public final class MagicBean extends AbstractItem implements UsableItem {
         this.sprouts = sprouts;
     }
 
-    @GsonDeserializer(clazz = MagicBean.class, files = {"magicBean"})
+    @GsonSerializer(clazz = MagicBean.class)
     public static class Deserializer implements JsonDeserializer<MagicBean> {
 
         @Override

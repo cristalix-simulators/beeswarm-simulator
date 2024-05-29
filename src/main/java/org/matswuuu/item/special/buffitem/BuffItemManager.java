@@ -15,12 +15,11 @@ import org.matswuuu.event.item.UserActivateUsableItemEvent;
 import org.matswuuu.item.craftable.usable.boostitem.BoostItemManager;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.GsonUtility;
-import org.matswuuu.utils.annotations.GsonDeserializer;
+import org.matswuuu.utils.annotations.GsonSerializer;
 import ru.cristalix.core.i18n.I18n;
 
 import java.lang.reflect.Type;
 
-@GsonDeserializer(clazz = BuffItem.class, files = {"buffItem"})
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))

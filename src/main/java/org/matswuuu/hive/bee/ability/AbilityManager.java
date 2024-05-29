@@ -14,6 +14,7 @@ import org.matswuuu.field.FieldManager;
 import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.BeeSwarmPlugin;
+import org.matswuuu.injection.Manager;
 import org.matswuuu.token.TokenManager;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.annotations.RepeatingTask;
@@ -25,21 +26,37 @@ import org.matswuuu.world.WorldManager;
 import java.io.File;
 import java.util.*;
 
+@RepeatingTask(period = 20)
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public class AbilityManager implements InitializableManager {
+public class AbilityManager extends BukkitRunnable implements Manager {
 
-    GsonManager gsonManager;
     WorldManager worldManager;
     FieldManager fieldManager;
     TokenManager tokenManager;
 
     @Override
-    public void initialize() {
-        val files = FileUtils.listFiles(new File(BeeSwarmPlugin.CONFIG_PATH, "hive/abilities"), new String[]{"json"}, true);
-        for (val f : files)
-            gsonManager.loadCacheJson(f);
+    public void run() {
+        for (val player : Bukkit.getOnlinePlayers()) {
+            User user = player.getBungeePlayer();
+
+            if (user.getTargetMobs().isEmpty()) {
+                val field = fieldManager.getField(player);
+                if (field == null) continue;
+
+                for (val bee : user.getBees().values()) {
+                    if ((bee != null) && checkCooldown(bee, user))
+                        createToken(bee, user, AbstractAbility.AbilityType.POLLEN,
+                                field.getRandomFlowerBlock().getBlock().getLocation());
+                }
+            } else {
+                for (val bee : user.getBees().values()) {
+                    if ((bee != null) && checkCooldown(bee, user))
+                        createToken(bee, user, AbstractAbility.AbilityType.ATTACK, player.getLocation());
+                }
+            }
+        }
     }
 
     private boolean checkCooldown(Bee bee, User user) {
@@ -80,34 +97,6 @@ public class AbilityManager implements InitializableManager {
                 .send("bss:spawn_bee_token", user);
 
         tokenManager.add(ability, user.getUuid(), location);
-    }
-
-    @RepeatingTask(period = 20)
-    public class TokenSpawner extends BukkitRunnable {
-
-        @Override
-        public void run() {
-            for (val player : Bukkit.getOnlinePlayers()) {
-                User user = player.getBungeePlayer();
-
-                if (user.getTargetMobs().isEmpty()) {
-                    val field = fieldManager.getField(player);
-                    if (field == null) continue;
-
-                    for (val bee : user.getBees().values()) {
-                        if ((bee != null) && checkCooldown(bee, user))
-                            createToken(bee, user, AbstractAbility.AbilityType.POLLEN,
-                                    field.getRandomFlowerBlock().getBlock().getLocation());
-                    }
-                } else {
-                    for (val bee : user.getBees().values()) {
-                        if ((bee != null) && checkCooldown(bee, user))
-                            createToken(bee, user, AbstractAbility.AbilityType.ATTACK, player.getLocation());
-                    }
-                }
-            }
-        }
-
     }
 
 }

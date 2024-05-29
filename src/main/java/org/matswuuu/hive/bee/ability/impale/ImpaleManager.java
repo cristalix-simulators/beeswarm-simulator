@@ -12,12 +12,12 @@ import org.bukkit.event.EventHandler;
 import org.matswuuu.event.token.UserCollectTokenEvent;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.utils.AdvancedModTransfer;
-import org.matswuuu.utils.annotations.GsonDeserializer;
+import org.matswuuu.utils.annotations.GsonSerializer;
+import org.matswuuu.utils.annotations.JsonCache;
 import ru.cristalix.core.i18n.I18n;
 
 import java.lang.reflect.Type;
 
-@GsonDeserializer(clazz = Impale.class, files = {"impale"})
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
 public final class ImpaleManager implements Manager, JsonDeserializer<Impale> {

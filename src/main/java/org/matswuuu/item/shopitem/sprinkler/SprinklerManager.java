@@ -21,7 +21,7 @@ import org.matswuuu.user.Equipment;
 import org.matswuuu.user.badge.BadgeType;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.MessageUtil;
-import org.matswuuu.utils.annotations.GsonDeserializer;
+import org.matswuuu.utils.annotations.GsonSerializer;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import org.matswuuu.event.item.UserEquipShopItemEvent;
 import org.matswuuu.field.FieldManager;
@@ -32,7 +32,6 @@ import org.matswuuu.utils.Utils;
 import java.lang.reflect.Type;
 import java.util.*;
 
-@GsonDeserializer(clazz = Sprinkler.class, files = {"sprinkler"})
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))

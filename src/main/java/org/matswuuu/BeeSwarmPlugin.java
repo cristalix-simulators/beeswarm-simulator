@@ -1,6 +1,7 @@
 package org.matswuuu;
 
 import lombok.val;
+import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.matswuuu.injection.GuiceInjector;
 import ru.cristalix.core.CoreApi;
@@ -32,6 +33,12 @@ public final class BeeSwarmPlugin extends JavaPlugin {
         wada.getModLoader().loadModsFromFolder(true);
 
         new GuiceInjector(this).inject();
+    }
+
+    @Override
+    public void onDisable() {
+        for (val player : Bukkit.getOnlinePlayers())
+            player.kickPlayer("123");
     }
 
     /*

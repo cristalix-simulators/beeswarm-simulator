@@ -11,11 +11,14 @@ import org.bukkit.inventory.ItemStack;
 import org.matswuuu.item.AbstractItem;
 import org.matswuuu.item.PassiveAbility;
 import org.matswuuu.user.Stats;
+import org.matswuuu.utils.annotations.GsonSerializer;
+import org.matswuuu.utils.annotations.JsonCache;
 import ru.cristalix.core.i18n.I18n;
 import ru.cristalix.core.item.ItemModifier;
 
 import java.util.*;
 
+@JsonCache(type = Amulet.class, files = {"moonAmulet", "antAmulet", "kingBeetle", "shellAmulet", "starAmulet"})
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class Amulet extends AbstractItem implements PassiveAbility {

@@ -1,11 +1,12 @@
 package org.matswuuu.user.badge;
 
-import com.google.gson.JsonObject;
+import com.google.gson.*;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 import lombok.val;
 import org.matswuuu.bear.quest.Quest;
 import org.matswuuu.injection.GsonManager;
@@ -16,26 +17,35 @@ import org.matswuuu.user.User;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.GsonUtility;
+import org.matswuuu.utils.Pair;
 
+import java.lang.reflect.Type;
 import java.util.*;
 
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public class BadgeManager implements InitializableManager {
+public class BadgeManager implements InitializableManager, JsonSerializer<Badge>, JsonDeserializer<Badge> {
 
     GsonManager gsonManager;
     UserRepository userRepository;
     ItemManager itemManager;
 
+    @NonFinal
+    List<Pair<JsonObject, Class<?>>> badgesCache;
+
     @Override
     public void initialize() {
         gsonManager.loadCacheJson("user/badges.json", Badge.class);
 
+        badgesCache = gsonManager.getJsonCache().values().stream()
+                .filter(p -> p.getSecond() == Badge.class)
+                .toList();
+
         AdvancedModTransfer.registerUserChannel("bss:reward_badge", this::reward);
     }
 
-    private Badge createBadge(JsonObject json, BadgeType type) {
+    private Badge createBadge(JsonObject json, BadgeType type, double completed) {
         val name = json.get("name").getAsString();
         val localizedName = json.get("localizedName").getAsString();
         val requirementJson = json.get("requirement").getAsJsonObject();
@@ -52,7 +62,7 @@ public class BadgeManager implements InitializableManager {
         }});
 
         return new Badge(name, localizedName, allRequirements, type,
-                requirementValues, buff, buffValues);
+                requirementValues, buff, buffValues, completed);
     }
 
     private Badge nextBadge(Badge badge) {
@@ -66,7 +76,7 @@ public class BadgeManager implements InitializableManager {
 
         val nextType = BadgeType.VALUES[currentOrdinal + 1];
         val json = gsonManager.getCacheJson(badge.getName()).getFirst();
-        return createBadge(json, nextType);
+        return createBadge(json, nextType, 0);
     }
 
     private void reward(User user, AdvancedModTransfer data) {
@@ -91,13 +101,9 @@ public class BadgeManager implements InitializableManager {
     }
 
     public Map<String, Badge> createBadges() {
-        val badgesCache = gsonManager.getJsonCache().values().stream()
-                .filter(p -> p.getSecond() == Badge.class)
-                .toList();
-
         val badges = new HashMap<String, Badge>();
         for (val pair : badgesCache) {
-            val badge = createBadge(pair.getFirst(), BadgeType.CADET);
+            val badge = createBadge(pair.getFirst(), BadgeType.CADET, 0);
             badges.put(badge.getName(), badge);
         }
 
@@ -132,6 +138,34 @@ public class BadgeManager implements InitializableManager {
         }
 
         outData.send("bss:update_badges");
+    }
+
+    public JsonElement serialize(Badge badge, Type type,
+                                 JsonSerializationContext context) {
+        val jsonObject = new JsonObject();
+
+        jsonObject.addProperty("name", badge.getName());
+        jsonObject.addProperty("badgeType", badge.getType().toString());
+        jsonObject.addProperty("completed", badge.getCompleted());
+
+        return jsonObject;
+    }
+
+    public Badge deserialize(JsonElement json, Type type,
+                             JsonDeserializationContext context) {
+        val jsonObject = new JsonObject();
+
+        val name = jsonObject.get("name").getAsString();
+        val badgeType = BadgeType.valueOf(jsonObject.get("badgeType").getAsString());
+        val completed = jsonObject.get("completed").getAsDouble();
+
+        for (val pair : badgesCache) {
+            val obj = pair.getFirst();
+            val n = obj.get("name").getAsString();
+            if (name.equals(n)) return  createBadge(obj, badgeType, completed);
+        }
+
+        throw new RuntimeException("Couldn't find badge with name " + name);
     }
 
 }

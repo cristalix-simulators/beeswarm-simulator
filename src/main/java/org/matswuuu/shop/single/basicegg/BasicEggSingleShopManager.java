@@ -27,14 +27,13 @@ import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.MessageUtil;
-import org.matswuuu.utils.annotations.GsonDeserializer;
+import org.matswuuu.utils.annotations.GsonSerializer;
 import org.matswuuu.world.WorldManager;
 import ru.cristalix.core.item.ItemModifier;
 
 import java.lang.reflect.Type;
 import java.util.HashMap;
 
-@GsonDeserializer(clazz = BasicEggSingleShop.class, files = {"singleShop"})
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))

@@ -17,7 +17,8 @@ import org.matswuuu.event.token.UserCollectTokenEvent;
 import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.UserRepository;
-import org.matswuuu.utils.annotations.GsonDeserializer;
+import org.matswuuu.utils.annotations.GsonSerializer;
+import org.matswuuu.utils.annotations.JsonCache;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import ru.cristalix.core.i18n.I18n;
 import ru.cristalix.wada.Wada;
@@ -31,7 +32,6 @@ import java.util.Map;
 import java.util.UUID;
 
 @RepeatingTask(period = 20)
-@GsonDeserializer(clazz = Mark.class, files = {"mark"})
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))

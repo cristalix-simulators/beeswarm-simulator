@@ -7,6 +7,8 @@ import lombok.experimental.FieldDefaults;
 import org.bukkit.Location;
 import org.bukkit.block.Block;
 import org.matswuuu.field.Field;
+import org.matswuuu.utils.annotations.GsonSerializer;
+import org.matswuuu.utils.annotations.JsonCache;
 
 import java.util.*;
 

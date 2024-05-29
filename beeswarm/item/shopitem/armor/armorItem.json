@@ -1,0 +1,477 @@
+[
+  {
+    "name": "pouch",
+    "localizedName": "beeswarm.item.shopitem.armor.bag.pouch.localizedname",
+    "description": "маленький мешочек",
+    "part": "BAG",
+    "shop": "noobshop",
+    "price": 0,
+    "capacity": 200
+  },
+  {
+    "name": "jar",
+    "localizedName": "beeswarm.item.shopitem.armor.bag.jar.localizedname",
+    "description": "прочная пластиковая банка. Вмещает в два раза больше, чем мешочек",
+    "part": "BAG",
+    "shop": "noobshop",
+    "price": 650,
+    "capacity": 750
+  },
+  {
+    "name": "backpack",
+    "localizedName": "beeswarm.item.shopitem.armor.bag.backpack.localizedname",
+    "description": "тяжелый рюкзак",
+    "part": "BAG",
+    "shop": "noobshop",
+    "price": 5500,
+    "capacity": 3500
+  },
+  {
+    "name": "canister",
+    "localizedName": "beeswarm.item.shopitem.armor.bag.canister.localizedname",
+    "description": "высокотехнологичный контейнер, повышающий скорость конвертации",
+    "part": "BAG",
+    "shop": "noobshop",
+    "price": 14000,
+    "capacity": 10000,
+    "buffs": {
+      "CONVERT_RATE": 0.3
+    }
+  },
+  {
+    "name": "megajug",
+    "localizedName": "beeswarm.item.shopitem.armor.bag.megajug.localizedname",
+    "description": "beeswarm.item.shopitem.armor.bag.megajug.description",
+    "part": "BAG",
+    "shop": "proshop",
+    "price": 50000,
+    "capacity": 25000,
+    "buffs": {
+      "CONVERT_RATE": 0.4
+    }
+  },
+  {
+    "name": "compressor",
+    "localizedName": "beeswarm.item.shopitem.armor.bag.compressor.localizedname",
+    "description": "beeswarm.item.shopitem.armor.bag.compressor.description",
+    "part": "BAG",
+    "shop": "proshop",
+    "price": 160000,
+    "capacity": 50000,
+    "buffs": {
+      "CONVERT_RATE": 0.55
+    }
+  },
+  {
+    "name": "elitebarrel",
+    "localizedName": "beeswarm.item.shopitem.armor.bag.elitebarrel.localizedname",
+    "description": "beeswarm.item.shopitem.armor.bag.elitebarrel.description",
+    "part": "BAG",
+    "shop": "proshop",
+    "price": 650000,
+    "capacity": 125000,
+    "buffs": {
+      "CONVERT_RATE": 0.7
+    }
+  },
+  {
+    "name": "portohive",
+    "localizedName": "beeswarm.item.shopitem.armor.bag.elitebarrel.localizedname",
+    "description": "beeswarm.item.shopitem.armor.bag.elitebarrel.description",
+    "part": "BAG",
+    "shop": "proshop",
+    "price": 1250000,
+    "capacity": 250000,
+    "buffs": {
+      "CONVERT_RATE": 1,
+      "INSTANT_CONVERSION": 0.05
+    }
+  },
+  {
+    "name": "porcelainportohive",
+    "localizedName": "beeswarm.item.shopitem.armor.bag.porcelainportohive.localizedname",
+    "description": "beeswarm.item.shopitem.armor.bag.porcelainportohive.description",
+    "part": "BAG",
+    "shop": "topshop",
+    "price": 250000000,
+    "capacity": 500000,
+    "buffs": {
+      "CONVERT_RATE": 2.5,
+      "INSTANT_CONVERSION": 0.1,
+      "WHITE_POLLEN": 0.5,
+      "RED_POLLEN": 0.1,
+      "BLUE_POLLEN": 0.1
+    }
+  },
+  {
+    "name": "redportohive",
+    "localizedName": "beeswarm.item.shopitem.armor.bag.redportohive.localizedname",
+    "description": "beeswarm.item.shopitem.armor.bag.redportohive.description",
+    "part": "BAG",
+    "shop": "redshop",
+    "price": 12500000,
+    "capacity": 375000,
+    "buffs": {
+      "CONVERT_RATE": 1.5,
+      "INSTANT_RED_CONVERSION": 0.1,
+      "RED_POLLEN": 0.1
+    }
+  },
+  {
+    "name": "blueportohive",
+    "localizedName": "beeswarm.item.shopitem.armor.bag.blueportohive.localizedname",
+    "description": "beeswarm.item.shopitem.armor.bag.blueportohive.description",
+    "part": "BAG",
+    "shop": "blueshop",
+    "price": 12500000,
+    "capacity": 375000,
+    "buffs": {
+      "CONVERT_RATE": 1.5,
+      "INSTANT_BLUE_CONVERSION": 0.1,
+      "BLUE_POLLEN": 0.1
+    }
+  },
+
+
+  {
+    "name": "beltpocket",
+    "localizedName": "beeswarm.item.shopitem.armor.belt.beltpocket.localizedname",
+    "description": "крепится к талии, чтобы увеличить размер контейнера",
+    "part": "BELT",
+    "shop": "noobshop",
+    "price": 14000,
+    "capacity": 5000,
+    "buffs": {
+      "LOOT_LUCK": 0.25,
+      "CONVERT_RATE": 0.05
+    },
+    "shopCost": {
+      "sunflower_seed": 10
+    }
+  },
+  {
+    "name": "beltbag",
+    "localizedName": "beeswarm.item.shopitem.armor.belt.beltbag.localizedname",
+    "description": "beeswarm.item.shopitem.armor.belt.beltbag.description",
+    "part": "BELT",
+    "shop": "proshop",
+    "price": 440000,
+    "capacity": 25000,
+    "buffs": {
+      "LOOT_LUCK": 0.5,
+      "CONVERT_RATE": 0.1
+    },
+    "shopCost": {
+      "sunflower_seed": 50,
+      "pineapple": 50,
+      "stinger": 3
+    }
+  },
+  {
+    "name": "mondobeltbag",
+    "localizedName": "beeswarm.item.shopitem.armor.belt.mondobeltbag.localizedname",
+    "description": "beeswarm.item.shopitem.armor.belt.mondobeltbag.description",
+    "part": "BELT",
+    "shop": "topshop",
+    "price": 12400000,
+    "capacity": 100000,
+    "buffs": {
+      "LOOT_LUCK": 0.75,
+      "CONVERT_RATE": 0.2
+    },
+    "shopCost": {
+      "sunflower_seed": 150,
+      "pineapple": 150,
+      "stinger": 10
+    }
+  },
+  {
+    "name": "honeycombelt",
+    "localizedName": "beeswarm.item.shopitem.armor.belt.honeycombelt.localizedname",
+    "description": "beeswarm.item.shopitem.armor.belt.honeycombelt.description",
+    "part": "BELT",
+    "shop": "badgeshop",
+    "price": 75000000,
+    "capacity": 150000,
+    "buffs": {
+      "LOOT_LUCK": 1,
+      "CAPACITY_MULTIPLIER": 0.25,
+      "CONVERT_RATE": 0.3,
+      "BOMB_POLLEN": 0.1
+    },
+    "shopCost": {
+      "oil": 25,
+      "enzyme": 50,
+      "glue": 50
+    }
+  },
+
+
+
+  {
+    "name": "basicboots",
+    "localizedName": "beeswarm.item.shopitem.armor.boots.basicboots.localizedname",
+    "description": "",
+    "part": "BOOTS",
+    "shop": "noobshop",
+    "price": 4400,
+    "capacity": 0,
+    "buffs": {
+      "POLLEN": 0.01,
+      "DEFENSE": 0.05
+    },
+    "shopCost": {
+      "pineapple": 5,
+      "moon_charm": 1
+    }
+  },
+  {
+    "name": "hikingboots",
+    "localizedName": "beeswarm.item.shopitem.armor.boots.hikingboots.localizedname",
+    "description": "beeswarm.item.shopitem.armor.boots.hikingboots.description",
+    "part": "BOOTS",
+    "shop": "proshop",
+    "price": 2200000,
+    "capacity": 0,
+    "buffs": {
+      "POLLEN": 0.02,
+      "DEFENSE": 0.1
+    },
+    "shopCost": {
+      "blueberry": 50,
+      "strawberry": 50
+    }
+  },
+  {
+    "name": "beekeepersboots",
+    "localizedName": "beeswarm.item.shopitem.armor.boots.beekeepersboots.localizedname",
+    "description": "beeswarm.item.shopitem.armor.boots.beekeepersboots.description",
+    "part": "BOOTS",
+    "shop": "topshop",
+    "price": 15000000,
+    "capacity": 0,
+    "buffs": {
+      "POLLEN": 0.05,
+      "DEFENSE": 0.2,
+      "BEE_POLLEN": 0.2
+    },
+    "shopCost": {
+      "oil": 5,
+      "red_extract": 3,
+      "blue_extract": 3
+    }
+  },
+  {
+    "name": "gummyboots",
+    "localizedName": "beeswarm.item.shopitem.armor.boots.gummyboots.localizedname",
+    "description": "beeswarm.item.shopitem.armor.boots.gummyboots.description",
+    "part": "BOOTS",
+    "shop": "gummyshop",
+    "price": 100000000000,
+    "capacity": 0,
+    "buffs": {
+      "GOO": 0.25,
+      "POLLEN": 0.1,
+      "CONVERT_RATE": 2,
+      "BEE_ATTACK": 0.1,
+      "DEFENSE": 0.3
+    },
+    "shopCost": {
+      "glue": 500,
+      "glitter": 250,
+      "red_extract": 250,
+      "blue_extract": 250
+    }
+  },
+
+
+
+  {
+    "name": "helmet",
+    "localizedName": "beeswarm.item.shopitem.armor.hat.helmet.localizedname",
+    "description": "каска, дающая дополнительную пыльцу и помогающая предотвратить травмы головы",
+    "part": "HAT",
+    "shop": "noobshop",
+    "price": 30000,
+    "capacity": 0
+  },
+  {
+    "name": "propellerhat",
+    "localizedName": "beeswarm.item.shopitem.armor.hat.propellerhat.localizedname",
+    "description": "beeswarm.item.shopitem.armor.hat.propellerhat.description",
+    "part": "HAT",
+    "shop": "proshop",
+    "price": 2500000,
+    "capacity": 0,
+    "buffs": {
+      "POLLEN": 0.15,
+      "BEE_ABILITY_RATE": 0.05,
+      "DEFENSE": 0.1
+    },
+    "shopCost": {
+      "gumdrops": 25,
+      "pineapple": 100,
+      "moon_charm": 5
+    }
+  },
+  {
+    "name": "beekeepersmask",
+    "localizedName": "beeswarm.item.shopitem.armor.hat.beekeepersmask.localizedname",
+    "description": "beeswarm.item.shopitem.armor.hat.beekeepersmask.description",
+    "part": "HAT",
+    "shop": "topshop",
+    "price": 20000000,
+    "capacity": 0,
+    "buffs": {
+      "POLLEN": 0.2,
+      "BEE_POLLEN": 0.2,
+      "BEE_ABILITY_RATE": 0.1,
+      "DEFENSE": 0.25
+    },
+    "shopCost": {
+      "enzyme": 5,
+      "glue": 3,
+      "glitter": 1
+    }
+  },
+  {
+    "name": "honeymask",
+    "localizedName": "beeswarm.item.shopitem.armor.hat.honeymask.localizedname",
+    "description": "beeswarm.item.shopitem.armor.hat.honeymask.description",
+    "part": "HAT",
+    "shop": "badgeshop",
+    "price": 100000000,
+    "capacity": 0,
+    "buffs": {
+      "POLLEN": 0.25,
+      "BEE_POLLEN": 0.25,
+      "CAPACITY_MULTIPLIER": 0.25,
+      "BEE_ABILITY_RATE": 0.15,
+      "DEFENSE": 0.3
+    },
+    "shopCost": {
+      "treat": 9999,
+      "oil": 50,
+      "enzyme": 25,
+      "gold_egg": 5
+    }
+  },
+  {
+    "name": "firemask",
+    "localizedName": "beeswarm.item.shopitem.armor.hat.firemask.localizedname",
+    "description": "beeswarm.item.shopitem.armor.hat.firemask.description",
+    "part": "HAT",
+    "shop": "redshop",
+    "price": 100000000,
+    "capacity": 0,
+    "buffs": {
+      "RED_POLLEN": 1.5,
+      "INSTANT_RED_CONVERSION": 0.15,
+      "CAPACITY_MULTIPLIER": 0.25,
+      "BEE_POLLEN": 0.15,
+      "DEFENSE": 0.35
+    },
+    "shopCost": {
+      "strawberry": 500,
+      "red_extract": 50,
+      "enzyme": 25,
+      "glue": 15
+    }
+  },
+  {
+    "name": "bubblemask",
+    "localizedName": "beeswarm.item.shopitem.armor.hat.bubblemask.localizedname",
+    "description": "beeswarm.item.shopitem.armor.hat.bubblemask.description",
+    "part": "HAT",
+    "shop": "blueshop",
+    "price": 100000000,
+    "capacity": 0,
+    "buffs": {
+      "BLUE_POLLEN": 1.5,
+      "INSTANT_BLUE_CONVERSION": 0.15,
+      "CAPACITY_MULTIPLIER": 0.25,
+      "BEE_POLLEN": 0.15,
+      "DEFENSE": 0.35
+    },
+    "shopCost": {
+      "blueberry": 500,
+      "blue_extract": 50,
+      "oil": 25,
+      "glitter": 15
+    }
+  },
+  {
+    "name": "demonmask",
+    "localizedName": "beeswarm.item.shopitem.armor.hat.demonmask.localizedname",
+    "description": "beeswarm.item.shopitem.armor.hat.demonmask.description",
+    "part": "HAT",
+    "shop": "redshop",
+    "price": 5000000000,
+    "capacity": 0,
+    "buffs": {
+      "RED_POLLEN": 0.5,
+      "INSTANT_RED_CONVERSION": 0.15,
+      "POLLEN": 0.25,
+      "CAPACITY_MULTIPLIER": 0.5,
+      "RED_FIELD_CAPACITY": 0.5,
+      "BEE_ATTACK": 0.25,
+      "DEFENSE": 0.35,
+      "BEE_ABILITY_RATE": 0.2
+    },
+    "shopCost": {
+      "stinger": 500,
+      "red_extract": 250,
+      "enzyme": 150,
+      "glue": 100
+    }
+  },
+  {
+    "name": "diamondmask",
+    "localizedName": "beeswarm.item.shopitem.armor.hat.diamondmask.localizedname",
+    "description": "beeswarm.item.shopitem.armor.hat.diamondmask.description",
+    "part": "HAT",
+    "shop": "blueshop",
+    "price": 5000000000,
+    "capacity": 0,
+    "buffs": {
+      "BLUE_POLLEN": 0.5,
+      "INSTANT_BLUE_CONVERSION": 0.15,
+      "POLLEN": 0.25,
+      "CAPACITY_MULTIPLIER": 2,
+      "BLUE_FIELD_CAPACITY": 0.5,
+      "DEFENSE": 0.35,
+      "BEE_ABILITY_RATE": 0.2
+    },
+    "shopCost": {
+      "stinger": 500,
+      "red_extract": 250,
+      "enzyme": 150,
+      "glue": 100
+    }
+  },
+  {
+    "name": "gummymask",
+    "localizedName": "beeswarm.item.shopitem.armor.hat.gummymask.localizedname",
+    "description": "beeswarm.item.shopitem.armor.hat.gummymask.description",
+    "part": "HAT",
+    "shop": "gummyshop",
+    "price": 5000000000,
+    "capacity": 0,
+    "buffs": {
+      "GOO": 0.75,
+      "GOO_CONVERSION": 0.1,
+      "WHITE_POLLEN": 0.25,
+      "POLLEN": 0.25,
+      "CAPACITY_MULTIPLIER": 0.5,
+      "WHITE_FIELD_CAPACITY": 0.5,
+      "DEFENSE": 0.3,
+      "BEE_ABILITY_RATE": 0.2
+    },
+    "shopCost": {
+      "glue": 250,
+      "enzyme": 100,
+      "oil": 100,
+      "glitter": 100
+    }
+  }
+]

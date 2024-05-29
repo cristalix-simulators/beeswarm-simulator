@@ -21,7 +21,7 @@ import org.matswuuu.user.User;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.utils.Utils;
-import org.matswuuu.utils.annotations.GsonDeserializer;
+import org.matswuuu.utils.annotations.GsonSerializer;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import ru.cristalix.core.invoice.TransactionCategory;
 import ru.cristalix.wada.Wada;
@@ -34,7 +34,6 @@ import java.util.*;
 import java.util.concurrent.TimeUnit;
 
 @RepeatingTask(period = 1)
-@GsonDeserializer(clazz = BoosterData.class, files = {"booster"})
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
@@ -51,7 +50,7 @@ public class BoosterManager extends BukkitRunnable implements InitializableManag
 
     @Override
     public void initialize() {
-        List<BoosterData> list = gsonManager.getGsonList("donate/booster.json");
+        List<BoosterData> list = gsonManager.getGsonList("donate/booster.json", BoosterData.class);
         for (val booster : list) {
             boosters.put(booster.name(), booster);
             globalQueue.put(booster, new ArrayList<>());

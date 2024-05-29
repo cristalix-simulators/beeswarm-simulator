@@ -26,7 +26,7 @@ import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.world.WorldManager;
 import org.matswuuu.user.User;
-import org.matswuuu.utils.annotations.GsonDeserializer;
+import org.matswuuu.utils.annotations.GsonSerializer;
 import ru.cristalix.core.item.ItemModifier;
 import ru.cristalix.wada.Wada;
 
@@ -34,7 +34,6 @@ import java.lang.reflect.Type;
 import java.util.*;
 import java.util.stream.Collectors;
 
-@GsonDeserializer(clazz = BaseShop.class, files = {"shop"})
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
@@ -49,7 +48,7 @@ public final class BaseShopManager implements InitializableManager, JsonDeserial
 
     @Override
     public void initialize() {
-        List<BaseShop> gsonList = gsonManager.getGsonList("shop/shop.json");
+        List<BaseShop> gsonList = gsonManager.getGsonList("shop/shop.json", BaseShop.class);
         for (val shop : gsonList) {
             val shopName = shop.getName();
             val items = itemManager.getItems(AbstractShopItem.class).stream()

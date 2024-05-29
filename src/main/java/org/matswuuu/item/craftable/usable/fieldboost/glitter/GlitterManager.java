@@ -18,13 +18,12 @@ import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.event.item.UserActivateUsableItemEvent;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.item.craftable.usable.fieldboost.FieldEffectManager;
-import org.matswuuu.utils.annotations.GsonDeserializer;
+import org.matswuuu.utils.annotations.GsonSerializer;
 import ru.cristalix.core.i18n.I18n;
 
 import java.lang.reflect.Type;
 import java.util.List;
 
-@GsonDeserializer(clazz = Glitter.class, files = {"glitter"})
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))

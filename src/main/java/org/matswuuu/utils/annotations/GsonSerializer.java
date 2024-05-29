@@ -7,9 +7,8 @@ import java.lang.annotation.Target;
 
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)
-public @interface GsonDeserializer {
+public @interface GsonSerializer {
 
     Class<?> clazz();
-    String[] files();
 
 }

@@ -23,14 +23,13 @@ import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
-import org.matswuuu.utils.annotations.GsonDeserializer;
+import org.matswuuu.utils.annotations.GsonSerializer;
 
 import java.io.File;
 import java.lang.reflect.Type;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
 
-@GsonDeserializer(clazz = Amulet.class, files = {"moonAmulet", "antChallenge", "kingBeetle", "shellAmulet", "starAmulet"})
 @Slf4j
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -46,10 +45,6 @@ public final class AmuletManager implements InitializableManager, JsonDeserializ
 
     @Override
     public void initialize() {
-        val files = FileUtils.listFiles(new File(BeeSwarmPlugin.CONFIG_PATH, "amulet"), new String[]{"json"}, true);
-        for (val file : files)
-            gsonManager.loadCacheJson(file);
-
         AdvancedModTransfer.registerUserChannel("bss:amulet_confirm", (u, data) -> {
             val uuid = u.getUuid();
             val amulet = newAmuletsCache.getIfPresent(uuid);
