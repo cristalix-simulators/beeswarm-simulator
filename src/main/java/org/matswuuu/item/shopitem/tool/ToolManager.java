@@ -78,8 +78,7 @@ public class ToolManager implements InitializableManager, JsonDeserializer<Tool>
 
     @EventHandler
     public void onPlayerEquipShopItem(UserEquipShopItemEvent event) {
-        val item = event.getItem();
-        if (!(item instanceof Tool tool)) return;
+        if (!(event.getItem() instanceof Tool tool)) return;
 
         val user = event.getUser();
         val player = user.getPlayer();

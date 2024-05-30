@@ -15,6 +15,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.matswuuu.event.user.UserJoinEvent;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.AdvancedModTransfer;
@@ -143,13 +144,12 @@ public final class BoostItemManager implements InitializableManager, JsonDeseria
     }
 
     @EventHandler
-    public void onPlayerJoin(PlayerJoinEvent event) {
-        val player = event.getPlayer();
-        val uuid = player.getUniqueId();
+    public void onUserJoin(UserJoinEvent event) {
+        val user = event.getUser();
+        val uuid = user.getUuid();
 
         val effects = active.get(uuid);
         if (effects != null) {
-            User user = player.getBungeePlayer();
             for (val e : effects.values())
                 if (e.getClass() == EffectContainer.class) send(user, e);
         }

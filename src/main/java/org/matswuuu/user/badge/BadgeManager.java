@@ -21,26 +21,26 @@ import org.matswuuu.utils.Pair;
 
 import java.lang.reflect.Type;
 import java.util.*;
+import java.util.stream.Collectors;
 
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public class BadgeManager implements InitializableManager, JsonSerializer<Badge>, JsonDeserializer<Badge> {
+public final class BadgeManager implements InitializableManager, JsonSerializer<Badge>, JsonDeserializer<Badge> {
 
+    List<JsonObject> badgesCache = new ArrayList<>();
+    List<String> indexes = new ArrayList<>();
     GsonManager gsonManager;
     UserRepository userRepository;
     ItemManager itemManager;
 
-    @NonFinal
-    List<Pair<JsonObject, Class<?>>> badgesCache;
-
     @Override
     public void initialize() {
-        gsonManager.loadCacheJson("user/badges.json", Badge.class);
-
-        badgesCache = gsonManager.getJsonCache().values().stream()
-                .filter(p -> p.getSecond() == Badge.class)
-                .toList();
+        for (val j : GsonUtility.readJsonArray("user/badges.json")) {
+            val obj = j.getAsJsonObject();
+            badgesCache.add(obj);
+            indexes.add(obj.get("name").getAsString());
+        }
 
         AdvancedModTransfer.registerUserChannel("bss:reward_badge", this::reward);
     }
@@ -100,10 +100,19 @@ public class BadgeManager implements InitializableManager, JsonSerializer<Badge>
         userRepository.changeItemAmount(user, itemManager.getItem("ticket"), type.getTickets());
     }
 
+    private List<Badge> sort(Collection<Badge> badges) {
+        val sortedItems = new ArrayList<>(badges);
+        val comparator = Comparator.comparing(o ->
+                indexes.indexOf(((Badge) o).getName()));
+        sortedItems.sort(comparator);
+
+        return sortedItems;
+    }
+
     public Map<String, Badge> createBadges() {
         val badges = new HashMap<String, Badge>();
-        for (val pair : badgesCache) {
-            val badge = createBadge(pair.getFirst(), BadgeType.CADET, 0);
+        for (val j : badgesCache) {
+            val badge = createBadge(j, BadgeType.CADET, 0);
             badges.put(badge.getName(), badge);
         }
 
@@ -118,7 +127,7 @@ public class BadgeManager implements InitializableManager, JsonSerializer<Badge>
     public void sendBadges(User user) {
         val outData = new AdvancedModTransfer();
 
-        for (val badge : user.getBadges().values())
+        for (val badge : sort(user.getBadges().values()))
             outData.writeString(badge.getName())
                     .writeString(badge.getLocalizedName())
                     .writeInt(badge.getType().ordinal())
@@ -127,6 +136,7 @@ public class BadgeManager implements InitializableManager, JsonSerializer<Badge>
                     .writeDoubleArray(badge.getBuffValues());
 
         outData.send("bss:add_badges");
+        updateBadges(user);
     }
 
     public void updateBadges(User user) {
@@ -153,16 +163,15 @@ public class BadgeManager implements InitializableManager, JsonSerializer<Badge>
 
     public Badge deserialize(JsonElement json, Type type,
                              JsonDeserializationContext context) {
-        val jsonObject = new JsonObject();
+        val jsonObject = json.getAsJsonObject();
 
         val name = jsonObject.get("name").getAsString();
         val badgeType = BadgeType.valueOf(jsonObject.get("badgeType").getAsString());
         val completed = jsonObject.get("completed").getAsDouble();
 
-        for (val pair : badgesCache) {
-            val obj = pair.getFirst();
-            val n = obj.get("name").getAsString();
-            if (name.equals(n)) return  createBadge(obj, badgeType, completed);
+        for (val j : badgesCache) {
+            val n = j.get("name").getAsString();
+            if (name.equals(n)) return createBadge(j, badgeType, completed);
         }
 
         throw new RuntimeException("Couldn't find badge with name " + name);

@@ -18,6 +18,7 @@ import org.reflections.scanners.SubTypesScanner;
 import ru.cristalix.core.GlobalSerializers;
 
 import java.io.File;
+import java.lang.reflect.ParameterizedType;
 import java.sql.Ref;
 import java.util.*;
 
@@ -38,11 +39,18 @@ public class GsonManager {
     public void registerTypeAdapters() {
         for (val c : reflections.getTypesAnnotatedWith(GsonSerializer.class)) {
             val adapter = c.getDeclaredConstructor().newInstance();
-            val annotation = c.getAnnotation(GsonSerializer.class);
-            val clazz = annotation.clazz();
-            log.info(STR."§aRegistreting Gson Adapter \{clazz.getName()}");
 
-            GlobalSerializers.configure(builder -> builder.registerTypeAdapter(clazz, adapter));
+            for (val genericInterface : c.getGenericInterfaces()) {
+                if (!(genericInterface instanceof ParameterizedType type)) continue;
+
+                val genericTypes = type.getActualTypeArguments();
+                for (val genericType : genericTypes) {
+                    log.info(STR."§aRegistreting Gson Adapter \{genericType}");
+
+                    GlobalSerializers.configure(builder ->
+                            builder.registerTypeAdapter(genericType, adapter));
+                }
+            }
         }
     }
 
@@ -113,11 +121,10 @@ public class GsonManager {
     public void loadJsonCache() {
         for (val c : reflections.getTypesAnnotatedWith(JsonCache.class)) {
             val annotation = c.getAnnotation(JsonCache.class);
-            val type = annotation.type();
             val files = annotation.files();
 
             for (val file : files)
-                loadCacheJson(getFile(file), type);
+                loadCacheJson(getFile(file), c);
         }
     }
 

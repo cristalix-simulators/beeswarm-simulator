@@ -45,8 +45,7 @@ public class BrownBearManager implements InitializableManager, JsonDeserializer<
     @Override
     public void initialize() {
         bear = gsonManager.getGson("bear/other/brown.json", BrownBear.class);
-        val npc = bearManager.createNpc(bear);
-        npc.setOnPlayerRightClick(this::npcClick);
+        bearManager.addBear(bear, this::npcClick);
     }
 
     private double getAmountRequired(int questsCompleted) {

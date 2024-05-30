@@ -15,7 +15,7 @@ public class Lawnmower extends EnemyMob {
         super(name, "", "", 0, damage, 0, speed, width, height, 0, 0, 0, null, false);
     }
 
-    @GsonSerializer(clazz = Lawnmower.class)
+    @GsonSerializer
     public static class Deserializer implements JsonDeserializer<Lawnmower> {
 
         @Override

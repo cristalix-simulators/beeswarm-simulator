@@ -1,6 +1,5 @@
 package org.matswuuu.user;
 
-import com.google.gson.*;
 import lombok.AccessLevel;
 import lombok.Data;
 import lombok.experimental.FieldDefaults;
@@ -16,9 +15,7 @@ import org.matswuuu.mob.enemymob.EnemyMob;
 import org.matswuuu.structures.blender.BlenderItem;
 import org.matswuuu.user.badge.Badge;
 import org.matswuuu.utils.Pair;
-import ru.cristalix.core.GlobalSerializers;
 
-import java.lang.reflect.Type;
 import java.util.*;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -32,7 +29,7 @@ public final class User {
     Map<String, Long> cooldowns = new HashMap<>();
     Map<UUID, EnemyMob> mobs = new HashMap<>();
     Map<String, Pair<Integer, Quest>> quests = new LinkedHashMap<>();
-    Map<String, Badge> badges = new LinkedHashMap<>();
+    Map<String, Badge> badges = new HashMap<>();
     Set<String> subscriptions = new HashSet<>();
     UUID uuid;
 
@@ -64,36 +61,6 @@ public final class User {
 
     public Player getPlayer() {
         return Bukkit.getPlayer(uuid);
-    }
-
-    public static class Serializer implements JsonSerializer<User> {
-
-        public JsonElement serialize(User user, Type type,
-                                     JsonSerializationContext context) {
-            val jsonObject = new JsonObject();
-
-            jsonObject.addProperty("pollen", user.getPollen());
-            jsonObject.addProperty("honey", user.getHoney());
-            jsonObject.addProperty("battlePoints", user.getBattlePoints());
-            jsonObject.addProperty("secondsPlayed", user.getSecondsPlayed());
-            jsonObject.addProperty("subscriptions", GlobalSerializers.toJson(user.getSubscriptions()));
-            jsonObject.add("badges", context.serialize(user.getBadges(), JsonArray.class));
-
-            return jsonObject;
-        }
-
-    }
-
-    public static class Deserializer implements JsonDeserializer<User> {
-
-        public User deserialize(JsonElement json, Type type,
-                                JsonDeserializationContext context) {
-            val jsonObject = new JsonObject();
-
-            val uuid = UUID.fromString(jsonObject.get("id").getAsString());
-
-            return new User(uuid);
-        }
     }
 
 }

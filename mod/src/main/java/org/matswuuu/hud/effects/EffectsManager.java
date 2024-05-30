@@ -28,7 +28,6 @@ public class EffectsManager implements InitializableManager {
         val amount = data.readInt();
         val start = data.readLong();
         val end = data.readLong();
-        AdvancedTextureManager.load(texture, texture);
 
         if (effects.containsKey(texture)) {
             val container = effects.get(texture);

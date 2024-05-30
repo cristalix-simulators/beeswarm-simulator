@@ -44,7 +44,6 @@ public class BadgeManager implements InitializableManager {
         }
 
         screen = new BadgeScreen(flex);
-        open();
     }
 
     private void updateBadges(AdvancedModTransfer data) {
@@ -60,7 +59,6 @@ public class BadgeManager implements InitializableManager {
 
     public void open() {
         Utils.sendCommand("badges", screen != null);
-        Utils.openWaitingScreen();
     }
 
 }

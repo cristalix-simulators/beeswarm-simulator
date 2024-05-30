@@ -1,8 +1,6 @@
 package org.matswuuu.hive.bee;
 
-import com.google.gson.JsonDeserializationContext;
-import com.google.gson.JsonDeserializer;
-import com.google.gson.JsonElement;
+import com.google.gson.*;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.*;
@@ -30,13 +28,16 @@ import org.matswuuu.utils.annotations.GsonSerializer;
 import java.lang.reflect.Type;
 import java.util.*;
 
+@RepeatingTask(period = 20 * 3)
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public final class BeeManager implements InitializableManager, JsonDeserializer<Bee> {
+public final class BeeManager extends BukkitRunnable implements InitializableManager, JsonSerializer<Bee>, JsonDeserializer<Bee> {
 
     @Getter
     TreeMap<Long, Integer> bondPerLevel = new TreeMap<>();
+    @Getter
+    Map<Bee.Rarity, List<JsonElement>> beeTypes = new HashMap<>();
     GsonManager gsonManager;
     UserRepository userRepository;
     WorldManager worldManager;
@@ -50,6 +51,28 @@ public final class BeeManager implements InitializableManager, JsonDeserializer<
         for (val bond : jsonObject.get("bond").getAsJsonArray()) {
             bondPerLevel.put(bond.getAsLong(), level);
             level++;
+        }
+
+        val jsonArray = GsonUtility.getGsonArray("hive/beeType.json");
+        for (val j : jsonArray) {
+            val rarity = Bee.Rarity.valueOf(j.getAsJsonObject().get("rarity").getAsString());
+            beeTypes.putIfAbsent(rarity, new ArrayList<>());
+            beeTypes.get(rarity).add(j);
+        }
+    }
+
+    @Override
+    public void run() {
+        val random = new Random();
+        for (val player : Bukkit.getOnlinePlayers()) {
+            val field = fieldManager.getField(player);
+            if (field == null) continue;
+
+            User user = player.getBungeePlayer();
+            if (!user.getTargetMobs().isEmpty()) continue;
+
+            for (val bee : user.getBees().values())
+                if (bee != null && random.nextBoolean()) gather(user, bee, field.getRandomFlowerBlock());
         }
     }
 
@@ -163,6 +186,18 @@ public final class BeeManager implements InitializableManager, JsonDeserializer<
     }
 
     @Override
+    public JsonElement serialize(Bee bee, Type type,
+                                 JsonSerializationContext context) {
+        val jsonObject = new JsonObject();
+
+        jsonObject.addProperty("name", bee.getName());
+        jsonObject.addProperty("bond", bee.getBond());
+        jsonObject.addProperty("gifted", bee.isGifted());
+
+        return jsonObject;
+    }
+
+    @Override
     public Bee deserialize(JsonElement json, Type type,
                            JsonDeserializationContext context) {
         val jsonObject = json.getAsJsonObject();
@@ -188,26 +223,6 @@ public final class BeeManager implements InitializableManager, JsonDeserializer<
 
         return new Bee(name, localizedName, color, rarity, abilities, giftedBonus,
                 gatherAmount, productionAmount, damage);
-    }
-
-    @RepeatingTask(period = 20 * 3)
-    public class Gather extends BukkitRunnable {
-
-        @Override
-        public void run() {
-            val random = new Random();
-            for (val player : Bukkit.getOnlinePlayers()) {
-                val field = fieldManager.getField(player);
-                if (field == null) continue;
-
-                User user = player.getBungeePlayer();
-                if (!user.getTargetMobs().isEmpty()) continue;
-
-                for (val bee : user.getBees().values())
-                    if (bee != null && random.nextBoolean()) gather(user, bee, field.getRandomFlowerBlock());
-            }
-        }
-
     }
 
 }

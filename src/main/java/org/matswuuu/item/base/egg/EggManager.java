@@ -7,8 +7,10 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 import lombok.val;
 import org.matswuuu.injection.InitializableManager;
+import org.matswuuu.injection.Manager;
 import org.matswuuu.user.User;
 import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.hive.bee.BeeManager;
@@ -21,28 +23,12 @@ import java.util.*;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public final class EggManager implements InitializableManager, JsonDeserializer<Egg>{
+public final class EggManager implements Manager, JsonDeserializer<Egg>{
 
-    @Getter
-    Map<Bee.Rarity, List<JsonElement>> beeTypes = new HashMap<>();
     BeeManager beeManager;
 
-    @Override
-    public void initialize() {
-        for (val v : Bee.Rarity.VALUES)
-            beeTypes.put(v, new ArrayList<>());
-
-        val jsonArray = GsonUtility.getGsonArray("hive/beeType.json");
-        for (val j : jsonArray) {
-            val rarity = Bee.Rarity.valueOf(
-                    j.getAsJsonObject().get("rarity").getAsString());
-
-            beeTypes.get(rarity).add(j);
-        }
-    }
-
     private JsonElement getRandomJsonType(Bee.Rarity rarity) {
-        val optional = beeTypes.entrySet().stream()
+        val optional = beeManager.getBeeTypes().entrySet().stream()
                 .filter(e -> e.getKey().equals(rarity))
                 .map(Map.Entry::getValue)
                 .findFirst();
@@ -60,7 +46,7 @@ public final class EggManager implements InitializableManager, JsonDeserializer<
     }
 
     public JsonElement getJsonType(String beeType) {
-        for (val v : beeTypes.values())
+        for (val v : beeManager.getBeeTypes().values())
             for (val t : v)
                 if (t.getAsJsonObject().get("name").getAsString().equals(beeType)) return t;
 

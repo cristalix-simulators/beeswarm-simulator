@@ -24,7 +24,7 @@ public class Treat extends AbstractItem implements InventoryItem {
         this.bond = bond;
     }
 
-    @GsonSerializer(clazz = Treat.class)
+    @GsonSerializer
     public static class Deserializer implements JsonDeserializer<Treat> {
 
         @Override

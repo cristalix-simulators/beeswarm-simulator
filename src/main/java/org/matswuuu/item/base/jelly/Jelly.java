@@ -30,7 +30,7 @@ public class Jelly extends AbstractItem implements InventoryItem {
         this.chances = chances;
     }
 
-    @GsonSerializer(clazz = Jelly.class)
+    @GsonSerializer
     public static class Deserializer implements JsonDeserializer<Jelly> {
 
         @Override
@@ -41,9 +41,6 @@ public class Jelly extends AbstractItem implements InventoryItem {
             val name = jsonObject.get("name").getAsString();
             val localizedName = jsonObject.get("localizedName").getAsString();
             val description = jsonObject.get("description").getAsString();
-
-            System.out.println(json);
-
             val giftedChance = jsonObject.get("giftedChance").getAsDouble();
             val chances = new EnumMap<Bee.Rarity, Pair<Integer, Integer>>(Bee.Rarity.class);
             val entryList = new ArrayList<>(jsonObject.get("chances").getAsJsonObject().entrySet());

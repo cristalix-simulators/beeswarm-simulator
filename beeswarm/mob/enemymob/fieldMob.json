@@ -1,6 +1,6 @@
 [
   {
-    "name": "rhino_beetle",
+    "name": "rhino_beetle_1",
     "localizedName": "beeswarm.mob.enemy.rhinobeetle.localizedname",
     "description": "",
     "health": 35,
@@ -12,12 +12,7 @@
     "respawnCooldown": 600,
     "honeyReward": 75,
     "battlePointsReward": 1,
-    "fields": {
-      "blueflower": 1,
-      "clover": 1,
-      "bamboo": 2,
-      "pineapple": 1
-    },
+    "field": "blueflower",
     "itemReward": {
       "treat": {
         "min": 1,
@@ -57,6 +52,215 @@
     }
   },
   {
+    "name": "rhino_beetle_2",
+    "localizedName": "beeswarm.mob.enemy.rhinobeetle.localizedname",
+    "description": "",
+    "health": 35,
+    "damage": 2,
+    "despawnRadius": 32,
+    "speed": 0.015,
+    "width": 2,
+    "height": 2,
+    "respawnCooldown": 600,
+    "honeyReward": 75,
+    "battlePointsReward": 1,
+    "field": "clover",
+    "itemReward": {
+      "treat": {
+        "min": 1,
+        "max": 5,
+        "probability": 80
+      },
+      "blue_extract": {
+        "min": 1,
+        "max": 1,
+        "probability": 5
+      },
+      "blueberry": {
+        "min": 1,
+        "max": 3,
+        "probability": 60
+      },
+      "ticket": {
+        "min": 1,
+        "max": 1,
+        "probability": 3
+      },
+      "magicbean": {
+        "min": 1,
+        "max": 1,
+        "probability": 3
+      },
+      "royal_jelly": {
+        "min": 1,
+        "max": 2,
+        "probability": 30
+      },
+      "gumdrops": {
+        "min": 1,
+        "max": 3,
+        "probability": 15
+      }
+    }
+  },
+  {
+    "name": "rhino_beetle_3",
+    "localizedName": "beeswarm.mob.enemy.rhinobeetle.localizedname",
+    "description": "",
+    "health": 35,
+    "damage": 2,
+    "despawnRadius": 32,
+    "speed": 0.015,
+    "width": 2,
+    "height": 2,
+    "respawnCooldown": 600,
+    "honeyReward": 75,
+    "battlePointsReward": 1,
+    "field": "bamboo",
+    "itemReward": {
+      "treat": {
+        "min": 1,
+        "max": 5,
+        "probability": 80
+      },
+      "blue_extract": {
+        "min": 1,
+        "max": 1,
+        "probability": 5
+      },
+      "blueberry": {
+        "min": 1,
+        "max": 3,
+        "probability": 60
+      },
+      "ticket": {
+        "min": 1,
+        "max": 1,
+        "probability": 3
+      },
+      "magicbean": {
+        "min": 1,
+        "max": 1,
+        "probability": 3
+      },
+      "royal_jelly": {
+        "min": 1,
+        "max": 2,
+        "probability": 30
+      },
+      "gumdrops": {
+        "min": 1,
+        "max": 3,
+        "probability": 15
+      }
+    }
+  },
+  {
+    "name": "rhino_beetle_4",
+    "localizedName": "beeswarm.mob.enemy.rhinobeetle.localizedname",
+    "description": "",
+    "health": 35,
+    "damage": 2,
+    "despawnRadius": 32,
+    "speed": 0.015,
+    "width": 2,
+    "height": 2,
+    "respawnCooldown": 600,
+    "honeyReward": 75,
+    "battlePointsReward": 1,
+    "field": "bamboo",
+    "itemReward": {
+      "treat": {
+        "min": 1,
+        "max": 5,
+        "probability": 80
+      },
+      "blue_extract": {
+        "min": 1,
+        "max": 1,
+        "probability": 5
+      },
+      "blueberry": {
+        "min": 1,
+        "max": 3,
+        "probability": 60
+      },
+      "ticket": {
+        "min": 1,
+        "max": 1,
+        "probability": 3
+      },
+      "magicbean": {
+        "min": 1,
+        "max": 1,
+        "probability": 3
+      },
+      "royal_jelly": {
+        "min": 1,
+        "max": 2,
+        "probability": 30
+      },
+      "gumdrops": {
+        "min": 1,
+        "max": 3,
+        "probability": 15
+      }
+    }
+  },
+  {
+    "name": "rhino_beetle_5",
+    "localizedName": "beeswarm.mob.enemy.rhinobeetle.localizedname",
+    "description": "",
+    "health": 35,
+    "damage": 2,
+    "despawnRadius": 32,
+    "speed": 0.015,
+    "width": 2,
+    "height": 2,
+    "respawnCooldown": 600,
+    "honeyReward": 75,
+    "battlePointsReward": 1,
+    "field": "pineapple",
+    "itemReward": {
+      "treat": {
+        "min": 1,
+        "max": 5,
+        "probability": 80
+      },
+      "blue_extract": {
+        "min": 1,
+        "max": 1,
+        "probability": 5
+      },
+      "blueberry": {
+        "min": 1,
+        "max": 3,
+        "probability": 60
+      },
+      "ticket": {
+        "min": 1,
+        "max": 1,
+        "probability": 3
+      },
+      "magicbean": {
+        "min": 1,
+        "max": 1,
+        "probability": 3
+      },
+      "royal_jelly": {
+        "min": 1,
+        "max": 2,
+        "probability": 30
+      },
+      "gumdrops": {
+        "min": 1,
+        "max": 3,
+        "probability": 15
+      }
+    }
+  },
+
+  {
     "name": "ladybug",
     "localizedName": "beeswarm.mob.enemy.ladybug.localizedname",
     "description": "",
@@ -69,11 +273,7 @@
     "respawnCooldown": 600,
     "honeyReward": 75,
     "battlePointsReward": 1,
-    "fields": {
-      "mushroom": 1,
-      "clover": 1,
-      "strawberry": 2
-    },
+    "field": "mushroom",
     "itemReward": {
       "treat": {
         "min": 1,
@@ -113,6 +313,163 @@
     }
   },
   {
+    "name": "ladybug",
+    "localizedName": "beeswarm.mob.enemy.ladybug.localizedname",
+    "description": "",
+    "health": 35,
+    "damage": 2,
+    "despawnRadius": 32,
+    "speed": 0.015,
+    "width": 3,
+    "height": 3,
+    "respawnCooldown": 600,
+    "honeyReward": 75,
+    "battlePointsReward": 1,
+    "field": "clover",
+    "itemReward": {
+      "treat": {
+        "min": 1,
+        "max": 5,
+        "probability": 80
+      },
+      "ticket": {
+        "min": 1,
+        "max": 1,
+        "probability": 3
+      },
+      "strawberry": {
+        "min": 1,
+        "max": 3,
+        "probability": 60
+      },
+      "magicbean": {
+        "min": 1,
+        "max": 1,
+        "probability": 0
+      },
+      "royal_jelly": {
+        "min": 1,
+        "max": 2,
+        "probability": 30
+      },
+      "gumdrops": {
+        "min": 1,
+        "max": 3,
+        "probability": 15
+      },
+      "red_extract": {
+        "min": 1,
+        "max": 1,
+        "probability": 5
+      }
+    }
+  },
+  {
+    "name": "ladybug",
+    "localizedName": "beeswarm.mob.enemy.ladybug.localizedname",
+    "description": "",
+    "health": 35,
+    "damage": 2,
+    "despawnRadius": 32,
+    "speed": 0.015,
+    "width": 3,
+    "height": 3,
+    "respawnCooldown": 600,
+    "honeyReward": 75,
+    "battlePointsReward": 1,
+    "field": "strawberry",
+    "itemReward": {
+      "treat": {
+        "min": 1,
+        "max": 5,
+        "probability": 80
+      },
+      "ticket": {
+        "min": 1,
+        "max": 1,
+        "probability": 3
+      },
+      "strawberry": {
+        "min": 1,
+        "max": 3,
+        "probability": 60
+      },
+      "magicbean": {
+        "min": 1,
+        "max": 1,
+        "probability": 0
+      },
+      "royal_jelly": {
+        "min": 1,
+        "max": 2,
+        "probability": 30
+      },
+      "gumdrops": {
+        "min": 1,
+        "max": 3,
+        "probability": 15
+      },
+      "red_extract": {
+        "min": 1,
+        "max": 1,
+        "probability": 5
+      }
+    }
+  },
+  {
+    "name": "ladybug",
+    "localizedName": "beeswarm.mob.enemy.ladybug.localizedname",
+    "description": "",
+    "health": 35,
+    "damage": 2,
+    "despawnRadius": 32,
+    "speed": 0.015,
+    "width": 3,
+    "height": 3,
+    "respawnCooldown": 600,
+    "honeyReward": 75,
+    "battlePointsReward": 1,
+    "field": "strawberry",
+    "itemReward": {
+      "treat": {
+        "min": 1,
+        "max": 5,
+        "probability": 80
+      },
+      "ticket": {
+        "min": 1,
+        "max": 1,
+        "probability": 3
+      },
+      "strawberry": {
+        "min": 1,
+        "max": 3,
+        "probability": 60
+      },
+      "magicbean": {
+        "min": 1,
+        "max": 1,
+        "probability": 0
+      },
+      "royal_jelly": {
+        "min": 1,
+        "max": 2,
+        "probability": 30
+      },
+      "gumdrops": {
+        "min": 1,
+        "max": 3,
+        "probability": 15
+      },
+      "red_extract": {
+        "min": 1,
+        "max": 1,
+        "probability": 5
+      }
+    }
+  },
+
+  {
     "name": "spider",
     "localizedName": "beeswarm.mob.enemy.spider.localizedname",
     "description": "",
@@ -125,9 +482,7 @@
     "respawnCooldown": 600,
     "honeyReward": 75,
     "battlePointsReward": 1,
-    "fields": {
-      "spider": 1
-    },
+    "field": "spider",
     "itemReward": {
       "sunflower_seed": {
         "min": 1,
@@ -186,6 +541,7 @@
       }
     }
   },
+  
   {
     "name": "mantis",
     "localizedName": "beeswarm.mob.enemy.mantis.localizedname",
@@ -199,10 +555,7 @@
     "respawnCooldown": 1200,
     "honeyReward": 250,
     "battlePointsReward": 5,
-    "fields": {
-      "pineapple": 1,
-      "pinetree": 2
-    },
+    "field": "pineapple",
     "itemReward": {
       "sunflower_seed": {
         "min": 1,
@@ -247,6 +600,121 @@
     }
   },
   {
+    "name": "mantis",
+    "localizedName": "beeswarm.mob.enemy.mantis.localizedname",
+    "description": "",
+    "health": 165,
+    "damage": 20,
+    "despawnRadius": 32,
+    "speed": 0.015,
+    "width": 2,
+    "height": 2,
+    "respawnCooldown": 1200,
+    "honeyReward": 250,
+    "battlePointsReward": 5,
+    "field": "pinetree",
+    "itemReward": {
+      "sunflower_seed": {
+        "min": 1,
+        "max": 3,
+        "probability": 40
+      },
+      "treat": {
+        "min": 1,
+        "max": 7,
+        "probability": 80
+      },
+      "blue_extract": {
+        "min": 1,
+        "max": 1,
+        "probability": 3
+      },
+      "blueberry": {
+        "min": 1,
+        "max": 3,
+        "probability": 40
+      },
+      "stinger": {
+        "min": 1,
+        "max": 1,
+        "probability": 1
+      },
+      "magicbean": {
+        "min": 1,
+        "max": 1,
+        "probability": 3
+      },
+      "royal_jelly": {
+        "min": 1,
+        "max": 2,
+        "probability": 30
+      },
+      "gumdrops": {
+        "min": 1,
+        "max": 3,
+        "probability": 15
+      }
+    }
+  },
+  {
+    "name": "mantis",
+    "localizedName": "beeswarm.mob.enemy.mantis.localizedname",
+    "description": "",
+    "health": 165,
+    "damage": 20,
+    "despawnRadius": 32,
+    "speed": 0.015,
+    "width": 2,
+    "height": 2,
+    "respawnCooldown": 1200,
+    "honeyReward": 250,
+    "battlePointsReward": 5,
+    "field": "pinetree",
+    "itemReward": {
+      "sunflower_seed": {
+        "min": 1,
+        "max": 3,
+        "probability": 40
+      },
+      "treat": {
+        "min": 1,
+        "max": 7,
+        "probability": 80
+      },
+      "blue_extract": {
+        "min": 1,
+        "max": 1,
+        "probability": 3
+      },
+      "blueberry": {
+        "min": 1,
+        "max": 3,
+        "probability": 40
+      },
+      "stinger": {
+        "min": 1,
+        "max": 1,
+        "probability": 1
+      },
+      "magicbean": {
+        "min": 1,
+        "max": 1,
+        "probability": 3
+      },
+      "royal_jelly": {
+        "min": 1,
+        "max": 2,
+        "probability": 30
+      },
+      "gumdrops": {
+        "min": 1,
+        "max": 3,
+        "probability": 15
+      }
+    }
+  },
+  
+  {
     "name": "werewolf",
     "localizedName": "beeswarm.mob.enemy.werewolf.localizedname",
     "description": "",
@@ -259,9 +727,7 @@
     "respawnCooldown": 1200,
     "honeyReward": 5000,
     "battlePointsReward": 25,
-    "fields": {
-      "cactus": 1
-    },
+    "field": "cactus",
     "itemReward": {
       "sunflower_seed": {
         "min": 1,
@@ -320,6 +786,7 @@
       }
     }
   },
+  
   {
     "name": "scorpion",
     "localizedName": "beeswarm.mob.enemy.scorpion.localizedname",
@@ -333,9 +800,64 @@
     "respawnCooldown": 1200,
     "honeyReward": 1000,
     "battlePointsReward": 5,
-    "fields": {
-      "rose": 2
-    },
+    "field": "rose",
+    "itemReward": {
+      "treat": {
+        "min": 1,
+        "max": 7,
+        "probability": 80
+      },
+      "pineapple": {
+        "min": 1,
+        "max": 3,
+        "probability": 40
+      },
+      "stinger": {
+        "min": 1,
+        "max": 1,
+        "probability": 1
+      },
+      "strawberry": {
+        "min": 1,
+        "max": 3,
+        "probability": 40
+      },
+      "magicbean": {
+        "min": 1,
+        "max": 1,
+        "probability": 3
+      },
+      "royal_jelly": {
+        "min": 1,
+        "max": 2,
+        "probability": 30
+      },
+      "gumdrops": {
+        "min": 1,
+        "max": 3,
+        "probability": 15
+      },
+      "red_extract": {
+        "min": 1,
+        "max": 1,
+        "probability": 5
+      }
+    }
+  },
+  {
+    "name": "scorpion",
+    "localizedName": "beeswarm.mob.enemy.scorpion.localizedname",
+    "description": "",
+    "health": 220,
+    "damage": 25,
+    "despawnRadius": 32,
+    "speed": 0.015,
+    "width": 3,
+    "height": 3,
+    "respawnCooldown": 1200,
+    "honeyReward": 1000,
+    "battlePointsReward": 5,
+    "field": "rose",
     "itemReward": {
       "treat": {
         "min": 1,

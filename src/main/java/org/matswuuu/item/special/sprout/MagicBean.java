@@ -25,7 +25,7 @@ public final class MagicBean extends AbstractItem implements UsableItem {
         this.sprouts = sprouts;
     }
 
-    @GsonSerializer(clazz = MagicBean.class)
+    @GsonSerializer
     public static class Deserializer implements JsonDeserializer<MagicBean> {
 
         @Override

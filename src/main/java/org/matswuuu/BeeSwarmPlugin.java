@@ -35,12 +35,6 @@ public final class BeeSwarmPlugin extends JavaPlugin {
         new GuiceInjector(this).inject();
     }
 
-    @Override
-    public void onDisable() {
-        for (val player : Bukkit.getOnlinePlayers())
-            player.kickPlayer("123");
-    }
-
     /*
     todo:
         boards,

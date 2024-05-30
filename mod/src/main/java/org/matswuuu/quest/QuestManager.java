@@ -32,6 +32,8 @@ public class QuestManager implements InitializableManager {
         val name = data.readString();
         val localizedName = data.readString();
 
+        flex.removeChild(quests.get(name));
+
         val quest = new Quest(localizedName);
 
         while (data.isReadable()) {
@@ -71,7 +73,6 @@ public class QuestManager implements InitializableManager {
 
     public void open() {
         Utils.sendCommand("quests");
-        Utils.openWaitingScreen();
     }
 
 }

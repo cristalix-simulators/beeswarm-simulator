@@ -4,6 +4,7 @@ import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
+import lombok.val;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.matswuuu.bear.quest.QuestManager;
@@ -31,7 +32,7 @@ public class OpenQuestScreenCommand extends AbstractCommand {
         if (!(sender instanceof Player player)) return false;
 
         User user = player.getBungeePlayer();
-        questManager.updateQuests(user);
+        questManager.sendQuests(user);
 
         return false;
     }

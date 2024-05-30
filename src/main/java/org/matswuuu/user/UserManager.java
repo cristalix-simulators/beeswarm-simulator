@@ -23,6 +23,7 @@ import org.matswuuu.bear.quest.Quest;
 import org.matswuuu.bear.quest.QuestManager;
 import org.matswuuu.event.mob.UserDefeatEnemyMobEvent;
 import org.matswuuu.event.user.UserCollectPollenEvent;
+import org.matswuuu.event.user.UserJoinEvent;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.field.FlowerBlock;
 import org.matswuuu.injection.InitializableManager;
@@ -47,7 +48,6 @@ import static org.matswuuu.bear.quest.Quest.Requirement.*;
 
 @Slf4j
 @Singleton
-@Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
 public final class UserManager implements InitializableManager {
@@ -57,7 +57,6 @@ public final class UserManager implements InitializableManager {
     UserRepository userRepository;
     ItemManager itemManager;
     FieldManager fieldManager;
-    EnemyMobManager enemyMobManager;
     BadgeManager badgeManager;
     QuestManager questManager;
     CooldownManager cooldownManager;
@@ -65,26 +64,14 @@ public final class UserManager implements InitializableManager {
     @Override
     public void initialize() {
         AdvancedModTransfer.registerPlayerChannel("bss:loaded", (p, _) ->
-                AdvancedModTransfer.removePlayerFromQueue(p));
+                AdvancedModTransfer.changeModState(p));
         AdvancedModTransfer.registerUserChannel("bss:hide_players", this::hidePlayers);
     }
 
-    public User createUser(UUID uuid) {
-        val user = new User(uuid);
-
-        val bees = user.getBees();
-        for (int i = 0; i < 25; i++)
-            bees.put(i, null);
-
-        user.getMobs().putAll(enemyMobManager.createMobs());
-        user.getBadges().putAll(badgeManager.createBadges());
-
-        return user;
-    }
-
     @EventHandler
-    public void onPlayerJoin(PlayerJoinEvent event) {
-        val player = event.getPlayer();
+    public void onUserJoin(UserJoinEvent event) {
+        val user = event.getUser();
+        val player = user.getPlayer();
 
         val attribute = player.getAttribute(Attribute.GENERIC_MAX_HEALTH);
         attribute.setBaseValue(100);
@@ -92,7 +79,6 @@ public final class UserManager implements InitializableManager {
 
         worldManager.teleportToSpawn(player, "start");
 
-        User user = player.getBungeePlayer();
         val items = user.getItems();
         val outData = new AdvancedModTransfer();
 

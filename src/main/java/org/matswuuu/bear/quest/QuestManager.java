@@ -1,8 +1,6 @@
 package org.matswuuu.bear.quest;
 
-import com.google.gson.JsonDeserializationContext;
-import com.google.gson.JsonDeserializer;
-import com.google.gson.JsonElement;
+import com.google.gson.*;
 import com.google.gson.reflect.TypeToken;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
@@ -35,7 +33,7 @@ import java.util.Map;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public class QuestManager implements Manager, JsonDeserializer<Quest> {
+public class QuestManager implements Manager, JsonSerializer<Quest>, JsonDeserializer<Quest> {
 
     IDialogModule dialogModule = Wada.get().getDialogModule();
     UserRepository userRepository;
@@ -62,29 +60,6 @@ public class QuestManager implements Manager, JsonDeserializer<Quest> {
         if (item != null) key = item.getLocalizedName();
 
         return key.toLowerCase();
-    }
-
-    private void addQuest(User user, Quest quest) {
-        if (quest == endQuest) return;
-
-        val outData = new AdvancedModTransfer()
-                .writeString(quest.getName())
-                .writeString(quest.getLocalizedName());
-
-        for (val e : quest.getAllRequirements().entrySet()) {
-            for (val e1 : e.getValue().entrySet()) {
-                val key = getLocalizationKey(e1.getKey());
-                val value = e1.getValue();
-                val formatted = Utils.formatNumber(value);
-                val args = key.isEmpty() ? new Object[]{formatted} : new Object[]{formatted, key};
-
-                outData.writeString(I18n.of(e.getKey().getTemplate(), args))
-                        .writeString(e.getKey().toString() + key)
-                        .writeDouble(value);
-            }
-        }
-
-        outData.send("bss:add_quest", user);
     }
 
     public void complete(User user, Quest.Requirement requirement, Map<String, Double> map) {
@@ -116,8 +91,6 @@ public class QuestManager implements Manager, JsonDeserializer<Quest> {
                     complete(user, Quest.Requirement.RAISE_BEE_LEVEL, Map.of(String.valueOf(i), 1.0));
             }
         }
-
-        addQuest(user, quest);
     }
 
     public void endQuest(User user, AbstractBear bear, Quest quest) {
@@ -155,6 +128,34 @@ public class QuestManager implements Manager, JsonDeserializer<Quest> {
                 .send(player);
     }
 
+    public void sendQuests(User user) {
+        for (val pair : user.getQuests().values()) {
+            val quest = pair.getSecond();
+            if (quest == endQuest) return;
+
+            val outData = new AdvancedModTransfer()
+                    .writeString(quest.getName())
+                    .writeString(quest.getLocalizedName());
+
+            for (val e : quest.getAllRequirements().entrySet()) {
+                for (val e1 : e.getValue().entrySet()) {
+                    val key = getLocalizationKey(e1.getKey());
+                    val value = e1.getValue();
+                    val formatted = Utils.formatNumber(value);
+                    val args = key.isEmpty() ? new Object[]{formatted} : new Object[]{formatted, key};
+
+                    outData.writeString(I18n.of(e.getKey().getTemplate(), args))
+                            .writeString(e.getKey().toString() + key)
+                            .writeDouble(value);
+                }
+            }
+
+            outData.send("bss:add_quest", user);
+        }
+
+        updateQuests(user);
+    }
+
     public void updateQuests(User user) {
         val outData = new AdvancedModTransfer();
 
@@ -181,6 +182,51 @@ public class QuestManager implements Manager, JsonDeserializer<Quest> {
         outData.send("bss:update_quests", user);
     }
 
+    private JsonObject mapToJson(Map<Quest.Requirement, Map<String, Double>> map) {
+        val jsonObject = new JsonObject();
+
+        for (val e : map.entrySet()) {
+            val obj = new JsonObject();
+            jsonObject.add(e.getKey().toString(), obj);
+
+            for (val e1 : e.getValue().entrySet())
+                obj.addProperty(e1.getKey(), e1.getValue());
+        }
+
+        return jsonObject;
+    }
+
+    private Map<Quest.Requirement, Map<String, Double>> jsonToMap(JsonElement json) {
+        val jsonObject = json.getAsJsonObject();
+        val map = new EnumMap<Quest.Requirement, Map<String, Double>>(Quest.Requirement.class);
+
+        for (val e : jsonObject.entrySet()) {
+            Map<String, Double> m = GsonUtility.getGsonMap(e.getValue(),
+                    new TypeToken<Map<String, Double>>(){}.getType());
+            map.put(Quest.Requirement.valueOf(e.getKey()), m);
+        }
+
+        return map;
+    }
+
+    @Override
+    public JsonElement serialize(Quest quest, Type type,
+                                 JsonSerializationContext context) {
+        val jsonObject = new JsonObject();
+
+        jsonObject.addProperty("name", quest.getName());
+        jsonObject.addProperty("localizedName", quest.getLocalizedName());
+        jsonObject.addProperty("start", quest.getStart());
+        jsonObject.addProperty("during", quest.getDuring());
+        jsonObject.addProperty("completion", quest.getCompletion());
+        jsonObject.addProperty("honeyReward", quest.getHoneyReward());
+        jsonObject.add("itemReward", GsonUtility.fromItemMap(quest.getItemReward()));
+        jsonObject.add("requirements", mapToJson(quest.getAllRequirements()));
+        jsonObject.add("completed", mapToJson(quest.getAllCompleted()));
+
+        return jsonObject;
+    }
+
     @Override
     public Quest deserialize(JsonElement json, Type type,
                              JsonDeserializationContext context) {
@@ -193,14 +239,13 @@ public class QuestManager implements Manager, JsonDeserializer<Quest> {
         val completion = jsonObject.get("completion").getAsString();
         val honeyReward = jsonObject.get("honeyReward").getAsLong();
         val itemReward = GsonUtility.getItemMap(jsonObject.get("itemReward"));
+        val allRequirements = jsonToMap(jsonObject.get("requirements"));
 
-        val allRequirements = new EnumMap<Quest.Requirement, Map<String, Double>>(Quest.Requirement.class);
-        for (val e : jsonObject.get("requirements").getAsJsonObject().entrySet()) {
-            val requirement = Quest.Requirement.valueOf(e.getKey());
-            Map<String, Double> map = GsonUtility.getGsonMap(e.getValue(),
-                    new TypeToken<Map<String, Double>>(){}.getType());
+        if (jsonObject.has("completed")) {
+            val allCompleted = jsonToMap(jsonObject.get("completed"));
 
-            allRequirements.put(requirement, map);
+            return new Quest(name, localizedName, allRequirements, allCompleted, start,
+                    during, completion, honeyReward, itemReward);
         }
 
         return new Quest(name, localizedName, allRequirements, start, during,

@@ -33,8 +33,7 @@ public class PolarBearManager implements InitializableManager {
     @Override
     public void initialize() {
         bear = gsonManager.getGson("bear/other/polar.json", Bear.class);
-        val npc = bearManager.createNpc(bear);
-        npc.setOnPlayerRightClick(this::npcClick);
+        bearManager.addBear(bear, this::npcClick);
     }
 
     private Quest getQuest() {

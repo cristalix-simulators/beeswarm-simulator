@@ -11,6 +11,7 @@ import org.bukkit.event.player.PlayerJoinEvent;
 import org.matswuuu.event.shop.single.UserBuySingleItemEvent;
 import org.matswuuu.event.shop.single.UserLoadSingleShopEvent;
 import org.matswuuu.event.shop.single.UserUpdateSingleShopEvent;
+import org.matswuuu.event.user.UserJoinEvent;
 import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.world.WorldManager;
@@ -64,7 +65,7 @@ public final class SingleShopManager implements InitializableManager {
     }
 
     @EventHandler
-    public void onPlayerJoin(PlayerJoinEvent event) {
+    public void onUserJoin(UserJoinEvent event) {
         val outData = new AdvancedModTransfer();
 
         for (val shop : shops.values()) {
@@ -77,8 +78,8 @@ public final class SingleShopManager implements InitializableManager {
                     .writeDouble(location.getZ());
         }
 
-        val player = event.getPlayer();
-        outData.send("bss:preload_ssshops", player);
+        val user = event.getUser();
+        outData.send("bss:preload_ssshops", user);
     }
 
 }

@@ -1,6 +1,6 @@
 package org.matswuuu.mob.enemymob;
 
-import com.google.gson.JsonElement;
+import com.google.gson.*;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
@@ -21,21 +21,27 @@ import org.matswuuu.event.mob.EnemyMobAttackUserEvent;
 import org.matswuuu.event.mob.EnemyMobKillUserEvent;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.item.ItemManager;
+import org.matswuuu.mob.enemymob.areamob.BossMob;
+import org.matswuuu.mob.enemymob.areamob.FieldMob;
 import org.matswuuu.mob.enemymob.areamob.event.EventMob;
 import org.matswuuu.mob.enemymob.areamob.MobDeserializer;
+import org.matswuuu.structures.blender.BlenderItem;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.ProbabilityMap;
+import org.matswuuu.utils.annotations.GsonSerializer;
 import org.matswuuu.world.WorldManager;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.AdvancedModTransfer;
+import ru.cristalix.core.GlobalSerializers;
 
+import java.lang.reflect.Type;
 import java.util.*;
 
 @Singleton
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public class EnemyMobManager implements InitializableManager {
+public class EnemyMobManager implements InitializableManager, JsonSerializer<EnemyMob>, JsonDeserializer<EnemyMob> {
 
     Map<UUID, EventMob> eventMobs = new HashMap<>();
     GuiceInjector guiceInjector;
@@ -147,6 +153,33 @@ public class EnemyMobManager implements InitializableManager {
         }
 
         return itemRewardBuilder.build();
+    }
+
+    @Override
+    public JsonObject serialize(EnemyMob mob, Type type,
+                                JsonSerializationContext context) {
+        val jsonObject = new JsonObject();
+
+        jsonObject.addProperty("name", mob.getName());
+        jsonObject.addProperty("timeCreated", mob.getTimeCreated());
+        if (mob.isSaveHealth()) jsonObject.addProperty("health", mob.getHealth());
+
+        return jsonObject;
+    }
+
+    @Override
+    public EnemyMob deserialize(JsonElement json, Type type,
+                                JsonDeserializationContext context) {
+        val jsonObject = json.getAsJsonObject();
+
+        val name = jsonObject.get("name").getAsString();
+        val pair = gsonManager.getCacheJson(name);
+        val mob = (EnemyMob) GlobalSerializers.fromJson(pair.getFirst(), pair.getSecond());
+
+        mob.setTimeCreated(jsonObject.get("timeCreated").getAsLong());
+        if (jsonObject.has("health")) mob.setHealth(jsonObject.get("health").getAsInt());
+
+        return mob;
     }
 
 }

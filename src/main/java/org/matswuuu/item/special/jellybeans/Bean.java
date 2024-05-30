@@ -39,7 +39,7 @@ public final class Bean extends PublicToken implements Effect {
         this.effectName = name;
     }
 
-    @GsonSerializer(clazz = Bean.class)
+    @GsonSerializer
     public static class Deserializer implements JsonDeserializer<Bean> {
 
         @Override

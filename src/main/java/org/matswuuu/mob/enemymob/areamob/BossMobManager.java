@@ -19,14 +19,16 @@ import org.matswuuu.utils.Pair;
 import org.matswuuu.utils.ProbabilityMap;
 import org.matswuuu.world.WorldData;
 import org.matswuuu.world.WorldManager;
+import ru.cristalix.core.GlobalSerializers;
 import ru.cristalix.core.build.models.Box;
 
+import java.lang.reflect.Type;
 import java.util.*;
 
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
-public final class BossMobManager implements InitializableManager, MobDeserializer {
+public final class BossMobManager implements InitializableManager, MobDeserializer, JsonDeserializer<BossMob> {
 
     Set<JsonObject> mobTypes = new HashSet<>();
     WorldManager worldManager;
@@ -35,7 +37,7 @@ public final class BossMobManager implements InitializableManager, MobDeserializ
 
     @Override
     public void initialize() {
-        for (val j : GsonUtility.getGsonArray("mob/enemymob/mobBoss.json"))
+        for (val j : GsonUtility.getGsonArray("mob/enemymob/bossMob.json"))
             mobTypes.add(j.getAsJsonObject());
     }
 
@@ -56,14 +58,16 @@ public final class BossMobManager implements InitializableManager, MobDeserializ
     public Map<UUID, EnemyMob> deserializeMobs() {
         val mobs = new HashMap<UUID, EnemyMob>();
         for (val j : mobTypes) {
-            val mob = deserialize(j);
+            val mob = GlobalSerializers.fromJson(j, BossMob.class);
             mobs.put(mob.getUuid(), mob);
         }
 
         return mobs;
     }
 
-    private BossMob deserialize(JsonElement json) {
+    @Override
+    public BossMob deserialize(JsonElement json, Type type,
+                               JsonDeserializationContext context) {
         val jsonObject = json.getAsJsonObject();
 
         val name = jsonObject.get("name").getAsString();

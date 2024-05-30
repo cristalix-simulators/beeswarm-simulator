@@ -34,10 +34,8 @@ public class OpenBadgeScreenCommand extends AbstractCommand {
         User user = player.getBungeePlayer();
         val loaded = args.length != 0 && Boolean.parseBoolean(args[0]);
 
-        if (loaded)
-            badgeManager.updateBadges(user);
-        else
-            badgeManager.sendBadges(user);
+        if (loaded) badgeManager.updateBadges(user);
+        else badgeManager.sendBadges(user);
 
         return false;
     }

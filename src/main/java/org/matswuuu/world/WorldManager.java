@@ -14,6 +14,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.player.PlayerChangedWorldEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
+import org.matswuuu.event.user.UserJoinEvent;
 import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.utils.AdvancedModTransfer;
@@ -171,14 +172,14 @@ public final class WorldManager implements Manager {
                 .orElse(null);
     }
 
-    private void loadWorldsGui(Player player) {
+    private void loadWorldsGui(User user) {
         val outData = new AdvancedModTransfer();
 
         for (val w : worlds)
             outData.writeString(w.worldName())
                     .writeString(w.localizedName());
 
-        outData.send("bss:load_worlds_gui", player);
+        outData.send("bss:load_worlds_gui", user);
     }
 
     public void unlockWorldsGui(User user) {
@@ -196,15 +197,14 @@ public final class WorldManager implements Manager {
     }
 
     @EventHandler(priority = EventPriority.LOWEST)
-    public void onPlayerJoin(PlayerJoinEvent event) {
-        val player = event.getPlayer();
-        User user = player.getBungeePlayer();
+    public void onUserJoin(UserJoinEvent event) {
+        val user = event.getUser();
 
         new AdvancedModTransfer()
                 .writeString("start")
                 .send("bss:change_world", user);
 
-        loadWorldsGui(player);
+        loadWorldsGui(user);
         unlockWorldsGui(user);
     }
 

@@ -10,7 +10,7 @@ import org.matswuuu.utils.annotations.JsonCache;
 
 import java.util.Map;
 
-@JsonCache(type = Bomb.class, files = "bomb")
+@JsonCache(files = "bomb")
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public final class Bomb extends AbstractBoostAbility {

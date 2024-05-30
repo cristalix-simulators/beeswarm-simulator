@@ -28,9 +28,9 @@ public final class Lawnmower extends AbstractEntity {
     @NonFinal
     long lastAttack;
 
-    public Lawnmower(UUID uuid, double speed, ItemStack texture, float width, float height,
+    public Lawnmower(double speed, ItemStack texture, float width, float height,
                      int x, int y, int z, V3 targetDoor) {
-        super(uuid, null, speed, texture, width, height);
+        super(UUID.randomUUID(), null, speed, texture, width, height);
         this.x = x;
         this.y = y;
         this.z = z;

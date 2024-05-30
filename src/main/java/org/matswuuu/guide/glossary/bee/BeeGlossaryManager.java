@@ -9,6 +9,7 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.entity.Player;
 import org.matswuuu.hive.bee.Bee;
+import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.hive.bee.ability.AbstractAbility;
 import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
@@ -28,7 +29,7 @@ import java.util.stream.Collectors;
 public class BeeGlossaryManager implements InitializableManager {
 
     GsonManager gsonManager;
-    EggManager eggManager;
+    BeeManager beeManager;
 
     @Override
     public void initialize() {
@@ -39,7 +40,7 @@ public class BeeGlossaryManager implements InitializableManager {
     private void loadGlossary(Player player, AdvancedModTransfer data) {
         val outData = new AdvancedModTransfer();
 
-        val beeTypes = eggManager.getBeeTypes().values().stream()
+        val beeTypes = beeManager.getBeeTypes().values().stream()
                 .flatMap(Collection::stream)
                 .collect(Collectors.toList());
         val comparator = Comparator.comparing(j -> {

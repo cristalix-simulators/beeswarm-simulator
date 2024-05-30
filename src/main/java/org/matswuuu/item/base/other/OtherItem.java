@@ -16,7 +16,7 @@ public class OtherItem extends AbstractItem implements InventoryItem {
         super(name, localizedName, description);
     }
 
-    @GsonSerializer(clazz = OtherItem.class)
+    @GsonSerializer
     public static class Deserializer implements JsonDeserializer<OtherItem> {
 
         @Override

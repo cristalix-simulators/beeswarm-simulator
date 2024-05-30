@@ -8,6 +8,7 @@ import io.netty.buffer.Unpooled;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.UtilityClass;
 import lombok.val;
 import net.minecraft.server.v1_12_R1.EntityPlayer;
 import net.minecraft.server.v1_12_R1.PacketDataSerializer;
@@ -31,9 +32,9 @@ import java.util.function.BiConsumer;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class AdvancedModTransfer {
 
-    private static final Cache<UUID, List<PacketPlayOutCustomPayload>> playersState = CacheBuilder.newBuilder()
-            .expireAfterWrite(1, TimeUnit.MINUTES)
-            .build();
+    private static final Map<UUID, List<PacketPlayOutCustomPayload>> playerPackets = new HashMap<>();
+    private static final Map<UUID, Pair<Boolean, Boolean>> playerLoadStateMap = new HashMap<>();
+
     private static Method writeItem;
     private static Method readItem;
 
@@ -83,13 +84,32 @@ public class AdvancedModTransfer {
     }
 
     public static void addPlayerToQueue(Player player) {
-        playersState.put(player.getUniqueId(), new ArrayList<>());
+        val uuid = player.getUniqueId();
+        playerPackets.put(uuid, new ArrayList<>());
+        playerLoadStateMap.put(uuid, new Pair<>(false, false));
+    }
+
+    public static void changeModState(Player player) {
+        val uuid = player.getUniqueId();
+        playerLoadStateMap.get(uuid).setFirst(true);
+
+        removePlayerFromQueue(player);
+    }
+
+    public static void changeDataState(Player player) {
+        val uuid = player.getUniqueId();
+        playerLoadStateMap.get(uuid).setSecond(true);
+
+        removePlayerFromQueue(player);
     }
 
     public static void removePlayerFromQueue(Player player) {
         val uuid = player.getUniqueId();
-        val packets = playersState.getIfPresent(uuid);
-        playersState.invalidate(uuid);
+        val state = playerLoadStateMap.get(uuid);
+        if (!state.getFirst() || !state.getSecond()) return;
+
+        playerLoadStateMap.remove(uuid);
+        val packets = playerPackets.remove(uuid);
         if (packets == null) return;
 
         val entityPlayer = ((CraftPlayer) player).getHandle();
@@ -109,7 +129,7 @@ public class AdvancedModTransfer {
         val packet = new PacketPlayOutCustomPayload(channel, new PacketDataSerializer(serializer.copy()));
 
         val uuid = entityPlayer.getUniqueID();
-        val list = playersState.getIfPresent(uuid);
+        val list = playerPackets.get(uuid);
         if (list == null) send(packet, entityPlayer);
         else list.add(packet);
     }

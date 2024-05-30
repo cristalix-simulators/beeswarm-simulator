@@ -14,6 +14,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.event.invoice.UserDonateEvent;
+import org.matswuuu.event.user.UserJoinEvent;
 import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.user.Stats;
@@ -176,9 +177,9 @@ public class BoosterManager extends BukkitRunnable implements InitializableManag
     }
 
     @EventHandler
-    public void onPlayerJoin(PlayerJoinEvent event) {
-        val player = event.getPlayer();
-        User user = player.getBungeePlayer();
+    public void onUserJoin(UserJoinEvent event) {
+        val user = event.getUser();
+        val player = user.getPlayer();
 
         for (val k : globalActive.keySet())
             userRepository.changeStats(user, k.buff(), 1);

@@ -1,5 +1,7 @@
 package org.matswuuu.mob.enemymob.areamob;
 
+import com.google.gson.JsonDeserializationContext;
+import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.inject.Inject;
@@ -14,13 +16,15 @@ import org.matswuuu.mob.enemymob.EnemyMob;
 import org.matswuuu.mob.enemymob.EnemyMobManager;
 import org.matswuuu.utils.AxisAlignedBB;
 import org.matswuuu.utils.GsonUtility;
+import ru.cristalix.core.GlobalSerializers;
 
+import java.lang.reflect.Type;
 import java.util.*;
 
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public final class FieldMobManager implements InitializableManager, MobDeserializer {
+public final class FieldMobManager implements InitializableManager, MobDeserializer, JsonDeserializer<FieldMob> {
 
     Set<JsonObject> mobTypes = new HashSet<>();
     FieldManager fieldManager;
@@ -35,13 +39,17 @@ public final class FieldMobManager implements InitializableManager, MobDeseriali
     @Override
     public Map<UUID, EnemyMob> deserializeMobs() {
         val mobs = new HashMap<UUID, EnemyMob>();
-        for (val j : mobTypes)
-            mobs.putAll(deserialize(j));
+        for (val j : mobTypes) {
+            val mob = GlobalSerializers.fromJson(j, FieldMob.class);
+            mobs.put(mob.getUuid(), mob);
+        }
 
         return mobs;
     }
 
-    private Map<UUID, FieldMob> deserialize(JsonElement json) {
+    @Override
+    public FieldMob deserialize(JsonElement json, Type type,
+                                 JsonDeserializationContext context) {
         val jsonObject = json.getAsJsonObject();
 
         val name = jsonObject.get("name").getAsString();
@@ -57,23 +65,11 @@ public final class FieldMobManager implements InitializableManager, MobDeseriali
         val honeyReward = jsonObject.get("honeyReward").getAsInt();
         val battlePoints = jsonObject.get("battlePointsReward").getAsInt();
         val itemReward = enemyMobManager.getItemReward(jsonObject.get("itemReward"));
+        val field = fieldManager.getField(jsonObject.get("field").getAsString());
+        val area = field.getAabb();
 
-        val mobs = new HashMap<UUID, FieldMob>();
-        for (val e : jsonObject.get("fields").getAsJsonObject().entrySet()) {
-            val field = fieldManager.getField(e.getKey());
-            val fieldAabb = field.getAabb();
-            val area = new AxisAlignedBB(fieldAabb.getMin(), fieldAabb.getMax());
-
-            val amount = e.getValue().getAsInt();
-            for (int i = 0; i < amount; i++) {
-                val mob = new FieldMob(name, localizedName, description, health, damage, despawnRadius, speed,
-                        width, height, battlePoints, respawnCooldown, honeyReward, itemReward, area);
-
-                mobs.put(mob.getUuid(), mob);
-            }
-        }
-
-        return mobs;
+        return new FieldMob(name, localizedName, description, health, damage, despawnRadius, speed,
+                width, height, battlePoints, respawnCooldown, honeyReward, itemReward, area);
     }
 
 }

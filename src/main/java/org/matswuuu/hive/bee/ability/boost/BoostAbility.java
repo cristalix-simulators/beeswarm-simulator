@@ -6,7 +6,7 @@ import org.matswuuu.utils.annotations.JsonCache;
 
 import java.util.Map;
 
-@JsonCache(type = BoostAbility.class, files = "boost")
+@JsonCache(files = "boost")
 public class BoostAbility extends AbstractBoostAbility {
 
     public BoostAbility(String name, String localizedName, String description,

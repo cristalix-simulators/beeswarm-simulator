@@ -31,7 +31,7 @@ public final class CertainEggManager implements InitializableManager {
     public void initialize() {
         val itemList = itemManager.getItemList();
 
-        for (val v : eggManager.getBeeTypes().values()) {
+        for (val v : beeManager.getBeeTypes().values()) {
             for (val j : v) {
                 val jsonObject = j.getAsJsonObject();
                 val beeType = jsonObject.get("name").getAsString();

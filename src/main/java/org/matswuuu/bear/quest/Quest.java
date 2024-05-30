@@ -1,8 +1,12 @@
 package org.matswuuu.bear.quest;
 
+import com.google.gson.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
+import org.matswuuu.structures.blender.BlenderItem;
+import org.matswuuu.utils.annotations.GsonSerializer;
 
+import java.lang.reflect.Type;
 import java.util.*;
 
 @Getter
@@ -15,9 +19,20 @@ public class Quest extends AbstractQuest {
     long honeyReward;
     Map<String, Integer> itemReward;
 
-    public Quest(String name, String localizedName,
-                 Map<Requirement, Map<String, Double>> allRequirements, String start, String during, String completion, long honeyReward, Map<String, Integer> itemReward) {
+    public Quest(String name, String localizedName, Map<Requirement, Map<String, Double>> allRequirements,
+                 String start, String during, String completion, long honeyReward, Map<String, Integer> itemReward) {
         super(name, localizedName, allRequirements);
+        this.start = start;
+        this.during = during;
+        this.completion = completion;
+        this.honeyReward = honeyReward;
+        this.itemReward = itemReward;
+    }
+
+    public Quest(String name, String localizedName, Map<Requirement, Map<String, Double>> allRequirements,
+                 Map<Requirement, Map<String, Double>> allCompleted, String start, String during,
+                 String completion, long honeyReward, Map<String, Integer> itemReward) {
+        super(name, localizedName, allRequirements, allCompleted);
         this.start = start;
         this.during = during;
         this.completion = completion;

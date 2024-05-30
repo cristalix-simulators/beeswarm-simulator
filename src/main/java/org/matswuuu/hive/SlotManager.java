@@ -16,6 +16,7 @@ import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.inventory.ItemStack;
 import org.matswuuu.bear.quest.Quest;
+import org.matswuuu.event.user.UserJoinEvent;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.item.base.egg.CertainEgg;
@@ -175,9 +176,8 @@ public final class SlotManager implements InitializableManager {
     }
 
     @EventHandler(priority = EventPriority.LOWEST)
-    public void onPlayerJoin(PlayerJoinEvent event) {
-        val player = event.getPlayer();
-        User user = player.getBungeePlayer();
+    public void onUserJoin(UserJoinEvent event) {
+        val user = event.getUser();
 
         val outData = new AdvancedModTransfer();
         for (int i = 0; i < 25; i++) {

@@ -218,27 +218,5 @@
     "requirementValues": [250000, 2500000, 25000000, 250000000, 5000000000],
     "buff": "BLUE_FIELD_CAPACITY",
     "buffValues": [0.05, 0.1, 0.15, 0.2, 0.25]
-  },
-  {
-    "name": "coconut",
-    "localizedName": "beeswarm.badges.coconut.localizedname",
-    "requirement": {
-      "name": "COLLECT_ANY_POLLEN_FROM_FIELD",
-      "key": "coconut"
-    },
-    "requirementValues": [5000000, 50000000, 500000000, 5000000000, 50000000000],
-    "buff": "WHITE_POLLEN",
-    "buffValues": [0.04, 0.08, 0.12, 0.16, 0.2]
-  },
-  {
-    "name": "pepper",
-    "localizedName": "beeswarm.badges.pepper.localizedname",
-    "requirement": {
-      "name": "COLLECT_ANY_POLLEN_FROM_FIELD",
-      "key": "pepper"
-    },
-    "requirementValues": [5000000, 50000000, 500000000, 5000000000, 50000000000],
-    "buff": "RED_POLLEN",
-    "buffValues": [0.04, 0.08, 0.12, 0.16, 0.2]
   }
 ]

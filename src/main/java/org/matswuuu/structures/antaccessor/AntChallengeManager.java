@@ -12,6 +12,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.matswuuu.event.user.UserJoinEvent;
 import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.event.mob.UserDefeatEnemyMobEvent;
@@ -22,6 +23,7 @@ import org.matswuuu.item.amulet.AmuletManager;
 import org.matswuuu.mob.enemymob.EnemyMobManager;
 import org.matswuuu.mob.enemymob.ant.Ant;
 import org.matswuuu.mob.enemymob.ant.Lawnmower;
+import org.matswuuu.utils.annotations.JsonCache;
 import org.matswuuu.world.WorldManager;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.AdvancedModTransfer;
@@ -81,8 +83,8 @@ public class AntChallengeManager implements InitializableManager, JsonDeserializ
     }
 
     @EventHandler
-    public void onPlayerJoin(PlayerJoinEvent event) {
-        val player = event.getPlayer();
+    public void onUserJoin(UserJoinEvent event) {
+        val user = event.getUser();
         val field = fieldManager.getField("ant");
         val aabb = field.getAabb();
         val pos1 = aabb.getMin();
@@ -94,7 +96,7 @@ public class AntChallengeManager implements InitializableManager, JsonDeserializ
                 .writeDouble(pos2.getX())
                 .writeDouble(pos2.getZ())
                 .writeDouble(pos1.getY())
-                .send("bss:ant_field_load", player);
+                .send("bss:ant_field_load", user);
     }
 
     @EventHandler
@@ -127,8 +129,7 @@ public class AntChallengeManager implements InitializableManager, JsonDeserializ
 
         val user = event.getUser();
         val player = user.getPlayer();
-        if (mob.getName().equals("fire_ant"))
-            player.setFireTicks(20 * 3);
+        if (mob.getName().equals("fire_ant")) player.setFireTicks(20 * 3);
     }
 
     public void start(User user) {
@@ -162,7 +163,6 @@ public class AntChallengeManager implements InitializableManager, JsonDeserializ
         val antField = fieldManager.getField("ant");
         val area = antField.getArea();
         val mobs = createAnts(round);
-        user.getMobs().putAll(mobs);
 
         val outData = new AdvancedModTransfer()
                 .writeInt(round)
@@ -210,13 +210,11 @@ public class AntChallengeManager implements InitializableManager, JsonDeserializ
 
     @EventHandler
     private void onUserDefeatEnemyMob(UserDefeatEnemyMobEvent event) {
-        if (!(event.getMob() instanceof Ant ant)) return;
+        if (!(event.getMob() instanceof Ant)) return;
 
         val user = event.getUser();
         val container = active.get(user.getUuid());
         container.setScore(container.getScore() + 1);
-
-        user.getMobs().remove(ant.getUuid());
     }
 
     private void spawnLawnmower(User user) {
@@ -225,7 +223,6 @@ public class AntChallengeManager implements InitializableManager, JsonDeserializ
         val lawnmower = gsonManager.getGson(gsonManager.getCacheJson("lawnmower").getFirst(), Lawnmower.class);
         val lawnmowerUuid = UUID.randomUUID();
 
-        user.getMobs().put(lawnmowerUuid, lawnmower);
         container.setLawnmowerAlive(true);
 
         val texture = Utils.getTexturedItemStack(lawnmower.getName());
@@ -249,7 +246,6 @@ public class AntChallengeManager implements InitializableManager, JsonDeserializ
         val speedMultiplier = container.getRound() / 15;
 
         new AdvancedModTransfer()
-                .writeUUID(lawnmowerUuid)
                 .writeItem(texture)
                 .writeDouble(baseSpeed + baseSpeed * speedMultiplier)
                 .writeFloat(lawnmower.getWidth())
@@ -264,9 +260,6 @@ public class AntChallengeManager implements InitializableManager, JsonDeserializ
     }
 
     private void lawnmowerArrive(User user, AdvancedModTransfer data) {
-        val lawnmowerUuid = data.readUUID();
-        user.getMobs().remove(lawnmowerUuid);
-
         val uuid = user.getUuid();
         if (!active.containsKey(uuid)) return;
 

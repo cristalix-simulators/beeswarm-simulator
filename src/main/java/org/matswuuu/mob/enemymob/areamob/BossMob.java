@@ -5,7 +5,9 @@ import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import org.matswuuu.utils.AxisAlignedBB;
 import org.matswuuu.utils.ProbabilityMap;
+import org.matswuuu.utils.annotations.JsonCache;
 
+@JsonCache(files = "bossMob")
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public final class BossMob extends AreaMob {

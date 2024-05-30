@@ -1,6 +1,7 @@
 package org.matswuuu.mob.enemymob.ant;
 
 import org.matswuuu.mob.enemymob.EnemyMob;
+import org.matswuuu.utils.annotations.JsonCache;
 
 public class Ant extends EnemyMob {
 

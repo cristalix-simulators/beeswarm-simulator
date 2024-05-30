@@ -99,7 +99,7 @@ public class BlenderManager implements StructureExecutor<Blender> {
             val started = blenderItem.getTimeStarted();
             val completed = (System.currentTimeMillis() - started) / 1_000 / 60 / 5;
 
-            outData.writeString(blenderItem.getItem().getName())
+            outData.writeString(blenderItem.getItemName())
                     .writeInt((int) completed)
                     .writeInt(blenderItem.getAmount())
                     .writeLong(started)
@@ -116,7 +116,7 @@ public class BlenderManager implements StructureExecutor<Blender> {
         for (val e : item.getCost().entrySet())
             userRepository.changeItemAmount(user, e.getKey(), -e.getValue() * amount);
 
-        user.setBlenderItem(new BlenderItem(item, amount));
+        user.setBlenderItem(new BlenderItem(item.getName(), amount));
     }
 
     private void end(User user, AdvancedModTransfer data) {
@@ -126,7 +126,8 @@ public class BlenderManager implements StructureExecutor<Blender> {
         user.setBlenderItem(null);
 
         val amount = blenderItem.getAmount();
-        for (val e : blenderItem.getItem().getCost().entrySet())
+        val item = (CraftableItem) itemManager.getItem(blenderItem.getItemName());
+        for (val e : item.getCost().entrySet())
             userRepository.changeItemAmount(user, e.getKey(), e.getValue() * amount);
     }
 
@@ -148,7 +149,8 @@ public class BlenderManager implements StructureExecutor<Blender> {
 
     private void end(User user) {
         val blenderItem = user.getBlenderItem();
-        userRepository.changeItemAmount(user, blenderItem.getItem(), blenderItem.getAmount());
+        val item = itemManager.getItem(blenderItem.getItemName());
+        userRepository.changeItemAmount(user, item, blenderItem.getAmount());
         user.setBlenderItem(null);
     }
 

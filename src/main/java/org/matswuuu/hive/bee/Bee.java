@@ -10,7 +10,7 @@ import java.util.*;
 @Setter
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public final class  Bee {
+public final class Bee {
 
     final UUID uuid = UUID.randomUUID();
     final String name;
@@ -23,6 +23,7 @@ public final class  Bee {
     int gatherAmount;
     int productionAmount;
     int damage;
+
     int level = 1;
     long bond;
     boolean gifted;

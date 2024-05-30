@@ -82,6 +82,7 @@ public class GuiceInjector {
 
                     val genericTypes = type.getActualTypeArguments();
                     for (val genericType : genericTypes) {
+                        log.info(STR."§aRegistreting Gson Adapter \{genericType}");
                         GlobalSerializers.configure(builder ->
                                 builder.registerTypeAdapter(genericType, manager));
                     }

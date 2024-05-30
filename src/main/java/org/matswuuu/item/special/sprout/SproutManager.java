@@ -19,6 +19,7 @@ import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.event.item.UserActivateUsableItemEvent;
 import org.matswuuu.event.user.UserCollectPollenEvent;
+import org.matswuuu.event.user.UserJoinEvent;
 import org.matswuuu.field.Field;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.injection.GsonManager;
@@ -174,8 +175,9 @@ public final class SproutManager implements InitializableManager, JsonDeserializ
     }
 
     @EventHandler
-    public void onPlayerJoin(PlayerJoinEvent event) {
-        val player = event.getPlayer();
+    public void onUserJoin(UserJoinEvent event) {
+        val user = event.getUser();
+        val player = user.getPlayer();
 
         for (val sprout : sprouts.values())
             for (val data : sprout.getActive().keySet())

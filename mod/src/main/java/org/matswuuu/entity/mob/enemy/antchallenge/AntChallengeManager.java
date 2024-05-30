@@ -122,7 +122,6 @@ public class AntChallengeManager implements InitializableManager {
     }
 
     private void spawnLawnmower(AdvancedModTransfer data) {
-        val uuid = data.readUUID();
         val texture = data.readItem();
         val speed = data.readDouble();
         val width = data.readFloat();
@@ -134,7 +133,7 @@ public class AntChallengeManager implements InitializableManager {
         val y2 = data.readInt();
         val z2 = data.readInt();
 
-        lawnmower = new Lawnmower(uuid, speed, texture, width, height, x1, y1, z1, new V3(x2, y2, z2));
+        lawnmower = new Lawnmower(speed, texture, width, height, x1, y1, z1, new V3(x2, y2, z2));
         lawnmower.onEntityDie(entityManager::removeEntity);
 
         entityManager.addEntity(lawnmower);

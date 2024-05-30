@@ -24,13 +24,17 @@ import ru.cristalix.wada.module.flexiblenpc.IFlexibleNPC;
 
 import java.io.File;
 import java.lang.reflect.Type;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.function.Consumer;
 
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
 public class BearManager implements InitializableManager, JsonDeserializer<Bear> {
 
+    Map<String, AbstractBear> bears = new HashMap<>();
     GsonManager gsonManager;
     WorldManager worldManager;
     QuestManager questManager;
@@ -40,9 +44,15 @@ public class BearManager implements InitializableManager, JsonDeserializer<Bear>
         val files = FileUtils.listFiles(new File(BeeSwarmPlugin.CONFIG_PATH, "bear"), new String[]{"json"}, false);
         for (val file : files) {
             val bear = gsonManager.getGson(file, Bear.class);
-            val npc = createNpc(bear);
-            npc.setOnPlayerRightClick(p -> npcClick(p, bear));
+            addBear(bear, p -> npcClick(p, bear));
         }
+    }
+
+    public void addBear(AbstractBear bear, Consumer<Player> onClick) {
+        bears.put(bear.getName(), bear);
+
+        val npc = createNpc(bear);
+        npc.setOnPlayerRightClick(onClick);
     }
 
     @Override

@@ -85,10 +85,26 @@ public class GsonUtility {
         return buffs;
     }
 
+    public JsonObject fromBuffsMap(Map<Stats, Double> map) {
+        val jsonObject = new JsonObject();
+
+        for (val e : map.entrySet())
+            jsonObject.addProperty(e.getKey().toString(), e.getValue());
+
+        return jsonObject;
+    }
+
     public Map<String, Integer> getItemMap(JsonElement json) {
         Map<String, Integer> shopCost = GsonUtility.getGsonMap(json,
                 new TypeToken<Map<String, Integer>>(){}.getType());
         return shopCost == null ? new HashMap<>() : shopCost;
+    }
+
+    public JsonObject fromItemMap(Map<String, Integer> map) {
+        val jsonObject = new JsonObject();
+        for (val e : map.entrySet())
+            jsonObject.addProperty(e.getKey(), e.getValue());
+        return jsonObject;
     }
 
 }

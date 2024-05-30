@@ -26,7 +26,7 @@ public class CraftableItem extends AbstractItem implements InventoryItem {
         this.cost = cost;
     }
 
-    @GsonSerializer(clazz = CraftableItem.class)
+    @GsonSerializer
     public static class Deserializer implements JsonDeserializer<CraftableItem> {
         
         @Override

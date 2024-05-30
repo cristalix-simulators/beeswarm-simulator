@@ -18,7 +18,7 @@ public abstract class AbstractQuest {
     String name;
     String localizedName;
     Map<Quest.Requirement, Map<String, Double>> allRequirements;
-    Map<Quest.Requirement, Map<String, Double>> allCompleted = new EnumMap<>(Quest.Requirement.class);
+    Map<Quest.Requirement, Map<String, Double>> allCompleted;
 
     @Setter
     @NonFinal
@@ -30,6 +30,7 @@ public abstract class AbstractQuest {
         this.localizedName = localizedName;
         this.allRequirements = allRequirements;
 
+        this.allCompleted = new EnumMap<>(Quest.Requirement.class);
         for (val e : allRequirements.entrySet()) {
             val map = new HashMap<String, Double>();
             for (val e1 : e.getValue().entrySet())
@@ -37,6 +38,15 @@ public abstract class AbstractQuest {
 
             allCompleted.put(e.getKey(), map);
         }
+    }
+
+    public AbstractQuest(String name, String localizedName,
+                         Map<Quest.Requirement, Map<String, Double>> allRequirements,
+                         Map<Quest.Requirement, Map<String, Double>> allCompleted) {
+        this.name = name;
+        this.localizedName = localizedName;
+        this.allRequirements = allRequirements;
+        this.allCompleted = allCompleted;
     }
 
     private Quest.State checkState() {

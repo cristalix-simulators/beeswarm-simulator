@@ -1,5 +1,6 @@
 package org.matswuuu.item.amulet;
 
+import com.google.gson.*;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
@@ -10,15 +11,18 @@ import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.matswuuu.item.AbstractItem;
 import org.matswuuu.item.PassiveAbility;
+import org.matswuuu.structures.blender.BlenderItem;
 import org.matswuuu.user.Stats;
+import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.annotations.GsonSerializer;
 import org.matswuuu.utils.annotations.JsonCache;
 import ru.cristalix.core.i18n.I18n;
 import ru.cristalix.core.item.ItemModifier;
 
+import java.lang.reflect.Type;
 import java.util.*;
 
-@JsonCache(type = Amulet.class, files = {"moonAmulet", "antAmulet", "kingBeetle", "shellAmulet", "starAmulet"})
+@JsonCache(files = {"moonAmulet", "antAmulet", "kingBeetle", "shellAmulet", "starAmulet"})
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class Amulet extends AbstractItem implements PassiveAbility {
@@ -51,6 +55,42 @@ public class Amulet extends AbstractItem implements PassiveAbility {
                 .lore(lore)
                 .addFlags(ItemFlag.values())
                 .get();
+    }
+
+    @GsonSerializer
+    public static class Serializer implements JsonSerializer<Amulet> {
+
+        public JsonElement serialize(Amulet amulet, Type type,
+                                     JsonSerializationContext context) {
+            val jsonObject = new JsonObject();
+
+            jsonObject.addProperty("name", amulet.getName());
+            jsonObject.addProperty("localizedName", amulet.getLocalizedName());
+            jsonObject.addProperty("description", amulet.getDescription());
+            jsonObject.addProperty("amuletType", amulet.getAmuletType());
+            jsonObject.add("buffs", GsonUtility.fromBuffsMap(amulet.getBuffs()));
+
+            return jsonObject;
+        }
+
+    }
+
+    @GsonSerializer
+    public static class Deserializer implements JsonDeserializer<Amulet> {
+
+        public Amulet deserialize(JsonElement json, Type type,
+                                       JsonDeserializationContext context) {
+            val jsonObject = new JsonObject();
+
+            val name = jsonObject.get("name").getAsString();
+            val localizedName = jsonObject.get("localizedName").getAsString();
+            val description = jsonObject.get("description").getAsString();
+            val amuletType = jsonObject.get("amuletType").getAsString();
+            val buffs = GsonUtility.getBuffsMap(jsonObject.get("buffs"));
+
+            return new Amulet(name, localizedName, description, amuletType, buffs);
+        }
+
     }
 
 }
