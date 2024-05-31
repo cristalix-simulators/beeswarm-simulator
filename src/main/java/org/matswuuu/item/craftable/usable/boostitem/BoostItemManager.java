@@ -184,9 +184,7 @@ public final class BoostItemManager implements InitializableManager, JsonDeseria
         public void run() {
             val current = System.currentTimeMillis();
 
-            for (val player : Bukkit.getOnlinePlayers()) {
-                User user = player.getBungeePlayer();
-
+            for (val user : userRepository.getOnlineUsers()) {
                 for (val container : Set.copyOf(getUserEffects(user).values())) {
                     val effect = container.getEffect();
 

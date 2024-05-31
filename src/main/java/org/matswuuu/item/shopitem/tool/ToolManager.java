@@ -15,6 +15,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.matswuuu.event.user.UserQuitEvent;
 import org.matswuuu.field.Field;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.user.Equipment;
@@ -97,9 +98,9 @@ public class ToolManager implements InitializableManager, JsonDeserializer<Tool>
     }
 
     @EventHandler
-    public void onPlayerQuit(PlayerQuitEvent event) {
-        val player = event.getPlayer();
-        val uuid = player.getUniqueId();
+    public void onUserQuit(UserQuitEvent event) {
+        val user = event.getUser();
+        val uuid = user.getUuid();
 
         active.remove(uuid);
     }

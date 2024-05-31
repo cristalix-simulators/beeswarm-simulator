@@ -11,6 +11,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.matswuuu.event.user.UserQuitEvent;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.event.item.RepeatableUsableItemActivatesEvent;
 import org.matswuuu.item.AbstractItem;
@@ -49,11 +50,11 @@ public class RepeatableUsableItemManager implements InitializableManager {
     }
 
     @EventHandler
-    public void onPlayerQuit(PlayerQuitEvent event) {
-        val player = event.getPlayer();
-        val playerUuid = player.getUniqueId();
+    public void onUserQuit(UserQuitEvent event) {
+        val user = event.getUser();
+        val uuid = user.getUuid();
 
-        active.remove(playerUuid);
+        active.remove(uuid);
     }
 
     @RepeatingTask(period = 20 * 3)

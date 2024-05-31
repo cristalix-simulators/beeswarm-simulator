@@ -10,6 +10,7 @@ import lombok.extern.slf4j.Slf4j;
 import lombok.val;
 import net.diamondden.api.AsyncPlayerJoinEvent;
 import net.md_5.bungee.api.chat.TranslatableComponent;
+import org.apache.commons.lang3.StringUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.attribute.Attribute;
@@ -107,7 +108,7 @@ public final class UserManager implements InitializableManager {
         val tideService = ITideService.get();
         Bukkit.broadcast(new TranslatableComponent(hideState ? "beeswarm.playersshown" : "beeswarm.playershiden"));
 
-        for (val p : Bukkit.getOnlinePlayers()) {
+        for (val p : userRepository.getOnlinePlayers()) {
             if (hideState) player.hidePlayer(beeSwarm, p);
             else if (!tideService.isVanished(p.getUniqueId())) p.showPlayer(beeSwarm, p);
         }
@@ -119,11 +120,13 @@ public final class UserManager implements InitializableManager {
     public void onUserDefeatEnemyMob(UserDefeatEnemyMobEvent event) {
         val user = event.getUser();
         val mob = event.getMob();
+        val mobName = mob.getName();
         val battlePoints = mob.getBattlePoints();
         user.setBattlePoints(user.getBattlePoints() + battlePoints);
 
         complete(user, ADD_BATTLEPOINT, Map.of("", (double) battlePoints));
-        complete(user, Quest.Requirement.KILL_MOB, Map.of(mob.getName(), 1.0));
+        complete(user, Quest.Requirement.KILL_MOB,
+                Map.of(mobName.substring(0, mobName.length() - 2), 1.0));
     }
 
     public void complete(User user, Quest.Requirement requirement, Map<String, Double> map) {

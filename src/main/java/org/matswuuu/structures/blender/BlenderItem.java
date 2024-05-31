@@ -5,37 +5,36 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import org.matswuuu.item.craftable.CraftableItem;
-import org.matswuuu.user.User;
 import org.matswuuu.utils.annotations.GsonSerializer;
-import ru.cristalix.core.GlobalSerializers;
 
 import java.lang.reflect.Type;
-import java.util.Set;
-import java.util.UUID;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class BlenderItem {
 
     long timeStarted;
-    long timeEnd;
+    long timeCompleted;
     String itemName;
     int amount;
 
-    public BlenderItem(long timeStarted, String itemName, int amount) {
-        this.timeStarted = timeStarted;
-        this.timeEnd = timeStarted + amount * 1_000 * 60 * 5L;
+    public BlenderItem(long timeCompleted, String itemName, int amount) {
+        this.timeStarted = System.currentTimeMillis() - timeCompleted;
+        this.timeCompleted = timeCompleted;
         this.itemName = itemName;
         this.amount = amount;
     }
 
     public BlenderItem(String itemName, int amount) {
-        this(System.currentTimeMillis(), itemName, amount);
+        this(0, itemName, amount);
+    }
+
+    public long getTimeCompleted() {
+        return System.currentTimeMillis() - timeStarted;
     }
 
     public boolean isEnded() {
-        return System.currentTimeMillis() >= timeEnd;
+        return getTimeCompleted() >= amount * 1_000 * 60 * 5L;
     }
 
     @GsonSerializer
@@ -47,7 +46,7 @@ public class BlenderItem {
             if (blenderItem == null) return JsonNull.INSTANCE;
             val jsonObject = new JsonObject();
 
-            jsonObject.addProperty("timeStarted", blenderItem.getTimeStarted());
+            jsonObject.addProperty("timeCompleted", blenderItem.getTimeCompleted());
             jsonObject.addProperty("itemName", blenderItem.getItemName());
             jsonObject.addProperty("amount", blenderItem.getAmount());
 
@@ -63,13 +62,13 @@ public class BlenderItem {
         public BlenderItem deserialize(JsonElement json, Type type,
                                        JsonDeserializationContext context) {
             if (!json.isJsonObject()) return null;
-            val jsonObject = new JsonObject();
+            val jsonObject = json.getAsJsonObject();
 
-            val timeStarted = jsonObject.get("timeStarted").getAsLong();
+            val timeCrafted = jsonObject.get("timeCompleted").getAsLong();
             val itemName = jsonObject.get("itemName").getAsString();
             val amount = jsonObject.get("amount").getAsInt();
 
-            return new BlenderItem(timeStarted, itemName, amount);
+            return new BlenderItem(timeCrafted, itemName, amount);
         }
 
     }

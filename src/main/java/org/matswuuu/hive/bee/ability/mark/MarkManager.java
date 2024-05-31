@@ -12,6 +12,7 @@ import lombok.val;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.matswuuu.event.user.UserQuitEvent;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.event.token.UserCollectTokenEvent;
 import org.matswuuu.hive.bee.BeeManager;
@@ -89,9 +90,9 @@ public final class MarkManager extends BukkitRunnable implements Manager, JsonDe
     }
 
     @EventHandler
-    public void onPlayerQuit(PlayerQuitEvent event) {
-        val player = event.getPlayer();
-        val uuid = player.getUniqueId();
+    public void onUserQuit(UserQuitEvent event) {
+        val user = event.getUser();
+        val uuid = user.getUuid();
         if (!active.containsKey(uuid)) return;
 
         val zoneManager = Wada.get().getZoneManager();

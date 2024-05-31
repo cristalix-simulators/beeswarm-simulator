@@ -5,6 +5,8 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import org.bukkit.Bukkit;
+import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.matswuuu.event.invoice.UserDonateEvent;
 import org.matswuuu.injection.Manager;
@@ -14,6 +16,7 @@ import org.matswuuu.item.craftable.usable.UsableItem;
 import org.matswuuu.item.craftable.usable.repeatable.RepeatableUsableItem;
 import org.matswuuu.utils.AdvancedModTransfer;
 
+import java.util.List;
 import java.util.Map;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -21,6 +24,19 @@ import java.util.Map;
 public class UserRepository implements Manager {
 
     ItemManager itemManager;
+
+    public List<? extends Player> getOnlinePlayers() {
+        return Bukkit.getOnlinePlayers().stream()
+                .filter(p -> p.getBungeePlayer() != null)
+                .toList();
+    }
+
+    public List<User> getOnlineUsers() {
+        return Bukkit.getOnlinePlayers().stream()
+                .filter(p -> p.getBungeePlayer() != null)
+                .map(p -> (User) p.getBungeePlayer())
+                .toList();
+    }
 
     public void changeHoneyAmount(User user, double amount) {
         user.setHoney(user.getHoney() + amount);

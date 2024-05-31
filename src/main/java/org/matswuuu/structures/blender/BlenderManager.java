@@ -90,19 +90,13 @@ public class BlenderManager implements StructureExecutor<Blender> {
         if (blenderItem == null) {
             for (val item : craftableItems) {
                 val total = getTotal(user, item);
-
                 outData.writeString(item.getName()).writeInt(total);
             }
-
             outData.send("bss:update_blender", user);
         } else {
-            val started = blenderItem.getTimeStarted();
-            val completed = (System.currentTimeMillis() - started) / 1_000 / 60 / 5;
-
             outData.writeString(blenderItem.getItemName())
-                    .writeInt((int) completed)
+                    .writeLong(blenderItem.getTimeCompleted())
                     .writeInt(blenderItem.getAmount())
-                    .writeLong(started)
                     .send("bss:open_active_blender", user);
         }
     }
@@ -150,6 +144,7 @@ public class BlenderManager implements StructureExecutor<Blender> {
     private void end(User user) {
         val blenderItem = user.getBlenderItem();
         val item = itemManager.getItem(blenderItem.getItemName());
+
         userRepository.changeItemAmount(user, item, blenderItem.getAmount());
         user.setBlenderItem(null);
     }

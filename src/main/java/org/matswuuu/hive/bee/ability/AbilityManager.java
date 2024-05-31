@@ -16,6 +16,7 @@ import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.BeeSwarmPlugin;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.token.TokenManager;
+import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import org.matswuuu.hive.bee.Bee;
@@ -32,15 +33,15 @@ import java.util.*;
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
 public class AbilityManager extends BukkitRunnable implements Manager {
 
+    UserRepository userRepository;
     WorldManager worldManager;
     FieldManager fieldManager;
     TokenManager tokenManager;
 
     @Override
     public void run() {
-        for (val player : Bukkit.getOnlinePlayers()) {
-            User user = player.getBungeePlayer();
-
+        for (val user : userRepository.getOnlineUsers()) {
+            val player = user.getPlayer();
             if (user.getTargetMobs().isEmpty()) {
                 val field = fieldManager.getField(player);
                 if (field == null) continue;

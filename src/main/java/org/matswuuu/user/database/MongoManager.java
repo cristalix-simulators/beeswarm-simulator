@@ -18,6 +18,7 @@ import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.matswuuu.BeeSwarmPlugin;
 import org.matswuuu.event.user.UserJoinEvent;
+import org.matswuuu.event.user.UserQuitEvent;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.AdvancedModTransfer;
@@ -26,6 +27,7 @@ import ru.cristalix.core.data.event.PlayerDataLoadEvent;
 import ru.cristalix.core.data.listener.PlayerChangeConnectionStateListener;
 import ru.cristalix.core.database.document.IDocument;
 import ru.cristalix.core.database.nosql.mongo.MongoDatabase;
+import ru.cristalix.core.i18n.I18n;
 
 import java.io.IOException;
 import java.util.*;
@@ -49,7 +51,6 @@ public class MongoManager implements InitializableManager {
         connect();
         mongoDatabase.deleteCollection("BSS_data");
         playerDataService = new PlayerDataService(mongoDatabase, "BSS");
-        playerDataService.setCacheUpdateHandler(this::saveUser);
     }
 
     private void connect() {
@@ -63,19 +64,11 @@ public class MongoManager implements InitializableManager {
         }
 
         val link = properties.getProperty("link")
-                .replace("USER", properties.getProperty("user"))
-                .replace("PASSWORD", properties.getProperty("password"))
-                .replace("DATABASE", properties.getProperty("database"));
+                .replace("%USER%", properties.getProperty("user"))
+                .replace("%PASSWORD%", properties.getProperty("password"))
+                .replace("%DATABASE%", properties.getProperty("database"));
 
         mongoDatabase.connect(link).join();
-    }
-
-    private IDocument saveUser(UUID uuid) {
-        val player = Bukkit.getPlayer(uuid);
-        if (player == null) return null;
-
-        User user = player.getBungeePlayer();
-        return mongoDatabase.createDocument().fromObject(user);
     }
 
     @EventHandler(priority = EventPriority.LOWEST)
@@ -88,22 +81,7 @@ public class MongoManager implements InitializableManager {
             event.allow();
         }).exceptionally((e) -> {
             log.warn(e.getMessage(), e);
-            event.disconnect("Не удалось получить ваши данные, попробуйте зайти снова.");
-            return null;
-        });
-    }
-
-    @EventHandler(priority = EventPriority.MONITOR)
-    public void onPlayerQuit(PlayerQuitEvent event) {
-        val player = event.getPlayer().getUniqueId();
-        val cacheUpdateHandler = playerDataService.getCacheUpdateHandler();
-        if (cacheUpdateHandler != null) {
-            val document = cacheUpdateHandler.apply(player);
-            if (document != null) playerDataService.updateCachedData(player, document);
-        }
-
-        playerDataService.updateData(player, false).exceptionally((e) -> {
-            log.warn(e.getMessage(), e);
+            event.disconnect(I18n.of("beeswarm.data.notloaded"));
             return null;
         });
     }
@@ -116,10 +94,30 @@ public class MongoManager implements InitializableManager {
 
         val user = document == null || document.keys().size() == 2 ?
                 userSerializerManager.createUser(uuid) : document.toObject(User.class);
-        System.out.println(user);
         player.setBungeePlayer(user);
-// todo: баг: при заходе сначала отправляются пакеты из десереализации, потом все остальные
+
         new UserJoinEvent(user).callEvent();
+    }
+
+    @EventHandler
+    public void onPlayerQuit(PlayerQuitEvent event) {
+        val player = event.getPlayer();
+        User user = player.getBungeePlayer();
+
+        if (user != null) new UserQuitEvent(user).callEvent();
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onUserQuit(UserQuitEvent event) {
+        val user = event.getUser();
+        val uuid = user.getUuid();
+        val document = mongoDatabase.createDocument().fromObject(user);
+
+        playerDataService.updateCachedData(uuid, document);
+        playerDataService.updateData(uuid, false).exceptionally((e) -> {
+            log.warn(e.getMessage(), e);
+            return null;
+        });
     }
 
 }

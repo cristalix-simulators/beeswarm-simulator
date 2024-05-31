@@ -15,6 +15,7 @@ import org.matswuuu.mob.enemymob.areamob.event.EventMob;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
 import org.matswuuu.user.UserManager;
+import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.annotations.RepeatingTask;
 
@@ -23,6 +24,7 @@ import org.matswuuu.utils.annotations.RepeatingTask;
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
 public class MobAttackerManager implements Manager {
 
+    UserRepository userRepository;
     UserManager userManager;
 
     @RepeatingTask(period = 20)
@@ -30,8 +32,7 @@ public class MobAttackerManager implements Manager {
 
         @Override
         public void run() {
-            for (val player : Bukkit.getOnlinePlayers()) {
-                User user = player.getBungeePlayer();
+            for (val user : userRepository.getOnlineUsers()) {
                 val targetMobs = user.getTargetMobs();
                 if (targetMobs.isEmpty()) continue;
 

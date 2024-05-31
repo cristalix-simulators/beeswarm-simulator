@@ -23,6 +23,7 @@ import java.util.Map;
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
 public final class UserStatsUpdateManager extends BukkitRunnable implements Manager {
 
+    UserRepository userRepository;
     UserManager userManager;
 
     private void addPotion(User user, Stats buff, PotionEffectType type) {
@@ -44,9 +45,7 @@ public final class UserStatsUpdateManager extends BukkitRunnable implements Mana
 
     @Override
     public void run() {
-        for (val player : Bukkit.getOnlinePlayers()) {
-            User user = player.getBungeePlayer();
-
+        for (val user : userRepository.getOnlineUsers()) {
             addPotion(user, Stats.MOVE_SPEED, PotionEffectType.SPEED);
             addPotion(user, Stats.JUMP_POWER, PotionEffectType.JUMP);
 
@@ -60,7 +59,7 @@ public final class UserStatsUpdateManager extends BukkitRunnable implements Mana
                     .writeDouble(honey)
                     .writeDouble(pollen)
                     .writeDouble(capacity)
-                    .send("bss:update_overlay", player);
+                    .send("bss:update_overlay", user);
         }
     }
 

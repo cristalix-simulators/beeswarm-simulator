@@ -125,10 +125,8 @@ public class BoosterManager extends BukkitRunnable implements InitializableManag
     }
 
     private void changeStats(BoosterData boosterData, double percent) {
-        for (val player : Bukkit.getOnlinePlayers()) {
-            User user = player.getBungeePlayer();
+        for (val user : userRepository.getOnlineUsers())
             userRepository.changeStats(user, boosterData.buff(), percent);
-        }
     }
 
     private Booster createBooster(BoosterData boosterData, String playerName) {

@@ -16,6 +16,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.player.PlayerArmorStandManipulateEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.matswuuu.event.user.UserQuitEvent;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.user.Equipment;
 import org.matswuuu.user.badge.BadgeType;
@@ -142,9 +143,8 @@ public class SprinklerManager implements InitializableManager, JsonDeserializer<
     }
 
     @EventHandler
-    public void onPlayerQuit(PlayerQuitEvent event) {
-        val player = event.getPlayer();
-        User user = player.getBungeePlayer();
+    public void onUserQuit(UserQuitEvent event) {
+        val user = event.getUser();
 
         val sprinkler = (Sprinkler) user.getEquipment().get(Equipment.SPRINKLER);
         if (sprinkler != null)

@@ -8,6 +8,7 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.player.PlayerQuitEvent;
+import org.matswuuu.event.user.UserQuitEvent;
 import org.matswuuu.injection.Manager;
 
 import java.util.HashMap;
@@ -46,9 +47,9 @@ public final class CooldownManager implements Manager {
     }
 
     @EventHandler
-    public void onPlayerQuit(PlayerQuitEvent event) {
-        val player = event.getPlayer();
-        val uuid = player.getUniqueId();
+    public void onUserQuit(UserQuitEvent event) {
+        val user = event.getUser();
+        val uuid = user.getUuid();
 
         cooldowns.remove(uuid);
     }

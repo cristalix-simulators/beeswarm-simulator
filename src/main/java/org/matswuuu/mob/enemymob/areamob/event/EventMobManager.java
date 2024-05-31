@@ -12,6 +12,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.event.mob.EventMobDefeatedEvent;
+import org.matswuuu.event.user.UserQuitEvent;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.item.ItemManager;
@@ -60,8 +61,7 @@ public class EventMobManager implements Manager {
     public int countMobHealth() {
         var health = 2_000;
 
-        for (val player : Bukkit.getOnlinePlayers()) {
-            User user = player.getBungeePlayer();
+        for (val user : userRepository.getOnlineUsers()) {
             val bees = user.getBees();
 
             var total = 0;
@@ -119,9 +119,9 @@ public class EventMobManager implements Manager {
     }
 
     @EventHandler
-    public void onPlayerQuit(PlayerQuitEvent event) {
-        val player = event.getPlayer();
-        val uuid = player.getUniqueId();
+    public void onUserQuit(UserQuitEvent event) {
+        val user = event.getUser();
+        val uuid = user.getUuid();
 
         for (val mob : enemyMobManager.getEventMobs().values())
             mob.removeActive(uuid);
@@ -163,9 +163,9 @@ public class EventMobManager implements Manager {
                 val mob = e.getValue();
                 if (40 >= random.nextInt(100)) updateTargetLocation(mob);
 
-                for (val player : Bukkit.getOnlinePlayers()) {
-                    User user = player.getBungeePlayer();
+                for (val user : userRepository.getOnlineUsers()) {
                     val uuid = user.getUuid();
+                    val player = user.getPlayer();
                     val isOnArea = mob.getArea().contains(player.getLocation());
 
                     if (isOnArea && !mob.hasActive(uuid)) {

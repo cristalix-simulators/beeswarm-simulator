@@ -13,6 +13,7 @@ import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.event.user.UserJoinEvent;
+import org.matswuuu.event.user.UserQuitEvent;
 import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.event.mob.UserDefeatEnemyMobEvent;
@@ -270,10 +271,11 @@ public class AntChallengeManager implements InitializableManager, JsonDeserializ
     }
 
     @EventHandler
-    public void onPlayerQuit(PlayerQuitEvent event) {
-        val player = event.getPlayer();
+    public void onUserrQuit(UserQuitEvent event) {
+        val user = event.getUser();
+        val uuid = user.getUuid();
 
-        active.remove(player.getUniqueId());
+        active.remove(uuid);
     }
 
     @Override

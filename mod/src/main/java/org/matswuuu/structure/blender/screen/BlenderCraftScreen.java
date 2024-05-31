@@ -16,11 +16,12 @@ import ru.cristalix.i18n.I18n;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class BlenderCraftScreen extends GuiScreen {
 
-    public BlenderCraftScreen(BlenderItem item, int completed, int total, long started) {
+    public BlenderCraftScreen(BlenderItem item, long timeCompleted, int total) {
+        val completed = timeCompleted / 1_000 / 60 / 5;
         val amountText = new Text(Utils.formatNumber(completed) + "/" + Utils.formatNumber(total))
                 .setScale(new V3(1.1, 1.1))
                 .setOriginAndAlign(Relative.BOTTOM_RIGHT);
-        val itemImage = new Image("mcpatcher/cit/" + item.getName() + ".png")
+        val itemImage = new Image(item.getName())
                 .setSize(new V3(125, 125))
                 .setPos(new V3(30, -20))
                 .setOriginAndAlign(Relative.LEFT)
@@ -36,7 +37,8 @@ public class BlenderCraftScreen extends GuiScreen {
                 .setPos(new V3(-30, 0))
                 .setOriginAndAlign(Relative.RIGHT)
                 .addChild(itemNameText);
-        progressBar.setTimer(started, started + total * 1_000 * 60 * 5L);
+        val current = System.currentTimeMillis();
+        progressBar.setTimer(current - timeCompleted, current + total * 1_000 * 60 * 5L - timeCompleted);
         progressBar.getBar().setColor(Palette.RED_LIGHT);
         progressBar.onChangeProgress((e, p) -> {
             if (p == 0) close();

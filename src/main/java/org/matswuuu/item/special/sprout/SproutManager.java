@@ -113,7 +113,7 @@ public final class SproutManager implements InitializableManager, JsonDeserializ
             b.setType(Material.AIR);
 
         val worldText = data.getWorldText();
-        for (val p : Bukkit.getOnlinePlayers())
+        for (val p : userRepository.getOnlinePlayers())
             worldText.remove(p);
     }
 
@@ -170,7 +170,7 @@ public final class SproutManager implements InitializableManager, JsonDeserializ
     private void sendWorldText(WorldText worldText) {
         val world = worldText.getLocation().getWorld();
 
-        for (val p : Bukkit.getOnlinePlayers())
+        for (val p : userRepository.getOnlinePlayers())
             if (p.getWorld().equals(world)) worldText.send(p);
     }
 

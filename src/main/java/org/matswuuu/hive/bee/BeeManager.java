@@ -40,7 +40,6 @@ public final class BeeManager extends BukkitRunnable implements InitializableMan
     Map<Bee.Rarity, List<JsonElement>> beeTypes = new HashMap<>();
     GsonManager gsonManager;
     UserRepository userRepository;
-    WorldManager worldManager;
     UserManager userManager;
     FieldManager fieldManager;
 
@@ -64,11 +63,10 @@ public final class BeeManager extends BukkitRunnable implements InitializableMan
     @Override
     public void run() {
         val random = new Random();
-        for (val player : Bukkit.getOnlinePlayers()) {
-            val field = fieldManager.getField(player);
+        for (val user : userRepository.getOnlineUsers()) {
+            val field = fieldManager.getField(user);
             if (field == null) continue;
 
-            User user = player.getBungeePlayer();
             if (!user.getTargetMobs().isEmpty()) continue;
 
             for (val bee : user.getBees().values())
@@ -88,8 +86,6 @@ public final class BeeManager extends BukkitRunnable implements InitializableMan
 
         bees.put(index, bee);
         createEntity(user, index, bee);
-
-        worldManager.unlockWorldsGui(user);
 
         return bee;
     }

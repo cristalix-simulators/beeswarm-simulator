@@ -21,6 +21,7 @@ public class BlenderStartScreen extends GuiScreen {
 
     Image itemImage = new Image();
     Text itemNameText = new Text();
+    Button buyButton = new Button("beeswarm.structure.blender.craft", ButtonColor.GREEN);
     HorizontalLayout costLayout = new HorizontalLayout(10);
     List<BlenderItem> items;
 
@@ -54,8 +55,7 @@ public class BlenderStartScreen extends GuiScreen {
                 .setPos(new V3(110, 50))
                 .setOriginAndAlign(Relative.BOTTOM);
         nextButton.onLeftClick(e -> scroll(1));
-        val buyButton = new Button("beeswarm.structure.blender.craft", ButtonColor.GREEN)
-                .setSize(new V3(150, 30))
+        buyButton.setSize(new V3(150, 30))
                 .setPos(new V3(0, 50))
                 .setOriginAndAlign(Relative.BOTTOM);
         buyButton.onLeftClick(e -> {
@@ -69,7 +69,7 @@ public class BlenderStartScreen extends GuiScreen {
         });
 
         val bgRectangle = new CarvedRectangle(5)
-                .setSize(new V3(550, 240))
+                .setSize(new V3(550, 290))
                 .setColor(Palette.GREY_DARK.alpha(0.62))
                 .setOriginAndAlign(Relative.CENTER)
                 .addChild(itemNameText, itemImage, costText, costLayout,
@@ -93,17 +93,18 @@ public class BlenderStartScreen extends GuiScreen {
     private void update() {
         val item = items.get(currentIndex);
 
-        itemImage.setTexture(ResourceLocation.of("minecraft", "mcpatcher/cit/" + item.getName() + ".png"))
+        buyButton.setActive(item.getMax() > 0);
+        itemImage.setTexture(ResourceLocation.of(item.getName()))
                 .setTooltip(item.getDescription());
         itemNameText.setValue(item.getLocalizedName());
 
         costLayout.clearChilds();
         for (val e : item.getCost().entrySet()) {
-            val amountText = (Text) new Text(String.valueOf(e.getValue()))
+            val amountText = new Text(String.valueOf(e.getValue()))
                     .setScale(new V3(1.3, 1.3))
                     .setOriginAndAlign(Relative.BOTTOM_RIGHT);
 
-            val image = (Image) new Image("mcpatcher/cit/" + e.getKey() + ".png")
+            val image = new Image(e.getKey())
                     .setSize(new V3(70, 70))
                     .addChild(amountText);
 

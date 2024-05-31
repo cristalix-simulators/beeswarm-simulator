@@ -16,6 +16,7 @@ import org.matswuuu.field.FieldManager;
 import org.matswuuu.hive.bee.ability.tokenlink.TokenLink;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.user.User;
+import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.Pair;
 import org.matswuuu.utils.annotations.RepeatingTask;
 
@@ -30,6 +31,7 @@ import java.util.UUID;
 public final class TokenManager extends BukkitRunnable implements Manager {
 
     Map<AbstractToken, Pair<UUID, Location>> active = new HashMap<>();
+    UserRepository userRepository;
     FieldManager fieldManager;
 
     public void add(AbstractToken token, UUID uuid, Location location) {
@@ -43,7 +45,7 @@ public final class TokenManager extends BukkitRunnable implements Manager {
             val pair = e.getValue();
             val ownerUuid = pair.getFirst();
             val loc = pair.getSecond();
-            val player = Bukkit.getOnlinePlayers().stream()
+            val player = userRepository.getOnlinePlayers().stream()
                     .filter(p -> p.getWorld().equals(loc.getWorld()) &&
                             (p.getLocation().distanceSquared(loc) <= 3))
                     .findFirst()

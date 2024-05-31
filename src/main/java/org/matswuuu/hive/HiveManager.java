@@ -13,6 +13,7 @@ import org.bukkit.entity.EntityType;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.injection.InitializableManager;
+import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import org.matswuuu.world.WorldManager;
@@ -31,6 +32,7 @@ import java.util.Random;
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
 public final class HiveManager implements InitializableManager {
 
+    UserRepository userRepository;
     WorldManager worldManager;
 
     @Override
@@ -112,8 +114,7 @@ public final class HiveManager implements InitializableManager {
         @Override
         public void run() {
             val random = new Random();
-            for (val player : Bukkit.getOnlinePlayers()) {
-                User user = player.getBungeePlayer();
+            for (val user : userRepository.getOnlineUsers()) {
                 if (!user.isConverting()) continue;
 
                 val hasSubscription = user.getSubscriptions().contains("honey_speed");

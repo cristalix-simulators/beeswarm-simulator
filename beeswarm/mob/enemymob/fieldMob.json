@@ -261,7 +261,7 @@
   },
 
   {
-    "name": "ladybug",
+    "name": "ladybug_1",
     "localizedName": "beeswarm.mob.enemy.ladybug.localizedname",
     "description": "",
     "health": 35,
@@ -313,7 +313,7 @@
     }
   },
   {
-    "name": "ladybug",
+    "name": "ladybug_2",
     "localizedName": "beeswarm.mob.enemy.ladybug.localizedname",
     "description": "",
     "health": 35,
@@ -365,7 +365,7 @@
     }
   },
   {
-    "name": "ladybug",
+    "name": "ladybug_3",
     "localizedName": "beeswarm.mob.enemy.ladybug.localizedname",
     "description": "",
     "health": 35,
@@ -417,7 +417,7 @@
     }
   },
   {
-    "name": "ladybug",
+    "name": "ladybug_4",
     "localizedName": "beeswarm.mob.enemy.ladybug.localizedname",
     "description": "",
     "health": 35,
@@ -470,7 +470,7 @@
   },
 
   {
-    "name": "spider",
+    "name": "spider_1",
     "localizedName": "beeswarm.mob.enemy.spider.localizedname",
     "description": "",
     "health": 100,
@@ -543,7 +543,7 @@
   },
   
   {
-    "name": "mantis",
+    "name": "mantis_1",
     "localizedName": "beeswarm.mob.enemy.mantis.localizedname",
     "description": "",
     "health": 165,
@@ -600,7 +600,7 @@
     }
   },
   {
-    "name": "mantis",
+    "name": "mantis_2",
     "localizedName": "beeswarm.mob.enemy.mantis.localizedname",
     "description": "",
     "health": 165,
@@ -657,7 +657,7 @@
     }
   },
   {
-    "name": "mantis",
+    "name": "mantis_3",
     "localizedName": "beeswarm.mob.enemy.mantis.localizedname",
     "description": "",
     "health": 165,
@@ -715,7 +715,7 @@
   },
   
   {
-    "name": "werewolf",
+    "name": "werewolf_1",
     "localizedName": "beeswarm.mob.enemy.werewolf.localizedname",
     "description": "",
     "health": 250,
@@ -788,7 +788,7 @@
   },
   
   {
-    "name": "scorpion",
+    "name": "scorpion_1",
     "localizedName": "beeswarm.mob.enemy.scorpion.localizedname",
     "description": "",
     "health": 220,
@@ -845,7 +845,7 @@
     }
   },
   {
-    "name": "scorpion",
+    "name": "scorpion_2",
     "localizedName": "beeswarm.mob.enemy.scorpion.localizedname",
     "description": "",
     "health": 220,

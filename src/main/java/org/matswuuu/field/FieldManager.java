@@ -19,6 +19,8 @@ import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.event.field.UserIntersectFieldEvent;
 import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
+import org.matswuuu.user.UserManager;
+import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.*;
 import org.matswuuu.world.WorldData;
 import org.matswuuu.utils.annotations.GsonSerializer;
@@ -39,6 +41,7 @@ public final class FieldManager implements InitializableManager, JsonDeserialize
     Map<String, Field> fields = new HashMap<>();
     GsonManager gsonManager;
     WorldManager worldManager;
+    UserRepository userRepository;
 
     @Override
     public void initialize() {
@@ -190,12 +193,13 @@ public final class FieldManager implements InitializableManager, JsonDeserialize
 
         @Override
         public void run() {
-            for (val player : Bukkit.getOnlinePlayers()) {
-                User user = player.getBungeePlayer();
+            for (val user : userRepository.getOnlineUsers()) {
                 val uuid = user.getUuid();
+                val player = user.getPlayer();
+                val playerLocation = player.getLocation();
 
                 for (val field : fields.values()) {
-                    val isOnArea = field.getAabb().contains(player.getLocation());
+                    val isOnArea = field.getAabb().contains(playerLocation);
                     val intersects = intersected.get(uuid) != null;
 
                     if (isOnArea && intersects) {

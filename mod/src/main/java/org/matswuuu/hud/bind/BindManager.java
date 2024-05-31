@@ -54,7 +54,8 @@ public class BindManager implements InitializableManager {
         Overlay.add(layout);
 
         createBind("E", InventoryScreen.key, inventoryManager::openInventory);
-        createBind("1", WorldSelection.key, () -> worldSelection.open());
+        createBind("1", WorldSelection.key, () ->
+                new AdvancedModTransfer().send("bss:update_worlds"));
         createBind("2", QuestScreen.key, questManager::open);
         createBind("3", BadgeScreen.key, badgeManager::open);
         createBind("4", SprinklerManager.key, () ->
@@ -112,6 +113,8 @@ public class BindManager implements InitializableManager {
 
             worldSelection.unlock(worldName, available);
         }
+
+        worldSelection.open();
     }
     
 }

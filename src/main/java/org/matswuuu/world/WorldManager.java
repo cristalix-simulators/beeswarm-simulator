@@ -16,6 +16,7 @@ import org.bukkit.event.player.PlayerChangedWorldEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.matswuuu.event.user.UserJoinEvent;
 import org.matswuuu.injection.GsonManager;
+import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.GsonUtility;
@@ -36,7 +37,7 @@ import java.util.*;
 
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public final class WorldManager implements Manager {
+public final class WorldManager implements InitializableManager {
 
     String type = "beeswarm";
     @Getter
@@ -63,6 +64,11 @@ public final class WorldManager implements Manager {
             val world = deserialize(j);
             worlds.add(world);
         }
+    }
+
+    @Override
+    public void initialize() {
+        AdvancedModTransfer.registerUserChannel("bss:update_worlds", this::update);
     }
 
     public WorldData getWorldData(String worldName) {
@@ -182,7 +188,7 @@ public final class WorldManager implements Manager {
         outData.send("bss:load_worlds_gui", user);
     }
 
-    public void unlockWorldsGui(User user) {
+    public void update(User user, AdvancedModTransfer data) {
         val amount = user.getBees().values().stream()
                 .filter(Objects::nonNull)
                 .count();
@@ -205,7 +211,6 @@ public final class WorldManager implements Manager {
                 .send("bss:change_world", user);
 
         loadWorldsGui(user);
-        unlockWorldsGui(user);
     }
 
     @EventHandler

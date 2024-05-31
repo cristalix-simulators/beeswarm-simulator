@@ -59,11 +59,10 @@ public class BlenderManager implements InitializableManager {
 
     private void openActive(AdvancedModTransfer data) {
         val item = items.get(data.readString());
-        val completed = data.readInt();
+        val timeCompleted = data.readLong();
         val total = data.readInt();
-        val started = data.readLong();
 
-        new BlenderCraftScreen(item, completed, total, started).open();
+        new BlenderCraftScreen(item, timeCompleted, total).open();
     }
 
 }

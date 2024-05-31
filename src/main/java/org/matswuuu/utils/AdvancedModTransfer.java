@@ -131,7 +131,7 @@ public class AdvancedModTransfer {
         val uuid = entityPlayer.getUniqueID();
         val list = playerPackets.get(uuid);
         if (list == null) send(packet, entityPlayer);
-        else list.add(packet);
+        else list.add(0, packet);
     }
 
     public void send(String channel, Player player) {
