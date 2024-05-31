@@ -6,14 +6,9 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import org.apache.commons.io.FileUtils;
-import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.field.FieldManager;
-import org.matswuuu.injection.GsonManager;
-import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.BeeSwarmPlugin;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.token.TokenManager;
 import org.matswuuu.user.UserRepository;
@@ -24,7 +19,6 @@ import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
 import org.matswuuu.world.WorldManager;
 
-import java.io.File;
 import java.util.*;
 
 @RepeatingTask(period = 20)

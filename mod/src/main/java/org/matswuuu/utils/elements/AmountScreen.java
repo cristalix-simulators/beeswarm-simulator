@@ -1,7 +1,5 @@
 package org.matswuuu.utils.elements;
 
-import lombok.Getter;
-import lombok.experimental.UtilityClass;
 import lombok.val;
 import org.matswuuu.utils.Utils;
 import ru.cristalix.enginex.element.*;

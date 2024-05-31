@@ -19,7 +19,6 @@ import org.matswuuu.user.User;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.GsonUtility;
-import org.matswuuu.utils.annotations.GsonSerializer;
 import ru.cristalix.core.i18n.I18n;
 
 import java.lang.reflect.Type;

@@ -12,8 +12,6 @@ import org.bukkit.event.EventHandler;
 import org.matswuuu.event.token.UserCollectTokenEvent;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.utils.AdvancedModTransfer;
-import org.matswuuu.utils.annotations.GsonSerializer;
-import org.matswuuu.utils.annotations.JsonCache;
 import ru.cristalix.core.i18n.I18n;
 
 import java.lang.reflect.Type;

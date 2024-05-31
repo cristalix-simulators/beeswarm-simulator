@@ -16,8 +16,6 @@ import org.matswuuu.injection.Manager;
 import org.matswuuu.event.token.UserCollectTokenEvent;
 import org.matswuuu.item.special.goo.GooManager;
 import org.matswuuu.utils.Utils;
-import org.matswuuu.utils.annotations.GsonSerializer;
-import org.matswuuu.utils.annotations.JsonCache;
 
 import java.lang.reflect.Type;
 

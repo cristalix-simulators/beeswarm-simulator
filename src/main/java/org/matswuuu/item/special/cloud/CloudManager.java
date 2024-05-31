@@ -19,7 +19,6 @@ import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.AdvancedModTransfer;
-import org.matswuuu.utils.annotations.GsonSerializer;
 
 import java.lang.reflect.Type;
 import java.util.*;

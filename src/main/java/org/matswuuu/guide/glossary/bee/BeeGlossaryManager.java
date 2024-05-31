@@ -13,7 +13,6 @@ import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.hive.bee.ability.AbstractAbility;
 import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.item.base.egg.EggManager;
 import org.matswuuu.user.Stats;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.GsonUtility;

@@ -7,7 +7,6 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.event.EventHandler;
-import org.bukkit.event.player.PlayerJoinEvent;
 import org.matswuuu.event.shop.single.UserBuySingleItemEvent;
 import org.matswuuu.event.shop.single.UserLoadSingleShopEvent;
 import org.matswuuu.event.shop.single.UserUpdateSingleShopEvent;

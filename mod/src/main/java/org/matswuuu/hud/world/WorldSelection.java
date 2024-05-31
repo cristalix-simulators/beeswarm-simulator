@@ -5,7 +5,6 @@ import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.lwjgl.input.Keyboard;
-import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.Utils;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.animation.Animation;

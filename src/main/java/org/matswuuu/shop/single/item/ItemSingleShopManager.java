@@ -26,7 +26,6 @@ import org.matswuuu.world.WorldManager;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.GsonUtility;
-import org.matswuuu.utils.annotations.GsonSerializer;
 import ru.cristalix.core.item.ItemModifier;
 
 import java.lang.reflect.Type;

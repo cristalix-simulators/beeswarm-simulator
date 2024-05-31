@@ -18,7 +18,6 @@ import org.matswuuu.user.User;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.MessageUtil;
-import org.matswuuu.utils.annotations.GsonSerializer;
 import ru.cristalix.core.CoreApi;
 import ru.cristalix.core.invoice.IInvoiceService;
 import ru.cristalix.core.invoice.Invoice;

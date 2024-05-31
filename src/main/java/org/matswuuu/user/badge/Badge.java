@@ -5,7 +5,6 @@ import lombok.experimental.FieldDefaults;
 import org.matswuuu.bear.quest.AbstractQuest;
 import org.matswuuu.bear.quest.Quest;
 import org.matswuuu.user.Stats;
-import org.matswuuu.utils.annotations.JsonCache;
 
 import java.util.Map;
 

@@ -14,7 +14,6 @@ import org.bukkit.event.EventHandler;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.event.item.UserActivateUsableItemEvent;
 import org.matswuuu.user.UserRepository;
-import org.matswuuu.utils.annotations.GsonSerializer;
 
 import java.lang.reflect.Type;
 

@@ -11,9 +11,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.val;
-import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
-import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.event.user.UserJoinEvent;
 import org.matswuuu.injection.InitializableManager;
@@ -27,7 +25,6 @@ import org.matswuuu.event.item.UserActivateUsableItemEvent;
 import org.matswuuu.event.item.UserEffectEndEvent;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.user.User;
-import org.matswuuu.utils.annotations.GsonSerializer;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import ru.cristalix.core.i18n.I18n;
 

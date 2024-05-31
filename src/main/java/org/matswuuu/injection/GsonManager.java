@@ -12,14 +12,11 @@ import org.matswuuu.utils.Pair;
 import org.matswuuu.utils.annotations.GsonSerializer;
 import org.matswuuu.utils.annotations.JsonCache;
 import org.reflections.Reflections;
-import org.reflections.scanners.Scanner;
-import org.reflections.scanners.Scanners;
 import org.reflections.scanners.SubTypesScanner;
 import ru.cristalix.core.GlobalSerializers;
 
 import java.io.File;
 import java.lang.reflect.ParameterizedType;
-import java.sql.Ref;
 import java.util.*;
 
 import static org.matswuuu.BeeSwarmPlugin.CONFIG_PATH;

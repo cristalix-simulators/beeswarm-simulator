@@ -1,17 +1,15 @@
 package org.matswuuu.user.database;
 
-import com.google.gson.GsonBuilder;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
-import io.netty.util.internal.logging.Slf4JLogger;
 import lombok.AccessLevel;
+import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
 import net.diamondden.api.AsyncPlayerJoinEvent;
-import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.player.PlayerJoinEvent;
@@ -23,15 +21,13 @@ import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.AdvancedModTransfer;
 import ru.cristalix.core.data.PlayerDataService;
-import ru.cristalix.core.data.event.PlayerDataLoadEvent;
-import ru.cristalix.core.data.listener.PlayerChangeConnectionStateListener;
-import ru.cristalix.core.database.document.IDocument;
 import ru.cristalix.core.database.nosql.mongo.MongoDatabase;
 import ru.cristalix.core.i18n.I18n;
 
 import java.io.IOException;
 import java.util.*;
 
+@Getter
 @Slf4j
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

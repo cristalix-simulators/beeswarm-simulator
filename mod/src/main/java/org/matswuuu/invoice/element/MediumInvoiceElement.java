@@ -1,7 +1,6 @@
 package org.matswuuu.invoice.element;
 
 import org.matswuuu.utils.AdvancedModTransfer;
-import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.util.V3;
 
 public class MediumInvoiceElement extends AbstractInvoiceElement {

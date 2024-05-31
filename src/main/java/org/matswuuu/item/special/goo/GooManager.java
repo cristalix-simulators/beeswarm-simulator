@@ -19,7 +19,6 @@ import org.matswuuu.field.FieldManager;
 import org.matswuuu.user.User;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.Utils;
-import org.matswuuu.utils.annotations.GsonSerializer;
 
 import java.lang.reflect.Type;
 

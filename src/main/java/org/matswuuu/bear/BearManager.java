@@ -18,7 +18,6 @@ import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.BeeSwarmPlugin;
 import org.matswuuu.world.WorldManager;
 import org.matswuuu.user.User;
-import org.matswuuu.utils.annotations.GsonSerializer;
 import ru.cristalix.wada.Wada;
 import ru.cristalix.wada.module.flexiblenpc.IFlexibleNPC;
 

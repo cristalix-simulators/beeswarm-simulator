@@ -20,8 +20,6 @@ import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.user.User;
 import org.matswuuu.user.UserManager;
 import org.matswuuu.utils.AdvancedModTransfer;
-import org.matswuuu.utils.annotations.GsonSerializer;
-import org.matswuuu.utils.annotations.JsonCache;
 
 import java.lang.reflect.Type;
 

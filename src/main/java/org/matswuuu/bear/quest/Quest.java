@@ -1,12 +1,8 @@
 package org.matswuuu.bear.quest;
 
-import com.google.gson.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
-import org.matswuuu.structures.blender.BlenderItem;
-import org.matswuuu.utils.annotations.GsonSerializer;
 
-import java.lang.reflect.Type;
 import java.util.*;
 
 @Getter

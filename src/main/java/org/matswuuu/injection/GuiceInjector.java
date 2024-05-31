@@ -12,7 +12,6 @@ import lombok.val;
 import org.bukkit.Bukkit;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.BeeSwarmPlugin;
-import org.matswuuu.command.AbstractCommand;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import org.reflections.Reflections;
 import ru.cristalix.core.GlobalSerializers;

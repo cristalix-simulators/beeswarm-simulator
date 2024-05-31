@@ -26,7 +26,6 @@ import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.world.WorldManager;
 import org.matswuuu.user.User;
-import org.matswuuu.utils.annotations.GsonSerializer;
 import ru.cristalix.core.item.ItemModifier;
 import ru.cristalix.wada.Wada;
 

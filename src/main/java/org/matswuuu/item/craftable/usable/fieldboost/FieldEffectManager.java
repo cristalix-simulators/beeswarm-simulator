@@ -8,7 +8,6 @@ import lombok.val;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.player.PlayerChangedWorldEvent;
-import org.bukkit.event.player.PlayerJoinEvent;
 import org.matswuuu.event.user.UserJoinEvent;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.item.craftable.usable.boostitem.BoostItemManager;

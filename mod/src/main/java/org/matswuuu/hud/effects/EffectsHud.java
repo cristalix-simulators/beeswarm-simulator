@@ -1,13 +1,9 @@
 package org.matswuuu.hud.effects;
 
-import dev.xdark.clientapi.gui.Screen;
-import dev.xdark.clientapi.gui.ingame.ChatScreen;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.*;
-import ru.cristalix.enginex.renderer.TooltipData;
 import ru.cristalix.enginex.renderer.contexts.Overlay;
 import ru.cristalix.enginex.util.*;
 

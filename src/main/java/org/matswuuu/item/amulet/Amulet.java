@@ -11,7 +11,6 @@ import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.matswuuu.item.AbstractItem;
 import org.matswuuu.item.PassiveAbility;
-import org.matswuuu.structures.blender.BlenderItem;
 import org.matswuuu.user.Stats;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.annotations.GsonSerializer;

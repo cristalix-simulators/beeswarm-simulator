@@ -10,7 +10,6 @@ import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.event.mob.UserEnemyMobDespawnEvent;
 import org.matswuuu.event.mob.UserEnemyMobSpawnEvent;
 import org.matswuuu.injection.Manager;
-import org.matswuuu.user.User;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.annotations.RepeatingTask;
 

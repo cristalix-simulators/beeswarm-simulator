@@ -14,7 +14,6 @@ import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.mob.enemymob.EnemyMob;
 import org.matswuuu.mob.enemymob.EnemyMobManager;
-import org.matswuuu.utils.AxisAlignedBB;
 import org.matswuuu.utils.GsonUtility;
 import ru.cristalix.core.GlobalSerializers;
 

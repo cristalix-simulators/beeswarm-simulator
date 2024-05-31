@@ -18,7 +18,6 @@ import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.event.item.UserActivateUsableItemEvent;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.item.craftable.usable.fieldboost.FieldEffectManager;
-import org.matswuuu.utils.annotations.GsonSerializer;
 import ru.cristalix.core.i18n.I18n;
 
 import java.lang.reflect.Type;

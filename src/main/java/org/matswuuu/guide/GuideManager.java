@@ -11,7 +11,6 @@ import lombok.experimental.NonFinal;
 import lombok.val;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
-import org.bukkit.event.player.PlayerJoinEvent;
 import org.matswuuu.event.user.UserJoinEvent;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.event.item.UserEquipShopItemEvent;
