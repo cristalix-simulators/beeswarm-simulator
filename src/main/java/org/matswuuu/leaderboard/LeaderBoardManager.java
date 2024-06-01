@@ -3,40 +3,51 @@ package org.matswuuu.leaderboard;
 import com.google.gson.JsonObject;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
-import com.mongodb.client.model.Filters;
 import com.mongodb.client.model.Sorts;
+import com.mongodb.reactivestreams.client.MongoCollection;
+import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 import lombok.val;
-import net.cristalix.paper.CristalixProtocol;
-import org.bson.BsonDocument;
 import org.bson.Document;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
-import org.matswuuu.field.Field;
-import org.matswuuu.injection.GsonManager;
+import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.structures.booster.Booster;
 import org.matswuuu.user.database.MongoManager;
 import org.matswuuu.utils.GsonUtility;
+import org.matswuuu.utils.Utils;
+import org.matswuuu.utils.annotations.RepeatingTask;
 import org.matswuuu.world.WorldManager;
+import org.reactivestreams.Publisher;
 import reactor.core.publisher.Flux;
+import reactor.core.publisher.Mono;
+import ru.cristalix.core.database.FindOptions;
+import ru.cristalix.core.database.document.IDocument;
+import ru.cristalix.core.database.nosql.mongo.MongoDocument;
 import ru.cristalix.wada.Wada;
 import ru.cristalix.wada.module.board.IBoardModule;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
-import java.util.Observable;
+import java.time.Duration;
+import java.util.*;
+import java.util.concurrent.CompletableFuture;
+import java.util.function.Consumer;
 
+@RepeatingTask(period = 20 * 60 * 60)
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public final class LeaderBoardManager implements InitializableManager {
+public final class LeaderBoardManager extends BukkitRunnable implements InitializableManager {
 
     IBoardModule boardModule = Wada.get().getBoardModule();
+    Set<LeaderBoardData> boards = new HashSet<>();
     WorldManager worldManager;
     MongoManager mongoManager;
+
+    @NonFinal
+    MongoCollection<Document> collection;
 
     @Override
     public void initialize() {
@@ -53,28 +64,50 @@ public final class LeaderBoardManager implements InitializableManager {
                 createBoard(location, jsonObject.get(name).getAsJsonObject());
             }
         }
+
+        val mongoDatabase = mongoManager.getMongoDatabase();
+        val database = mongoDatabase.getDatabase();
+        Objects.requireNonNull(database, "Database is null");
+        collection = database.getCollection("BSS_data");
+    }
+
+    @Override
+    public void run() {
+        for (val data : boards) {
+            val board = data.board();
+            val key = data.key();
+            board.clearContent();
+
+            val publisher = collection.find()
+                    .limit(500)
+                    .sort(Sorts.descending(key));
+
+            Flux.from(publisher)
+                    .collectList()
+                    .subscribe(result -> {
+                        for (val document : result) {
+                            val uuid = UUID.fromString(document.get("id").toString());
+                            val player = Bukkit.getOfflinePlayer(uuid);
+                            val value = Utils.formatNumber((double) document.get(key));
+
+                            board.addContent(player.getName(), value);
+                        }
+                    });
+
+            board.updateContent();
+        }
     }
 
     private void createBoard(Location location, JsonObject jsonObject) {
         val board = boardModule.boardBuilder()
-                .title(jsonObject.get("localizedName").getAsString())
-                .addColumn("beeswarm.board.player", 200)
-                .addColumn(jsonObject.get("column2").getAsString(), 50)
+                .title(jsonObject.get("title").getAsString())
+                .addColumn("beeswarm.board.player", 35)
+                .addColumn(jsonObject.get("column2").getAsString(), 35)
                 .location(location)
                 .build();
 
-        val database = mongoManager.getMongoDatabase().getDatabase();
-        Objects.requireNonNull(database, "Database is null");
-        val collection = database.getCollection("BSS_data");
-        Objects.requireNonNull(collection, "Collection is null");
-
-        val resultPublisher = collection.find().sort(Sorts.descending("honey")).limit(500);
-        Flux.from(resultPublisher).subscribe(map -> {
-            for (val v : map.values()) {
-                val document = (Document) v;
-//                board.addContent()
-            }
-        });
+        val value = jsonObject.get("key").getAsString();
+        boards.add(new LeaderBoardData(board, value));
     }
 
 }

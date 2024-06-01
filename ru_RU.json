@@ -581,5 +581,7 @@
   "beeswarm.boost.thx": "§aВы поблагодарили игрока %s §aи получили §6§l%s §aмёда!",
   "beeswarm.boost.thx1": "§aВас поблагодарил игрок %s, и Вы получили §6§l%s §aмёда!",
 
-  "beeswarm.board.player": "Игрок"
+  "beeswarm.board.player": "Игрок",
+  "beeswarm.board.honey.title": "Топ по мёду",
+  "beeswarm.board.honey.column2": "Мёд"
 }

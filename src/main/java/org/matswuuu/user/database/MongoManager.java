@@ -2,6 +2,7 @@ package org.matswuuu.user.database;
 
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
+import com.mongodb.reactivestreams.client.MongoCollection;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
@@ -10,6 +11,7 @@ import lombok.experimental.NonFinal;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
 import net.diamondden.api.AsyncPlayerJoinEvent;
+import org.bson.Document;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.player.PlayerJoinEvent;
@@ -45,7 +47,7 @@ public class MongoManager implements InitializableManager {
     public void initialize() {
         mongoDatabase = new MongoDatabase();
         connect();
-        mongoDatabase.deleteCollection("BSS_data");
+//        mongoDatabase.deleteCollection("BSS_data");
         playerDataService = new PlayerDataService(mongoDatabase, "BSS");
     }
 
