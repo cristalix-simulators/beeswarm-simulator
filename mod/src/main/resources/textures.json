@@ -77,5 +77,9 @@
   "super_smoothie": "https://storage.c7x.dev/matswuuu/beeswarm/textures/item/super_smoothie.png",
   "ticket": "https://storage.c7x.dev/matswuuu/beeswarm/textures/item/ticket.png",
   "treat": "https://storage.c7x.dev/matswuuu/beeswarm/textures/item/treat.png",
-  "tropical_drink": "https://storage.c7x.dev/matswuuu/beeswarm/textures/item/tropical_drink.png"
+  "tropical_drink": "https://storage.c7x.dev/matswuuu/beeswarm/textures/item/tropical_drink.png",
+  "booster1": "https://storage.c7x.dev/matswuuu/beeswarm/textures/other/booster1.png",
+  "booster2": "https://storage.c7x.dev/matswuuu/beeswarm/textures/other/booster2.png",
+  "booster3": "https://storage.c7x.dev/matswuuu/beeswarm/textures/other/booster3.png",
+  "booster_pack": "https://storage.c7x.dev/matswuuu/beeswarm/textures/other/booster_pack.png"
 }

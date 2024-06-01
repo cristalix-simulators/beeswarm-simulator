@@ -21,22 +21,33 @@ public class InvoiceScreen extends GuiScreen {
 
     public static final int key = Keyboard.KEY_I;
 
-    VerticalLayout layout = new VerticalLayout(100);
-    AbstractElement scroll = new VerticalScrollView<>()
-            .setSize(new V3(1_000, 800))
-            .setColor(Palette.GREY_MIDDLE.alpha(0.5))
-            .setOriginAndAlign(Relative.CENTER)
-            .addChild(layout);
+    AbstractElement container = new CarvedRectangle();
 
     public InvoiceScreen(int balance, Collection<InvoiceGroup> elements) {
         val sorted = new ArrayList<>(elements);
         val comparator = Comparator.comparing(o -> ((InvoiceGroup) o).getPriority());
         sorted.sort(comparator);
 
+        val layout = new VerticalLayout(20);
+        val scroll = new VerticalScrollView<>()
+                .setSize(new V3(950, 800))
+                .setColor(Palette.GREY_DARK.alpha(0.62))
+                .setOriginAndAlign(Relative.CENTER)
+                .addChild(layout);
+
         for (val e : sorted)
             layout.addChild(e);
 
-        addChild(scroll);
+        val label = new Text(balance + " \uE0FA")
+                .setPos(new V3(0, -30))
+                .setOriginAndAlign(Relative.TOP_RIGHT);
+
+        container.setColor(Palette.GREY_DARK.alpha(0))
+                .setSize(new V3(950, 800))
+                .setOriginAndAlign(Relative.CENTER)
+                .addChild(label, scroll);
+
+        addChild(container);
     }
 
     @Override
@@ -53,7 +64,7 @@ public class InvoiceScreen extends GuiScreen {
     public void open() {
         super.open();
 
-        Animation.play(scroll, "show", 0.2, (e, progress) -> {
+        Animation.play(container, "show", 0.2, (e, progress) -> {
             val scale = 0.75 + 0.25 * progress;
 
             e.setAlpha(progress).getScale().set(scale);
@@ -62,7 +73,7 @@ public class InvoiceScreen extends GuiScreen {
 
     @Override
     public void close() {
-        val clip = Animation.play(scroll, "close", 0.15, (e, progress) -> {
+        val clip = Animation.play(container, "close", 0.15, (e, progress) -> {
             val alpha = 1 - progress;
             val scale = 1 - 0.3 * progress;
 

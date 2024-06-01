@@ -6,6 +6,7 @@ import ru.cristalix.core.invoice.TransactionCategory;
 import java.util.Map;
 
 public record InvoiceData(String name,
+                          String texture,
                           String localizedName,
                           TransactionCategory category,
                           Map<Integer, Integer> prices,

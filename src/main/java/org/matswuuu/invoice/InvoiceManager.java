@@ -60,6 +60,7 @@ public final class InvoiceManager implements InitializableManager, JsonDeseriali
             outData.writeString(invoiceData.groupType())
                     .writeString(invoiceData.groupName())
                     .writeString(name)
+                    .writeString(invoiceData.texture())
                     .writeString(invoiceData.localizedName())
                     .writeMap(invoiceData.prices())
                     .writeBoolean(user.getSubscriptions().contains(name));
@@ -116,6 +117,7 @@ public final class InvoiceManager implements InitializableManager, JsonDeseriali
                                    JsonDeserializationContext context) {
         val jsonObject = json.getAsJsonObject();
         val name = jsonObject.get("name").getAsString();
+        val texture = jsonObject.get("texture").getAsString();
         val localizedName = jsonObject.get("localizedName").getAsString();
         val category = TransactionCategory.valueOf(
                 jsonObject.get("category").getAsString());
@@ -139,7 +141,8 @@ public final class InvoiceManager implements InitializableManager, JsonDeseriali
             invoices.put(e.getKey(), invoice);
         }
 
-        return new InvoiceData(name, localizedName, category, prices, invoices, groupType, groupName);
+        return new InvoiceData(name, texture, localizedName, category, prices,
+                invoices, groupType, groupName);
     }
 
 }

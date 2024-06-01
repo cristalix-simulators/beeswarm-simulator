@@ -567,8 +567,8 @@
   "beeswarm.invoice.group.currency": "Валюта",
   "beeswarm.invoice.group.other": "Прочее",
   "beeswarm.invoice.bear.localizedname": "",
-  "beeswarm.invoice.honeyspeed.localizedname": "Позволяет Вашим пчелам конвертировать пыльцу в 2 раза быстрее!\nДействует до конца текущего сезона.",
-  "beeswarm.invoice.doublepollen.localizedname": "Удваивает всю собираемую пыльцу!\nДействует до конца текущего сезона.",
+  "beeswarm.invoice.honeyspeed.localizedname": "Позволяет Вашим пчелам конвертировать пыльцу в 2 раза быстрее!\n§cДействует до конца текущего сезона.",
+  "beeswarm.invoice.doublepollen.localizedname": "Удваивает всю собираемую Вами и Вашими пчелами пыльцу!\n§cДействует до конца текущего сезона.",
   "beeswarm.invoice.honey.localizedname": "Используется для покупки различных предмтов.",
 
   "beeswarm.hud.hideplayers": "Скрыть игроков",

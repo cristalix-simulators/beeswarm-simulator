@@ -28,7 +28,7 @@ public class InvoiceGroup extends Container {
                 .setScale(new V3(1.2, 1.2))
                 .setOriginAndAlign(Relative.TOP);
 
-        layout.setPos(new V3(0, 50)).setOriginAndAlign(Relative.CENTER);
+        layout.setPos(new V3(0, 5)).setOriginAndAlign(Relative.CENTER);
 
         setSize(new V3(950, 0));
         addChild(text, layout);

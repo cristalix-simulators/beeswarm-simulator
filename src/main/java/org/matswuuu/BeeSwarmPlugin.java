@@ -30,10 +30,4 @@ public final class BeeSwarmPlugin extends JavaPlugin {
         new GuiceInjector(this).inject();
     }
 
-    /*
-    todo:
-        boards,
-        donate menu
-     */
-
 }

@@ -32,6 +32,7 @@ public class InvoiceManager implements InitializableManager {
             val groupType = data.readString();
             val groupName = data.readString();
             val name = data.readString();
+            val texture = data.readString();
             val localizedName = data.readString();
             val prices = new TreeMap<>(data.readMap(int.class, int.class));
             val state = data.readBoolean();
@@ -42,18 +43,18 @@ public class InvoiceManager implements InitializableManager {
                 case "SMALL": {
                     group = new InvoiceGroup(groupName, 1, new GridLayout(LayoutPriority.HORIZONTAL, 1, 0, 20));
                     for (val e : prices.entrySet())
-                        elements.add(new SmallInvoiceElement(name, localizedName, e.getKey(), e.getValue()));
+                        elements.add(new SmallInvoiceElement(name, texture, localizedName, e.getKey(), e.getValue()));
                     break;
                 }
                 case "MEDIUM": {
                     group = new InvoiceGroup(groupName, 2, new GridLayout(LayoutPriority.HORIZONTAL, 0, 2, 20));
                     val price = prices.get(1);
-                    elements.add(new MediumInvoiceElement(name, localizedName, price, state));
+                    elements.add(new MediumInvoiceElement(name, texture, localizedName, price, state));
                     break;
                 }
                 case "LARGE": {
                     group = new InvoiceGroup(groupName, 0, new GridLayout(LayoutPriority.HORIZONTAL, 0, 2, 20));
-                    elements.add(new LargeInvoiceElement(name, localizedName, prices));
+                    elements.add(new LargeInvoiceElement(name, texture, localizedName, prices));
                     break;
                 }
                 default:

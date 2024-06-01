@@ -21,8 +21,8 @@ public class LargeInvoiceElement extends AbstractInvoiceElement {
     @NonFinal
     Map.Entry<Integer, Integer> selected;
 
-    public LargeInvoiceElement(String name, String localizedName, Map<Integer, Integer> prices) {
-        super(name, localizedName);
+    public LargeInvoiceElement(String name, String texture, String localizedName, Map<Integer, Integer> prices) {
+        super(name, texture, localizedName);
 
         createAmountRectangles(prices);
 
@@ -32,7 +32,9 @@ public class LargeInvoiceElement extends AbstractInvoiceElement {
                         .writeInt(selected == null ? 1 : selected.getKey())
                         .send("bss:donate"));
 
-        setSize(new V3(450, 200));
+        image.setPos(new V3(-20, 20)).setOriginAndAlign(Relative.TOP_RIGHT);
+
+        setSize(new V3(450, 170));
     }
 
     private void createAmountRectangles(Map<Integer, Integer> prices) {
