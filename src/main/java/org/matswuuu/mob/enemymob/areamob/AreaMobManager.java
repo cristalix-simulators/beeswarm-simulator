@@ -2,6 +2,8 @@ package org.matswuuu.mob.enemymob.areamob;
 
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
+import com.google.j2objc.annotations.Property;
+import com.mojang.authlib.GameProfile;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -9,8 +11,11 @@ import lombok.val;
 import net.md_5.bungee.api.chat.BaseComponent;
 import net.md_5.bungee.api.chat.HoverEvent;
 import net.md_5.bungee.api.chat.TranslatableComponent;
+import org.bukkit.Material;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.player.PlayerChangedWorldEvent;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.SkullMeta;
 import org.matswuuu.event.mob.EnemyMobKillUserEvent;
 import org.matswuuu.event.mob.UserDefeatEnemyMobEvent;
 import org.matswuuu.event.mob.UserEnemyMobDespawnEvent;
@@ -24,10 +29,14 @@ import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.Utils;
 import ru.cristalix.core.i18n.I18n;
+import ru.cristalix.wada.util.PlayerProfileUtil;
 
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Random;
+import java.util.UUID;
 
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -46,7 +55,11 @@ public class AreaMobManager implements Manager {
         val x = event.getX();
         val y = event.getY();
         val z = event.getZ();
-        val texture = Utils.getTexturedItemStack(mob.getName());
+
+        val texture = new ItemStack(Material.SKULL);
+        val skullMeta = (SkullMeta) texture.getItemMeta();
+        skullMeta.setPlayerProfile(PlayerProfileUtil.makeProfileWithSkin(url));
+        texture.setItemMeta(skullMeta);
 
         enemyMobManager.addTargetMob(user, mob);
 

@@ -12,6 +12,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.FoodLevelChangeEvent;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.player.PlayerDropItemEvent;
@@ -252,6 +253,11 @@ public final class UserManager implements InitializableManager {
     public void onPlayerDropItem(PlayerDropItemEvent event) {
         val player = event.getPlayer();
         event.setCancelled(player.getGameMode() != GameMode.CREATIVE);
+    }
+
+    @EventHandler
+    public void onPlayerAttack(EntityDamageByEntityEvent event) {
+        event.setCancelled(true);
     }
 
 }
