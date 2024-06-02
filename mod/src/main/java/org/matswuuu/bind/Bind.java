@@ -1,4 +1,4 @@
-package org.matswuuu.hud.bind;
+package org.matswuuu.bind;
 
 import lombok.AccessLevel;
 import lombok.Getter;

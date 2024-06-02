@@ -16,13 +16,13 @@ import org.matswuuu.event.user.UserEquipPassiveAbilityEvent;
 import org.matswuuu.event.user.UserRemovePassiveAbilityEvent;
 import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.item.shopitem.armor.ArmorManager;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
+import ru.cristalix.core.i18n.I18n;
 
 import java.lang.reflect.Type;
 import java.util.*;
@@ -39,7 +39,6 @@ public final class AmuletManager implements InitializableManager, JsonDeserializ
             .build();
     GsonManager gsonManager;
     UserRepository userRepository;
-    ArmorManager armorManager;
 
     @Override
     public void initialize() {
@@ -71,27 +70,20 @@ public final class AmuletManager implements InitializableManager, JsonDeserializ
     private void confirmAmulet(Amulet previousAmulet, Amulet amulet, User user) {
         newAmuletsCache.put(user.getUuid(), amulet);
 
-        val previousBuffs = getBuffsString(previousAmulet.getBuffs());
-        val newBuffs = getBuffsString(amulet.getBuffs());
-
         new AdvancedModTransfer()
-                .writeString(amulet.getAmuletType())
+                .writeString(previousAmulet.getName())
+                .writeString(previousAmulet.getLocalizedName())
+                .writeStringArray(getBuffsArray(previousAmulet))
+                .writeString(amulet.getName())
                 .writeString(amulet.getLocalizedName())
-                .writeString(previousBuffs)
-                .writeString(newBuffs)
-                .send("bss:amulet_menu", user);
+                .writeStringArray(getBuffsArray(amulet))
+                .send("bss:open_amulet_menu", user);
     }
 
-    private String getBuffsString(Map<Stats, Double> buffs) {
-        val builder = new StringBuilder();
-        for (val b : buffs.entrySet())
-            builder.append("§a")
-                    .append(b.getKey().getName())
-                    .append(" §c")
-                    .append((int) (b.getValue() * 100))
-                    .append("%\n");
-
-        return builder.toString();
+    private String[] getBuffsArray(Amulet amulet) {
+        return amulet.getBuffs().entrySet().stream()
+                .map(e -> I18n.of(e.getKey().getName(), e.getValue()))
+                .toArray(String[]::new);
     }
 
     public void equipAmulet(String amuletType, Amulet amulet, User user) {

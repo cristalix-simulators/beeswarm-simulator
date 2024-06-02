@@ -32,4 +32,6 @@ public final class BeeSwarmPlugin extends JavaPlugin {
         new GuiceInjector(this).inject();
     }
 
+    // todo: log system, cooldown system (client)
+
 }

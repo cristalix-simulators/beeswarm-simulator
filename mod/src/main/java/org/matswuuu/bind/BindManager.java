@@ -1,4 +1,4 @@
-package org.matswuuu.hud.bind;
+package org.matswuuu.bind;
 
 import dev.xdark.clientapi.event.gui.ScreenDisplay;
 import dev.xdark.clientapi.event.input.KeyPress;
@@ -46,9 +46,6 @@ public class BindManager implements InitializableManager {
     BadgeManager badgeManager;
     QuestManager questManager;
 
-    @NonFinal
-    WorldSelection worldSelection;
-
     @Override
     public void initialize() {
         Overlay.add(layout);
@@ -83,9 +80,6 @@ public class BindManager implements InitializableManager {
             event.setCancelled(true);
             inventoryManager.openInventory();
         });
-
-        AdvancedModTransfer.registerChannel("bss:load_worlds_gui", this::loadWorlds);
-        AdvancedModTransfer.registerChannel("bss:unlock_worlds", this::unlockWorlds);
     }
 
     private void createBind(String keyName, int key, EmptyConsumer onKeyPress) {
@@ -93,28 +87,6 @@ public class BindManager implements InitializableManager {
 
         binds.add(bind);
         layout.addChild(bind);
-    }
-
-    private void loadWorlds(AdvancedModTransfer data) {
-        worldSelection = new WorldSelection();
-
-        while (data.isReadable()) {
-            val worldName = data.readString();
-            val description = data.readString();
-
-            worldSelection.addWorld(worldName, description);
-        }
-    }
-
-    private void unlockWorlds(AdvancedModTransfer data) {
-        while (data.isReadable()) {
-            val worldName = data.readString();
-            val available = data.readBoolean();
-
-            worldSelection.unlock(worldName, available);
-        }
-
-        worldSelection.open();
     }
     
 }

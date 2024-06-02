@@ -24,6 +24,7 @@ public class AmuletManager implements InitializableManager {
     @Override
     public void initialize() {
         AdvancedModTransfer.registerChannel("bss:equip_amulet", this::createAmulet);
+        AdvancedModTransfer.registerChannel("bss:open_amulet_menu", this::open);
     }
 
     public void createAmulet(AdvancedModTransfer data) {
@@ -86,6 +87,21 @@ public class AmuletManager implements InitializableManager {
 
             i++;
         }
+    }
+
+    private void open(AdvancedModTransfer data) {
+        val previousName = data.readString();
+        val previousLocalizedName = data.readString();
+        val previousBuffs = data.readStringArray();
+
+        val name = data.readString();
+        val localizedName = data.readString();
+        val buffs = data.readStringArray();
+
+        new AmuletConfirmation()
+                .createView(previousName, previousLocalizedName, previousBuffs)
+                .createView(name, localizedName, buffs)
+                .open();
     }
 
 }

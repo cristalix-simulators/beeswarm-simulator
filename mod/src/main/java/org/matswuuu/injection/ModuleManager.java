@@ -27,10 +27,11 @@ import org.matswuuu.hud.ClickManager;
 import org.matswuuu.hud.HealthBarManager;
 import org.matswuuu.hud.HudManager;
 import org.matswuuu.hud.OverlayManager;
-import org.matswuuu.hud.amulet.AmuletConfirmation;
-import org.matswuuu.hud.bind.BindManager;
+import org.matswuuu.entity.amulet.AmuletConfirmation;
+import org.matswuuu.bind.BindManager;
 import org.matswuuu.hud.effects.EffectsManager;
 import org.matswuuu.hud.passiveabilities.PassiveAbilitiesManager;
+import org.matswuuu.hud.world.WorldSelectionManager;
 import org.matswuuu.inventory.InventoryManager;
 import org.matswuuu.invoice.InvoiceManager;
 import org.matswuuu.particle.field.FieldBoostManager;
@@ -103,6 +104,7 @@ public class ModuleManager {
                 new BlenderManager(),
                 new OverlayManager(),
                 new NotificationManager(),
+                new WorldSelectionManager(),
                 new HealthBarManager()
         );
     }
