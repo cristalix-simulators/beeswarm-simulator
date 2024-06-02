@@ -2,9 +2,9 @@
   {
     "name": "honey_speed",
     "texture": "honey_speed_pass",
-    "localizedName": "beeswarm.invoice.honeyspeed.localizedname",
+    "description": "beeswarm.invoice.honeyspeed.description",
     "category": "SUBSCRIPTION",
-    "description": "",
+    "invoiceDescription": "",
     "humanDescription": "",
     "prices": {
       "1": 449
@@ -15,9 +15,9 @@
   {
     "name": "double_pollen",
     "texture": "double_pollen_pass",
-    "localizedName": "beeswarm.invoice.doublepollen.localizedname",
+    "description": "beeswarm.invoice.doublepollen.description",
     "category": "SUBSCRIPTION",
-    "description": "",
+    "invoiceDescription": "",
     "humanDescription": "",
     "prices": {
       "1": 649
@@ -28,9 +28,9 @@
   {
     "name": "bear",
     "texture": "bear_bee",
-    "localizedName": "beeswarm.invoice.bear.localizedname",
+    "description": "beeswarm.invoice.bear.description",
     "category": "PET",
-    "description": "",
+    "invoiceDescription": "",
     "humanDescription": "",
     "prices": {
       "1": 899
@@ -41,9 +41,9 @@
   {
     "name": "royal_jelly",
     "texture": "royal_jelly",
-    "localizedName": "beeswarm.item.jelly.royaljelly.description",
+    "description": "beeswarm.item.jelly.royaljelly.description",
     "category": "GAME_ITEM",
-    "description": "",
+    "invoiceDescription": "",
     "humanDescription": "",
     "prices": {
       "1": 29,
@@ -55,9 +55,9 @@
   {
     "name": "ticket",
     "texture": "ticket",
-    "localizedName": "beeswarm.item.other.ticket.description",
+    "description": "beeswarm.item.other.ticket.description",
     "category": "GAME_ITEM",
-    "description": "",
+    "invoiceDescription": "",
     "humanDescription": "",
     "prices": {
       "1": 10,
@@ -70,9 +70,9 @@
   {
     "name": "magicbean",
     "texture": "magicbean",
-    "localizedName": "beeswarm.item.special.magicbean.magicbean.description",
+    "description": "beeswarm.item.special.magicbean.magicbean.description",
     "category": "GAME_ITEM",
-    "description": "",
+    "invoiceDescription": "",
     "humanDescription": "",
     "prices": {
       "1": 29,
@@ -84,9 +84,9 @@
   {
     "name": "night_bell",
     "texture": "night_bell",
-    "localizedName": "beeswarm.item.special.nightbell.nightbell.description",
+    "description": "beeswarm.item.special.nightbell.nightbell.description",
     "category": "GAME_ITEM",
-    "description": "",
+    "invoiceDescription": "",
     "humanDescription": "",
     "prices": {
       "1": 59,
@@ -97,10 +97,10 @@
   },
   {
     "name": "white_global_boost",
-    "texture": "booster1",
-    "localizedName": "beeswarm.invoice.booster.whiteglobalboost",
+    "texture": "booster3",
+    "description": "beeswarm.invoice.booster.whiteglobalboost",
     "category": "BOOSTER",
-    "description": "",
+    "invoiceDescription": "",
     "humanDescription": "",
     "prices": {
       "1": 199,
@@ -112,10 +112,10 @@
   },
   {
     "name": "white_local_boost",
-    "texture": "booster1",
-    "localizedName": "beeswarm.invoice.booster.whitelocalboost",
+    "texture": "booster3",
+    "description": "beeswarm.invoice.booster.whitelocalboost",
     "category": "BOOSTER",
-    "description": "",
+    "invoiceDescription": "",
     "humanDescription": "",
     "prices": {
       "1": 149,
@@ -128,9 +128,9 @@
   {
     "name": "red_global_boost",
     "texture": "booster2",
-    "localizedName": "beeswarm.invoice.booster.redglobalboost",
+    "description": "beeswarm.invoice.booster.redglobalboost",
     "category": "BOOSTER",
-    "description": "",
+    "invoiceDescription": "",
     "humanDescription": "",
     "prices": {
       "1": 199,
@@ -143,9 +143,9 @@
   {
     "name": "red_local_boost",
     "texture": "booster2",
-    "localizedName": "beeswarm.invoice.booster.redlocalboost",
+    "description": "beeswarm.invoice.booster.redlocalboost",
     "category": "BOOSTER",
-    "description": "",
+    "invoiceDescription": "",
     "humanDescription": "",
     "prices": {
       "1": 149,
@@ -157,10 +157,10 @@
   },
   {
     "name": "blue_global_boost",
-    "texture": "booster3",
-    "localizedName": "beeswarm.invoice.booster.blueglobalboost",
+    "texture": "booster1",
+    "description": "beeswarm.invoice.booster.blueglobalboost",
     "category": "BOOSTER",
-    "description": "",
+    "invoiceDescription": "",
     "humanDescription": "",
     "prices": {
       "1": 199,
@@ -172,10 +172,10 @@
   },
   {
     "name": "blue_local_boost",
-    "texture": "booster3",
-    "localizedName": "beeswarm.invoice.booster.bluelocalboost",
+    "texture": "booster1",
+    "description": "beeswarm.invoice.booster.bluelocalboost",
     "category": "BOOSTER",
-    "description": "",
+    "invoiceDescription": "",
     "humanDescription": "",
     "prices": {
       "1": 149,
@@ -188,9 +188,9 @@
   {
     "name": "honey",
     "texture": "\uE32C",
-    "localizedName": "beeswarm.invoice.honey.localizedname",
+    "description": "beeswarm.invoice.honey.description",
     "category": "GAME_CURRENCY",
-    "description": "",
+    "invoiceDescription": "",
     "humanDescription": "",
     "prices": {
       "10000": 169,

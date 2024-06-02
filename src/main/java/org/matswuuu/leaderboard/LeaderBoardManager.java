@@ -88,7 +88,8 @@ public final class LeaderBoardManager extends BukkitRunnable implements Initiali
                         for (val document : result) {
                             val uuid = UUID.fromString(document.get("id").toString());
                             val player = Bukkit.getOfflinePlayer(uuid);
-                            val value = Utils.formatNumber((double) document.get(key));
+                            val amount = (double) document.get(key);
+                            val value = Utils.formatNumber(amount);
 
                             board.addContent(player.getName(), value);
                         }

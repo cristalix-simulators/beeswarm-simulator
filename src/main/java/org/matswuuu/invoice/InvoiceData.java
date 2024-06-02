@@ -7,7 +7,7 @@ import java.util.Map;
 
 public record InvoiceData(String name,
                           String texture,
-                          String localizedName,
+                          String description,
                           TransactionCategory category,
                           Map<Integer, Integer> prices,
                           Map<Integer, Invoice> invoices,

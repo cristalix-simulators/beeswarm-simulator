@@ -116,7 +116,7 @@ public final class HiveManager implements InitializableManager {
             for (val user : userRepository.getOnlineUsers()) {
                 if (!user.isConverting()) continue;
 
-                val hasSubscription = user.getSubscriptions().contains("honey_speed");
+                val hasSubscription = user.getSubscriptions().containsKey("honey_speed");
                 for (val b : user.getBees().values())
                     if ((b != null) && (hasSubscription || random.nextBoolean())) convert(user, b);
             }

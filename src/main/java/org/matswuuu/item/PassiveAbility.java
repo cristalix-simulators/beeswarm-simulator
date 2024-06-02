@@ -7,25 +7,12 @@ import java.util.Map;
 
 public interface PassiveAbility {
 
-    String name = null;
-    String localizedName = null;
-    ItemStack texture = null;
-    Map<Stats, Double> buffs = null;
+    String getName();
 
-    default String getName() {
-        return name;
-    }
+    String getLocalizedName();
 
-    default String getLocalizedName() {
-        return localizedName;
-    }
+    ItemStack getTexture();
 
-    default ItemStack getTexture() {
-        return texture;
-    }
-
-    default Map<Stats, Double> getBuffs() {
-        return buffs;
-    }
+    Map<Stats, Double> getBuffs();
 
 }

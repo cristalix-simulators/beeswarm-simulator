@@ -102,7 +102,6 @@ public class UserRepository implements Manager {
         val amount = event.getAmount();
 
         switch (event.getCategory()) {
-            case SUBSCRIPTION -> user.getSubscriptions().add(name);
             case GAME_CURRENCY -> {
                 switch (name) {
                     case "honey" -> changeHoneyAmount(user, amount);

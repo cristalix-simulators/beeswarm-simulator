@@ -11,6 +11,7 @@ import org.matswuuu.bear.quest.Quest;
 import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.item.AbstractItem;
 import org.matswuuu.item.amulet.Amulet;
+import org.matswuuu.invoice.subscription.Subscription;
 import org.matswuuu.mob.enemymob.EnemyMob;
 import org.matswuuu.structures.blender.BlenderItem;
 import org.matswuuu.user.badge.Badge;
@@ -30,7 +31,7 @@ public final class User {
     Map<UUID, EnemyMob> mobs = new HashMap<>();
     Map<String, Pair<Integer, Quest>> quests = new LinkedHashMap<>();
     Map<String, Badge> badges = new HashMap<>();
-    Set<String> subscriptions = new HashSet<>();
+    Map<String, Subscription> subscriptions = new HashMap<>();
     UUID uuid;
 
     Map<Stats, Double> stats = new EnumMap<>(Stats.class);

@@ -19,14 +19,14 @@ public abstract class AbstractInvoiceElement extends CarvedRectangle {
 
     Button buyButton = new Button();
     Image image = new Image();
-    Text localizedNameText = new Text();
+    Text descriptionText = new Text();
 
     String name;
-    String localizedName;
+    String description;
 
-    protected AbstractInvoiceElement(String name, String texture, String localizedName) {
+    protected AbstractInvoiceElement(String name, String texture, String description) {
         this.name = name;
-        this.localizedName = localizedName;
+        this.description = description;
 
         buyButton.setSize(new V3(120, 40))
                 .setPos(new V3(-20, -20))
@@ -34,14 +34,14 @@ public abstract class AbstractInvoiceElement extends CarvedRectangle {
         buyButton.onLeftClick(e -> Enginex.getCurrentScreen().close());
 
         image.setTexture(texture).setSize(new V3(70, 70));
-        localizedNameText.setValue(localizedName)
+        descriptionText.setValue(description)
                 .setLineHeight(23)
                 .setAutoSkip(300)
                 .setSize(new V3(300, 70))
                 .setPos(new V3(30, 25));
 
         setColor(Palette.GREY_DARK.alpha(0.62));
-        addChild(buyButton, image, localizedNameText);
+        addChild(buyButton, image, descriptionText);
     }
 
 }

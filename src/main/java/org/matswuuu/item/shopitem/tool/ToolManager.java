@@ -85,7 +85,7 @@ public class ToolManager implements InitializableManager, JsonDeserializer<Tool>
         user.getEquipment().put(Equipment.TOOL, tool);
 
         val inventory = player.getInventory();
-        val itemStack = tool.getItemStack();
+        val itemStack = tool.getTexture();
 
         for (int i = 0; i < 9; i++)
             inventory.setItem(i, itemStack);

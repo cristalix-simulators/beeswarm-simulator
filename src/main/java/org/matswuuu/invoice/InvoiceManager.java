@@ -52,6 +52,7 @@ public final class InvoiceManager implements InitializableManager, JsonDeseriali
     }
 
     private void loadInvoiceMenu(User user, AdvancedModTransfer data) {
+        val subscriptions = user.getSubscriptions();
         val outData = new AdvancedModTransfer();
 
         for (val invoiceData : invoices.values()) {
@@ -61,9 +62,9 @@ public final class InvoiceManager implements InitializableManager, JsonDeseriali
                     .writeString(invoiceData.groupName())
                     .writeString(name)
                     .writeString(invoiceData.texture())
-                    .writeString(invoiceData.localizedName())
+                    .writeString(invoiceData.description())
                     .writeMap(invoiceData.prices())
-                    .writeBoolean(user.getSubscriptions().contains(name));
+                    .writeBoolean(subscriptions.containsKey(name));
         }
 
         outData.send("bss:load_invoice_menu", user);
@@ -77,7 +78,7 @@ public final class InvoiceManager implements InitializableManager, JsonDeseriali
                 if (invoiceData.category() != TransactionCategory.SUBSCRIPTION) continue;
 
                 val name = invoiceData.name();
-                outData.writeString(name).writeBoolean(user.getSubscriptions().contains(name));
+                outData.writeString(name).writeBoolean(user.getSubscriptions().containsKey(name));
             }
 
             outData.send("bss:update_invoice_menu", user);
@@ -118,10 +119,10 @@ public final class InvoiceManager implements InitializableManager, JsonDeseriali
         val jsonObject = json.getAsJsonObject();
         val name = jsonObject.get("name").getAsString();
         val texture = jsonObject.get("texture").getAsString();
-        val localizedName = jsonObject.get("localizedName").getAsString();
+        val description = jsonObject.get("description").getAsString();
         val category = TransactionCategory.valueOf(
                 jsonObject.get("category").getAsString());
-        val description = jsonObject.get("description").getAsString();
+        val invoiceDescription = jsonObject.get("invoiceDescription").getAsString();
         val humanDescription = jsonObject.get("humanDescription").getAsString();
         Map<Integer, Integer> prices = GsonUtility.getGsonMap(jsonObject.get("prices"),
                 new TypeToken<TreeMap<Integer, Integer>>(){}.getType());
@@ -134,14 +135,14 @@ public final class InvoiceManager implements InitializableManager, JsonDeseriali
                     .price(e.getValue())
                     .category(category)
                     .allowBonuses(true)
-                    .description(description)
+                    .description(invoiceDescription)
                     .humanDescription(humanDescription)
                     .build();
 
             invoices.put(e.getKey(), invoice);
         }
 
-        return new InvoiceData(name, texture, localizedName, category, prices,
+        return new InvoiceData(name, texture, description, category, prices,
                 invoices, groupType, groupName);
     }
 

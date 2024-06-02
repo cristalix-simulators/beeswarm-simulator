@@ -21,8 +21,8 @@ public class LargeInvoiceElement extends AbstractInvoiceElement {
     @NonFinal
     Map.Entry<Integer, Integer> selected;
 
-    public LargeInvoiceElement(String name, String texture, String localizedName, Map<Integer, Integer> prices) {
-        super(name, texture, localizedName);
+    public LargeInvoiceElement(String name, String texture, String description, Map<Integer, Integer> prices) {
+        super(name, texture, description);
 
         createAmountRectangles(prices);
 

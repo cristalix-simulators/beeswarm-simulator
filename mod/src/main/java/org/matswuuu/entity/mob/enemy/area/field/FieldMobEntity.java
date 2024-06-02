@@ -23,6 +23,12 @@ public class FieldMobEntity extends AreaMob {
         onEntityMove(e -> attackPlayer());
     }
 
+    @Override
+    public void createEntity() {
+        super.createEntity();
+        entity.scale(1.2, 1.2, 1.2);
+    }
+
     private void attackPlayer() {
         val loc = getEntityV3();
         val targetV3 = V3.playerPos;

@@ -41,6 +41,15 @@
   "whieboost": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/whieboost.png",
   "white_bean": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/white_bean.png",
   "yellow_bean": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/yellow_bean.png",
+  "army_ant": "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/army_ant.png",
+  "fire_ant": "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/fire_ant.png",
+  "flying_ant": "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/flying_ant.png",
+  "ladybug": "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/ladybug.png",
+  "mantis": "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/mantis.png",
+  "regular_ant": "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/regular_ant.png",
+  "rhino_beetle": "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/rhino_beetle.png",
+  "scorpion": "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/scorpion.png",
+  "snail": "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/snail.png",
   "ant_pass": "https://storage.c7x.dev/matswuuu/beeswarm/textures/item/ant_pass.png",
   "basic_egg": "https://storage.c7x.dev/matswuuu/beeswarm/textures/item/basic_egg.png",
   "blueberry": "https://storage.c7x.dev/matswuuu/beeswarm/textures/item/blueberry.png",
@@ -78,8 +87,11 @@
   "ticket": "https://storage.c7x.dev/matswuuu/beeswarm/textures/item/ticket.png",
   "treat": "https://storage.c7x.dev/matswuuu/beeswarm/textures/item/treat.png",
   "tropical_drink": "https://storage.c7x.dev/matswuuu/beeswarm/textures/item/tropical_drink.png",
+  "bear_bee": "https://storage.c7x.dev/matswuuu/beeswarm/textures/other/bear_bee.png",
   "booster1": "https://storage.c7x.dev/matswuuu/beeswarm/textures/other/booster1.png",
   "booster2": "https://storage.c7x.dev/matswuuu/beeswarm/textures/other/booster2.png",
   "booster3": "https://storage.c7x.dev/matswuuu/beeswarm/textures/other/booster3.png",
-  "booster_pack": "https://storage.c7x.dev/matswuuu/beeswarm/textures/other/booster_pack.png"
+  "booster_pack": "https://storage.c7x.dev/matswuuu/beeswarm/textures/other/booster_pack.png",
+  "double_pollen_pass": "https://storage.c7x.dev/matswuuu/beeswarm/textures/other/double_pollen_pass.png",
+  "honey_speed_pass": "https://storage.c7x.dev/matswuuu/beeswarm/textures/other/honey_speed_pass.png"
 }

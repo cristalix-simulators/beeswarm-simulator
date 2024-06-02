@@ -23,7 +23,7 @@ import java.util.Map;
 public abstract class AbstractShopItem extends AbstractItem {
 
     String shop;
-    ItemStack itemStack;
+    ItemStack texture;
     long price;
     Map<String, Integer> shopCost;
     Map<Stats, Double> buffs;
@@ -57,14 +57,14 @@ public abstract class AbstractShopItem extends AbstractItem {
         val nbt = new NBTTagCompound();
         nbt.setString("beeswarm", name);
 
-        this.itemStack = ItemModifier.modifier(new ItemStack(material))
+        this.texture = ItemModifier.modifier(new ItemStack(material))
                 .nbt(nbt)
                 .name(localizedName)
                 .lore(lore)
                 .addFlags(ItemFlag.values())
                 .get();
 
-        baseShopItemData = new BaseShopItemData(name, itemStack, price, shopCost);
+        baseShopItemData = new BaseShopItemData(name, texture, price, shopCost);
     }
 
 }

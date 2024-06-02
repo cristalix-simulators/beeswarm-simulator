@@ -10,6 +10,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.event.EventHandler;
+import org.matswuuu.event.user.UserEquipPassiveAbilityEvent;
+import org.matswuuu.event.user.UserRemovePassiveAbilityEvent;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.item.PassiveAbility;
 import org.matswuuu.user.Equipment;
@@ -43,7 +45,7 @@ public class ArmorManager implements Manager, JsonDeserializer<ArmorItem> {
 
         userRepository.changeStats(user, armor.getBuffs(), 1);
 
-        addPassive(user, armor);
+        new UserEquipPassiveAbilityEvent(user, armor).callEvent();
     }
 
     private void unequip(AbstractShopItem item, User user) {
@@ -56,13 +58,16 @@ public class ArmorManager implements Manager, JsonDeserializer<ArmorItem> {
 
         userRepository.changeStats(user, armor.getBuffs(), -1);
 
-        removePassive(user, armor);
+        new UserRemovePassiveAbilityEvent(user, armor).callEvent();
     }
 
-    public void addPassive(User user, PassiveAbility ability) {
-        val description = new ArrayList<String>();
-        for (val e : ability.getBuffs().entrySet())
-            description.add(I18n.of(e.getKey().getName(), e.getValue()));
+    @EventHandler
+    public void onUserEquipPassiveAbility(UserEquipPassiveAbilityEvent event) {
+        val user = event.getUser();
+        val ability = event.getPassiveAbility();
+        val description = ability.getBuffs().entrySet().stream()
+                .map(e -> I18n.of(e.getKey().getName(), e.getValue()))
+                .toList();
 
         new AdvancedModTransfer()
                 .writeString(ability.getName())
@@ -72,7 +77,11 @@ public class ArmorManager implements Manager, JsonDeserializer<ArmorItem> {
                 .send("bss:add_passive", user);
     }
 
-    public void removePassive(User user, PassiveAbility ability) {
+    @EventHandler
+    public void onUserRemovePassiveAbility(UserRemovePassiveAbilityEvent event) {
+        val user = event.getUser();
+        val ability = event.getPassiveAbility();
+
         new AdvancedModTransfer()
                 .writeString(ability.getName())
                 .send("bss:remove_passive", user);

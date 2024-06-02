@@ -10,6 +10,7 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.matswuuu.bear.quest.Quest;
 import org.matswuuu.event.item.UserEquipShopItemEvent;
+import org.matswuuu.event.user.UserEquipPassiveAbilityEvent;
 import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.item.ItemManager;
@@ -17,6 +18,7 @@ import org.matswuuu.item.amulet.Amulet;
 import org.matswuuu.item.amulet.AmuletManager;
 import org.matswuuu.item.base.egg.EggManager;
 import org.matswuuu.item.shopitem.AbstractShopItem;
+import org.matswuuu.invoice.subscription.Subscription;
 import org.matswuuu.mob.enemymob.EnemyMob;
 import org.matswuuu.mob.enemymob.EnemyMobManager;
 import org.matswuuu.structures.blender.BlenderItem;
@@ -28,7 +30,6 @@ import ru.cristalix.core.GlobalSerializers;
 
 import java.lang.reflect.Type;
 import java.util.Map;
-import java.util.Set;
 import java.util.UUID;
 
 @Singleton
@@ -67,8 +68,8 @@ public class UserSerializerManager implements Manager, JsonSerializer<User>, Jso
         jsonObject.add("blenderItem", GlobalSerializers.toJsonTree(user.getBlenderItem()));
 
         val subscriptions = new JsonArray();
-        for (val v : user.getSubscriptions())
-            subscriptions.add(v);
+        for (val k : user.getSubscriptions().keySet())
+            subscriptions.add(k);
         jsonObject.add("subscriptions", subscriptions);
 
         val equipment = new JsonArray();
@@ -84,7 +85,7 @@ public class UserSerializerManager implements Manager, JsonSerializer<User>, Jso
 
         val amulets = new JsonArray();
         for (val v : user.getAmulets().values())
-            amulets.add(GlobalSerializers.toJson(v));
+            amulets.add(GlobalSerializers.toJsonTree(v));
         jsonObject.add("amulets", amulets);
 
         val items = new JsonObject();
@@ -134,10 +135,14 @@ public class UserSerializerManager implements Manager, JsonSerializer<User>, Jso
         user.setSecondsPlayed(jsonObject.get("secondsPlayed").getAsLong());
         user.setBlenderItem(GlobalSerializers.fromJson(
                 jsonObject.get("blenderItem"), BlenderItem.class));
-        user.getSubscriptions().addAll(
-                GlobalSerializers.fromJson(jsonObject.get("subscriptions"),
-                        new TypeToken<Set<String>>(){}.getType())
-        );
+
+        val subscriptions = user.getSubscriptions();
+        for (val v : jsonObject.get("subscriptions").getAsJsonArray()) {
+            val subscription = GlobalSerializers.fromJson(v, Subscription.class);
+            new UserEquipPassiveAbilityEvent(user, subscription).callEvent();
+
+            subscriptions.put(subscription.getName(), subscription);
+        }
 
         for (val v : jsonObject.get("equipment").getAsJsonArray()) {
             val item = (AbstractShopItem) itemManager.getItem(v.getAsString());

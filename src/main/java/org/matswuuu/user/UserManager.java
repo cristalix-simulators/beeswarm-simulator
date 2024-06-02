@@ -143,7 +143,7 @@ public final class UserManager implements InitializableManager {
         val field = fieldManager.getField(fb);
         if (field == null) return;
 
-        val hasSubscription = user.getSubscriptions().contains("double_pollen");
+        val hasSubscription = user.getSubscriptions().containsKey("double_pollen");
         if (hasSubscription) collected *= 2;
 
         collected = multiplyCritical(user, collected);

@@ -6,8 +6,8 @@ import ru.cristalix.enginex.util.V3;
 
 public class MediumInvoiceElement extends AbstractInvoiceElement {
 
-    public MediumInvoiceElement(String name, String texture, String localizedName, int price, boolean state) {
-        super(name, texture, localizedName);
+    public MediumInvoiceElement(String name, String texture, String description, int price, boolean state) {
+        super(name, texture, description);
 
         setState(state);
 

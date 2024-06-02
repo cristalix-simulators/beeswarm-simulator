@@ -12,10 +12,12 @@ import net.md_5.bungee.api.chat.BaseComponent;
 import net.md_5.bungee.api.chat.HoverEvent;
 import net.md_5.bungee.api.chat.TranslatableComponent;
 import org.bukkit.Material;
+import org.bukkit.SkullType;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.player.PlayerChangedWorldEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.SkullMeta;
+import org.bukkit.material.MaterialData;
 import org.matswuuu.event.mob.EnemyMobKillUserEvent;
 import org.matswuuu.event.mob.UserDefeatEnemyMobEvent;
 import org.matswuuu.event.mob.UserEnemyMobDespawnEvent;
@@ -29,6 +31,7 @@ import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.Utils;
 import ru.cristalix.core.i18n.I18n;
+import ru.cristalix.core.item.ItemModifier;
 import ru.cristalix.wada.util.PlayerProfileUtil;
 
 import java.lang.reflect.InvocationTargetException;
@@ -47,6 +50,7 @@ public class AreaMobManager implements Manager {
     ItemManager itemManager;
     EnemyMobManager enemyMobManager;
 
+    @SuppressWarnings("deprecation")
     @EventHandler
     public void onUserEnemyMobSpawn(UserEnemyMobSpawnEvent event) {
         if (!(event.getMob() instanceof AreaMob mob)) return;
@@ -56,7 +60,11 @@ public class AreaMobManager implements Manager {
         val y = event.getY();
         val z = event.getZ();
 
-        val texture = new ItemStack(Material.SKULL);
+        var name = mob.getName();
+        name = name.substring(0, name.length() - 2);
+        val url = "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/" + name + ".png";
+
+        val texture = new ItemStack(Material.SKULL_ITEM, 1, (short) 1, (byte) SkullType.PLAYER.ordinal());
         val skullMeta = (SkullMeta) texture.getItemMeta();
         skullMeta.setPlayerProfile(PlayerProfileUtil.makeProfileWithSkin(url));
         texture.setItemMeta(skullMeta);

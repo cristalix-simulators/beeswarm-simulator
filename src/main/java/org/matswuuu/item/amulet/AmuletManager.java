@@ -12,6 +12,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
+import org.matswuuu.event.user.UserEquipPassiveAbilityEvent;
+import org.matswuuu.event.user.UserRemovePassiveAbilityEvent;
 import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.item.shopitem.armor.ArmorManager;
@@ -98,7 +100,7 @@ public final class AmuletManager implements InitializableManager, JsonDeserializ
         if (previousAmulet != null) {
             val buffs = previousAmulet.getBuffs();
             userRepository.changeStats(user, buffs, -1);
-            armorManager.removePassive(user, amulet);
+            new UserRemovePassiveAbilityEvent(user, previousAmulet).callEvent();
         }
 
         userRepository.changeStats(user, amulet.getBuffs(), 1);
@@ -113,7 +115,7 @@ public final class AmuletManager implements InitializableManager, JsonDeserializ
 
         MessageUtil.sendMessage(user, "beeswarm.amulet.playerquipedamulet");
 
-        armorManager.addPassive(user, amulet);
+        new UserEquipPassiveAbilityEvent(user, amulet).callEvent();
     }
 
     public Map<Stats, Double> deserializeBuffs(JsonElement json, int amount) {
