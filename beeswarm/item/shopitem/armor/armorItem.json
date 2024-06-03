@@ -296,9 +296,9 @@
     "capacity": 0
   },
   {
-    "name": "propellerhat",
-    "localizedName": "beeswarm.item.shopitem.armor.hat.propellerhat.localizedname",
-    "description": "beeswarm.item.shopitem.armor.hat.propellerhat.description",
+    "name": "ocelothat",
+    "localizedName": "beeswarm.item.shopitem.armor.hat.ocelothat.localizedname",
+    "description": "beeswarm.item.shopitem.armor.hat.ocelothat.description",
     "part": "HAT",
     "shop": "proshop",
     "price": 2500000,

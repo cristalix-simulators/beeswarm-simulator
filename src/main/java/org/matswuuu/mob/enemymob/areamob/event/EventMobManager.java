@@ -85,7 +85,6 @@ public class EventMobManager implements Manager {
                 .writeUUID(mob.getUuid())
                 .writeItem(texture)
                 .writeInt(mob.getMaxHealth())
-                .writeInt(mob.getDespawnRadius())
                 .writeDouble(mob.getSpeed())
                 .writeFloat(mob.getWidth())
                 .writeFloat(mob.getHeight())

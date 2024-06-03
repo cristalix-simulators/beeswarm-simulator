@@ -14,10 +14,10 @@ public final class BossMob extends AreaMob {
 
     ProbabilityMap<String> amulets;
 
-    public BossMob(String name, String localizedName, String description, int maxHealth, int damage, int despawnRadius,
-                   double speed, float width, float height, int battlePoints, int respawnCooldown, int honeyReward,
+    public BossMob(String name, String localizedName, String description, int maxHealth, int damage, double speed,
+                   float width, float height, int battlePoints, int respawnCooldown, int honeyReward,
                    ProbabilityMap<ItemReward> itemReward, boolean saveHealth, AxisAlignedBB area, ProbabilityMap<String> amulets) {
-        super(name, localizedName, description, maxHealth, damage, despawnRadius, speed, width, height, battlePoints,
+        super(name, localizedName, description, maxHealth, damage, speed, width, height, battlePoints,
                 respawnCooldown, honeyReward, itemReward, saveHealth, area);
         this.amulets = amulets;
     }

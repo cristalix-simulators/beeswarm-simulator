@@ -6,6 +6,7 @@ import dev.xdark.clientapi.inventory.EntityEquipmentSlot;
 import dev.xdark.clientapi.item.ItemStack;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
+import org.matswuuu.utils.consumer.QuadroConsumer;
 import org.matswuuu.utils.consumer.TriConsumer;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.util.V3;

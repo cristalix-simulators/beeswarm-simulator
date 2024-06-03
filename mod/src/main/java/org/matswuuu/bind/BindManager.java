@@ -63,7 +63,7 @@ public class BindManager implements InitializableManager {
 
         Enginex.registerEvent(KeyPress.class, event -> {
             val current = System.currentTimeMillis();
-            if (current - last < 3_000) return;
+            if (current - last < 1_500) return;
             last = current;
 
             val key = event.getKey();
@@ -86,7 +86,7 @@ public class BindManager implements InitializableManager {
             event.setCancelled(true);
 
             val current = System.currentTimeMillis();
-            if (current - last < 3_000) return;
+            if (current - last < 1_500) return;
             last = current;
 
             inventoryManager.openInventory();

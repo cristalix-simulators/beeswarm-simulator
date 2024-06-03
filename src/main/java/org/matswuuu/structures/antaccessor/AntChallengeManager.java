@@ -284,13 +284,11 @@ public class AntChallengeManager implements InitializableManager, JsonDeserializ
         val description = jsonObject.get("description").getAsString();
         val maxHealth = jsonObject.get("health").getAsInt();
         val damage = jsonObject.get("damage").getAsInt();
-        val despawnRadius = jsonObject.get("despawnRadius").getAsInt();
         val speed = jsonObject.get("speed").getAsDouble();
         val width = jsonObject.get("width").getAsFloat();
         val height = jsonObject.get("height").getAsFloat();
 
-        return new Ant(name, localizedName, description, maxHealth, damage, despawnRadius,
-                speed, width, height);
+        return new Ant(name, localizedName, description, maxHealth, damage, speed, width, height);
     }
 
     @RepeatingTask(period = 20)

@@ -76,7 +76,6 @@ public final class BossMobManager implements InitializableManager, MobDeserializ
         val saveHealth = jsonObject.get("saveHealth").getAsBoolean();
         val health = jsonObject.get("health").getAsInt();
         val damage = jsonObject.get("damage").getAsInt();
-        val despawnRadius = jsonObject.get("despawnRadius").getAsInt();
         val speed = jsonObject.get("speed").getAsDouble();
         val width = jsonObject.get("width").getAsFloat();
         val height = jsonObject.get("height").getAsFloat();
@@ -107,8 +106,8 @@ public final class BossMobManager implements InitializableManager, MobDeserializ
             amulets = amuletsBuilder.build();
         }
 
-        return new BossMob(name, localizedName, description, health, damage, despawnRadius,
-                speed, width, height, battlePoints, respawnCooldown, honeyReward, itemReward,
+        return new BossMob(name, localizedName, description, health, damage, speed,
+                width, height, battlePoints, respawnCooldown, honeyReward, itemReward,
                 saveHealth, area, amulets);
     }
 

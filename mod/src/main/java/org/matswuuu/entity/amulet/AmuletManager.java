@@ -1,4 +1,4 @@
-    package org.matswuuu.entity.amulet;
+package org.matswuuu.entity.amulet;
 
 import dev.xdark.clientapi.event.lifecycle.GameLoop;
 import lombok.AccessLevel;
@@ -10,6 +10,9 @@ import org.matswuuu.entity.EntityManager;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.utils.AdvancedModTransfer;
 import ru.cristalix.enginex.Enginex;
+import ru.cristalix.enginex.element.Button;
+import ru.cristalix.enginex.util.ButtonColor;
+import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.V3;
 
 import java.util.*;
@@ -44,20 +47,15 @@ public class AmuletManager implements InitializableManager {
     }
 
     private void move() {
-        val partialTicks = Enginex.getRenderPartialTicks();
-
         val player = Enginex.getPlayer();
         val prevX = player.getPrevX();
         val prevY = player.getPrevY();
         val prevZ = player.getPrevZ();
 
-        val playerX = player.getX();
-        val playerY = player.getY();
-        val playerZ = player.getZ();
-
-        val x = (playerX - prevX) * partialTicks + prevX;
-        val y = (playerY - prevY) * partialTicks + prevY;
-        val z = (playerZ - prevZ) * partialTicks + prevZ;
+        val partialTicks = Enginex.getRenderPartialTicks();
+        val x = (player.getX() - prevX) * partialTicks + prevX;
+        val y = (player.getY() - prevY) * partialTicks + prevY;
+        val z = (player.getZ() - prevZ) * partialTicks + prevZ;
 
         val totalYaw = player.getRotationYawHead();
         val prevYaw = player.getPrevRotationYawHead();
@@ -93,15 +91,35 @@ public class AmuletManager implements InitializableManager {
         val previousName = data.readString();
         val previousLocalizedName = data.readString();
         val previousBuffs = data.readStringArray();
-
         val name = data.readString();
         val localizedName = data.readString();
         val buffs = data.readStringArray();
 
-        new AmuletConfirmation()
-                .createView(previousName, previousLocalizedName, previousBuffs)
-                .createView(name, localizedName, buffs)
-                .open();
+        val screen = new AmuletConfirmation();
+
+        val keepOldButton = new Button("beeswarm.amulet.keepold", ButtonColor.RED)
+                .setPos(new V3(0, 60))
+                .setOriginAndAlign(Relative.BOTTOM);
+        keepOldButton.onLeftClick(e -> {
+            screen.close();
+            new AdvancedModTransfer().send("bss:amulet_decline");
+        });
+        screen.createView(previousName, previousLocalizedName, previousBuffs)
+                .setOriginAndAlign(Relative.LEFT)
+                .addChild(keepOldButton);
+
+        val equipNewButton = new Button("beeswarm.amulet.equipnew", ButtonColor.GREEN)
+                .setPos(new V3(0, 60))
+                .setOriginAndAlign(Relative.BOTTOM);
+        equipNewButton.onLeftClick(e -> {
+            screen.close();
+            new AdvancedModTransfer().send("bss:amulet_confirm");
+        });
+        screen.createView(name, localizedName, buffs)
+                .setOriginAndAlign(Relative.RIGHT)
+                .addChild(equipNewButton);
+
+        screen.open();
     }
 
 }

@@ -19,8 +19,8 @@ public class EventMob extends EnemyMob {
     V3 target;
 
     public EventMob(UUID uuid, double speed, ItemStack texture, float width, float height,
-                    V3 spawnLoc, int despawnRadius, int maxHealth, boolean gifted) {
-        super(uuid, null, speed, texture, width, height, spawnLoc.add(0, 3, 0), despawnRadius, maxHealth);
+                    V3 spawnLoc, int maxHealth, boolean gifted) {
+        super(uuid, null, speed, texture, width, height, spawnLoc.add(0, 3, 0), maxHealth);
         this.gifted = gifted;
 
         onCollisionStateChange((e, state) -> {

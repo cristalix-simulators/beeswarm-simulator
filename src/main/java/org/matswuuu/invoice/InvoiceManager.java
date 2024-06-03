@@ -9,12 +9,15 @@ import com.google.inject.Singleton;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import lombok.extern.slf4j.Slf4j;
 import lombok.val;
+import org.bukkit.event.EventHandler;
 import org.matswuuu.BeeSwarmPlugin;
 import org.matswuuu.event.invoice.UserDonateEvent;
 import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.user.User;
+import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.MessageUtil;
@@ -28,6 +31,7 @@ import ru.cristalix.core.network.ISocketClient;
 import java.lang.reflect.Type;
 import java.util.*;
 
+@Slf4j
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
@@ -37,6 +41,7 @@ public final class InvoiceManager implements InitializableManager, JsonDeseriali
     Map<String, InvoiceData> invoices = new LinkedHashMap<>();
     BeeSwarmPlugin beeSwarm;
     GsonManager gsonManager;
+    UserRepository userRepository;
 
     @Override
     public void initialize() {
@@ -111,6 +116,25 @@ public final class InvoiceManager implements InitializableManager, JsonDeseriali
 //
 //            new UserDonateEvent(user, invoiceData.name(), invoiceData.category(), amount).callEvent();
 //        }));
+    }
+
+    @EventHandler
+    public void onUserDonate(UserDonateEvent event) {
+        val user = event.getUser();
+        val name = event.getName();
+        val amount = event.getAmount();
+
+        log.info("{}({}) bought {}:{}",
+                user.getPlayer().getName(), user.getUuid(), name, amount);
+
+        switch (event.getCategory()) {
+            case GAME_CURRENCY -> {
+                switch (name) {
+                    case "honey" -> userRepository.changeHoneyAmount(user, amount);
+                }
+            }
+            case GAME_ITEM -> userRepository.changeItemAmount(user, name, amount);
+        }
     }
 
     @Override

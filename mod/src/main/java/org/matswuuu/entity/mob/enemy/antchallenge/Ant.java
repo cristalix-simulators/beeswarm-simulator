@@ -12,11 +12,12 @@ import java.util.UUID;
 public class Ant extends EnemyMob {
 
     public Ant(UUID uuid, double speed, ItemStack texture, float width, float height, V3 spawnLoc, int maxHealth) {
-        super(uuid, null, speed, texture, width, height, spawnLoc, 16, maxHealth);
+        super(uuid, null, speed, texture, width, height, spawnLoc, maxHealth);
 
         onEntityMove(e -> attack());
     }
 
+    @Override
     public void attack() {
         val loc = getEntityV3();
         val targetV3 = EntityUtil.getEntityV3(Enginex.getPlayer());

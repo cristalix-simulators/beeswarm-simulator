@@ -6,6 +6,7 @@ import com.google.inject.Singleton;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import lombok.extern.slf4j.Slf4j;
 import lombok.val;
 import org.matswuuu.bear.quest.Quest;
 import org.matswuuu.injection.GsonManager;
@@ -20,6 +21,7 @@ import org.matswuuu.utils.GsonUtility;
 import java.lang.reflect.Type;
 import java.util.*;
 
+@Slf4j
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
@@ -80,8 +82,10 @@ public final class BadgeManager implements InitializableManager, JsonSerializer<
         val name = data.readString();
         val userBadges = user.getBadges();
         val badge = userBadges.get(name);
-
         if (badge.getState() != Quest.State.COMPLETED) return;
+
+        log.info("{}({}) got reward for {}",
+                user.getPlayer().getName(), user.getUuid(), badge.getName());
 
         val nextBadge = nextBadge(badge);
         userBadges.replace(name, nextBadge);

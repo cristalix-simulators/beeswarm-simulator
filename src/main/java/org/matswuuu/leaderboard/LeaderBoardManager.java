@@ -10,6 +10,7 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
+import lombok.extern.slf4j.Slf4j;
 import lombok.val;
 import org.bson.Document;
 import org.bukkit.Bukkit;
@@ -27,6 +28,7 @@ import reactor.core.publisher.Mono;
 import ru.cristalix.core.database.FindOptions;
 import ru.cristalix.core.database.document.IDocument;
 import ru.cristalix.core.database.nosql.mongo.MongoDocument;
+import ru.cristalix.core.permissions.IPermissionService;
 import ru.cristalix.wada.Wada;
 import ru.cristalix.wada.module.board.IBoardModule;
 
@@ -35,12 +37,14 @@ import java.util.*;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
 
+@Slf4j
 @RepeatingTask(period = 20 * 60 * 60)
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
 public final class LeaderBoardManager extends BukkitRunnable implements InitializableManager {
 
+    IPermissionService permissionService = IPermissionService.get();
     IBoardModule boardModule = Wada.get().getBoardModule();
     Set<LeaderBoardData> boards = new HashSet<>();
     WorldManager worldManager;
@@ -79,23 +83,24 @@ public final class LeaderBoardManager extends BukkitRunnable implements Initiali
             board.clearContent();
 
             val publisher = collection.find()
-                    .limit(500)
-                    .sort(Sorts.descending(key));
+                    .sort(Sorts.descending(key))
+                    .limit(500);
 
             Flux.from(publisher)
                     .collectList()
                     .subscribe(result -> {
                         for (val document : result) {
                             val uuid = UUID.fromString(document.get("id").toString());
-                            val player = Bukkit.getOfflinePlayer(uuid);
                             val amount = (double) document.get(key);
                             val value = Utils.formatNumber(amount);
 
-                            board.addContent(player.getName(), value);
+                            permissionService.getPermissionContext(uuid).thenAccept(context ->
+                                    board.addContent(context.toDisplayName(), value));
                         }
-                    });
 
-            board.updateContent();
+                        board.updateContent();
+                        log.info("leaderboard '{}' updated", key);
+                    });
         }
     }
 

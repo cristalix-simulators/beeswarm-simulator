@@ -7,6 +7,7 @@ import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.matswuuu.entity.mob.enemy.area.AreaMob;
+import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.util.V3;
 
 import java.util.UUID;
@@ -16,11 +17,11 @@ import java.util.UUID;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class FieldMobEntity extends AreaMob {
 
-    public FieldMobEntity(UUID uuid, double speed, ItemStack texture, float width, float height, V3 spawnLoc,
-                          int despawnRadius, int maxHealth) {
-        super(uuid, null, speed, texture, width, height, spawnLoc, despawnRadius, maxHealth);
+    public FieldMobEntity(UUID uuid, double speed, ItemStack texture, float width, float height,
+                          V3 spawnLoc, int maxHealth) {
+        super(uuid, null, speed, texture, width, height, spawnLoc, maxHealth);
 
-        onEntityMove(e -> attackPlayer());
+        onEntityMove(e -> move());
     }
 
     @Override
@@ -29,18 +30,13 @@ public class FieldMobEntity extends AreaMob {
         entity.scale(1.2, 1.2, 1.2);
     }
 
-    private void attackPlayer() {
+    public void move() {
         val loc = getEntityV3();
         val targetV3 = V3.playerPos;
 
-        val yaw = getYaw(targetV3);
-        entity.setYaw(yaw);
-        entity.setRotationYawHead(yaw);
-
-        if (loc.squaredDistance(spawnLoc) > despawnRadius) {
-            visibilityStateChange(false);
-            return;
-        }
+        val targetYaw = getYaw(targetV3);
+        entity.setYaw(targetYaw);
+        entity.setRotationYawHead(targetYaw);
 
         if (loc.squaredDistance(targetV3) < 0.5) {
             attack();

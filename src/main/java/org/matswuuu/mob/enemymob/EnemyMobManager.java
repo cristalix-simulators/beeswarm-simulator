@@ -8,6 +8,7 @@ import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
+import lombok.extern.slf4j.Slf4j;
 import lombok.val;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.entity.Player;
@@ -33,6 +34,7 @@ import ru.cristalix.core.GlobalSerializers;
 import java.lang.reflect.Type;
 import java.util.*;
 
+@Slf4j
 @Singleton
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -110,6 +112,9 @@ public class EnemyMobManager implements InitializableManager, JsonSerializer<Ene
     public void onUserDefeatEnemyMob(UserDefeatEnemyMobEvent event) {
         val user = event.getUser();
         val mob = event.getMob();
+
+        log.info("{}({}) killed {}",
+                user.getPlayer().getName(), user.getUuid(), mob.getName());
 
         new AdvancedModTransfer()
                 .writeUUID(mob.getUuid())

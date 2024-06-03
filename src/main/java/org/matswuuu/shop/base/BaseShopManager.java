@@ -8,6 +8,7 @@ import com.google.inject.Singleton;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import lombok.extern.slf4j.Slf4j;
 import lombok.val;
 import net.minecraft.server.v1_12_R1.NBTTagCompound;
 import org.bukkit.Material;
@@ -33,6 +34,7 @@ import java.lang.reflect.Type;
 import java.util.*;
 import java.util.stream.Collectors;
 
+@Slf4j
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
@@ -185,6 +187,9 @@ public final class BaseShopManager implements InitializableManager, JsonDeserial
             userRepository.changeItemAmount(user, itemManager.getItem(e.getKey()), e.getValue());
 
         userRepository.changeItemAmount(user, item, 1);
+
+        log.info("{}({}) bought {}",
+                user.getPlayer().getName(), user.getUuid(), item.getName());
 
         if (item instanceof AbstractShopItem shopItem)
             new UserEquipShopItemEvent(user, shopItem).callEvent();

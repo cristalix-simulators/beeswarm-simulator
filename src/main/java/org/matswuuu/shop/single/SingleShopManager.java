@@ -5,6 +5,7 @@ import com.google.inject.Singleton;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import lombok.extern.slf4j.Slf4j;
 import lombok.val;
 import org.bukkit.event.EventHandler;
 import org.matswuuu.event.shop.single.UserBuySingleItemEvent;
@@ -19,6 +20,7 @@ import org.matswuuu.utils.AdvancedModTransfer;
 
 import java.util.*;
 
+@Slf4j
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
@@ -59,6 +61,9 @@ public final class SingleShopManager implements InitializableManager {
         val name = data.readString();
         val shop = shops.get(name);
         val amount = data.readInt();
+
+        log.info("{}({}) bought {}:{}",
+                user.getPlayer().getName(), user.getUuid(), shop, amount);
 
         new UserBuySingleItemEvent(user, shop, amount).callEvent();
     }

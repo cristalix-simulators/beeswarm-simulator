@@ -27,10 +27,10 @@ public abstract class EnemyMob extends AbstractMob {
     @NonFinal
     boolean alive;
 
-    public EnemyMob(String name, String localizedName, String description, int maxHealth, int damage, int despawnRadius,
-                    double speed, float width, float height, int battlePoints, int respawnCooldown, int honeyReward,
-                    ProbabilityMap<ItemReward> itemReward, boolean saveHealth) {
-        super(name, localizedName, description, despawnRadius, speed, width, height);
+    public EnemyMob(String name, String localizedName, String description, int maxHealth, int damage,
+                    double speed, float width, float height, int battlePoints, int respawnCooldown,
+                    int honeyReward, ProbabilityMap<ItemReward> itemReward, boolean saveHealth) {
+        super(name, localizedName, description, speed, width, height);
         this.maxHealth = maxHealth;
         this.health = maxHealth;
         this.damage = damage;

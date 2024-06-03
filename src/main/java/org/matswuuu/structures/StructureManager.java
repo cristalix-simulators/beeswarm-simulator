@@ -4,6 +4,7 @@ import com.google.inject.Inject;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import lombok.extern.slf4j.Slf4j;
 import lombok.val;
 import org.bukkit.entity.Player;
 import org.matswuuu.injection.GuiceInjector;
@@ -18,6 +19,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
+@Slf4j
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
@@ -76,6 +78,9 @@ public class StructureManager implements InitializableManager {
             MessageUtil.sendMessage(user, "beeswarm.command.cooldown");
             return;
         }
+
+        log.info("{}({}) user pressed structure {}",
+                player.getName(), user.getUuid(), structure.getId());
 
         val executor = executors.get(structure.getClass());
         val success = executor.execute(user, structure);

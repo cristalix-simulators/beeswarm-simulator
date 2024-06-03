@@ -20,7 +20,7 @@ public final class BeeSwarmPlugin extends JavaPlugin {
         realmInfo.setStatus(RealmStatus.WAITING_FOR_PLAYERS);
         realmInfo.setReadableName("BSS");
         realmInfo.setGroupName("bss");
-        realmInfo.setMaxPlayers(10);
+        realmInfo.setMaxPlayers(50);
 
         val coreApi = CoreApi.get();
         val server = this.getServer();
@@ -31,7 +31,5 @@ public final class BeeSwarmPlugin extends JavaPlugin {
 
         new GuiceInjector(this).inject();
     }
-
-    // todo: log system, cooldown system (client)
 
 }

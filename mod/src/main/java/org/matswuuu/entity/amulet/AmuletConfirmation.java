@@ -21,30 +21,38 @@ public class AmuletConfirmation extends GuiScreen {
     Container container = new Container();
 
     public AmuletConfirmation() {
-        container.setSize(new V3(700, 700))
+        container.setSize(new V3(740, 700))
                 .setOriginAndAlign(Relative.CENTER);
+
+        addChild(container);
     }
 
-    public AmuletConfirmation createView(String name, String localizedName, String[] buffs) {
+    public AbstractElement createView(String name, String localizedName, String[] buffs) {
         val label = new Text(localizedName)
-                .setPos(new V3(0, 20))
+                .setLineHeight(22)
+                .setAutoSkip(240)
+                .setScale(new V3(1.3, 1.3))
+                .setPos(new V3(0, 40))
                 .setOriginAndAlign(Relative.TOP);
 
         val amulet = new Image(name)
-                .setSize(new V3(250, 250))
+                .setSize(new V3(225, 225))
+                .setPos(new V3(0, -20))
                 .setOriginAndAlign(Relative.CENTER);
 
         val description = new Text(buffs)
-                .setPos(new V3(0, 20))
-                .setOriginAndAlign(Relative.BOTTOM);
+                .setLineHeight(22)
+                .setAutoSkip(240)
+                .setPos(new V3(30, 155))
+                .setOriginAndAlign(Relative.LEFT);
 
         val view = new CarvedRectangle()
                 .setColor(Palette.GREY_DARK.alpha(0.62))
-                .setSize(new V3(300, 400))
+                .setSize(new V3(300, 470))
                 .addChild(label, amulet, description);
 
-        addChild(view);
-        return this;
+        container.addChild(view);
+        return view;
     }
 
     @Override

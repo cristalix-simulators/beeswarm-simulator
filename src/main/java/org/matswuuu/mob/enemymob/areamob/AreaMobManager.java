@@ -78,7 +78,6 @@ public class AreaMobManager implements Manager {
                 .writeInt(y)
                 .writeInt(z)
                 .writeInt(mob.getMaxHealth())
-                .writeInt(mob.getDespawnRadius())
                 .writeDouble(mob.getSpeed())
                 .writeFloat(mob.getWidth())
                 .writeFloat(mob.getHeight())

@@ -9,8 +9,8 @@ import java.util.UUID;
 public class AreaMob extends EnemyMob {
 
     public AreaMob(UUID uuid, String world, double speed, ItemStack texture, float width, float height,
-                   V3 spawnLoc, int despawnRadius, int maxHealth) {
-        super(uuid, world, speed, texture, width, height, spawnLoc, despawnRadius, maxHealth);
+                   V3 spawnLoc, int maxHealth) {
+        super(uuid, world, speed, texture, width, height, spawnLoc, maxHealth);
     }
 
 }

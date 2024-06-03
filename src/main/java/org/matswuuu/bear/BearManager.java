@@ -33,7 +33,6 @@ import java.util.function.Consumer;
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
 public class BearManager implements InitializableManager, JsonDeserializer<Bear> {
 
-    Map<String, AbstractBear> bears = new HashMap<>();
     GsonManager gsonManager;
     WorldManager worldManager;
     QuestManager questManager;
@@ -48,8 +47,6 @@ public class BearManager implements InitializableManager, JsonDeserializer<Bear>
     }
 
     public void addBear(AbstractBear bear, Consumer<Player> onClick) {
-        bears.put(bear.getName(), bear);
-
         val npc = createNpc(bear);
         npc.setOnPlayerRightClick(onClick);
     }

@@ -95,20 +95,4 @@ public class UserRepository implements Manager {
         player.setVelocity(vector);
     }
 
-    @EventHandler
-    public void onUserDonate(UserDonateEvent event) {
-        val user = event.getUser();
-        val name = event.getName();
-        val amount = event.getAmount();
-
-        switch (event.getCategory()) {
-            case GAME_CURRENCY -> {
-                switch (name) {
-                    case "honey" -> changeHoneyAmount(user, amount);
-                }
-            }
-            case GAME_ITEM -> changeItemAmount(user, name, amount);
-        }
-    }
-
 }

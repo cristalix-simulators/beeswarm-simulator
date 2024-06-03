@@ -62,6 +62,8 @@
   "beeswarm.sprinkler.tooclose": "§cСлишком близко!",
   "beeswarm.boostitem.parallelusage": "§cВы не можете применить данные предметы одновременно!",
   "beeswarm.amulet.playerquipedamulet": "§aВы экипировали новый амулет!",
+  "beeswarm.amulet.keepold": "Оставить старый",
+  "beeswarm.amulet.equipnew": "Экипировать новый",
   "beeswarm.hive.stopconvert": "§cКонвертация прекращена.",
 
   "beeswarm.world.start.localizedname": "Начальная локация",
@@ -569,7 +571,6 @@
   "beeswarm.invoice.bear.description": "",
   "beeswarm.invoice.honeyspeed.description": "Позволяет Вашим пчелам конвертировать пыльцу в 2 раза быстрее!\n§cДействует до конца текущего сезона.",
   "beeswarm.invoice.doublepollen.description": "Удваивает всю собираемую Вами и Вашими пчелами пыльцу!\n§cДействует до конца текущего сезона.",
-  "beeswarm.invoice.honey.description": "Используется для покупки различных предмтов.",
   "beeswarm.invoice.honey.description": "Используется для покупки различных предмтов.",
   "beeswarm.invoice.honey.localizedname": "Используется для покупки различных предмтов.",
 

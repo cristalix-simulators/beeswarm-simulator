@@ -234,6 +234,9 @@ public final class UserManager implements InitializableManager {
 
         honey *= stats.get(Stats.HONEY_PER_POLLEN);
 
+        log.info("{}({}) collected pollen {}, honey {}",
+                user.getPlayer().getName(), user.getUuid(), pollen, honey);
+
         userRepository.changeHoneyAmount(user, honey);
         userRepository.changePollenAmount(user, pollen);
     }

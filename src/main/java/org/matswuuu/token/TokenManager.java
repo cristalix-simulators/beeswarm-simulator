@@ -5,6 +5,7 @@ import com.google.inject.Singleton;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import lombok.extern.slf4j.Slf4j;
 import lombok.val;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
@@ -23,6 +24,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
+@Slf4j
 @RepeatingTask(period = 1)
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -86,7 +88,11 @@ public final class TokenManager extends BukkitRunnable implements Manager {
 
     @EventHandler
     public void onUserCollectsToken(UserCollectTokenEvent event) {
+        val user = event.getUser();
         val token = event.getToken();
+
+        log.info("{}({}) collected token {}",
+                user.getPlayer().getName(), user.getUuid(), token.getName());
 
         active.remove(token);
         if (token instanceof PublicToken publicToken) publicToken.remove();

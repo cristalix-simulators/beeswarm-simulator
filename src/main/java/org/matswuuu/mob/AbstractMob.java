@@ -16,7 +16,6 @@ public abstract class AbstractMob {
     String name;
     String localizedName;
     String description;
-    int despawnRadius;
     double speed;
     float width;
     float height;

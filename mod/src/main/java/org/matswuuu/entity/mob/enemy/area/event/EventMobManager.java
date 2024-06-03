@@ -32,7 +32,6 @@ public class EventMobManager implements InitializableManager {
         val uuid = data.readUUID();
         val texture = data.readItem();
         val maxHealth = data.readInt();
-        val despawnRadius = data.readInt();
         val speed = data.readDouble();
         val width = data.readFloat();
         val height = data.readFloat();
@@ -41,8 +40,7 @@ public class EventMobManager implements InitializableManager {
         val z = data.readInt();
         val gifted = data.readBoolean();
 
-        val mob = new EventMob(uuid, speed, texture, width, height, new V3(x, y, z),
-                despawnRadius, maxHealth, gifted);
+        val mob = new EventMob(uuid, speed, texture, width, height, new V3(x, y, z), maxHealth, gifted);
         mob.onVisibilityStateChange((e, state) -> {
             if (state) mob.createEntity();
             else mob.removeEntity();

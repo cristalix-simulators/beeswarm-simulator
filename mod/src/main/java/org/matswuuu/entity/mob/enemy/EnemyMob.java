@@ -21,7 +21,6 @@ import java.util.UUID;
 public abstract class EnemyMob extends AbstractEntity {
 
     final V3 spawnLoc;
-    final int despawnRadius;
     final int maxHealth;
 
     int health;
@@ -30,10 +29,9 @@ public abstract class EnemyMob extends AbstractEntity {
     boolean isThirdPerson;
 
     public EnemyMob(UUID uuid, String world, double speed, ItemStack texture, float width, float height,
-                    V3 spawnLoc, int despawnRadius, int maxHealth) {
+                    V3 spawnLoc, int maxHealth) {
         super(uuid, world, speed, texture, width, height);
         this.spawnLoc = spawnLoc;
-        this.despawnRadius = (int) Math.pow(despawnRadius, 2);
         this.maxHealth = maxHealth;
         this.health = maxHealth;
 

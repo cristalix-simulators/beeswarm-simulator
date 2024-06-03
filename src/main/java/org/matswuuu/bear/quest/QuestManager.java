@@ -8,6 +8,7 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import lombok.extern.slf4j.Slf4j;
 import lombok.val;
 import org.bukkit.entity.Player;
 import org.matswuuu.bear.AbstractBear;
@@ -29,6 +30,7 @@ import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.Map;
 
+@Slf4j
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
@@ -69,6 +71,9 @@ public class QuestManager implements Manager, JsonSerializer<Quest>, JsonDeseria
     public void startQuest(User user, AbstractBear bear, Quest quest) {
         if (quest == endQuest) return;
 
+        log.info("{}({}) started new quest {}",
+                user.getPlayer().getName(), user.getUuid(), quest.getName());
+
         dialogModule.dialogBuilder()
                 .title(quest.getName())
                 .focused(true)
@@ -93,6 +98,9 @@ public class QuestManager implements Manager, JsonSerializer<Quest>, JsonDeseria
     }
 
     public void endQuest(User user, AbstractBear bear, Quest quest) {
+        log.info("{}({}) ended quest {}",
+                user.getPlayer().getName(), user.getUuid(), quest.getName());
+
         userRepository.changeHoneyAmount(user, quest.getHoneyReward());
         for (val e : quest.getItemReward().entrySet())
             userRepository.changeItemAmount(user, itemManager.getItem(e.getKey()), e.getValue());

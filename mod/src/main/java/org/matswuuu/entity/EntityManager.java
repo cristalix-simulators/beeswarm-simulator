@@ -1,10 +1,10 @@
 package org.matswuuu.entity;
 
-import lombok.AccessLevel;
-import lombok.Getter;
-import lombok.RequiredArgsConstructor;
+import dev.xdark.clientapi.event.lifecycle.GameLoop;
+import dev.xdark.clientapi.event.lifecycle.GameTickPre;
+import lombok.*;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
+import lombok.experimental.NonFinal;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.structure.WorldsManager;
 import ru.cristalix.enginex.Enginex;
@@ -22,9 +22,16 @@ public class EntityManager implements InitializableManager {
     Map<UUID, AbstractEntity> entities = new HashMap<>();
     WorldsManager worldsManager;
 
+    @NonFinal
+    long last;
+
     @Override
     public void initialize() {
-        Enginex.getClientApi().syncExecutorService().scheduleAtFixedRate(() -> {
+        Enginex.registerEvent(GameLoop.class, (event) -> {
+            val current = System.currentTimeMillis();
+            if (current - last < 5) return;
+            last = current;
+
             val worldName = worldsManager.getWorldName();
             for (val e : new HashSet<>(entities.values())) {
                 val entityWorld = e.getWorld();
@@ -42,7 +49,7 @@ public class EntityManager implements InitializableManager {
                 if (!wasIntersected && intersectsPlayer) e.collisionStateChange(true);
                 else if (wasIntersected && !intersectsPlayer) e.collisionStateChange(false);
             }
-        }, 0, 5, TimeUnit.MILLISECONDS);
+        });
 
         worldsManager.onWorldChanges((previousWorldName, currentWorldName) -> {
             for (val e : new HashSet<>(entities.values()))
