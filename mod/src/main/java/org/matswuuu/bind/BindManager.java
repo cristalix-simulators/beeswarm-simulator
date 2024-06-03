@@ -46,6 +46,9 @@ public class BindManager implements InitializableManager {
     BadgeManager badgeManager;
     QuestManager questManager;
 
+    @NonFinal
+    long last;
+
     @Override
     public void initialize() {
         Overlay.add(layout);
@@ -59,6 +62,10 @@ public class BindManager implements InitializableManager {
                 Utils.sendCommand("placesprinkler"));
 
         Enginex.registerEvent(KeyPress.class, event -> {
+            val current = System.currentTimeMillis();
+            if (current - last < 3_000) return;
+            last = current;
+
             val key = event.getKey();
 
             if (key == Keyboard.KEY_B) {
@@ -76,8 +83,12 @@ public class BindManager implements InitializableManager {
         Enginex.registerEvent(ScreenDisplay.class, event -> {
             if (!(event.getScreen() instanceof InventorySurvivalScreen) ||
                     Enginex.getPlayer().isCreative()) return;
-
             event.setCancelled(true);
+
+            val current = System.currentTimeMillis();
+            if (current - last < 3_000) return;
+            last = current;
+
             inventoryManager.openInventory();
         });
     }
