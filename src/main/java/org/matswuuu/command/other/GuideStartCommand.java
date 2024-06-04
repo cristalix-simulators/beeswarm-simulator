@@ -28,7 +28,7 @@ public final class GuideStartCommand extends AbstractCommand {
     public boolean execute(CommandSender sender, String[] args) {
         if (!(sender instanceof Player player)) return false;
 
-        guideManager.start(player);
+        guideManager.start(player, 0);
 
         return false;
     }

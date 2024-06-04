@@ -14,7 +14,7 @@ import ru.cristalix.enginex.Enginex;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class BeeSwarmMod extends JavaMod {
 
-    boolean guideEnabled;
+//    boolean guideEnabled;
 
     @Override
     public void onLoad() {}
@@ -30,8 +30,8 @@ public class BeeSwarmMod extends JavaMod {
         moduleManager.loadModules();
         moduleManager.initializeModules();
 
-        AdvancedModTransfer.registerChannel("bss:guide", data ->
-                guideEnabled = data.readBoolean());
+//        AdvancedModTransfer.registerChannel("bss:guide", data ->
+//                guideEnabled = data.readBoolean());
 
         new AdvancedModTransfer().send("bss:loaded");
     }

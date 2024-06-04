@@ -2,6 +2,7 @@ package org.matswuuu.user.database;
 
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
+import com.mongodb.client.model.Filters;
 import com.mongodb.reactivestreams.client.MongoCollection;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -24,6 +25,7 @@ import org.matswuuu.user.User;
 import org.matswuuu.utils.AdvancedModTransfer;
 import ru.cristalix.core.data.PlayerDataService;
 import ru.cristalix.core.database.nosql.mongo.MongoDatabase;
+import ru.cristalix.core.database.nosql.mongo.MongoDocument;
 import ru.cristalix.core.i18n.I18n;
 
 import java.io.IOException;
@@ -47,7 +49,8 @@ public class MongoManager implements InitializableManager {
     public void initialize() {
         mongoDatabase = new MongoDatabase();
         connect();
-//        mongoDatabase.deleteCollection("BSS_data");
+        mongoDatabase.deleteCollection("BSS_data");
+//        mongoDatabase.deleteFirst("BSS_data", new MongoDocument().put("id", "b05e4b16-2b9c-11ee-8a22-a620890c036c"));
         playerDataService = new PlayerDataService(mongoDatabase, "BSS");
     }
 

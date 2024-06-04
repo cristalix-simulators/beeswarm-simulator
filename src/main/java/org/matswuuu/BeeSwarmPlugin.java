@@ -22,10 +22,6 @@ public final class BeeSwarmPlugin extends JavaPlugin {
         realmInfo.setGroupName("bss");
         realmInfo.setMaxPlayers(50);
 
-        val coreApi = CoreApi.get();
-        val server = this.getServer();
-        coreApi.registerService(ITideService.class, new BukkitTideService(this, server));
-
         val wada = Wada.initialize(this);
         wada.getModLoader().loadModsFromFolder(true);
 

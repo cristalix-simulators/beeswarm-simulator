@@ -4,20 +4,40 @@ import com.google.inject.AbstractModule;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import lombok.val;
+import org.bukkit.Server;
 import org.matswuuu.BeeSwarmPlugin;
+import ru.cristalix.core.CoreApi;
+import ru.cristalix.core.IService;
+import ru.cristalix.core.tide.BukkitTideService;
+import ru.cristalix.core.tide.ITideService;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@AllArgsConstructor
 public class Module extends AbstractModule {
 
     BeeSwarmPlugin beeSwarm;
     GuiceInjector injector;
+    CoreApi coreApi = CoreApi.get();
+    Server server;
+
+    public Module(BeeSwarmPlugin beeSwarm, GuiceInjector injector) {
+        this.beeSwarm = beeSwarm;
+        this.injector = injector;
+        this.server = beeSwarm.getServer();
+    }
 
     @Override
     protected void configure() {
         bind(BeeSwarmPlugin.class).toInstance(beeSwarm);
         bind(GuiceInjector.class).toInstance(injector);
         bind(GsonManager.class).toInstance(new GsonManager());
+
+        registerCoreService(ITideService.class, new BukkitTideService(beeSwarm, server));
+    }
+
+    private <T extends IService> void registerCoreService(Class<T> clazz, T service) {
+        coreApi.registerService(clazz, service);
+        bind(clazz).toInstance(service);
     }
 
 }

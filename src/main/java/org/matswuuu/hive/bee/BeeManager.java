@@ -12,6 +12,7 @@ import org.matswuuu.hive.bee.ability.AbstractAbility;
 import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.item.base.treat.Treat;
+import org.matswuuu.shop.single.hiveslot.HiveSlotSingleShopManager;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import org.matswuuu.user.UserManager;
@@ -82,24 +83,16 @@ public final class BeeManager extends BukkitRunnable implements InitializableMan
                     .send("bss:remove_bee", user);
 
         bees.put(index, bee);
-        createEntity(user, index, bee);
 
-        return bee;
-    }
-
-    private void createEntity(User user, int index, Bee bee) {
         val texture = Utils.getTexturedItemStack(bee.getName());
-
         new AdvancedModTransfer()
                 .writeUUID(bee.getUuid())
                 .writeInt(index)
                 .writeInt(bee.getDamage())
                 .writeItem(texture)
                 .send("bss:create_bee", user);
-    }
 
-    public Bee getBee(User user, int index) {
-        return user.getBees().get(index);
+        return bee;
     }
 
     public Bee getBee(User user, String name) {

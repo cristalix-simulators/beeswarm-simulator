@@ -14,6 +14,7 @@ import org.matswuuu.hive.bee.ability.AbstractAbility;
 import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.user.Stats;
+import org.matswuuu.user.User;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.GsonUtility;
 
@@ -32,11 +33,10 @@ public class BeeGlossaryManager implements InitializableManager {
 
     @Override
     public void initialize() {
-        AdvancedModTransfer.registerPlayerChannel("bss:request_bee_glos", this::loadGlossary);
         AdvancedModTransfer.registerPlayerChannel("bss:request_ability", this::loadAbility);
     }
 
-    private void loadGlossary(Player player, AdvancedModTransfer data) {
+    public void loadGlossary(Player player) {
         val outData = new AdvancedModTransfer();
 
         val beeTypes = beeManager.getBeeTypes().values().stream()

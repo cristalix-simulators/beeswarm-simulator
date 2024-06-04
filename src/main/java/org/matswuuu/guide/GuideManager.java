@@ -11,6 +11,7 @@ import lombok.experimental.NonFinal;
 import lombok.val;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.player.PlayerJoinEvent;
 import org.matswuuu.event.user.UserJoinEvent;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.event.item.UserEquipShopItemEvent;
@@ -33,55 +34,27 @@ import java.util.*;
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
 public class GuideManager implements InitializableManager {
 
-    Set<UUID> active = new HashSet<>();
-    List<PathArrow> paths = new ArrayList<>();
-    IDialogModule dialogModule = Wada.get().getDialogModule();
-
+    Map<Integer, GuideNPC> npcs = new HashMap<>();
     WorldManager worldManager;
-    ItemManager itemManager;
-
-    @NonFinal
-    List<String> kitStart;
-    @NonFinal
-    PathArrow firstNpcPath;
 
     @Override
     public void initialize() {
-        val json = GsonUtility.readJsonObject("guide.json");
-        kitStart = GsonUtility.getGsonList(json.get("kitStart"),
-                new TypeToken<List<String>>(){}.getType());
+        for (val j : GsonUtility.readJsonArray("guide.json"))
+            createNpc(j);
 
-        firstNpcPath = createPath(json.get("firstNpcLocation"));
-        val hivePath = createPath(json.get("hiveLocation"));
-
-        val beekeeperNpc = createNpc(json.get("beekeeperNPC"));
-        beekeeperNpc.setOnPlayerRightClick(p -> {
-            firstNpcPath.remove(p);
-            User user = p.getBungeePlayer();
-
-            val items = user.getItems();
-            for (val i : kitStart) {
-                val item = (AbstractShopItem) itemManager.getItem(i);
-
-                items.put(item, 1);
-                new UserEquipShopItemEvent(user, item).callEvent();
-            }
-
-            hivePath.send(p);
-        });
-
-
-        val hiveNpc = createNpc(json.get("hiveNpc"));
-        hiveNpc.setOnPlayerRightClick(hivePath::remove);
+        val npc = npcs.get(0).npc();
+        npc.setOnPlayerRightClick(p -> sendNextPath(p, 0));
+        npc.setOnPlayerLeftClick(p -> sendNextPath(p, 0));
     }
 
-    private IFlexibleNPC createNpc(JsonElement jsonElement) {
+    private void createNpc(JsonElement jsonElement) {
         val jsonObject = jsonElement.getAsJsonObject();
+        val name = jsonObject.get("name").getAsString();
         val localizedName = jsonObject.get("localizedName").getAsString();
-        val location = worldManager.getLocation(jsonObject.get("location"));
         List<String> dialogues = GsonUtility.getGsonList(jsonObject.get("dialogues"),
                 new TypeToken<List<String>>(){}.getType());
 
+        val dialogModule = Wada.get().getDialogModule();
         val dialogBuilder = dialogModule.dialogBuilder()
                 .title(localizedName)
                 .focused(true)
@@ -89,51 +62,61 @@ public class GuideManager implements InitializableManager {
                 .closeOnEsc(true)
                 .addDialog(dialogues.getFirst());
         dialogues.removeFirst();
-
         for (val v : dialogues)
             dialogBuilder.addDialogAfterClick(v);
-
         val dialog = dialogBuilder.build();
+
+        val location = worldManager.getLocation(name);
+        val index = npcs.size();
 
         val npcModule = Wada.get().getFlexibleNPCManager();
         val npc = npcModule.npcBuilder()
                 .name(localizedName)
                 .location(location)
-                .onPlayerInteract((p, i) -> dialog.send(p))
+                .onPlayerInteract((p, _) -> {
+                    User user = p.getBungeePlayer();
+                    if (index == user.getGuideIndex()) dialog.send(p);
+                })
                 .build();
         npcModule.addNpc(npc);
 
-        return npc;
+        val path = new PathArrow(location, Color.YELLOW);
+
+        npcs.put(index, new GuideNPC(npc, path));
     }
 
-    private PathArrow createPath(JsonElement json) {
-        val location = worldManager.getLocation(json);
-        return new PathArrow(location, Color.YELLOW);
+    public void sendNextPath(Player player, int number) {
+        System.out.println(number);
+        User user = player.getBungeePlayer();
+        val index = user.getGuideIndex();
+        System.out.println(index);
+        if ((index == -1) || (index != number)) return;
+
+        npcs.get(index).path().remove(player);
+
+        val nextIndex = index + 1;
+        val next = npcs.get(nextIndex);
+        user.setGuideIndex(next == null ? -1 : nextIndex);
+        if (next != null) next.path().send(player);
     }
 
-    public void start(Player player) {
-        active.add(player.getUniqueId());
+    public void start(Player player, int index) {
+        npcs.get(index).path().send(player);
 
-        new AdvancedModTransfer()
-                .writeBoolean(true)
-                .send("bss:guide");
-
-        firstNpcPath.send(player);
+        for (val npc : npcs.values())
+            npc.npc().addWhoCanView(player);
     }
 
     @EventHandler
     public void onUserJoin(UserJoinEvent event) {
         val user = event.getUser();
+        val player = user.getPlayer();
+        val index = user.getGuideIndex();
 
-        val items = user.getItems();
-        for (val i : kitStart) {
-            val item = (AbstractShopItem) itemManager.getItem(i);
-
-            items.put(item, 1);
-            new UserEquipShopItemEvent(user, item).callEvent();
-        }
-
-        start(user.getPlayer());
+        if (index == -1)
+            for (val v : npcs.values())
+                v.npc().removeWhoCanView(player);
+        else start(player, index);
     }
 
 }

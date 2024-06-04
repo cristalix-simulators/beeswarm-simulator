@@ -86,9 +86,7 @@ public class InvoiceManager implements InitializableManager {
 
     public void open() {
         Utils.openWaitingScreen();
-
-        val channel = invoices.isEmpty() ? "bss:request_invoice" : "bss:urequest_invoice";
-        new AdvancedModTransfer().send(channel);
+        Utils.sendCommand("donate", invoices.isEmpty());
     }
 
 }

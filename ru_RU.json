@@ -532,6 +532,7 @@
   "beeswarm.structure.answer.start": "Начать",
   "beeswarm.structure.answer.use": "Использовать",
   "beeswarm.structure.answer.open": "Открыть",
+  "beeswarm.structure.press": "Нажмите §lB §rдля открытия",
   "beeswarm.structure.antaccessor.localizedname": "Испытание с муравьями",
   "beeswarm.structure.antaccessor.information": "",
   "beeswarm.structure.antaccessor.dialogue": "",
@@ -581,8 +582,8 @@
   "beeswarm.playersshown": "§ai§r Игроки показаны",
   "beeswarm.playershiden": "§ci§r Игроки скрыты",
   "beeswarm.boost.local": "Локальный",
-  "beeswarm.boost.thx": "§aВы поблагодарили игрока %s §aи получили §6§l%s §aмёда!",
-  "beeswarm.boost.thx1": "§aВас поблагодарил игрок %s, и Вы получили §6§l%s §aмёда!",
+  "beeswarm.boost.thx": "§aВы поблагодарили игрока §aи получили §6§l%s §aмёда!",
+  "beeswarm.boost.thx1": "§aВас поблагодарил игрок и Вы получили §6§l%s §aмёда!",
 
   "beeswarm.board.player": "Игрок",
   "beeswarm.board.honey.title": "Топ по мёду",

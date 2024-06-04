@@ -1,5 +1,6 @@
 package org.matswuuu.hive;
 
+import com.google.gson.JsonElement;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
@@ -16,11 +17,14 @@ import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.ItemStack;
 import org.matswuuu.bear.quest.Quest;
 import org.matswuuu.event.user.UserJoinEvent;
+import org.matswuuu.field.Field;
+import org.matswuuu.guide.GuideManager;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.item.base.egg.CertainEgg;
 import org.matswuuu.item.base.egg.CertainEggManager;
 import org.matswuuu.item.base.jelly.Jelly;
+import org.matswuuu.structures.booster.Booster;
 import org.matswuuu.world.WorldManager;
 import org.matswuuu.user.UserManager;
 import org.matswuuu.user.UserRepository;
@@ -51,6 +55,7 @@ public final class SlotManager implements InitializableManager {
     BeeManager beeManager;
     EggManager eggManager;
     CertainEggManager certainEggManager;
+    GuideManager guideManager;
 
     @Override
     public void initialize() {
@@ -71,19 +76,20 @@ public final class SlotManager implements InitializableManager {
         AdvancedModTransfer.registerUserChannel("bss:slot_item_use", this::useItem);
     }
 
+    public Bee createBee(User user, int index, JsonElement json) {
+        if (user.getBees().size() - 1 < index)
+            getSlotData(user, index).send("bss:create_slot", user);
+
+        return beeManager.createBee(user, index, json);
+    }
+
     public AdvancedModTransfer getSlotData(User user, int index) {
         val bee = user.getBees().get(index);
         val pair = hiveBlocks.get(index);
         val loc = pair.getFirst();
         val yaw = pair.getSecond();
-
         val name = bee == null ? "empty" : bee.getName();
-        val nbt = new NBTTagCompound();
-        nbt.setString("beeswarm", STR."\{name}_slot");
-        val texture = ItemModifier
-                .modifier(new ItemStack(Material.STONE))
-                .nbt(nbt)
-                .get();
+        val texture = Utils.getTexturedItemStack(STR."\{name}_slot");
 
         return new AdvancedModTransfer()
                 .writeItem(texture)
@@ -93,7 +99,7 @@ public final class SlotManager implements InitializableManager {
                 .writeInt(yaw);
     }
 
-    public void openSlot(User user, int index) {
+    private void openSlot(User user, int index) {
         val bees = user.getBees();
         if (bees.size() - 1 < index) return;
         val bee = bees.get(index);
@@ -121,7 +127,9 @@ public final class SlotManager implements InitializableManager {
         var amount = data.readInt();
 
         val item = itemManager.getItem(itemName);
-        val bee = beeManager.getBee(user, index);
+        val bee = user.getBees().get(index);
+
+        guideManager.sendNextPath(user.getPlayer(), 1);
 
         if (item instanceof Treat treat) {
             beeManager.feed(user, bee, treat, amount);

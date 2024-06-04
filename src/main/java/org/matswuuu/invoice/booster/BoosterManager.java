@@ -195,8 +195,7 @@ public class BoosterManager extends BukkitRunnable implements InitializableManag
         val received = honey * 0.05;
 
         user.setHoney(honey + received);
-        MessageUtil.sendMessage(user, message,
-                user.getPlayer().getName(), Utils.formatNumber(received));
+        MessageUtil.sendMessage(user, message, Utils.formatNumber(received));
     }
 
     public void thx(User user) {

@@ -13,7 +13,9 @@ import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.invoice.InvoiceManager;
 import org.matswuuu.invoice.InvoiceScreen;
 import org.matswuuu.utils.AdvancedModTransfer;
+import org.matswuuu.utils.Utils;
 import org.matswuuu.utils.consumer.EmptyConsumer;
+import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.AbstractLayout;
 import ru.cristalix.enginex.element.CarvedRectangle;
 import ru.cristalix.enginex.element.Text;
@@ -36,16 +38,12 @@ public class HudManager implements InitializableManager {
     InvoiceManager invoiceManager;
     BeeGlossaryManager beeGlossaryManager;
 
-    @NonFinal
-    boolean hideState;
-
     @Override
     public void initialize() {
         createElement("beeswarm.hud.donate", "I", InvoiceScreen.key, invoiceManager::open);
         createElement("beeswarm.hud.beeglossary", "U", BeeGlossaryScreen.key, beeGlossaryManager::openGlossary);
         createElement("beeswarm.hud.hideplayers", "H", Keyboard.KEY_H, () -> {
-            hideState = !hideState;
-            new AdvancedModTransfer().writeBoolean(hideState).send("bss:hide_players");
+            Utils.sendCommand("hideplayers");
         });
 
         layout.setPos(new V3(-10, -30))

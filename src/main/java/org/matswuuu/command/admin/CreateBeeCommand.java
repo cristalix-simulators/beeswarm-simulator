@@ -20,15 +20,13 @@ import java.util.concurrent.TimeUnit;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class CreateBeeCommand extends AbstractUserCommand {
 
-    HiveSlotSingleShopManager hiveSlotShopManager;
     EggManager eggManager;
 
     @Inject
-    public CreateBeeCommand(CommandHandler handler, HiveSlotSingleShopManager hiveSlotShopManager, EggManager eggManager) {
+    public CreateBeeCommand(CommandHandler handler, EggManager eggManager) {
         super("createbee", 1, TimeUnit.SECONDS, handler, CommandPermission.ADMIN);
         this.usageMessage += "<type> <slot> <bond>";
         this.eggManager = eggManager;
-        this.hiveSlotShopManager = hiveSlotShopManager;
     }
 
     @Override
@@ -39,7 +37,6 @@ public class CreateBeeCommand extends AbstractUserCommand {
         val bond = args.length >= 4 ? Long.parseLong(args[3]) : 0;
 
         if (index >= 50) throw new IllegalArgumentException("Bee index is out of range");
-        if (index >= target.getBees().size()) hiveSlotShopManager.createSlot(target, index);
 
         eggManager.hatch(args[1], target, index, bond);
 

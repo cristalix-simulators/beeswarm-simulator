@@ -49,6 +49,9 @@ public final class User {
     BlenderItem blenderItem;
 
     @NonFinal
+    int guideIndex;
+
+    @NonFinal
     double capacity;
     @NonFinal
     boolean converting;

@@ -67,7 +67,7 @@ public class BeeGlossaryManager implements InitializableManager {
     public void openGlossary() {
         if (beeElements.isEmpty()) {
             Utils.openWaitingScreen();
-            new AdvancedModTransfer().send("bss:request_bee_glos");
+            Utils.sendCommand("beeglossary");
         } else
             beeGlossaryScreen.open();
     }

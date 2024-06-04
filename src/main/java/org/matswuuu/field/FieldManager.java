@@ -16,6 +16,7 @@ import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.event.field.UserIntersectFieldEvent;
+import org.matswuuu.guide.GuideManager;
 import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.user.UserRepository;
@@ -30,7 +31,6 @@ import java.lang.reflect.Type;
 import java.util.*;
 
 @Singleton
-@Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
 public final class FieldManager implements InitializableManager, JsonDeserializer<Field> {
@@ -186,25 +186,25 @@ public final class FieldManager implements InitializableManager, JsonDeserialize
     @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
     public final class FieldIntersection extends BukkitRunnable {
 
-        Map<UUID, Field> intersected = new HashMap<>();
+        Set<UUID> intersected = new HashSet<>();
 
         @Override
         public void run() {
             for (val user : userRepository.getOnlineUsers()) {
-                val uuid = user.getUuid();
                 val player = user.getPlayer();
+                val uuid = user.getUuid();
                 val playerLocation = player.getLocation();
 
                 for (val field : fields.values()) {
                     val isOnArea = field.getAabb().contains(playerLocation);
-                    val intersects = intersected.get(uuid) != null;
+                    val intersects = !intersected.contains(uuid);
 
                     if (isOnArea && intersects) {
                         new UserIntersectFieldEvent(user, field, true).callEvent();
                         intersected.remove(uuid);
                     } else if (!isOnArea && intersects) {
                         new UserIntersectFieldEvent(user, field, false).callEvent();
-                        intersected.put(uuid, field);
+                        intersected.add(uuid);
                     }
                 }
             }

@@ -52,11 +52,10 @@ public final class InvoiceManager implements InitializableManager, JsonDeseriali
             invoices.put(invoice.name(), invoice);
 
         AdvancedModTransfer.registerUserChannel("bss:donate", this::donate);
-        AdvancedModTransfer.registerUserChannel("bss:request_invoice", this::loadInvoiceMenu);
-        AdvancedModTransfer.registerUserChannel("bss:urequest_invoice", this::updateInvoiceMenu);
+        AdvancedModTransfer.registerUserChannel("bss:urequest_invoice", (u, _) -> updateInvoiceMenu(u));
     }
 
-    private void loadInvoiceMenu(User user, AdvancedModTransfer data) {
+    public void loadInvoiceMenu(User user) {
         val subscriptions = user.getSubscriptions();
         val outData = new AdvancedModTransfer();
 
@@ -75,7 +74,7 @@ public final class InvoiceManager implements InitializableManager, JsonDeseriali
         outData.send("bss:load_invoice_menu", user);
     }
 
-    private void updateInvoiceMenu(User user, AdvancedModTransfer data) {
+    public void updateInvoiceMenu(User user) {
         invoiceService.getBalanceData(user.getUuid()).thenAccept(balanceData -> {
             val outData = new AdvancedModTransfer().writeInt(balanceData.getTotalCrystals());
 

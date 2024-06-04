@@ -75,7 +75,8 @@ public class EmptySlot extends GuiScreen {
     }
 
     private ParticleSystem createImageWithParticleSystem() {
-        val image = new Image("mcpatcher/cit/hive/screen/none.png")
+        val text = new Text("?")
+                .setScale(new V3(6, 6))
                 .setSize(new V3(200, 150))
                 .setOriginAndAlign(Relative.CENTER);
 
@@ -83,7 +84,7 @@ public class EmptySlot extends GuiScreen {
                 .setScale(new V3(1.5, 1.5))
                 .setPos(new V3(0, -180))
                 .setOriginAndAlign(Relative.CENTER)
-                .addChild(image);
+                .addChild(text);
     }
 
     private AbstractElement createItemRect(InventoryItem item, int index) {

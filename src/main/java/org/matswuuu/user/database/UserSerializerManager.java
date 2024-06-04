@@ -11,6 +11,7 @@ import lombok.val;
 import org.matswuuu.bear.quest.Quest;
 import org.matswuuu.event.item.UserEquipShopItemEvent;
 import org.matswuuu.event.user.UserEquipPassiveAbilityEvent;
+import org.matswuuu.hive.SlotManager;
 import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.item.ItemManager;
@@ -23,6 +24,7 @@ import org.matswuuu.mob.enemymob.EnemyMob;
 import org.matswuuu.mob.enemymob.EnemyMobManager;
 import org.matswuuu.structures.blender.BlenderItem;
 import org.matswuuu.user.User;
+import org.matswuuu.user.UserRepository;
 import org.matswuuu.user.badge.Badge;
 import org.matswuuu.user.badge.BadgeManager;
 import org.matswuuu.utils.Pair;
@@ -38,14 +40,24 @@ import java.util.UUID;
 public class UserSerializerManager implements Manager, JsonSerializer<User>, JsonDeserializer<User> {
 
     ItemManager itemManager;
-    BeeManager beeManager;
     EggManager eggManager;
+    UserRepository userRepository;
     AmuletManager amuletManager;
     EnemyMobManager enemyMobManager;
     BadgeManager badgeManager;
+    BeeManager beeManager;
+    SlotManager slotManager;
 
     public User createUser(UUID uuid) {
         val user = new User(uuid);
+
+        val kitStart = Map.of("scooper", 1, "pouch", 1, "basic_egg", 1);
+        for (val e : kitStart.entrySet()) {
+            val item = itemManager.getItem(e.getKey());
+            userRepository.changeItemAmount(user, item, e.getValue());
+            if (item instanceof AbstractShopItem shopItem)
+                new UserEquipShopItemEvent(user, shopItem).callEvent();
+        }
 
         val bees = user.getBees();
         for (int i = 0; i < 25; i++)
@@ -66,6 +78,7 @@ public class UserSerializerManager implements Manager, JsonSerializer<User>, Jso
         jsonObject.addProperty("battlePoints", user.getBattlePoints());
         jsonObject.addProperty("secondsPlayed", user.getSecondsPlayed());
         jsonObject.add("blenderItem", GlobalSerializers.toJsonTree(user.getBlenderItem()));
+        jsonObject.addProperty("guideIndex", user.getGuideIndex());
 
         val subscriptions = new JsonArray();
         for (val k : user.getSubscriptions().keySet())
@@ -77,10 +90,9 @@ public class UserSerializerManager implements Manager, JsonSerializer<User>, Jso
             equipment.add(v.getName());
         jsonObject.add("equipment", equipment);
 
-        val bees = new JsonObject();
-        for (val e : user.getBees().entrySet()) {
-            bees.add(e.getKey().toString(), GlobalSerializers.toJsonTree(e.getValue()));
-        }
+        val bees = new JsonArray();
+        for (val e : user.getBees().entrySet())
+            bees.add(GlobalSerializers.toJsonTree(e.getValue()));
         jsonObject.add("bees", bees);
 
         val amulets = new JsonArray();
@@ -135,6 +147,7 @@ public class UserSerializerManager implements Manager, JsonSerializer<User>, Jso
         user.setSecondsPlayed(jsonObject.get("secondsPlayed").getAsLong());
         user.setBlenderItem(GlobalSerializers.fromJson(
                 jsonObject.get("blenderItem"), BlenderItem.class));
+        user.setGuideIndex(jsonObject.get("guideIndex").getAsInt());
 
         val subscriptions = user.getSubscriptions();
         for (val v : jsonObject.get("subscriptions").getAsJsonArray()) {
@@ -150,22 +163,22 @@ public class UserSerializerManager implements Manager, JsonSerializer<User>, Jso
         }
 
         val bees = user.getBees();
-        for (val e : jsonObject.get("bees").getAsJsonObject().entrySet()) {
-            val index = Integer.parseInt(e.getKey());
-            val value = e.getValue();
-            if (value.isJsonObject()) {
-                val obj = value.getAsJsonObject();
+        val jsonBees = jsonObject.get("bees").getAsJsonArray();
+        for (int i = 0; i < jsonBees.size(); i++) {
+            val j = jsonBees.get(i);
+            if (j.isJsonObject()) {
+                val obj = j.getAsJsonObject();
                 val name = obj.get("name").getAsString();
 
                 val typeObj = eggManager.getJsonType(name);
-                val bee = beeManager.createBee(user, index, typeObj);
+                val bee = slotManager.createBee(user, i, typeObj);
 
                 val bond = obj.get("bond").getAsLong();
                 val gifted = obj.get("gifted").getAsBoolean();
                 beeManager.increaseBond(user, bee, bond);
                 beeManager.giftBee(user, bee, gifted);
             } else {
-                bees.put(index, null);
+                bees.put(i, null);
             }
         }
 

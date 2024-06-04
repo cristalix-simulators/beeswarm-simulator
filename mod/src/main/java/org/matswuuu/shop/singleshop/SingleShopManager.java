@@ -28,7 +28,7 @@ import java.util.*;
 public class SingleShopManager implements InitializableManager {
 
     Map<String, Map<String, PreLoadedSingleShop>> shops = new HashMap<>();
-    AbstractElement text = new Text("Нажмите §lB §rдля открытия")
+    AbstractElement text = new Text("beeswarm.structure.press")
             .setOriginAndAlign(Relative.CENTER);
     AbstractElement element = new CarvedRectangle(5, 1)
             .setSize(new V3(340, 50))

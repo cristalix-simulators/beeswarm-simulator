@@ -23,6 +23,7 @@ import org.matswuuu.event.user.UserCollectPollenEvent;
 import org.matswuuu.event.user.UserJoinEvent;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.field.FlowerBlock;
+import org.matswuuu.guide.GuideManager;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.BeeSwarmPlugin;
 import org.matswuuu.item.InventoryItem;
@@ -46,20 +47,18 @@ import static org.matswuuu.bear.quest.Quest.Requirement.*;
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
 public final class UserManager implements InitializableManager {
 
-    BeeSwarmPlugin beeSwarm;
     WorldManager worldManager;
     UserRepository userRepository;
     ItemManager itemManager;
     FieldManager fieldManager;
     BadgeManager badgeManager;
     QuestManager questManager;
-    CooldownManager cooldownManager;
+    GuideManager guideManager;
 
     @Override
     public void initialize() {
         AdvancedModTransfer.registerPlayerChannel("bss:loaded", (p, _) ->
                 AdvancedModTransfer.changeModState(p));
-        AdvancedModTransfer.registerUserChannel("bss:hide_players", this::hidePlayers);
     }
 
     @EventHandler
@@ -90,23 +89,6 @@ public final class UserManager implements InitializableManager {
         }
 
         outData.send("bss:add_items", user);
-    }
-
-    private void hidePlayers(User user, AdvancedModTransfer data) {
-        val actionId = "hide";
-        if (cooldownManager.isOnCooldown(user, actionId)) return;
-
-        val player = user.getPlayer();
-        val hideState = data.readBoolean();
-        val tideService = ITideService.get();
-        Bukkit.broadcast(new TranslatableComponent(hideState ? "beeswarm.playersshown" : "beeswarm.playershiden"));
-
-        for (val p : userRepository.getOnlinePlayers()) {
-            if (hideState) player.hidePlayer(beeSwarm, p);
-            else if (!tideService.isVanished(p.getUniqueId())) p.showPlayer(beeSwarm, p);
-        }
-
-        cooldownManager.cooldown(user, actionId, TimeUnit.SECONDS, 3, false);
     }
 
     @EventHandler
@@ -236,6 +218,8 @@ public final class UserManager implements InitializableManager {
 
         log.info("{}({}) collected pollen {}, honey {}",
                 user.getPlayer().getName(), user.getUuid(), pollen, honey);
+
+        guideManager.sendNextPath(user.getPlayer(), 2);
 
         userRepository.changeHoneyAmount(user, honey);
         userRepository.changePollenAmount(user, pollen);

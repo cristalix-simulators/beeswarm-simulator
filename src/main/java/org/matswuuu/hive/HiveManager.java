@@ -36,7 +36,7 @@ public final class HiveManager implements InitializableManager {
 
     @Override
     public void initialize() {
-        val pair = worldManager.getPointAndWorld("hive");
+        val pair = worldManager.getPointAndWorld("hiveconvert");
         val startWorld = pair.getFirst().getWorld();
         val point = pair.getSecond();
         val v3 = point.getV3();
