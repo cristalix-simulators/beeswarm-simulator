@@ -13,6 +13,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.player.PlayerAnimationEvent;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.event.user.UserQuitEvent;
 import org.matswuuu.field.Field;
@@ -32,10 +33,11 @@ import ru.cristalix.wada.util.ModTransfer;
 import java.lang.reflect.Type;
 import java.util.*;
 
+@RepeatingTask(period = 1)
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public class ToolManager implements InitializableManager, JsonDeserializer<Tool> {
+public class ToolManager extends BukkitRunnable implements InitializableManager, JsonDeserializer<Tool> {
 
     Map<UUID, Pair<Long, Boolean>> active = new HashMap<>();
     UserManager userManager;
@@ -44,6 +46,32 @@ public class ToolManager implements InitializableManager, JsonDeserializer<Tool>
     @Override
     public void initialize() {
         ModTransfer.registerChannel("bss:mouse_update", this::mouseUpdate);
+    }
+
+    private void click(UUID uuid) {
+        val player = Bukkit.getPlayer(uuid);
+        User user = player.getBungeePlayer();
+
+        val last = active.get(uuid).getFirst();
+        val tool = (Tool) user.getEquipment().get(Equipment.TOOL);
+        val cooldown = tool.getCooldown();
+
+        val current = System.currentTimeMillis();
+        if (last < current - cooldown) {
+            new AdvancedModTransfer().send("bss:mouse_click", player);
+            dig(user);
+
+            active.put(uuid, new Pair<>(current, true));
+        }
+    }
+
+    @Override
+    public void run() {
+        for (val e : active.entrySet()) {
+            val uuid = e.getKey();
+            val pair = e.getValue();
+            if (pair.getSecond()) click(uuid);
+        }
     }
 
     private void mouseUpdate(Player player, ModTransfer data) {
@@ -96,6 +124,14 @@ public class ToolManager implements InitializableManager, JsonDeserializer<Tool>
     }
 
     @EventHandler
+    public void onPlayerClick(PlayerAnimationEvent event) {
+        val payer = event.getPlayer();
+        val uuid = payer.getUniqueId();
+
+        click(uuid);
+    }
+
+    @EventHandler
     public void onUserQuit(UserQuitEvent event) {
         val user = event.getUser();
         val uuid = user.getUuid();
@@ -126,35 +162,6 @@ public class ToolManager implements InitializableManager, JsonDeserializer<Tool>
 
         return new Tool(name, localizedName, description, shop, price,
                 shopCost, buffs, patches, pollen, pattern, cooldown, color);
-    }
-
-    @RepeatingTask(period = 1)
-    public class MouseExecutor extends BukkitRunnable {
-
-        @Override
-        public void run() {
-            val current = System.currentTimeMillis();
-
-            for (val e : active.entrySet()) {
-                val uuid = e.getKey();
-                val player = Bukkit.getPlayer(uuid);
-                User user = player.getBungeePlayer();
-
-                val pair = e.getValue();
-                if (!pair.getSecond()) continue;
-
-                val last = pair.getFirst();
-                val tool = (Tool) user.getEquipment().get(Equipment.TOOL);
-                val cooldown = tool.getCooldown();
-                if (last < current - cooldown) {
-                    new AdvancedModTransfer().send("bss:mouse_click", player);
-                    dig(user);
-
-                    active.put(uuid, new Pair<>(current, true));
-                }
-            }
-        }
-
     }
 
 }
