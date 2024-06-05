@@ -14,23 +14,22 @@ import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.block.Action;
-import org.bukkit.event.player.PlayerAnimationEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.matswuuu.event.item.UserEquipShopItemEvent;
 import org.matswuuu.event.user.UserQuitEvent;
 import org.matswuuu.field.Field;
+import org.matswuuu.field.FieldManager;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.user.*;
-import org.matswuuu.utils.GsonUtility;
-import org.matswuuu.utils.Pair;
 import org.matswuuu.utils.AdvancedModTransfer;
-import org.matswuuu.event.item.UserEquipShopItemEvent;
-import org.matswuuu.field.FieldManager;
+import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.annotations.RepeatingTask;
-import ru.cristalix.wada.util.ModTransfer;
 
 import java.lang.reflect.Type;
-import java.util.*;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
 @RepeatingTask(period = 1)
@@ -46,7 +45,7 @@ public class ToolManager extends BukkitRunnable implements InitializableManager,
 
     @Override
     public void initialize() {
-        ModTransfer.registerChannel("bss:mouse_update", this::mouseUpdate);
+        AdvancedModTransfer.registerPlayerChannel("bss:mouse_update", this::mouseUpdate);
     }
 
     private void click(UUID uuid) {
@@ -71,10 +70,10 @@ public class ToolManager extends BukkitRunnable implements InitializableManager,
             if (e.getValue()) click(e.getKey());
     }
 
-    private void mouseUpdate(Player player, ModTransfer data) {
+    private void mouseUpdate(Player player, AdvancedModTransfer data) {
         val state = data.readBoolean();
-
         val uuid = player.getUniqueId();
+
         active.put(uuid, state);
     }
 
