@@ -13,25 +13,25 @@ import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerAnimationEvent;
+import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.event.user.UserQuitEvent;
 import org.matswuuu.field.Field;
 import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.user.Equipment;
+import org.matswuuu.user.*;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.Pair;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.event.item.UserEquipShopItemEvent;
 import org.matswuuu.field.FieldManager;
-import org.matswuuu.user.Stats;
-import org.matswuuu.user.User;
-import org.matswuuu.user.UserManager;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import ru.cristalix.wada.util.ModTransfer;
 
 import java.lang.reflect.Type;
 import java.util.*;
+import java.util.concurrent.TimeUnit;
 
 @RepeatingTask(period = 1)
 @Singleton
@@ -39,9 +39,10 @@ import java.util.*;
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
 public class ToolManager extends BukkitRunnable implements InitializableManager, JsonDeserializer<Tool> {
 
-    Map<UUID, Pair<Long, Boolean>> active = new HashMap<>();
+    Map<UUID, Boolean> active = new HashMap<>();
     UserManager userManager;
     FieldManager fieldManager;
+    CooldownManager cooldownManager;
 
     @Override
     public void initialize() {
@@ -52,33 +53,29 @@ public class ToolManager extends BukkitRunnable implements InitializableManager,
         val player = Bukkit.getPlayer(uuid);
         User user = player.getBungeePlayer();
 
-        val last = active.get(uuid).getFirst();
-        val tool = (Tool) user.getEquipment().get(Equipment.TOOL);
-        val cooldown = tool.getCooldown();
 
-        val current = System.currentTimeMillis();
-        if (last < current - cooldown) {
+        val actionId = "dig";
+        if (cooldownManager.isOnCooldown(user, actionId)) {
             new AdvancedModTransfer().send("bss:mouse_click", player);
             dig(user);
 
-            active.put(uuid, new Pair<>(current, true));
+            val tool = (Tool) user.getEquipment().get(Equipment.TOOL);
+            val cooldown = tool.getCooldown();
+            cooldownManager.cooldown(user, actionId, TimeUnit.MILLISECONDS, cooldown, false);
         }
     }
 
     @Override
     public void run() {
-        for (val e : active.entrySet()) {
-            val uuid = e.getKey();
-            val pair = e.getValue();
-            if (pair.getSecond()) click(uuid);
-        }
+        for (val e : active.entrySet())
+            if (e.getValue()) click(e.getKey());
     }
 
     private void mouseUpdate(Player player, ModTransfer data) {
         val state = data.readBoolean();
 
         val uuid = player.getUniqueId();
-        active.put(uuid, new Pair<>(System.currentTimeMillis(), state));
+        active.put(uuid, state);
     }
 
     private void dig(User user) {
@@ -124,7 +121,10 @@ public class ToolManager extends BukkitRunnable implements InitializableManager,
     }
 
     @EventHandler
-    public void onPlayerClick(PlayerAnimationEvent event) {
+    public void onPlayerClick(PlayerInteractEvent event) {
+        val action = event.getAction();
+        if ((action != Action.LEFT_CLICK_AIR) && (action != Action.LEFT_CLICK_BLOCK)) return;
+
         val payer = event.getPlayer();
         val uuid = payer.getUniqueId();
 
@@ -153,7 +153,7 @@ public class ToolManager extends BukkitRunnable implements InitializableManager,
         val shopCost = GsonUtility.getItemMap(jsonObject.get("shopCost"));
         val patches = jsonObject.get("patches").getAsInt();
         val pollen = jsonObject.get("pollen").getAsInt();
-        val cooldown = jsonObject.get("cooldown").getAsDouble() * 1_000;
+        val cooldown = (long) jsonObject.get("cooldown").getAsDouble() * 1_000;
         val pattern = Pattern.PatternEnum.valueOf(
                 jsonObject.get("pattern").getAsString()).getPattern();
         val color = jsonObject.has("color") ?

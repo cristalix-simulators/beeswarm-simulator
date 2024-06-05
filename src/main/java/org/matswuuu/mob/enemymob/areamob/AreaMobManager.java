@@ -117,7 +117,7 @@ public class AreaMobManager implements Manager {
         val rewards = new HashSet<EnemyMob.ItemReward>();
         val itemReward = fieldMob.getItemReward();
         val size = itemReward.size();
-        for (int i = 0; i < size / 3 * 2; i++)
+        for (int i = 0; i < size / 3; i++)
             rewards.add(itemReward.get());
 
         val random = new Random();

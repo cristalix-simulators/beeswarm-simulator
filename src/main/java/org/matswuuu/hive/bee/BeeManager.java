@@ -8,6 +8,7 @@ import lombok.experimental.FieldDefaults;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.bear.quest.Quest;
 import org.matswuuu.field.FlowerBlock;
+import org.matswuuu.guide.GuideManager;
 import org.matswuuu.hive.bee.ability.AbstractAbility;
 import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;

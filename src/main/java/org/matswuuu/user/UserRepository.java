@@ -11,6 +11,7 @@ import org.bukkit.event.EventHandler;
 import org.matswuuu.event.invoice.UserDonateEvent;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.item.AbstractItem;
+import org.matswuuu.item.InventoryItem;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.item.craftable.usable.UsableItem;
 import org.matswuuu.item.craftable.usable.repeatable.RepeatableUsableItem;
@@ -63,10 +64,11 @@ public class UserRepository implements Manager {
         items.merge(item, amount, Integer::sum);
         val itemAmount = items.get(item);
 
+        if (!(item instanceof InventoryItem)) return;
+
         val outData = new AdvancedModTransfer().writeString(item.getName());
         if (itemAmount <= 0) {
             items.remove(item);
-
             outData.send("bss:remove_item", user);
         } else if (!contained)
             outData.writeInt(itemManager.getIndex(item))

@@ -18,12 +18,12 @@ public class Tool extends AbstractShopItem {
     int patches;
     int pollen;
     Pattern pattern;
-    double cooldown;
+    long cooldown;
     Field.FlowerColor color;
 
     public Tool(String name, String localizedName, String description, String shop,
                 long price, Map<String, Integer> shopCost, Map<Stats, Double> stats,
-                int patches, int pollen, Pattern pattern, double cooldown, Field.FlowerColor color) {
+                int patches, int pollen, Pattern pattern, long cooldown, Field.FlowerColor color) {
         super(name, localizedName, description, shop, price, shopCost, stats, Equipment.TOOL);
         this.patches = patches;
         this.pollen = pollen;

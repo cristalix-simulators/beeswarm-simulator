@@ -71,7 +71,7 @@ public final class BaseShopManager implements InitializableManager, JsonDeserial
     }
 
     private void preOpen(BaseShop shop, Player player) {
-        guideManager.sendNextPath(player, 3);
+        guideManager.sendNextPath(player, 4);
 
         User user = player.getBungeePlayer();
         if (beeManager.countBees(user) < shop.getBeesRequired()) return;

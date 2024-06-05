@@ -1,22 +1,38 @@
 [
   {
     "name": "guidenpc1",
-    "localizedName": "",
-    "dialogues": ["123", "456", "789"]
+    "dialogues": [
+      "beeswarm.guide.guidenpc1.dialog1",
+      "beeswarm.guide.guidenpc1.dialog2"
+    ]
   },
   {
     "name": "guidenpc2",
-    "localizedName": "",
-    "dialogues": ["123", "456", "789"]
+    "dialogues": [
+      "beeswarm.guide.guidenpc2.dialog1",
+      "beeswarm.guide.guidenpc2.dialog2",
+      "beeswarm.guide.guidenpc2.dialog3"
+    ]
   },
   {
     "name": "guidenpc3",
-    "localizedName": "",
-    "dialogues": ["123", "456", "789"]
+    "dialogues": [
+      "beeswarm.guide.guidenpc3.dialog1",
+      "beeswarm.guide.guidenpc3.dialog2"
+    ]
   },
   {
     "name": "guidenpc4",
-    "localizedName": "",
-    "dialogues": ["123", "456", "789"]
+    "dialogues": [
+      "beeswarm.guide.guidenpc4.dialog1",
+      "beeswarm.guide.guidenpc4.dialog2"
+    ]
+  },
+  {
+    "name": "guidenpc5",
+    "dialogues": [
+      "beeswarm.guide.guidenpc5.dialog1",
+      "beeswarm.guide.guidenpc5.dialog2"
+    ]
   }
 ]

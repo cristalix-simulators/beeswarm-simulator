@@ -10,6 +10,7 @@ import org.bukkit.Location;
 import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.EntityType;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.matswuuu.guide.GuideManager;
 import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.user.UserRepository;
@@ -33,6 +34,7 @@ public final class HiveManager implements InitializableManager {
 
     UserRepository userRepository;
     WorldManager worldManager;
+    GuideManager guideManager;
 
     @Override
     public void initialize() {
@@ -64,7 +66,7 @@ public final class HiveManager implements InitializableManager {
     }
 
     private void userEnterZone(User user) {
-        if (user.getPollen() <= 0) {
+        if (user.getPollen() == 0) {
             MessageUtil.sendMessage(user, "beeswarm.instantconverter.notenoughtpollen");
             return;
         }
@@ -87,23 +89,23 @@ public final class HiveManager implements InitializableManager {
 
     private void convert(User user, Bee bee) {
         val stats = user.getStats();
-        var honey = (long) (bee.getProductionAmount() * stats.get(Stats.CONVERT_RATE));
+        val honey = (long) (bee.getProductionAmount() * stats.get(Stats.CONVERT_RATE)) *
+                stats.get(Stats.HONEY_PER_POLLEN);
 
-        val userPollen = user.getPollen();
-        val pollen = userPollen - honey;
-        if (pollen < 1) {
-            honey += (long) (pollen * stats.get(Stats.HONEY_PER_POLLEN));
-            user.setPollen(0);
-        } else
-            user.setPollen(pollen);
-
+        val pollen = user.getPollen() - honey;
         user.setHoney(user.getHoney() + honey);
 
-        if (user.getPollen() == 0) {
+        if (pollen < 1) {
+            guideManager.sendNextPath(user.getPlayer(), 3);
+
             user.setConverting(false);
             new AdvancedModTransfer()
                     .writeBoolean(false)
                     .send("bss:convert", user);
+
+            user.setPollen(0);
+        } else {
+            user.setPollen(pollen);
         }
     }
 

@@ -89,12 +89,11 @@ public final class LeaderBoardManager extends BukkitRunnable implements Initiali
             Flux.from(publisher)
                     .collectList()
                     .subscribe(result -> {
-                        System.out.println(result.size());
                         for (val document : result) {
-                            if (document == null) continue;
-
                             val uuid = UUID.fromString(document.get("id").toString());
-                            val amount = (double) document.get(key);
+                            val a = document.get(key);
+                            if (a == null) continue;
+                            val amount = (double) a;
                             val value = Utils.formatNumber(amount);
 
                             permissionService.getPermissionContext(uuid).thenAccept(context ->

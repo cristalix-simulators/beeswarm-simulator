@@ -35,6 +35,7 @@ import java.util.*;
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
 public final class FieldManager implements InitializableManager, JsonDeserializer<Field> {
 
+    @Getter
     Map<String, Field> fields = new HashMap<>();
     GsonManager gsonManager;
     WorldManager worldManager;

@@ -1,8 +1,8 @@
 package org.matswuuu.guide;
 
-import ru.cristalix.wada.module.flexiblenpc.IFlexibleNPC;
+import ru.cristalix.wada.module.npc.Npc;
 import ru.cristalix.wada.module.patharrows.PathArrow;
 
-public record GuideNPC(IFlexibleNPC npc,
+public record GuideNPC(Npc npc,
                        PathArrow path) {
 }
