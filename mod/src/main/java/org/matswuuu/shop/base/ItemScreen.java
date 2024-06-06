@@ -46,7 +46,7 @@ public class ItemScreen extends GuiScreen {
                 .setPos(new V3(30, 30))
                 .setOriginAndAlign(Relative.TOP_LEFT);
 
-        val descriptionText = new Text("§7" + item.getDescription())
+        val descriptionText = new Text(item.getDescription())
                 .setLineHeight(25)
                 .setAutoSkip(400)
                 .setPos(new V3(30, 70))
@@ -61,7 +61,7 @@ public class ItemScreen extends GuiScreen {
                     .setScale(new V3(1.3, 1.3))
                     .setOriginAndAlign(Relative.BOTTOM_RIGHT);
 
-            val image = (Image) new Image("mcpatcher/cit/" + e.getKey() + ".png")
+            val image = (Image) new Image(e.getKey())
                     .setSize(new V3(65, 65))
                     .setOriginAndAlign(Relative.BOTTOM_LEFT)
                     .addChild(amountText);

@@ -1,6 +1,7 @@
 package org.matswuuu.utils.elements;
 
 import lombok.val;
+import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.util.ButtonColor;
 import ru.cristalix.enginex.util.Palette;
@@ -11,7 +12,7 @@ import java.util.function.Consumer;
 
 public class Confirmation extends GuiScreen {
 
-    public Confirmation(Consumer<AbstractElement> confirm, String text) {
+    public Confirmation(Consumer<Button> confirm, String text) {
         val confirmButton = new Button("beeswarm.util.confirm", ButtonColor.GREEN)
                 .setCarveSize(5)
                 .setOutline(0)

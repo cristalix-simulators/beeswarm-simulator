@@ -65,11 +65,8 @@ public class BeeGlossaryManager implements InitializableManager {
     }
 
     public void openGlossary() {
-        if (beeElements.isEmpty()) {
-            Utils.openWaitingScreen();
-            Utils.sendCommand("beeglossary");
-        } else
-            beeGlossaryScreen.open();
+        if (beeElements.isEmpty()) Utils.sendCommand("beeglossary");
+        else beeGlossaryScreen.open();
     }
 
     public void openAbilities(List<String> abilities) {

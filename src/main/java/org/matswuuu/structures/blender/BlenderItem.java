@@ -38,7 +38,7 @@ public class BlenderItem {
     }
 
     @GsonSerializer
-    public static class Serializer implements JsonSerializer<BlenderItem> {
+    public static class Serializer implements JsonSerializer<BlenderItem>, JsonDeserializer<BlenderItem> {
 
         @Override
         public JsonElement serialize(BlenderItem blenderItem, Type type,
@@ -52,11 +52,6 @@ public class BlenderItem {
 
             return jsonObject;
         }
-
-    }
-
-    @GsonSerializer
-    public static class Deserializer implements JsonDeserializer<BlenderItem> {
 
         @Override
         public BlenderItem deserialize(JsonElement json, Type type,

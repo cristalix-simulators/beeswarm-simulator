@@ -24,8 +24,8 @@ public class PreviewItemScreen extends GuiScreen {
 
     int limit = 5;
 
-    List<AbstractElement> itemRenders = new ArrayList<>();
-    AbstractElement itemLayout = new HorizontalLayout(85)
+    List<CarvedRectangle> itemRenders = new ArrayList<>();
+    HorizontalLayout itemLayout = new HorizontalLayout(85)
             .setSize(new V3(1_000, 1_000))
             .setOriginAndAlign(Relative.CENTER);
     Shop shop;
@@ -66,7 +66,7 @@ public class PreviewItemScreen extends GuiScreen {
         itemRender.onMouseWheel((e, i) -> scroll(i));
         itemRender.onLeftClick(e -> preOpenItemScreen(index));
 
-        val carvedContainer = (CarvedRectangle) new CarvedRectangle(5, 2)
+        val carvedContainer = new CarvedRectangle(5, 2)
                 .setColor(Palette.GREY_DARK.alpha(0.2))
                 .setSize(new V3(300, 400))
                 .addChild(itemNameText, itemRender);

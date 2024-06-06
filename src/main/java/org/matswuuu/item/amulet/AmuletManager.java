@@ -32,7 +32,7 @@ import java.util.concurrent.TimeUnit;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public final class AmuletManager implements InitializableManager, JsonDeserializer<Amulet> {
+public final class AmuletManager implements InitializableManager {
 
     Cache<UUID, Amulet> newAmuletsCache = CacheBuilder.newBuilder()
             .expireAfterWrite(5, TimeUnit.MINUTES)
@@ -56,7 +56,7 @@ public final class AmuletManager implements InitializableManager, JsonDeserializ
 
     public void createAmulet(String name, User user) {
         val json = gsonManager.getCacheJson(name).getFirst();
-        val amulet = gsonManager.getGson(json, Amulet.class);
+        val amulet = deserialize(json);
 
         val amuletType = amulet.getAmuletType();
         val previousAmulet = user.getAmulets().get(amuletType);
@@ -136,9 +136,7 @@ public final class AmuletManager implements InitializableManager, JsonDeserializ
         return map;
     }
 
-    @Override
-    public Amulet deserialize(JsonElement json, Type type,
-                              JsonDeserializationContext context) {
+    private Amulet deserialize(JsonElement json) {
         val jsonObject = json.getAsJsonObject();
 
         val name = jsonObject.get("name").getAsString();

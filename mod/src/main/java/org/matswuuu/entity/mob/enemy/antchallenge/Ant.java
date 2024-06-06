@@ -4,6 +4,7 @@ import dev.xdark.clientapi.item.ItemStack;
 import lombok.val;
 import org.matswuuu.entity.EntityUtil;
 import org.matswuuu.entity.mob.enemy.EnemyMob;
+import org.matswuuu.utils.AdvancedModTransfer;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.util.V3;
 
@@ -29,7 +30,7 @@ public class Ant extends EnemyMob {
         val antBb = entity.getEntityBoundingBox();
         val pBb = Enginex.getPlayer().getEntityBoundingBox();
         if (pBb.intersects(antBb)) {
-            super.attack();
+            new AdvancedModTransfer().send("bss:spike_damage");
             return;
         }
 

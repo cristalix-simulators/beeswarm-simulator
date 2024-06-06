@@ -34,7 +34,7 @@ public class Utils {
         val suffix = entry.getValue();
 
         val truncated = value / (divideBy / 10);
-        val hasDecimal = truncated < 100 && (truncated / 10d) != ((double) truncated / 10);
+        val hasDecimal = truncated < 100 && (truncated / 10d) != (truncated / 10f);
         return hasDecimal ? (truncated / 10d) + suffix : (truncated / 10) + suffix;
     }
 
@@ -98,10 +98,6 @@ public class Utils {
             out.append(" ").append(arg);
 
         Enginex.getClientApi().chat().sendChatMessage(out.toString());
-    }
-
-    public void openWaitingScreen() {
-        waitingScreen.open();
     }
 
 }

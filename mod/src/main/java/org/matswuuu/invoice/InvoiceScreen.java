@@ -21,7 +21,7 @@ public class InvoiceScreen extends GuiScreen {
 
     public static final int key = Keyboard.KEY_I;
 
-    AbstractElement container = new CarvedRectangle();
+    CarvedRectangle container = new CarvedRectangle();
 
     public InvoiceScreen(int balance, Collection<InvoiceGroup> elements) {
         val sorted = new ArrayList<>(elements);
@@ -29,7 +29,7 @@ public class InvoiceScreen extends GuiScreen {
         sorted.sort(comparator);
 
         val layout = new VerticalLayout(20);
-        val scroll = new VerticalScrollView<>()
+        val scroll = new VerticalScrollView<VerticalLayout>()
                 .setSize(new V3(950, 800))
                 .setColor(Palette.GREY_DARK.alpha(0.62))
                 .setOriginAndAlign(Relative.CENTER)

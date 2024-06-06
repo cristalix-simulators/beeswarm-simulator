@@ -85,7 +85,6 @@ public class InvoiceManager implements InitializableManager {
     }
 
     public void open() {
-        Utils.openWaitingScreen();
         Utils.sendCommand("donate", invoices.isEmpty());
     }
 

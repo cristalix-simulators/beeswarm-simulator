@@ -55,6 +55,7 @@ public class UserSerializerManager implements Manager, JsonSerializer<User>, Jso
         for (val e : kitStart.entrySet()) {
             val item = itemManager.getItem(e.getKey());
             userRepository.changeItemAmount(user, item, e.getValue());
+
             if (item instanceof AbstractShopItem shopItem)
                 new UserEquipShopItemEvent(user, shopItem).callEvent();
         }
@@ -182,12 +183,9 @@ public class UserSerializerManager implements Manager, JsonSerializer<User>, Jso
             }
         }
 
-        val amulets = user.getAmulets();
         for (val j : jsonObject.get("amulets").getAsJsonArray()) {
             val amulet = GlobalSerializers.fromJson(j, Amulet.class);
             amuletManager.equipAmulet(amulet.getAmuletType(), amulet, user);
-
-            amulets.put(amulet.getAmuletType(), amulet);
         }
 
         val items = user.getItems();

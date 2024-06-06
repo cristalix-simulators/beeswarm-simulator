@@ -402,7 +402,7 @@
     "giftedBonus": {
       "INSTANT_BLUE_CONVERSION": 0.1
     },
-    "abilities": ["bluePulse"]
+    "abilities": ["blueBombPlus"]
   },
   {
     "name": "crimson",
@@ -415,7 +415,7 @@
     "giftedBonus": {
       "INSTANT_RED_CONVERSION": 0.1
     },
-    "abilities": ["redPulse"]
+    "abilities": ["redBombPlus"]
   },
   {
     "name": "festive",

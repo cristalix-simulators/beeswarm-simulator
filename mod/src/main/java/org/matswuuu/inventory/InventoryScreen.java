@@ -22,18 +22,18 @@ public class InventoryScreen extends GuiScreen {
 
     public static final int key = Keyboard.KEY_E;
 
-    AbstractElement useItemLabel = new Text("beeswarm.inventory.use")
+    Text useItemLabel = new Text("beeswarm.inventory.use")
             .setScale(new V3(1.1, 1.1))
             .setPos(new V3(0, 30))
             .setOriginAndAlign(Relative.BOTTOM_LEFT)
             .setEnabled(false);
-    AbstractElement repeatItemLabel = new Text("beeswarm.inventory.autouse")
+    Text repeatItemLabel = new Text("beeswarm.inventory.autouse")
             .setScale(new V3(1.1, 1.1))
             .setPos(new V3(0, 50))
             .setOriginAndAlign(Relative.BOTTOM_LEFT)
             .setEnabled(false);
-    Flex itemFlex = new Flex(LayoutPriority.HORIZONTAL, 600, 10);
-    AbstractElement bgRectangle = new CarvedRectangle(2)
+    GridLayout itemLayout = new GridLayout(LayoutPriority.HORIZONTAL, 0, 5, 10);
+    CarvedRectangle bgRectangle = new CarvedRectangle(2)
             .setSize(new V3(635, 420))
             .setColor(Palette.GREY_DARK.alpha(0.3))
             .setOriginAndAlign(Relative.CENTER);
@@ -43,13 +43,13 @@ public class InventoryScreen extends GuiScreen {
                 .setPos(new V3(0, -30))
                 .setOriginAndAlign(Relative.TOP_LEFT);
 
-        val itemScroll = new VerticalScrollView<>()
+        val itemScroll = new VerticalScrollView<GridLayout>()
                 .setDisableBarOnInactive(true)
                 .setSize(new V3(600, 400))
                 .setPos(new V3(10, 10))
                 .setColor(Palette.GREY_MIDDLE.alpha(0.5))
                 .setOriginAndAlign(Relative.TOP)
-                .addChild(itemFlex);
+                .addChild(itemLayout);
 
         bgRectangle.addChild(label, useItemLabel, repeatItemLabel, itemScroll);
         addChild(bgRectangle);
@@ -66,9 +66,9 @@ public class InventoryScreen extends GuiScreen {
     }
 
     public void open(List<InventoryItem> items) {
-        itemFlex.clearChilds();
+        itemLayout.clearChilds();
         for (val item : items)
-            itemFlex.addChild(createItemRect(item));
+            itemLayout.addChild(createItemRect(item));
 
         super.open();
         Animation.play(bgRectangle, "show", 0.2, (e1, progress) -> {
@@ -78,7 +78,7 @@ public class InventoryScreen extends GuiScreen {
         });
     }
 
-    private AbstractElement createItemRect(InventoryItem item) {
+    private CarvedRectangle createItemRect(InventoryItem item) {
         val text = new Text(Utils.formatNumber(item.getAmount()))
                 .setOriginAndAlign(Relative.CENTER);
 
@@ -95,27 +95,28 @@ public class InventoryScreen extends GuiScreen {
                 .build();
 
         val name = item.getName();
-        val image = (Image) new Image(name)
+        val image = new Image(name)
                 .setSize(new V3(75, 75))
-                .setPos(new V3(0, 7))
+                .setPos(new V3(0, 10))
                 .setOriginAndAlign(Relative.TOP)
+                .setInteractive(true)
                 .setTooltip(tooltip);
 
-        val itemRectangle = (CarvedRectangle) new CarvedRectangle(4, 0)
+        val itemRectangle = new CarvedRectangle(4, 0)
                 .setOutlineColor(Palette.GREY_LIGHT)
                 .setSize(new V3(110, 125))
                 .setColor(Palette.GREY_DARK.alpha(0.62))
                 .setOriginAndAlign(Relative.CENTER)
-                .addChild(image, textRectangle);
-
+                .addChild(textRectangle, image);
         image.onHover((e, state) -> itemRectangle.setOutline(state ? 2 : 0));
 
         if (item.isUsable()) {
             image.onLeftClick(e ->
-                new Confirmation(a -> new AdvancedModTransfer()
+                new Confirmation(e1 -> new AdvancedModTransfer()
                         .writeString(name)
                         .send("bss:usable_activate"),
-                        "beeswarm.inventory.use2").open()
+                        "beeswarm.inventory.use2"
+                ).open()
             );
 
             image.onHover((e, state) -> {
@@ -129,9 +130,9 @@ public class InventoryScreen extends GuiScreen {
             });
         }
         if (item.isRepeatable()) {
-            itemRectangle.setOutline(2);
-            itemRectangle.setOutlineColor(item.isEnabled() ?
-                    Palette.GREEN_LIGHT.alpha(0.62) : Palette.RED.alpha(0.62));
+            itemRectangle.setOutline(2)
+                    .setOutlineColor(item.isEnabled() ?
+                            Palette.GREEN_LIGHT.alpha(0.62) : Palette.RED.alpha(0.62));
 
             image.onRightClick(e -> {
                 item.setEnabled(!item.isEnabled());
@@ -144,6 +145,7 @@ public class InventoryScreen extends GuiScreen {
             });
 
             image.onHover((e, state) -> {
+                itemRectangle.setOutline(2);
                 useItemLabel.setEnabled(state);
                 repeatItemLabel.setEnabled(state);
 

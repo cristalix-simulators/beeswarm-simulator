@@ -42,8 +42,17 @@ public class ArmorManager implements Manager, JsonDeserializer<ArmorItem> {
 
         user.getEquipment().put(armor.getPart(), armor);
         user.setCapacity(user.getCapacity() + armor.getCapacity());
-
         userRepository.changeStats(user, armor.getBuffs(), 1);
+
+        val player = user.getPlayer();
+        val equipment = player.getEquipment();
+        val itemStack = armor.getTexture();
+        switch (armor.getPart()) {
+            case HAT -> equipment.setHelmet(itemStack);
+            case BAG -> equipment.setChestplate(itemStack);
+            case BELT -> equipment.setLeggings(itemStack);
+            case BOOTS -> equipment.setBoots(itemStack);
+        }
 
         new UserEquipPassiveAbilityEvent(user, armor).callEvent();
     }

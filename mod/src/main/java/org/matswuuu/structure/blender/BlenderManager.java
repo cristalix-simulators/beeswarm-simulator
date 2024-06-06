@@ -27,8 +27,6 @@ public class BlenderManager implements InitializableManager {
     }
 
     private void open(AdvancedModTransfer data) {
-        Utils.openWaitingScreen();
-
         new AdvancedModTransfer().send(items.isEmpty() ? "bss:request_blender" : "bss:urequest_blender");
     }
 

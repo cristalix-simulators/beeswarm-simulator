@@ -19,6 +19,7 @@ public class HealthBarManager implements InitializableManager {
         Enginex.registerEvent(HungerRender.class, event -> event.setCancelled(true));
         Enginex.registerEvent(ExpBarRender.class, event -> event.setCancelled(true));
         Enginex.registerEvent(HotbarRender.class, event -> event.setCancelled(true));
+        Enginex.registerEvent(ArmorRender.class, event -> event.setCancelled(true));
 
         val healthBar = new ProgressBar(0, 0, Palette.RED.getColor());
         healthBar.setCarveSize(2)

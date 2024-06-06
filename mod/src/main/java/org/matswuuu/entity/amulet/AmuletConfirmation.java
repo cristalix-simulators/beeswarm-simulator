@@ -30,7 +30,7 @@ public class AmuletConfirmation extends GuiScreen {
     public AbstractElement createView(String name, String localizedName, String[] buffs) {
         val label = new Text(localizedName)
                 .setLineHeight(22)
-                .setAutoSkip(240)
+                .setAutoSkip(210)
                 .setScale(new V3(1.3, 1.3))
                 .setPos(new V3(0, 40))
                 .setOriginAndAlign(Relative.TOP);

@@ -87,6 +87,7 @@ public final class LeaderBoardManager extends BukkitRunnable implements Initiali
                     .limit(500);
 
             Flux.from(publisher)
+                    .sort(Comparator.comparing(o -> (double) o.get(key)))
                     .collectList()
                     .subscribe(result -> {
                         for (val document : result) {

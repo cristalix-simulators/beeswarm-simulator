@@ -57,7 +57,7 @@ public class Amulet extends AbstractItem implements PassiveAbility {
     }
 
     @GsonSerializer
-    public static class Serializer implements JsonSerializer<Amulet> {
+    public static class Serializer implements JsonSerializer<Amulet>, JsonDeserializer<Amulet> {
 
         public JsonElement serialize(Amulet amulet, Type type,
                                      JsonSerializationContext context) {
@@ -72,14 +72,9 @@ public class Amulet extends AbstractItem implements PassiveAbility {
             return jsonObject;
         }
 
-    }
-
-    @GsonSerializer
-    public static class Deserializer implements JsonDeserializer<Amulet> {
-
         public Amulet deserialize(JsonElement json, Type type,
-                                       JsonDeserializationContext context) {
-            val jsonObject = new JsonObject();
+                                  JsonDeserializationContext context) {
+            val jsonObject = json.getAsJsonObject();
 
             val name = jsonObject.get("name").getAsString();
             val localizedName = jsonObject.get("localizedName").getAsString();

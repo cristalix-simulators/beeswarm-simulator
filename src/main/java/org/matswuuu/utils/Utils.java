@@ -51,14 +51,14 @@ public class Utils {
         val suffix = entry.getValue();
 
         val truncated = value / (divideBy / 10);
-        val hasDecimal = truncated < 100 && (truncated / 10d) != ((double) truncated / 10);
+        val hasDecimal = truncated < 100 && (truncated / 10d) != (truncated / 10f);
         return hasDecimal ? (truncated / 10d) + suffix : (truncated / 10) + suffix;
     }
 
     public List<Block> getRelativeBlocks(Block block, int radius, int amount,
                                          boolean randomX, boolean randomY, boolean randomZ) {
         val blocks = new ArrayList<Block>();
-        val r = radius  / 2;
+        val r = radius / 2;
 
         val random = new Random();
         for (int i = 0; i < amount; i++) {

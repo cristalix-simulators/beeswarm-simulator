@@ -14,6 +14,7 @@ import org.bukkit.event.player.PlayerQuitEvent;
 import org.matswuuu.BeeSwarmPlugin;
 import org.matswuuu.command.AbstractCommand;
 import org.matswuuu.command.CommandHandler;
+import org.matswuuu.event.user.UserJoinEvent;
 import org.matswuuu.event.user.UserQuitEvent;
 import org.matswuuu.user.CooldownManager;
 import org.matswuuu.user.User;
@@ -61,15 +62,24 @@ public final class HidePlayersCommand extends AbstractCommand {
         states.put(uuid, state);
 
         player.sendMessage(new TranslatableComponent(state ? "beeswarm.playershiden" : "beeswarm.playersshown"));
-
-        for (val p : userRepository.getOnlinePlayers()) {
-            if (state) player.hidePlayer(beeSwarm, p);
-            else if (!tideService.isVanished(p.getUniqueId())) p.showPlayer(beeSwarm, p);
-        }
+        execute(player, state);
 
         cooldownManager.cooldown(user, actionId, TimeUnit.SECONDS, 3, false);
 
         return false;
+    }
+
+    private void execute(Player player, boolean state) {
+        for (val p : userRepository.getOnlinePlayers()) {
+            if (state) player.hidePlayer(beeSwarm, p);
+            else if (!tideService.isVanished(p.getUniqueId())) player.showPlayer(beeSwarm, p);
+        }
+    }
+
+    @EventHandler
+    public void onUserJoin(UserJoinEvent event) {
+        for (val e : states.entrySet())
+            execute(Bukkit.getPlayer(e.getKey()), e.getValue());
     }
 
     @EventHandler

@@ -27,6 +27,7 @@ import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.annotations.RepeatingTask;
 
 import java.lang.reflect.Type;
+import java.time.Duration;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -52,9 +53,8 @@ public class ToolManager extends BukkitRunnable implements InitializableManager,
         val player = Bukkit.getPlayer(uuid);
         User user = player.getBungeePlayer();
 
-
         val actionId = "dig";
-        if (cooldownManager.isOnCooldown(user, actionId)) {
+        if (!cooldownManager.isOnCooldown(user, actionId)) {
             new AdvancedModTransfer().send("bss:mouse_click", player);
             dig(user);
 
@@ -152,7 +152,7 @@ public class ToolManager extends BukkitRunnable implements InitializableManager,
         val shopCost = GsonUtility.getItemMap(jsonObject.get("shopCost"));
         val patches = jsonObject.get("patches").getAsInt();
         val pollen = jsonObject.get("pollen").getAsInt();
-        val cooldown = (long) jsonObject.get("cooldown").getAsDouble() * 1_000;
+        val cooldown = (long) (jsonObject.get("cooldown").getAsDouble() * 1_000);
         val pattern = Pattern.PatternEnum.valueOf(
                 jsonObject.get("pattern").getAsString()).getPattern();
         val color = jsonObject.has("color") ?

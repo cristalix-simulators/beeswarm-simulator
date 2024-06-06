@@ -11,28 +11,32 @@
     "dialogues": [
       "beeswarm.guide.guidenpc2.dialog1",
       "beeswarm.guide.guidenpc2.dialog2",
-      "beeswarm.guide.guidenpc2.dialog3"
+      "beeswarm.guide.guidenpc2.dialog3",
+      "beeswarm.guide.guidenpc2.dialog4"
     ]
   },
   {
     "name": "guidenpc3",
     "dialogues": [
       "beeswarm.guide.guidenpc3.dialog1",
-      "beeswarm.guide.guidenpc3.dialog2"
+      "beeswarm.guide.guidenpc3.dialog2",
+      "beeswarm.guide.guidenpc3.dialog3"
     ]
   },
   {
     "name": "guidenpc4",
     "dialogues": [
       "beeswarm.guide.guidenpc4.dialog1",
-      "beeswarm.guide.guidenpc4.dialog2"
+      "beeswarm.guide.guidenpc4.dialog2",
+      "beeswarm.guide.guidenpc4.dialog3"
     ]
   },
   {
     "name": "guidenpc5",
     "dialogues": [
       "beeswarm.guide.guidenpc5.dialog1",
-      "beeswarm.guide.guidenpc5.dialog2"
+      "beeswarm.guide.guidenpc5.dialog2",
+      "beeswarm.guide.guidenpc5.dialog3"
     ]
   }
 ]

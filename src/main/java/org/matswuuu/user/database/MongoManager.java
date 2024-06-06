@@ -4,13 +4,10 @@ import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import com.mongodb.client.model.Filters;
 import com.mongodb.reactivestreams.client.MongoCollection;
-import lombok.AccessLevel;
-import lombok.Getter;
-import lombok.RequiredArgsConstructor;
+import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.extern.slf4j.Slf4j;
-import lombok.val;
 import net.diamondden.api.AsyncPlayerJoinEvent;
 import org.bson.Document;
 import org.bukkit.event.EventHandler;
@@ -54,15 +51,11 @@ public class MongoManager implements InitializableManager {
         playerDataService = new PlayerDataService(mongoDatabase, "BSS");
     }
 
+    @SneakyThrows
     private void connect() {
         val properties = new Properties();
-
-        try {
-            val stream = BeeSwarmPlugin.class.getResourceAsStream("/config.properties");
-            properties.load(stream);
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
+        val stream = BeeSwarmPlugin.class.getResourceAsStream("/config.properties");
+        properties.load(stream);
 
         val link = properties.getProperty("link")
                 .replace("%USER%", properties.getProperty("user"))
@@ -82,7 +75,7 @@ public class MongoManager implements InitializableManager {
             event.allow();
         }).exceptionally((e) -> {
             log.warn(e.getMessage(), e);
-            event.disconnect(I18n.of("beeswarm.data.notloaded"));
+            event.disconnect("error 404");
             return null;
         });
     }
@@ -93,7 +86,7 @@ public class MongoManager implements InitializableManager {
         val uuid = player.getUniqueId();
         val document = playerDataService.requestCachedData(uuid);
 
-        val user = document == null || document.keys().size() == 2 ?
+        val user = (document == null) || (document.keys().size() == 2) ?
                 userSerializerManager.createUser(uuid) : document.toObject(User.class);
         player.setBungeePlayer(user);
 

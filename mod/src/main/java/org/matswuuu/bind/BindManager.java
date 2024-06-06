@@ -8,6 +8,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.val;
+import lombok.var;
 import org.lwjgl.input.Keyboard;
 import org.matswuuu.badge.BadgeScreen;
 import org.matswuuu.hud.HudManager;
@@ -37,7 +38,7 @@ import java.util.Set;
 public class BindManager implements InitializableManager {
 
     Set<Bind> binds = new HashSet<>();
-    HorizontalLayout layout = (HorizontalLayout) new HorizontalLayout(10)
+    HorizontalLayout layout = new HorizontalLayout(10)
             .setPos(new V3(0, -10))
             .setOriginAndAlign(Relative.BOTTOM);
     InventoryManager inventoryManager;
@@ -67,28 +68,25 @@ public class BindManager implements InitializableManager {
             last = current;
 
             val key = event.getKey();
-
             if (key == Keyboard.KEY_B) {
                 singleShopManager.open();
                 return;
             }
 
             for (val bind : binds)
-                if (bind.getKey() == key) bind.getOnKeyPress().accept();
+                if (bind.getKey() == key)
+                    bind.getOnKeyPress().accept();
 
             for (val e : hudManager.getElements().entrySet())
-                if (e.getKey() == key) e.getValue().accept();
+                if (e.getKey() == key)
+                    e.getValue().accept();
         });
 
         Enginex.registerEvent(ScreenDisplay.class, event -> {
             if (!(event.getScreen() instanceof InventorySurvivalScreen) ||
                     Enginex.getPlayer().isCreative()) return;
+
             event.setCancelled(true);
-
-            val current = System.currentTimeMillis();
-            if (current - last < 1_500) return;
-            last = current;
-
             inventoryManager.openInventory();
         });
     }

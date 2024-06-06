@@ -55,7 +55,7 @@ public abstract class AbstractEntity {
         entity = (EntityArmorStand) ep.newEntity(EntityProvider.ARMOR_STAND, world);
         entity.setNoGravity(false);
         entity.setEntityId((int) (-Math.random() * 100_000));
-//        entity.setInvisible(true);
+        entity.setInvisible(true);
         entity.setSmall(true);
         setTexture(texture);
         entity.setSize(width, height);

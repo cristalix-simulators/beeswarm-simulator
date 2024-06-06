@@ -94,7 +94,7 @@ public class EmptySlot extends GuiScreen {
                 .autoSkip(400)
                 .build();
 
-        val image = (Image) new Image("mcpatcher/cit/" + item.getName() + ".png")
+        val image = (Image) new Image(item.getName())
                 .setSize(new V3(65, 65))
                 .setOriginAndAlign(Relative.CENTER)
                 .setTooltip(tooltipData);

@@ -22,7 +22,7 @@ public class Badge extends CarvedRectangle {
             .setPos(new V3(0, -20))
             .setTooltip("beeswarm.badges.screen.receivereward")
             .setOriginAndAlign(Relative.BOTTOM);
-    AbstractElement layout = new HorizontalLayout(10)
+    HorizontalLayout layout = new HorizontalLayout(10)
             .setPos(new V3(20, 20))
             .setOriginAndAlign(Relative.LEFT);
     double[] requirementValues;
@@ -75,7 +75,7 @@ public class Badge extends CarvedRectangle {
         addChild(progressBar, badgeNameText, buffText, layout);
     }
 
-    private AbstractElement createBuffRectangle(double value) {
+    private CarvedRectangle createBuffRectangle(double value) {
         val text = new Text(String.valueOf(value))
                 .setOriginAndAlign(Relative.CENTER);
 

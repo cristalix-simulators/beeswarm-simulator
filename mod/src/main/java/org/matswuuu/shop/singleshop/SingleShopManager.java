@@ -166,7 +166,6 @@ public class SingleShopManager implements InitializableManager {
 
     public void open() {
         if (shop == null) return;
-        Utils.openWaitingScreen();
 
         val outData = new AdvancedModTransfer().writeString(shop.getName());
         if (shop.getClass() == PreLoadedSingleShop.class) outData.send("bss:sshop_request");

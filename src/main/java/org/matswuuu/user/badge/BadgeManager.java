@@ -136,7 +136,7 @@ public final class BadgeManager implements InitializableManager, JsonSerializer<
                     .writeString(badge.getBuff().getName())
                     .writeDoubleArray(badge.getBuffValues());
 
-        outData.send("bss:add_badges");
+        outData.send("bss:add_badges", user);
         updateBadges(user);
     }
 
@@ -148,7 +148,7 @@ public final class BadgeManager implements InitializableManager, JsonSerializer<
             outData.writeString(badge.getName()).writeDouble(badge.getCompleted());
         }
 
-        outData.send("bss:update_badges");
+        outData.send("bss:update_badges", user);
     }
 
     public JsonElement serialize(Badge badge, Type type,
