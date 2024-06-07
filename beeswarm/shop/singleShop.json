@@ -4,13 +4,15 @@
       "name": "jellyshop",
       "item": "royal_jelly",
       "amounts": [1, 10, 100, 1000, 10000, 100000],
-      "honeyCost": 1000000
+      "honeyCost": 1000000,
+      "limit": -1
     },
     {
       "name": "treatshop",
       "item": "treat",
       "amounts": [1, 10, 100, 1000, 10000, 100000, 1000000, 10000000],
-      "honeyCost": 100
+      "honeyCost": 100,
+      "limit": -1
     },
     {
       "name": "gumdropshop",
@@ -18,7 +20,17 @@
       "amounts": [3, 30, 300],
       "itemCost": {
         "ticket": 1
-      }
+      },
+      "limit": -1
+    },
+    {
+      "name": "viciouseggshop",
+      "item": "gumdrops",
+      "amounts": [1],
+      "itemCost": {
+        "stinger": 250
+      },
+      "limit": 1
     },
     {
       "name": "magicbeanshop",
@@ -26,7 +38,8 @@
       "amounts": [1, 10],
       "itemCost": {
         "ticket": 20
-      }
+      },
+      "limit": -1
     },
     {
       "name": "stingershop",
@@ -34,7 +47,8 @@
       "amounts": [1, 10, 100],
       "itemCost": {
         "ticket": 10
-      }
+      },
+      "limit": -1
     },
     {
       "name": "antpassshop",
@@ -42,7 +56,8 @@
       "amounts": [1],
       "itemCost": {
         "ticket": 10
-      }
+      },
+      "limit": -1
     }
   ],
   "other": {

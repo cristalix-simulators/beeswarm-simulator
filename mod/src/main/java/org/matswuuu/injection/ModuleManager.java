@@ -25,7 +25,7 @@ import org.matswuuu.hive.bee.ability.tokenlink.TokenLinkManager;
 import org.matswuuu.hive.slot.SlotManager;
 import org.matswuuu.hud.ClickManager;
 import org.matswuuu.hud.HealthBarManager;
-import org.matswuuu.hud.HudManager;
+import org.matswuuu.hud.overlay.HudManager;
 import org.matswuuu.hud.OverlayManager;
 import org.matswuuu.entity.amulet.AmuletConfirmation;
 import org.matswuuu.bind.BindManager;
@@ -60,7 +60,6 @@ public class ModuleManager {
         val questManager = new QuestManager();
         val invoiceManager = new InvoiceManager();
         val beeGlossary = new BeeGlossaryManager();
-        val hudManager = new HudManager(invoiceManager, beeGlossary);
         val inventoryManager = new InventoryManager();
         val entityManager = new EntityManager(worldsManager);
         val tokenManager = new TokenManager(entityManager);
@@ -68,6 +67,8 @@ public class ModuleManager {
         val beeManager = new BeeManager(worldsManager, entityManager, slotManager, tokenManager);
         val enemyMobManager = new EnemyMobManager(entityManager, beeManager);
         val singleShopManager = new SingleShopManager(worldsManager);
+        val bindManager = new BindManager(inventoryManager, singleShopManager, badgeManager, questManager);
+        val hudManager = new HudManager(bindManager, invoiceManager, beeGlossary);
 
         registerModules(
                 worldsManager,
@@ -76,17 +77,17 @@ public class ModuleManager {
                 questManager,
                 invoiceManager,
                 beeGlossary,
-                hudManager,
                 entityManager,
                 tokenManager,
                 slotManager,
                 beeManager,
                 enemyMobManager,
                 singleShopManager,
+                bindManager,
+                hudManager,
                 new EventMobManager(enemyMobManager),
                 new FieldMobManager(enemyMobManager),
                 new AntChallengeManager(entityManager, enemyMobManager),
-                new BindManager(inventoryManager, hudManager, singleShopManager, badgeManager, questManager),
                 new SprinklerManager(worldsManager),
                 new AbilityManager(entityManager, beeManager),
                 new BeamStormManager(),

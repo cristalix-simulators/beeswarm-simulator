@@ -56,7 +56,7 @@ public final class InvoiceManager implements InitializableManager, JsonDeseriali
     }
 
     public void loadInvoiceMenu(User user) {
-        val subscriptions = user.getSubscriptions();
+        val limitedItemsPurchased = user.getLimitedItemsPurchased();
         val outData = new AdvancedModTransfer();
 
         for (val invoiceData : invoices.values()) {
@@ -68,7 +68,7 @@ public final class InvoiceManager implements InitializableManager, JsonDeseriali
                     .writeString(invoiceData.texture())
                     .writeString(invoiceData.description())
                     .writeMap(invoiceData.prices())
-                    .writeBoolean(subscriptions.containsKey(name));
+                    .writeBoolean(limitedItemsPurchased.containsKey(name));
         }
 
         outData.send("bss:load_invoice_menu", user);

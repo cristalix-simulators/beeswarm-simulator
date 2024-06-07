@@ -69,7 +69,7 @@ public final class BeeElement extends CarvedRectangle{
         addChild(nameElement, image, giftedBonusElement, descriptionElement);
     }
 
-    private AbstractElement createDescription(Map<String, Object> map) {
+    private VerticalLayout createDescription(Map<String, Object> map) {
         val descriptionElement = new VerticalLayout();
 
         var index = 0;

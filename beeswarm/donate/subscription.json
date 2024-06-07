@@ -1,10 +1,10 @@
 [
   {
     "name": "honey_speed",
-    "localizedName": ""
+    "localizedName": "beeswarm.invoice.honeyspeed.localizedName"
   },
   {
     "name": "double_pollen",
-    "localizedName": ""
+    "localizedName": "beeswarm.invoice.doublepollen.localizedName"
   }
 ]

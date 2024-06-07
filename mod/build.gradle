@@ -18,15 +18,15 @@ repositories {
 }
 
 bundle {
-    modName 'BeeSwarm'
-    mainClass 'org.matswuuu.BeeSwarmMod'
-    author 'matswuuu'
+    modName = 'BeeSwarm'
+    mainClass = 'org.matswuuu.BeeSwarmMod'
+    author = 'matswuuu'
     asyncModLoad = true
     modVersion = '0.0.1'
 }
 
 dependencies {
-    implementation 'ru.cristalix:enginex:3.8.1'
+    implementation 'ru.cristalix:enginex:3.8.3'
     implementation 'gg.cristalix:particle-system:1.1.0'
 
     compileOnly 'org.projectlombok:lombok:1.18.32'

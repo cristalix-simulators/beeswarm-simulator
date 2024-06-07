@@ -102,8 +102,6 @@ public class SingleShopManager implements InitializableManager {
     }
 
     private void loadSingleShop(AdvancedModTransfer data) {
-        if (Enginex.getCurrentScreen() == null) return;
-
         val name = data.readString();
         val preLoadedSingleShop = getShop(name);
         if (preLoadedSingleShop == null) return;
@@ -125,8 +123,6 @@ public class SingleShopManager implements InitializableManager {
     }
 
     private void updateSingleShop(AdvancedModTransfer data) {
-        if (Enginex.getCurrentScreen() == null) return;
-
         val name = data.readString();
         val world = getWorld(name);
         if (world == null) return;

@@ -1,5 +1,15 @@
 [
   {
-    "name": "festiveGift"
+    "name": "festiveGift",
+    "localizedName": "beeswarm.bee.ability.festivegift.localizedname",
+    "description": "beeswarm.bee.ability.festivegift.description",
+    "players": 5,
+    "items": {
+      "blueberry": 3,
+      "strawberry": 3,
+      "pineapple": 3,
+      "sunflower_seed": 3,
+      "treat": 5
+    }
   }
 ]

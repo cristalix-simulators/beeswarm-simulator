@@ -22,6 +22,7 @@ import org.matswuuu.event.mob.EnemyMobKillUserEvent;
 import org.matswuuu.event.mob.UserDefeatEnemyMobEvent;
 import org.matswuuu.event.mob.UserEnemyMobDespawnEvent;
 import org.matswuuu.event.mob.UserEnemyMobSpawnEvent;
+import org.matswuuu.event.user.UserQuitEvent;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.mob.enemymob.EnemyMob;
@@ -86,27 +87,34 @@ public class AreaMobManager implements Manager {
     }
 
     @EventHandler
+    private void onUserQuit(UserQuitEvent event) {
+        val user = event.getUser();
+        for (val mob : user.getTargetMobs())
+            if (mob instanceof AreaMob areaMob) areaMob.restore();
+    }
+
+    @EventHandler
     private void onUserEnemyMobDespawn(UserEnemyMobDespawnEvent event) {
-        if (!(event.getMob() instanceof AreaMob fieldMob)) return;
-        fieldMob.restore();
+        if (!(event.getMob() instanceof AreaMob areaMob)) return;
+        areaMob.restore();
     }
 
     @EventHandler
     private void onEnemyMobKillUserEvent(EnemyMobKillUserEvent event) {
-        if (!(event.getMob() instanceof AreaMob fieldMob)) return;
-        fieldMob.restore();
+        if (!(event.getMob() instanceof AreaMob areaMob)) return;
+        areaMob.restore();
     }
 
     @EventHandler
     private void onUserDefeatEnemyMob(UserDefeatEnemyMobEvent event) {
-        if (!(event.getMob() instanceof AreaMob fieldMob)) return;
+        if (!(event.getMob() instanceof AreaMob areaMob)) return;
 
-        fieldMob.setAlive(false);
+        areaMob.setAlive(false);
         val user = event.getUser();
-        userRepository.changeHoneyAmount(user, fieldMob.getHoneyReward());
+        userRepository.changeHoneyAmount(user, areaMob.getHoneyReward());
 
         val rewards = new HashSet<EnemyMob.ItemReward>();
-        val itemReward = fieldMob.getItemReward();
+        val itemReward = areaMob.getItemReward();
         val size = itemReward.size();
         for (int i = 0; i < size / 3; i++)
             rewards.add(itemReward.get());

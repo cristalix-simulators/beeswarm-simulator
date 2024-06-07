@@ -13,11 +13,9 @@ import java.util.List;
 public final class BaseShop extends AbstractShop {
 
     List<BaseShopItemData> items = new ArrayList<>();
-    boolean multiple;
 
-    public BaseShop(String name, String localizedName, int beesRequired, boolean multiple) {
+    public BaseShop(String name, String localizedName, int beesRequired) {
         super(name, localizedName, beesRequired);
-        this.multiple = multiple;
     }
 
 }

@@ -18,37 +18,34 @@
     "name": "ticketshop",
     "localizedName": "beeswarm.shop.ticketshop.localizedname",
     "uuid": "b05e4b16-2b9c-11ee-8a22-a620890c036c",
-    "multiple": true,
     "items": [
-      {
-        "name": "gold_egg",
-        "shopCost": {
-          "ticket": 250
-        }
-      },
       {
         "name": "certain_egg_festive",
         "shopCost": {
           "ticket": 500
-        }
+        },
+        "limit": 1
       },
       {
         "name": "certain_egg_photon",
         "shopCost": {
           "ticket": 500
-        }
+        },
+        "limit": 1
       },
       {
         "name": "certain_egg_crimson",
         "shopCost": {
           "ticket": 250
-        }
+        },
+        "limit": 1
       },
       {
         "name": "certain_egg_cobalt",
         "shopCost": {
           "ticket": 250
-        }
+        },
+        "limit": 1
       }
     ]
   },

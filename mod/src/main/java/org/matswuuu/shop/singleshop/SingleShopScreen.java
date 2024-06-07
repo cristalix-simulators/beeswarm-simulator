@@ -16,11 +16,11 @@ import java.util.Map;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class SingleShopScreen extends GuiScreen {
 
-    AbstractElement bgRectangle = new CarvedRectangle()
+    CarvedRectangle bgRectangle = new CarvedRectangle()
             .setColor(Palette.GREY_DARK.alpha(0.2))
             .setSize(new V3(300, 400))
             .setOriginAndAlign(Relative.CENTER);
-    Text honeyCostText = (Text) new Text()
+    Text honeyCostText = new Text()
             .setScale(new V3(1.3, 1.3))
             .setPos(new V3(0, -65))
             .setOriginAndAlign(Relative.BOTTOM);
@@ -28,7 +28,7 @@ public class SingleShopScreen extends GuiScreen {
     Map<String, Integer> itemCost;
 
     @NonFinal
-    AbstractElement itemLayout;
+    HorizontalLayout itemLayout;
 
     public SingleShopScreen(LoadedSingleShop shop) {
         this.itemCost = shop.getItemCost();
@@ -111,7 +111,7 @@ public class SingleShopScreen extends GuiScreen {
                     .setScale(new V3(1.25, 1.25))
                     .setOriginAndAlign(Relative.BOTTOM_RIGHT);
 
-            val image = (Image) new Image("mcpatcher/cit/" + e.getKey() + ".png")
+            val image = (Image) new Image(e.getKey())
                     .setSize(new V3(60, 60))
                     .addChild(amountText);
 

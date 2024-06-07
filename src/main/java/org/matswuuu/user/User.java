@@ -32,6 +32,7 @@ public final class User {
     Map<String, Pair<Integer, Quest>> quests = new LinkedHashMap<>();
     Map<String, Badge> badges = new HashMap<>();
     Map<String, Subscription> subscriptions = new HashMap<>();
+    Map<String, Integer> limitedItemsPurchased = new HashMap<>();
     UUID uuid;
 
     Map<Stats, Double> stats = new EnumMap<>(Stats.class);

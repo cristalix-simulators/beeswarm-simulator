@@ -87,10 +87,10 @@
     },
     {
       "name": "bambooBoogie",
-      "localizedName": "beeswarm.quest.varietyfetcher.localizedname",
-      "start": "beeswarm.quest.varietyfetcher.start",
-      "during": "beeswarm.quest.varietyfetcher.during",
-      "completion": "beeswarm.quest.varietyfetcher.completion",
+      "localizedName": "beeswarm.quest.bambooboogie.localizedname",
+      "start": "beeswarm.quest.bambooboogie.start",
+      "during": "beeswarm.quest.bambooboogie.during",
+      "completion": "beeswarm.quest.bambooboogie.completion",
       "honeyReward": 2100,
       "requirements": {
         "COLLECT_ANY_POLLEN_FROM_FIELD": {
@@ -100,10 +100,10 @@
     },
     {
       "name": "redRequest2",
-      "localizedName": "beeswarm.quest.varietyfetcher.localizedname",
-      "start": "beeswarm.quest.varietyfetcher.start",
-      "during": "beeswarm.quest.varietyfetcher.during",
-      "completion": "beeswarm.quest.varietyfetcher.completion",
+      "localizedName": "beeswarm.quest.redrequest2.localizedname",
+      "start": "beeswarm.quest.redrequest2.start",
+      "during": "beeswarm.quest.redrequest2.during",
+      "completion": "beeswarm.quest.redrequest2.completion",
       "honeyReward": 2500,
       "requirements": {
         "COLLECT_RED_POLLEN": {
@@ -113,10 +113,10 @@
     },
     {
       "name": "cobwebSweeper",
-      "localizedName": "beeswarm.quest.varietyfetcher.localizedname",
-      "start": "beeswarm.quest.varietyfetcher.start",
-      "during": "beeswarm.quest.varietyfetcher.during",
-      "completion": "beeswarm.quest.varietyfetcher.completion",
+      "localizedName": "beeswarm.quest.cobwebsweeper.localizedname",
+      "start": "beeswarm.quest.cobwebsweeper.start",
+      "during": "beeswarm.quest.cobwebsweeper.during",
+      "completion": "beeswarm.quest.cobwebsweeper.completion",
       "honeyReward": 3200,
       "requirements": {
         "COLLECT_ANY_POLLEN_FROM_FIELD": {
@@ -125,11 +125,11 @@
       }
     },
     {
-      "name": "Leisure Loot",
-      "localizedName": "beeswarm.quest.varietyfetcher.localizedname",
-      "start": "beeswarm.quest.varietyfetcher.start",
-      "during": "beeswarm.quest.varietyfetcher.during",
-      "completion": "beeswarm.quest.varietyfetcher.completion",
+      "name": "leisureLoot",
+      "localizedName": "beeswarm.quest.leisureloot.localizedname",
+      "start": "beeswarm.quest.leisureloot.start",
+      "during": "beeswarm.quest.leisureloot.during",
+      "completion": "beeswarm.quest.leisureloot.completion",
       "honeyReward": 10000,
       "requirements": {
         "COLLECT_ANY_POLLEN_FROM_FIELD": {
@@ -141,11 +141,11 @@
       }
     },
     {
-      "name": "White Pollen Wrangler",
-      "localizedName": "beeswarm.quest.varietyfetcher.localizedname",
-      "start": "beeswarm.quest.varietyfetcher.start",
-      "during": "beeswarm.quest.varietyfetcher.during",
-      "completion": "beeswarm.quest.varietyfetcher.completion",
+      "name": "whitePollenWrangler",
+      "localizedName": "beeswarm.quest.whitepollenwrangler.localizedname",
+      "start": "beeswarm.quest.whitepollenwrangler.start",
+      "during": "beeswarm.quest.whitepollenwrangler.during",
+      "completion": "beeswarm.quest.whitepollenwrangler.completion",
       "honeyReward": 7500,
       "requirements": {
         "COLLECT_WHITE_POLLEN": {
@@ -154,11 +154,11 @@
       }
     },
     {
-      "name": "Pineapple Picking",
-      "localizedName": "beeswarm.quest.varietyfetcher.localizedname",
-      "start": "beeswarm.quest.varietyfetcher.start",
-      "during": "beeswarm.quest.varietyfetcher.during",
-      "completion": "beeswarm.quest.varietyfetcher.completion",
+      "name": "pineapplePicking",
+      "localizedName": "beeswarm.quest.pineapplepicking.localizedname",
+      "start": "beeswarm.quest.pineapplepicking.start",
+      "during": "beeswarm.quest.pineapplepicking.during",
+      "completion": "beeswarm.quest.pineapplepicking.completion",
       "honeyReward": 10500,
       "requirements": {
         "COLLECT_ANY_POLLEN_FROM_FIELD": {
@@ -167,11 +167,11 @@
       }
     },
     {
-      "name": "Pollen Fetcher 2",
-      "localizedName": "beeswarm.quest.varietyfetcher.localizedname",
-      "start": "beeswarm.quest.varietyfetcher.start",
-      "during": "beeswarm.quest.varietyfetcher.during",
-      "completion": "beeswarm.quest.varietyfetcher.completion",
+      "name": "pollenFetcher2",
+      "localizedName": "beeswarm.quest.pollenfetcher2.localizedname",
+      "start": "beeswarm.quest.pollenfetcher2.start",
+      "during": "beeswarm.quest.pollenfetcher2.during",
+      "completion": "beeswarm.quest.pollenfetcher2.completion",
       "honeyReward": 12000,
       "requirements": {
         "COLLECT_ANY_POLLEN": {
@@ -180,11 +180,11 @@
       }
     },
     {
-      "name": "Weed Wacker",
-      "localizedName": "beeswarm.quest.varietyfetcher.localizedname",
-      "start": "beeswarm.quest.varietyfetcher.start",
-      "during": "beeswarm.quest.varietyfetcher.during",
-      "completion": "beeswarm.quest.varietyfetcher.completion",
+      "name": "weedWacker",
+      "localizedName": "beeswarm.quest.weedwacker.localizedname",
+      "start": "beeswarm.quest.weedwacker.start",
+      "during": "beeswarm.quest.weedwacker.during",
+      "completion": "beeswarm.quest.weedwacker.completion",
       "honeyReward": 25000,
       "requirements": {
         "COLLECT_ANY_POLLEN_FROM_FIELD": {
@@ -195,11 +195,11 @@
       }
     },
     {
-      "name": "Red + Blue = Gold",
-      "localizedName": "beeswarm.quest.varietyfetcher.localizedname",
-      "start": "beeswarm.quest.varietyfetcher.start",
-      "during": "beeswarm.quest.varietyfetcher.during",
-      "completion": "beeswarm.quest.varietyfetcher.completion",
+      "name": "redPlusBlueEqualsGold",
+      "localizedName": "beeswarm.quest.redplusblueequalsgold.localizedname",
+      "start": "beeswarm.quest.redplusblueequalsgold.start",
+      "during": "beeswarm.quest.redplusblueequalsgold.during",
+      "completion": "beeswarm.quest.redplusblueequalsgold.completion",
       "honeyReward": 25000,
       "itemReward": {
         "gold_egg": 1
@@ -214,11 +214,11 @@
       }
     },
     {
-      "name": "Colorless Collection",
-      "localizedName": "beeswarm.quest.varietyfetcher.localizedname",
-      "start": "beeswarm.quest.varietyfetcher.start",
-      "during": "beeswarm.quest.varietyfetcher.during",
-      "completion": "beeswarm.quest.varietyfetcher.completion",
+      "name": "colorlessCollection",
+      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
+      "start": "beeswarm.quest.colorlesscollection.start",
+      "during": "beeswarm.quest.colorlesscollection.during",
+      "completion": "beeswarm.quest.colorlesscollection.completion",
       "honeyReward": 35000,
       "requirements": {
         "COLLECT_WHITE_POLLEN": {
@@ -226,12 +226,30 @@
         }
       }
     },
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     {
-      "name": "Colorless Collection",
-      "localizedName": "beeswarm.quest.varietyfetcher.localizedname",
-      "start": "beeswarm.quest.varietyfetcher.start",
-      "during": "beeswarm.quest.varietyfetcher.during",
-      "completion": "beeswarm.quest.varietyfetcher.completion",
+      "name": "colorlessCollection",
+      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
+      "start": "beeswarm.quest.colorlesscollection.start",
+      "during": "beeswarm.quest.colorlesscollection.during",
+      "completion": "beeswarm.quest.colorlesscollection.completion",
       "honeyReward": 35000,
       "requirements": {
         "COLLECT_WHITE_POLLEN": {

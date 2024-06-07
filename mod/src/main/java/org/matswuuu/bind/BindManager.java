@@ -8,10 +8,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.val;
-import lombok.var;
 import org.lwjgl.input.Keyboard;
 import org.matswuuu.badge.BadgeScreen;
-import org.matswuuu.hud.HudManager;
 import org.matswuuu.hud.world.WorldSelection;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.inventory.InventoryManager;
@@ -37,12 +35,11 @@ import java.util.Set;
 @RequiredArgsConstructor
 public class BindManager implements InitializableManager {
 
-    Set<Bind> binds = new HashSet<>();
+    Set<AbstractBind> binds = new HashSet<>();
     HorizontalLayout layout = new HorizontalLayout(10)
             .setPos(new V3(0, -10))
             .setOriginAndAlign(Relative.BOTTOM);
     InventoryManager inventoryManager;
-    HudManager hudManager;
     SingleShopManager singleShopManager;
     BadgeManager badgeManager;
     QuestManager questManager;
@@ -63,23 +60,22 @@ public class BindManager implements InitializableManager {
                 Utils.sendCommand("placesprinkler"));
 
         Enginex.registerEvent(KeyPress.class, event -> {
-            val current = System.currentTimeMillis();
-            if (current - last < 1_500) return;
-            last = current;
-
             val key = event.getKey();
+
             if (key == Keyboard.KEY_B) {
                 singleShopManager.open();
                 return;
             }
 
-            for (val bind : binds)
-                if (bind.getKey() == key)
-                    bind.getOnKeyPress().accept();
+            for (val bind : binds) {
+                if (bind.getKey() == key) {
+                    val current = System.currentTimeMillis();
+                    if (current - last < 1_500) return;
+                    last = current;
 
-            for (val e : hudManager.getElements().entrySet())
-                if (e.getKey() == key)
-                    e.getValue().accept();
+                    bind.getOnKeyPress().accept();
+                }
+            }
         });
 
         Enginex.registerEvent(ScreenDisplay.class, event -> {
@@ -93,9 +89,13 @@ public class BindManager implements InitializableManager {
 
     private void createBind(String keyName, int key, EmptyConsumer onKeyPress) {
         val bind = new Bind(keyName, key, onKeyPress);
+        add(bind);
 
-        binds.add(bind);
         layout.addChild(bind);
+    }
+
+    public void add(AbstractBind bind) {
+        binds.add(bind);
     }
     
 }

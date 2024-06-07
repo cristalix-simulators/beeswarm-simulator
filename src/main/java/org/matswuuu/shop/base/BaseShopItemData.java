@@ -7,5 +7,6 @@ import java.util.Map;
 public record BaseShopItemData(String item,
                                ItemStack itemStack,
                                long price,
-                               Map<String, Integer> shopCost) {
+                               Map<String, Integer> shopCost,
+                               int limit) {
 }

@@ -64,7 +64,7 @@ public abstract class AbstractShopItem extends AbstractItem {
                 .addFlags(ItemFlag.values())
                 .get();
 
-        baseShopItemData = new BaseShopItemData(name, texture, price, shopCost);
+        baseShopItemData = new BaseShopItemData(name, texture, price, shopCost, 1);
     }
 
 }

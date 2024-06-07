@@ -84,8 +84,18 @@ public class ItemSingleShopManager implements InitializableManager, JsonDeserial
         val amount = event.getAmount();
         val honeyCost = shop.getHoneyCost() * amount;
         val itemCost = shop.getItemCost();
+        val item = shop.getItem();
+        val limit = shop.getLimit();
         val userHoney = user.getHoney();
         val userItems = user.getItems();
+        val userLimitedItemsPurchased = user.getLimitedItemsPurchased();
+
+        val itemName = item.getName();
+        if (userLimitedItemsPurchased.containsKey(itemName) &&
+                (userLimitedItemsPurchased.get(itemName) == limit)) {
+            MessageUtil.sendMessage(user, "beeswarm.shop.limit");
+            return;
+        }
 
         if (userHoney < honeyCost) {
             MessageUtil.sendMessage(user, "beeswarm.shop.notenoughhoney");
@@ -93,9 +103,9 @@ public class ItemSingleShopManager implements InitializableManager, JsonDeserial
         }
 
         for (val entry : itemCost.entrySet()) {
-            val item = itemManager.getItem(entry.getKey());
+            val i = itemManager.getItem(entry.getKey());
 
-            if (!userItems.containsKey(item) || (userItems.get(item) < entry.getValue() * amount)) {
+            if (!userItems.containsKey(i) || (userItems.get(i) < entry.getValue() * amount)) {
                 MessageUtil.sendMessage(user, "beeswarm.singleshop.notenoughitems");
                 return;
             }
@@ -103,11 +113,14 @@ public class ItemSingleShopManager implements InitializableManager, JsonDeserial
 
         MessageUtil.sendMessage(user, "beeswarm.singleshop.success");
 
+        if (limit != -1)
+            user.getLimitedItemsPurchased().merge(itemName, 1, Integer::sum);
+
         user.setHoney(userHoney - honeyCost);
         for (val e : itemCost.entrySet())
             userRepository.changeItemAmount(user, e.getKey(), e.getValue() * amount);
 
-        userRepository.changeItemAmount(user, shop.getItem(), amount);
+        userRepository.changeItemAmount(user, item, amount);
     }
 
     @Override
@@ -120,6 +133,7 @@ public class ItemSingleShopManager implements InitializableManager, JsonDeserial
         val amounts = GsonUtility.getGson(jsonObject.get("amounts"), int[].class);
         val honeyCost = jsonObject.has("honeyCost") ? jsonObject.get("honeyCost").getAsLong() : 0;
         val itemCost = GsonUtility.getItemMap(jsonObject.get("itemCost"));
+        val limit = jsonObject.get("limit").getAsInt();
         val location = worldManager.getLocation(name);
         val world = worldManager.getWorldData(location.getWorld());
 
@@ -133,7 +147,7 @@ public class ItemSingleShopManager implements InitializableManager, JsonDeserial
                 .get();
 
         return new ItemSingleShop(name, item.getLocalizedName(), location, itemStack, world.beesRequired(), item,
-                amounts, honeyCost, itemCost);
+                amounts, honeyCost, itemCost, limit);
     }
 
 }

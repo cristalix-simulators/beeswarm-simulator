@@ -20,7 +20,7 @@ public final class BeeGlossaryScreen extends GuiScreen {
 
     public static final int key = Keyboard.KEY_U;
 
-    AbstractElement bgRectangle = new CarvedRectangle();
+    CarvedRectangle bgRectangle = new CarvedRectangle();
 
     public BeeGlossaryScreen(BeeGlossaryManager beeGlossaryManager, List<BeeElement> elements) {
         val grid = new GridLayout(LayoutPriority.HORIZONTAL, 0, 2, 20);

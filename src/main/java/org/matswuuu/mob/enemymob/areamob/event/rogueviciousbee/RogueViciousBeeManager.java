@@ -125,8 +125,8 @@ public class RogueViciousBeeManager implements InitializableManager {
     public void onEventMobDefeated(EventMobDefeatedEvent event) {
         if (!event.getMob().equals(rogueViciousBee)) return;
 
-        defeat("beeswarm.rogueviciousbee.defeated");
         eventMobManager.giveReward(rogueViciousBee, reward, giftedBonus);
+        defeat("beeswarm.rogueviciousbee.defeated");
     }
 
 }

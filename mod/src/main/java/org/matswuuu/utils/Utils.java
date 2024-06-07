@@ -23,7 +23,6 @@ public class Utils {
         put(1_000_000_000L, "B");
         put(1_000_000_000_000L, "T");
     }};
-    private final GuiScreen waitingScreen = new WaitingScreen();
 
     public String formatNumber(double v) {
         val value = (long) v;
@@ -34,7 +33,7 @@ public class Utils {
         val suffix = entry.getValue();
 
         val truncated = value / (divideBy / 10);
-        val hasDecimal = truncated < 100 && (truncated / 10d) != (truncated / 10f);
+        val hasDecimal = truncated < 100 && (truncated / 10d) != (truncated / 10);
         return hasDecimal ? (truncated / 10d) + suffix : (truncated / 10) + suffix;
     }
 

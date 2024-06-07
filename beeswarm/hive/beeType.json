@@ -113,7 +113,7 @@
     "giftedBonus": {
       "BOMB_POLLEN": 0.25
     },
-    "abilities": ["redBoost, redBomb"]
+    "abilities": ["redBoost", "redBomb"]
   },
   {
     "name": "stubborn",

@@ -54,7 +54,7 @@ public class Utils {
         val suffix = entry.getValue();
 
         val truncated = value / (divideBy / 10);
-        val hasDecimal = truncated < 100 && (truncated / 10d) != (truncated / 10f);
+        val hasDecimal = truncated < 100 && (truncated / 10d) != (truncated / 10);
         return hasDecimal ? (truncated / 10d) + suffix : (truncated / 10) + suffix;
     }
 

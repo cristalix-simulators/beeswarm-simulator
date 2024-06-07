@@ -33,7 +33,7 @@ public class InventoryScreen extends GuiScreen {
             .setOriginAndAlign(Relative.BOTTOM_LEFT)
             .setEnabled(false);
     GridLayout itemLayout = new GridLayout(LayoutPriority.HORIZONTAL, 0, 5, 10);
-    CarvedRectangle bgRectangle = new CarvedRectangle(2)
+    CarvedRectangle bgRectangle = new CarvedRectangle()
             .setSize(new V3(635, 420))
             .setColor(Palette.GREY_DARK.alpha(0.3))
             .setOriginAndAlign(Relative.CENTER);

@@ -81,6 +81,11 @@ public class UserSerializerManager implements Manager, JsonSerializer<User>, Jso
         jsonObject.add("blenderItem", GlobalSerializers.toJsonTree(user.getBlenderItem()));
         jsonObject.addProperty("guideIndex", user.getGuideIndex());
 
+        val singleItemsPurchased = new JsonObject();
+        for (val e : user.getLimitedItemsPurchased().entrySet())
+            singleItemsPurchased.addProperty(e.getKey(), e.getValue());
+        jsonObject.add("limitedItemsPurchased", singleItemsPurchased);
+
         val subscriptions = new JsonArray();
         for (val k : user.getSubscriptions().keySet())
             subscriptions.add(k);
@@ -149,6 +154,10 @@ public class UserSerializerManager implements Manager, JsonSerializer<User>, Jso
         user.setBlenderItem(GlobalSerializers.fromJson(
                 jsonObject.get("blenderItem"), BlenderItem.class));
         user.setGuideIndex(jsonObject.get("guideIndex").getAsInt());
+        user.getLimitedItemsPurchased().putAll(
+                GlobalSerializers.fromJson(
+                        jsonObject.get("limitedItemsPurchased"), new TypeToken<Map<String, Integer>>(){}.getType())
+        );
 
         val subscriptions = user.getSubscriptions();
         for (val v : jsonObject.get("subscriptions").getAsJsonArray()) {

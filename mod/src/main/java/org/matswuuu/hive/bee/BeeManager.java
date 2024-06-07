@@ -173,10 +173,8 @@ public final class BeeManager implements InitializableManager {
     }
 
     private void attackMob(BeeEntity bee) {
-        val mob = targetMobs.get(0);
-        val mobEntity = mob.getEntity();
+        val mobEntity = targetMobs.get(0).getEntity();
 
-        val partialTicks = Enginex.getRenderPartialTicks();
         val prevX = mobEntity.getPrevX();
         val prevY = mobEntity.getPrevY();
         val prevZ = mobEntity.getPrevZ();
@@ -184,6 +182,7 @@ public final class BeeManager implements InitializableManager {
         val totalYaw = mobEntity.getRotationYaw();
         val prevYaw = mobEntity.getPrevRotationYaw();
 
+        val partialTicks = Enginex.getRenderPartialTicks();
         val x = (mobEntity.getX() - prevX) * partialTicks + prevX;
         val y = (mobEntity.getY() - prevY) * partialTicks + prevY;
         val z = (mobEntity.getZ() - prevZ) * partialTicks + prevZ;
@@ -200,7 +199,7 @@ public final class BeeManager implements InitializableManager {
 
         val sideOffset = multiply(yawBee, Math.random() * (0.7) + 0.3);
         val currentX = x + sideOffset.getX();
-        val currentY = y + sideOffset.getY();
+        val currentY = y + sideOffset.getY() + Math.random();
         val currentZ = z + sideOffset.getZ();
 
         bee.moveTo(new V3(currentX, currentY, currentZ), mobEntity.getEntityBoundingBox());

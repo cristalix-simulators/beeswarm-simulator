@@ -11,6 +11,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.event.mob.EventMobDefeatedEvent;
+import org.matswuuu.event.mob.UserAttackEnemyMobEvent;
 import org.matswuuu.event.user.UserQuitEvent;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.injection.Manager;
@@ -124,9 +125,19 @@ public class EventMobManager implements Manager {
             mob.removeActive(uuid);
     }
 
+    @EventHandler
+    public void onUserAttackEnemyMob(UserAttackEnemyMobEvent event) {
+        if (!(event.getMob() instanceof EventMob mob)) return;
+
+        val uuid = event.getUser().getUuid();
+        val damage = event.getDamage();
+        mob.addAttackerDamage(uuid, damage);
+    }
+
     public void giveReward(EventMob mob, Map<String, int[]> reward, int giftedBonus) {
         if (mob == null) return;
 
+        val maxHealth = mob.getMaxHealth();
         for (val e : mob.getAttackers().entrySet()) {
             val player = Bukkit.getPlayer(e.getKey());
             if (!player.isOnline()) continue;
@@ -140,10 +151,12 @@ public class EventMobManager implements Manager {
                 for (var i = 0; i < amount.length; i++)
                     map.put(percent * (i + 1), amount[i]);
 
-                val entry = map.floorEntry(damage);
+                val entry = map.floorEntry(damage / maxHealth);
+
                 if (entry != null) {
                     User user = player.getBungeePlayer();
-                    userRepository.changeItemAmount(user, itemManager.getItem(e1.getKey()), entry.getValue() + giftedBonus);
+                    userRepository.changeItemAmount(user, e1.getKey(),
+                            entry.getValue() + (mob.isGifted() ? giftedBonus : 0));
                 }
             }
         }

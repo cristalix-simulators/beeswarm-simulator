@@ -81,7 +81,7 @@ public class BeeGlossaryManager implements InitializableManager {
             new BeeAbilityScreen(loadedAbilities, beeGlossaryScreen).open();
         } else {
             new AdvancedModTransfer()
-                    .writeStringCollection(unloadedAbilities)
+                    .writeStringCollection(abilities)
                     .send("bss:request_ability");
         }
     }

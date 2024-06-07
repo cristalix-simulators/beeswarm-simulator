@@ -43,6 +43,7 @@ public class SubscriptionManager implements InitializableManager, JsonDeserializ
         val subscription = deserialize(name);
 
         user.getSubscriptions().put(name, subscription);
+        user.getLimitedItemsPurchased().put(name, 1);
         new UserEquipPassiveAbilityEvent(user, subscription).callEvent();
     }
 

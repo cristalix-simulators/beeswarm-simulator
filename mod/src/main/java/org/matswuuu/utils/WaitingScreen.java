@@ -12,7 +12,7 @@ import ru.cristalix.enginex.util.Relative;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class WaitingScreen extends GuiScreen {
 
-    AbstractElement text = new Text("\uF03A").setOriginAndAlign(Relative.CENTER);
+    Text text = new Text("\uF03A").setOriginAndAlign(Relative.CENTER);
 
     public WaitingScreen() {
         addChild(text);

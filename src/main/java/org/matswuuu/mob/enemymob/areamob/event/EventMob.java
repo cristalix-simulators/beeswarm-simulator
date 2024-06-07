@@ -44,10 +44,15 @@ public abstract class EventMob extends AreaMob {
 
     public void addActive(UUID uuid) {
         active.add(uuid);
+        if (!attackers.containsKey(uuid)) attackers.put(uuid, 0);
     }
 
     public void removeActive(UUID uuid) {
         active.remove(uuid);
+    }
+
+    public void addAttackerDamage(UUID uuid, int damage) {
+        attackers.merge(uuid, damage, Integer::sum);
     }
 
 }

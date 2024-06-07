@@ -15,6 +15,7 @@ import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.user.User;
 import org.matswuuu.user.UserRepository;
+import org.matswuuu.utils.MessageUtil;
 import ru.cristalix.core.i18n.I18n;
 import ru.cristalix.core.invoice.TransactionCategory;
 
@@ -69,6 +70,13 @@ public final class CertainEggManager implements InitializableManager {
         val name = event.getName();
         val egg = getCertainEgg(name);
 
+        val limitedItemsPurchased = user.getLimitedItemsPurchased();
+        if (limitedItemsPurchased.containsKey(name)) {
+            MessageUtil.sendMessage(user, "beeswarm.shop.limit");
+            return;
+        }
+
+        limitedItemsPurchased.put(name, 1);
         userRepository.changeItemAmount(user, egg, 1);
     }
 

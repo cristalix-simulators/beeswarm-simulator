@@ -11,17 +11,10 @@ import ru.cristalix.enginex.util.Palette;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.V3;
 
-@Getter
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class Bind extends CarvedRectangle {
-
-    int key;
-    EmptyConsumer onKeyPress;
+public class Bind extends AbstractBind {
 
     public Bind(String keyName, int key, EmptyConsumer onKeyPress) {
-        super(2);
-        this.key = key;
-        this.onKeyPress = onKeyPress;
+        super(key, onKeyPress);
 
         setSize(new V3(45, 45));
         setColor(Palette.BLACK.alpha(0.62));
