@@ -38,7 +38,7 @@ public class EffectsHud {
                 .setOutline(1)
                 .setColor(Palette.WHITE.alpha(0.3));
 
-        val image = new Image("textures/" + texture);
+        val image = new Image(texture);
         image.setSize(new V3(35, 35))
                 .setOriginAndAlign(Relative.CENTER)
                 .addChild(text, progressBar);

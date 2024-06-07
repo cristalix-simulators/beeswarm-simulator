@@ -167,11 +167,10 @@ public class AntChallengeManager implements InitializableManager, JsonDeserializ
 
         for (val e : mobs.entrySet()) {
             val mob = e.getValue();
-            val texture = Utils.getTexturedItemStack(mob.getName());
             val loc = area.get(random.nextInt(area.size()));
 
             outData.writeUUID(e.getKey())
-                    .writeItem(texture)
+                    .writeItem(Utils.getTexturedEntityItemStack(mob.getName()))
                     .writeInt(loc.getX())
                     .writeInt(loc.getY() + 1)
                     .writeInt(loc.getZ())

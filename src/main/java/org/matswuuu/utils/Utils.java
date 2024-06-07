@@ -5,9 +5,12 @@ import lombok.val;
 import net.minecraft.server.v1_12_R1.NBTTagCompound;
 import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.SkullType;
 import org.bukkit.block.Block;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.SkullMeta;
 import ru.cristalix.core.item.ItemModifier;
+import ru.cristalix.wada.util.PlayerProfileUtil;
 
 import java.util.*;
 
@@ -79,6 +82,19 @@ public class Utils {
         return ItemModifier.modifier(new ItemStack(Material.STONE))
                 .nbt(nbt)
                 .get();
+    }
+
+    @SuppressWarnings("deprecation")
+    public ItemStack getTexturedEntityItemStack(String name) {
+        name = name.substring(0, name.length() - 2);
+        val url = "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/" + name + ".png";
+
+        val texture = new ItemStack(Material.SKULL_ITEM, 1, (short) 1, (byte) SkullType.PLAYER.ordinal());
+        val skullMeta = (SkullMeta) texture.getItemMeta();
+        skullMeta.setPlayerProfile(PlayerProfileUtil.makeProfileWithSkin(url));
+        texture.setItemMeta(skullMeta);
+
+        return texture;
     }
 
 }

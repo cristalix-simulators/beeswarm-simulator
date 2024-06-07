@@ -60,20 +60,11 @@ public class AreaMobManager implements Manager {
         val y = event.getY();
         val z = event.getZ();
 
-        var name = mob.getName();
-        name = name.substring(0, name.length() - 2);
-        val url = "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/" + name + ".png";
-
-        val texture = new ItemStack(Material.SKULL_ITEM, 1, (short) 1, (byte) SkullType.PLAYER.ordinal());
-        val skullMeta = (SkullMeta) texture.getItemMeta();
-        skullMeta.setPlayerProfile(PlayerProfileUtil.makeProfileWithSkin(url));
-        texture.setItemMeta(skullMeta);
-
         enemyMobManager.addTargetMob(user, mob);
 
         new AdvancedModTransfer()
                 .writeUUID(mob.getUuid())
-                .writeItem(texture)
+                .writeItem(Utils.getTexturedEntityItemStack(mob.getName()))
                 .writeInt(x)
                 .writeInt(y)
                 .writeInt(z)

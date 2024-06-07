@@ -78,12 +78,11 @@ public class EventMobManager implements Manager {
         User user = player.getBungeePlayer();
         enemyMobManager.addTargetMob(user, mob);
 
-        val texture = Utils.getTexturedItemStack(mob.getName());
         val mid = fieldManager.getMid(mob.getField());
 
         new AdvancedModTransfer()
                 .writeUUID(mob.getUuid())
-                .writeItem(texture)
+                .writeItem(Utils.getTexturedEntityItemStack(mob.getName()))
                 .writeInt(mob.getMaxHealth())
                 .writeDouble(mob.getSpeed())
                 .writeFloat(mob.getWidth())

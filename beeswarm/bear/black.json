@@ -84,6 +84,160 @@
           "clover": 1000
         }
       }
+    },
+    {
+      "name": "bambooBoogie",
+      "localizedName": "beeswarm.quest.varietyfetcher.localizedname",
+      "start": "beeswarm.quest.varietyfetcher.start",
+      "during": "beeswarm.quest.varietyfetcher.during",
+      "completion": "beeswarm.quest.varietyfetcher.completion",
+      "honeyReward": 2100,
+      "requirements": {
+        "COLLECT_ANY_POLLEN_FROM_FIELD": {
+          "bamboo": 4000
+        }
+      }
+    },
+    {
+      "name": "redRequest2",
+      "localizedName": "beeswarm.quest.varietyfetcher.localizedname",
+      "start": "beeswarm.quest.varietyfetcher.start",
+      "during": "beeswarm.quest.varietyfetcher.during",
+      "completion": "beeswarm.quest.varietyfetcher.completion",
+      "honeyReward": 2500,
+      "requirements": {
+        "COLLECT_RED_POLLEN": {
+          "": 5000
+        }
+      }
+    },
+    {
+      "name": "cobwebSweeper",
+      "localizedName": "beeswarm.quest.varietyfetcher.localizedname",
+      "start": "beeswarm.quest.varietyfetcher.start",
+      "during": "beeswarm.quest.varietyfetcher.during",
+      "completion": "beeswarm.quest.varietyfetcher.completion",
+      "honeyReward": 3200,
+      "requirements": {
+        "COLLECT_ANY_POLLEN_FROM_FIELD": {
+          "spider": 6000
+        }
+      }
+    },
+    {
+      "name": "Leisure Loot",
+      "localizedName": "beeswarm.quest.varietyfetcher.localizedname",
+      "start": "beeswarm.quest.varietyfetcher.start",
+      "during": "beeswarm.quest.varietyfetcher.during",
+      "completion": "beeswarm.quest.varietyfetcher.completion",
+      "honeyReward": 10000,
+      "requirements": {
+        "COLLECT_ANY_POLLEN_FROM_FIELD": {
+          "dandelion": 3000,
+          "sunflower": 3000,
+          "mushroom": 3000,
+          "blueflower": 3000
+        }
+      }
+    },
+    {
+      "name": "White Pollen Wrangler",
+      "localizedName": "beeswarm.quest.varietyfetcher.localizedname",
+      "start": "beeswarm.quest.varietyfetcher.start",
+      "during": "beeswarm.quest.varietyfetcher.during",
+      "completion": "beeswarm.quest.varietyfetcher.completion",
+      "honeyReward": 7500,
+      "requirements": {
+        "COLLECT_WHITE_POLLEN": {
+          "": 10000
+        }
+      }
+    },
+    {
+      "name": "Pineapple Picking",
+      "localizedName": "beeswarm.quest.varietyfetcher.localizedname",
+      "start": "beeswarm.quest.varietyfetcher.start",
+      "during": "beeswarm.quest.varietyfetcher.during",
+      "completion": "beeswarm.quest.varietyfetcher.completion",
+      "honeyReward": 10500,
+      "requirements": {
+        "COLLECT_ANY_POLLEN_FROM_FIELD": {
+          "pineapple": 13000
+        }
+      }
+    },
+    {
+      "name": "Pollen Fetcher 2",
+      "localizedName": "beeswarm.quest.varietyfetcher.localizedname",
+      "start": "beeswarm.quest.varietyfetcher.start",
+      "during": "beeswarm.quest.varietyfetcher.during",
+      "completion": "beeswarm.quest.varietyfetcher.completion",
+      "honeyReward": 12000,
+      "requirements": {
+        "COLLECT_ANY_POLLEN": {
+          "": 16000
+        }
+      }
+    },
+    {
+      "name": "Weed Wacker",
+      "localizedName": "beeswarm.quest.varietyfetcher.localizedname",
+      "start": "beeswarm.quest.varietyfetcher.start",
+      "during": "beeswarm.quest.varietyfetcher.during",
+      "completion": "beeswarm.quest.varietyfetcher.completion",
+      "honeyReward": 25000,
+      "requirements": {
+        "COLLECT_ANY_POLLEN_FROM_FIELD": {
+          "strawberry": 10000,
+          "bamboo": 10000,
+          "clover": 10000
+        }
+      }
+    },
+    {
+      "name": "Red + Blue = Gold",
+      "localizedName": "beeswarm.quest.varietyfetcher.localizedname",
+      "start": "beeswarm.quest.varietyfetcher.start",
+      "during": "beeswarm.quest.varietyfetcher.during",
+      "completion": "beeswarm.quest.varietyfetcher.completion",
+      "honeyReward": 25000,
+      "itemReward": {
+        "gold_egg": 1
+      },
+      "requirements": {
+        "COLLECT_RED_POLLEN": {
+          "": 25000
+        },
+        "COLLECT_BLUE_POLLEN": {
+          "": 25000
+        }
+      }
+    },
+    {
+      "name": "Colorless Collection",
+      "localizedName": "beeswarm.quest.varietyfetcher.localizedname",
+      "start": "beeswarm.quest.varietyfetcher.start",
+      "during": "beeswarm.quest.varietyfetcher.during",
+      "completion": "beeswarm.quest.varietyfetcher.completion",
+      "honeyReward": 35000,
+      "requirements": {
+        "COLLECT_WHITE_POLLEN": {
+          "": 50000
+        }
+      }
+    },
+    {
+      "name": "Colorless Collection",
+      "localizedName": "beeswarm.quest.varietyfetcher.localizedname",
+      "start": "beeswarm.quest.varietyfetcher.start",
+      "during": "beeswarm.quest.varietyfetcher.during",
+      "completion": "beeswarm.quest.varietyfetcher.completion",
+      "honeyReward": 35000,
+      "requirements": {
+        "COLLECT_WHITE_POLLEN": {
+          "": 50000
+        }
+      }
     }
   ]
 }

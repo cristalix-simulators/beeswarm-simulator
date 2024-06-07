@@ -36,7 +36,7 @@ public final class BeeAbilityElement extends CarvedRectangle {
                 .setPos(new V3(20, 25))
                 .setOriginAndAlign(Relative.LEFT);
 
-        val image = new Image(name + ".png")
+        val image = new Image(name)
                 .setSize(new V3(60, 60))
                 .setPos(new V3(-20, 20))
                 .setOriginAndAlign(Relative.TOP_RIGHT);
