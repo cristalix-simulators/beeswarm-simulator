@@ -31,6 +31,7 @@ import org.matswuuu.entity.amulet.AmuletConfirmation;
 import org.matswuuu.bind.BindManager;
 import org.matswuuu.hud.effects.EffectsManager;
 import org.matswuuu.hud.passiveabilities.PassiveAbilitiesManager;
+import org.matswuuu.hud.stats.StatsManager;
 import org.matswuuu.hud.world.WorldSelectionManager;
 import org.matswuuu.inventory.InventoryManager;
 import org.matswuuu.invoice.InvoiceManager;
@@ -106,7 +107,8 @@ public class ModuleManager {
                 new OverlayManager(),
                 new NotificationManager(),
                 new WorldSelectionManager(),
-                new HealthBarManager()
+                new HealthBarManager(),
+                new StatsManager()
         );
     }
 

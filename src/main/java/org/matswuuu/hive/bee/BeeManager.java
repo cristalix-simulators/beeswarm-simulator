@@ -8,12 +8,10 @@ import lombok.experimental.FieldDefaults;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.bear.quest.Quest;
 import org.matswuuu.field.FlowerBlock;
-import org.matswuuu.guide.GuideManager;
 import org.matswuuu.hive.bee.ability.AbstractAbility;
 import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.item.base.treat.Treat;
-import org.matswuuu.shop.single.hiveslot.HiveSlotSingleShopManager;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import org.matswuuu.user.UserManager;
@@ -115,7 +113,7 @@ public final class BeeManager extends BukkitRunnable implements InitializableMan
     public void giftBee(User user, Bee bee, boolean gifted) {
         if (bee.isGifted() == gifted) return;
         val similar = user.getBees().values().stream()
-                .anyMatch(b -> b.getName().equals(bee.getName()) && b.isGifted() == gifted);
+                .anyMatch(b -> (b != null) && b.getName().equals(bee.getName()) && b.isGifted() == gifted);
         if (similar) return;
 
         bee.setGifted(gifted);

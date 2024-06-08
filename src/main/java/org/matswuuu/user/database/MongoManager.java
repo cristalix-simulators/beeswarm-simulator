@@ -2,14 +2,11 @@ package org.matswuuu.user.database;
 
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
-import com.mongodb.client.model.Filters;
-import com.mongodb.reactivestreams.client.MongoCollection;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.extern.slf4j.Slf4j;
 import net.diamondden.api.AsyncPlayerJoinEvent;
-import org.bson.Document;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.player.PlayerJoinEvent;
@@ -22,10 +19,7 @@ import org.matswuuu.user.User;
 import org.matswuuu.utils.AdvancedModTransfer;
 import ru.cristalix.core.data.PlayerDataService;
 import ru.cristalix.core.database.nosql.mongo.MongoDatabase;
-import ru.cristalix.core.database.nosql.mongo.MongoDocument;
-import ru.cristalix.core.i18n.I18n;
 
-import java.io.IOException;
 import java.util.*;
 
 @Getter

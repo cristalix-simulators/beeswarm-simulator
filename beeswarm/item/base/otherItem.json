@@ -8,5 +8,10 @@
     "name": "ant_pass",
     "localizedName": "beeswarm.item.other.antpass.localizedname",
     "description": "beeswarm.item.other.antpass.description"
+  },
+  {
+    "name": "translator",
+    "localizedName": "beeswarm.item.other.translator.localizedname",
+    "description": "beeswarm.item.other.translator.description"
   }
 ]

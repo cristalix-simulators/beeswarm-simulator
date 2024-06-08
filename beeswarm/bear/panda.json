@@ -3,11 +3,11 @@
   "localizedName": "beeswarm.npc.pandabear.name",
   "quests": [
     {
-      "name": "Lesson on Ladybugs",
-      "localizedName": "beeswarm.quest.treattutorial.localizedname",
-      "start": "beeswarm.quest.treattutorial.start",
-      "during": "beeswarm.quest.treattutorial.during",
-      "completion": "beeswarm.quest.treattutorial.completion",
+      "name": "lessononLadybugs",
+      "localizedName": "beeswarm.quest.lessononladybugs.localizedname",
+      "start": "beeswarm.quest.lessononladybugs.start",
+      "during": "beeswarm.quest.lessononladybugs.during",
+      "completion": "beeswarm.quest.lessononladybugs.completion",
       "honeyReward": 250,
       "requirements": {
         "KILL_MOB": {
@@ -16,11 +16,11 @@
       }
     },
     {
-      "name": "Rhino Rumble",
-      "localizedName": "beeswarm.quest.treattutorial.localizedname",
-      "start": "beeswarm.quest.treattutorial.start",
-      "during": "beeswarm.quest.treattutorial.during",
-      "completion": "beeswarm.quest.treattutorial.completion",
+      "name": "rhinoRumble",
+      "localizedName": "beeswarm.quest.rhinorumble.localizedname",
+      "start": "beeswarm.quest.rhinorumble.start",
+      "during": "beeswarm.quest.rhinorumble.during",
+      "completion": "beeswarm.quest.rhinorumble.completion",
       "honeyReward": 500,
       "requirements": {
         "KILL_MOB": {
@@ -29,11 +29,11 @@
       }
     },
     {
-      "name": "Beetle Battle",
-      "localizedName": "beeswarm.quest.treattutorial.localizedname",
-      "start": "beeswarm.quest.treattutorial.start",
-      "during": "beeswarm.quest.treattutorial.during",
-      "completion": "beeswarm.quest.treattutorial.completion",
+      "name": "beetleBattle",
+      "localizedName": "beeswarm.quest.beetlebattle.localizedname",
+      "start": "beeswarm.quest.beetlebattle.start",
+      "during": "beeswarm.quest.beetlebattle.during",
+      "completion": "beeswarm.quest.beetlebattle.completion",
       "honeyReward": 1000,
       "requirements": {
         "KILL_MOB": {
@@ -43,11 +43,11 @@
       }
     },
     {
-      "name": "Spider Slayer",
-      "localizedName": "beeswarm.quest.treattutorial.localizedname",
-      "start": "beeswarm.quest.treattutorial.start",
-      "during": "beeswarm.quest.treattutorial.during",
-      "completion": "beeswarm.quest.treattutorial.completion",
+      "name": "spiderSlayer",
+      "localizedName": "beeswarm.quest.spiderslayer.localizedname",
+      "start": "beeswarm.quest.spiderslayer.start",
+      "during": "beeswarm.quest.spiderslayer.during",
+      "completion": "beeswarm.quest.spiderslayer.completion",
       "honeyReward": 1000,
       "itemReward": {
         "royal_jelly": 1
@@ -59,11 +59,11 @@
       }
     },
     {
-      "name": "Ladybug Bonker",
-      "localizedName": "beeswarm.quest.treattutorial.localizedname",
-      "start": "beeswarm.quest.treattutorial.start",
-      "during": "beeswarm.quest.treattutorial.during",
-      "completion": "beeswarm.quest.treattutorial.completion",
+      "name": "ladybugBonker",
+      "localizedName": "beeswarm.quest.ladybugbonker.localizedname",
+      "start": "beeswarm.quest.ladybugbonker.start",
+      "during": "beeswarm.quest.ladybugbonker.during",
+      "completion": "beeswarm.quest.ladybugbonker.completion",
       "honeyReward": 4000,
       "requirements": {
         "KILL_MOB": {
@@ -72,11 +72,11 @@
       }
     },
     {
-      "name": "Spider Slayer 2",
-      "localizedName": "beeswarm.quest.treattutorial.localizedname",
-      "start": "beeswarm.quest.treattutorial.start",
-      "during": "beeswarm.quest.treattutorial.during",
-      "completion": "beeswarm.quest.treattutorial.completion",
+      "name": "spiderSlayer2",
+      "localizedName": "beeswarm.quest.spiderslayer2.localizedname",
+      "start": "beeswarm.quest.spiderslayer2.start",
+      "during": "beeswarm.quest.spiderslayer2.during",
+      "completion": "beeswarm.quest.spiderslayer2.completion",
       "honeyReward": 10000,
       "requirements": {
         "KILL_MOB": {
@@ -85,11 +85,11 @@
       }
     },
     {
-      "name": "Rhino Wrecking",
-      "localizedName": "beeswarm.quest.treattutorial.localizedname",
-      "start": "beeswarm.quest.treattutorial.start",
-      "during": "beeswarm.quest.treattutorial.during",
-      "completion": "beeswarm.quest.treattutorial.completion",
+      "name": "rhinoWrecking",
+      "localizedName": "beeswarm.quest.rhinowrecking.localizedname",
+      "start": "beeswarm.quest.rhinowrecking.start",
+      "during": "beeswarm.quest.rhinowrecking.during",
+      "completion": "beeswarm.quest.rhinowrecking.completion",
       "honeyReward": 8000,
       "requirements": {
         "KILL_MOB": {
@@ -98,11 +98,11 @@
       }
     },
     {
-      "name": "Final Showdown",
-      "localizedName": "beeswarm.quest.treattutorial.localizedname",
-      "start": "beeswarm.quest.treattutorial.start",
-      "during": "beeswarm.quest.treattutorial.during",
-      "completion": "beeswarm.quest.treattutorial.completion",
+      "name": "finalShowdown",
+      "localizedName": "beeswarm.quest.finalshowdown.localizedname",
+      "start": "beeswarm.quest.finalshowdown.start",
+      "during": "beeswarm.quest.finalshowdown.during",
+      "completion": "beeswarm.quest.finalshowdown.completion",
       "honeyReward": 15000,
       "itemReward": {
         "silver_egg": 1
@@ -116,11 +116,11 @@
       }
     },
     {
-      "name": "Werewolf Hunter",
-      "localizedName": "beeswarm.quest.treattutorial.localizedname",
-      "start": "beeswarm.quest.treattutorial.start",
-      "during": "beeswarm.quest.treattutorial.during",
-      "completion": "beeswarm.quest.treattutorial.completion",
+      "name": "werewolfHunter",
+      "localizedName": "beeswarm.quest.werewolfhunter.localizedname",
+      "start": "beeswarm.quest.werewolfhunter.start",
+      "during": "beeswarm.quest.werewolfhunter.during",
+      "completion": "beeswarm.quest.werewolfhunter.completion",
       "honeyReward": 1000,
       "itemReward": {
         "royal_jelly": 1
@@ -132,11 +132,11 @@
       }
     },
     {
-      "name": "Skirmish with Scorpions",
-      "localizedName": "beeswarm.quest.treattutorial.localizedname",
-      "start": "beeswarm.quest.treattutorial.start",
-      "during": "beeswarm.quest.treattutorial.during",
-      "completion": "beeswarm.quest.treattutorial.completion",
+      "name": "skirmishwithScorpions",
+      "localizedName": "beeswarm.quest.skirmishwithscorpions.localizedname",
+      "start": "beeswarm.quest.skirmishwithscorpions.start",
+      "during": "beeswarm.quest.skirmishwithscorpions.during",
+      "completion": "beeswarm.quest.skirmishwithscorpions.completion",
       "honeyReward": 5000,
       "itemReward": {
         "royal_jelly": 1
@@ -148,11 +148,11 @@
       }
     },
     {
-      "name": "Mantis Massacre",
-      "localizedName": "beeswarm.quest.treattutorial.localizedname",
-      "start": "beeswarm.quest.treattutorial.start",
-      "during": "beeswarm.quest.treattutorial.during",
-      "completion": "beeswarm.quest.treattutorial.completion",
+      "name": "mantisMassacre",
+      "localizedName": "beeswarm.quest.mantismassacre.localizedname",
+      "start": "beeswarm.quest.mantismassacre.start",
+      "during": "beeswarm.quest.mantismassacre.during",
+      "completion": "beeswarm.quest.mantismassacre.completion",
       "honeyReward": 10000,
       "itemReward": {
         "royal_jelly": 1
@@ -164,11 +164,11 @@
       }
     },
     {
-      "name": "The REAL Final Showdown",
-      "localizedName": "beeswarm.quest.treattutorial.localizedname",
-      "start": "beeswarm.quest.treattutorial.start",
-      "during": "beeswarm.quest.treattutorial.during",
-      "completion": "beeswarm.quest.treattutorial.completion",
+      "name": "theREALFinalShowdown",
+      "localizedName": "beeswarm.quest.therealfinalshowdown.localizedname",
+      "start": "beeswarm.quest.therealfinalshowdown.start",
+      "during": "beeswarm.quest.therealfinalshowdown.during",
+      "completion": "beeswarm.quest.therealfinalshowdown.completion",
       "honeyReward": 100000,
       "itemReward": {
         "gold_egg": 1
@@ -185,11 +185,11 @@
       }
     },
     {
-      "name": "Ant Arrival",
-      "localizedName": "beeswarm.quest.treattutorial.localizedname",
-      "start": "beeswarm.quest.treattutorial.start",
-      "during": "beeswarm.quest.treattutorial.during",
-      "completion": "beeswarm.quest.treattutorial.completion",
+      "name": "antArrival",
+      "localizedName": "beeswarm.quest.antarrival.localizedname",
+      "start": "beeswarm.quest.antarrival.start",
+      "during": "beeswarm.quest.antarrival.during",
+      "completion": "beeswarm.quest.antarrival.completion",
       "honeyReward": 50000,
       "itemReward": {
         "ticket": 1,
@@ -202,11 +202,11 @@
       }
     },
     {
-      "name": "Winged Wack Attack",
-      "localizedName": "beeswarm.quest.treattutorial.localizedname",
-      "start": "beeswarm.quest.treattutorial.start",
-      "during": "beeswarm.quest.treattutorial.during",
-      "completion": "beeswarm.quest.treattutorial.completion",
+      "name": "wingedWackAttack",
+      "localizedName": "beeswarm.quest.wingedwackattack.localizedname",
+      "start": "beeswarm.quest.wingedwackattack.start",
+      "during": "beeswarm.quest.wingedwackattack.during",
+      "completion": "beeswarm.quest.wingedwackattack.completion",
       "honeyReward": 75000,
       "itemReward": {
         "ticket": 1,
@@ -220,11 +220,11 @@
       }
     },
     {
-      "name": "Fire Fighter",
-      "localizedName": "beeswarm.quest.treattutorial.localizedname",
-      "start": "beeswarm.quest.treattutorial.start",
-      "during": "beeswarm.quest.treattutorial.during",
-      "completion": "beeswarm.quest.treattutorial.completion",
+      "name": "fireFighter",
+      "localizedName": "beeswarm.quest.firefighter.localizedname",
+      "start": "beeswarm.quest.firefighter.start",
+      "during": "beeswarm.quest.firefighter.during",
+      "completion": "beeswarm.quest.firefighter.completion",
       "honeyReward": 100000,
       "itemReward": {
         "ticket": 1,
@@ -238,11 +238,11 @@
       }
     },
     {
-      "name": "Army Ant Assault",
-      "localizedName": "beeswarm.quest.treattutorial.localizedname",
-      "start": "beeswarm.quest.treattutorial.start",
-      "during": "beeswarm.quest.treattutorial.during",
-      "completion": "beeswarm.quest.treattutorial.completion",
+      "name": "armyAntAssault",
+      "localizedName": "beeswarm.quest.armyantassault.localizedname",
+      "start": "beeswarm.quest.armyantassault.start",
+      "during": "beeswarm.quest.armyantassault.during",
+      "completion": "beeswarm.quest.armyantassault.completion",
       "honeyReward": 200000,
       "itemReward": {
         "ticket": 1,
@@ -257,11 +257,11 @@
       }
     },
     {
-      "name": "Colossal Combat",
-      "localizedName": "beeswarm.quest.treattutorial.localizedname",
-      "start": "beeswarm.quest.treattutorial.start",
-      "during": "beeswarm.quest.treattutorial.during",
-      "completion": "beeswarm.quest.treattutorial.completion",
+      "name": "colossalCombat",
+      "localizedName": "beeswarm.quest.colossalcombat.localizedname",
+      "start": "beeswarm.quest.colossalcombat.start",
+      "during": "beeswarm.quest.colossalcombat.during",
+      "completion": "beeswarm.quest.colossalcombat.completion",
       "honeyReward": 400000,
       "itemReward": {
         "ticket": 1,
@@ -276,11 +276,11 @@
       }
     },
     {
-      "name": "Eager Exterminator",
-      "localizedName": "beeswarm.quest.treattutorial.localizedname",
-      "start": "beeswarm.quest.treattutorial.start",
-      "during": "beeswarm.quest.treattutorial.during",
-      "completion": "beeswarm.quest.treattutorial.completion",
+      "name": "eagerExterminator",
+      "localizedName": "beeswarm.quest.eagerexterminator.localizedname",
+      "start": "beeswarm.quest.eagerexterminator.start",
+      "during": "beeswarm.quest.eagerexterminator.during",
+      "completion": "beeswarm.quest.eagerexterminator.completion",
       "honeyReward": 750000,
       "itemReward": {
         "ticket": 6,
@@ -297,11 +297,11 @@
       }
     },
     {
-      "name": "Leaper Lickin",
-      "localizedName": "beeswarm.quest.treattutorial.localizedname",
-      "start": "beeswarm.quest.treattutorial.start",
-      "during": "beeswarm.quest.treattutorial.during",
-      "completion": "beeswarm.quest.treattutorial.completion",
+      "name": "leaperLickin",
+      "localizedName": "beeswarm.quest.leaperlickin.localizedname",
+      "start": "beeswarm.quest.leaperlickin.start",
+      "during": "beeswarm.quest.leaperlickin.during",
+      "completion": "beeswarm.quest.leaperlickin.completion",
       "honeyReward": 1000000,
       "itemReward": {
         "ticket": 7,
@@ -317,11 +317,11 @@
       }
     },
     {
-      "name": "Colossal Combat 2",
-      "localizedName": "beeswarm.quest.treattutorial.localizedname",
-      "start": "beeswarm.quest.treattutorial.start",
-      "during": "beeswarm.quest.treattutorial.during",
-      "completion": "beeswarm.quest.treattutorial.completion",
+      "name": "colossalCombat2",
+      "localizedName": "beeswarm.quest.colossalcombat2.localizedname",
+      "start": "beeswarm.quest.colossalcombat2.start",
+      "during": "beeswarm.quest.colossalcombat2.during",
+      "completion": "beeswarm.quest.colossalcombat2.completion",
       "honeyReward": 1500000,
       "itemReward": {
         "ticket": 8,
@@ -338,11 +338,11 @@
       }
     },
     {
-      "name": "Outrageous Onslaught",
-      "localizedName": "beeswarm.quest.treattutorial.localizedname",
-      "start": "beeswarm.quest.treattutorial.start",
-      "during": "beeswarm.quest.treattutorial.during",
-      "completion": "beeswarm.quest.treattutorial.completion",
+      "name": "outrageousOnslaught",
+      "localizedName": "beeswarm.quest.outrageousonslaught.localizedname",
+      "start": "beeswarm.quest.outrageousonslaught.start",
+      "during": "beeswarm.quest.outrageousonslaught.during",
+      "completion": "beeswarm.quest.outrageousonslaught.completion",
       "honeyReward": 2500000,
       "itemReward": {
         "ticket": 9,
@@ -360,11 +360,11 @@
       }
     },
     {
-      "name": "Royal Rumble",
-      "localizedName": "beeswarm.quest.treattutorial.localizedname",
-      "start": "beeswarm.quest.treattutorial.start",
-      "during": "beeswarm.quest.treattutorial.during",
-      "completion": "beeswarm.quest.treattutorial.completion",
+      "name": "royalRumble",
+      "localizedName": "beeswarm.quest.royalrumble.localizedname",
+      "start": "beeswarm.quest.royalrumble.start",
+      "during": "beeswarm.quest.royalrumble.during",
+      "completion": "beeswarm.quest.royalrumble.completion",
       "honeyReward": 5000000,
       "itemReward": {
         "ticket": 100,
@@ -380,11 +380,11 @@
       }
     },
     {
-      "name": "Ultimate Ant Annihilation 1",
-      "localizedName": "beeswarm.quest.treattutorial.localizedname",
-      "start": "beeswarm.quest.treattutorial.start",
-      "during": "beeswarm.quest.treattutorial.during",
-      "completion": "beeswarm.quest.treattutorial.completion",
+      "name": "ultimateAntAnnihilation1",
+      "localizedName": "beeswarm.quest.ultimateantannihilation1.localizedname",
+      "start": "beeswarm.quest.ultimateantannihilation1.start",
+      "during": "beeswarm.quest.ultimateantannihilation1.during",
+      "completion": "beeswarm.quest.ultimateantannihilation1.completion",
       "honeyReward": 10000000,
       "itemReward": {
         "ticket": 11,
@@ -400,11 +400,11 @@
       }
     },
     {
-      "name": "Ultimate Ant Annihilation 2",
-      "localizedName": "beeswarm.quest.treattutorial.localizedname",
-      "start": "beeswarm.quest.treattutorial.start",
-      "during": "beeswarm.quest.treattutorial.during",
-      "completion": "beeswarm.quest.treattutorial.completion",
+      "name": "ultimateAntAnnihilation2",
+      "localizedName": "beeswarm.quest.ultimateantannihilation2.localizedname",
+      "start": "beeswarm.quest.ultimateantannihilation2.start",
+      "during": "beeswarm.quest.ultimateantannihilation2.during",
+      "completion": "beeswarm.quest.ultimateantannihilation2.completion",
       "honeyReward": 15000000,
       "itemReward": {
         "ticket": 12,
@@ -421,11 +421,11 @@
       }
     },
     {
-      "name": "Ultimate Ant Annihilation 3",
-      "localizedName": "beeswarm.quest.treattutorial.localizedname",
-      "start": "beeswarm.quest.treattutorial.start",
-      "during": "beeswarm.quest.treattutorial.during",
-      "completion": "beeswarm.quest.treattutorial.completion",
+      "name": "ultimateAntAnnihilation3",
+      "localizedName": "beeswarm.quest.ultimateantannihilation3.localizedname",
+      "start": "beeswarm.quest.ultimateantannihilation3.start",
+      "during": "beeswarm.quest.ultimateantannihilation3.during",
+      "completion": "beeswarm.quest.ultimateantannihilation3.completion",
       "honeyReward": 20000000,
       "itemReward": {
         "ticket": 13,
@@ -442,11 +442,11 @@
       }
     },
     {
-      "name": "Ultimate Ant Annihilation 4",
-      "localizedName": "beeswarm.quest.treattutorial.localizedname",
-      "start": "beeswarm.quest.treattutorial.start",
-      "during": "beeswarm.quest.treattutorial.during",
-      "completion": "beeswarm.quest.treattutorial.completion",
+      "name": "ultimateAntAnnihilation4",
+      "localizedName": "beeswarm.quest.ultimateantannihilation4.localizedname",
+      "start": "beeswarm.quest.ultimateantannihilation4.start",
+      "during": "beeswarm.quest.ultimateantannihilation4.during",
+      "completion": "beeswarm.quest.ultimateantannihilation4.completion",
       "honeyReward": 25000000,
       "itemReward": {
         "ticket": 14,
@@ -464,11 +464,11 @@
       }
     },
     {
-      "name": "Ultimate Ant Annihilation 5",
-      "localizedName": "beeswarm.quest.treattutorial.localizedname",
-      "start": "beeswarm.quest.treattutorial.start",
-      "during": "beeswarm.quest.treattutorial.during",
-      "completion": "beeswarm.quest.treattutorial.completion",
+      "name": "ultimateAntAnnihilation5",
+      "localizedName": "beeswarm.quest.ultimateantannihilation5.localizedname",
+      "start": "beeswarm.quest.ultimateantannihilation5.start",
+      "during": "beeswarm.quest.ultimateantannihilation5.during",
+      "completion": "beeswarm.quest.ultimateantannihilation5.completion",
       "honeyReward": 50000000,
       "itemReward": {
         "ticket": 25,

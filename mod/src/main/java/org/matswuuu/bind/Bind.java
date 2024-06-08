@@ -1,11 +1,7 @@
 package org.matswuuu.bind;
 
-import lombok.AccessLevel;
-import lombok.Getter;
-import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.matswuuu.utils.consumer.EmptyConsumer;
-import ru.cristalix.enginex.element.CarvedRectangle;
 import ru.cristalix.enginex.element.Text;
 import ru.cristalix.enginex.util.Palette;
 import ru.cristalix.enginex.util.Relative;

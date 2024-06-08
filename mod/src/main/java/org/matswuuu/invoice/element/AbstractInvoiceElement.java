@@ -3,7 +3,6 @@ package org.matswuuu.invoice.element;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.Button;
 import ru.cristalix.enginex.element.CarvedRectangle;

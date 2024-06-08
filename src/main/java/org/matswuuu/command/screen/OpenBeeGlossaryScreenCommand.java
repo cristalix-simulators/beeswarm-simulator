@@ -6,11 +6,9 @@ import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
-import org.matswuuu.bear.quest.QuestManager;
 import org.matswuuu.command.AbstractCommand;
 import org.matswuuu.command.CommandHandler;
 import org.matswuuu.guide.glossary.bee.BeeGlossaryManager;
-import org.matswuuu.user.User;
 
 import java.util.concurrent.TimeUnit;
 

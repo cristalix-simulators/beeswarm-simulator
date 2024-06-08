@@ -1,19 +1,13 @@
 package org.matswuuu.entity.amulet;
 
-import dev.xdark.clientapi.gui.Screen;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import org.matswuuu.utils.AdvancedModTransfer;
-import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.element.*;
-import ru.cristalix.enginex.util.ModTransfer;
 import ru.cristalix.enginex.util.Palette;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.V3;
-
-import java.util.List;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class AmuletConfirmation extends GuiScreen {

@@ -65,8 +65,7 @@ public final class BadgeManager implements InitializableManager, JsonSerializer<
     }
 
     private Badge nextBadge(Badge badge) {
-        val currentType = badge.getType();
-        val currentOrdinal = currentType.ordinal();
+        val currentOrdinal = badge.getType().ordinal();
 
         if (currentOrdinal == BadgeType.VALUES.length - 1) {
             badge.setState(Quest.State.FINISHED);
@@ -75,6 +74,7 @@ public final class BadgeManager implements InitializableManager, JsonSerializer<
 
         val nextType = BadgeType.VALUES[currentOrdinal + 1];
         val json = gsonManager.getCacheJson(badge.getName()).getFirst();
+
         return createBadge(json, nextType, 0);
     }
 
@@ -98,7 +98,7 @@ public final class BadgeManager implements InitializableManager, JsonSerializer<
         if (ordinal > 0) userRepository.changeStats(user, buff, -buffValues[ordinal - 1]);
 
         userRepository.changeStats(user, buff, buffValues[ordinal]);
-        userRepository.changeItemAmount(user, itemManager.getItem("ticket"), type.getTickets());
+        userRepository.changeItemAmount(user, "ticket", type.getTickets());
     }
 
     private List<Badge> sort(Collection<Badge> badges) {

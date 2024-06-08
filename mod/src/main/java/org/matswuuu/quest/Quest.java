@@ -15,18 +15,16 @@ import java.util.Map;
 public class Quest extends CarvedRectangle {
 
     Map<String, QuestElement> elements = new HashMap<>();
-    AbstractElement layout = new VerticalLayout(10)
+    VerticalLayout layout = new VerticalLayout(10)
             .setPos(new V3(20, 20))
             .setOriginAndAlign(Relative.LEFT);
 
     public Quest(String localizedName) {
-        super(5, 2);
-
         val badgeNameText = new Text(localizedName)
                 .setLineHeight(25)
                 .setScale(new V3(1.3, 1.3))
-                .setPos(new V3(20, 20))
-                .setOriginAndAlign(Relative.TOP_LEFT);
+                .setPos(new V3(0, 20))
+                .setOriginAndAlign(Relative.CENTER);
 
         setSize(new V3(405, 60));
         setColor(Palette.BLACK.alpha(0.3));

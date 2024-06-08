@@ -27,6 +27,7 @@ import org.matswuuu.user.User;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.user.badge.Badge;
 import org.matswuuu.user.badge.BadgeManager;
+import org.matswuuu.user.badge.BadgeType;
 import org.matswuuu.utils.Pair;
 import ru.cristalix.core.GlobalSerializers;
 
@@ -221,8 +222,16 @@ public class UserSerializerManager implements Manager, JsonSerializer<User>, Jso
         }
 
         val badges = user.getBadges();
-        for (val e : jsonObject.get("badges").getAsJsonObject().entrySet())
-            badges.put(e.getKey(), GlobalSerializers.fromJson(e.getValue(), Badge.class));
+        for (val e : jsonObject.get("badges").getAsJsonObject().entrySet()) {
+            val badge = GlobalSerializers.fromJson(e.getValue(), Badge.class);
+            if (badge.getType() != BadgeType.CADET) {
+                val ordinal = badge.getType().ordinal() - 1;
+                userRepository.changeStats(user,
+                        badge.getBuff(), badge.getBuffValues()[ordinal]);
+            }
+
+            badges.put(e.getKey(), badge);
+        }
 
         return user;
     }

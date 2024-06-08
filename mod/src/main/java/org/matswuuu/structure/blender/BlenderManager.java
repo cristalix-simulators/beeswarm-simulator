@@ -7,7 +7,6 @@ import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.structure.blender.screen.BlenderCraftScreen;
 import org.matswuuu.structure.blender.screen.BlenderStartScreen;
 import org.matswuuu.utils.AdvancedModTransfer;
-import org.matswuuu.utils.Utils;
 
 import java.util.ArrayList;
 import java.util.HashMap;

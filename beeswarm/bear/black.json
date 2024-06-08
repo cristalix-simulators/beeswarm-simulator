@@ -227,11 +227,11 @@
       }
     },
     {
-      "name": "Spirit of Springtime",
-      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
-      "start": "beeswarm.quest.colorlesscollection.start",
-      "during": "beeswarm.quest.colorlesscollection.during",
-      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "name": "spiritofSpringtime",
+      "localizedName": "beeswarm.quest.spiritofspringtime.localizedname",
+      "start": "beeswarm.quest.spiritofspringtime.start",
+      "during": "beeswarm.quest.spiritofspringtime.during",
+      "completion": "beeswarm.quest.spiritofspringtime.completion",
       "honeyReward": 44000,
       "requirements": {
         "COLLECT_ANY_POLLEN_FROM_FIELD": {
@@ -241,11 +241,11 @@
       }
     },
     {
-      "name": "Weed Wacker 2",
-      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
-      "start": "beeswarm.quest.colorlesscollection.start",
-      "during": "beeswarm.quest.colorlesscollection.during",
-      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "name": "weedWacker2",
+      "localizedName": "beeswarm.quest.weedwacker2.localizedname",
+      "start": "beeswarm.quest.weedwacker2.start",
+      "during": "beeswarm.quest.weedwacker2.during",
+      "completion": "beeswarm.quest.weedwacker2.completion",
       "honeyReward": 50000,
       "requirements": {
         "COLLECT_ANY_POLLEN_FROM_FIELD": {
@@ -255,11 +255,11 @@
       }
     },
     {
-      "name": "Pollen Fetcher 3",
-      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
-      "start": "beeswarm.quest.colorlesscollection.start",
-      "during": "beeswarm.quest.colorlesscollection.during",
-      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "name": "pollenFetcher3",
+      "localizedName": "beeswarm.quest.pollenfetcher3.localizedname",
+      "start": "beeswarm.quest.pollenfetcher3.start",
+      "during": "beeswarm.quest.pollenfetcher3.during",
+      "completion": "beeswarm.quest.pollenfetcher3.completion",
       "honeyReward": 50000,
       "itemReward": {
         "royal_jelly": 1
@@ -271,11 +271,11 @@
       }
     },
     {
-      "name": "Lucky Landscaping",
-      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
-      "start": "beeswarm.quest.colorlesscollection.start",
-      "during": "beeswarm.quest.colorlesscollection.during",
-      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "name": "luckyLandscaping",
+      "localizedName": "beeswarm.quest.luckylandscaping.localizedname",
+      "start": "beeswarm.quest.luckylandscaping.start",
+      "during": "beeswarm.quest.luckylandscaping.during",
+      "completion": "beeswarm.quest.luckylandscaping.completion",
       "honeyReward": 75000,
       "requirements": {
         "COLLECT_ANY_POLLEN_FROM_FIELD": {
@@ -284,11 +284,11 @@
       }
     },
     {
-      "name": "Azure Adventure",
-      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
-      "start": "beeswarm.quest.colorlesscollection.start",
-      "during": "beeswarm.quest.colorlesscollection.during",
-      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "name": "azureAdventure",
+      "localizedName": "beeswarm.quest.azureadventure.localizedname",
+      "start": "beeswarm.quest.azureadventure.start",
+      "during": "beeswarm.quest.azureadventure.during",
+      "completion": "beeswarm.quest.azureadventure.completion",
       "honeyReward": 100000,
       "requirements": {
         "COLLECT_BLUE_POLLEN": {
@@ -297,11 +297,11 @@
       }
     },
     {
-      "name": "Pink Pineapples",
-      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
-      "start": "beeswarm.quest.colorlesscollection.start",
-      "during": "beeswarm.quest.colorlesscollection.during",
-      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "name": "pinkPineapples",
+      "localizedName": "beeswarm.quest.pinkpineapples.localizedname",
+      "start": "beeswarm.quest.pinkpineapples.start",
+      "during": "beeswarm.quest.pinkpineapples.during",
+      "completion": "beeswarm.quest.pinkpineapples.completion",
       "honeyReward": 122000,
       "requirements": {
         "COLLECT_RED_POLLEN": {
@@ -313,11 +313,11 @@
       }
     },
     {
-      "name": "Blue Mushrooms",
-      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
-      "start": "beeswarm.quest.colorlesscollection.start",
-      "during": "beeswarm.quest.colorlesscollection.during",
-      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "name": "blueMushrooms",
+      "localizedName": "beeswarm.quest.bluemushrooms.localizedname",
+      "start": "beeswarm.quest.bluemushrooms.start",
+      "during": "beeswarm.quest.bluemushrooms.during",
+      "completion": "beeswarm.quest.bluemushrooms.completion",
       "honeyReward": 150000,
       "itemReward": {
         "royal_jelly": 1
@@ -330,11 +330,11 @@
       }
     },
     {
-      "name": "Cobweb Sweeper 2",
-      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
-      "start": "beeswarm.quest.colorlesscollection.start",
-      "during": "beeswarm.quest.colorlesscollection.during",
-      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "name": "cobwebSweeper2",
+      "localizedName": "beeswarm.quest.cobwebsweeper2.localizedname",
+      "start": "beeswarm.quest.cobwebsweeper2.start",
+      "during": "beeswarm.quest.cobwebsweeper2.during",
+      "completion": "beeswarm.quest.cobwebsweeper2.completion",
       "honeyReward": 185000,
       "requirements": {
         "COLLECT_ANY_POLLEN_FROM_FIELD": {
@@ -343,11 +343,11 @@
       }
     },
     {
-      "name": "RojoAGoGo",
-      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
-      "start": "beeswarm.quest.colorlesscollection.start",
-      "during": "beeswarm.quest.colorlesscollection.during",
-      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "name": "rojoAGoGo",
+      "localizedName": "beeswarm.quest.rojoagogo.localizedname",
+      "start": "beeswarm.quest.rojoagogo.start",
+      "during": "beeswarm.quest.rojoagogo.during",
+      "completion": "beeswarm.quest.rojoagogo.completion",
       "honeyReward": 200000,
       "requirements": {
         "COLLECT_RED_POLLEN": {
@@ -359,11 +359,11 @@
       }
     },
     {
-      "name": "Pumpkin Plower",
-      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
-      "start": "beeswarm.quest.colorlesscollection.start",
-      "during": "beeswarm.quest.colorlesscollection.during",
-      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "name": "pumpkinPlower",
+      "localizedName": "beeswarm.quest.pumpkinplower.localizedname",
+      "start": "beeswarm.quest.pumpkinplower.start",
+      "during": "beeswarm.quest.pumpkinplower.during",
+      "completion": "beeswarm.quest.pumpkinplower.completion",
       "honeyReward": 225000,
       "requirements": {
         "COLLECT_ANY_POLLEN_FROM_FIELD": {
@@ -372,11 +372,11 @@
       }
     },
     {
-      "name": "Pollen Fetcher 4",
-      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
-      "start": "beeswarm.quest.colorlesscollection.start",
-      "during": "beeswarm.quest.colorlesscollection.during",
-      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "name": "pollenFetcher4",
+      "localizedName": "beeswarm.quest.pollenfetcher4.localizedname",
+      "start": "beeswarm.quest.pollenfetcher4.start",
+      "during": "beeswarm.quest.pollenfetcher4.during",
+      "completion": "beeswarm.quest.pollenfetcher4.completion",
       "honeyReward": 250000,
       "itemReward": {
         "royal_jelly": 1
@@ -388,11 +388,11 @@
       }
     },
     {
-      "name": "Bouncing Around Biomes",
-      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
-      "start": "beeswarm.quest.colorlesscollection.start",
-      "during": "beeswarm.quest.colorlesscollection.during",
-      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "name": "bouncingAroundBiomes",
+      "localizedName": "beeswarm.quest.bouncingaroundbiomes.localizedname",
+      "start": "beeswarm.quest.bouncingaroundbiomes.start",
+      "during": "beeswarm.quest.bouncingaroundbiomes.during",
+      "completion": "beeswarm.quest.bouncingaroundbiomes.completion",
       "honeyReward": 275000,
       "requirements": {
         "COLLECT_ANY_POLLEN_FROM_FIELD": {
@@ -402,11 +402,11 @@
       }
     },
     {
-      "name": "Blue Pineapples",
-      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
-      "start": "beeswarm.quest.colorlesscollection.start",
-      "during": "beeswarm.quest.colorlesscollection.during",
-      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "name": "bluePineapples",
+      "localizedName": "beeswarm.quest.bluepineapples.localizedname",
+      "start": "beeswarm.quest.bluepineapples.start",
+      "during": "beeswarm.quest.bluepineapples.during",
+      "completion": "beeswarm.quest.bluepineapples.completion",
       "honeyReward": 300000,
       "requirements": {
         "COLLECT_BLUE_POLLEN": {
@@ -418,11 +418,11 @@
       }
     },
     {
-      "name": "Rose Request",
-      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
-      "start": "beeswarm.quest.colorlesscollection.start",
-      "during": "beeswarm.quest.colorlesscollection.during",
-      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "name": "roseRequest",
+      "localizedName": "beeswarm.quest.roserequest.localizedname",
+      "start": "beeswarm.quest.roserequest.start",
+      "during": "beeswarm.quest.roserequest.during",
+      "completion": "beeswarm.quest.roserequest.completion",
       "honeyReward": 320000,
       "requirements": {
         "COLLECT_ANY_POLLEN_FROM_FIELD": {
@@ -431,11 +431,11 @@
       }
     },
     {
-      "name": "Search For The White Clover",
-      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
-      "start": "beeswarm.quest.colorlesscollection.start",
-      "during": "beeswarm.quest.colorlesscollection.during",
-      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "name": "searchForTheWhiteClover",
+      "localizedName": "beeswarm.quest.searchforthewhiteclover.localizedname",
+      "start": "beeswarm.quest.searchforthewhiteclover.start",
+      "during": "beeswarm.quest.searchforthewhiteclover.during",
+      "completion": "beeswarm.quest.searchforthewhiteclover.completion",
       "honeyReward": 350000,
       "itemReward": {
         "royal_jelly": 1
@@ -450,11 +450,11 @@
       }
     },
     {
-      "name": "Stomping Grounds",
-      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
-      "start": "beeswarm.quest.colorlesscollection.start",
-      "during": "beeswarm.quest.colorlesscollection.during",
-      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "name": "stompingGrounds",
+      "localizedName": "beeswarm.quest.stompinggrounds.localizedname",
+      "start": "beeswarm.quest.stompinggrounds.start",
+      "during": "beeswarm.quest.stompinggrounds.during",
+      "completion": "beeswarm.quest.stompinggrounds.completion",
       "honeyReward": 400000,
       "itemReward": {
         "royal_jelly": 1
@@ -469,11 +469,11 @@
       }
     },
     {
-      "name": "Collecting Cliffside",
-      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
-      "start": "beeswarm.quest.colorlesscollection.start",
-      "during": "beeswarm.quest.colorlesscollection.during",
-      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "name": "collectingCliffside",
+      "localizedName": "beeswarm.quest.collectingcliffside.localizedname",
+      "start": "beeswarm.quest.collectingcliffside.start",
+      "during": "beeswarm.quest.collectingcliffside.during",
+      "completion": "beeswarm.quest.collectingcliffside.completion",
       "honeyReward": 450000,
       "itemReward": {
         "royal_jelly": 2
@@ -487,11 +487,11 @@
       }
     },
     {
-      "name": "Mountain Meandering",
-      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
-      "start": "beeswarm.quest.colorlesscollection.start",
-      "during": "beeswarm.quest.colorlesscollection.during",
-      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "name": "mountainMeandering",
+      "localizedName": "beeswarm.quest.mountainmeandering.localizedname",
+      "start": "beeswarm.quest.mountainmeandering.start",
+      "during": "beeswarm.quest.mountainmeandering.during",
+      "completion": "beeswarm.quest.mountainmeandering.completion",
       "honeyReward": 500000,
       "itemReward": {
         "royal_jelly": 3
@@ -507,11 +507,11 @@
       }
     },
     {
-      "name": "Quest Of Legends",
-      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
-      "start": "beeswarm.quest.colorlesscollection.start",
-      "during": "beeswarm.quest.colorlesscollection.during",
-      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "name": "questOfLegends",
+      "localizedName": "beeswarm.quest.questoflegends.localizedname",
+      "start": "beeswarm.quest.questoflegends.start",
+      "during": "beeswarm.quest.questoflegends.during",
+      "completion": "beeswarm.quest.questoflegends.completion",
       "honeyReward": 1000000,
       "itemReward": {
         "diamond_egg": 1
@@ -529,11 +529,11 @@
       }
     },
     {
-      "name": "High Altitude",
-      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
-      "start": "beeswarm.quest.colorlesscollection.start",
-      "during": "beeswarm.quest.colorlesscollection.during",
-      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "name": "highAltitude",
+      "localizedName": "beeswarm.quest.highaltitude.localizedname",
+      "start": "beeswarm.quest.highaltitude.start",
+      "during": "beeswarm.quest.highaltitude.during",
+      "completion": "beeswarm.quest.highaltitude.completion",
       "honeyReward": 650000,
       "itemReward": {
         "ticket": 5,
@@ -548,11 +548,11 @@
       }
     },
     {
-      "name": "Blissfully Blue",
-      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
-      "start": "beeswarm.quest.colorlesscollection.start",
-      "during": "beeswarm.quest.colorlesscollection.during",
-      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "name": "blissfullyBlue",
+      "localizedName": "beeswarm.quest.blissfullyblue.localizedname",
+      "start": "beeswarm.quest.blissfullyblue.start",
+      "during": "beeswarm.quest.blissfullyblue.during",
+      "completion": "beeswarm.quest.blissfullyblue.completion",
       "honeyReward": 700000,
       "itemReward": {
         "ticket": 5,
@@ -571,11 +571,11 @@
       }
     },
     {
-      "name": "Rouge RoundUp",
-      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
-      "start": "beeswarm.quest.colorlesscollection.start",
-      "during": "beeswarm.quest.colorlesscollection.during",
-      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "name": "rougeRoundUp",
+      "localizedName": "beeswarm.quest.rougeroundup.localizedname",
+      "start": "beeswarm.quest.rougeroundup.start",
+      "during": "beeswarm.quest.rougeroundup.during",
+      "completion": "beeswarm.quest.rougeroundup.completion",
       "honeyReward": 750000,
       "itemReward": {
         "ticket": 5,
@@ -594,11 +594,11 @@
       }
     },
     {
-      "name": "White As Snow",
-      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
-      "start": "beeswarm.quest.colorlesscollection.start",
-      "during": "beeswarm.quest.colorlesscollection.during",
-      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "name": "whiteAsSnow",
+      "localizedName": "beeswarm.quest.whiteassnow.localizedname",
+      "start": "beeswarm.quest.whiteassnow.start",
+      "during": "beeswarm.quest.whiteassnow.during",
+      "completion": "beeswarm.quest.whiteassnow.completion",
       "honeyReward": 800000,
       "itemReward": {
         "ticket": 5,
@@ -617,11 +617,11 @@
       }
     },
     {
-      "name": "Solo On The Stump",
-      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
-      "start": "beeswarm.quest.colorlesscollection.start",
-      "during": "beeswarm.quest.colorlesscollection.during",
-      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "name": "soloOnTheStump",
+      "localizedName": "beeswarm.quest.soloonthestump.localizedname",
+      "start": "beeswarm.quest.soloonthestump.start",
+      "during": "beeswarm.quest.soloonthestump.during",
+      "completion": "beeswarm.quest.soloonthestump.completion",
       "honeyReward": 825000,
       "itemReward": {
         "ticket": 10,
@@ -635,11 +635,11 @@
       }
     },
     {
-      "name": "Solo On The Stump",
-      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
-      "start": "beeswarm.quest.colorlesscollection.start",
-      "during": "beeswarm.quest.colorlesscollection.during",
-      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "name": "soloOnTheStump",
+      "localizedName": "beeswarm.quest.soloonthestump.localizedname",
+      "start": "beeswarm.quest.soloonthestump.start",
+      "during": "beeswarm.quest.soloonthestump.during",
+      "completion": "beeswarm.quest.soloonthestump.completion",
       "honeyReward": 825000,
       "itemReward": {
         "ticket": 10,
@@ -653,11 +653,11 @@
       }
     },
     {
-      "name": "Colorful Craving",
-      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
-      "start": "beeswarm.quest.colorlesscollection.start",
-      "during": "beeswarm.quest.colorlesscollection.during",
-      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "name": "colorfulCraving",
+      "localizedName": "beeswarm.quest.colorfulcraving.localizedname",
+      "start": "beeswarm.quest.colorfulcraving.start",
+      "during": "beeswarm.quest.colorfulcraving.during",
+      "completion": "beeswarm.quest.colorfulcraving.completion",
       "honeyReward": 850000,
       "itemReward": {
         "ticket": 5,
@@ -678,11 +678,11 @@
       }
     },
     {
-      "name": "Pumpkins Please",
-      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
-      "start": "beeswarm.quest.colorlesscollection.start",
-      "during": "beeswarm.quest.colorlesscollection.during",
-      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "name": "pumpkinsPlease",
+      "localizedName": "beeswarm.quest.pumpkinsplease.localizedname",
+      "start": "beeswarm.quest.pumpkinsplease.start",
+      "during": "beeswarm.quest.pumpkinsplease.during",
+      "completion": "beeswarm.quest.pumpkinsplease.completion",
       "honeyReward": 875000,
       "itemReward": {
         "ticket": 5,
@@ -696,11 +696,11 @@
       }
     },
     {
-      "name": "Smorgasbord",
-      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
-      "start": "beeswarm.quest.colorlesscollection.start",
-      "during": "beeswarm.quest.colorlesscollection.during",
-      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "name": "smorgasbord",
+      "localizedName": "beeswarm.quest.smorgasbord.localizedname",
+      "start": "beeswarm.quest.smorgasbord.start",
+      "during": "beeswarm.quest.smorgasbord.during",
+      "completion": "beeswarm.quest.smorgasbord.completion",
       "honeyReward": 1000000,
       "itemReward": {
         "ticket": 5,
@@ -720,11 +720,11 @@
       }
     },
     {
-      "name": "Pollen Fetcher 5",
-      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
-      "start": "beeswarm.quest.colorlesscollection.start",
-      "during": "beeswarm.quest.colorlesscollection.during",
-      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "name": "pollenFetcher5",
+      "localizedName": "beeswarm.quest.pollenfetcher5.localizedname",
+      "start": "beeswarm.quest.pollenfetcher5.start",
+      "during": "beeswarm.quest.pollenfetcher5.during",
+      "completion": "beeswarm.quest.pollenfetcher5.completion",
       "honeyReward": 1150000,
       "itemReward": {
         "ticket": 5,
@@ -738,11 +738,11 @@
       }
     },
     {
-      "name": "White Clover Redux",
-      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
-      "start": "beeswarm.quest.colorlesscollection.start",
-      "during": "beeswarm.quest.colorlesscollection.during",
-      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "name": "whiteCloverRedux",
+      "localizedName": "beeswarm.quest.whitecloverredux.localizedname",
+      "start": "beeswarm.quest.whitecloverredux.start",
+      "during": "beeswarm.quest.whitecloverredux.during",
+      "completion": "beeswarm.quest.whitecloverredux.completion",
       "honeyReward": 1250000,
       "itemReward": {
         "ticket": 5,
@@ -758,11 +758,11 @@
       }
     },
     {
-      "name": "Strawberry Field Forever",
-      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
-      "start": "beeswarm.quest.colorlesscollection.start",
-      "during": "beeswarm.quest.colorlesscollection.during",
-      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "name": "strawberryFieldForever",
+      "localizedName": "beeswarm.quest.strawberryfieldforever.localizedname",
+      "start": "beeswarm.quest.strawberryfieldforever.start",
+      "during": "beeswarm.quest.strawberryfieldforever.during",
+      "completion": "beeswarm.quest.strawberryfieldforever.completion",
       "honeyReward": 1500000,
       "itemReward": {
         "ticket": 5,
@@ -776,11 +776,11 @@
       }
     },
     {
-      "name": "Tasting The Sky",
-      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
-      "start": "beeswarm.quest.colorlesscollection.start",
-      "during": "beeswarm.quest.colorlesscollection.during",
-      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "name": "tastingTheSky",
+      "localizedName": "beeswarm.quest.tastingthesky.localizedname",
+      "start": "beeswarm.quest.tastingthesky.start",
+      "during": "beeswarm.quest.tastingthesky.during",
+      "completion": "beeswarm.quest.tastingthesky.completion",
       "honeyReward": 2000000,
       "itemReward": {
         "ticket": 5,
@@ -798,11 +798,11 @@
       }
     },
     {
-      "name": "Whispy and Crispy",
-      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
-      "start": "beeswarm.quest.colorlesscollection.start",
-      "during": "beeswarm.quest.colorlesscollection.during",
-      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "name": "whispyandCrispy",
+      "localizedName": "beeswarm.quest.whispyandcrispy.localizedname",
+      "start": "beeswarm.quest.whispyandcrispy.start",
+      "during": "beeswarm.quest.whispyandcrispy.during",
+      "completion": "beeswarm.quest.whispyandcrispy.completion",
       "honeyReward": 2200000,
       "itemReward": {
         "ticket": 5,
@@ -820,11 +820,11 @@
       }
     },
     {
-      "name": "Walk Through The Woods",
-      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
-      "start": "beeswarm.quest.colorlesscollection.start",
-      "during": "beeswarm.quest.colorlesscollection.during",
-      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "name": "walkThroughTheWoods",
+      "localizedName": "beeswarm.quest.walkthroughthewoods.localizedname",
+      "start": "beeswarm.quest.walkthroughthewoods.start",
+      "during": "beeswarm.quest.walkthroughthewoods.during",
+      "completion": "beeswarm.quest.walkthroughthewoods.completion",
       "honeyReward": 2500000,
       "itemReward": {
         "ticket": 5,
@@ -842,11 +842,11 @@
       }
     },
     {
-      "name": "Get Ready",
-      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
-      "start": "beeswarm.quest.colorlesscollection.start",
-      "during": "beeswarm.quest.colorlesscollection.during",
-      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "name": "getReady",
+      "localizedName": "beeswarm.quest.getready.localizedname",
+      "start": "beeswarm.quest.getready.start",
+      "during": "beeswarm.quest.getready.during",
+      "completion": "beeswarm.quest.getready.completion",
       "honeyReward": 2800000,
       "itemReward": {
         "ticket": 5,
@@ -865,11 +865,11 @@
       }
     },
     {
-      "name": "One Stop On The Tip Top",
-      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
-      "start": "beeswarm.quest.colorlesscollection.start",
-      "during": "beeswarm.quest.colorlesscollection.during",
-      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "name": "oneStopOnTheTipTop",
+      "localizedName": "beeswarm.quest.onestoponthetiptop.localizedname",
+      "start": "beeswarm.quest.onestoponthetiptop.start",
+      "during": "beeswarm.quest.onestoponthetiptop.during",
+      "completion": "beeswarm.quest.onestoponthetiptop.completion",
       "honeyReward": 3000000,
       "itemReward": {
         "ticket": 5,
@@ -884,11 +884,11 @@
       }
     },
     {
-      "name": "Blue Mushrooms 2",
-      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
-      "start": "beeswarm.quest.colorlesscollection.start",
-      "during": "beeswarm.quest.colorlesscollection.during",
-      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "name": "blueMushrooms2",
+      "localizedName": "beeswarm.quest.bluemushrooms2.localizedname",
+      "start": "beeswarm.quest.bluemushrooms2.start",
+      "during": "beeswarm.quest.bluemushrooms2.during",
+      "completion": "beeswarm.quest.bluemushrooms2.completion",
       "honeyReward": 3500000,
       "itemReward": {
         "ticket": 5,
@@ -904,11 +904,11 @@
       }
     },
     {
-      "name": "Pretty Pumpkins",
-      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
-      "start": "beeswarm.quest.colorlesscollection.start",
-      "during": "beeswarm.quest.colorlesscollection.during",
-      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "name": "prettyPumpkins",
+      "localizedName": "beeswarm.quest.prettypumpkins.localizedname",
+      "start": "beeswarm.quest.prettypumpkins.start",
+      "during": "beeswarm.quest.prettypumpkins.during",
+      "completion": "beeswarm.quest.prettypumpkins.completion",
       "honeyReward": 4000000,
       "itemReward": {
         "ticket": 5,
@@ -924,16 +924,16 @@
       }
     },
     {
-      "name": "Black BearWhy",
-      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
-      "start": "beeswarm.quest.colorlesscollection.start",
-      "during": "beeswarm.quest.colorlesscollection.during",
-      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "name": "blackBearWhy",
+      "localizedName": "beeswarm.quest.blackbearwhy.localizedname",
+      "start": "beeswarm.quest.blackbearwhy.start",
+      "during": "beeswarm.quest.blackbearwhy.during",
+      "completion": "beeswarm.quest.blackbearwhy.completion",
       "honeyReward": 4500000,
       "itemReward": {
         "ticket": 5,
         "treat": 500,
-        "stinger": 15 ,
+        "stinger": 15,
         "royal_jelly": 2
       },
       "requirements": {
@@ -951,11 +951,11 @@
       }
     },
     {
-      "name": "Bee A Star",
-      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
-      "start": "beeswarm.quest.colorlesscollection.start",
-      "during": "beeswarm.quest.colorlesscollection.during",
-      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "name": "beeAStar",
+      "localizedName": "beeswarm.quest.beeastar.localizedname",
+      "start": "beeswarm.quest.beeastar.start",
+      "during": "beeswarm.quest.beeastar.during",
+      "completion": "beeswarm.quest.beeastar.completion",
       "honeyReward": 5000000,
       "itemReward": {
         "ticket": 5,

@@ -89,8 +89,7 @@ public class BrownBearManager implements InitializableManager, JsonDeserializer<
             val requirementColorPollen = switch (color) {
                 case RED -> COLLECT_RED_POLLEN;
                 case BLUE -> COLLECT_BLUE_POLLEN;
-                case WHITE -> COLLECT_WHITE_POLLEN;
-                default -> throw new RuntimeException();
+                default -> COLLECT_WHITE_POLLEN;
             };
 
             if (!allRequirements.containsKey(requirementColorPollen))

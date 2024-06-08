@@ -5,7 +5,6 @@ import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import com.mongodb.client.model.Sorts;
 import com.mongodb.reactivestreams.client.MongoCollection;
-import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -13,7 +12,6 @@ import lombok.experimental.NonFinal;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
 import org.bson.Document;
-import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.injection.InitializableManager;
@@ -22,20 +20,12 @@ import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import org.matswuuu.world.WorldManager;
-import org.reactivestreams.Publisher;
 import reactor.core.publisher.Flux;
-import reactor.core.publisher.Mono;
-import ru.cristalix.core.database.FindOptions;
-import ru.cristalix.core.database.document.IDocument;
-import ru.cristalix.core.database.nosql.mongo.MongoDocument;
 import ru.cristalix.core.permissions.IPermissionService;
 import ru.cristalix.wada.Wada;
 import ru.cristalix.wada.module.board.IBoardModule;
 
-import java.time.Duration;
 import java.util.*;
-import java.util.concurrent.CompletableFuture;
-import java.util.function.Consumer;
 
 @Slf4j
 @RepeatingTask(period = 20 * 60 * 60)
@@ -87,9 +77,9 @@ public final class LeaderBoardManager extends BukkitRunnable implements Initiali
                     .limit(500);
 
             Flux.from(publisher)
-                    .sort(Comparator.comparing(o -> (double) o.get(key)))
                     .collectList()
                     .subscribe(result -> {
+                        result.sort(Comparator.comparing(o -> (double) o.get(key)));
                         for (val document : result) {
                             val uuid = UUID.fromString(document.get("id").toString());
                             val a = document.get(key);

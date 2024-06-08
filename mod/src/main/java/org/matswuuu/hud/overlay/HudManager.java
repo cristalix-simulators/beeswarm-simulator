@@ -14,11 +14,8 @@ import org.matswuuu.invoice.InvoiceManager;
 import org.matswuuu.invoice.InvoiceScreen;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.utils.consumer.EmptyConsumer;
-import ru.cristalix.enginex.element.CarvedRectangle;
-import ru.cristalix.enginex.element.Text;
 import ru.cristalix.enginex.element.VerticalLayout;
 import ru.cristalix.enginex.renderer.contexts.Overlay;
-import ru.cristalix.enginex.util.Palette;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.V3;
 

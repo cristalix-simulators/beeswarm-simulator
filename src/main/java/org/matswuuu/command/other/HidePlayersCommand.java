@@ -10,7 +10,6 @@ import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
-import org.bukkit.event.player.PlayerQuitEvent;
 import org.matswuuu.BeeSwarmPlugin;
 import org.matswuuu.command.AbstractCommand;
 import org.matswuuu.command.CommandHandler;
@@ -19,12 +18,10 @@ import org.matswuuu.event.user.UserQuitEvent;
 import org.matswuuu.user.CooldownManager;
 import org.matswuuu.user.User;
 import org.matswuuu.user.UserRepository;
-import org.matswuuu.world.WorldManager;
 import ru.cristalix.core.tide.ITideService;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Objects;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 

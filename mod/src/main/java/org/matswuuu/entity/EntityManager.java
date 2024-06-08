@@ -1,7 +1,6 @@
 package org.matswuuu.entity;
 
 import dev.xdark.clientapi.event.lifecycle.GameLoop;
-import dev.xdark.clientapi.event.lifecycle.GameTickPre;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
@@ -11,7 +10,6 @@ import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.util.V3;
 
 import java.util.*;
-import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 @Getter

@@ -7,8 +7,6 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.matswuuu.event.invoice.UserDonateEvent;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.item.AbstractItem;
 import org.matswuuu.item.InventoryItem;

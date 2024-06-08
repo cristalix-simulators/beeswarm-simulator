@@ -13,7 +13,6 @@ import org.bukkit.event.EventHandler;
 import org.matswuuu.event.user.UserEquipPassiveAbilityEvent;
 import org.matswuuu.event.user.UserRemovePassiveAbilityEvent;
 import org.matswuuu.injection.Manager;
-import org.matswuuu.item.PassiveAbility;
 import org.matswuuu.user.Equipment;
 import org.matswuuu.event.item.UserEquipShopItemEvent;
 import org.matswuuu.item.shopitem.AbstractShopItem;
@@ -24,7 +23,6 @@ import org.matswuuu.utils.GsonUtility;
 import ru.cristalix.core.i18n.I18n;
 
 import java.lang.reflect.Type;
-import java.util.ArrayList;
 
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

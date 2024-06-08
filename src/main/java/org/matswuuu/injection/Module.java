@@ -2,9 +2,7 @@ package org.matswuuu.injection;
 
 import com.google.inject.AbstractModule;
 import lombok.AccessLevel;
-import lombok.AllArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
 import org.bukkit.Server;
 import org.matswuuu.BeeSwarmPlugin;
 import ru.cristalix.core.CoreApi;

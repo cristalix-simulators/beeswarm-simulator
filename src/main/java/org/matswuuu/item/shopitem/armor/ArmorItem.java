@@ -3,7 +3,6 @@ package org.matswuuu.item.shopitem.armor;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
-import org.bukkit.inventory.ItemStack;
 import org.matswuuu.item.PassiveAbility;
 import org.matswuuu.user.Equipment;
 import org.matswuuu.item.shopitem.AbstractShopItem;

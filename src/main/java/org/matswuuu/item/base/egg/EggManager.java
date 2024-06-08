@@ -7,7 +7,6 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import org.matswuuu.hive.SlotManager;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.user.User;
 import org.matswuuu.hive.bee.Bee;

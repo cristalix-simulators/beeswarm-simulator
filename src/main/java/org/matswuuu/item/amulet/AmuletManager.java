@@ -2,8 +2,6 @@ package org.matswuuu.item.amulet;
 
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
-import com.google.gson.JsonDeserializationContext;
-import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
@@ -24,7 +22,6 @@ import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
 import ru.cristalix.core.i18n.I18n;
 
-import java.lang.reflect.Type;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
 

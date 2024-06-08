@@ -11,10 +11,6 @@ import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.TextureUtil;
 import ru.cristalix.clientapi.JavaMod;
 import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.element.Image;
-import ru.cristalix.enginex.renderer.contexts.Overlay;
-import ru.cristalix.enginex.util.Relative;
-import ru.cristalix.enginex.util.V3;
 
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
