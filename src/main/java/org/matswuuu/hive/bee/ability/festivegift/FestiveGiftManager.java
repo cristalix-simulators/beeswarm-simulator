@@ -14,6 +14,7 @@ import net.md_5.bungee.api.chat.TranslatableComponent;
 import org.bukkit.event.EventHandler;
 import org.matswuuu.event.token.UserCollectTokenEvent;
 import org.matswuuu.injection.Manager;
+import org.matswuuu.item.AbstractItem;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.user.User;
 import org.matswuuu.user.UserRepository;
@@ -22,6 +23,7 @@ import ru.cristalix.core.i18n.I18n;
 
 import java.lang.reflect.Type;
 import java.util.*;
+import java.util.stream.Collectors;
 
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -35,38 +37,48 @@ public class FestiveGiftManager implements Manager, JsonDeserializer<FestiveGift
         if (!(event.getToken() instanceof FestiveGift festiveGift)) return;
 
         val user = event.getUser();
-        val userName = user.getPlayer().getName();
+        val player = user.getPlayer();
+        val component = giveReward(user, festiveGift, "beeswarm.bee.ability.festivegift.gift2");
+        player.sendMessage(component);
+
+        val userName = player.getName();
         val onlineUsers = userRepository.getOnlineUsers();
         Collections.shuffle(onlineUsers);
         for (int i = 0; i < festiveGift.getPlayers(); i++) {
             val u = onlineUsers.get(i);
-            val reward = new HashMap<String, Integer>();
-
-            for (int j = 0; j < festiveGift.getItems().size() / 2; j++) {
-                val entry = giveReward(festiveGift);
-                reward.merge(entry.getKey(), entry.getValue(), Integer::sum);
-                userRepository.changeItemAmount(u, entry.getKey(), entry.getValue());
-            }
-
-            val components = new ArrayList<BaseComponent>();
-            for (val e : reward.entrySet()) {
-                val item = itemManager.getItem(e.getKey());
-                val amount = e.getValue();
-                components.add(new TranslatableComponent(
-                        I18n.of(item.getLocalizedName(), I18n.of("beeswarm.util.amount", amount))));
-            }
-
-            val component = new TranslatableComponent(I18n.of("beeswarm.bee.ability.festivegift.gift", userName));
-            component.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,
-                    components.toArray(BaseComponent[]::new)));
+            val c = giveReward(u, festiveGift, I18n.of("beeswarm.bee.ability.festivegift.gift", userName));
+            u.getPlayer().sendMessage(c);
         }
     }
 
-    private Map.Entry<String, Integer> giveReward(User user, FestiveGift festiveGift) {
-        val random = new Random();
-        val list = festiveGift.getItems().entrySet().stream().toList();
+    private BaseComponent giveReward(User user, FestiveGift festiveGift, String i18n) {
+        val list = new ArrayList<>(festiveGift.getItems().entrySet());
+        Collections.shuffle(list);
 
-        return list.get(random.nextInt(list.size()));
+        val map = new HashMap<AbstractItem, Integer>();
+        for (int i = 0; i < list.size() / 2; i++) {
+            val entry = list.get(i);
+            val item = itemManager.getItem(entry.getKey());
+            val amount = entry.getValue();
+
+            map.put(item, amount);
+            userRepository.changeItemAmount(user, item, amount);
+        }
+
+        val components = new ArrayList<BaseComponent>();
+        for (val e : map.entrySet()) {
+            val item = e.getKey();
+            val amount = e.getValue();
+
+            components.add(new TranslatableComponent(
+                    I18n.of(item.getLocalizedName(), I18n.of("beeswarm.util.amount", amount))));
+        }
+
+        val component = new TranslatableComponent(i18n);
+        component.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,
+                components.toArray(BaseComponent[]::new)));
+
+        return component;
     }
 
     @Override

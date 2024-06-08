@@ -226,34 +226,753 @@
         }
       }
     },
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     {
-      "name": "colorlessCollection",
+      "name": "Spirit of Springtime",
       "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
       "start": "beeswarm.quest.colorlesscollection.start",
       "during": "beeswarm.quest.colorlesscollection.during",
       "completion": "beeswarm.quest.colorlesscollection.completion",
-      "honeyReward": 35000,
+      "honeyReward": 44000,
+      "requirements": {
+        "COLLECT_ANY_POLLEN_FROM_FIELD": {
+          "sunflower": 30000,
+          "strawberry": 30000
+        }
+      }
+    },
+    {
+      "name": "Weed Wacker 2",
+      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
+      "start": "beeswarm.quest.colorlesscollection.start",
+      "during": "beeswarm.quest.colorlesscollection.during",
+      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "honeyReward": 50000,
+      "requirements": {
+        "COLLECT_ANY_POLLEN_FROM_FIELD": {
+          "dandelion": 40000,
+          "bamboo": 40000
+        }
+      }
+    },
+    {
+      "name": "Pollen Fetcher 3",
+      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
+      "start": "beeswarm.quest.colorlesscollection.start",
+      "during": "beeswarm.quest.colorlesscollection.during",
+      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "honeyReward": 50000,
+      "itemReward": {
+        "royal_jelly": 1
+      },
+      "requirements": {
+        "COLLECT_ANY_POLLEN": {
+          "": 100000
+        }
+      }
+    },
+    {
+      "name": "Lucky Landscaping",
+      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
+      "start": "beeswarm.quest.colorlesscollection.start",
+      "during": "beeswarm.quest.colorlesscollection.during",
+      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "honeyReward": 75000,
+      "requirements": {
+        "COLLECT_ANY_POLLEN_FROM_FIELD": {
+          "clover": 100000
+        }
+      }
+    },
+    {
+      "name": "Azure Adventure",
+      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
+      "start": "beeswarm.quest.colorlesscollection.start",
+      "during": "beeswarm.quest.colorlesscollection.during",
+      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "honeyReward": 100000,
+      "requirements": {
+        "COLLECT_BLUE_POLLEN": {
+          "": 150000
+        }
+      }
+    },
+    {
+      "name": "Pink Pineapples",
+      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
+      "start": "beeswarm.quest.colorlesscollection.start",
+      "during": "beeswarm.quest.colorlesscollection.during",
+      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "honeyReward": 122000,
+      "requirements": {
+        "COLLECT_RED_POLLEN": {
+          "": 80000
+        },
+        "COLLECT_ANY_POLLEN_FROM_FIELD": {
+          "pineapple": 80000
+        }
+      }
+    },
+    {
+      "name": "Blue Mushrooms",
+      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
+      "start": "beeswarm.quest.colorlesscollection.start",
+      "during": "beeswarm.quest.colorlesscollection.during",
+      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "honeyReward": 150000,
+      "itemReward": {
+        "royal_jelly": 1
+      },
+      "requirements": {
+        "COLLECT_ANY_POLLEN_FROM_FIELD": {
+          "blueflower": 100000,
+          "mushroom": 100000
+        }
+      }
+    },
+    {
+      "name": "Cobweb Sweeper 2",
+      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
+      "start": "beeswarm.quest.colorlesscollection.start",
+      "during": "beeswarm.quest.colorlesscollection.during",
+      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "honeyReward": 185000,
+      "requirements": {
+        "COLLECT_ANY_POLLEN_FROM_FIELD": {
+          "spider": 250000
+        }
+      }
+    },
+    {
+      "name": "RojoAGoGo",
+      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
+      "start": "beeswarm.quest.colorlesscollection.start",
+      "during": "beeswarm.quest.colorlesscollection.during",
+      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "honeyReward": 200000,
+      "requirements": {
+        "COLLECT_RED_POLLEN": {
+          "": 300000
+        },
+        "COLLECT_ANY_POLLEN_FROM_FIELD": {
+          "cactus": 80000
+        }
+      }
+    },
+    {
+      "name": "Pumpkin Plower",
+      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
+      "start": "beeswarm.quest.colorlesscollection.start",
+      "during": "beeswarm.quest.colorlesscollection.during",
+      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "honeyReward": 225000,
+      "requirements": {
+        "COLLECT_ANY_POLLEN_FROM_FIELD": {
+          "pumpkin": 315000
+        }
+      }
+    },
+    {
+      "name": "Pollen Fetcher 4",
+      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
+      "start": "beeswarm.quest.colorlesscollection.start",
+      "during": "beeswarm.quest.colorlesscollection.during",
+      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "honeyReward": 250000,
+      "itemReward": {
+        "royal_jelly": 1
+      },
+      "requirements": {
+        "COLLECT_ANY_POLLEN": {
+          "": 375000
+        }
+      }
+    },
+    {
+      "name": "Bouncing Around Biomes",
+      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
+      "start": "beeswarm.quest.colorlesscollection.start",
+      "during": "beeswarm.quest.colorlesscollection.during",
+      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "honeyReward": 275000,
+      "requirements": {
+        "COLLECT_ANY_POLLEN_FROM_FIELD": {
+          "pinetree": 180000,
+          "pineapple": 180000
+        }
+      }
+    },
+    {
+      "name": "Blue Pineapples",
+      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
+      "start": "beeswarm.quest.colorlesscollection.start",
+      "during": "beeswarm.quest.colorlesscollection.during",
+      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "honeyReward": 300000,
+      "requirements": {
+        "COLLECT_BLUE_POLLEN": {
+          "": 200000
+        },
+        "COLLECT_ANY_POLLEN_FROM_FIELD": {
+          "pinetree": 200000
+        }
+      }
+    },
+    {
+      "name": "Rose Request",
+      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
+      "start": "beeswarm.quest.colorlesscollection.start",
+      "during": "beeswarm.quest.colorlesscollection.during",
+      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "honeyReward": 320000,
+      "requirements": {
+        "COLLECT_ANY_POLLEN_FROM_FIELD": {
+          "rose": 450000
+        }
+      }
+    },
+    {
+      "name": "Search For The White Clover",
+      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
+      "start": "beeswarm.quest.colorlesscollection.start",
+      "during": "beeswarm.quest.colorlesscollection.during",
+      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "honeyReward": 350000,
+      "itemReward": {
+        "royal_jelly": 1
+      },
       "requirements": {
         "COLLECT_WHITE_POLLEN": {
-          "": 50000
+          "": 300000
+        },
+        "COLLECT_ANY_POLLEN_FROM_FIELD": {
+          "clover": 200000
+        }
+      }
+    },
+    {
+      "name": "Stomping Grounds",
+      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
+      "start": "beeswarm.quest.colorlesscollection.start",
+      "during": "beeswarm.quest.colorlesscollection.during",
+      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "honeyReward": 400000,
+      "itemReward": {
+        "royal_jelly": 1
+      },
+      "requirements": {
+        "COLLECT_ANY_POLLEN_FROM_FIELD": {
+          "sunflower": 100000,
+          "dandelion": 100000,
+          "mushroom": 100000,
+          "blueflower": 100000
+        }
+      }
+    },
+    {
+      "name": "Collecting Cliffside",
+      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
+      "start": "beeswarm.quest.colorlesscollection.start",
+      "during": "beeswarm.quest.colorlesscollection.during",
+      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "honeyReward": 450000,
+      "itemReward": {
+        "royal_jelly": 2
+      },
+      "requirements": {
+        "COLLECT_ANY_POLLEN_FROM_FIELD": {
+          "strawberry": 250000,
+          "spider": 250000,
+          "bamboo": 250000
+        }
+      }
+    },
+    {
+      "name": "Mountain Meandering",
+      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
+      "start": "beeswarm.quest.colorlesscollection.start",
+      "during": "beeswarm.quest.colorlesscollection.during",
+      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "honeyReward": 500000,
+      "itemReward": {
+        "royal_jelly": 3
+      },
+      "requirements": {
+        "COLLECT_ANY_POLLEN_FROM_FIELD": {
+          "rose": 275000,
+          "pinetree": 275000,
+          "pumpkin": 275000,
+          "cactus": 275000,
+          "pineapple": 275000
+        }
+      }
+    },
+    {
+      "name": "Quest Of Legends",
+      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
+      "start": "beeswarm.quest.colorlesscollection.start",
+      "during": "beeswarm.quest.colorlesscollection.during",
+      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "honeyReward": 1000000,
+      "itemReward": {
+        "diamond_egg": 1
+      },
+      "requirements": {
+        "COLLECT_RED_POLLEN": {
+          "": 500000
+        },
+        "COLLECT_BLUE_POLLEN": {
+          "": 500000
+        },
+        "COLLECT_WHITE_POLLEN": {
+          "": 500000
+        }
+      }
+    },
+    {
+      "name": "High Altitude",
+      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
+      "start": "beeswarm.quest.colorlesscollection.start",
+      "during": "beeswarm.quest.colorlesscollection.during",
+      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "honeyReward": 650000,
+      "itemReward": {
+        "ticket": 5,
+        "field_dice": 1,
+        "royal_jelly": 1
+      },
+      "requirements": {
+        "COLLECT_ANY_POLLEN_FROM_FIELD": {
+          "clover": 500000,
+          "mountain": 750000
+        }
+      }
+    },
+    {
+      "name": "Blissfully Blue",
+      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
+      "start": "beeswarm.quest.colorlesscollection.start",
+      "during": "beeswarm.quest.colorlesscollection.during",
+      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "honeyReward": 700000,
+      "itemReward": {
+        "ticket": 5,
+        "blueberry": 30,
+        "royal_jelly": 1
+      },
+      "requirements": {
+        "COLLECT_BLUE_POLLEN": {
+          "": 1400000
+        },
+        "COLLECT_ANY_POLLEN_FROM_FIELD": {
+          "bamboo": 800000,
+          "blueflower": 500000,
+          "pineapple": 50000
+        }
+      }
+    },
+    {
+      "name": "Rouge RoundUp",
+      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
+      "start": "beeswarm.quest.colorlesscollection.start",
+      "during": "beeswarm.quest.colorlesscollection.during",
+      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "honeyReward": 750000,
+      "itemReward": {
+        "ticket": 5,
+        "strawberry": 30,
+        "royal_jelly": 1
+      },
+      "requirements": {
+        "COLLECT_RED_POLLEN": {
+          "": 1600000
+        },
+        "COLLECT_ANY_POLLEN_FROM_FIELD": {
+          "rose": 900000,
+          "strawberry": 700000,
+          "cactus": 400000
+        }
+      }
+    },
+    {
+      "name": "White As Snow",
+      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
+      "start": "beeswarm.quest.colorlesscollection.start",
+      "during": "beeswarm.quest.colorlesscollection.during",
+      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "honeyReward": 800000,
+      "itemReward": {
+        "ticket": 5,
+        "pineapple": 30,
+        "royal_jelly": 1
+      },
+      "requirements": {
+        "COLLECT_WHITE_POLLEN": {
+          "": 1500000
+        },
+        "COLLECT_ANY_POLLEN_FROM_FIELD": {
+          "pineapple": 700000,
+          "spider": 400000,
+          "dandelion": 300000
+        }
+      }
+    },
+    {
+      "name": "Solo On The Stump",
+      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
+      "start": "beeswarm.quest.colorlesscollection.start",
+      "during": "beeswarm.quest.colorlesscollection.during",
+      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "honeyReward": 825000,
+      "itemReward": {
+        "ticket": 10,
+        "gumdrops": 30,
+        "royal_jelly": 1
+      },
+      "requirements": {
+        "COLLECT_ANY_POLLEN_FROM_FIELD": {
+          "stump": 1000000
+        }
+      }
+    },
+    {
+      "name": "Solo On The Stump",
+      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
+      "start": "beeswarm.quest.colorlesscollection.start",
+      "during": "beeswarm.quest.colorlesscollection.during",
+      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "honeyReward": 825000,
+      "itemReward": {
+        "ticket": 10,
+        "gumdrops": 30,
+        "royal_jelly": 1
+      },
+      "requirements": {
+        "COLLECT_ANY_POLLEN_FROM_FIELD": {
+          "stump": 1000000
+        }
+      }
+    },
+    {
+      "name": "Colorful Craving",
+      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
+      "start": "beeswarm.quest.colorlesscollection.start",
+      "during": "beeswarm.quest.colorlesscollection.during",
+      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "honeyReward": 850000,
+      "itemReward": {
+        "ticket": 5,
+        "field_dice": 3,
+        "royal_jelly": 1
+      },
+      "requirements": {
+        "COLLECT_RED_POLLEN": {
+          "": 1500000
+        },
+        "COLLECT_BLUE_POLLEN": {
+          "": 1500000
+        },
+        "COLLECT_ANY_POLLEN_FROM_FIELD": {
+          "pinetree": 1000000,
+          "mushroom": 600000
+        }
+      }
+    },
+    {
+      "name": "Pumpkins Please",
+      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
+      "start": "beeswarm.quest.colorlesscollection.start",
+      "during": "beeswarm.quest.colorlesscollection.during",
+      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "honeyReward": 875000,
+      "itemReward": {
+        "ticket": 5,
+        "magicbean": 1,
+        "royal_jelly": 1
+      },
+      "requirements": {
+        "COLLECT_ANY_POLLEN_FROM_FIELD": {
+          "pumpkin": 2000000
+        }
+      }
+    },
+    {
+      "name": "Smorgasbord",
+      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
+      "start": "beeswarm.quest.colorlesscollection.start",
+      "during": "beeswarm.quest.colorlesscollection.during",
+      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "honeyReward": 1000000,
+      "itemReward": {
+        "ticket": 5,
+        "field_dice": 3,
+        "royal_jelly": 1
+      },
+      "requirements": {
+        "COLLECT_ANY_POLLEN_FROM_FIELD": {
+          "sunflower": 500000,
+          "clover": 500000,
+          "bamboo": 500000,
+          "pineapple": 500000,
+          "cactus": 500000,
+          "rose": 500000,
+          "mountain": 500000
+        }
+      }
+    },
+    {
+      "name": "Pollen Fetcher 5",
+      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
+      "start": "beeswarm.quest.colorlesscollection.start",
+      "during": "beeswarm.quest.colorlesscollection.during",
+      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "honeyReward": 1150000,
+      "itemReward": {
+        "ticket": 5,
+        "micro_converter": 5,
+        "royal_jelly": 1
+      },
+      "requirements": {
+        "COLLECT_ANY_POLLEN": {
+          "": 6000000
+        }
+      }
+    },
+    {
+      "name": "White Clover Redux",
+      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
+      "start": "beeswarm.quest.colorlesscollection.start",
+      "during": "beeswarm.quest.colorlesscollection.during",
+      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "honeyReward": 1250000,
+      "itemReward": {
+        "ticket": 5,
+        "royal_jelly": 5
+      },
+      "requirements": {
+        "COLLECT_WHITE_POLLEN": {
+          "": 3000000
+        },
+        "COLLECT_ANY_POLLEN_FROM_FIELD": {
+          "clover": 3000000
+        }
+      }
+    },
+    {
+      "name": "Strawberry Field Forever",
+      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
+      "start": "beeswarm.quest.colorlesscollection.start",
+      "during": "beeswarm.quest.colorlesscollection.during",
+      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "honeyReward": 1500000,
+      "itemReward": {
+        "ticket": 5,
+        "strawberry": 60,
+        "royal_jelly": 1
+      },
+      "requirements": {
+        "COLLECT_ANY_POLLEN_FROM_FIELD": {
+          "strawberry": 6000000
+        }
+      }
+    },
+    {
+      "name": "Tasting The Sky",
+      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
+      "start": "beeswarm.quest.colorlesscollection.start",
+      "during": "beeswarm.quest.colorlesscollection.during",
+      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "honeyReward": 2000000,
+      "itemReward": {
+        "ticket": 5,
+        "sunflower_seed": 60,
+        "royal_jelly": 1
+      },
+      "requirements": {
+        "COLLECT_BLUE_POLLEN": {
+          "": 6000000
+        },
+        "COLLECT_ANY_POLLEN_FROM_FIELD": {
+          "mountain": 3000000,
+          "sunflower": 1000000
+        }
+      }
+    },
+    {
+      "name": "Whispy and Crispy",
+      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
+      "start": "beeswarm.quest.colorlesscollection.start",
+      "during": "beeswarm.quest.colorlesscollection.during",
+      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "honeyReward": 2200000,
+      "itemReward": {
+        "ticket": 5,
+        "micro_converter": 5,
+        "royal_jelly": 1
+      },
+      "requirements": {
+        "COLLECT_BLUE_POLLEN": {
+          "": 6000000
+        },
+        "COLLECT_ANY_POLLEN_FROM_FIELD": {
+          "cactus": 4750000,
+          "dandelion": 1500000
+        }
+      }
+    },
+    {
+      "name": "Walk Through The Woods",
+      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
+      "start": "beeswarm.quest.colorlesscollection.start",
+      "during": "beeswarm.quest.colorlesscollection.during",
+      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "honeyReward": 2500000,
+      "itemReward": {
+        "ticket": 5,
+        "blue_extract": 1,
+        "royal_jelly": 1
+      },
+      "requirements": {
+        "COLLECT_BLUE_POLLEN": {
+          "": 6000000
+        },
+        "COLLECT_ANY_POLLEN_FROM_FIELD": {
+          "pinetree": 8000000,
+          "bamboo": 5000000
+        }
+      }
+    },
+    {
+      "name": "Get Ready",
+      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
+      "start": "beeswarm.quest.colorlesscollection.start",
+      "during": "beeswarm.quest.colorlesscollection.during",
+      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "honeyReward": 2800000,
+      "itemReward": {
+        "ticket": 5,
+        "treat": 100,
+        "red_extract": 1,
+        "royal_jelly": 2
+      },
+      "requirements": {
+        "COLLECT_RED_POLLEN": {
+          "": 10000000
+        },
+        "COLLECT_ANY_POLLEN_FROM_FIELD": {
+          "clover": 4000000,
+          "stump": 1500000
+        }
+      }
+    },
+    {
+      "name": "One Stop On The Tip Top",
+      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
+      "start": "beeswarm.quest.colorlesscollection.start",
+      "during": "beeswarm.quest.colorlesscollection.during",
+      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "honeyReward": 3000000,
+      "itemReward": {
+        "ticket": 5,
+        "treat": 200,
+        "field_dice": 5,
+        "royal_jelly": 2
+      },
+      "requirements": {
+        "COLLECT_ANY_POLLEN_FROM_FIELD": {
+          "mountain": 15000000
+        }
+      }
+    },
+    {
+      "name": "Blue Mushrooms 2",
+      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
+      "start": "beeswarm.quest.colorlesscollection.start",
+      "during": "beeswarm.quest.colorlesscollection.during",
+      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "honeyReward": 3500000,
+      "itemReward": {
+        "ticket": 5,
+        "treat": 300,
+        "micro_converter": 5,
+        "royal_jelly": 2
+      },
+      "requirements": {
+        "COLLECT_ANY_POLLEN_FROM_FIELD": {
+          "blueflower": 6000000,
+          "mushroom": 6000000
+        }
+      }
+    },
+    {
+      "name": "Pretty Pumpkins",
+      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
+      "start": "beeswarm.quest.colorlesscollection.start",
+      "during": "beeswarm.quest.colorlesscollection.during",
+      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "honeyReward": 4000000,
+      "itemReward": {
+        "ticket": 5,
+        "treat": 400,
+        "glitter": 1,
+        "royal_jelly": 2
+      },
+      "requirements": {
+        "COLLECT_ANY_POLLEN_FROM_FIELD": {
+          "pumpkin": 10000000,
+          "rose": 12500000
+        }
+      }
+    },
+    {
+      "name": "Black BearWhy",
+      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
+      "start": "beeswarm.quest.colorlesscollection.start",
+      "during": "beeswarm.quest.colorlesscollection.during",
+      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "honeyReward": 4500000,
+      "itemReward": {
+        "ticket": 5,
+        "treat": 500,
+        "stinger": 15 ,
+        "royal_jelly": 2
+      },
+      "requirements": {
+        "COLLECT_RED_POLLEN": {
+          "": 15000000
+        },
+        "COLLECT_BLUE_POLLEN": {
+          "": 15000000
+        },
+        "COLLECT_ANY_POLLEN_FROM_FIELD": {
+          "cactus": 10000000,
+          "spider": 6000000,
+          "clover": 4000000
+        }
+      }
+    },
+    {
+      "name": "Bee A Star",
+      "localizedName": "beeswarm.quest.colorlesscollection.localizedname",
+      "start": "beeswarm.quest.colorlesscollection.start",
+      "during": "beeswarm.quest.colorlesscollection.during",
+      "completion": "beeswarm.quest.colorlesscollection.completion",
+      "honeyReward": 5000000,
+      "itemReward": {
+        "ticket": 5,
+        "treat": 1000,
+        "star_jelly": 1
+      },
+      "requirements": {
+        "COLLECT_WHITE_POLLEN": {
+          "": 20000000
+        },
+        "COLLECT_ANY_POLLEN_FROM_FIELD": {
+          "mountain": 15000000,
+          "pinetree": 8000000,
+          "rose": 8000000,
+          "stump": 3000000,
+          "pineapple": 3000000,
+          "sunflower": 4000000
         }
       }
     }
