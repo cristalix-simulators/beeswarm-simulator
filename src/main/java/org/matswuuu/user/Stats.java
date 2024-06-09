@@ -9,51 +9,51 @@ import java.util.List;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @AllArgsConstructor
 public enum Stats {
-    MOB_RESPAWN_TIME("beeswarm.user.stats.mobrespawntime", 1.0), // vicious bee
-    LOOT_LUCK("beeswarm.user.stats.lootluck", 0.0),
+    MOB_RESPAWN_TIME("beeswarm.user.stats.mobrespawntime", 1d), // vicious bee
+    LOOT_LUCK("beeswarm.user.stats.lootluck", 0d),
 
-    BOND_TREATS("beeswarm.user.stats.bondtreats", 1.0),
-    BEE_ABILITY_RATE("beeswarm.user.stats.beeabilityrate", 0.0),
+    BOND_TREATS("beeswarm.user.stats.bondtreats", 1d),
+    BEE_ABILITY_RATE("beeswarm.user.stats.beeabilityrate", 0d),
 
-    CRITICAL_CHANCE("beeswarm.user.stats.criticalchance", 0.0),
-    CRITICAL_POWER("beeswarm.user.stats.criticalpower", 0.0),
-    SUPER_CRITICAL_CHANCE("beeswarm.user.stats.supercriticalchance", 0.0),
-    SUPER_CRITICAL_POWER("beeswarm.user.stats.criticalpower", 0.0),
+    CRITICAL_CHANCE("beeswarm.user.stats.criticalchance", 0d),
+    CRITICAL_POWER("beeswarm.user.stats.criticalpower", 0d),
+    SUPER_CRITICAL_CHANCE("beeswarm.user.stats.supercriticalchance", 0d),
+    SUPER_CRITICAL_POWER("beeswarm.user.stats.criticalpower", 0d),
 
-    CONVERT_RATE("beeswarm.user.stats.convertrate", 1.0),
-    HONEY_PER_POLLEN("beeswarm.user.stats.honeyperpollen", 1.0),
+    CONVERT_RATE("beeswarm.user.stats.convertrate", 1d),
+    HONEY_PER_POLLEN("beeswarm.user.stats.honeyperpollen", 1d),
 
-    POLLEN("beeswarm.user.stats.pollen", 1.0),
-    WHITE_POLLEN("beeswarm.user.stats.whitepollen", 1.0),
-    RED_POLLEN("beeswarm.user.stats.redpollen", 1.0),
-    BLUE_POLLEN("beeswarm.user.stats.bluepollen", 1.0),
+    POLLEN("beeswarm.user.stats.pollen", 1d),
+    WHITE_POLLEN("beeswarm.user.stats.whitepollen", 1d),
+    RED_POLLEN("beeswarm.user.stats.redpollen", 1d),
+    BLUE_POLLEN("beeswarm.user.stats.bluepollen", 1d),
 
-    BOMB_POLLEN("beeswarm.user.stats.bombpollen", 1.0),
-    BEE_POLLEN("beeswarm.user.stats.beepollen", 1.0),
-    TOOL_POLLEN("beeswarm.user.stats.toolpollen", 1.0),
+    BOMB_POLLEN("beeswarm.user.stats.bombpollen", 1d),
+    BEE_POLLEN("beeswarm.user.stats.beepollen", 1d),
+    TOOL_POLLEN("beeswarm.user.stats.toolpollen", 1d),
 
-    INSTANT_CONVERSION("beeswarm.user.stats.instantconversion", 0.0),
-    INSTANT_WHITE_CONVERSION("beeswarm.user.stats.instantwhiteconversion", 0.0),
-    INSTANT_RED_CONVERSION("beeswarm.user.stats.instantredconversion", 0.0),
-    INSTANT_BLUE_CONVERSION("beeswarm.user.stats.instantblueconversion", 0.0),
-    INSTANT_BOMB_CONVERSION("beeswarm.user.stats.instantbombconversion", 0.0),
+    INSTANT_CONVERSION("beeswarm.user.stats.instantconversion", 0d),
+    INSTANT_WHITE_CONVERSION("beeswarm.user.stats.instantwhiteconversion", 0d),
+    INSTANT_RED_CONVERSION("beeswarm.user.stats.instantredconversion", 0d),
+    INSTANT_BLUE_CONVERSION("beeswarm.user.stats.instantblueconversion", 0d),
+    INSTANT_BOMB_CONVERSION("beeswarm.user.stats.instantbombconversion", 0d),
 
-    GOO("beeswarm.user.stats.goo", 1.0),
-    GOO_CONVERSION("beeswarm.user.stats.gooconversion", 0.0),
+    GOO("beeswarm.user.stats.goo", 1d),
+    GOO_CONVERSION("beeswarm.user.stats.gooconversion", 0d),
 
-    MOVE_SPEED("beeswarm.user.stats.movespeed", 0.0),
-    JUMP_POWER("beeswarm.user.stats.jumppower", 0.0),
-    DEFENSE("beeswarm.user.stats.defense", 0.0),
+    MOVE_SPEED("beeswarm.user.stats.movespeed", 0d),
+    JUMP_POWER("beeswarm.user.stats.jumppower", 0d),
+    DEFENSE("beeswarm.user.stats.defense", 0d),
 
-    BEE_ATTACK("beeswarm.user.stats.beeattack", 1.0),
-    BEE_COLORLESS_ATTACK("beeswarm.user.stats.beecolorlessattack", 0.0),
-    BEE_RED_ATTACK("beeswarm.user.stats.beeredattack", 0.0),
-    BEE_BLUE_ATTACK("beeswarm.user.stats.beeblueattack", 0.0),
+    BEE_ATTACK("beeswarm.user.stats.beeattack", 1d),
+    BEE_COLORLESS_ATTACK("beeswarm.user.stats.beecolorlessattack", 0d),
+    BEE_RED_ATTACK("beeswarm.user.stats.beeredattack", 0d),
+    BEE_BLUE_ATTACK("beeswarm.user.stats.beeblueattack", 0d),
 
-    CAPACITY_MULTIPLIER("beeswarm.user.stats.capacitymultiplier", 0.0),
-    WHITE_FIELD_CAPACITY("beeswarm.user.stats.whitefieldcapacity", 1.0),
-    RED_FIELD_CAPACITY("beeswarm.user.stats.redfieldcapacity", 1.0),
-    BLUE_FIELD_CAPACITY("beeswarm.user.stats.bluefieldcapacity", 1.0);
+    CAPACITY_MULTIPLIER("beeswarm.user.stats.capacitymultiplier", 0d),
+    WHITE_FIELD_CAPACITY("beeswarm.user.stats.whitefieldcapacity", 1d),
+    RED_FIELD_CAPACITY("beeswarm.user.stats.redfieldcapacity", 1d),
+    BLUE_FIELD_CAPACITY("beeswarm.user.stats.bluefieldcapacity", 1d);
 
     public static final Stats[] VALUES = values();
 

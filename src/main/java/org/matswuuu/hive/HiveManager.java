@@ -90,7 +90,7 @@ public final class HiveManager implements InitializableManager {
     private void convert(User user, Bee bee) {
         val stats = user.getStats();
         val honey = (long) (bee.getProductionAmount() * stats.get(Stats.CONVERT_RATE)) *
-                stats.get(Stats.HONEY_PER_POLLEN);
+                stats.get(Stats.HONEY_PER_POLLEN) * (bee.isGifted() ? 1.5 : 1);
 
         val pollen = user.getPollen() - honey;
         user.setHoney(user.getHoney() + honey);

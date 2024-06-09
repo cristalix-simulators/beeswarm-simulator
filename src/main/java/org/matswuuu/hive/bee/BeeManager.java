@@ -160,7 +160,8 @@ public final class BeeManager extends BukkitRunnable implements InitializableMan
     }
 
     private void gather(User user, Bee bee, FlowerBlock fb) {
-        val pollen = bee.getGatherAmount() * user.getStats().get(Stats.BEE_POLLEN);
+        val pollen = bee.getGatherAmount() * user.getStats().get(Stats.BEE_POLLEN) *
+                (bee.isGifted() ? 1.5 : 1);
         userManager.collectPollen(user, fb, pollen);
     }
 

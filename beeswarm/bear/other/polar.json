@@ -3,15 +3,19 @@
   "localizedName": "beeswarm.npc.polarbear.name",
   "location": {
     "world": "gate_15",
-    "coordinates": [ -16, 102, 14 ]
+    "coordinates": [
+      -16,
+      102,
+      14
+    ]
   },
   "quests": [
     {
       "name": "spookyStew",
-      "localizedName": "beeswarm.quest.spookystew.localizedname",
-      "start": "beeswarm.quest.spookystew.start",
-      "during": "beeswarm.quest.spookystew.during",
-      "completion": "beeswarm.quest.spookystew.completion",
+      "localizedName": "beeswarm.quest.polar.localizedname",
+      "start": "beeswarm.quest.polar.start",
+      "during": "beeswarm.quest.polar.during",
+      "completion": "beeswarm.quest.polar.completion",
       "honeyReward": 125000,
       "itemReward": {
         "treat": 10,
@@ -30,10 +34,10 @@
     },
     {
       "name": "scorpionSalad",
-      "localizedName": "beeswarm.quest.scorpionsalad.localizedname",
-      "start": "beeswarm.quest.scorpionsalad.start",
-      "during": "beeswarm.quest.scorpionsalad.during",
-      "completion": "beeswarm.quest.scorpionsalad.completion",
+      "localizedName": "beeswarm.quest.polar.localizedname",
+      "start": "beeswarm.quest.polar.start",
+      "during": "beeswarm.quest.polar.during",
+      "completion": "beeswarm.quest.polar.completion",
       "honeyReward": 160000,
       "itemReward": {
         "treat": 10,
@@ -50,10 +54,10 @@
     },
     {
       "name": "strawberrySkewers",
-      "localizedName": "beeswarm.quest.strawberryskewers.localizedname",
-      "start": "beeswarm.quest.strawberryskewers.start",
-      "during": "beeswarm.quest.strawberryskewers.during",
-      "completion": "beeswarm.quest.strawberryskewers.completion",
+      "localizedName": "beeswarm.quest.polar.localizedname",
+      "start": "beeswarm.quest.polar.start",
+      "during": "beeswarm.quest.polar.during",
+      "completion": "beeswarm.quest.polar.completion",
       "honeyReward": 132000,
       "itemReward": {
         "treat": 10,
@@ -71,10 +75,10 @@
     },
     {
       "name": "trailMix",
-      "localizedName": "beeswarm.quest.trailmix.localizedname",
-      "start": "beeswarm.quest.trailmix.start",
-      "during": "beeswarm.quest.trailmix.during",
-      "completion": "beeswarm.quest.trailmix.completion",
+      "localizedName": "beeswarm.quest.polar.localizedname",
+      "start": "beeswarm.quest.polar.start",
+      "during": "beeswarm.quest.polar.during",
+      "completion": "beeswarm.quest.polar.completion",
       "honeyReward": 120000,
       "itemReward": {
         "treat": 10
@@ -88,10 +92,10 @@
     },
     {
       "name": "pumpkinPie",
-      "localizedName": "beeswarm.quest.pumpkinpie.localizedname",
-      "start": "beeswarm.quest.pumpkinpie.start",
-      "during": "beeswarm.quest.pumpkinpie.during",
-      "completion": "beeswarm.quest.pumpkinpie.completion",
+      "localizedName": "beeswarm.quest.polar.localizedname",
+      "start": "beeswarm.quest.polar.start",
+      "during": "beeswarm.quest.polar.during",
+      "completion": "beeswarm.quest.polar.completion",
       "honeyReward": 132000,
       "itemReward": {
         "treat": 10
@@ -108,10 +112,10 @@
     },
     {
       "name": "beetleBrew",
-      "localizedName": "beeswarm.quest.beetlebrew.localizedname",
-      "start": "beeswarm.quest.beetlebrew.start",
-      "during": "beeswarm.quest.beetlebrew.during",
-      "completion": "beeswarm.quest.beetlebrew.completion",
+      "localizedName": "beeswarm.quest.polar.localizedname",
+      "start": "beeswarm.quest.polar.start",
+      "during": "beeswarm.quest.polar.during",
+      "completion": "beeswarm.quest.polar.completion",
       "honeyReward": 155000,
       "itemReward": {
         "treat": 10
@@ -129,10 +133,10 @@
     },
     {
       "name": "aromaticPie",
-      "localizedName": "beeswarm.quest.aromaticpie.localizedname",
-      "start": "beeswarm.quest.aromaticpie.start",
-      "during": "beeswarm.quest.aromaticpie.during",
-      "completion": "beeswarm.quest.aromaticpie.completion",
+      "localizedName": "beeswarm.quest.polar.localizedname",
+      "start": "beeswarm.quest.polar.start",
+      "during": "beeswarm.quest.polar.during",
+      "completion": "beeswarm.quest.polar.completion",
       "honeyReward": 163000,
       "itemReward": {
         "treat": 10
@@ -150,10 +154,10 @@
     },
     {
       "name": "spicedKebab",
-      "localizedName": "beeswarm.quest.spicedkebab.localizedname",
-      "start": "beeswarm.quest.spicedkebab.start",
-      "during": "beeswarm.quest.spicedkebab.during",
-      "completion": "beeswarm.quest.spicedkebab.completion",
+      "localizedName": "beeswarm.quest.polar.localizedname",
+      "start": "beeswarm.quest.polar.start",
+      "during": "beeswarm.quest.polar.during",
+      "completion": "beeswarm.quest.polar.completion",
       "honeyReward": 150000,
       "itemReward": {
         "treat": 10,
@@ -171,10 +175,10 @@
     },
     {
       "name": "candiedBeetles",
-      "localizedName": "beeswarm.quest.candiedbeetles.localizedname",
-      "start": "beeswarm.quest.candiedbeetles.start",
-      "during": "beeswarm.quest.candiedbeetles.during",
-      "completion": "beeswarm.quest.candiedbeetles.completion",
+      "localizedName": "beeswarm.quest.polar.localizedname",
+      "start": "beeswarm.quest.polar.start",
+      "during": "beeswarm.quest.polar.during",
+      "completion": "beeswarm.quest.polar.completion",
       "honeyReward": 150000,
       "itemReward": {
         "treat": 10
@@ -191,10 +195,10 @@
     },
     {
       "name": "mantisMeatballs",
-      "localizedName": "beeswarm.quest.mantismeatballs.localizedname",
-      "start": "beeswarm.quest.mantismeatballs.start",
-      "during": "beeswarm.quest.mantismeatballs.during",
-      "completion": "beeswarm.quest.mantismeatballs.completion",
+      "localizedName": "beeswarm.quest.polar.localizedname",
+      "start": "beeswarm.quest.polar.start",
+      "during": "beeswarm.quest.polar.during",
+      "completion": "beeswarm.quest.polar.completion",
       "honeyReward": 160000,
       "itemReward": {
         "treat": 10
@@ -210,10 +214,10 @@
     },
     {
       "name": "spiderPotPie",
-      "localizedName": "beeswarm.quest.spiderpotpie.localizedname",
-      "start": "beeswarm.quest.spiderpotpie.start",
-      "during": "beeswarm.quest.spiderpotpie.during",
-      "completion": "beeswarm.quest.spiderpotpie.completion",
+      "localizedName": "beeswarm.quest.polar.localizedname",
+      "start": "beeswarm.quest.polar.start",
+      "during": "beeswarm.quest.polar.during",
+      "completion": "beeswarm.quest.polar.completion",
       "honeyReward": 100000,
       "itemReward": {
         "treat": 10,
@@ -230,10 +234,10 @@
     },
     {
       "name": "exoticSalad",
-      "localizedName": "beeswarm.quest.exoticsalad.localizedname",
-      "start": "beeswarm.quest.exoticsalad.start",
-      "during": "beeswarm.quest.exoticsalad.during",
-      "completion": "beeswarm.quest.exoticsalad.completion",
+      "localizedName": "beeswarm.quest.polar.localizedname",
+      "start": "beeswarm.quest.polar.start",
+      "during": "beeswarm.quest.polar.during",
+      "completion": "beeswarm.quest.polar.completion",
       "honeyReward": 135000,
       "itemReward": {
         "treat": 10
@@ -249,10 +253,10 @@
     },
     {
       "name": "highProteinBugBar",
-      "localizedName": "beeswarm.quest.highproteinbugbar.localizedname",
-      "start": "beeswarm.quest.highproteinbugbar.start",
-      "during": "beeswarm.quest.highproteinbugbar.during",
-      "completion": "beeswarm.quest.highproteinbugbar.completion",
+      "localizedName": "beeswarm.quest.polar.localizedname",
+      "start": "beeswarm.quest.polar.start",
+      "during": "beeswarm.quest.polar.during",
+      "completion": "beeswarm.quest.polar.completion",
       "honeyReward": 230000,
       "itemReward": {
         "treat": 10
@@ -270,10 +274,10 @@
     },
     {
       "name": "teriyakiJerky",
-      "localizedName": "beeswarm.quest.teriyakijerky.localizedname",
-      "start": "beeswarm.quest.teriyakijerky.start",
-      "during": "beeswarm.quest.teriyakijerky.during",
-      "completion": "beeswarm.quest.teriyakijerky.completion",
+      "localizedName": "beeswarm.quest.polar.localizedname",
+      "start": "beeswarm.quest.polar.start",
+      "during": "beeswarm.quest.polar.during",
+      "completion": "beeswarm.quest.polar.completion",
       "honeyReward": 190000,
       "itemReward": {
         "treat": 10
@@ -290,10 +294,10 @@
     },
     {
       "name": "thickSmoothie",
-      "localizedName": "beeswarm.quest.thicksmoothie.localizedname",
-      "start": "beeswarm.quest.thicksmoothie.start",
-      "during": "beeswarm.quest.thicksmoothie.during",
-      "completion": "beeswarm.quest.thicksmoothie.completion",
+      "localizedName": "beeswarm.quest.polar.localizedname",
+      "start": "beeswarm.quest.polar.start",
+      "during": "beeswarm.quest.polar.during",
+      "completion": "beeswarm.quest.polar.completion",
       "honeyReward": 85000,
       "itemReward": {
         "treat": 10
@@ -307,10 +311,10 @@
     },
     {
       "name": "ladybugPoppers",
-      "localizedName": "beeswarm.quest.ladybugpoppers.localizedname",
-      "start": "beeswarm.quest.ladybugpoppers.start",
-      "during": "beeswarm.quest.ladybugpoppers.during",
-      "completion": "beeswarm.quest.ladybugpoppers.completion",
+      "localizedName": "beeswarm.quest.polar.localizedname",
+      "start": "beeswarm.quest.polar.start",
+      "during": "beeswarm.quest.polar.during",
+      "completion": "beeswarm.quest.polar.completion",
       "honeyReward": 182000,
       "itemReward": {
         "treat": 10,
@@ -327,10 +331,10 @@
     },
     {
       "name": "extremeStirFry",
-      "localizedName": "beeswarm.quest.extremestirfry.localizedname",
-      "start": "beeswarm.quest.extremestirfry.start",
-      "during": "beeswarm.quest.extremestirfry.during",
-      "completion": "beeswarm.quest.extremestirfry.completion",
+      "localizedName": "beeswarm.quest.polar.localizedname",
+      "start": "beeswarm.quest.polar.start",
+      "during": "beeswarm.quest.polar.during",
+      "completion": "beeswarm.quest.polar.completion",
       "honeyReward": 260000,
       "itemReward": {
         "treat": 10,
@@ -351,10 +355,10 @@
     },
     {
       "name": "pricklyPears",
-      "localizedName": "beeswarm.quest.pricklypears.localizedname",
-      "start": "beeswarm.quest.pricklypears.start",
-      "during": "beeswarm.quest.pricklypears.during",
-      "completion": "beeswarm.quest.pricklypears.completion",
+      "localizedName": "beeswarm.quest.polar.localizedname",
+      "start": "beeswarm.quest.polar.start",
+      "during": "beeswarm.quest.polar.during",
+      "completion": "beeswarm.quest.polar.completion",
       "honeyReward": 155000,
       "itemReward": {
         "treat": 10
