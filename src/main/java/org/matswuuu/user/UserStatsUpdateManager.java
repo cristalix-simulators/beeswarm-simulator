@@ -14,6 +14,8 @@ import org.matswuuu.injection.Manager;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.annotations.RepeatingTask;
 
+import java.math.BigDecimal;
+import java.math.MathContext;
 import java.util.Map;
 
 @RepeatingTask(period = 20)
@@ -38,7 +40,8 @@ public final class UserStatsUpdateManager extends BukkitRunnable implements Mana
     }
 
     private void updatePlayTime(User user) {
-        userManager.complete(user, Quest.Requirement.PLAYTIME, Map.of("", 1 / 60 / 60D));
+        userManager.complete(user, Quest.Requirement.PLAYTIME, Map.of("",
+                new BigDecimal(1).divide(new BigDecimal(60 * 60), MathContext.DECIMAL128).doubleValue()));
         user.setSecondsPlayed(user.getSecondsPlayed() + 1);
     }
 

@@ -80,7 +80,7 @@ public class UserSerializerManager implements Manager, JsonSerializer<User>, Jso
         jsonObject.addProperty("battlePoints", user.getBattlePoints());
         jsonObject.addProperty("secondsPlayed", user.getSecondsPlayed());
         jsonObject.add("blenderItem", GlobalSerializers.toJsonTree(user.getBlenderItem()));
-        jsonObject.addProperty("guideIndex", user.getGuideIndex());
+        jsonObject.addProperty("guideIndex", user.getGuideIndex() == -1 ? -1 : 0);
 
         val singleItemsPurchased = new JsonObject();
         for (val e : user.getLimitedItemsPurchased().entrySet())

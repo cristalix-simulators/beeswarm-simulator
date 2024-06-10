@@ -35,7 +35,7 @@ public class MobAttackerManager extends BukkitRunnable implements Manager {
 
             val stats = user.getStats();
 
-            var totalDamage = 0;
+            var total = 0d;
             for (val bee : user.getBees().values()) {
                 if (bee == null) continue;
 
@@ -45,10 +45,10 @@ public class MobAttackerManager extends BukkitRunnable implements Manager {
                     case RED -> Stats.BEE_RED_ATTACK;
                 };
 
-                totalDamage += (int) (bee.getDamage() * stats.get(additionalDamage) *
-                        stats.get(Stats.BEE_ATTACK));
+                total += (bee.getDamage() * stats.get(additionalDamage) *
+                        stats.get(Stats.BEE_ATTACK)) * (bee.isGifted() ? 1.5 : 1);
             }
-            totalDamage = (int) userManager.multiplyCritical(user, totalDamage);
+            var totalDamage = (int) userManager.multiplyCritical(user, total);
 
             val target = targetMobs.getFirst();
             val health = target.getHealth() - totalDamage;
