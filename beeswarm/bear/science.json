@@ -1,0 +1,96 @@
+{
+  "name": "sciencebear",
+  "localizedName": "beeswarm.npc.science.name",
+  "quests": [
+    {
+      "name": "Preliminary Research",
+      "localizedName": "",
+      "start": "",
+      "during": "",
+      "completion": "",
+      "honeyReward": 31415,
+      "requirements": {
+        "DISCOVER_BEE_TYPE": {
+          "": 5
+        },
+        "COLLECT_WHITE_POLLEN": {
+          "": 20000
+        },
+        "COLLECT_ANY_POLLEN_FROM_FIELD": {
+          "strawberry": 10000,
+          "bamboo": 10000
+        }
+      }
+    },
+    {
+      "name": "Biology Study",
+      "localizedName": "",
+      "start": "",
+      "during": "",
+      "completion": "",
+      "honeyReward": 47806,
+      "requirements": {
+        "DISCOVER_BEE_TYPE": {
+          "": 6
+        },
+        "COLLECT_RED_POLLEN": {
+          "": 30000
+        },
+        "COLLECT_ANY_POLLEN_FROM_FIELD": {
+          "clover": 20000
+        },
+        "KILL_MOB": {
+          "ladybug": 8,
+          "rhino_beetle": 8
+        }
+      }
+    },
+    {
+      "name": "Proving The Hypothesis",
+      "localizedName": "",
+      "start": "",
+      "during": "",
+      "completion": "",
+      "honeyReward": 57721,
+      "requirements": {
+        "DISCOVER_BEE_TYPE": {
+          "": 7
+        },
+        "COLLECT_BLUE_POLLEN": {
+          "": 35000
+        },
+        "COLLECT_ANY_POLLEN_FROM_FIELD": {
+          "pineapple": 35000
+        },
+        "KILL_MOB": {
+          "rhino_beetle": 9,
+          "mantis": 3
+        }
+      }
+    },
+    {
+      "name": "Bear Botany",
+      "localizedName": "",
+      "start": "",
+      "during": "",
+      "completion": "",
+      "honeyReward": 79861,
+      "requirements": {
+        "DISCOVER_BEE_TYPE": {
+          "": 8
+        },
+        "COLLECT_BLUE_POLLEN": {
+          "": 35000
+        },
+        "COLLECT_ANY_POLLEN_FROM_FIELD": {
+          "dandelion": 25000,
+          "sunflower": 25000,
+          "blueflower": 25000
+        },
+        "KILL_MOB": {
+          "spider": 2
+        }
+      }
+    }
+  ]
+}

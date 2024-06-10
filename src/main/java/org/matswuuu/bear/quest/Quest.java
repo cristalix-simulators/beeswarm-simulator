@@ -57,11 +57,11 @@ public class Quest extends AbstractQuest {
         COLLECT_WHITE_POLLEN("beeswarm.quest.requirement.collectwhitepollen.template"),
         COLLECT_GOO("beeswarm.quest.requirement.collectgoo.template"),
 
+        DISCOVER_BEE_TYPE("beeswarm.quest.requirement.discoverbeetype.template"),
+        COLLECT_ABILITY("beeswarm.quest.requirement.collectability.template"),
         MAKE_HONEY("beeswarm.quest.requirement.makehoney.template"),
-
         ADD_BATTLEPOINT("beeswarm.quest.requirement.addbattlepoint.template"),
         COMPLETE_QUEST("beeswarm.quest.requirement.completequest.template"),
-        COLLECT_ABILITY("beeswarm.quest.requirement.collectability.template"),
         PLAYTIME("beeswarm.quest.requirement.playtime.template"),
 
         RAISE_BEE_LEVEL("beeswarm.quest.requirement.raisebeelevel.template"),
