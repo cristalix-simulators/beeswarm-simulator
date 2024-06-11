@@ -60,6 +60,20 @@ public class EnemyMobManager implements InitializableManager, JsonSerializer<Ene
         AdvancedModTransfer.registerUserChannel("bss:rem_target_mob", this::removeTargetMob);
     }
 
+    public String getMobLocalizedName(String name) {
+        for (val pair : gsonManager.getJsonCache().entrySet()) {
+            var key = pair.getKey();
+            key = key.substring(0, key.length() - 2);
+
+            if (key.equals(name)) {
+                val jsonObject = pair.getValue().getFirst();
+                return jsonObject.get("localizedName").getAsString();
+            }
+        }
+
+        return null;
+    }
+
     public EventMob getEventMob(UUID uuid) {
         return eventMobs.get(uuid);
     }

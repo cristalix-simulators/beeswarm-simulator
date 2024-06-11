@@ -197,7 +197,7 @@ public final class UserManager implements InitializableManager {
             complete(user, COLLECT_GOO, Map.of("", pollen));
         }
 
-        double instantHoney = pollen * stats.get(Stats.INSTANT_CONVERSION);
+        var instantHoney = pollen * stats.get(Stats.INSTANT_CONVERSION);
         honey += instantHoney;
         pollen -= instantHoney;
 
@@ -210,6 +210,8 @@ public final class UserManager implements InitializableManager {
         pollen -= instantHoney;
 
         honey *= stats.get(Stats.HONEY_PER_POLLEN);
+
+        complete(user, MAKE_HONEY, Map.of("", honey));
 
         log.info("{}({}) collected pollen {}, honey {}",
                 user.getPlayer().getName(), user.getUuid(), pollen, honey);

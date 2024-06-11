@@ -3,11 +3,12 @@ package org.matswuuu.quest;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import lombok.var;
+import org.checkerframework.checker.units.qual.C;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.Utils;
-import ru.cristalix.enginex.element.AbstractElement;
-import ru.cristalix.enginex.element.Flex;
+import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.util.LayoutPriority;
 import ru.cristalix.enginex.util.V3;
 
@@ -18,8 +19,8 @@ import java.util.Map;
 public class QuestManager implements InitializableManager {
 
     Map<String, Quest> quests = new HashMap<>();
-    AbstractElement flex = new Flex(LayoutPriority.HORIZONTAL, 900, 20).setSize(new V3(840, 450));
-    QuestScreen screen = new QuestScreen(flex);
+    GridLayout container = new GridLayout(LayoutPriority.HORIZONTAL, 0, 2, 20).setSize(new V3(840, 450));
+    QuestScreen screen = new QuestScreen(container);
 
     @Override
     public void initialize() {
@@ -32,7 +33,7 @@ public class QuestManager implements InitializableManager {
         val name = data.readString();
         val localizedName = data.readString();
 
-        flex.removeChild(quests.get(name));
+        container.removeChild(quests.get(name));
 
         val quest = new Quest(localizedName);
 
@@ -44,7 +45,7 @@ public class QuestManager implements InitializableManager {
             quest.addElement(key, new QuestElement(required, requirement));
         }
 
-        flex.addChild(quest);
+        container.addChild(quest);
         quests.put(name, quest);
     }
 
@@ -68,7 +69,7 @@ public class QuestManager implements InitializableManager {
         val name = data.readString();
 
         val quest = quests.remove(name);
-        flex.removeChild(quest);
+        container.removeChild(quest);
     }
 
     public void open() {

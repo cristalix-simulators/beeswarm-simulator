@@ -29,9 +29,7 @@ public final class BadgeManager implements InitializableManager, JsonSerializer<
 
     List<JsonObject> badgesCache = new ArrayList<>();
     List<String> indexes = new ArrayList<>();
-    GsonManager gsonManager;
     UserRepository userRepository;
-    ItemManager itemManager;
 
     @Override
     public void initialize() {
@@ -73,7 +71,7 @@ public final class BadgeManager implements InitializableManager, JsonSerializer<
         }
 
         val nextType = BadgeType.VALUES[currentOrdinal + 1];
-        val json = gsonManager.getCacheJson(badge.getName()).getFirst();
+        val json = badgesCache.get(indexes.indexOf(badge.getName()));
 
         return createBadge(json, nextType, 0);
     }

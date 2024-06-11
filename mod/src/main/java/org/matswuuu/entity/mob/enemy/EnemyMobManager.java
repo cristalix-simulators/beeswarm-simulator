@@ -63,6 +63,7 @@ public class EnemyMobManager implements InitializableManager {
 
     private void entityDie(AdvancedModTransfer data) {
         val mob = (EnemyMob) entityManager.getEntity(data.readUUID());
+        if (mob == null) return;
 
         mob.entityDie();
         removeEntity(mob);

@@ -16,17 +16,18 @@ public class Quest extends CarvedRectangle {
 
     Map<String, QuestElement> elements = new HashMap<>();
     VerticalLayout layout = new VerticalLayout(10)
-            .setPos(new V3(20, 20))
+            .setPos(new V3(20, 30))
             .setOriginAndAlign(Relative.LEFT);
 
     public Quest(String localizedName) {
         val badgeNameText = new Text(localizedName)
-                .setLineHeight(25)
+                .setAutoSkip(200)
+                .setLineHeight(22)
                 .setScale(new V3(1.3, 1.3))
-                .setPos(new V3(0, 20))
-                .setOriginAndAlign(Relative.CENTER);
+                .setPos(new V3(0, 25))
+                .setOriginAndAlign(Relative.TOP);
 
-        setSize(new V3(405, 60));
+        setSize(new V3(405, 90));
         setColor(Palette.BLACK.alpha(0.3));
         addChild(badgeNameText, layout);
     }

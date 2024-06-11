@@ -35,6 +35,7 @@ public class Token extends AbstractEntity {
             if (timeCreated < current - 5 * 1_000L) entityDie();
         });
         onCollisionStateChange((e, state) -> entityDie());
+        onWorldChange((e, previousWorld, currentWorld) -> entityDie());
     }
 
     @Override

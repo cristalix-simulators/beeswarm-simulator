@@ -13,10 +13,13 @@ import lombok.val;
 import org.bukkit.entity.Player;
 import org.matswuuu.bear.AbstractBear;
 import org.matswuuu.field.FieldManager;
+import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.item.ItemManager;
+import org.matswuuu.mob.enemymob.EnemyMobManager;
 import org.matswuuu.user.User;
 import org.matswuuu.user.UserRepository;
+import org.matswuuu.user.badge.BadgeManager;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.Pair;
@@ -29,6 +32,8 @@ import java.lang.reflect.Type;
 import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
+import java.util.stream.Collectors;
 
 @Slf4j
 @Singleton
@@ -40,6 +45,8 @@ public class QuestManager implements Manager, JsonSerializer<Quest>, JsonDeseria
     UserRepository userRepository;
     ItemManager itemManager;
     FieldManager fieldManager;
+    EnemyMobManager enemyMobManager;
+    BadgeManager badgeManager;
 
     @Getter
     Quest endQuest = new Quest(
@@ -54,11 +61,14 @@ public class QuestManager implements Manager, JsonSerializer<Quest>, JsonDeseria
     );
 
     private String getLocalizationKey(String key) {
+        val item = itemManager.getItem(key);
+        if (item != null) key = item.getLocalizedName();
+
         val field = fieldManager.getField(key);
         if (field != null) key = field.getLocalizedName();
 
-        val item = itemManager.getItem(key);
-        if (item != null) key = item.getLocalizedName();
+        val mobLocalizedName = enemyMobManager.getMobLocalizedName(key);
+        if (mobLocalizedName != null) key = mobLocalizedName;
 
         return key.toLowerCase();
     }
@@ -75,18 +85,18 @@ public class QuestManager implements Manager, JsonSerializer<Quest>, JsonDeseria
                 user.getPlayer().getName(), user.getUuid(), quest.getName());
 
         dialogModule.dialogBuilder()
-                .title(quest.getName())
+                .title(quest.getLocalizedName())
                 .focused(true)
                 .delayBeforeAnswer(0)
                 .addDialog("\uE09A", quest.getStart())
                 .build()
                 .send(user.getPlayer());
 
-        val bearName = bear.getName();
-        user.getQuests().compute(bearName, (_, previousPair) ->
+        user.getQuests().compute(bear.getName(), (_, previousPair) ->
                 new Pair<>(previousPair == null ? 0 : previousPair.getFirst(), quest));
 
-        if (quest.getAllRequirements().containsKey(Quest.Requirement.RAISE_BEE_LEVEL)) {
+        val allRequirements = quest.getAllRequirements();
+        if (allRequirements.containsKey(Quest.Requirement.RAISE_BEE_LEVEL)) {
             for (val bee : user.getBees().values()) {
                 if (bee == null) continue;
 
@@ -94,10 +104,21 @@ public class QuestManager implements Manager, JsonSerializer<Quest>, JsonDeseria
                 for (int i = 2; i <= level; i++)
                     complete(user, Quest.Requirement.RAISE_BEE_LEVEL, Map.of(String.valueOf(i), 1.0));
             }
+        } else if (allRequirements.containsKey(Quest.Requirement.DISCOVER_BEE_TYPE)) {
+            val uniqueTypesAmount = user.getBees().values().stream()
+                    .filter(Objects::nonNull)
+                    .map(Bee::getName)
+                    .collect(Collectors.toSet())
+                    .size();
+
+            complete(user, Quest.Requirement.DISCOVER_BEE_TYPE, Map.of("", (double) uniqueTypesAmount));
         }
     }
 
     public void endQuest(User user, AbstractBear bear, Quest quest) {
+        complete(user, Quest.Requirement.COMPLETE_QUEST, Map.of("", 1d));
+        badgeManager.complete(user, Quest.Requirement.COMPLETE_QUEST, Map.of("", 1d));
+
         log.info("{}({}) ended quest {}",
                 user.getPlayer().getName(), user.getUuid(), quest.getName());
 

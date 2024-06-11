@@ -9,12 +9,14 @@ import lombok.val;
 import org.matswuuu.entity.mob.enemy.area.AreaMob;
 import ru.cristalix.enginex.util.V3;
 
+import java.util.Random;
 import java.util.UUID;
 
-@Setter
 @Getter
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@FieldDefaults(level = AccessLevel.PRIVATE)
 public class FieldMobEntity extends AreaMob {
+
+    V3 randomLocation = new V3(getRandomValue(), 0, getRandomValue());
 
     public FieldMobEntity(UUID uuid, double speed, ItemStack texture, float width, float height,
                           V3 spawnLoc, int maxHealth) {
@@ -31,19 +33,28 @@ public class FieldMobEntity extends AreaMob {
 
     public void move() {
         val loc = getEntityV3();
-        val targetV3 = V3.playerPos;
 
-        val targetYaw = getYaw(targetV3);
+        val targetYaw = getYaw(V3.playerPos);
         entity.setYaw(targetYaw);
         entity.setRotationYawHead(targetYaw);
 
+        val targetV3 = V3.playerPos.add(randomLocation);
         if (loc.squaredDistance(targetV3) < 0.5) {
+            randomLocation = new V3(getRandomValue(), 0, getRandomValue());
+
             attack();
             return;
         }
 
         val vector = loc.clone().subtract(targetV3).normalize().multiply(-speed).add(loc);
         entity.teleport(vector.getX(), vector.getY(), vector.getZ());
+    }
+
+    private double getRandomValue() {
+        val random = new Random();
+        val number = random.nextDouble();
+
+        return random.nextBoolean() ? number : -number;
     }
 
 }

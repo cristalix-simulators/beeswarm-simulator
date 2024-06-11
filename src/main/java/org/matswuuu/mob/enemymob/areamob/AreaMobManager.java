@@ -39,7 +39,6 @@ public class AreaMobManager implements Manager {
     ItemManager itemManager;
     EnemyMobManager enemyMobManager;
 
-    @SuppressWarnings("deprecation")
     @EventHandler
     public void onUserEnemyMobSpawn(UserEnemyMobSpawnEvent event) {
         if (!(event.getMob() instanceof AreaMob mob)) return;

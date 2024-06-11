@@ -17,15 +17,18 @@ import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.user.database.MongoManager;
 import org.matswuuu.utils.GsonUtility;
+import org.matswuuu.utils.Pair;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import org.matswuuu.world.WorldManager;
 import reactor.core.publisher.Flux;
+import ru.cristalix.core.permissions.IPermissionContext;
 import ru.cristalix.core.permissions.IPermissionService;
 import ru.cristalix.wada.Wada;
 import ru.cristalix.wada.module.board.IBoardModule;
 
 import java.util.*;
+import java.util.concurrent.CompletableFuture;
 
 @Slf4j
 @RepeatingTask(period = 20 * 60 * 60)
@@ -79,20 +82,26 @@ public final class LeaderBoardManager extends BukkitRunnable implements Initiali
             Flux.from(publisher)
                     .collectList()
                     .subscribe(result -> {
-                        result.sort(Comparator.comparing(o -> (double) o.get(key)));
+                        val content = new HashMap<String, Double>();
+                        val futures = new ArrayList<CompletableFuture<Void>>();
                         for (val document : result) {
                             val uuid = UUID.fromString(document.get("id").toString());
-                            val a = document.get(key);
-                            if (a == null) continue;
-                            val amount = (double) a;
-                            val value = Utils.formatNumber(amount);
+                            val amount = (double) document.get(key);
 
-                            permissionService.getPermissionContext(uuid).thenAccept(context ->
-                                    board.addContent(context.toDisplayName(), value));
+                            val future = permissionService.getPermissionContext(uuid).thenAccept(context ->
+                                    content.put(context.toDisplayName(), amount));
+                            futures.add(future);
                         }
 
-                        board.updateContent();
-                        log.info("leaderboard '{}' updated", key);
+                        val array = futures.toArray(CompletableFuture[]::new);
+                        CompletableFuture.allOf(array).thenAccept(_ -> {
+                            content.entrySet().stream()
+                                    .sorted(Collections.reverseOrder(Map.Entry.comparingByValue()))
+                                    .forEach(e -> board.addContent(e.getKey(), Utils.formatNumber(e.getValue())));
+
+                            board.updateContent();
+                            log.info("leaderboard '{}' updated", key);
+                        });
                     });
         }
     }

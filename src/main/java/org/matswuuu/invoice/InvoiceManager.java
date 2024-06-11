@@ -79,10 +79,13 @@ public final class InvoiceManager implements InitializableManager, JsonDeseriali
             val outData = new AdvancedModTransfer().writeInt(balanceData.getTotalCrystals());
 
             for (val invoiceData : invoices.values()) {
-                if (invoiceData.category() != TransactionCategory.SUBSCRIPTION) continue;
+                val category = invoiceData.category();
+                if ((category != TransactionCategory.SUBSCRIPTION) &&
+                        (category != TransactionCategory.PET)) continue;
 
                 val name = invoiceData.name();
-                outData.writeString(name).writeBoolean(user.getSubscriptions().containsKey(name));
+                outData.writeString(name)
+                        .writeBoolean(user.getSubscriptions().containsKey(name));
             }
 
             outData.send("bss:update_invoice_menu", user);

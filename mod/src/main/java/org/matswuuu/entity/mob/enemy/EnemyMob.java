@@ -66,7 +66,7 @@ public abstract class EnemyMob extends AbstractEntity {
     }
 
     private void addEntityBar() {
-        progressBar = (ProgressBar) new ProgressBar(1, 0, Palette.RED.getColor())
+        progressBar = new ProgressBar(1, 0, Palette.RED.getColor())
                 .setChangeSpeed(1)
                 .setCarveSize(0.5)
                 .setOrigin(new V3(0.5, 0.5, 0.5))

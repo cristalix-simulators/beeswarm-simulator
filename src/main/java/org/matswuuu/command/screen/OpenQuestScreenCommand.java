@@ -22,7 +22,6 @@ public class OpenQuestScreenCommand extends AbstractCommand {
     @Inject
     public OpenQuestScreenCommand(CommandHandler handler, QuestManager questManager) {
         super("quests", 3, TimeUnit.SECONDS, handler);
-        this.usageMessage += "<loaded>";
         this.questManager = questManager;
     }
 

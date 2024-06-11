@@ -25,7 +25,7 @@
     },
     {
       "name": "viciouseggshop",
-      "item": "gumdrops",
+      "item": "certain_egg_vicious",
       "amounts": [1],
       "itemCost": {
         "stinger": 250

@@ -7,6 +7,7 @@ import lombok.experimental.NonFinal;
 import lombok.val;
 import org.matswuuu.utils.Utils;
 import ru.cristalix.enginex.element.CarvedRectangle;
+import ru.cristalix.enginex.element.Container;
 import ru.cristalix.enginex.element.ProgressBar;
 import ru.cristalix.enginex.element.Text;
 import ru.cristalix.enginex.util.ButtonColor;
@@ -16,9 +17,9 @@ import ru.cristalix.enginex.util.V3;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class QuestElement extends CarvedRectangle {
+public class QuestElement extends Container {
 
-    ProgressBar progressBar = (ProgressBar) new ProgressBar()
+    ProgressBar progressBar = new ProgressBar()
             .setOutline(2)
             .setColor(Palette.GREEN)
             .setSize(new V3(365, 30))
@@ -30,7 +31,6 @@ public class QuestElement extends CarvedRectangle {
     Quest.State state = Quest.State.IN_PROGRESS;
 
     public QuestElement(double required, String requirement) {
-        super(0, 0);
         this.required = required;
 
         progressBar.getBar().setColor(ButtonColor.RED.getDefaultColor());

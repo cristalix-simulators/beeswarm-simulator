@@ -11,11 +11,13 @@ import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.matswuuu.bear.quest.Quest;
 import org.matswuuu.event.token.UserCollectTokenEvent;
 import org.matswuuu.field.FieldManager;
 import org.matswuuu.hive.bee.ability.tokenlink.TokenLink;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.user.User;
+import org.matswuuu.user.UserManager;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.Pair;
 import org.matswuuu.utils.annotations.RepeatingTask;
@@ -33,6 +35,7 @@ public final class TokenManager extends BukkitRunnable implements Manager {
 
     Map<AbstractToken, Pair<UUID, Location>> active = new HashMap<>();
     UserRepository userRepository;
+    UserManager userManager;
     FieldManager fieldManager;
 
     public void add(AbstractToken token, UUID uuid, Location location) {
@@ -90,6 +93,9 @@ public final class TokenManager extends BukkitRunnable implements Manager {
     public void onUserCollectsToken(UserCollectTokenEvent event) {
         val user = event.getUser();
         val token = event.getToken();
+
+        userManager.complete(user, Quest.Requirement.COLLECT_ABILITY,
+                Map.of(token.getName(), 1d));
 
         log.info("{}({}) collected token {}",
                 user.getPlayer().getName(), user.getUuid(), token.getName());

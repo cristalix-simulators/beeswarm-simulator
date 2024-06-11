@@ -46,9 +46,9 @@ public enum Stats {
     DEFENSE("beeswarm.user.stats.defense", 0d),
 
     BEE_ATTACK("beeswarm.user.stats.beeattack", 1d),
-    BEE_COLORLESS_ATTACK("beeswarm.user.stats.beecolorlessattack", 0d),
-    BEE_RED_ATTACK("beeswarm.user.stats.beeredattack", 0d),
-    BEE_BLUE_ATTACK("beeswarm.user.stats.beeblueattack", 0d),
+    BEE_COLORLESS_ATTACK("beeswarm.user.stats.beecolorlessattack", 1d),
+    BEE_RED_ATTACK("beeswarm.user.stats.beeredattack", 1d),
+    BEE_BLUE_ATTACK("beeswarm.user.stats.beeblueattack", 1d),
 
     CAPACITY_MULTIPLIER("beeswarm.user.stats.capacitymultiplier", 0d),
     WHITE_FIELD_CAPACITY("beeswarm.user.stats.whitefieldcapacity", 1d),

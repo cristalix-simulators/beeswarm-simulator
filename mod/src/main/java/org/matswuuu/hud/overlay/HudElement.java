@@ -3,7 +3,6 @@ package org.matswuuu.hud.overlay;
 import lombok.val;
 import org.matswuuu.bind.AbstractBind;
 import org.matswuuu.utils.consumer.EmptyConsumer;
-import ru.cristalix.enginex.element.CarvedRectangle;
 import ru.cristalix.enginex.element.Text;
 import ru.cristalix.enginex.util.Palette;
 import ru.cristalix.enginex.util.Relative;
@@ -23,11 +22,10 @@ public class HudElement extends AbstractBind {
                 .setColor(Palette.YELLOW_LIGHT)
                 .setOriginAndAlign(Relative.CENTER);
 
-        val carved = new CarvedRectangle(2)
-                .setOutlineColor(Palette.GREY_DARK)
-                .setColor(Palette.BLACK.alpha(0.62))
-                .setSize(new V3(38, 26))
-                .addChild(descriptionElement, keyElement);
+        setOutlineColor(Palette.GREY_DARK);
+        setColor(Palette.BLACK.alpha(0.62));
+        setSize(new V3(38, 26));
+        addChild(descriptionElement, keyElement);
     }
 
 }

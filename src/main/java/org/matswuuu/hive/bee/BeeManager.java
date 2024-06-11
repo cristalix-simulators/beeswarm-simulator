@@ -5,6 +5,7 @@ import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
+import lombok.extern.slf4j.Slf4j;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.bear.quest.Quest;
 import org.matswuuu.field.FlowerBlock;
@@ -24,7 +25,9 @@ import org.matswuuu.user.User;
 
 import java.lang.reflect.Type;
 import java.util.*;
+import java.util.stream.Collectors;
 
+@Slf4j
 @RepeatingTask(period = 20 * 3)
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -81,7 +84,9 @@ public final class BeeManager extends BukkitRunnable implements InitializableMan
                     .writeUUID(previousBee.getUuid())
                     .send("bss:remove_bee", user);
 
+        userManager.complete(user, Quest.Requirement.DISCOVER_BEE_TYPE, Map.of("", -countUniqueBees(user)));
         bees.put(index, bee);
+        userManager.complete(user, Quest.Requirement.DISCOVER_BEE_TYPE, Map.of("", countUniqueBees(user)));
 
         val texture = Utils.getTexturedItemStack(bee.getName());
         new AdvancedModTransfer()
@@ -91,7 +96,18 @@ public final class BeeManager extends BukkitRunnable implements InitializableMan
                 .writeItem(texture)
                 .send("bss:create_bee", user);
 
+        log.info("{}({}) got bee {}",
+                user.getPlayer().getName(), user.getUuid(), bee.getName());
+
         return bee;
+    }
+
+    private double countUniqueBees(User user) {
+        return user.getBees().values().stream()
+                .filter(Objects::nonNull)
+                .map(Bee::getName)
+                .collect(Collectors.toSet())
+                .size();
     }
 
     public Bee getBee(User user, String name) {
@@ -105,6 +121,9 @@ public final class BeeManager extends BukkitRunnable implements InitializableMan
         val favoriteTreats = bee.getColor().getFavoriteTreats();
 
         if (treat.getName().equals("star_treat")) giftBee(user, bee, true);
+        log.info("{}({}) fed bee {} with {}:{}",
+                user.getPlayer().getName(), user.getUuid(), bee.getName(),
+                treat.getName(), amount);
 
         long bond = favoriteTreats.contains(treat.getName()) ? 50 : treat.getBond();
         increaseBond(user, bee, bond * amount);
