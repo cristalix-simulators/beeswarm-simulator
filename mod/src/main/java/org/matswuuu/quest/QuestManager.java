@@ -46,6 +46,22 @@ public class QuestManager implements InitializableManager {
         }
 
         container.addChild(quest);
+        val children = container.getChilds();
+        for (val q : children) {
+            val index = children.indexOf(q);
+            val size = q.getSize();
+
+            double previous = 0;
+            if (index - 2 > -1) {
+                val c = children.get(index - 2);
+                previous = c.getSize().getY() + c.getOffset().getY();
+            }
+
+            val x = index % 2 == 0 ? 0 : size.getX() + 20;
+            val y = index > 1 ? (previous + 20) : 0;
+            q.setOffset(new V3(x, y));
+        }
+
         quests.put(name, quest);
     }
 

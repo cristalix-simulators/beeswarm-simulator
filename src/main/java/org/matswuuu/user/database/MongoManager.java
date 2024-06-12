@@ -17,6 +17,7 @@ import org.matswuuu.event.user.UserQuitEvent;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.AdvancedModTransfer;
+import org.matswuuu.utils.GsonUtility;
 import ru.cristalix.core.data.PlayerDataService;
 import ru.cristalix.core.database.nosql.mongo.MongoDatabase;
 
@@ -85,6 +86,18 @@ public class MongoManager implements InitializableManager {
         player.setBungeePlayer(user);
 
         new UserJoinEvent(user).callEvent();
+    }
+
+    @EventHandler
+    public void onUserJoin(UserJoinEvent event) {
+        val user = event.getUser();
+        val player = user.getPlayer();
+
+        val jsonObject = GsonUtility.readJsonObject("resourcepack.json");
+        val url = jsonObject.get("url").getAsString();
+        val hash = jsonObject.get("hash").getAsString();
+
+        player.setResourcePack(url, hash);
     }
 
     @EventHandler

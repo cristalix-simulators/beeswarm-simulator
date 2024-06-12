@@ -109,7 +109,7 @@ public final class HiveManager implements InitializableManager {
         }
     }
 
-    @RepeatingTask(period = 20 * 6)
+    @RepeatingTask(period = 20 * 5)
     public class Converter extends BukkitRunnable {
 
         @Override
@@ -120,7 +120,7 @@ public final class HiveManager implements InitializableManager {
 
                 val hasSubscription = user.getSubscriptions().containsKey("honey_speed");
                 for (val b : user.getBees().values())
-                    if ((b != null) && (hasSubscription || random.nextBoolean())) convert(user, b);
+                    if ((b != null) && (hasSubscription || random.nextInt() < 75)) convert(user, b);
             }
         }
 

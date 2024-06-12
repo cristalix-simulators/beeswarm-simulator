@@ -54,10 +54,20 @@ public class ItemSingleShopManager implements InitializableManager, JsonDeserial
 
         val user = event.getUser();
 
+        val item = itemManager.getItem(shop.getItemName());
+        val nbt = new NBTTagCompound();
+        nbt.setString("beeswarm", item.getName());
+
+        val itemStack = ItemModifier.modifier(new ItemStack(Material.CLAY_BALL))
+                .nbt(nbt)
+                .name(item.getLocalizedName())
+                .addFlags(ItemFlag.values())
+                .get();
+
         new AdvancedModTransfer()
                 .writeString(shop.getName())
                 .writeString(shop.getLocalizedName())
-                .writeItem(shop.getItemStack())
+                .writeItem(itemStack)
                 .writeIntArray(shop.getAmounts())
                 .writeMap(shop.getItemCost())
                 .writeLong(shop.getHoneyCost())
@@ -84,7 +94,7 @@ public class ItemSingleShopManager implements InitializableManager, JsonDeserial
         val amount = event.getAmount();
         val honeyCost = shop.getHoneyCost() * amount;
         val itemCost = shop.getItemCost();
-        val item = shop.getItem();
+        val item = itemManager.getItem(shop.getItemName());
         val limit = shop.getLimit();
         val userHoney = user.getHoney();
         val userItems = user.getItems();
@@ -129,7 +139,7 @@ public class ItemSingleShopManager implements InitializableManager, JsonDeserial
         val jsonObject = json.getAsJsonObject();
 
         val name = jsonObject.get("name").getAsString();
-        val item = itemManager.getItem(jsonObject.get("item").getAsString());
+        val item = jsonObject.get("item").getAsString();
         val amounts = GsonUtility.getGson(jsonObject.get("amounts"), int[].class);
         val honeyCost = jsonObject.has("honeyCost") ? jsonObject.get("honeyCost").getAsLong() : 0;
         val itemCost = GsonUtility.getItemMap(jsonObject.get("itemCost"));
@@ -137,16 +147,7 @@ public class ItemSingleShopManager implements InitializableManager, JsonDeserial
         val location = worldManager.getLocation(name);
         val world = worldManager.getWorldData(location.getWorld());
 
-        val nbt = new NBTTagCompound();
-        nbt.setString("beeswarm", item.getName());
-
-        val itemStack = ItemModifier.modifier(new ItemStack(Material.STONE))
-                .nbt(nbt)
-                .name(item.getLocalizedName())
-                .addFlags(ItemFlag.values())
-                .get();
-
-        return new ItemSingleShop(name, item.getLocalizedName(), location, itemStack, world.beesRequired(), item,
+        return new ItemSingleShop(name, item, location, world.beesRequired(), item,
                 amounts, honeyCost, itemCost, limit);
     }
 

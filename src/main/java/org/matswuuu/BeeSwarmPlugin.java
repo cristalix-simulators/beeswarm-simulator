@@ -1,6 +1,7 @@
 package org.matswuuu;
 
 import lombok.val;
+import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.matswuuu.injection.GuiceInjector;
 import ru.cristalix.core.realm.IRealmService;

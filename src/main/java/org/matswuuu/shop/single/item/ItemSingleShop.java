@@ -14,17 +14,17 @@ import java.util.Map;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class ItemSingleShop extends AbstractSingleShop {
 
-    AbstractItem item;
+    String itemName;
     int[] amounts;
     long honeyCost;
     Map<String, Integer> itemCost;
     int limit;
 
-    public ItemSingleShop(String name, String localizedName, Location location, ItemStack itemStack,
-                          int beesRequired, AbstractItem item, int[] amounts, long honeyCost,
+    public ItemSingleShop(String name, String localizedName, Location location, int beesRequired,
+                          String itemName, int[] amounts, long honeyCost,
                           Map<String, Integer> itemCost, int limit) {
-        super(name, localizedName, location, itemStack, beesRequired);
-        this.item = item;
+        super(name, localizedName, location, beesRequired);
+        this.itemName = itemName;
         this.amounts = amounts;
         this.honeyCost = honeyCost;
         this.itemCost = itemCost;

@@ -48,7 +48,7 @@ public class Amulet extends AbstractItem implements PassiveAbility {
         val nbt = new NBTTagCompound();
         nbt.setString("beeswarm", name);
 
-        this.texture = ItemModifier.modifier(new ItemStack(Material.STONE))
+        this.texture = ItemModifier.modifier(new ItemStack(Material.CLAY_BALL))
                 .nbt(nbt)
                 .name(localizedName)
                 .lore(lore)

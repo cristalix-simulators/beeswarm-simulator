@@ -85,7 +85,7 @@ public final class InvoiceManager implements InitializableManager, JsonDeseriali
 
                 val name = invoiceData.name();
                 outData.writeString(name)
-                        .writeBoolean(user.getSubscriptions().containsKey(name));
+                        .writeBoolean(user.getLimitedItemsPurchased().containsKey(name));
             }
 
             outData.send("bss:update_invoice_menu", user);

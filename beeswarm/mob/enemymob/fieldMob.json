@@ -1,6 +1,6 @@
 [
   {
-    "name": "rhino_beetle_1",
+    "name": "rhino_beetle%1",
     "localizedName": "beeswarm.mob.enemy.rhinobeetle.localizedname",
     "description": "",
     "health": 35,
@@ -51,7 +51,7 @@
     }
   },
   {
-    "name": "rhino_beetle_2",
+    "name": "rhino_beetle%2",
     "localizedName": "beeswarm.mob.enemy.rhinobeetle.localizedname",
     "description": "",
     "health": 35,
@@ -102,7 +102,7 @@
     }
   },
   {
-    "name": "rhino_beetle_3",
+    "name": "rhino_beetle%3",
     "localizedName": "beeswarm.mob.enemy.rhinobeetle.localizedname",
     "description": "",
     "health": 35,
@@ -153,7 +153,7 @@
     }
   },
   {
-    "name": "rhino_beetle_4",
+    "name": "rhino_beetle%4",
     "localizedName": "beeswarm.mob.enemy.rhinobeetle.localizedname",
     "description": "",
     "health": 35,
@@ -204,7 +204,7 @@
     }
   },
   {
-    "name": "rhino_beetle_5",
+    "name": "rhino_beetle%5",
     "localizedName": "beeswarm.mob.enemy.rhinobeetle.localizedname",
     "description": "",
     "health": 35,
@@ -256,7 +256,7 @@
   },
 
   {
-    "name": "ladybug_1",
+    "name": "ladybug%1",
     "localizedName": "beeswarm.mob.enemy.ladybug.localizedname",
     "description": "",
     "health": 35,
@@ -307,7 +307,7 @@
     }
   },
   {
-    "name": "ladybug_2",
+    "name": "ladybug%2",
     "localizedName": "beeswarm.mob.enemy.ladybug.localizedname",
     "description": "",
     "health": 35,
@@ -358,7 +358,7 @@
     }
   },
   {
-    "name": "ladybug_3",
+    "name": "ladybug%3",
     "localizedName": "beeswarm.mob.enemy.ladybug.localizedname",
     "description": "",
     "health": 35,
@@ -409,7 +409,7 @@
     }
   },
   {
-    "name": "ladybug_4",
+    "name": "ladybug%4",
     "localizedName": "beeswarm.mob.enemy.ladybug.localizedname",
     "description": "",
     "health": 35,
@@ -461,7 +461,7 @@
   },
 
   {
-    "name": "spider_1",
+    "name": "spider%1",
     "localizedName": "beeswarm.mob.enemy.spider.localizedname",
     "description": "",
     "health": 100,
@@ -533,7 +533,7 @@
   },
   
   {
-    "name": "mantis_1",
+    "name": "mantis%1",
     "localizedName": "beeswarm.mob.enemy.mantis.localizedname",
     "description": "",
     "health": 165,
@@ -589,7 +589,7 @@
     }
   },
   {
-    "name": "mantis_2",
+    "name": "mantis%2",
     "localizedName": "beeswarm.mob.enemy.mantis.localizedname",
     "description": "",
     "health": 165,
@@ -645,7 +645,7 @@
     }
   },
   {
-    "name": "mantis_3",
+    "name": "mantis%3",
     "localizedName": "beeswarm.mob.enemy.mantis.localizedname",
     "description": "",
     "health": 165,
@@ -702,7 +702,7 @@
   },
   
   {
-    "name": "werewolf_1",
+    "name": "werewolf%1",
     "localizedName": "beeswarm.mob.enemy.werewolf.localizedname",
     "description": "",
     "health": 250,
@@ -774,7 +774,7 @@
   },
   
   {
-    "name": "scorpion_1",
+    "name": "scorpion%1",
     "localizedName": "beeswarm.mob.enemy.scorpion.localizedname",
     "description": "",
     "health": 220,
@@ -830,7 +830,7 @@
     }
   },
   {
-    "name": "scorpion_2",
+    "name": "scorpion%2",
     "localizedName": "beeswarm.mob.enemy.scorpion.localizedname",
     "description": "",
     "health": 220,

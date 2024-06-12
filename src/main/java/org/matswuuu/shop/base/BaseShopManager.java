@@ -26,6 +26,7 @@ import org.matswuuu.item.ItemManager;
 import org.matswuuu.item.shopitem.AbstractShopItem;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.MessageUtil;
+import org.matswuuu.utils.Utils;
 import org.matswuuu.world.WorldManager;
 import org.matswuuu.user.User;
 import ru.cristalix.core.item.ItemModifier;
@@ -96,13 +97,13 @@ public final class BaseShopManager implements InitializableManager, JsonDeserial
 
             var itemStack = baseShopItemData.itemStack();
             if (itemStack == null) {
-                val nbt = new NBTTagCompound();
-                nbt.setString("beeswarm", name);
-                itemStack = ItemModifier.modifier(new ItemStack(Material.STONE))
-                        .nbt(nbt)
-                        .name(localizedName)
-                        .addFlags(ItemFlag.values())
-                        .get();
+                itemStack = Utils.getTexturedItemStack(name);
+                itemStack.setType(Material.CLAY_BALL);
+                itemStack.addItemFlags(ItemFlag.values());
+
+                val itemMeta = itemStack.getItemMeta();
+                itemMeta.setDisplayName(localizedName);
+                itemStack.setItemMeta(itemMeta);
 
                 outData.writeItem(itemStack);
             } else

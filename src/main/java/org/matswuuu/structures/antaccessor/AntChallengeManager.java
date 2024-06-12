@@ -217,7 +217,6 @@ public class AntChallengeManager implements InitializableManager, JsonDeserializ
         val uuid = user.getUuid();
         val container = active.get(uuid);
         val lawnmower = gsonManager.getGson(gsonManager.getCacheJson("lawnmower").getFirst(), Lawnmower.class);
-        val lawnmowerUuid = UUID.randomUUID();
 
         container.setLawnmowerAlive(true);
 

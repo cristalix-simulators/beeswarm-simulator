@@ -12,6 +12,7 @@ import org.matswuuu.item.AbstractItem;
 import org.matswuuu.shop.base.BaseShopItemData;
 import org.matswuuu.user.Equipment;
 import org.matswuuu.user.Stats;
+import org.matswuuu.utils.Utils;
 import ru.cristalix.core.i18n.I18n;
 import ru.cristalix.core.item.ItemModifier;
 
@@ -42,10 +43,10 @@ public abstract class AbstractShopItem extends AbstractItem {
         this.part = part;
 
         val material = switch (part) {
-            case HAT -> Material.LEATHER_HELMET;
-            case BAG -> Material.LEATHER_CHESTPLATE;
-            case BELT -> Material.LEATHER_LEGGINGS;
-            case BOOTS -> Material.LEATHER_BOOTS;
+            case HAT -> Material.CHAINMAIL_HELMET;
+            case BAG -> Material.CHAINMAIL_CHESTPLATE;
+            case BELT -> Material.CHAINMAIL_LEGGINGS;
+            case BOOTS -> Material.CHAINMAIL_BOOTS;
             case TOOL -> Material.WOOD_SPADE;
             case SPRINKLER -> Material.STONE;
         };
@@ -57,12 +58,14 @@ public abstract class AbstractShopItem extends AbstractItem {
         val nbt = new NBTTagCompound();
         nbt.setString("beeswarm", name);
 
-        this.texture = ItemModifier.modifier(new ItemStack(material))
-                .nbt(nbt)
-                .name(localizedName)
-                .lore(lore)
-                .addFlags(ItemFlag.values())
-                .get();
+        this.texture = Utils.getTexturedItemStack(name);
+        texture.setType(material);
+        texture.addItemFlags(ItemFlag.values());
+
+        val itemMeta = texture.getItemMeta();
+        itemMeta.setDisplayName(localizedName);
+        itemMeta.setLore(lore);
+        texture.setItemMeta(itemMeta);
 
         baseShopItemData = new BaseShopItemData(name, texture, price, shopCost, 1);
     }

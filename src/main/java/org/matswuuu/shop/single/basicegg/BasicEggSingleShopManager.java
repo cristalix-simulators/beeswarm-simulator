@@ -27,6 +27,7 @@ import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.MessageUtil;
+import org.matswuuu.utils.Utils;
 import org.matswuuu.world.WorldManager;
 import ru.cristalix.core.item.ItemModifier;
 
@@ -122,11 +123,11 @@ public final class BasicEggSingleShopManager implements InitializableManager, Js
         val nbt = new NBTTagCompound();
         nbt.setString("beeswarm", name);
 
-        val itemStack = ItemModifier.modifier(new ItemStack(Material.STONE))
-                .nbt(nbt)
-                .name(localizedName)
-                .addFlags(ItemFlag.values())
-                .get();
+        val itemStack = Utils.getTexturedItemStack(item.getName());
+        val itemMeta = itemStack.getItemMeta();
+        itemMeta.setDisplayName(localizedName);
+        itemStack.setItemMeta(itemMeta);
+        itemStack.addItemFlags(ItemFlag.values());
 
         return new BasicEggSingleShop(name, localizedName, location, itemStack, prices, item);
     }

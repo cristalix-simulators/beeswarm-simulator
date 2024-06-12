@@ -56,7 +56,6 @@ public class StructureManager implements InitializableManager {
                 .title(localizedName)
                 .focused(true)
                 .delayBeforeAnswer(0)
-                .addDialog(structure.getDialogueText())
                 .addAnswer("beeswarm.structure.findoutmore", informationDialogue::send)
                 .addAnswer(structure.getAnswer().getText(), p -> playerPressStructure(p, structure))
                 .build();

@@ -50,9 +50,12 @@ public class AreaMobManager implements Manager {
 
         enemyMobManager.addTargetMob(user, mob);
 
+        var name = mob.getName();
+        name = name.substring(0, name.length() - 2);
+
         new AdvancedModTransfer()
                 .writeUUID(mob.getUuid())
-                .writeItem(Utils.getTexturedEntityItemStack(mob.getName()))
+                .writeItem(Utils.getTexturedEntityItemStack(name))
                 .writeInt(x)
                 .writeInt(y)
                 .writeInt(z)

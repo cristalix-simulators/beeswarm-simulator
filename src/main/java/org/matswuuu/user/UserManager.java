@@ -90,13 +90,15 @@ public final class UserManager implements InitializableManager {
     public void onUserDefeatEnemyMob(UserDefeatEnemyMobEvent event) {
         val user = event.getUser();
         val mob = event.getMob();
-        val mobName = mob.getName();
+        var mobName = mob.getName();
         val battlePoints = mob.getBattlePoints();
         user.setBattlePoints(user.getBattlePoints() + battlePoints);
 
+        if (mobName.contains("%"))
+            mobName = mobName.substring(0, mobName.length() - 2);
+
         complete(user, ADD_BATTLEPOINT, Map.of("", (double) battlePoints));
-        complete(user, Quest.Requirement.KILL_MOB,
-                Map.of(mobName.substring(0, mobName.length() - 2), 1.0));
+        complete(user, Quest.Requirement.KILL_MOB, Map.of(mobName, 1d));
     }
 
     public void complete(User user, Quest.Requirement requirement, Map<String, Double> map) {

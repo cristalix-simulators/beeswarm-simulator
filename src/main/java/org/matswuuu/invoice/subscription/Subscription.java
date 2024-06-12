@@ -19,10 +19,6 @@ public class Subscription implements PassiveAbility {
     String name;
     String localizedName;
     ItemStack texture;
-
-    @Override
-    public Map<Stats, Double> getBuffs() {
-        return Map.of();
-    }
+    Map<Stats, Double> buffs = Map.of();
 
 }

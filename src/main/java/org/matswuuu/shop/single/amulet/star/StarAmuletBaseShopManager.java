@@ -120,7 +120,7 @@ public class StarAmuletBaseShopManager implements InitializableManager, JsonDese
         val nbt = new NBTTagCompound();
         nbt.setString("beeswarm", name);
 
-        val itemStack = ItemModifier.modifier(new ItemStack(Material.STONE))
+        val itemStack = ItemModifier.modifier(new ItemStack(Material.CLAY_BALL))
                 .nbt(nbt)
                 .name(localizedName)
                 .addFlags(ItemFlag.values())

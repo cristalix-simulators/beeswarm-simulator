@@ -51,12 +51,12 @@ public class BindManager implements InitializableManager {
     public void initialize() {
         Overlay.add(layout);
 
-        createBind("E", InventoryScreen.key, inventoryManager::openInventory);
-        createBind("1", WorldSelection.key, () ->
+        createBind("E", InventoryScreen.key, "inventory", inventoryManager::openInventory);
+        createBind("1", WorldSelection.key, "worlds", () ->
                 new AdvancedModTransfer().send("bss:update_worlds"));
-        createBind("2", QuestScreen.key, questManager::open);
-        createBind("3", BadgeScreen.key, badgeManager::open);
-        createBind("4", SprinklerManager.key, () ->
+        createBind("2", QuestScreen.key, "quests", questManager::open);
+        createBind("3", BadgeScreen.key, "badges", badgeManager::open);
+        createBind("4", SprinklerManager.key, "sprinkler", () ->
                 Utils.sendCommand("placesprinkler"));
 
         Enginex.registerEvent(KeyPress.class, event -> {
@@ -87,8 +87,8 @@ public class BindManager implements InitializableManager {
         });
     }
 
-    private void createBind(String keyName, int key, EmptyConsumer onKeyPress) {
-        val bind = new Bind(keyName, key, onKeyPress);
+    private void createBind(String keyName, int key, String imagePath, EmptyConsumer onKeyPress) {
+        val bind = new Bind(keyName, key, onKeyPress, imagePath);
         add(bind);
 
         layout.addChild(bind);

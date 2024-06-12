@@ -64,7 +64,7 @@ public class FireflyManager implements InitializableManager {
         val nbt = new NBTTagCompound();
         nbt.setString("beeswarm", "firefly");
         val texture = ItemModifier
-                .modifier(new ItemStack(Material.STONE))
+                .modifier(new ItemStack(Material.CLAY_BALL))
                 .nbt(nbt)
                 .get();
 

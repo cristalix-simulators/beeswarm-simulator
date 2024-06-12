@@ -24,7 +24,7 @@ public class QuestScreen extends GuiScreen {
                 .setPos(new V3(0, -30))
                 .setOriginAndAlign(Relative.TOP_LEFT);
 
-        val scrollView = new VerticalScrollView<LayoutContainer>()
+        val scrollView = new VerticalScrollView<GridLayout>()
                 .setSize(new V3(840, 420))
                 .setColor(Palette.GREY_MIDDLE.alpha(0.5))
                 .setOriginAndAlign(Relative.CENTER)

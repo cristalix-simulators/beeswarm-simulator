@@ -11,11 +11,12 @@ import org.matswuuu.shop.single.AbstractSingleShop;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public final class HiveSlotSingleShop extends AbstractSingleShop {
 
+    ItemStack itemStack;
     long[] prices;
 
-    public HiveSlotSingleShop(String name, String localizedName, Location location, ItemStack itemStack,
-                              long[] prices) {
-        super(name, localizedName, location, itemStack, 25);
+    public HiveSlotSingleShop(String name, String localizedName, Location location, ItemStack itemStack, long[] prices) {
+        super(name, localizedName, location, 25);
+        this.itemStack = itemStack;
         this.prices = prices;
     }
 

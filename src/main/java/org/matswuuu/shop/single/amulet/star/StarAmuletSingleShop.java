@@ -11,13 +11,15 @@ import org.matswuuu.shop.single.AbstractSingleShop;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class StarAmuletSingleShop extends AbstractSingleShop {
 
+    ItemStack itemStack;
     String amulet;
     long honeyCost;
     int giftedRequired;
 
     public StarAmuletSingleShop(String name, String localizedName, Location location, ItemStack itemStack,
                                 int beesRequired, String amulet, long honeyCost, int giftedRequired) {
-        super(name, localizedName, location, itemStack, beesRequired);
+        super(name, localizedName, location, beesRequired);
+        this.itemStack = itemStack;
         this.amulet = amulet;
         this.honeyCost = honeyCost;
         this.giftedRequired = giftedRequired;

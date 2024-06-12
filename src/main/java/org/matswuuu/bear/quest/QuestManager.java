@@ -51,12 +51,12 @@ public class QuestManager implements Manager, JsonSerializer<Quest>, JsonDeseria
     @Getter
     Quest endQuest = new Quest(
             "endQuest",
-            "beeswarm.quest.endquest.localizedname",
+            "",
             new HashMap<>(),
-            "beeswarm.quest.endquest.start",
-            "beeswarm.quest.endquest.during",
-            "beeswarm.quest.endquest.completion",
-            0,
+            "",
+            "",
+            "",
+            -1,
             new HashMap<>()
     );
 
@@ -79,7 +79,7 @@ public class QuestManager implements Manager, JsonSerializer<Quest>, JsonDeseria
     }
 
     public void startQuest(User user, AbstractBear bear, Quest quest) {
-        if (quest == endQuest) return;
+        if (quest.getHoneyReward() == -1) return;
 
         log.info("{}({}) started new quest {}",
                 user.getPlayer().getName(), user.getUuid(), quest.getName());
@@ -126,13 +126,11 @@ public class QuestManager implements Manager, JsonSerializer<Quest>, JsonDeseria
         for (val e : quest.getItemReward().entrySet())
             userRepository.changeItemAmount(user, itemManager.getItem(e.getKey()), e.getValue());
 
-        val name = quest.getName();
-
         val pair = user.getQuests().get(bear.getName());
         pair.setFirst(pair.getFirst() + 1);
 
         dialogModule.dialogBuilder()
-                .title(name)
+                .title(quest.getLocalizedName())
                 .focused(true)
                 .delayBeforeAnswer(0)
                 .addDialog("\uE09A", quest.getCompletion())
@@ -148,7 +146,7 @@ public class QuestManager implements Manager, JsonSerializer<Quest>, JsonDeseria
 
     public void showDuring(Player player, Quest quest) {
         dialogModule.dialogBuilder()
-                .title(quest.getName())
+                .title(quest.getLocalizedName())
                 .focused(true)
                 .delayBeforeAnswer(0)
                 .addDialog("\uE09A", quest.getDuring())
@@ -159,7 +157,7 @@ public class QuestManager implements Manager, JsonSerializer<Quest>, JsonDeseria
     public void sendQuests(User user) {
         for (val pair : user.getQuests().values()) {
             val quest = pair.getSecond();
-            if (quest == endQuest) return;
+            if ((quest.getHoneyReward() == -1) || (quest.getState() == Quest.State.FINISHED)) continue;
 
             val outData = new AdvancedModTransfer()
                     .writeString(quest.getName())
@@ -189,7 +187,7 @@ public class QuestManager implements Manager, JsonSerializer<Quest>, JsonDeseria
 
         for (val pair : user.getQuests().values()) {
             val quest = pair.getSecond();
-            if (quest == endQuest) continue;
+            if (quest.getHoneyReward() == -1) continue;
 
             val size = quest.getAllCompleted().values().stream()
                     .mapToInt(Map::size)

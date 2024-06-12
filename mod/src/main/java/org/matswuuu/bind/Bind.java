@@ -2,6 +2,7 @@ package org.matswuuu.bind;
 
 import lombok.val;
 import org.matswuuu.utils.consumer.EmptyConsumer;
+import ru.cristalix.enginex.element.Image;
 import ru.cristalix.enginex.element.Text;
 import ru.cristalix.enginex.util.Palette;
 import ru.cristalix.enginex.util.Relative;
@@ -9,18 +10,22 @@ import ru.cristalix.enginex.util.V3;
 
 public class Bind extends AbstractBind {
 
-    public Bind(String keyName, int key, EmptyConsumer onKeyPress) {
+    public Bind(String keyName, int key, EmptyConsumer onKeyPress, String imagePath) {
         super(key, onKeyPress);
 
         setSize(new V3(45, 45));
         setColor(Palette.BLACK.alpha(0.62));
 
-        val text = (Text) new Text(keyName)
+        val image = new Image(imagePath)
+                .setSize(new V3(30, 30))
+                .setOriginAndAlign(Relative.CENTER);
+
+        val text = new Text(keyName)
                 .setSize(new V3(15, 15))
                 .setPos(new V3(-5, -5))
                 .setOriginAndAlign(Relative.BOTTOM_RIGHT);
 
-        addChild(text);
+        addChild(image, text);
     }
 
 }

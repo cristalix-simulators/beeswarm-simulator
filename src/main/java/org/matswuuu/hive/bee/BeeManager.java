@@ -88,7 +88,7 @@ public final class BeeManager extends BukkitRunnable implements InitializableMan
         bees.put(index, bee);
         userManager.complete(user, Quest.Requirement.DISCOVER_BEE_TYPE, Map.of("", countUniqueBees(user)));
 
-        val texture = Utils.getTexturedItemStack(bee.getName());
+        val texture = Utils.getTexturedEntityItemStack("bee/" + bee.getName() + "_bee");
         new AdvancedModTransfer()
                 .writeUUID(bee.getUuid())
                 .writeInt(index)
