@@ -15,7 +15,7 @@ public class Quest extends AbstractQuest {
     long honeyReward;
     Map<String, Integer> itemReward;
 
-    public Quest(String name, String localizedName, Map<Requirement, Map<String, Double>> allRequirements,
+    public Quest(String name, String localizedName, Map<Requirement, Map<String, Long>> allRequirements,
                  String start, String during, String completion, long honeyReward, Map<String, Integer> itemReward) {
         super(name, localizedName, allRequirements);
         this.start = start;
@@ -25,8 +25,8 @@ public class Quest extends AbstractQuest {
         this.itemReward = itemReward;
     }
 
-    public Quest(String name, String localizedName, Map<Requirement, Map<String, Double>> allRequirements,
-                 Map<Requirement, Map<String, Double>> allCompleted, String start, String during,
+    public Quest(String name, String localizedName, Map<Requirement, Map<String, Long>> allRequirements,
+                 Map<Requirement, Map<String, Long>> allCompleted, String start, String during,
                  String completion, long honeyReward, Map<String, Integer> itemReward) {
         super(name, localizedName, allRequirements, allCompleted);
         this.start = start;
@@ -34,6 +34,8 @@ public class Quest extends AbstractQuest {
         this.completion = completion;
         this.honeyReward = honeyReward;
         this.itemReward = itemReward;
+
+        updateState();
     }
 
     public enum State {

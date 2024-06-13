@@ -82,8 +82,6 @@ public class SprinklerManager implements InitializableManager, JsonDeserializer<
         if (list.size() == sprinkler.getCount())
             remove(sprinkler, list.getFirst(), user);
 
-        MessageUtil.sendMessage(user, "beeswarm.sprinkler.success");
-
         val texture = Utils.getTexturedItemStack(sprinkler.getName());
         val entityLoc = block.getLocation().clone().subtract(0, 1, 0);
         val entity = (ArmorStand) fb.getWorld().spawnEntity(entityLoc, EntityType.ARMOR_STAND);
@@ -91,10 +89,13 @@ public class SprinklerManager implements InitializableManager, JsonDeserializer<
         entity.setHelmet(texture);
         entity.setGravity(false);
 
+        val field = fieldManager.getField(fb);
+        Objects.requireNonNull(field, "Field not found");
+
         val sprinklerUuid = UUID.randomUUID();
         new AdvancedModTransfer()
                 .writeUUID(sprinklerUuid)
-                .writeString(fb.getWorld().getName())
+                .writeString(field.getWorld())
                 .writeInt(sprinkler.getRate())
                 .writeInt(block.getX())
                 .writeInt(block.getY())

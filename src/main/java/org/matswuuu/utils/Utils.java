@@ -2,8 +2,6 @@ package org.matswuuu.utils;
 
 import lombok.experimental.UtilityClass;
 import lombok.val;
-import net.minecraft.server.v1_12_R1.NBTTagCompound;
-import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.SkullType;
@@ -11,10 +9,11 @@ import org.bukkit.block.Block;
 import org.bukkit.craftbukkit.v1_12_R1.inventory.CraftItemStack;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.SkullMeta;
-import ru.cristalix.core.item.ItemModifier;
 import ru.cristalix.wada.util.PlayerProfileUtil;
 
 import java.util.*;
+
+import static org.matswuuu.BeeSwarmPlugin.STORAGE_PATH;
 
 @UtilityClass
 public class Utils {
@@ -90,7 +89,7 @@ public class Utils {
 
     @SuppressWarnings("deprecation")
     public ItemStack getTexturedEntityItemStack(String name) {
-        val url = "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/" + name + ".png";
+        val url = getPngStorageUrl("entity/" + name);
 
         val texture = new ItemStack(Material.SKULL_ITEM, 1, (short) 1, (byte) SkullType.PLAYER.ordinal());
         val skullMeta = (SkullMeta) texture.getItemMeta();
@@ -98,6 +97,10 @@ public class Utils {
         texture.setItemMeta(skullMeta);
 
         return texture;
+    }
+
+    public String getPngStorageUrl(String path) {
+        return STORAGE_PATH + path + ".png";
     }
 
 }

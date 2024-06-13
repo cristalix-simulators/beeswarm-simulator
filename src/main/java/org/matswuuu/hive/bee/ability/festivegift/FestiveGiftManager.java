@@ -41,7 +41,7 @@ public class FestiveGiftManager implements Manager, JsonDeserializer<FestiveGift
         player.sendMessage(component);
 
         val userName = player.getName();
-        val onlineUsers = userRepository.getOnlineUsers();
+        val onlineUsers = new ArrayList<>(userRepository.getOnlineUsers());
         Collections.shuffle(onlineUsers);
         for (int i = 0; i < festiveGift.getPlayers(); i++) {
             val u = onlineUsers.get(i);

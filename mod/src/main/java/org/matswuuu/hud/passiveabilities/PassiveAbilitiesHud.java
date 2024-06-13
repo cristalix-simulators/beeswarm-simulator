@@ -16,7 +16,7 @@ import java.util.Comparator;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class PassiveAbilitiesHud {
 
-    AbstractElement flex = new Flex(LayoutPriority.HORIZONTAL, 500, 5, 5)
+    GridLayout layout = new GridLayout(LayoutPriority.HORIZONTAL, 0, 6, 5)
             .setOriginAndAlign(Relative.BOTTOM_LEFT)
             .setPos(new V3(5, -5))
             .setEnabled(false);
@@ -25,12 +25,11 @@ public class PassiveAbilitiesHud {
     public PassiveAbilitiesHud(PassiveAbilitiesManager passiveAbilitiesManager) {
         this.passiveAbilitiesManager = passiveAbilitiesManager;
 
-        Overlay.add(flex);
+        Overlay.add(layout);
     }
 
     public PassiveAbilityContainer add(String name, String localizedName, Collection<String> description, ItemStack texture) {
-        if (!flex.isEnabled())
-            flex.setEnabled(true);
+        if (!layout.isEnabled()) layout.setEnabled(true);
 
         val tooltip = TooltipData.builder()
                 .title(localizedName)
@@ -51,24 +50,22 @@ public class PassiveAbilitiesHud {
     }
 
     public void update() {
-        flex.clearChilds();
+        layout.clearChilds();
 
         val sortedItems = new ArrayList<>(passiveAbilitiesManager.getAbilities().values());
-        val comparator = Comparator.comparing(o ->
+        val comparator = Comparator.comparingInt(o ->
                 ((PassiveAbilityContainer) o).getTexture().getItem().getId());
         sortedItems.sort(comparator);
 
         for (val i : sortedItems)
-            flex.addChild(i.getBgRectangle());
+            layout.addChild(i.getBgRectangle());
     }
 
     public void remove(PassiveAbilityContainer container) {
         if (container == null) return;
 
-        flex.removeChild(container.getBgRectangle());
-
-        if (flex.getChilds().isEmpty())
-            flex.setEnabled(false);
+        layout.removeChild(container.getBgRectangle())
+                .setEnabled(!layout.getChilds().isEmpty());
     }
 
 }

@@ -22,6 +22,7 @@ import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.shop.single.SingleShopManager;
 import org.matswuuu.utils.MessageUtil;
+import org.matswuuu.utils.Utils;
 import org.matswuuu.world.WorldManager;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.AdvancedModTransfer;
@@ -54,15 +55,16 @@ public class ItemSingleShopManager implements InitializableManager, JsonDeserial
 
         val user = event.getUser();
 
-        val item = itemManager.getItem(shop.getItemName());
+        val name = shop.getItemName();
+        val item = itemManager.getItem(name);
         val nbt = new NBTTagCompound();
-        nbt.setString("beeswarm", item.getName());
+        nbt.setString("beeswarm", name);
 
-        val itemStack = ItemModifier.modifier(new ItemStack(Material.CLAY_BALL))
-                .nbt(nbt)
-                .name(item.getLocalizedName())
-                .addFlags(ItemFlag.values())
-                .get();
+        val itemStack = Utils.getTexturedItemStack(name);
+        val itemMeta = itemStack.getItemMeta();
+        itemMeta.setDisplayName(item.getLocalizedName());
+        itemStack.setItemMeta(itemMeta);
+        itemStack.addItemFlags(ItemFlag.values());
 
         new AdvancedModTransfer()
                 .writeString(shop.getName())

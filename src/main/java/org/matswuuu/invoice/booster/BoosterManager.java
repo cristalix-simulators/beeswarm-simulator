@@ -166,10 +166,12 @@ public class BoosterManager extends BukkitRunnable implements InitializableManag
 
     public void endLocalBooster(UUID uuid, BoosterData boosterData) {
         val player = Bukkit.getPlayer(uuid);
-        User user = player.getBungeePlayer();
-        userRepository.changeStats(user, boosterData.buff(), -1);
+        if (player != null) {
+            User user = player.getBungeePlayer();
+            userRepository.changeStats(user, boosterData.buff(), -1);
+        }
 
-        localActive.get(boosterData).remove(user.getUuid());
+        localActive.get(boosterData).remove(uuid);
     }
 
     @EventHandler

@@ -12,6 +12,7 @@ import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.user.CooldownManager;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.MessageUtil;
+import org.matswuuu.utils.Utils;
 import ru.cristalix.wada.Wada;
 
 import javax.inject.Singleton;
@@ -64,6 +65,7 @@ public class StructureManager implements InitializableManager {
         val npc = npcModule.npcBuilder()
                 .name(localizedName)
                 .location(structure.getLocation())
+                .skinFromUrl(Utils.getPngStorageUrl("entity/other/structureskin"))
                 .onPlayerRightClick(dialogue::send)
                 .build();
         npcModule.addNpc(npc);

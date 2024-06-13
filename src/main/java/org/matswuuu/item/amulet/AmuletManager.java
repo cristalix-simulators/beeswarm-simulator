@@ -39,11 +39,12 @@ public final class AmuletManager implements InitializableManager {
 
     @Override
     public void initialize() {
-        AdvancedModTransfer.registerUserChannel("bss:amulet_confirm", (u, data) -> {
+        AdvancedModTransfer.registerUserChannel("bss:amulet_confirm", (u, _) -> {
             val uuid = u.getUuid();
             val amulet = newAmuletsCache.getIfPresent(uuid);
+            if (amulet == null) return;
 
-            equipAmulet(data.readString(), amulet, u);
+            equipAmulet(amulet, u);
             newAmuletsCache.invalidate(uuid);
         });
 
@@ -59,7 +60,7 @@ public final class AmuletManager implements InitializableManager {
         val previousAmulet = user.getAmulets().get(amuletType);
 
         if (previousAmulet == null)
-            equipAmulet(amuletType, amulet, user);
+            equipAmulet(amulet, user);
         else
             confirmAmulet(previousAmulet, amulet, user);
     }
@@ -83,7 +84,8 @@ public final class AmuletManager implements InitializableManager {
                 .toArray(String[]::new);
     }
 
-    public void equipAmulet(String amuletType, Amulet amulet, User user) {
+    public void equipAmulet(Amulet amulet, User user) {
+        val amuletType = amulet.getAmuletType();
         val amulets = user.getAmulets();
         val previousAmulet = amulets.get(amuletType);
         if (previousAmulet != null) {

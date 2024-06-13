@@ -37,16 +37,14 @@ import java.util.*;
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
 public final class InvoiceManager implements InitializableManager, JsonDeserializer<InvoiceData> {
 
-    IInvoiceService invoiceService = new InvoiceService(ISocketClient.get());
     Map<String, InvoiceData> invoices = new LinkedHashMap<>();
     BeeSwarmPlugin beeSwarm;
     GsonManager gsonManager;
     UserRepository userRepository;
+    IInvoiceService invoiceService;
 
     @Override
     public void initialize() {
-        CoreApi.get().registerService(IInvoiceService.class, invoiceService);
-
         List<InvoiceData> list = gsonManager.getGsonList("donate/invoice.json", InvoiceData.class);
         for (val invoice : list)
             invoices.put(invoice.name(), invoice);

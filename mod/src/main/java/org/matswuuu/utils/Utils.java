@@ -7,14 +7,13 @@ import lombok.val;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.util.V3;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.NavigableMap;
-import java.util.TreeMap;
+import java.util.*;
 
 @UtilityClass
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class Utils {
+
+    Map<String, Long> commandsCooldown = new HashMap<>();
 
     private final NavigableMap<Long, String> suffixes = new TreeMap<Long, String>(){{
         put(1_000L, "K");
@@ -91,6 +90,11 @@ public class Utils {
     }
 
     public void sendCommand(String command, Object... args) {
+        val current = System.currentTimeMillis();
+        if (commandsCooldown.containsKey(command) &&
+                commandsCooldown.get(command) > current) return;
+        commandsCooldown.put(command, current + 1);
+
         val out = new StringBuilder("/" + command);
         for (val arg : args)
             out.append(" ").append(arg);

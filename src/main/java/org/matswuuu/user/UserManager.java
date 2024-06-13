@@ -97,11 +97,11 @@ public final class UserManager implements InitializableManager {
         if (mobName.contains("%"))
             mobName = mobName.substring(0, mobName.length() - 2);
 
-        complete(user, ADD_BATTLEPOINT, Map.of("", (double) battlePoints));
-        complete(user, Quest.Requirement.KILL_MOB, Map.of(mobName, 1d));
+        complete(user, ADD_BATTLEPOINT, Map.of("", (long) battlePoints));
+        complete(user, Quest.Requirement.KILL_MOB, Map.of(mobName, 1L));
     }
 
-    public void complete(User user, Quest.Requirement requirement, Map<String, Double> map) {
+    public void complete(User user, Quest.Requirement requirement, Map<String, Long> map) {
         badgeManager.complete(user, requirement, map);
         questManager.complete(user, requirement, map);
     }
@@ -159,7 +159,7 @@ public final class UserManager implements InitializableManager {
                 .filter(Objects::nonNull)
                 .count();
         if (amount < field.getBeesRequired()) {
-            log.info("{}({}) collected pollen from unreachable field",
+            log.warn("{}({}) collected pollen from unreachable field",
                     user.getPlayer().getName(), user.getUuid());
             worldManager.teleportToSpawn(user, "start");
             return;
@@ -169,7 +169,7 @@ public final class UserManager implements InitializableManager {
         val percent = fieldBoostPercent == null ? 1 :
                 fieldBoostPercent.values().stream().mapToDouble(Double::doubleValue).sum() + 1;
 
-        var pollen = (collected + fb.getValue()) * stats.get(Stats.POLLEN) * stats.get(colorPollen) * percent;
+        var pollen = (long) ((collected + fb.getValue()) * stats.get(Stats.POLLEN) * stats.get(colorPollen) * percent);
         val userPollen = user.getPollen();
         val userCapacity = user.getCapacity();
         if (userPollen + pollen > userCapacity) {
@@ -191,23 +191,23 @@ public final class UserManager implements InitializableManager {
             return;
         }
 
-        double honey = 0;
+        long honey = 0;
         if (fb.getGoo() != 0) {
-            honey += pollen * (0.4 + stats.get(Stats.GOO));
+            honey += (long) (pollen * (0.4 + stats.get(Stats.GOO)));
 
             complete(user, COLLECT_GOO_FROM_FIELD, Map.of(field.getName(), pollen));
             complete(user, COLLECT_GOO, Map.of("", pollen));
         }
 
-        var instantHoney = pollen * stats.get(Stats.INSTANT_CONVERSION);
+        var instantHoney = (long) (pollen * stats.get(Stats.INSTANT_CONVERSION));
         honey += instantHoney;
         pollen -= instantHoney;
 
-        instantHoney = pollen * stats.get(instantColorPollen);
+        instantHoney = (long) (pollen * stats.get(instantColorPollen));
         honey += instantHoney;
         pollen -= instantHoney;
 
-        instantHoney = pollen * stats.get(Stats.GOO_CONVERSION);
+        instantHoney = (long) (pollen * stats.get(Stats.GOO_CONVERSION));
         honey += instantHoney;
         pollen -= instantHoney;
 

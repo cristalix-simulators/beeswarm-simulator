@@ -95,7 +95,7 @@ public final class TokenManager extends BukkitRunnable implements Manager {
         val token = event.getToken();
 
         userManager.complete(user, Quest.Requirement.COLLECT_ABILITY,
-                Map.of(token.getName(), 1d));
+                Map.of(token.getName(), 1L));
 
         log.info("{}({}) collected token {}",
                 user.getPlayer().getName(), user.getUuid(), token.getName());

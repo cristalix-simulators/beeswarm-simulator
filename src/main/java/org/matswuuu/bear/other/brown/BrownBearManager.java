@@ -47,11 +47,11 @@ public class BrownBearManager implements InitializableManager, JsonDeserializer<
         bearManager.addBear(bear, this::npcClick);
     }
 
-    private double getAmountRequired(int questsCompleted) {
+    private long getAmountRequired(int questsCompleted) {
         val min = 1_000;
         val max = 1_000_000_000_000L;
 
-        return Math.floor(min + ((max - min) * Math.pow((double) questsCompleted / 800, 4)));
+        return (long) Math.floor(min + ((max - min) * Math.pow(questsCompleted / 800d, 4)));
     }
 
     private Quest getQuest(User user) {
@@ -71,7 +71,7 @@ public class BrownBearManager implements InitializableManager, JsonDeserializer<
         val itemPair = rewards.get(questsCompleted);
         if (itemPair != null) itemReward.put(itemPair.getFirst(), itemPair.getSecond());
 
-        val allRequirements = new EnumMap<Quest. Requirement, Map<String, Double>>(Quest.Requirement.class){{
+        val allRequirements = new EnumMap<Quest. Requirement, Map<String, Long>>(Quest.Requirement.class){{
             put(COLLECT_ANY_POLLEN_FROM_FIELD, new HashMap<>());
         }};
 

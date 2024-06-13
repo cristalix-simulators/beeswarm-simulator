@@ -7,6 +7,7 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import ru.cristalix.enginex.element.AbstractElement;
+import ru.cristalix.enginex.element.CarvedRectangle;
 
 @Setter
 @Getter
@@ -16,6 +17,6 @@ public class PassiveAbilityContainer {
 
     String name;
     ItemStack texture;
-    AbstractElement bgRectangle;
+    CarvedRectangle bgRectangle;
 
 }

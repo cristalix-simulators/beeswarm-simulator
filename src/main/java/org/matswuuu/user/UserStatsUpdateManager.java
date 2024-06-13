@@ -6,6 +6,7 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import org.bukkit.Statistic;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitRunnable;
@@ -40,9 +41,14 @@ public final class UserStatsUpdateManager extends BukkitRunnable implements Mana
     }
 
     private void updatePlayTime(User user) {
-        userManager.complete(user, Quest.Requirement.PLAYTIME, Map.of("",
-                new BigDecimal(1).divide(new BigDecimal(60 * 60), MathContext.DECIMAL128).doubleValue()));
         user.setSecondsPlayed(user.getSecondsPlayed() + 1);
+
+        val player = user.getPlayer();
+        val ticksPlayed = player.getStatistic(Statistic.PLAY_ONE_TICK);
+        if (ticksPlayed / 20 / 60 / 60 >= 1) {
+            player.setStatistic(Statistic.PLAY_ONE_TICK, 0);
+            userManager.complete(user, Quest.Requirement.PLAYTIME, Map.of("", 1L));
+        }
     }
 
     @Override

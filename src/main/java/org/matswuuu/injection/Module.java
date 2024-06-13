@@ -7,6 +7,9 @@ import org.bukkit.Server;
 import org.matswuuu.BeeSwarmPlugin;
 import ru.cristalix.core.CoreApi;
 import ru.cristalix.core.IService;
+import ru.cristalix.core.invoice.IInvoiceService;
+import ru.cristalix.core.invoice.InvoiceService;
+import ru.cristalix.core.network.ISocketClient;
 import ru.cristalix.core.tide.BukkitTideService;
 import ru.cristalix.core.tide.ITideService;
 
@@ -30,6 +33,7 @@ public class Module extends AbstractModule {
         bind(GuiceInjector.class).toInstance(injector);
         bind(GsonManager.class).toInstance(new GsonManager());
 
+        registerCoreService(IInvoiceService.class, new InvoiceService(ISocketClient.get()));
         registerCoreService(ITideService.class, new BukkitTideService(beeSwarm, server));
     }
 

@@ -11,6 +11,7 @@ import org.matswuuu.structures.RequiredStructure;
 import org.matswuuu.structures.StructureExecutor;
 import org.matswuuu.structures.StructureManager;
 import org.matswuuu.user.User;
+import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.world.WorldManager;
 
@@ -21,6 +22,7 @@ import org.matswuuu.world.WorldManager;
 public class AntAccessorManager implements StructureExecutor<AntAccessor> {
 
     WorldManager worldManager;
+    UserRepository userRepository;
     StructureManager structureManager;
     ItemManager itemManager;
     AntChallengeManager antChallengeManager;
@@ -40,6 +42,8 @@ public class AntAccessorManager implements StructureExecutor<AntAccessor> {
             MessageUtil.sendMessage(user, "beeswarm.antchallenge.notenoughpasses");
             return false;
         }
+
+        userRepository.changeItemAmount(user, antPass, -1);
 
         antChallengeManager.start(user);
 

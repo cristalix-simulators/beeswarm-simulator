@@ -3,20 +3,23 @@ package org.matswuuu.particle.sprinkler;
 import lombok.AccessLevel;
 import lombok.Data;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 import ru.cristalix.enginex.util.V3;
 
 import java.util.ArrayList;
 import java.util.List;
 
 @Data
-@FieldDefaults(level = AccessLevel.PRIVATE)
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class SprinklerData {
 
-    final List<List<V3>> layers = new ArrayList<>();
-    final String world;
-    final int rate;
+    List<List<V3>> layers = new ArrayList<>();
+    String world;
+    int rate;
 
+    @NonFinal
     int currentLayer;
+    @NonFinal
     long last;
 
 }

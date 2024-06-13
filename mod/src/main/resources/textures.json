@@ -400,6 +400,36 @@
     "hash": "155fbc1782aa475a2d923e17bda9df222a69b785"
   },
   {
+    "name": "blackbear",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/bear/blackbear.png",
+    "hash": "e2963dd46947d3974927e7b8eaff8209a6486780"
+  },
+  {
+    "name": "brownbear",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/bear/brownbear.png",
+    "hash": "dc664d3f00a915239412179f671fdfddd9133ce5"
+  },
+  {
+    "name": "motherbear",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/bear/motherbear.png",
+    "hash": "b5c90c8e9689e6cd6029dc9d8e4fd674aebc2725"
+  },
+  {
+    "name": "pandabear",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/bear/pandabear.png",
+    "hash": "3a6809dc7f9744dd267cda3e4b9d41da9fe9ba5c"
+  },
+  {
+    "name": "polarbear",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/bear/polarbear.png",
+    "hash": "8b39e2c9239c838794fb4373c8f4b6692433dc15"
+  },
+  {
+    "name": "sciencebear",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/bear/sciencebear.png",
+    "hash": "b78c401a853fcbc20674b4e827ab3b94e19b7fbb"
+  },
+  {
     "name": "baby_bee",
     "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/bee/baby_bee.png",
     "hash": "c71d3e42b5a1fd9e8f4f463cd7af85fc6e1e9a8f"
@@ -633,6 +663,16 @@
     "name": "werewolf",
     "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/enemy/werewolf.png",
     "hash": "e77d97834dd08bf8af87dfc941413e9ebe3d1d61"
+  },
+  {
+    "name": "shopskin",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/other/shopskin.png",
+    "hash": "20b58ba977df920a279657fef922096898cee859"
+  },
+  {
+    "name": "structureskin",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/other/structureskin.png",
+    "hash": "972da25478ae47d12d22d3e0967b6f00de6446f1"
   },
   {
     "name": "ant_pass",

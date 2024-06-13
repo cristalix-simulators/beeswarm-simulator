@@ -73,7 +73,7 @@ public class QuestManager implements Manager, JsonSerializer<Quest>, JsonDeseria
         return key.toLowerCase();
     }
 
-    public void complete(User user, Quest.Requirement requirement, Map<String, Double> map) {
+    public void complete(User user, Quest.Requirement requirement, Map<String, Long> map) {
         for (val v : user.getQuests().values())
             v.getSecond().complete(requirement, map);
     }
@@ -102,7 +102,7 @@ public class QuestManager implements Manager, JsonSerializer<Quest>, JsonDeseria
 
                 val level = bee.getLevel();
                 for (int i = 2; i <= level; i++)
-                    complete(user, Quest.Requirement.RAISE_BEE_LEVEL, Map.of(String.valueOf(i), 1.0));
+                    complete(user, Quest.Requirement.RAISE_BEE_LEVEL, Map.of(String.valueOf(i), 1L));
             }
         } else if (allRequirements.containsKey(Quest.Requirement.DISCOVER_BEE_TYPE)) {
             val uniqueTypesAmount = user.getBees().values().stream()
@@ -111,13 +111,13 @@ public class QuestManager implements Manager, JsonSerializer<Quest>, JsonDeseria
                     .collect(Collectors.toSet())
                     .size();
 
-            complete(user, Quest.Requirement.DISCOVER_BEE_TYPE, Map.of("", (double) uniqueTypesAmount));
+            complete(user, Quest.Requirement.DISCOVER_BEE_TYPE, Map.of("", (long) uniqueTypesAmount));
         }
     }
 
     public void endQuest(User user, AbstractBear bear, Quest quest) {
-        complete(user, Quest.Requirement.COMPLETE_QUEST, Map.of("", 1d));
-        badgeManager.complete(user, Quest.Requirement.COMPLETE_QUEST, Map.of("", 1d));
+        complete(user, Quest.Requirement.COMPLETE_QUEST, Map.of("", 1L));
+        badgeManager.complete(user, Quest.Requirement.COMPLETE_QUEST, Map.of("", 1L));
 
         log.info("{}({}) ended quest {}",
                 user.getPlayer().getName(), user.getUuid(), quest.getName());
@@ -208,7 +208,7 @@ public class QuestManager implements Manager, JsonSerializer<Quest>, JsonDeseria
         outData.send("bss:update_quests", user);
     }
 
-    private JsonObject mapToJson(Map<Quest.Requirement, Map<String, Double>> map) {
+    private JsonObject mapToJson(Map<Quest.Requirement, Map<String, Long>> map) {
         val jsonObject = new JsonObject();
 
         for (val e : map.entrySet()) {
@@ -222,13 +222,13 @@ public class QuestManager implements Manager, JsonSerializer<Quest>, JsonDeseria
         return jsonObject;
     }
 
-    private Map<Quest.Requirement, Map<String, Double>> jsonToMap(JsonElement json) {
+    private Map<Quest.Requirement, Map<String, Long>> jsonToMap(JsonElement json) {
         val jsonObject = json.getAsJsonObject();
-        val map = new EnumMap<Quest.Requirement, Map<String, Double>>(Quest.Requirement.class);
+        val map = new EnumMap<Quest.Requirement, Map<String, Long>>(Quest.Requirement.class);
 
         for (val e : jsonObject.entrySet()) {
-            Map<String, Double> m = GsonUtility.getGsonMap(e.getValue(),
-                    new TypeToken<Map<String, Double>>(){}.getType());
+            Map<String, Long> m = GsonUtility.getGsonMap(e.getValue(),
+                    new TypeToken<Map<String, Long>>(){}.getType());
             map.put(Quest.Requirement.valueOf(e.getKey()), m);
         }
 

@@ -16,6 +16,7 @@ import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.V3;
 
 import java.util.*;
+import java.util.concurrent.TimeUnit;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
@@ -96,6 +97,10 @@ public class AmuletManager implements InitializableManager {
         val buffs = data.readStringArray();
 
         val screen = new AmuletConfirmation();
+        val mustClose = System.currentTimeMillis() + TimeUnit.MINUTES.toMillis(5);
+        screen.onPreTick(e -> {
+            if (System.currentTimeMillis() >= mustClose) screen.close();
+        });
 
         val keepOldButton = new Button("beeswarm.amulet.keepold", ButtonColor.RED)
                 .setPos(new V3(0, 60))

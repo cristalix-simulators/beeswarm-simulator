@@ -195,7 +195,7 @@ public class UserSerializerManager implements Manager, JsonSerializer<User>, Jso
 
         for (val j : jsonObject.get("amulets").getAsJsonArray()) {
             val amulet = GlobalSerializers.fromJson(j, Amulet.class);
-            amuletManager.equipAmulet(amulet.getAmuletType(), amulet, user);
+            amuletManager.equipAmulet(amulet, user);
         }
 
         val items = user.getItems();

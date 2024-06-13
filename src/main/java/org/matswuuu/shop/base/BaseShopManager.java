@@ -171,16 +171,16 @@ public final class BaseShopManager implements InitializableManager, JsonDeserial
         val userItems = user.getItems();
         val userLimitedItemsPurchased = user.getLimitedItemsPurchased();
 
-        if (userLimitedItemsPurchased.containsKey(itemName) &&
-                userLimitedItemsPurchased.get(itemName) == limit) {
-            MessageUtil.sendMessage(user, "beeswarm.shop.limit");
-            return;
-        }
-
-        if (userItems.containsKey(item) && item instanceof AbstractShopItem shopItem) {
+        if (userLimitedItemsPurchased.containsKey(itemName) && item instanceof AbstractShopItem shopItem) {
             new UserEquipShopItemEvent(user, shopItem).callEvent();
 
             MessageUtil.sendMessage(user, "beeswarm.shop.playerquipeditem");
+            return;
+        }
+
+        if (userLimitedItemsPurchased.containsKey(itemName) &&
+                userLimitedItemsPurchased.get(itemName) == limit) {
+            MessageUtil.sendMessage(user, "beeswarm.shop.limit");
             return;
         }
 
@@ -224,7 +224,6 @@ public final class BaseShopManager implements InitializableManager, JsonDeserial
 
         val name = jsonObject.get("name").getAsString();
         val localizedName = jsonObject.get("localizedName").getAsString();
-        val uuid = UUID.fromString(jsonObject.get("uuid").getAsString());
         val location = worldManager.getLocation(name);
         val beesRequired = worldManager.getWorldData(location.getWorld()).beesRequired();
 
@@ -245,7 +244,7 @@ public final class BaseShopManager implements InitializableManager, JsonDeserial
 
         val npcModule = Wada.get().getFlexibleNPCManager();
         val npc = npcModule.npcBuilder()
-                .skinFromUrl("https://pw.cristalix.gg/data/technical/kostyl_get_skin?uuid=" + uuid)
+                .skinFromUrl(Utils.getPngStorageUrl("entity/other/shopskin"))
                 .name("beeswarm.npc.seller.name")
                 .location(location)
                 .onPlayerRightClick(p -> preOpen(shop, p))

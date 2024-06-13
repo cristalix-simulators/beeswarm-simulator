@@ -16,7 +16,7 @@ public class WorldSelection extends GuiScreen {
 
     public static final int key = Keyboard.KEY_1;
 
-    AbstractElement layout = new GridLayout(LayoutPriority.HORIZONTAL, 0, 3, 30)
+    GridLayout layout = new GridLayout(LayoutPriority.HORIZONTAL, 0, 3, 30)
             .setOriginAndAlign(Relative.CENTER);
     Container container = new Container();
 

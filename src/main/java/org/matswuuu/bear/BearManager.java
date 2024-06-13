@@ -16,6 +16,7 @@ import org.matswuuu.bear.quest.QuestManager;
 import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.BeeSwarmPlugin;
+import org.matswuuu.utils.Utils;
 import org.matswuuu.world.WorldManager;
 import org.matswuuu.user.User;
 import ru.cristalix.wada.Wada;
@@ -65,10 +66,12 @@ public class BearManager implements InitializableManager, JsonDeserializer<Bear>
     }
 
     public IFlexibleNPC createNpc(AbstractBear bear) {
+        val name = bear.getName();
         val npcModule = Wada.get().getFlexibleNPCManager();
         val npc = npcModule.npcBuilder()
                 .name(bear.getLocalizedName())
-                .location(worldManager.getLocation(bear.getName()))
+                .skinFromUrl(Utils.getPngStorageUrl("entity/bear/" + name))
+                .location(worldManager.getLocation(name))
                 .build();
         npcModule.addNpc(npc);
 

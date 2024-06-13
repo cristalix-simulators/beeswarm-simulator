@@ -102,7 +102,7 @@ public final class BeeManager extends BukkitRunnable implements InitializableMan
         return bee;
     }
 
-    private double countUniqueBees(User user) {
+    private long countUniqueBees(User user) {
         return user.getBees().values().stream()
                 .filter(Objects::nonNull)
                 .map(Bee::getName)
@@ -157,7 +157,7 @@ public final class BeeManager extends BukkitRunnable implements InitializableMan
         if (previousLevel != currentLevel) {
             for (int i = 1; i <= currentLevel; i++)
                 userManager.complete(user, Quest.Requirement.RAISE_BEE_LEVEL,
-                        Map.of(String.valueOf(i), 1.0));
+                        Map.of(String.valueOf(i), 1L));
         }
 
         bee.update();

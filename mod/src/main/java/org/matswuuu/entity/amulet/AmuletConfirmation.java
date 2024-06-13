@@ -21,7 +21,7 @@ public class AmuletConfirmation extends GuiScreen {
         addChild(container);
     }
 
-    public AbstractElement createView(String name, String localizedName, String[] buffs) {
+    public CarvedRectangle createView(String name, String localizedName, String[] buffs) {
         val label = new Text(localizedName)
                 .setLineHeight(22)
                 .setAutoSkip(210)

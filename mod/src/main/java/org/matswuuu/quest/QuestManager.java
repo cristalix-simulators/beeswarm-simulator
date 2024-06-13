@@ -19,7 +19,8 @@ import java.util.Map;
 public class QuestManager implements InitializableManager {
 
     Map<String, Quest> quests = new HashMap<>();
-    GridLayout container = new GridLayout(LayoutPriority.HORIZONTAL, 0, 2, 20).setSize(new V3(840, 450));
+    GridLayout container = new GridLayout(LayoutPriority.HORIZONTAL, 0, 2, 20)
+            .setSize(new V3(840, 420));
     QuestScreen screen = new QuestScreen(container);
 
     @Override

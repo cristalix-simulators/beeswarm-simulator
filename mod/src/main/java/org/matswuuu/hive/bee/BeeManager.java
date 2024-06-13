@@ -64,7 +64,6 @@ public final class BeeManager implements InitializableManager {
             val token = tokens.get(bee);
 
             if (converting) convert(bee);
-            else if (!targetMobs.isEmpty()) attackMob(bee);
             else if (token != null) {
                 if (bee.moveTo(token.getEntityV3())) {
                     tokens.remove(bee);
@@ -72,7 +71,8 @@ public final class BeeManager implements InitializableManager {
                     token.setTimeCreated(System.currentTimeMillis());
                     entityManager.addEntity(token);
                 }
-            } else if (bee.getGatheringBlock() != null) gather(bee);
+            } else if (!targetMobs.isEmpty()) attackMob(bee);
+            else if (bee.getGatheringBlock() != null) gather(bee);
             else bee.followPlayer(bees.get(bee));
         });
         bee.onEntityDie(e -> {

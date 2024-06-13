@@ -42,18 +42,18 @@ public final class BadgeManager implements InitializableManager, JsonSerializer<
         AdvancedModTransfer.registerUserChannel("bss:reward_badge", this::reward);
     }
 
-    private Badge createBadge(JsonObject json, BadgeType type, double completed) {
+    private Badge createBadge(JsonObject json, BadgeType type, long completed) {
         val name = json.get("name").getAsString();
         val localizedName = json.get("localizedName").getAsString();
         val requirementJson = json.get("requirement").getAsJsonObject();
         val requirement = Quest.Requirement.valueOf(requirementJson.get("name").getAsString());
         val requirementKey = requirementJson.get("key").getAsString();
-        val requirementValues = GsonUtility.getGson(json.get("requirementValues"), double[].class);
+        val requirementValues = GsonUtility.getGson(json.get("requirementValues"), long[].class);
         val buff = Stats.valueOf(json.get("buff").getAsString());
         val buffValues = GsonUtility.getGson(json.get("buffValues"), double[].class);
 
         val allRequirements = new EnumMap<Quest.Requirement,
-                Map<String, Double>>(Quest.Requirement.class);
+                Map<String, Long>>(Quest.Requirement.class);
         allRequirements.put(requirement, new HashMap<>() {{
             put(requirementKey, requirementValues[type.ordinal()]);
         }});
@@ -118,7 +118,7 @@ public final class BadgeManager implements InitializableManager, JsonSerializer<
         return badges;
     }
 
-    public void complete(User user, Quest.Requirement requirement, Map<String, Double> map) {
+    public void complete(User user, Quest.Requirement requirement, Map<String, Long> map) {
         for (val v : user.getBadges().values())
             v.complete(requirement, map);
     }
@@ -130,7 +130,7 @@ public final class BadgeManager implements InitializableManager, JsonSerializer<
             outData.writeString(badge.getName())
                     .writeString(badge.getLocalizedName())
                     .writeInt(badge.getType().ordinal())
-                    .writeDoubleArray(badge.getRequirementValues())
+                    .writeLongArray(badge.getRequirementValues())
                     .writeString(badge.getBuff().getName())
                     .writeDoubleArray(badge.getBuffValues());
 
@@ -166,7 +166,7 @@ public final class BadgeManager implements InitializableManager, JsonSerializer<
 
         val name = jsonObject.get("name").getAsString();
         val badgeType = BadgeType.valueOf(jsonObject.get("badgeType").getAsString());
-        val completed = jsonObject.get("completed").getAsDouble();
+        val completed = jsonObject.get("completed").getAsLong();
 
         for (val j : badgesCache) {
             val n = j.get("name").getAsString();

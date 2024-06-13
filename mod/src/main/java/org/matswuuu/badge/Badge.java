@@ -25,14 +25,14 @@ public class Badge extends CarvedRectangle {
     HorizontalLayout layout = new HorizontalLayout(10)
             .setPos(new V3(20, 20))
             .setOriginAndAlign(Relative.LEFT);
-    double[] requirementValues;
+    long[] requirementValues;
 
     @NonFinal
     int current;
     @NonFinal
     Quest.State state = Quest.State.IN_PROGRESS;
 
-    public Badge(String name, String localizedName, int current, double[] requirementValues,
+    public Badge(String name, String localizedName, int current, long[] requirementValues,
                  String buff, double[] buffValues) {
         super(5, 2);
         this.current = current;

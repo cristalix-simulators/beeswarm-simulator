@@ -77,7 +77,6 @@ public class SprinklerManager implements InitializableManager {
                 val layers = sprinkler.get(index);
                 for (val l : layers) {
                     if (V3.playerPos.squaredDistance(l) > 256) continue;
-
                     particleSystem.spawnParticles(particle, new CubeParticleZone(new V3(1, 0.3, 1)), l.clone().add(0, 0.5, 0), 3);
                 }
 

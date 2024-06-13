@@ -1,8 +1,8 @@
 [
   {
     "name": "pouch",
-    "localizedName": "beeswarm.item.shopitem.armor.bag.pouch.localizedname",
-    "description": "маленький мешочек",
+    "localizedName": "beeswarm.item.shopitem.armor.pouch.localizedname",
+    "description": "beeswarm.item.shopitem.armor.pouch.description",
     "part": "BAG",
     "shop": "noobshop",
     "price": 0,
@@ -10,8 +10,8 @@
   },
   {
     "name": "jar",
-    "localizedName": "beeswarm.item.shopitem.armor.bag.jar.localizedname",
-    "description": "прочная пластиковая банка. Вмещает в два раза больше, чем мешочек",
+    "localizedName": "beeswarm.item.shopitem.armor.jar.localizedname",
+    "description": "beeswarm.item.shopitem.armor.jar.description",
     "part": "BAG",
     "shop": "noobshop",
     "price": 650,
@@ -19,8 +19,8 @@
   },
   {
     "name": "backpack",
-    "localizedName": "beeswarm.item.shopitem.armor.bag.backpack.localizedname",
-    "description": "тяжелый рюкзак",
+    "localizedName": "beeswarm.item.shopitem.armor.backpack.localizedname",
+    "description": "beeswarm.item.shopitem.armor.backpack.description",
     "part": "BAG",
     "shop": "noobshop",
     "price": 5500,
@@ -28,8 +28,8 @@
   },
   {
     "name": "canister",
-    "localizedName": "beeswarm.item.shopitem.armor.bag.canister.localizedname",
-    "description": "высокотехнологичный контейнер, повышающий скорость конвертации",
+    "localizedName": "beeswarm.item.shopitem.armor.canister.localizedname",
+    "description": "beeswarm.item.shopitem.armor.canister.description",
     "part": "BAG",
     "shop": "noobshop",
     "price": 14000,
@@ -40,8 +40,8 @@
   },
   {
     "name": "megajug",
-    "localizedName": "beeswarm.item.shopitem.armor.bag.megajug.localizedname",
-    "description": "beeswarm.item.shopitem.armor.bag.megajug.description",
+    "localizedName": "beeswarm.item.shopitem.armor.megajug.localizedname",
+    "description": "beeswarm.item.shopitem.armor.megajug.description",
     "part": "BAG",
     "shop": "proshop",
     "price": 50000,
@@ -52,8 +52,8 @@
   },
   {
     "name": "compressor",
-    "localizedName": "beeswarm.item.shopitem.armor.bag.compressor.localizedname",
-    "description": "beeswarm.item.shopitem.armor.bag.compressor.description",
+    "localizedName": "beeswarm.item.shopitem.armor.compressor.localizedname",
+    "description": "beeswarm.item.shopitem.armor.compressor.description",
     "part": "BAG",
     "shop": "proshop",
     "price": 160000,
@@ -64,8 +64,8 @@
   },
   {
     "name": "elitebarrel",
-    "localizedName": "beeswarm.item.shopitem.armor.bag.elitebarrel.localizedname",
-    "description": "beeswarm.item.shopitem.armor.bag.elitebarrel.description",
+    "localizedName": "beeswarm.item.shopitem.armor.elitebarrel.localizedname",
+    "description": "beeswarm.item.shopitem.armor.elitebarrel.description",
     "part": "BAG",
     "shop": "proshop",
     "price": 650000,
@@ -76,8 +76,8 @@
   },
   {
     "name": "portohive",
-    "localizedName": "beeswarm.item.shopitem.armor.bag.elitebarrel.localizedname",
-    "description": "beeswarm.item.shopitem.armor.bag.elitebarrel.description",
+    "localizedName": "beeswarm.item.shopitem.armor.portohive.localizedname",
+    "description": "beeswarm.item.shopitem.armor.portohive.description",
     "part": "BAG",
     "shop": "proshop",
     "price": 1250000,
@@ -89,8 +89,8 @@
   },
   {
     "name": "porcelainportohive",
-    "localizedName": "beeswarm.item.shopitem.armor.bag.porcelainportohive.localizedname",
-    "description": "beeswarm.item.shopitem.armor.bag.porcelainportohive.description",
+    "localizedName": "beeswarm.item.shopitem.armor.porcelainportohive.localizedname",
+    "description": "beeswarm.item.shopitem.armor.porcelainportohive.description",
     "part": "BAG",
     "shop": "topshop",
     "price": 250000000,
@@ -105,8 +105,8 @@
   },
   {
     "name": "redportohive",
-    "localizedName": "beeswarm.item.shopitem.armor.bag.redportohive.localizedname",
-    "description": "beeswarm.item.shopitem.armor.bag.redportohive.description",
+    "localizedName": "beeswarm.item.shopitem.armor.redportohive.localizedname",
+    "description": "beeswarm.item.shopitem.armor.redportohive.description",
     "part": "BAG",
     "shop": "redshop",
     "price": 12500000,
@@ -119,8 +119,8 @@
   },
   {
     "name": "blueportohive",
-    "localizedName": "beeswarm.item.shopitem.armor.bag.blueportohive.localizedname",
-    "description": "beeswarm.item.shopitem.armor.bag.blueportohive.description",
+    "localizedName": "beeswarm.item.shopitem.armor.blueportohive.localizedname",
+    "description": "beeswarm.item.shopitem.armor.blueportohive.description",
     "part": "BAG",
     "shop": "blueshop",
     "price": 12500000,
@@ -131,12 +131,10 @@
       "BLUE_POLLEN": 0.1
     }
   },
-
-
   {
     "name": "beltpocket",
-    "localizedName": "beeswarm.item.shopitem.armor.belt.beltpocket.localizedname",
-    "description": "крепится к талии, чтобы увеличить размер контейнера",
+    "localizedName": "beeswarm.item.shopitem.armor.beltpocket.localizedname",
+    "description": "beeswarm.item.shopitem.armor.beltpocket.description",
     "part": "BELT",
     "shop": "noobshop",
     "price": 14000,
@@ -151,8 +149,8 @@
   },
   {
     "name": "beltbag",
-    "localizedName": "beeswarm.item.shopitem.armor.belt.beltbag.localizedname",
-    "description": "beeswarm.item.shopitem.armor.belt.beltbag.description",
+    "localizedName": "beeswarm.item.shopitem.armor.beltbag.localizedname",
+    "description": "beeswarm.item.shopitem.armor.beltbag.description",
     "part": "BELT",
     "shop": "proshop",
     "price": 440000,
@@ -169,8 +167,8 @@
   },
   {
     "name": "mondobeltbag",
-    "localizedName": "beeswarm.item.shopitem.armor.belt.mondobeltbag.localizedname",
-    "description": "beeswarm.item.shopitem.armor.belt.mondobeltbag.description",
+    "localizedName": "beeswarm.item.shopitem.armor.mondobeltbag.localizedname",
+    "description": "beeswarm.item.shopitem.armor.mondobeltbag.description",
     "part": "BELT",
     "shop": "topshop",
     "price": 12400000,
@@ -187,8 +185,8 @@
   },
   {
     "name": "honeycombelt",
-    "localizedName": "beeswarm.item.shopitem.armor.belt.honeycombelt.localizedname",
-    "description": "beeswarm.item.shopitem.armor.belt.honeycombelt.description",
+    "localizedName": "beeswarm.item.shopitem.armor.honeycombelt.localizedname",
+    "description": "beeswarm.item.shopitem.armor.honeycombelt.description",
     "part": "BELT",
     "shop": "badgeshop",
     "price": 75000000,
@@ -205,13 +203,10 @@
       "glue": 50
     }
   },
-
-
-
   {
     "name": "basicboots",
-    "localizedName": "beeswarm.item.shopitem.armor.boots.basicboots.localizedname",
-    "description": "",
+    "localizedName": "beeswarm.item.shopitem.armor.basicboots.localizedname",
+    "description": "beeswarm.item.shopitem.armor.basicboots.description",
     "part": "BOOTS",
     "shop": "noobshop",
     "price": 4400,
@@ -227,8 +222,8 @@
   },
   {
     "name": "hikingboots",
-    "localizedName": "beeswarm.item.shopitem.armor.boots.hikingboots.localizedname",
-    "description": "beeswarm.item.shopitem.armor.boots.hikingboots.description",
+    "localizedName": "beeswarm.item.shopitem.armor.hikingboots.localizedname",
+    "description": "beeswarm.item.shopitem.armor.hikingboots.description",
     "part": "BOOTS",
     "shop": "proshop",
     "price": 2200000,
@@ -244,8 +239,8 @@
   },
   {
     "name": "beekeepersboots",
-    "localizedName": "beeswarm.item.shopitem.armor.boots.beekeepersboots.localizedname",
-    "description": "beeswarm.item.shopitem.armor.boots.beekeepersboots.description",
+    "localizedName": "beeswarm.item.shopitem.armor.beekeepersboots.localizedname",
+    "description": "beeswarm.item.shopitem.armor.beekeepersboots.description",
     "part": "BOOTS",
     "shop": "topshop",
     "price": 15000000,
@@ -263,8 +258,8 @@
   },
   {
     "name": "gummyboots",
-    "localizedName": "beeswarm.item.shopitem.armor.boots.gummyboots.localizedname",
-    "description": "beeswarm.item.shopitem.armor.boots.gummyboots.description",
+    "localizedName": "beeswarm.item.shopitem.armor.gummyboots.localizedname",
+    "description": "beeswarm.item.shopitem.armor.gummyboots.description",
     "part": "BOOTS",
     "shop": "gummyshop",
     "price": 100000000000,
@@ -283,13 +278,10 @@
       "blue_extract": 250
     }
   },
-
-
-
   {
     "name": "helmet",
-    "localizedName": "beeswarm.item.shopitem.armor.hat.helmet.localizedname",
-    "description": "каска, дающая дополнительную пыльцу и помогающая предотвратить травмы головы",
+    "localizedName": "beeswarm.item.shopitem.armor.helmet.localizedname",
+    "description": "beeswarm.item.shopitem.armor.helmet.description",
     "part": "HAT",
     "shop": "noobshop",
     "price": 30000,
@@ -297,8 +289,8 @@
   },
   {
     "name": "ocelothat",
-    "localizedName": "beeswarm.item.shopitem.armor.hat.ocelothat.localizedname",
-    "description": "beeswarm.item.shopitem.armor.hat.ocelothat.description",
+    "localizedName": "beeswarm.item.shopitem.armor.ocelothat.localizedname",
+    "description": "beeswarm.item.shopitem.armor.ocelothat.description",
     "part": "HAT",
     "shop": "proshop",
     "price": 2500000,
@@ -316,8 +308,8 @@
   },
   {
     "name": "beekeepersmask",
-    "localizedName": "beeswarm.item.shopitem.armor.hat.beekeepersmask.localizedname",
-    "description": "beeswarm.item.shopitem.armor.hat.beekeepersmask.description",
+    "localizedName": "beeswarm.item.shopitem.armor.beekeepersmask.localizedname",
+    "description": "beeswarm.item.shopitem.armor.beekeepersmask.description",
     "part": "HAT",
     "shop": "topshop",
     "price": 20000000,
@@ -336,8 +328,8 @@
   },
   {
     "name": "honeymask",
-    "localizedName": "beeswarm.item.shopitem.armor.hat.honeymask.localizedname",
-    "description": "beeswarm.item.shopitem.armor.hat.honeymask.description",
+    "localizedName": "beeswarm.item.shopitem.armor.honeymask.localizedname",
+    "description": "beeswarm.item.shopitem.armor.honeymask.description",
     "part": "HAT",
     "shop": "badgeshop",
     "price": 100000000,
@@ -358,8 +350,8 @@
   },
   {
     "name": "firemask",
-    "localizedName": "beeswarm.item.shopitem.armor.hat.firemask.localizedname",
-    "description": "beeswarm.item.shopitem.armor.hat.firemask.description",
+    "localizedName": "beeswarm.item.shopitem.armor.firemask.localizedname",
+    "description": "beeswarm.item.shopitem.armor.firemask.description",
     "part": "HAT",
     "shop": "redshop",
     "price": 100000000,
@@ -380,8 +372,8 @@
   },
   {
     "name": "bubblemask",
-    "localizedName": "beeswarm.item.shopitem.armor.hat.bubblemask.localizedname",
-    "description": "beeswarm.item.shopitem.armor.hat.bubblemask.description",
+    "localizedName": "beeswarm.item.shopitem.armor.bubblemask.localizedname",
+    "description": "beeswarm.item.shopitem.armor.bubblemask.description",
     "part": "HAT",
     "shop": "blueshop",
     "price": 100000000,
@@ -402,8 +394,8 @@
   },
   {
     "name": "demonmask",
-    "localizedName": "beeswarm.item.shopitem.armor.hat.demonmask.localizedname",
-    "description": "beeswarm.item.shopitem.armor.hat.demonmask.description",
+    "localizedName": "beeswarm.item.shopitem.armor.demonmask.localizedname",
+    "description": "beeswarm.item.shopitem.armor.demonmask.description",
     "part": "HAT",
     "shop": "redshop",
     "price": 5000000000,
@@ -427,8 +419,8 @@
   },
   {
     "name": "diamondmask",
-    "localizedName": "beeswarm.item.shopitem.armor.hat.diamondmask.localizedname",
-    "description": "beeswarm.item.shopitem.armor.hat.diamondmask.description",
+    "localizedName": "beeswarm.item.shopitem.armor.diamondmask.localizedname",
+    "description": "beeswarm.item.shopitem.armor.diamondmask.description",
     "part": "HAT",
     "shop": "blueshop",
     "price": 5000000000,
@@ -451,8 +443,8 @@
   },
   {
     "name": "gummymask",
-    "localizedName": "beeswarm.item.shopitem.armor.hat.gummymask.localizedname",
-    "description": "beeswarm.item.shopitem.armor.hat.gummymask.description",
+    "localizedName": "beeswarm.item.shopitem.armor.gummymask.localizedname",
+    "description": "beeswarm.item.shopitem.armor.gummymask.description",
     "part": "HAT",
     "shop": "gummyshop",
     "price": 5000000000,

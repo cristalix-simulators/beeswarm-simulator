@@ -1,23 +1,19 @@
 [
   {
     "name": "noobshop",
-    "localizedName": "beeswarm.shop.noobshop.localizedname",
-    "uuid": "b05e4b16-2b9c-11ee-8a22-a620890c036c"
+    "localizedName": "beeswarm.shop.noobshop.localizedname"
   },
   {
     "name": "proshop",
-    "localizedName": "beeswarm.shop.proshop.localizedname",
-    "uuid": "b05e4b16-2b9c-11ee-8a22-a620890c036c"
+    "localizedName": "beeswarm.shop.proshop.localizedname"
   },
   {
     "name": "topshop",
-    "localizedName": "beeswarm.shop.topshop.localizedname",
-    "uuid": "b05e4b16-2b9c-11ee-8a22-a620890c036c"
+    "localizedName": "beeswarm.shop.topshop.localizedname"
   },
   {
     "name": "ticketshop",
     "localizedName": "beeswarm.shop.ticketshop.localizedname",
-    "uuid": "b05e4b16-2b9c-11ee-8a22-a620890c036c",
     "items": [
       {
         "name": "certain_egg_festive",
@@ -51,22 +47,18 @@
   },
   {
     "name": "redshop",
-    "localizedName": "beeswarm.shop.redshop.localizedname",
-    "uuid": "b05e4b16-2b9c-11ee-8a22-a620890c036c"
+    "localizedName": "beeswarm.shop.redshop.localizedname"
   },
   {
     "name": "blueshop",
-    "localizedName": "beeswarm.shop.blueshop.localizedname",
-    "uuid": "b05e4b16-2b9c-11ee-8a22-a620890c036c"
+    "localizedName": "beeswarm.shop.blueshop.localizedname"
   },
   {
     "name": "sprinklershop",
-    "localizedName": "beeswarm.shop.sprinklershop.localizedname",
-    "uuid": "b05e4b16-2b9c-11ee-8a22-a620890c036c"
+    "localizedName": "beeswarm.shop.sprinklershop.localizedname"
   },
   {
     "name": "gummyshop",
-    "localizedName": "beeswarm.shop.gummyshop.localizedname",
-    "uuid": "b05e4b16-2b9c-11ee-8a22-a620890c036c"
+    "localizedName": "beeswarm.shop.gummyshop.localizedname"
   }
 ]

@@ -128,7 +128,7 @@ public final class SlotManager implements InitializableManager {
         if (item instanceof Treat treat) {
             beeManager.feed(user, bee, treat, amount);
             userManager.complete(user, Quest.Requirement.FEED_TREAT_TO_BEE,
-                    Map.of(itemName, (double) amount));
+                    Map.of(itemName, (long) amount));
         } else if (item instanceof Egg egg) {
             if (bee == null) eggManager.hatch(egg, user, index);
             else eggManager.transform(egg, user, index, bee);
@@ -137,7 +137,7 @@ public final class SlotManager implements InitializableManager {
             else certainEggManager.transform(egg, user, index, bee);
         } else if (item instanceof Jelly jelly) {
             userManager.complete(user, Quest.Requirement.FEED_TREAT_TO_BEE,
-                    Map.of(itemName, (double) amount));
+                    Map.of(itemName, (long) amount));
 
             val requireRarity = data.readBoolean();
             val rarityRequired = switch (data.readInt()) {

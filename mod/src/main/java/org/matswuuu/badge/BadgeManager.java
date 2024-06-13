@@ -33,7 +33,7 @@ public class BadgeManager implements InitializableManager {
             val name = data.readString();
             val localizedName = data.readString();
             val current = data.readInt();
-            val requirementValues = data.readDoubleArray();
+            val requirementValues = data.readLongArray();
             val buff = data.readString();
             val buffValues = data.readDoubleArray();
 

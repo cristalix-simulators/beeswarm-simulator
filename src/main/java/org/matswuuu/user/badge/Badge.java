@@ -13,14 +13,14 @@ import java.util.Map;
 public class Badge extends AbstractQuest {
 
     BadgeType type;
-    double[] requirementValues;
+    long[] requirementValues;
     Stats buff;
     double[] buffValues;
 
     public Badge(String name, String localizedName,
-                 Map<Quest.Requirement, Map<String, Double>> allRequirements,
-                 BadgeType type, double[] requirementValues, Stats buff,
-                 double[] buffValues, double completed) {
+                 Map<Quest.Requirement, Map<String, Long>> allRequirements,
+                 BadgeType type, long[] requirementValues, Stats buff,
+                 double[] buffValues, long completed) {
         super(name, localizedName, allRequirements);
         this.type = type;
         this.requirementValues = requirementValues;

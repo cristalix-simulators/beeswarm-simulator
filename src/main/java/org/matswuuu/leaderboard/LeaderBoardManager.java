@@ -96,10 +96,11 @@ public final class LeaderBoardManager extends BukkitRunnable implements Initiali
                         val futures = new ArrayList<CompletableFuture<Void>>();
                         for (val document : result) {
                             val uuid = UUID.fromString(document.get("id").toString());
-                            val amount = (double) document.get(key);
+                            val amount = document.get(key);
+                            if (amount == null) continue;
 
                             val future = permissionService.getPermissionContext(uuid).thenAccept(context ->
-                                    content.put(context.toDisplayName(), amount));
+                                    content.put(context.toDisplayName(), (double) amount));
                             futures.add(future);
                         }
 
