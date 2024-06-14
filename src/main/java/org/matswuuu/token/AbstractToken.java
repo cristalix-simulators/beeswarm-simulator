@@ -13,7 +13,7 @@ import java.util.concurrent.TimeUnit;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
-public abstract class AbstractToken {
+public abstract class AbstractToken extends WorldObject {
 
     UUID uuid = UUID.randomUUID();
     long expireAfter;

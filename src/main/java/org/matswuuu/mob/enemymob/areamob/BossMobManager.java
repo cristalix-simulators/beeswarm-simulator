@@ -83,6 +83,7 @@ public final class BossMobManager implements InitializableManager, MobDeserializ
         val honeyReward = jsonObject.get("honeyReward").getAsInt();
         val battlePoints = jsonObject.get("battlePointsReward").getAsInt();
         val itemReward = enemyMobManager.getItemReward(jsonObject.get("itemReward"));
+        val scale = jsonObject.get("scale").getAsDouble();
 
         Pair<WorldData, Box> pair = worldManager.getZoneAndWorld(name);
         val world = pair.getFirst().getWorld();
@@ -108,7 +109,7 @@ public final class BossMobManager implements InitializableManager, MobDeserializ
 
         return new BossMob(name, localizedName, description, health, damage, speed,
                 width, height, battlePoints, respawnCooldown, honeyReward, itemReward,
-                saveHealth, area, amulets);
+                saveHealth, area, amulets, scale);
     }
 
 }

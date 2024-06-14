@@ -30,7 +30,8 @@ public class FieldMobManager implements InitializableManager {
         val speed = data.readDouble();
         val width = data.readFloat();
         val height = data.readFloat();
-        val mob = new FieldMobEntity(uuid, speed, texture, width, height, new V3(x, y, z), maxHealth);
+        val scale = data.readDouble();
+        val mob = new FieldMobEntity(uuid, speed, texture, width, height, new V3(x, y, z), maxHealth, scale);
 
         enemyMobManager.addEntity(mob);
     }

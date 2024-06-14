@@ -39,7 +39,6 @@ public class TextureUtil {
             minecraft.execute(() ->
                     renderEngine.loadTexture(ResourceLocation.of(name), texture));
         });
-
     }
 
     @SneakyThrows

@@ -32,6 +32,24 @@ public class AxisAlignedBB {
         this.maxZ = Math.max(minZ, maxZ);
     }
 
+
+    public AxisAlignedBB(World world, double[] pos1, double[] pos2) {
+        this.world = world;
+
+        var minX = pos1[0];
+        var minY = pos1[1];
+        var minZ = pos1[2];
+        var maxX = pos2[0];
+        var maxY = pos2[1];
+        var maxZ = pos2[2];
+        this.minX = Math.min(minX, maxX);
+        this.minY = Math.min(minY, maxY);
+        this.minZ = Math.min(minZ, maxZ);
+        this.maxX = Math.max(minX, maxX);
+        this.maxY = Math.max(minY, maxY);
+        this.maxZ = Math.max(minZ, maxZ);
+    }
+
     public AxisAlignedBB(World world, V3 min, V3 max) {
         this(world, min.getX(), min.getY(), min.getZ(), max.getX(), max.getY(), max.getZ());
     }

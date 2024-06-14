@@ -12,6 +12,7 @@ import org.matswuuu.event.mob.UserEnemyMobSpawnEvent;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.event.mob.UserIntersectEntityBBEvent;
 import org.matswuuu.mob.enemymob.areamob.AreaMob;
+import org.matswuuu.user.Stats;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.annotations.RepeatingTask;
@@ -60,7 +61,9 @@ public class MobManager extends BukkitRunnable implements InitializableManager {
 
                     new UserEnemyMobSpawnEvent(user, areaMob, x, pLoc.getBlockY(), z).callEvent();
                     areaMob.setAlive(true);
-                    areaMob.setTimeCreated(System.currentTimeMillis());
+
+                    val respawnTime = user.getStats().get(Stats.MOB_RESPAWN_TIME) - 1;
+                    areaMob.setTimeCreated((long) (current - current * respawnTime));
                 }
             }
         }

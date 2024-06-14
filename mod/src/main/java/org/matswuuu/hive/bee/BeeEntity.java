@@ -75,7 +75,7 @@ public final class BeeEntity extends AbstractEntity {
         if (bb.intersects(beeBb)) return;
 
         val loc = getEntityV3();
-        val currentSpeed = speed + 0.005 * loc.squaredDistance(targetV3) / 100;
+        val currentSpeed = speed + 0.01 * loc.squaredDistance(targetV3) / 100;
 
         val vector = loc.clone().subtract(targetV3).normalize().multiply(-currentSpeed).add(loc);
         entity.teleport(vector.getX(), vector.getY(), vector.getZ());

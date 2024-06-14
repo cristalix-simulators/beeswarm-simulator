@@ -17,9 +17,9 @@ public class BadgeScreen extends GuiScreen {
 
     public static final int key = Keyboard.KEY_3;
 
-    AbstractElement bgRectangle;
+    CarvedRectangle bgRectangle;
 
-    public BadgeScreen(AbstractElement flex) {
+    public BadgeScreen(Flex flex) {
         val label = new Text("beeswarm.badges.screen.badges")
                 .setPos(new V3(0, -30))
                 .setOriginAndAlign(Relative.TOP_LEFT);

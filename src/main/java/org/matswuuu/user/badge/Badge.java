@@ -30,6 +30,8 @@ public class Badge extends AbstractQuest {
         val entry = allCompleted.values().stream().toList().getFirst()
                 .entrySet().stream().toList().getFirst();
         entry.setValue(completed);
+
+        updateState();
     }
 
     public double getCompleted() {

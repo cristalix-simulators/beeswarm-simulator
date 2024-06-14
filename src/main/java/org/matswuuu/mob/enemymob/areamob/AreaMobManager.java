@@ -51,7 +51,8 @@ public class AreaMobManager implements Manager {
         enemyMobManager.addTargetMob(user, mob);
 
         var name = mob.getName();
-        name = name.substring(0, name.length() - 2);
+        if (name.contains("%"))
+            name = name.substring(0, name.length() - 2);
 
         new AdvancedModTransfer()
                 .writeUUID(mob.getUuid())
@@ -63,6 +64,7 @@ public class AreaMobManager implements Manager {
                 .writeDouble(mob.getSpeed())
                 .writeFloat(mob.getWidth())
                 .writeFloat(mob.getHeight())
+                .writeDouble(mob.getScale())
                 .send("bss:create_field_mob", user);
     }
 

@@ -34,7 +34,6 @@ public class Badge extends CarvedRectangle {
 
     public Badge(String name, String localizedName, int current, long[] requirementValues,
                  String buff, double[] buffValues) {
-        super(5, 2);
         this.current = current;
         this.requirementValues = requirementValues;
 
@@ -76,10 +75,9 @@ public class Badge extends CarvedRectangle {
     }
 
     private CarvedRectangle createBuffRectangle(double value) {
-        val text = new Text(String.valueOf(value))
-                .setOriginAndAlign(Relative.CENTER);
+        val text = new Text((int) (value * 100) + "%").setOriginAndAlign(Relative.CENTER);
 
-        return new CarvedRectangle(3, 2)
+        return new CarvedRectangle()
                 .setSize(new V3(65, 30))
                 .addChild(text);
     }

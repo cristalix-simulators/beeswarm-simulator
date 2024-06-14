@@ -12,7 +12,7 @@ import java.util.UUID;
 public class RogueViciousBee extends EventMob {
 
     public RogueViciousBee(int health, AxisAlignedBB area, Field field) {
-        super("vicious_bee", "beeswarm.rogueviciousbee.localizedName", "", health, 15, 0.015, 2, 2, 500, area, field);
+        super("rogueviciousbee", "beeswarm.rogueviciousbee.localizedName", "", health, 15, 0.015, 2, 2, 500, area, field);
     }
 
     @Override

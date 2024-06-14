@@ -16,11 +16,13 @@ import java.util.UUID;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class FieldMobEntity extends AreaMob {
 
+    final double scale;
     V3 randomLocation = new V3(getRandomValue(), 0, getRandomValue());
 
     public FieldMobEntity(UUID uuid, double speed, ItemStack texture, float width, float height,
-                          V3 spawnLoc, int maxHealth) {
+                          V3 spawnLoc, int maxHealth, double scale) {
         super(uuid, null, speed, texture, width, height, spawnLoc, maxHealth);
+        this.scale = scale;
 
         onEntityMove(e -> move());
     }
@@ -28,7 +30,7 @@ public class FieldMobEntity extends AreaMob {
     @Override
     public void createEntity() {
         super.createEntity();
-        entity.scale(1.2, 1.2, 1.2);
+        entity.scale(scale, scale, scale);
     }
 
     public void move() {

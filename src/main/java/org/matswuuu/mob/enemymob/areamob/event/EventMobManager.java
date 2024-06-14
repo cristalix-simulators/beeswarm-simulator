@@ -81,12 +81,9 @@ public class EventMobManager implements Manager {
 
         val mid = fieldManager.getMid(mob.getField());
 
-        var name = mob.getName();
-        name = name.substring(0, name.length() - 2);
-
         new AdvancedModTransfer()
                 .writeUUID(mob.getUuid())
-                .writeItem(Utils.getTexturedEntityItemStack(name))
+                .writeItem(Utils.getTexturedEntityItemStack(mob.getName()))
                 .writeInt(mob.getMaxHealth())
                 .writeDouble(mob.getSpeed())
                 .writeFloat(mob.getWidth())

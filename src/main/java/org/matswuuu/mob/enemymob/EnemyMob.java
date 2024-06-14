@@ -19,6 +19,7 @@ public abstract class EnemyMob extends AbstractMob {
     int honeyReward;
     ProbabilityMap<ItemReward> itemReward;
     boolean saveHealth;
+    double scale;
 
     @NonFinal
     int health;
@@ -29,7 +30,7 @@ public abstract class EnemyMob extends AbstractMob {
 
     public EnemyMob(String name, String localizedName, String description, int maxHealth, int damage,
                     double speed, float width, float height, int battlePoints, int respawnCooldown,
-                    int honeyReward, ProbabilityMap<ItemReward> itemReward, boolean saveHealth) {
+                    int honeyReward, ProbabilityMap<ItemReward> itemReward, boolean saveHealth, double scale) {
         super(name, localizedName, description, speed, width, height);
         this.maxHealth = maxHealth;
         this.health = maxHealth;
@@ -39,6 +40,7 @@ public abstract class EnemyMob extends AbstractMob {
         this.honeyReward = honeyReward;
         this.itemReward = itemReward;
         this.saveHealth = saveHealth;
+        this.scale = scale;
     }
 
     public void restore() {

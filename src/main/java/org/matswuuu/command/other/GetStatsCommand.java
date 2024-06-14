@@ -21,7 +21,7 @@ public class GetStatsCommand extends AbstractUserCommand {
 
     @Inject
     public GetStatsCommand(CommandHandler handler) {
-        super("stats", 30, TimeUnit.SECONDS, handler);
+        super("stats", 15, TimeUnit.SECONDS, handler);
     }
 
     @Override

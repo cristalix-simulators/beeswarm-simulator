@@ -12,7 +12,7 @@ import java.lang.reflect.Type;
 public class Lawnmower extends EnemyMob {
 
     public Lawnmower(String name,  int damage, double speed, float width, float height) {
-        super(name, "", "", 0, damage, speed, width, height, 0, 0, 0, null, false);
+        super(name, "", "", 0, damage, speed, width, height, 0, 0, 0, null, false, 1);
     }
 
     @GsonSerializer

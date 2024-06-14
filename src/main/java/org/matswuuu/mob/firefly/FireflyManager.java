@@ -5,6 +5,7 @@ import com.google.inject.Singleton;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import lombok.extern.slf4j.Slf4j;
 import lombok.val;
 import net.minecraft.server.v1_12_R1.NBTTagCompound;
 import org.bukkit.Material;
@@ -25,6 +26,7 @@ import ru.cristalix.wada.util.ModTransfer;
 
 import java.util.*;
 
+@Slf4j
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
@@ -61,16 +63,9 @@ public class FireflyManager implements InitializableManager {
         currentField = fieldManager.getField(
                 fields[random.nextInt(fields.length)]);
 
-        val nbt = new NBTTagCompound();
-        nbt.setString("beeswarm", "firefly");
-        val texture = ItemModifier
-                .modifier(new ItemStack(Material.CLAY_BALL))
-                .nbt(nbt)
-                .get();
-
         val outData = new ModTransfer()
                 .writeString(currentField.getWorld())
-                .writeItem(texture);
+                .writeItem(Utils.getTexturedEntityItemStack("bee/firefly"));
 
         for (int i = 0; i < amount; i++) {
             val uuid = UUID.randomUUID();
@@ -95,7 +90,12 @@ public class FireflyManager implements InitializableManager {
         val random = new Random();
         val itemEntry = new ArrayList<>(itemReward.entrySet())
                 .get(random.nextInt(itemReward.size()));
-        userRepository.changeItemAmount(user, itemManager.getItem(itemEntry.getKey()), itemEntry.getValue());
+        val item = itemEntry.getKey();
+        val amount = itemEntry.getValue();
+        userRepository.changeItemAmount(user, item, amount);
+
+        log.info("{}({}) collected firefly {}:{}",
+                user.getPlayer().getName(), user.getUuid(), item, amount);
 
         val mid = fieldManager.getMid(currentField).getBlock();
         val radius = (int) Math.sqrt(currentField.getArea().size());

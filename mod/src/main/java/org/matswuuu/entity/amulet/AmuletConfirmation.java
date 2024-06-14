@@ -62,6 +62,8 @@ public class AmuletConfirmation extends GuiScreen {
 
     @Override
     public void close() {
+        if (Animation.hasAnimation(container, "close")) return;
+
         val clip = Animation.play(container, "close", 0.15, (e, progress) -> {
             val alpha = 1 - progress;
             val scale = 1 - 0.3 * progress;

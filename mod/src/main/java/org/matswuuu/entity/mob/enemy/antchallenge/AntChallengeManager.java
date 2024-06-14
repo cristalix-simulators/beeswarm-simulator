@@ -25,7 +25,6 @@ public class AntChallengeManager implements InitializableManager {
     final EntityManager entityManager;
     final EnemyMobManager enemyMobManager;
 
-    AxisAlignedBB aabb;
     long timeStarted;
     int round;
     int score;
@@ -35,7 +34,6 @@ public class AntChallengeManager implements InitializableManager {
 
     @Override
     public void initialize() {
-        AdvancedModTransfer.registerChannel("bss:ant_field_load", this::loadField);
         AdvancedModTransfer.registerChannel("bss:ant_start", data -> start());
         AdvancedModTransfer.registerChannel("bss:ant_new_round", this::startNewRound);
         AdvancedModTransfer.registerChannel("bss:ant_update", data -> collected = data.readLong());
@@ -46,16 +44,6 @@ public class AntChallengeManager implements InitializableManager {
     private void removeMob(Ant mob) {
         enemyMobManager.removeEntity(mob);
         ants.remove(mob);
-    }
-
-    private void loadField(AdvancedModTransfer data) {
-        val x1 = data.readDouble();
-        val z1 = data.readDouble();
-        val x2 = data.readDouble();
-        val z2 = data.readDouble();
-        val y = data.readDouble();
-
-        aabb = AxisAlignedBB.of(x1, y, z1, x2, y + 15, z2);
     }
 
     private void start() {
@@ -70,13 +58,6 @@ public class AntChallengeManager implements InitializableManager {
     }
 
     private void update() {
-        val pAabb = Enginex.getPlayer().getEntityBoundingBox();
-        if (!aabb.intersects(pAabb)) {
-            end();
-            new AdvancedModTransfer().send("bss:ant_end");
-            return;
-        }
-
         val duration = 60 * 5;
         val timeLeft = duration - (System.currentTimeMillis() - timeStarted) / 1_000;
         val minutes = (int) timeLeft / 60;

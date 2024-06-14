@@ -80,7 +80,7 @@ public final class AmuletManager implements InitializableManager {
 
     private String[] getBuffsArray(Amulet amulet) {
         return amulet.getBuffs().entrySet().stream()
-                .map(e -> I18n.of(e.getKey().getName(), e.getValue()))
+                .map(e -> I18n.of(e.getKey().getName(), (int) (e.getValue() * 100), "%"))
                 .toArray(String[]::new);
     }
 

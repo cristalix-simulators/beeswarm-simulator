@@ -11,7 +11,7 @@
     "global": false,
     "buff": "WHITE_POLLEN",
     "emoji": "\uE3C7",
-    "hours": 3
+    "hours": 1
   },
   {
     "name": "red_global_boost",
@@ -25,7 +25,7 @@
     "global": false,
     "buff": "RED_POLLEN",
     "emoji": "\uE3C9",
-    "hours": 3
+    "hours": 1
   },
   {
     "name": "blue_global_boost",
@@ -39,6 +39,6 @@
     "global": false,
     "buff": "BLUE_POLLEN",
     "emoji": "\uE1B8",
-    "hours": 3
+    "hours": 1
   }
 ]

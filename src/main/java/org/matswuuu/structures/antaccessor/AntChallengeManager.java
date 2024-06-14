@@ -22,6 +22,7 @@ import org.matswuuu.item.amulet.AmuletManager;
 import org.matswuuu.mob.enemymob.EnemyMobManager;
 import org.matswuuu.mob.enemymob.ant.Ant;
 import org.matswuuu.mob.enemymob.ant.Lawnmower;
+import org.matswuuu.utils.AxisAlignedBB;
 import org.matswuuu.world.WorldManager;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.AdvancedModTransfer;
@@ -32,10 +33,11 @@ import org.matswuuu.utils.annotations.RepeatingTask;
 import java.lang.reflect.Type;
 import java.util.*;
 
+@RepeatingTask(period = 20)
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public class AntChallengeManager implements InitializableManager, JsonDeserializer<Ant> {
+public class AntChallengeManager extends BukkitRunnable implements InitializableManager, JsonDeserializer<Ant> {
 
     Map<int[], int[]> doors = new HashMap<>();
     Map<Integer, Map<JsonObject, Integer>> antPerRound = new HashMap<>();
@@ -75,25 +77,26 @@ public class AntChallengeManager implements InitializableManager, JsonDeserializ
             doors.put(first, opposite);
         }
 
-        AdvancedModTransfer.registerUserChannel("bss:ant_end", (u, _) -> end(u));
         AdvancedModTransfer.registerUserChannel("bss:lawnmower_arrive", this::lawnmowerArrive);
     }
 
-    @EventHandler
-    public void onUserJoin(UserJoinEvent event) {
-        val user = event.getUser();
-        val field = fieldManager.getField("ant");
-        val aabb = field.getAabb();
-        val pos1 = aabb.getMin();
-        val pos2 = aabb.getMax();
+    @Override
+    public void run() {
+        val antField = fieldManager.getField("ant");
+        val aabb = antField.getAabb();
+        val area = new AxisAlignedBB(aabb.getMin(), aabb.getMax()).addMaxX(15);
 
-        new AdvancedModTransfer()
-                .writeDouble(pos1.getX())
-                .writeDouble(pos1.getZ())
-                .writeDouble(pos2.getX())
-                .writeDouble(pos2.getZ())
-                .writeDouble(pos1.getY())
-                .send("bss:ant_field_load", user);
+        for (val e : new HashMap<>(active).entrySet()) {
+            val player = Bukkit.getPlayer(e.getKey());
+            User user = player.getBungeePlayer();
+            val container = e.getValue();
+
+            if (!area.contains(player.getLocation()) || container.isEnded()) end(user);
+
+            new AdvancedModTransfer()
+                    .writeLong(container.getCollected())
+                    .send("bss:ant_update", player);
+        }
     }
 
     @EventHandler
@@ -142,6 +145,8 @@ public class AntChallengeManager implements InitializableManager, JsonDeserializ
     }
 
     private void end(User user) {
+        new AdvancedModTransfer().send("bss:ant_time_end", user);
+
         val container = active.remove(user.getUuid());
         worldManager.teleportToSpawn(user, "start");
 
@@ -210,7 +215,7 @@ public class AntChallengeManager implements InitializableManager, JsonDeserializ
 
         val user = event.getUser();
         val container = active.get(user.getUuid());
-        container.setScore(container.getScore() + 1);
+        if (container != null) container.setScore(container.getScore() + 1);
     }
 
     private void spawnLawnmower(User user) {
@@ -265,7 +270,7 @@ public class AntChallengeManager implements InitializableManager, JsonDeserializ
     }
 
     @EventHandler
-    public void onUserrQuit(UserQuitEvent event) {
+    public void onUserQuit(UserQuitEvent event) {
         val user = event.getUser();
         val uuid = user.getUuid();
 
@@ -285,30 +290,10 @@ public class AntChallengeManager implements InitializableManager, JsonDeserializ
         val speed = jsonObject.get("speed").getAsDouble();
         val width = jsonObject.get("width").getAsFloat();
         val height = jsonObject.get("height").getAsFloat();
+        val scale = jsonObject.get("scale").getAsDouble();
 
-        return new Ant(name, localizedName, description, maxHealth, damage, speed, width, height);
-    }
-
-    @RepeatingTask(period = 20)
-    public class AntUpdater extends BukkitRunnable {
-
-        @Override
-        public void run() {
-            for (val e : new HashMap<>(active).entrySet()) {
-                val player = Bukkit.getPlayer(e.getKey());
-                val container = e.getValue();
-
-                new AdvancedModTransfer()
-                        .writeLong(container.getCollected())
-                        .send("bss:ant_update", player);
-
-                if (container.isEnded()) {
-                    new AdvancedModTransfer().send("bss:ant_time_end", player);
-                    end(player.getBungeePlayer());
-                }
-            }
-        }
-
+        return new Ant(name, localizedName, description, maxHealth, damage,
+                speed, width, height, scale);
     }
 
 }
