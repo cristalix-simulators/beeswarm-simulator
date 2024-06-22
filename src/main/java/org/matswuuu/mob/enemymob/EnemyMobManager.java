@@ -26,7 +26,7 @@ import org.matswuuu.mob.enemymob.areamob.event.EventMob;
 import org.matswuuu.mob.enemymob.areamob.MobDeserializer;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.ProbabilityMap;
-import org.matswuuu.world.WorldManager;
+import org.matswuuu.world.WorldService;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.AdvancedModTransfer;
 import ru.cristalix.core.GlobalSerializers;
@@ -44,7 +44,7 @@ public class EnemyMobManager implements InitializableManager, JsonSerializer<Ene
     Map<UUID, EventMob> eventMobs = new HashMap<>();
     GuiceInjector guiceInjector;
     GsonManager gsonManager;
-    WorldManager worldManager;
+    WorldService worldService;
     UserRepository userRepository;
     ItemManager itemManager;
     FieldManager fieldManager;
@@ -147,7 +147,7 @@ public class EnemyMobManager implements InitializableManager, JsonSerializer<Ene
             User user = player.getBungeePlayer();
             user.setPollen(0);
 
-            worldManager.teleportToSpawn(player, "start");
+            worldService.teleportToSpawn(player, "start");
 
             val maxHealth = player.getAttribute(Attribute.GENERIC_MAX_HEALTH).getValue();
             player.setHealth(maxHealth);

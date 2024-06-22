@@ -10,7 +10,6 @@ import lombok.val;
 import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
 import org.bukkit.scheduler.BukkitRunnable;
-import org.matswuuu.event.user.UserJoinEvent;
 import org.matswuuu.event.user.UserQuitEvent;
 import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
@@ -23,7 +22,7 @@ import org.matswuuu.mob.enemymob.EnemyMobManager;
 import org.matswuuu.mob.enemymob.ant.Ant;
 import org.matswuuu.mob.enemymob.ant.Lawnmower;
 import org.matswuuu.utils.AxisAlignedBB;
-import org.matswuuu.world.WorldManager;
+import org.matswuuu.world.WorldService;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.GsonUtility;
@@ -44,7 +43,7 @@ public class AntChallengeManager extends BukkitRunnable implements Initializable
     NavigableMap<Integer, String> rewards = new TreeMap<>();
     Map<UUID, AntChallengeInfoContainer> active = new HashMap<>();
     GsonManager gsonManager;
-    WorldManager worldManager;
+    WorldService worldService;
     FieldManager fieldManager;
     EnemyMobManager enemyMobManager;
     AmuletManager amuletManager;
@@ -148,7 +147,7 @@ public class AntChallengeManager extends BukkitRunnable implements Initializable
         new AdvancedModTransfer().send("bss:ant_time_end", user);
 
         val container = active.remove(user.getUuid());
-        worldManager.teleportToSpawn(user, "start");
+        worldService.teleportToSpawn(user, "start");
 
         val score = container.getScore();
         val amulet = rewards.floorEntry(score).getValue();

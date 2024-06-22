@@ -22,7 +22,7 @@ import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.*;
 import org.matswuuu.world.WorldData;
 import org.matswuuu.utils.annotations.RepeatingTask;
-import org.matswuuu.world.WorldManager;
+import org.matswuuu.world.WorldService;
 import org.matswuuu.user.User;
 import ru.cristalix.core.build.models.Box;
 
@@ -37,7 +37,7 @@ public final class FieldManager implements InitializableManager, JsonDeserialize
     @Getter
     Map<String, Field> fields = new HashMap<>();
     GsonManager gsonManager;
-    WorldManager worldManager;
+    WorldService worldService;
     UserRepository userRepository;
 
     @Override
@@ -89,7 +89,7 @@ public final class FieldManager implements InitializableManager, JsonDeserialize
         val x = (pos1.getX() + pos2.getX()) / 2;
         val z = (pos1.getZ() + pos2.getZ()) / 2;
 
-        val world = worldManager.getWorldData(field.getWorld()).getWorld();
+        val world = worldService.getWorldData(field.getWorld()).getWorld();
         return new Location(world, x, pos1.getY() , z);
     }
 
@@ -133,15 +133,15 @@ public final class FieldManager implements InitializableManager, JsonDeserialize
             colorsBuilder.put(e.getValue().getAsInt(), Field.FlowerColor.valueOf(e.getKey()));
         val colors = colorsBuilder.build();
 
-        Pair<WorldData, Box> pair = worldManager.getZoneAndWorld(name);
+        Pair<WorldData, Box> pair = worldService.getZoneAndWorld(name);
         val worldData = pair.getFirst();
         val world = worldData.getWorld();
-        val worldName = worldData.worldName();
+        val worldName = worldData.getWorldName();
         val box = pair.getSecond();
         val aabb = new AxisAlignedBB(world, box).addMaxY(5);
 
         val area = new ArrayList<FlowerBlock>();
-        for (val l : worldManager.getVolume(world, box)) {
+        for (val l : worldService.getVolume(world, box)) {
             val color = colors.get();
             val x = l.getBlockX();
             val y = l.getBlockY();

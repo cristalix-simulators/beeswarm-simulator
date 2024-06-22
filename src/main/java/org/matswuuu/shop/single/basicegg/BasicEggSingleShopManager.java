@@ -10,10 +10,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import net.minecraft.server.v1_12_R1.NBTTagCompound;
-import org.bukkit.Material;
 import org.bukkit.event.EventHandler;
 import org.bukkit.inventory.ItemFlag;
-import org.bukkit.inventory.ItemStack;
 import org.matswuuu.event.shop.single.UserBuySingleItemEvent;
 import org.matswuuu.event.shop.single.UserLoadSingleShopEvent;
 import org.matswuuu.event.shop.single.UserUpdateSingleShopEvent;
@@ -28,8 +26,7 @@ import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.utils.Utils;
-import org.matswuuu.world.WorldManager;
-import ru.cristalix.core.item.ItemModifier;
+import org.matswuuu.world.WorldService;
 
 import java.lang.reflect.Type;
 import java.util.HashMap;
@@ -41,7 +38,7 @@ public final class BasicEggSingleShopManager implements InitializableManager, Js
 
     GsonManager gsonManager;
     UserRepository userRepository;
-    WorldManager worldManager;
+    WorldService worldService;
     ItemManager itemManager;
     BeeManager beeManager;
     SingleShopManager singleShopManager;
@@ -118,7 +115,7 @@ public final class BasicEggSingleShopManager implements InitializableManager, Js
         val item = itemManager.getItem(jsonObject.get("item").getAsString());
         val localizedName = item.getLocalizedName();
         val prices = GsonUtility.getGson(jsonObject.get("prices"), long[].class);
-        val location = worldManager.getLocation(name);
+        val location = worldService.getLocation(name);
 
         val nbt = new NBTTagCompound();
         nbt.setString("beeswarm", name);

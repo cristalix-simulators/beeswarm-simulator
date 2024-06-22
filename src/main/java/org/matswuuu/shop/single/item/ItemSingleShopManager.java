@@ -10,10 +10,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import net.minecraft.server.v1_12_R1.NBTTagCompound;
-import org.bukkit.Material;
 import org.bukkit.event.EventHandler;
 import org.bukkit.inventory.ItemFlag;
-import org.bukkit.inventory.ItemStack;
 import org.matswuuu.event.shop.single.UserBuySingleItemEvent;
 import org.matswuuu.event.shop.single.UserLoadSingleShopEvent;
 import org.matswuuu.event.shop.single.UserUpdateSingleShopEvent;
@@ -23,11 +21,10 @@ import org.matswuuu.item.ItemManager;
 import org.matswuuu.shop.single.SingleShopManager;
 import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.utils.Utils;
-import org.matswuuu.world.WorldManager;
+import org.matswuuu.world.WorldService;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.GsonUtility;
-import ru.cristalix.core.item.ItemModifier;
 
 import java.lang.reflect.Type;
 
@@ -37,7 +34,7 @@ import java.lang.reflect.Type;
 public class ItemSingleShopManager implements InitializableManager, JsonDeserializer<ItemSingleShop> {
 
     GsonManager gsonManager;
-    WorldManager worldManager;
+    WorldService worldService;
     UserRepository userRepository;
     ItemManager itemManager;
     SingleShopManager singleShopManager;
@@ -146,10 +143,10 @@ public class ItemSingleShopManager implements InitializableManager, JsonDeserial
         val honeyCost = jsonObject.has("honeyCost") ? jsonObject.get("honeyCost").getAsLong() : 0;
         val itemCost = GsonUtility.getItemMap(jsonObject.get("itemCost"));
         val limit = jsonObject.get("limit").getAsInt();
-        val location = worldManager.getLocation(name);
-        val world = worldManager.getWorldData(location.getWorld());
+        val location = worldService.getLocation(name);
+        val world = worldService.getWorldData(location.getWorld());
 
-        return new ItemSingleShop(name, item, location, world.beesRequired(), item,
+        return new ItemSingleShop(name, item, location, world.getBeesRequired(), item,
                 amounts, honeyCost, itemCost, limit);
     }
 

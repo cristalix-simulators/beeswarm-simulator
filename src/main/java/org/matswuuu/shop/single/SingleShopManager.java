@@ -14,7 +14,7 @@ import org.matswuuu.event.shop.single.UserUpdateSingleShopEvent;
 import org.matswuuu.event.user.UserJoinEvent;
 import org.matswuuu.hive.bee.BeeManager;
 import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.world.WorldManager;
+import org.matswuuu.world.WorldService;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.AdvancedModTransfer;
 
@@ -27,7 +27,7 @@ import java.util.*;
 public final class SingleShopManager implements InitializableManager {
 
     Map<String, AbstractSingleShop> shops = new HashMap<>();
-    WorldManager worldManager;
+    WorldService worldService;
     BeeManager beeManager;
 
     @Override
@@ -76,7 +76,7 @@ public final class SingleShopManager implements InitializableManager {
             val location = shop.getLocation();
 
             outData.writeString(shop.getName())
-                    .writeString(worldManager.getWorldData(location.getWorld()).worldName())
+                    .writeString(worldService.getWorldData(location.getWorld()).getWorldName())
                     .writeDouble(location.getX())
                     .writeDouble(location.getY())
                     .writeDouble(location.getZ());

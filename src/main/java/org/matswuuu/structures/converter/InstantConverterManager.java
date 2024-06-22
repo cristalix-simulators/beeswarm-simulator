@@ -10,7 +10,7 @@ import org.matswuuu.structures.RequiredStructure;
 import org.matswuuu.structures.StructureExecutor;
 import org.matswuuu.structures.StructureManager;
 import org.matswuuu.utils.MessageUtil;
-import org.matswuuu.world.WorldManager;
+import org.matswuuu.world.WorldService;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.item.ItemManager;
 import org.matswuuu.user.Stats;
@@ -22,7 +22,7 @@ import org.matswuuu.user.User;
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
 public final class InstantConverterManager implements StructureExecutor<InstantConverter> {
 
-    WorldManager worldManager;
+    WorldService worldService;
     StructureManager structureManager;
     UserRepository userRepository;
     ItemManager itemManager;
@@ -30,12 +30,12 @@ public final class InstantConverterManager implements StructureExecutor<InstantC
     @Override
     public void initialize() {
         var id = 0;
-        for (val world : worldManager.getWorlds()) {
-            val points = world.map().getBuildWorldState().getPoints().get("converter");
+        for (val world : worldService.getWorlds()) {
+            val points = world.getMap().getBuildWorldState().getPoints().get("converter");
             if (points == null) continue;
 
             for (val point : points) {
-                val location = worldManager.getLocation(world.getWorld(), point);
+                val location = worldService.getLocation(world.getWorld(), point);
 
                 structureManager.createStructure(new InstantConverter(String.valueOf(id), location));
                 id++;

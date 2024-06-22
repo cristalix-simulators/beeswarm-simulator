@@ -17,7 +17,7 @@ import org.matswuuu.utils.annotations.RepeatingTask;
 import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
-import org.matswuuu.world.WorldManager;
+import org.matswuuu.world.WorldService;
 
 import java.util.*;
 
@@ -28,7 +28,7 @@ import java.util.*;
 public class AbilityManager extends BukkitRunnable implements Manager {
 
     UserRepository userRepository;
-    WorldManager worldManager;
+    WorldService worldService;
     FieldManager fieldManager;
     TokenManager tokenManager;
 
@@ -83,7 +83,7 @@ public class AbilityManager extends BukkitRunnable implements Manager {
         ability.setTimeCreated(System.currentTimeMillis());
         new AdvancedModTransfer()
                 .writeUUID(ability.getUuid())
-                .writeString(worldManager.getWorldData(user.getPlayer().getWorld()).worldName())
+                .writeString(worldService.getWorldData(user.getPlayer().getWorld()).getWorldName())
                 .writeItem(ability.getTexture())
                 .writeUUID(bee.getUuid())
                 .writeDouble(location.getX())

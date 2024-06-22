@@ -15,7 +15,7 @@ import org.matswuuu.structures.RequiredStructure;
 import org.matswuuu.structures.StructureExecutor;
 import org.matswuuu.structures.StructureManager;
 import org.matswuuu.user.User;
-import org.matswuuu.world.WorldManager;
+import org.matswuuu.world.WorldService;
 
 import java.util.List;
 import java.util.Map;
@@ -27,7 +27,7 @@ import java.util.Random;
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
 public class BoosterManager implements StructureExecutor<Booster> {
 
-    WorldManager worldManager;
+    WorldService worldService;
     StructureManager structureManager;
     FieldManager fieldManager;
     BeeManager beeManager;
@@ -35,12 +35,12 @@ public class BoosterManager implements StructureExecutor<Booster> {
 
     @Override
     public void initialize() {
-        for (val world : worldManager.getWorlds()) {
-            val points = world.map().getBuildWorldState().getPoints().get("booster");
+        for (val world : worldService.getWorlds()) {
+            val points = world.getMap().getBuildWorldState().getPoints().get("booster");
             if (points == null) continue;
 
             for (val point : points) {
-                val location = worldManager.getLocation(world.getWorld(), point);
+                val location = worldService.getLocation(world.getWorld(), point);
                 val color = Field.FieldColor.valueOf(point.getTag().toUpperCase());
 
                 structureManager.createStructure(new Booster(location, color));

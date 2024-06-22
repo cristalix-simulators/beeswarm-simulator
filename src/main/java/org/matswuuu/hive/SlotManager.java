@@ -20,7 +20,7 @@ import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.item.base.egg.CertainEgg;
 import org.matswuuu.item.base.egg.CertainEggManager;
 import org.matswuuu.item.base.jelly.Jelly;
-import org.matswuuu.world.WorldManager;
+import org.matswuuu.world.WorldService;
 import org.matswuuu.user.UserManager;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.GsonUtility;
@@ -42,7 +42,7 @@ import java.util.*;
 public final class SlotManager implements InitializableManager {
 
     List<Pair<Location, Integer>> hiveBlocks = new ArrayList<>();
-    WorldManager worldManager;
+    WorldService worldService;
     UserRepository userRepository;
     UserManager userManager;
     ItemManager itemManager;
@@ -59,7 +59,7 @@ public final class SlotManager implements InitializableManager {
             val pos2 = GsonUtility.getGson(obj.get("pos2"), int[].class);
             val yaw = obj.get("yaw").getAsInt();
 
-            val world = worldManager.getWorldData("start").getWorld();
+            val world = worldService.getWorldData("start").getWorld();
             val loc1 = new Location(world, pos1[0], pos1[1], pos1[2]);
             val loc2 = new Location(world, pos2[0], pos2[1], pos2[2]);
 

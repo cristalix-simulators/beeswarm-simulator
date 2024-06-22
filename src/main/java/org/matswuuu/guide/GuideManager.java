@@ -17,7 +17,7 @@ import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.GsonUtility;
-import org.matswuuu.world.WorldManager;
+import org.matswuuu.world.WorldService;
 import ru.cristalix.wada.Wada;
 import ru.cristalix.wada.module.npc.INpcModule;
 import ru.cristalix.wada.module.patharrows.PathArrow;
@@ -34,7 +34,7 @@ public class GuideManager implements InitializableManager, JsonDeserializer<Guid
     Map<Integer, GuideNPC> npcs = new HashMap<>();
     INpcModule npcModule = Wada.get().getNpcModule();
     GsonManager gsonManager;
-    WorldManager worldManager;
+    WorldService worldService;
 
     @Override
     public void initialize() {
@@ -97,7 +97,7 @@ public class GuideManager implements InitializableManager, JsonDeserializer<Guid
             dialogBuilder.addDialogAfterClick(v);
         val dialog = dialogBuilder.build();
 
-        val location = worldManager.getLocation(name);
+        val location = worldService.getLocation(name);
         val index = npcs.size();
 
         val npc = npcModule.createNpc(location, "beeswarm.npc.guide.name", "", true, p -> {

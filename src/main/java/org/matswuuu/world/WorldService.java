@@ -3,15 +3,19 @@ package org.matswuuu.world;
 import com.google.gson.JsonElement;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
+import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.Getter;
+import lombok.Setter;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 import lombok.val;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
+import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerChangedWorldEvent;
 import org.matswuuu.event.user.UserJoinEvent;
 import org.matswuuu.injection.GsonManager;
@@ -21,64 +25,67 @@ import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.Pair;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.user.User;
+import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.stereotype.Service;
 import ru.cristalix.core.CoreApi;
 import ru.cristalix.core.build.models.Box;
 import ru.cristalix.core.build.models.IZone;
 import ru.cristalix.core.build.models.Point;
 import ru.cristalix.core.build.models.Schematic;
-import ru.cristalix.core.map.BukkitWorldLoader;
-import ru.cristalix.core.map.IMapService;
-import ru.cristalix.core.map.LoadedMap;
-import ru.cristalix.core.map.MapService;
+import ru.cristalix.core.map.*;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
-@Singleton
+@Service
+@ConfigurationProperties("world")
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public final class WorldManager implements InitializableManager {
+public final class WorldService implements Listener {
 
     String type = "beeswarm";
+
+    @Setter
     @Getter
-    List<WorldData> worlds = new ArrayList<>();
-    Map<String, LoadedMap<World>> maps = new HashMap<>();
-    GsonManager gsonManager;
+    @NonFinal
+    List<WorldData> worlds;
 
-    @Inject
-    public WorldManager(GsonManager gsonManager) {
-        this.gsonManager = gsonManager;
-
+    @PostConstruct
+    public void init() {
         val api = CoreApi.get();
         api.registerService(IMapService.class, new MapService());
         val mapService = IMapService.get();
+        var bukkitWorldLoader = BukkitWorldLoader.INSTANCE;
 
-        for (val map : mapService.getAllMapsByType(type)) {
-            val id = map.get_id();
-            val loadedMap = mapService.loadMap(map.getLatest(), BukkitWorldLoader.INSTANCE).join();
+        var maps = mapService.getAllMapsByType(type).stream()
+                .collect(Collectors.toMap(MapListDataItem::get_id, MapListDataItem::getLatest));
+        for (var e : maps.entrySet())
+            worlds.stream()
+                    .filter(w -> w.getWorldName().equals(e.getKey()))
+                    .findFirst()
+                    .ifPresent(worldData -> mapService.loadMap(e.getValue(), bukkitWorldLoader)
+                            .thenAccept(worldData::setMap));
 
-            maps.put(id, loadedMap);
-        }
-
-        for (val j : GsonUtility.readJsonArray("structures/worlds.json")) {
-            val world = deserialize(j);
-            worlds.add(world);
-        }
-    }
-
-    @Override
-    public void initialize() {
         AdvancedModTransfer.registerUserChannel("bss:update_worlds", this::update);
     }
 
     public WorldData getWorldData(String worldName) {
         return worlds.stream()
-                .filter(w -> w.worldName().equals(worldName))
+                .filter(w -> w.getWorldName().equals(worldName))
                 .findFirst()
                 .orElseThrow();
     }
 
+    public WorldData getWorldData(World world) {
+        return worlds.stream()
+                .filter(worldData -> worldData.getWorld().equals(world))
+                .findFirst()
+                .orElse(null);
+    }
+
     public WorldData getWorld(String zoneName) {
         for (val world : worlds) {
-            val points = world.map().getBuildWorldState().getZones().get(zoneName);
+            val points = world.getMap().getBuildWorldState().getZones().get(zoneName);
             if (points != null) return world;
         }
 
@@ -87,7 +94,7 @@ public final class WorldManager implements InitializableManager {
 
     public Pair<WorldData, Point> getPointAndWorld(String pointName) {
         for (val world : worlds) {
-            val points = world.map().getBuildWorldState().getPoints().get(pointName);
+            val points = world.getMap().getBuildWorldState().getPoints().get(pointName);
             if (points != null) return new Pair<>(world, points.getFirst());
         }
 
@@ -111,7 +118,7 @@ public final class WorldManager implements InitializableManager {
     @SuppressWarnings("unchecked")
     public <T extends IZone> Pair<WorldData, T> getZoneAndWorld(String name) {
         for (val world : worlds) {
-            val zone = world.map().getBuildWorldState().getZones().get(name);
+            val zone = world.getMap().getBuildWorldState().getZones().get(name);
             if (zone != null) return new Pair<>(world, (T) zone);
         }
 
@@ -120,7 +127,7 @@ public final class WorldManager implements InitializableManager {
 
     public Pair<WorldData, Schematic> getSchematicAndWorld(String name) {
         for (val world : worlds) {
-            val schematic = world.map().getBuildWorldState().getSchematics().get(name);
+            val schematic = world.getMap().getBuildWorldState().getSchematics().get(name);
             if (schematic != null) return new Pair<>(world, schematic);
         }
 
@@ -135,14 +142,6 @@ public final class WorldManager implements InitializableManager {
         val loc2 = new Location(world, pos2.getX(), pos2.getY(), pos2.getZ());
 
         return Utils.getVolume(loc1, loc2);
-    }
-
-    public Location getLocation(JsonElement json) {
-        val jsonObject = json.getAsJsonObject();
-        val world = getWorldData(jsonObject.get("world").getAsString()).getWorld();
-        val coordinates = gsonManager.getGson(jsonObject.get("coordinates"), double[].class);
-
-        return new Location(world, coordinates[0], coordinates[1], coordinates[2]);
     }
 
     public void teleportToSpawn(Player player, World world) {
@@ -169,19 +168,12 @@ public final class WorldManager implements InitializableManager {
         teleportToSpawn(user, getWorldData(worldName).getWorld());
     }
 
-    public WorldData getWorldData(World world) {
-        return worlds.stream()
-                .filter(w -> w.getWorld().equals(world))
-                .findFirst()
-                .orElse(null);
-    }
-
     private void loadWorldsGui(User user) {
         val outData = new AdvancedModTransfer();
 
         for (val w : worlds)
-            outData.writeString(w.worldName())
-                    .writeString(w.localizedName());
+            outData.writeString(w.getWorldName())
+                    .writeString(w.getLocalizedName());
 
         outData.send("bss:load_worlds_gui", user);
     }
@@ -194,8 +186,8 @@ public final class WorldManager implements InitializableManager {
         val outData = new AdvancedModTransfer();
 
         for (val w : worlds)
-            outData.writeString(w.worldName())
-                    .writeBoolean(amount >= w.beesRequired());
+            outData.writeString(w.getWorldName())
+                    .writeBoolean(amount >= w.getBeesRequired());
 
         outData.send("bss:unlock_worlds", user);
     }
@@ -217,21 +209,10 @@ public final class WorldManager implements InitializableManager {
         val playerWorld = player.getWorld();
 
         new AdvancedModTransfer()
-                .writeString(getWorldData(playerWorld).worldName())
+                .writeString(getWorldData(playerWorld).getWorldName())
                 .send("bss:change_world", player);
 
         teleportToSpawn(player, playerWorld);
-    }
-
-    private WorldData deserialize(JsonElement json) {
-        val jsonObject = json.getAsJsonObject();
-
-        val worldName = jsonObject.get("worldName").getAsString();
-        val localizedName = jsonObject.get("localizedName").getAsString();
-        val beesRequired = jsonObject.get("beesRequired").getAsInt();
-        val map = maps.get(STR."\{type}_\{worldName}");
-
-        return new WorldData(worldName, localizedName, beesRequired, map);
     }
 
 }

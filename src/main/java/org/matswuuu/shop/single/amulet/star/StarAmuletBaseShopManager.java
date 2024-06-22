@@ -24,7 +24,7 @@ import org.matswuuu.shop.single.SingleShopManager;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.MessageUtil;
-import org.matswuuu.world.WorldManager;
+import org.matswuuu.world.WorldService;
 import ru.cristalix.core.item.ItemModifier;
 
 import java.lang.reflect.Type;
@@ -37,7 +37,7 @@ import java.util.Objects;
 public class StarAmuletBaseShopManager implements InitializableManager, JsonDeserializer<StarAmuletSingleShop> {
 
     GsonManager gsonManager;
-    WorldManager worldManager;
+    WorldService worldService;
     SingleShopManager singleShopManager;
     AmuletManager amuletManager;
 
@@ -114,8 +114,8 @@ public class StarAmuletBaseShopManager implements InitializableManager, JsonDese
         val amulet = jsonObject.get("amulet").getAsString();
         val honeyCost = jsonObject.get("honeyCost").getAsLong();
         val giftedRequired = jsonObject.get("giftedRequired").getAsInt();
-        val location = worldManager.getLocation(name);
-        val world = worldManager.getWorldData(location.getWorld());
+        val location = worldService.getLocation(name);
+        val world = worldService.getWorldData(location.getWorld());
 
         val nbt = new NBTTagCompound();
         nbt.setString("beeswarm", name);
@@ -126,7 +126,7 @@ public class StarAmuletBaseShopManager implements InitializableManager, JsonDese
                 .addFlags(ItemFlag.values())
                 .get();
 
-        return new StarAmuletSingleShop(name, localizedName, location, itemStack, world.beesRequired(),
+        return new StarAmuletSingleShop(name, localizedName, location, itemStack, world.getBeesRequired(),
                 amulet, honeyCost, giftedRequired);
     }
 

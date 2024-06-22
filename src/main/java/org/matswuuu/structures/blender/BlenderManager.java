@@ -10,7 +10,7 @@ import org.matswuuu.structures.RequiredStructure;
 import org.matswuuu.structures.StructureExecutor;
 import org.matswuuu.structures.StructureManager;
 import org.matswuuu.utils.MessageUtil;
-import org.matswuuu.world.WorldManager;
+import org.matswuuu.world.WorldService;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.item.ItemManager;
@@ -27,14 +27,14 @@ import java.util.List;
 public class BlenderManager implements StructureExecutor<Blender> {
 
     List<CraftableItem> craftableItems = new ArrayList<>();
-    WorldManager worldManager;
+    WorldService worldService;
     UserRepository userRepository;
     ItemManager itemManager;
     StructureManager structureManager;
 
     @Override
     public void initialize() {
-        val location = worldManager.getLocation("blender");
+        val location = worldService.getLocation("blender");
         structureManager.createStructure(new Blender(location));
 
         craftableItems.addAll(itemManager.getItems(CraftableItem.class));

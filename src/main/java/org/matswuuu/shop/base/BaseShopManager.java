@@ -10,11 +10,9 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
-import net.minecraft.server.v1_12_R1.NBTTagCompound;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemFlag;
-import org.bukkit.inventory.ItemStack;
 import org.matswuuu.event.item.UserEquipShopItemEvent;
 import org.matswuuu.guide.GuideManager;
 import org.matswuuu.hive.bee.BeeManager;
@@ -27,9 +25,8 @@ import org.matswuuu.item.shopitem.AbstractShopItem;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.utils.Utils;
-import org.matswuuu.world.WorldManager;
+import org.matswuuu.world.WorldService;
 import org.matswuuu.user.User;
-import ru.cristalix.core.item.ItemModifier;
 import ru.cristalix.wada.Wada;
 
 import java.lang.reflect.Type;
@@ -45,7 +42,7 @@ public final class BaseShopManager implements InitializableManager, JsonDeserial
     Map<String, BaseShop> shops = new HashMap<>();
     GsonManager gsonManager;
     UserRepository userRepository;
-    WorldManager worldManager;
+    WorldService worldService;
     ItemManager itemManager;
     BeeManager beeManager;
     GuideManager guideManager;
@@ -224,8 +221,8 @@ public final class BaseShopManager implements InitializableManager, JsonDeserial
 
         val name = jsonObject.get("name").getAsString();
         val localizedName = jsonObject.get("localizedName").getAsString();
-        val location = worldManager.getLocation(name);
-        val beesRequired = worldManager.getWorldData(location.getWorld()).beesRequired();
+        val location = worldService.getLocation(name);
+        val beesRequired = worldService.getWorldData(location.getWorld()).getBeesRequired();
 
         val shop = new BaseShop(name, localizedName, beesRequired);
 

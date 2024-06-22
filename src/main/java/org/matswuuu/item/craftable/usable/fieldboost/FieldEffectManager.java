@@ -16,7 +16,7 @@ import org.matswuuu.effect.EffectContainer;
 import org.matswuuu.event.item.UserEffectEndEvent;
 import org.matswuuu.field.Field;
 import org.matswuuu.field.FieldManager;
-import org.matswuuu.world.WorldManager;
+import org.matswuuu.world.WorldService;
 import org.matswuuu.user.User;
 
 import java.util.HashMap;
@@ -28,7 +28,7 @@ import java.util.List;
 public final class FieldEffectManager implements Manager {
 
     BoostItemManager boostItemManager;
-    WorldManager worldManager;
+    WorldService worldService;
     FieldManager fieldManager;
 
     private void send(User user, FieldEffectContainer container) {
@@ -46,7 +46,7 @@ public final class FieldEffectManager implements Manager {
         for (val field : container.getFields()) {
             outData.writeString(field.getName() + "_field");
 
-            val fieldWorld = worldManager.getWorldData(field.getWorld()).getWorld();
+            val fieldWorld = worldService.getWorldData(field.getWorld()).getWorld();
             if (fieldWorld.equals(playerWorld)) addParticles(field, user);
         }
 
@@ -111,9 +111,9 @@ public final class FieldEffectManager implements Manager {
     @EventHandler
     public void onPlayerChangedWorld(PlayerChangedWorldEvent event) {
         val player = event.getPlayer();
-        val playerWorld = worldManager.getWorldData(player.getWorld());
+        val playerWorld = worldService.getWorldData(player.getWorld());
         val fields = fieldManager.getFields().values().stream()
-                .filter(f -> f.getWorld().equals(playerWorld.worldName()))
+                .filter(f -> f.getWorld().equals(playerWorld.getWorldName()))
                 .toList();
 
         User user = player.getBungeePlayer();

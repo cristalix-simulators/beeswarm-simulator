@@ -16,7 +16,7 @@ import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.utils.annotations.RepeatingTask;
-import org.matswuuu.world.WorldManager;
+import org.matswuuu.world.WorldService;
 import org.matswuuu.user.Stats;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.Utils;
@@ -33,12 +33,12 @@ import java.util.Random;
 public final class HiveManager implements InitializableManager {
 
     UserRepository userRepository;
-    WorldManager worldManager;
+    WorldService worldService;
     GuideManager guideManager;
 
     @Override
     public void initialize() {
-        val pair = worldManager.getPointAndWorld("hiveconvert");
+        val pair = worldService.getPointAndWorld("hiveconvert");
         val startWorld = pair.getFirst().getWorld();
         val point = pair.getSecond();
         val v3 = point.getV3();
@@ -57,7 +57,7 @@ public final class HiveManager implements InitializableManager {
         Wada.get().getZoneManager().addZone(zone);
 
         val texture = Utils.getTexturedItemStack("default_hive_slot");
-        val gate25World = worldManager.getWorldData("gate_25").getWorld();
+        val gate25World = worldService.getWorldData("gate_25").getWorld();
         val entityLoc = new Location(gate25World, 0, 101, -3).toCenterLocation();
         val entity = (ArmorStand) gate25World.spawnEntity(entityLoc, EntityType.ARMOR_STAND);
         entity.setVisible(false);

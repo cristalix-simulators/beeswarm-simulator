@@ -14,7 +14,7 @@ import org.matswuuu.user.User;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.MessageUtil;
-import org.matswuuu.world.WorldManager;
+import org.matswuuu.world.WorldService;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -26,7 +26,7 @@ import java.util.concurrent.TimeUnit;
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
 public final class DispenserManager implements StructureExecutor<Dispenser> {
 
-    WorldManager worldManager;
+    WorldService worldService;
     StructureManager structureManager;
     UserRepository userRepository;
 
@@ -58,14 +58,14 @@ public final class DispenserManager implements StructureExecutor<Dispenser> {
         val timeUnit = TimeUnit.valueOf(jsonObject.get("timeUnit").getAsString());
         val items = GsonUtility.getItemMap(jsonObject.get("items"));
 
-        for (val world : worldManager.getWorlds()) {
-            val points = world.map().getBuildWorldState().getPoints().get("dispenser");
+        for (val world : worldService.getWorlds()) {
+            val points = world.getMap().getBuildWorldState().getPoints().get("dispenser");
             if (points == null) continue;
 
             for (val point : points) {
                 if (!point.getTag().equals(name)) continue;
 
-                val location = worldManager.getLocation(world.getWorld(), point);
+                val location = worldService.getLocation(world.getWorld(), point);
                 dispensers.add(new Dispenser(name, location, cooldown, timeUnit, items));
             }
         }

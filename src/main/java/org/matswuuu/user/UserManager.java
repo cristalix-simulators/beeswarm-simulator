@@ -28,7 +28,7 @@ import org.matswuuu.item.ItemManager;
 import org.matswuuu.item.craftable.usable.UsableItem;
 import org.matswuuu.item.craftable.usable.repeatable.RepeatableUsableItem;
 import org.matswuuu.utils.MessageUtil;
-import org.matswuuu.world.WorldManager;
+import org.matswuuu.world.WorldService;
 import org.matswuuu.user.badge.BadgeManager;
 import org.matswuuu.utils.AdvancedModTransfer;
 
@@ -42,7 +42,7 @@ import static org.matswuuu.bear.quest.Quest.Requirement.*;
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
 public final class UserManager implements InitializableManager {
 
-    WorldManager worldManager;
+    WorldService worldService;
     UserRepository userRepository;
     ItemManager itemManager;
     FieldManager fieldManager;
@@ -65,7 +65,7 @@ public final class UserManager implements InitializableManager {
         attribute.setBaseValue(100);
         player.setHealth(100);
 
-        worldManager.teleportToSpawn(player, "start");
+        worldService.teleportToSpawn(player, "start");
 
         val items = user.getItems();
         val outData = new AdvancedModTransfer();
@@ -161,7 +161,7 @@ public final class UserManager implements InitializableManager {
         if (amount < field.getBeesRequired()) {
             log.warn("{}({}) collected pollen from unreachable field",
                     user.getPlayer().getName(), user.getUuid());
-            worldManager.teleportToSpawn(user, "start");
+            worldService.teleportToSpawn(user, "start");
             return;
         }
 
