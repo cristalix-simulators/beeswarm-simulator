@@ -14,7 +14,7 @@ import org.matswuuu.injection.Manager;
 import org.matswuuu.event.item.UserActivateUsableItemEvent;
 import org.matswuuu.event.mob.UserIntersectEntityBBEvent;
 import org.matswuuu.field.Field;
-import org.matswuuu.field.FieldManager;
+import org.matswuuu.field.FieldService;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
 import org.matswuuu.user.UserRepository;
@@ -29,7 +29,7 @@ import java.util.*;
 public final class CloudManager implements Manager, JsonDeserializer<CloudVial> {
 
     UserRepository userRepository;
-    FieldManager fieldManager;
+    FieldService fieldService;
     Map<UUID, Boolean> clouds = new HashMap<>();
 
     @EventHandler
@@ -37,7 +37,7 @@ public final class CloudManager implements Manager, JsonDeserializer<CloudVial> 
         if (!(event.getItem() instanceof CloudVial cloudVial)) return;
 
         val user = event.getUser();
-        val field = fieldManager.getField(user);
+        val field = fieldService.getField(user);
 
         spawnCloud(user, field);
         userRepository.changeItemAmount(user, cloudVial, -1);

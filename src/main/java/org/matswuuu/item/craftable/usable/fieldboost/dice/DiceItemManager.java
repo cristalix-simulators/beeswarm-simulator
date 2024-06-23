@@ -11,10 +11,10 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.event.EventHandler;
 import org.matswuuu.field.Field;
-import org.matswuuu.hive.bee.BeeManager;
+import org.matswuuu.hive.bee.BeeService;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.event.item.UserActivateUsableItemEvent;
-import org.matswuuu.field.FieldManager;
+import org.matswuuu.field.FieldService;
 import org.matswuuu.item.craftable.usable.fieldboost.FieldEffectManager;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.GsonUtility;
@@ -29,8 +29,8 @@ import java.util.ArrayList;
 public final class DiceItemManager implements Manager, JsonDeserializer<DiceItem> {
 
     UserRepository userRepository;
-    FieldManager fieldManager;
-    BeeManager beeManager;
+    FieldService fieldService;
+    BeeService beeService;
     FieldEffectManager fieldEffectManager;
 
     @EventHandler
@@ -38,10 +38,10 @@ public final class DiceItemManager implements Manager, JsonDeserializer<DiceItem
         if (!(event.getItem() instanceof DiceItem diceItem)) return;
 
         val user = event.getUser();
-        val amount = beeManager.countBees(user);
+        val amount = beeService.countBees(user);
         val fields = new ArrayList<Field>();
         for (int i = 0; i < diceItem.getFieldAmount(); i++) {
-            fields.add(fieldManager.getRandomField(amount, fields.toArray(Field[]::new)));
+            fields.add(fieldService.getRandomField(amount, fields.toArray(Field[]::new)));
         }
 
         fieldEffectManager.execute(user, fields, diceItem);

@@ -19,7 +19,7 @@ import org.matswuuu.event.shop.single.UserLoadSingleShopEvent;
 import org.matswuuu.event.shop.single.UserUpdateSingleShopEvent;
 import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.item.ItemManager;
+import org.matswuuu.item.ItemService;
 import org.matswuuu.item.amulet.AmuletManager;
 import org.matswuuu.shop.single.SingleShopManager;
 import org.matswuuu.user.UserRepository;
@@ -39,7 +39,7 @@ public class MoonAmuletSingleShopManager implements InitializableManager, JsonDe
     GsonManager gsonManager;
     WorldService worldService;
     UserRepository userRepository;
-    ItemManager itemManager;
+    ItemService itemService;
     SingleShopManager singleShopManager;
     AmuletManager amuletManager;
 
@@ -88,7 +88,7 @@ public class MoonAmuletSingleShopManager implements InitializableManager, JsonDe
         val userItems = user.getItems();
 
         for (val entry : itemCost.entrySet()) {
-            val item = itemManager.getItem(entry.getKey());
+            val item = itemService.getItem(entry.getKey());
 
             if (!userItems.containsKey(item) || (userItems.get(item) < entry.getValue())) {
                 MessageUtil.sendMessage(user, "beeswarm.singleshop.notenoughitems");

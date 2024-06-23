@@ -8,37 +8,46 @@ import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.block.Block;
 
+@Setter
+@Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@Data
+@SuppressWarnings("deprecation")
 public class FlowerBlock {
 
-    World world;
-    int x;
-    int y;
-    int z;
+    Location location;
     Field.FlowerColor color;
     int value;
-    boolean infinitive;
+    Field.FieldColor fieldColor;
 
     @NonFinal
     long goo;
 
-    public Block getBlock() {
-        return new Location(world, x, y, z).getBlock();
+    public FlowerBlock(Location location, Field.FlowerColor color, int value, Field.FieldColor fieldColor) {
+        this.location = location;
+        this.color = color;
+        this.value = value;
+        this.fieldColor = fieldColor;
+
+        var block = location.getBlock();
+        block.setType(Material.RED_ROSE);
+        block.setData((byte) color.getIds()[value]);
     }
 
-    @SuppressWarnings("deprecation")
-    public void increase() {
-        if (infinitive) return;
+    public Block getBlock() {
+        return location.getBlock();
+    }
 
-        val block = getBlock();
+    public void increase() {
+        if (fieldColor == Field.FieldColor.INFINITY) return;
+
+        var block = getBlock();
         var state = block.getState();
         int data = state.getRawData();
 
-        if (block.getType() != Material.WOOL) {
+        if (block.getType() != Material.RED_ROSE) {
             data = color.getIds()[0] - 1;
 
-            block.setType(Material.WOOL);
+            block.setType(Material.RED_ROSE);
             state = block.getState();
         } else if (data >= color.getIds()[value]) return;
 
@@ -46,18 +55,15 @@ public class FlowerBlock {
         state.update();
     }
 
-    @SuppressWarnings("deprecation")
     public void decrease() {
-        if (infinitive) return;
+        if (fieldColor == Field.FieldColor.INFINITY) return;
 
-        val block = getBlock();
-        val state = block.getState();
-        val data = state.getRawData();
+        var block = getBlock();
+        var state = block.getState();
+        var data = state.getRawData();
 
-        if (data == color.getIds()[0])
-            block.setType(Material.GRASS);
-        else
-            state.setRawData((byte) (data - 1));
+        if (data == color.getIds()[0]) block.setType(Material.AIR);
+        else state.setRawData((byte) (data - 1));
 
         state.update();
     }
@@ -65,17 +71,17 @@ public class FlowerBlock {
     public void setGoo() {
         goo = System.currentTimeMillis();
 
-        val gooBlock = new Location(world, x, y + 1, z).getBlock();
+        var gooBlock = location.clone().add(0, 1, 0).getBlock();
         if (gooBlock.getType() == Material.AIR) gooBlock.setType(Material.SNOW);
     }
 
     public void removeGoo() {
-        val current = System.currentTimeMillis();
+        var current = System.currentTimeMillis();
         if (goo + 4_000 > current) return;
 
         goo = 0;
 
-        val gooBlock = new Location(world, x, y + 1, z).getBlock();
+        var gooBlock = location.clone().add(0, 1, 0).getBlock();
         if (gooBlock.getType() == Material.SNOW) gooBlock.setType(Material.AIR);
     }
 

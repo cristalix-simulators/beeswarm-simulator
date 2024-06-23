@@ -12,12 +12,12 @@ import org.matswuuu.bear.quest.Quest;
 import org.matswuuu.event.item.UserEquipShopItemEvent;
 import org.matswuuu.event.user.UserEquipPassiveAbilityEvent;
 import org.matswuuu.hive.SlotManager;
-import org.matswuuu.hive.bee.BeeManager;
+import org.matswuuu.hive.bee.BeeService;
 import org.matswuuu.injection.Manager;
-import org.matswuuu.item.ItemManager;
+import org.matswuuu.item.ItemService;
 import org.matswuuu.item.amulet.Amulet;
 import org.matswuuu.item.amulet.AmuletManager;
-import org.matswuuu.item.base.egg.EggManager;
+import org.matswuuu.item.base.egg.EggService;
 import org.matswuuu.item.shopitem.AbstractShopItem;
 import org.matswuuu.invoice.subscription.Subscription;
 import org.matswuuu.mob.enemymob.EnemyMob;
@@ -40,13 +40,13 @@ import java.util.UUID;
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
 public class UserSerializerManager implements Manager, JsonSerializer<User>, JsonDeserializer<User> {
 
-    ItemManager itemManager;
-    EggManager eggManager;
+    ItemService itemService;
+    EggService eggService;
     UserRepository userRepository;
     AmuletManager amuletManager;
     EnemyMobManager enemyMobManager;
     BadgeManager badgeManager;
-    BeeManager beeManager;
+    BeeService beeService;
     SlotManager slotManager;
 
     public User createUser(UUID uuid) {
@@ -54,7 +54,7 @@ public class UserSerializerManager implements Manager, JsonSerializer<User>, Jso
 
         val kitStart = Map.of("scooper", 1, "pouch", 1, "basic_egg", 1);
         for (val e : kitStart.entrySet()) {
-            val item = itemManager.getItem(e.getKey());
+            val item = itemService.getItem(e.getKey());
             userRepository.changeItemAmount(user, item, e.getValue());
 
             if (item instanceof AbstractShopItem shopItem)
@@ -169,7 +169,7 @@ public class UserSerializerManager implements Manager, JsonSerializer<User>, Jso
         }
 
         for (val v : jsonObject.get("equipment").getAsJsonArray()) {
-            val item = (AbstractShopItem) itemManager.getItem(v.getAsString());
+            val item = (AbstractShopItem) itemService.getItem(v.getAsString());
             new UserEquipShopItemEvent(user, item).callEvent();
         }
 
@@ -181,13 +181,13 @@ public class UserSerializerManager implements Manager, JsonSerializer<User>, Jso
                 val obj = j.getAsJsonObject();
                 val name = obj.get("name").getAsString();
 
-                val typeObj = eggManager.getJsonType(name);
+                val typeObj = eggService.getBeeType(name);
                 val bee = slotManager.createBee(user, i, typeObj);
 
                 val bond = obj.get("bond").getAsLong();
                 val gifted = obj.get("gifted").getAsBoolean();
-                beeManager.increaseBond(user, bee, bond);
-                beeManager.giftBee(user, bee, gifted);
+                beeService.increaseBond(user, bee, bond);
+                beeService.giftBee(user, bee, gifted);
             } else {
                 bees.put(i, null);
             }
@@ -200,7 +200,7 @@ public class UserSerializerManager implements Manager, JsonSerializer<User>, Jso
 
         val items = user.getItems();
         for (val e : jsonObject.get("items").getAsJsonObject().entrySet())
-            items.put(itemManager.getItem(e.getKey()), e.getValue().getAsInt());
+            items.put(itemService.getItem(e.getKey()), e.getValue().getAsInt());
 
         Map<String, Long> cooldowns = GlobalSerializers.fromJson(jsonObject.get("cooldowns"),
                 new TypeToken<Map<String, Long>>(){}.getType());

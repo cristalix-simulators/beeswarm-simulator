@@ -40,7 +40,7 @@ public interface Pattern {
         for (var i = 0; i < patches; i++) {
             if (face == null) continue;
 
-            val l = mid.getRelative(face, i).getLocation().subtract(0, 1, 0);
+            val l = mid.getRelative(face, i).getLocation();
             locs.add(l);
         }
 
@@ -52,18 +52,18 @@ public interface Pattern {
         int radius = ((int) diameter - 1) / 2;
 
         val mid = player.getLocation().getBlock();
-        val loc1 = mid.getRelative(radius, -1, radius).getLocation();
-        val loc2 = mid.getRelative(-radius, -1, -radius).getLocation();
+        val loc1 = mid.getRelative(radius, 0, radius).getLocation();
+        val loc2 = mid.getRelative(-radius, 0, -radius).getLocation();
 
         val locs = Utils.getVolume(loc1, loc2);
 
         if (diameter - Math.floor(diameter) > 0) {
             radius += 1;
 
-            locs.add(mid.getRelative(radius, -1, 0).getLocation());
-            locs.add(mid.getRelative(-radius, -1, 0).getLocation());
-            locs.add(mid.getRelative(0, -1, radius).getLocation());
-            locs.add(mid.getRelative(0, -1, -radius).getLocation());
+            locs.add(mid.getRelative(radius, 0, 0).getLocation());
+            locs.add(mid.getRelative(-radius, 0, 0).getLocation());
+            locs.add(mid.getRelative(0, 0, radius).getLocation());
+            locs.add(mid.getRelative(0, 0, -radius).getLocation());
         }
 
         return locs;
@@ -72,7 +72,7 @@ public interface Pattern {
     private static List<Location> bubble(int patches, Player player) {
         val loc = player.getLocation();
         val cx = loc.getBlockX();
-        val cy = loc.getBlockY() - 1;
+        val cy = loc.getBlockY();
         val cz = loc.getBlockZ();
         val world = loc.getWorld();
         val radius = 3;

@@ -14,7 +14,7 @@ import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.event.user.UserQuitEvent;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.event.token.UserCollectTokenEvent;
-import org.matswuuu.hive.bee.BeeManager;
+import org.matswuuu.hive.bee.BeeService;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.annotations.RepeatingTask;
@@ -37,7 +37,7 @@ public final class MarkManager extends BukkitRunnable implements Manager, JsonDe
 
     Map<UUID, Map<IQuadZone, Double>> active = new HashMap<>();
     UserRepository userRepository;
-    BeeManager beeManager;
+    BeeService beeService;
 
     @Override
     public void run() {
@@ -77,7 +77,7 @@ public final class MarkManager extends BukkitRunnable implements Manager, JsonDe
                 .build();
         Wada.get().getZoneManager().addZone(zone);
 
-        val duration = mark.getDuration() + beeManager.getAverage(user) * 0.1;
+        val duration = mark.getDuration() + beeService.getAverage(user) * 0.1;
         val uuid = user.getUuid();
         active.putIfAbsent(uuid, new HashMap<>());
         active.computeIfPresent(uuid, (_, v) -> {

@@ -88,7 +88,7 @@ public class Utils {
     }
 
     @SuppressWarnings("deprecation")
-    public ItemStack getTexturedEntityItemStack(String name) {
+    public ItemStack getProfileSkull(String name) {
         val url = getPngStorageUrl("entity/" + name);
 
         val texture = new ItemStack(Material.SKULL_ITEM, 1, (short) 1, (byte) SkullType.PLAYER.ordinal());

@@ -14,7 +14,7 @@ import org.matswuuu.event.user.UserQuitEvent;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.event.item.RepeatableUsableItemActivatesEvent;
 import org.matswuuu.item.AbstractItem;
-import org.matswuuu.item.ItemManager;
+import org.matswuuu.item.ItemService;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.annotations.RepeatingTask;
@@ -29,7 +29,7 @@ import java.util.UUID;
 public class RepeatableUsableItemManager implements InitializableManager {
 
     Map<UUID, RepeatableUsableItem> active = new HashMap<>();
-    ItemManager itemManager;
+    ItemService itemService;
 
     @Override
     public void initialize() {
@@ -42,7 +42,7 @@ public class RepeatableUsableItemManager implements InitializableManager {
             active.remove(playerUuid);
         else {
             val itemName = data.readString();
-            val item = (RepeatableUsableItem) itemManager.getItem(itemName);
+            val item = (RepeatableUsableItem) itemService.getItem(itemName);
 
             active.put(playerUuid, item);
         }

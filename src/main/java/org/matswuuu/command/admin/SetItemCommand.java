@@ -9,7 +9,7 @@ import org.bukkit.command.CommandSender;
 import org.matswuuu.command.AbstractUserCommand;
 import org.matswuuu.command.CommandHandler;
 import org.matswuuu.command.CommandPermission;
-import org.matswuuu.item.ItemManager;
+import org.matswuuu.item.ItemService;
 import org.matswuuu.user.User;
 import org.matswuuu.user.UserRepository;
 
@@ -20,19 +20,19 @@ import java.util.concurrent.TimeUnit;
 public class SetItemCommand extends AbstractUserCommand {
 
     UserRepository userRepository;
-    ItemManager itemManager;
+    ItemService itemService;
 
     @Inject
-    public SetItemCommand(CommandHandler handler, UserRepository userRepository, ItemManager itemManager) {
+    public SetItemCommand(CommandHandler handler, UserRepository userRepository, ItemService itemService) {
         super("setitem", 1, TimeUnit.SECONDS, handler, CommandPermission.ADMIN);
         this.usageMessage += "<item> <amount>";
         this.userRepository = userRepository;
-        this.itemManager = itemManager;
+        this.itemService = itemService;
     }
 
     @Override
     public boolean execute(CommandSender sender, User target, String[] args) {
-        val item = itemManager.getItem(args[1]);
+        val item = itemService.getItem(args[1]);
         if (item == null) return false;
 
         val amount = Integer.parseInt(args[2]);

@@ -17,7 +17,7 @@ import org.matswuuu.event.mob.UserEnemyMobDespawnEvent;
 import org.matswuuu.event.mob.UserEnemyMobSpawnEvent;
 import org.matswuuu.event.user.UserQuitEvent;
 import org.matswuuu.injection.Manager;
-import org.matswuuu.item.ItemManager;
+import org.matswuuu.item.ItemService;
 import org.matswuuu.mob.enemymob.EnemyMob;
 import org.matswuuu.mob.enemymob.EnemyMobManager;
 import org.matswuuu.user.User;
@@ -36,7 +36,7 @@ import java.util.Random;
 public class AreaMobManager implements Manager {
 
     UserRepository userRepository;
-    ItemManager itemManager;
+    ItemService itemService;
     EnemyMobManager enemyMobManager;
 
     @EventHandler
@@ -56,11 +56,11 @@ public class AreaMobManager implements Manager {
 
         new AdvancedModTransfer()
                 .writeUUID(mob.getUuid())
-                .writeItem(Utils.getTexturedEntityItemStack("enemy/" + name))
+                .writeItem(Utils.getProfileSkull("enemy/" + name))
                 .writeInt(x)
                 .writeInt(y)
                 .writeInt(z)
-                .writeInt(mob.getMaxHealth())
+                .writeInt(mob.getHealth())
                 .writeDouble(mob.getSpeed())
                 .writeFloat(mob.getWidth())
                 .writeFloat(mob.getHeight())
@@ -117,7 +117,7 @@ public class AreaMobManager implements Manager {
             val min = i.min();
             val max = i.max();
             val amount = min >= max ? max : random.nextInt(min, max);
-            val item = itemManager.getItem(i.itemName());
+            val item = itemService.getItem(i.itemName());
 
             userRepository.changeItemAmount(user, item, amount);
             components.add(new TranslatableComponent(

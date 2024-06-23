@@ -15,7 +15,7 @@ import org.bukkit.event.EventHandler;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.event.item.UserActivateUsableItemEvent;
 import org.matswuuu.event.item.RepeatableUsableItemActivatesEvent;
-import org.matswuuu.field.FieldManager;
+import org.matswuuu.field.FieldService;
 import org.matswuuu.user.User;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.Utils;
@@ -28,7 +28,7 @@ import java.lang.reflect.Type;
 public final class GooManager implements Manager, JsonDeserializer<Gumdrops> {
 
     UserRepository userRepository;
-    FieldManager fieldManager;
+    FieldService fieldService;
 
     @EventHandler
     public void onUserActivateUsableItem(UserActivateUsableItemEvent event) {
@@ -51,7 +51,7 @@ public final class GooManager implements Manager, JsonDeserializer<Gumdrops> {
     }
 
     public boolean gumdrop(User user, int radius, int amount) {
-        if (fieldManager.isOnField(user)) return false;
+        if (fieldService.isOnField(user)) return false;
 
         val player = user.getPlayer();
         val loc = player.getLocation().clone().subtract(0, 1, 0);
@@ -66,7 +66,7 @@ public final class GooManager implements Manager, JsonDeserializer<Gumdrops> {
 
     public void setGoo(Block... blocks) {
         for (val b : blocks) {
-            val fb = fieldManager.getFlowerBlock(b);
+            val fb = fieldService.getFlowerBlock(b);
             if (fb != null) fb.setGoo();
         }
     }

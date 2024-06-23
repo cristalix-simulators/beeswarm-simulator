@@ -9,9 +9,7 @@ import ru.cristalix.core.realm.IRealmService;
 import ru.cristalix.core.realm.RealmStatus;
 import ru.cristalix.wada.Wada;
 
-@SprukkitApplication(
-        springApplicationClass = BeeSwarmApplication.class
-)
+@SprukkitApplication(springApplicationClass = BeeSwarmApplication.class)
 public final class BeeSwarmPlugin extends AbstractSpringPlugin {
 
     public static final String CONFIG_PATH = "beeswarm/";
@@ -24,11 +22,6 @@ public final class BeeSwarmPlugin extends AbstractSpringPlugin {
 //        realmInfo.setReadableName("BSS");
 //        realmInfo.setGroupName("bss");
 //        realmInfo.setMaxPlayers(50);
-//
-//        val wada = Wada.initialize(this);
-//        wada.getModLoader().loadModsFromFolder(true);
-//
-//        new GuiceInjector(this).inject();
 //    }
 
 }

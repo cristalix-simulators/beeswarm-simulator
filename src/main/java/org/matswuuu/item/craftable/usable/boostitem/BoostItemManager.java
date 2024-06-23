@@ -23,7 +23,7 @@ import org.matswuuu.effect.Effect;
 import org.matswuuu.effect.EffectContainer;
 import org.matswuuu.event.item.UserActivateUsableItemEvent;
 import org.matswuuu.event.item.UserEffectEndEvent;
-import org.matswuuu.item.ItemManager;
+import org.matswuuu.item.ItemService;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import ru.cristalix.core.i18n.I18n;
@@ -39,14 +39,14 @@ public final class BoostItemManager implements InitializableManager, JsonDeseria
     @Getter
     Map<UUID, Map<String, EffectContainer>> active = new HashMap<>();
     UserRepository userRepository;
-    ItemManager itemManager;
+    ItemService itemService;
 
     @NonFinal
     List<BoostItem> boostItems;
 
     @Override
     public void initialize() {
-        boostItems = itemManager.getItems(BoostItem.class);
+        boostItems = itemService.getItems(BoostItem.class);
     }
 
     public Map<String, EffectContainer> getUserEffects(User user) {

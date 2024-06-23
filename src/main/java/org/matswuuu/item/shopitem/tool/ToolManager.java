@@ -19,7 +19,7 @@ import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.event.item.UserEquipShopItemEvent;
 import org.matswuuu.event.user.UserQuitEvent;
 import org.matswuuu.field.Field;
-import org.matswuuu.field.FieldManager;
+import org.matswuuu.field.FieldService;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.user.*;
 import org.matswuuu.utils.AdvancedModTransfer;
@@ -39,8 +39,8 @@ import java.util.concurrent.TimeUnit;
 public class ToolManager extends BukkitRunnable implements InitializableManager, JsonDeserializer<Tool> {
 
     Map<UUID, Boolean> active = new HashMap<>();
-    UserManager userManager;
-    FieldManager fieldManager;
+    UserService userService;
+    FieldService fieldService;
     CooldownManager cooldownManager;
 
     @Override
@@ -87,13 +87,13 @@ public class ToolManager extends BukkitRunnable implements InitializableManager,
 
         val blocks = pattern.getBlocks(patches, user.getPlayer());
         for (val l : blocks) {
-            val fb = fieldManager.getFlowerBlock(l.getBlock());
-            if ((fb == null) || (fb.getBlock().getType() != Material.WOOL)) continue;
+            val fb = fieldService.getFlowerBlock(l.getBlock());
+            if ((fb == null) || (fb.getBlock().getType() != Material.RED_ROSE)) continue;
 
             val multiplier = color == fb.getColor() ? 2 : 1;
 
             fb.decrease();
-            userManager.collectPollen(user, fb, multiplier * pollen *
+            userService.collectPollen(user, fb, multiplier * pollen *
                     user.getStats().get(Stats.TOOL_POLLEN));
         }
     }

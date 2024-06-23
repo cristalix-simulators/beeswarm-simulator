@@ -47,18 +47,18 @@ public final class LeaderBoardManager extends BukkitRunnable implements Initiali
     @Override
     public void initialize() {
         val jsonObject = GsonUtility.readJsonObject("structures/leaderboard.json");
-
-        for (val world : worldService.getWorlds()) {
-            val points = world.getMap().getBuildWorldState().getPoints().get("leaderboard");
-            if (points == null) continue;
-
-            for (val point : points) {
-                val location = worldService.getLocation(world.getWorld(), point);
-                val name = point.getTag();
-
-                createBoard(location, jsonObject.get(name).getAsJsonObject());
-            }
-        }
+//
+//        for (val world : worldService.getWorlds()) {
+//            val points = world.getMap().getBuildWorldState().getPoints().get("leaderboard");
+//            if (points == null) continue;
+//
+//            for (val point : points) {
+//                val location = worldService.getLocation(world.getWorld(), point);
+//                val name = point.getTag();
+//
+//                createBoard(location, jsonObject.get(name).getAsJsonObject());
+//            }
+//        }
 
         val mongoDatabase = mongoManager.getMongoDatabase();
         val database = mongoDatabase.getDatabase();

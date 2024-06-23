@@ -23,8 +23,8 @@ import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import org.matswuuu.event.item.UserEquipShopItemEvent;
-import org.matswuuu.field.FieldManager;
-import org.matswuuu.item.ItemManager;
+import org.matswuuu.field.FieldService;
+import org.matswuuu.item.ItemService;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.Utils;
 
@@ -37,12 +37,12 @@ import java.util.*;
 public class SprinklerManager implements InitializableManager, JsonDeserializer<Sprinkler> {
 
     Map<Sprinkler, Map<UUID, List<SprinklerData>>> active = new HashMap<>();
-    ItemManager itemManager;
-    FieldManager fieldManager;
+    ItemService itemService;
+    FieldService fieldService;
 
     @Override
     public void initialize() {
-        List<Sprinkler> sprinklers = itemManager.getItems(Sprinkler.class);
+        List<Sprinkler> sprinklers = itemService.getItems(Sprinkler.class);
         for (val s : sprinklers)
             active.put(s, new HashMap<>());
     }
@@ -58,7 +58,7 @@ public class SprinklerManager implements InitializableManager, JsonDeserializer<
         }
 
         val block = player.getLocation().getBlock();
-        val fb = fieldManager.getFlowerBlock(block.getRelative(0, -1, 0));
+        val fb = fieldService.getFlowerBlock(block.getRelative(0, -1, 0));
 
         if (fb == null) {
             MessageUtil.sendMessage(user, "beeswarm.field.notification");
@@ -89,7 +89,7 @@ public class SprinklerManager implements InitializableManager, JsonDeserializer<
         entity.setHelmet(texture);
         entity.setGravity(false);
 
-        val field = fieldManager.getField(fb);
+        val field = fieldService.getField(fb);
         Objects.requireNonNull(field, "Field not found");
 
         val sprinklerUuid = UUID.randomUUID();
@@ -211,7 +211,7 @@ public class SprinklerManager implements InitializableManager, JsonDeserializer<
                     val loc2 = mid.getRelative(-radius, -1, -radius).getLocation();
 
                     for (val l : Utils.getVolume(loc1, loc2)) {
-                        val fb = fieldManager.getFlowerBlock(l.getBlock());
+                        val fb = fieldService.getFlowerBlock(l.getBlock());
                         if (fb != null) fb.increase();
                     }
                 }

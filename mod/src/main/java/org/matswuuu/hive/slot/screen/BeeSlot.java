@@ -1,5 +1,6 @@
 package org.matswuuu.hive.slot.screen;
 
+import dev.xdark.clientapi.item.ItemStack;
 import gg.cristalix.particle.system.Curve;
 import gg.cristalix.particle.system.ParticleData;
 import gg.cristalix.particle.system.ParticleSpawnTask;
@@ -16,6 +17,7 @@ import lombok.val;
 import lombok.var;
 import org.matswuuu.inventory.InventoryItem;
 import org.matswuuu.inventory.InventoryManager;
+import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.Utils;
 import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.element.*;
@@ -32,13 +34,13 @@ public class BeeSlot extends GuiScreen {
             .setScale(new V3(1.6, 1.6))
             .setPos(new V3(-200, 0))
             .setOriginAndAlign(Relative.CENTER);
-    AbstractElement inputRectangle = new CarvedRectangle(5, 0)
+    CarvedRectangle inputRectangle = new CarvedRectangle(5, 0)
             .setColor(Palette.GREY_DARK.alpha(0.2))
             .setSize(new V3(320, 35))
             .setPos(new V3(0, 100))
             .setOriginAndAlign(Relative.BOTTOM)
             .setEnabled(false);
-    AbstractElement bgRectangle = new CarvedRectangle(5, 2)
+    CarvedRectangle bgRectangle = new CarvedRectangle(5, 2)
             .setSize(new V3(460, 100))
             .setPos(new V3(250, 120))
             .setColor(Palette.GREY_DARK.alpha(0.2))
@@ -49,24 +51,24 @@ public class BeeSlot extends GuiScreen {
     @NonFinal
     CarvedRectangle lastSelected;
 
-    public BeeSlot(InventoryManager inventoryManager, int index, String rarity, String name,
+    public BeeSlot(InventoryManager inventoryManager, int index, String rarity, ItemStack item,
                    String localizedName, int level, long bond, long nextBond,
                    Map<String, Object> description) {
         val beeRarity = BeeRarity.valueOf(rarity);
 
-        val beeNameText = (Text) new Text(localizedName)
+        val beeNameText = new Text(localizedName)
                 .setScale(new V3(1.4, 1.4))
                 .setPos(new V3(0, -65))
                 .setOriginAndAlign(Relative.TOP_LEFT);
 
-        val levelText = (Text) new Text(I18n.of("beeswarm.bee.level", level))
+        val levelText = new Text(I18n.of("beeswarm.bee.level", level))
                 .setPos(new V3(0, -25))
                 .setOriginAndAlign(Relative.TOP_LEFT);
-        val bondText = (Text) new Text("§8" + Utils.formatNumber(bond) + "/" + Utils.formatNumber(nextBond))
+        val bondText = new Text("§8" + Utils.formatNumber(bond) + "/" + Utils.formatNumber(nextBond))
                 .setPos(new V3(0, -25))
                 .setOriginAndAlign(Relative.TOP_RIGHT);
 
-        val progressBar = (ProgressBar) new ProgressBar((double) bond / nextBond)
+        val progressBar = new ProgressBar((double) bond / nextBond)
                 .setOutline(0)
                 .setCarveSize(0)
                 .setScale(new V3(1.15, 1.15))
@@ -93,10 +95,10 @@ public class BeeSlot extends GuiScreen {
         for (val i : items)
             itemLayout.addChild(createItemRect(i, index));
 
-        val image = (Image) new Image("textures/items/apple.png") // todo: set image by name
-                .setSize(new V3(200, 200))
+        val itemRender = new ItemRender(item)
+                .setSize(new V3(250, 250))
+                .setPos(new V3(-440, -120))
                 .setOriginAndAlign(Relative.CENTER);
-        particleSystem.addChild(image);
 
         val particleData = ParticleData.builder()
                 .size(new StableDoubleValue(5))
@@ -122,25 +124,25 @@ public class BeeSlot extends GuiScreen {
                 .setOriginAndAlign(Relative.CENTER)
                 .addChild(itemLayout);
 
-        bgRectangle.addChild(scrollView, progressBar, descriptionLayout, inputRectangle);
+        bgRectangle.addChild(itemRender, scrollView, progressBar, descriptionLayout, inputRectangle);
 
         onLeftClick(e -> closeInput());
         addChild(particleSystem, bgRectangle);
     }
 
-    private AbstractElement createItemRect(InventoryItem item, int beeIndex) {
+    private CarvedRectangle createItemRect(InventoryItem item, int beeIndex) {
         val tooltipData = TooltipData.builder()
                 .title(item.getLocalizedName())
                 .linesArray(item.getDescription(), "\n", "beeswarm.inventory.use")
                 .autoSkip(400)
                 .build();
 
-        val image = (Image) new Image(item.getName())
+        val image = new Image(item.getName())
                 .setSize(new V3(65, 65))
                 .setOriginAndAlign(Relative.CENTER)
                 .setTooltip(tooltipData);
 
-        val carved = (CarvedRectangle) new CarvedRectangle(4, 0)
+        val carved = new CarvedRectangle(4, 0)
                 .setOutlineColor(Palette.GREY_LIGHT)
                 .setColor(Palette.BLACK.alpha(0.3))
                 .setSize(new V3(80, 80))
@@ -158,7 +160,7 @@ public class BeeSlot extends GuiScreen {
                 case EGG:
                     close();
 
-                    new ModTransfer()
+                    new AdvancedModTransfer()
                             .writeInt(beeIndex)
                             .writeString(itemName)
                             .writeInt(1)
@@ -204,7 +206,7 @@ public class BeeSlot extends GuiScreen {
 //        }
     }
 
-    private AbstractElement createDescription(Map.Entry<String, Object> entry, int index) {
+    private Rectangle createDescription(Map.Entry<String, Object> entry, int index) {
         val leftText = new Text(entry.getKey())
                 .setPos(new V3(5, 0))
                 .setOriginAndAlign(Relative.LEFT);

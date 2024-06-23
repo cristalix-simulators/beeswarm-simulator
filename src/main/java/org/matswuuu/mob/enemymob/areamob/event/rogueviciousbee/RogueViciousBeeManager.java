@@ -15,7 +15,7 @@ import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.event.DayTimeChangeEvent;
 import org.matswuuu.event.mob.EventMobDefeatedEvent;
 import org.matswuuu.event.token.UserCollectTokenEvent;
-import org.matswuuu.field.FieldManager;
+import org.matswuuu.field.FieldService;
 import org.matswuuu.mob.enemymob.areamob.event.EventMobManager;
 import org.matswuuu.token.TokenManager;
 import org.matswuuu.user.UserRepository;
@@ -36,7 +36,7 @@ public class RogueViciousBeeManager implements InitializableManager {
     Map<String, int[]> reward = new HashMap<>();
     WorldService worldService;
     UserRepository userRepository;
-    FieldManager fieldManager;
+    FieldService fieldService;
     EventMobManager eventMobManager;
     TokenManager tokenManager;
 
@@ -111,7 +111,7 @@ public class RogueViciousBeeManager implements InitializableManager {
 
         val fields = new String[]{"clover", "spider", "cactus", "rose", "mountain"};
         val random = new Random();
-        val field = fieldManager.getField(fields[random.nextInt(fields.length)]);
+        val field = fieldService.getField(fields[random.nextInt(fields.length)]);
 
         val loc = field.getRandomFlowerBlock().getBlock().getLocation();
         spike = new Spike(field, loc);

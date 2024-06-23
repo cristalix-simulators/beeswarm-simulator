@@ -16,21 +16,4 @@ public class OtherItem extends AbstractItem implements InventoryItem {
         super(name, localizedName, description);
     }
 
-    @GsonSerializer
-    public static class Deserializer implements JsonDeserializer<OtherItem> {
-
-        @Override
-        public OtherItem deserialize(JsonElement json, Type type,
-                                         JsonDeserializationContext context) {
-            val jsonObject = json.getAsJsonObject();
-
-            val name = jsonObject.get("name").getAsString();
-            val localizedName = jsonObject.get("localizedName").getAsString();
-            val description = jsonObject.get("description").getAsString();
-
-            return new OtherItem(name, localizedName, description);
-        }
-
-    }
-
 }

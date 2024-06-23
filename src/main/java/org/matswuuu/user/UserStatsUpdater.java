@@ -11,22 +11,19 @@ import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.bear.quest.Quest;
-import org.matswuuu.injection.Manager;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.annotations.RepeatingTask;
 
-import java.math.BigDecimal;
-import java.math.MathContext;
 import java.util.Map;
 
 @RepeatingTask(period = 20)
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
-public final class UserStatsUpdateManager extends BukkitRunnable implements Manager {
+public final class UserStatsUpdater extends BukkitRunnable {
 
     UserRepository userRepository;
-    UserManager userManager;
+    UserService userService;
 
     private void addPotion(User user, Stats buff, PotionEffectType type) {
         val player = user.getPlayer();
@@ -47,7 +44,7 @@ public final class UserStatsUpdateManager extends BukkitRunnable implements Mana
         val ticksPlayed = player.getStatistic(Statistic.PLAY_ONE_TICK);
         if (ticksPlayed / 20 / 60 / 60 >= 1) {
             player.setStatistic(Statistic.PLAY_ONE_TICK, 0);
-            userManager.complete(user, Quest.Requirement.PLAYTIME, Map.of("", 1L));
+            userService.complete(user, Quest.Requirement.PLAYTIME, Map.of("", 1L));
         }
     }
 

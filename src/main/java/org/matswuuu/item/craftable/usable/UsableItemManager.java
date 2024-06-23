@@ -9,20 +9,20 @@ import lombok.val;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.event.item.UserActivateUsableItemEvent;
-import org.matswuuu.item.ItemManager;
+import org.matswuuu.item.ItemService;
 
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
 public class UsableItemManager implements InitializableManager {
 
-    ItemManager itemManager;
+    ItemService itemService;
 
     @Override
     public void initialize() {
         AdvancedModTransfer.registerUserChannel("bss:usable_activate", (u, data) -> {
             val itemName = data.readString();
-            val item = (UsableItem) itemManager.getItem(itemName);
+            val item = (UsableItem) itemService.getItem(itemName);
 
             if (!u.getItems().containsKey(item)) return;
 

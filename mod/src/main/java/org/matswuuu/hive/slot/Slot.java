@@ -40,6 +40,7 @@ public final class Slot extends AbstractEntity {
     @Override
     public void createEntity() {
         super.createEntity();
+        entity.scale(1.28, 1.28, 1.28);
         entity.setYaw(yaw);
         entity.teleport(x, y, z);
     }

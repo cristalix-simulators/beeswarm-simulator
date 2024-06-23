@@ -6,11 +6,10 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import org.matswuuu.field.Field;
-import org.matswuuu.hive.bee.BeeManager;
+import org.matswuuu.hive.bee.BeeService;
 import org.matswuuu.item.craftable.usable.fieldboost.FieldBoostItem;
 import org.matswuuu.item.craftable.usable.fieldboost.FieldEffectManager;
-import org.matswuuu.field.FieldManager;
+import org.matswuuu.field.FieldService;
 import org.matswuuu.structures.RequiredStructure;
 import org.matswuuu.structures.StructureExecutor;
 import org.matswuuu.structures.StructureManager;
@@ -29,31 +28,31 @@ public class BoosterManager implements StructureExecutor<Booster> {
 
     WorldService worldService;
     StructureManager structureManager;
-    FieldManager fieldManager;
-    BeeManager beeManager;
+    FieldService fieldService;
+    BeeService beeService;
     FieldEffectManager fieldEffectManager;
 
     @Override
     public void initialize() {
-        for (val world : worldService.getWorlds()) {
-            val points = world.getMap().getBuildWorldState().getPoints().get("booster");
-            if (points == null) continue;
-
-            for (val point : points) {
-                val location = worldService.getLocation(world.getWorld(), point);
-                val color = Field.FieldColor.valueOf(point.getTag().toUpperCase());
-
-                structureManager.createStructure(new Booster(location, color));
-            }
-        }
+//        for (val world : worldService.getWorlds()) {
+//            val points = world.getMap().getBuildWorldState().getPoints().get("booster");
+//            if (points == null) continue;
+//
+//            for (val point : points) {
+//                val location = worldService.getLocation(world.getWorld(), point);
+//                val color = Field.FieldColor.valueOf(point.getTag().toUpperCase());
+//
+//                structureManager.createStructure(new Booster(location, color));
+//            }
+//        }
     }
 
     @Override
     public boolean execute(User user, Booster structure) {
         val boosterColor = structure.getColor();
-        val amount = beeManager.countBees(user);
+        val amount = beeService.countBees(user);
         val random = new Random();
-        val fields = fieldManager.getFields().values().stream()
+        val fields = fieldService.getFields().values().stream()
                 .filter(f -> f.getFieldColor().equals(boosterColor) && (f.getBeesRequired() <= amount))
                 .toList();
 

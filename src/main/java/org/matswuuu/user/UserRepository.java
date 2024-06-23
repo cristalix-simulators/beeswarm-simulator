@@ -10,19 +10,21 @@ import org.bukkit.entity.Player;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.item.AbstractItem;
 import org.matswuuu.item.InventoryItem;
-import org.matswuuu.item.ItemManager;
+import org.matswuuu.item.ItemService;
 import org.matswuuu.item.craftable.usable.UsableItem;
 import org.matswuuu.item.craftable.usable.repeatable.RepeatableUsableItem;
 import org.matswuuu.utils.AdvancedModTransfer;
+import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Map;
 
+@Repository
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
 public class UserRepository implements Manager {
 
-    ItemManager itemManager;
+    ItemService itemService;
 
     public List<? extends Player> getOnlinePlayers() {
         return Bukkit.getOnlinePlayers().stream()
@@ -69,7 +71,7 @@ public class UserRepository implements Manager {
             items.remove(item);
             outData.send("bss:remove_item", user);
         } else if (!contained)
-            outData.writeInt(itemManager.getIndex(item))
+            outData.writeInt(itemService.getIndex(item))
                     .writeString(item.getLocalizedName())
                     .writeString(item.getDescription())
                     .writeString(item.getClass().getSimpleName())
@@ -83,7 +85,7 @@ public class UserRepository implements Manager {
     }
 
     public void changeItemAmount(User user, String itemName, int amount) {
-        changeItemAmount(user, itemManager.getItem(itemName), amount);
+        changeItemAmount(user, itemService.getItem(itemName), amount);
     }
 
     public void damage(User user, double damage) {

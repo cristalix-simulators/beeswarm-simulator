@@ -139,7 +139,7 @@ public class RogueViciousBeeManager implements InitializableManager {
         val z1 = data.readDouble();
         val x2 = data.readDouble();
         val z2 = data.readDouble();
-        val y = data.readDouble() + 1.05;
+        val y = data.readDouble() + 0.05;
 
         area = Utils.getVolume(new V3(x1, y, z1), new V3(x2, y, z2));
     }

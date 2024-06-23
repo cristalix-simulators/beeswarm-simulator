@@ -4,12 +4,9 @@ import com.google.gson.JsonElement;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import jakarta.annotation.PostConstruct;
-import lombok.AccessLevel;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
-import lombok.val;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
@@ -25,6 +22,8 @@ import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.Pair;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.user.User;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.stereotype.Service;
@@ -39,34 +38,31 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 @Service
-@ConfigurationProperties("world")
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public final class WorldService implements Listener {
+@RequiredArgsConstructor(onConstructor_ = @__(@Autowired))
+public class WorldService implements Listener {
 
-    String type = "beeswarm";
-
-    @Setter
-    @Getter
-    @NonFinal
+    @Qualifier("worlds")
     List<WorldData> worlds;
 
     @PostConstruct
     public void init() {
-        val api = CoreApi.get();
+        var api = CoreApi.get();
         api.registerService(IMapService.class, new MapService());
-        val mapService = IMapService.get();
-        var bukkitWorldLoader = BukkitWorldLoader.INSTANCE;
+        var mapService = IMapService.get();
 
+        var type = "beeswarm";
         var maps = mapService.getAllMapsByType(type).stream()
                 .collect(Collectors.toMap(MapListDataItem::get_id, MapListDataItem::getLatest));
-        for (var e : maps.entrySet())
-            worlds.stream()
-                    .filter(w -> w.getWorldName().equals(e.getKey()))
-                    .findFirst()
-                    .ifPresent(worldData -> mapService.loadMap(e.getValue(), bukkitWorldLoader)
-                            .thenAccept(worldData::setMap));
+        var worldMap = worlds.stream().collect(Collectors.toMap(WorldData::getWorldName, w -> w));
 
-        AdvancedModTransfer.registerUserChannel("bss:update_worlds", this::update);
+        for (var e : worldMap.entrySet()) {
+            var mapVersion = maps.get(type + "_" + e.getKey());
+            mapService.loadMap(mapVersion, BukkitWorldLoader.INSTANCE)
+                    .thenAccept(e.getValue()::setMap);
+        }
+
+//        AdvancedModTransfer.registerUserChannel("bss:update_worlds", this::update);
     }
 
     public WorldData getWorldData(String worldName) {
@@ -84,8 +80,8 @@ public final class WorldService implements Listener {
     }
 
     public WorldData getWorld(String zoneName) {
-        for (val world : worlds) {
-            val points = world.getMap().getBuildWorldState().getZones().get(zoneName);
+        for (var world : worlds) {
+            var points = world.getMap().getBuildWorldState().getZones().get(zoneName);
             if (points != null) return world;
         }
 
@@ -93,8 +89,8 @@ public final class WorldService implements Listener {
     }
 
     public Pair<WorldData, Point> getPointAndWorld(String pointName) {
-        for (val world : worlds) {
-            val points = world.getMap().getBuildWorldState().getPoints().get(pointName);
+        for (var world : worlds) {
+            var points = world.getMap().getBuildWorldState().getPoints().get(pointName);
             if (points != null) return new Pair<>(world, points.getFirst());
         }
 
@@ -102,23 +98,23 @@ public final class WorldService implements Listener {
     }
 
     public Location getLocation(World world, Point point) {
-        val v3 = point.getV3();
+        var v3 = point.getV3();
 
         return new Location(world, v3.getX(), v3.getY(), v3.getZ()).add(0.5, 0, 0.5);
     }
 
     public Location getLocation(String pointName) {
-        val pair = getPointAndWorld(pointName);
-        val world = pair.getFirst().getWorld();
-        val v3 = pair.getSecond().getV3();
+        var pair = getPointAndWorld(pointName);
+        var world = pair.getFirst().getWorld();
+        var v3 = pair.getSecond().getV3();
 
         return new Location(world, v3.getX(), v3.getY(), v3.getZ()).add(0.5, 0, 0.5);
     }
 
     @SuppressWarnings("unchecked")
     public <T extends IZone> Pair<WorldData, T> getZoneAndWorld(String name) {
-        for (val world : worlds) {
-            val zone = world.getMap().getBuildWorldState().getZones().get(name);
+        for (var world : worlds) {
+            var zone = world.getMap().getBuildWorldState().getZones().get(name);
             if (zone != null) return new Pair<>(world, (T) zone);
         }
 
@@ -126,8 +122,8 @@ public final class WorldService implements Listener {
     }
 
     public Pair<WorldData, Schematic> getSchematicAndWorld(String name) {
-        for (val world : worlds) {
-            val schematic = world.getMap().getBuildWorldState().getSchematics().get(name);
+        for (var world : worlds) {
+            var schematic = world.getMap().getBuildWorldState().getSchematics().get(name);
             if (schematic != null) return new Pair<>(world, schematic);
         }
 
@@ -135,21 +131,21 @@ public final class WorldService implements Listener {
     }
 
     public List<Location> getVolume(World world, Box box) {
-        val pos1 = box.getA();
-        val pos2 = box.getB();
+        var pos1 = box.getA();
+        var pos2 = box.getB();
 
-        val loc1 = new Location(world, pos1.getX(), pos1.getY(), pos1.getZ());
-        val loc2 = new Location(world, pos2.getX(), pos2.getY(), pos2.getZ());
+        var loc1 = new Location(world, pos1.getX(), pos1.getY(), pos1.getZ());
+        var loc2 = new Location(world, pos2.getX(), pos2.getY(), pos2.getZ());
 
         return Utils.getVolume(loc1, loc2);
     }
 
     public void teleportToSpawn(Player player, World world) {
-        val point = getPointAndWorld("spawn").getSecond();
-        val v3 = point.getV3();
-        val args = point.getTag().split("\\s+");
-        val yaw = args.length >= 1 ? Float.parseFloat(args[0]) : 0;
-        val pitch = args.length >= 2 ? Float.parseFloat(args[1]) : 0;
+        var point = getPointAndWorld("spawn").getSecond();
+        var v3 = point.getV3();
+        var args = point.getTag().split("\\s+");
+        var yaw = args.length >= 1 ? Float.parseFloat(args[0]) : 0;
+        var pitch = args.length >= 2 ? Float.parseFloat(args[1]) : 0;
 
         player.teleport(new Location(
                 world, v3.getX() + 0.5, v3.getY(), v3.getZ() + 0.5, yaw, pitch));
@@ -160,7 +156,7 @@ public final class WorldService implements Listener {
     }
 
     public void teleportToSpawn(User user, World world) {
-        val player = user.getPlayer();
+        var player = user.getPlayer();
         teleportToSpawn(player, world);
     }
 
@@ -169,9 +165,9 @@ public final class WorldService implements Listener {
     }
 
     private void loadWorldsGui(User user) {
-        val outData = new AdvancedModTransfer();
+        var outData = new AdvancedModTransfer();
 
-        for (val w : worlds)
+        for (var w : worlds)
             outData.writeString(w.getWorldName())
                     .writeString(w.getLocalizedName());
 
@@ -179,13 +175,13 @@ public final class WorldService implements Listener {
     }
 
     public void update(User user, AdvancedModTransfer data) {
-        val amount = user.getBees().values().stream()
+        var amount = user.getBees().values().stream()
                 .filter(Objects::nonNull)
                 .count();
 
-        val outData = new AdvancedModTransfer();
+        var outData = new AdvancedModTransfer();
 
-        for (val w : worlds)
+        for (var w : worlds)
             outData.writeString(w.getWorldName())
                     .writeBoolean(amount >= w.getBeesRequired());
 
@@ -194,7 +190,7 @@ public final class WorldService implements Listener {
 
     @EventHandler(priority = EventPriority.LOWEST)
     public void onUserJoin(UserJoinEvent event) {
-        val user = event.getUser();
+        var user = event.getUser();
 
         new AdvancedModTransfer()
                 .writeString("start")
@@ -205,8 +201,8 @@ public final class WorldService implements Listener {
 
     @EventHandler
     public void onPlayerChangedWorld(PlayerChangedWorldEvent event) {
-        val player = event.getPlayer();
-        val playerWorld = player.getWorld();
+        var player = event.getPlayer();
+        var playerWorld = player.getWorld();
 
         new AdvancedModTransfer()
                 .writeString(getWorldData(playerWorld).getWorldName())

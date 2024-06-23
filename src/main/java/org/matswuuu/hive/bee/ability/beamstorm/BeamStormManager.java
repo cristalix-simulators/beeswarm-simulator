@@ -15,10 +15,10 @@ import org.matswuuu.injection.Manager;
 import org.matswuuu.BeeSwarmPlugin;
 import org.matswuuu.event.token.UserCollectTokenEvent;
 import org.matswuuu.field.Field;
-import org.matswuuu.field.FieldManager;
-import org.matswuuu.hive.bee.BeeManager;
+import org.matswuuu.field.FieldService;
+import org.matswuuu.hive.bee.BeeService;
 import org.matswuuu.user.User;
-import org.matswuuu.user.UserManager;
+import org.matswuuu.user.UserService;
 import org.matswuuu.utils.AdvancedModTransfer;
 
 import java.lang.reflect.Type;
@@ -29,20 +29,20 @@ import java.lang.reflect.Type;
 public final class BeamStormManager implements Manager, JsonDeserializer<BeamStorm> {
 
     BeeSwarmPlugin beeSwarm;
-    UserManager userManager;
-    FieldManager fieldManager;
-    BeeManager beeManager;
+    UserService userService;
+    FieldService fieldService;
+    BeeService beeService;
 
     @EventHandler
     public void onPlayerCollectToken(UserCollectTokenEvent event) {
         if (!(event.getToken() instanceof BeamStorm)) return;
 
         val user = event.getUser();
-        val field = fieldManager.getField(user);
+        val field = fieldService.getField(user);
         if (field == null) return;
 
-        val amount = 15 + beeManager.getAverage(user);
-        val gifted = beeManager.getBee(user, "photon").isGifted();
+        val amount = 15 + beeService.getAverage(user);
+        val gifted = beeService.getBee(user, "photon").isGifted();
 
         summonBeamStorm(user, field, amount, gifted);
         Bukkit.getScheduler().scheduleSyncDelayedTask(beeSwarm, () ->
@@ -55,7 +55,7 @@ public final class BeamStormManager implements Manager, JsonDeserializer<BeamSto
         for (int i = 0; i < amount; i++) {
             val fb = field.getRandomFlowerBlock();
 
-            userManager.collectPollen(user, fb, 10);
+            userService.collectPollen(user, fb, 10);
 
             outData.writeInt(fb.getX())
                     .writeInt(fb.getY())
@@ -63,18 +63,6 @@ public final class BeamStormManager implements Manager, JsonDeserializer<BeamSto
         }
 
         outData.send("bss:beamstorm", user);
-    }
-
-    @Override
-    public BeamStorm deserialize(JsonElement json, Type type,
-                                 JsonDeserializationContext context) {
-        val jsonObject = json.getAsJsonObject();
-
-        val name = jsonObject.get("name").getAsString();
-        val localizedName = jsonObject.get("localizedName").getAsString();
-        val description = jsonObject.get("description").getAsString();
-
-        return new BeamStorm(name, localizedName, description);
     }
 
 }

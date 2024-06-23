@@ -12,10 +12,10 @@ import lombok.extern.slf4j.Slf4j;
 import lombok.val;
 import org.bukkit.entity.Player;
 import org.matswuuu.bear.AbstractBear;
-import org.matswuuu.field.FieldManager;
+import org.matswuuu.field.FieldService;
 import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.injection.Manager;
-import org.matswuuu.item.ItemManager;
+import org.matswuuu.item.ItemService;
 import org.matswuuu.mob.enemymob.EnemyMobManager;
 import org.matswuuu.user.User;
 import org.matswuuu.user.UserRepository;
@@ -43,8 +43,8 @@ public class QuestManager implements Manager, JsonSerializer<Quest>, JsonDeseria
 
     IDialogModule dialogModule = Wada.get().getDialogModule();
     UserRepository userRepository;
-    ItemManager itemManager;
-    FieldManager fieldManager;
+    ItemService itemService;
+    FieldService fieldService;
     EnemyMobManager enemyMobManager;
     BadgeManager badgeManager;
 
@@ -61,10 +61,10 @@ public class QuestManager implements Manager, JsonSerializer<Quest>, JsonDeseria
     );
 
     private String getLocalizationKey(String key) {
-        val item = itemManager.getItem(key);
+        val item = itemService.getItem(key);
         if (item != null) key = item.getLocalizedName();
 
-        val field = fieldManager.getField(key);
+        val field = fieldService.getField(key);
         if (field != null) key = field.getLocalizedName();
 
         val mobLocalizedName = enemyMobManager.getMobLocalizedName(key);
@@ -124,7 +124,7 @@ public class QuestManager implements Manager, JsonSerializer<Quest>, JsonDeseria
 
         userRepository.changeHoneyAmount(user, quest.getHoneyReward());
         for (val e : quest.getItemReward().entrySet())
-            userRepository.changeItemAmount(user, itemManager.getItem(e.getKey()), e.getValue());
+            userRepository.changeItemAmount(user, itemService.getItem(e.getKey()), e.getValue());
 
         val pair = user.getQuests().get(bear.getName());
         pair.setFirst(pair.getFirst() + 1);

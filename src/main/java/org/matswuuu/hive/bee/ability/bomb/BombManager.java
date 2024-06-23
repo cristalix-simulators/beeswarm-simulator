@@ -14,12 +14,12 @@ import org.bukkit.event.EventHandler;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.event.token.UserCollectTokenEvent;
 import org.matswuuu.field.Field;
-import org.matswuuu.hive.bee.BeeManager;
+import org.matswuuu.hive.bee.BeeService;
 import org.matswuuu.item.craftable.usable.boostitem.BoostItemManager;
 import org.matswuuu.user.Stats;
-import org.matswuuu.user.UserManager;
+import org.matswuuu.user.UserService;
 import org.matswuuu.utils.Utils;
-import org.matswuuu.field.FieldManager;
+import org.matswuuu.field.FieldService;
 import ru.cristalix.core.i18n.I18n;
 
 import java.lang.reflect.Type;
@@ -29,9 +29,9 @@ import java.lang.reflect.Type;
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
 public final class BombManager implements Manager, JsonDeserializer<Bomb> {
 
-    UserManager userManager;
-    FieldManager fieldManager;
-    BeeManager beeManager;
+    UserService userService;
+    FieldService fieldService;
+    BeeService beeService;
     BoostItemManager boostItemManager;
 
     @EventHandler
@@ -51,14 +51,14 @@ public final class BombManager implements Manager, JsonDeserializer<Bomb> {
         val loc2 = new Location(mid.getWorld(), x - radius, y, z - radius);
 
         val collected = user.getStats().get(Stats.BOMB_POLLEN) *
-                (bomb.getPollenAmount() * beeManager.getAverage(user));
+                (bomb.getPollenAmount() * beeService.getAverage(user));
         for (val l : Utils.getVolume(loc1, loc2)) {
-            val fb = fieldManager.getFlowerBlock(l.getBlock());
+            val fb = fieldService.getFlowerBlock(l.getBlock());
             if (fb == null) continue;
 
             fb.decrease();
             if ((bombColor == Field.FlowerColor.ANY) || (bombColor == fb.getColor()))
-                userManager.collectPollen(user, fb, collected);
+                userService.collectPollen(user, fb, collected);
         }
 
         boostItemManager.execute(user, bomb);

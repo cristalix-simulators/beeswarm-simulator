@@ -2,40 +2,25 @@ package org.matswuuu.item;
 
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
-import lombok.AccessLevel;
-import lombok.Getter;
-import lombok.RequiredArgsConstructor;
+import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
-import lombok.val;
 import org.apache.commons.io.FileUtils;
 import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.BeeSwarmPlugin;
+import org.springframework.stereotype.Service;
 
 import java.io.File;
 import java.util.*;
 
+@Service
 @Slf4j
-@Singleton
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public final class ItemManager implements InitializableManager {
+@Data
+@FieldDefaults(level = AccessLevel.PRIVATE)
+public class ItemService {
 
-    @Getter
-    List<AbstractItem> itemList = new ArrayList<>();
-    GsonManager gsonManager;
-
-    @Override
-    public void initialize() {
-        val files = FileUtils.listFiles(new File(BeeSwarmPlugin.CONFIG_PATH, "item"), new String[]{"json"}, true);
-
-        for (val file : files) {
-            log.info("Loading " + file.getName());
-            List<AbstractItem> gsonList = gsonManager.getGsonList(file);
-            itemList.addAll(gsonList);
-        }
-    }
+    List<? extends AbstractItem> itemList;
 
     public AbstractItem getItem(String name) {
         return itemList.stream()

@@ -20,8 +20,8 @@ import org.matswuuu.injection.GuiceInjector;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.event.mob.EnemyMobAttackUserEvent;
 import org.matswuuu.event.mob.EnemyMobKillUserEvent;
-import org.matswuuu.field.FieldManager;
-import org.matswuuu.item.ItemManager;
+import org.matswuuu.field.FieldService;
+import org.matswuuu.item.ItemService;
 import org.matswuuu.mob.enemymob.areamob.event.EventMob;
 import org.matswuuu.mob.enemymob.areamob.MobDeserializer;
 import org.matswuuu.user.UserRepository;
@@ -46,8 +46,8 @@ public class EnemyMobManager implements InitializableManager, JsonSerializer<Ene
     GsonManager gsonManager;
     WorldService worldService;
     UserRepository userRepository;
-    ItemManager itemManager;
-    FieldManager fieldManager;
+    ItemService itemService;
+    FieldService fieldService;
 
     @NonFinal
     Set<MobDeserializer> mobDeserializers;

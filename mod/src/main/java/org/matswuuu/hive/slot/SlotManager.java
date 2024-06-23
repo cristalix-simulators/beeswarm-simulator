@@ -63,7 +63,7 @@ public class SlotManager implements InitializableManager {
     public void openSlot(AdvancedModTransfer data) {
         val index = data.readInt();
         val rarity = data.readString();
-        val name = data.readString();
+        val item = data.readItem();
         val localizedName = data.readString();
         val damage = data.readInt();
         val gather = data.readInt();
@@ -80,7 +80,7 @@ public class SlotManager implements InitializableManager {
             put("beeswarm.bee.gifted", (gifted ? "beeswarm.util.yes" : "beeswarm.util.no"));
         }};
 
-        new BeeSlot(inventoryManager, index, rarity, name, localizedName, level, bond, nextBond, description).open();
+        new BeeSlot(inventoryManager, index, rarity, item, localizedName, level, bond, nextBond, description).open();
     }
 
     public void openEmptySlot(AdvancedModTransfer data) {

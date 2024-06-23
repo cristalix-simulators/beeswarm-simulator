@@ -11,7 +11,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.field.FieldManager;
+import org.matswuuu.field.FieldService;
 import org.matswuuu.mob.enemymob.EnemyMob;
 import org.matswuuu.mob.enemymob.EnemyMobManager;
 import org.matswuuu.utils.GsonUtility;
@@ -26,7 +26,7 @@ import java.util.*;
 public final class FieldMobManager implements InitializableManager, MobDeserializer, JsonDeserializer<FieldMob> {
 
     Set<JsonObject> mobTypes = new HashSet<>();
-    FieldManager fieldManager;
+    FieldService fieldService;
     EnemyMobManager enemyMobManager;
 
     @Override
@@ -63,7 +63,7 @@ public final class FieldMobManager implements InitializableManager, MobDeseriali
         val honeyReward = jsonObject.get("honeyReward").getAsInt();
         val battlePoints = jsonObject.get("battlePointsReward").getAsInt();
         val itemReward = enemyMobManager.getItemReward(jsonObject.get("itemReward"));
-        val field = fieldManager.getField(jsonObject.get("field").getAsString());
+        val field = fieldService.getField(jsonObject.get("field").getAsString());
         val area = field.getAabb();
 
         return new FieldMob(name, localizedName, description, health, damage, speed,

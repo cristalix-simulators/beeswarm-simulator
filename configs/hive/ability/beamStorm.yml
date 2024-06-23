@@ -1,0 +1,8 @@
+hive:
+  bee:
+    ability:
+      beamStorm:
+        abilities:
+          - name: beamStorm
+            localizedName: beeswarm.bee.ability.beamstorm.localizedname
+            description: beeswarm.bee.ability.beamstorm.description

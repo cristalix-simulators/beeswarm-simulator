@@ -15,7 +15,7 @@ import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.effect.EffectContainer;
 import org.matswuuu.event.item.UserEffectEndEvent;
 import org.matswuuu.field.Field;
-import org.matswuuu.field.FieldManager;
+import org.matswuuu.field.FieldService;
 import org.matswuuu.world.WorldService;
 import org.matswuuu.user.User;
 
@@ -29,7 +29,7 @@ public final class FieldEffectManager implements Manager {
 
     BoostItemManager boostItemManager;
     WorldService worldService;
-    FieldManager fieldManager;
+    FieldService fieldService;
 
     private void send(User user, FieldEffectContainer container) {
         val name = container.getEffect().getEffectName();
@@ -112,7 +112,7 @@ public final class FieldEffectManager implements Manager {
     public void onPlayerChangedWorld(PlayerChangedWorldEvent event) {
         val player = event.getPlayer();
         val playerWorld = worldService.getWorldData(player.getWorld());
-        val fields = fieldManager.getFields().values().stream()
+        val fields = fieldService.getFields().values().stream()
                 .filter(f -> f.getWorld().equals(playerWorld.getWorldName()))
                 .toList();
 

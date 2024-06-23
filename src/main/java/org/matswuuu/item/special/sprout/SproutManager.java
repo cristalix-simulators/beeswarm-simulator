@@ -20,10 +20,10 @@ import org.matswuuu.event.item.UserActivateUsableItemEvent;
 import org.matswuuu.event.user.UserCollectPollenEvent;
 import org.matswuuu.event.user.UserJoinEvent;
 import org.matswuuu.field.Field;
-import org.matswuuu.field.FieldManager;
+import org.matswuuu.field.FieldService;
 import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.item.ItemManager;
+import org.matswuuu.item.ItemService;
 import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.world.WorldService;
 import org.matswuuu.user.User;
@@ -49,8 +49,8 @@ public final class SproutManager implements InitializableManager, JsonDeserializ
     GsonManager gsonManager;
     WorldService worldService;
     UserRepository userRepository;
-    ItemManager itemManager;
-    FieldManager fieldManager;
+    ItemService itemService;
+    FieldService fieldService;
 
     @Override
     public void initialize() {
@@ -73,7 +73,7 @@ public final class SproutManager implements InitializableManager, JsonDeserializ
             new TranslatableComponent(I18n.of("beeswarm.sprout.playerspawned", sender.getPlayer().getName(), fieldName));
         Bukkit.broadcast(component);
 
-        val fieldMid = fieldManager.getMid(field);
+        val fieldMid = fieldService.getMid(field);
         val sproutMid = sprout.getMid();
         val world = worldService.getWorldData(field.getWorld()).getWorld();
         val differenceX = fieldMid.getX() - sproutMid.getX();
@@ -81,7 +81,7 @@ public final class SproutManager implements InitializableManager, JsonDeserializ
         val differenceZ = fieldMid.getZ() - sproutMid.getZ();
         val sproutBlocks = sprout.getBlocks().stream()
                 .collect(Collectors.toMap(origin -> origin, target -> new Location(world, target.getX() + differenceX,
-                        target.getY() + differenceY  + 1, target.getZ() + differenceZ).getBlock()));
+                        target.getY() + differenceY, target.getZ() + differenceZ).getBlock()));
 
         for (val e : sproutBlocks.entrySet()) {
             val origin = e.getKey();
@@ -94,7 +94,7 @@ public final class SproutManager implements InitializableManager, JsonDeserializ
 
         val random = new Random();
         val required = random.nextLong(sprout.getMinPollen(), sprout.getMaxPollen()) *
-                (field.getBeesRequired() + 1) / 200.0;
+                (field.getBeesRequired() + 1) / 200d;
 
         val worldText = Wada.get().getWorldTextModule().createWorldText("?/?",
                 fieldMid.clone().add(0, 15, 0), true, Color.DARKEST_GREY, 15);
@@ -148,7 +148,7 @@ public final class SproutManager implements InitializableManager, JsonDeserializ
             User user = player.getBungeePlayer();
             val components = new ArrayList<BaseComponent>();
             for (val e1 : receivedRewards.entrySet()) {
-                val item = itemManager.getItem(e1.getKey());
+                val item = itemService.getItem(e1.getKey());
                 val amount = e1.getValue();
 
                 userRepository.changeItemAmount(user, item, amount);
@@ -201,14 +201,14 @@ public final class SproutManager implements InitializableManager, JsonDeserializ
         if (!(event.getItem() instanceof MagicBean magicBean)) return;
 
         val user = event.getUser();
-        if (fieldManager.isOnField(user)) return;
+        if (fieldService.isOnField(user)) return;
 
         val time = user.getPlayer().getWorld().getTime();
         val day = (time < 12_300) || (time > 23_850);
         var sproutName = magicBean.getSprouts().get();
         if (sproutName.equals("commonsprout") && !day) sproutName = "moonsprout";
 
-        val field = fieldManager.getField(user);
+        val field = fieldService.getField(user);
         spawnSprout(user, field, sproutName);
 
         userRepository.changeItemAmount(user, magicBean, -1);
@@ -219,7 +219,7 @@ public final class SproutManager implements InitializableManager, JsonDeserializ
         val user = event.getUser();
         val pollen = event.getPollen();
         val fb = event.getFlowerBlock();
-        val field = fieldManager.getField(fb);
+        val field = fieldService.getField(fb);
         if (field == null) return;
 
         for (val v : sprouts.values()) {

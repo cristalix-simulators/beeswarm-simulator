@@ -16,7 +16,7 @@ import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.event.mob.UserDefeatEnemyMobEvent;
 import org.matswuuu.event.user.UserCollectPollenEvent;
 import org.matswuuu.event.mob.EnemyMobAttackUserEvent;
-import org.matswuuu.field.FieldManager;
+import org.matswuuu.field.FieldService;
 import org.matswuuu.item.amulet.AmuletManager;
 import org.matswuuu.mob.enemymob.EnemyMobManager;
 import org.matswuuu.mob.enemymob.ant.Ant;
@@ -44,7 +44,7 @@ public class AntChallengeManager extends BukkitRunnable implements Initializable
     Map<UUID, AntChallengeInfoContainer> active = new HashMap<>();
     GsonManager gsonManager;
     WorldService worldService;
-    FieldManager fieldManager;
+    FieldService fieldService;
     EnemyMobManager enemyMobManager;
     AmuletManager amuletManager;
 
@@ -81,7 +81,7 @@ public class AntChallengeManager extends BukkitRunnable implements Initializable
 
     @Override
     public void run() {
-        val antField = fieldManager.getField("ant");
+        val antField = fieldService.getField("ant");
         val aabb = antField.getAabb();
         val area = new AxisAlignedBB(aabb.getMin(), aabb.getMax()).addMaxX(15);
 
@@ -135,8 +135,8 @@ public class AntChallengeManager extends BukkitRunnable implements Initializable
         active.put(user.getUuid(), new AntChallengeInfoContainer());
 
         val player = user.getPlayer();
-        val antField = fieldManager.getField("ant");
-        val mid = fieldManager.getMid(antField).clone().add(0, 1, 0);
+        val antField = fieldService.getField("ant");
+        val mid = fieldService.getMid(antField).clone().add(0, 1, 0);
         player.teleport(mid);
 
         new AdvancedModTransfer().send("bss:ant_start", player);
@@ -161,7 +161,7 @@ public class AntChallengeManager extends BukkitRunnable implements Initializable
         val required = container.getRequired();
 
         val random = new Random();
-        val antField = fieldManager.getField("ant");
+        val antField = fieldService.getField("ant");
         val area = antField.getArea();
         val mobs = createAnts(round);
 
@@ -174,7 +174,7 @@ public class AntChallengeManager extends BukkitRunnable implements Initializable
             val loc = area.get(random.nextInt(area.size()));
 
             outData.writeUUID(e.getKey())
-                    .writeItem(Utils.getTexturedEntityItemStack("enemy/" + mob.getName()))
+                    .writeItem(Utils.getProfileSkull("enemy/" + mob.getName()))
                     .writeInt(loc.getX())
                     .writeInt(loc.getY() + 1)
                     .writeInt(loc.getZ())

@@ -16,7 +16,7 @@ import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.event.item.UserActivateUsableItemEvent;
-import org.matswuuu.field.FieldManager;
+import org.matswuuu.field.FieldService;
 import org.matswuuu.item.craftable.usable.fieldboost.FieldEffectManager;
 import ru.cristalix.core.i18n.I18n;
 
@@ -29,7 +29,7 @@ import java.util.List;
 public class GlitterManager implements Manager, JsonDeserializer<Glitter> {
 
     UserRepository userRepository;
-    FieldManager fieldManager;
+    FieldService fieldService;
     FieldEffectManager fieldEffectManager;
 
     @EventHandler
@@ -38,7 +38,7 @@ public class GlitterManager implements Manager, JsonDeserializer<Glitter> {
 
         val user = event.getUser();
 
-        val field = fieldManager.getField(user);
+        val field = fieldService.getField(user);
         if (field == null) {
             MessageUtil.sendMessage(user, "beeswarm.field.notification");
             return;

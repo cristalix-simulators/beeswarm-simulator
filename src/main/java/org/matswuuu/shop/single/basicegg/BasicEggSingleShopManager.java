@@ -15,10 +15,10 @@ import org.bukkit.inventory.ItemFlag;
 import org.matswuuu.event.shop.single.UserBuySingleItemEvent;
 import org.matswuuu.event.shop.single.UserLoadSingleShopEvent;
 import org.matswuuu.event.shop.single.UserUpdateSingleShopEvent;
-import org.matswuuu.hive.bee.BeeManager;
+import org.matswuuu.hive.bee.BeeService;
 import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.item.ItemManager;
+import org.matswuuu.item.ItemService;
 import org.matswuuu.shop.single.SingleShopManager;
 import org.matswuuu.user.User;
 import org.matswuuu.user.UserRepository;
@@ -39,8 +39,8 @@ public final class BasicEggSingleShopManager implements InitializableManager, Js
     GsonManager gsonManager;
     UserRepository userRepository;
     WorldService worldService;
-    ItemManager itemManager;
-    BeeManager beeManager;
+    ItemService itemService;
+    BeeService beeService;
     SingleShopManager singleShopManager;
 
     @Override
@@ -53,7 +53,7 @@ public final class BasicEggSingleShopManager implements InitializableManager, Js
 
     private long getPrice(User user, BasicEggSingleShop shop) {
         val eggsAmount = user.getItems().get(shop.getItem());
-        val beesAmount = beeManager.countBees(user);
+        val beesAmount = beeService.countBees(user);
         var index = (int) (beesAmount - 1);
         if (eggsAmount != null) index += eggsAmount;
         val prices = shop.getPrices();
@@ -112,7 +112,7 @@ public final class BasicEggSingleShopManager implements InitializableManager, Js
         val jsonObject = json.getAsJsonObject();
 
         val name = jsonObject.get("name").getAsString();
-        val item = itemManager.getItem(jsonObject.get("item").getAsString());
+        val item = itemService.getItem(jsonObject.get("item").getAsString());
         val localizedName = item.getLocalizedName();
         val prices = GsonUtility.getGson(jsonObject.get("prices"), long[].class);
         val location = worldService.getLocation(name);

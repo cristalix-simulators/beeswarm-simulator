@@ -13,9 +13,9 @@ public class Egg extends AbstractItem implements InventoryItem {
 
     Bee.Rarity rarity;
 
-    public Egg(String name, String localizedName, String description, Bee.Rarity rarity) {
+    public Egg(String name, String localizedName, String description, String rarity) {
         super(name, localizedName, description);
-        this.rarity = rarity;
+        this.rarity = Bee.Rarity.valueOf(rarity);
     }
 
 }

@@ -18,18 +18,18 @@ import org.matswuuu.guide.GuideManager;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.item.base.egg.CertainEgg;
-import org.matswuuu.item.base.egg.CertainEggManager;
+import org.matswuuu.item.base.egg.CertainEggService;
 import org.matswuuu.item.base.jelly.Jelly;
 import org.matswuuu.world.WorldService;
-import org.matswuuu.user.UserManager;
+import org.matswuuu.user.UserService;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.Pair;
 import org.matswuuu.utils.AdvancedModTransfer;
-import org.matswuuu.hive.bee.BeeManager;
-import org.matswuuu.item.ItemManager;
+import org.matswuuu.hive.bee.BeeService;
+import org.matswuuu.item.ItemService;
 import org.matswuuu.item.base.egg.Egg;
-import org.matswuuu.item.base.egg.EggManager;
+import org.matswuuu.item.base.egg.EggService;
 import org.matswuuu.item.base.treat.Treat;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.Utils;
@@ -44,12 +44,13 @@ public final class SlotManager implements InitializableManager {
     List<Pair<Location, Integer>> hiveBlocks = new ArrayList<>();
     WorldService worldService;
     UserRepository userRepository;
-    UserManager userManager;
-    ItemManager itemManager;
-    BeeManager beeManager;
-    EggManager eggManager;
-    CertainEggManager certainEggManager;
+    UserService userService;
+    ItemService itemService;
+    BeeService beeService;
+    EggService eggService;
+    CertainEggService certainEggService;
     GuideManager guideManager;
+    TreeMap<Long, Integer> bondPerLevel;
 
     @Override
     public void initialize() {
@@ -74,7 +75,7 @@ public final class SlotManager implements InitializableManager {
         if (user.getBees().size() - 1 < index)
             getSlotData(user, index).send("bss:create_slot", user);
 
-        return beeManager.createBee(user, index, json);
+        return beeService.createBee(user, index, json);
     }
 
     public AdvancedModTransfer getSlotData(User user, int index) {
@@ -82,7 +83,7 @@ public final class SlotManager implements InitializableManager {
         val pair = hiveBlocks.get(index);
         val loc = pair.getFirst();
         val yaw = pair.getSecond();
-        val name = bee == null ? "empty" : bee.getName();
+        val name = bee == null ? "empty" : bee.getBeeType().getName();
         val texture = Utils.getTexturedItemStack(STR."\{name}_slot");
 
         return new AdvancedModTransfer()
@@ -97,22 +98,25 @@ public final class SlotManager implements InitializableManager {
         val bees = user.getBees();
         if (bees.size() - 1 < index) return;
         val bee = bees.get(index);
+        val texture = Utils.getTexturedItemStack("honeycomb");
 
-        val outData = new AdvancedModTransfer().writeInt(index);
-        if (bee == null)
+        val outData = new AdvancedModTransfer().writeItem(texture);
+        if (bee == null) {
             outData.send("bss:open_empty_slot", user);
-        else
-            outData.writeString(bee.getRarity().toString())
-                    .writeString(bee.getName())
-                    .writeString(bee.getLocalizedName())
-                    .writeInt(bee.getDamage())
+        } else {
+            var beeType = bee.getBeeType();
+            outData.writeString(beeType.getRarity().toString())
+                    .writeItem(Utils.getProfileSkull("bee/" + beeType.getName() + "_bee"))
+                    .writeString(beeType.getLocalizedName())
+                    .writeInt(beeType.getDamage())
                     .writeInt(bee.getGatherAmount())
                     .writeInt(bee.getProductionAmount())
                     .writeInt(bee.getLevel())
                     .writeLong(bee.getBond())
-                    .writeLong(beeManager.getBondPerLevel().higherKey(bee.getBond()))
+                    .writeLong(bondPerLevel.higherKey(bee.getBond()))
                     .writeBoolean(bee.isGifted())
                     .send("bss:open_slot", user);
+        }
     }
 
     public void useItem(User user, AdvancedModTransfer data) {
@@ -120,25 +124,21 @@ public final class SlotManager implements InitializableManager {
         val itemName = data.readString();
         var amount = data.readInt();
 
-        val item = itemManager.getItem(itemName);
+        val item = itemService.getItem(itemName);
         val bee = user.getBees().get(index);
 
         guideManager.sendNextPath(user.getPlayer(), 1);
 
         if (item instanceof Treat treat) {
-            beeManager.feed(user, bee, treat, amount);
-            userManager.complete(user, Quest.Requirement.FEED_TREAT_TO_BEE,
-                    Map.of(itemName, (long) amount));
+            beeService.feed(user, bee, treat, amount);
+            userService.complete(user, Quest.Requirement.FEED_TREAT_TO_BEE, Map.of(itemName, (long) amount));
         } else if (item instanceof Egg egg) {
-            if (bee == null) eggManager.hatch(egg, user, index);
-            else eggManager.transform(egg, user, index, bee);
+            if (bee == null) eggService.hatch(egg, user, index);
+            else eggService.transform(egg, user, index, bee);
         } else if (item instanceof CertainEgg egg) {
-            if (bee == null) certainEggManager.hatch(egg, user, index);
-            else certainEggManager.transform(egg, user, index, bee);
+            if (bee == null) certainEggService.hatch(egg, user, index);
+            else certainEggService.transform(egg, user, index, bee);
         } else if (item instanceof Jelly jelly) {
-            userManager.complete(user, Quest.Requirement.FEED_TREAT_TO_BEE,
-                    Map.of(itemName, (long) amount));
-
             val requireRarity = data.readBoolean();
             val rarityRequired = switch (data.readInt()) {
                 case 0 -> Bee.Rarity.RARE;
@@ -161,16 +161,19 @@ public final class SlotManager implements InitializableManager {
                         if (!gifted && requireGiftedness) continue;
                         if (requireRarity && (rarity != rarityRequired)) continue;
 
-                        eggManager.transform(rarity, user, index, bee, gifted);
+                        eggService.transform(rarity, user, index, bee, gifted);
+                        amount -= i;
                         break forAmount;
                     }
                 }
 
                 if (i == amount) {
                     val gifted = Math.random() <= jelly.getGiftedChance();
-                    eggManager.transform(Bee.Rarity.RARE, user, index, bee, gifted);
+                    eggService.transform(Bee.Rarity.RARE, user, index, bee, gifted);
                 }
             }
+
+            userService.complete(user, Quest.Requirement.FEED_TREAT_TO_BEE, Map.of(itemName, (long) amount));
         }
 
         userRepository.changeItemAmount(user, item, -amount);

@@ -6,7 +6,7 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import org.matswuuu.item.ItemManager;
+import org.matswuuu.item.ItemService;
 import org.matswuuu.structures.RequiredStructure;
 import org.matswuuu.structures.StructureExecutor;
 import org.matswuuu.structures.StructureManager;
@@ -24,7 +24,7 @@ public class AntAccessorManager implements StructureExecutor<AntAccessor> {
     WorldService worldService;
     UserRepository userRepository;
     StructureManager structureManager;
-    ItemManager itemManager;
+    ItemService itemService;
     AntChallengeManager antChallengeManager;
 
     @Override
@@ -36,7 +36,7 @@ public class AntAccessorManager implements StructureExecutor<AntAccessor> {
     @Override
     public boolean execute(User user, AntAccessor structure) {
         val items = user.getItems();
-        val antPass = itemManager.getItem("ant_pass");
+        val antPass = itemService.getItem("ant_pass");
 
         if (!items.containsKey(antPass)) {
             MessageUtil.sendMessage(user, "beeswarm.antchallenge.notenoughpasses");

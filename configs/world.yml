@@ -1,22 +1,23 @@
-worlds:
-  - worldName: start
-    localizedName: beeswarm.world.start.localizedname
-    beesRequired: 0
-  - worldName: gate_5
-    localizedName: beeswarm.world.gate5.localizedname
-    beesRequired: 5
-  - worldName: gate_10
-    localizedName: beeswarm.world.gate10.localizedname
-    beesRequired: 10
-  - worldName: gate_15
-    localizedName: beeswarm.world.gate15.localizedname
-    beesRequired: 15
-  - worldName: gate_20
-    localizedName: beeswarm.world.gate20.localizedname
-    beesRequired: 20
-  - worldName: gate_25
-    localizedName: beeswarm.world.gate25.localizedname
-    beesRequired: 25
-  - worldName: gate_30
-    localizedName: beeswarm.world.gate30.localizedname
-    beesRequired: 30
+world:
+  worlds:
+    - worldName: start
+      localizedName: beeswarm.world.start.localizedname
+      beesRequired: 0
+    - worldName: gate_5
+      localizedName: beeswarm.world.gate5.localizedname
+      beesRequired: 5
+    - worldName: gate_10
+      localizedName: beeswarm.world.gate10.localizedname
+      beesRequired: 10
+    - worldName: gate_15
+      localizedName: beeswarm.world.gate15.localizedname
+      beesRequired: 15
+    - worldName: gate_20
+      localizedName: beeswarm.world.gate20.localizedname
+      beesRequired: 20
+    - worldName: gate_25
+      localizedName: beeswarm.world.gate25.localizedname
+      beesRequired: 25
+    - worldName: gate_30
+      localizedName: beeswarm.world.gate30.localizedname
+      beesRequired: 30

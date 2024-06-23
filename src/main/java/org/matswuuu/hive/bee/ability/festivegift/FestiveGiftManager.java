@@ -15,7 +15,7 @@ import org.bukkit.event.EventHandler;
 import org.matswuuu.event.token.UserCollectTokenEvent;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.item.AbstractItem;
-import org.matswuuu.item.ItemManager;
+import org.matswuuu.item.ItemService;
 import org.matswuuu.user.User;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.GsonUtility;
@@ -29,7 +29,7 @@ import java.util.*;
 public class FestiveGiftManager implements Manager, JsonDeserializer<FestiveGift> {
 
     UserRepository userRepository;
-    ItemManager itemManager;
+    ItemService itemService;
 
     @EventHandler
     public void onPlayerCollectToken(UserCollectTokenEvent event) {
@@ -57,7 +57,7 @@ public class FestiveGiftManager implements Manager, JsonDeserializer<FestiveGift
         val map = new HashMap<AbstractItem, Integer>();
         for (int i = 0; i < list.size() / 2; i++) {
             val entry = list.get(i);
-            val item = itemManager.getItem(entry.getKey());
+            val item = itemService.getItem(entry.getKey());
             val amount = entry.getValue();
 
             map.put(item, amount);

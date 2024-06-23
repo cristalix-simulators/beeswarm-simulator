@@ -7,22 +7,13 @@ import org.matswuuu.user.Stats;
 
 import java.util.*;
 
-@Setter
-@Getter
 @FieldDefaults(level = AccessLevel.PRIVATE)
+@Data
 public final class Bee {
 
     final UUID uuid = UUID.randomUUID();
-    final String name;
-    final String localizedName;
-    final Color color;
-    final Rarity rarity;
-    final Map<String, AbstractAbility> abilities;
-    final Map<Stats, Double> giftedBonus;
-
-    int gatherAmount;
-    int productionAmount;
-    int damage;
+    final BeeType beeType;
+    final Map<String, AbstractAbility> abilities = new HashMap<>();
 
     int level = 1;
     long bond;
@@ -30,22 +21,12 @@ public final class Bee {
 
     long lastToken;
 
-    public Bee(String name, String localizedName, Color color, Rarity rarity, Map<String, AbstractAbility> abilities,
-               Map<Stats, Double> giftedBonus, int gatherAmount, int productionAmount, int damage) {
-        this.name = name;
-        this.localizedName = localizedName;
-        this.color = color;
-        this.rarity = rarity;
-        this.abilities = abilities;
-        this.giftedBonus = giftedBonus;
-        this.gatherAmount = gatherAmount;
-        this.productionAmount = productionAmount;
-        this.damage = damage;
+    public int getGatherAmount() {
+        return (int) (beeType.getGatherAmount() * (1 + 0.1 * (level - 1)));
     }
 
-    public void update() {
-        gatherAmount = (int) (gatherAmount + gatherAmount * 0.1);
-        productionAmount = (int) (productionAmount + productionAmount * 0.1);
+    public int getProductionAmount() {
+        return (int) (beeType.getProductionAmount() * (1 + 0.1 * (level - 1)));
     }
 
     @Getter

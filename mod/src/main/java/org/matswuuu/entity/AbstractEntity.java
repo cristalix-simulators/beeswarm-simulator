@@ -6,6 +6,7 @@ import dev.xdark.clientapi.inventory.EntityEquipmentSlot;
 import dev.xdark.clientapi.item.ItemStack;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 import org.matswuuu.utils.consumer.TriConsumer;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.util.V3;
@@ -18,25 +19,29 @@ import java.util.function.Consumer;
 
 @Setter
 @Getter
-@FieldDefaults(level = AccessLevel.PROTECTED)
+@FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
 public abstract class AbstractEntity {
 
-    final UUID uuid;
-    final String world;
-    final double speed;
-    final float width;
-    final float height;
+    UUID uuid;
+    String world;
+    double speed;
+    float width;
+    float height;
 
-    final Set<Consumer<AbstractEntity>> entityMoveListeners = new HashSet<>();
-    final Set<Consumer<AbstractEntity>> entityDieListeners = new HashSet<>();
-    final Set<BiConsumer<AbstractEntity, Boolean>> collisionStateChangeListeners = new HashSet<>();
-    final Set<BiConsumer<AbstractEntity, Boolean>> visibilityStateChangeListeners = new HashSet<>();
-    final Set<TriConsumer<AbstractEntity, String, String>> worldChangeListeners = new HashSet<>();
+    Set<Consumer<AbstractEntity>> entityMoveListeners = new HashSet<>();
+    Set<Consumer<AbstractEntity>> entityDieListeners = new HashSet<>();
+    Set<BiConsumer<AbstractEntity, Boolean>> collisionStateChangeListeners = new HashSet<>();
+    Set<BiConsumer<AbstractEntity, Boolean>> visibilityStateChangeListeners = new HashSet<>();
+    Set<TriConsumer<AbstractEntity, String, String>> worldChangeListeners = new HashSet<>();
 
+    @NonFinal
     ItemStack texture;
+    @NonFinal
     EntityArmorStand entity;
 
+    @NonFinal
     boolean alive;
+    @NonFinal
     boolean wasIntersected;
 
     protected AbstractEntity(UUID uuid, String world, double speed, ItemStack texture, float width, float height) {

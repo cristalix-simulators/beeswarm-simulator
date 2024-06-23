@@ -2,12 +2,15 @@ package org.matswuuu.field;
 
 import lombok.*;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 import org.matswuuu.utils.AxisAlignedBB;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
+@Setter
+@Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@Data
 public class Field {
 
     Map<UUID, Map<String, Double>> boostPercent = new HashMap<>();
@@ -15,13 +18,29 @@ public class Field {
     String localizedName;
     FieldColor fieldColor;
     String world;
-    AxisAlignedBB aabb;
     int beesRequired;
     int value;
+    Map<Integer, FlowerColor> colors;
+
+    @NonFinal
+    AxisAlignedBB aabb;
+    @NonFinal
     List<FlowerBlock> area;
 
+    public Field(String name, String localizedName, String fieldColor, String world,
+                 int beesRequired, int value, Map<String, Integer> colors) {
+        this.name = name;
+        this.localizedName = localizedName;
+        this.fieldColor = FieldColor.valueOf(fieldColor);
+        this.world = world;
+        this.beesRequired = beesRequired;
+        this.value = value;
+        this.colors = colors.entrySet().stream()
+                .collect(Collectors.toMap(Map.Entry::getValue, e -> FlowerColor.valueOf(e.getKey())));
+    }
+
     public FlowerBlock getRandomFlowerBlock() {
-        val random = new Random();
+        var random = new Random();
         return area.get(random.nextInt(area.size()));
     }
 
@@ -38,9 +57,9 @@ public class Field {
     @Getter
     @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
     public enum FlowerColor {
-        RED(0, 1, 2, 3, 4),
-        BLUE(5, 6, 7, 8, 9),
-        WHITE(10, 11, 12, 13, 14),
+        RED(0, 1, 2),
+        BLUE(3, 4, 5),
+        WHITE(6, 7, 8),
 
         ANY();
 

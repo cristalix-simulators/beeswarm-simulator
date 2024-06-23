@@ -58,17 +58,17 @@ public final class DispenserManager implements StructureExecutor<Dispenser> {
         val timeUnit = TimeUnit.valueOf(jsonObject.get("timeUnit").getAsString());
         val items = GsonUtility.getItemMap(jsonObject.get("items"));
 
-        for (val world : worldService.getWorlds()) {
-            val points = world.getMap().getBuildWorldState().getPoints().get("dispenser");
-            if (points == null) continue;
-
-            for (val point : points) {
-                if (!point.getTag().equals(name)) continue;
-
-                val location = worldService.getLocation(world.getWorld(), point);
-                dispensers.add(new Dispenser(name, location, cooldown, timeUnit, items));
-            }
-        }
+//        for (val world : worldService.getWorlds()) {
+//            val points = world.getMap().getBuildWorldState().getPoints().get("dispenser");
+//            if (points == null) continue;
+//
+//            for (val point : points) {
+//                if (!point.getTag().equals(name)) continue;
+//
+//                val location = worldService.getLocation(world.getWorld(), point);
+//                dispensers.add(new Dispenser(name, location, cooldown, timeUnit, items));
+//            }
+//        }
 
         return dispensers;
     }

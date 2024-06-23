@@ -23,7 +23,7 @@ public class Token extends AbstractEntity {
     double animationStep;
 
     public Token(UUID tokenUuid, String world, ItemStack texture, double x, double y, double z) {
-        super(tokenUuid, world, 0, texture, 2, 2);
+        super(tokenUuid, world, 0, texture, 0.1f, 0.1f);
         this.x = x;
         this.y = y;
         this.z = z;

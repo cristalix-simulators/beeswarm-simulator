@@ -9,7 +9,7 @@ import org.bukkit.command.CommandSender;
 import org.matswuuu.command.AbstractUserCommand;
 import org.matswuuu.command.CommandHandler;
 import org.matswuuu.command.CommandPermission;
-import org.matswuuu.hive.bee.ability.AbilityManager;
+import org.matswuuu.hive.bee.ability.AbilityService;
 import org.matswuuu.user.User;
 
 import java.util.Objects;
@@ -19,13 +19,13 @@ import java.util.concurrent.TimeUnit;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class CreateAbilityTokenCommand extends AbstractUserCommand {
 
-    AbilityManager abilityManager;
+    AbilityService abilityService;
 
     @Inject
-    public CreateAbilityTokenCommand(CommandHandler handler, AbilityManager abilityManager) {
+    public CreateAbilityTokenCommand(CommandHandler handler, AbilityService abilityService) {
         super("createabilitytoken", 1, TimeUnit.SECONDS, handler, CommandPermission.ADMIN);
         this.usageMessage += "<ability> <bee index>";
-        this.abilityManager = abilityManager;
+        this.abilityService = abilityService;
     }
 
     @Override
@@ -35,7 +35,7 @@ public class CreateAbilityTokenCommand extends AbstractUserCommand {
         val ability = bee.getAbilities().get(args[1]);
         Objects.requireNonNull(ability, "Ability is null");
 
-        abilityManager.createToken(bee, target, ability, target.getPlayer().getLocation().subtract(0, 1, 0));
+        abilityService.createToken(bee, target, ability, target.getPlayer().getLocation());
 
         return true;
     }

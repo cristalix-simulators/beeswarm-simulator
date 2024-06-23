@@ -9,7 +9,7 @@ import org.bukkit.command.CommandSender;
 import org.matswuuu.command.AbstractUserCommand;
 import org.matswuuu.command.CommandHandler;
 import org.matswuuu.command.CommandPermission;
-import org.matswuuu.item.base.egg.EggManager;
+import org.matswuuu.item.base.egg.EggService;
 import org.matswuuu.user.User;
 
 import java.util.Objects;
@@ -19,13 +19,13 @@ import java.util.concurrent.TimeUnit;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class CreateBeeCommand extends AbstractUserCommand {
 
-    EggManager eggManager;
+    EggService eggService;
 
     @Inject
-    public CreateBeeCommand(CommandHandler handler, EggManager eggManager) {
+    public CreateBeeCommand(CommandHandler handler, EggService eggService) {
         super("createbee", 1, TimeUnit.SECONDS, handler, CommandPermission.ADMIN);
         this.usageMessage += "<type> <slot> <bond>";
-        this.eggManager = eggManager;
+        this.eggService = eggService;
     }
 
     @Override
@@ -37,7 +37,7 @@ public class CreateBeeCommand extends AbstractUserCommand {
 
         if (index >= 50) throw new IllegalArgumentException("Bee index is out of range");
 
-        eggManager.hatch(args[1], target, index, bond);
+        eggService.hatch(args[1], target, index, bond);
 
         return true;
     }

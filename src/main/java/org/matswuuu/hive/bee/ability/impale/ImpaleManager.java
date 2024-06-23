@@ -26,8 +26,10 @@ public final class ImpaleManager implements Manager, JsonDeserializer<Impale> {
 
         val user = event.getUser();
         val targets = user.getTargetMobs();
-        for (val target : targets)
-            target.setHealth((int) (target.getHealth() * 0.95));
+        for (val target : targets) {
+            var health = (int) (target.getHealth() * 0.95);
+            target.setHealth(Math.min(health, 7_500));
+        }
 
         new AdvancedModTransfer().send("bss:impale", user);
     }

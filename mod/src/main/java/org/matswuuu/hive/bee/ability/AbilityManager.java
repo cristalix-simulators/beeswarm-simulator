@@ -31,7 +31,7 @@ public final class AbilityManager implements InitializableManager {
         val z = data.readDouble();
         val tokens = beeManager.getTokens();
 
-        val token = new Ability(tokenUuid, world, texture, x, y + 0.5, z);
+        val token = new Ability(tokenUuid, world, texture, x, y + 0.3, z);
         val bee = beeManager.getBee(beeUuid);
 
         token.onEntityDie(e -> {

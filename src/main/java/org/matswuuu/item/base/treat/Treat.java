@@ -24,22 +24,4 @@ public class Treat extends AbstractItem implements InventoryItem {
         this.bond = bond;
     }
 
-    @GsonSerializer
-    public static class Deserializer implements JsonDeserializer<Treat> {
-
-        @Override
-        public Treat deserialize(JsonElement json, Type type,
-                               JsonDeserializationContext context) {
-            val jsonObject = json.getAsJsonObject();
-
-            val name = jsonObject.get("name").getAsString();
-            val localizedName = jsonObject.get("localizedName").getAsString();
-            val description = jsonObject.get("description").getAsString();
-            val bond = jsonObject.get("bond").getAsInt();
-
-            return new Treat(name, localizedName, description, bond);
-        }
-
-    }
-
 }

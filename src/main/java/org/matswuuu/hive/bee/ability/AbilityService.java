@@ -8,7 +8,7 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.Location;
 import org.bukkit.scheduler.BukkitRunnable;
-import org.matswuuu.field.FieldManager;
+import org.matswuuu.field.FieldService;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.token.TokenManager;
 import org.matswuuu.user.UserRepository;
@@ -18,18 +18,21 @@ import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
 import org.matswuuu.world.WorldService;
+import org.springframework.beans.BeanUtils;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 
 import java.util.*;
 
 @RepeatingTask(period = 20)
-@Singleton
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public class AbilityManager extends BukkitRunnable implements Manager {
+@RequiredArgsConstructor(onConstructor_ = @__(@Autowired))
+public class AbilityService extends BukkitRunnable {
 
     UserRepository userRepository;
     WorldService worldService;
-    FieldManager fieldManager;
+    FieldService fieldService;
     TokenManager tokenManager;
 
     @Override
@@ -37,7 +40,7 @@ public class AbilityManager extends BukkitRunnable implements Manager {
         for (val user : userRepository.getOnlineUsers()) {
             val player = user.getPlayer();
             if (user.getTargetMobs().isEmpty()) {
-                val field = fieldManager.getField(player);
+                val field = fieldService.getField(player);
                 if (field == null) continue;
 
                 for (val bee : user.getBees().values()) {
@@ -68,7 +71,7 @@ public class AbilityManager extends BukkitRunnable implements Manager {
     }
 
     public void createToken(Bee bee, User user, AbstractAbility.AbilityType type, Location location) {
-        val pollenAbilities = bee.getAbilities().values().stream()
+        val pollenAbilities = bee.getBeeType().getAbilities().values().stream()
                 .filter(a -> (a.getType() == type) || (a.getType() == AbstractAbility.AbilityType.OTHER))
                 .toList();
         if (pollenAbilities.isEmpty()) return;

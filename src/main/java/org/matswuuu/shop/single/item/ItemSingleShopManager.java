@@ -17,7 +17,7 @@ import org.matswuuu.event.shop.single.UserLoadSingleShopEvent;
 import org.matswuuu.event.shop.single.UserUpdateSingleShopEvent;
 import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.item.ItemManager;
+import org.matswuuu.item.ItemService;
 import org.matswuuu.shop.single.SingleShopManager;
 import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.utils.Utils;
@@ -36,7 +36,7 @@ public class ItemSingleShopManager implements InitializableManager, JsonDeserial
     GsonManager gsonManager;
     WorldService worldService;
     UserRepository userRepository;
-    ItemManager itemManager;
+    ItemService itemService;
     SingleShopManager singleShopManager;
 
     @Override
@@ -53,7 +53,7 @@ public class ItemSingleShopManager implements InitializableManager, JsonDeserial
         val user = event.getUser();
 
         val name = shop.getItemName();
-        val item = itemManager.getItem(name);
+        val item = itemService.getItem(name);
         val nbt = new NBTTagCompound();
         nbt.setString("beeswarm", name);
 
@@ -93,7 +93,7 @@ public class ItemSingleShopManager implements InitializableManager, JsonDeserial
         val amount = event.getAmount();
         val honeyCost = shop.getHoneyCost() * amount;
         val itemCost = shop.getItemCost();
-        val item = itemManager.getItem(shop.getItemName());
+        val item = itemService.getItem(shop.getItemName());
         val limit = shop.getLimit();
         val userHoney = user.getHoney();
         val userItems = user.getItems();
@@ -112,7 +112,7 @@ public class ItemSingleShopManager implements InitializableManager, JsonDeserial
         }
 
         for (val entry : itemCost.entrySet()) {
-            val i = itemManager.getItem(entry.getKey());
+            val i = itemService.getItem(entry.getKey());
 
             if (!userItems.containsKey(i) || (userItems.get(i) < entry.getValue() * amount)) {
                 MessageUtil.sendMessage(user, "beeswarm.singleshop.notenoughitems");

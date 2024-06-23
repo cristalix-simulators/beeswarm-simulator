@@ -1,51 +1,46 @@
 package org.matswuuu.user;
 
-import com.google.inject.Inject;
-import com.google.inject.Singleton;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
-import org.bukkit.GameMode;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.event.EventHandler;
-import org.bukkit.event.entity.EntityDamageByEntityEvent;
-import org.bukkit.event.entity.FoodLevelChangeEvent;
-import org.bukkit.event.inventory.InventoryClickEvent;
-import org.bukkit.event.player.PlayerDropItemEvent;
 import org.matswuuu.bear.quest.Quest;
 import org.matswuuu.bear.quest.QuestManager;
 import org.matswuuu.event.mob.UserDefeatEnemyMobEvent;
 import org.matswuuu.event.user.UserCollectPollenEvent;
 import org.matswuuu.event.user.UserJoinEvent;
-import org.matswuuu.field.FieldManager;
+import org.matswuuu.field.FieldService;
 import org.matswuuu.field.FlowerBlock;
 import org.matswuuu.guide.GuideManager;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.item.InventoryItem;
-import org.matswuuu.item.ItemManager;
+import org.matswuuu.item.ItemService;
 import org.matswuuu.item.craftable.usable.UsableItem;
 import org.matswuuu.item.craftable.usable.repeatable.RepeatableUsableItem;
 import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.world.WorldService;
 import org.matswuuu.user.badge.BadgeManager;
 import org.matswuuu.utils.AdvancedModTransfer;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import java.util.*;
 
 import static org.matswuuu.bear.quest.Quest.Requirement.*;
 
+@Service
 @Slf4j
-@Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public final class UserManager implements InitializableManager {
+@RequiredArgsConstructor(onConstructor = @__(@Autowired))
+public final class UserService implements InitializableManager {
 
     WorldService worldService;
     UserRepository userRepository;
-    ItemManager itemManager;
-    FieldManager fieldManager;
+    ItemService itemService;
+    FieldService fieldService;
     BadgeManager badgeManager;
     QuestManager questManager;
     GuideManager guideManager;
@@ -74,7 +69,7 @@ public final class UserManager implements InitializableManager {
             val item = e.getKey();
             if (item instanceof InventoryItem)
                 outData.writeString(item.getName())
-                        .writeInt(itemManager.getIndex(item))
+                        .writeInt(itemService.getIndex(item))
                         .writeString(item.getLocalizedName())
                         .writeString(item.getDescription())
                         .writeString(item.getClass().getSimpleName())
@@ -119,7 +114,7 @@ public final class UserManager implements InitializableManager {
     }
 
     public void collectPollen(User user, FlowerBlock fb, double collected) {
-        val field = fieldManager.getField(fb);
+        val field = fieldService.getField(fb);
         if (field == null) return;
 
         val hasSubscription = user.getSubscriptions().containsKey("double_pollen");
@@ -222,28 +217,6 @@ public final class UserManager implements InitializableManager {
 
         userRepository.changeHoneyAmount(user, honey);
         userRepository.changePollenAmount(user, pollen);
-    }
-
-    @EventHandler
-    public void onFoodLevelChange(FoodLevelChangeEvent event) {
-        event.setFoodLevel(20);
-    }
-
-    @EventHandler
-    public void onInventoryClick(InventoryClickEvent event) {
-        val player = event.getWhoClicked();
-        event.setCancelled(player.getGameMode() != GameMode.CREATIVE);
-    }
-
-    @EventHandler
-    public void onPlayerDropItem(PlayerDropItemEvent event) {
-        val player = event.getPlayer();
-        event.setCancelled(player.getGameMode() != GameMode.CREATIVE);
-    }
-
-    @EventHandler
-    public void onPlayerAttack(EntityDamageByEntityEvent event) {
-        event.setCancelled(true);
     }
 
 }

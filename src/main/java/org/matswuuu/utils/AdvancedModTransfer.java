@@ -73,10 +73,10 @@ public class AdvancedModTransfer {
     }
 
     public static void registerUserChannel(String channel, BiConsumer<User, AdvancedModTransfer> consumer) {
-        Bukkit.getMessenger().registerIncomingPluginChannel(Wada.get().getBukkitPlugin(), channel, (_, player, data) -> {
-            User user = player.getBungeePlayer();
-            consumer.accept(user, new AdvancedModTransfer(Unpooled.wrappedBuffer(data)));
-        });
+//        Bukkit.getMessenger().registerIncomingPluginChannel(Wada.get().getBukkitPlugin(), channel, (_, player, data) -> {
+//            User user = player.getBungeePlayer();
+//            consumer.accept(user, new AdvancedModTransfer(Unpooled.wrappedBuffer(data)));
+//        });
     }
 
     public static void addPlayerToQueue(Player player) {

@@ -13,9 +13,9 @@ import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.event.mob.EventMobDefeatedEvent;
 import org.matswuuu.event.mob.UserAttackEnemyMobEvent;
 import org.matswuuu.event.user.UserQuitEvent;
-import org.matswuuu.field.FieldManager;
+import org.matswuuu.field.FieldService;
 import org.matswuuu.injection.Manager;
-import org.matswuuu.item.ItemManager;
+import org.matswuuu.item.ItemService;
 import org.matswuuu.mob.enemymob.EnemyMobManager;
 import org.matswuuu.user.User;
 import org.matswuuu.user.UserRepository;
@@ -31,8 +31,8 @@ import java.util.*;
 public class EventMobManager implements Manager {
 
     UserRepository userRepository;
-    ItemManager itemManager;
-    FieldManager fieldManager;
+    ItemService itemService;
+    FieldService fieldService;
     EnemyMobManager enemyMobManager;
 
     public void addMob(EventMob mob) {
@@ -79,11 +79,11 @@ public class EventMobManager implements Manager {
         User user = player.getBungeePlayer();
         enemyMobManager.addTargetMob(user, mob);
 
-        val mid = fieldManager.getMid(mob.getField());
+        val mid = fieldService.getMid(mob.getField());
 
         new AdvancedModTransfer()
                 .writeUUID(mob.getUuid())
-                .writeItem(Utils.getTexturedEntityItemStack(mob.getName()))
+                .writeItem(Utils.getProfileSkull(mob.getName()))
                 .writeInt(mob.getMaxHealth())
                 .writeDouble(mob.getSpeed())
                 .writeFloat(mob.getWidth())

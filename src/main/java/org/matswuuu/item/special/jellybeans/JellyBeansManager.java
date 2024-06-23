@@ -16,7 +16,7 @@ import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.event.item.UserActivateUsableItemEvent;
 import org.matswuuu.event.token.UserCollectTokenEvent;
-import org.matswuuu.field.FieldManager;
+import org.matswuuu.field.FieldService;
 import org.matswuuu.item.craftable.usable.boostitem.BoostItemManager;
 import org.matswuuu.token.TokenManager;
 import org.matswuuu.user.Stats;
@@ -33,7 +33,7 @@ public final class JellyBeansManager implements InitializableManager, JsonDeseri
 
     GsonManager gsonManager;
     UserRepository userRepository;
-    FieldManager fieldManager;
+    FieldService fieldService;
     TokenManager tokenManager;
     BoostItemManager boostItemManager;
 
@@ -57,16 +57,16 @@ public final class JellyBeansManager implements InitializableManager, JsonDeseri
         if (!(event.getItem() instanceof JellyBeans jellyBeans)) return;
 
         val user = event.getUser();
-        if (fieldManager.isOnField(user)) return;
+        if (fieldService.isOnField(user)) return;
 
-        val field = fieldManager.getField(user);
+        val field = fieldService.getField(user);
 
         val amount = jellyBeans.getAmount();
         val beans = new ArrayList<>(jellyBeans.getBeans());
         Collections.shuffle(beans);
 
         for (int i = 0; i < amount; i++) {
-            Bean bean = gsonManager.getGson(beans.get(i), Bean.class);
+            var bean = gsonManager.getGson(beans.get(i), Bean.class);
             bean.setOwnerUuid(user.getUuid());
             val loc = field.getRandomFlowerBlock().getBlock().getLocation();
             bean.create(loc);

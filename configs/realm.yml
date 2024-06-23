@@ -1,0 +1,5 @@
+realm:
+  status: "WAITING_FOR_PLAYERS"
+  readableName: "BSS"
+  groupName: "bss"
+  maxPlayers: 50

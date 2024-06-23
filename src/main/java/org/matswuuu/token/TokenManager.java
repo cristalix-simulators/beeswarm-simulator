@@ -13,11 +13,11 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.bear.quest.Quest;
 import org.matswuuu.event.token.UserCollectTokenEvent;
-import org.matswuuu.field.FieldManager;
+import org.matswuuu.field.FieldService;
 import org.matswuuu.hive.bee.ability.tokenlink.TokenLink;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.user.User;
-import org.matswuuu.user.UserManager;
+import org.matswuuu.user.UserService;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.Pair;
 import org.matswuuu.utils.annotations.RepeatingTask;
@@ -35,8 +35,8 @@ public final class TokenManager extends BukkitRunnable implements Manager {
 
     Map<AbstractToken, Pair<UUID, Location>> active = new HashMap<>();
     UserRepository userRepository;
-    UserManager userManager;
-    FieldManager fieldManager;
+    UserService userService;
+    FieldService fieldService;
 
     public void add(AbstractToken token, UUID uuid, Location location) {
         active.put(token, new Pair<>(uuid, location));
@@ -59,7 +59,7 @@ public final class TokenManager extends BukkitRunnable implements Manager {
                 if ((ownerUuid != null) && !ownerUuid.equals(player.getUniqueId())) continue;
 
                 User user = player.getBungeePlayer();
-                val fb = fieldManager.getFlowerBlock(loc.getBlock());
+                val fb = fieldService.getFlowerBlock(loc.getBlock());
                 new UserCollectTokenEvent(user, token, fb).callEvent();
             }
 
@@ -83,7 +83,7 @@ public final class TokenManager extends BukkitRunnable implements Manager {
 
             if ((ownerUuid != null) && ownerUuid.equals(player.getUniqueId())) {
                 User user = player.getBungeePlayer();
-                val fb = fieldManager.getFlowerBlock(loc.getBlock());
+                val fb = fieldService.getFlowerBlock(loc.getBlock());
                 new UserCollectTokenEvent(user, token, fb).callEvent();
             }
         }
@@ -94,7 +94,7 @@ public final class TokenManager extends BukkitRunnable implements Manager {
         val user = event.getUser();
         val token = event.getToken();
 
-        userManager.complete(user, Quest.Requirement.COLLECT_ABILITY,
+        userService.complete(user, Quest.Requirement.COLLECT_ABILITY,
                 Map.of(token.getName(), 1L));
 
         log.info("{}({}) collected token {}",

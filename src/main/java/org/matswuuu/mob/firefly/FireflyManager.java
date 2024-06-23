@@ -7,21 +7,17 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
-import net.minecraft.server.v1_12_R1.NBTTagCompound;
-import org.bukkit.Material;
 import org.bukkit.event.EventHandler;
-import org.bukkit.inventory.ItemStack;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.event.DayTimeChangeEvent;
 import org.matswuuu.event.mob.UserIntersectEntityBBEvent;
 import org.matswuuu.field.Field;
-import org.matswuuu.field.FieldManager;
-import org.matswuuu.item.ItemManager;
+import org.matswuuu.field.FieldService;
+import org.matswuuu.item.ItemService;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.Utils;
-import ru.cristalix.core.item.ItemModifier;
 import ru.cristalix.wada.util.ModTransfer;
 
 import java.util.*;
@@ -34,8 +30,8 @@ public class FireflyManager implements InitializableManager {
 
     final Set<UUID> fireflies = new HashSet<>();
     final UserRepository userRepository;
-    final ItemManager itemManager;
-    final FieldManager fieldManager;
+    final ItemService itemService;
+    final FieldService fieldService;
 
     int amount;
     String[] fields;
@@ -54,18 +50,18 @@ public class FireflyManager implements InitializableManager {
     public void onDayTimeChangeEvent(DayTimeChangeEvent event) {
         if (event.isDay()) {
             fireflies.clear();
-            new ModTransfer().send("bss:remove_fireflies");
+            new AdvancedModTransfer().send("bss:remove_fireflies");
 
             return;
         }
 
         val random = new Random();
-        currentField = fieldManager.getField(
+        currentField = fieldService.getField(
                 fields[random.nextInt(fields.length)]);
 
-        val outData = new ModTransfer()
+        val outData = new AdvancedModTransfer()
                 .writeString(currentField.getWorld())
-                .writeItem(Utils.getTexturedEntityItemStack("bee/firefly"));
+                .writeItem(Utils.getProfileSkull("bee/firefly"));
 
         for (int i = 0; i < amount; i++) {
             val uuid = UUID.randomUUID();
@@ -97,7 +93,7 @@ public class FireflyManager implements InitializableManager {
         log.info("{}({}) collected firefly {}:{}",
                 user.getPlayer().getName(), user.getUuid(), item, amount);
 
-        val mid = fieldManager.getMid(currentField).getBlock();
+        val mid = fieldService.getMid(currentField).getBlock();
         val radius = (int) Math.sqrt(currentField.getArea().size());
         val blocks = Utils.getRelativeBlocks(mid, radius, 1, true, true, true);
 

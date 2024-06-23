@@ -24,7 +24,7 @@ import java.util.concurrent.TimeUnit;
 @RequiredArgsConstructor
 public final class BeeManager implements InitializableManager {
 
-    List<Integer> POLLEN_ID = Arrays.asList(2, 35);
+    List<Integer> POLLEN_ID = Arrays.asList(0, 38);
     List<V3> possiblePositions = new ArrayList<>();
     Map<BeeEntity, V3> bees = new HashMap<>();
     List<EnemyMob> targetMobs = new ArrayList<>();
@@ -162,7 +162,7 @@ public final class BeeManager implements InitializableManager {
         val blocks = new ArrayList<V3>();
         for (var x = px - radius; x <= px + radius; x++)
             for (var z = pz - radius; z <= pz + radius; z++)
-                if (POLLEN_ID.contains(getBlockId(x, py, z))) blocks.add(new V3(x, py + 1, z));
+                if (POLLEN_ID.contains(getBlockId(x, py, z))) blocks.add(new V3(x, py, z));
 
         Collections.shuffle(blocks);
         return blocks;

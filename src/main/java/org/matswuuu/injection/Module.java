@@ -10,6 +10,8 @@ import ru.cristalix.core.IService;
 import ru.cristalix.core.invoice.IInvoiceService;
 import ru.cristalix.core.invoice.InvoiceService;
 import ru.cristalix.core.network.ISocketClient;
+import ru.cristalix.core.spy.BukkitSpyService;
+import ru.cristalix.core.spy.ISpyService;
 import ru.cristalix.core.tide.BukkitTideService;
 import ru.cristalix.core.tide.ITideService;
 
@@ -35,6 +37,7 @@ public class Module extends AbstractModule {
 
         registerCoreService(IInvoiceService.class, new InvoiceService(ISocketClient.get()));
         registerCoreService(ITideService.class, new BukkitTideService(beeSwarm, server));
+        registerCoreService(ISpyService.class, new BukkitSpyService(server));
     }
 
     private <T extends IService> void registerCoreService(Class<T> clazz, T service) {

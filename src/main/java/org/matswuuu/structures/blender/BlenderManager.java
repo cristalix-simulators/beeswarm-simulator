@@ -13,7 +13,7 @@ import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.world.WorldService;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.AdvancedModTransfer;
-import org.matswuuu.item.ItemManager;
+import org.matswuuu.item.ItemService;
 import org.matswuuu.item.craftable.CraftableItem;
 import org.matswuuu.user.User;
 
@@ -29,7 +29,7 @@ public class BlenderManager implements StructureExecutor<Blender> {
     List<CraftableItem> craftableItems = new ArrayList<>();
     WorldService worldService;
     UserRepository userRepository;
-    ItemManager itemManager;
+    ItemService itemService;
     StructureManager structureManager;
 
     @Override
@@ -37,7 +37,7 @@ public class BlenderManager implements StructureExecutor<Blender> {
         val location = worldService.getLocation("blender");
         structureManager.createStructure(new Blender(location));
 
-        craftableItems.addAll(itemManager.getItems(CraftableItem.class));
+        craftableItems.addAll(itemService.getItems(CraftableItem.class));
 
         AdvancedModTransfer.registerUserChannel("bss:request_blender", this::load);
         AdvancedModTransfer.registerUserChannel("bss:urequest_blender", this::update);
@@ -73,7 +73,7 @@ public class BlenderManager implements StructureExecutor<Blender> {
 
         var total = 0;
         for (val e : item.getCost().entrySet()) {
-            val i = itemManager.getItem(e.getKey());
+            val i = itemService.getItem(e.getKey());
             if (!userItems.containsKey(i)) break;
 
             val amount = userItems.get(i) / e.getValue();
@@ -102,7 +102,7 @@ public class BlenderManager implements StructureExecutor<Blender> {
     }
 
     private void start(User user, AdvancedModTransfer data) {
-        val item = (CraftableItem) itemManager.getItem(data.readString());
+        val item = (CraftableItem) itemService.getItem(data.readString());
         val amount = data.readInt();
         val total = getTotal(user, item);
         if (total < amount) return;
@@ -120,7 +120,7 @@ public class BlenderManager implements StructureExecutor<Blender> {
         user.setBlenderItem(null);
 
         val amount = blenderItem.getAmount();
-        val item = (CraftableItem) itemManager.getItem(blenderItem.getItemName());
+        val item = (CraftableItem) itemService.getItem(blenderItem.getItemName());
         for (val e : item.getCost().entrySet())
             userRepository.changeItemAmount(user, e.getKey(), e.getValue() * amount);
     }
@@ -131,7 +131,7 @@ public class BlenderManager implements StructureExecutor<Blender> {
 
         val userItems = user.getItems();
         val amount = blenderItem.getAmount();
-        val ticket = itemManager.getItem("ticket");
+        val ticket = itemService.getItem("ticket");
         if (!userItems.containsKey(ticket) || userItems.get(ticket) < amount) {
             MessageUtil.sendMessage(user, "beeswarm.instantconverter.notenoughttickets");
             return;
@@ -143,7 +143,7 @@ public class BlenderManager implements StructureExecutor<Blender> {
 
     private void end(User user) {
         val blenderItem = user.getBlenderItem();
-        val item = itemManager.getItem(blenderItem.getItemName());
+        val item = itemService.getItem(blenderItem.getItemName());
 
         userRepository.changeItemAmount(user, item, blenderItem.getAmount());
         user.setBlenderItem(null);
