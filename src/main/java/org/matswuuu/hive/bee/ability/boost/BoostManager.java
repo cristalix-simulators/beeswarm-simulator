@@ -13,7 +13,7 @@ import org.bukkit.event.EventHandler;
 import org.matswuuu.hive.bee.ability.AbstractAbility;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.event.token.UserCollectTokenEvent;
-import org.matswuuu.item.craftable.usable.boostitem.BoostItemManager;
+import org.matswuuu.item.craftable.usable.boostitem.BoostItemService;
 import org.matswuuu.utils.GsonUtility;
 import ru.cristalix.core.i18n.I18n;
 
@@ -24,14 +24,14 @@ import java.lang.reflect.Type;
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
 public class BoostManager implements Manager, JsonDeserializer<BoostAbility> {
 
-    BoostItemManager boostItemManager;
+    BoostItemService boostItemService;
 
     @EventHandler
     public void onPlayerCollectToken(UserCollectTokenEvent event) {
         if (!(event.getToken() instanceof BoostAbility boostAbility)) return;
 
         val user = event.getUser();
-        boostItemManager.execute(user, boostAbility);
+        boostItemService.execute(user, boostAbility);
     }
 
     public BoostAbility deserialize(JsonElement json, Type type,

@@ -10,6 +10,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
 import org.matswuuu.event.user.UserEquipPassiveAbilityEvent;
 import org.matswuuu.event.user.UserRemovePassiveAbilityEvent;
 import org.matswuuu.injection.Manager;
@@ -20,14 +21,16 @@ import org.matswuuu.user.User;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.GsonUtility;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 import ru.cristalix.core.i18n.I18n;
 
 import java.lang.reflect.Type;
 
-@Singleton
+@Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor = @__(@Inject))
-public class ArmorManager implements Manager, JsonDeserializer<ArmorItem> {
+@RequiredArgsConstructor(onConstructor = @__(@Autowired))
+public class ArmorService implements Listener {
 
     UserRepository userRepository;;
 
@@ -92,26 +95,6 @@ public class ArmorManager implements Manager, JsonDeserializer<ArmorItem> {
         new AdvancedModTransfer()
                 .writeString(ability.getName())
                 .send("bss:remove_passive", user);
-    }
-
-    @Override
-    public ArmorItem deserialize(JsonElement json, Type type,
-                                 JsonDeserializationContext context) {
-        val jsonObject = json.getAsJsonObject();
-
-        val name = jsonObject.get("name").getAsString();
-        val localizedName = jsonObject.get("localizedName").getAsString();
-        val description = jsonObject.get("description").getAsString();
-        val shop = jsonObject.get("shop").getAsString();
-        val price = jsonObject.get("price").getAsInt();
-        val part = Equipment.valueOf(
-                jsonObject.get("part").getAsString());
-        val capacity = jsonObject.get("capacity").getAsInt();
-        val buffs = GsonUtility.getBuffsMap(jsonObject.get("buffs"));
-        val shopCost = GsonUtility.getItemMap(jsonObject.get("shopCost"));
-
-        return new ArmorItem(name, localizedName, description, shop,
-                price, capacity, part, shopCost, buffs);
     }
 
 }

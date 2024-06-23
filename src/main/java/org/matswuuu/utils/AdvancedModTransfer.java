@@ -1,12 +1,12 @@
 package org.matswuuu.utils;
 
+import dev.matswuuu.AbstractSpringPlugin;
 import dev.xdark.feder.NetUtil;
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.Unpooled;
-import lombok.AccessLevel;
-import lombok.Getter;
+import lombok.*;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
+import lombok.experimental.NonFinal;
 import net.minecraft.server.v1_12_R1.EntityPlayer;
 import net.minecraft.server.v1_12_R1.PacketDataSerializer;
 import net.minecraft.server.v1_12_R1.PacketPlayOutCustomPayload;
@@ -16,7 +16,11 @@ import org.bukkit.craftbukkit.v1_12_R1.entity.CraftPlayer;
 import org.bukkit.craftbukkit.v1_12_R1.inventory.CraftItemStack;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+import org.checkerframework.checker.units.qual.A;
+import org.matswuuu.BeeSwarmPlugin;
 import org.matswuuu.user.User;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 import ru.cristalix.core.math.V3;
 import ru.cristalix.wada.Wada;
 
@@ -24,6 +28,7 @@ import java.lang.reflect.Method;
 import java.util.*;
 import java.util.function.BiConsumer;
 
+@Component
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class AdvancedModTransfer {
@@ -33,6 +38,7 @@ public class AdvancedModTransfer {
 
     private static Method writeItem;
     private static Method readItem;
+    private static AbstractSpringPlugin PLUGIN;
 
     static {
         try {
@@ -58,6 +64,9 @@ public class AdvancedModTransfer {
     ByteBuf buffer;
     PacketDataSerializer serializer;
 
+    @NonFinal
+    AbstractSpringPlugin plugin;
+
     public AdvancedModTransfer() {
         this(Unpooled.buffer());
     }
@@ -68,15 +77,15 @@ public class AdvancedModTransfer {
     }
 
     public static void registerPlayerChannel(String channel, BiConsumer<Player, AdvancedModTransfer> consumer) {
-        Bukkit.getMessenger().registerIncomingPluginChannel(Wada.get().getBukkitPlugin(), channel, (_, player, data) ->
+        Bukkit.getMessenger().registerIncomingPluginChannel(PLUGIN, channel, (_, player, data) ->
                 consumer.accept(player, new AdvancedModTransfer(Unpooled.wrappedBuffer(data))));
     }
 
     public static void registerUserChannel(String channel, BiConsumer<User, AdvancedModTransfer> consumer) {
-//        Bukkit.getMessenger().registerIncomingPluginChannel(Wada.get().getBukkitPlugin(), channel, (_, player, data) -> {
-//            User user = player.getBungeePlayer();
-//            consumer.accept(user, new AdvancedModTransfer(Unpooled.wrappedBuffer(data)));
-//        });
+        Bukkit.getMessenger().registerIncomingPluginChannel(PLUGIN, channel, (_, player, data) -> {
+            User user = player.getBungeePlayer();
+            consumer.accept(user, new AdvancedModTransfer(Unpooled.wrappedBuffer(data)));
+        });
     }
 
     public static void addPlayerToQueue(Player player) {
@@ -119,6 +128,13 @@ public class AdvancedModTransfer {
 
     private static void send(PacketPlayOutCustomPayload packet, EntityPlayer entityPlayer) {
         entityPlayer.playerConnection.sendPacket(packet);
+    }
+
+    @Autowired
+    @SuppressWarnings("SpringJavaInjectionPointsAutowiringInspection")
+    public void setPlugin(AbstractSpringPlugin plugin) {
+        this.plugin = plugin;
+        PLUGIN = plugin;
     }
 
     public void send(String channel, EntityPlayer entityPlayer) {

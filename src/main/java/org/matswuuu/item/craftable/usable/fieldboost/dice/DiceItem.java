@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import org.matswuuu.item.craftable.usable.UsableItem;
 import org.matswuuu.item.craftable.usable.fieldboost.FieldBoostItem;
+import ru.cristalix.core.i18n.I18n;
 
 import java.util.Map;
 
@@ -17,7 +18,15 @@ public final class DiceItem extends FieldBoostItem implements UsableItem  {
     public DiceItem(String name, String localizedName, String description,
                     Map<String, Integer> cost, double duration, double percent,
                     int fieldAmount) {
-        super(name, localizedName, description, cost, "dice_boost", duration, 1, percent);
+        super(name,
+                localizedName,
+                I18n.of(description, (int) (percent * 100) + "%"),
+                cost,
+                "dice_boost",
+                duration,
+                1,
+                percent
+        );
         this.fieldAmount = fieldAmount;
     }
 

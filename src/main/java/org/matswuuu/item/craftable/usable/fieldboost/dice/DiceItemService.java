@@ -10,28 +10,31 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
 import org.matswuuu.field.Field;
 import org.matswuuu.hive.bee.BeeService;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.event.item.UserActivateUsableItemEvent;
 import org.matswuuu.field.FieldService;
-import org.matswuuu.item.craftable.usable.fieldboost.FieldEffectManager;
+import org.matswuuu.item.craftable.usable.fieldboost.FieldEffectService;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.GsonUtility;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 import ru.cristalix.core.i18n.I18n;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
 
-@Singleton
+@Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor = @__(@Inject))
-public final class DiceItemManager implements Manager, JsonDeserializer<DiceItem> {
+@RequiredArgsConstructor(onConstructor = @__(@Autowired))
+public class DiceItemService implements Listener {
 
     UserRepository userRepository;
     FieldService fieldService;
     BeeService beeService;
-    FieldEffectManager fieldEffectManager;
+    FieldEffectService fieldEffectService;
 
     @EventHandler
     public void onUserActivateUsableItem(UserActivateUsableItemEvent event) {
@@ -44,26 +47,8 @@ public final class DiceItemManager implements Manager, JsonDeserializer<DiceItem
             fields.add(fieldService.getRandomField(amount, fields.toArray(Field[]::new)));
         }
 
-        fieldEffectManager.execute(user, fields, diceItem);
+        fieldEffectService.execute(user, fields, diceItem);
         userRepository.changeItemAmount(user, diceItem, -1);
-    }
-
-    @Override
-    public DiceItem deserialize(JsonElement json, Type type,
-                                JsonDeserializationContext context) {
-        val jsonObject = json.getAsJsonObject();
-
-        val name = jsonObject.get("name").getAsString();
-        val localizedName = jsonObject.get("localizedName").getAsString();
-        val duration = jsonObject.get("duration").getAsDouble();
-        val percent = jsonObject.get("percent").getAsDouble();
-        val cost = GsonUtility.getItemMap(jsonObject.get("cost"));
-        val fieldAmount = jsonObject.get("fieldAmount").getAsInt();
-        val description = I18n.of(jsonObject.get("description").getAsString(),
-                STR."\{(int) (percent * 100)}%");
-
-        return new DiceItem(name, localizedName, description, cost, duration,
-                percent, fieldAmount);
     }
 
 }

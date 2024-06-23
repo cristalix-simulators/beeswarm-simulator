@@ -11,7 +11,7 @@ import java.util.List;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public final class FieldEffectContainer extends EffectContainer {
+public class FieldEffectContainer extends EffectContainer {
 
     List<Field> fields;
 

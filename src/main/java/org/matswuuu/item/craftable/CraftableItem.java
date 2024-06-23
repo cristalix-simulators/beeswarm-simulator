@@ -26,22 +26,4 @@ public class CraftableItem extends AbstractItem implements InventoryItem {
         this.cost = cost;
     }
 
-    @GsonSerializer
-    public static class Deserializer implements JsonDeserializer<CraftableItem> {
-        
-        @Override
-        public CraftableItem deserialize(JsonElement json, Type type,
-                                         JsonDeserializationContext context) {
-            val jsonObject = json.getAsJsonObject();
-
-            val name = jsonObject.get("name").getAsString();
-            val localizedName = jsonObject.get("localizedName").getAsString();
-            val description = jsonObject.get("description").getAsString();
-            val cost = GsonUtility.getItemMap(jsonObject.get("cost"));
-
-            return new CraftableItem(name, localizedName, description, cost);
-        }
-
-    }
-
 }

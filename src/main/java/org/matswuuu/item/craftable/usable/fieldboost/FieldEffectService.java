@@ -1,7 +1,5 @@
 package org.matswuuu.item.craftable.usable.fieldboost;
 
-import com.google.inject.Inject;
-import com.google.inject.Singleton;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.val;
@@ -10,7 +8,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.player.PlayerChangedWorldEvent;
 import org.matswuuu.event.user.UserJoinEvent;
 import org.matswuuu.injection.Manager;
-import org.matswuuu.item.craftable.usable.boostitem.BoostItemManager;
+import org.matswuuu.item.craftable.usable.boostitem.BoostItemService;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.effect.EffectContainer;
 import org.matswuuu.event.item.UserEffectEndEvent;
@@ -18,22 +16,24 @@ import org.matswuuu.field.Field;
 import org.matswuuu.field.FieldService;
 import org.matswuuu.world.WorldService;
 import org.matswuuu.user.User;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import java.util.HashMap;
 import java.util.List;
 
-@Singleton
+@Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor = @__(@Inject))
-public final class FieldEffectManager implements Manager {
+@RequiredArgsConstructor(onConstructor = @__(@Autowired))
+public class FieldEffectService implements Manager {
 
-    BoostItemManager boostItemManager;
+    BoostItemService boostItemService;
     WorldService worldService;
-    FieldService fieldService;
+    List<Field> fields;
 
     private void send(User user, FieldEffectContainer container) {
         val name = container.getEffect().getEffectName();
-        val amount = boostItemManager.getUserEffects(user).get(name).getAmount();
+        val amount = boostItemService.getUserEffects(user).get(name).getAmount();
         val player = user.getPlayer();
         val playerWorld = player.getWorld();
 
@@ -56,7 +56,7 @@ public final class FieldEffectManager implements Manager {
     public void execute(User user, List<Field> fields, FieldBoostItem fieldBoostItem) {
         val effectName = fieldBoostItem.getEffectName();
 
-        val effects = boostItemManager.getUserEffects(user);
+        val effects = boostItemService.getUserEffects(user);
         if (effects.containsKey(effectName)) remove(user, effects.get(effectName));
 
         val container = new FieldEffectContainer(fieldBoostItem, fields);
@@ -77,7 +77,7 @@ public final class FieldEffectManager implements Manager {
         val fieldContainer = ((FieldEffectContainer) container);
         val effectName = fieldContainer.getEffect().getEffectName();
         val player = user.getPlayer();
-        val effects = boostItemManager.getUserEffects(user);
+        val effects = boostItemService.getUserEffects(user);
 
         effects.remove(effectName);
 
@@ -100,7 +100,7 @@ public final class FieldEffectManager implements Manager {
         val user = event.getUser();
         val uuid = user.getUuid();
 
-        val effects = boostItemManager.getActive().get(uuid);
+        val effects = boostItemService.getActive().get(uuid);
         if (effects != null) {
             for (val e : effects.values())
                 if (e instanceof FieldEffectContainer container)
@@ -112,12 +112,12 @@ public final class FieldEffectManager implements Manager {
     public void onPlayerChangedWorld(PlayerChangedWorldEvent event) {
         val player = event.getPlayer();
         val playerWorld = worldService.getWorldData(player.getWorld());
-        val fields = fieldService.getFields().values().stream()
+        val playerFields = fields.stream()
                 .filter(f -> f.getWorld().equals(playerWorld.getWorldName()))
                 .toList();
 
         User user = player.getBungeePlayer();
-        val containers = boostItemManager.getUserEffects(user).values().stream()
+        val containers = boostItemService.getUserEffects(user).values().stream()
                 .filter(e -> e instanceof FieldEffectContainer)
                 .toList();
 
@@ -125,7 +125,7 @@ public final class FieldEffectManager implements Manager {
             val fieldContainer = ((FieldEffectContainer) container);
 
             for (val field : fieldContainer.getFields()) {
-                if (fields.contains(field)) addParticles(field, user);
+                if (playerFields.contains(field)) addParticles(field, user);
                 else removeParticles(field, user);
             }
         }

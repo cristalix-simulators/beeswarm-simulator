@@ -5,6 +5,7 @@ import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
+import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -13,6 +14,7 @@ import org.bukkit.GameMode;
 import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.EntityType;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerArmorStandManipulateEvent;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.event.user.UserQuitEvent;
@@ -27,22 +29,23 @@ import org.matswuuu.field.FieldService;
 import org.matswuuu.item.ItemService;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.Utils;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import java.lang.reflect.Type;
 import java.util.*;
 
-@Singleton
+@Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public class SprinklerManager implements InitializableManager, JsonDeserializer<Sprinkler> {
+@RequiredArgsConstructor(onConstructor_ = @__(@Autowired))
+public class SprinklerService implements Listener {
 
     Map<Sprinkler, Map<UUID, List<SprinklerData>>> active = new HashMap<>();
-    ItemService itemService;
     FieldService fieldService;
+    List<Sprinkler> sprinklers;
 
-    @Override
-    public void initialize() {
-        List<Sprinkler> sprinklers = itemService.getItems(Sprinkler.class);
+    @PostConstruct
+    public void init() {
         for (val s : sprinklers)
             active.put(s, new HashMap<>());
     }
@@ -84,7 +87,7 @@ public class SprinklerManager implements InitializableManager, JsonDeserializer<
 
         val texture = Utils.getTexturedItemStack(sprinkler.getName());
         val entityLoc = block.getLocation().clone().subtract(0, 1, 0);
-        val entity = (ArmorStand) fb.getWorld().spawnEntity(entityLoc, EntityType.ARMOR_STAND);
+        val entity = (ArmorStand) fb.getLocation().getWorld().spawnEntity(entityLoc, EntityType.ARMOR_STAND);
         entity.setVisible(false);
         entity.setHelmet(texture);
         entity.setGravity(false);
@@ -154,27 +157,6 @@ public class SprinklerManager implements InitializableManager, JsonDeserializer<
     public void onPlayerArmorStandManipulate(PlayerArmorStandManipulateEvent event) {
         val player = event.getPlayer();
         if (player.getGameMode() != GameMode.CREATIVE) event.setCancelled(true);
-    }
-
-
-    @Override
-    public Sprinkler deserialize(JsonElement json, Type type,
-                                 JsonDeserializationContext context) {
-        val jsonObject = json.getAsJsonObject();
-
-        val name = jsonObject.get("name").getAsString();
-        val localizedName = jsonObject.get("localizedName").getAsString();
-        val description = jsonObject.get("description").getAsString();
-        val price = jsonObject.get("price").getAsLong();
-        val count = jsonObject.get("count").getAsInt();
-        val radius = jsonObject.get("radius").getAsInt();
-        val power = jsonObject.get("power").getAsInt();
-        val rate = jsonObject.get("rate").getAsInt();
-        val badge = BadgeType.valueOf(
-                jsonObject.get("badge").getAsString());
-
-        return new Sprinkler(name, localizedName, description, price,
-                count, radius, power, rate, badge);
     }
 
     @RepeatingTask(period = 20)

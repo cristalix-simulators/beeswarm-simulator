@@ -11,6 +11,7 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.BeeSwarmPlugin;
 import org.matswuuu.event.token.UserCollectTokenEvent;
@@ -26,7 +27,7 @@ import java.lang.reflect.Type;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
-public final class BeamStormManager implements Manager, JsonDeserializer<BeamStorm> {
+public class BeamStormManager implements Listener {
 
     BeeSwarmPlugin beeSwarm;
     UserService userService;

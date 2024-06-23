@@ -5,6 +5,7 @@ import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
+import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -13,6 +14,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.scheduler.BukkitRunnable;
@@ -36,15 +38,15 @@ import java.util.concurrent.TimeUnit;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public class ToolManager extends BukkitRunnable implements InitializableManager, JsonDeserializer<Tool> {
+public class ToolManager extends BukkitRunnable implements Listener {
 
     Map<UUID, Boolean> active = new HashMap<>();
     UserService userService;
     FieldService fieldService;
     CooldownManager cooldownManager;
 
-    @Override
-    public void initialize() {
+    @PostConstruct
+    public void init() {
         AdvancedModTransfer.registerPlayerChannel("bss:mouse_update", this::mouseUpdate);
     }
 
@@ -135,31 +137,6 @@ public class ToolManager extends BukkitRunnable implements InitializableManager,
         val uuid = user.getUuid();
 
         active.remove(uuid);
-    }
-
-    @Override
-    public Tool deserialize(JsonElement json, Type type,
-                            JsonDeserializationContext context) {
-        val jsonObject = json.getAsJsonObject();
-
-        val name = jsonObject.get("name").getAsString();
-        val localizedName = jsonObject.get("localizedName").getAsString();
-        val description = jsonObject.get("description").getAsString();
-        val price = jsonObject.get("price").getAsLong();
-        val shop = jsonObject.get("shop").getAsString();
-        val buffs = GsonUtility.getBuffsMap(jsonObject.get("buffs"));
-        val shopCost = GsonUtility.getItemMap(jsonObject.get("shopCost"));
-        val patches = jsonObject.get("patches").getAsInt();
-        val pollen = jsonObject.get("pollen").getAsInt();
-        val cooldown = (long) (jsonObject.get("cooldown").getAsDouble() * 1_000);
-        val pattern = Pattern.PatternEnum.valueOf(
-                jsonObject.get("pattern").getAsString()).getPattern();
-        val color = jsonObject.has("color") ?
-                Field.FlowerColor.valueOf(jsonObject.get("color").getAsString()) :
-                Field.FlowerColor.ANY;
-
-        return new Tool(name, localizedName, description, shop, price,
-                shopCost, buffs, patches, pollen, pattern, cooldown, color);
     }
 
 }

@@ -12,7 +12,7 @@ import lombok.val;
 import org.bukkit.event.EventHandler;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.event.item.UserActivateUsableItemEvent;
-import org.matswuuu.item.craftable.usable.boostitem.BoostItemManager;
+import org.matswuuu.item.craftable.usable.boostitem.BoostItemService;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.GsonUtility;
 import ru.cristalix.core.i18n.I18n;
@@ -25,7 +25,7 @@ import java.lang.reflect.Type;
 public final class BuffItemManager implements Manager, JsonDeserializer<BuffItem> {
 
     UserRepository userRepository;
-    BoostItemManager boostItemManager;
+    BoostItemService boostItemService;
 
     @EventHandler
     public void onUserActivateUsableItem(UserActivateUsableItemEvent event) {
@@ -33,7 +33,7 @@ public final class BuffItemManager implements Manager, JsonDeserializer<BuffItem
 
         val user = event.getUser();
 
-        boostItemManager.execute(user, buffItem);
+        boostItemService.execute(user, buffItem);
         userRepository.changeItemAmount(user, buffItem, -1);
     }
 

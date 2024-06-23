@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import org.matswuuu.item.craftable.usable.UsableItem;
 import org.matswuuu.item.craftable.usable.fieldboost.FieldBoostItem;
+import ru.cristalix.core.i18n.I18n;
 
 import java.util.Map;
 
@@ -14,7 +15,15 @@ public final class Glitter extends FieldBoostItem implements UsableItem {
 
     public Glitter(String name, String localizedName, String description,
                     Map<String, Integer> cost, double duration, double percent) {
-        super(name, localizedName, description, cost, "glitter_boost", duration, 1, percent);
+        super(name,
+                localizedName,
+                I18n.of(description, (int) (percent * 100) + "%"),
+                cost,
+                "glitter_boost",
+                duration,
+                1,
+                percent
+        );
     }
 
 }

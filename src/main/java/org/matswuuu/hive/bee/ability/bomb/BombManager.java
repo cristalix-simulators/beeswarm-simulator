@@ -15,7 +15,7 @@ import org.matswuuu.injection.Manager;
 import org.matswuuu.event.token.UserCollectTokenEvent;
 import org.matswuuu.field.Field;
 import org.matswuuu.hive.bee.BeeService;
-import org.matswuuu.item.craftable.usable.boostitem.BoostItemManager;
+import org.matswuuu.item.craftable.usable.boostitem.BoostItemService;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.UserService;
 import org.matswuuu.utils.Utils;
@@ -32,7 +32,7 @@ public final class BombManager implements Manager, JsonDeserializer<Bomb> {
     UserService userService;
     FieldService fieldService;
     BeeService beeService;
-    BoostItemManager boostItemManager;
+    BoostItemService boostItemService;
 
     @EventHandler
     public void onPlayerCollectToken(UserCollectTokenEvent event) {
@@ -61,7 +61,7 @@ public final class BombManager implements Manager, JsonDeserializer<Bomb> {
                 userService.collectPollen(user, fb, collected);
         }
 
-        boostItemManager.execute(user, bomb);
+        boostItemService.execute(user, bomb);
     }
 
     @Override

@@ -21,14 +21,13 @@ public class Sprinkler extends AbstractShopItem {
     BadgeType badge;
 
     public Sprinkler(String name, String localizedName, String description, long price,
-                     int count, int radius, int power, int rate, BadgeType badge) {
-        super(name, localizedName, description, "sprinklershop", price,
-                new HashMap<>(), new EnumMap<>(Stats.class), Equipment.SPRINKLER);
+                     int count, int radius, int power, int rate, String badge) {
+        super(name, localizedName, description, "sprinklershop", price, Map.of(), Map.of(), "SPRINKLER");
         this.count = count;
         this.radius = radius;
         this.power = power;
         this.rate = rate;
-        this.badge = badge;
+        this.badge = BadgeType.valueOf(badge);
     }
 
 }

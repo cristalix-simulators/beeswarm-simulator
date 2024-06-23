@@ -3,6 +3,7 @@ package org.matswuuu.hive.bee.ability;
 import lombok.AccessLevel;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
+import org.apache.commons.lang.ClassUtils;
 import org.matswuuu.hive.bee.ability.beamstorm.BeamStorm;
 import org.matswuuu.token.AbstractToken;
 import org.springframework.beans.factory.annotation.Autowired;

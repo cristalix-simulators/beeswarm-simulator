@@ -8,7 +8,7 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.matswuuu.hive.bee.BeeService;
 import org.matswuuu.item.craftable.usable.fieldboost.FieldBoostItem;
-import org.matswuuu.item.craftable.usable.fieldboost.FieldEffectManager;
+import org.matswuuu.item.craftable.usable.fieldboost.FieldEffectService;
 import org.matswuuu.field.FieldService;
 import org.matswuuu.structures.RequiredStructure;
 import org.matswuuu.structures.StructureExecutor;
@@ -30,7 +30,7 @@ public class BoosterManager implements StructureExecutor<Booster> {
     StructureManager structureManager;
     FieldService fieldService;
     BeeService beeService;
-    FieldEffectManager fieldEffectManager;
+    FieldEffectService fieldEffectService;
 
     @Override
     public void initialize() {
@@ -58,7 +58,7 @@ public class BoosterManager implements StructureExecutor<Booster> {
 
         val field = fields.get(random.nextInt(fields.size()));
         val boost = new FieldBoostItem("", "", "", Map.of(), boosterColor + "_booster", 60 * 15, 1, 1);
-        fieldEffectManager.execute(user, List.of(field), boost);
+        fieldEffectService.execute(user, List.of(field), boost);
 
         return true;
     }

@@ -18,6 +18,7 @@ import ru.cristalix.core.item.ItemModifier;
 
 import java.util.LinkedList;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
@@ -33,16 +34,17 @@ public abstract class AbstractShopItem extends AbstractItem {
     BaseShopItemData baseShopItemData;
 
     public AbstractShopItem(String name, String localizedName, String description, String shop,
-                            long price, Map<String, Integer> shopCost, Map<Stats, Double> buffs,
-                            Equipment part) {
+                            long price, Map<String, Integer> shopCost, Map<String, Double> buffs,
+                            String part) {
         super(name, localizedName, description);
         this.shop = shop;
         this.price = price;
         this.shopCost = shopCost;
-        this.buffs = buffs;
-        this.part = part;
+        this.buffs = buffs.entrySet().stream()
+                .collect(Collectors.toMap(e -> Stats.valueOf(e.getKey()), Map.Entry::getValue));
+        this.part = Equipment.valueOf(part);
 
-        val material = switch (part) {
+        val material = switch (this.part) {
             case HAT -> Material.CHAINMAIL_HELMET;
             case BAG -> Material.CHAINMAIL_CHESTPLATE;
             case BELT -> Material.CHAINMAIL_LEGGINGS;
@@ -52,7 +54,7 @@ public abstract class AbstractShopItem extends AbstractItem {
         };
 
         val lore = new LinkedList<String>();
-        for (val s : buffs.entrySet())
+        for (val s : this.buffs.entrySet())
             lore.add(I18n.of(s.getKey().getName(), s.getValue()));
 
         val nbt = new NBTTagCompound();

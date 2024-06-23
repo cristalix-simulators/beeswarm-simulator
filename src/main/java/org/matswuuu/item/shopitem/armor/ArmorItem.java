@@ -19,10 +19,10 @@ public class ArmorItem extends AbstractShopItem implements PassiveAbility {
     long capacity;
 
     public ArmorItem(String name, String localizedName, String description,
-                     String shop, long price, long capacity, Equipment part,
-                     Map<String, Integer> shopCost, Map<Stats, Double> buffs) {
+                     String shop, long price, long capacity, String part,
+                     Map<String, Integer> shopCost, Map<String, Double> buffs) {
         super(name, localizedName, description, shop, price, shopCost, buffs, part);
-        this.buffs = buffs;
+        this.buffs = getBuffs();
         this.capacity = capacity;
     }
 

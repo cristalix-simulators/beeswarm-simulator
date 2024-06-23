@@ -17,7 +17,7 @@ import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.event.item.UserActivateUsableItemEvent;
 import org.matswuuu.event.token.UserCollectTokenEvent;
 import org.matswuuu.field.FieldService;
-import org.matswuuu.item.craftable.usable.boostitem.BoostItemManager;
+import org.matswuuu.item.craftable.usable.boostitem.BoostItemService;
 import org.matswuuu.token.TokenManager;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
@@ -35,7 +35,7 @@ public final class JellyBeansManager implements InitializableManager, JsonDeseri
     UserRepository userRepository;
     FieldService fieldService;
     TokenManager tokenManager;
-    BoostItemManager boostItemManager;
+    BoostItemService boostItemService;
 
     @NonFinal
     Bean sharingBonusBean;
@@ -87,10 +87,10 @@ public final class JellyBeansManager implements InitializableManager, JsonDeseri
         val ownerPlayer = Bukkit.getPlayer(bean.getOwnerUuid());
         if (ownerPlayer.isOnline() && !player.equals(ownerPlayer)) {
             User ownerUser = ownerPlayer.getBungeePlayer();
-            boostItemManager.execute(ownerUser, sharingBonusBean);
+            boostItemService.execute(ownerUser, sharingBonusBean);
         }
 
-        boostItemManager.execute(user, bean);
+        boostItemService.execute(user, bean);
     }
 
     @Override
