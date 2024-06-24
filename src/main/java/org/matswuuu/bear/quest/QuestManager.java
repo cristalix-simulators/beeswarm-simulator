@@ -107,7 +107,7 @@ public class QuestManager implements Manager, JsonSerializer<Quest>, JsonDeseria
         } else if (allRequirements.containsKey(Quest.Requirement.DISCOVER_BEE_TYPE)) {
             val uniqueTypesAmount = user.getBees().values().stream()
                     .filter(Objects::nonNull)
-                    .map(Bee::getName)
+                    .map(bee -> bee.getBeeType().getName())
                     .collect(Collectors.toSet())
                     .size();
 

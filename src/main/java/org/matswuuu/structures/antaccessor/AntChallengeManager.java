@@ -171,13 +171,13 @@ public class AntChallengeManager extends BukkitRunnable implements Initializable
 
         for (val e : mobs.entrySet()) {
             val mob = e.getValue();
-            val loc = area.get(random.nextInt(area.size()));
+            val loc = area.get(random.nextInt(area.size())).getLocation();
 
             outData.writeUUID(e.getKey())
                     .writeItem(Utils.getProfileSkull("enemy/" + mob.getName()))
-                    .writeInt(loc.getX())
-                    .writeInt(loc.getY() + 1)
-                    .writeInt(loc.getZ())
+                    .writeInt(loc.getBlockX())
+                    .writeInt(loc.getBlockY() + 1)
+                    .writeInt(loc.getBlockZ())
                     .writeInt(mob.getMaxHealth())
                     .writeDouble(mob.getSpeed())
                     .writeFloat(mob.getWidth())

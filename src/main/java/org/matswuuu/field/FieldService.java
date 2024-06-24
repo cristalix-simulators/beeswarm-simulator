@@ -26,16 +26,12 @@ import java.util.*;
 @RequiredArgsConstructor(onConstructor_ = @__(@Autowired))
 public final class FieldService implements Listener {
 
-    Map<String, Field> fields;
     WorldService worldService;
+    Map<String, Field> fields;
 
     @PostConstruct
     public void init() {
         for (var field : fields.values()) {
-            var colors = new ProbabilityMap.Builder<Field.FlowerColor>()
-                    .ofMap(field.getColors())
-                    .build();
-
             Pair<WorldData, Box> pair = worldService.getZoneAndWorld(field.getName());
             var worldData = pair.getFirst();
             var world = worldData.getWorld();
@@ -62,9 +58,11 @@ public final class FieldService implements Listener {
 
             var aabb = new AxisAlignedBB(world, box).addMaxY(5);
             var area = worldService.getVolume(world, box).stream()
-                    .map(l -> new FlowerBlock(l, colors.get(), colorMap.get(), field.getFieldColor()))
+                    .map(l -> new FlowerBlock(l, field.getColors().get(),
+                            colorMap.get(), field.getFieldColor()))
                     .toList();
 
+            field.setWorld(worldData.getWorldName());
             field.setAabb(aabb);
             field.setArea(area);
         }
@@ -142,6 +140,5 @@ public final class FieldService implements Listener {
     public void onBlockPhysics(BlockPhysicsEvent event) {
         event.setCancelled(event.getBlock().getType() == Material.RED_ROSE);
     }
-
 
 }

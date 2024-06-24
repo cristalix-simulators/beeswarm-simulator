@@ -14,7 +14,7 @@ import org.springframework.context.annotation.Configuration;
 import java.util.List;
 
 @Configuration
-@ConfigurationProperties(prefix = "item.base")
+//@ConfigurationProperties(prefix = "item.base")
 @Setter
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class CraftableItemConfiguration {

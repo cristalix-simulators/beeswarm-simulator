@@ -17,7 +17,7 @@ import java.util.concurrent.TimeUnit;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public abstract class AbstractCommand extends Command implements Manager {
+public abstract class AbstractCommand extends Command {
 
     Map<UUID, Long> active = new HashMap<>();
     long cooldown;

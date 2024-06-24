@@ -6,12 +6,14 @@ import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
 import org.bukkit.attribute.Attribute;
+import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.matswuuu.bear.quest.Quest;
 import org.matswuuu.bear.quest.QuestManager;
 import org.matswuuu.event.mob.UserDefeatEnemyMobEvent;
 import org.matswuuu.event.user.UserCollectPollenEvent;
 import org.matswuuu.event.user.UserJoinEvent;
+import org.matswuuu.field.Field;
 import org.matswuuu.field.FieldService;
 import org.matswuuu.field.FlowerBlock;
 import org.matswuuu.guide.GuideManager;
@@ -41,9 +43,13 @@ public final class UserService implements InitializableManager {
     UserRepository userRepository;
     ItemService itemService;
     FieldService fieldService;
-    BadgeManager badgeManager;
-    QuestManager questManager;
-    GuideManager guideManager;
+//    BadgeManager badgeManager;
+//    QuestManager questManager;
+//    GuideManager guideManager;
+
+    public User getUser(Player player) {
+        return player.getBungeePlayer();
+    }
 
     @Override
     public void initialize() {
@@ -59,8 +65,6 @@ public final class UserService implements InitializableManager {
         val attribute = player.getAttribute(Attribute.GENERIC_MAX_HEALTH);
         attribute.setBaseValue(100);
         player.setHealth(100);
-
-        worldService.teleportToSpawn(player, "start");
 
         val items = user.getItems();
         val outData = new AdvancedModTransfer();
@@ -97,8 +101,8 @@ public final class UserService implements InitializableManager {
     }
 
     public void complete(User user, Quest.Requirement requirement, Map<String, Long> map) {
-        badgeManager.complete(user, requirement, map);
-        questManager.complete(user, requirement, map);
+//        badgeManager.complete(user, requirement, map);
+//        questManager.complete(user, requirement, map);
     }
 
     public double multiplyCritical(User user, double base) {
@@ -181,7 +185,7 @@ public final class UserService implements InitializableManager {
         complete(user, COLLECT_ANY_POLLEN, Map.of("", pollen));
         complete(user, requirementColorPollen, Map.of("", pollen));
 
-        if (fb.isInfinitive()) {
+        if (fb.getFieldColor() == Field.FieldColor.INFINITY) {
             userRepository.changeHoneyAmount(user, pollen);
             return;
         }
@@ -213,7 +217,7 @@ public final class UserService implements InitializableManager {
         log.info("{}({}) collected pollen {}, honey {}",
                 user.getPlayer().getName(), user.getUuid(), pollen, honey);
 
-        guideManager.sendNextPath(user.getPlayer(), 2);
+//        guideManager.sendNextPath(user.getPlayer(), 2);
 
         userRepository.changeHoneyAmount(user, honey);
         userRepository.changePollenAmount(user, pollen);

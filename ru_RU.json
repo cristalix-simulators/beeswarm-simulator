@@ -1,4 +1,5 @@
 {
+  "beeswarm.command.usage": "§cНеправильное использование команды. > \n%s",
   "beeswarm.command.nopermission": "§cУ Вас нет прав использовать данную команду!",
   "beeswarm.command.error": "§cОшибка в использовании команды!",
   "beeswarm.command.playernotfound": "§cИгрок не найден!",

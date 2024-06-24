@@ -70,13 +70,13 @@ public final class SlotManager implements InitializableManager {
 
         AdvancedModTransfer.registerUserChannel("bss:slot_item_use", this::useItem);
     }
-
-    public Bee createBee(User user, int index, JsonElement json) {
-        if (user.getBees().size() - 1 < index)
-            getSlotData(user, index).send("bss:create_slot", user);
-
-        return beeService.createBee(user, index, json);
-    }
+//
+//    public Bee createBee(User user, int index, JsonElement json) {
+//        if (user.getBees().size() - 1 < index)
+//            getSlotData(user, index).send("bss:create_slot", user);
+//
+//        return beeService.createBee(user, index, json);
+//    }
 
     public AdvancedModTransfer getSlotData(User user, int index) {
         val bee = user.getBees().get(index);

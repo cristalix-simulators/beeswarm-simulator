@@ -23,14 +23,14 @@ public class UsableItemService {
 
     @PostConstruct
     public void init() {
-        AdvancedModTransfer.registerUserChannel("bss:usable_activate", (u, data) -> {
-            val itemName = data.readString();
-            val item = (UsableItem) itemService.getItem(itemName);
-
-            if (!u.getItems().containsKey(item)) return;
-
-            new UserActivateUsableItemEvent(u, item).callEvent();
-        });
+//        AdvancedModTransfer.registerUserChannel("bss:usable_activate", (u, data) -> {
+//            val itemName = data.readString();
+//            val item = (UsableItem) itemService.getItem(itemName);
+//
+//            if (!u.getItems().containsKey(item)) return;
+//
+//            new UserActivateUsableItemEvent(u, item).callEvent();
+//        });
     }
 
 }

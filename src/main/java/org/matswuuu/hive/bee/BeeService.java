@@ -7,6 +7,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.bear.quest.Quest;
 import org.matswuuu.field.FlowerBlock;
+import org.matswuuu.hive.bee.ability.AbilityService;
 import org.matswuuu.hive.bee.ability.AbstractAbility;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.item.base.treat.Treat;
@@ -40,8 +41,6 @@ public class BeeService extends BukkitRunnable {
     UserService userService;
     FieldService fieldService;
     TreeMap<Long, Integer> bondPerLevel;
-    ApplicationContext context;
-    Environment environment;
 
     @Override
     public void run() {
@@ -60,10 +59,10 @@ public class BeeService extends BukkitRunnable {
     public Bee createBee(User user, int index, BeeType beeType) {
         var bee = new Bee(beeType);
         var abilities = bee.getAbilities();
-        for (var abilityName : beeType.getAbilities())
-            abilities.put(abilityName, (AbstractAbility) context.getBean(abilityName));
+        for (var abilityName : beeType.getAbilities()) {
+//            environment.getProperty("hive.bee.ability." + abilityName, )
+        }
 
-        environment.getProperty()
 
         var bees = user.getBees();
         var previousBee = bees.get(index);

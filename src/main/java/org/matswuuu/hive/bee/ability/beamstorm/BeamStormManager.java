@@ -58,9 +58,10 @@ public class BeamStormManager implements Listener {
 
             userService.collectPollen(user, fb, 10);
 
-            outData.writeInt(fb.getX())
-                    .writeInt(fb.getY())
-                    .writeInt(fb.getZ());
+            var location = fb.getLocation();
+            outData.writeInt(location.getBlockX())
+                    .writeInt(location.getBlockY())
+                    .writeInt(location.getBlockZ());
         }
 
         outData.send("bss:beamstorm", user);

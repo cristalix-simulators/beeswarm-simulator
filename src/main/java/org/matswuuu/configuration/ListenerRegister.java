@@ -12,13 +12,13 @@ import org.springframework.stereotype.Component;
 
 import java.util.List;
 
-@Component
+//@Component
 @Setter(onMethod = @__(@Autowired))
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class ListenerRegister implements Listener {
 
     AbstractSpringPlugin plugin;
-    List<? extends Listener> listeners;
+    List<Listener> listeners;
 
     @PostConstruct
     public void init() {

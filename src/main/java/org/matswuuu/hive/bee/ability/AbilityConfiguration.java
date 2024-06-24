@@ -20,11 +20,11 @@ import java.util.stream.Collectors;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class AbilityConfiguration {
 
-    List<? extends AbstractAbility> abilities;
-
-    @Bean
-    public Map<String, AbstractAbility> abilityMap() {
-        return abilities.stream().collect(Collectors.toMap(AbstractToken::getName, a -> a));
-    }
+//    List<? extends AbstractAbility> abilities;
+//
+//    @Bean
+//    public Map<String, AbstractAbility> abilityMap() {
+//        return abilities.stream().collect(Collectors.toMap(AbstractToken::getName, a -> a));
+//    }
 
 }

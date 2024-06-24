@@ -6,6 +6,7 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import org.matswuuu.field.Field;
 import org.matswuuu.hive.bee.BeeService;
 import org.matswuuu.item.craftable.usable.fieldboost.FieldBoostItem;
 import org.matswuuu.item.craftable.usable.fieldboost.FieldEffectService;
@@ -28,9 +29,9 @@ public class BoosterManager implements StructureExecutor<Booster> {
 
     WorldService worldService;
     StructureManager structureManager;
-    FieldService fieldService;
     BeeService beeService;
     FieldEffectService fieldEffectService;
+    Map<String, Field> fields;
 
     @Override
     public void initialize() {
@@ -52,11 +53,11 @@ public class BoosterManager implements StructureExecutor<Booster> {
         val boosterColor = structure.getColor();
         val amount = beeService.countBees(user);
         val random = new Random();
-        val fields = fieldService.getFields().values().stream()
+        val filteredFields = fields.values().stream()
                 .filter(f -> f.getFieldColor().equals(boosterColor) && (f.getBeesRequired() <= amount))
                 .toList();
 
-        val field = fields.get(random.nextInt(fields.size()));
+        val field = filteredFields.get(random.nextInt(filteredFields.size()));
         val boost = new FieldBoostItem("", "", "", Map.of(), boosterColor + "_booster", 60 * 15, 1, 1);
         fieldEffectService.execute(user, List.of(field), boost);
 

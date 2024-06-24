@@ -31,7 +31,6 @@ import java.util.*;
 public class EventMobManager implements Manager {
 
     UserRepository userRepository;
-    ItemService itemService;
     FieldService fieldService;
     EnemyMobManager enemyMobManager;
 
@@ -41,12 +40,12 @@ public class EventMobManager implements Manager {
     }
 
     private void sendTarget(EventMob mob, Collection<? extends Player> players) {
-        val targetLocation = mob.getTargetLocation();
+        val targetLocation = mob.getTargetLocation().getLocation();
         new AdvancedModTransfer()
                 .writeUUID(mob.getUuid())
-                .writeInt(targetLocation.getX())
-                .writeInt(targetLocation.getY())
-                .writeInt(targetLocation.getZ())
+                .writeInt(targetLocation.getBlockX())
+                .writeInt(targetLocation.getBlockY())
+                .writeInt(targetLocation.getBlockZ())
                 .sendToPlayers("bss:event_set_target", players);
     }
 

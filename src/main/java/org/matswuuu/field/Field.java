@@ -4,6 +4,7 @@ import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import org.matswuuu.utils.AxisAlignedBB;
+import org.matswuuu.utils.ProbabilityMap;
 
 import java.util.*;
 import java.util.stream.Collectors;
@@ -17,26 +18,29 @@ public class Field {
     String name;
     String localizedName;
     FieldColor fieldColor;
-    String world;
     int beesRequired;
     int value;
-    Map<Integer, FlowerColor> colors;
+    ProbabilityMap<Field.FlowerColor> colors;
 
+    @NonFinal
+    String world;
     @NonFinal
     AxisAlignedBB aabb;
     @NonFinal
     List<FlowerBlock> area;
 
-    public Field(String name, String localizedName, String fieldColor, String world,
-                 int beesRequired, int value, Map<String, Integer> colors) {
+    public Field(String name, String localizedName, String fieldColor, int beesRequired,
+                 int value, Map<String, Integer> colors, List<String> mobs) {
         this.name = name;
         this.localizedName = localizedName;
         this.fieldColor = FieldColor.valueOf(fieldColor);
-        this.world = world;
         this.beesRequired = beesRequired;
         this.value = value;
-        this.colors = colors.entrySet().stream()
-                .collect(Collectors.toMap(Map.Entry::getValue, e -> FlowerColor.valueOf(e.getKey())));
+
+        var builder = new ProbabilityMap.Builder<Field.FlowerColor>();
+        for (var e : colors.entrySet())
+            builder.put(e.getValue(), FlowerColor.valueOf(e.getKey()));
+        this.colors = builder.build();
     }
 
     public FlowerBlock getRandomFlowerBlock() {

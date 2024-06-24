@@ -38,7 +38,7 @@ public class RepeatableUsableItemService extends BukkitRunnable implements Liste
 
     @PostConstruct
     public void init() {
-        AdvancedModTransfer.registerPlayerChannel("bss:repeatable_item", this::switchRepeatable);
+//        AdvancedModTransfer.registerPlayerChannel("bss:repeatable_item", this::switchRepeatable);
     }
 
     @Override

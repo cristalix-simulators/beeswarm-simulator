@@ -11,11 +11,11 @@ import org.matswuuu.command.AbstractCommand;
 import org.matswuuu.command.CommandHandler;
 import org.matswuuu.world.WorldService;
 import org.matswuuu.user.User;
+import org.springframework.stereotype.Component;
 
 import java.util.Objects;
 import java.util.concurrent.TimeUnit;
 
-@Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public final class WorldCommand extends AbstractCommand {
 

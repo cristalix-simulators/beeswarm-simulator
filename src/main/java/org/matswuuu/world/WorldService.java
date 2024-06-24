@@ -197,6 +197,7 @@ public class WorldService implements Listener {
                 .send("bss:change_world", user);
 
         loadWorldsGui(user);
+        teleportToSpawn(user, "start");
     }
 
     @EventHandler

@@ -34,7 +34,7 @@ public class BeeType {
         this.gatherAmount = gatherAmount;
         this.productionAmount = productionAmount;
         this.damage = damage;
-        this.abilities = abilities;
+//        this.abilities = abilities;
         this.giftedBonus = giftedBonus.entrySet().stream()
                 .collect(Collectors.toMap(e -> Stats.valueOf(e.getKey()), Map.Entry::getValue));
     }

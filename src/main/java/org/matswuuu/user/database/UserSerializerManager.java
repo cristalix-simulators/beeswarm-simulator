@@ -172,26 +172,26 @@ public class UserSerializerManager implements Manager, JsonSerializer<User>, Jso
             val item = (AbstractShopItem) itemService.getItem(v.getAsString());
             new UserEquipShopItemEvent(user, item).callEvent();
         }
-
-        val bees = user.getBees();
-        val jsonBees = jsonObject.get("bees").getAsJsonArray();
-        for (int i = 0; i < jsonBees.size(); i++) {
-            val j = jsonBees.get(i);
-            if (j.isJsonObject()) {
-                val obj = j.getAsJsonObject();
-                val name = obj.get("name").getAsString();
-
-                val typeObj = eggService.getBeeType(name);
-                val bee = slotManager.createBee(user, i, typeObj);
-
-                val bond = obj.get("bond").getAsLong();
-                val gifted = obj.get("gifted").getAsBoolean();
-                beeService.increaseBond(user, bee, bond);
-                beeService.giftBee(user, bee, gifted);
-            } else {
-                bees.put(i, null);
-            }
-        }
+//
+//        val bees = user.getBees();
+//        val jsonBees = jsonObject.get("bees").getAsJsonArray();
+//        for (int i = 0; i < jsonBees.size(); i++) {
+//            val j = jsonBees.get(i);
+//            if (j.isJsonObject()) {
+//                val obj = j.getAsJsonObject();
+//                val name = obj.get("name").getAsString();
+//
+//                val typeObj = eggService.getBeeType(name);
+//                val bee = slotManager.createBee(user, i, typeObj);
+//
+//                val bond = obj.get("bond").getAsLong();
+//                val gifted = obj.get("gifted").getAsBoolean();
+//                beeService.increaseBond(user, bee, bond);
+//                beeService.giftBee(user, bee, gifted);
+//            } else {
+//                bees.put(i, null);
+//            }
+//        }
 
         for (val j : jsonObject.get("amulets").getAsJsonArray()) {
             val amulet = GlobalSerializers.fromJson(j, Amulet.class);

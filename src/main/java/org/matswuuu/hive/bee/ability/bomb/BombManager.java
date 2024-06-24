@@ -39,16 +39,17 @@ public final class BombManager implements Manager, JsonDeserializer<Bomb> {
         if (!(event.getToken() instanceof Bomb bomb)) return;
 
         val user = event.getUser();
-        val mid = event.getFlowerBlock();
+        val mid = event.getFlowerBlock().getLocation();
         if (mid == null) return;
         val bombColor = bomb.getColor();
 
         val radius = (int) (Math.sqrt(bomb.getPollenBlocks()) / 2);
+        var world = mid.getWorld();
         val x = mid.getX();
         val y = mid.getY();
         val z = mid.getZ();
-        val loc1 = new Location(mid.getWorld(), x + radius, y, z + radius);
-        val loc2 = new Location(mid.getWorld(), x - radius, y, z - radius);
+        val loc1 = new Location(world, x + radius, y, z + radius);
+        val loc2 = new Location(world, x - radius, y, z - radius);
 
         val collected = user.getStats().get(Stats.BOMB_POLLEN) *
                 (bomb.getPollenAmount() * beeService.getAverage(user));

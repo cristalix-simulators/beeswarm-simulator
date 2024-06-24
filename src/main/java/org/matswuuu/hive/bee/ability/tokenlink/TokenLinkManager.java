@@ -34,10 +34,11 @@ public class TokenLinkManager implements Manager, JsonDeserializer<TokenLink> {
 
         tokenManager.collectAll(user.getPlayer());
 
+        var location = fb.getLocation();
         new AdvancedModTransfer()
-                .writeInt(fb.getX())
-                .writeInt(fb.getY() + 1)
-                .writeInt(fb.getZ())
+                .writeInt(location.getBlockX())
+                .writeInt(location.getBlockY() + 1)
+                .writeInt(location.getBlockZ())
                 .send("bss:token_link", user);
     }
 

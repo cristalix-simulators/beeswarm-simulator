@@ -14,13 +14,13 @@ import org.springframework.stereotype.Component;
 
 import java.util.List;
 
-@Component
+//@Component
 @Setter(onMethod = @__(@Autowired))
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class RepeatingTaskRegister implements Listener {
 
     AbstractSpringPlugin plugin;
-    List<? extends BukkitRunnable> runnables;
+    List<BukkitRunnable> runnables;
 
     @PostConstruct
     public void init() {

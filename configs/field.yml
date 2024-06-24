@@ -47,8 +47,8 @@ field:
       value: 0
       colors:
         WHITE: 32
-        RED: 34
-        BLUE: 34
+        RED: 35
+        BLUE: 33
       mobs:
         - rhino_beetle
         - ladybug
@@ -70,7 +70,7 @@ field:
       beesRequired: 5
       value: 1
       colors:
-        WHITE: 1
+        WHITE: 100
         RED: 0
         BLUE: 0
       mobs:
@@ -158,7 +158,7 @@ field:
       localizedName: beeswarm.field.mountain.localizedname
       fieldColor: WHITE
       beesRequired: 25
-      value: 3
+      value: 2
       colors:
         WHITE: 0
         RED: 49
