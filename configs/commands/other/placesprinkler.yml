@@ -1,0 +1,9 @@
+command:
+  other:
+    world:
+      command:
+        name: "placesprinkler"
+        description: "Установить разбрызгиватель"
+        usageMessage: "/placesprinkler"
+        time: 5
+        timeUnit: "SECONDS"

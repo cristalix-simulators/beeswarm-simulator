@@ -1,0 +1,9 @@
+command:
+  other:
+    world:
+      thx:
+        name: "hide"
+        description: "string"
+        usageMessage: "/hide"
+        time: 1
+        timeUnit: "SECONDS"

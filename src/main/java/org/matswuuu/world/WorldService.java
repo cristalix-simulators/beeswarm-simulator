@@ -140,6 +140,32 @@ public class WorldService implements Listener {
         return Utils.getVolume(loc1, loc2);
     }
 
+    public boolean teleport(User user, WorldData worldData) {
+        var amount = user.getBees().values().stream()
+                .filter(Objects::nonNull)
+                .count();
+
+        if (amount >= worldData.getBeesRequired()) {
+            var point = getPointAndWorld("spawn").getSecond();
+            var v3 = point.getV3();
+            var args = point.getTag().split("\\s+");
+            var yaw = args.length >= 1 ? Float.parseFloat(args[0]) : 0;
+            var pitch = args.length >= 2 ? Float.parseFloat(args[1]) : 0;
+
+            var location = new Location(worldData.getWorld(),
+                    v3.getX(), v3.getY(), v3.getZ(), yaw, pitch).toCenterLocation();
+            user.getPlayer().teleport(location);
+
+            return true;
+        }
+
+        return false;
+    }
+
+    public boolean teleport(User user, String worldName) {
+        return teleport(user, getWorldData(worldName));
+    }
+
     public void teleportToSpawn(Player player, World world) {
         var point = getPointAndWorld("spawn").getSecond();
         var v3 = point.getV3();

@@ -10,7 +10,7 @@ import org.bukkit.Location;
 import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.EntityType;
 import org.bukkit.scheduler.BukkitRunnable;
-import org.matswuuu.guide.GuideManager;
+import org.matswuuu.guide.GuideService;
 import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.user.UserRepository;
@@ -34,7 +34,7 @@ public final class HiveManager implements InitializableManager {
 
     UserRepository userRepository;
     WorldService worldService;
-    GuideManager guideManager;
+    GuideService guideService;
 
     @Override
     public void initialize() {
@@ -96,7 +96,7 @@ public final class HiveManager implements InitializableManager {
         user.setHoney(user.getHoney() + honey);
 
         if (pollen < 1) {
-            guideManager.sendNextPath(user.getPlayer(), 3);
+            guideService.sendNextPath(user.getPlayer(), 3);
 
             user.setConverting(false);
             new AdvancedModTransfer()

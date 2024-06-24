@@ -36,7 +36,7 @@ import java.util.concurrent.TimeUnit;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
-public class BoosterManager extends BukkitRunnable implements InitializableManager, JsonDeserializer<BoosterData> {
+public class BoosterService extends BukkitRunnable implements InitializableManager, JsonDeserializer<BoosterData> {
 
     IBoosterDispatcher boosterDispatcher = Wada.get().getBoosterDispatcher();
     Map<String, BoosterData> boosters = new HashMap<>();

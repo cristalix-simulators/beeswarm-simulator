@@ -4,6 +4,7 @@
   "beeswarm.command.error": "§cОшибка в использовании команды!",
   "beeswarm.command.playernotfound": "§cИгрок не найден!",
   "beeswarm.command.cooldown": "§cПерезарядка...",
+  "beeswarm.command.notenoughbees": "§cНедостаточно пчел.",
   "beeswarm.success": "§aУспешно!",
   "beeswarm.util.amount": " §c%d\n",
   "beeswarm.util.error": "§cОшибка",

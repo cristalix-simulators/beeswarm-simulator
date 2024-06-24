@@ -1,0 +1,9 @@
+command:
+  other:
+    world:
+      thx:
+        name: "thx"
+        description: "Поблагодарить игрока за бустер"
+        usageMessage: "/thx"
+        time: 1
+        timeUnit: "SECONDS"

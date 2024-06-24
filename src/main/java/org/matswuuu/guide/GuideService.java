@@ -18,6 +18,8 @@ import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.world.WorldService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 import ru.cristalix.wada.Wada;
 import ru.cristalix.wada.module.npc.INpcModule;
 import ru.cristalix.wada.module.patharrows.PathArrow;
@@ -26,10 +28,10 @@ import ru.cristalix.wada.util.Color;
 import java.lang.reflect.Type;
 import java.util.*;
 
-@Singleton
+@Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public class GuideManager implements InitializableManager, JsonDeserializer<GuideNPC> {
+@RequiredArgsConstructor(onConstructor_ = @__(@Autowired))
+public class GuideService implements InitializableManager, JsonDeserializer<GuideNPC> {
 
     Map<Integer, GuideNPC> npcs = new HashMap<>();
     INpcModule npcModule = Wada.get().getNpcModule();

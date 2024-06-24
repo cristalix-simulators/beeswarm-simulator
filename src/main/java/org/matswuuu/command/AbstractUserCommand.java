@@ -36,6 +36,10 @@ public abstract class AbstractUserCommand extends AbstractCommand {
             return false;
         }
 
+
+        Bukkit.getPluginManager().registerEvents();
+
+
         val player = Bukkit.getPlayerExact(args[0]);
         if (player == null) {
             val component = new TranslatableComponent("beeswarm.command.playernotfound");

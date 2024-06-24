@@ -14,7 +14,7 @@ import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemFlag;
 import org.matswuuu.event.item.UserEquipShopItemEvent;
-import org.matswuuu.guide.GuideManager;
+import org.matswuuu.guide.GuideService;
 import org.matswuuu.hive.bee.BeeService;
 import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
@@ -45,7 +45,7 @@ public final class BaseShopManager implements InitializableManager, JsonDeserial
     WorldService worldService;
     ItemService itemService;
     BeeService beeService;
-    GuideManager guideManager;
+    GuideService guideService;
 
     @Override
     public void initialize() {
@@ -69,7 +69,7 @@ public final class BaseShopManager implements InitializableManager, JsonDeserial
     }
 
     private void preOpen(BaseShop shop, Player player) {
-        guideManager.sendNextPath(player, 4);
+        guideService.sendNextPath(player, 4);
 
         User user = player.getBungeePlayer();
         if (beeService.countBees(user) < shop.getBeesRequired()) return;

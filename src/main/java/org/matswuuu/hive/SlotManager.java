@@ -1,6 +1,5 @@
 package org.matswuuu.hive;
 
-import com.google.gson.JsonElement;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
@@ -14,7 +13,7 @@ import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.matswuuu.bear.quest.Quest;
 import org.matswuuu.event.user.UserJoinEvent;
-import org.matswuuu.guide.GuideManager;
+import org.matswuuu.guide.GuideService;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.item.base.egg.CertainEgg;
@@ -49,7 +48,7 @@ public final class SlotManager implements InitializableManager {
     BeeService beeService;
     EggService eggService;
     CertainEggService certainEggService;
-    GuideManager guideManager;
+    GuideService guideService;
     TreeMap<Long, Integer> bondPerLevel;
 
     @Override
@@ -127,7 +126,7 @@ public final class SlotManager implements InitializableManager {
         val item = itemService.getItem(itemName);
         val bee = user.getBees().get(index);
 
-        guideManager.sendNextPath(user.getPlayer(), 1);
+        guideService.sendNextPath(user.getPlayer(), 1);
 
         if (item instanceof Treat treat) {
             beeService.feed(user, bee, treat, amount);
