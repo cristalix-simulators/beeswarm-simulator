@@ -5,6 +5,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
+import org.bukkit.Bukkit;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -46,6 +47,10 @@ public final class UserService implements InitializableManager {
 
     public User getUser(Player player) {
         return player.getBungeePlayer();
+    }
+
+    public User getUser(UUID uuid) {
+        return getUser(Bukkit.getPlayer(uuid));
     }
 
     @Override

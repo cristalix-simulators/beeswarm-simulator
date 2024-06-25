@@ -5,12 +5,14 @@ import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
+import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.event.invoice.UserDonateEvent;
 import org.matswuuu.event.user.UserJoinEvent;
@@ -22,6 +24,9 @@ import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.utils.annotations.RepeatingTask;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.stereotype.Service;
 import ru.cristalix.core.invoice.TransactionCategory;
 import ru.cristalix.wada.Wada;
 import ru.cristalix.wada.module.booster.Booster;
@@ -33,24 +38,23 @@ import java.util.*;
 import java.util.concurrent.TimeUnit;
 
 @RepeatingTask(period = 1)
-@Singleton
+@Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor = @__(@Inject))
-public class BoosterService extends BukkitRunnable implements InitializableManager, JsonDeserializer<BoosterData> {
+@RequiredArgsConstructor(onConstructor = @__(@Autowired))
+public class BoosterService extends BukkitRunnable implements Listener {
 
     IBoosterDispatcher boosterDispatcher = Wada.get().getBoosterDispatcher();
-    Map<String, BoosterData> boosters = new HashMap<>();
     Map<BoosterData, List<String>> globalQueue = new HashMap<>();
     Map<BoosterData, Map<UUID, Integer>> localQueue = new HashMap<>();
     Map<BoosterData, Booster> globalActive = new HashMap<>();
     Map<BoosterData, Map<UUID, Booster>> localActive = new HashMap<>();
-    GsonManager gsonManager;
     UserRepository userRepository;
+    @Qualifier("boosters")
+    Map<String, BoosterData> boosters = new HashMap<>();
 
-    @Override
-    public void initialize() {
-        List<BoosterData> list = gsonManager.getGsonList("donate/booster.json", BoosterData.class);
-        for (val booster : list) {
+    @PostConstruct
+    public void init() {
+        for (var booster : boosters) {
             boosters.put(booster.name(), booster);
             globalQueue.put(booster, new ArrayList<>());
             localQueue.put(booster, new HashMap<>());
@@ -59,32 +63,32 @@ public class BoosterService extends BukkitRunnable implements InitializableManag
 
     @Override
     public void run() {
-        for (val e : globalQueue.entrySet()) {
-            val boosterData = e.getKey();
+        for (var e : globalQueue.entrySet()) {
+            var boosterData = e.getKey();
 
             if (globalActive.containsKey(boosterData)) {
-                val currentBooster = globalActive.get(boosterData);
+                var currentBooster = globalActive.get(boosterData);
                 if (currentBooster.isExpired()) endGlobalBooster(boosterData);
             } else {
-                val list = e.getValue();
+                var list = e.getValue();
                 if (list.isEmpty()) continue;
 
-                val next = list.getFirst();
+                var next = list.getFirst();
                 list.remove(next);
                 startGlobalBooster(boosterData, next);
             }
         }
 
-        for (val e : localQueue.entrySet()) {
-            val boosterData = e.getKey();
-            val queueMap = e.getValue();
-            val map = localActive.get(boosterData);
+        for (var e : localQueue.entrySet()) {
+            var boosterData = e.getKey();
+            var queueMap = e.getValue();
+            var map = localActive.get(boosterData);
 
-            for (val e1 : queueMap.entrySet()) {
-                val uuid = e1.getKey();
+            for (var e1 : queueMap.entrySet()) {
+                var uuid = e1.getKey();
 
                 if ((map != null) && map.containsKey(uuid)) {
-                    val booster = localActive.get(boosterData).get(uuid);
+                    var booster = localActive.get(boosterData).get(uuid);
                     if (booster.isExpired()) endLocalBooster(uuid, boosterData);
                 } else {
                     if ((map != null) && (e1.getValue() == 0)) {
@@ -96,136 +100,6 @@ public class BoosterService extends BukkitRunnable implements InitializableManag
                 }
             }
         }
-    }
-
-    @EventHandler
-    public void onUserDonate(UserDonateEvent event) {
-        if (event.getCategory() != TransactionCategory.BOOSTER) return;
-
-        val user = event.getUser();
-        val player = user.getPlayer();
-        val name = event.getName();
-        val amount = event.getAmount();
-        val boosterData = boosters.get(name);
-        val global = boosterData.global();
-
-        for (int i = 0; i < amount; i++) {
-            if (global) {
-                globalQueue.get(boosterData).add(player.getName());
-            } else {
-                val uuid = player.getUniqueId();
-                val map = localQueue.get(boosterData);
-
-                map.putIfAbsent(uuid, 0);
-                map.computeIfPresent(uuid, (_, v) -> v + 1);
-            }
-        }
-    }
-
-    private void changeStats(BoosterData boosterData, double percent) {
-        for (val user : userRepository.getOnlineUsers())
-            userRepository.changeStats(user, boosterData.buff(), percent);
-    }
-
-    private Booster createBooster(BoosterData boosterData, String playerName) {
-        val global = boosterData.global();
-        return boosterDispatcher.boosterBuilder()
-                .emoji(boosterData.emoji())
-                .boost("+100%")
-                .player(global ? playerName : "beeswarm.boost.local")
-                .color(Color.LIGHT_BLUE)
-                .time(TimeUnit.HOURS.toSeconds(boosterData.hours()))
-                .canThx(global)
-                .build();
-    }
-
-    private void startGlobalBooster(BoosterData boosterData, String playerName) {
-        changeStats(boosterData, 1);
-
-        val booster = createBooster(boosterData, playerName);
-        globalActive.put(boosterData, booster);
-        boosterDispatcher.addGlobalBooster(booster);
-    }
-
-    private void endGlobalBooster(BoosterData boosterData) {
-        changeStats(boosterData, -1);
-        globalActive.remove(boosterData);
-    }
-
-    public void startLocalBooster(UUID uuid, BoosterData boosterData) {
-        val player = Bukkit.getPlayer(uuid);
-        User user = player.getBungeePlayer();
-        userRepository.changeStats(user, boosterData.buff(), 1);
-
-        val booster = createBooster(boosterData, null);
-        booster.send(player);
-
-        localActive.putIfAbsent(boosterData, new HashMap<>());
-        localActive.get(boosterData).put(uuid, booster);
-    }
-
-    public void endLocalBooster(UUID uuid, BoosterData boosterData) {
-        val player = Bukkit.getPlayer(uuid);
-        if (player != null) {
-            User user = player.getBungeePlayer();
-            userRepository.changeStats(user, boosterData.buff(), -1);
-        }
-
-        localActive.get(boosterData).remove(uuid);
-    }
-
-    @EventHandler
-    public void onUserJoin(UserJoinEvent event) {
-        val user = event.getUser();
-        val player = user.getPlayer();
-
-        for (val k : globalActive.keySet())
-            userRepository.changeStats(user, k.buff(), 1);
-
-        val uuid = user.getUuid();
-        for (val e : localActive.entrySet()) {
-            val map = e.getValue();
-            if (map.containsKey(uuid)) {
-                userRepository.changeStats(user, e.getKey().buff(), 1);
-                map.get(uuid).send(player);
-            }
-        }
-    }
-
-    private void thx(User user, String message) {
-        val honey = user.getHoney();
-        val received = honey * 0.03;
-
-        user.setHoney(honey + received);
-        MessageUtil.sendMessage(user, message, Utils.formatNumber(received));
-    }
-
-    public void thx(User user) {
-        val uuid = user.getUuid();
-        for (val boost : boosterDispatcher.getGlobalBoosters()) {
-            if (!boost.thxPlayer(uuid)) continue;
-
-            val owner = Bukkit.getPlayer(boost.getPlayer());
-            User ownerUser = owner.getBungeePlayer();
-            if (ownerUser.equals(user)) continue;
-
-            thx(ownerUser, "beeswarm.boost.thx1");
-            thx(user, "beeswarm.boost.thx");
-        }
-    }
-
-    @Override
-    public BoosterData deserialize(JsonElement json, Type type,
-                                   JsonDeserializationContext context) {
-        val jsonObject = json.getAsJsonObject();
-
-        val name = jsonObject.get("name").getAsString();
-        val global = jsonObject.get("global").getAsBoolean();
-        val buff = Stats.valueOf(jsonObject.get("buff").getAsString());
-        val emoji = jsonObject.get("emoji").getAsString();
-        val hours = jsonObject.get("hours").getAsInt();
-
-        return new BoosterData(name, global, buff, emoji, hours);
     }
 
 }

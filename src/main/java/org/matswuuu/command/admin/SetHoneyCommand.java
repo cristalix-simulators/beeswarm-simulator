@@ -6,6 +6,8 @@ import dev.matswuuu.command.data.CommandListener;
 import lombok.AccessLevel;
 import lombok.Data;
 import lombok.experimental.FieldDefaults;
+import net.md_5.bungee.api.chat.TranslatableComponent;
+import org.bukkit.command.CommandSender;
 import org.matswuuu.user.User;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
@@ -19,8 +21,10 @@ public class SetHoneyCommand implements CommandListener {
     CommandData command;
 
     @CommandHandler
-    public boolean execute(User target, long amount) {
-        target.setHoney(amount);
+    public boolean execute(CommandSender sender, User target, long amount) {
+        if (target == null) sender.sendMessage(new TranslatableComponent("beeswarm.command.playeroffline"));
+        else target.setHoney(amount);
+
         return true;
     }
 

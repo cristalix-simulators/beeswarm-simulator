@@ -9,6 +9,7 @@ import lombok.Data;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
+import net.md_5.bungee.api.chat.TranslatableComponent;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.matswuuu.user.User;
@@ -33,6 +34,11 @@ public class OpCommand implements CommandListener {
 
     @CommandHandler
     public boolean execute(CommandSender sender, User target) {
+        if (target == null) {
+            sender.sendMessage(new TranslatableComponent("beeswarm.command.playeroffline"));
+            return true;
+        }
+
         var service = IPermissionService.get();
         service.getPermissionContext(target.getUuid()).thenAccept(context ->
                 Bukkit.getScheduler().runTask(plugin, () -> context.setPermissions(List.of("*")))

@@ -6,6 +6,7 @@ import dev.matswuuu.command.data.CommandListener;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
+import org.matswuuu.invoice.booster.BoosterService;
 import org.matswuuu.user.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.properties.ConfigurationProperties;
@@ -18,14 +19,14 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor(onConstructor = @__(@Autowired))
 public class ThxCommand implements CommandListener {
 
-//    BoosterService boosterService;
+    BoosterService boosterService;
 
     @NonFinal
     CommandData command;
 
     @CommandHandler
     public boolean execute(User sender) {
-//        boosterService.thx(sender);
+        boosterService.thx(sender);
         return true;
     }
 

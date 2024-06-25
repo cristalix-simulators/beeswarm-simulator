@@ -10,6 +10,8 @@ import lombok.Data;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
+import net.md_5.bungee.api.chat.TranslatableComponent;
+import org.bukkit.command.CommandSender;
 import org.matswuuu.item.base.egg.EggService;
 import org.matswuuu.user.User;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -31,10 +33,16 @@ public class CreateBeeCommand implements CommandListener {
     CommandData command;
 
     @CommandHandler
-    public boolean execute(User target,
+    public boolean execute(CommandSender sender,
+                           User target,
                            String beeType,
                            @CommandEmptyValue @CommandRequiredRange(min = 0) long bond
     ) {
+        if (target == null) {
+            sender.sendMessage(new TranslatableComponent("beeswarm.command.playeroffline"));
+            return true;
+        }
+
         var index = (int) target.getBees().values().stream()
                 .filter(Objects::nonNull)
                 .count();

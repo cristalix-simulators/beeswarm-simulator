@@ -8,6 +8,8 @@ import lombok.Data;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
+import net.md_5.bungee.api.chat.TranslatableComponent;
+import org.bukkit.command.CommandSender;
 import org.matswuuu.hive.bee.ability.AbilityService;
 import org.matswuuu.user.User;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -27,7 +29,12 @@ public class CreateAbilityTokenCommand implements CommandListener {
     CommandData command;
 
     @CommandHandler
-    public boolean execute(User target, int beeIndex, String abilityName) {
+    public boolean execute(CommandSender sender, User target, int beeIndex, String abilityName) {
+        if (target == null) {
+            sender.sendMessage(new TranslatableComponent("beeswarm.command.playeroffline"));
+            return true;
+        }
+
         var bee = target.getBees().get(beeIndex);
         var ability = bee.getAbilities().get(abilityName);
 

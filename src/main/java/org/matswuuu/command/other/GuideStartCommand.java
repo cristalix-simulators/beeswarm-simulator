@@ -1,7 +1,7 @@
 package org.matswuuu.command.other;
 
+import dev.matswuuu.command.annotation.CommandHandler;
 import dev.matswuuu.command.data.CommandData;
-import dev.matswuuu.command.data.CommandHandler;
 import lombok.AccessLevel;
 import lombok.Data;
 import lombok.RequiredArgsConstructor;
