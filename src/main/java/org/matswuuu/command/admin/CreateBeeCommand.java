@@ -1,44 +1,45 @@
 package org.matswuuu.command.admin;
 
-import com.google.inject.Inject;
-import com.google.inject.Singleton;
+import dev.matswuuu.command.annotation.CommandEmptyValue;
+import dev.matswuuu.command.annotation.CommandHandler;
+import dev.matswuuu.command.annotation.CommandRequiredRange;
+import dev.matswuuu.command.data.CommandData;
+import dev.matswuuu.command.data.CommandListener;
 import lombok.AccessLevel;
+import lombok.Data;
+import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
-import org.bukkit.command.CommandSender;
-import org.matswuuu.command.AbstractUserCommand;
-import org.matswuuu.command.CommandHandler;
-import org.matswuuu.command.CommandPermission;
+import lombok.experimental.NonFinal;
 import org.matswuuu.item.base.egg.EggService;
 import org.matswuuu.user.User;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.stereotype.Component;
 
 import java.util.Objects;
-import java.util.concurrent.TimeUnit;
 
-@Singleton
+@Component
+@ConfigurationProperties("command.other.createbee")
+@Data
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class CreateBeeCommand extends AbstractUserCommand {
+@RequiredArgsConstructor(onConstructor = @__(@Autowired))
+public class CreateBeeCommand implements CommandListener {
 
     EggService eggService;
 
-    @Inject
-    public CreateBeeCommand(CommandHandler handler, EggService eggService) {
-        super("createbee", 1, TimeUnit.SECONDS, handler, CommandPermission.ADMIN);
-        this.usageMessage += "<type> <slot> <bond>";
-        this.eggService = eggService;
-    }
+    @NonFinal
+    CommandData command;
 
-    @Override
-    public boolean execute(CommandSender sender, User target, String[] args) {
-        val index = args.length >= 3 ? Integer.parseInt(args[2]) : (int) target.getBees().values().stream()
+    @CommandHandler
+    public boolean execute(User target,
+                           String beeType,
+                           @CommandEmptyValue @CommandRequiredRange(min = 0) long bond
+    ) {
+        var index = (int) target.getBees().values().stream()
                 .filter(Objects::nonNull)
                 .count();
-        val bond = args.length >= 4 ? Long.parseLong(args[3]) : 0;
 
-        if (index >= 50) throw new IllegalArgumentException("Bee index is out of range");
-
-        eggService.hatch(args[1], target, index, bond);
-
+        eggService.hatch(beeType, target, index, bond);
         return true;
     }
 

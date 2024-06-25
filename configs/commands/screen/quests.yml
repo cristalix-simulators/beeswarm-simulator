@@ -1,0 +1,9 @@
+command:
+  other:
+    quests:
+      command:
+        name: "quests"
+        description: "Открыть меню с заданиями"
+        usageMessage: "/quests"
+        time: 3
+        timeUnit: "SECONDS"

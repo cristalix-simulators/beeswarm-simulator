@@ -1,43 +1,35 @@
 package org.matswuuu.command.admin;
 
-import com.google.inject.Inject;
-import com.google.inject.Singleton;
+import dev.matswuuu.command.annotation.CommandHandler;
+import dev.matswuuu.command.data.CommandData;
+import dev.matswuuu.command.data.CommandListener;
 import lombok.AccessLevel;
+import lombok.Data;
+import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
-import org.bukkit.command.CommandSender;
-import org.matswuuu.command.AbstractUserCommand;
-import org.matswuuu.command.CommandHandler;
-import org.matswuuu.command.CommandPermission;
-import org.matswuuu.item.ItemService;
+import lombok.experimental.NonFinal;
+import org.matswuuu.item.AbstractItem;
 import org.matswuuu.user.User;
 import org.matswuuu.user.UserRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.stereotype.Component;
 
-import java.util.concurrent.TimeUnit;
-
-@Singleton
+@Component
+@ConfigurationProperties("command.other.setitem")
+@Data
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class SetItemCommand extends AbstractUserCommand {
+@RequiredArgsConstructor(onConstructor = @__(@Autowired))
+public class SetItemCommand implements CommandListener {
 
     UserRepository userRepository;
-    ItemService itemService;
 
-    @Inject
-    public SetItemCommand(CommandHandler handler, UserRepository userRepository, ItemService itemService) {
-        super("setitem", 1, TimeUnit.SECONDS, handler, CommandPermission.ADMIN);
-        this.usageMessage += "<item> <amount>";
-        this.userRepository = userRepository;
-        this.itemService = itemService;
-    }
+    @NonFinal
+    CommandData command;
 
-    @Override
-    public boolean execute(CommandSender sender, User target, String[] args) {
-        val item = itemService.getItem(args[1]);
-        if (item == null) return false;
-
-        val amount = Integer.parseInt(args[2]);
+    @CommandHandler
+    public boolean execute(User target, AbstractItem item, int amount) {
         userRepository.changeItemAmount(target, item, amount);
-
         return true;
     }
 

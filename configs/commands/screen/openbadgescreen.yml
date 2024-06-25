@@ -1,0 +1,9 @@
+command:
+  other:
+    openBadgeScreen:
+      command:
+        name: "openbadgescreen"
+        description: "Открыть меню с достижениями"
+        usageMessage: "/openbadgescreen <loaded>"
+        time: 3
+        timeUnit: "SECONDS"

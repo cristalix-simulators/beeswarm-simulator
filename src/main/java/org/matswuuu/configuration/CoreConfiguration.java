@@ -24,7 +24,6 @@ public class CoreConfiguration {
     Server server;
 
     @Autowired
-    @SuppressWarnings("SpringJavaInjectionPointsAutowiringInspection")
     public CoreConfiguration(AbstractSpringPlugin plugin) {
         this.plugin = plugin;
         this.server = plugin.getServer();

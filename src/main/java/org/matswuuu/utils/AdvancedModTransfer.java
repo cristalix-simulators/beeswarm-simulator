@@ -131,7 +131,6 @@ public class AdvancedModTransfer {
     }
 
     @Autowired
-    @SuppressWarnings("SpringJavaInjectionPointsAutowiringInspection")
     public void setPlugin(AbstractSpringPlugin plugin) {
         this.plugin = plugin;
         PLUGIN = plugin;

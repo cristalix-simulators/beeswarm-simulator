@@ -1,0 +1,9 @@
+command:
+  other:
+    donate:
+      command:
+        name: "donate"
+        description: "Открыть меню с донатом"
+        usageMessage: "/donate"
+        time: 3
+        timeUnit: "SECONDS"

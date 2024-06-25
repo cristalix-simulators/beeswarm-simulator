@@ -1,14 +1,13 @@
 package org.matswuuu.command.other;
 
-import dev.matswuuu.command.CommandData;
-import dev.matswuuu.command.handler.PlayerCommandHandler;
+import dev.matswuuu.command.annotation.CommandHandler;
+import dev.matswuuu.command.data.CommandData;
+import dev.matswuuu.command.data.CommandListener;
 import jakarta.annotation.PostConstruct;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import net.md_5.bungee.api.chat.TranslatableComponent;
-import org.bukkit.entity.Player;
-import org.matswuuu.command.UserCommandHandler;
 import org.matswuuu.user.User;
 import org.matswuuu.world.WorldData;
 import org.matswuuu.world.WorldService;
@@ -17,7 +16,6 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @Component
@@ -25,13 +23,12 @@ import java.util.List;
 @Data
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Autowired))
-public class WorldCommandHandler implements UserCommandHandler {
+public class WorldCommand implements CommandListener {
 
     WorldService worldService;
     @Qualifier("worlds")
     List<WorldData> worlds;
 
-    @Setter
     @NonFinal
     CommandData command;
 
@@ -44,9 +41,9 @@ public class WorldCommandHandler implements UserCommandHandler {
         command.getArgs().add(worldNameList);
     }
 
-    @Override
-    public boolean executeCommand(User sender, String[] args) {
-        if (!worldService.teleport(sender, args[0])) {
+    @CommandHandler
+    public boolean execute(User sender, String worldName) {
+        if (!worldService.teleport(sender, worldName)) {
             sender.getPlayer().sendMessage(
                     new TranslatableComponent("beeswarm.command.notenoughbees"));
         }

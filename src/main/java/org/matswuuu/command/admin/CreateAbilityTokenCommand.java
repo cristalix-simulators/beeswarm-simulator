@@ -1,39 +1,35 @@
 package org.matswuuu.command.admin;
 
-import com.google.inject.Inject;
-import com.google.inject.Singleton;
+import dev.matswuuu.command.annotation.CommandHandler;
+import dev.matswuuu.command.data.CommandData;
+import dev.matswuuu.command.data.CommandListener;
 import lombok.AccessLevel;
+import lombok.Data;
+import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
-import org.bukkit.command.CommandSender;
-import org.matswuuu.command.AbstractUserCommand;
-import org.matswuuu.command.CommandHandler;
-import org.matswuuu.command.CommandPermission;
+import lombok.experimental.NonFinal;
 import org.matswuuu.hive.bee.ability.AbilityService;
 import org.matswuuu.user.User;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.stereotype.Component;
 
-import java.util.Objects;
-import java.util.concurrent.TimeUnit;
-
-@Singleton
+@Component
+@ConfigurationProperties("command.other.createabilitytoken")
+@Data
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class CreateAbilityTokenCommand extends AbstractUserCommand {
+@RequiredArgsConstructor(onConstructor = @__(@Autowired))
+public class CreateAbilityTokenCommand implements CommandListener {
 
     AbilityService abilityService;
 
-    @Inject
-    public CreateAbilityTokenCommand(CommandHandler handler, AbilityService abilityService) {
-        super("createabilitytoken", 1, TimeUnit.SECONDS, handler, CommandPermission.ADMIN);
-        this.usageMessage += "<ability> <bee index>";
-        this.abilityService = abilityService;
-    }
+    @NonFinal
+    CommandData command;
 
-    @Override
-    public boolean execute(CommandSender sender, User target, String[] args) {
-        val bee = target.getBees().get(Integer.parseInt(args[2]));
-        Objects.requireNonNull(bee, "Bee is null");
-        val ability = bee.getAbilities().get(args[1]);
-        Objects.requireNonNull(ability, "Ability is null");
+    @CommandHandler
+    public boolean execute(User target, int beeIndex, String abilityName) {
+        var bee = target.getBees().get(beeIndex);
+        var ability = bee.getAbilities().get(abilityName);
 
         abilityService.createToken(bee, target, ability, target.getPlayer().getLocation());
 

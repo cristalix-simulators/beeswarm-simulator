@@ -1,0 +1,9 @@
+command:
+  other:
+    beeGlossary:
+      command:
+        name: "beeglossary"
+        description: "Открыть глоссарий пчёл"
+        usageMessage: "/beeglossary"
+        time: 3
+        timeUnit: "SECONDS"

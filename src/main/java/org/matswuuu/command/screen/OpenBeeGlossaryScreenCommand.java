@@ -1,36 +1,37 @@
 package org.matswuuu.command.screen;
 
-import com.google.inject.Inject;
-import com.google.inject.Singleton;
+import dev.matswuuu.command.annotation.CommandHandler;
+import dev.matswuuu.command.data.CommandData;
+import dev.matswuuu.command.data.CommandListener;
 import lombok.AccessLevel;
+import lombok.Data;
+import lombok.RequiredArgsConstructor;
+import lombok.Setter;
 import lombok.experimental.FieldDefaults;
-import org.bukkit.command.CommandSender;
+import lombok.experimental.NonFinal;
 import org.bukkit.entity.Player;
-import org.matswuuu.command.AbstractCommand;
-import org.matswuuu.command.CommandHandler;
 import org.matswuuu.guide.glossary.bee.BeeGlossaryManager;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.stereotype.Component;
 
-import java.util.concurrent.TimeUnit;
-
-@Singleton
+@Component
+@ConfigurationProperties("command.other.beeglossary")
+@Data
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class OpenBeeGlossaryScreenCommand extends AbstractCommand {
+@RequiredArgsConstructor(onConstructor_ = @__(@Autowired))
+public class OpenBeeGlossaryScreenCommand implements CommandListener {
 
     BeeGlossaryManager beeGlossaryManager;
 
-    @Inject
-    public OpenBeeGlossaryScreenCommand(CommandHandler handler, BeeGlossaryManager beeGlossaryManager) {
-        super("beeglossary", 3, TimeUnit.SECONDS, handler);
-        this.beeGlossaryManager = beeGlossaryManager;
-    }
+    @Setter
+    @NonFinal
+    CommandData command;
 
-    @Override
-    public boolean execute(CommandSender sender, String[] args) {
-        if (!(sender instanceof Player player)) return false;
-
-        beeGlossaryManager.loadGlossary(player);
-
-        return false;
+    @CommandHandler
+    public boolean execute(Player sender) {
+        beeGlossaryManager.loadGlossary(sender);
+        return true;
     }
 
 }

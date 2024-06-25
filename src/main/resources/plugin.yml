@@ -6,5 +6,5 @@ author: matswuuu
 depend: [CoreAPI]
 
 permissions:
-  adm:
-    description: adm
+  admin:
+    description: admin

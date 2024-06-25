@@ -1,30 +1,26 @@
 package org.matswuuu.command.admin;
 
-import com.google.inject.Inject;
-import com.google.inject.Singleton;
-import lombok.val;
-import org.bukkit.command.CommandSender;
-import org.matswuuu.command.AbstractUserCommand;
-import org.matswuuu.command.CommandHandler;
-import org.matswuuu.command.CommandPermission;
+import dev.matswuuu.command.annotation.CommandHandler;
+import dev.matswuuu.command.data.CommandData;
+import dev.matswuuu.command.data.CommandListener;
+import lombok.AccessLevel;
+import lombok.Data;
+import lombok.experimental.FieldDefaults;
 import org.matswuuu.user.User;
+import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.stereotype.Component;
 
-import java.util.concurrent.TimeUnit;
+@Component
+@ConfigurationProperties("command.other.setpollen")
+@Data
+@FieldDefaults(level = AccessLevel.PRIVATE)
+public class SetPollenCommand implements CommandListener {
 
-@Singleton
-public class SetPollenCommand extends AbstractUserCommand {
+    CommandData command;
 
-    @Inject
-    public SetPollenCommand(CommandHandler handler) {
-        super("setpollen", 1, TimeUnit.SECONDS, handler, CommandPermission.ADMIN);
-        this.usageMessage += "<amount>";
-    }
-
-    @Override
-    public boolean execute(CommandSender sender, User target, String[] args) {
-        val amount = args[1];
-        target.setPollen(Long.parseLong(amount));
-
+    @CommandHandler
+    public boolean execute(User target, long amount) {
+        target.setPollen(amount);
         return true;
     }
 

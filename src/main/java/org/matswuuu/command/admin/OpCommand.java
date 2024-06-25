@@ -1,43 +1,44 @@
 package org.matswuuu.command.admin;
 
-import com.google.inject.Inject;
-import com.google.inject.Singleton;
+import dev.matswuuu.AbstractSpringPlugin;
+import dev.matswuuu.command.annotation.CommandHandler;
+import dev.matswuuu.command.data.CommandData;
+import dev.matswuuu.command.data.CommandListener;
 import lombok.AccessLevel;
+import lombok.Data;
+import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
+import lombok.experimental.NonFinal;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
-import org.matswuuu.BeeSwarmPlugin;
-import org.matswuuu.command.AbstractUserCommand;
-import org.matswuuu.command.CommandHandler;
-import org.matswuuu.command.CommandPermission;
 import org.matswuuu.user.User;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.stereotype.Component;
 import ru.cristalix.core.permissions.IPermissionService;
 
 import java.util.List;
-import java.util.concurrent.TimeUnit;
 
-@Singleton
+@Component
+@ConfigurationProperties("command.other.op")
+@Data
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class OpCommand extends AbstractUserCommand {
+@RequiredArgsConstructor(onConstructor = @__(@Autowired))
+public class OpCommand implements CommandListener {
 
-    BeeSwarmPlugin beeSwarm;
+    AbstractSpringPlugin plugin;
 
-    @Inject
-    public OpCommand(CommandHandler handler, BeeSwarmPlugin beeSwarm) {
-        super("op", 1, TimeUnit.SECONDS, handler, CommandPermission.ADMIN);
-        this.beeSwarm = beeSwarm;
-    }
+    @NonFinal
+    CommandData command;
 
-    @Override
-    public boolean execute(CommandSender sender, User target, String[] args) {
-        val service = IPermissionService.get();
+    @CommandHandler
+    public boolean execute(CommandSender sender, User target) {
+        var service = IPermissionService.get();
         service.getPermissionContext(target.getUuid()).thenAccept(context ->
-            Bukkit.getScheduler().runTask(beeSwarm, () -> context.setPermissions(List.of("*")))
+                Bukkit.getScheduler().runTask(plugin, () -> context.setPermissions(List.of("*")))
         );
 
         sender.sendMessage("+ op");
-
         return true;
     }
 

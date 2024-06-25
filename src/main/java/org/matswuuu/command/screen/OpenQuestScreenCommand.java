@@ -1,38 +1,37 @@
 package org.matswuuu.command.screen;
 
-import com.google.inject.Inject;
-import com.google.inject.Singleton;
+import dev.matswuuu.command.annotation.CommandHandler;
+import dev.matswuuu.command.data.CommandData;
+import dev.matswuuu.command.data.CommandListener;
 import lombok.AccessLevel;
+import lombok.Data;
+import lombok.RequiredArgsConstructor;
+import lombok.Setter;
 import lombok.experimental.FieldDefaults;
-import org.bukkit.command.CommandSender;
-import org.bukkit.entity.Player;
+import lombok.experimental.NonFinal;
 import org.matswuuu.bear.quest.QuestManager;
-import org.matswuuu.command.AbstractCommand;
-import org.matswuuu.command.CommandHandler;
 import org.matswuuu.user.User;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.stereotype.Component;
 
-import java.util.concurrent.TimeUnit;
-
-@Singleton
+@Component
+@ConfigurationProperties("command.other.quests")
+@Data
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class OpenQuestScreenCommand extends AbstractCommand {
+@RequiredArgsConstructor(onConstructor_ = @__(@Autowired))
+public class OpenQuestScreenCommand implements CommandListener {
 
     QuestManager questManager;
 
-    @Inject
-    public OpenQuestScreenCommand(CommandHandler handler, QuestManager questManager) {
-        super("quests", 3, TimeUnit.SECONDS, handler);
-        this.questManager = questManager;
-    }
+    @Setter
+    @NonFinal
+    CommandData command;
 
-    @Override
-    public boolean execute(CommandSender sender, String[] args) {
-        if (!(sender instanceof Player player)) return false;
-
-        User user = player.getBungeePlayer();
-        questManager.sendQuests(user);
-
-        return false;
+    @CommandHandler
+    public boolean execute(User sender) {
+        questManager.sendQuests(sender);
+        return true;
     }
 
 }

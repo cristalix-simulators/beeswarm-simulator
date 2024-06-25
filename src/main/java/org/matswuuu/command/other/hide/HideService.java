@@ -28,7 +28,6 @@ public class HideService implements Listener {
 
     Map<UUID, Boolean> states = new HashMap<>();
     UserRepository userRepository;
-    @SuppressWarnings("SpringJavaInjectionPointsAutowiringInspection")
     AbstractSpringPlugin plugin;
     ITideService tideService;
 

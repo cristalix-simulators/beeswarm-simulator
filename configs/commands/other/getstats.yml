@@ -1,7 +1,7 @@
 command:
   other:
-    world:
-      thx:
+    getstats:
+      command:
         name: "getstats"
         description: "Вывести характеристики игрока"
         usageMessage: "/getstats"

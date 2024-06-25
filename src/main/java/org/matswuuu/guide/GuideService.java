@@ -12,6 +12,7 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
 import org.matswuuu.event.user.UserJoinEvent;
 import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
@@ -31,17 +32,16 @@ import java.util.*;
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Autowired))
-public class GuideService implements InitializableManager, JsonDeserializer<GuideNPC> {
+public class GuideService implements Listener {
 
     Map<Integer, GuideNPC> npcs = new HashMap<>();
-    INpcModule npcModule = Wada.get().getNpcModule();
-    GsonManager gsonManager;
-    WorldService worldService;
+//    INpcModule npcModule = Wada.get().getNpcModule();
+//    WorldService worldService;
 
-    @Override
-    public void initialize() {
-        gsonManager.getGsonList("guide.json", GuideNPC.class);
-    }
+//    @Override
+//    public void initialize() {
+//        gsonManager.getGsonList("guide.json", GuideNPC.class);
+//    }
 
     public void sendNextPath(Player player, int number) {
         User user = player.getBungeePlayer();
@@ -64,9 +64,9 @@ public class GuideService implements InitializableManager, JsonDeserializer<Guid
     public void start(Player player, int index) {
         if (index == -1) return;
 
-        val npc = npcs.get(index);
-        npc.path().send(player);
-        npc.npc().send(player);
+//        val npc = npcs.get(index);
+//        npc.path().send(player);
+//        npc.npc().send(player);
     }
 
     @EventHandler
@@ -78,40 +78,40 @@ public class GuideService implements InitializableManager, JsonDeserializer<Guid
         start(player, index);
     }
 
-    @Override
-    public GuideNPC deserialize(JsonElement json, Type type,
-                                JsonDeserializationContext context) {
-        val jsonObject = json.getAsJsonObject();
-        val name = jsonObject.get("name").getAsString();
-        List<String> dialogues = GsonUtility.getGsonList(jsonObject.get("dialogues"),
-                new TypeToken<List<String>>(){}.getType());
-
-        val dialogModule = Wada.get().getDialogModule();
-        val dialogBuilder = dialogModule.dialogBuilder()
-                .title("beeswarm.npc.guide.name")
-                .focused(true)
-                .timeOut(0)
-                .closeOnEsc(true)
-                .onAnswer(p -> sendNextPath(p, 0))
-                .addDialog(dialogues.getFirst());
-        dialogues.removeFirst();
-        for (val v : dialogues)
-            dialogBuilder.addDialogAfterClick(v);
-        val dialog = dialogBuilder.build();
-
-        val location = worldService.getLocation(name);
-        val index = npcs.size();
-
-        val npc = npcModule.createNpc(location, "beeswarm.npc.guide.name", "", true, p -> {
-            User user = p.getBungeePlayer();
-            if (index == user.getGuideIndex()) dialog.send(p);
-        });
-
-        val path = new PathArrow(location, Color.YELLOW);
-        val guideNpc = new GuideNPC(npc, path);
-        npcs.put(index, guideNpc);
-
-        return guideNpc;
-    }
+//    @Override
+//    public GuideNPC deserialize(JsonElement json, Type type,
+//                                JsonDeserializationContext context) {
+//        val jsonObject = json.getAsJsonObject();
+//        val name = jsonObject.get("name").getAsString();
+//        List<String> dialogues = GsonUtility.getGsonList(jsonObject.get("dialogues"),
+//                new TypeToken<List<String>>(){}.getType());
+//
+//        val dialogModule = Wada.get().getDialogModule();
+//        val dialogBuilder = dialogModule.dialogBuilder()
+//                .title("beeswarm.npc.guide.name")
+//                .focused(true)
+//                .timeOut(0)
+//                .closeOnEsc(true)
+//                .onAnswer(p -> sendNextPath(p, 0))
+//                .addDialog(dialogues.getFirst());
+//        dialogues.removeFirst();
+//        for (val v : dialogues)
+//            dialogBuilder.addDialogAfterClick(v);
+//        val dialog = dialogBuilder.build();
+//
+//        val location = worldService.getLocation(name);
+//        val index = npcs.size();
+//
+//        val npc = npcModule.createNpc(location, "beeswarm.npc.guide.name", "", true, p -> {
+//            User user = p.getBungeePlayer();
+//            if (index == user.getGuideIndex()) dialog.send(p);
+//        });
+//
+//        val path = new PathArrow(location, Color.YELLOW);
+//        val guideNpc = new GuideNPC(npc, path);
+//        npcs.put(index, guideNpc);
+//
+//        return guideNpc;
+//    }
 
 }

@@ -1,17 +1,15 @@
 package org.matswuuu.command.other;
 
-import dev.matswuuu.command.CommandData;
-import dev.matswuuu.command.handler.PlayerCommandHandler;
+import dev.matswuuu.command.annotation.CommandHandler;
+import dev.matswuuu.command.data.CommandData;
 import lombok.AccessLevel;
 import lombok.Data;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
-import lombok.val;
-import org.bukkit.Bukkit;
+import net.md_5.bungee.api.chat.TranslatableComponent;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.matswuuu.guide.GuideService;
+import org.matswuuu.user.User;
 import org.matswuuu.user.UserService;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,16 +22,20 @@ import ru.cristalix.core.i18n.I18n;
 @Data
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Autowired))
-public class GetStatsCommandHandler implements PlayerCommandHandler {
+public class GetStatsCommand {
 
     UserService userService;
 
     @NonFinal
     CommandData command;
 
-    @Override
-    public boolean executeCommand(Player sender, String[] args) {
-        var target = userService.getUser(Bukkit.getPlayerExact(args[0]));
+    @CommandHandler
+    public boolean execute(Player sender, User target) {
+        if (target == null) {
+            sender.sendMessage(new TranslatableComponent("beeswarm.command.playeroffline"));
+            return true;
+        }
+
         var builder = new StringBuilder();
         for (var e : target.getStats().entrySet())
             builder.append(I18n.of(e.getKey().getName(), e.getValue() * 100)).append("\n");

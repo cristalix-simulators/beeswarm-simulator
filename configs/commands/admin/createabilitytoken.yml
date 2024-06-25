@@ -1,0 +1,7 @@
+command:
+  other:
+    createAbilityToken:
+      command:
+        name: "createabilitytoken"
+        description: "Создать способность определенной пчелы"
+        permission: "admin"

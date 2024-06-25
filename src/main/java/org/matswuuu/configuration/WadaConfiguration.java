@@ -10,7 +10,6 @@ import ru.cristalix.wada.Wada;
 public class WadaConfiguration {
 
     @Bean
-    @SuppressWarnings("SpringJavaInjectionPointsAutowiringInspection")
     public Wada wada(AbstractSpringPlugin plugin) {
         var wada = Wada.initialize(plugin);
         wada.getModLoader().loadModsFromFolder(true);

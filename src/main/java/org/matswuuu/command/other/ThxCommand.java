@@ -1,15 +1,12 @@
 package org.matswuuu.command.other;
 
-import dev.matswuuu.command.CommandData;
-import jakarta.annotation.PostConstruct;
+import dev.matswuuu.command.annotation.CommandHandler;
+import dev.matswuuu.command.data.CommandData;
+import dev.matswuuu.command.data.CommandListener;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
-import net.md_5.bungee.api.chat.TranslatableComponent;
-import org.matswuuu.command.UserCommandHandler;
-import org.matswuuu.invoice.booster.BoosterService;
 import org.matswuuu.user.User;
-import org.matswuuu.world.WorldData;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
@@ -19,16 +16,16 @@ import org.springframework.stereotype.Component;
 @Data
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Autowired))
-public class ThxCommandHandler implements UserCommandHandler {
+public class ThxCommand implements CommandListener {
 
-    BoosterService boosterService;
+//    BoosterService boosterService;
 
     @NonFinal
     CommandData command;
 
-    @Override
-    public boolean executeCommand(User sender, String[] args) {
-        boosterService.thx(sender);
+    @CommandHandler
+    public boolean execute(User sender) {
+//        boosterService.thx(sender);
         return true;
     }
 

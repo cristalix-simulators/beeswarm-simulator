@@ -1,7 +1,7 @@
 command:
   other:
-    world:
-      thx:
+    guidestart:
+      command:
         name: "guidestart"
         description: "Начать гайд по режиму с нуля"
         usageMessage: "/guidestart"

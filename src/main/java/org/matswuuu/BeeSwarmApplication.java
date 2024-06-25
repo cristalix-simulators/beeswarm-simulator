@@ -7,9 +7,9 @@ import org.springframework.boot.context.properties.ConfigurationPropertiesScan;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 
 @SpringBootApplication(
-        scanBasePackages = { "org.matswuuu" },
+        scanBasePackages = { "org.matswuuu", "dev.matswuuu" },
         exclude = { MongoAutoConfiguration.class, MongoReactiveAutoConfiguration.class }
 )
-@ConfigurationPropertiesScan({"org.matswuuu"})
+@ConfigurationPropertiesScan({ "org.matswuuu", "dev.matswuuu" })
 public class BeeSwarmApplication {
 }
