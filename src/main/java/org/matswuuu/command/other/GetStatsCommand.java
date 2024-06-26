@@ -2,6 +2,7 @@ package org.matswuuu.command.other;
 
 import dev.matswuuu.command.annotation.CommandHandler;
 import dev.matswuuu.command.data.CommandData;
+import dev.matswuuu.command.data.CommandListener;
 import lombok.AccessLevel;
 import lombok.Data;
 import lombok.RequiredArgsConstructor;
@@ -22,7 +23,7 @@ import ru.cristalix.core.i18n.I18n;
 @Data
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Autowired))
-public class GetStatsCommand {
+public class GetStatsCommand implements CommandListener {
 
     UserService userService;
 

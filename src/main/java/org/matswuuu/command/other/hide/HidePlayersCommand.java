@@ -2,6 +2,7 @@ package org.matswuuu.command.other.hide;
 
 import dev.matswuuu.command.annotation.CommandHandler;
 import dev.matswuuu.command.data.CommandData;
+import dev.matswuuu.command.data.CommandListener;
 import lombok.AccessLevel;
 import lombok.Data;
 import lombok.RequiredArgsConstructor;
@@ -18,7 +19,7 @@ import org.springframework.stereotype.Component;
 @Data
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Autowired))
-public class HidePlayersCommand {
+public class HidePlayersCommand implements CommandListener {
 
     HideService hideService;
 

@@ -19,14 +19,14 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor(onConstructor = @__(@Autowired))
 public class ThxCommand implements CommandListener {
 
-    BoosterService boosterService;
+//    BoosterService boosterService;
 
     @NonFinal
     CommandData command;
 
     @CommandHandler
     public boolean execute(User sender) {
-        boosterService.thx(sender);
+//        boosterService.thx(sender);
         return true;
     }
 

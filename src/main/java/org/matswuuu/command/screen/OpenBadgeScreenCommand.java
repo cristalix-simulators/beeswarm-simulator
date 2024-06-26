@@ -21,15 +21,15 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor(onConstructor_ = @__(@Autowired))
 public class OpenBadgeScreenCommand implements CommandListener {
 
-    BadgeManager badgeManager;
+//    BadgeManager badgeManager;
 
     @NonFinal
     CommandData command;
 
     @CommandHandler
     public boolean execute(User sender, boolean loaded) {
-        if (loaded) badgeManager.updateBadges(sender);
-        else badgeManager.sendBadges(sender);
+//        if (loaded) badgeManager.updateBadges(sender);
+//        else badgeManager.sendBadges(sender);
 
         return true;
     }

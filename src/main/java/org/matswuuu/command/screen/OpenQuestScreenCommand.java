@@ -22,7 +22,7 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor(onConstructor_ = @__(@Autowired))
 public class OpenQuestScreenCommand implements CommandListener {
 
-    QuestManager questManager;
+//    QuestManager questManager;
 
     @Setter
     @NonFinal
@@ -30,7 +30,7 @@ public class OpenQuestScreenCommand implements CommandListener {
 
     @CommandHandler
     public boolean execute(User sender) {
-        questManager.sendQuests(sender);
+//        questManager.sendQuests(sender);
         return true;
     }
 

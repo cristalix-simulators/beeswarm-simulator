@@ -76,7 +76,7 @@ public final class LeaderBoardManager extends BukkitRunnable implements Initiali
             val publisher = collection.find()
                     .sort(Sorts.descending(key))
                     .limit(500);
-
+            // todo: service.getPermissionContextList(listOfPlayersIds);
             Flux.from(publisher)
                     .collectList()
                     .subscribe(result -> {

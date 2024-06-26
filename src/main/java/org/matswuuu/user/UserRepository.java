@@ -40,33 +40,35 @@ public class UserRepository implements Manager {
     }
 
     public void changeHoneyAmount(User user, double amount) {
-        user.setHoney(user.getHoney() + amount);
+        if (user != null) user.setHoney(user.getHoney() + amount);
     }
 
     public void changePollenAmount(User user, double amount) {
-        user.setPollen(user.getPollen() + amount);
+        if (user != null) user.setPollen(user.getPollen() + amount);
     }
 
     public void changeStats(User user, Stats stat, double percent) {
-        user.getStats().merge(stat, percent, Double::sum);
+        if (user != null) user.getStats().merge(stat, percent, Double::sum);
     }
 
     public void changeStats(User user, Map<Stats, Double> stats, double multiplier) {
-        val userStats = user.getStats();
-        for (val e : stats.entrySet())
+        if (user == null) return;
+        
+        var userStats = user.getStats();
+        for (var e : stats.entrySet())
             userStats.merge(e.getKey(), e.getValue() * multiplier, Double::sum);
     }
 
     public void changeItemAmount(User user, AbstractItem item, int amount) {
-        val items = user.getItems();
-        val contained = items.containsKey(item);
+        var items = user.getItems();
+        var contained = items.containsKey(item);
 
         items.merge(item, amount, Integer::sum);
-        val itemAmount = items.get(item);
+        var itemAmount = items.get(item);
 
         if (!(item instanceof InventoryItem)) return;
 
-        val outData = new AdvancedModTransfer().writeString(item.getName());
+        var outData = new AdvancedModTransfer().writeString(item.getName());
         if (itemAmount <= 0) {
             items.remove(item);
             outData.send("bss:remove_item", user);
@@ -89,10 +91,10 @@ public class UserRepository implements Manager {
     }
 
     public void damage(User user, double damage) {
-        val player = user.getPlayer();
+        var player = user.getPlayer();
         player.damage(damage - damage * user.getStats().get(Stats.DEFENSE));
 
-        val vector = player.getLocation().toVector().multiply(-0.01);
+        var vector = player.getLocation().toVector().multiply(-0.01);
         vector.setY(vector.getY() * -0.01);
         player.setVelocity(vector);
     }

@@ -22,7 +22,7 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor(onConstructor_ = @__(@Autowired))
 public class OpenDonateScreenCommand implements CommandListener {
 
-    InvoiceManager invoiceManager;
+//    InvoiceManager invoiceManager;
 
     @Setter
     @NonFinal
@@ -30,7 +30,7 @@ public class OpenDonateScreenCommand implements CommandListener {
 
     @CommandHandler
     public boolean execute(User sender) {
-        invoiceManager.loadInvoiceMenu(sender);
+//        invoiceManager.loadInvoiceMenu(sender);
         return true;
     }
 

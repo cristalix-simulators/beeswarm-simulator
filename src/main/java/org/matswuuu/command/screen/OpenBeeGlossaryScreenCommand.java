@@ -22,7 +22,7 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor(onConstructor_ = @__(@Autowired))
 public class OpenBeeGlossaryScreenCommand implements CommandListener {
 
-    BeeGlossaryManager beeGlossaryManager;
+//    BeeGlossaryManager beeGlossaryManager;
 
     @Setter
     @NonFinal
@@ -30,7 +30,7 @@ public class OpenBeeGlossaryScreenCommand implements CommandListener {
 
     @CommandHandler
     public boolean execute(Player sender) {
-        beeGlossaryManager.loadGlossary(sender);
+//        beeGlossaryManager.loadGlossary(sender);
         return true;
     }
 
