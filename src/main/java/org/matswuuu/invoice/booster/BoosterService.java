@@ -1,105 +1,122 @@
 package org.matswuuu.invoice.booster;
 
-import com.google.gson.JsonDeserializationContext;
-import com.google.gson.JsonDeserializer;
-import com.google.gson.JsonElement;
-import com.google.inject.Inject;
-import com.google.inject.Singleton;
-import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
 import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.event.invoice.UserDonateEvent;
 import org.matswuuu.event.user.UserJoinEvent;
-import org.matswuuu.injection.GsonManager;
-import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
 import org.matswuuu.user.UserRepository;
+import org.matswuuu.user.UserService;
 import org.matswuuu.utils.MessageUtil;
+import org.matswuuu.utils.Pair;
 import org.matswuuu.utils.Utils;
-import org.matswuuu.utils.annotations.RepeatingTask;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 import ru.cristalix.core.invoice.TransactionCategory;
 import ru.cristalix.wada.Wada;
-import ru.cristalix.wada.module.booster.Booster;
-import ru.cristalix.wada.module.booster.IBoosterDispatcher;
 import ru.cristalix.wada.util.Color;
 
-import java.lang.reflect.Type;
-import java.util.*;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
-@RepeatingTask(period = 1)
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Autowired))
-public class BoosterService {
+public class BoosterService implements Listener {
 
-//    IBoosterDispatcher boosterDispatcher = Wada.get().getBoosterDispatcher();
-//    Map<BoosterData, List<String>> globalQueue = new HashMap<>();
-//    Map<BoosterData, Map<UUID, Integer>> localQueue = new HashMap<>();
-//    Map<BoosterData, Booster> globalActive = new HashMap<>();
-//    Map<BoosterData, Map<UUID, Booster>> localActive = new HashMap<>();
-//    UserRepository userRepository;
-//    @Qualifier("boosters")
-//    Map<String, BoosterData> boosters = new HashMap<>();
-//
-//    @PostConstruct
-//    public void init() {
-//        for (var booster : boosters) {
-//            boosters.put(booster.name(), booster);
-//            globalQueue.put(booster, new ArrayList<>());
-//            localQueue.put(booster, new HashMap<>());
-//        }
-//    }
-//
-//    @Override
-//    public void run() {
-//        for (var e : globalQueue.entrySet()) {
-//            var boosterData = e.getKey();
-//
-//            if (globalActive.containsKey(boosterData)) {
-//                var currentBooster = globalActive.get(boosterData);
-//                if (currentBooster.isExpired()) endGlobalBooster(boosterData);
-//            } else {
-//                var list = e.getValue();
-//                if (list.isEmpty()) continue;
-//
-//                var next = list.getFirst();
-//                list.remove(next);
-//                startGlobalBooster(boosterData, next);
-//            }
-//        }
-//
-//        for (var e : localQueue.entrySet()) {
-//            var boosterData = e.getKey();
-//            var queueMap = e.getValue();
-//            var map = localActive.get(boosterData);
-//
-//            for (var e1 : queueMap.entrySet()) {
-//                var uuid = e1.getKey();
-//
-//                if ((map != null) && map.containsKey(uuid)) {
-//                    var booster = localActive.get(boosterData).get(uuid);
-//                    if (booster.isExpired()) endLocalBooster(uuid, boosterData);
-//                } else {
-//                    if ((map != null) && (e1.getValue() == 0)) {
-//                        map.remove(uuid);
-//                    } else {
-//                        queueMap.computeIfPresent(uuid, (_, v) -> v - 1);
-//                        startLocalBooster(uuid, boosterData);
-//                    }
-//                }
-//            }
-//        }
-//    }
+    UserRepository userRepository;
+    UserService userService;
+    @Qualifier("boosters")
+    Map<String, BoosterData> boosters;
+
+    @EventHandler
+    public void onUserDonate(UserDonateEvent event) {
+        if (event.getCategory() != TransactionCategory.BOOSTER) return;
+
+        var user = event.getUser();
+        var boosterData = boosters.get(event.getName());
+
+        for (int i = 0; i < event.getAmount(); i++)
+            boosterData.getQueue().add(user.getUuid());
+    }
+
+    @EventHandler
+    public void onUserJoin(UserJoinEvent event) {
+        var user = event.getUser();
+        var player = user.getPlayer();
+
+        for (var boosterData : boosters.values()) {
+            var pair = boosterData.getActive().get(
+                    boosterData.isGlobal() ? null : user.getUuid());
+
+            if (pair != null) {
+                pair.getFirst().send(player);
+                userRepository.changeStats(user, boosterData.getBuff(), 1);
+            }
+        }
+    }
+
+    public void startBooster(BoosterData boosterData, UUID uuid) {
+        var global = boosterData.isGlobal();
+
+        var boosterBuilder = Wada.get().getBoosterDispatcher().boosterBuilder()
+                .emoji(boosterData.getEmoji())
+                .boost("+100%")
+                .color(Color.LIGHT_CIAN)
+                .time(TimeUnit.HOURS.toSeconds(boosterData.getHours()))
+                .canThx(global);
+        if (global) boosterBuilder.color(Color.LIGHT_BLUE).player(uuid);
+
+        var booster = boosterBuilder.build();
+        booster.thxPlayer(uuid);
+        booster.send(global ? Bukkit.getOnlinePlayers() :
+                List.of(Bukkit.getOfflinePlayer(uuid).getPlayer()));
+
+        boosterData.getActive().put(global ? null : uuid, new Pair<>(booster, uuid));
+        boosterData.getQueue().remove(uuid);
+
+        for (var user : userRepository. getOnlineUsers())
+            userRepository.changeStats(user, boosterData.getBuff(), 1);
+    }
+
+    public void endBooster(BoosterData boosterData, UUID uuid) {
+        boosterData.getActive().remove(uuid);
+
+        if (boosterData.isGlobal()) {
+            for (var user : userRepository.getOnlineUsers())
+                userRepository.changeStats(user, boosterData.getBuff(), -1);
+        } else {
+            userRepository.changeStats(userService.getUser(uuid), boosterData.getBuff(), -1);
+        }
+    }
+
+    private void thx(User user, String message) {
+        var honey = user.getHoney();
+        var received = honey * 0.03;
+
+        user.setHoney(honey + received);
+        MessageUtil.sendMessage(user, message, Utils.formatNumber(received));
+    }
+
+    public void thx(User user) {
+        for (var boosterData : boosters.values()) {
+            if (!boosterData.isGlobal()) continue;
+            var pair = boosterData.getActive().get(null);
+            if (pair == null) continue;
+
+            User ownerUser = userService.getUser(pair.getSecond());
+            if (ownerUser.equals(user)) continue;
+
+            thx(ownerUser, "beeswarm.boost.thx1");
+            thx(user, "beeswarm.boost.thx");
+        }
+    }
 
 }
