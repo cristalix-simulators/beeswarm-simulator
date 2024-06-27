@@ -7,4 +7,5 @@ depend: [CoreAPI]
 
 permissions:
   admin:
+    default: true
     description: admin

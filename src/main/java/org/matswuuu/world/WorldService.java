@@ -47,20 +47,20 @@ public class WorldService implements Listener {
 
     @PostConstruct
     public void init() {
-        var api = CoreApi.get();
-        api.registerService(IMapService.class, new MapService());
-        var mapService = IMapService.get();
-
-        var type = "beeswarm";
-        var maps = mapService.getAllMapsByType(type).stream()
-                .collect(Collectors.toMap(MapListDataItem::get_id, MapListDataItem::getLatest));
-        var worldMap = worlds.stream().collect(Collectors.toMap(WorldData::getWorldName, w -> w));
-
-        for (var e : worldMap.entrySet()) {
-            var mapVersion = maps.get(type + "_" + e.getKey());
-            mapService.loadMap(mapVersion, BukkitWorldLoader.INSTANCE)
-                    .thenAccept(e.getValue()::setMap);
-        }
+//        var api = CoreApi.get();
+//        api.registerService(IMapService.class, new MapService());
+//        var mapService = IMapService.get();
+//
+//        var type = "beeswarm";
+//        var maps = mapService.getAllMapsByType(type).stream()
+//                .collect(Collectors.toMap(MapListDataItem::get_id, MapListDataItem::getLatest));
+//        var worldMap = worlds.stream().collect(Collectors.toMap(WorldData::getWorldName, w -> w));
+//
+//        for (var e : worldMap.entrySet()) {
+//            var mapVersion = maps.get(type + "_" + e.getKey());
+//            mapService.loadMap(mapVersion, BukkitWorldLoader.INSTANCE)
+//                    .thenAccept(e.getValue()::setMap);
+//        }
 
 //        AdvancedModTransfer.registerUserChannel("bss:update_worlds", this::update);
     }
@@ -69,9 +69,9 @@ public class WorldService implements Listener {
         return worlds.stream()
                 .filter(w -> w.getWorldName().equals(worldName))
                 .findFirst()
-                .orElseThrow();
+                .orElse(null);
     }
-
+//generic event listener
     public WorldData getWorldData(World world) {
         return worlds.stream()
                 .filter(worldData -> worldData.getWorld().equals(world))

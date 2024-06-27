@@ -26,7 +26,7 @@ bundle {
 }
 
 dependencies {
-    implementation 'ru.cristalix:enginex:3.8.3'
+    implementation 'ru.cristalix:enginex:3.8.5'
     implementation 'gg.cristalix:particle-system:1.1.0'
 
     compileOnly 'org.projectlombok:lombok:1.18.32'

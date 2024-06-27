@@ -31,41 +31,41 @@ public final class FieldService implements Listener {
 
     @PostConstruct
     public void init() {
-        for (var field : fields.values()) {
-            Pair<WorldData, Box> pair = worldService.getZoneAndWorld(field.getName());
-            var worldData = pair.getFirst();
-            var world = worldData.getWorld();
-            var box = pair.getSecond();
-
-            var value = field.getValue();
-            ProbabilityMap<Integer> colorMap;
-            if (value == 0)
-                colorMap = new ProbabilityMap.Builder<Integer>()
-                        .put(1, 1)
-                        .put(99, 0)
-                        .build();
-            else if (value == 1)
-                colorMap = new ProbabilityMap.Builder<Integer>()
-                        .put(75, 1)
-                        .put(25, 0)
-                        .build();
-            else
-                colorMap = new ProbabilityMap.Builder<Integer>()
-                        .put(60, value)
-                        .put(25, value - 1)
-                        .put(15, value - 2)
-                        .build();
-
-            var aabb = new AxisAlignedBB(world, box).addMaxY(5);
-            var area = worldService.getVolume(world, box).stream()
-                    .map(l -> new FlowerBlock(l, field.getColors().get(),
-                            colorMap.get(), field.getFieldColor()))
-                    .toList();
-
-            field.setWorld(worldData.getWorldName());
-            field.setAabb(aabb);
-            field.setArea(area);
-        }
+//        for (var field : fields.values()) {
+//            Pair<WorldData, Box> pair = worldService.getZoneAndWorld(field.getName());
+//            var worldData = pair.getFirst();
+//            var world = worldData.getWorld();
+//            var box = pair.getSecond();
+//
+//            var value = field.getValue();
+//            ProbabilityMap<Integer> colorMap;
+//            if (value == 0)
+//                colorMap = new ProbabilityMap.Builder<Integer>()
+//                        .put(1, 1)
+//                        .put(99, 0)
+//                        .build();
+//            else if (value == 1)
+//                colorMap = new ProbabilityMap.Builder<Integer>()
+//                        .put(75, 1)
+//                        .put(25, 0)
+//                        .build();
+//            else
+//                colorMap = new ProbabilityMap.Builder<Integer>()
+//                        .put(60, value)
+//                        .put(25, value - 1)
+//                        .put(15, value - 2)
+//                        .build();
+//
+//            var aabb = new AxisAlignedBB(world, box).addMaxY(5);
+//            var area = worldService.getVolume(world, box).stream()
+//                    .map(l -> new FlowerBlock(l, field.getColors().get(),
+//                            colorMap.get(), field.getFieldColor()))
+//                    .toList();
+//
+//            field.setWorld(worldData.getWorldName());
+//            field.setAabb(aabb);
+//            field.setArea(area);
+//        }
     }
 
     public Field getField(String fieldName) {

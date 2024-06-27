@@ -1,9 +1,9 @@
 package org.matswuuu.command.admin;
 
-import dev.matswuuu.AbstractSpringPlugin;
 import dev.matswuuu.command.annotation.CommandHandler;
 import dev.matswuuu.command.data.CommandData;
 import dev.matswuuu.command.data.CommandListener;
+import dev.matswuuu.sprukkit.plugin.AbstractSpringPlugin;
 import lombok.AccessLevel;
 import lombok.Data;
 import lombok.RequiredArgsConstructor;
@@ -13,6 +13,7 @@ import net.md_5.bungee.api.chat.TranslatableComponent;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
+import org.bukkit.permissions.Permission;
 import org.matswuuu.user.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.properties.ConfigurationProperties;
@@ -40,6 +41,7 @@ public class OpCommand implements CommandListener {
             return true;
         }
 
+//        Bukkit.getPluginManager().addPermission(new Permission());
         target.setOp(!target.isOp());
 //        var service = IPermissionService.get();
 //        service.getPermissionContext(target.getUuid()).thenAccept(context ->

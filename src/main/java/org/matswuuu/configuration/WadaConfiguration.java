@@ -1,6 +1,6 @@
 package org.matswuuu.configuration;
 
-import dev.matswuuu.AbstractSpringPlugin;
+import dev.matswuuu.sprukkit.plugin.AbstractSpringPlugin;
 import org.matswuuu.BeeSwarmPlugin;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

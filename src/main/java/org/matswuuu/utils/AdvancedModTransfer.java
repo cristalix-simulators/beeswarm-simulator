@@ -1,6 +1,5 @@
 package org.matswuuu.utils;
 
-import dev.matswuuu.AbstractSpringPlugin;
 import dev.xdark.feder.NetUtil;
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.Unpooled;
@@ -38,7 +37,6 @@ public class AdvancedModTransfer {
 
     private static Method writeItem;
     private static Method readItem;
-    private static AbstractSpringPlugin PLUGIN;
 
     static {
         try {
@@ -64,9 +62,6 @@ public class AdvancedModTransfer {
     ByteBuf buffer;
     PacketDataSerializer serializer;
 
-    @NonFinal
-    AbstractSpringPlugin plugin;
-
     public AdvancedModTransfer() {
         this(Unpooled.buffer());
     }
@@ -77,15 +72,15 @@ public class AdvancedModTransfer {
     }
 
     public static void registerPlayerChannel(String channel, BiConsumer<Player, AdvancedModTransfer> consumer) {
-        Bukkit.getMessenger().registerIncomingPluginChannel(PLUGIN, channel, (_, player, data) ->
-                consumer.accept(player, new AdvancedModTransfer(Unpooled.wrappedBuffer(data))));
+//        Bukkit.getMessenger().registerIncomingPluginChannel(PLUGIN, channel, (_, player, data) ->
+//                consumer.accept(player, new AdvancedModTransfer(Unpooled.wrappedBuffer(data))));
     }
 
     public static void registerUserChannel(String channel, BiConsumer<User, AdvancedModTransfer> consumer) {
-        Bukkit.getMessenger().registerIncomingPluginChannel(PLUGIN, channel, (_, player, data) -> {
-            User user = player.getBungeePlayer();
-            consumer.accept(user, new AdvancedModTransfer(Unpooled.wrappedBuffer(data)));
-        });
+//        Bukkit.getMessenger().registerIncomingPluginChannel(PLUGIN, channel, (_, player, data) -> {
+//            User user = player.getBungeePlayer();
+//            consumer.accept(user, new AdvancedModTransfer(Unpooled.wrappedBuffer(data)));
+//        });
     }
 
     public static void addPlayerToQueue(Player player) {
@@ -128,12 +123,6 @@ public class AdvancedModTransfer {
 
     private static void send(PacketPlayOutCustomPayload packet, EntityPlayer entityPlayer) {
         entityPlayer.playerConnection.sendPacket(packet);
-    }
-
-    @Autowired
-    public void setPlugin(AbstractSpringPlugin plugin) {
-        this.plugin = plugin;
-        PLUGIN = plugin;
     }
 
     public void send(String channel, EntityPlayer entityPlayer) {

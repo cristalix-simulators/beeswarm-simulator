@@ -1,4 +1,5 @@
 world:
+  type: beeswarm
   worlds:
     - worldName: start
       localizedName: beeswarm.world.start.localizedname

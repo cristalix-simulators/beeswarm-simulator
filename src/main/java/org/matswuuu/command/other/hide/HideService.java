@@ -1,6 +1,6 @@
 package org.matswuuu.command.other.hide;
 
-import dev.matswuuu.AbstractSpringPlugin;
+import dev.matswuuu.sprukkit.plugin.AbstractSpringPlugin;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
