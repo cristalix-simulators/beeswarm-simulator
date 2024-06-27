@@ -10,12 +10,11 @@ import org.matswuuu.field.Field;
 import org.matswuuu.hive.bee.BeeService;
 import org.matswuuu.item.craftable.usable.fieldboost.FieldBoostItem;
 import org.matswuuu.item.craftable.usable.fieldboost.FieldEffectService;
-import org.matswuuu.field.FieldService;
 import org.matswuuu.structures.RequiredStructure;
 import org.matswuuu.structures.StructureExecutor;
 import org.matswuuu.structures.StructureManager;
 import org.matswuuu.user.User;
-import org.matswuuu.world.WorldService;
+import org.matswuuu.world.BeeSwarmWorldService;
 
 import java.util.List;
 import java.util.Map;
@@ -27,7 +26,7 @@ import java.util.Random;
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
 public class BoosterManager implements StructureExecutor<Booster> {
 
-    WorldService worldService;
+    BeeSwarmWorldService beeSwarmWorldService;
     StructureManager structureManager;
     BeeService beeService;
     FieldEffectService fieldEffectService;

@@ -25,7 +25,7 @@ import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.item.ItemService;
 import org.matswuuu.utils.MessageUtil;
-import org.matswuuu.world.WorldService;
+import org.matswuuu.world.BeeSwarmWorldService;
 import org.matswuuu.user.User;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.Utils;
@@ -47,7 +47,7 @@ public final class SproutManager implements InitializableManager, JsonDeserializ
 
     Map<String, Sprout> sprouts = new HashMap<>();
     GsonManager gsonManager;
-    WorldService worldService;
+    BeeSwarmWorldService beeSwarmWorldService;
     UserRepository userRepository;
     ItemService itemService;
     FieldService fieldService;
@@ -75,7 +75,7 @@ public final class SproutManager implements InitializableManager, JsonDeserializ
 
         val fieldMid = fieldService.getMid(field);
         val sproutMid = sprout.getMid();
-        val world = worldService.getWorldData(field.getWorld()).getWorld();
+        val world = beeSwarmWorldService.getWorldData(field.getWorld()).getWorld();
         val differenceX = fieldMid.getX() - sproutMid.getX();
         val differenceY = fieldMid.getY() - sproutMid.getY();
         val differenceZ = fieldMid.getZ() - sproutMid.getZ();
@@ -254,11 +254,11 @@ public final class SproutManager implements InitializableManager, JsonDeserializ
             items.add(new Sprout.SproutItem(e.getKey(), min, max, color));
         }
 
-        val pair = worldService.getSchematicAndWorld(name);
+        val pair = beeSwarmWorldService.getSchematicAndWorld(name);
         val world = pair.getFirst().getWorld();
         val schematic = pair.getSecond();
 
-        val blocks = worldService.getVolume(world, schematic).stream()
+        val blocks = beeSwarmWorldService.getVolume(world, schematic).stream()
                 .map(Location::getBlock)
                 .toList();
         val v3 = schematic.getCenter();

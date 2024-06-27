@@ -1,31 +1,15 @@
 package org.matswuuu.hive.bee.ability;
 
-import com.google.inject.Inject;
-import com.google.inject.Singleton;
-import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
 import org.bukkit.Location;
 import org.bukkit.scheduler.BukkitRunnable;
-import org.matswuuu.field.FieldService;
-import org.matswuuu.injection.Manager;
-import org.matswuuu.token.TokenManager;
-import org.matswuuu.user.UserRepository;
-import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import org.matswuuu.hive.bee.Bee;
-import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
-import org.matswuuu.world.WorldService;
-import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
-import org.springframework.util.ClassUtils;
-
-import java.util.*;
 
 @RepeatingTask(period = 20)
 @Service

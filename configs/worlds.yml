@@ -2,10 +2,24 @@ game:
   world:
     type: beeswarm
     worlds:
-      - start
-      - gate_5
-      - gate_10
-      - gate_15
-      - gate_20
-      - gate_25
-      - gate_30
+      - map: start
+        localizedName: beeswarm.world.start.localizedName
+        beesRequired: 0
+      - map: gate_5
+        localizedName: beeswarm.world.gate5.localizedName
+        beesRequired: 5
+      - map: gate_10
+        localizedName: beeswarm.world.gate10.localizedName
+        beesRequired: 10
+      - map: gate_15
+        localizedName: beeswarm.world.gate15.localizedName
+        beesRequired: 15
+      - map: gate_20
+        localizedName: beeswarm.world.gate20.localizedName
+        beesRequired: 20
+      - map: gate_25
+        localizedName: beeswarm.world.gate25.localizedName
+        beesRequired: 25
+      - map: gate_30
+        localizedName: beeswarm.world.gate30.localizedName
+        beesRequired: 30

@@ -1,11 +1,5 @@
 package org.matswuuu.guide;
 
-import com.google.gson.JsonDeserializationContext;
-import com.google.gson.JsonDeserializer;
-import com.google.gson.JsonElement;
-import com.google.gson.reflect.TypeToken;
-import com.google.inject.Inject;
-import com.google.inject.Singleton;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -14,19 +8,10 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.matswuuu.event.user.UserJoinEvent;
-import org.matswuuu.injection.GsonManager;
-import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.user.User;
-import org.matswuuu.utils.GsonUtility;
-import org.matswuuu.world.WorldService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import ru.cristalix.wada.Wada;
-import ru.cristalix.wada.module.npc.INpcModule;
-import ru.cristalix.wada.module.patharrows.PathArrow;
-import ru.cristalix.wada.util.Color;
 
-import java.lang.reflect.Type;
 import java.util.*;
 
 @Service

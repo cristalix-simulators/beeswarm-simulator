@@ -4,21 +4,16 @@ import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import org.bukkit.Location;
-import org.bukkit.Material;
-import org.matswuuu.utils.Pair;
-import org.matswuuu.world.WorldData;
-import org.matswuuu.world.WorldService;
+import org.matswuuu.world.BeeSwarmWorldService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
-import ru.cristalix.core.build.models.Cylinder;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Autowired))
 public class Test {
 
-    WorldService worldService;
+    BeeSwarmWorldService beeSwarmWorldService;
 
     @PostConstruct
     public void init() {

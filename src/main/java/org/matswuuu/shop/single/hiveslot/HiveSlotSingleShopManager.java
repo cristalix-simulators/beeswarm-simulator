@@ -23,7 +23,7 @@ import org.matswuuu.hive.SlotManager;
 import org.matswuuu.shop.single.SingleShopManager;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.MessageUtil;
-import org.matswuuu.world.WorldService;
+import org.matswuuu.world.BeeSwarmWorldService;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.GsonUtility;
@@ -38,7 +38,7 @@ import java.util.HashMap;
 public final class HiveSlotSingleShopManager implements InitializableManager, JsonDeserializer<HiveSlotSingleShop> {
 
     GsonManager gsonManager;
-    WorldService worldService;
+    BeeSwarmWorldService beeSwarmWorldService;
     UserRepository userRepository;
     SingleShopManager singleShopManager;
     SlotManager slotManager;
@@ -119,7 +119,7 @@ public final class HiveSlotSingleShopManager implements InitializableManager, Js
         val name = jsonObject.get("name").getAsString();
         val localizedName = jsonObject.get("localizedName").getAsString();
         val prices = GsonUtility.getGson(jsonObject.get("prices"), long[].class);
-        val location = worldService.getLocation(name);
+        val location = beeSwarmWorldService.getLocation(name);
 
         val nbt = new NBTTagCompound();
         nbt.setString("beeswarm", name);

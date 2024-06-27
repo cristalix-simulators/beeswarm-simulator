@@ -19,7 +19,7 @@ import org.matswuuu.user.database.MongoManager;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.utils.annotations.RepeatingTask;
-import org.matswuuu.world.WorldService;
+import org.matswuuu.world.BeeSwarmWorldService;
 import reactor.core.publisher.Flux;
 import ru.cristalix.core.permissions.IPermissionService;
 import ru.cristalix.wada.Wada;
@@ -38,7 +38,7 @@ public final class LeaderBoardManager extends BukkitRunnable implements Initiali
     IPermissionService permissionService = IPermissionService.get();
     IBoardModule boardModule = Wada.get().getBoardModule();
     Set<LeaderBoardData> boards = new HashSet<>();
-    WorldService worldService;
+    BeeSwarmWorldService beeSwarmWorldService;
     MongoManager mongoManager;
 
     @NonFinal

@@ -26,7 +26,7 @@ import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.MessageUtil;
-import org.matswuuu.world.WorldService;
+import org.matswuuu.world.BeeSwarmWorldService;
 import ru.cristalix.core.item.ItemModifier;
 
 import java.lang.reflect.Type;
@@ -37,7 +37,7 @@ import java.lang.reflect.Type;
 public class MoonAmuletSingleShopManager implements InitializableManager, JsonDeserializer<MoonAmuletSingleShop> {
 
     GsonManager gsonManager;
-    WorldService worldService;
+    BeeSwarmWorldService beeSwarmWorldService;
     UserRepository userRepository;
     ItemService itemService;
     SingleShopManager singleShopManager;
@@ -109,8 +109,8 @@ public class MoonAmuletSingleShopManager implements InitializableManager, JsonDe
 
         val name = jsonObject.get("name").getAsString();
         val localizedName = jsonObject.get("localizedName").getAsString();
-        val location = worldService.getLocation(name);
-        val world = worldService.getWorldData(location.getWorld());
+        val location = beeSwarmWorldService.getLocation(name);
+        val world = beeSwarmWorldService.getWorldData(location.getWorld());
 
         val nbt = new NBTTagCompound();
         nbt.setString("beeswarm", name);

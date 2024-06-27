@@ -25,7 +25,7 @@ import org.matswuuu.item.shopitem.AbstractShopItem;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.utils.Utils;
-import org.matswuuu.world.WorldService;
+import org.matswuuu.world.BeeSwarmWorldService;
 import org.matswuuu.user.User;
 import ru.cristalix.wada.Wada;
 
@@ -42,7 +42,7 @@ public final class BaseShopManager implements InitializableManager, JsonDeserial
     Map<String, BaseShop> shops = new HashMap<>();
     GsonManager gsonManager;
     UserRepository userRepository;
-    WorldService worldService;
+    BeeSwarmWorldService beeSwarmWorldService;
     ItemService itemService;
     BeeService beeService;
     GuideService guideService;
@@ -221,8 +221,8 @@ public final class BaseShopManager implements InitializableManager, JsonDeserial
 
         val name = jsonObject.get("name").getAsString();
         val localizedName = jsonObject.get("localizedName").getAsString();
-        val location = worldService.getLocation(name);
-        val beesRequired = worldService.getWorldData(location.getWorld()).getBeesRequired();
+        val location = beeSwarmWorldService.getLocation(name);
+        val beesRequired = beeSwarmWorldService.getWorldData(location.getWorld()).getBeesRequired();
 
         val shop = new BaseShop(name, localizedName, beesRequired);
 

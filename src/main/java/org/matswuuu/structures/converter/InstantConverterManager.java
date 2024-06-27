@@ -9,7 +9,7 @@ import org.matswuuu.structures.RequiredStructure;
 import org.matswuuu.structures.StructureExecutor;
 import org.matswuuu.structures.StructureManager;
 import org.matswuuu.utils.MessageUtil;
-import org.matswuuu.world.WorldService;
+import org.matswuuu.world.BeeSwarmWorldService;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.item.ItemService;
 import org.matswuuu.user.Stats;
@@ -20,7 +20,7 @@ import org.matswuuu.user.User;
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
 public final class InstantConverterManager implements StructureExecutor<InstantConverter> {
 
-    WorldService worldService;
+    BeeSwarmWorldService beeSwarmWorldService;
     StructureManager structureManager;
     UserRepository userRepository;
     ItemService itemService;

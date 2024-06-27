@@ -14,7 +14,7 @@ import org.matswuuu.user.User;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.MessageUtil;
-import org.matswuuu.world.WorldService;
+import org.matswuuu.world.BeeSwarmWorldService;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -26,7 +26,7 @@ import java.util.concurrent.TimeUnit;
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
 public final class DispenserManager implements StructureExecutor<Dispenser> {
 
-    WorldService worldService;
+    BeeSwarmWorldService beeSwarmWorldService;
     StructureManager structureManager;
     UserRepository userRepository;
 

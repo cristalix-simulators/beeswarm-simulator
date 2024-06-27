@@ -22,7 +22,7 @@ import org.matswuuu.mob.enemymob.EnemyMobManager;
 import org.matswuuu.mob.enemymob.ant.Ant;
 import org.matswuuu.mob.enemymob.ant.Lawnmower;
 import org.matswuuu.utils.AxisAlignedBB;
-import org.matswuuu.world.WorldService;
+import org.matswuuu.world.BeeSwarmWorldService;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.GsonUtility;
@@ -43,7 +43,7 @@ public class AntChallengeManager extends BukkitRunnable implements Initializable
     NavigableMap<Integer, String> rewards = new TreeMap<>();
     Map<UUID, AntChallengeInfoContainer> active = new HashMap<>();
     GsonManager gsonManager;
-    WorldService worldService;
+    BeeSwarmWorldService beeSwarmWorldService;
     FieldService fieldService;
     EnemyMobManager enemyMobManager;
     AmuletManager amuletManager;
@@ -147,7 +147,7 @@ public class AntChallengeManager extends BukkitRunnable implements Initializable
         new AdvancedModTransfer().send("bss:ant_time_end", user);
 
         val container = active.remove(user.getUuid());
-        worldService.teleportToSpawn(user, "start");
+        beeSwarmWorldService.teleportToSpawn(user, "start");
 
         val score = container.getScore();
         val amulet = rewards.floorEntry(score).getValue();

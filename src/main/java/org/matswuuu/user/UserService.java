@@ -22,7 +22,7 @@ import org.matswuuu.item.ItemService;
 import org.matswuuu.item.craftable.usable.UsableItem;
 import org.matswuuu.item.craftable.usable.repeatable.RepeatableUsableItem;
 import org.matswuuu.utils.MessageUtil;
-import org.matswuuu.world.WorldService;
+import org.matswuuu.world.BeeSwarmWorldService;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -37,7 +37,7 @@ import static org.matswuuu.bear.quest.Quest.Requirement.*;
 @RequiredArgsConstructor(onConstructor = @__(@Autowired))
 public final class UserService implements InitializableManager {
 
-    WorldService worldService;
+    BeeSwarmWorldService beeSwarmWorldService;
     UserRepository userRepository;
     ItemService itemService;
     FieldService fieldService;
@@ -162,7 +162,7 @@ public final class UserService implements InitializableManager {
         if (amount < field.getBeesRequired()) {
             log.warn("{}({}) collected pollen from unreachable field",
                     user.getPlayer().getName(), user.getUuid());
-            worldService.teleportToSpawn(user, "start");
+            beeSwarmWorldService.teleportToSpawn(user, "start");
             return;
         }
 

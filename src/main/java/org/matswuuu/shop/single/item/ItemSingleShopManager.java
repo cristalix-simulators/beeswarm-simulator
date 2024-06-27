@@ -21,7 +21,7 @@ import org.matswuuu.item.ItemService;
 import org.matswuuu.shop.single.SingleShopManager;
 import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.utils.Utils;
-import org.matswuuu.world.WorldService;
+import org.matswuuu.world.BeeSwarmWorldService;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.GsonUtility;
@@ -34,7 +34,7 @@ import java.lang.reflect.Type;
 public class ItemSingleShopManager implements InitializableManager, JsonDeserializer<ItemSingleShop> {
 
     GsonManager gsonManager;
-    WorldService worldService;
+    BeeSwarmWorldService beeSwarmWorldService;
     UserRepository userRepository;
     ItemService itemService;
     SingleShopManager singleShopManager;
@@ -143,8 +143,8 @@ public class ItemSingleShopManager implements InitializableManager, JsonDeserial
         val honeyCost = jsonObject.has("honeyCost") ? jsonObject.get("honeyCost").getAsLong() : 0;
         val itemCost = GsonUtility.getItemMap(jsonObject.get("itemCost"));
         val limit = jsonObject.get("limit").getAsInt();
-        val location = worldService.getLocation(name);
-        val world = worldService.getWorldData(location.getWorld());
+        val location = beeSwarmWorldService.getLocation(name);
+        val world = beeSwarmWorldService.getWorldData(location.getWorld());
 
         return new ItemSingleShop(name, item, location, world.getBeesRequired(), item,
                 amounts, honeyCost, itemCost, limit);

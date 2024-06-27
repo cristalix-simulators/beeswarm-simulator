@@ -26,7 +26,7 @@ import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.utils.Utils;
-import org.matswuuu.world.WorldService;
+import org.matswuuu.world.BeeSwarmWorldService;
 
 import java.lang.reflect.Type;
 import java.util.HashMap;
@@ -38,7 +38,7 @@ public final class BasicEggSingleShopManager implements InitializableManager, Js
 
     GsonManager gsonManager;
     UserRepository userRepository;
-    WorldService worldService;
+    BeeSwarmWorldService beeSwarmWorldService;
     ItemService itemService;
     BeeService beeService;
     SingleShopManager singleShopManager;
@@ -115,7 +115,7 @@ public final class BasicEggSingleShopManager implements InitializableManager, Js
         val item = itemService.getItem(jsonObject.get("item").getAsString());
         val localizedName = item.getLocalizedName();
         val prices = GsonUtility.getGson(jsonObject.get("prices"), long[].class);
-        val location = worldService.getLocation(name);
+        val location = beeSwarmWorldService.getLocation(name);
 
         val nbt = new NBTTagCompound();
         nbt.setString("beeswarm", name);

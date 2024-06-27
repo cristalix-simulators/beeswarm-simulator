@@ -13,8 +13,7 @@ import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.effect.EffectContainer;
 import org.matswuuu.event.item.UserEffectEndEvent;
 import org.matswuuu.field.Field;
-import org.matswuuu.field.FieldService;
-import org.matswuuu.world.WorldService;
+import org.matswuuu.world.BeeSwarmWorldService;
 import org.matswuuu.user.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -28,7 +27,7 @@ import java.util.List;
 public class FieldEffectService implements Manager {
 
     BoostItemService boostItemService;
-    WorldService worldService;
+    BeeSwarmWorldService beeSwarmWorldService;
     List<Field> fields;
 
     private void send(User user, FieldEffectContainer container) {
@@ -46,7 +45,7 @@ public class FieldEffectService implements Manager {
         for (val field : container.getFields()) {
             outData.writeString(field.getName() + "_field");
 
-            val fieldWorld = worldService.getWorldData(field.getWorld()).getWorld();
+            val fieldWorld = beeSwarmWorldService.getWorldData(field.getWorld()).getWorld();
             if (fieldWorld.equals(playerWorld)) addParticles(field, user);
         }
 
@@ -111,7 +110,7 @@ public class FieldEffectService implements Manager {
     @EventHandler
     public void onPlayerChangedWorld(PlayerChangedWorldEvent event) {
         val player = event.getPlayer();
-        val playerWorld = worldService.getWorldData(player.getWorld());
+        val playerWorld = beeSwarmWorldService.getWorldData(player.getWorld());
         val playerFields = fields.stream()
                 .filter(f -> f.getWorld().equals(playerWorld.getWorldName()))
                 .toList();

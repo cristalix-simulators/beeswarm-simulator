@@ -17,8 +17,8 @@ import org.matswuuu.utils.AxisAlignedBB;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.Pair;
 import org.matswuuu.utils.ProbabilityMap;
-import org.matswuuu.world.WorldData;
-import org.matswuuu.world.WorldService;
+import org.matswuuu.world.BeeSwarmWorld;
+import org.matswuuu.world.BeeSwarmWorldService;
 import ru.cristalix.core.GlobalSerializers;
 import ru.cristalix.core.build.models.Box;
 
@@ -31,7 +31,7 @@ import java.util.*;
 public final class BossMobManager implements InitializableManager, MobDeserializer, JsonDeserializer<BossMob> {
 
     Set<JsonObject> mobTypes = new HashSet<>();
-    WorldService worldService;
+    BeeSwarmWorldService beeSwarmWorldService;
     EnemyMobManager enemyMobManager;
     AmuletManager amuletManager;
 
@@ -85,7 +85,7 @@ public final class BossMobManager implements InitializableManager, MobDeserializ
         val itemReward = enemyMobManager.getItemReward(jsonObject.get("itemReward"));
         val scale = jsonObject.get("scale").getAsDouble();
 
-        Pair<WorldData, Box> pair = worldService.getZoneAndWorld(name);
+        Pair<BeeSwarmWorld, Box> pair = beeSwarmWorldService.getZoneAndWorld(name);
         val world = pair.getFirst().getWorld();
         val box = pair.getSecond();
         val a = box.getA();

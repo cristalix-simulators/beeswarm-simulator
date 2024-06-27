@@ -22,7 +22,7 @@ import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.AxisAlignedBB;
 import org.matswuuu.utils.GsonUtility;
-import org.matswuuu.world.WorldService;
+import org.matswuuu.world.BeeSwarmWorldService;
 import ru.cristalix.core.i18n.I18n;
 
 import java.util.*;
@@ -34,7 +34,7 @@ import java.util.*;
 public class RogueViciousBeeManager implements InitializableManager {
 
     Map<String, int[]> reward = new HashMap<>();
-    WorldService worldService;
+    BeeSwarmWorldService beeSwarmWorldService;
     UserRepository userRepository;
     FieldService fieldService;
     EventMobManager eventMobManager;
@@ -117,7 +117,7 @@ public class RogueViciousBeeManager implements InitializableManager {
         spike = new Spike(field, loc);
         tokenManager.add(spike, null, loc);
 
-        log.info("RogueViciousBee spawned: {}, {} {} {}", worldService.getWorldData(loc.getWorld()).getWorldName(),
+        log.info("RogueViciousBee spawned: {}, {} {} {}", beeSwarmWorldService.getWorldData(loc.getWorld()).getWorldName(),
                 loc.getX(), loc.getY(), loc.getZ());
     }
 

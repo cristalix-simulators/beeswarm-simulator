@@ -9,8 +9,8 @@ import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import net.md_5.bungee.api.chat.TranslatableComponent;
 import org.matswuuu.user.User;
-import org.matswuuu.world.WorldData;
-import org.matswuuu.world.WorldService;
+import org.matswuuu.world.BeeSwarmWorld;
+import org.matswuuu.world.BeeSwarmWorldService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.context.properties.ConfigurationProperties;
@@ -25,9 +25,9 @@ import java.util.List;
 @RequiredArgsConstructor(onConstructor = @__(@Autowired))
 public class WorldCommand implements CommandListener {
 
-    WorldService worldService;
+    BeeSwarmWorldService beeSwarmWorldService;
     @Qualifier("worlds")
-    List<WorldData> worlds;
+    List<BeeSwarmWorld> worlds;
 
     @NonFinal
     CommandData command;
@@ -35,7 +35,7 @@ public class WorldCommand implements CommandListener {
     @PostConstruct
     public void init() {
         var worldNameList = worlds.stream()
-                .map(WorldData::getWorldName)
+                .map(BeeSwarmWorld::getName)
                 .toList();
 
         command.getArgs().add(worldNameList);
@@ -43,7 +43,7 @@ public class WorldCommand implements CommandListener {
 
     @CommandHandler
     public boolean execute(User sender, String worldName) {
-        if (!worldService.teleport(sender, worldName)) {
+        if (!beeSwarmWorldService.teleportToSpawn(sender, worldName)) {
             sender.getPlayer().sendMessage(
                     new TranslatableComponent("beeswarm.command.notenoughbees"));
         }

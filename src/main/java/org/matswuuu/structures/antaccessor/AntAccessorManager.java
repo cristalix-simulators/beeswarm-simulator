@@ -13,7 +13,7 @@ import org.matswuuu.structures.StructureManager;
 import org.matswuuu.user.User;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.MessageUtil;
-import org.matswuuu.world.WorldService;
+import org.matswuuu.world.BeeSwarmWorldService;
 
 @RequiredStructure(clazz = AntAccessor.class)
 @Singleton
@@ -21,7 +21,7 @@ import org.matswuuu.world.WorldService;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class AntAccessorManager implements StructureExecutor<AntAccessor> {
 
-    WorldService worldService;
+    BeeSwarmWorldService beeSwarmWorldService;
     UserRepository userRepository;
     StructureManager structureManager;
     ItemService itemService;
@@ -29,7 +29,7 @@ public class AntAccessorManager implements StructureExecutor<AntAccessor> {
 
     @Override
     public void initialize() {
-        val location = worldService.getLocation("antaccessor");
+        val location = beeSwarmWorldService.getLocation("antaccessor");
         structureManager.createStructure(new AntAccessor(location));
     }
 
