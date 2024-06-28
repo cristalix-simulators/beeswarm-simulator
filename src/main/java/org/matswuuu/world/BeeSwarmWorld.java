@@ -14,8 +14,7 @@ public class BeeSwarmWorld extends GameWorld {
     String localizedName;
     int beesRequired;
 
-    public BeeSwarmWorld(LoadedMap<World> map, String localizedName,
-                         int beesRequired) {
+    public BeeSwarmWorld(LoadedMap<World> map, String localizedName, int beesRequired) {
         super(map);
         this.localizedName = localizedName;
         this.beesRequired = beesRequired;

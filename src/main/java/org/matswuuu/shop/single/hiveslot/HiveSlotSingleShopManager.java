@@ -114,23 +114,24 @@ public final class HiveSlotSingleShopManager implements InitializableManager, Js
     @Override
     public HiveSlotSingleShop deserialize(JsonElement json, Type type,
                                           JsonDeserializationContext context) {
-        val jsonObject = json.getAsJsonObject();
-
-        val name = jsonObject.get("name").getAsString();
-        val localizedName = jsonObject.get("localizedName").getAsString();
-        val prices = GsonUtility.getGson(jsonObject.get("prices"), long[].class);
-        val location = beeSwarmWorldService.getLocation(name);
-
-        val nbt = new NBTTagCompound();
-        nbt.setString("beeswarm", name);
-
-        val itemStack = ItemModifier.modifier(new ItemStack(Material.CLAY_BALL))
-                .nbt(nbt)
-                .name(localizedName)
-                .addFlags(ItemFlag.values())
-                .get();
-
-        return new HiveSlotSingleShop(name, localizedName, location, itemStack, prices);
+//        val jsonObject = json.getAsJsonObject();
+//
+//        val name = jsonObject.get("name").getAsString();
+//        val localizedName = jsonObject.get("localizedName").getAsString();
+//        val prices = GsonUtility.getGson(jsonObject.get("prices"), long[].class);
+//        val location = beeSwarmWorldService.getLocation(name);
+//
+//        val nbt = new NBTTagCompound();
+//        nbt.setString("beeswarm", name);
+//
+//        val itemStack = ItemModifier.modifier(new ItemStack(Material.CLAY_BALL))
+//                .nbt(nbt)
+//                .name(localizedName)
+//                .addFlags(ItemFlag.values())
+//                .get();
+//
+//        return new HiveSlotSingleShop(name, localizedName, location, itemStack, prices);
+        return null;
     }
 
 }

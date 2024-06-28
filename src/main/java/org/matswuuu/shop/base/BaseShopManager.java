@@ -217,38 +217,39 @@ public final class BaseShopManager implements InitializableManager, JsonDeserial
     @Override
     public BaseShop deserialize(JsonElement json, Type type,
                                 JsonDeserializationContext context) {
-        val jsonObject = json.getAsJsonObject();
-
-        val name = jsonObject.get("name").getAsString();
-        val localizedName = jsonObject.get("localizedName").getAsString();
-        val location = beeSwarmWorldService.getLocation(name);
-        val beesRequired = beeSwarmWorldService.getWorldData(location.getWorld()).getBeesRequired();
-
-        val shop = new BaseShop(name, localizedName, beesRequired);
-
-        if (jsonObject.has("items")) {
-            val items = shop.getItems();
-            for (val j : jsonObject.get("items").getAsJsonArray()) {
-                val obj = j.getAsJsonObject();
-                val item = obj.get("name").getAsString();
-                val price = obj.has("price") ? jsonObject.get("price").getAsLong() : 0;
-                val shopCost = GsonUtility.getItemMap(obj.get("shopCost"));
-                val limit = obj.get("limit").getAsInt();
-
-                items.add(new BaseShopItemData(item, null, price, shopCost, limit));
-            }
-        }
-
-        val npcModule = Wada.get().getFlexibleNPCManager();
-        val npc = npcModule.npcBuilder()
-                .skinFromUrl(Utils.getPngStorageUrl("entity/other/shopskin"))
-                .name("beeswarm.npc.seller.name")
-                .location(location)
-                .onPlayerRightClick(p -> preOpen(shop, p))
-                .build();
-        npcModule.addNpc(npc);
-
-        return shop;
+//        val jsonObject = json.getAsJsonObject();
+//
+//        val name = jsonObject.get("name").getAsString();
+//        val localizedName = jsonObject.get("localizedName").getAsString();
+//        val location = beeSwarmWorldService.getLocation(name);
+//        val beesRequired = beeSwarmWorldService.getWorldData(location.getWorld()).getBeesRequired();
+//
+//        val shop = new BaseShop(name, localizedName, beesRequired);
+//
+//        if (jsonObject.has("items")) {
+//            val items = shop.getItems();
+//            for (val j : jsonObject.get("items").getAsJsonArray()) {
+//                val obj = j.getAsJsonObject();
+//                val item = obj.get("name").getAsString();
+//                val price = obj.has("price") ? jsonObject.get("price").getAsLong() : 0;
+//                val shopCost = GsonUtility.getItemMap(obj.get("shopCost"));
+//                val limit = obj.get("limit").getAsInt();
+//
+//                items.add(new BaseShopItemData(item, null, price, shopCost, limit));
+//            }
+//        }
+//
+//        val npcModule = Wada.get().getFlexibleNPCManager();
+//        val npc = npcModule.npcBuilder()
+//                .skinFromUrl(Utils.getPngStorageUrl("entity/other/shopskin"))
+//                .name("beeswarm.npc.seller.name")
+//                .location(location)
+//                .onPlayerRightClick(p -> preOpen(shop, p))
+//                .build();
+//        npcModule.addNpc(npc);
+//
+//        return shop;
+        return null;
     }
 
 }

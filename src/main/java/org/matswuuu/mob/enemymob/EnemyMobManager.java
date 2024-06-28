@@ -147,7 +147,7 @@ public class EnemyMobManager implements InitializableManager, JsonSerializer<Ene
             User user = player.getBungeePlayer();
             user.setPollen(0);
 
-            beeSwarmWorldService.teleportToSpawn(player, "start");
+//            beeSwarmWorldService.teleportToSpawn(player, beeSwarmWorldService.getBeeSwarmWorld("start"));
 
             val maxHealth = player.getAttribute(Attribute.GENERIC_MAX_HEALTH).getValue();
             player.setHealth(maxHealth);

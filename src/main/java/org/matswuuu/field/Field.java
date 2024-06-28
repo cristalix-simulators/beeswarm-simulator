@@ -1,9 +1,9 @@
 package org.matswuuu.field;
 
+import dev.matswuuu.util.AxisAlignedBB;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
-import org.matswuuu.utils.AxisAlignedBB;
 import org.matswuuu.utils.ProbabilityMap;
 
 import java.util.*;

@@ -3,6 +3,7 @@ package org.matswuuu.command.other;
 import dev.matswuuu.command.annotation.CommandHandler;
 import dev.matswuuu.command.data.CommandData;
 import dev.matswuuu.command.data.CommandListener;
+import dev.matswuuu.world.GameWorld;
 import jakarta.annotation.PostConstruct;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -26,7 +27,6 @@ import java.util.List;
 public class WorldCommand implements CommandListener {
 
     BeeSwarmWorldService beeSwarmWorldService;
-    @Qualifier("worlds")
     List<BeeSwarmWorld> worlds;
 
     @NonFinal
@@ -35,7 +35,7 @@ public class WorldCommand implements CommandListener {
     @PostConstruct
     public void init() {
         var worldNameList = worlds.stream()
-                .map(BeeSwarmWorld::getName)
+                .map(GameWorld::getName)
                 .toList();
 
         command.getArgs().add(worldNameList);

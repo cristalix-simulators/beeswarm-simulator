@@ -117,8 +117,8 @@ public class RogueViciousBeeManager implements InitializableManager {
         spike = new Spike(field, loc);
         tokenManager.add(spike, null, loc);
 
-        log.info("RogueViciousBee spawned: {}, {} {} {}", beeSwarmWorldService.getWorldData(loc.getWorld()).getWorldName(),
-                loc.getX(), loc.getY(), loc.getZ());
+//        log.info("RogueViciousBee spawned: {}, {} {} {}", beeSwarmWorldService.getWorldData(loc.getWorld()).getWorldName(),
+//                loc.getX(), loc.getY(), loc.getZ());
     }
 
     @EventHandler

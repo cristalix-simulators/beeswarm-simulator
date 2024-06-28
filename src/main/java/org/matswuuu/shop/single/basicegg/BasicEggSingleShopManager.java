@@ -109,24 +109,25 @@ public final class BasicEggSingleShopManager implements InitializableManager, Js
     @Override
     public BasicEggSingleShop deserialize(JsonElement json, Type type,
                                           JsonDeserializationContext context) {
-        val jsonObject = json.getAsJsonObject();
-
-        val name = jsonObject.get("name").getAsString();
-        val item = itemService.getItem(jsonObject.get("item").getAsString());
-        val localizedName = item.getLocalizedName();
-        val prices = GsonUtility.getGson(jsonObject.get("prices"), long[].class);
-        val location = beeSwarmWorldService.getLocation(name);
-
-        val nbt = new NBTTagCompound();
-        nbt.setString("beeswarm", name);
-
-        val itemStack = Utils.getTexturedItemStack(item.getName());
-        val itemMeta = itemStack.getItemMeta();
-        itemMeta.setDisplayName(localizedName);
-        itemStack.setItemMeta(itemMeta);
-        itemStack.addItemFlags(ItemFlag.values());
-
-        return new BasicEggSingleShop(name, localizedName, location, itemStack, prices, item);
+//        val jsonObject = json.getAsJsonObject();
+//
+//        val name = jsonObject.get("name").getAsString();
+//        val item = itemService.getItem(jsonObject.get("item").getAsString());
+//        val localizedName = item.getLocalizedName();
+//        val prices = GsonUtility.getGson(jsonObject.get("prices"), long[].class);
+//        val location = beeSwarmWorldService.getLocation(name);
+//
+//        val nbt = new NBTTagCompound();
+//        nbt.setString("beeswarm", name);
+//
+//        val itemStack = Utils.getTexturedItemStack(item.getName());
+//        val itemMeta = itemStack.getItemMeta();
+//        itemMeta.setDisplayName(localizedName);
+//        itemStack.setItemMeta(itemMeta);
+//        itemStack.addItemFlags(ItemFlag.values());
+//
+//        return new BasicEggSingleShop(name, localizedName, location, itemStack, prices, item);
+        return null;
     }
 
 }

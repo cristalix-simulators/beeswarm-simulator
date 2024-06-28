@@ -107,27 +107,28 @@ public class StarAmuletBaseShopManager implements InitializableManager, JsonDese
     @Override
     public StarAmuletSingleShop deserialize(JsonElement json, Type type,
                                             JsonDeserializationContext context) {
-        val jsonObject = json.getAsJsonObject();
-
-        val name = jsonObject.get("name").getAsString();
-        val localizedName = jsonObject.get("localizedName").getAsString();
-        val amulet = jsonObject.get("amulet").getAsString();
-        val honeyCost = jsonObject.get("honeyCost").getAsLong();
-        val giftedRequired = jsonObject.get("giftedRequired").getAsInt();
-        val location = beeSwarmWorldService.getLocation(name);
-        val world = beeSwarmWorldService.getWorldData(location.getWorld());
-
-        val nbt = new NBTTagCompound();
-        nbt.setString("beeswarm", name);
-
-        val itemStack = ItemModifier.modifier(new ItemStack(Material.CLAY_BALL))
-                .nbt(nbt)
-                .name(localizedName)
-                .addFlags(ItemFlag.values())
-                .get();
-
-        return new StarAmuletSingleShop(name, localizedName, location, itemStack, world.getBeesRequired(),
-                amulet, honeyCost, giftedRequired);
+//        val jsonObject = json.getAsJsonObject();
+//
+//        val name = jsonObject.get("name").getAsString();
+//        val localizedName = jsonObject.get("localizedName").getAsString();
+//        val amulet = jsonObject.get("amulet").getAsString();
+//        val honeyCost = jsonObject.get("honeyCost").getAsLong();
+//        val giftedRequired = jsonObject.get("giftedRequired").getAsInt();
+//        val location = beeSwarmWorldService.getLocation(name);
+//        val world = beeSwarmWorldService.getWorldData(location.getWorld());
+//
+//        val nbt = new NBTTagCompound();
+//        nbt.setString("beeswarm", name);
+//
+//        val itemStack = ItemModifier.modifier(new ItemStack(Material.CLAY_BALL))
+//                .nbt(nbt)
+//                .name(localizedName)
+//                .addFlags(ItemFlag.values())
+//                .get();
+//
+//        return new StarAmuletSingleShop(name, localizedName, location, itemStack, world.getBeesRequired(),
+//                amulet, honeyCost, giftedRequired);
+        return null;
     }
 
 }

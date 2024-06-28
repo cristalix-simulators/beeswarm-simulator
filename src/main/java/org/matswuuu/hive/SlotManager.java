@@ -59,12 +59,12 @@ public final class SlotManager implements InitializableManager {
             val pos2 = GsonUtility.getGson(obj.get("pos2"), int[].class);
             val yaw = obj.get("yaw").getAsInt();
 
-            val world = beeSwarmWorldService.getWorldData("start").getWorld();
-            val loc1 = new Location(world, pos1[0], pos1[1], pos1[2]);
-            val loc2 = new Location(world, pos2[0], pos2[1], pos2[2]);
-
-            for (val l : Utils.getVolume(loc1, loc2))
-                hiveBlocks.add(new Pair<>(l, yaw));
+//            val world = beeSwarmWorldService.getWorldData("start").getWorld();
+//            val loc1 = new Location(world, pos1[0], pos1[1], pos1[2]);
+//            val loc2 = new Location(world, pos2[0], pos2[1], pos2[2]);
+//
+//            for (val l : Utils.getVolume(loc1, loc2))
+//                hiveBlocks.add(new Pair<>(l, yaw));
         }
 
         AdvancedModTransfer.registerUserChannel("bss:slot_item_use", this::useItem);

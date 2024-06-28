@@ -31,11 +31,6 @@ public final class FieldService implements Listener {
     @PostConstruct
     public void init() {
         for (var field : fields.values()) {
-            Pair<WorldData, Box> pair = worldService.getZoneAndWorld(field.getName());
-            var worldData = pair.getFirst();
-            var world = worldData.getWorld();
-            var box = pair.getSecond();
-
             var value = field.getValue();
             ProbabilityMap<Integer> colorMap;
             if (value == 0)
@@ -55,13 +50,13 @@ public final class FieldService implements Listener {
                         .put(15, value - 2)
                         .build();
 
-            var aabb = new AxisAlignedBB(world, box).addMaxY(5);
-            var area = worldService.getVolume(world, box).stream()
+            var aabb = gameWorldService.getUniqueBoundingBox(field.getName()).addMaxY(5);
+            var area = aabb.getBlocks().stream()
                     .map(l -> new FlowerBlock(l, field.getColors().get(),
                             colorMap.get(), field.getFieldColor()))
                     .toList();
 
-            field.setWorld(worldData.getWorldName());
+            field.setWorld(gameWorldService.getGameWorld(aabb.getWorld()).getName());
             field.setAabb(aabb);
             field.setArea(area);
         }
@@ -109,7 +104,7 @@ public final class FieldService implements Listener {
         var x = (pos1.getX() + pos2.getX()) / 2;
         var z = (pos1.getZ() + pos2.getZ()) / 2;
 
-        var world = beeSwarmWorldService.getWorldData(field.getWorld()).getWorld();
+        var world = gameWorldService.getGameWorld(field.getWorld()).getWorld();
         return new Location(world, x, pos1.getY() , z);
     }
 

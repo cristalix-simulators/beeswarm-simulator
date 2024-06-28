@@ -135,19 +135,20 @@ public class ItemSingleShopManager implements InitializableManager, JsonDeserial
     @Override
     public ItemSingleShop deserialize(JsonElement json, Type type,
                                           JsonDeserializationContext context) {
-        val jsonObject = json.getAsJsonObject();
-
-        val name = jsonObject.get("name").getAsString();
-        val item = jsonObject.get("item").getAsString();
-        val amounts = GsonUtility.getGson(jsonObject.get("amounts"), int[].class);
-        val honeyCost = jsonObject.has("honeyCost") ? jsonObject.get("honeyCost").getAsLong() : 0;
-        val itemCost = GsonUtility.getItemMap(jsonObject.get("itemCost"));
-        val limit = jsonObject.get("limit").getAsInt();
-        val location = beeSwarmWorldService.getLocation(name);
-        val world = beeSwarmWorldService.getWorldData(location.getWorld());
-
-        return new ItemSingleShop(name, item, location, world.getBeesRequired(), item,
-                amounts, honeyCost, itemCost, limit);
+//        val jsonObject = json.getAsJsonObject();
+//
+//        val name = jsonObject.get("name").getAsString();
+//        val item = jsonObject.get("item").getAsString();
+//        val amounts = GsonUtility.getGson(jsonObject.get("amounts"), int[].class);
+//        val honeyCost = jsonObject.has("honeyCost") ? jsonObject.get("honeyCost").getAsLong() : 0;
+//        val itemCost = GsonUtility.getItemMap(jsonObject.get("itemCost"));
+//        val limit = jsonObject.get("limit").getAsInt();
+//        val location = beeSwarmWorldService.getLocation(name);
+//        val world = beeSwarmWorldService.getWorldData(location.getWorld());
+//
+//        return new ItemSingleShop(name, item, location, world.getBeesRequired(), item,
+//                amounts, honeyCost, itemCost, limit);
+        return null;
     }
 
 }

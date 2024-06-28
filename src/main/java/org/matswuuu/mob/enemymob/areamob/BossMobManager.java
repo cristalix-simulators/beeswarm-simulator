@@ -68,48 +68,50 @@ public final class BossMobManager implements InitializableManager, MobDeserializ
     @Override
     public BossMob deserialize(JsonElement json, Type type,
                                JsonDeserializationContext context) {
-        val jsonObject = json.getAsJsonObject();
+//        val jsonObject = json.getAsJsonObject();
+//
+//        val name = jsonObject.get("name").getAsString();
+//        val localizedName = jsonObject.get("localizedName").getAsString();
+//        val description = jsonObject.get("description").getAsString();
+//        val saveHealth = jsonObject.get("saveHealth").getAsBoolean();
+//        val health = jsonObject.get("health").getAsInt();
+//        val damage = jsonObject.get("damage").getAsInt();
+//        val speed = jsonObject.get("speed").getAsDouble();
+//        val width = jsonObject.get("width").getAsFloat();
+//        val height = jsonObject.get("height").getAsFloat();
+//        val respawnCooldown = jsonObject.get("respawnCooldown").getAsInt();
+//        val honeyReward = jsonObject.get("honeyReward").getAsInt();
+//        val battlePoints = jsonObject.get("battlePointsReward").getAsInt();
+//        val itemReward = enemyMobManager.getItemReward(jsonObject.get("itemReward"));
+//        val scale = jsonObject.get("scale").getAsDouble();
+//
+//        Pair<BeeSwarmWorld, Box> pair = beeSwarmWorldService.getZoneAndWorld(name);
+//        val world = pair.getFirst().getWorld();
+//        val box = pair.getSecond();
+//        val a = box.getA();
+//        val b = box.getB();
+//        val area = new AxisAlignedBB(world, a.getX(), a.getY(), a.getZ(), b.getX(), b.getY() + 5, b.getZ());
+//
+//        ProbabilityMap<String> amulets = null;
+//        if (jsonObject.has("amulets")) {
+//            val amuletsBuilder = new ProbabilityMap.Builder<String>();
+//            for (val j : jsonObject.get("amulets").getAsJsonArray()) {
+//                val obj = j.getAsJsonObject();
+//                val probability = obj.get("probability").getAsInt();
+//                val amulet = obj.get("name");
+//                val amuletName = amulet.isJsonNull() ? null : amulet.getAsString();
+//
+//                amuletsBuilder.put(probability, amuletName);
+//            }
+//
+//            amulets = amuletsBuilder.build();
+//        }
+//
+//        return new BossMob(name, localizedName, description, health, damage, speed,
+//                width, height, battlePoints, respawnCooldown, honeyReward, itemReward,
+//                saveHealth, area, amulets, scale);
 
-        val name = jsonObject.get("name").getAsString();
-        val localizedName = jsonObject.get("localizedName").getAsString();
-        val description = jsonObject.get("description").getAsString();
-        val saveHealth = jsonObject.get("saveHealth").getAsBoolean();
-        val health = jsonObject.get("health").getAsInt();
-        val damage = jsonObject.get("damage").getAsInt();
-        val speed = jsonObject.get("speed").getAsDouble();
-        val width = jsonObject.get("width").getAsFloat();
-        val height = jsonObject.get("height").getAsFloat();
-        val respawnCooldown = jsonObject.get("respawnCooldown").getAsInt();
-        val honeyReward = jsonObject.get("honeyReward").getAsInt();
-        val battlePoints = jsonObject.get("battlePointsReward").getAsInt();
-        val itemReward = enemyMobManager.getItemReward(jsonObject.get("itemReward"));
-        val scale = jsonObject.get("scale").getAsDouble();
-
-        Pair<BeeSwarmWorld, Box> pair = beeSwarmWorldService.getZoneAndWorld(name);
-        val world = pair.getFirst().getWorld();
-        val box = pair.getSecond();
-        val a = box.getA();
-        val b = box.getB();
-        val area = new AxisAlignedBB(world, a.getX(), a.getY(), a.getZ(), b.getX(), b.getY() + 5, b.getZ());
-
-        ProbabilityMap<String> amulets = null;
-        if (jsonObject.has("amulets")) {
-            val amuletsBuilder = new ProbabilityMap.Builder<String>();
-            for (val j : jsonObject.get("amulets").getAsJsonArray()) {
-                val obj = j.getAsJsonObject();
-                val probability = obj.get("probability").getAsInt();
-                val amulet = obj.get("name");
-                val amuletName = amulet.isJsonNull() ? null : amulet.getAsString();
-
-                amuletsBuilder.put(probability, amuletName);
-            }
-
-            amulets = amuletsBuilder.build();
-        }
-
-        return new BossMob(name, localizedName, description, health, damage, speed,
-                width, height, battlePoints, respawnCooldown, honeyReward, itemReward,
-                saveHealth, area, amulets, scale);
+        return null;
     }
 
 }

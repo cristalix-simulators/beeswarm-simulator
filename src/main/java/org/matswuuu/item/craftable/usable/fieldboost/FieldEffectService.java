@@ -31,25 +31,25 @@ public class FieldEffectService implements Manager {
     List<Field> fields;
 
     private void send(User user, FieldEffectContainer container) {
-        val name = container.getEffect().getEffectName();
-        val amount = boostItemService.getUserEffects(user).get(name).getAmount();
-        val player = user.getPlayer();
-        val playerWorld = player.getWorld();
-
-        val outData = new AdvancedModTransfer()
-                .writeString(name)
-                .writeInt(amount)
-                .writeLong(container.getStart())
-                .writeLong(container.getEnd());
-
-        for (val field : container.getFields()) {
-            outData.writeString(field.getName() + "_field");
-
-            val fieldWorld = beeSwarmWorldService.getWorldData(field.getWorld()).getWorld();
-            if (fieldWorld.equals(playerWorld)) addParticles(field, user);
-        }
-
-        outData.send("bss:add_effects", user);
+//        val name = container.getEffect().getEffectName();
+//        val amount = boostItemService.getUserEffects(user).get(name).getAmount();
+//        val player = user.getPlayer();
+//        val playerWorld = player.getWorld();
+//
+//        val outData = new AdvancedModTransfer()
+//                .writeString(name)
+//                .writeInt(amount)
+//                .writeLong(container.getStart())
+//                .writeLong(container.getEnd());
+//
+//        for (val field : container.getFields()) {
+//            outData.writeString(field.getName() + "_field");
+//
+//            val fieldWorld = beeSwarmWorldService.getWorldData(field.getWorld()).getWorld();
+//            if (fieldWorld.equals(playerWorld)) addParticles(field, user);
+//        }
+//
+//        outData.send("bss:add_effects", user);
     }
 
     public void execute(User user, List<Field> fields, FieldBoostItem fieldBoostItem) {
@@ -109,25 +109,25 @@ public class FieldEffectService implements Manager {
 
     @EventHandler
     public void onPlayerChangedWorld(PlayerChangedWorldEvent event) {
-        val player = event.getPlayer();
-        val playerWorld = beeSwarmWorldService.getWorldData(player.getWorld());
-        val playerFields = fields.stream()
-                .filter(f -> f.getWorld().equals(playerWorld.getWorldName()))
-                .toList();
-
-        User user = player.getBungeePlayer();
-        val containers = boostItemService.getUserEffects(user).values().stream()
-                .filter(e -> e instanceof FieldEffectContainer)
-                .toList();
-
-        for (val container : containers) {
-            val fieldContainer = ((FieldEffectContainer) container);
-
-            for (val field : fieldContainer.getFields()) {
-                if (playerFields.contains(field)) addParticles(field, user);
-                else removeParticles(field, user);
-            }
-        }
+//        val player = event.getPlayer();
+//        val playerWorld = beeSwarmWorldService.getWorldData(player.getWorld());
+//        val playerFields = fields.stream()
+//                .filter(f -> f.getWorld().equals(playerWorld.getWorldName()))
+//                .toList();
+//
+//        User user = player.getBungeePlayer();
+//        val containers = boostItemService.getUserEffects(user).values().stream()
+//                .filter(e -> e instanceof FieldEffectContainer)
+//                .toList();
+//
+//        for (val container : containers) {
+//            val fieldContainer = ((FieldEffectContainer) container);
+//
+//            for (val field : fieldContainer.getFields()) {
+//                if (playerFields.contains(field)) addParticles(field, user);
+//                else removeParticles(field, user);
+//            }
+//        }
     }
 
     private void addParticles(Field field, User user) {

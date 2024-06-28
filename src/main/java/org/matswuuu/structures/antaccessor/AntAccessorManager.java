@@ -29,8 +29,8 @@ public class AntAccessorManager implements StructureExecutor<AntAccessor> {
 
     @Override
     public void initialize() {
-        val location = beeSwarmWorldService.getLocation("antaccessor");
-        structureManager.createStructure(new AntAccessor(location));
+//        val location = beeSwarmWorldService.getLocation("antaccessor");
+//        structureManager.createStructure(new AntAccessor(location));
     }
 
     @Override

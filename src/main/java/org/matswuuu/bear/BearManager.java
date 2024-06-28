@@ -5,6 +5,7 @@ import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
+import dev.matswuuu.world.GameWorldService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -21,6 +22,8 @@ import org.matswuuu.world.BeeSwarmWorldService;
 import org.matswuuu.user.User;
 import ru.cristalix.wada.Wada;
 import ru.cristalix.wada.module.flexiblenpc.IFlexibleNPC;
+import ru.cristalix.wada.module.world.AbstractWorldObject;
+import ru.cristalix.wada.module.world.WorldObjectManager;
 
 import java.io.File;
 import java.lang.reflect.Type;
@@ -33,7 +36,7 @@ import java.util.function.Consumer;
 public class BearManager implements InitializableManager, JsonDeserializer<Bear> {
 
     GsonManager gsonManager;
-    BeeSwarmWorldService beeSwarmWorldService;
+    GameWorldService gameWorldService;
     QuestManager questManager;
 
     @Override
@@ -71,7 +74,7 @@ public class BearManager implements InitializableManager, JsonDeserializer<Bear>
         val npc = npcModule.npcBuilder()
                 .name(bear.getLocalizedName())
                 .skinFromUrl(Utils.getPngStorageUrl("entity/bear/" + name))
-                .location(beeSwarmWorldService.getLocation(name))
+                .location(gameWorldService.getUniquePointLocation(name))
                 .build();
         npcModule.addNpc(npc);
 

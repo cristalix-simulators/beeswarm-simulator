@@ -34,16 +34,16 @@ public class BlenderManager implements StructureExecutor<Blender> {
 
     @Override
     public void initialize() {
-        val location = beeSwarmWorldService.getLocation("blender");
-        structureManager.createStructure(new Blender(location));
-
-        craftableItems.addAll(itemService.getItems(CraftableItem.class));
-
-        AdvancedModTransfer.registerUserChannel("bss:request_blender", this::load);
-        AdvancedModTransfer.registerUserChannel("bss:urequest_blender", this::update);
-        AdvancedModTransfer.registerUserChannel("bss:blender_start", this::start);
-        AdvancedModTransfer.registerUserChannel("bss:blender_end", this::end);
-        AdvancedModTransfer.registerUserChannel("bss:blender_speed", this::speed);
+//        val location = beeSwarmWorldService.getLocation("blender");
+//        structureManager.createStructure(new Blender(location));
+//
+//        craftableItems.addAll(itemService.getItems(CraftableItem.class));
+//
+//        AdvancedModTransfer.registerUserChannel("bss:request_blender", this::load);
+//        AdvancedModTransfer.registerUserChannel("bss:urequest_blender", this::update);
+//        AdvancedModTransfer.registerUserChannel("bss:blender_start", this::start);
+//        AdvancedModTransfer.registerUserChannel("bss:blender_end", this::end);
+//        AdvancedModTransfer.registerUserChannel("bss:blender_speed", this::speed);
     }
 
     @Override

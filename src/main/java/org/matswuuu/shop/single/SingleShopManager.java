@@ -70,20 +70,20 @@ public final class SingleShopManager implements InitializableManager {
 
     @EventHandler
     public void onUserJoin(UserJoinEvent event) {
-        val outData = new AdvancedModTransfer();
-
-        for (val shop : shops.values()) {
-            val location = shop.getLocation();
-
-            outData.writeString(shop.getName())
-                    .writeString(beeSwarmWorldService.getWorldData(location.getWorld()).getWorldName())
-                    .writeDouble(location.getX())
-                    .writeDouble(location.getY())
-                    .writeDouble(location.getZ());
-        }
-
-        val user = event.getUser();
-        outData.send("bss:preload_ssshops", user);
+//        val outData = new AdvancedModTransfer();
+//
+//        for (val shop : shops.values()) {
+//            val location = shop.getLocation();
+//
+//            outData.writeString(shop.getName())
+//                    .writeString(beeSwarmWorldService.getWorldData(location.getWorld()).getWorldName())
+//                    .writeDouble(location.getX())
+//                    .writeDouble(location.getY())
+//                    .writeDouble(location.getZ());
+//        }
+//
+//        val user = event.getUser();
+//        outData.send("bss:preload_ssshops", user);
     }
 
 }

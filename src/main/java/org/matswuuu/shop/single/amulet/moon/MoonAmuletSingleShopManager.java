@@ -105,23 +105,24 @@ public class MoonAmuletSingleShopManager implements InitializableManager, JsonDe
     @Override
     public MoonAmuletSingleShop deserialize(JsonElement json, Type type,
                                             JsonDeserializationContext context) {
-        val jsonObject = json.getAsJsonObject();
-
-        val name = jsonObject.get("name").getAsString();
-        val localizedName = jsonObject.get("localizedName").getAsString();
-        val location = beeSwarmWorldService.getLocation(name);
-        val world = beeSwarmWorldService.getWorldData(location.getWorld());
-
-        val nbt = new NBTTagCompound();
-        nbt.setString("beeswarm", name);
-
-        val itemStack = ItemModifier.modifier(new ItemStack(Material.CLAY_BALL))
-                .nbt(nbt)
-                .name(localizedName)
-                .addFlags(ItemFlag.values())
-                .get();
-
-        return new MoonAmuletSingleShop(name, localizedName, location, itemStack, world.getBeesRequired());
+//        val jsonObject = json.getAsJsonObject();
+//
+//        val name = jsonObject.get("name").getAsString();
+//        val localizedName = jsonObject.get("localizedName").getAsString();
+//        val location = beeSwarmWorldService.getLocation(name);
+//        val world = beeSwarmWorldService.getWorldData(location.getWorld());
+//
+//        val nbt = new NBTTagCompound();
+//        nbt.setString("beeswarm", name);
+//
+//        val itemStack = ItemModifier.modifier(new ItemStack(Material.CLAY_BALL))
+//                .nbt(nbt)
+//                .name(localizedName)
+//                .addFlags(ItemFlag.values())
+//                .get();
+//
+//        return new MoonAmuletSingleShop(name, localizedName, location, itemStack, world.getBeesRequired());
+        return null;
     }
 
 }

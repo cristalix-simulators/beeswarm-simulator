@@ -38,31 +38,31 @@ public final class HiveManager implements InitializableManager {
 
     @Override
     public void initialize() {
-        val pair = beeSwarmWorldService.getPointAndWorld("hiveconvert");
-        val startWorld = pair.getFirst().getWorld();
-        val point = pair.getSecond();
-        val v3 = point.getV3();
-
-        val zone = QuadZone.builder()
-                .size(Integer.parseInt(point.getTag()))
-                .color(new Color("#e29eff"))
-                .location(new Location(startWorld, v3.getX(), v3.getY(), v3.getZ()).add(0.5, 0, 0.5))
-                .onCollisionStateChange((p, state) -> {
-                    User user = p.getBungeePlayer();
-
-                    if (state) userEnterZone(user);
-                    else userLeaveZone(user);
-                })
-                .build();
-        Wada.get().getZoneManager().addZone(zone);
-
-        val texture = Utils.getTexturedItemStack("default_hive_slot");
-        val gate25World = beeSwarmWorldService.getWorldData("gate_25").getWorld();
-        val entityLoc = new Location(gate25World, 0, 101, -3).toCenterLocation();
-        val entity = (ArmorStand) gate25World.spawnEntity(entityLoc, EntityType.ARMOR_STAND);
-        entity.setVisible(false);
-        entity.setHelmet(texture);
-        entity.setGravity(false);
+//        val pair = beeSwarmWorldService.getPointAndWorld("hiveconvert");
+//        val startWorld = pair.getFirst().getWorld();
+//        val point = pair.getSecond();
+//        val v3 = point.getV3();
+//
+//        val zone = QuadZone.builder()
+//                .size(Integer.parseInt(point.getTag()))
+//                .color(new Color("#e29eff"))
+//                .location(new Location(startWorld, v3.getX(), v3.getY(), v3.getZ()).add(0.5, 0, 0.5))
+//                .onCollisionStateChange((p, state) -> {
+//                    User user = p.getBungeePlayer();
+//
+//                    if (state) userEnterZone(user);
+//                    else userLeaveZone(user);
+//                })
+//                .build();
+//        Wada.get().getZoneManager().addZone(zone);
+//
+//        val texture = Utils.getTexturedItemStack("default_hive_slot");
+//        val gate25World = beeSwarmWorldService.getWorldData("gate_25").getWorld();
+//        val entityLoc = new Location(gate25World, 0, 101, -3).toCenterLocation();
+//        val entity = (ArmorStand) gate25World.spawnEntity(entityLoc, EntityType.ARMOR_STAND);
+//        entity.setVisible(false);
+//        entity.setHelmet(texture);
+//        entity.setGravity(false);
     }
 
     private void userEnterZone(User user) {
