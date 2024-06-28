@@ -13,6 +13,7 @@ import org.matswuuu.item.AbstractItem;
 import org.matswuuu.item.amulet.Amulet;
 import org.matswuuu.invoice.subscription.Subscription;
 import org.matswuuu.mob.enemymob.EnemyMob;
+import org.matswuuu.quest.QuestMap;
 import org.matswuuu.structures.blender.BlenderItem;
 import org.matswuuu.user.badge.Badge;
 import org.matswuuu.utils.Pair;
@@ -29,7 +30,7 @@ public final class User {
     Map<AbstractItem, Integer> items = new HashMap<>();
     Map<String, Long> cooldowns = new HashMap<>();
     Map<UUID, EnemyMob> mobs = new HashMap<>();
-    Map<String, Pair<Integer, Quest>> quests = new LinkedHashMap<>();
+    QuestMap quests = new QuestMap();
     Map<String, Badge> badges = new HashMap<>();
     Map<String, Subscription> subscriptions = new HashMap<>();
     Map<String, Integer> limitedItemsPurchased = new HashMap<>();

@@ -9,9 +9,9 @@ import lombok.experimental.NonFinal;
 import lombok.val;
 import org.bukkit.entity.Player;
 import org.matswuuu.bear.Bear;
-import org.matswuuu.bear.BearManager;
+import org.matswuuu.bear.BearService;
 import org.matswuuu.bear.quest.Quest;
-import org.matswuuu.bear.quest.QuestManager;
+import org.matswuuu.bear.quest.QuestService;
 import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.user.User;
@@ -24,8 +24,8 @@ import java.util.Random;
 public class PolarBearManager implements InitializableManager {
 
     GsonManager gsonManager;
-    QuestManager questManager;
-    BearManager bearManager;
+    QuestService questService;
+    BearService bearService;
 
     @NonFinal
     Bear bear;
@@ -33,7 +33,7 @@ public class PolarBearManager implements InitializableManager {
     @Override
     public void initialize() {
         bear = gsonManager.getGson("bear/other/polar.json", Bear.class);
-        bearManager.addBear(bear, this::npcClick);
+        bearService.addBear(bear, this::npcClick);
     }
 
     private Quest getQuest() {
@@ -50,11 +50,11 @@ public class PolarBearManager implements InitializableManager {
         val quest = pair == null ? null : pair.getSecond();
 
         if ((quest == null) || (quest.getState() == Quest.State.FINISHED))
-            questManager.startQuest(user, bear, getQuest());
+            questService.startQuest(user, bear, getQuest());
         else if (quest.getState() == Quest.State.COMPLETED)
-            questManager.endQuest(user, bear, quest);
+            questService.endQuest(user, bear, quest);
         else
-            questManager.showDuring(player, quest);
+            questService.showDuring(player, quest);
     }
 
 }

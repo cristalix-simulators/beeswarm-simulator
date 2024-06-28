@@ -11,9 +11,9 @@ import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.val;
 import org.bukkit.entity.Player;
-import org.matswuuu.bear.BearManager;
+import org.matswuuu.bear.BearService;
 import org.matswuuu.bear.quest.Quest;
-import org.matswuuu.bear.quest.QuestManager;
+import org.matswuuu.bear.quest.QuestService;
 import org.matswuuu.field.Field;
 import org.matswuuu.field.FieldService;
 import org.matswuuu.hive.bee.BeeService;
@@ -34,8 +34,8 @@ public class BrownBearManager implements InitializableManager, JsonDeserializer<
 
     GsonManager gsonManager;
     FieldService fieldService;
-    QuestManager questManager;
-    BearManager bearManager;
+    QuestService questService;
+    BearService bearService;
     BeeService beeService;
 
     @NonFinal
@@ -44,7 +44,7 @@ public class BrownBearManager implements InitializableManager, JsonDeserializer<
     @Override
     public void initialize() {
         bear = gsonManager.getGson("bear/other/brown.json", BrownBear.class);
-        bearManager.addBear(bear, this::npcClick);
+        bearService.addBear(bear, this::npcClick);
     }
 
     private long getAmountRequired(int questsCompleted) {
@@ -116,11 +116,11 @@ public class BrownBearManager implements InitializableManager, JsonDeserializer<
         val quest = pair == null ? null : pair.getSecond();
 
         if ((quest == null) || (quest.getState() == Quest.State.FINISHED))
-            questManager.startQuest(user, bear, getQuest(user));
+            questService.startQuest(user, bear, getQuest(user));
         else if (quest.getState() == Quest.State.COMPLETED)
-            questManager.endQuest(user, bear, quest);
+            questService.endQuest(user, bear, quest);
         else
-            questManager.showDuring(player, quest);
+            questService.showDuring(player, quest);
     }
 
     @Override
