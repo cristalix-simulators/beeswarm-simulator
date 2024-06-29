@@ -38,14 +38,14 @@ public class BearQuestMenuManager {
     }
 
     public void sendQuests(User user) {
-        for (var quest : user.getQuests().getCurrentQuests().values()) {
-            if (quest.getState() == QuestState.FINISHED) continue;
+        for (var questData : user.getQuests().getCurrentQuests().values()) {
+            if (questData.getState() == QuestState.FINISHED) continue;
 
             var outData = new AdvancedModTransfer()
-                    .writeString(quest.getName())
-                    .writeString(quest.getLocalizedName());
+                    .writeString(questData.getName())
+                    .writeString(questData.getLocalizedName());
 
-            for (var e : quest.getRequirements().entrySet()) {
+            for (var e : questData.getRequirements().entrySet()) {
                 for (var e1 : e.getValue().entrySet()) {
                     var key = getLocalizationKey(e1.getKey());
                     var value = e1.getValue();

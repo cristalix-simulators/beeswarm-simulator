@@ -3,6 +3,7 @@ package org.matswuuu.quest;
 import lombok.extern.slf4j.Slf4j;
 import org.bukkit.entity.Player;
 import org.matswuuu.bear.AbstractBear;
+import org.matswuuu.bear.BearService;
 import org.matswuuu.event.quest.UserEndQuestEvent;
 import org.matswuuu.event.quest.UserStartQuestEvent;
 import org.matswuuu.user.User;
@@ -18,21 +19,22 @@ import java.util.Map;
 public class BearQuestService {
 
     UserRepository userRepository;
+    BearService bearService;
 
-    public void startQuest(User user, AbstractBear bear, BearQuestData quest) {
+    public void startQuest(User user, AbstractBear bear, BearQuestData questData) {
         log.info("{}({}) started new quest {}",
-                user.getPlayer().getName(), user.getId(), quest.getName());
+                user.getPlayer().getName(), user.getId(), questData.getName());
 
         Wada.get().getDialogModule().dialogBuilder()
-                .title(quest.getLocalizedName())
+                .title(questData.getLocalizedName())
                 .focused(true)
                 .delayBeforeAnswer(0)
-                .addDialog("\uE09A", quest.getStart())
+                .addDialog("\uE09A", questData.getStart())
                 .build()
                 .send(user.getPlayer());
 
-        user.getQuests().putCurrentQuest(bear.getName(), quest);
-        new UserStartQuestEvent(user, quest).callEvent();
+        user.getQuests().putCurrentQuest(bear.getName(), questData);
+        new UserStartQuestEvent(user, questData).callEvent();
     }
 
     public void completeQuests(User user, QuestRequirement requirement,

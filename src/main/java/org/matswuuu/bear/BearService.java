@@ -24,6 +24,10 @@ public class BearService {
     UserService userService;
     BearQuestService questService;
 
+    public BearQuest getBearQuest(String name) {
+
+    }
+
     public void addBear(AbstractBear bear, Consumer<Player> onClick) {
         var npc = createNpc(bear);
         npc.setOnPlayerRightClick(onClick);
@@ -44,12 +48,15 @@ public class BearService {
 
     public BearQuestData getQuest(Bear bear, int index) {
         var quests = bear.getQuests();
-        return index >= quests.size() ? null : quests.get(index);
+        return index >= quests.size() ?
+                null : new BearQuestData(quests.get(index).getName());
     }
 
     public BearQuestData getQuest(Bear bear, String name) {
-        var questsNames = bear.getQuests().keySet().stream().toList();
-        var index = questsNames.indexOf(name);
+        var index = bear.getQuests().stream()
+                .map(BearQuest::getName)
+                .toList()
+                .indexOf(name);
 
         return getQuest(bear, index + 1);
     }
