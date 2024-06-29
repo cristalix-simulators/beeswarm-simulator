@@ -1,32 +1,23 @@
 package org.matswuuu.hive.bee;
 
-import com.google.gson.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import org.bukkit.scheduler.BukkitRunnable;
-import org.matswuuu.bear.quest.Quest;
 import org.matswuuu.field.FlowerBlock;
-import org.matswuuu.hive.bee.ability.AbilityService;
-import org.matswuuu.hive.bee.ability.AbstractAbility;
-import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.item.base.treat.Treat;
+import org.matswuuu.quest.QuestRequirement;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import org.matswuuu.user.UserService;
 import org.matswuuu.utils.AdvancedModTransfer;
-import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.field.FieldService;
 import org.matswuuu.user.Stats;
 import org.matswuuu.user.User;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.ApplicationContext;
-import org.springframework.context.ConfigurableApplicationContext;
-import org.springframework.core.env.Environment;
 import org.springframework.stereotype.Service;
 
-import java.lang.reflect.Type;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -71,9 +62,9 @@ public class BeeService extends BukkitRunnable {
                     .writeUUID(previousBee.getUuid())
                     .send("bss:remove_bee", user);
 
-        userService.complete(user, Quest.Requirement.DISCOVER_BEE_TYPE, Map.of("", -countUniqueBees(user)));
+        var uniqueBees = countUniqueBees(user);
         bees.put(index, bee);
-        userService.complete(user, Quest.Requirement.DISCOVER_BEE_TYPE, Map.of("", countUniqueBees(user)));
+        userService.complete(user, QuestRequirement.DISCOVER_BEE_TYPE, Map.of("", countUniqueBees(user) - uniqueBees));
 
         var name = beeType.getName();
         var texture = Utils.getProfileSkull("bee/" + bee.getBeeType().getName() + "_bee");
@@ -85,7 +76,7 @@ public class BeeService extends BukkitRunnable {
                 .send("bss:create_bee", user);
 
         log.info("{}({}) got bee {}",
-                user.getPlayer().getName(), user.getUuid(), name);
+                user.getPlayer().getName(), user.getId(), name);
 
         return bee;
     }
@@ -111,7 +102,7 @@ public class BeeService extends BukkitRunnable {
 
         if (treat.getName().equals("star_treat")) giftBee(user, bee, true);
         log.info("{}({}) fed bee {} with {}:{}",
-                user.getPlayer().getName(), user.getUuid(), beeType.getName(),
+                user.getPlayer().getName(), user.getId(), beeType.getName(),
                 treat.getName(), amount);
 
         var isFavorite = favoriteTreats.contains(treat.getName());
@@ -152,7 +143,7 @@ public class BeeService extends BukkitRunnable {
 
         if (previousLevel != currentLevel) {
             for (int i = 1; i <= currentLevel; i++)
-                userService.complete(user, Quest.Requirement.RAISE_BEE_LEVEL, Map.of(String.valueOf(i), 1L));
+                userService.complete(user, QuestRequirement.RAISE_BEE_LEVEL, Map.of(String.valueOf(i), 1L));
         }
     }
 

@@ -29,11 +29,11 @@ public class Field {
     @NonFinal
     List<FlowerBlock> area;
 
-    public Field(String name, String localizedName, String fieldColor, int beesRequired,
+    public Field(String name, String localizedName, FieldColor fieldColor, int beesRequired,
                  int value, Map<String, Integer> colors, List<String> mobs) {
         this.name = name;
         this.localizedName = localizedName;
-        this.fieldColor = FieldColor.valueOf(fieldColor);
+        this.fieldColor = fieldColor;
         this.beesRequired = beesRequired;
         this.value = value;
 

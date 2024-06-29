@@ -11,11 +11,11 @@ import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.scheduler.BukkitRunnable;
-import org.matswuuu.bear.quest.Quest;
 import org.matswuuu.event.token.UserCollectTokenEvent;
 import org.matswuuu.field.FieldService;
 import org.matswuuu.hive.bee.ability.tokenlink.TokenLink;
 import org.matswuuu.injection.Manager;
+import org.matswuuu.quest.QuestRequirement;
 import org.matswuuu.user.User;
 import org.matswuuu.user.UserService;
 import org.matswuuu.user.UserRepository;
@@ -94,11 +94,11 @@ public final class TokenManager extends BukkitRunnable implements Manager {
         val user = event.getUser();
         val token = event.getToken();
 
-        userService.complete(user, Quest.Requirement.COLLECT_ABILITY,
+        userService.complete(user, QuestRequirement.COLLECT_ABILITY,
                 Map.of(token.getName(), 1L));
 
         log.info("{}({}) collected token {}",
-                user.getPlayer().getName(), user.getUuid(), token.getName());
+                user.getPlayer().getName(), user.getId(), token.getName());
 
         active.remove(token);
         if (token instanceof PublicToken publicToken) publicToken.remove();

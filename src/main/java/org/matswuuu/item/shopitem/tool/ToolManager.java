@@ -1,8 +1,5 @@
 package org.matswuuu.item.shopitem.tool;
 
-import com.google.gson.JsonDeserializationContext;
-import com.google.gson.JsonDeserializer;
-import com.google.gson.JsonElement;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import jakarta.annotation.PostConstruct;
@@ -20,15 +17,11 @@ import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.event.item.UserEquipShopItemEvent;
 import org.matswuuu.event.user.UserQuitEvent;
-import org.matswuuu.field.Field;
 import org.matswuuu.field.FieldService;
-import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.user.*;
 import org.matswuuu.utils.AdvancedModTransfer;
-import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.annotations.RepeatingTask;
 
-import java.lang.reflect.Type;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -134,7 +127,7 @@ public class ToolManager extends BukkitRunnable implements Listener {
     @EventHandler
     public void onUserQuit(UserQuitEvent event) {
         val user = event.getUser();
-        val uuid = user.getUuid();
+        val uuid = user.getId();
 
         active.remove(uuid);
     }

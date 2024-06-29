@@ -9,6 +9,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
+import org.matswuuu.quest.BearQuestMenuManager;
+import org.matswuuu.quest.BearQuestService;
 import org.matswuuu.user.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.properties.ConfigurationProperties;
@@ -18,10 +20,10 @@ import org.springframework.stereotype.Component;
 @ConfigurationProperties("command.other.quests")
 @Data
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @__(@Autowired))
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class OpenQuestScreenCommand implements CommandListener {
 
-//    QuestManager questManager;
+    BearQuestMenuManager bearQuestMenuManager;
 
     @Setter
     @NonFinal
@@ -29,7 +31,7 @@ public class OpenQuestScreenCommand implements CommandListener {
 
     @CommandHandler
     public boolean execute(User sender) {
-//        questManager.sendQuests(sender);
+        bearQuestMenuManager.sendQuests(sender);
         return true;
     }
 

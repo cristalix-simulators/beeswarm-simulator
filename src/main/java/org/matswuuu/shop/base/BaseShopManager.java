@@ -22,12 +22,10 @@ import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.item.ItemService;
 import org.matswuuu.item.shopitem.AbstractShopItem;
-import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.world.BeeSwarmWorldService;
 import org.matswuuu.user.User;
-import ru.cristalix.wada.Wada;
 
 import java.lang.reflect.Type;
 import java.util.*;
@@ -208,7 +206,7 @@ public final class BaseShopManager implements InitializableManager, JsonDeserial
         userRepository.changeItemAmount(user, item, 1);
 
         log.info("{}({}) bought {}",
-                user.getPlayer().getName(), user.getUuid(), item.getName());
+                user.getPlayer().getName(), user.getId(), item.getName());
 
         if (item instanceof AbstractShopItem shopItem)
             new UserEquipShopItemEvent(user, shopItem).callEvent();

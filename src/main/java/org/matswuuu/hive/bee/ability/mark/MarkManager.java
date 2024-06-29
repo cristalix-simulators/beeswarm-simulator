@@ -78,7 +78,7 @@ public final class MarkManager extends BukkitRunnable implements Manager, JsonDe
         Wada.get().getZoneManager().addZone(zone);
 
         val duration = mark.getDuration() + beeService.getAverage(user) * 0.1;
-        val uuid = user.getUuid();
+        val uuid = user.getId();
         active.putIfAbsent(uuid, new HashMap<>());
         active.computeIfPresent(uuid, (_, v) -> {
             v.put(zone, System.currentTimeMillis() + duration * 1_000);
@@ -89,7 +89,7 @@ public final class MarkManager extends BukkitRunnable implements Manager, JsonDe
     @EventHandler
     public void onUserQuit(UserQuitEvent event) {
         val user = event.getUser();
-        val uuid = user.getUuid();
+        val uuid = user.getId();
         if (!active.containsKey(uuid)) return;
 
         val zoneManager = Wada.get().getZoneManager();

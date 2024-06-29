@@ -34,7 +34,7 @@ public final class BoostItemService implements Listener {
     List<BoostItem> boostItems;
 
     public Map<String, EffectContainer> getUserEffects(User user) {
-        val uuid = user.getUuid();
+        val uuid = user.getId();
         active.putIfAbsent(uuid, new LinkedHashMap<>());
 
         return active.get(uuid);
@@ -127,7 +127,7 @@ public final class BoostItemService implements Listener {
     @EventHandler
     public void onUserJoin(UserJoinEvent event) {
         val user = event.getUser();
-        val uuid = user.getUuid();
+        val uuid = user.getId();
 
         val effects = active.get(uuid);
         if (effects != null) {

@@ -128,7 +128,7 @@ public class EnemyMobManager implements InitializableManager, JsonSerializer<Ene
         val mob = event.getMob();
 
         log.info("{}({}) killed {}",
-                user.getPlayer().getName(), user.getUuid(), mob.getName());
+                user.getPlayer().getName(), user.getId(), mob.getName());
 
         new AdvancedModTransfer()
                 .writeUUID(mob.getUuid())

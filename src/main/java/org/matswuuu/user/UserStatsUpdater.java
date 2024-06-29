@@ -10,7 +10,7 @@ import org.bukkit.Statistic;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitRunnable;
-import org.matswuuu.bear.quest.Quest;
+import org.matswuuu.quest.QuestRequirement;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.annotations.RepeatingTask;
 
@@ -44,7 +44,7 @@ public final class UserStatsUpdater extends BukkitRunnable {
         val ticksPlayed = player.getStatistic(Statistic.PLAY_ONE_TICK);
         if (ticksPlayed / 20 / 60 / 60 >= 1) {
             player.setStatistic(Statistic.PLAY_ONE_TICK, 0);
-            userService.complete(user, Quest.Requirement.PLAYTIME, Map.of("", 1L));
+            userService.complete(user, QuestRequirement.PLAYTIME, Map.of("", 1L));
         }
     }
 

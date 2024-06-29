@@ -1,10 +1,5 @@
 package org.matswuuu.item.shopitem.sprinkler;
 
-import com.google.gson.JsonDeserializationContext;
-import com.google.gson.JsonDeserializer;
-import com.google.gson.JsonElement;
-import com.google.inject.Inject;
-import com.google.inject.Singleton;
 import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -18,21 +13,17 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerArmorStandManipulateEvent;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.event.user.UserQuitEvent;
-import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.user.Equipment;
-import org.matswuuu.user.badge.BadgeType;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import org.matswuuu.event.item.UserEquipShopItemEvent;
 import org.matswuuu.field.FieldService;
-import org.matswuuu.item.ItemService;
 import org.matswuuu.user.User;
 import org.matswuuu.utils.Utils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.lang.reflect.Type;
 import java.util.*;
 
 @Service
@@ -51,7 +42,7 @@ public class SprinklerService implements Listener {
     }
 
     public void place(User user) {
-        val uuid = user.getUuid();
+        val uuid = user.getId();
         val player = user.getPlayer();
         val sprinkler = (Sprinkler) user.getEquipment().get(Equipment.SPRINKLER);
 
@@ -110,7 +101,7 @@ public class SprinklerService implements Listener {
     }
 
     private void remove(Sprinkler sprinkler, SprinklerData sprinklerData, User user) {
-        val uuid = user.getUuid();
+        val uuid = user.getId();
         val sprinklers = active.get(sprinkler).get(uuid);
 
         sprinklerData.entity().remove();
@@ -123,7 +114,7 @@ public class SprinklerService implements Listener {
 
     public void removeAll(Sprinkler sprinkler, User user) {
         val map = active.get(sprinkler);
-        val uuid = user.getUuid();
+        val uuid = user.getId();
         if (!map.containsKey(uuid)) return;
 
         val list = new HashSet<>(map.get(uuid));

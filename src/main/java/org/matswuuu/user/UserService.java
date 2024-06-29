@@ -9,7 +9,6 @@ import org.bukkit.Bukkit;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
-import org.matswuuu.bear.quest.Quest;
 import org.matswuuu.event.mob.UserDefeatEnemyMobEvent;
 import org.matswuuu.event.user.UserCollectPollenEvent;
 import org.matswuuu.event.user.UserJoinEvent;
@@ -21,6 +20,7 @@ import org.matswuuu.item.InventoryItem;
 import org.matswuuu.item.ItemService;
 import org.matswuuu.item.craftable.usable.UsableItem;
 import org.matswuuu.item.craftable.usable.repeatable.RepeatableUsableItem;
+import org.matswuuu.quest.QuestRequirement;
 import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.world.BeeSwarmWorldService;
 import org.matswuuu.utils.AdvancedModTransfer;
@@ -28,8 +28,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
-
-import static org.matswuuu.bear.quest.Quest.Requirement.*;
 
 @Service
 @Slf4j
@@ -98,11 +96,11 @@ public final class UserService implements InitializableManager {
         if (mobName.contains("%"))
             mobName = mobName.substring(0, mobName.length() - 2);
 
-        complete(user, ADD_BATTLEPOINT, Map.of("", (long) battlePoints));
-        complete(user, Quest.Requirement.KILL_MOB, Map.of(mobName, 1L));
+        complete(user, QuestRequirement.ADD_BATTLEPOINT, Map.of("", (long) battlePoints));
+        complete(user, QuestRequirement.KILL_MOB, Map.of(mobName, 1L));
     }
 
-    public void complete(User user, Quest.Requirement requirement, Map<String, Long> map) {
+    public void complete(User user, QuestRequirement requirement, Map<String, Long> map) {
 //        badgeManager.complete(user, requirement, map);
 //        questManager.complete(user, requirement, map);
     }
@@ -132,26 +130,26 @@ public final class UserService implements InitializableManager {
 
         Stats colorPollen;
         Stats instantColorPollen;
-        Quest.Requirement fieldRequirementColorPollen;
-        Quest.Requirement requirementColorPollen;
+        QuestRequirement fieldRequirementColorPollen;
+        QuestRequirement requirementColorPollen;
         switch (fbColor) {
             case RED -> {
                 colorPollen = Stats.RED_POLLEN;
                 instantColorPollen = Stats.INSTANT_RED_CONVERSION;
-                fieldRequirementColorPollen = COLLECT_RED_POLLEN_FROM_FIELD;
-                requirementColorPollen = COLLECT_RED_POLLEN;
+                fieldRequirementColorPollen = QuestRequirement.COLLECT_RED_POLLEN_FROM_FIELD;
+                requirementColorPollen = QuestRequirement.COLLECT_RED_POLLEN;
             }
             case BLUE -> {
                 colorPollen = Stats.BLUE_POLLEN;
                 instantColorPollen = Stats.INSTANT_BLUE_CONVERSION;
-                fieldRequirementColorPollen = COLLECT_BLUE_POLLEN_FROM_FIELD;
-                requirementColorPollen = COLLECT_BLUE_POLLEN;
+                fieldRequirementColorPollen = QuestRequirement.COLLECT_BLUE_POLLEN_FROM_FIELD;
+                requirementColorPollen = QuestRequirement.COLLECT_BLUE_POLLEN;
             }
             case WHITE -> {
                 colorPollen = Stats.WHITE_POLLEN;
                 instantColorPollen = Stats.INSTANT_WHITE_CONVERSION;
-                fieldRequirementColorPollen = COLLECT_WHITE_POLLEN_FROM_FIELD;
-                requirementColorPollen = COLLECT_WHITE_POLLEN;
+                fieldRequirementColorPollen = QuestRequirement.COLLECT_WHITE_POLLEN_FROM_FIELD;
+                requirementColorPollen = QuestRequirement.COLLECT_WHITE_POLLEN;
             }
             default -> throw new RuntimeException();
         }
@@ -161,12 +159,12 @@ public final class UserService implements InitializableManager {
                 .count();
         if (amount < field.getBeesRequired()) {
             log.warn("{}({}) collected pollen from unreachable field",
-                    user.getPlayer().getName(), user.getUuid());
+                    user.getPlayer().getName(), user.getId());
             beeSwarmWorldService.teleportToSpawn(user, "start");
             return;
         }
 
-        val fieldBoostPercent = field.getBoostPercent().get(user.getUuid());
+        val fieldBoostPercent = field.getBoostPercent().get(user.getId());
         val percent = fieldBoostPercent == null ? 1 :
                 fieldBoostPercent.values().stream().mapToDouble(Double::doubleValue).sum() + 1;
 
@@ -183,8 +181,8 @@ public final class UserService implements InitializableManager {
 
         val fieldName = field.getName();
         complete(user, fieldRequirementColorPollen, Map.of(fieldName, pollen));
-        complete(user, COLLECT_ANY_POLLEN_FROM_FIELD, Map.of(fieldName, pollen));
-        complete(user, COLLECT_ANY_POLLEN, Map.of("", pollen));
+        complete(user, QuestRequirement.COLLECT_ANY_POLLEN_FROM_FIELD, Map.of(fieldName, pollen));
+        complete(user, QuestRequirement.COLLECT_ANY_POLLEN, Map.of("", pollen));
         complete(user, requirementColorPollen, Map.of("", pollen));
 
         if (fb.getFieldColor() == Field.FieldColor.INFINITY) {
@@ -196,8 +194,8 @@ public final class UserService implements InitializableManager {
         if (fb.getGoo() != 0) {
             honey += (long) (pollen * (0.4 + stats.get(Stats.GOO)));
 
-            complete(user, COLLECT_GOO_FROM_FIELD, Map.of(field.getName(), pollen));
-            complete(user, COLLECT_GOO, Map.of("", pollen));
+            complete(user, QuestRequirement.COLLECT_GOO_FROM_FIELD, Map.of(field.getName(), pollen));
+            complete(user, QuestRequirement.COLLECT_GOO, Map.of("", pollen));
         }
 
         var instantHoney = (long) (pollen * stats.get(Stats.INSTANT_CONVERSION));
@@ -214,10 +212,10 @@ public final class UserService implements InitializableManager {
 
         honey *= stats.get(Stats.HONEY_PER_POLLEN);
 
-        complete(user, MAKE_HONEY, Map.of("", honey));
+        complete(user, QuestRequirement.MAKE_HONEY, Map.of("", honey));
 
         log.info("{}({}) collected pollen {}, honey {}",
-                user.getPlayer().getName(), user.getUuid(), pollen, honey);
+                user.getPlayer().getName(), user.getId(), pollen, honey);
 
 //        guideManager.sendNextPath(user.getPlayer(), 2);
 

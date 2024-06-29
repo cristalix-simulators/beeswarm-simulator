@@ -11,7 +11,6 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import net.md_5.bungee.api.chat.*;
 import org.bukkit.Bukkit;
-import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.player.PlayerChangedWorldEvent;
@@ -24,21 +23,17 @@ import org.matswuuu.field.FieldService;
 import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.item.ItemService;
-import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.world.BeeSwarmWorldService;
 import org.matswuuu.user.User;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import ru.cristalix.core.i18n.I18n;
-import ru.cristalix.wada.Wada;
 import ru.cristalix.wada.module.worldtext.WorldText;
-import ru.cristalix.wada.util.Color;
 
 import java.lang.reflect.Type;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
-import java.util.stream.Collectors;
 
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -226,7 +221,7 @@ public final class SproutManager implements InitializableManager, JsonDeserializ
             for (val e : v.getActive().entrySet()) {
                 if (e.getValue().equals(field)) {
                     val collected = e.getKey().getCollected();
-                    collected.compute(user.getUuid(), (_, v1) -> (long) ((v1 == null) ? pollen : v1 + pollen));
+                    collected.compute(user.getId(), (_, v1) -> (long) ((v1 == null) ? pollen : v1 + pollen));
                     break;
                 }
             }

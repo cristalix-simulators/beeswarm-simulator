@@ -8,7 +8,6 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerChangedWorldEvent;
 import org.matswuuu.user.UserService;
 import org.matswuuu.utils.AdvancedModTransfer;
-import org.matswuuu.world.BeeSwarmWorld;
 import org.matswuuu.world.BeeSwarmWorldService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -25,10 +24,10 @@ public class PlayerChangedWorldEventListener implements Listener {
     public void onPlayerChangedWorld(PlayerChangedWorldEvent event) {
         var player = event.getPlayer();
         var playerWorld = player.getWorld();
-        var beeSwarmWorld = beeSwarmWorldService.getGameWorld(playerWorld);
+        var beeSwarmWorld = beeSwarmWorldService.getBeeSwarmWorld(playerWorld);
 
         new AdvancedModTransfer()
-                .writeString(beeSwarmWorld.getName())
+                .writeString(beeSwarmWorld.getName()    )
                 .send("bss:change_world", player);
 
         var user = userService.getUser(player);

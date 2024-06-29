@@ -62,7 +62,7 @@ public class FieldEffectService implements Manager {
         container.setAmount((int) (fieldBoostItem.getPercent() * 100));
         effects.put(effectName, container);
 
-        val uuid = user.getUuid();
+        val uuid = user.getId();
         for (val field : fields) {
             val fieldBoost = field.getBoostPercent();
             fieldBoost.putIfAbsent(uuid, new HashMap<>());
@@ -81,7 +81,7 @@ public class FieldEffectService implements Manager {
         effects.remove(effectName);
 
         val fields = fieldContainer.getFields();
-        val uuid = user.getUuid();
+        val uuid = user.getId();
         for (val field : fields) {
             val map = field.getBoostPercent().get(uuid);
             map.remove(effectName);
@@ -97,7 +97,7 @@ public class FieldEffectService implements Manager {
     @EventHandler
     public void onUserJoin(UserJoinEvent event) {
         val user = event.getUser();
-        val uuid = user.getUuid();
+        val uuid = user.getId();
 
         val effects = boostItemService.getActive().get(uuid);
         if (effects != null) {

@@ -15,7 +15,6 @@ import org.matswuuu.user.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import ru.cristalix.core.tide.ITideService;
-import ru.cristalix.core.tide.TideService;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -56,7 +55,7 @@ public class HideService implements Listener {
     @EventHandler
     public void onUserQuit(UserQuitEvent event) {
         val user = event.getUser();
-        val uuid = user.getUuid();
+        val uuid = user.getId();
 
         states.remove(uuid);
     }

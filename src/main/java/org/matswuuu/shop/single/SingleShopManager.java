@@ -63,7 +63,7 @@ public final class SingleShopManager implements InitializableManager {
         val amount = data.readInt();
 
         log.info("{}({}) bought {}:{}",
-                user.getPlayer().getName(), user.getUuid(), shop, amount);
+                user.getPlayer().getName(), user.getId(), shop, amount);
 
         new UserBuySingleItemEvent(user, shop, amount).callEvent();
     }

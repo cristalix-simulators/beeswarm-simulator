@@ -81,11 +81,11 @@ public class MongoManager implements InitializableManager {
         val uuid = player.getUniqueId();
         val document = playerDataService.requestCachedData(uuid);
 
-        val user = (document == null) || (document.keys().size() == 2) ?
-                userSerializerManager.createUser(uuid) : document.toObject(User.class);
-        player.setBungeePlayer(user);
-
-        new UserJoinEvent(user).callEvent();
+////        val user = (document == null) || (document.keys().size() == 2) ?
+////                userSerializerManager.createUser(uuid) : document.toObject(User.class);
+////        player.setBungeePlayer(user);
+//
+//        new UserJoinEvent(user).callEvent();
     }
 
     @EventHandler
@@ -111,7 +111,7 @@ public class MongoManager implements InitializableManager {
     @EventHandler(priority = EventPriority.MONITOR)
     public void onUserQuit(UserQuitEvent event) {
         val user = event.getUser();
-        val uuid = user.getUuid();
+        val uuid = user.getId();
         val document = mongoDatabase.createDocument().fromObject(user);
 
         playerDataService.updateCachedData(uuid, document);

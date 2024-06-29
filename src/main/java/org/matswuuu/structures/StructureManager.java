@@ -81,7 +81,7 @@ public class StructureManager implements InitializableManager {
         }
 
         log.info("{}({}) user pressed structure {}",
-                player.getName(), user.getUuid(), structure.getId());
+                player.getName(), user.getId(), structure.getId());
 
         val executor = executors.get(structure.getClass());
         val success = executor.execute(user, structure);

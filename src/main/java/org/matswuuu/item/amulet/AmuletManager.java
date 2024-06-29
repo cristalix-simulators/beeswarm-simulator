@@ -40,7 +40,7 @@ public final class AmuletManager implements InitializableManager {
     @Override
     public void initialize() {
         AdvancedModTransfer.registerUserChannel("bss:amulet_confirm", (u, _) -> {
-            val uuid = u.getUuid();
+            val uuid = u.getId();
             val amulet = newAmuletsCache.getIfPresent(uuid);
             if (amulet == null) return;
 
@@ -66,7 +66,7 @@ public final class AmuletManager implements InitializableManager {
     }
 
     private void confirmAmulet(Amulet previousAmulet, Amulet amulet, User user) {
-        newAmuletsCache.put(user.getUuid(), amulet);
+        newAmuletsCache.put(user.getId(), amulet);
 
         new AdvancedModTransfer()
                 .writeString(previousAmulet.getName())

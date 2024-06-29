@@ -1,9 +1,9 @@
 package org.matswuuu.command.other;
 
 import dev.matswuuu.command.annotation.CommandHandler;
+import dev.matswuuu.command.annotation.CommandRequireValidPlayer;
 import dev.matswuuu.command.data.CommandData;
 import dev.matswuuu.command.data.CommandListener;
-import dev.matswuuu.world.GameWorld;
 import jakarta.annotation.PostConstruct;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -13,7 +13,6 @@ import org.matswuuu.user.User;
 import org.matswuuu.world.BeeSwarmWorld;
 import org.matswuuu.world.BeeSwarmWorldService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
 
@@ -35,14 +34,15 @@ public class WorldCommand implements CommandListener {
     @PostConstruct
     public void init() {
         var worldNameList = worlds.stream()
-                .map(GameWorld::getName)
+                .map(BeeSwarmWorld::getName)
                 .toList();
 
         command.getArgs().add(worldNameList);
     }
 
     @CommandHandler
-    public boolean execute(User sender, String worldName) {
+    public boolean execute(@CommandRequireValidPlayer User sender,
+                           String worldName) {
         if (!beeSwarmWorldService.teleportToSpawn(sender, worldName)) {
             sender.getPlayer().sendMessage(
                     new TranslatableComponent("beeswarm.command.notenoughbees"));

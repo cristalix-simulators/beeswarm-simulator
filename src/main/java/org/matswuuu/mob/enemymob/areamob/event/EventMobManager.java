@@ -15,7 +15,6 @@ import org.matswuuu.event.mob.UserAttackEnemyMobEvent;
 import org.matswuuu.event.user.UserQuitEvent;
 import org.matswuuu.field.FieldService;
 import org.matswuuu.injection.Manager;
-import org.matswuuu.item.ItemService;
 import org.matswuuu.mob.enemymob.EnemyMobManager;
 import org.matswuuu.user.User;
 import org.matswuuu.user.UserRepository;
@@ -118,7 +117,7 @@ public class EventMobManager implements Manager {
     @EventHandler
     public void onUserQuit(UserQuitEvent event) {
         val user = event.getUser();
-        val uuid = user.getUuid();
+        val uuid = user.getId();
 
         for (val mob : enemyMobManager.getEventMobs().values())
             mob.removeActive(uuid);
@@ -128,7 +127,7 @@ public class EventMobManager implements Manager {
     public void onUserAttackEnemyMob(UserAttackEnemyMobEvent event) {
         if (!(event.getMob() instanceof EventMob mob)) return;
 
-        val uuid = event.getUser().getUuid();
+        val uuid = event.getUser().getId();
         val damage = event.getDamage();
         mob.addAttackerDamage(uuid, damage);
     }
@@ -173,7 +172,7 @@ public class EventMobManager implements Manager {
                 if (40 >= random.nextInt(100)) updateTargetLocation(mob);
 
                 for (val user : userRepository.getOnlineUsers()) {
-                    val uuid = user.getUuid();
+                    val uuid = user.getId();
                     val player = user.getPlayer();
                     val isOnArea = mob.getArea().contains(player.getLocation());
 

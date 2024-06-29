@@ -67,7 +67,7 @@ public final class JellyBeansManager implements InitializableManager, JsonDeseri
 
         for (int i = 0; i < amount; i++) {
             var bean = gsonManager.getGson(beans.get(i), Bean.class);
-            bean.setOwnerUuid(user.getUuid());
+            bean.setOwnerUuid(user.getId());
             val loc = field.getRandomFlowerBlock().getBlock().getLocation();
             bean.create(loc);
 

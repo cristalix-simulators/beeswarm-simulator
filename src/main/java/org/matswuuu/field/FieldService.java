@@ -1,6 +1,6 @@
 package org.matswuuu.field;
 
-import dev.matswuuu.world.GameWorldService;
+import dev.matswuuu.game.world.GameWorldService;
 import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;

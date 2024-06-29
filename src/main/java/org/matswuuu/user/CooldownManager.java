@@ -27,12 +27,12 @@ public final class CooldownManager implements Manager {
     }
 
     public long getNext(User user, String actionId) {
-        val map = cooldowns.get(user.getUuid());
+        val map = cooldowns.get(user.getId());
         return map == null ? 0L : map.getOrDefault(actionId, 0L);
     }
 
     public void cooldown(User user, String actionId, long cooldown, boolean shouldSave) {
-        val uuid = user.getUuid();
+        val uuid = user.getId();
         cooldowns.putIfAbsent(uuid, new HashMap<>());
 
         val next = System.currentTimeMillis() + cooldown;
@@ -48,7 +48,7 @@ public final class CooldownManager implements Manager {
     @EventHandler
     public void onUserQuit(UserQuitEvent event) {
         val user = event.getUser();
-        val uuid = user.getUuid();
+        val uuid = user.getId();
 
         cooldowns.remove(uuid);
     }

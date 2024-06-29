@@ -11,7 +11,6 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
-import org.matswuuu.bear.quest.Quest;
 import org.matswuuu.event.user.UserJoinEvent;
 import org.matswuuu.guide.GuideService;
 import org.matswuuu.injection.InitializableManager;
@@ -19,6 +18,7 @@ import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.item.base.egg.CertainEgg;
 import org.matswuuu.item.base.egg.CertainEggService;
 import org.matswuuu.item.base.jelly.Jelly;
+import org.matswuuu.quest.QuestRequirement;
 import org.matswuuu.world.BeeSwarmWorldService;
 import org.matswuuu.user.UserService;
 import org.matswuuu.user.UserRepository;
@@ -130,7 +130,7 @@ public final class SlotManager implements InitializableManager {
 
         if (item instanceof Treat treat) {
             beeService.feed(user, bee, treat, amount);
-            userService.complete(user, Quest.Requirement.FEED_TREAT_TO_BEE, Map.of(itemName, (long) amount));
+            userService.complete(user, QuestRequirement.FEED_TREAT_TO_BEE, Map.of(itemName, (long) amount));
         } else if (item instanceof Egg egg) {
             if (bee == null) eggService.hatch(egg, user, index);
             else eggService.transform(egg, user, index, bee);
@@ -172,7 +172,7 @@ public final class SlotManager implements InitializableManager {
                 }
             }
 
-            userService.complete(user, Quest.Requirement.FEED_TREAT_TO_BEE, Map.of(itemName, (long) amount));
+            userService.complete(user, QuestRequirement.FEED_TREAT_TO_BEE, Map.of(itemName, (long) amount));
         }
 
         userRepository.changeItemAmount(user, item, -amount);

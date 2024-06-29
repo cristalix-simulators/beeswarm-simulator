@@ -1,29 +1,18 @@
 package org.matswuuu.quest;
 
-import lombok.AccessLevel;
-import lombok.Getter;
-import lombok.RequiredArgsConstructor;
+import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
-import lombok.val;
 
 import java.util.HashMap;
 import java.util.Map;
 
-@Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor
-public class BearQuest implements Quest {
+@Data
+public class BearQuestData implements Quest {
 
     String name;
-    String localizedName;
-    Map<QuestRequirement, Map<String, Long>> requirements;
     Map<QuestRequirement, Map<String, Long>> completedRequirements = new HashMap<>();
-    String start;
-    String during;
-    String completion;
-    long honeyReward;
-    Map<String, Integer> itemReward;
 
     @NonFinal
     QuestState state;

@@ -1,23 +1,25 @@
 package org.matswuuu.quest;
 
 import lombok.AccessLevel;
+import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+@Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class QuestMap {
 
-    Map<String, Quest> currentQuests = new LinkedHashMap<>();
+    Map<String, BearQuestData> currentQuests = new LinkedHashMap<>();
     Map<String, Integer> completedQuests = new HashMap<>();
 
-    public void putCurrentQuest(String questName, Quest quest) {
+    public void putCurrentQuest(String questName, BearQuestData quest) {
         currentQuests.put(questName, quest);
     }
 
-    public Quest getCurrentQuest(String questName) {
+    public BearQuestData getCurrentQuest(String questName) {
         return currentQuests.get(questName);
     }
 

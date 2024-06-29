@@ -21,12 +21,9 @@ import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.MessageUtil;
-import ru.cristalix.core.CoreApi;
 import ru.cristalix.core.invoice.IInvoiceService;
 import ru.cristalix.core.invoice.Invoice;
-import ru.cristalix.core.invoice.InvoiceService;
 import ru.cristalix.core.invoice.TransactionCategory;
-import ru.cristalix.core.network.ISocketClient;
 
 import java.lang.reflect.Type;
 import java.util.*;
@@ -73,7 +70,7 @@ public final class InvoiceManager implements InitializableManager, JsonDeseriali
     }
 
     public void updateInvoiceMenu(User user) {
-        invoiceService.getBalanceData(user.getUuid()).thenAccept(balanceData -> {
+        invoiceService.getBalanceData(user.getId()).thenAccept(balanceData -> {
             val outData = new AdvancedModTransfer().writeInt(balanceData.getTotalCrystals());
 
             for (val invoiceData : invoices.values()) {
@@ -108,7 +105,7 @@ public final class InvoiceManager implements InitializableManager, JsonDeseriali
         new UserDonateEvent(user, invoiceData.name(), invoiceData.category(), amount).callEvent();
         MessageUtil.sendMessage(user, "beeswarm.success");
 
-        val uuid = user.getUuid();
+        val uuid = user.getId();
 //        invoiceService.bill(uuid, invoice).thenAccept(result -> Bukkit.getScheduler().runTask(beeSwarm, () -> {
 //            System.out.println(result.getError());
 //            System.out.println(result.getErrorMessage());
@@ -125,7 +122,7 @@ public final class InvoiceManager implements InitializableManager, JsonDeseriali
         val amount = event.getAmount();
 
         log.info("{}({}) bought {}:{}",
-                user.getPlayer().getName(), user.getUuid(), name, amount);
+                user.getPlayer().getName(), user.getId(), name, amount);
 
         switch (event.getCategory()) {
             case GAME_CURRENCY -> {

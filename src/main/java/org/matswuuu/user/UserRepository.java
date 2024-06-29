@@ -90,6 +90,11 @@ public class UserRepository implements Manager {
         changeItemAmount(user, itemService.getItem(itemName), amount);
     }
 
+    public void changeItemAmount(User user, Map<String, Integer> map) {
+        for (var e : map.entrySet())
+            changeItemAmount(user, itemService.getItem(e.getKey()), e.getValue());
+    }
+
     public void damage(User user, double damage) {
         var player = user.getPlayer();
         player.damage(damage - damage * user.getStats().get(Stats.DEFENSE));

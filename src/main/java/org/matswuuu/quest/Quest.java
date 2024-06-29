@@ -6,8 +6,6 @@ public interface Quest {
 
     String getName();
 
-    String getLocalizedName();
-
     QuestState getState();
 
     void complete(QuestRequirement requirement, Map<String, Long> map);

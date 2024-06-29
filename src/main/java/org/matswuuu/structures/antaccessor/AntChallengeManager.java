@@ -101,7 +101,7 @@ public class AntChallengeManager extends BukkitRunnable implements Initializable
     @EventHandler
     public void onUserCollectPollen(UserCollectPollenEvent event) {
         val user = event.getUser();
-        val uuid = user.getUuid();
+        val uuid = user.getId();
         val container = active.get(uuid);
         if (container == null) return;
 
@@ -132,7 +132,7 @@ public class AntChallengeManager extends BukkitRunnable implements Initializable
     }
 
     public void start(User user) {
-        active.put(user.getUuid(), new AntChallengeInfoContainer());
+        active.put(user.getId(), new AntChallengeInfoContainer());
 
         val player = user.getPlayer();
         val antField = fieldService.getField("ant");
@@ -146,7 +146,7 @@ public class AntChallengeManager extends BukkitRunnable implements Initializable
     private void end(User user) {
         new AdvancedModTransfer().send("bss:ant_time_end", user);
 
-        val container = active.remove(user.getUuid());
+        val container = active.remove(user.getId());
         beeSwarmWorldService.teleportToSpawn(user, "start");
 
         val score = container.getScore();
@@ -156,7 +156,7 @@ public class AntChallengeManager extends BukkitRunnable implements Initializable
     }
 
     private void startNewRound(User user) {
-        val container = active.get(user.getUuid());
+        val container = active.get(user.getId());
         val round = container.getRound();
         val required = container.getRequired();
 
@@ -213,12 +213,12 @@ public class AntChallengeManager extends BukkitRunnable implements Initializable
         if (!(event.getMob() instanceof Ant)) return;
 
         val user = event.getUser();
-        val container = active.get(user.getUuid());
+        val container = active.get(user.getId());
         if (container != null) container.setScore(container.getScore() + 1);
     }
 
     private void spawnLawnmower(User user) {
-        val uuid = user.getUuid();
+        val uuid = user.getId();
         val container = active.get(uuid);
         val lawnmower = gsonManager.getGson(gsonManager.getCacheJson("lawnmower").getFirst(), Lawnmower.class);
 
@@ -259,7 +259,7 @@ public class AntChallengeManager extends BukkitRunnable implements Initializable
     }
 
     private void lawnmowerArrive(User user, AdvancedModTransfer data) {
-        val uuid = user.getUuid();
+        val uuid = user.getId();
         if (!active.containsKey(uuid)) return;
 
         val container = active.get(uuid);
@@ -271,7 +271,7 @@ public class AntChallengeManager extends BukkitRunnable implements Initializable
     @EventHandler
     public void onUserQuit(UserQuitEvent event) {
         val user = event.getUser();
-        val uuid = user.getUuid();
+        val uuid = user.getId();
 
         active.remove(uuid);
     }

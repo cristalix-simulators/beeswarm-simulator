@@ -14,7 +14,7 @@ public class MessageUtil {
     private static final Map<UUID, Long> cooldown = new HashMap<>();
 
     public void sendMessage(User user, String message, Object... args) {
-        var uuid = user.getUuid();
+        var uuid = user.getId();
         var current = System.currentTimeMillis();
         if (cooldown.containsKey(uuid) && (current < cooldown.get(uuid))) return;
 

@@ -30,7 +30,7 @@ public class FieldIntersectionTask extends BukkitRunnable {
     public void run() {
         for (var user : userRepository.getOnlineUsers()) {
             var player = user.getPlayer();
-            var uuid = user.getUuid();
+            var uuid = user.getId();
             var playerLocation = player.getLocation();
 
             for (var field : fields) {

@@ -1,8 +1,10 @@
 package org.matswuuu.command.admin;
 
 import dev.matswuuu.command.annotation.CommandHandler;
+import dev.matswuuu.command.annotation.CommandRequireValidPlayer;
 import dev.matswuuu.command.data.CommandData;
 import dev.matswuuu.command.data.CommandListener;
+import dev.matswuuu.scheduler.SchedulerService;
 import dev.matswuuu.sprukkit.plugin.AbstractSpringPlugin;
 import lombok.AccessLevel;
 import lombok.Data;
@@ -29,26 +31,21 @@ import java.util.List;
 @RequiredArgsConstructor(onConstructor = @__(@Autowired))
 public class OpCommand implements CommandListener {
 
-    AbstractSpringPlugin plugin;
+    SchedulerService schedulerService;
 
     @NonFinal
     CommandData command;
 
     @CommandHandler
-    public boolean execute(CommandSender sender, Player target) {
-        if (target == null) {
-            sender.sendMessage(new TranslatableComponent("beeswarm.command.playeroffline"));
-            return true;
-        }
+    public boolean execute(CommandSender sender,
+                           @CommandRequireValidPlayer Player target) {
+        var service = IPermissionService.get();
+        service.getPermissionContext(target.getUniqueId()).thenAccept(context ->
+                schedulerService.runTask(() -> context.setPermissions(List.of("*")))
+        );
 
-//        Bukkit.getPluginManager().addPermission(new Permission());
-        target.setOp(!target.isOp());
-//        var service = IPermissionService.get();
-//        service.getPermissionContext(target.getUuid()).thenAccept(context ->
-//                Bukkit.getScheduler().runTask(plugin, () -> context.setPermissions(List.of("*")))
-//        );
+        sender.sendMessage("Successfully opped!");
 
-        sender.sendMessage("+ op");
         return true;
     }
 

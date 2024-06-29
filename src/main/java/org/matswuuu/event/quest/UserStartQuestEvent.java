@@ -5,19 +5,18 @@ import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.event.HandlerList;
 import org.matswuuu.event.UserEvent;
-import org.matswuuu.mob.enemymob.EnemyMob;
-import org.matswuuu.quest.BearQuest;
+import org.matswuuu.quest.BearQuestData;
 import org.matswuuu.user.User;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class UserStartNewQuestEvent extends UserEvent {
+public class UserStartQuestEvent extends UserEvent {
 
     public static final HandlerList handlers = new HandlerList();
 
-    BearQuest quest;
+    BearQuestData quest;
 
-    public UserStartNewQuestEvent(User user, BearQuest quest) {
+    public UserStartQuestEvent(User user, BearQuestData quest) {
         super(user);
         this.quest = quest;
     }

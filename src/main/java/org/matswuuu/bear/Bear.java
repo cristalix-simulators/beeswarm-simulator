@@ -5,15 +5,16 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 
+import java.util.List;
 import java.util.Map;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class Bear extends AbstractBear {
 
-    Map<String, JsonElement> quests;
+    List<BearQuest> quests;
 
-    public Bear(String name, String localizedName, Map<String, JsonElement> quests) {
+    public Bear(String name, String localizedName, List<BearQuest> quests) {
         super(name, localizedName);
         this.quests = quests;
     }

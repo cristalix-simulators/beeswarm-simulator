@@ -1,7 +1,5 @@
 package org.matswuuu.item.craftable.usable.repeatable;
 
-import com.google.inject.Inject;
-import com.google.inject.Singleton;
 import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -13,7 +11,6 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.event.user.UserQuitEvent;
-import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.event.item.RepeatableUsableItemActivatesEvent;
 import org.matswuuu.item.AbstractItem;
 import org.matswuuu.item.ItemService;
@@ -76,7 +73,7 @@ public class RepeatableUsableItemService extends BukkitRunnable implements Liste
     @EventHandler
     public void onUserQuit(UserQuitEvent event) {
         val user = event.getUser();
-        val uuid = user.getUuid();
+        val uuid = user.getId();
 
         active.remove(uuid);
     }

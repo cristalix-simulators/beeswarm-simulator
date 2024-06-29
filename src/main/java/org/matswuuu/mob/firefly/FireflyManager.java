@@ -18,7 +18,6 @@ import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.Utils;
-import ru.cristalix.wada.util.ModTransfer;
 
 import java.util.*;
 
@@ -91,7 +90,7 @@ public class FireflyManager implements InitializableManager {
         userRepository.changeItemAmount(user, item, amount);
 
         log.info("{}({}) collected firefly {}:{}",
-                user.getPlayer().getName(), user.getUuid(), item, amount);
+                user.getPlayer().getName(), user.getId(), item, amount);
 
         val mid = fieldService.getMid(currentField).getBlock();
         val radius = (int) Math.sqrt(currentField.getArea().size());

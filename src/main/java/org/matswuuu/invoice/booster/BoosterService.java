@@ -44,7 +44,7 @@ public class BoosterService implements Listener {
         var boosterData = boosters.get(event.getName());
 
         for (int i = 0; i < event.getAmount(); i++)
-            boosterData.getQueue().add(user.getUuid());
+            boosterData.getQueue().add(user.getId());
     }
 
     @EventHandler
@@ -54,7 +54,7 @@ public class BoosterService implements Listener {
 
         for (var boosterData : boosters.values()) {
             var pair = boosterData.getActive().get(
-                    boosterData.isGlobal() ? null : user.getUuid());
+                    boosterData.isGlobal() ? null : user.getId());
 
             if (pair != null) {
                 pair.getFirst().send(player);
