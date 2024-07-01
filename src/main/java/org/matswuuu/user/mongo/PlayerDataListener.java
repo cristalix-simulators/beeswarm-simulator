@@ -1,4 +1,4 @@
-package org.matswuuu.user.test;
+package org.matswuuu.user.mongo;
 
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -13,11 +13,7 @@ import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
-import reactor.core.publisher.Flux;
-import ru.cristalix.core.data.PlayerDataService;
-import ru.cristalix.core.data.listener.PlayerChangeConnectionStateListener;
 
-import java.time.Duration;
 import java.time.Instant;
 
 @Component

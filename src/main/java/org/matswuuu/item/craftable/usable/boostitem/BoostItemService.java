@@ -11,7 +11,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.event.user.UserJoinEvent;
 import org.matswuuu.user.UserRepository;
-import org.matswuuu.user.test.UserDataService;
+import org.matswuuu.user.mongo.UserDataService;
 import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.effect.Effect;
 import org.matswuuu.effect.EffectContainer;

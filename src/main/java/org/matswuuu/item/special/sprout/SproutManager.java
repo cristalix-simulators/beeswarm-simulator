@@ -23,7 +23,7 @@ import org.matswuuu.field.FieldService;
 import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.item.ItemService;
-import org.matswuuu.user.test.UserDataService;
+import org.matswuuu.user.mongo.UserDataService;
 import org.matswuuu.world.BeeSwarmWorldService;
 import org.matswuuu.user.data.User;
 import org.matswuuu.user.UserRepository;

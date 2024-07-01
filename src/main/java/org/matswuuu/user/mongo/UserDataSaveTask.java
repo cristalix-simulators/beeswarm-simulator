@@ -1,10 +1,9 @@
-package org.matswuuu.user.test;
+package org.matswuuu.user.mongo;
 
 import dev.matswuuu.scheduler.Scheduler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import org.bukkit.Statistic;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 

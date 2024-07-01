@@ -14,7 +14,7 @@ import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.quest.data.QuestRequirement;
 import org.matswuuu.user.data.Stats;
 import org.matswuuu.user.data.User;
-import org.matswuuu.user.test.UserDataService;
+import org.matswuuu.user.mongo.UserDataService;
 import org.matswuuu.utils.annotations.RepeatingTask;
 
 import java.util.Map;

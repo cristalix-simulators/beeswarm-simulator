@@ -15,7 +15,7 @@ import org.matswuuu.quest.data.QuestRequirement;
 import org.matswuuu.quest.data.QuestState;
 import org.matswuuu.user.data.User;
 import org.matswuuu.user.UserRepository;
-import org.matswuuu.user.test.UserDataService;
+import org.matswuuu.user.mongo.UserDataService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 

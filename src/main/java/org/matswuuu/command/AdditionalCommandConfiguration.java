@@ -5,10 +5,8 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.matswuuu.item.AbstractItem;
 import org.matswuuu.item.ItemService;
-import org.matswuuu.user.UserRepository;
 import org.matswuuu.user.data.User;
-import org.matswuuu.user.UserService;
-import org.matswuuu.user.test.UserDataService;
+import org.matswuuu.user.mongo.UserDataService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Configuration;
 

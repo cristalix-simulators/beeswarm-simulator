@@ -1,4 +1,4 @@
-package org.matswuuu.user.test;
+package org.matswuuu.user.mongo;
 
 import com.mongodb.client.model.Sorts;
 import com.mongodb.reactivestreams.client.MongoCollection;
@@ -13,13 +13,9 @@ import org.jetbrains.annotations.NotNull;
 import org.matswuuu.user.data.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.CachePut;
-import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.mongodb.core.ReactiveMongoTemplate;
-import org.springframework.stereotype.Repository;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Flux;
-import reactor.core.publisher.Mono;
-import ru.cristalix.core.data.PlayerDataService;
 
 import java.util.*;
 import java.util.concurrent.CompletableFuture;

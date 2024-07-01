@@ -9,7 +9,7 @@ import org.matswuuu.field.FlowerBlock;
 import org.matswuuu.item.base.treat.Treat;
 import org.matswuuu.quest.data.QuestRequirement;
 import org.matswuuu.user.UserRepository;
-import org.matswuuu.user.test.UserDataService;
+import org.matswuuu.user.mongo.UserDataService;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import org.matswuuu.user.UserService;
 import org.matswuuu.utils.Utils;

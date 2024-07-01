@@ -16,7 +16,7 @@ import org.matswuuu.event.shop.single.UserLoadSingleShopEvent;
 import org.matswuuu.event.shop.single.UserUpdateSingleShopEvent;
 import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.hive.SlotManager;
+import org.matswuuu.hive.slot.SlotManager;
 import org.matswuuu.shop.single.SingleShopManager;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.MessageUtil;

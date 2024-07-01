@@ -7,7 +7,7 @@ import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.event.field.UserIntersectFieldEvent;
 import org.matswuuu.field.Field;
 import org.matswuuu.user.UserRepository;
-import org.matswuuu.user.test.UserDataService;
+import org.matswuuu.user.mongo.UserDataService;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;

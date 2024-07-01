@@ -19,7 +19,7 @@ import org.matswuuu.injection.Manager;
 import org.matswuuu.mob.enemymob.EnemyMobManager;
 import org.matswuuu.user.data.User;
 import org.matswuuu.user.UserRepository;
-import org.matswuuu.user.test.UserDataService;
+import org.matswuuu.user.mongo.UserDataService;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.utils.annotations.RepeatingTask;
 

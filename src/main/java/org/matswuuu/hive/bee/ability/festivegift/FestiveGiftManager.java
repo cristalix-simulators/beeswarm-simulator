@@ -18,7 +18,7 @@ import org.matswuuu.item.AbstractItem;
 import org.matswuuu.item.ItemService;
 import org.matswuuu.user.data.User;
 import org.matswuuu.user.UserRepository;
-import org.matswuuu.user.test.UserDataService;
+import org.matswuuu.user.mongo.UserDataService;
 import org.matswuuu.utils.GsonUtility;
 import ru.cristalix.core.i18n.I18n;
 

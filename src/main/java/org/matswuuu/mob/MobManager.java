@@ -10,11 +10,9 @@ import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.event.mob.UserEnemyMobDespawnEvent;
 import org.matswuuu.event.mob.UserEnemyMobSpawnEvent;
 import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.event.mob.UserIntersectEntityBBEvent;
 import org.matswuuu.mob.enemymob.areamob.AreaMob;
 import org.matswuuu.user.data.Stats;
-import org.matswuuu.user.UserRepository;
-import org.matswuuu.user.test.UserDataService;
+import org.matswuuu.user.mongo.UserDataService;
 import org.matswuuu.utils.annotations.RepeatingTask;
 
 import java.util.Random;

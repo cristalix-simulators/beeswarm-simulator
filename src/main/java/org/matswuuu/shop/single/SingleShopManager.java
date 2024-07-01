@@ -17,11 +17,8 @@ import org.matswuuu.event.shop.single.UserLoadSingleShopEvent;
 import org.matswuuu.event.shop.single.UserUpdateSingleShopEvent;
 import org.matswuuu.event.user.UserJoinEvent;
 import org.matswuuu.hive.bee.BeeService;
-import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.user.UserRepository;
-import org.matswuuu.user.test.UserDataService;
+import org.matswuuu.user.mongo.UserDataService;
 import org.matswuuu.world.BeeSwarmWorldService;
-import org.matswuuu.user.data.User;
 
 import java.util.*;
 

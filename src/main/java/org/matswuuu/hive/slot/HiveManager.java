@@ -1,4 +1,4 @@
-package org.matswuuu.hive;
+package org.matswuuu.hive.slot;
 
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
@@ -11,8 +11,7 @@ import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.guide.GuideService;
 import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.user.UserRepository;
-import org.matswuuu.user.test.UserDataService;
+import org.matswuuu.user.mongo.UserDataService;
 import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import org.matswuuu.world.BeeSwarmWorldService;

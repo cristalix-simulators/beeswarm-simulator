@@ -40,7 +40,7 @@ public class SlotManager implements InitializableManager {
         val x = data.readDouble();
         val y = data.readDouble();
         val z = data.readDouble();
-        val yaw = data.readInt();
+        val yaw = data.readFloat();
 
         val slot = new Slot(worldName, texture, x, y, z, yaw);
 

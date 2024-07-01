@@ -28,7 +28,7 @@ import org.matswuuu.item.ItemService;
 import org.matswuuu.mob.enemymob.areamob.event.EventMob;
 import org.matswuuu.mob.enemymob.areamob.MobDeserializer;
 import org.matswuuu.user.UserRepository;
-import org.matswuuu.user.test.UserDataService;
+import org.matswuuu.user.mongo.UserDataService;
 import org.matswuuu.utils.ProbabilityMap;
 import org.matswuuu.world.BeeSwarmWorldService;
 import org.matswuuu.user.data.User;
