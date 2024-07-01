@@ -13,7 +13,7 @@ import org.matswuuu.item.craftable.usable.fieldboost.FieldEffectService;
 import org.matswuuu.structures.RequiredStructure;
 import org.matswuuu.structures.StructureExecutor;
 import org.matswuuu.structures.StructureManager;
-import org.matswuuu.user.User;
+import org.matswuuu.user.data.User;
 import org.matswuuu.world.BeeSwarmWorldService;
 
 import java.util.List;

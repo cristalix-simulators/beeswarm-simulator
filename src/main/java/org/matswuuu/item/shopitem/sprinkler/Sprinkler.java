@@ -3,10 +3,8 @@ package org.matswuuu.item.shopitem.sprinkler;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
-import org.matswuuu.user.Equipment;
-import org.matswuuu.user.badge.BadgeType;
+import org.matswuuu.badge.data.BadgeType;
 import org.matswuuu.item.shopitem.AbstractShopItem;
-import org.matswuuu.user.Stats;
 
 import java.util.*;
 

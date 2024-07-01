@@ -2,6 +2,7 @@ package org.matswuuu.mob.firefly;
 
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
+import dev.matswuuu.util.AdvancedModTransfer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -15,7 +16,6 @@ import org.matswuuu.field.Field;
 import org.matswuuu.field.FieldService;
 import org.matswuuu.item.ItemService;
 import org.matswuuu.user.UserRepository;
-import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.Utils;
 
@@ -49,7 +49,7 @@ public class FireflyManager implements InitializableManager {
     public void onDayTimeChangeEvent(DayTimeChangeEvent event) {
         if (event.isDay()) {
             fireflies.clear();
-            new AdvancedModTransfer().send("bss:remove_fireflies");
+            new AdvancedModTransfer().sendToEveryone("bss:remove_fireflies");
 
             return;
         }
@@ -73,7 +73,7 @@ public class FireflyManager implements InitializableManager {
                     .writeInt(block.getZ());
         }
 
-        outData.send("bss:spawn_fireflies");
+        outData.sendToEveryone("bss:spawn_fireflies");
     }
 
     @EventHandler

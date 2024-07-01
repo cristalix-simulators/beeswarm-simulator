@@ -1,6 +1,6 @@
 package org.matswuuu.effect;
 
-import org.matswuuu.user.Stats;
+import org.matswuuu.user.data.Stats;
 
 import java.util.EnumMap;
 import java.util.Map;

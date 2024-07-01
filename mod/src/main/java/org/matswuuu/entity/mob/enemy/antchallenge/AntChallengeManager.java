@@ -1,6 +1,5 @@
 package org.matswuuu.entity.mob.enemy.antchallenge;
 
-import dev.xdark.clientapi.math.AxisAlignedBB;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -9,7 +8,6 @@ import org.matswuuu.entity.EntityManager;
 import org.matswuuu.entity.mob.enemy.EnemyMobManager;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.utils.AdvancedModTransfer;
-import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.renderer.contexts.WorldContext;
 import ru.cristalix.enginex.util.V3;
 

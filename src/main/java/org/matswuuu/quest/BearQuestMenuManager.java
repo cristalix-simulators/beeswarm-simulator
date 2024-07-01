@@ -6,8 +6,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.matswuuu.field.FieldService;
 import org.matswuuu.item.ItemService;
-import org.matswuuu.mob.enemymob.EnemyMobManager;
-import org.matswuuu.user.User;
+import org.matswuuu.quest.data.QuestState;
+import org.matswuuu.user.data.User;
 import org.matswuuu.utils.Utils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -22,7 +22,7 @@ public class BearQuestMenuManager {
 
     ItemService itemService;
     FieldService fieldService;
-    EnemyMobManager enemyMobManager;
+//    EnemyMobManager enemyMobManager;
 
     private String getLocalizationKey(String key) {
         var item = itemService.getItem(key);
@@ -31,8 +31,8 @@ public class BearQuestMenuManager {
         var field = fieldService.getField(key);
         if (field != null) key = field.getLocalizedName();
 
-        var mobLocalizedName = enemyMobManager.getMobLocalizedName(key);
-        if (mobLocalizedName != null) key = mobLocalizedName;
+//        var mobLocalizedName = enemyMobManager.getMobLocalizedName(key);
+//        if (mobLocalizedName != null) key = mobLocalizedName;
 
         return key.toLowerCase();
     }

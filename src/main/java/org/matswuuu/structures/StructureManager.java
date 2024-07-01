@@ -10,7 +10,7 @@ import org.bukkit.entity.Player;
 import org.matswuuu.injection.GuiceInjector;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.user.CooldownManager;
-import org.matswuuu.user.User;
+import org.matswuuu.user.data.User;
 import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.utils.Utils;
 import ru.cristalix.wada.Wada;

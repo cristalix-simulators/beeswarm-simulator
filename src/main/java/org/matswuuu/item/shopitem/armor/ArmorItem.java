@@ -4,9 +4,8 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import org.matswuuu.item.PassiveAbility;
-import org.matswuuu.user.Equipment;
 import org.matswuuu.item.shopitem.AbstractShopItem;
-import org.matswuuu.user.Stats;
+import org.matswuuu.user.data.Stats;
 
 import java.util.Map;
 

@@ -2,6 +2,7 @@ package org.matswuuu.mob.enemymob.areamob.event;
 
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
+import dev.matswuuu.util.AdvancedModTransfer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -16,9 +17,9 @@ import org.matswuuu.event.user.UserQuitEvent;
 import org.matswuuu.field.FieldService;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.mob.enemymob.EnemyMobManager;
-import org.matswuuu.user.User;
+import org.matswuuu.user.data.User;
 import org.matswuuu.user.UserRepository;
-import org.matswuuu.utils.AdvancedModTransfer;
+import org.matswuuu.user.test.UserDataService;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.utils.annotations.RepeatingTask;
 
@@ -30,6 +31,7 @@ import java.util.*;
 public class EventMobManager implements Manager {
 
     UserRepository userRepository;
+    UserDataService userDataService;
     FieldService fieldService;
     EnemyMobManager enemyMobManager;
 
@@ -59,7 +61,7 @@ public class EventMobManager implements Manager {
     public int countMobHealth() {
         var health = 2_000;
 
-        for (val user : userRepository.getOnlineUsers()) {
+        for (val user : userDataService.getOnlineUsers()) {
             val bees = user.getBees();
 
             var total = 0;
@@ -171,7 +173,7 @@ public class EventMobManager implements Manager {
                 val mob = e.getValue();
                 if (40 >= random.nextInt(100)) updateTargetLocation(mob);
 
-                for (val user : userRepository.getOnlineUsers()) {
+                for (val user : userDataService.getOnlineUsers()) {
                     val uuid = user.getId();
                     val player = user.getPlayer();
                     val isOnArea = mob.getArea().contains(player.getLocation());

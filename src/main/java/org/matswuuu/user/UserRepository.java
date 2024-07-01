@@ -1,10 +1,10 @@
 package org.matswuuu.user;
 
 import com.google.inject.Inject;
+import dev.matswuuu.util.AdvancedModTransfer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.matswuuu.injection.Manager;
@@ -13,11 +13,11 @@ import org.matswuuu.item.InventoryItem;
 import org.matswuuu.item.ItemService;
 import org.matswuuu.item.craftable.usable.UsableItem;
 import org.matswuuu.item.craftable.usable.repeatable.RepeatableUsableItem;
-import org.matswuuu.utils.AdvancedModTransfer;
+import org.matswuuu.user.data.Stats;
+import org.matswuuu.user.data.User;
 import org.springframework.stereotype.Repository;
 
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 @Repository
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -25,19 +25,6 @@ import java.util.Map;
 public class UserRepository implements Manager {
 
     ItemService itemService;
-
-    public List<? extends Player> getOnlinePlayers() {
-        return Bukkit.getOnlinePlayers().stream()
-                .filter(p -> p.getBungeePlayer() != null)
-                .toList();
-    }
-
-    public List<User> getOnlineUsers() {
-        return Bukkit.getOnlinePlayers().stream()
-                .filter(p -> p.getBungeePlayer() != null)
-                .map(p -> (User) p.getBungeePlayer())
-                .toList();
-    }
 
     public void changeHoneyAmount(User user, double amount) {
         if (user != null) user.setHoney(user.getHoney() + amount);

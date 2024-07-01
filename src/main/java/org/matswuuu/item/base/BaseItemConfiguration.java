@@ -15,7 +15,6 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import ru.cristalix.core.i18n.I18n;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @Configuration

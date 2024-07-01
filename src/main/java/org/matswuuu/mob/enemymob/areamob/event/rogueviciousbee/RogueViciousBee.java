@@ -1,11 +1,11 @@
 package org.matswuuu.mob.enemymob.areamob.event.rogueviciousbee;
 
+import dev.matswuuu.util.AdvancedModTransfer;
+import dev.matswuuu.util.AxisAlignedBB;
 import lombok.val;
 import org.bukkit.Bukkit;
 import org.matswuuu.field.Field;
 import org.matswuuu.mob.enemymob.areamob.event.EventMob;
-import org.matswuuu.utils.AdvancedModTransfer;
-import org.matswuuu.utils.AxisAlignedBB;
 
 import java.util.UUID;
 

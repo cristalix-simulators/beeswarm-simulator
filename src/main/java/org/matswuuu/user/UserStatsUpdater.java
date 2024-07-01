@@ -2,6 +2,7 @@ package org.matswuuu.user;
 
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
+import dev.matswuuu.util.AdvancedModTransfer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -10,8 +11,10 @@ import org.bukkit.Statistic;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitRunnable;
-import org.matswuuu.quest.QuestRequirement;
-import org.matswuuu.utils.AdvancedModTransfer;
+import org.matswuuu.quest.data.QuestRequirement;
+import org.matswuuu.user.data.Stats;
+import org.matswuuu.user.data.User;
+import org.matswuuu.user.test.UserDataService;
 import org.matswuuu.utils.annotations.RepeatingTask;
 
 import java.util.Map;
@@ -22,7 +25,7 @@ import java.util.Map;
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
 public final class UserStatsUpdater extends BukkitRunnable {
 
-    UserRepository userRepository;
+    UserDataService userDataService;
     UserService userService;
 
     private void addPotion(User user, Stats buff, PotionEffectType type) {
@@ -44,13 +47,13 @@ public final class UserStatsUpdater extends BukkitRunnable {
         val ticksPlayed = player.getStatistic(Statistic.PLAY_ONE_TICK);
         if (ticksPlayed / 20 / 60 / 60 >= 1) {
             player.setStatistic(Statistic.PLAY_ONE_TICK, 0);
-            userService.complete(user, QuestRequirement.PLAYTIME, Map.of("", 1L));
+            userService.complete(user, QuestRequirement.PLAYTIME, Map.of("VALUE", 1L));
         }
     }
 
     @Override
     public void run() {
-        for (val user : userRepository.getOnlineUsers()) {
+        for (val user : userDataService.getOnlineUsers()) {
             addPotion(user, Stats.MOVE_SPEED, PotionEffectType.SPEED);
             addPotion(user, Stats.JUMP_POWER, PotionEffectType.JUMP);
 

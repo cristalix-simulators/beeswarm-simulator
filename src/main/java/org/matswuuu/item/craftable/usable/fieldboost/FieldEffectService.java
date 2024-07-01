@@ -1,5 +1,6 @@
 package org.matswuuu.item.craftable.usable.fieldboost;
 
+import dev.matswuuu.util.AdvancedModTransfer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.val;
@@ -9,12 +10,11 @@ import org.bukkit.event.player.PlayerChangedWorldEvent;
 import org.matswuuu.event.user.UserJoinEvent;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.item.craftable.usable.boostitem.BoostItemService;
-import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.effect.EffectContainer;
 import org.matswuuu.event.item.UserEffectEndEvent;
 import org.matswuuu.field.Field;
 import org.matswuuu.world.BeeSwarmWorldService;
-import org.matswuuu.user.User;
+import org.matswuuu.user.data.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 

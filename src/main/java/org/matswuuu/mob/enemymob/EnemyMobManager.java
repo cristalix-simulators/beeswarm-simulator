@@ -3,6 +3,9 @@ package org.matswuuu.mob.enemymob;
 import com.google.gson.*;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
+import dev.matswuuu.listener.message.MessageHandler;
+import dev.matswuuu.listener.message.MessageListener;
+import dev.matswuuu.util.AdvancedModTransfer;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
@@ -25,10 +28,10 @@ import org.matswuuu.item.ItemService;
 import org.matswuuu.mob.enemymob.areamob.event.EventMob;
 import org.matswuuu.mob.enemymob.areamob.MobDeserializer;
 import org.matswuuu.user.UserRepository;
+import org.matswuuu.user.test.UserDataService;
 import org.matswuuu.utils.ProbabilityMap;
 import org.matswuuu.world.BeeSwarmWorldService;
-import org.matswuuu.user.User;
-import org.matswuuu.utils.AdvancedModTransfer;
+import org.matswuuu.user.data.User;
 import ru.cristalix.core.GlobalSerializers;
 
 import java.lang.reflect.Type;
@@ -39,13 +42,14 @@ import java.util.*;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public class EnemyMobManager implements InitializableManager, JsonSerializer<EnemyMob>, JsonDeserializer<EnemyMob> {
+public class EnemyMobManager implements MessageListener, InitializableManager, JsonSerializer<EnemyMob>, JsonDeserializer<EnemyMob> {
 
     Map<UUID, EventMob> eventMobs = new HashMap<>();
     GuiceInjector guiceInjector;
     GsonManager gsonManager;
     BeeSwarmWorldService beeSwarmWorldService;
     UserRepository userRepository;
+    UserDataService userDataService;
     ItemService itemService;
     FieldService fieldService;
 
@@ -55,9 +59,6 @@ public class EnemyMobManager implements InitializableManager, JsonSerializer<Ene
     @Override
     public void initialize() {
         mobDeserializers = guiceInjector.getInstances(MobDeserializer.class);
-
-        AdvancedModTransfer.registerPlayerChannel("bss:mobattack_player", this::mobAttackPlayer);
-        AdvancedModTransfer.registerUserChannel("bss:rem_target_mob", this::removeTargetMob);
     }
 
     public String getMobLocalizedName(String name) {
@@ -94,13 +95,16 @@ public class EnemyMobManager implements InitializableManager, JsonSerializer<Ene
         user.getTargetMobs().remove(mob);
     }
 
-    private void removeTargetMob(User user, AdvancedModTransfer data) {
+    @MessageHandler(channel = "bss:rem_target_mob")
+    private void removeTargetMob(Player player, AdvancedModTransfer data) {
+        var user = userDataService.getUser(player);
         val mobUuid = data.readUUID();
         val mob = user.getMobs().get(mobUuid);
 
         removeTargetMob(user, mob);
     }
 
+    @MessageHandler(channel = "bss:mobattack_player")
     private void mobAttackPlayer(Player player, AdvancedModTransfer data) {
         User user = player.getBungeePlayer();
         val uuid = data.readUUID();
@@ -146,6 +150,7 @@ public class EnemyMobManager implements InitializableManager, JsonSerializer<Ene
 
             User user = player.getBungeePlayer();
             user.setPollen(0);
+
 
 //            beeSwarmWorldService.teleportToSpawn(player, beeSwarmWorldService.getBeeSwarmWorld("start"));
 

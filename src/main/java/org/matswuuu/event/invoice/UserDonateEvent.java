@@ -5,7 +5,7 @@ import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.event.HandlerList;
 import org.matswuuu.event.UserEvent;
-import org.matswuuu.user.User;
+import org.matswuuu.user.data.User;
 import ru.cristalix.core.invoice.TransactionCategory;
 
 @Getter

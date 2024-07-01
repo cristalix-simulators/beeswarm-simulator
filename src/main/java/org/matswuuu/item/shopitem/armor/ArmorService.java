@@ -1,10 +1,6 @@
 package org.matswuuu.item.shopitem.armor;
 
-import com.google.gson.JsonDeserializationContext;
-import com.google.gson.JsonDeserializer;
-import com.google.gson.JsonElement;
-import com.google.inject.Inject;
-import com.google.inject.Singleton;
+import dev.matswuuu.util.AdvancedModTransfer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -13,19 +9,13 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.matswuuu.event.user.UserEquipPassiveAbilityEvent;
 import org.matswuuu.event.user.UserRemovePassiveAbilityEvent;
-import org.matswuuu.injection.Manager;
-import org.matswuuu.user.Equipment;
 import org.matswuuu.event.item.UserEquipShopItemEvent;
 import org.matswuuu.item.shopitem.AbstractShopItem;
-import org.matswuuu.user.User;
+import org.matswuuu.user.data.User;
 import org.matswuuu.user.UserRepository;
-import org.matswuuu.utils.AdvancedModTransfer;
-import org.matswuuu.utils.GsonUtility;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import ru.cristalix.core.i18n.I18n;
-
-import java.lang.reflect.Type;
 
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

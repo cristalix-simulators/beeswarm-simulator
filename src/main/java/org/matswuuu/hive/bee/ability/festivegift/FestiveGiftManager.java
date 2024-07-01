@@ -16,8 +16,9 @@ import org.matswuuu.event.token.UserCollectTokenEvent;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.item.AbstractItem;
 import org.matswuuu.item.ItemService;
-import org.matswuuu.user.User;
+import org.matswuuu.user.data.User;
 import org.matswuuu.user.UserRepository;
+import org.matswuuu.user.test.UserDataService;
 import org.matswuuu.utils.GsonUtility;
 import ru.cristalix.core.i18n.I18n;
 
@@ -29,6 +30,7 @@ import java.util.*;
 public class FestiveGiftManager implements Manager, JsonDeserializer<FestiveGift> {
 
     UserRepository userRepository;
+    UserDataService userDataService;
     ItemService itemService;
 
     @EventHandler
@@ -41,7 +43,7 @@ public class FestiveGiftManager implements Manager, JsonDeserializer<FestiveGift
         player.sendMessage(component);
 
         val userName = player.getName();
-        val onlineUsers = new ArrayList<>(userRepository.getOnlineUsers());
+        val onlineUsers = new ArrayList<>(userDataService.getOnlineUsers());
         Collections.shuffle(onlineUsers);
         for (int i = 0; i < festiveGift.getPlayers(); i++) {
             val u = onlineUsers.get(i);

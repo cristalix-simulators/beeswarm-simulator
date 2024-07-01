@@ -1,5 +1,6 @@
 package org.matswuuu.item.craftable.usable.boostitem;
 
+import dev.matswuuu.util.AdvancedModTransfer;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
@@ -10,13 +11,13 @@ import org.bukkit.event.Listener;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.event.user.UserJoinEvent;
 import org.matswuuu.user.UserRepository;
-import org.matswuuu.utils.AdvancedModTransfer;
+import org.matswuuu.user.test.UserDataService;
 import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.effect.Effect;
 import org.matswuuu.effect.EffectContainer;
 import org.matswuuu.event.item.UserActivateUsableItemEvent;
 import org.matswuuu.event.item.UserEffectEndEvent;
-import org.matswuuu.user.User;
+import org.matswuuu.user.data.User;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -31,6 +32,7 @@ public final class BoostItemService implements Listener {
     @Getter
     Map<UUID, Map<String, EffectContainer>> active = new HashMap<>();
     UserRepository userRepository;
+    UserDataService userDataService;
     List<BoostItem> boostItems;
 
     public Map<String, EffectContainer> getUserEffects(User user) {
@@ -144,7 +146,7 @@ public final class BoostItemService implements Listener {
         public void run() {
             val current = System.currentTimeMillis();
 
-            for (val user : userRepository.getOnlineUsers()) {
+            for (val user : userDataService.getOnlineUsers()) {
                 for (val container : Set.copyOf(getUserEffects(user).values())) {
                     val effect = container.getEffect();
 

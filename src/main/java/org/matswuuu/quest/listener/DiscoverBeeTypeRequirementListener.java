@@ -6,8 +6,7 @@ import lombok.experimental.FieldDefaults;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.matswuuu.event.quest.UserStartQuestEvent;
-import org.matswuuu.quest.BearQuestService;
-import org.matswuuu.quest.QuestRequirement;
+import org.matswuuu.quest.data.QuestRequirement;
 import org.matswuuu.user.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -35,7 +34,7 @@ public class DiscoverBeeTypeRequirementListener implements Listener {
                 .collect(Collectors.toSet())
                 .size();
 
-        userService.complete(user, QuestRequirement.DISCOVER_BEE_TYPE, Map.of("", (long) uniqueTypesAmount));
+        userService.complete(user, QuestRequirement.DISCOVER_BEE_TYPE, Map.of("VALUE", (long) uniqueTypesAmount));
     }
 
 }

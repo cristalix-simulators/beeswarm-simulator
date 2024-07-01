@@ -1,4 +1,4 @@
-package org.matswuuu.user;
+package org.matswuuu.user.data;
 
 import lombok.*;
 import lombok.experimental.FieldDefaults;

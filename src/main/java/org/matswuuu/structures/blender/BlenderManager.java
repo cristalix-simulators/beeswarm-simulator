@@ -2,6 +2,7 @@ package org.matswuuu.structures.blender;
 
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
+import dev.matswuuu.util.AdvancedModTransfer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -12,10 +13,9 @@ import org.matswuuu.structures.StructureManager;
 import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.world.BeeSwarmWorldService;
 import org.matswuuu.user.UserRepository;
-import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.item.ItemService;
 import org.matswuuu.item.craftable.CraftableItem;
-import org.matswuuu.user.User;
+import org.matswuuu.user.data.User;
 
 import java.util.ArrayList;
 import java.util.List;

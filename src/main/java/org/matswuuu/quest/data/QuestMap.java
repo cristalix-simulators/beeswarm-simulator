@@ -1,4 +1,4 @@
-package org.matswuuu.quest;
+package org.matswuuu.quest.data;
 
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -24,7 +24,8 @@ public class QuestMap {
     }
 
     public int getCompletedQuestsAmount(String bearName) {
-        return completedQuests.get(bearName);
+        var amount = completedQuests.get(bearName);
+        return amount == null ? 1 : amount;
     }
 
     public void raiseCompletedQuestAmount(String bearName) {

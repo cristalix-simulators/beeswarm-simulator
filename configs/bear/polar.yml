@@ -1,0 +1,261 @@
+bear:
+  polar:
+    bear:
+      name: polarbear
+      localizedName: beeswarm.npc.polarbear.name
+      quests:
+        - name: spookyStew
+          localizedName: beeswarm.quest.polar.localizedname
+          start: beeswarm.quest.polar.start
+          during: beeswarm.quest.polar.during
+          completion: beeswarm.quest.polar.completion
+          honeyReward: 125000
+          itemReward:
+            treat: 10
+            ticket: 1
+          requirements:
+            COLLECT_ANY_POLLEN_FROM_FIELD:
+              spider: 90000
+              mushroom: 65000
+            KILL_MOB:
+              spider: 2
+              werewolf: 1
+        - name: scorpionSalad
+          localizedName: beeswarm.quest.polar.localizedname
+          start: beeswarm.quest.polar.start
+          during: beeswarm.quest.polar.during
+          completion: beeswarm.quest.polar.completion
+          honeyReward: 160000
+          itemReward:
+            treat: 10
+            ticket: 1
+          requirements:
+            COLLECT_ANY_POLLEN_FROM_FIELD:
+              rose: 300000
+            KILL_MOB:
+              scorpion: 12
+        - name: strawberrySkewers
+          localizedName: beeswarm.quest.polar.localizedname
+          start: beeswarm.quest.polar.start
+          during: beeswarm.quest.polar.during
+          completion: beeswarm.quest.polar.completion
+          honeyReward: 132000
+          itemReward:
+            treat: 10
+            ticket: 1
+          requirements:
+            COLLECT_ANY_POLLEN_FROM_FIELD:
+              strawberry: 120000
+              bamboo: 90000
+            KILL_MOB:
+              scorpion: 8
+        - name: trailMix
+          localizedName: beeswarm.quest.polar.localizedname
+          start: beeswarm.quest.polar.start
+          during: beeswarm.quest.polar.during
+          completion: beeswarm.quest.polar.completion
+          honeyReward: 120000
+          itemReward:
+            treat: 10
+          requirements:
+            COLLECT_ANY_POLLEN_FROM_FIELD:
+              sunflower: 50000
+              pineapple: 160000
+        - name: pumpkinPie
+          localizedName: beeswarm.quest.polar.localizedname
+          start: beeswarm.quest.polar.start
+          during: beeswarm.quest.polar.during
+          completion: beeswarm.quest.polar.completion
+          honeyReward: 132000
+          itemReward:
+            treat: 10
+          requirements:
+            COLLECT_ANY_POLLEN_FROM_FIELD:
+              sunflower: 60000
+              pumpkin: 150000
+            KILL_MOB:
+              mantis: 8
+        - name: beetleBrew
+          localizedName: beeswarm.quest.polar.localizedname
+          start: beeswarm.quest.polar.start
+          during: beeswarm.quest.polar.during
+          completion: beeswarm.quest.polar.completion
+          honeyReward: 155000
+          itemReward:
+            treat: 10
+          requirements:
+            COLLECT_ANY_POLLEN_FROM_FIELD:
+              dandelion: 40000
+              pineapple: 140000
+            KILL_MOB:
+              ladybug: 8
+              rhino_beetle: 8
+        - name: aromaticPie
+          localizedName: beeswarm.quest.polar.localizedname
+          start: beeswarm.quest.polar.start
+          during: beeswarm.quest.polar.during
+          completion: beeswarm.quest.polar.completion
+          honeyReward: 163000
+          itemReward:
+            treat: 10
+          requirements:
+            COLLECT_ANY_POLLEN_FROM_FIELD:
+              rose: 120000
+              pinetree: 120000
+            KILL_MOB:
+              ladybug: 6
+              mantis: 6
+        - name: spicedKebab
+          localizedName: beeswarm.quest.polar.localizedname
+          start: beeswarm.quest.polar.start
+          during: beeswarm.quest.polar.during
+          completion: beeswarm.quest.polar.completion
+          honeyReward: 150000
+          itemReward:
+            treat: 10
+            ticket: 1
+          requirements:
+            COLLECT_ANY_POLLEN_FROM_FIELD:
+              clover: 50000
+              bamboo: 120000
+            KILL_MOB:
+              werewolf: 2
+        - name: candiedBeetles
+          localizedName: beeswarm.quest.polar.localizedname
+          start: beeswarm.quest.polar.start
+          during: beeswarm.quest.polar.during
+          completion: beeswarm.quest.polar.completion
+          honeyReward: 150000
+          itemReward:
+            treat: 10
+          requirements:
+            COLLECT_ANY_POLLEN_FROM_FIELD:
+              blueflower: 25000
+              strawberry: 150000
+            KILL_MOB:
+              rhino_beetle: 16
+        - name: mantisMeatballs
+          localizedName: beeswarm.quest.polar.localizedname
+          start: beeswarm.quest.polar.start
+          during: beeswarm.quest.polar.during
+          completion: beeswarm.quest.polar.completion
+          honeyReward: 160000
+          itemReward:
+            treat: 10
+          requirements:
+            COLLECT_ANY_POLLEN_FROM_FIELD:
+              pinetree: 300000
+            KILL_MOB:
+              mantis: 12
+        - name: spiderPotPie
+          localizedName: beeswarm.quest.polar.localizedname
+          start: beeswarm.quest.polar.start
+          during: beeswarm.quest.polar.during
+          completion: beeswarm.quest.polar.completion
+          honeyReward: 100000
+          itemReward:
+            treat: 10
+            ticket: 1
+          requirements:
+            COLLECT_ANY_POLLEN_FROM_FIELD:
+              mushroom: 160000
+            KILL_MOB:
+              spider: 3
+        - name: exoticSalad
+          localizedName: beeswarm.quest.polar.localizedname
+          start: beeswarm.quest.polar.start
+          during: beeswarm.quest.polar.during
+          completion: beeswarm.quest.polar.completion
+          honeyReward: 135000
+          itemReward:
+            treat: 10
+          requirements:
+            COLLECT_ANY_POLLEN_FROM_FIELD:
+              clover: 40000
+              blueflower: 40000
+              rose: 60000
+              cactus: 80000
+        - name: highProteinBugBar
+          localizedName: beeswarm.quest.polar.localizedname
+          start: beeswarm.quest.polar.start
+          during: beeswarm.quest.polar.during
+          completion: beeswarm.quest.polar.completion
+          honeyReward: 230000
+          itemReward:
+            treat: 10
+          requirements:
+            COLLECT_ANY_POLLEN_FROM_FIELD:
+              sunflower: 180000
+            KILL_MOB:
+              spider: 1
+              mantis: 4
+              scorpion: 4
+        - name: teriyakiJerky
+          localizedName: beeswarm.quest.polar.localizedname
+          start: beeswarm.quest.polar.start
+          during: beeswarm.quest.polar.during
+          completion: beeswarm.quest.polar.completion
+          honeyReward: 190000
+          itemReward:
+            treat: 10
+          requirements:
+            COLLECT_ANY_POLLEN_FROM_FIELD:
+              spider: 80000
+              pineapple: 110000
+            KILL_MOB:
+              werewolf: 1
+        - name: thickSmoothie
+          localizedName: beeswarm.quest.polar.localizedname
+          start: beeswarm.quest.polar.start
+          during: beeswarm.quest.polar.during
+          completion: beeswarm.quest.polar.completion
+          honeyReward: 85000
+          itemReward:
+            treat: 10
+          requirements:
+            COLLECT_ANY_POLLEN_FROM_FIELD:
+              strawberry: 85000
+              pumpkin: 85000
+        - name: ladybugPoppers
+          localizedName: beeswarm.quest.polar.localizedname
+          start: beeswarm.quest.polar.start
+          during: beeswarm.quest.polar.during
+          completion: beeswarm.quest.polar.completion
+          honeyReward: 182000
+          itemReward:
+            treat: 10
+            ticket: 1
+          requirements:
+            COLLECT_ANY_POLLEN_FROM_FIELD:
+              blueflower: 220000
+            KILL_MOB:
+              ladybug: 30
+        - name: extremeStirFry
+          localizedName: beeswarm.quest.polar.localizedname
+          start: beeswarm.quest.polar.start
+          during: beeswarm.quest.polar.during
+          completion: beeswarm.quest.polar.completion
+          honeyReward: 260000
+          itemReward:
+            treat: 10
+            ticket: 2
+          requirements:
+            COLLECT_ANY_POLLEN_FROM_FIELD:
+              dandelion: 80000
+              bamboo: 16000
+              cactus: 220000
+            KILL_MOB:
+              spider: 2
+              scorpion: 6
+              werewolf: 2
+        - name: pricklyPears
+          localizedName: beeswarm.quest.polar.localizedname
+          start: beeswarm.quest.polar.start
+          during: beeswarm.quest.polar.during
+          completion: beeswarm.quest.polar.completion
+          honeyReward: 155000
+          itemReward:
+            treat: 10
+          requirements:
+            COLLECT_ANY_POLLEN_FROM_FIELD:
+              cactus: 430000

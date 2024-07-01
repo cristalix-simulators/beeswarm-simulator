@@ -1,0 +1,30 @@
+package org.matswuuu.user.test;
+
+import dev.matswuuu.scheduler.Scheduler;
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
+import org.bukkit.Statistic;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+
+import java.time.Instant;
+
+@Scheduler(period = 5 * 60 * 20)
+@Component
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
+public class UserDataSaveTask implements Runnable {
+
+    UserDataService userDataService;
+
+    @Override
+    public void run() {
+        var users = userDataService.getOnlineUsers();
+        for (var user : users)
+            user.setTimeout(Instant.now().toEpochMilli());
+
+        userDataService.saveAll(users);
+    }
+
+}

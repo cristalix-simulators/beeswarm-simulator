@@ -2,7 +2,7 @@ package org.matswuuu.event.shop.single;
 
 import org.bukkit.event.HandlerList;
 import org.matswuuu.shop.single.AbstractSingleShop;
-import org.matswuuu.user.User;
+import org.matswuuu.user.data.User;
 
 public class UserUpdateSingleShopEvent extends SingleShopEvent {
 

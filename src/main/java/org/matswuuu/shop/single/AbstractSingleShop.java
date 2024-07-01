@@ -4,7 +4,6 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.Location;
-import org.bukkit.inventory.ItemStack;
 import org.matswuuu.shop.AbstractShop;
 
 @Getter

@@ -3,8 +3,6 @@ package org.matswuuu.quest;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import lombok.var;
-import org.checkerframework.checker.units.qual.C;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.Utils;

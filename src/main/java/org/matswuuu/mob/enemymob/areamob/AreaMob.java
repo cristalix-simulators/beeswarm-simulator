@@ -1,10 +1,10 @@
 package org.matswuuu.mob.enemymob.areamob;
 
+import dev.matswuuu.util.AxisAlignedBB;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import org.matswuuu.mob.enemymob.EnemyMob;
-import org.matswuuu.utils.AxisAlignedBB;
 import org.matswuuu.utils.ProbabilityMap;
 
 @Getter

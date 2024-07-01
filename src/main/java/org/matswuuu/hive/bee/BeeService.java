@@ -1,20 +1,21 @@
 package org.matswuuu.hive.bee;
 
+import dev.matswuuu.util.AdvancedModTransfer;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.field.FlowerBlock;
 import org.matswuuu.item.base.treat.Treat;
-import org.matswuuu.quest.QuestRequirement;
+import org.matswuuu.quest.data.QuestRequirement;
 import org.matswuuu.user.UserRepository;
+import org.matswuuu.user.test.UserDataService;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import org.matswuuu.user.UserService;
-import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.field.FieldService;
-import org.matswuuu.user.Stats;
-import org.matswuuu.user.User;
+import org.matswuuu.user.data.Stats;
+import org.matswuuu.user.data.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -29,6 +30,7 @@ import java.util.stream.Collectors;
 public class BeeService extends BukkitRunnable {
 
     UserRepository userRepository;
+    UserDataService userDataService;
     UserService userService;
     FieldService fieldService;
     TreeMap<Long, Integer> bondPerLevel;
@@ -36,7 +38,7 @@ public class BeeService extends BukkitRunnable {
     @Override
     public void run() {
         var random = new Random();
-        for (var user : userRepository.getOnlineUsers()) {
+        for (var user : userDataService.getOnlineUsers()) {
             var field = fieldService.getField(user);
             if (field == null) continue;
 
@@ -64,7 +66,7 @@ public class BeeService extends BukkitRunnable {
 
         var uniqueBees = countUniqueBees(user);
         bees.put(index, bee);
-        userService.complete(user, QuestRequirement.DISCOVER_BEE_TYPE, Map.of("", countUniqueBees(user) - uniqueBees));
+        userService.complete(user, QuestRequirement.DISCOVER_BEE_TYPE, Map.of("VALUE", countUniqueBees(user) - uniqueBees));
 
         var name = beeType.getName();
         var texture = Utils.getProfileSkull("bee/" + bee.getBeeType().getName() + "_bee");
@@ -143,6 +145,7 @@ public class BeeService extends BukkitRunnable {
 
         if (previousLevel != currentLevel) {
             for (int i = 1; i <= currentLevel; i++)
+                // todo: b
                 userService.complete(user, QuestRequirement.RAISE_BEE_LEVEL, Map.of(String.valueOf(i), 1L));
         }
     }

@@ -1,5 +1,6 @@
 package org.matswuuu.mob.enemymob.areamob.event;
 
+import dev.matswuuu.util.AxisAlignedBB;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
@@ -10,7 +11,6 @@ import org.bukkit.entity.Player;
 import org.matswuuu.field.Field;
 import org.matswuuu.field.FlowerBlock;
 import org.matswuuu.mob.enemymob.areamob.AreaMob;
-import org.matswuuu.utils.AxisAlignedBB;
 
 import java.util.*;
 

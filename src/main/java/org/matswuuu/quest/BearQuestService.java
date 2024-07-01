@@ -1,14 +1,20 @@
 package org.matswuuu.quest;
 
+import dev.matswuuu.util.AdvancedModTransfer;
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import org.bukkit.entity.Player;
 import org.matswuuu.bear.AbstractBear;
-import org.matswuuu.bear.BearService;
 import org.matswuuu.event.quest.UserEndQuestEvent;
 import org.matswuuu.event.quest.UserStartQuestEvent;
-import org.matswuuu.user.User;
+import org.matswuuu.quest.data.BearQuestData;
+import org.matswuuu.quest.data.QuestRequirement;
+import org.matswuuu.quest.data.QuestState;
+import org.matswuuu.user.data.User;
 import org.matswuuu.user.UserRepository;
-import org.matswuuu.utils.AdvancedModTransfer;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import ru.cristalix.wada.Wada;
 
@@ -16,10 +22,11 @@ import java.util.Map;
 
 @Service
 @Slf4j
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class BearQuestService {
 
     UserRepository userRepository;
-    BearService bearService;
 
     public void startQuest(User user, AbstractBear bear, BearQuestData questData) {
         log.info("{}({}) started new quest {}",

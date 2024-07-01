@@ -4,9 +4,7 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import org.matswuuu.field.Field;
-import org.matswuuu.user.Equipment;
 import org.matswuuu.item.shopitem.AbstractShopItem;
-import org.matswuuu.user.Stats;
 
 
 import java.util.*;

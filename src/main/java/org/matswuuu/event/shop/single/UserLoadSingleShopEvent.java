@@ -5,7 +5,7 @@ import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.event.HandlerList;
 import org.matswuuu.shop.single.AbstractSingleShop;
-import org.matswuuu.user.User;
+import org.matswuuu.user.data.User;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

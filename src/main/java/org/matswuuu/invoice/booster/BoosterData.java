@@ -3,7 +3,7 @@ package org.matswuuu.invoice.booster;
 import lombok.AccessLevel;
 import lombok.Data;
 import lombok.experimental.FieldDefaults;
-import org.matswuuu.user.Stats;
+import org.matswuuu.user.data.Stats;
 import org.matswuuu.utils.Pair;
 import ru.cristalix.wada.module.booster.Booster;
 

@@ -5,7 +5,7 @@ import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import org.matswuuu.field.Field;
 import org.matswuuu.hive.bee.ability.AbstractBoostAbility;
-import org.matswuuu.user.Stats;
+import org.matswuuu.user.data.Stats;
 import org.matswuuu.utils.annotations.JsonCache;
 
 import java.util.Map;

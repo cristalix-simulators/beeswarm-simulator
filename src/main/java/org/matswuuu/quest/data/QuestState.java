@@ -1,4 +1,4 @@
-package org.matswuuu.quest;
+package org.matswuuu.quest.data;
 
 public enum QuestState {
     IN_PROGRESS,

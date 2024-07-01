@@ -1,4 +1,4 @@
-package org.matswuuu.user.badge;
+package org.matswuuu.badge.data;
 
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;

@@ -6,7 +6,6 @@ import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.val;
 import org.matswuuu.utils.Utils;
-import ru.cristalix.enginex.element.CarvedRectangle;
 import ru.cristalix.enginex.element.Container;
 import ru.cristalix.enginex.element.ProgressBar;
 import ru.cristalix.enginex.element.Text;

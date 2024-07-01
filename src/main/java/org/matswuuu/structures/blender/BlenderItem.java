@@ -37,35 +37,4 @@ public class BlenderItem {
         return getTimeCompleted() >= amount * 1_000 * 60 * 5L;
     }
 
-    @GsonSerializer
-    public static class Serializer implements JsonSerializer<BlenderItem>, JsonDeserializer<BlenderItem> {
-
-        @Override
-        public JsonElement serialize(BlenderItem blenderItem, Type type,
-                                     JsonSerializationContext context) {
-            if (blenderItem == null) return JsonNull.INSTANCE;
-            val jsonObject = new JsonObject();
-
-            jsonObject.addProperty("timeCompleted", blenderItem.getTimeCompleted());
-            jsonObject.addProperty("itemName", blenderItem.getItemName());
-            jsonObject.addProperty("amount", blenderItem.getAmount());
-
-            return jsonObject;
-        }
-
-        @Override
-        public BlenderItem deserialize(JsonElement json, Type type,
-                                       JsonDeserializationContext context) {
-            if (!json.isJsonObject()) return null;
-            val jsonObject = json.getAsJsonObject();
-
-            val timeCrafted = jsonObject.get("timeCompleted").getAsLong();
-            val itemName = jsonObject.get("itemName").getAsString();
-            val amount = jsonObject.get("amount").getAsInt();
-
-            return new BlenderItem(timeCrafted, itemName, amount);
-        }
-
-    }
-
 }

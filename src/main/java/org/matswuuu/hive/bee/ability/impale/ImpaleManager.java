@@ -4,6 +4,7 @@ import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import com.google.inject.Inject;
+import dev.matswuuu.util.AdvancedModTransfer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -11,7 +12,6 @@ import lombok.val;
 import org.bukkit.event.EventHandler;
 import org.matswuuu.event.token.UserCollectTokenEvent;
 import org.matswuuu.injection.Manager;
-import org.matswuuu.utils.AdvancedModTransfer;
 import ru.cristalix.core.i18n.I18n;
 
 import java.lang.reflect.Type;

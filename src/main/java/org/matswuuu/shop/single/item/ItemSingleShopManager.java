@@ -5,6 +5,7 @@ import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
+import dev.matswuuu.util.AdvancedModTransfer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -23,7 +24,6 @@ import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.world.BeeSwarmWorldService;
 import org.matswuuu.user.UserRepository;
-import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.GsonUtility;
 
 import java.lang.reflect.Type;
@@ -67,7 +67,7 @@ public class ItemSingleShopManager implements InitializableManager, JsonDeserial
                 .writeString(shop.getName())
                 .writeString(shop.getLocalizedName())
                 .writeItem(itemStack)
-                .writeIntArray(shop.getAmounts())
+                .writeIntCollection(shop.getAmounts())
                 .writeMap(shop.getItemCost())
                 .writeLong(shop.getHoneyCost())
                 .send("bss:load_sshop", user);

@@ -1,21 +1,18 @@
 package org.matswuuu.hive.bee;
 
-import com.google.inject.Inject;
-import com.google.inject.Singleton;
+import dev.matswuuu.util.AdvancedModTransfer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.event.mob.EventMobDefeatedEvent;
 import org.matswuuu.event.mob.UserAttackEnemyMobEvent;
 import org.matswuuu.event.mob.UserDefeatEnemyMobEvent;
-import org.matswuuu.injection.Manager;
 import org.matswuuu.mob.enemymob.areamob.event.EventMob;
-import org.matswuuu.user.Stats;
+import org.matswuuu.user.data.Stats;
 import org.matswuuu.user.UserService;
 import org.matswuuu.user.UserRepository;
-import org.matswuuu.utils.AdvancedModTransfer;
+import org.matswuuu.user.test.UserDataService;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -26,12 +23,12 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor(onConstructor_ = @__(@Autowired))
 public class MobAttackerManager extends BukkitRunnable {
 
-    UserRepository userRepository;
+    UserDataService userDataService;
     UserService userService;
 
     @Override
     public void run() {
-        for (var user : userRepository.getOnlineUsers()) {
+        for (var user : userDataService.getOnlineUsers()) {
             var targetMobs = user.getTargetMobs();
             if (targetMobs.isEmpty()) continue;
 

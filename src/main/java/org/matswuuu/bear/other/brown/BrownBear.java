@@ -6,6 +6,7 @@ import lombok.experimental.FieldDefaults;
 import org.matswuuu.bear.AbstractBear;
 import org.matswuuu.utils.Pair;
 
+import java.util.List;
 import java.util.Map;
 
 @Getter
@@ -13,10 +14,10 @@ import java.util.Map;
 public final class BrownBear extends AbstractBear {
 
     Map<Integer, Pair<String, Integer>> rewards;
-    Map<Integer, Integer> patterns;
+    List<BrownBearPattern> patterns;
 
     public BrownBear(String name, String localizedName, Map<Integer, Pair<String, Integer>> rewards,
-                     Map<Integer, Integer> patterns) {
+                     List<BrownBearPattern> patterns) {
         super(name, localizedName);
         this.rewards = rewards;
         this.patterns = patterns;

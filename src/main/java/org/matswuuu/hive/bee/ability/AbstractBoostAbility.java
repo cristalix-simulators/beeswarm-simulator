@@ -4,7 +4,7 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import org.matswuuu.effect.Effect;
-import org.matswuuu.user.Stats;
+import org.matswuuu.user.data.Stats;
 
 import java.util.Map;
 

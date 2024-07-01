@@ -5,15 +5,12 @@ import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
+import dev.matswuuu.util.AdvancedModTransfer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import net.minecraft.server.v1_12_R1.NBTTagCompound;
-import org.bukkit.Material;
 import org.bukkit.event.EventHandler;
-import org.bukkit.inventory.ItemFlag;
-import org.bukkit.inventory.ItemStack;
 import org.matswuuu.event.shop.single.UserBuySingleItemEvent;
 import org.matswuuu.event.shop.single.UserLoadSingleShopEvent;
 import org.matswuuu.event.shop.single.UserUpdateSingleShopEvent;
@@ -23,13 +20,12 @@ import org.matswuuu.item.ItemService;
 import org.matswuuu.item.amulet.AmuletManager;
 import org.matswuuu.shop.single.SingleShopManager;
 import org.matswuuu.user.UserRepository;
-import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.world.BeeSwarmWorldService;
-import ru.cristalix.core.item.ItemModifier;
 
 import java.lang.reflect.Type;
+import java.util.List;
 
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -61,7 +57,7 @@ public class MoonAmuletSingleShopManager implements InitializableManager, JsonDe
                 .writeString(shop.getName())
                 .writeString(shop.getLocalizedName())
                 .writeItem(shop.getItemStack())
-                .writeIntArray(new int[]{1})
+                .writeIntCollection(List.of(1))
                 .writeMap(shop.getItemCost())
                 .writeLong(0)
                 .send("bss:load_sshop", user);

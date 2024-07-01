@@ -15,8 +15,7 @@ import org.matswuuu.BeeSwarmPlugin;
 import org.matswuuu.event.user.UserJoinEvent;
 import org.matswuuu.event.user.UserQuitEvent;
 import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.user.User;
-import org.matswuuu.utils.AdvancedModTransfer;
+import org.matswuuu.user.data.User;
 import org.matswuuu.utils.GsonUtility;
 import ru.cristalix.core.data.PlayerDataService;
 import ru.cristalix.core.database.nosql.mongo.MongoDatabase;
@@ -62,17 +61,17 @@ public class MongoManager implements InitializableManager {
 
     @EventHandler(priority = EventPriority.LOWEST)
     public void onAsyncPlayerJoin(AsyncPlayerJoinEvent event) {
-        val player = event.getPlayer();
-        AdvancedModTransfer.addPlayerToQueue(player);
-
-        playerDataService.requestData(player).thenAccept((_) -> {
-            AdvancedModTransfer.changeDataState(player);
-            event.allow();
-        }).exceptionally((e) -> {
-            log.warn(e.getMessage(), e);
-            event.disconnect("error 404");
-            return null;
-        });
+//        val player = event.getPlayer();
+//        AdvancedModTransfer.addPlayerToQueue(player);
+//
+//        playerDataService.requestData(player).thenAccept((_) -> {
+//            AdvancedModTransfer.changeDataState(player);
+//            event.allow();
+//        }).exceptionally((e) -> {
+//            log.warn(e.getMessage(), e);
+//            event.disconnect("error 404");
+//            return null;
+//        });
     }
 
     @EventHandler(priority = EventPriority.LOWEST)

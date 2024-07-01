@@ -9,7 +9,7 @@ import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import net.md_5.bungee.api.chat.TranslatableComponent;
-import org.matswuuu.user.User;
+import org.matswuuu.user.data.User;
 import org.matswuuu.world.BeeSwarmWorld;
 import org.matswuuu.world.BeeSwarmWorldService;
 import org.springframework.beans.factory.annotation.Autowired;

@@ -16,7 +16,7 @@ import org.matswuuu.injection.Manager;
 import org.matswuuu.event.item.UserActivateUsableItemEvent;
 import org.matswuuu.event.item.RepeatableUsableItemActivatesEvent;
 import org.matswuuu.field.FieldService;
-import org.matswuuu.user.User;
+import org.matswuuu.user.data.User;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.Utils;
 

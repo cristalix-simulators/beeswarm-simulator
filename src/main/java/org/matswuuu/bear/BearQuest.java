@@ -3,8 +3,9 @@ package org.matswuuu.bear;
 import lombok.AccessLevel;
 import lombok.Data;
 import lombok.experimental.FieldDefaults;
-import org.matswuuu.quest.QuestRequirement;
+import org.matswuuu.quest.data.QuestRequirement;
 
+import java.util.HashMap;
 import java.util.Map;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -17,6 +18,7 @@ public class BearQuest {
     String during;
     String completion;
     long honeyReward;
+    Map<String, Integer> itemReward;
     Map<QuestRequirement, Map<String, Long>> requirements;
 
 }

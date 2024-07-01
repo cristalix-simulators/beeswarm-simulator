@@ -6,7 +6,6 @@ import lombok.experimental.FieldDefaults;
 import org.matswuuu.item.shopitem.armor.ArmorItem;
 import org.matswuuu.item.shopitem.sprinkler.Sprinkler;
 import org.matswuuu.item.shopitem.tool.Tool;
-import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 

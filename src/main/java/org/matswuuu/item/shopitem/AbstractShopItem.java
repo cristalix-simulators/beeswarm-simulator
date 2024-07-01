@@ -10,11 +10,10 @@ import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.matswuuu.item.AbstractItem;
 import org.matswuuu.shop.base.BaseShopItemData;
-import org.matswuuu.user.Equipment;
-import org.matswuuu.user.Stats;
+import org.matswuuu.user.data.Equipment;
+import org.matswuuu.user.data.Stats;
 import org.matswuuu.utils.Utils;
 import ru.cristalix.core.i18n.I18n;
-import ru.cristalix.core.item.ItemModifier;
 
 import java.util.LinkedList;
 import java.util.Map;

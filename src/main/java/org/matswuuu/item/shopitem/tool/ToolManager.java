@@ -2,6 +2,9 @@ package org.matswuuu.item.shopitem.tool;
 
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
+import dev.matswuuu.listener.message.MessageHandler;
+import dev.matswuuu.listener.message.MessageListener;
+import dev.matswuuu.util.AdvancedModTransfer;
 import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -19,7 +22,9 @@ import org.matswuuu.event.item.UserEquipShopItemEvent;
 import org.matswuuu.event.user.UserQuitEvent;
 import org.matswuuu.field.FieldService;
 import org.matswuuu.user.*;
-import org.matswuuu.utils.AdvancedModTransfer;
+import org.matswuuu.user.data.Equipment;
+import org.matswuuu.user.data.Stats;
+import org.matswuuu.user.data.User;
 import org.matswuuu.utils.annotations.RepeatingTask;
 
 import java.util.HashMap;
@@ -31,17 +36,12 @@ import java.util.concurrent.TimeUnit;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public class ToolManager extends BukkitRunnable implements Listener {
+public class ToolManager extends BukkitRunnable implements Listener, MessageListener {
 
     Map<UUID, Boolean> active = new HashMap<>();
     UserService userService;
     FieldService fieldService;
     CooldownManager cooldownManager;
-
-    @PostConstruct
-    public void init() {
-        AdvancedModTransfer.registerPlayerChannel("bss:mouse_update", this::mouseUpdate);
-    }
 
     private void click(UUID uuid) {
         val player = Bukkit.getPlayer(uuid);
@@ -64,6 +64,7 @@ public class ToolManager extends BukkitRunnable implements Listener {
             if (e.getValue()) click(e.getKey());
     }
 
+    @MessageHandler(channel = "bss:mouse_update")
     private void mouseUpdate(Player player, AdvancedModTransfer data) {
         val state = data.readBoolean();
         val uuid = player.getUniqueId();

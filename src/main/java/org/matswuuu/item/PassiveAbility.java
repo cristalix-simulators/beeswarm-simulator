@@ -1,7 +1,7 @@
 package org.matswuuu.item;
 
 import org.bukkit.inventory.ItemStack;
-import org.matswuuu.user.Stats;
+import org.matswuuu.user.data.Stats;
 
 import java.util.Map;
 

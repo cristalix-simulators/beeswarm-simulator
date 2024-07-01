@@ -3,11 +3,14 @@ package org.matswuuu.structures.antaccessor;
 import com.google.gson.*;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
+import dev.matswuuu.util.AdvancedModTransfer;
+import dev.matswuuu.util.AxisAlignedBB;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.Bukkit;
+import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.event.user.UserQuitEvent;
@@ -21,10 +24,10 @@ import org.matswuuu.item.amulet.AmuletManager;
 import org.matswuuu.mob.enemymob.EnemyMobManager;
 import org.matswuuu.mob.enemymob.ant.Ant;
 import org.matswuuu.mob.enemymob.ant.Lawnmower;
-import org.matswuuu.utils.AxisAlignedBB;
+import org.matswuuu.user.UserRepository;
+import org.matswuuu.user.test.UserDataService;
 import org.matswuuu.world.BeeSwarmWorldService;
-import org.matswuuu.user.User;
-import org.matswuuu.utils.AdvancedModTransfer;
+import org.matswuuu.user.data.User;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.utils.annotations.RepeatingTask;
@@ -43,6 +46,7 @@ public class AntChallengeManager extends BukkitRunnable implements Initializable
     NavigableMap<Integer, String> rewards = new TreeMap<>();
     Map<UUID, AntChallengeInfoContainer> active = new HashMap<>();
     GsonManager gsonManager;
+    UserDataService userDataService;
     BeeSwarmWorldService beeSwarmWorldService;
     FieldService fieldService;
     EnemyMobManager enemyMobManager;
@@ -75,8 +79,6 @@ public class AntChallengeManager extends BukkitRunnable implements Initializable
 
             doors.put(first, opposite);
         }
-
-        AdvancedModTransfer.registerUserChannel("bss:lawnmower_arrive", this::lawnmowerArrive);
     }
 
     @Override
@@ -258,7 +260,8 @@ public class AntChallengeManager extends BukkitRunnable implements Initializable
                 .send("bss:spawn_lawnmower", user);
     }
 
-    private void lawnmowerArrive(User user, AdvancedModTransfer data) {
+    private void lawnmowerArrive(Player player, AdvancedModTransfer data) {
+        var user = userDataService.getUser(player);
         val uuid = user.getId();
         if (!active.containsKey(uuid)) return;
 

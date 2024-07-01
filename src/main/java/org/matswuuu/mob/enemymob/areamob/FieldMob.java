@@ -1,6 +1,6 @@
 package org.matswuuu.mob.enemymob.areamob;
 
-import org.matswuuu.utils.AxisAlignedBB;
+import dev.matswuuu.util.AxisAlignedBB;
 import org.matswuuu.utils.ProbabilityMap;
 import org.matswuuu.utils.annotations.JsonCache;
 

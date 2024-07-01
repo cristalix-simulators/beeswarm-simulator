@@ -3,7 +3,6 @@ package org.matswuuu.utils;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
-import lombok.val;
 
 import java.util.*;
 

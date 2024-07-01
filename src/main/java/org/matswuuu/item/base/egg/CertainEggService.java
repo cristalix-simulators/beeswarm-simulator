@@ -10,7 +10,7 @@ import org.matswuuu.event.invoice.UserDonateEvent;
 import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.hive.bee.BeeService;
 import org.matswuuu.item.ItemService;
-import org.matswuuu.user.User;
+import org.matswuuu.user.data.User;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.MessageUtil;
 import org.springframework.beans.factory.annotation.Autowired;

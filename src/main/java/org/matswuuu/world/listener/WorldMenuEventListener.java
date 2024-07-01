@@ -11,7 +11,9 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
+import org.matswuuu.user.UserRepository;
 import org.matswuuu.user.UserService;
+import org.matswuuu.user.test.UserDataService;
 import org.matswuuu.world.BeeSwarmWorld;
 import org.matswuuu.world.BeeSwarmWorldService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -26,7 +28,7 @@ import java.util.Objects;
 @RequiredArgsConstructor(onConstructor = @__(@Autowired))
 public class WorldMenuEventListener implements Listener, MessageListener {
 
-    UserService userService;
+    UserDataService userDataService;
     BeeSwarmWorldService beeSwarmWorldService;
     Map<String, BeeSwarmWorld> gameWorlds;
 
@@ -40,7 +42,7 @@ public class WorldMenuEventListener implements Listener, MessageListener {
 
         loadWorldMenu(player);
 
-        var user = userService.getUser(player);
+        var user = userDataService.getUser(player);
         beeSwarmWorldService.teleportToSpawn(user, "start");
     }
 
@@ -56,7 +58,7 @@ public class WorldMenuEventListener implements Listener, MessageListener {
 
     @MessageHandler(channel = "bss:update_worlds")
     public void updateWorldMenu(Player player, AdvancedModTransfer data) {
-        var user = userService.getUser(player);
+        var user = userDataService.getUser(player);
         var amount = user.getBees().values().stream()
                 .filter(Objects::nonNull)
                 .count();

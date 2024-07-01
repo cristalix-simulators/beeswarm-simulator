@@ -3,9 +3,6 @@ package org.matswuuu;
 
 import dev.matswuuu.sprukkit.SprukkitApplication;
 import dev.matswuuu.sprukkit.plugin.AbstractSpringPlugin;
-import org.bukkit.Bukkit;
-
-import java.util.logging.Level;
 
 @SprukkitApplication(springApplicationClass = BeeSwarmApplication.class)
 public class BeeSwarmPlugin extends AbstractSpringPlugin {

@@ -2,11 +2,15 @@ package org.matswuuu.hive;
 
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
+import dev.matswuuu.listener.message.MessageHandler;
+import dev.matswuuu.listener.message.MessageListener;
+import dev.matswuuu.util.AdvancedModTransfer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.Location;
+import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.block.Action;
@@ -18,19 +22,19 @@ import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.item.base.egg.CertainEgg;
 import org.matswuuu.item.base.egg.CertainEggService;
 import org.matswuuu.item.base.jelly.Jelly;
-import org.matswuuu.quest.QuestRequirement;
+import org.matswuuu.quest.data.QuestRequirement;
+import org.matswuuu.user.test.UserDataService;
 import org.matswuuu.world.BeeSwarmWorldService;
 import org.matswuuu.user.UserService;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.Pair;
-import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.hive.bee.BeeService;
 import org.matswuuu.item.ItemService;
 import org.matswuuu.item.base.egg.Egg;
 import org.matswuuu.item.base.egg.EggService;
 import org.matswuuu.item.base.treat.Treat;
-import org.matswuuu.user.User;
+import org.matswuuu.user.data.User;
 import org.matswuuu.utils.Utils;
 
 import java.util.*;
@@ -38,11 +42,12 @@ import java.util.*;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public final class SlotManager implements InitializableManager {
+public final class SlotManager implements MessageListener, InitializableManager {
 
     List<Pair<Location, Integer>> hiveBlocks = new ArrayList<>();
     BeeSwarmWorldService beeSwarmWorldService;
     UserRepository userRepository;
+    UserDataService userDataService;
     UserService userService;
     ItemService itemService;
     BeeService beeService;
@@ -67,7 +72,6 @@ public final class SlotManager implements InitializableManager {
 //                hiveBlocks.add(new Pair<>(l, yaw));
         }
 
-        AdvancedModTransfer.registerUserChannel("bss:slot_item_use", this::useItem);
     }
 //
 //    public Bee createBee(User user, int index, JsonElement json) {
@@ -118,7 +122,9 @@ public final class SlotManager implements InitializableManager {
         }
     }
 
-    public void useItem(User user, AdvancedModTransfer data) {
+    @MessageHandler(channel = "bss:slot_item_use")
+    public void useItem(Player player, AdvancedModTransfer data) {
+        var user = userDataService.getUser(player);
         val index = data.readInt();
         val itemName = data.readString();
         var amount = data.readInt();

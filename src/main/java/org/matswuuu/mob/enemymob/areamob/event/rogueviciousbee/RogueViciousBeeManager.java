@@ -2,6 +2,8 @@ package org.matswuuu.mob.enemymob.areamob.event.rogueviciousbee;
 
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
+import dev.matswuuu.util.AdvancedModTransfer;
+import dev.matswuuu.util.AxisAlignedBB;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -19,8 +21,6 @@ import org.matswuuu.field.FieldService;
 import org.matswuuu.mob.enemymob.areamob.event.EventMobManager;
 import org.matswuuu.token.TokenManager;
 import org.matswuuu.user.UserRepository;
-import org.matswuuu.utils.AdvancedModTransfer;
-import org.matswuuu.utils.AxisAlignedBB;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.world.BeeSwarmWorldService;
 import ru.cristalix.core.i18n.I18n;
@@ -59,8 +59,8 @@ public class RogueViciousBeeManager implements InitializableManager {
             reward.put(item, amount);
         }
 
-        AdvancedModTransfer.registerUserChannel("bss:spike_damage", (user, _) ->
-                userRepository.damage(user, 20));
+//        AdvancedModTransfer.registerUserChannel("bss:spike_damage", (user, _) ->
+//                userRepository.damage(user, 20));
     }
 
     @EventHandler
@@ -89,7 +89,7 @@ public class RogueViciousBeeManager implements InitializableManager {
     }
 
     private void defeat(String message) {
-        new AdvancedModTransfer().send("bss:vicious_left");
+        new AdvancedModTransfer().sendToEveryone("bss:vicious_left");
 
         rogueViciousBee = null;
 

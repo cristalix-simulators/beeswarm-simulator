@@ -23,8 +23,9 @@ import org.matswuuu.field.FieldService;
 import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.item.ItemService;
+import org.matswuuu.user.test.UserDataService;
 import org.matswuuu.world.BeeSwarmWorldService;
-import org.matswuuu.user.User;
+import org.matswuuu.user.data.User;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.utils.annotations.RepeatingTask;
@@ -44,6 +45,7 @@ public final class SproutManager implements InitializableManager, JsonDeserializ
     GsonManager gsonManager;
     BeeSwarmWorldService beeSwarmWorldService;
     UserRepository userRepository;
+    UserDataService userDataService;
     ItemService itemService;
     FieldService fieldService;
 
@@ -106,8 +108,8 @@ public final class SproutManager implements InitializableManager, JsonDeserializ
             b.setType(Material.AIR);
 
         val worldText = data.getWorldText();
-        for (val p : userRepository.getOnlinePlayers())
-            worldText.remove(p);
+        for (val user : userDataService.getOnlineUsers())
+            worldText.remove(user.getPlayer());
     }
 
     private void popSprout(Sprout sprout, SproutData data) {
@@ -163,8 +165,10 @@ public final class SproutManager implements InitializableManager, JsonDeserializ
     private void sendWorldText(WorldText worldText) {
         val world = worldText.getLocation().getWorld();
 
-        for (val p : userRepository.getOnlinePlayers())
-            if (p.getWorld().equals(world)) worldText.send(p);
+        for (val user : userDataService.getOnlineUsers()) {
+            var player = user.getPlayer();
+            if (player.getWorld().equals(world)) worldText.send(player);
+        }
     }
 
     @EventHandler

@@ -12,6 +12,7 @@ import org.bukkit.event.Listener;
 import org.matswuuu.event.user.UserJoinEvent;
 import org.matswuuu.event.user.UserQuitEvent;
 import org.matswuuu.user.UserRepository;
+import org.matswuuu.user.test.UserDataService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import ru.cristalix.core.tide.ITideService;
@@ -26,12 +27,13 @@ import java.util.UUID;
 public class HideService implements Listener {
 
     Map<UUID, Boolean> states = new HashMap<>();
-    UserRepository userRepository;
+    UserDataService userDataService;
     AbstractSpringPlugin plugin;
     ITideService tideService;
 
     private void hide(Player player, boolean state) {
-        for (val p : userRepository.getOnlinePlayers()) {
+        for (var user : userDataService.getOnlineUsers()) {
+            var p = user.getPlayer();
             if (state) player.hidePlayer(plugin, p);
             else if (!tideService.isVanished(p.getUniqueId())) player.showPlayer(plugin, p);
         }

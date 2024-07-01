@@ -3,23 +3,32 @@ package org.matswuuu.bear.other.polar;
 import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
+import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import org.bukkit.entity.Player;
 import org.matswuuu.bear.Bear;
 import org.matswuuu.bear.BearService;
+import org.matswuuu.quest.data.BearQuestData;
 import org.matswuuu.quest.BearQuestService;
-import org.matswuuu.quest.QuestState;
+import org.matswuuu.quest.data.QuestState;
+import org.matswuuu.user.UserRepository;
 import org.matswuuu.user.UserService;
+import org.matswuuu.user.test.UserDataService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
 
+import java.util.Random;
+
 @Component
+@ConfigurationProperties("bear.polar")
+@Setter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class PolarBearManager {
 
-    UserService userService;
+    UserDataService userDataService;
     BearQuestService bearQuestService;
     BearService bearService;
 
@@ -31,16 +40,16 @@ public class PolarBearManager {
         bearService.addBear(bear, this::npcClick);
     }
 
-    private Quest getQuest() {
-        var questsList = bear.getQuests().values().stream().toList();
+    private BearQuestData getQuest() {
+        var questsList = bear.getQuests();
         var random = new Random();
-        var questJson = questsList.get(random.nextInt(questsList.size()));
+        var bearQuest = questsList.get(random.nextInt(questsList.size()));
 
-        return gsonManager.getGson(questJson, Quest.class);
+        return new BearQuestData(bearQuest);
     }
 
     private void npcClick(Player player) {
-        var user = userService.getUser(player);
+        var user = userDataService.getUser(player);
         var quest = user.getQuests().getCurrentQuest(bear.getName());
 
         if ((quest == null) || (quest.getState() == QuestState.FINISHED))

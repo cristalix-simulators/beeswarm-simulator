@@ -3,13 +3,9 @@ package org.matswuuu.world;
 import dev.matswuuu.game.world.GameWorldService;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
-import org.bukkit.Location;
 import org.bukkit.World;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
-import org.bukkit.event.player.PlayerChangedWorldEvent;
-import org.matswuuu.user.User;
+import org.matswuuu.user.data.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 

@@ -1,7 +1,8 @@
 package org.matswuuu.utils;
 
+import dev.matswuuu.util.AdvancedModTransfer;
 import lombok.experimental.UtilityClass;
-import org.matswuuu.user.User;
+import org.matswuuu.user.data.User;
 import ru.cristalix.core.i18n.I18n;
 
 import java.util.HashMap;
@@ -21,7 +22,7 @@ public class MessageUtil {
         cooldown.put(uuid, current + 500);
         new AdvancedModTransfer()
                 .writeString(I18n.of(message, args))
-                .send("bss:notify", user);
+                .send("bss:notify", user.getPlayer());
     }
 
 }

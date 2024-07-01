@@ -13,7 +13,7 @@ import lombok.experimental.NonFinal;
 import net.md_5.bungee.api.chat.TranslatableComponent;
 import org.bukkit.command.CommandSender;
 import org.matswuuu.item.base.egg.EggService;
-import org.matswuuu.user.User;
+import org.matswuuu.user.data.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;

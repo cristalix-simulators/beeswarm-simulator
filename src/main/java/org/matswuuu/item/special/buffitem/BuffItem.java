@@ -6,7 +6,7 @@ import lombok.experimental.FieldDefaults;
 import org.matswuuu.effect.Effect;
 import org.matswuuu.item.AbstractItem;
 import org.matswuuu.item.craftable.usable.UsableItem;
-import org.matswuuu.user.Stats;
+import org.matswuuu.user.data.Stats;
 
 import java.util.Map;
 

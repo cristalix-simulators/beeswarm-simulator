@@ -1,17 +1,10 @@
 package org.matswuuu.item;
 
-import com.google.inject.Inject;
-import com.google.inject.Singleton;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.commons.io.FileUtils;
-import org.matswuuu.injection.GsonManager;
-import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.BeeSwarmPlugin;
 import org.springframework.stereotype.Service;
 
-import java.io.File;
 import java.util.*;
 
 @Service

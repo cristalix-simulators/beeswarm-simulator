@@ -1,22 +1,19 @@
 package org.matswuuu.guide.glossary.bee;
 
-import com.google.gson.JsonObject;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
+import dev.matswuuu.listener.message.MessageHandler;
+import dev.matswuuu.listener.message.MessageListener;
+import dev.matswuuu.util.AdvancedModTransfer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.entity.Player;
-import org.matswuuu.hive.bee.Bee;
-import org.matswuuu.hive.bee.BeeService;
 import org.matswuuu.hive.bee.BeeType;
 import org.matswuuu.hive.bee.ability.AbstractAbility;
 import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.user.Stats;
-import org.matswuuu.utils.AdvancedModTransfer;
-import org.matswuuu.utils.GsonUtility;
 
 import java.util.*;
 import java.util.stream.Collectors;
@@ -24,15 +21,10 @@ import java.util.stream.Collectors;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
-public class BeeGlossaryManager implements InitializableManager {
+public class BeeGlossaryManager implements MessageListener {
 
     GsonManager gsonManager;
     List<BeeType> beeTypes;
-
-    @Override
-    public void initialize() {
-        AdvancedModTransfer.registerPlayerChannel("bss:request_ability", this::loadAbility);
-    }
 
     public void loadGlossary(Player player) {
         val outData = new AdvancedModTransfer();
@@ -59,8 +51,9 @@ public class BeeGlossaryManager implements InitializableManager {
         outData.send("bss:load_bee_glossary", player);
     }
 
+    @MessageHandler(channel = "bss:request_ability")
     private void loadAbility(Player player, AdvancedModTransfer data) {
-        val abilities = data.readStringArray();
+        val abilities = data.readStringList();
         val outData = new AdvancedModTransfer();
 
         for (val abilityName : abilities) {

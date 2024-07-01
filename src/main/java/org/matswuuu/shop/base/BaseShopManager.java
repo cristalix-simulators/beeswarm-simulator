@@ -5,6 +5,10 @@ import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
+import com.mojang.brigadier.Message;
+import dev.matswuuu.listener.message.MessageHandler;
+import dev.matswuuu.listener.message.MessageListener;
+import dev.matswuuu.util.AdvancedModTransfer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -19,13 +23,13 @@ import org.matswuuu.hive.bee.BeeService;
 import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.user.UserRepository;
-import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.item.ItemService;
 import org.matswuuu.item.shopitem.AbstractShopItem;
+import org.matswuuu.user.test.UserDataService;
 import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.world.BeeSwarmWorldService;
-import org.matswuuu.user.User;
+import org.matswuuu.user.data.User;
 
 import java.lang.reflect.Type;
 import java.util.*;
@@ -35,11 +39,12 @@ import java.util.stream.Collectors;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public final class BaseShopManager implements InitializableManager, JsonDeserializer<BaseShop> {
+public final class BaseShopManager implements MessageListener, InitializableManager, JsonDeserializer<BaseShop> {
 
     Map<String, BaseShop> shops = new HashMap<>();
     GsonManager gsonManager;
     UserRepository userRepository;
+    UserDataService userDataService;
     BeeSwarmWorldService beeSwarmWorldService;
     ItemService itemService;
     BeeService beeService;
@@ -59,11 +64,6 @@ public final class BaseShopManager implements InitializableManager, JsonDeserial
             shop.getItems().addAll(baseShopItemsData);
             shops.put(shopName, shop);
         }
-
-        AdvancedModTransfer.registerUserChannel("bss:shop_buy", this::buy);
-        AdvancedModTransfer.registerPlayerChannel("bss:request_preview", this::openPreview);
-        AdvancedModTransfer.registerUserChannel("bss:request_item", this::open);
-        AdvancedModTransfer.registerUserChannel("bss:request_upd_item", this::updateItem);
     }
 
     private void preOpen(BaseShop shop, Player player) {
@@ -77,6 +77,7 @@ public final class BaseShopManager implements InitializableManager, JsonDeserial
                 .send("bss:shop_pre_open", player);
     }
 
+    @MessageHandler(channel = "bss:request_preview")
     private void openPreview(Player player, AdvancedModTransfer data) {
         val name = data.readString();
         val shop = shops.get(name);
@@ -108,7 +109,9 @@ public final class BaseShopManager implements InitializableManager, JsonDeserial
         outData.send("bss:shop_preview_open", player);
     }
 
-    private void open(User user, AdvancedModTransfer data) {
+    @MessageHandler(channel = "bss:request_item")
+    private void open(Player player, AdvancedModTransfer data) {
+        var user = userDataService.getUser(player);
         val name = data.readString();
         val itemIndex = data.readInt();
         val childIndex = data.readInt();
@@ -134,7 +137,9 @@ public final class BaseShopManager implements InitializableManager, JsonDeserial
         outData.send("bss:shop_open_item", user);
     }
 
-    private void updateItem(User user, AdvancedModTransfer data) {
+    @MessageHandler(channel = "bss:request_upd_item")
+    private void updateItem(Player player, AdvancedModTransfer data) {
+        var user = userDataService.getUser(player);
         val name = data.readString();
         val itemIndex = data.readInt();
         val childIndex = data.readInt();
@@ -153,7 +158,9 @@ public final class BaseShopManager implements InitializableManager, JsonDeserial
                 .send("bss:shop_update_item", user);
     }
 
-    public void buy(User user, AdvancedModTransfer data) {
+    @MessageHandler(channel = "bss:shop_buy")
+    public void buy(Player player, AdvancedModTransfer data) {
+        var user = userDataService.getUser(player);
         val name = data.readString();
         val shop = shops.get(name);
         val index = data.readInt();

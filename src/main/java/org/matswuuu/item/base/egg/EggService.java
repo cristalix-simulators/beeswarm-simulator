@@ -1,11 +1,10 @@
 package org.matswuuu.item.base.egg;
 
-import com.google.gson.*;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.matswuuu.hive.bee.BeeType;
-import org.matswuuu.user.User;
+import org.matswuuu.user.data.User;
 import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.hive.bee.BeeService;
 import org.springframework.beans.factory.annotation.Autowired;

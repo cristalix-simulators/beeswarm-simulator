@@ -2,28 +2,22 @@ package org.matswuuu.hive;
 
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
+import dev.matswuuu.util.AdvancedModTransfer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import org.bukkit.Location;
-import org.bukkit.entity.ArmorStand;
-import org.bukkit.entity.EntityType;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.guide.GuideService;
 import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.user.UserRepository;
+import org.matswuuu.user.test.UserDataService;
 import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import org.matswuuu.world.BeeSwarmWorldService;
-import org.matswuuu.user.Stats;
-import org.matswuuu.utils.AdvancedModTransfer;
-import org.matswuuu.utils.Utils;
-import org.matswuuu.user.User;
-import ru.cristalix.wada.Wada;
-import ru.cristalix.wada.module.zone.QuadZone;
-import ru.cristalix.wada.util.Color;
+import org.matswuuu.user.data.Stats;
+import org.matswuuu.user.data.User;
 
 import java.util.Random;
 
@@ -32,7 +26,7 @@ import java.util.Random;
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
 public final class HiveManager implements InitializableManager {
 
-    UserRepository userRepository;
+    UserDataService userDataService;
     BeeSwarmWorldService beeSwarmWorldService;
     GuideService guideService;
 
@@ -115,7 +109,7 @@ public final class HiveManager implements InitializableManager {
         @Override
         public void run() {
             val random = new Random();
-            for (val user : userRepository.getOnlineUsers()) {
+            for (val user : userDataService.getOnlineUsers()) {
                 if (!user.isConverting()) continue;
 
                 val hasSubscription = user.getSubscriptions().containsKey("honey_speed");

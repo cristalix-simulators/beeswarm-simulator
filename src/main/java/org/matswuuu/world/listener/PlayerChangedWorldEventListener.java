@@ -1,13 +1,14 @@
 package org.matswuuu.world.listener;
 
+import dev.matswuuu.util.AdvancedModTransfer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerChangedWorldEvent;
-import org.matswuuu.user.UserService;
-import org.matswuuu.utils.AdvancedModTransfer;
+import org.matswuuu.user.UserRepository;
+import org.matswuuu.user.test.UserDataService;
 import org.matswuuu.world.BeeSwarmWorldService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -17,7 +18,7 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor(onConstructor = @__(@Autowired))
 public class PlayerChangedWorldEventListener implements Listener {
 
-    UserService userService;
+    UserDataService userDataService;
     BeeSwarmWorldService beeSwarmWorldService;
 
     @EventHandler
@@ -30,7 +31,7 @@ public class PlayerChangedWorldEventListener implements Listener {
                 .writeString(beeSwarmWorld.getName()    )
                 .send("bss:change_world", player);
 
-        var user = userService.getUser(player);
+        var user = userDataService.getUser(player);
         beeSwarmWorldService.teleportToSpawn(user, beeSwarmWorld);
     }
 

@@ -11,7 +11,7 @@ import lombok.experimental.NonFinal;
 import lombok.val;
 import org.matswuuu.effect.Effect;
 import org.matswuuu.token.PublicToken;
-import org.matswuuu.user.Stats;
+import org.matswuuu.user.data.Stats;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.annotations.GsonSerializer;
 

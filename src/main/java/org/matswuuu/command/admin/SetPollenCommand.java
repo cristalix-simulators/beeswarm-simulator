@@ -8,7 +8,7 @@ import lombok.Data;
 import lombok.experimental.FieldDefaults;
 import net.md_5.bungee.api.chat.TranslatableComponent;
 import org.bukkit.command.CommandSender;
-import org.matswuuu.user.User;
+import org.matswuuu.user.data.User;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
 

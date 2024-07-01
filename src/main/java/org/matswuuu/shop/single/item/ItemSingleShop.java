@@ -4,10 +4,9 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.Location;
-import org.bukkit.inventory.ItemStack;
-import org.matswuuu.item.AbstractItem;
 import org.matswuuu.shop.single.AbstractSingleShop;
 
+import java.util.List;
 import java.util.Map;
 
 @Getter
@@ -15,13 +14,13 @@ import java.util.Map;
 public class ItemSingleShop extends AbstractSingleShop {
 
     String itemName;
-    int[] amounts;
+    List<Integer> amounts;
     long honeyCost;
     Map<String, Integer> itemCost;
     int limit;
 
     public ItemSingleShop(String name, String localizedName, Location location, int beesRequired,
-                          String itemName, int[] amounts, long honeyCost,
+                          String itemName, List<Integer> amounts, long honeyCost,
                           Map<String, Integer> itemCost, int limit) {
         super(name, localizedName, location, beesRequired);
         this.itemName = itemName;

@@ -1,4 +1,4 @@
-package org.matswuuu.quest;
+package org.matswuuu.quest.data;
 
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;

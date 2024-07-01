@@ -6,7 +6,7 @@ import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.inventory.ItemStack;
 import org.matswuuu.item.PassiveAbility;
-import org.matswuuu.user.Stats;
+import org.matswuuu.user.data.Stats;
 
 import java.util.Map;
 

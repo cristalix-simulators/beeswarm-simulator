@@ -2,11 +2,15 @@ package org.matswuuu.shop.single;
 
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
+import dev.matswuuu.listener.message.MessageHandler;
+import dev.matswuuu.listener.message.MessageListener;
+import dev.matswuuu.util.AdvancedModTransfer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
+import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.matswuuu.event.shop.single.UserBuySingleItemEvent;
 import org.matswuuu.event.shop.single.UserLoadSingleShopEvent;
@@ -14,9 +18,10 @@ import org.matswuuu.event.shop.single.UserUpdateSingleShopEvent;
 import org.matswuuu.event.user.UserJoinEvent;
 import org.matswuuu.hive.bee.BeeService;
 import org.matswuuu.injection.InitializableManager;
+import org.matswuuu.user.UserRepository;
+import org.matswuuu.user.test.UserDataService;
 import org.matswuuu.world.BeeSwarmWorldService;
-import org.matswuuu.user.User;
-import org.matswuuu.utils.AdvancedModTransfer;
+import org.matswuuu.user.data.User;
 
 import java.util.*;
 
@@ -24,24 +29,20 @@ import java.util.*;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
-public final class SingleShopManager implements InitializableManager {
+public final class SingleShopManager implements MessageListener {
 
     Map<String, AbstractSingleShop> shops = new HashMap<>();
     BeeSwarmWorldService beeSwarmWorldService;
+    UserDataService userDataService;
     BeeService beeService;
-
-    @Override
-    public void initialize() {
-        AdvancedModTransfer.registerUserChannel("bss:sshop_request", this::loadSingleShop);
-        AdvancedModTransfer.registerUserChannel("bss:sshop_urequest", this::updateSingleShop);
-        AdvancedModTransfer.registerUserChannel("bss:sshop_buy", this::buy);
-    }
 
     public void addShop(AbstractSingleShop shop) {
         shops.put(shop.getName(), shop);
     }
 
-    public void loadSingleShop(User user, AdvancedModTransfer data) {
+    @MessageHandler(channel = "bss:sshop_request")
+    public void loadSingleShop(Player player, AdvancedModTransfer data) {
+        var user = userDataService.getUser(player);
         val name = data.readString();
         val shop = shops.get(name);
         if (beeService.countBees(user) < shop.getBeesRequired()) return;
@@ -49,7 +50,9 @@ public final class SingleShopManager implements InitializableManager {
         new UserLoadSingleShopEvent(user, shop).callEvent();
     }
 
-    private void updateSingleShop(User user, AdvancedModTransfer data) {
+    @MessageHandler(channel = "bss:sshop_urequest")
+    private void updateSingleShop(Player player, AdvancedModTransfer data) {
+        var user = userDataService.getUser(player);
         val name = data.readString();
         val shop = shops.get(name);
         if (beeService.countBees(user) < shop.getBeesRequired()) return;
@@ -57,7 +60,9 @@ public final class SingleShopManager implements InitializableManager {
         new UserUpdateSingleShopEvent(user, shop).callEvent();
     }
 
-    private void buy(User user, AdvancedModTransfer data) {
+    @MessageHandler(channel = "bss:sshop_buy")
+    private void buy(Player player, AdvancedModTransfer data) {
+        var user = userDataService.getUser(player);
         val name = data.readString();
         val shop = shops.get(name);
         val amount = data.readInt();

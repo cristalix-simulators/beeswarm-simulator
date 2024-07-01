@@ -8,9 +8,10 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.matswuuu.event.invoice.UserDonateEvent;
 import org.matswuuu.event.user.UserJoinEvent;
-import org.matswuuu.user.User;
+import org.matswuuu.user.data.User;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.user.UserService;
+import org.matswuuu.user.test.UserDataService;
 import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.utils.Pair;
 import org.matswuuu.utils.Utils;
@@ -32,8 +33,7 @@ import java.util.concurrent.TimeUnit;
 public class BoosterService implements Listener {
 
     UserRepository userRepository;
-    UserService userService;
-    @Qualifier("boosters")
+    UserDataService userDataService;
     Map<String, BoosterData> boosters;
 
     @EventHandler
@@ -82,7 +82,7 @@ public class BoosterService implements Listener {
         boosterData.getActive().put(global ? null : uuid, new Pair<>(booster, uuid));
         boosterData.getQueue().remove(uuid);
 
-        for (var user : userRepository. getOnlineUsers())
+        for (var user : userDataService.getOnlineUsers())
             userRepository.changeStats(user, boosterData.getBuff(), 1);
     }
 
@@ -90,10 +90,10 @@ public class BoosterService implements Listener {
         boosterData.getActive().remove(uuid);
 
         if (boosterData.isGlobal()) {
-            for (var user : userRepository.getOnlineUsers())
+            for (var user : userDataService.getOnlineUsers())
                 userRepository.changeStats(user, boosterData.getBuff(), -1);
         } else {
-            userRepository.changeStats(userService.getUser(uuid), boosterData.getBuff(), -1);
+            userRepository.changeStats(userDataService.getUser(uuid), boosterData.getBuff(), -1);
         }
     }
 
@@ -111,7 +111,7 @@ public class BoosterService implements Listener {
             var pair = boosterData.getActive().get(null);
             if (pair == null) continue;
 
-            User ownerUser = userService.getUser(pair.getSecond());
+            User ownerUser = userDataService.getUser(pair.getSecond());
             if (ownerUser.equals(user)) continue;
 
             thx(ownerUser, "beeswarm.boost.thx1");

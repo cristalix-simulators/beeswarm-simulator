@@ -1,26 +1,30 @@
-package org.matswuuu.user;
+package org.matswuuu.user.data;
 
 import dev.matswuuu.game.player.GamePlayer;
-import lombok.AccessLevel;
-import lombok.Data;
+import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
-import lombok.val;
+import org.matswuuu.badge.data.BadgeData;
 import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.item.AbstractItem;
 import org.matswuuu.item.amulet.Amulet;
 import org.matswuuu.invoice.subscription.Subscription;
 import org.matswuuu.mob.enemymob.EnemyMob;
-import org.matswuuu.quest.QuestMap;
+import org.matswuuu.quest.data.QuestMap;
 import org.matswuuu.structures.blender.BlenderItem;
-import org.matswuuu.user.badge.Badge;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.Document;
+import ru.cristalix.core.data.PlayerDataService;
 
 import java.util.*;
 
+@Document(collation = "BSS_players")
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @Data
 public final class User implements GamePlayer {
 
+    @Id
+    UUID id;
     Map<Equipment, AbstractItem> equipment = new EnumMap<>(Equipment.class);
     Map<Integer, Bee> bees = new HashMap<>();
     Map<String, Amulet> amulets = new HashMap<>();
@@ -28,10 +32,9 @@ public final class User implements GamePlayer {
     Map<String, Long> cooldowns = new HashMap<>();
     Map<UUID, EnemyMob> mobs = new HashMap<>();
     QuestMap quests = new QuestMap();
-    Map<String, Badge> badges = new HashMap<>();
+    Map<String, BadgeData> badges = new HashMap<>();
     Map<String, Subscription> subscriptions = new HashMap<>();
     Map<String, Integer> limitedItemsPurchased = new HashMap<>();
-    UUID id;
 
     Map<Stats, Double> stats = new EnumMap<>(Stats.class);
     List<EnemyMob> targetMobs = new ArrayList<>();
@@ -54,6 +57,9 @@ public final class User implements GamePlayer {
     double capacity;
     @NonFinal
     boolean converting;
+
+    @NonFinal
+    long timeout;
 
     public User(UUID id) {
         this.id = id;

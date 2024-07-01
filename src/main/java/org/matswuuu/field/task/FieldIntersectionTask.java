@@ -7,6 +7,7 @@ import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.event.field.UserIntersectFieldEvent;
 import org.matswuuu.field.Field;
 import org.matswuuu.user.UserRepository;
+import org.matswuuu.user.test.UserDataService;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -24,11 +25,12 @@ public class FieldIntersectionTask extends BukkitRunnable {
 
     Set<UUID> intersected = new HashSet<>();
     UserRepository userRepository;
+    UserDataService userDataService;
     List<Field> fields;
 
     @Override
     public void run() {
-        for (var user : userRepository.getOnlineUsers()) {
+        for (var user : userDataService.getOnlineUsers()) {
             var player = user.getPlayer();
             var uuid = user.getId();
             var playerLocation = player.getLocation();

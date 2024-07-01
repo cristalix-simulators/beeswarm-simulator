@@ -8,7 +8,7 @@ import com.google.gson.reflect.TypeToken;
 import lombok.experimental.UtilityClass;
 import lombok.val;
 import org.apache.commons.io.IOUtils;
-import org.matswuuu.user.Stats;
+import org.matswuuu.user.data.Stats;
 
 import java.io.File;
 import java.io.FileInputStream;

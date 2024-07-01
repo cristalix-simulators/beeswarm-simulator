@@ -7,7 +7,7 @@ import org.bukkit.Location;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import org.matswuuu.hive.bee.Bee;
-import org.matswuuu.user.User;
+import org.matswuuu.user.data.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 

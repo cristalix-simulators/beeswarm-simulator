@@ -6,8 +6,7 @@ import lombok.experimental.FieldDefaults;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.matswuuu.event.quest.UserEndQuestEvent;
-import org.matswuuu.quest.BearQuestService;
-import org.matswuuu.quest.QuestRequirement;
+import org.matswuuu.quest.data.QuestRequirement;
 import org.matswuuu.user.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -23,7 +22,7 @@ public class UserEndQuestListener implements Listener {
 
     @EventHandler
     public void onUserEndQuest(UserEndQuestEvent event) {
-        userService.complete(event.getUser(), QuestRequirement.COMPLETE_QUEST, Map.of("", 1L));
+        userService.complete(event.getUser(), QuestRequirement.COMPLETE_QUEST, Map.of("VALUE", 1L));
     }
 
 }

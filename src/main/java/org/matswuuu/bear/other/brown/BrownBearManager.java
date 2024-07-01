@@ -1,127 +1,127 @@
 package org.matswuuu.bear.other.brown;
 
-import com.google.inject.Inject;
-import com.google.inject.Singleton;
+import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
+import lombok.Setter;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
+import org.bukkit.entity.Player;
+import org.matswuuu.bear.BearService;
+import org.matswuuu.field.Field;
+import org.matswuuu.field.FieldService;
+import org.matswuuu.hive.bee.BeeService;
+import org.matswuuu.quest.data.BearQuestData;
+import org.matswuuu.quest.BearQuestService;
+import org.matswuuu.quest.data.QuestRequirement;
+import org.matswuuu.quest.data.QuestState;
+import org.matswuuu.user.UserRepository;
+import org.matswuuu.user.data.User;
+import org.matswuuu.user.UserService;
+import org.matswuuu.user.test.UserDataService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.stereotype.Component;
 
-@Singleton
+import java.util.EnumMap;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Random;
+
+@Component
+@ConfigurationProperties("bear.brown")
+@Setter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @__(@Inject))
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class BrownBearManager {
 
-//    GsonManager gsonManager;
-//    FieldService fieldService;
-//    QuestService questService;
-//    BearService bearService;
-//    BeeService beeService;
-//
-//    @NonFinal
-//    BrownBear bear;
-//
-//    @Override
-//    public void initialize() {
-//        bear = gsonManager.getGson("bear/other/brown.json", BrownBear.class);
-//        bearService.addBear(bear, this::npcClick);
-//    }
-//
-//    private long getAmountRequired(int questsCompleted) {
-//        val min = 1_000;
-//        val max = 1_000_000_000_000L;
-//
-//        return (long) Math.floor(min + ((max - min) * Math.pow(questsCompleted / 800d, 4)));
-//    }
-//
-//    private Quest getQuest(User user) {
-//        val patternsList = bear.getPatterns().entrySet().stream().toList();
-//        val random = new Random();
-//        val pattern = patternsList.get(random.nextInt(patternsList.size()));
-//
-//        val pair = user.getQuests().get(bear.getName());
-//        val questsCompleted = pair == null ? 1 : pair.getFirst();
-//        val rewards = bear.getRewards();
-//
-//        val itemReward = new HashMap<String, Integer>(){{
-//            put("ticket", questsCompleted / 10 + 1);
-//            put("royal_jelly", questsCompleted / 5 + 1);
-//        }};
-//        if (questsCompleted % 3 == 0) itemReward.put("jelly_beans", 1);
-//        val itemPair = rewards.get(questsCompleted);
-//        if (itemPair != null) itemReward.put(itemPair.getFirst(), itemPair.getSecond());
-//
-//        val allRequirements = new EnumMap<Quest. Requirement, Map<String, Long>>(Quest.Requirement.class){{
-//            put(COLLECT_ANY_POLLEN_FROM_FIELD, new HashMap<>());
-//        }};
-//
-//        val amount = beeService.countBees(user);
-//        val fieldsAmount = pattern.getKey();
-//        for (int i = 0; i < fieldsAmount; i++) {
-//            val field = fieldService.getRandomField(amount);
-//            allRequirements.get(COLLECT_ANY_POLLEN_FROM_FIELD)
-//                    .put(field.getName(), getAmountRequired(questsCompleted));
-//        }
-//
-//        val coloredPollenAmount = pattern.getValue();
-//        for (int i = 0; i < coloredPollenAmount; i++) {
-//            val color = Field.FlowerColor.VALUES[random.nextInt(Field.FlowerColor.VALUES.length - 1)];
-//            val requirementColorPollen = switch (color) {
-//                case RED -> COLLECT_RED_POLLEN;
-//                case BLUE -> COLLECT_BLUE_POLLEN;
-//                default -> COLLECT_WHITE_POLLEN;
-//            };
-//
-//            if (!allRequirements.containsKey(requirementColorPollen))
-//                allRequirements.put(requirementColorPollen, new HashMap<>());
-//
-//            allRequirements.get(requirementColorPollen).put("", getAmountRequired(questsCompleted));
-//        }
-//
-//        return new Quest(
-//                "brownQuest",
-//                "beeswarm.quest.brown.localizedname",
-//                allRequirements,
-//                "beeswarm.quest.brown.start",
-//                "beeswarm.quest.brown.during",
-//                "beeswarm.quest.brown.completion",
-//                0,
-//                itemReward
-//        );
-//    }
-//
-//    private void npcClick(Player player) {
-//        User user = player.getBungeePlayer();
-//        val pair = user.getQuests().get(bear.getName());
-//        val quest = pair == null ? null : pair.getSecond();
-//
-//        if ((quest == null) || (quest.getState() == Quest.State.FINISHED))
-//            questService.startQuest(user, bear, getQuest(user));
-//        else if (quest.getState() == Quest.State.COMPLETED)
-//            questService.endQuest(user, bear, quest);
-//        else
-//            questService.showDuring(player, quest);
-//    }
-//
-//    @Override
-//    public BrownBear deserialize(JsonElement json, Type type,
-//                                 JsonDeserializationContext context) {
-//        val jsonObject = json.getAsJsonObject();
-//
-//        val name = jsonObject.get("name").getAsString();
-//        val localizedName = jsonObject.get("localizedName").getAsString();
-//
-//        val rewards = new HashMap<Integer, Pair<String, Integer>>();
-//        for (val e : jsonObject.get("rewards").getAsJsonObject().entrySet()) {
-//            val obj = e.getValue().getAsJsonObject();
-//            rewards.put(Integer.parseInt(e.getKey()),
-//                    new Pair<>(obj.get("item").getAsString(), obj.get("amount").getAsInt()));
-//        }
-//        val patterns = new HashMap<Integer, Integer>();
-//        for (val j : jsonObject.get("patterns").getAsJsonArray()) {
-//            val obj = j.getAsJsonObject();
-//            patterns.put(obj.get("fields").getAsInt(), obj.get("coloredPollen").getAsInt());
-//        }
-//
-//        return new BrownBear(name, localizedName, rewards, patterns);
-//    }
+    UserDataService userDataService;
+    FieldService fieldService;
+    BearQuestService bearQuestService;
+    BearService bearService;
+    BeeService beeService;
+
+    @NonFinal
+    BrownBear bear;
+
+    @PostConstruct
+    public void init() {
+        bearService.addBear(bear, this::npcClick);
+    }
+
+    private long getAmountRequired(int questsCompleted) {
+        var min = 1_000;
+        var max = 1_000_000_000_000L;
+
+        return (long) Math.floor(min + ((max - min) * Math.pow(questsCompleted / 800d, 4)));
+    }
+
+    private BearQuestData getQuest(User user) {
+        var patternsList = bear.getPatterns();
+        var random = new Random();
+        var pattern = patternsList.get(random.nextInt(patternsList.size()));
+
+        var quests = user.getQuests();
+        var questsCompleted = quests.getCompletedQuestsAmount(bear.getName());
+        var rewards = bear.getRewards();
+
+        var itemReward = new HashMap<String, Integer>(){{
+            put("ticket", questsCompleted / 10 + 1);
+            put("royal_jelly", questsCompleted / 5 + 1);
+        }};
+        if (questsCompleted % 3 == 0) itemReward.put("jelly_beans", 1);
+        var itemPair = rewards.get(questsCompleted);
+        if (itemPair != null) itemReward.put(itemPair.getFirst(), itemPair.getSecond());
+
+        var requirements = new EnumMap<QuestRequirement, Map<String, Long>>(QuestRequirement.class){{
+            put(QuestRequirement.COLLECT_ANY_POLLEN_FROM_FIELD, new HashMap<>());
+        }};
+
+        var amount = beeService.countBees(user);
+        var fieldsAmount = pattern.getFields();
+        for (int i = 0; i < fieldsAmount; i++) {
+            var field = fieldService.getRandomField(amount);
+            requirements.get(QuestRequirement.COLLECT_ANY_POLLEN_FROM_FIELD)
+                    .put(field.getName(), getAmountRequired(questsCompleted));
+        }
+
+        var coloredPollenAmount = pattern.getColoredPollen();
+        for (int i = 0; i < coloredPollenAmount; i++) {
+            var color = Field.FlowerColor.VALUES[random.nextInt(Field.FlowerColor.VALUES.length - 1)];
+            var requirementColorPollen = switch (color) {
+                case RED -> QuestRequirement.COLLECT_RED_POLLEN;
+                case BLUE -> QuestRequirement.COLLECT_BLUE_POLLEN;
+                default -> QuestRequirement.COLLECT_WHITE_POLLEN;
+            };
+
+            if (!requirements.containsKey(requirementColorPollen))
+                requirements.put(requirementColorPollen, new HashMap<>());
+
+            requirements.get(requirementColorPollen).put("VALUE", getAmountRequired(questsCompleted));
+        }
+
+        return new BearQuestData(
+                "brownQuest",
+                "beeswarm.quest.brown.localizedname",
+                "beeswarm.quest.brown.start",
+                "beeswarm.quest.brown.during",
+                "beeswarm.quest.brown.completion",
+                0,
+                itemReward,
+                requirements
+        );
+    }
+
+    private void npcClick(Player player) {
+        var user = userDataService.getUser(player);
+        var quest = user.getQuests().getCurrentQuest(bear.getName());
+
+        if ((quest == null) || (quest.getState() == QuestState.FINISHED))
+            bearQuestService.startQuest(user, bear, getQuest(user));
+        else if (quest.getState() == QuestState.COMPLETED)
+            bearQuestService.endQuest(user, bear, quest);
+        else
+            bearQuestService.showDuring(player, quest);
+    }
+
 }

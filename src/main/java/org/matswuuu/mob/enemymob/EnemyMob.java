@@ -1,10 +1,10 @@
 package org.matswuuu.mob.enemymob;
 
+import dev.matswuuu.util.AdvancedModTransfer;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import org.matswuuu.mob.AbstractMob;
-import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.ProbabilityMap;
 
 @Setter
@@ -50,7 +50,7 @@ public abstract class EnemyMob extends AbstractMob {
 
         new AdvancedModTransfer()
                 .writeUUID(uuid)
-                .send("bss:remove_mob");
+                .sendToEveryone("bss:remove_mob");
     }
 
     public record ItemReward(String itemName, int min, int max) {}

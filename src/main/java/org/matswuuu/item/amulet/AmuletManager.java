@@ -5,6 +5,7 @@ import com.google.common.cache.CacheBuilder;
 import com.google.gson.JsonElement;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
+import dev.matswuuu.util.AdvancedModTransfer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -15,11 +16,10 @@ import org.matswuuu.event.user.UserRemovePassiveAbilityEvent;
 import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.user.UserRepository;
-import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.utils.Utils;
-import org.matswuuu.user.Stats;
-import org.matswuuu.user.User;
+import org.matswuuu.user.data.Stats;
+import org.matswuuu.user.data.User;
 import ru.cristalix.core.i18n.I18n;
 
 import java.util.*;
@@ -39,17 +39,17 @@ public final class AmuletManager implements InitializableManager {
 
     @Override
     public void initialize() {
-        AdvancedModTransfer.registerUserChannel("bss:amulet_confirm", (u, _) -> {
-            val uuid = u.getId();
-            val amulet = newAmuletsCache.getIfPresent(uuid);
-            if (amulet == null) return;
-
-            equipAmulet(amulet, u);
-            newAmuletsCache.invalidate(uuid);
-        });
-
-        AdvancedModTransfer.registerPlayerChannel("bss:amulet_decline", (p, _) ->
-                newAmuletsCache.invalidate(p.getUniqueId()));
+//        AdvancedModTransfer.registerUserChannel("bss:amulet_confirm", (u, _) -> {
+//            val uuid = u.getId();
+//            val amulet = newAmuletsCache.getIfPresent(uuid);
+//            if (amulet == null) return;
+//
+//            equipAmulet(amulet, u);
+//            newAmuletsCache.invalidate(uuid);
+//        });
+//
+//        AdvancedModTransfer.registerPlayerChannel("bss:amulet_decline", (p, _) ->
+//                newAmuletsCache.invalidate(p.getUniqueId()));
     }
 
     public void createAmulet(String name, User user) {
@@ -71,17 +71,17 @@ public final class AmuletManager implements InitializableManager {
         new AdvancedModTransfer()
                 .writeString(previousAmulet.getName())
                 .writeString(previousAmulet.getLocalizedName())
-                .writeStringArray(getBuffsArray(previousAmulet))
+                .writeStringCollection(getBuffsArray(previousAmulet))
                 .writeString(amulet.getName())
                 .writeString(amulet.getLocalizedName())
-                .writeStringArray(getBuffsArray(amulet))
+                .writeStringCollection(getBuffsArray(amulet))
                 .send("bss:open_amulet_menu", user);
     }
 
-    private String[] getBuffsArray(Amulet amulet) {
+    private List<String> getBuffsArray(Amulet amulet) {
         return amulet.getBuffs().entrySet().stream()
                 .map(e -> I18n.of(e.getKey().getName(), (int) (e.getValue() * 100), "%"))
-                .toArray(String[]::new);
+                .toList();
     }
 
     public void equipAmulet(Amulet amulet, User user) {

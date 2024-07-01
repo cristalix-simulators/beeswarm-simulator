@@ -1,17 +1,10 @@
 package org.matswuuu.item.base.treat;
 
-import com.google.gson.JsonDeserializationContext;
-import com.google.gson.JsonDeserializer;
-import com.google.gson.JsonElement;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
 import org.matswuuu.item.InventoryItem;
-import org.matswuuu.utils.annotations.GsonSerializer;
 import org.matswuuu.item.AbstractItem;
-
-import java.lang.reflect.Type;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

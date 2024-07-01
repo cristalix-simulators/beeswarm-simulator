@@ -12,8 +12,8 @@ import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.world.BeeSwarmWorldService;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.item.ItemService;
-import org.matswuuu.user.Stats;
-import org.matswuuu.user.User;
+import org.matswuuu.user.data.Stats;
+import org.matswuuu.user.data.User;
 
 @RequiredStructure(clazz = InstantConverter.class)
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

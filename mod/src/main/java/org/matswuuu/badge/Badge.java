@@ -6,6 +6,7 @@ import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.val;
 import org.matswuuu.quest.Quest;
+import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.Utils;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.*;
@@ -63,7 +64,7 @@ public class Badge extends CarvedRectangle {
             e.setInteractive(false);
             next();
 
-            new ModTransfer()
+            new AdvancedModTransfer()
                     .writeString(name)
                     .send("bss:reward_badge");
         });

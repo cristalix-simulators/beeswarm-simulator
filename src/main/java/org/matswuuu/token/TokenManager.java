@@ -15,10 +15,11 @@ import org.matswuuu.event.token.UserCollectTokenEvent;
 import org.matswuuu.field.FieldService;
 import org.matswuuu.hive.bee.ability.tokenlink.TokenLink;
 import org.matswuuu.injection.Manager;
-import org.matswuuu.quest.QuestRequirement;
-import org.matswuuu.user.User;
+import org.matswuuu.quest.data.QuestRequirement;
+import org.matswuuu.user.data.User;
 import org.matswuuu.user.UserService;
 import org.matswuuu.user.UserRepository;
+import org.matswuuu.user.test.UserDataService;
 import org.matswuuu.utils.Pair;
 import org.matswuuu.utils.annotations.RepeatingTask;
 
@@ -34,7 +35,7 @@ import java.util.UUID;
 public final class TokenManager extends BukkitRunnable implements Manager {
 
     Map<AbstractToken, Pair<UUID, Location>> active = new HashMap<>();
-    UserRepository userRepository;
+    UserDataService userDataService;
     UserService userService;
     FieldService fieldService;
 
@@ -49,16 +50,18 @@ public final class TokenManager extends BukkitRunnable implements Manager {
             val pair = e.getValue();
             val ownerUuid = pair.getFirst();
             val loc = pair.getSecond();
-            val player = userRepository.getOnlinePlayers().stream()
-                    .filter(p -> p.getWorld().equals(loc.getWorld()) &&
-                            (p.getLocation().distanceSquared(loc) <= 3))
+            val user = userDataService.getOnlineUsers().stream()
+                    .filter(u -> {
+                        var p = u.getPlayer();
+                        return p.getWorld().equals(loc.getWorld()) &&
+                                (p.getLocation().distanceSquared(loc) <= 3);
+                    })
                     .findFirst()
                     .orElse(null);
 
-            if (player != null) {
-                if ((ownerUuid != null) && !ownerUuid.equals(player.getUniqueId())) continue;
+            if (user != null) {
+                if ((ownerUuid != null) && !ownerUuid.equals(user.getId())) continue;
 
-                User user = player.getBungeePlayer();
                 val fb = fieldService.getFlowerBlock(loc.getBlock());
                 new UserCollectTokenEvent(user, token, fb).callEvent();
             }

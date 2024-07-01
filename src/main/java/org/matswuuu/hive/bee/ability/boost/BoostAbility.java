@@ -1,7 +1,7 @@
 package org.matswuuu.hive.bee.ability.boost;
 
 import org.matswuuu.hive.bee.ability.AbstractBoostAbility;
-import org.matswuuu.user.Stats;
+import org.matswuuu.user.data.Stats;
 import org.matswuuu.utils.annotations.JsonCache;
 
 import java.util.Map;

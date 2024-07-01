@@ -16,7 +16,7 @@ import org.matswuuu.event.token.UserCollectTokenEvent;
 import org.matswuuu.field.Field;
 import org.matswuuu.hive.bee.BeeService;
 import org.matswuuu.item.craftable.usable.boostitem.BoostItemService;
-import org.matswuuu.user.Stats;
+import org.matswuuu.user.data.Stats;
 import org.matswuuu.user.UserService;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.field.FieldService;

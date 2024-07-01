@@ -1,5 +1,8 @@
 package org.matswuuu.item.craftable.usable.repeatable;
 
+import dev.matswuuu.listener.message.MessageHandler;
+import dev.matswuuu.listener.message.MessageListener;
+import dev.matswuuu.util.AdvancedModTransfer;
 import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -14,8 +17,7 @@ import org.matswuuu.event.user.UserQuitEvent;
 import org.matswuuu.event.item.RepeatableUsableItemActivatesEvent;
 import org.matswuuu.item.AbstractItem;
 import org.matswuuu.item.ItemService;
-import org.matswuuu.user.User;
-import org.matswuuu.utils.AdvancedModTransfer;
+import org.matswuuu.user.data.User;
 import org.matswuuu.utils.annotations.RepeatingTask;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -28,15 +30,10 @@ import java.util.UUID;
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Autowired))
-public class RepeatableUsableItemService extends BukkitRunnable implements Listener {
+public class RepeatableUsableItemService extends BukkitRunnable implements Listener, MessageListener {
 
     Map<UUID, RepeatableUsableItem> active = new HashMap<>();
     ItemService itemService;
-
-    @PostConstruct
-    public void init() {
-//        AdvancedModTransfer.registerPlayerChannel("bss:repeatable_item", this::switchRepeatable);
-    }
 
     @Override
     public void run() {
@@ -58,6 +55,7 @@ public class RepeatableUsableItemService extends BukkitRunnable implements Liste
         }
     }
 
+    @MessageHandler(channel = "bss:repeatable_item")
     private void switchRepeatable(Player player, AdvancedModTransfer data) {
         val playerUuid = player.getUniqueId();
         if (active.containsKey(playerUuid)) {

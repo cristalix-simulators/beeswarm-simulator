@@ -6,19 +6,23 @@ import com.google.gson.JsonElement;
 import com.google.gson.reflect.TypeToken;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
+import dev.matswuuu.listener.message.MessageHandler;
+import dev.matswuuu.listener.message.MessageListener;
+import dev.matswuuu.util.AdvancedModTransfer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
+import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.matswuuu.BeeSwarmPlugin;
 import org.matswuuu.event.invoice.UserDonateEvent;
 import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.user.User;
+import org.matswuuu.user.data.User;
 import org.matswuuu.user.UserRepository;
-import org.matswuuu.utils.AdvancedModTransfer;
+import org.matswuuu.user.test.UserDataService;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.MessageUtil;
 import ru.cristalix.core.invoice.IInvoiceService;
@@ -32,12 +36,12 @@ import java.util.*;
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
-public final class InvoiceManager implements InitializableManager, JsonDeserializer<InvoiceData> {
+public final class InvoiceManager implements MessageListener, InitializableManager, JsonDeserializer<InvoiceData> {
 
     Map<String, InvoiceData> invoices = new LinkedHashMap<>();
-    BeeSwarmPlugin beeSwarm;
     GsonManager gsonManager;
     UserRepository userRepository;
+    UserDataService userDataService;
     IInvoiceService invoiceService;
 
     @Override
@@ -45,9 +49,6 @@ public final class InvoiceManager implements InitializableManager, JsonDeseriali
         List<InvoiceData> list = gsonManager.getGsonList("donate/invoice.json", InvoiceData.class);
         for (val invoice : list)
             invoices.put(invoice.name(), invoice);
-
-        AdvancedModTransfer.registerUserChannel("bss:donate", this::donate);
-        AdvancedModTransfer.registerUserChannel("bss:urequest_invoice", (u, _) -> updateInvoiceMenu(u));
     }
 
     public void loadInvoiceMenu(User user) {
@@ -69,7 +70,10 @@ public final class InvoiceManager implements InitializableManager, JsonDeseriali
         outData.send("bss:load_invoice_menu", user);
     }
 
-    public void updateInvoiceMenu(User user) {
+    @MessageHandler(channel = "bss:urequest_invoice")
+    public void updateInvoiceMenu(Player player, AdvancedModTransfer data) {
+        var user = userDataService.getUser(player);
+
         invoiceService.getBalanceData(user.getId()).thenAccept(balanceData -> {
             val outData = new AdvancedModTransfer().writeInt(balanceData.getTotalCrystals());
 
@@ -87,7 +91,9 @@ public final class InvoiceManager implements InitializableManager, JsonDeseriali
         });
     }
 
-    private void donate(User user, AdvancedModTransfer data) {
+    @MessageHandler(channel = "bss:donate")
+    private void donate(Player player, AdvancedModTransfer data) {
+        var user = userDataService.getUser(player);
         val name = data.readString();
         val amount = data.readInt();
         val invoiceData = invoices.get(name);

@@ -12,9 +12,9 @@ import org.matswuuu.event.mob.UserEnemyMobSpawnEvent;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.event.mob.UserIntersectEntityBBEvent;
 import org.matswuuu.mob.enemymob.areamob.AreaMob;
-import org.matswuuu.user.Stats;
+import org.matswuuu.user.data.Stats;
 import org.matswuuu.user.UserRepository;
-import org.matswuuu.utils.AdvancedModTransfer;
+import org.matswuuu.user.test.UserDataService;
 import org.matswuuu.utils.annotations.RepeatingTask;
 
 import java.util.Random;
@@ -25,16 +25,16 @@ import java.util.Random;
 @RequiredArgsConstructor(onConstructor_ = @__(@Inject))
 public class MobManager extends BukkitRunnable implements InitializableManager {
 
-    UserRepository userRepository;
+    UserDataService userDataService;
 
     @Override
     public void initialize() {
-        AdvancedModTransfer.registerUserChannel("bss:bb_intersects", (u, data) -> {
-            val uuid = data.readUUID();
-            val state = data.readBoolean();
-
-            new UserIntersectEntityBBEvent(u, uuid, state).callEvent();
-        });
+//        AdvancedModTransfer.registerUserChannel("bss:bb_intersects", (u, data) -> {
+//            val uuid = data.readUUID();
+//            val state = data.readBoolean();
+//
+//            new UserIntersectEntityBBEvent(u, uuid, state).callEvent();
+//        });
     }
 
     @Override
@@ -42,7 +42,7 @@ public class MobManager extends BukkitRunnable implements InitializableManager {
         val random = new Random();
         val current = System.currentTimeMillis();
 
-        for (val user : userRepository.getOnlineUsers()) {
+        for (val user : userDataService.getOnlineUsers()) {
             val player = user.getPlayer();
             val pLoc = player.getLocation();
 

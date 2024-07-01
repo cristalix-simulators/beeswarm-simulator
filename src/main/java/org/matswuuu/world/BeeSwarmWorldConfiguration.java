@@ -1,7 +1,5 @@
 package org.matswuuu.world;
 
-import dev.matswuuu.world.GameWorld;
-import dev.matswuuu.world.GameWorldConfiguration;
 import lombok.AccessLevel;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;

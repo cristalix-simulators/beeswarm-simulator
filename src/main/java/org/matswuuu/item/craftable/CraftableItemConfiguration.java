@@ -6,8 +6,6 @@ import lombok.experimental.FieldDefaults;
 import org.matswuuu.item.craftable.usable.boostitem.BoostItem;
 import org.matswuuu.item.craftable.usable.fieldboost.dice.DiceItem;
 import org.matswuuu.item.craftable.usable.fieldboost.glitter.Glitter;
-import org.matswuuu.structures.booster.Booster;
-import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 

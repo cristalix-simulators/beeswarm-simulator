@@ -9,6 +9,7 @@ import lombok.val;
 import org.bukkit.event.EventHandler;
 import org.matswuuu.event.user.UserQuitEvent;
 import org.matswuuu.injection.Manager;
+import org.matswuuu.user.data.User;
 
 import java.util.HashMap;
 import java.util.Map;
