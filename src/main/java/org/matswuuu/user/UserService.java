@@ -13,7 +13,6 @@ import org.matswuuu.event.user.UserJoinEvent;
 import org.matswuuu.field.Field;
 import org.matswuuu.field.FieldService;
 import org.matswuuu.field.FlowerBlock;
-import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.item.InventoryItem;
 import org.matswuuu.item.ItemService;
 import org.matswuuu.item.craftable.usable.UsableItem;

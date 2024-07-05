@@ -1,5 +1,6 @@
 package org.matswuuu.user.mongo;
 
+import com.mongodb.MongoClientSettings;
 import com.mongodb.client.model.Sorts;
 import com.mongodb.reactivestreams.client.MongoCollection;
 import jakarta.annotation.PostConstruct;
@@ -27,6 +28,7 @@ import java.util.concurrent.ConcurrentHashMap;
 public class UserDataService {
 
     Map<UUID, User> users = new ConcurrentHashMap<>();
+//    UserDataRepository userDataRepository;
     ReactiveMongoTemplate template;
 
     @NonFinal
@@ -34,9 +36,9 @@ public class UserDataService {
 
     @PostConstruct
     public void init() {
-        template.getCollection(template.getCollectionName(User.class)).subscribe(
-                collection -> this.collection = collection
-        );
+//        template.getCollection(template.getCollectionName(User.class)).subscribe(
+//                collection -> this.collection = collection
+//        );
     }
 
     public User getUser(UUID uuid) {
@@ -55,7 +57,7 @@ public class UserDataService {
     @NotNull
     public CompletableFuture<User> findById(@NotNull UUID uuid) {
         var future = new CompletableFuture<User>();
-        template.findById(uuid, User.class).subscribe(future::complete);
+//        userDataRepository.findById(uuid).subscribe(future::complete);
 
         return future;
     }
@@ -74,7 +76,7 @@ public class UserDataService {
 
     @CachePut(value = "users", key = "#user.id")
     public void save(@NotNull User user) {
-        template.save(user).subscribe();
+//        userDataRepository.save(user).subscribe();
     }
 
     public void save(@NotNull Player player) {
@@ -82,7 +84,8 @@ public class UserDataService {
     }
 
     public void saveAll(@NotNull Collection<User> users) {
-        template.save(users).subscribe();
+        for (var user : users)
+            save(user);
     }
 
 }

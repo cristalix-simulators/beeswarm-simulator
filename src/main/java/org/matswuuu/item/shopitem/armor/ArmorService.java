@@ -22,7 +22,7 @@ import ru.cristalix.core.i18n.I18n;
 @RequiredArgsConstructor(onConstructor = @__(@Autowired))
 public class ArmorService implements Listener {
 
-    UserRepository userRepository;;
+    UserRepository userRepository;
 
     @EventHandler
     public void onUserEquipShopItem(UserEquipShopItemEvent event) {

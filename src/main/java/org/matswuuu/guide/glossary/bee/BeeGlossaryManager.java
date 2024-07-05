@@ -13,7 +13,6 @@ import org.bukkit.entity.Player;
 import org.matswuuu.hive.bee.BeeType;
 import org.matswuuu.hive.bee.ability.AbstractAbility;
 import org.matswuuu.injection.GsonManager;
-import org.matswuuu.injection.InitializableManager;
 
 import java.util.*;
 import java.util.stream.Collectors;

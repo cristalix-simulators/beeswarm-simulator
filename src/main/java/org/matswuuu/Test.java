@@ -1,11 +1,14 @@
 package org.matswuuu;
 
+import com.mongodb.MongoClientSettings;
+import com.mongodb.connection.TransportSettings;
 import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.matswuuu.world.BeeSwarmWorldService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.autoconfigure.mongo.MongoReactiveAutoConfiguration;
 import org.springframework.stereotype.Component;
 
 @Component

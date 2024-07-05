@@ -1,5 +1,6 @@
 package org.matswuuu.hive.bee;
 
+import dev.matswuuu.scheduler.Scheduler;
 import dev.matswuuu.util.AdvancedModTransfer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -16,11 +17,11 @@ import org.matswuuu.utils.annotations.RepeatingTask;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-@RepeatingTask(period = 20)
+@Scheduler(period = 20)
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @__(@Autowired))
-public class MobAttackerManager extends BukkitRunnable {
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
+public class MobAttackerManager implements Runnable {
 
     UserDataService userDataService;
     UserService userService;

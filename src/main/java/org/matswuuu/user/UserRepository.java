@@ -5,8 +5,6 @@ import dev.matswuuu.util.AdvancedModTransfer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import org.bukkit.Bukkit;
-import org.bukkit.entity.Player;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.item.AbstractItem;
 import org.matswuuu.item.InventoryItem;

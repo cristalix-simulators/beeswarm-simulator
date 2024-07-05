@@ -3,8 +3,6 @@ package org.matswuuu.configuration;
 import dev.matswuuu.sprukkit.plugin.AbstractSpringPlugin;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.core.Ordered;
-import org.springframework.core.annotation.Order;
 import ru.cristalix.wada.Wada;
 
 @Configuration
