@@ -11,6 +11,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.event.item.UserActivateUsableItemEvent;
 import org.matswuuu.event.mob.UserIntersectEntityBBEvent;
@@ -19,14 +20,16 @@ import org.matswuuu.field.FieldService;
 import org.matswuuu.user.data.Stats;
 import org.matswuuu.user.data.User;
 import org.matswuuu.user.UserRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 
 import java.lang.reflect.Type;
 import java.util.*;
 
-@Singleton
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor = @__(@Inject))
-public final class CloudManager implements Manager, JsonDeserializer<CloudVial> {
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
+public final class CloudManager implements Listener {
 
     UserRepository userRepository;
     FieldService fieldService;
@@ -74,18 +77,6 @@ public final class CloudManager implements Manager, JsonDeserializer<CloudVial> 
         }
 
         outData.send("bss:create_cloud", user);
-    }
-
-    @Override
-    public CloudVial deserialize(JsonElement json, Type type,
-                                 JsonDeserializationContext context) {
-        var jsonObject = json.getAsJsonObject();
-
-        var name = jsonObject.get("name").getAsString();
-        var localizedName = jsonObject.get("localizedName").getAsString();
-        var description = jsonObject.get("description").getAsString();
-
-        return new CloudVial(name, localizedName, description);
     }
 
 }

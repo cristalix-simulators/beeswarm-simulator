@@ -5,7 +5,6 @@ import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
 import org.bukkit.GameMode;
 import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.EntityType;
@@ -27,8 +26,8 @@ import java.util.*;
 
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @__(@Autowired))
-public class SprinklerService implements Listener {
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
+public class SprinklerManager implements Listener {
 
     Map<Sprinkler, Map<UUID, List<SprinklerData>>> active = new HashMap<>();
     FieldService fieldService;

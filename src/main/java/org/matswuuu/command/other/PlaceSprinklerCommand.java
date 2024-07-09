@@ -8,7 +8,7 @@ import lombok.Data;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
-import org.matswuuu.item.shopitem.sprinkler.SprinklerService;
+import org.matswuuu.item.shopitem.sprinkler.SprinklerManager;
 import org.matswuuu.user.data.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.properties.ConfigurationProperties;
@@ -21,14 +21,14 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor(onConstructor = @__(@Autowired))
 public class PlaceSprinklerCommand implements CommandListener {
 
-    SprinklerService sprinklerService;
+    SprinklerManager sprinklerManager;
 
     @NonFinal
     CommandData command;
 
     @CommandHandler
     public boolean execute(User sender) {
-        sprinklerService.place(sender);
+        sprinklerManager.place(sender);
         return true;
     }
 

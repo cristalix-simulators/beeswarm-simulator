@@ -12,6 +12,7 @@ import lombok.val;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.event.item.UserActivateUsableItemEvent;
 import org.matswuuu.event.item.RepeatableUsableItemActivatesEvent;
@@ -19,13 +20,15 @@ import org.matswuuu.field.FieldService;
 import org.matswuuu.user.data.User;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.Utils;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 
 import java.lang.reflect.Type;
 
-@Singleton
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor = @__(@Inject))
-public final class GooManager implements Manager, JsonDeserializer<Gumdrops> {
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
+public final class GooManager implements Listener {
 
     UserRepository userRepository;
     FieldService fieldService;
@@ -69,18 +72,6 @@ public final class GooManager implements Manager, JsonDeserializer<Gumdrops> {
             var fb = fieldService.getFlowerBlock(b);
             if (fb != null) fb.setGoo();
         }
-    }
-
-    @Override
-    public Gumdrops deserialize(JsonElement json, Type type,
-                                JsonDeserializationContext context) {
-        var jsonObject = json.getAsJsonObject();
-
-        var name = jsonObject.get("name").getAsString();
-        var localizedName = jsonObject.get("localizedName").getAsString();
-        var description = jsonObject.get("description").getAsString();
-
-        return new Gumdrops(name, localizedName, description);
     }
 
 }

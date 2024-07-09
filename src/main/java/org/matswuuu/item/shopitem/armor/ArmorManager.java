@@ -4,7 +4,6 @@ import dev.matswuuu.util.AdvancedModTransfer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.matswuuu.event.user.UserEquipPassiveAbilityEvent;
@@ -19,8 +18,8 @@ import ru.cristalix.core.i18n.I18n;
 
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor = @__(@Autowired))
-public class ArmorService implements Listener {
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
+public class ArmorManager implements Listener {
 
     UserRepository userRepository;
 

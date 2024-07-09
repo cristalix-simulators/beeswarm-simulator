@@ -14,12 +14,15 @@ import java.util.Set;
 public final class JellyBeans extends AbstractItem implements UsableItem {
 
     int amount;
-    Set<JsonElement> beans;
+    Set<Bean> beans;
+    Bean sharingBonusBean;
 
-    public JellyBeans(String name, String localizedName, String description, int amount, Set<JsonElement> beans) {
+    public JellyBeans(String name, String localizedName, String description, int amount,
+                      Set<Bean> beans, Bean sharingBonusBean) {
         super(name, localizedName, description);
         this.amount = amount;
         this.beans = beans;
+        this.sharingBonusBean = sharingBonusBean;
     }
 
 }

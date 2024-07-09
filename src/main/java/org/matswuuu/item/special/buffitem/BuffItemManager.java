@@ -10,19 +10,22 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.event.item.UserActivateUsableItemEvent;
 import org.matswuuu.item.craftable.usable.boostitem.BoostItemService;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.GsonUtility;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 import ru.cristalix.core.i18n.I18n;
 
 import java.lang.reflect.Type;
 
-@Singleton
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor = @__(@Inject))
-public final class BuffItemManager implements Manager, JsonDeserializer<BuffItem> {
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
+public final class BuffItemManager implements Listener {
 
     UserRepository userRepository;
     BoostItemService boostItemService;
@@ -35,22 +38,6 @@ public final class BuffItemManager implements Manager, JsonDeserializer<BuffItem
 
         boostItemService.execute(user, buffItem);
         userRepository.changeItemAmount(user, buffItem, -1);
-    }
-
-    @Override
-    public BuffItem deserialize(JsonElement json, Type type,
-                                JsonDeserializationContext context) {
-        var jsonObject = json.getAsJsonObject();
-
-        var name = jsonObject.get("name").getAsString();
-        var localizedName = jsonObject.get("localizedName").getAsString();
-        var duration = jsonObject.get("duration").getAsDouble();
-        var buffs = GsonUtility.getBuffsMap(jsonObject.get("buffs"));
-
-        var args = buffs.values().stream().map(v -> STR."\{v * 100}%").toList();
-        var description = I18n.of(jsonObject.get("description").getAsString(), args);
-
-        return new BuffItem(name, localizedName, description, buffs, duration);
     }
 
 }
