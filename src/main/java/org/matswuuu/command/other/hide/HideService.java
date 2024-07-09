@@ -1,6 +1,6 @@
 package org.matswuuu.command.other.hide;
 
-import dev.matswuuu.sprukkit.plugin.AbstractSpringPlugin;
+import dev.matswuuu.plugin.AbstractSpringPlugin;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -49,14 +49,14 @@ public class HideService implements Listener {
 
     @EventHandler
     public void onUserJoin(UserJoinEvent event) {
-        for (val e : states.entrySet())
+        for (var e : states.entrySet())
             hide(Bukkit.getPlayer(e.getKey()), e.getValue());
     }
 
     @EventHandler
     public void onUserQuit(UserQuitEvent event) {
-        val user = event.getUser();
-        val uuid = user.getId();
+        var user = event.getUser();
+        var uuid = user.getId();
 
         states.remove(uuid);
     }

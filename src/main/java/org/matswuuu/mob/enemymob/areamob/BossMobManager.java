@@ -6,11 +6,10 @@ import com.google.inject.Singleton;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
 import org.bukkit.event.EventHandler;
 import org.matswuuu.event.mob.UserDefeatEnemyMobEvent;
 import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.item.amulet.AmuletManager;
+import org.matswuuu.item.amulet.AmuletService;
 import org.matswuuu.mob.enemymob.EnemyMob;
 import org.matswuuu.mob.enemymob.EnemyMobManager;
 import org.matswuuu.utils.GsonUtility;
@@ -28,11 +27,11 @@ public final class BossMobManager implements InitializableManager, MobDeserializ
     Set<JsonObject> mobTypes = new HashSet<>();
     BeeSwarmWorldService beeSwarmWorldService;
     EnemyMobManager enemyMobManager;
-    AmuletManager amuletManager;
+    AmuletService amuletService;
 
     @Override
     public void initialize() {
-        for (val j : GsonUtility.getGsonArray("mob/enemymob/bossMob.json"))
+        for (var j : GsonUtility.getGsonArray("mob/enemymob/bossMob.json"))
             mobTypes.add(j.getAsJsonObject());
     }
 
@@ -40,20 +39,20 @@ public final class BossMobManager implements InitializableManager, MobDeserializ
     public void onUserDefeatEnemyMob(UserDefeatEnemyMobEvent event) {
         if (!(event.getMob() instanceof BossMob mob)) return;
 
-        val amulets = mob.getAmulets();
+        var amulets = mob.getAmulets();
         if (amulets == null) return;
-        val amulet = amulets.get();
+        var amulet = amulets.get();
         if (amulet == null) return;
 
-        val user = event.getUser();
-        amuletManager.createAmulet(amulet, user);
+        var user = event.getUser();
+        amuletService.createAmulet(amulet, user);
     }
 
     @Override
     public Map<UUID, EnemyMob> deserializeMobs() {
-        val mobs = new HashMap<UUID, EnemyMob>();
-        for (val j : mobTypes) {
-            val mob = GlobalSerializers.fromJson(j, BossMob.class);
+        var mobs = new HashMap<UUID, EnemyMob>();
+        for (var j : mobTypes) {
+            var mob = GlobalSerializers.fromJson(j, BossMob.class);
             mobs.put(mob.getUuid(), mob);
         }
 
@@ -63,38 +62,38 @@ public final class BossMobManager implements InitializableManager, MobDeserializ
     @Override
     public BossMob deserialize(JsonElement json, Type type,
                                JsonDeserializationContext context) {
-//        val jsonObject = json.getAsJsonObject();
+//        var jsonObject = json.getAsJsonObject();
 //
-//        val name = jsonObject.get("name").getAsString();
-//        val localizedName = jsonObject.get("localizedName").getAsString();
-//        val description = jsonObject.get("description").getAsString();
-//        val saveHealth = jsonObject.get("saveHealth").getAsBoolean();
-//        val health = jsonObject.get("health").getAsInt();
-//        val damage = jsonObject.get("damage").getAsInt();
-//        val speed = jsonObject.get("speed").getAsDouble();
-//        val width = jsonObject.get("width").getAsFloat();
-//        val height = jsonObject.get("height").getAsFloat();
-//        val respawnCooldown = jsonObject.get("respawnCooldown").getAsInt();
-//        val honeyReward = jsonObject.get("honeyReward").getAsInt();
-//        val battlePoints = jsonObject.get("battlePointsReward").getAsInt();
-//        val itemReward = enemyMobManager.getItemReward(jsonObject.get("itemReward"));
-//        val scale = jsonObject.get("scale").getAsDouble();
+//        var name = jsonObject.get("name").getAsString();
+//        var localizedName = jsonObject.get("localizedName").getAsString();
+//        var description = jsonObject.get("description").getAsString();
+//        var saveHealth = jsonObject.get("saveHealth").getAsBoolean();
+//        var health = jsonObject.get("health").getAsInt();
+//        var damage = jsonObject.get("damage").getAsInt();
+//        var speed = jsonObject.get("speed").getAsDouble();
+//        var width = jsonObject.get("width").getAsFloat();
+//        var height = jsonObject.get("height").getAsFloat();
+//        var respawnCooldown = jsonObject.get("respawnCooldown").getAsInt();
+//        var honeyReward = jsonObject.get("honeyReward").getAsInt();
+//        var battlePoints = jsonObject.get("battlePointsReward").getAsInt();
+//        var itemReward = enemyMobManager.getItemReward(jsonObject.get("itemReward"));
+//        var scale = jsonObject.get("scale").getAsDouble();
 //
 //        Pair<BeeSwarmWorld, Box> pair = beeSwarmWorldService.getZoneAndWorld(name);
-//        val world = pair.getFirst().getWorld();
-//        val box = pair.getSecond();
-//        val a = box.getA();
-//        val b = box.getB();
-//        val area = new AxisAlignedBB(world, a.getX(), a.getY(), a.getZ(), b.getX(), b.getY() + 5, b.getZ());
+//        var world = pair.getFirst().getWorld();
+//        var box = pair.getSecond();
+//        var a = box.getA();
+//        var b = box.getB();
+//        var area = new AxisAlignedBB(world, a.getX(), a.getY(), a.getZ(), b.getX(), b.getY() + 5, b.getZ());
 //
 //        ProbabilityMap<String> amulets = null;
 //        if (jsonObject.has("amulets")) {
-//            val amuletsBuilder = new ProbabilityMap.Builder<String>();
-//            for (val j : jsonObject.get("amulets").getAsJsonArray()) {
-//                val obj = j.getAsJsonObject();
-//                val probability = obj.get("probability").getAsInt();
-//                val amulet = obj.get("name");
-//                val amuletName = amulet.isJsonNull() ? null : amulet.getAsString();
+//            var amuletsBuilder = new ProbabilityMap.Builder<String>();
+//            for (var j : jsonObject.get("amulets").getAsJsonArray()) {
+//                var obj = j.getAsJsonObject();
+//                var probability = obj.get("probability").getAsInt();
+//                var amulet = obj.get("name");
+//                var amuletName = amulet.isJsonNull() ? null : amulet.getAsString();
 //
 //                amuletsBuilder.put(probability, amuletName);
 //            }

@@ -34,14 +34,14 @@ public class GsonManager {
     @SneakyThrows
     @SuppressWarnings("all")
     public void registerTypeAdapters() {
-        for (val c : reflections.getTypesAnnotatedWith(GsonSerializer.class)) {
-            val adapter = c.getDeclaredConstructor().newInstance();
+        for (var c : reflections.getTypesAnnotatedWith(GsonSerializer.class)) {
+            var adapter = c.getDeclaredConstructor().newInstance();
 
-            for (val genericInterface : c.getGenericInterfaces()) {
+            for (var genericInterface : c.getGenericInterfaces()) {
                 if (!(genericInterface instanceof ParameterizedType type)) continue;
 
-                val genericTypes = type.getActualTypeArguments();
-                for (val genericType : genericTypes) {
+                var genericTypes = type.getActualTypeArguments();
+                for (var genericType : genericTypes) {
                     log.info(STR."§aRegistreting Gson Adapter \{genericType}");
 
                     GlobalSerializers.configure(builder ->
@@ -54,9 +54,9 @@ public class GsonManager {
     public void loadCacheJson(File file, Class<?> type) {
         Bukkit.getLogger().info(STR."§9Json cache initialization: \{file.getName()}");
 
-        val map = new HashMap<String, Pair<JsonObject, Class<?>>>();
-        for (val j : GsonUtility.getGsonArray(file)) {
-            val obj = j.getAsJsonObject();
+        var map = new HashMap<String, Pair<JsonObject, Class<?>>>();
+        for (var j : GsonUtility.getGsonArray(file)) {
+            var obj = j.getAsJsonObject();
             map.put(obj.get("name").getAsString(), new Pair<>(obj, type));
         }
 
@@ -85,8 +85,8 @@ public class GsonManager {
     }
 
     public <T> List<T> getGsonList(File file, Class<T> type) {
-        val list = new ArrayList<T>();
-        for (val j : GsonUtility.getGsonArray(file))
+        var list = new ArrayList<T>();
+        for (var j : GsonUtility.getGsonArray(file))
             list.add(getGson(j, type));
 
         return list;
@@ -98,8 +98,8 @@ public class GsonManager {
 
     @SuppressWarnings("unchecked")
     public <T> List<T> getGsonList(File file) {
-        val fileName = file.getName().replace(".json", "").toLowerCase();
-        for (val c : objectReflections.getSubTypesOf(Object.class)) {
+        var fileName = file.getName().replace(".json", "").toLowerCase();
+        for (var c : objectReflections.getSubTypesOf(Object.class)) {
             if (c.getSimpleName().toLowerCase().equals(fileName))
                 return (List<T>) getGsonList(file, c);
         }
@@ -108,7 +108,7 @@ public class GsonManager {
     }
 
     private File getFile(String path) {
-        val files = FileUtils.listFiles(new File(BeeSwarmPlugin.CONFIG_PATH), new String[]{"json"}, true);
+        var files = FileUtils.listFiles(new File(BeeSwarmPlugin.CONFIG_PATH), new String[]{"json"}, true);
         return files.stream()
                 .filter(f -> f.getName().contains(path))
                 .findFirst()
@@ -116,11 +116,11 @@ public class GsonManager {
     }
 
     public void loadJsonCache() {
-        for (val c : reflections.getTypesAnnotatedWith(JsonCache.class)) {
-            val annotation = c.getAnnotation(JsonCache.class);
-            val files = annotation.files();
+        for (var c : reflections.getTypesAnnotatedWith(JsonCache.class)) {
+            var annotation = c.getAnnotation(JsonCache.class);
+            var files = annotation.files();
 
-            for (val file : files)
+            for (var file : files)
                 loadCacheJson(getFile(file), c);
         }
     }

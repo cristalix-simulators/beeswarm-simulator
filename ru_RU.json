@@ -17,7 +17,7 @@
   "beeswarm.util.amountscreen": "Количество §c(%s)",
   "beeswarm.util.yes": "Да",
   "beeswarm.util.no": "Нет",
-  "beeswarm.data.notloaded": "Не удалось получить Ваши данные, попробуйте зайти позже.",
+  "beeswarm.data.notloaded": "§cНе удалось получить Ваши данные, попробуйте зайти через пару минут.",
 
   "beeswarm.user.stats.mobrespawntime": "§7Время возрождения мобов §c%d%s",
   "beeswarm.user.stats.lootluck": "§7Удача §c%d%s",

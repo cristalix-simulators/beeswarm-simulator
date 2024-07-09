@@ -33,7 +33,7 @@ public class BeeSwarmWorldService implements Listener {
     public boolean teleportToSpawn(User user, BeeSwarmWorld beeSwarmWorld) {
         if (beeSwarmWorld == null) return false;
 
-        var amount = user.getBees().values().stream()
+        var amount = user.getBees().stream()
                 .filter(Objects::nonNull)
                 .count();
 

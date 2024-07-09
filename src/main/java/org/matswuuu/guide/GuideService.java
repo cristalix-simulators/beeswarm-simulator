@@ -30,15 +30,15 @@ public class GuideService implements Listener {
 
     public void sendNextPath(Player player, int number) {
         User user = player.getBungeePlayer();
-        val index = user.getGuideIndex();
+        var index = user.getGuideIndex();
         if ((index == -1) || (index != number)) return;
 
-        val previousNpc = npcs.get(index);
+        var previousNpc = npcs.get(index);
         previousNpc.path().remove(player);
         previousNpc.npc().remove(player);
 
-        val nextIndex = index + 1;
-        val nextNpc = npcs.get(nextIndex);
+        var nextIndex = index + 1;
+        var nextNpc = npcs.get(nextIndex);
         user.setGuideIndex(nextNpc == null ? -1 : nextIndex);
         if (nextNpc != null) {
             nextNpc.path().send(player);
@@ -49,16 +49,16 @@ public class GuideService implements Listener {
     public void start(Player player, int index) {
         if (index == -1) return;
 
-//        val npc = npcs.get(index);
+//        var npc = npcs.get(index);
 //        npc.path().send(player);
 //        npc.npc().send(player);
     }
 
     @EventHandler
     public void onUserJoin(UserJoinEvent event) {
-        val user = event.getUser();
-        val player = user.getPlayer();
-        val index = user.getGuideIndex();
+        var user = event.getUser();
+        var player = user.getPlayer();
+        var index = user.getGuideIndex();
 
         start(player, index);
     }
@@ -66,13 +66,13 @@ public class GuideService implements Listener {
 //    @Override
 //    public GuideNPC deserialize(JsonElement json, Type type,
 //                                JsonDeserializationContext context) {
-//        val jsonObject = json.getAsJsonObject();
-//        val name = jsonObject.get("name").getAsString();
+//        var jsonObject = json.getAsJsonObject();
+//        var name = jsonObject.get("name").getAsString();
 //        List<String> dialogues = GsonUtility.getGsonList(jsonObject.get("dialogues"),
 //                new TypeToken<List<String>>(){}.getType());
 //
-//        val dialogModule = Wada.get().getDialogModule();
-//        val dialogBuilder = dialogModule.dialogBuilder()
+//        var dialogModule = Wada.get().getDialogModule();
+//        var dialogBuilder = dialogModule.dialogBuilder()
 //                .title("beeswarm.npc.guide.name")
 //                .focused(true)
 //                .timeOut(0)
@@ -80,20 +80,20 @@ public class GuideService implements Listener {
 //                .onAnswer(p -> sendNextPath(p, 0))
 //                .addDialog(dialogues.getFirst());
 //        dialogues.removeFirst();
-//        for (val v : dialogues)
+//        for (var v : dialogues)
 //            dialogBuilder.addDialogAfterClick(v);
-//        val dialog = dialogBuilder.build();
+//        var dialog = dialogBuilder.build();
 //
-//        val location = worldService.getLocation(name);
-//        val index = npcs.size();
+//        var location = worldService.getLocation(name);
+//        var index = npcs.size();
 //
-//        val npc = npcModule.createNpc(location, "beeswarm.npc.guide.name", "", true, p -> {
+//        var npc = npcModule.createNpc(location, "beeswarm.npc.guide.name", "", true, p -> {
 //            User user = p.getBungeePlayer();
 //            if (index == user.getGuideIndex()) dialog.send(p);
 //        });
 //
-//        val path = new PathArrow(location, Color.YELLOW);
-//        val guideNpc = new GuideNPC(npc, path);
+//        var path = new PathArrow(location, Color.YELLOW);
+//        var guideNpc = new GuideNPC(npc, path);
 //        npcs.put(index, guideNpc);
 //
 //        return guideNpc;

@@ -15,6 +15,7 @@ import org.matswuuu.user.data.Stats;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.annotations.GsonSerializer;
 import org.matswuuu.utils.annotations.JsonCache;
+import org.springframework.data.mongodb.core.mapping.Field;
 import ru.cristalix.core.i18n.I18n;
 import ru.cristalix.core.item.ItemModifier;
 
@@ -26,7 +27,9 @@ import java.util.*;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class Amulet extends AbstractItem implements PassiveAbility {
 
+    @Field("amulet_name")
     String name;
+    @Field("amulet_localizedName")
     String localizedName;
     ItemStack texture;
     Map<Stats, Double> buffs;
@@ -41,11 +44,11 @@ public class Amulet extends AbstractItem implements PassiveAbility {
         this.buffs = buffs;
         this.amuletType = amuletType;
 
-        val lore = new LinkedList<String>();
-        for (val s : buffs.entrySet())
+        var lore = new LinkedList<String>();
+        for (var s : buffs.entrySet())
             lore.add(I18n.of(s.getKey().getName(), s.getValue()));
 
-        val nbt = new NBTTagCompound();
+        var nbt = new NBTTagCompound();
         nbt.setString("beeswarm", name);
 
         this.texture = ItemModifier.modifier(new ItemStack(Material.CLAY_BALL))
@@ -61,7 +64,7 @@ public class Amulet extends AbstractItem implements PassiveAbility {
 
         public JsonElement serialize(Amulet amulet, Type type,
                                      JsonSerializationContext context) {
-            val jsonObject = new JsonObject();
+            var jsonObject = new JsonObject();
 
             jsonObject.addProperty("name", amulet.getName());
             jsonObject.addProperty("localizedName", amulet.getLocalizedName());
@@ -74,13 +77,13 @@ public class Amulet extends AbstractItem implements PassiveAbility {
 
         public Amulet deserialize(JsonElement json, Type type,
                                   JsonDeserializationContext context) {
-            val jsonObject = json.getAsJsonObject();
+            var jsonObject = json.getAsJsonObject();
 
-            val name = jsonObject.get("name").getAsString();
-            val localizedName = jsonObject.get("localizedName").getAsString();
-            val description = jsonObject.get("description").getAsString();
-            val amuletType = jsonObject.get("amuletType").getAsString();
-            val buffs = GsonUtility.getBuffsMap(jsonObject.get("buffs"));
+            var name = jsonObject.get("name").getAsString();
+            var localizedName = jsonObject.get("localizedName").getAsString();
+            var description = jsonObject.get("description").getAsString();
+            var amuletType = jsonObject.get("amuletType").getAsString();
+            var buffs = GsonUtility.getBuffsMap(jsonObject.get("buffs"));
 
             return new Amulet(name, localizedName, description, amuletType, buffs);
         }

@@ -21,7 +21,6 @@ import org.matswuuu.user.data.User;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.user.mongo.UserDataService;
 import org.matswuuu.utils.Utils;
-import org.matswuuu.utils.annotations.RepeatingTask;
 
 import java.util.*;
 
@@ -41,7 +40,7 @@ public class EventMobManager implements Manager {
     }
 
     private void sendTarget(EventMob mob, Collection<? extends Player> players) {
-        val targetLocation = mob.getTargetLocation().getLocation();
+        var targetLocation = mob.getTargetLocation().getLocation();
         new AdvancedModTransfer()
                 .writeUUID(mob.getUuid())
                 .writeInt(targetLocation.getBlockX())
@@ -51,8 +50,8 @@ public class EventMobManager implements Manager {
     }
 
     private void updateTargetLocation(EventMob mob) {
-        val targetLocation = mob.getField().getRandomFlowerBlock();
-        val players = mob.getActivePlayers();
+        var targetLocation = mob.getField().getRandomFlowerBlock();
+        var players = mob.getActivePlayers();
 
         mob.setTargetLocation(targetLocation);
         sendTarget(mob, players);
@@ -61,11 +60,11 @@ public class EventMobManager implements Manager {
     public int countMobHealth() {
         var health = 2_000;
 
-        for (val user : userDataService.getOnlineUsers()) {
-            val bees = user.getBees();
+        for (var user : userDataService.getOnlineUsers()) {
+            var bees = user.getBees();
 
             var total = 0;
-            for (val b : bees.values()) {
+            for (var b : bees) {
                 if (b != null) total += b.getLevel();
             }
 
@@ -79,7 +78,7 @@ public class EventMobManager implements Manager {
         User user = player.getBungeePlayer();
         enemyMobManager.addTargetMob(user, mob);
 
-        val mid = fieldService.getMid(mob.getField());
+        var mid = fieldService.getMid(mob.getField());
 
         new AdvancedModTransfer()
                 .writeUUID(mob.getUuid())
@@ -98,7 +97,7 @@ public class EventMobManager implements Manager {
     }
 
     public void removeEventMob(EventMob mob, Collection<? extends Player> players) {
-        for (val player : players) {
+        for (var player : players) {
             User user = player.getBungeePlayer();
             enemyMobManager.removeTargetMob(user, mob);
         }
@@ -110,7 +109,7 @@ public class EventMobManager implements Manager {
 
     @EventHandler
     public void onEventModDefeated(EventMobDefeatedEvent event) {
-        val mob = event.getMob();
+        var mob = event.getMob();
 
         removeEventMob(mob, mob.getActivePlayers());
         enemyMobManager.removeEventMob(mob);
@@ -118,10 +117,10 @@ public class EventMobManager implements Manager {
 
     @EventHandler
     public void onUserQuit(UserQuitEvent event) {
-        val user = event.getUser();
-        val uuid = user.getId();
+        var user = event.getUser();
+        var uuid = user.getId();
 
-        for (val mob : enemyMobManager.getEventMobs().values())
+        for (var mob : enemyMobManager.getEventMobs().values())
             mob.removeActive(uuid);
     }
 
@@ -129,29 +128,29 @@ public class EventMobManager implements Manager {
     public void onUserAttackEnemyMob(UserAttackEnemyMobEvent event) {
         if (!(event.getMob() instanceof EventMob mob)) return;
 
-        val uuid = event.getUser().getId();
-        val damage = event.getDamage();
+        var uuid = event.getUser().getId();
+        var damage = event.getDamage();
         mob.addAttackerDamage(uuid, damage);
     }
 
     public void giveReward(EventMob mob, Map<String, int[]> reward, int giftedBonus) {
         if (mob == null) return;
 
-        val maxHealth = mob.getMaxHealth();
-        for (val e : mob.getAttackers().entrySet()) {
-            val player = Bukkit.getPlayer(e.getKey());
+        var maxHealth = mob.getMaxHealth();
+        for (var e : mob.getAttackers().entrySet()) {
+            var player = Bukkit.getPlayer(e.getKey());
             if (!player.isOnline()) continue;
 
-            val damage = e.getValue();
-            for (val e1 : reward.entrySet()) {
-                val amount = e1.getValue();
-                val percent = 100 / amount.length;
+            var damage = e.getValue();
+            for (var e1 : reward.entrySet()) {
+                var amount = e1.getValue();
+                var percent = 100 / amount.length;
 
-                val map = new TreeMap<Integer, Integer>();
+                var map = new TreeMap<Integer, Integer>();
                 for (var i = 0; i < amount.length; i++)
                     map.put(percent * (i + 1), amount[i]);
 
-                val entry = map.floorEntry(damage / maxHealth);
+                var entry = map.floorEntry(damage / maxHealth);
 
                 if (entry != null) {
                     User user = player.getBungeePlayer();
@@ -162,21 +161,20 @@ public class EventMobManager implements Manager {
         }
     }
 
-    @RepeatingTask(period = 20)
     public class Updater extends BukkitRunnable {
 
         @Override
         public void run() {
-            val random = new Random();
+            var random = new Random();
 
-            for (val e : new HashSet<>(enemyMobManager.getEventMobs().entrySet())) {
-                val mob = e.getValue();
+            for (var e : new HashSet<>(enemyMobManager.getEventMobs().entrySet())) {
+                var mob = e.getValue();
                 if (40 >= random.nextInt(100)) updateTargetLocation(mob);
 
-                for (val user : userDataService.getOnlineUsers()) {
-                    val uuid = user.getId();
-                    val player = user.getPlayer();
-                    val isOnArea = mob.getArea().contains(player.getLocation());
+                for (var user : userDataService.getOnlineUsers()) {
+                    var uuid = user.getId();
+                    var player = user.getPlayer();
+                    var isOnArea = mob.getArea().contains(player.getLocation());
 
                     if (isOnArea && !mob.hasActive(uuid)) {
                         mob.addActive(uuid);

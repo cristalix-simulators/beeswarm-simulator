@@ -46,16 +46,16 @@ public final class InvoiceManager implements MessageListener, InitializableManag
     @Override
     public void initialize() {
         List<InvoiceData> list = gsonManager.getGsonList("donate/invoice.json", InvoiceData.class);
-        for (val invoice : list)
+        for (var invoice : list)
             invoices.put(invoice.name(), invoice);
     }
 
     public void loadInvoiceMenu(User user) {
-        val limitedItemsPurchased = user.getLimitedItemsPurchased();
-        val outData = new AdvancedModTransfer();
+        var limitedItemsPurchased = user.getLimitedItemsPurchased();
+        var outData = new AdvancedModTransfer();
 
-        for (val invoiceData : invoices.values()) {
-            val name = invoiceData.name();
+        for (var invoiceData : invoices.values()) {
+            var name = invoiceData.name();
 
             outData.writeString(invoiceData.groupType())
                     .writeString(invoiceData.groupName())
@@ -74,14 +74,14 @@ public final class InvoiceManager implements MessageListener, InitializableManag
         var user = userDataService.getUser(player);
 
         invoiceService.getBalanceData(user.getId()).thenAccept(balanceData -> {
-            val outData = new AdvancedModTransfer().writeInt(balanceData.getTotalCrystals());
+            var outData = new AdvancedModTransfer().writeInt(balanceData.getTotalCrystals());
 
-            for (val invoiceData : invoices.values()) {
-                val category = invoiceData.category();
+            for (var invoiceData : invoices.values()) {
+                var category = invoiceData.category();
                 if ((category != TransactionCategory.SUBSCRIPTION) &&
                         (category != TransactionCategory.PET)) continue;
 
-                val name = invoiceData.name();
+                var name = invoiceData.name();
                 outData.writeString(name)
                         .writeBoolean(user.getLimitedItemsPurchased().containsKey(name));
             }
@@ -93,15 +93,15 @@ public final class InvoiceManager implements MessageListener, InitializableManag
     @MessageHandler(channel = "bss:donate")
     private void donate(Player player, AdvancedModTransfer data) {
         var user = userDataService.getUser(player);
-        val name = data.readString();
-        val amount = data.readInt();
-        val invoiceData = invoices.get(name);
+        var name = data.readString();
+        var amount = data.readInt();
+        var invoiceData = invoices.get(name);
         if (invoiceData == null) {
             MessageUtil.sendMessage(user, "beeswarm.util.error");
             return;
         }
 
-        val invoice = invoiceData.invoices().get(amount);
+        var invoice = invoiceData.invoices().get(amount);
         if (invoice == null) {
             MessageUtil.sendMessage(user, "beeswarm.util.error");
             return;
@@ -110,7 +110,7 @@ public final class InvoiceManager implements MessageListener, InitializableManag
         new UserDonateEvent(user, invoiceData.name(), invoiceData.category(), amount).callEvent();
         MessageUtil.sendMessage(user, "beeswarm.success");
 
-        val uuid = user.getId();
+        var uuid = user.getId();
 //        invoiceService.bill(uuid, invoice).thenAccept(result -> Bukkit.getScheduler().runTask(beeSwarm, () -> {
 //            System.out.println(result.getError());
 //            System.out.println(result.getErrorMessage());
@@ -122,9 +122,9 @@ public final class InvoiceManager implements MessageListener, InitializableManag
 
     @EventHandler
     public void onUserDonate(UserDonateEvent event) {
-        val user = event.getUser();
-        val name = event.getName();
-        val amount = event.getAmount();
+        var user = event.getUser();
+        var name = event.getName();
+        var amount = event.getAmount();
 
         log.info("{}({}) bought {}:{}",
                 user.getPlayer().getName(), user.getId(), name, amount);
@@ -142,22 +142,22 @@ public final class InvoiceManager implements MessageListener, InitializableManag
     @Override
     public InvoiceData deserialize(JsonElement json, Type type,
                                    JsonDeserializationContext context) {
-        val jsonObject = json.getAsJsonObject();
-        val name = jsonObject.get("name").getAsString();
-        val texture = jsonObject.get("texture").getAsString();
-        val description = jsonObject.get("description").getAsString();
-        val category = TransactionCategory.valueOf(
+        var jsonObject = json.getAsJsonObject();
+        var name = jsonObject.get("name").getAsString();
+        var texture = jsonObject.get("texture").getAsString();
+        var description = jsonObject.get("description").getAsString();
+        var category = TransactionCategory.valueOf(
                 jsonObject.get("category").getAsString());
-        val invoiceDescription = jsonObject.get("invoiceDescription").getAsString();
-        val humanDescription = jsonObject.get("humanDescription").getAsString();
+        var invoiceDescription = jsonObject.get("invoiceDescription").getAsString();
+        var humanDescription = jsonObject.get("humanDescription").getAsString();
         Map<Integer, Integer> prices = GsonUtility.getGsonMap(jsonObject.get("prices"),
                 new TypeToken<TreeMap<Integer, Integer>>(){}.getType());
-        val groupType = jsonObject.get("groupType").getAsString();
-        val groupName = jsonObject.get("groupName").getAsString();
+        var groupType = jsonObject.get("groupType").getAsString();
+        var groupName = jsonObject.get("groupName").getAsString();
 
-        val invoices = new HashMap<Integer, Invoice>();
-        for (val e : prices.entrySet()) {
-            val invoice = Invoice.builder()
+        var invoices = new HashMap<Integer, Invoice>();
+        for (var e : prices.entrySet()) {
+            var invoice = Invoice.builder()
                     .price(e.getValue())
                     .category(category)
                     .allowBonuses(true)

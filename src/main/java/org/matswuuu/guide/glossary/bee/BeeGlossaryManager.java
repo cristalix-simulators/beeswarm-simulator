@@ -26,13 +26,13 @@ public class BeeGlossaryManager implements MessageListener {
     List<BeeType> beeTypes;
 
     public void loadGlossary(Player player) {
-        val outData = new AdvancedModTransfer();
+        var outData = new AdvancedModTransfer();
 
-        val comparator = Comparator.comparing(type -> ((BeeType) type).getRarity());
+        var comparator = Comparator.comparing(type -> ((BeeType) type).getRarity());
         var types = new ArrayList<>(beeTypes);
         types.sort(comparator);
 
-        for (val type : types) {
+        for (var type : types) {
             var giftedBonus = type.getGiftedBonus().entrySet().stream()
                     .collect(Collectors.toMap(e -> e.getKey().getName(), Map.Entry::getValue));
 
@@ -52,12 +52,12 @@ public class BeeGlossaryManager implements MessageListener {
 
     @MessageHandler(channel = "bss:request_ability")
     private void loadAbility(Player player, AdvancedModTransfer data) {
-        val abilities = data.readStringList();
-        val outData = new AdvancedModTransfer();
+        var abilities = data.readStringList();
+        var outData = new AdvancedModTransfer();
 
-        for (val abilityName : abilities) {
-            val pair = gsonManager.getCacheJson(abilityName);
-            val ability = (AbstractAbility) gsonManager.getGson(pair.getFirst(), pair.getSecond());
+        for (var abilityName : abilities) {
+            var pair = gsonManager.getCacheJson(abilityName);
+            var ability = (AbstractAbility) gsonManager.getGson(pair.getFirst(), pair.getSecond());
 
             outData.writeString(ability.getName())
                     .writeString(ability.getLocalizedName())

@@ -17,7 +17,6 @@ import org.matswuuu.event.item.RepeatableUsableItemActivatesEvent;
 import org.matswuuu.item.AbstractItem;
 import org.matswuuu.item.ItemService;
 import org.matswuuu.user.data.User;
-import org.matswuuu.utils.annotations.RepeatingTask;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -25,7 +24,6 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
-@RepeatingTask(period = 20 * 3)
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Autowired))
@@ -36,13 +34,13 @@ public class RepeatableUsableItemService extends BukkitRunnable implements Liste
 
     @Override
     public void run() {
-        val iterator = active.entrySet().iterator();
+        var iterator = active.entrySet().iterator();
 
         while (iterator.hasNext()) {
-            val e = iterator.next();
-            val uuid = e.getKey();
-            val item = e.getValue();
-            val player = Bukkit.getPlayer(uuid);
+            var e = iterator.next();
+            var uuid = e.getKey();
+            var item = e.getValue();
+            var player = Bukkit.getPlayer(uuid);
             User user = player.getBungeePlayer();
 
             if (!user.getItems().containsKey((AbstractItem) item)) {
@@ -56,12 +54,12 @@ public class RepeatableUsableItemService extends BukkitRunnable implements Liste
 
     @MessageHandler(channel = "bss:repeatable_item")
     private void switchRepeatable(Player player, AdvancedModTransfer data) {
-        val playerUuid = player.getUniqueId();
+        var playerUuid = player.getUniqueId();
         if (active.containsKey(playerUuid)) {
             active.remove(playerUuid);
         } else {
-            val itemName = data.readString();
-            val item = (RepeatableUsableItem) itemService.getItem(itemName);
+            var itemName = data.readString();
+            var item = (RepeatableUsableItem) itemService.getItem(itemName);
 
             active.put(playerUuid, item);
         }
@@ -69,8 +67,8 @@ public class RepeatableUsableItemService extends BukkitRunnable implements Liste
 
     @EventHandler
     public void onUserQuit(UserQuitEvent event) {
-        val user = event.getUser();
-        val uuid = user.getId();
+        var user = event.getUser();
+        var uuid = user.getId();
 
         active.remove(uuid);
     }

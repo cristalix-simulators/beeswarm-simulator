@@ -39,7 +39,7 @@ public class FireflyManager implements InitializableManager {
 
     @Override
     public void initialize() {
-        val jsonObject = GsonUtility.readJsonObject("challenge/firefly.json");
+        var jsonObject = GsonUtility.readJsonObject("challenge/firefly.json");
         amount = jsonObject.get("amount").getAsInt();
         fields = GsonUtility.getGson(jsonObject.get("fields"), String[].class);
         itemReward = GsonUtility.getItemMap(jsonObject.get("itemReward"));
@@ -54,19 +54,19 @@ public class FireflyManager implements InitializableManager {
             return;
         }
 
-        val random = new Random();
+        var random = new Random();
         currentField = fieldService.getField(
                 fields[random.nextInt(fields.length)]);
 
-        val outData = new AdvancedModTransfer()
+        var outData = new AdvancedModTransfer()
                 .writeString(currentField.getWorld())
                 .writeItem(Utils.getProfileSkull("bee/firefly"));
 
         for (int i = 0; i < amount; i++) {
-            val uuid = UUID.randomUUID();
+            var uuid = UUID.randomUUID();
             fireflies.add(uuid);
 
-            val block = currentField.getRandomFlowerBlock().getBlock();
+            var block = currentField.getRandomFlowerBlock().getBlock();
             outData.writeUUID(uuid)
                     .writeInt(block.getX())
                     .writeInt(block.getY())
@@ -78,31 +78,31 @@ public class FireflyManager implements InitializableManager {
 
     @EventHandler
     public void onUserIntersectEntityBB(UserIntersectEntityBBEvent event) {
-        val uuid = event.getMobUuid();
+        var uuid = event.getMobUuid();
         if (!fireflies.contains(uuid)) return;
 
-        val user = event.getUser();
-        val random = new Random();
-        val itemEntry = new ArrayList<>(itemReward.entrySet())
+        var user = event.getUser();
+        var random = new Random();
+        var itemEntry = new ArrayList<>(itemReward.entrySet())
                 .get(random.nextInt(itemReward.size()));
-        val item = itemEntry.getKey();
-        val amount = itemEntry.getValue();
+        var item = itemEntry.getKey();
+        var amount = itemEntry.getValue();
         userRepository.changeItemAmount(user, item, amount);
 
         log.info("{}({}) collected firefly {}:{}",
                 user.getPlayer().getName(), user.getId(), item, amount);
 
-        val mid = fieldService.getMid(currentField).getBlock();
-        val radius = (int) Math.sqrt(currentField.getArea().size());
-        val blocks = Utils.getRelativeBlocks(mid, radius, 1, true, true, true);
+        var mid = fieldService.getMid(currentField).getBlock();
+        var radius = (int) Math.sqrt(currentField.getArea().size());
+        var blocks = Utils.getRelativeBlocks(mid, radius, 1, true, true, true);
 
-        val outData = new AdvancedModTransfer().writeUUID(uuid);
-        for (val b : blocks)
+        var outData = new AdvancedModTransfer().writeUUID(uuid);
+        for (var b : blocks)
             outData.writeInt(b.getX())
                     .writeInt(b.getY())
                     .writeInt(b.getZ());
 
-        val block = currentField.getRandomFlowerBlock().getBlock();
+        var block = currentField.getRandomFlowerBlock().getBlock();
         outData.writeInt(block.getX())
                 .writeInt(block.getY())
                 .writeInt(block.getZ())

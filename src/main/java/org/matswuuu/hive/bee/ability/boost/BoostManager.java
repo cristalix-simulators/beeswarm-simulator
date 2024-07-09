@@ -30,27 +30,27 @@ public class BoostManager implements Manager, JsonDeserializer<BoostAbility> {
     public void onPlayerCollectToken(UserCollectTokenEvent event) {
         if (!(event.getToken() instanceof BoostAbility boostAbility)) return;
 
-        val user = event.getUser();
+        var user = event.getUser();
         boostItemService.execute(user, boostAbility);
     }
 
     public BoostAbility deserialize(JsonElement json, Type type,
                                     JsonDeserializationContext context) {
-        val jsonObject = json.getAsJsonObject();
+        var jsonObject = json.getAsJsonObject();
 
-        val name = jsonObject.get("name").getAsString();
-        val localizedName = jsonObject.get("localizedName").getAsString();
-        val abilityType = AbstractAbility.AbilityType.valueOf(
+        var name = jsonObject.get("name").getAsString();
+        var localizedName = jsonObject.get("localizedName").getAsString();
+        var abilityType = AbstractAbility.AbilityType.valueOf(
                 jsonObject.get("type").getAsString());
-        val duration = jsonObject.get("duration").getAsDouble();
-        val max = jsonObject.get("max").getAsInt();
-        val buffs = GsonUtility.getBuffsMap(jsonObject.get("buffs"));
+        var duration = jsonObject.get("duration").getAsDouble();
+        var max = jsonObject.get("max").getAsInt();
+        var buffs = GsonUtility.getBuffsMap(jsonObject.get("buffs"));
 
-        val value = buffs.values().stream()
+        var value = buffs.values().stream()
                 .map(v -> STR."\{(int) (v * 100)}%")
                 .findFirst()
                 .orElse(null);
-        val description = I18n.of(jsonObject.get("description").getAsString(),
+        var description = I18n.of(jsonObject.get("description").getAsString(),
                 max, value, (int) duration);
 
         return new BoostAbility(name, localizedName, description, abilityType,

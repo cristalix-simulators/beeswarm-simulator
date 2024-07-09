@@ -17,7 +17,6 @@ import org.matswuuu.event.token.UserCollectTokenEvent;
 import org.matswuuu.hive.bee.BeeService;
 import org.matswuuu.user.data.Stats;
 import org.matswuuu.user.UserRepository;
-import org.matswuuu.utils.annotations.RepeatingTask;
 import ru.cristalix.core.i18n.I18n;
 import ru.cristalix.wada.Wada;
 import ru.cristalix.wada.module.zone.IQuadZone;
@@ -29,7 +28,6 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
-@RepeatingTask(period = 20)
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
@@ -41,16 +39,16 @@ public final class MarkManager extends BukkitRunnable implements Manager, JsonDe
 
     @Override
     public void run() {
-        val zoneManager = Wada.get().getZoneManager();
-        val current = System.currentTimeMillis();
+        var zoneManager = Wada.get().getZoneManager();
+        var current = System.currentTimeMillis();
 
-        val iterator = active.entrySet().iterator();
+        var iterator = active.entrySet().iterator();
         while (iterator.hasNext()) {
-            val map = iterator.next().getValue();
-            val iterator1 = map.entrySet().iterator();
+            var map = iterator.next().getValue();
+            var iterator1 = map.entrySet().iterator();
 
             while (iterator1.hasNext()) {
-                val entry = iterator1.next();
+                var entry = iterator1.next();
                 if (entry.getValue() > current) continue;
 
                 iterator1.remove();
@@ -65,9 +63,9 @@ public final class MarkManager extends BukkitRunnable implements Manager, JsonDe
     public void onPlayerCollectToken(UserCollectTokenEvent event) {
         if (!(event.getToken() instanceof Mark mark)) return;
 
-        val user = event.getUser();
-        val loc = event.getFlowerBlock().getBlock().getLocation().clone().add(0, 1, 0);
-        val zone = QuadZone.builder()
+        var user = event.getUser();
+        var loc = event.getFlowerBlock().getBlock().getLocation().clone().add(0, 1, 0);
+        var zone = QuadZone.builder()
                 .location(loc)
                 .whoCanView(user.getPlayer())
                 .color(Color.WHITE)
@@ -77,8 +75,8 @@ public final class MarkManager extends BukkitRunnable implements Manager, JsonDe
                 .build();
         Wada.get().getZoneManager().addZone(zone);
 
-        val duration = mark.getDuration() + beeService.getAverage(user) * 0.1;
-        val uuid = user.getId();
+        var duration = mark.getDuration() + beeService.getAverage(user) * 0.1;
+        var uuid = user.getId();
         active.putIfAbsent(uuid, new HashMap<>());
         active.computeIfPresent(uuid, (_, v) -> {
             v.put(zone, System.currentTimeMillis() + duration * 1_000);
@@ -88,12 +86,12 @@ public final class MarkManager extends BukkitRunnable implements Manager, JsonDe
 
     @EventHandler
     public void onUserQuit(UserQuitEvent event) {
-        val user = event.getUser();
-        val uuid = user.getId();
+        var user = event.getUser();
+        var uuid = user.getId();
         if (!active.containsKey(uuid)) return;
 
-        val zoneManager = Wada.get().getZoneManager();
-        for (val k : active.get(uuid).keySet())
+        var zoneManager = Wada.get().getZoneManager();
+        for (var k : active.get(uuid).keySet())
             zoneManager.removeZone(k);
 
         active.remove(uuid);
@@ -102,12 +100,12 @@ public final class MarkManager extends BukkitRunnable implements Manager, JsonDe
     @Override
     public Mark deserialize(JsonElement json, Type type,
                             JsonDeserializationContext context) {
-        val jsonObject = json.getAsJsonObject();
+        var jsonObject = json.getAsJsonObject();
 
-        val name = jsonObject.get("name").getAsString();
-        val localizedName = jsonObject.get("localizedName").getAsString();
-        val description = I18n.of(jsonObject.get("description").getAsString(), "50%");
-        val duration = jsonObject.get("duration").getAsDouble();
+        var name = jsonObject.get("name").getAsString();
+        var localizedName = jsonObject.get("localizedName").getAsString();
+        var description = I18n.of(jsonObject.get("description").getAsString(), "50%");
+        var duration = jsonObject.get("duration").getAsDouble();
 
         return new Mark(name, localizedName, description, duration);
     }

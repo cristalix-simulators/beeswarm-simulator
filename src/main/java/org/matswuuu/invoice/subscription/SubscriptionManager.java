@@ -28,7 +28,7 @@ public class SubscriptionManager implements InitializableManager, JsonDeserializ
 
     @Override
     public void initialize() {
-        for (val j : GsonUtility.readJsonArray("donate/subscription.json"))
+        for (var j : GsonUtility.readJsonArray("donate/subscription.json"))
             subscriptions.put(j.getAsJsonObject().get("name").getAsString(), j.getAsJsonObject());
     }
 
@@ -36,11 +36,11 @@ public class SubscriptionManager implements InitializableManager, JsonDeserializ
     public void onUserDonate(UserDonateEvent event) {
         if (event.getCategory() != TransactionCategory.SUBSCRIPTION) return;
 
-        val user = event.getUser();
-        val name = event.getName();
+        var user = event.getUser();
+        var name = event.getName();
         if (user.getSubscriptions().containsKey(name)) return;
 
-        val subscription = deserialize(name);
+        var subscription = deserialize(name);
 
         user.getSubscriptions().put(name, subscription);
         user.getLimitedItemsPurchased().put(name, 1);
@@ -48,9 +48,9 @@ public class SubscriptionManager implements InitializableManager, JsonDeserializ
     }
 
     private Subscription deserialize(String name) {
-        val obj = subscriptions.get(name);
-        val localizedName = obj.get("localizedName").getAsString();
-        val texture = Utils.getTexturedItemStack(name);
+        var obj = subscriptions.get(name);
+        var localizedName = obj.get("localizedName").getAsString();
+        var texture = Utils.getTexturedItemStack(name);
 
         return new Subscription(name, localizedName, texture);
     }
@@ -58,7 +58,7 @@ public class SubscriptionManager implements InitializableManager, JsonDeserializ
     @Override
     public Subscription deserialize(JsonElement jsonElement, Type type,
                                     JsonDeserializationContext context) {
-        val name = jsonElement.getAsString();
+        var name = jsonElement.getAsString();
 
         return deserialize(name);
     }

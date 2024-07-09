@@ -1,7 +1,7 @@
 package org.matswuuu.mob.enemymob.areamob.event.rogueviciousbee;
 
 import dev.matswuuu.util.AdvancedModTransfer;
-import dev.matswuuu.util.AxisAlignedBB;
+import dev.matswuuu.util.boundingbox.AxisAlignedBB;
 import lombok.val;
 import org.bukkit.Bukkit;
 import org.matswuuu.field.Field;
@@ -19,18 +19,18 @@ public class RogueViciousBee extends EventMob {
     public void addActive(UUID uuid) {
         super.addActive(uuid);
 
-        val aabb = field.getAabb();
-        val pos1 = aabb.getMin();
-        val pos2 = aabb.getMax();
-
-        new AdvancedModTransfer()
-                .writeString(field.getWorld())
-                .writeDouble(pos1.getX())
-                .writeDouble(pos1.getZ())
-                .writeDouble(pos2.getX())
-                .writeDouble(pos2.getZ())
-                .writeDouble(pos1.getY())
-                .send("bss:load_spike_area", Bukkit.getPlayer(uuid));
+//        var aabb = field.getBb();
+//        var pos1 = aabb.getMin();
+//        var pos2 = aabb.getMax();
+//
+//        new AdvancedModTransfer()
+//                .writeString(field.getWorld())
+//                .writeDouble(pos1.getX())
+//                .writeDouble(pos1.getZ())
+//                .writeDouble(pos2.getX())
+//                .writeDouble(pos2.getZ())
+//                .writeDouble(pos1.getY())
+//                .send("bss:load_spike_area", Bukkit.getPlayer(uuid));
     }
 
     @Override

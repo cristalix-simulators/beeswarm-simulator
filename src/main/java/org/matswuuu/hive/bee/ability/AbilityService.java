@@ -5,13 +5,11 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.Location;
 import org.bukkit.scheduler.BukkitRunnable;
-import org.matswuuu.utils.annotations.RepeatingTask;
 import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.user.data.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-@RepeatingTask(period = 20)
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Autowired))
@@ -25,19 +23,19 @@ public class AbilityService extends BukkitRunnable {
 //
     @Override
     public void run() {
-//        for (val user : userRepository.getOnlineUsers()) {
-//            val player = user.getPlayer();
+//        for (var user : userRepository.getOnlineUsers()) {
+//            var player = user.getPlayer();
 //            if (user.getTargetMobs().isEmpty()) {
-//                val field = fieldService.getField(player);
+//                var field = fieldService.getField(player);
 //                if (field == null) continue;
 //
-//                for (val bee : user.getBees().values()) {
+//                for (var bee : user.getBees().values()) {
 //                    if ((bee != null) && checkCooldown(bee, user))
 //                        createToken(bee, user, AbstractAbility.AbilityType.POLLEN,
 //                                field.getRandomFlowerBlock().getBlock().getLocation());
 //                }
 //            } else {
-//                for (val bee : user.getBees().values()) {
+//                for (var bee : user.getBees().values()) {
 //                    if ((bee != null) && checkCooldown(bee, user))
 //                        createToken(bee, user, AbstractAbility.AbilityType.ATTACK, player.getLocation());
 //                }
@@ -46,12 +44,12 @@ public class AbilityService extends BukkitRunnable {
     }
 //
     private boolean checkCooldown(Bee bee, User user) {
-//        val rate = user.getStats().get(Stats.BEE_ABILITY_RATE);
-//        val random = new Random();
-//        val randomTime = 30 + random.nextInt(10);
-//        val cooldown = randomTime * 1_000 - 30 * 1_000 * rate;
+//        var rate = user.getStats().get(Stats.BEE_ABILITY_RATE);
+//        var random = new Random();
+//        var randomTime = 30 + random.nextInt(10);
+//        var cooldown = randomTime * 1_000 - 30 * 1_000 * rate;
 //
-//        val current = System.currentTimeMillis();
+//        var current = System.currentTimeMillis();
 //        if (bee.getLastToken() > current - cooldown) return false;
 //
 //        bee.setLastToken(current);
@@ -59,13 +57,13 @@ public class AbilityService extends BukkitRunnable {
     }
 //
     public void createToken(Bee bee, User user, AbstractAbility.AbilityType type, Location location) {
-////        val pollenAbilities = bee.getBeeType().getAbilities().values().stream()
+////        var pollenAbilities = bee.getBeeType().getAbilities().values().stream()
 ////                .filter(a -> (a.getType() == type) || (a.getType() == AbstractAbility.AbilityType.OTHER))
 ////                .toList();
 ////        if (pollenAbilities.isEmpty()) return;
 ////
-////        val random = new Random();
-////        val ability = pollenAbilities.get(random.nextInt(pollenAbilities.size()));
+////        var random = new Random();
+////        var ability = pollenAbilities.get(random.nextInt(pollenAbilities.size()));
 ////
 ////        createToken(bee, user, ability, location);
     }

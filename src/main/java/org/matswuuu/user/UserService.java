@@ -134,7 +134,7 @@ public final class UserService {
             default -> throw new RuntimeException();
         }
 
-        var amount = user.getBees().values().stream()
+        var amount = user.getBees().stream()
                 .filter(Objects::nonNull)
                 .count();
         if (amount < field.getBeesRequired()) {

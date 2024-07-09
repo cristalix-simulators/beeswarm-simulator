@@ -1,6 +1,6 @@
 package org.matswuuu.configuration;
 
-import dev.matswuuu.sprukkit.plugin.AbstractSpringPlugin;
+import dev.matswuuu.plugin.AbstractSpringPlugin;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import ru.cristalix.wada.Wada;

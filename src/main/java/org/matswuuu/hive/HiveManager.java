@@ -26,11 +26,10 @@ public final class HiveManager {
     @PostConstruct
     public void init() {
         var location = gameWorldService.getUniquePointLocation("hiveconvert");
-
         var zone = QuadZone.builder()
                 .size(5)
                 .color(new Color("#e29eff"))
-                .location(location)
+                .location(location.add(0.5, 0, 0.5))
                 .onCollisionStateChange(this::collisionStateChange)
                 .build();
         Wada.get().getZoneManager().addZone(zone);

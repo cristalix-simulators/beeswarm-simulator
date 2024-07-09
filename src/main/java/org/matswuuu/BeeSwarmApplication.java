@@ -7,10 +7,16 @@ import org.springframework.boot.autoconfigure.data.mongo.MongoReactiveRepositori
 import org.springframework.boot.autoconfigure.mongo.MongoAutoConfiguration;
 import org.springframework.boot.autoconfigure.mongo.MongoReactiveAutoConfiguration;
 import org.springframework.boot.context.properties.ConfigurationPropertiesScan;
-import org.springframework.data.mongodb.repository.config.EnableReactiveMongoRepositories;
 
 @SpringBootApplication(
-        scanBasePackages = { "org.matswuuu", "dev.matswuuu" }
+        scanBasePackages = { "org.matswuuu", "dev.matswuuu" },
+        exclude = {
+                MongoAutoConfiguration.class,
+                MongoDataAutoConfiguration.class,
+                MongoReactiveAutoConfiguration.class,
+                MongoReactiveDataAutoConfiguration.class,
+                MongoReactiveRepositoriesAutoConfiguration.class
+        }
 )
 @ConfigurationPropertiesScan({ "org.matswuuu", "dev.matswuuu" })
 public class BeeSwarmApplication {

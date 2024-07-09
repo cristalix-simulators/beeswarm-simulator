@@ -43,7 +43,7 @@ public class CreateBeeCommand implements CommandListener {
             return true;
         }
 
-        var index = (int) target.getBees().values().stream()
+        var index = (int) target.getBees().stream()
                 .filter(Objects::nonNull)
                 .count();
 

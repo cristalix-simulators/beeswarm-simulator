@@ -1,6 +1,7 @@
 package org.matswuuu.quest.data;
 
 import lombok.AccessLevel;
+import lombok.Data;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 
@@ -8,8 +9,8 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-@Getter
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@Data
+@FieldDefaults(level = AccessLevel.PRIVATE)
 public class QuestMap {
 
     Map<String, BearQuestData> currentQuests = new LinkedHashMap<>();

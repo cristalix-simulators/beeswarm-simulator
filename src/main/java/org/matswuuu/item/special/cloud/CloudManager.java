@@ -36,8 +36,8 @@ public final class CloudManager implements Manager, JsonDeserializer<CloudVial> 
     public void onUserActivateUsableItem(UserActivateUsableItemEvent event) {
         if (!(event.getItem() instanceof CloudVial cloudVial)) return;
 
-        val user = event.getUser();
-        val field = fieldService.getField(user);
+        var user = event.getUser();
+        var field = fieldService.getField(user);
 
         spawnCloud(user, field);
         userRepository.changeItemAmount(user, cloudVial, -1);
@@ -45,29 +45,29 @@ public final class CloudManager implements Manager, JsonDeserializer<CloudVial> 
 
     @EventHandler
     public void onUserIntersectsEntityBB(UserIntersectEntityBBEvent event) {
-        val uuid = event.getMobUuid();
+        var uuid = event.getMobUuid();
         if (!clouds.containsKey(uuid) || clouds.get(uuid)) return;
 
-        val user = event.getUser();
-        val state = event.isIntersects();
+        var user = event.getUser();
+        var state = event.isIntersects();
 
         clouds.put(uuid, state);
         userRepository.changeStats(user, Stats.POLLEN, state ? 0.25 : -0.25);
     }
 
     private void spawnCloud(User user, Field field) {
-        val uuid = UUID.randomUUID();
+        var uuid = UUID.randomUUID();
         clouds.put(uuid, false);
 
-        val b = field.getRandomFlowerBlock().getBlock();
-        val outData = new AdvancedModTransfer()
+        var b = field.getRandomFlowerBlock().getBlock();
+        var outData = new AdvancedModTransfer()
                 .writeUUID(uuid)
                 .writeString(field.getWorld())
                 .writeInt(300)
                 .writeInt(b.getY());
 
         for (int i = 0; i < 5; i++) {
-            val block = field.getRandomFlowerBlock().getBlock();
+            var block = field.getRandomFlowerBlock().getBlock();
 
             outData.writeInt(block.getX())
                     .writeInt(block.getZ());
@@ -79,11 +79,11 @@ public final class CloudManager implements Manager, JsonDeserializer<CloudVial> 
     @Override
     public CloudVial deserialize(JsonElement json, Type type,
                                  JsonDeserializationContext context) {
-        val jsonObject = json.getAsJsonObject();
+        var jsonObject = json.getAsJsonObject();
 
-        val name = jsonObject.get("name").getAsString();
-        val localizedName = jsonObject.get("localizedName").getAsString();
-        val description = jsonObject.get("description").getAsString();
+        var name = jsonObject.get("name").getAsString();
+        var localizedName = jsonObject.get("localizedName").getAsString();
+        var description = jsonObject.get("description").getAsString();
 
         return new CloudVial(name, localizedName, description);
     }

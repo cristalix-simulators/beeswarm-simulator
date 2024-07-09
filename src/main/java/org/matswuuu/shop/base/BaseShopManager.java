@@ -52,13 +52,13 @@ public final class BaseShopManager implements MessageListener, InitializableMana
     @Override
     public void initialize() {
         List<BaseShop> gsonList = gsonManager.getGsonList("shop/shop.json", BaseShop.class);
-        for (val shop : gsonList) {
-            val shopName = shop.getName();
-            val items = itemService.getItems(AbstractShopItem.class).stream()
+        for (var shop : gsonList) {
+            var shopName = shop.getName();
+            var items = itemService.getItems(AbstractShopItem.class).stream()
                     .filter(i -> i.getShop().equals(shopName))
                     .collect(Collectors.toList());
 
-            val baseShopItemsData = itemService.sortItems(items).stream()
+            var baseShopItemsData = itemService.sortItems(items).stream()
                     .map(AbstractShopItem::getBaseShopItemData).toList();
             shop.getItems().addAll(baseShopItemsData);
             shops.put(shopName, shop);
@@ -78,14 +78,14 @@ public final class BaseShopManager implements MessageListener, InitializableMana
 
     @MessageHandler(channel = "bss:request_preview")
     private void openPreview(Player player, AdvancedModTransfer data) {
-        val name = data.readString();
-        val shop = shops.get(name);
+        var name = data.readString();
+        var shop = shops.get(name);
 
-        val outData = new AdvancedModTransfer().writeString(shop.getName());
+        var outData = new AdvancedModTransfer().writeString(shop.getName());
 
-        for (val baseShopItemData : shop.getItems()) {
-            val item = itemService.getItem(baseShopItemData.item());
-            val localizedName = item.getLocalizedName();
+        for (var baseShopItemData : shop.getItems()) {
+            var item = itemService.getItem(baseShopItemData.item());
+            var localizedName = item.getLocalizedName();
             outData.writeInt(shop.getItems().indexOf(baseShopItemData))
                     .writeString(localizedName)
                     .writeLong(baseShopItemData.price());
@@ -96,7 +96,7 @@ public final class BaseShopManager implements MessageListener, InitializableMana
                 itemStack.setType(Material.CLAY_BALL);
                 itemStack.addItemFlags(ItemFlag.values());
 
-                val itemMeta = itemStack.getItemMeta();
+                var itemMeta = itemStack.getItemMeta();
                 itemMeta.setDisplayName(localizedName);
                 itemStack.setItemMeta(itemMeta);
 
@@ -111,25 +111,25 @@ public final class BaseShopManager implements MessageListener, InitializableMana
     @MessageHandler(channel = "bss:request_item")
     private void open(Player player, AdvancedModTransfer data) {
         var user = userDataService.getUser(player);
-        val name = data.readString();
-        val itemIndex = data.readInt();
-        val childIndex = data.readInt();
+        var name = data.readString();
+        var itemIndex = data.readInt();
+        var childIndex = data.readInt();
 
-        val shop = shops.get(name);
-        val baseShopItemData = shop.getItems().get(itemIndex);
-        val item = itemService.getItem(baseShopItemData.item());
-        val itemName = item.getName();
-        val limitedItemsPurchased = user.getLimitedItemsPurchased();
-        val canPurchase = limitedItemsPurchased.containsKey(itemName) &&
+        var shop = shops.get(name);
+        var baseShopItemData = shop.getItems().get(itemIndex);
+        var item = itemService.getItem(baseShopItemData.item());
+        var itemName = item.getName();
+        var limitedItemsPurchased = user.getLimitedItemsPurchased();
+        var canPurchase = limitedItemsPurchased.containsKey(itemName) &&
                 limitedItemsPurchased.get(itemName) == baseShopItemData.limit();
 
-        val outData = new AdvancedModTransfer()
+        var outData = new AdvancedModTransfer()
                 .writeString(name)
                 .writeInt(childIndex)
                 .writeString(item.getDescription())
                 .writeBoolean(canPurchase);
 
-        for (val e : baseShopItemData.shopCost().entrySet())
+        for (var e : baseShopItemData.shopCost().entrySet())
             outData.writeString(e.getKey())
                     .writeInt(e.getValue());
 
@@ -139,15 +139,15 @@ public final class BaseShopManager implements MessageListener, InitializableMana
     @MessageHandler(channel = "bss:request_upd_item")
     private void updateItem(Player player, AdvancedModTransfer data) {
         var user = userDataService.getUser(player);
-        val name = data.readString();
-        val itemIndex = data.readInt();
-        val childIndex = data.readInt();
+        var name = data.readString();
+        var itemIndex = data.readInt();
+        var childIndex = data.readInt();
 
-        val shop = shops.get(name);
-        val baseShopItemData = shop.getItems().get(itemIndex);
-        val itemName = itemService.getItem(baseShopItemData.item()).getName();
-        val limitedItemsPurchased = user.getLimitedItemsPurchased();
-        val canPurchase = limitedItemsPurchased.containsKey(itemName) &&
+        var shop = shops.get(name);
+        var baseShopItemData = shop.getItems().get(itemIndex);
+        var itemName = itemService.getItem(baseShopItemData.item()).getName();
+        var limitedItemsPurchased = user.getLimitedItemsPurchased();
+        var canPurchase = limitedItemsPurchased.containsKey(itemName) &&
                 limitedItemsPurchased.get(itemName) == baseShopItemData.limit();
 
         new AdvancedModTransfer()
@@ -160,17 +160,17 @@ public final class BaseShopManager implements MessageListener, InitializableMana
     @MessageHandler(channel = "bss:shop_buy")
     public void buy(Player player, AdvancedModTransfer data) {
         var user = userDataService.getUser(player);
-        val name = data.readString();
-        val shop = shops.get(name);
-        val index = data.readInt();
-        val baseShopData = shop.getItems().get(index);
-        val limit = baseShopData.limit();
-        val price = baseShopData.price();
-        val item = itemService.getItem(baseShopData.item());
-        val itemName = item.getName();
-        val shopCost = baseShopData.shopCost();
-        val userItems = user.getItems();
-        val userLimitedItemsPurchased = user.getLimitedItemsPurchased();
+        var name = data.readString();
+        var shop = shops.get(name);
+        var index = data.readInt();
+        var baseShopData = shop.getItems().get(index);
+        var limit = baseShopData.limit();
+        var price = baseShopData.price();
+        var item = itemService.getItem(baseShopData.item());
+        var itemName = item.getName();
+        var shopCost = baseShopData.shopCost();
+        var userItems = user.getItems();
+        var userLimitedItemsPurchased = user.getLimitedItemsPurchased();
 
         if (userLimitedItemsPurchased.containsKey(itemName) && item instanceof AbstractShopItem shopItem) {
             new UserEquipShopItemEvent(user, shopItem).callEvent();
@@ -190,9 +190,9 @@ public final class BaseShopManager implements MessageListener, InitializableMana
             return;
         }
 
-        for (val entry : shopCost.entrySet()) {
-            val i = itemService.getItem(entry.getKey());
-            val amount = entry.getValue();
+        for (var entry : shopCost.entrySet()) {
+            var i = itemService.getItem(entry.getKey());
+            var amount = entry.getValue();
 
             if (!userItems.containsKey(i) || (userItems.get(i) < amount)) {
                 MessageUtil.sendMessage(user, "beeswarm.singleshop.notenoughitems");
@@ -206,7 +206,7 @@ public final class BaseShopManager implements MessageListener, InitializableMana
         MessageUtil.sendMessage(user, "beeswarm.singleshop.success");
 
         user.setHoney(user.getHoney() - price);
-        for (val e : shopCost.entrySet())
+        for (var e : shopCost.entrySet())
             userRepository.changeItemAmount(user, itemService.getItem(e.getKey()), e.getValue());
 
         userRepository.changeItemAmount(user, item, 1);
@@ -221,30 +221,30 @@ public final class BaseShopManager implements MessageListener, InitializableMana
     @Override
     public BaseShop deserialize(JsonElement json, Type type,
                                 JsonDeserializationContext context) {
-//        val jsonObject = json.getAsJsonObject();
+//        var jsonObject = json.getAsJsonObject();
 //
-//        val name = jsonObject.get("name").getAsString();
-//        val localizedName = jsonObject.get("localizedName").getAsString();
-//        val location = beeSwarmWorldService.getLocation(name);
-//        val beesRequired = beeSwarmWorldService.getWorldData(location.getWorld()).getBeesRequired();
+//        var name = jsonObject.get("name").getAsString();
+//        var localizedName = jsonObject.get("localizedName").getAsString();
+//        var location = beeSwarmWorldService.getLocation(name);
+//        var beesRequired = beeSwarmWorldService.getWorldData(location.getWorld()).getBeesRequired();
 //
-//        val shop = new BaseShop(name, localizedName, beesRequired);
+//        var shop = new BaseShop(name, localizedName, beesRequired);
 //
 //        if (jsonObject.has("items")) {
-//            val items = shop.getItems();
-//            for (val j : jsonObject.get("items").getAsJsonArray()) {
-//                val obj = j.getAsJsonObject();
-//                val item = obj.get("name").getAsString();
-//                val price = obj.has("price") ? jsonObject.get("price").getAsLong() : 0;
-//                val shopCost = GsonUtility.getItemMap(obj.get("shopCost"));
-//                val limit = obj.get("limit").getAsInt();
+//            var items = shop.getItems();
+//            for (var j : jsonObject.get("items").getAsJsonArray()) {
+//                var obj = j.getAsJsonObject();
+//                var item = obj.get("name").getAsString();
+//                var price = obj.has("price") ? jsonObject.get("price").getAsLong() : 0;
+//                var shopCost = GsonUtility.getItemMap(obj.get("shopCost"));
+//                var limit = obj.get("limit").getAsInt();
 //
 //                items.add(new BaseShopItemData(item, null, price, shopCost, limit));
 //            }
 //        }
 //
-//        val npcModule = Wada.get().getFlexibleNPCManager();
-//        val npc = npcModule.npcBuilder()
+//        var npcModule = Wada.get().getFlexibleNPCManager();
+//        var npc = npcModule.npcBuilder()
 //                .skinFromUrl(Utils.getPngStorageUrl("entity/other/shopskin"))
 //                .name("beeswarm.npc.seller.name")
 //                .location(location)

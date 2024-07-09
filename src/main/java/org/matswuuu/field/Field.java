@@ -1,6 +1,6 @@
 package org.matswuuu.field;
 
-import dev.matswuuu.util.AxisAlignedBB;
+import dev.matswuuu.util.boundingbox.CylinderBB;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
@@ -24,7 +24,7 @@ public class Field {
     @NonFinal
     String world;
     @NonFinal
-    AxisAlignedBB aabb;
+    CylinderBB bb;
     @NonFinal
     List<FlowerBlock> area;
 

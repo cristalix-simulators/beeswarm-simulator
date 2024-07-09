@@ -29,35 +29,31 @@ public final class BadgeService implements MessageListener {
 
     UserRepository userRepository;
     UserDataService userDataService;
-    List<Badge> badges;
+    Map<String, Badge> badges;
 
     public Badge getBadge(String name) {
-        return badges.stream()
-                .filter(b -> b.getName().equals(name))
-                .findFirst()
-                .orElseThrow();
+        return badges.get(name);
     }
 
-    private BadgeData createBadge(String name, BadgeType type, long completed) {
-        var badge = getBadge(name);
-        var badgeData = new BadgeData(name, type, badge.getRequirement(),
-                badge.getRequirementValue(), badge.getRequired(), completed);
+    private BadgeData createBadge(String name, BadgeType type) {
+        var badgeData = new BadgeData(name, type);
         updateBadgeState(badgeData);
         return badgeData;
     }
 
     public Map<String, BadgeData> createBadges() {
         var map = new HashMap<String, BadgeData>();
-        for (var badge : badges) {
+        for (var badge : badges.values()) {
             var name = badge.getName();
-            map.put(name, createBadge(name, BadgeType.CADET, 0));
+            map.put(name, createBadge(name, BadgeType.CADET));
         }
 
         return map;
     }
 
     private void updateBadgeState(BadgeData badgeData) {
-        if (badgeData.getCompleted() >= badgeData.getRequired())
+        var badge = badges.get(badgeData.getName());
+        if (badgeData.getCompleted() >= badge.getRequired())
             badgeData.setState(QuestState.COMPLETED);
     }
 
@@ -70,7 +66,7 @@ public final class BadgeService implements MessageListener {
         }
 
         var nextType = BadgeType.VALUES[currentOrdinal + 1];
-        return createBadge(badgeData.getName(), nextType, 0);
+        return createBadge(badgeData.getName(), nextType);
     }
 
     @MessageHandler(channel = "bss:reward_badge")
@@ -101,10 +97,11 @@ public final class BadgeService implements MessageListener {
 
     public void completeBadges(User user, QuestRequirement requirement, Map<String, Long> map) {
         for (var badgeData : user.getBadges().values()) {
-            if (badgeData.getRequirement() != requirement) continue;
+            var badge = badges.get(badgeData.getName());
+            if (badge.getRequirement() != requirement) continue;
 
             for (var e : map.entrySet()) {
-                if (e.getKey().equals(badgeData.getRequirementValue())) {
+                if (e.getKey().equals(badge.getRequirementValue())) {
                     badgeData.setCompleted(badgeData.getCompleted() + e.getValue());
                     updateBadgeState(badgeData);
                 }

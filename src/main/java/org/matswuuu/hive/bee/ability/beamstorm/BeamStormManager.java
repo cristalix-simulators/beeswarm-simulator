@@ -32,12 +32,12 @@ public class BeamStormManager implements Listener {
     public void onPlayerCollectToken(UserCollectTokenEvent event) {
         if (!(event.getToken() instanceof BeamStorm)) return;
 
-        val user = event.getUser();
-        val field = fieldService.getField(user);
+        var user = event.getUser();
+        var field = fieldService.getField(user);
         if (field == null) return;
 
-        val amount = 15 + beeService.getAverage(user);
-        val gifted = beeService.getBee(user, "photon").isGifted();
+        var amount = 15 + beeService.getAverage(user);
+        var gifted = beeService.getBee(user, "photon").isGifted();
 
         summonBeamStorm(user, field, amount, gifted);
         Bukkit.getScheduler().scheduleSyncDelayedTask(beeSwarm, () ->
@@ -45,10 +45,10 @@ public class BeamStormManager implements Listener {
     }
 
     private void summonBeamStorm(User user, Field field, long amount, boolean gifted) {
-        val outData = new AdvancedModTransfer().writeBoolean(gifted);
+        var outData = new AdvancedModTransfer().writeBoolean(gifted);
 
         for (int i = 0; i < amount; i++) {
-            val fb = field.getRandomFlowerBlock();
+            var fb = field.getRandomFlowerBlock();
 
             userService.collectPollen(user, fb, 10);
 

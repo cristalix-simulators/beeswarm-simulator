@@ -2,41 +2,43 @@ package org.matswuuu.structures.antaccessor;
 
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
+import dev.matswuuu.game.world.GameWorld;
+import dev.matswuuu.game.world.GameWorldService;
+import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
 import org.matswuuu.item.ItemService;
-import org.matswuuu.structures.RequiredStructure;
 import org.matswuuu.structures.StructureExecutor;
-import org.matswuuu.structures.StructureManager;
+import org.matswuuu.structures.StructureService;
 import org.matswuuu.user.data.User;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.world.BeeSwarmWorldService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 
-@RequiredStructure(clazz = AntAccessor.class)
-@Singleton
-@RequiredArgsConstructor(onConstructor = @__(@Inject))
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class AntAccessorManager implements StructureExecutor<AntAccessor> {
 
-    BeeSwarmWorldService beeSwarmWorldService;
+    GameWorldService gameWorldService;
     UserRepository userRepository;
-    StructureManager structureManager;
+    StructureService structureService;
     ItemService itemService;
     AntChallengeManager antChallengeManager;
 
-    @Override
-    public void initialize() {
-//        val location = beeSwarmWorldService.getLocation("antaccessor");
-//        structureManager.createStructure(new AntAccessor(location));
+    @PostConstruct
+    public void init() {
+        var location = gameWorldService.getUniquePointLocation("antaccessor");
+        structureService.createStructure(new AntAccessor(location));
     }
 
     @Override
     public boolean execute(User user, AntAccessor structure) {
-        val items = user.getItems();
-        val antPass = itemService.getItem("ant_pass");
+        var items = user.getItems();
+        var antPass = itemService.getItem("ant_pass");
 
         if (!items.containsKey(antPass)) {
             MessageUtil.sendMessage(user, "beeswarm.antchallenge.notenoughpasses");
@@ -44,10 +46,14 @@ public class AntAccessorManager implements StructureExecutor<AntAccessor> {
         }
 
         userRepository.changeItemAmount(user, antPass, -1);
-
         antChallengeManager.start(user);
 
         return false;
+    }
+
+    @Override
+    public Class<AntAccessor> getStructureClass() {
+        return AntAccessor.class;
     }
 
 }

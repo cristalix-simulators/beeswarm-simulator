@@ -62,12 +62,12 @@ public class EnemyMobManager implements MessageListener, InitializableManager, J
     }
 
     public String getMobLocalizedName(String name) {
-        for (val pair : gsonManager.getJsonCache().entrySet()) {
+        for (var pair : gsonManager.getJsonCache().entrySet()) {
             var key = pair.getKey();
             key = key.substring(0, key.length() - 2);
 
             if (key.equals(name)) {
-                val jsonObject = pair.getValue().getFirst();
+                var jsonObject = pair.getValue().getFirst();
                 return jsonObject.get("localizedName").getAsString();
             }
         }
@@ -98,8 +98,8 @@ public class EnemyMobManager implements MessageListener, InitializableManager, J
     @MessageHandler(channel = "bss:rem_target_mob")
     private void removeTargetMob(Player player, AdvancedModTransfer data) {
         var user = userDataService.getUser(player);
-        val mobUuid = data.readUUID();
-        val mob = user.getMobs().get(mobUuid);
+        var mobUuid = data.readUUID();
+        var mob = user.getMobs().get(mobUuid);
 
         removeTargetMob(user, mob);
     }
@@ -107,8 +107,8 @@ public class EnemyMobManager implements MessageListener, InitializableManager, J
     @MessageHandler(channel = "bss:mobattack_player")
     private void mobAttackPlayer(Player player, AdvancedModTransfer data) {
         User user = player.getBungeePlayer();
-        val uuid = data.readUUID();
-        val mob = user.getMobs().getOrDefault(uuid, getEventMob(uuid));
+        var uuid = data.readUUID();
+        var mob = user.getMobs().getOrDefault(uuid, getEventMob(uuid));
 
         userRepository.damage(user, mob.getDamage());
         if (player.getHealth() < 2)
@@ -118,9 +118,9 @@ public class EnemyMobManager implements MessageListener, InitializableManager, J
     }
 
     public Map<UUID, EnemyMob> createMobs() {
-        val mobs = new HashMap<UUID, EnemyMob>();
+        var mobs = new HashMap<UUID, EnemyMob>();
 
-        for (val deserializer : mobDeserializers)
+        for (var deserializer : mobDeserializers)
             mobs.putAll(deserializer.deserializeMobs());
 
         return mobs;
@@ -128,8 +128,8 @@ public class EnemyMobManager implements MessageListener, InitializableManager, J
 
     @EventHandler
     public void onUserDefeatEnemyMob(UserDefeatEnemyMobEvent event) {
-        val user = event.getUser();
-        val mob = event.getMob();
+        var user = event.getUser();
+        var mob = event.getMob();
 
         log.info("{}({}) killed {}",
                 user.getPlayer().getName(), user.getId(), mob.getName());
@@ -143,8 +143,8 @@ public class EnemyMobManager implements MessageListener, InitializableManager, J
     public void onEntityDamage(EntityDamageEvent event) {
         if (!(event.getEntity() instanceof Player player)) return;
 
-        val playerHealth = player.getHealth();
-        val damage = event.getFinalDamage();
+        var playerHealth = player.getHealth();
+        var damage = event.getFinalDamage();
         if (playerHealth - damage <= 2) {
             event.setCancelled(true);
 
@@ -154,20 +154,20 @@ public class EnemyMobManager implements MessageListener, InitializableManager, J
 
 //            beeSwarmWorldService.teleportToSpawn(player, beeSwarmWorldService.getBeeSwarmWorld("start"));
 
-            val maxHealth = player.getAttribute(Attribute.GENERIC_MAX_HEALTH).getValue();
+            var maxHealth = player.getAttribute(Attribute.GENERIC_MAX_HEALTH).getValue();
             player.setHealth(maxHealth);
         }
     }
 
     public ProbabilityMap<EnemyMob.ItemReward> getItemReward(JsonElement json) {
-        val itemRewardBuilder = new ProbabilityMap.Builder<EnemyMob.ItemReward>();
+        var itemRewardBuilder = new ProbabilityMap.Builder<EnemyMob.ItemReward>();
 
-        for (val e : json.getAsJsonObject().entrySet()) {
-            val itemName = e.getKey();
-            val obj = e.getValue().getAsJsonObject();
-            val min = obj.get("min").getAsInt();
-            val max = obj.get("max").getAsInt();
-            val probability = obj.get("probability").getAsInt();
+        for (var e : json.getAsJsonObject().entrySet()) {
+            var itemName = e.getKey();
+            var obj = e.getValue().getAsJsonObject();
+            var min = obj.get("min").getAsInt();
+            var max = obj.get("max").getAsInt();
+            var probability = obj.get("probability").getAsInt();
 
             itemRewardBuilder.put(probability, new EnemyMob.ItemReward(itemName, min, max));
         }
@@ -178,7 +178,7 @@ public class EnemyMobManager implements MessageListener, InitializableManager, J
     @Override
     public JsonObject serialize(EnemyMob mob, Type type,
                                 JsonSerializationContext context) {
-        val jsonObject = new JsonObject();
+        var jsonObject = new JsonObject();
 
         jsonObject.addProperty("name", mob.getName());
         jsonObject.addProperty("timeCreated", mob.getTimeCreated());
@@ -190,11 +190,11 @@ public class EnemyMobManager implements MessageListener, InitializableManager, J
     @Override
     public EnemyMob deserialize(JsonElement json, Type type,
                                 JsonDeserializationContext context) {
-        val jsonObject = json.getAsJsonObject();
+        var jsonObject = json.getAsJsonObject();
 
-        val name = jsonObject.get("name").getAsString();
-        val pair = gsonManager.getCacheJson(name);
-        val mob = (EnemyMob) GlobalSerializers.fromJson(pair.getFirst(), pair.getSecond());
+        var name = jsonObject.get("name").getAsString();
+        var pair = gsonManager.getCacheJson(name);
+        var mob = (EnemyMob) GlobalSerializers.fromJson(pair.getFirst(), pair.getSecond());
 
         mob.setTimeCreated(jsonObject.get("timeCreated").getAsLong());
         if (jsonObject.has("health")) mob.setHealth(jsonObject.get("health").getAsInt());

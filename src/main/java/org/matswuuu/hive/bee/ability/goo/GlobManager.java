@@ -30,14 +30,14 @@ public final class GlobManager implements Manager, JsonDeserializer<Glob> {
     public void onPlayerCollectToken(UserCollectTokenEvent event) {
         if (!(event.getToken() instanceof Glob)) return;
 
-        val user = event.getUser();
-        val player = user.getPlayer();
-        val radius = 3;
-        val loc = player.getLocation().clone().subtract(0, 1, 0);
-        val pos1 = loc.clone().add(radius, 0, radius);
-        val pos2 = loc.clone().add(-radius, 0, -radius);
+        var user = event.getUser();
+        var player = user.getPlayer();
+        var radius = 3;
+        var loc = player.getLocation().clone().subtract(0, 1, 0);
+        var pos1 = loc.clone().add(radius, 0, radius);
+        var pos2 = loc.clone().add(-radius, 0, -radius);
 
-        val blocks = Utils.getVolume(pos1, pos2);
+        var blocks = Utils.getVolume(pos1, pos2);
         blocks.removeFirst();
         blocks.remove(radius * 2 - 1);
         blocks.removeLast();
@@ -50,11 +50,11 @@ public final class GlobManager implements Manager, JsonDeserializer<Glob> {
     @Override
     public Glob deserialize(JsonElement json, Type type,
                             JsonDeserializationContext context) {
-        val jsonObject = json.getAsJsonObject();
+        var jsonObject = json.getAsJsonObject();
 
-        val name = jsonObject.get("name").getAsString();
-        val localizedName = jsonObject.get("localizedName").getAsString();
-        val description = jsonObject.get("description").getAsString();
+        var name = jsonObject.get("name").getAsString();
+        var localizedName = jsonObject.get("localizedName").getAsString();
+        var description = jsonObject.get("description").getAsString();
 
         return new Glob(name, localizedName, description);
     }

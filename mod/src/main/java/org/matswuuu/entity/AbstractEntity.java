@@ -22,7 +22,6 @@ import java.util.function.Consumer;
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
 public abstract class AbstractEntity {
 
-    UUID uuid;
     String world;
     double speed;
     float width;
@@ -35,6 +34,9 @@ public abstract class AbstractEntity {
     Set<TriConsumer<AbstractEntity, String, String>> worldChangeListeners = new HashSet<>();
 
     @NonFinal
+    UUID uuid;
+
+    @NonFinal
     ItemStack texture;
     @NonFinal
     EntityArmorStand entity;
@@ -43,6 +45,14 @@ public abstract class AbstractEntity {
     boolean alive;
     @NonFinal
     boolean wasIntersected;
+
+    protected AbstractEntity(String world, double speed, ItemStack texture, float width, float height) {
+        this.world = world;
+        this.speed = speed;
+        this.texture = texture;
+        this.width = width;
+        this.height = height;
+    }
 
     protected AbstractEntity(UUID uuid, String world, double speed, ItemStack texture, float width, float height) {
         this.uuid = uuid;

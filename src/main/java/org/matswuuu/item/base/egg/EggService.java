@@ -14,7 +14,7 @@ import java.util.*;
 
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor = @__(@Autowired))
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class EggService {
 
     BeeService beeService;
@@ -40,31 +40,28 @@ public class EggService {
                 .orElse(null);
     }
 
-    public void hatch(String beeType, User user, int index, long bond) {
-        var json = getBeeType(beeType);
-        var newBee = beeService.createBee(user, index, json);
-
-        beeService.increaseBond(user, newBee, bond);
+    public void hatch(String beeTypeName, User user, int index, long bond) {
+        var beeType = getBeeType(beeTypeName);
+        var bee = beeService.createBee(user, beeType, index);
+        beeService.increaseBond(user, bee, bond);
     }
 
     public void hatch(Egg egg, User user, int index) {
-        var json = getRandomBeeType(egg);
-        beeService.createBee(user, index, json);
+        var beeType = getRandomBeeType(egg);
+        beeService.createBee(user, beeType, index);
     }
 
     public void transform(Egg egg, User user, int index, Bee bee) {
-        var json = getRandomBeeType(egg);
-        var newBee = beeService.createBee(user, index, json);
-
+        var beeType = getRandomBeeType(egg);
+        var newBee = beeService.createBee(user, beeType, index);
         beeService.increaseBond(user, newBee, bee.getBond());
     }
 
     public void transform(Bee.Rarity rarity, User user, int index, Bee bee, boolean gifted) {
-        var json = getRandomBeeType(rarity);
-        var newBee = beeService.createBee(user, index, json);
-
-        beeService.giftBee(user, bee, gifted);
+        var beeType = getRandomBeeType(rarity);
+        var newBee = beeService.createBee(user, beeType, index);
         beeService.increaseBond(user, newBee, bee.getBond());
+        beeService.giftBee(user, bee, gifted);
     }
 
 }

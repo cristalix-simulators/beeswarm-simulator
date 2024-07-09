@@ -3,7 +3,7 @@ package org.matswuuu.mob.enemymob.areamob.event.rogueviciousbee;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import dev.matswuuu.util.AdvancedModTransfer;
-import dev.matswuuu.util.AxisAlignedBB;
+import dev.matswuuu.util.boundingbox.AxisAlignedBB;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -19,7 +19,7 @@ import org.matswuuu.event.mob.EventMobDefeatedEvent;
 import org.matswuuu.event.token.UserCollectTokenEvent;
 import org.matswuuu.field.FieldService;
 import org.matswuuu.mob.enemymob.areamob.event.EventMobManager;
-import org.matswuuu.token.TokenManager;
+import org.matswuuu.token.TokenService;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.world.BeeSwarmWorldService;
@@ -38,7 +38,7 @@ public class RogueViciousBeeManager implements InitializableManager {
     UserRepository userRepository;
     FieldService fieldService;
     EventMobManager eventMobManager;
-    TokenManager tokenManager;
+    TokenService tokenService;
 
     @NonFinal
     int giftedBonus;
@@ -49,12 +49,12 @@ public class RogueViciousBeeManager implements InitializableManager {
 
     @Override
     public void initialize() {
-        val jsonObject = GsonUtility.readJsonObject("mob/enemymob/rogueViciousBee.json");
+        var jsonObject = GsonUtility.readJsonObject("mob/enemymob/rogueViciousBee.json");
         giftedBonus = jsonObject.get("giftedBonus").getAsInt();
-        for (val j : jsonObject.get("reward").getAsJsonArray()) {
-            val obj = j.getAsJsonObject();
-            val item = obj.get("item").getAsString();
-            val amount = GsonUtility.getGson(obj.get("amount"), int[].class);
+        for (var j : jsonObject.get("reward").getAsJsonArray()) {
+            var obj = j.getAsJsonObject();
+            var item = obj.get("item").getAsString();
+            var amount = GsonUtility.getGson(obj.get("amount"), int[].class);
 
             reward.put(item, amount);
         }
@@ -67,18 +67,18 @@ public class RogueViciousBeeManager implements InitializableManager {
     private void onUserCollectToken(UserCollectTokenEvent event) {
         if (!(event.getToken() instanceof Spike)) return;
 
-        val user = event.getUser();
-        val player = user.getPlayer();
-        val field = spike.getField();
+        var user = event.getUser();
+        var player = user.getPlayer();
+        var field = spike.getField();
 
-        val component = new TranslatableComponent(I18n.of("beeswarm.rogueviciousbee.found",
+        var component = new TranslatableComponent(I18n.of("beeswarm.rogueviciousbee.found",
                 player.getName(), field.getLocalizedName()));
         Bukkit.broadcast(component);
 
         removeSpike();
 
-        val fieldArea = field.getArea();
-        val area = new AxisAlignedBB(fieldArea.getFirst().getBlock(), fieldArea.getLast().getBlock());
+        var fieldArea = field.getArea();
+        var area = new AxisAlignedBB(fieldArea.getFirst().getBlock(), fieldArea.getLast().getBlock());
         rogueViciousBee = new RogueViciousBee(eventMobManager.countMobHealth(), area, field);
         eventMobManager.addMob(rogueViciousBee);
     }
@@ -93,7 +93,7 @@ public class RogueViciousBeeManager implements InitializableManager {
 
         rogueViciousBee = null;
 
-        val component = new TranslatableComponent(message);
+        var component = new TranslatableComponent(message);
         Bukkit.broadcast(component);
     }
 
@@ -109,13 +109,13 @@ public class RogueViciousBeeManager implements InitializableManager {
     public void onNight(DayTimeChangeEvent event) {
         if (event.isDay()) return;
 
-        val fields = new String[]{"clover", "spider", "cactus", "rose", "mountain"};
-        val random = new Random();
-        val field = fieldService.getField(fields[random.nextInt(fields.length)]);
+        var fields = new String[]{"clover", "spider", "cactus", "rose", "mountain"};
+        var random = new Random();
+        var field = fieldService.getField(fields[random.nextInt(fields.length)]);
 
-        val loc = field.getRandomFlowerBlock().getBlock().getLocation();
+        var loc = field.getRandomFlowerBlock().getBlock().getLocation();
         spike = new Spike(field, loc);
-        tokenManager.add(spike, null, loc);
+        tokenService.add(spike, null, loc);
 
 //        log.info("RogueViciousBee spawned: {}, {} {} {}", beeSwarmWorldService.getWorldData(loc.getWorld()).getWorldName(),
 //                loc.getX(), loc.getY(), loc.getZ());

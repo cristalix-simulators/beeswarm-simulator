@@ -13,7 +13,7 @@ import lombok.val;
 import org.bukkit.event.EventHandler;
 import org.matswuuu.injection.Manager;
 import org.matswuuu.event.token.UserCollectTokenEvent;
-import org.matswuuu.token.TokenManager;
+import org.matswuuu.token.TokenService;
 
 import java.lang.reflect.Type;
 
@@ -22,17 +22,17 @@ import java.lang.reflect.Type;
 @RequiredArgsConstructor(onConstructor = @__(@Inject))
 public class TokenLinkManager implements Manager, JsonDeserializer<TokenLink> {
 
-    TokenManager tokenManager;
+    TokenService tokenService;
 
     @EventHandler
     public void onPlayerCollectToken(UserCollectTokenEvent event) {
         if (!(event.getToken() instanceof TokenLink)) return;
 
-        val user = event.getUser();
-        val fb = event.getFlowerBlock();
+        var user = event.getUser();
+        var fb = event.getFlowerBlock();
         if (fb == null) return;
 
-        tokenManager.collectAll(user.getPlayer());
+        tokenService.collectAll(user.getPlayer());
 
         var location = fb.getLocation();
         new AdvancedModTransfer()
@@ -45,11 +45,11 @@ public class TokenLinkManager implements Manager, JsonDeserializer<TokenLink> {
     @Override
     public TokenLink deserialize(JsonElement json, Type type,
                                  JsonDeserializationContext context) {
-        val jsonObject = json.getAsJsonObject();
+        var jsonObject = json.getAsJsonObject();
 
-        val name = jsonObject.get("name").getAsString();
-        val localizedName = jsonObject.get("localizedName").getAsString();
-        val description = jsonObject.get("description").getAsString();
+        var name = jsonObject.get("name").getAsString();
+        var localizedName = jsonObject.get("localizedName").getAsString();
+        var description = jsonObject.get("description").getAsString();
 
         return new TokenLink(name, localizedName, description);
     }

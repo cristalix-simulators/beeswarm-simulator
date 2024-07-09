@@ -31,21 +31,21 @@ public class FieldEffectService implements Manager {
     List<Field> fields;
 
     private void send(User user, FieldEffectContainer container) {
-//        val name = container.getEffect().getEffectName();
-//        val amount = boostItemService.getUserEffects(user).get(name).getAmount();
-//        val player = user.getPlayer();
-//        val playerWorld = player.getWorld();
+//        var name = container.getEffect().getEffectName();
+//        var amount = boostItemService.getUserEffects(user).get(name).getAmount();
+//        var player = user.getPlayer();
+//        var playerWorld = player.getWorld();
 //
-//        val outData = new AdvancedModTransfer()
+//        var outData = new AdvancedModTransfer()
 //                .writeString(name)
 //                .writeInt(amount)
 //                .writeLong(container.getStart())
 //                .writeLong(container.getEnd());
 //
-//        for (val field : container.getFields()) {
+//        for (var field : container.getFields()) {
 //            outData.writeString(field.getName() + "_field");
 //
-//            val fieldWorld = beeSwarmWorldService.getWorldData(field.getWorld()).getWorld();
+//            var fieldWorld = beeSwarmWorldService.getWorldData(field.getWorld()).getWorld();
 //            if (fieldWorld.equals(playerWorld)) addParticles(field, user);
 //        }
 //
@@ -53,18 +53,18 @@ public class FieldEffectService implements Manager {
     }
 
     public void execute(User user, List<Field> fields, FieldBoostItem fieldBoostItem) {
-        val effectName = fieldBoostItem.getEffectName();
+        var effectName = fieldBoostItem.getEffectName();
 
-        val effects = boostItemService.getUserEffects(user);
+        var effects = boostItemService.getUserEffects(user);
         if (effects.containsKey(effectName)) remove(user, effects.get(effectName));
 
-        val container = new FieldEffectContainer(fieldBoostItem, fields);
+        var container = new FieldEffectContainer(fieldBoostItem, fields);
         container.setAmount((int) (fieldBoostItem.getPercent() * 100));
         effects.put(effectName, container);
 
-        val uuid = user.getId();
-        for (val field : fields) {
-            val fieldBoost = field.getBoostPercent();
+        var uuid = user.getId();
+        for (var field : fields) {
+            var fieldBoost = field.getBoostPercent();
             fieldBoost.putIfAbsent(uuid, new HashMap<>());
             fieldBoost.get(uuid).put(effectName, fieldBoostItem.getPercent());
         }
@@ -73,17 +73,17 @@ public class FieldEffectService implements Manager {
     }
 
     public void remove(User user, EffectContainer container) {
-        val fieldContainer = ((FieldEffectContainer) container);
-        val effectName = fieldContainer.getEffect().getEffectName();
-        val player = user.getPlayer();
-        val effects = boostItemService.getUserEffects(user);
+        var fieldContainer = ((FieldEffectContainer) container);
+        var effectName = fieldContainer.getEffect().getEffectName();
+        var player = user.getPlayer();
+        var effects = boostItemService.getUserEffects(user);
 
         effects.remove(effectName);
 
-        val fields = fieldContainer.getFields();
-        val uuid = user.getId();
-        for (val field : fields) {
-            val map = field.getBoostPercent().get(uuid);
+        var fields = fieldContainer.getFields();
+        var uuid = user.getId();
+        for (var field : fields) {
+            var map = field.getBoostPercent().get(uuid);
             map.remove(effectName);
 
             new AdvancedModTransfer()
@@ -96,12 +96,12 @@ public class FieldEffectService implements Manager {
 
     @EventHandler
     public void onUserJoin(UserJoinEvent event) {
-        val user = event.getUser();
-        val uuid = user.getId();
+        var user = event.getUser();
+        var uuid = user.getId();
 
-        val effects = boostItemService.getActive().get(uuid);
+        var effects = boostItemService.getActive().get(uuid);
         if (effects != null) {
-            for (val e : effects.values())
+            for (var e : effects.values())
                 if (e instanceof FieldEffectContainer container)
                         send(user, container);
         }
@@ -109,21 +109,21 @@ public class FieldEffectService implements Manager {
 
     @EventHandler
     public void onPlayerChangedWorld(PlayerChangedWorldEvent event) {
-//        val player = event.getPlayer();
-//        val playerWorld = beeSwarmWorldService.getWorldData(player.getWorld());
-//        val playerFields = fields.stream()
+//        var player = event.getPlayer();
+//        var playerWorld = beeSwarmWorldService.getWorldData(player.getWorld());
+//        var playerFields = fields.stream()
 //                .filter(f -> f.getWorld().equals(playerWorld.getWorldName()))
 //                .toList();
 //
 //        User user = player.getBungeePlayer();
-//        val containers = boostItemService.getUserEffects(user).values().stream()
+//        var containers = boostItemService.getUserEffects(user).values().stream()
 //                .filter(e -> e instanceof FieldEffectContainer)
 //                .toList();
 //
-//        for (val container : containers) {
-//            val fieldContainer = ((FieldEffectContainer) container);
+//        for (var container : containers) {
+//            var fieldContainer = ((FieldEffectContainer) container);
 //
-//            for (val field : fieldContainer.getFields()) {
+//            for (var field : fieldContainer.getFields()) {
 //                if (playerFields.contains(field)) addParticles(field, user);
 //                else removeParticles(field, user);
 //            }
@@ -131,18 +131,18 @@ public class FieldEffectService implements Manager {
     }
 
     private void addParticles(Field field, User user) {
-        val aabb = field.getAabb();
-        val pos1 = aabb.getMin();
-        val pos2 = aabb.getMax();
-
-        new AdvancedModTransfer()
-                .writeString(field.getName())
-                .writeDouble(pos1.getX())
-                .writeDouble(pos1.getZ())
-                .writeDouble(pos2.getX())
-                .writeDouble(pos2.getZ())
-                .writeDouble(pos1.getY())
-                .send("bss:field_boost_add", user);
+        var aabb = field.getBb();
+//        var pos1 = aabb.getMin();
+//        var pos2 = aabb.getMax();
+//
+//        new AdvancedModTransfer()
+//                .writeString(field.getName())
+//                .writeDouble(pos1.getX())
+//                .writeDouble(pos1.getZ())
+//                .writeDouble(pos2.getX())
+//                .writeDouble(pos2.getZ())
+//                .writeDouble(pos1.getY())
+//                .send("bss:field_boost_add", user);
     }
 
     private void removeParticles(Field field, User user) {
@@ -153,10 +153,10 @@ public class FieldEffectService implements Manager {
 
     @EventHandler
     public void onUserEffectEnds(UserEffectEndEvent event) {
-        val container = event.getEffectContainer();
+        var container = event.getEffectContainer();
         if (container.getClass() != FieldEffectContainer.class) return;
 
-        val user = event.getUser();
+        var user = event.getUser();
 
         remove(user, container);
     }

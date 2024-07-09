@@ -38,23 +38,23 @@ public final class BombManager implements Manager, JsonDeserializer<Bomb> {
     public void onPlayerCollectToken(UserCollectTokenEvent event) {
         if (!(event.getToken() instanceof Bomb bomb)) return;
 
-        val user = event.getUser();
-        val mid = event.getFlowerBlock().getLocation();
+        var user = event.getUser();
+        var mid = event.getFlowerBlock().getLocation();
         if (mid == null) return;
-        val bombColor = bomb.getColor();
+        var bombColor = bomb.getColor();
 
-        val radius = (int) (Math.sqrt(bomb.getPollenBlocks()) / 2);
+        var radius = (int) (Math.sqrt(bomb.getPollenBlocks()) / 2);
         var world = mid.getWorld();
-        val x = mid.getX();
-        val y = mid.getY();
-        val z = mid.getZ();
-        val loc1 = new Location(world, x + radius, y, z + radius);
-        val loc2 = new Location(world, x - radius, y, z - radius);
+        var x = mid.getX();
+        var y = mid.getY();
+        var z = mid.getZ();
+        var loc1 = new Location(world, x + radius, y, z + radius);
+        var loc2 = new Location(world, x - radius, y, z - radius);
 
-        val collected = user.getStats().get(Stats.BOMB_POLLEN) *
+        var collected = user.getStats().get(Stats.BOMB_POLLEN) *
                 (bomb.getPollenAmount() * beeService.getAverage(user));
-        for (val l : Utils.getVolume(loc1, loc2)) {
-            val fb = fieldService.getFlowerBlock(l.getBlock());
+        for (var l : Utils.getVolume(loc1, loc2)) {
+            var fb = fieldService.getFlowerBlock(l.getBlock());
             if (fb == null) continue;
 
             fb.decrease();
@@ -68,14 +68,14 @@ public final class BombManager implements Manager, JsonDeserializer<Bomb> {
     @Override
     public Bomb deserialize(JsonElement json, Type type,
                             JsonDeserializationContext context) {
-        val jsonObject = json.getAsJsonObject();
+        var jsonObject = json.getAsJsonObject();
 
-        val name = jsonObject.get("name").getAsString();
-        val localizedName = jsonObject.get("localizedName").getAsString();
-        val pollenAmount = jsonObject.get("pollenAmount").getAsInt();
-        val pollenBlocks = jsonObject.get("pollenBlocks").getAsInt();
-        val description = I18n.of(jsonObject.get("description").getAsString(), pollenAmount, pollenBlocks);
-        val color = Field.FlowerColor.valueOf(
+        var name = jsonObject.get("name").getAsString();
+        var localizedName = jsonObject.get("localizedName").getAsString();
+        var pollenAmount = jsonObject.get("pollenAmount").getAsInt();
+        var pollenBlocks = jsonObject.get("pollenBlocks").getAsInt();
+        var description = I18n.of(jsonObject.get("description").getAsString(), pollenAmount, pollenBlocks);
+        var color = Field.FlowerColor.valueOf(
                 jsonObject.get("color").getAsString());
 
         return new Bomb(name, localizedName, description, pollenAmount, pollenBlocks, color);

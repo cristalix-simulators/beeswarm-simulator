@@ -31,15 +31,15 @@ public final class FieldMobManager implements InitializableManager, MobDeseriali
 
     @Override
     public void initialize() {
-        for (val j : GsonUtility.getGsonArray("mob/enemymob/fieldMob.json"))
+        for (var j : GsonUtility.getGsonArray("mob/enemymob/fieldMob.json"))
             mobTypes.add(j.getAsJsonObject());
     }
 
     @Override
     public Map<UUID, EnemyMob> deserializeMobs() {
-        val mobs = new HashMap<UUID, EnemyMob>();
-        for (val j : mobTypes) {
-            val mob = GlobalSerializers.fromJson(j, FieldMob.class);
+        var mobs = new HashMap<UUID, EnemyMob>();
+        for (var j : mobTypes) {
+            var mob = GlobalSerializers.fromJson(j, FieldMob.class);
             mobs.put(mob.getUuid(), mob);
         }
 
@@ -49,22 +49,22 @@ public final class FieldMobManager implements InitializableManager, MobDeseriali
     @Override
     public FieldMob deserialize(JsonElement json, Type type,
                                  JsonDeserializationContext context) {
-//        val jsonObject = json.getAsJsonObject();
+//        var jsonObject = json.getAsJsonObject();
 //
-//        val name = jsonObject.get("name").getAsString();
-//        val localizedName = jsonObject.get("localizedName").getAsString();
-//        val description = jsonObject.get("description").getAsString();
-//        val health = jsonObject.get("health").getAsInt();
-//        val damage = jsonObject.get("damage").getAsInt();
-//        val speed = jsonObject.get("speed").getAsDouble();
-//        val width = jsonObject.get("width").getAsFloat();
-//        val height = jsonObject.get("height").getAsFloat();
-//        val respawnCooldown = jsonObject.get("respawnCooldown").getAsInt();
-//        val honeyReward = jsonObject.get("honeyReward").getAsInt();
-//        val battlePoints = jsonObject.get("battlePointsReward").getAsInt();
-//        val itemReward = enemyMobManager.getItemReward(jsonObject.get("itemReward"));
-//        val field = fieldService.getField(jsonObject.get("field").getAsString());
-//        val area = field.getAabb();
+//        var name = jsonObject.get("name").getAsString();
+//        var localizedName = jsonObject.get("localizedName").getAsString();
+//        var description = jsonObject.get("description").getAsString();
+//        var health = jsonObject.get("health").getAsInt();
+//        var damage = jsonObject.get("damage").getAsInt();
+//        var speed = jsonObject.get("speed").getAsDouble();
+//        var width = jsonObject.get("width").getAsFloat();
+//        var height = jsonObject.get("height").getAsFloat();
+//        var respawnCooldown = jsonObject.get("respawnCooldown").getAsInt();
+//        var honeyReward = jsonObject.get("honeyReward").getAsInt();
+//        var battlePoints = jsonObject.get("battlePointsReward").getAsInt();
+//        var itemReward = enemyMobManager.getItemReward(jsonObject.get("itemReward"));
+//        var field = fieldService.getField(jsonObject.get("field").getAsString());
+//        var area = field.getAabb();
 //
 //        return new FieldMob(name, localizedName, description, health, damage, speed,
 //                width, height, battlePoints, respawnCooldown, honeyReward, itemReward, area);

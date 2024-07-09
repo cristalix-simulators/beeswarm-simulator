@@ -30,9 +30,9 @@ public class GlitterManager implements Listener {
     public void onPlayerActivateUsableItem(UserActivateUsableItemEvent event) {
         if (!(event.getItem() instanceof Glitter glitter)) return;
 
-        val user = event.getUser();
+        var user = event.getUser();
 
-        val field = fieldService.getField(user);
+        var field = fieldService.getField(user);
         if (field == null) {
             MessageUtil.sendMessage(user, "beeswarm.field.notification");
             return;

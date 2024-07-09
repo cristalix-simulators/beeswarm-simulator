@@ -5,64 +5,71 @@ import com.google.common.cache.CacheBuilder;
 import com.google.gson.JsonElement;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
+import dev.matswuuu.listener.message.MessageHandler;
+import dev.matswuuu.listener.message.MessageListener;
 import dev.matswuuu.util.AdvancedModTransfer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
+import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
-import lombok.val;
+import org.bukkit.entity.Player;
 import org.matswuuu.event.user.UserEquipPassiveAbilityEvent;
 import org.matswuuu.event.user.UserRemovePassiveAbilityEvent;
 import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.user.UserRepository;
+import org.matswuuu.user.mongo.UserDataService;
 import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.user.data.Stats;
 import org.matswuuu.user.data.User;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 import ru.cristalix.core.i18n.I18n;
 
 import java.util.*;
 import java.util.concurrent.TimeUnit;
 
+@Service
 @Slf4j
-@Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public final class AmuletManager implements InitializableManager {
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
+public class AmuletService implements MessageListener {
 
     Cache<UUID, Amulet> newAmuletsCache = CacheBuilder.newBuilder()
             .expireAfterWrite(5, TimeUnit.MINUTES)
             .build();
-    GsonManager gsonManager;
+    UserDataService userDataService;
     UserRepository userRepository;
 
-    @Override
-    public void initialize() {
-//        AdvancedModTransfer.registerUserChannel("bss:amulet_confirm", (u, _) -> {
-//            val uuid = u.getId();
-//            val amulet = newAmuletsCache.getIfPresent(uuid);
-//            if (amulet == null) return;
-//
-//            equipAmulet(amulet, u);
-//            newAmuletsCache.invalidate(uuid);
-//        });
-//
-//        AdvancedModTransfer.registerPlayerChannel("bss:amulet_decline", (p, _) ->
-//                newAmuletsCache.invalidate(p.getUniqueId()));
+    @MessageHandler(channel = "bss:amulet_confirm")
+    public void onPlayerConfirm(Player player, AdvancedModTransfer data) {
+        var user = userDataService.getUser(player);
+        var uuid = user.getId();
+        var amulet = newAmuletsCache.getIfPresent(uuid);
+        if (amulet == null) return;
+
+        equipAmulet(amulet, user);
+        newAmuletsCache.invalidate(uuid);
+    }
+
+    @MessageHandler(channel = "bss:amulet_decline")
+    public void onPlayerDecline(Player player, AdvancedModTransfer data) {
+        newAmuletsCache.invalidate(player.getUniqueId());
     }
 
     public void createAmulet(String name, User user) {
-        val json = gsonManager.getCacheJson(name).getFirst();
-        val amulet = deserialize(json);
-
-        val amuletType = amulet.getAmuletType();
-        val previousAmulet = user.getAmulets().get(amuletType);
-
-        if (previousAmulet == null)
-            equipAmulet(amulet, user);
-        else
-            confirmAmulet(previousAmulet, amulet, user);
+//        var json = gsonManager.getCacheJson(name).getFirst();
+//        var amulet = deserialize(json);
+//
+//        var amuletType = amulet.getAmuletType();
+//        var previousAmulet = user.getAmulets().get(amuletType);
+//
+//        if (previousAmulet == null)
+//            equipAmulet(amulet, user);
+//        else
+//            confirmAmulet(previousAmulet, amulet, user);
     }
 
     private void confirmAmulet(Amulet previousAmulet, Amulet amulet, User user) {
@@ -85,11 +92,11 @@ public final class AmuletManager implements InitializableManager {
     }
 
     public void equipAmulet(Amulet amulet, User user) {
-        val amuletType = amulet.getAmuletType();
-        val amulets = user.getAmulets();
-        val previousAmulet = amulets.get(amuletType);
+        var amuletType = amulet.getAmuletType();
+        var amulets = user.getAmulets();
+        var previousAmulet = amulets.get(amuletType);
         if (previousAmulet != null) {
-            val buffs = previousAmulet.getBuffs();
+            var buffs = previousAmulet.getBuffs();
             userRepository.changeStats(user, buffs, -1);
             new UserRemovePassiveAbilityEvent(user, previousAmulet).callEvent();
         }
@@ -97,7 +104,7 @@ public final class AmuletManager implements InitializableManager {
         userRepository.changeStats(user, amulet.getBuffs(), 1);
         user.getAmulets().put(amuletType, amulet);
 
-        val texture = Utils.getTexturedItemStack(amulet.getName());
+        var texture = Utils.getTexturedItemStack(amulet.getName());
 
         new AdvancedModTransfer()
                 .writeString(amuletType)
@@ -110,23 +117,23 @@ public final class AmuletManager implements InitializableManager {
     }
 
     public Map<Stats, Double> deserializeBuffs(JsonElement json, int amount) {
-        val jsonObject = json.getAsJsonObject();
-        val originalList =  new ArrayList<>(jsonObject.entrySet().stream().toList());
+        var jsonObject = json.getAsJsonObject();
+        var originalList =  new ArrayList<>(jsonObject.entrySet().stream().toList());
         Collections.shuffle(originalList);
 
         amount = amount == 0 ? originalList.size() / 2 : amount;
-        val random = new Random();
-        val map = new EnumMap<Stats, Double>(Stats.class);
+        var random = new Random();
+        var map = new EnumMap<Stats, Double>(Stats.class);
 
         int i = 0;
         while (i < amount) {
-            val e = originalList.get(i);
-            val stats = Stats.valueOf(e.getKey());
-            val obj = e.getValue().getAsJsonObject();
-            val min = obj.get("min").getAsDouble();
-            val max = obj.get("max").getAsDouble();
+            var e = originalList.get(i);
+            var stats = Stats.valueOf(e.getKey());
+            var obj = e.getValue().getAsJsonObject();
+            var min = obj.get("min").getAsDouble();
+            var max = obj.get("max").getAsDouble();
 
-            val value = min >= max ? max : Math.round(random.nextDouble(min, max) * 100.0) / 100.0;
+            var value = min >= max ? max : Math.round(random.nextDouble(min, max) * 100.0) / 100.0;
             map.put(stats, value);
 
             i++;
@@ -136,19 +143,19 @@ public final class AmuletManager implements InitializableManager {
     }
 
     private Amulet deserialize(JsonElement json) {
-        val jsonObject = json.getAsJsonObject();
+        var jsonObject = json.getAsJsonObject();
 
-        val name = jsonObject.get("name").getAsString();
-        val localizedName = jsonObject.get("localizedName").getAsString();
-        val description = jsonObject.get("description").getAsString();
-        val amuletType = jsonObject.get("type").getAsString();
+        var name = jsonObject.get("name").getAsString();
+        var localizedName = jsonObject.get("localizedName").getAsString();
+        var description = jsonObject.get("description").getAsString();
+        var amuletType = jsonObject.get("type").getAsString();
 
-        val buffs = new EnumMap<Stats, Double>(Stats.class);
+        var buffs = new EnumMap<Stats, Double>(Stats.class);
         if (jsonObject.has("guaranteedBuffs")) {
             buffs.putAll(deserializeBuffs(jsonObject.get("guaranteedBuffs"), 0));
             buffs.putAll(deserializeBuffs(jsonObject.get("possibleBuffs"), 0));
         } else {
-            val buffsAmount = jsonObject.get("buffsAmount").getAsInt();
+            var buffsAmount = jsonObject.get("buffsAmount").getAsInt();
             buffs.putAll(deserializeBuffs(jsonObject.get("buffs"), buffsAmount));
         }
 

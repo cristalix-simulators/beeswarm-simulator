@@ -41,8 +41,8 @@ public class ItemSingleShopManager implements InitializableManager, JsonDeserial
 
     @Override
     public void initialize() {
-        val jsonObject = GsonUtility.readJsonObject("shop/singleShop.json");
-        for (val j : jsonObject.get("item").getAsJsonArray())
+        var jsonObject = GsonUtility.readJsonObject("shop/singleShop.json");
+        for (var j : jsonObject.get("item").getAsJsonArray())
             singleShopManager.addShop(gsonManager.getGson(j, ItemSingleShop.class));
     }
 
@@ -50,15 +50,15 @@ public class ItemSingleShopManager implements InitializableManager, JsonDeserial
     public void onUserLoadSingleShop(UserLoadSingleShopEvent event) {
         if (!(event.getShop() instanceof ItemSingleShop shop)) return;
 
-        val user = event.getUser();
+        var user = event.getUser();
 
-        val name = shop.getItemName();
-        val item = itemService.getItem(name);
-        val nbt = new NBTTagCompound();
+        var name = shop.getItemName();
+        var item = itemService.getItem(name);
+        var nbt = new NBTTagCompound();
         nbt.setString("beeswarm", name);
 
-        val itemStack = Utils.getTexturedItemStack(name);
-        val itemMeta = itemStack.getItemMeta();
+        var itemStack = Utils.getTexturedItemStack(name);
+        var itemMeta = itemStack.getItemMeta();
         itemMeta.setDisplayName(item.getLocalizedName());
         itemStack.setItemMeta(itemMeta);
         itemStack.addItemFlags(ItemFlag.values());
@@ -77,7 +77,7 @@ public class ItemSingleShopManager implements InitializableManager, JsonDeserial
     public void onUserUpdateSingleShop(UserUpdateSingleShopEvent event) {
         if (!(event.getShop() instanceof ItemSingleShop shop)) return;
 
-        val user = event.getUser();
+        var user = event.getUser();
 
         new AdvancedModTransfer()
                 .writeString(shop.getName())
@@ -89,17 +89,17 @@ public class ItemSingleShopManager implements InitializableManager, JsonDeserial
     public void onUserBuySingleItem(UserBuySingleItemEvent event) {
         if (!(event.getShop() instanceof ItemSingleShop shop)) return;
 
-        val user = event.getUser();
-        val amount = event.getAmount();
-        val honeyCost = shop.getHoneyCost() * amount;
-        val itemCost = shop.getItemCost();
-        val item = itemService.getItem(shop.getItemName());
-        val limit = shop.getLimit();
-        val userHoney = user.getHoney();
-        val userItems = user.getItems();
-        val userLimitedItemsPurchased = user.getLimitedItemsPurchased();
+        var user = event.getUser();
+        var amount = event.getAmount();
+        var honeyCost = shop.getHoneyCost() * amount;
+        var itemCost = shop.getItemCost();
+        var item = itemService.getItem(shop.getItemName());
+        var limit = shop.getLimit();
+        var userHoney = user.getHoney();
+        var userItems = user.getItems();
+        var userLimitedItemsPurchased = user.getLimitedItemsPurchased();
 
-        val itemName = item.getName();
+        var itemName = item.getName();
         if (userLimitedItemsPurchased.containsKey(itemName) &&
                 (userLimitedItemsPurchased.get(itemName) == limit)) {
             MessageUtil.sendMessage(user, "beeswarm.shop.limit");
@@ -111,8 +111,8 @@ public class ItemSingleShopManager implements InitializableManager, JsonDeserial
             return;
         }
 
-        for (val entry : itemCost.entrySet()) {
-            val i = itemService.getItem(entry.getKey());
+        for (var entry : itemCost.entrySet()) {
+            var i = itemService.getItem(entry.getKey());
 
             if (!userItems.containsKey(i) || (userItems.get(i) < entry.getValue() * amount)) {
                 MessageUtil.sendMessage(user, "beeswarm.singleshop.notenoughitems");
@@ -126,7 +126,7 @@ public class ItemSingleShopManager implements InitializableManager, JsonDeserial
             user.getLimitedItemsPurchased().merge(itemName, 1, Integer::sum);
 
         user.setHoney(userHoney - honeyCost);
-        for (val e : itemCost.entrySet())
+        for (var e : itemCost.entrySet())
             userRepository.changeItemAmount(user, e.getKey(), e.getValue() * amount);
 
         userRepository.changeItemAmount(user, item, amount);
@@ -135,16 +135,16 @@ public class ItemSingleShopManager implements InitializableManager, JsonDeserial
     @Override
     public ItemSingleShop deserialize(JsonElement json, Type type,
                                           JsonDeserializationContext context) {
-//        val jsonObject = json.getAsJsonObject();
+//        var jsonObject = json.getAsJsonObject();
 //
-//        val name = jsonObject.get("name").getAsString();
-//        val item = jsonObject.get("item").getAsString();
-//        val amounts = GsonUtility.getGson(jsonObject.get("amounts"), int[].class);
-//        val honeyCost = jsonObject.has("honeyCost") ? jsonObject.get("honeyCost").getAsLong() : 0;
-//        val itemCost = GsonUtility.getItemMap(jsonObject.get("itemCost"));
-//        val limit = jsonObject.get("limit").getAsInt();
-//        val location = beeSwarmWorldService.getLocation(name);
-//        val world = beeSwarmWorldService.getWorldData(location.getWorld());
+//        var name = jsonObject.get("name").getAsString();
+//        var item = jsonObject.get("item").getAsString();
+//        var amounts = GsonUtility.getGson(jsonObject.get("amounts"), int[].class);
+//        var honeyCost = jsonObject.has("honeyCost") ? jsonObject.get("honeyCost").getAsLong() : 0;
+//        var itemCost = GsonUtility.getItemMap(jsonObject.get("itemCost"));
+//        var limit = jsonObject.get("limit").getAsInt();
+//        var location = beeSwarmWorldService.getLocation(name);
+//        var world = beeSwarmWorldService.getWorldData(location.getWorld());
 //
 //        return new ItemSingleShop(name, item, location, world.getBeesRequired(), item,
 //                amounts, honeyCost, itemCost, limit);

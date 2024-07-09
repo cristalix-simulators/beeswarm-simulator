@@ -36,7 +36,7 @@ public abstract class PublicToken extends AbstractToken {
     }
 
     public void rotate() {
-        val loc = entity.getLocation();
+        var loc = entity.getLocation();
         loc.setYaw(loc.getYaw() + 5);
         loc.setY(y + Math.sin(animationStep / 3) * 0.2);
 

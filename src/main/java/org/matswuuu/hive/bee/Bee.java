@@ -3,6 +3,7 @@ package org.matswuuu.hive.bee;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import org.matswuuu.hive.bee.ability.AbstractAbility;
+import org.springframework.data.annotation.Transient;
 
 import java.util.*;
 
@@ -10,14 +11,18 @@ import java.util.*;
 @Data
 public final class Bee {
 
-    final UUID uuid = UUID.randomUUID();
     final BeeType beeType;
+    final int index;
+
+    @Transient
     final Map<String, AbstractAbility> abilities = new HashMap<>();
 
-    int level = 1;
     long bond;
     boolean gifted;
 
+    @Transient
+    int level = 1;
+    @Transient
     long lastToken;
 
     public int getGatherAmount() {

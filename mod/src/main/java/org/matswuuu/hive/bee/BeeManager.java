@@ -54,12 +54,10 @@ public final class BeeManager implements InitializableManager {
     }
 
     private void createBee(AdvancedModTransfer data) {
-        val uuid = data.readUUID();
         val index = data.readInt();
-        val damage = data.readInt();
         val texture = data.readItem();
 
-        val bee = new BeeEntity(uuid, texture, index, damage);
+        val bee = new BeeEntity(texture, index);
         bee.onEntityMove(e -> {
             val token = tokens.get(bee);
 

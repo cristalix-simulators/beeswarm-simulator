@@ -19,16 +19,14 @@ public final class BeeEntity extends AbstractEntity {
 
     final int index;
 
-    int damage;
     V3 gatheringBlock;
     boolean movingToPlayer;
     int rotations = 0;
     long lastAttack = 0;
 
-    public BeeEntity(UUID uuid, ItemStack texture, int index, int damage) {
-        super(uuid,null,0.02, texture, 2, 2);
+    public BeeEntity(ItemStack texture, int index) {
+        super(null, 0.02, texture, 2, 2);
         this.index = index;
-        this.damage = damage;
 
         onWorldChange((e, previousWorldName, currentWorldName) -> {
             gatheringBlock = null;

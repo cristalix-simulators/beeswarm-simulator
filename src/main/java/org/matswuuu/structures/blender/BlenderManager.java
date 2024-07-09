@@ -6,35 +6,33 @@ import dev.matswuuu.util.AdvancedModTransfer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
-import org.matswuuu.structures.RequiredStructure;
 import org.matswuuu.structures.StructureExecutor;
-import org.matswuuu.structures.StructureManager;
+import org.matswuuu.structures.StructureService;
 import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.world.BeeSwarmWorldService;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.item.ItemService;
 import org.matswuuu.item.craftable.CraftableItem;
 import org.matswuuu.user.data.User;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
 import java.util.List;
 
-@RequiredStructure(clazz = Blender.class)
-@Singleton
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @__(@Inject))
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class BlenderManager implements StructureExecutor<Blender> {
 
     List<CraftableItem> craftableItems = new ArrayList<>();
     BeeSwarmWorldService beeSwarmWorldService;
     UserRepository userRepository;
     ItemService itemService;
-    StructureManager structureManager;
+    StructureService structureService;
 
-    @Override
     public void initialize() {
-//        val location = beeSwarmWorldService.getLocation("blender");
+//        var location = beeSwarmWorldService.getLocation("blender");
 //        structureManager.createStructure(new Blender(location));
 //
 //        craftableItems.addAll(itemService.getItems(CraftableItem.class));
@@ -48,7 +46,7 @@ public class BlenderManager implements StructureExecutor<Blender> {
 
     @Override
     public boolean execute(User user, Blender structure) {
-        val blenderItem = user.getBlenderItem();
+        var blenderItem = user.getBlenderItem();
         if ((blenderItem != null) && blenderItem.isEnded()) end(user);
 
         new AdvancedModTransfer().send("bss:open_blender", user);
@@ -56,10 +54,15 @@ public class BlenderManager implements StructureExecutor<Blender> {
         return false;
     }
 
-    private void load(User user, AdvancedModTransfer data) {
-        val outData = new AdvancedModTransfer();
+    @Override
+    public Class<Blender> getStructureClass() {
+        return Blender.class;
+    }
 
-        for (val item : craftableItems)
+    private void load(User user, AdvancedModTransfer data) {
+        var outData = new AdvancedModTransfer();
+
+        for (var item : craftableItems)
             outData.writeString(item.getName())
                     .writeString(item.getLocalizedName())
                     .writeString(item.getDescription())
@@ -69,14 +72,14 @@ public class BlenderManager implements StructureExecutor<Blender> {
     }
 
     private int getTotal(User user, CraftableItem item) {
-        val userItems = user.getItems();
+        var userItems = user.getItems();
 
         var total = 0;
-        for (val e : item.getCost().entrySet()) {
-            val i = itemService.getItem(e.getKey());
+        for (var e : item.getCost().entrySet()) {
+            var i = itemService.getItem(e.getKey());
             if (!userItems.containsKey(i)) break;
 
-            val amount = userItems.get(i) / e.getValue();
+            var amount = userItems.get(i) / e.getValue();
             if ((total > amount) || (total == 0)) total = amount;
         }
 
@@ -84,12 +87,12 @@ public class BlenderManager implements StructureExecutor<Blender> {
     }
 
     private void update(User user, AdvancedModTransfer data) {
-        val outData = new AdvancedModTransfer();
+        var outData = new AdvancedModTransfer();
 
-        val blenderItem = user.getBlenderItem();
+        var blenderItem = user.getBlenderItem();
         if (blenderItem == null) {
-            for (val item : craftableItems) {
-                val total = getTotal(user, item);
+            for (var item : craftableItems) {
+                var total = getTotal(user, item);
                 outData.writeString(item.getName()).writeInt(total);
             }
             outData.send("bss:update_blender", user);
@@ -102,36 +105,36 @@ public class BlenderManager implements StructureExecutor<Blender> {
     }
 
     private void start(User user, AdvancedModTransfer data) {
-        val item = (CraftableItem) itemService.getItem(data.readString());
-        val amount = data.readInt();
-        val total = getTotal(user, item);
+        var item = (CraftableItem) itemService.getItem(data.readString());
+        var amount = data.readInt();
+        var total = getTotal(user, item);
         if (total < amount) return;
 
-        for (val e : item.getCost().entrySet())
+        for (var e : item.getCost().entrySet())
             userRepository.changeItemAmount(user, e.getKey(), -e.getValue() * amount);
 
         user.setBlenderItem(new BlenderItem(item.getName(), amount));
     }
 
     private void end(User user, AdvancedModTransfer data) {
-        val blenderItem = user.getBlenderItem();
+        var blenderItem = user.getBlenderItem();
         if (blenderItem == null) return;
 
         user.setBlenderItem(null);
 
-        val amount = blenderItem.getAmount();
-        val item = (CraftableItem) itemService.getItem(blenderItem.getItemName());
-        for (val e : item.getCost().entrySet())
+        var amount = blenderItem.getAmount();
+        var item = (CraftableItem) itemService.getItem(blenderItem.getItemName());
+        for (var e : item.getCost().entrySet())
             userRepository.changeItemAmount(user, e.getKey(), e.getValue() * amount);
     }
 
     private void speed(User user, AdvancedModTransfer data) {
-        val blenderItem = user.getBlenderItem();
+        var blenderItem = user.getBlenderItem();
         if (blenderItem == null) return;
 
-        val userItems = user.getItems();
-        val amount = blenderItem.getAmount();
-        val ticket = itemService.getItem("ticket");
+        var userItems = user.getItems();
+        var amount = blenderItem.getAmount();
+        var ticket = itemService.getItem("ticket");
         if (!userItems.containsKey(ticket) || userItems.get(ticket) < amount) {
             MessageUtil.sendMessage(user, "beeswarm.instantconverter.notenoughttickets");
             return;
@@ -142,8 +145,8 @@ public class BlenderManager implements StructureExecutor<Blender> {
     }
 
     private void end(User user) {
-        val blenderItem = user.getBlenderItem();
-        val item = itemService.getItem(blenderItem.getItemName());
+        var blenderItem = user.getBlenderItem();
+        var item = itemService.getItem(blenderItem.getItemName());
 
         userRepository.changeItemAmount(user, item, blenderItem.getAmount());
         user.setBlenderItem(null);

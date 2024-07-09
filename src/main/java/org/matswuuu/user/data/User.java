@@ -9,23 +9,26 @@ import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.item.AbstractItem;
 import org.matswuuu.item.amulet.Amulet;
 import org.matswuuu.invoice.subscription.Subscription;
+import org.matswuuu.item.shopitem.AbstractShopItem;
 import org.matswuuu.mob.enemymob.EnemyMob;
 import org.matswuuu.quest.data.QuestMap;
 import org.matswuuu.structures.blender.BlenderItem;
 import org.springframework.data.annotation.Id;
+import org.springframework.data.annotation.Transient;
+import org.springframework.data.convert.ValueConverter;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.util.*;
 
-@Document(collation = "BSS_players")
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@Document("BSS_players")
+@FieldDefaults(level = AccessLevel.PRIVATE)
 @Data
 public final class User implements GamePlayer {
 
     @Id
     UUID id;
-    Map<Equipment, AbstractItem> equipment = new EnumMap<>(Equipment.class);
-    Map<Integer, Bee> bees = new HashMap<>();
+    Map<Equipment, AbstractShopItem> equipment = new EnumMap<>(Equipment.class);
+    List<Bee> bees = new ArrayList<>();
     Map<String, Amulet> amulets = new HashMap<>();
     Map<AbstractItem, Integer> items = new HashMap<>();
     Map<String, Long> cooldowns = new HashMap<>();
@@ -35,9 +38,13 @@ public final class User implements GamePlayer {
     Map<String, Subscription> subscriptions = new HashMap<>();
     Map<String, Integer> limitedItemsPurchased = new HashMap<>();
 
+    @Transient
     Map<Stats, Double> stats = new EnumMap<>(Stats.class);
+    @Transient
     List<EnemyMob> targetMobs = new ArrayList<>();
 
+    @NonFinal
+    long timeout;
     @NonFinal
     double pollen;
     @NonFinal
@@ -48,22 +55,20 @@ public final class User implements GamePlayer {
     long secondsPlayed;
     @NonFinal
     BlenderItem blenderItem;
-
     @NonFinal
     int guideIndex;
 
+    @Transient
     @NonFinal
     double capacity;
+    @Transient
     @NonFinal
     boolean converting;
-
-    @NonFinal
-    long timeout;
 
     public User(UUID id) {
         this.id = id;
 
-        for (val value : Stats.VALUES)
+        for (var value : Stats.VALUES)
             stats.put(value, value.getDefaultValue());
     }
 

@@ -4,36 +4,35 @@ import com.google.inject.Inject;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
-import org.matswuuu.structures.RequiredStructure;
 import org.matswuuu.structures.StructureExecutor;
-import org.matswuuu.structures.StructureManager;
+import org.matswuuu.structures.StructureService;
 import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.world.BeeSwarmWorldService;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.item.ItemService;
 import org.matswuuu.user.data.Stats;
 import org.matswuuu.user.data.User;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 
-@RequiredStructure(clazz = InstantConverter.class)
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor = @__(@Inject))
-public final class InstantConverterManager implements StructureExecutor<InstantConverter> {
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
+public class InstantConverterManager implements StructureExecutor<InstantConverter> {
 
     BeeSwarmWorldService beeSwarmWorldService;
-    StructureManager structureManager;
+    StructureService structureService;
     UserRepository userRepository;
     ItemService itemService;
 
-    @Override
     public void initialize() {
 //        var id = 0;
-//        for (val world : worldService.getWorlds()) {
-//            val points = world.getMap().getBuildWorldState().getPoints().get("converter");
+//        for (var world : worldService.getWorlds()) {
+//            var points = world.getMap().getBuildWorldState().getPoints().get("converter");
 //            if (points == null) continue;
 //
-//            for (val point : points) {
-//                val location = worldService.getLocation(world.getWorld(), point);
+//            for (var point : points) {
+//                var location = worldService.getLocation(world.getWorld(), point);
 //
 //                structureManager.createStructure(new InstantConverter(String.valueOf(id), location));
 //                id++;
@@ -43,8 +42,8 @@ public final class InstantConverterManager implements StructureExecutor<InstantC
 
     @Override
     public boolean execute(User user, InstantConverter structure) {
-        val items = user.getItems();
-        val ticket = itemService.getItem("ticket");
+        var items = user.getItems();
+        var ticket = itemService.getItem("ticket");
 
         if (!items.containsKey(ticket)) {
             MessageUtil.sendMessage(user, "beeswarm.instantconverter.notenoughttickets");
@@ -59,8 +58,13 @@ public final class InstantConverterManager implements StructureExecutor<InstantC
         return false;
     }
 
+    @Override
+    public Class<InstantConverter> getStructureClass() {
+        return null;
+    }
+
     public boolean convert(User user) {
-        val pollen = user.getPollen();
+        var pollen = user.getPollen();
 
         if (pollen == 0) {
             MessageUtil.sendMessage(user, "beeswarm.instantconverter.notenoughtpollen");

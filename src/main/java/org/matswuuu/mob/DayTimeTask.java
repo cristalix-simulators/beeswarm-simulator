@@ -6,9 +6,7 @@ import lombok.val;
 import org.bukkit.Bukkit;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.event.DayTimeChangeEvent;
-import org.matswuuu.utils.annotations.RepeatingTask;
 
-@RepeatingTask(period = 20)
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class DayTimeTask extends BukkitRunnable {
 
@@ -16,13 +14,13 @@ public class DayTimeTask extends BukkitRunnable {
 
     @Override
     public void run() {
-        val defaultWorld = Bukkit.getWorlds().getFirst();
-        val time = defaultWorld.getTime();
+        var defaultWorld = Bukkit.getWorlds().getFirst();
+        var time = defaultWorld.getTime();
 
-        for (val world : Bukkit.getWorlds())
+        for (var world : Bukkit.getWorlds())
             world.setTime(time);
 
-        val day = (time < 12_300) || (time > 23_850);
+        var day = (time < 12_300) || (time > 23_850);
         if (wasDay && !day) {
             wasDay = false;
             new DayTimeChangeEvent(false).callEvent();

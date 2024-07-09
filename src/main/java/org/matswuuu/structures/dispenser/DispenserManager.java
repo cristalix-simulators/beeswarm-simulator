@@ -3,44 +3,43 @@ package org.matswuuu.structures.dispenser;
 import com.google.gson.JsonElement;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
+import dev.matswuuu.game.world.GameWorldService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
-import org.matswuuu.structures.RequiredStructure;
 import org.matswuuu.structures.StructureExecutor;
-import org.matswuuu.structures.StructureManager;
+import org.matswuuu.structures.StructureService;
 import org.matswuuu.user.data.User;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.world.BeeSwarmWorldService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
-@RequiredStructure(clazz = Dispenser.class)
-@Singleton
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor = @__(@Inject))
-public final class DispenserManager implements StructureExecutor<Dispenser> {
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
+public class DispenserManager implements StructureExecutor<Dispenser> {
 
-    BeeSwarmWorldService beeSwarmWorldService;
-    StructureManager structureManager;
+    GameWorldService gameWorldService;
+    StructureService structureService;
     UserRepository userRepository;
 
-    @Override
     public void initialize() {
-        val jsonArray = GsonUtility.readJsonArray("structures/dispenser.json");
-        for (val j : jsonArray)
-            for (val dispenser : deserialize(j))
-                structureManager.createStructure(dispenser);
+//        var jsonArray = GsonUtility.readJsonArray("structures/dispenser.json");
+//        for (var j : jsonArray)
+//            for (var dispenser : deserialize(j))
+//                structureService.createStructure(dispenser);
     }
 
     @Override
     public boolean execute(User user, Dispenser structure) {
-        for (val e : structure.getItems().entrySet())
+        for (var e : structure.getItems().entrySet())
             userRepository.changeItemAmount(user, e.getKey(), e.getValue());
 
         MessageUtil.sendMessage(user, "beeswarm.success");
@@ -48,24 +47,29 @@ public final class DispenserManager implements StructureExecutor<Dispenser> {
         return true;
     }
 
+    @Override
+    public Class<Dispenser> getStructureClass() {
+        return Dispenser.class;
+    }
+
     private List<Dispenser> deserialize(JsonElement json) {
-        val jsonObject = json.getAsJsonObject();
+        var jsonObject = json.getAsJsonObject();
 
-        val dispensers = new ArrayList<Dispenser>();
+        var dispensers = new ArrayList<Dispenser>();
 
-        val name = jsonObject.get("name").getAsString();
-        val cooldown = jsonObject.get("cooldown").getAsInt();
-        val timeUnit = TimeUnit.valueOf(jsonObject.get("timeUnit").getAsString());
-        val items = GsonUtility.getItemMap(jsonObject.get("items"));
+        var name = jsonObject.get("name").getAsString();
+        var cooldown = jsonObject.get("cooldown").getAsInt();
+        var timeUnit = TimeUnit.valueOf(jsonObject.get("timeUnit").getAsString());
+        var items = GsonUtility.getItemMap(jsonObject.get("items"));
 
-//        for (val world : worldService.getWorlds()) {
-//            val points = world.getMap().getBuildWorldState().getPoints().get("dispenser");
+//        for (var world : worldService.getWorlds()) {
+//            var points = world.getMap().getBuildWorldState().getPoints().get("dispenser");
 //            if (points == null) continue;
 //
-//            for (val point : points) {
+//            for (var point : points) {
 //                if (!point.getTag().equals(name)) continue;
 //
-//                val location = worldService.getLocation(world.getWorld(), point);
+//                var location = worldService.getLocation(world.getWorld(), point);
 //                dispensers.add(new Dispenser(name, location, cooldown, timeUnit, items));
 //            }
 //        }

@@ -4,64 +4,64 @@ bear:
       name: brownbear
       localizedName: beeswarm.npc.brownbear.name
       rewards:
-        '5':
+        - questNumber: 5
           item: field_dice
           amount: 3
-        '10':
+        - questNumber: 10
           item: micro_converter
           amount: 5
-        '15':
+        - questNumber: 15
           item: field_dice
           amount: 5
-        '20':
+        - questNumber: 20
           item: neonberry
           amount: 10
-        '25':
+        - questNumber: 25
           item: silver_egg
           amount: 1
-        '30':
+        - questNumber: 30
           item: micro_converter
           amount: 5
-        '35':
+        - questNumber: 35
           item: oil
           amount: 1
-        '40':
+        - questNumber: 40
           item: neonberry
           amount: 20
-        '45':
+        - questNumber: 45
           item: enzyme
           amount: 1
-        '50':
+        - questNumber: 50
           item: gold_egg
           amount: 1
-        '60':
+        - questNumber: 60
           item: neonberry
           amount: 20
-        '65':
+        - questNumber: 65
           item: field_dice
           amount: 5
-        '70':
+        - questNumber: 70
           item: micro_converter
           amount: 5
-        '75':
+        - questNumber: 75
           item: diamond_egg
           amount: 1
-        '80':
+        - questNumber: 80
           item: micro_converter
           amount: 10
-        '85':
+        - questNumber: 85
           item: tropical_drink
           amount: 1
-        '90':
+        - questNumber: 90
           item: star_jelly
           amount: 1
-        '95':
+        - questNumber: 95
           item: gumdrops
           amount: 100
-        '105':
+        - questNumber: 105
           item: oil
           amount: 1
-        '115':
+        - questNumber: 115
           item: enzyme
           amount: 5
       patterns:

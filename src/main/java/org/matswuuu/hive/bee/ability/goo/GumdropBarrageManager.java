@@ -27,18 +27,18 @@ public class GumdropBarrageManager implements Manager, JsonDeserializer<GumdropB
     public void onPlayerCollectToken(UserCollectTokenEvent event) {
         if (!(event.getToken() instanceof GumdropBarrage)) return;
 
-        val user = event.getUser();
+        var user = event.getUser();
         gooManager.gumdrop(user, 13, 13);
     }
 
     @Override
     public GumdropBarrage deserialize(JsonElement json, Type type,
                                       JsonDeserializationContext context) {
-        val jsonObject = json.getAsJsonObject();
+        var jsonObject = json.getAsJsonObject();
 
-        val name = jsonObject.get("name").getAsString();
-        val localizedName = jsonObject.get("localizedName").getAsString();
-        val description = jsonObject.get("description").getAsString();
+        var name = jsonObject.get("name").getAsString();
+        var localizedName = jsonObject.get("localizedName").getAsString();
+        var description = jsonObject.get("description").getAsString();
 
         return new GumdropBarrage(name, localizedName, description);
     }

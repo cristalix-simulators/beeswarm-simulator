@@ -43,19 +43,19 @@ public final class BasicEggSingleShopManager implements InitializableManager, Js
 
     @Override
     public void initialize() {
-        val jsonObject = GsonUtility.readJsonObject("shop/singleShop.json");
-        val json = jsonObject.get("other").getAsJsonObject().get("basiceggshop");
+        var jsonObject = GsonUtility.readJsonObject("shop/singleShop.json");
+        var json = jsonObject.get("other").getAsJsonObject().get("basiceggshop");
 
         singleShopManager.addShop(gsonManager.getGson(json, BasicEggSingleShop.class));
     }
 
     private long getPrice(User user, BasicEggSingleShop shop) {
-        val eggsAmount = user.getItems().get(shop.getItem());
-        val beesAmount = beeService.countBees(user);
+        var eggsAmount = user.getItems().get(shop.getItem());
+        var beesAmount = beeService.countBees(user);
         var index = (int) (beesAmount - 1);
         if (eggsAmount != null) index += eggsAmount;
-        val prices = shop.getPrices();
-        val length = prices.length;
+        var prices = shop.getPrices();
+        var length = prices.length;
 
         return index >= length ? prices[length - 1] : prices[index];
     }
@@ -64,7 +64,7 @@ public final class BasicEggSingleShopManager implements InitializableManager, Js
     public void onUserLoadSingleShop(UserLoadSingleShopEvent event) {
         if (!(event.getShop() instanceof BasicEggSingleShop shop)) return;
 
-        val user = event.getUser();
+        var user = event.getUser();
 
         new AdvancedModTransfer()
                 .writeString(shop.getName())
@@ -80,7 +80,7 @@ public final class BasicEggSingleShopManager implements InitializableManager, Js
     public void onUserUpdateSingleShop(UserUpdateSingleShopEvent event) {
         if (!(event.getShop() instanceof BasicEggSingleShop shop)) return;
 
-        val user = event.getUser();
+        var user = event.getUser();
 
         new AdvancedModTransfer()
                 .writeString(shop.getName())
@@ -92,8 +92,8 @@ public final class BasicEggSingleShopManager implements InitializableManager, Js
     public void onUserBuySingleItem(UserBuySingleItemEvent event) {
         if (!(event.getShop() instanceof BasicEggSingleShop shop)) return;
 
-        val user = event.getUser();
-        val price = getPrice(user, shop);
+        var user = event.getUser();
+        var price = getPrice(user, shop);
 
         if (user.getHoney() < price) {
             MessageUtil.sendMessage(user, "beeswarm.shop.notenoughhoney");
@@ -107,19 +107,19 @@ public final class BasicEggSingleShopManager implements InitializableManager, Js
     @Override
     public BasicEggSingleShop deserialize(JsonElement json, Type type,
                                           JsonDeserializationContext context) {
-//        val jsonObject = json.getAsJsonObject();
+//        var jsonObject = json.getAsJsonObject();
 //
-//        val name = jsonObject.get("name").getAsString();
-//        val item = itemService.getItem(jsonObject.get("item").getAsString());
-//        val localizedName = item.getLocalizedName();
-//        val prices = GsonUtility.getGson(jsonObject.get("prices"), long[].class);
-//        val location = beeSwarmWorldService.getLocation(name);
+//        var name = jsonObject.get("name").getAsString();
+//        var item = itemService.getItem(jsonObject.get("item").getAsString());
+//        var localizedName = item.getLocalizedName();
+//        var prices = GsonUtility.getGson(jsonObject.get("prices"), long[].class);
+//        var location = beeSwarmWorldService.getLocation(name);
 //
-//        val nbt = new NBTTagCompound();
+//        var nbt = new NBTTagCompound();
 //        nbt.setString("beeswarm", name);
 //
-//        val itemStack = Utils.getTexturedItemStack(item.getName());
-//        val itemMeta = itemStack.getItemMeta();
+//        var itemStack = Utils.getTexturedItemStack(item.getName());
+//        var itemMeta = itemStack.getItemMeta();
 //        itemMeta.setDisplayName(localizedName);
 //        itemStack.setItemMeta(itemMeta);
 //        itemStack.addItemFlags(ItemFlag.values());

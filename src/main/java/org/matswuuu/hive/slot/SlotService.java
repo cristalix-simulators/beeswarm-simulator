@@ -1,7 +1,6 @@
 package org.matswuuu.hive.slot;
 
 import com.google.inject.Inject;
-import com.google.inject.Singleton;
 import dev.matswuuu.game.world.GameWorldService;
 import dev.matswuuu.listener.message.MessageListener;
 import dev.matswuuu.util.AdvancedModTransfer;
@@ -10,21 +9,26 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.Location;
+import org.bukkit.Material;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
+import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.user.mongo.UserDataService;
 import org.matswuuu.user.data.User;
 import org.matswuuu.utils.Utils;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 
 import java.util.*;
 
-@Singleton
+@Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public final class SlotManager implements Listener, MessageListener {
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
+public class SlotService implements Listener, MessageListener {
 
     List<Location> hiveBlocks = new ArrayList<>();
     UserDataService userDataService;
@@ -41,20 +45,13 @@ public final class SlotManager implements Listener, MessageListener {
             var v3 = point.getV3();
             var yaw = Float.parseFloat(point.getTag());
             var location = new Location(world, v3.getX(), v3.getY(), v3.getZ(), yaw, 0);
+            location.getBlock().setType(Material.BARRIER);
 
             hiveBlocks.add(location);
         }
     }
-//
-//    public Bee createBee(User user, int index, JsonElement json) {
-//        if (user.getBees().size() - 1 < index)
-//            getSlotData(user, index).send("bss:create_slot", user);
-//
-//        return beeService.createBee(user, index, json);
-//    }
 
-    public AdvancedModTransfer getSlotData(User user, int index) {
-        var bee = user.getBees().get(index);
+    public AdvancedModTransfer getSlotData(Bee bee, int index) {
         var location = hiveBlocks.get(index);
         var name = bee == null ? "empty" : bee.getBeeType().getName();
         var texture = Utils.getTexturedItemStack(name + "_slot");
@@ -65,6 +62,11 @@ public final class SlotManager implements Listener, MessageListener {
                 .writeDouble(location.getY() - 0.5)
                 .writeDouble(location.getZ() + 0.5)
                 .writeFloat(location.getYaw());
+    }
+
+    public AdvancedModTransfer getSlotData(User user, int index) {
+        var bees = user.getBees();
+        return getSlotData(bees.size() <= index ? null : bees.get(index), index);
     }
 
     @EventHandler

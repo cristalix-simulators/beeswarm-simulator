@@ -45,10 +45,10 @@ public final class Bean extends PublicToken implements Effect {
         @Override
         public Bean deserialize(JsonElement json, Type type,
                                       JsonDeserializationContext context) {
-            val jsonObject = json.getAsJsonObject();
+            var jsonObject = json.getAsJsonObject();
 
-            val name = jsonObject.get("name").getAsString();
-            val buffs = GsonUtility.getBuffsMap(jsonObject.get("buffs"));
+            var name = jsonObject.get("name").getAsString();
+            var buffs = GsonUtility.getBuffsMap(jsonObject.get("buffs"));
 
             return new Bean(name, buffs);
         }

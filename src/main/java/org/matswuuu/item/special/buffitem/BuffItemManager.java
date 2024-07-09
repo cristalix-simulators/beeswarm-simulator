@@ -31,7 +31,7 @@ public final class BuffItemManager implements Manager, JsonDeserializer<BuffItem
     public void onUserActivateUsableItem(UserActivateUsableItemEvent event) {
         if (!(event.getItem() instanceof BuffItem buffItem)) return;
 
-        val user = event.getUser();
+        var user = event.getUser();
 
         boostItemService.execute(user, buffItem);
         userRepository.changeItemAmount(user, buffItem, -1);
@@ -40,15 +40,15 @@ public final class BuffItemManager implements Manager, JsonDeserializer<BuffItem
     @Override
     public BuffItem deserialize(JsonElement json, Type type,
                                 JsonDeserializationContext context) {
-        val jsonObject = json.getAsJsonObject();
+        var jsonObject = json.getAsJsonObject();
 
-        val name = jsonObject.get("name").getAsString();
-        val localizedName = jsonObject.get("localizedName").getAsString();
-        val duration = jsonObject.get("duration").getAsDouble();
-        val buffs = GsonUtility.getBuffsMap(jsonObject.get("buffs"));
+        var name = jsonObject.get("name").getAsString();
+        var localizedName = jsonObject.get("localizedName").getAsString();
+        var duration = jsonObject.get("duration").getAsDouble();
+        var buffs = GsonUtility.getBuffsMap(jsonObject.get("buffs"));
 
-        val args = buffs.values().stream().map(v -> STR."\{v * 100}%").toList();
-        val description = I18n.of(jsonObject.get("description").getAsString(), args);
+        var args = buffs.values().stream().map(v -> STR."\{v * 100}%").toList();
+        var description = I18n.of(jsonObject.get("description").getAsString(), args);
 
         return new BuffItem(name, localizedName, description, buffs, duration);
     }

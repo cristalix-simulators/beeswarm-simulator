@@ -10,7 +10,6 @@ import org.matswuuu.item.base.treat.Treat;
 import org.matswuuu.quest.data.QuestRequirement;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.user.mongo.UserDataService;
-import org.matswuuu.utils.annotations.RepeatingTask;
 import org.matswuuu.user.UserService;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.field.FieldService;
@@ -24,7 +23,6 @@ import java.util.stream.Collectors;
 
 @Service
 @Slf4j
-@RepeatingTask(period = 20 * 3)
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @__(@Autowired))
 public class BeeService extends BukkitRunnable {
@@ -44,47 +42,45 @@ public class BeeService extends BukkitRunnable {
 
             if (!user.getTargetMobs().isEmpty()) continue;
 
-            for (var bee : user.getBees().values())
+            for (var bee : user.getBees())
                 if (bee != null && random.nextBoolean()) gather(user, bee, field.getRandomFlowerBlock());
         }
     }
 
-    public Bee createBee(User user, int index, BeeType beeType) {
-        var bee = new Bee(beeType);
-        var abilities = bee.getAbilities();
-        for (var abilityName : beeType.getAbilities()) {
-//            environment.getProperty("hive.bee.ability." + abilityName, )
-        }
+    public Bee createBee(User user, BeeType beeType, int index) {
+        var bee = createBee(beeType, index);
+        createEntity(user, bee);
 
-
-        var bees = user.getBees();
-        var previousBee = bees.get(index);
-        if (previousBee != null)
-            new AdvancedModTransfer()
-                    .writeUUID(previousBee.getUuid())
-                    .send("bss:remove_bee", user);
-
-        var uniqueBees = countUniqueBees(user);
-        bees.put(index, bee);
-        userService.complete(user, QuestRequirement.DISCOVER_BEE_TYPE, Map.of("VALUE", countUniqueBees(user) - uniqueBees));
-
-        var name = beeType.getName();
-        var texture = Utils.getProfileSkull("bee/" + bee.getBeeType().getName() + "_bee");
-        new AdvancedModTransfer()
-                .writeUUID(bee.getUuid())
-                .writeInt(index)
-                .writeInt(beeType.getDamage())
-                .writeItem(texture)
-                .send("bss:create_bee", user);
-
-        log.info("{}({}) got bee {}",
-                user.getPlayer().getName(), user.getId(), name);
+        user.getBees().add(index, bee);
 
         return bee;
     }
 
+    public Bee createBee(BeeType beeType, int index) {
+        var bee = new Bee(beeType, index);
+        var abilities = bee.getAbilities();
+        for (var abilityName : beeType.getAbilities()) {
+            // todo: create abilities
+        }
+
+//        var uniqueBees = countUniqueBees(user);
+//        bees.put(index, bee);
+//        userService.complete(user, QuestRequirement.DISCOVER_BEE_TYPE, Map.of("VALUE", countUniqueBees(user) - uniqueBees));
+
+        return bee;
+    }
+
+    public void createEntity(User user, Bee bee) {
+        var texture = Utils.getProfileSkull("bee/" + bee.getBeeType().getName() + "_bee");
+        new AdvancedModTransfer()
+                .writeInt(bee.getIndex())
+                .writeItem(texture)
+                .send("bss:create_bee", user);
+
+    }
+
     private long countUniqueBees(User user) {
-        return user.getBees().values().stream()
+        return user.getBees().stream()
                 .filter(Objects::nonNull)
                 .map(b -> b.getBeeType().getName())
                 .collect(Collectors.toSet())
@@ -92,7 +88,7 @@ public class BeeService extends BukkitRunnable {
     }
 
     public Bee getBee(User user, String name) {
-        return user.getBees().values().stream()
+        return user.getBees().stream()
                 .filter(b -> (b != null) && b.getBeeType().getName().equals(name))
                 .findAny()
                 .orElse(null);
@@ -119,7 +115,7 @@ public class BeeService extends BukkitRunnable {
         if (bee.isGifted() == gifted) return;
 
         var beeType = bee.getBeeType();
-        var similar = user.getBees().values().stream()
+        var similar = user.getBees().stream()
                 .anyMatch(b -> (b != null) && b.getBeeType().getName()
                         .equals(beeType.getName()) && b.isGifted() == gifted);
         if (similar) return;
@@ -128,24 +124,26 @@ public class BeeService extends BukkitRunnable {
         userRepository.changeStats(user, beeType.getGiftedBonus(), gifted ? 1 : -1);
     }
 
-    public void increaseBond(User user, Bee bee, long b) {
+    public void increaseBond(Bee bee, long b) {
         bee.setBond(bee.getBond() + b);
         var bond = bee.getBond();
 
         var floorEntry = bondPerLevel.floorEntry(bond);
-        var previousLevel = bee.getLevel();
         if (floorEntry != null)
             bee.setLevel(floorEntry.getValue());
 
         var higherEntry = bondPerLevel.higherEntry(bond);
         if ((higherEntry != null) && (higherEntry.getKey() <= bond))
             bee.setLevel(higherEntry.getValue());
+    }
 
+    public void increaseBond(User user, Bee bee, long b) {
+        var previousLevel = bee.getLevel();
+        increaseBond(bee, b);
         var currentLevel = bee.getLevel();
 
         if (previousLevel != currentLevel) {
             for (int i = 1; i <= currentLevel; i++)
-                // todo: b
                 userService.complete(user, QuestRequirement.RAISE_BEE_LEVEL, Map.of(String.valueOf(i), 1L));
         }
     }
@@ -153,12 +151,12 @@ public class BeeService extends BukkitRunnable {
     public long getAverage(User user) {
         var bees = user.getBees();
 
-        var beesAmount = bees.values().stream()
+        var beesAmount = bees.stream()
                 .filter(Objects::nonNull)
                 .count();
 
         var total = 0;
-        for (var b : bees.values()) {
+        for (var b : bees) {
             if (b != null) total += b.getLevel();
         }
 
@@ -172,7 +170,7 @@ public class BeeService extends BukkitRunnable {
     }
 
     public long countBees(User user) {
-        return user.getBees().values().stream()
+        return user.getBees().stream()
                 .filter(Objects::nonNull)
                 .count();
     }

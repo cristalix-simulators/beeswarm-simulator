@@ -31,9 +31,9 @@ public class DiceItemService implements Listener {
     public void onUserActivateUsableItem(UserActivateUsableItemEvent event) {
         if (!(event.getItem() instanceof DiceItem diceItem)) return;
 
-        val user = event.getUser();
-        val amount = beeService.countBees(user);
-        val fields = new ArrayList<Field>();
+        var user = event.getUser();
+        var amount = beeService.countBees(user);
+        var fields = new ArrayList<Field>();
         for (int i = 0; i < diceItem.getFieldAmount(); i++) {
             fields.add(fieldService.getRandomField(amount, fields.toArray(Field[]::new)));
         }

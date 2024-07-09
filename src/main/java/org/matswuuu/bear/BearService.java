@@ -45,21 +45,15 @@ public class BearService {
     }
 
     public void addBear(AbstractBear bear, Consumer<Player> onClick) {
-        var npc = createNpc(bear);
-        npc.setOnPlayerRightClick(onClick);
-    }
-
-    public IFlexibleNPC createNpc(AbstractBear bear) {
         var name = bear.getName();
         var npcModule = Wada.get().getFlexibleNPCManager();
         var npc = npcModule.npcBuilder()
                 .name(bear.getLocalizedName())
                 .skinFromUrl(Utils.getPngStorageUrl("entity/bear/" + name))
-                .location(gameWorldService.getUniquePointLocation(name))
+                .location(gameWorldService.getUniquePointLocation(name).add(0.5, 0, 0.5))
                 .build();
         npcModule.addNpc(npc);
-
-        return npc;
+        npc.setOnPlayerRightClick(onClick);
     }
 
     public BearQuestData getQuest(Bear bear, int index) {

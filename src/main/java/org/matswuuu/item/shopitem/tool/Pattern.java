@@ -25,8 +25,8 @@ public interface Pattern {
         if (yaw < 0) yaw += 360;
         else if (yaw > 360) yaw -= 360;
 
-        val dir = yaw / 90;
-        val face = switch (dir) {
+        var dir = yaw / 90;
+        var face = switch (dir) {
             case 0 -> BlockFace.SOUTH;
             case 1 -> BlockFace.WEST;
             case 2 -> BlockFace.NORTH;
@@ -34,13 +34,13 @@ public interface Pattern {
             default -> null;
         };
 
-        val mid = player.getLocation().getBlock();
+        var mid = player.getLocation().getBlock();
 
-        val locs = new ArrayList<Location>();
+        var locs = new ArrayList<Location>();
         for (var i = 0; i < patches; i++) {
             if (face == null) continue;
 
-            val l = mid.getRelative(face, i).getLocation();
+            var l = mid.getRelative(face, i).getLocation();
             locs.add(l);
         }
 
@@ -48,14 +48,14 @@ public interface Pattern {
     }
 
     private static List<Location> surround(int patches, Player player) {
-        val diameter = Math.sqrt(patches);
+        var diameter = Math.sqrt(patches);
         int radius = ((int) diameter - 1) / 2;
 
-        val mid = player.getLocation().getBlock();
-        val loc1 = mid.getRelative(radius, 0, radius).getLocation();
-        val loc2 = mid.getRelative(-radius, 0, -radius).getLocation();
+        var mid = player.getLocation().getBlock();
+        var loc1 = mid.getRelative(radius, 0, radius).getLocation();
+        var loc2 = mid.getRelative(-radius, 0, -radius).getLocation();
 
-        val locs = Utils.getVolume(loc1, loc2);
+        var locs = Utils.getVolume(loc1, loc2);
 
         if (diameter - Math.floor(diameter) > 0) {
             radius += 1;
@@ -70,30 +70,30 @@ public interface Pattern {
     }
 
     private static List<Location> bubble(int patches, Player player) {
-        val loc = player.getLocation();
-        val cx = loc.getBlockX();
-        val cy = loc.getBlockY();
-        val cz = loc.getBlockZ();
-        val world = loc.getWorld();
-        val radius = 3;
-        val radiusSquared = radius * radius;
+        var loc = player.getLocation();
+        var cx = loc.getBlockX();
+        var cy = loc.getBlockY();
+        var cz = loc.getBlockZ();
+        var world = loc.getWorld();
+        var radius = 3;
+        var radiusSquared = radius * radius;
 
-        val blocks = new HashSet<Location>();
+        var blocks = new HashSet<Location>();
         for (var x = cx - radius; x <= cx + radius; x++)
             for (var z = cz - radius; z <= cz + radius; z++)
                 if ((cx - x) * (cx - x) + (cz - z) * (cz - z) <= radiusSquared)
                     blocks.add(new Location(world, x, cy, z));
 
-        val locs = new ArrayList<Location>();
-        for (val l : blocks) {
-            val x = l.getBlockX();
-            val y = l.getBlockY();
-            val z = l.getBlockZ();
+        var locs = new ArrayList<Location>();
+        for (var l : blocks) {
+            var x = l.getBlockX();
+            var y = l.getBlockY();
+            var z = l.getBlockZ();
 
-            val front = new Location(world, x + 1, y, z);
-            val back = new Location(world, x - 1, y, z);
-            val left = new Location(world, x, y, z + 1);
-            val right = new Location(world, x, y, z - 1);
+            var front = new Location(world, x + 1, y, z);
+            var back = new Location(world, x - 1, y, z);
+            var left = new Location(world, x, y, z + 1);
+            var right = new Location(world, x, y, z - 1);
 
             if (!(blocks.contains(front) && blocks.contains(back) && blocks.contains(left) && blocks.contains(right)))
                 locs.add(l);

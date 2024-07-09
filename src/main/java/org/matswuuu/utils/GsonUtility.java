@@ -30,7 +30,7 @@ public class GsonUtility {
     public String readJson(File file) {
         if (!file.exists()) throw new RuntimeException(STR."File not found: \{file.getAbsolutePath()}");
 
-        try (val is = new FileInputStream(file)) {
+        try (var is = new FileInputStream(file)) {
             return IOUtils.toString(is, StandardCharsets.UTF_8);
         } catch (IOException e) {
             throw new RuntimeException(e);
@@ -38,7 +38,7 @@ public class GsonUtility {
     }
 
     public JsonObject readJsonObject(File file) {
-        val stringJson = readJson(file);
+        var stringJson = readJson(file);
         return gson.fromJson(stringJson, JsonObject.class);
     }
 
@@ -47,7 +47,7 @@ public class GsonUtility {
     }
 
     public JsonArray readJsonArray(File file) {
-        val stringJson = readJson(file);
+        var stringJson = readJson(file);
         return gson.fromJson(stringJson, JsonArray.class);
     }
 
@@ -76,19 +76,19 @@ public class GsonUtility {
     }
 
     public Map<Stats, Double> getBuffsMap(JsonElement json) {
-        val buffs = new EnumMap<Stats, Double>(Stats.class);
+        var buffs = new EnumMap<Stats, Double>(Stats.class);
         if (json == null) return buffs;
 
-        for (val s : json.getAsJsonObject().entrySet())
+        for (var s : json.getAsJsonObject().entrySet())
             buffs.put(Stats.valueOf(s.getKey()), s.getValue().getAsDouble());
 
         return buffs;
     }
 
     public JsonObject fromBuffsMap(Map<Stats, Double> map) {
-        val jsonObject = new JsonObject();
+        var jsonObject = new JsonObject();
 
-        for (val e : map.entrySet())
+        for (var e : map.entrySet())
             jsonObject.addProperty(e.getKey().toString(), e.getValue());
 
         return jsonObject;
@@ -101,8 +101,8 @@ public class GsonUtility {
     }
 
     public JsonObject fromItemMap(Map<String, Integer> map) {
-        val jsonObject = new JsonObject();
-        for (val e : map.entrySet())
+        var jsonObject = new JsonObject();
+        for (var e : map.entrySet())
             jsonObject.addProperty(e.getKey(), e.getValue());
         return jsonObject;
     }

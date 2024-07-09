@@ -15,12 +15,18 @@ import org.matswuuu.user.data.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.CachePut;
 import org.springframework.data.mongodb.core.ReactiveMongoTemplate;
+import org.springframework.data.mongodb.core.query.Criteria;
+import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Flux;
+import ru.cristalix.core.data.PlayerDataService;
+import ru.cristalix.core.data.listener.PlayerChangeConnectionStateListener;
 
+import java.time.Duration;
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.logging.Logger;
 
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -28,17 +34,15 @@ import java.util.concurrent.ConcurrentHashMap;
 public class UserDataService {
 
     Map<UUID, User> users = new ConcurrentHashMap<>();
-//    UserDataRepository userDataRepository;
     ReactiveMongoTemplate template;
+    MongoCollection<Document> playersCollection;
 
-    @NonFinal
-    MongoCollection<Document> collection;
+    public void addUser(User user) {
+        users.put(user.getId(), user);
+    }
 
-    @PostConstruct
-    public void init() {
-//        template.getCollection(template.getCollectionName(User.class)).subscribe(
-//                collection -> this.collection = collection
-//        );
+    public void removeUser(User user) {
+        users.remove(user.getId());
     }
 
     public User getUser(UUID uuid) {
@@ -53,11 +57,23 @@ public class UserDataService {
         return users.values();
     }
 
-    @CachePut(value = "users", key = "#user.id")
+    @CachePut(value = "users", key = "#uuid")
     @NotNull
     public CompletableFuture<User> findById(@NotNull UUID uuid) {
         var future = new CompletableFuture<User>();
-//        userDataRepository.findById(uuid).subscribe(future::complete);
+
+        var query = new Query().addCriteria(Criteria.where("id").is(uuid));
+        template.exists(query, User.class).subscribe(exists -> {
+            if (exists) {
+                template.find(new Query()
+                                .addCriteria(Criteria.where("id").is(uuid))
+                                .maxTime(Duration.ofSeconds(5)), User.class)
+                        .subscribe(future::complete);
+            } else {
+                var user = new User(uuid);
+                future.complete(user);
+            }
+        });
 
         return future;
     }
@@ -66,7 +82,7 @@ public class UserDataService {
     public CompletableFuture<List<Document>> findAll(@NotNull String sortKey, int limit) {
         var future = new CompletableFuture<List<Document>>();
 
-        var publisher = collection.find()
+        var publisher = playersCollection.find()
                 .sort(Sorts.descending(sortKey))
                 .limit(limit);
         Flux.from(publisher).collectList().subscribe(future::complete);
@@ -76,7 +92,7 @@ public class UserDataService {
 
     @CachePut(value = "users", key = "#user.id")
     public void save(@NotNull User user) {
-//        userDataRepository.save(user).subscribe();
+        template.save(user).subscribe();
     }
 
     public void save(@NotNull Player player) {

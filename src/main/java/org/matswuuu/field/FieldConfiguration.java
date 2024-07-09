@@ -20,7 +20,7 @@ public class FieldConfiguration {
     List<Field> fields;
 
     @Bean
-    public Map<String, Field> getFields() {
+    public Map<String, Field> fields() {
         return fields.stream().collect(Collectors.toMap(Field::getName, f -> f));
     }
 

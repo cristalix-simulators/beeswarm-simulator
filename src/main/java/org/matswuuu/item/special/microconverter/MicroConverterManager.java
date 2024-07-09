@@ -29,7 +29,7 @@ public final class MicroConverterManager implements Manager, JsonDeserializer<Mi
     public void onUserActivateUsableItem(UserActivateUsableItemEvent event) {
         if (!(event.getItem() instanceof MicroConverter microConverter)) return;
 
-        val user = event.getUser();
+        var user = event.getUser();
 
         if (instantConverterManager.convert(user))
             userRepository.changeItemAmount(user, microConverter, -1);
@@ -38,11 +38,11 @@ public final class MicroConverterManager implements Manager, JsonDeserializer<Mi
     @Override
     public MicroConverter deserialize(JsonElement json, Type type,
                                       JsonDeserializationContext context) {
-        val jsonObject = json.getAsJsonObject();
+        var jsonObject = json.getAsJsonObject();
 
-        val name = jsonObject.get("name").getAsString();
-        val localizedName = jsonObject.get("localizedName").getAsString();
-        val description = jsonObject.get("description").getAsString();
+        var name = jsonObject.get("name").getAsString();
+        var localizedName = jsonObject.get("localizedName").getAsString();
+        var description = jsonObject.get("description").getAsString();
 
         return new MicroConverter(name, localizedName, description);
     }

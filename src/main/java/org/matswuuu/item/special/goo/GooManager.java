@@ -34,7 +34,7 @@ public final class GooManager implements Manager, JsonDeserializer<Gumdrops> {
     public void onUserActivateUsableItem(UserActivateUsableItemEvent event) {
         if (!(event.getItem() instanceof Gumdrops gumdrops)) return;
 
-        val user = event.getUser();
+        var user = event.getUser();
         useGumdrops(user, gumdrops);
     }
 
@@ -42,7 +42,7 @@ public final class GooManager implements Manager, JsonDeserializer<Gumdrops> {
     public void onRepeatableUsableItemActivates(RepeatableUsableItemActivatesEvent event) {
         if (!(event.getItem() instanceof Gumdrops gumdrops)) return;
 
-        val user = event.getUser();
+        var user = event.getUser();
         useGumdrops(user, gumdrops);
     }
 
@@ -53,10 +53,10 @@ public final class GooManager implements Manager, JsonDeserializer<Gumdrops> {
     public boolean gumdrop(User user, int radius, int amount) {
         if (fieldService.isOnField(user)) return false;
 
-        val player = user.getPlayer();
-        val loc = player.getLocation().clone().subtract(0, 1, 0);
-        val blocks = Utils.getRelativeBlocks(loc.getBlock(), radius, amount, true, false, true);
-        for (val b : blocks) {
+        var player = user.getPlayer();
+        var loc = player.getLocation().clone().subtract(0, 1, 0);
+        var blocks = Utils.getRelativeBlocks(loc.getBlock(), radius, amount, true, false, true);
+        for (var b : blocks) {
             setGoo(b, b.getRelative(BlockFace.NORTH), b.getRelative(BlockFace.SOUTH),
                     b.getRelative(BlockFace.EAST), b.getRelative(BlockFace.WEST));
         }
@@ -65,8 +65,8 @@ public final class GooManager implements Manager, JsonDeserializer<Gumdrops> {
     }
 
     public void setGoo(Block... blocks) {
-        for (val b : blocks) {
-            val fb = fieldService.getFlowerBlock(b);
+        for (var b : blocks) {
+            var fb = fieldService.getFlowerBlock(b);
             if (fb != null) fb.setGoo();
         }
     }
@@ -74,11 +74,11 @@ public final class GooManager implements Manager, JsonDeserializer<Gumdrops> {
     @Override
     public Gumdrops deserialize(JsonElement json, Type type,
                                 JsonDeserializationContext context) {
-        val jsonObject = json.getAsJsonObject();
+        var jsonObject = json.getAsJsonObject();
 
-        val name = jsonObject.get("name").getAsString();
-        val localizedName = jsonObject.get("localizedName").getAsString();
-        val description = jsonObject.get("description").getAsString();
+        var name = jsonObject.get("name").getAsString();
+        var localizedName = jsonObject.get("localizedName").getAsString();
+        var description = jsonObject.get("description").getAsString();
 
         return new Gumdrops(name, localizedName, description);
     }

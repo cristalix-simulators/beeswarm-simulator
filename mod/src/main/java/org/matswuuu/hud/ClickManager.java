@@ -23,9 +23,7 @@ public class ClickManager implements InitializableManager {
             if (previousState != state) {
                 previousState = state;
 
-                new AdvancedModTransfer()
-                        .writeBoolean(state)
-                        .send("bss:mouse_update");
+                new AdvancedModTransfer().send("bss:mouse_update");
             }
         });
 

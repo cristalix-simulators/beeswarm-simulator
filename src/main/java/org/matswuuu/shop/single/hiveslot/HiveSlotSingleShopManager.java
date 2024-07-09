@@ -9,14 +9,13 @@ import dev.matswuuu.util.AdvancedModTransfer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
 import org.bukkit.event.EventHandler;
 import org.matswuuu.event.shop.single.UserBuySingleItemEvent;
 import org.matswuuu.event.shop.single.UserLoadSingleShopEvent;
 import org.matswuuu.event.shop.single.UserUpdateSingleShopEvent;
 import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.hive.slot.SlotManager;
+import org.matswuuu.hive.slot.SlotService;
 import org.matswuuu.shop.single.SingleShopManager;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.MessageUtil;
@@ -37,19 +36,19 @@ public final class HiveSlotSingleShopManager implements InitializableManager, Js
     BeeSwarmWorldService beeSwarmWorldService;
     UserRepository userRepository;
     SingleShopManager singleShopManager;
-    SlotManager slotManager;
+    SlotService slotService;
 
     @Override
     public void initialize() {
-        val jsonObject = GsonUtility.readJsonObject("shop/singleShop.json");
-        val json = jsonObject.get("other").getAsJsonObject().get("hiveslotshop");
+        var jsonObject = GsonUtility.readJsonObject("shop/singleShop.json");
+        var json = jsonObject.get("other").getAsJsonObject().get("hiveslotshop");
 
         singleShopManager.addShop(gsonManager.getGson(json, HiveSlotSingleShop.class));
     }
 
     private long getPrice(User user, HiveSlotSingleShop shop) {
-        val index = user.getBees().size() - 25;
-        val prices = shop.getPrices();
+        var index = user.getBees().size() - 25;
+        var prices = shop.getPrices();
 
         return index == prices.length ? -1 : prices[index];
     }
@@ -58,7 +57,7 @@ public final class HiveSlotSingleShopManager implements InitializableManager, Js
     public void onUserLoadSingleShop(UserLoadSingleShopEvent event) {
         if (!(event.getShop() instanceof HiveSlotSingleShop shop)) return;
 
-        val user = event.getUser();
+        var user = event.getUser();
 
         new AdvancedModTransfer()
                 .writeString(shop.getName())
@@ -74,7 +73,7 @@ public final class HiveSlotSingleShopManager implements InitializableManager, Js
     public void onUserUpdateSingleShop(UserUpdateSingleShopEvent event) {
         if (!(event.getShop() instanceof HiveSlotSingleShop shop)) return;
 
-        val user = event.getUser();
+        var user = event.getUser();
 
         new AdvancedModTransfer()
                 .writeString(shop.getName())
@@ -86,13 +85,13 @@ public final class HiveSlotSingleShopManager implements InitializableManager, Js
     public void onUserBuySingleItem(UserBuySingleItemEvent event) {
         if (!(event.getShop() instanceof HiveSlotSingleShop shop)) return;
 
-        val user = event.getUser();
-        val bees = user.getBees();
-        val amount = bees.size();
-        val index = amount - 25;
+        var user = event.getUser();
+        var bees = user.getBees();
+        var amount = bees.size();
+        var index = amount - 25;
         if (index == 25) return;
 
-        val price = shop.getPrices()[index];
+        var price = shop.getPrices()[index];
         if (user.getHoney() < price) {
             MessageUtil.sendMessage(user, "beeswarm.shop.notenoughhoney");
             return;
@@ -103,24 +102,24 @@ public final class HiveSlotSingleShopManager implements InitializableManager, Js
     }
 
     public void createSlot(User user, int index) {
-        user.getBees().put(index, null);
-        slotManager.getSlotData(user, index).send("bss:create_slot", user);
+        user.getBees().add(index, null);
+        slotService.getSlotData(user, index).send("bss:create_slot", user);
     }
 
     @Override
     public HiveSlotSingleShop deserialize(JsonElement json, Type type,
                                           JsonDeserializationContext context) {
-//        val jsonObject = json.getAsJsonObject();
+//        var jsonObject = json.getAsJsonObject();
 //
-//        val name = jsonObject.get("name").getAsString();
-//        val localizedName = jsonObject.get("localizedName").getAsString();
-//        val prices = GsonUtility.getGson(jsonObject.get("prices"), long[].class);
-//        val location = beeSwarmWorldService.getLocation(name);
+//        var name = jsonObject.get("name").getAsString();
+//        var localizedName = jsonObject.get("localizedName").getAsString();
+//        var prices = GsonUtility.getGson(jsonObject.get("prices"), long[].class);
+//        var location = beeSwarmWorldService.getLocation(name);
 //
-//        val nbt = new NBTTagCompound();
+//        var nbt = new NBTTagCompound();
 //        nbt.setString("beeswarm", name);
 //
-//        val itemStack = ItemModifier.modifier(new ItemStack(Material.CLAY_BALL))
+//        var itemStack = ItemModifier.modifier(new ItemStack(Material.CLAY_BALL))
 //                .nbt(nbt)
 //                .name(localizedName)
 //                .addFlags(ItemFlag.values())

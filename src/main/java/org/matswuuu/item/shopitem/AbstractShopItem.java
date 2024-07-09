@@ -43,7 +43,7 @@ public abstract class AbstractShopItem extends AbstractItem {
                 .collect(Collectors.toMap(e -> Stats.valueOf(e.getKey()), Map.Entry::getValue));
         this.part = Equipment.valueOf(part);
 
-        val material = switch (this.part) {
+        var material = switch (this.part) {
             case HAT -> Material.CHAINMAIL_HELMET;
             case BAG -> Material.CHAINMAIL_CHESTPLATE;
             case BELT -> Material.CHAINMAIL_LEGGINGS;
@@ -52,18 +52,18 @@ public abstract class AbstractShopItem extends AbstractItem {
             case SPRINKLER -> Material.STONE;
         };
 
-        val lore = new LinkedList<String>();
-        for (val s : this.buffs.entrySet())
+        var lore = new LinkedList<String>();
+        for (var s : this.buffs.entrySet())
             lore.add(I18n.of(s.getKey().getName(), s.getValue()));
 
-        val nbt = new NBTTagCompound();
+        var nbt = new NBTTagCompound();
         nbt.setString("beeswarm", name);
 
         this.texture = Utils.getTexturedItemStack(name);
         texture.setType(material);
         texture.addItemFlags(ItemFlag.values());
 
-        val itemMeta = texture.getItemMeta();
+        var itemMeta = texture.getItemMeta();
         itemMeta.setDisplayName(localizedName);
         itemMeta.setLore(lore);
         texture.setItemMeta(itemMeta);

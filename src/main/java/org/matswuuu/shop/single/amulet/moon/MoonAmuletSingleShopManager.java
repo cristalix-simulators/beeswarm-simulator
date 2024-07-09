@@ -9,7 +9,6 @@ import dev.matswuuu.util.AdvancedModTransfer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
 import org.bukkit.event.EventHandler;
 import org.matswuuu.event.shop.single.UserBuySingleItemEvent;
 import org.matswuuu.event.shop.single.UserLoadSingleShopEvent;
@@ -17,7 +16,7 @@ import org.matswuuu.event.shop.single.UserUpdateSingleShopEvent;
 import org.matswuuu.injection.GsonManager;
 import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.item.ItemService;
-import org.matswuuu.item.amulet.AmuletManager;
+import org.matswuuu.item.amulet.AmuletService;
 import org.matswuuu.shop.single.SingleShopManager;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.GsonUtility;
@@ -37,12 +36,12 @@ public class MoonAmuletSingleShopManager implements InitializableManager, JsonDe
     UserRepository userRepository;
     ItemService itemService;
     SingleShopManager singleShopManager;
-    AmuletManager amuletManager;
+    AmuletService amuletService;
 
     @Override
     public void initialize() {
-        val jsonObject = GsonUtility.readJsonObject("shop/singleShop.json");
-        val json = jsonObject.get("other").getAsJsonObject().get("moonamuletshop");
+        var jsonObject = GsonUtility.readJsonObject("shop/singleShop.json");
+        var json = jsonObject.get("other").getAsJsonObject().get("moonamuletshop");
 
         singleShopManager.addShop(gsonManager.getGson(json, MoonAmuletSingleShop.class));
     }
@@ -51,7 +50,7 @@ public class MoonAmuletSingleShopManager implements InitializableManager, JsonDe
     public void onUserLoadSingleShop(UserLoadSingleShopEvent event) {
         if (!(event.getShop() instanceof MoonAmuletSingleShop shop)) return;
 
-        val user = event.getUser();
+        var user = event.getUser();
 
         new AdvancedModTransfer()
                 .writeString(shop.getName())
@@ -67,7 +66,7 @@ public class MoonAmuletSingleShopManager implements InitializableManager, JsonDe
     public void onUserUpdateSingleShop(UserUpdateSingleShopEvent event) {
         if (!(event.getShop() instanceof MoonAmuletSingleShop shop)) return;
 
-        val user = event.getUser();
+        var user = event.getUser();
 
         new AdvancedModTransfer()
                 .writeString(shop.getName())
@@ -79,12 +78,12 @@ public class MoonAmuletSingleShopManager implements InitializableManager, JsonDe
     public void onUserBuySingleItem(UserBuySingleItemEvent event) {
         if (!(event.getShop() instanceof MoonAmuletSingleShop shop)) return;
 
-        val user = event.getUser();
-        val itemCost = shop.getItemCost();
-        val userItems = user.getItems();
+        var user = event.getUser();
+        var itemCost = shop.getItemCost();
+        var userItems = user.getItems();
 
-        for (val entry : itemCost.entrySet()) {
-            val item = itemService.getItem(entry.getKey());
+        for (var entry : itemCost.entrySet()) {
+            var item = itemService.getItem(entry.getKey());
 
             if (!userItems.containsKey(item) || (userItems.get(item) < entry.getValue())) {
                 MessageUtil.sendMessage(user, "beeswarm.singleshop.notenoughitems");
@@ -92,26 +91,26 @@ public class MoonAmuletSingleShopManager implements InitializableManager, JsonDe
             }
         }
 
-        for (val e : itemCost.entrySet())
+        for (var e : itemCost.entrySet())
             userRepository.changeItemAmount(user, e.getKey(), e.getValue());
 
-        amuletManager.createAmulet(shop.getAmulet(), user);
+        amuletService.createAmulet(shop.getAmulet(), user);
     }
 
     @Override
     public MoonAmuletSingleShop deserialize(JsonElement json, Type type,
                                             JsonDeserializationContext context) {
-//        val jsonObject = json.getAsJsonObject();
+//        var jsonObject = json.getAsJsonObject();
 //
-//        val name = jsonObject.get("name").getAsString();
-//        val localizedName = jsonObject.get("localizedName").getAsString();
-//        val location = beeSwarmWorldService.getLocation(name);
-//        val world = beeSwarmWorldService.getWorldData(location.getWorld());
+//        var name = jsonObject.get("name").getAsString();
+//        var localizedName = jsonObject.get("localizedName").getAsString();
+//        var location = beeSwarmWorldService.getLocation(name);
+//        var world = beeSwarmWorldService.getWorldData(location.getWorld());
 //
-//        val nbt = new NBTTagCompound();
+//        var nbt = new NBTTagCompound();
 //        nbt.setString("beeswarm", name);
 //
-//        val itemStack = ItemModifier.modifier(new ItemStack(Material.CLAY_BALL))
+//        var itemStack = ItemModifier.modifier(new ItemStack(Material.CLAY_BALL))
 //                .nbt(nbt)
 //                .name(localizedName)
 //                .addFlags(ItemFlag.values())

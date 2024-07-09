@@ -1,6 +1,6 @@
 package org.matswuuu.mob.enemymob.areamob;
 
-import dev.matswuuu.util.AxisAlignedBB;
+import dev.matswuuu.util.boundingbox.AxisAlignedBB;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;

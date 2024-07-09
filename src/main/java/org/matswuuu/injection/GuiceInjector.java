@@ -12,7 +12,6 @@ import lombok.val;
 import org.bukkit.Bukkit;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.BeeSwarmPlugin;
-import org.matswuuu.utils.annotations.RepeatingTask;
 import org.reflections.Reflections;
 import ru.cristalix.core.GlobalSerializers;
 
@@ -38,17 +37,17 @@ public class GuiceInjector {
         this.beeSwarm = beeSwarm;
 
         injector = Guice.createInjector(new Module(beeSwarm, this));
-        val gsonManager = injector.getInstance(GsonManager.class);
+        var gsonManager = injector.getInstance(GsonManager.class);
         gsonManager.registerTypeAdapters();
         gsonManager.loadJsonCache();
     }
 
     @SuppressWarnings("unchecked")
     public <T> Set<T> getInstances(Class<T> clazz) {
-        val instances = new HashSet<T>();
+        var instances = new HashSet<T>();
 
-        for (val v : instance.injector.getAllBindings().values()) {
-            val c = v.getProvider().get().getClass();
+        for (var v : instance.injector.getAllBindings().values()) {
+            var c = v.getProvider().get().getClass();
             if (Arrays.stream(c.getInterfaces()).toList().contains(clazz))
                 instances.add((T) instance.injector.getInstance(c));
         }
@@ -67,20 +66,20 @@ public class GuiceInjector {
     }
 
     private void injectManagers() {
-        val pluginManager = Bukkit.getPluginManager();
+        var pluginManager = Bukkit.getPluginManager();
 
-        for (val clazz : getSubTypesOf(Manager.class)) {
+        for (var clazz : getSubTypesOf(Manager.class)) {
             log.info(STR."§bGuice injection: \{clazz}");
 
-            val manager = getInstance(clazz);
+            var manager = getInstance(clazz);
 
-            val interfaces = Arrays.stream(clazz.getInterfaces()).toList();
+            var interfaces = Arrays.stream(clazz.getInterfaces()).toList();
             if (interfaces.contains(JsonSerializer.class) || interfaces.contains(JsonDeserializer.class)) {
-                for (val genericInterface : clazz.getGenericInterfaces()) {
+                for (var genericInterface : clazz.getGenericInterfaces()) {
                     if (!(genericInterface instanceof ParameterizedType type)) continue;
 
-                    val genericTypes = type.getActualTypeArguments();
-                    for (val genericType : genericTypes) {
+                    var genericTypes = type.getActualTypeArguments();
+                    for (var genericType : genericTypes) {
                         log.info(STR."§aRegistreting Gson Adapter \{genericType}");
                         GlobalSerializers.configure(builder ->
                                 builder.registerTypeAdapter(genericType, manager));
@@ -93,35 +92,13 @@ public class GuiceInjector {
     }
 
     private void initializeManagers() {
-        for (val c : getSubTypesOf(InitializableManager.class))
+        for (var c : getSubTypesOf(InitializableManager.class))
             getInstance(c).initialize();
-    }
-
-    @SneakyThrows
-    private void initializeTasks() {
-        for (val c : getSubTypesOf(Manager.class)) {
-            val manager = getInstance(c);
-
-            val managerTask = c.getAnnotation(RepeatingTask.class);
-            if (managerTask != null) {
-                val runnable = (BukkitRunnable) manager;
-                runnable.runTaskTimer(beeSwarm, managerTask.delay(), managerTask.period());
-            }
-
-            for (val innerClazz : c.getDeclaredClasses()) {
-                val task = innerClazz.getAnnotation(RepeatingTask.class);
-                if (task != null) {
-                    val runnable = (BukkitRunnable) innerClazz.getDeclaredConstructor(c).newInstance(manager);
-                    runnable.runTaskTimer(beeSwarm, task.delay(), task.period());
-                }
-            }
-        }
     }
 
     public void inject() {
         injectManagers();
         initializeManagers();
-        initializeTasks();
     }
 
 }

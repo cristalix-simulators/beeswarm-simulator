@@ -31,13 +31,13 @@ public final class MagicBean extends AbstractItem implements UsableItem {
         @Override
         public MagicBean deserialize(JsonElement json, Type type,
                                      JsonDeserializationContext context) {
-            val jsonObject = json.getAsJsonObject();
+            var jsonObject = json.getAsJsonObject();
 
-            val name = jsonObject.get("name").getAsString();
-            val localizedName = jsonObject.get("localizedName").getAsString();
-            val description = jsonObject.get("description").getAsString();
-            val sproutsBuilder = new ProbabilityMap.Builder<String>();
-            for (val e : jsonObject.get("sprouts").getAsJsonObject().entrySet())
+            var name = jsonObject.get("name").getAsString();
+            var localizedName = jsonObject.get("localizedName").getAsString();
+            var description = jsonObject.get("description").getAsString();
+            var sproutsBuilder = new ProbabilityMap.Builder<String>();
+            for (var e : jsonObject.get("sprouts").getAsJsonObject().entrySet())
                 sproutsBuilder.put(e.getValue().getAsInt(), e.getKey());
 
             return new MagicBean(name, localizedName, description, sproutsBuilder.build());

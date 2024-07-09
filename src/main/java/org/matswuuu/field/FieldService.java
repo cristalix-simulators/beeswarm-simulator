@@ -1,6 +1,7 @@
 package org.matswuuu.field;
 
 import dev.matswuuu.game.world.GameWorldService;
+import dev.matswuuu.util.boundingbox.CylinderBB;
 import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -29,7 +30,8 @@ public final class FieldService implements Listener {
 
     @PostConstruct
     public void init() {
-        for (var field : fields.values()) {
+        // todo: remove later
+        for (var field : Set.copyOf(fields.values())) {
             var value = field.getValue();
             ProbabilityMap<Integer> colorMap;
             if (value == 0)
@@ -49,14 +51,19 @@ public final class FieldService implements Listener {
                         .put(15, value - 2)
                         .build();
 
-            var aabb = gameWorldService.getUniqueBoundingBox(field.getName()).addMaxY(5);
-            var area = aabb.getBlocks().stream()
+            var costyl = gameWorldService.getUniqueBoundingBox(field.getName());
+            if (!(costyl instanceof CylinderBB aabb)) {
+                fields.remove(field.getName());
+                continue;
+            }
+            var area = aabb.getLocations().stream()
                     .map(l -> new FlowerBlock(l, field.getColors().get(),
                             colorMap.get(), field.getFieldColor()))
                     .toList();
 
+            aabb.addHeight(5);
             field.setWorld(gameWorldService.getGameWorld(aabb.getWorld()).getName());
-            field.setAabb(aabb);
+            field.setBb(aabb);
             field.setArea(area);
         }
     }
@@ -75,7 +82,7 @@ public final class FieldService implements Listener {
 
     public Field getField(Block block) {
         for (var f : fields.values())
-            if (f.getAabb().contains(block)) return f;
+            if (f.getBb().contains(block)) return f;
 
         return null;
     }
@@ -97,14 +104,7 @@ public final class FieldService implements Listener {
     }
 
     public Location getMid(Field field) {
-        var aabb = field.getAabb();
-        var pos1 = aabb.getMin();
-        var pos2 = aabb.getMax();
-        var x = (pos1.getX() + pos2.getX()) / 2;
-        var z = (pos1.getZ() + pos2.getZ()) / 2;
-
-        var world = gameWorldService.getGameWorld(field.getWorld()).getWorld();
-        return new Location(world, x, pos1.getY() , z);
+        return field.getBb().getMid();
     }
 
     public Field getRandomField(long beesRequired, Field... except) {
@@ -127,11 +127,6 @@ public final class FieldService implements Listener {
         }
 
         return false;
-    }
-
-    @EventHandler
-    public void onBlockPhysics(BlockPhysicsEvent event) {
-        event.setCancelled(event.getBlock().getType() == Material.RED_ROSE);
     }
 
 }

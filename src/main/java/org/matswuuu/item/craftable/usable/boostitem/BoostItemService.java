@@ -18,7 +18,6 @@ import org.matswuuu.effect.EffectContainer;
 import org.matswuuu.event.item.UserActivateUsableItemEvent;
 import org.matswuuu.event.item.UserEffectEndEvent;
 import org.matswuuu.user.data.User;
-import org.matswuuu.utils.annotations.RepeatingTask;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -36,15 +35,15 @@ public final class BoostItemService implements Listener {
     List<BoostItem> boostItems;
 
     public Map<String, EffectContainer> getUserEffects(User user) {
-        val uuid = user.getId();
+        var uuid = user.getId();
         active.putIfAbsent(uuid, new LinkedHashMap<>());
 
         return active.get(uuid);
     }
 
     public void send(User user, EffectContainer container) {
-        val name = container.getEffect().getEffectName();
-        val amount = getUserEffects(user).get(name).getAmount();
+        var name = container.getEffect().getEffectName();
+        var amount = getUserEffects(user).get(name).getAmount();
 
         new AdvancedModTransfer()
                 .writeString(name)
@@ -56,8 +55,8 @@ public final class BoostItemService implements Listener {
     }
 
     public void execute(User user, Effect effect) {
-        val effects = getUserEffects(user);
-        val name = effect.getEffectName();
+        var effects = getUserEffects(user);
+        var name = effect.getEffectName();
 
         effects.putIfAbsent(name, new EffectContainer(effect, name));
         effects.computeIfPresent(name, (_, v) -> update(user, v));
@@ -68,8 +67,8 @@ public final class BoostItemService implements Listener {
     public EffectContainer update(User user, EffectContainer container) {
         container.resetTime();
 
-        val effect = container.getEffect();
-        val amount = container.getAmount();
+        var effect = container.getEffect();
+        var amount = container.getAmount();
         if (amount < effect.getMax()) {
             container.setAmount(amount + 1);
             userRepository.changeStats(user, effect.getBuffs(), 1);
@@ -79,10 +78,10 @@ public final class BoostItemService implements Listener {
     }
 
     public void remove(User user, EffectContainer container) {
-        val effect = container.getEffect();
+        var effect = container.getEffect();
         userRepository.changeStats(user, effect.getBuffs(), -1 * container.getAmount());
 
-        val name = effect.getEffectName();
+        var name = effect.getEffectName();
         getUserEffects(user).remove(name);
 
         new AdvancedModTransfer()
@@ -94,17 +93,17 @@ public final class BoostItemService implements Listener {
     public void onUserActivateUsableItem(UserActivateUsableItemEvent event) {
         if (!(event.getItem() instanceof BoostItem boostItem)) return;
 
-        val user = event.getUser();
-        val effects = getUserEffects(user);
+        var user = event.getUser();
+        var effects = getUserEffects(user);
 
-        val stop = boostItem.getStop();
-        for (val i : stop) {
-            val container = effects.get(i);
+        var stop = boostItem.getStop();
+        for (var i : stop) {
+            var container = effects.get(i);
             if (container != null) remove(user, container);
         }
 
-        val itemName = boostItem.getName();
-        for (val i : boostItems) {
+        var itemName = boostItem.getName();
+        for (var i : boostItems) {
             if (i.getStop().contains(itemName) &&
                     effects.containsKey(i.getName())) {
                 MessageUtil.sendMessage(user, "beeswarm.boostitem.parallelusage");
@@ -118,37 +117,36 @@ public final class BoostItemService implements Listener {
 
     @EventHandler
     public void onUserEffectEnd(UserEffectEndEvent event) {
-        val container = event.getEffectContainer();
+        var container = event.getEffectContainer();
         if (container.getClass() != EffectContainer.class) return;
 
-        val user = event.getUser();
+        var user = event.getUser();
 
         remove(user, container);
     }
 
     @EventHandler
     public void onUserJoin(UserJoinEvent event) {
-        val user = event.getUser();
-        val uuid = user.getId();
+        var user = event.getUser();
+        var uuid = user.getId();
 
-        val effects = active.get(uuid);
+        var effects = active.get(uuid);
         if (effects != null) {
-            for (val e : effects.values())
+            for (var e : effects.values())
                 if (e.getClass() == EffectContainer.class) send(user, e);
         }
     }
 
-    @RepeatingTask(period = 20)
     @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
     public final class EffectTimer extends BukkitRunnable {
 
         @Override
         public void run() {
-            val current = System.currentTimeMillis();
+            var current = System.currentTimeMillis();
 
-            for (val user : userDataService.getOnlineUsers()) {
-                for (val container : Set.copyOf(getUserEffects(user).values())) {
-                    val effect = container.getEffect();
+            for (var user : userDataService.getOnlineUsers()) {
+                for (var container : Set.copyOf(getUserEffects(user).values())) {
+                    var effect = container.getEffect();
 
                     if (container.getStart() < current - effect.getDuration() * 1_000L)
                         new UserEffectEndEvent(user, container).callEvent();

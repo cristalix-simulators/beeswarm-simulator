@@ -24,9 +24,9 @@ public final class ImpaleManager implements Manager, JsonDeserializer<Impale> {
     public void onPlayerCollectToken(UserCollectTokenEvent event) {
         if (!(event.getToken() instanceof Impale)) return;
 
-        val user = event.getUser();
-        val targets = user.getTargetMobs();
-        for (val target : targets) {
+        var user = event.getUser();
+        var targets = user.getTargetMobs();
+        for (var target : targets) {
             var health = (int) (target.getHealth() * 0.95);
             target.setHealth(Math.min(health, 7_500));
         }
@@ -37,11 +37,11 @@ public final class ImpaleManager implements Manager, JsonDeserializer<Impale> {
     @Override
     public Impale deserialize(JsonElement json, Type type,
                               JsonDeserializationContext context) {
-        val jsonObject = json.getAsJsonObject();
+        var jsonObject = json.getAsJsonObject();
 
-        val name = jsonObject.get("name").getAsString();
-        val localizedName = jsonObject.get("localizedName").getAsString();
-        val description = I18n.of(jsonObject.get("description").getAsString(), "5%");
+        var name = jsonObject.get("name").getAsString();
+        var localizedName = jsonObject.get("localizedName").getAsString();
+        var description = I18n.of(jsonObject.get("description").getAsString(), "5%");
 
         return new Impale(name, localizedName, description);
     }

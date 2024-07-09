@@ -27,11 +27,11 @@ public final class CertainEggService implements Listener {
     BeeService beeService;
 
     public void hatch(CertainEgg egg, User user, int index) {
-        beeService.createBee(user, index, egg.getBeeType());
+        beeService.createBee(user, egg.getBeeType(), index);
     }
 
     public void transform(CertainEgg egg, User user, int index, Bee bee) {
-        val newBee = beeService.createBee(user, index, egg.getBeeType());
+        var newBee = beeService.createBee(user, egg.getBeeType(), index);
         beeService.increaseBond(user, newBee, bee.getBond());
     }
 
@@ -39,11 +39,11 @@ public final class CertainEggService implements Listener {
     public void onUserDonate(UserDonateEvent event) {
         if (event.getCategory() != TransactionCategory.PET) return;
 
-        val user = event.getUser();
-        val name = event.getName();
-        val egg = itemService.getItem("certain_egg_" + name);
+        var user = event.getUser();
+        var name = event.getName();
+        var egg = itemService.getItem("certain_egg_" + name);
 
-        val limitedItemsPurchased = user.getLimitedItemsPurchased();
+        var limitedItemsPurchased = user.getLimitedItemsPurchased();
         if (limitedItemsPurchased.containsKey(name)) {
             MessageUtil.sendMessage(user, "beeswarm.shop.limit");
             return;

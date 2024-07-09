@@ -36,8 +36,8 @@ public class BaseItemConfiguration {
     @Bean
     public List<CertainEgg> certainEggList(List<BeeType> beeTypes) {
         return beeTypes.stream().map(type -> {
-            val name = "certain_egg_" + type.getName();
-            val description = I18n.of("beeswarm.item.egg.certainegg.description", type.getLocalizedName());
+            var name = "certain_egg_" + type.getName();
+            var description = I18n.of("beeswarm.item.egg.certainegg.description", type.getLocalizedName());
 
             return new CertainEgg(name, description, type);
         }).toList();

@@ -40,8 +40,8 @@ public final class SingleShopManager implements MessageListener {
     @MessageHandler(channel = "bss:sshop_request")
     public void loadSingleShop(Player player, AdvancedModTransfer data) {
         var user = userDataService.getUser(player);
-        val name = data.readString();
-        val shop = shops.get(name);
+        var name = data.readString();
+        var shop = shops.get(name);
         if (beeService.countBees(user) < shop.getBeesRequired()) return;
 
         new UserLoadSingleShopEvent(user, shop).callEvent();
@@ -50,8 +50,8 @@ public final class SingleShopManager implements MessageListener {
     @MessageHandler(channel = "bss:sshop_urequest")
     private void updateSingleShop(Player player, AdvancedModTransfer data) {
         var user = userDataService.getUser(player);
-        val name = data.readString();
-        val shop = shops.get(name);
+        var name = data.readString();
+        var shop = shops.get(name);
         if (beeService.countBees(user) < shop.getBeesRequired()) return;
 
         new UserUpdateSingleShopEvent(user, shop).callEvent();
@@ -60,9 +60,9 @@ public final class SingleShopManager implements MessageListener {
     @MessageHandler(channel = "bss:sshop_buy")
     private void buy(Player player, AdvancedModTransfer data) {
         var user = userDataService.getUser(player);
-        val name = data.readString();
-        val shop = shops.get(name);
-        val amount = data.readInt();
+        var name = data.readString();
+        var shop = shops.get(name);
+        var amount = data.readInt();
 
         log.info("{}({}) bought {}:{}",
                 user.getPlayer().getName(), user.getId(), shop, amount);
@@ -72,10 +72,10 @@ public final class SingleShopManager implements MessageListener {
 
     @EventHandler
     public void onUserJoin(UserJoinEvent event) {
-//        val outData = new AdvancedModTransfer();
+//        var outData = new AdvancedModTransfer();
 //
-//        for (val shop : shops.values()) {
-//            val location = shop.getLocation();
+//        for (var shop : shops.values()) {
+//            var location = shop.getLocation();
 //
 //            outData.writeString(shop.getName())
 //                    .writeString(beeSwarmWorldService.getWorldData(location.getWorld()).getWorldName())
@@ -84,7 +84,7 @@ public final class SingleShopManager implements MessageListener {
 //                    .writeDouble(location.getZ());
 //        }
 //
-//        val user = event.getUser();
+//        var user = event.getUser();
 //        outData.send("bss:preload_ssshops", user);
     }
 

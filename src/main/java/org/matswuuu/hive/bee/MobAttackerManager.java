@@ -5,7 +5,6 @@ import dev.matswuuu.util.AdvancedModTransfer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.event.mob.EventMobDefeatedEvent;
 import org.matswuuu.event.mob.UserAttackEnemyMobEvent;
 import org.matswuuu.event.mob.UserDefeatEnemyMobEvent;
@@ -13,7 +12,6 @@ import org.matswuuu.mob.enemymob.areamob.event.EventMob;
 import org.matswuuu.user.data.Stats;
 import org.matswuuu.user.UserService;
 import org.matswuuu.user.mongo.UserDataService;
-import org.matswuuu.utils.annotations.RepeatingTask;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -35,7 +33,7 @@ public class MobAttackerManager implements Runnable {
             var stats = user.getStats();
 
             var total = 0d;
-            for (var bee : user.getBees().values()) {
+            for (var bee : user.getBees()) {
                 if (bee == null) continue;
                 var beeType = bee.getBeeType();
 

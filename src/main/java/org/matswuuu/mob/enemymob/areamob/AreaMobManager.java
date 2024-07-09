@@ -43,10 +43,10 @@ public class AreaMobManager implements Manager {
     public void onUserEnemyMobSpawn(UserEnemyMobSpawnEvent event) {
         if (!(event.getMob() instanceof AreaMob mob)) return;
 
-        val user = event.getUser();
-        val x = event.getX();
-        val y = event.getY();
-        val z = event.getZ();
+        var user = event.getUser();
+        var x = event.getX();
+        var y = event.getY();
+        var z = event.getZ();
 
         enemyMobManager.addTargetMob(user, mob);
 
@@ -70,18 +70,18 @@ public class AreaMobManager implements Manager {
 
     @EventHandler
     public void onPlayerChangedWorld(PlayerChangedWorldEvent event) {
-        val player = event.getPlayer();
+        var player = event.getPlayer();
         User user = player.getBungeePlayer();
 
-        for (val mob : user.getMobs().values())
+        for (var mob : user.getMobs().values())
             if (mob.isAlive() && mob instanceof AreaMob)
                 new UserEnemyMobDespawnEvent(user, mob).callEvent();
     }
 
     @EventHandler
     private void onUserQuit(UserQuitEvent event) {
-        val user = event.getUser();
-        for (val mob : user.getTargetMobs())
+        var user = event.getUser();
+        for (var mob : user.getTargetMobs())
             if (mob instanceof AreaMob areaMob) areaMob.restore();
     }
 
@@ -102,29 +102,29 @@ public class AreaMobManager implements Manager {
         if (!(event.getMob() instanceof AreaMob areaMob)) return;
 
         areaMob.setAlive(false);
-        val user = event.getUser();
+        var user = event.getUser();
         userRepository.changeHoneyAmount(user, areaMob.getHoneyReward());
 
-        val rewards = new HashSet<EnemyMob.ItemReward>();
-        val itemReward = areaMob.getItemReward();
-        val size = itemReward.size();
+        var rewards = new HashSet<EnemyMob.ItemReward>();
+        var itemReward = areaMob.getItemReward();
+        var size = itemReward.size();
         for (int i = 0; i < size / 3; i++)
             rewards.add(itemReward.get());
 
-        val random = new Random();
-        val components = new ArrayList<BaseComponent>();
-        for (val i : rewards) {
-            val min = i.min();
-            val max = i.max();
-            val amount = min >= max ? max : random.nextInt(min, max);
-            val item = itemService.getItem(i.itemName());
+        var random = new Random();
+        var components = new ArrayList<BaseComponent>();
+        for (var i : rewards) {
+            var min = i.min();
+            var max = i.max();
+            var amount = min >= max ? max : random.nextInt(min, max);
+            var item = itemService.getItem(i.itemName());
 
             userRepository.changeItemAmount(user, item, amount);
             components.add(new TranslatableComponent(
                     I18n.of(item.getLocalizedName(), I18n.of("beeswarm.util.amount", amount))));
         }
 
-        val component = new TranslatableComponent("beeswarm.mob.enemy.defeated");
+        var component = new TranslatableComponent("beeswarm.mob.enemy.defeated");
         component.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,
                 components.toArray(BaseComponent[]::new)));
 

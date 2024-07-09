@@ -26,7 +26,7 @@ public class RaiseBeeLevelRequirementListener implements Listener {
         if (!quest.getRequirements().containsKey(QuestRequirement.RAISE_BEE_LEVEL)) return;
 
         var user = event.getUser();
-        for (var bee : user.getBees().values()) {
+        for (var bee : user.getBees()) {
             if (bee == null) continue;
 
             var level = bee.getLevel();

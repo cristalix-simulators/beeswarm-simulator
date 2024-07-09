@@ -28,7 +28,7 @@ public class DiscoverBeeTypeRequirementListener implements Listener {
         if (!quest.getRequirements().containsKey(QuestRequirement.RAISE_BEE_LEVEL)) return;
 
         var user = event.getUser();
-        var uniqueTypesAmount = user.getBees().values().stream()
+        var uniqueTypesAmount = user.getBees().stream()
                 .filter(Objects::nonNull)
                 .map(bee -> bee.getBeeType().getName())
                 .collect(Collectors.toSet())

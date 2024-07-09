@@ -21,13 +21,13 @@ public class Lawnmower extends EnemyMob {
         @Override
         public Lawnmower deserialize(JsonElement json, Type type,
                                JsonDeserializationContext context) {
-            val jsonObject = json.getAsJsonObject();
+            var jsonObject = json.getAsJsonObject();
 
-            val name = jsonObject.get("name").getAsString();
-            val damage = jsonObject.get("damage").getAsInt();
-            val speed = jsonObject.get("speed").getAsDouble();
-            val width = jsonObject.get("width").getAsFloat();
-            val height = jsonObject.get("height").getAsFloat();
+            var name = jsonObject.get("name").getAsString();
+            var damage = jsonObject.get("damage").getAsInt();
+            var speed = jsonObject.get("speed").getAsDouble();
+            var width = jsonObject.get("width").getAsFloat();
+            var height = jsonObject.get("height").getAsFloat();
 
             return new Lawnmower(name, damage, speed, width, height);
         }

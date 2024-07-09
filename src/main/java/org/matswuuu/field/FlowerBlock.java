@@ -1,5 +1,6 @@
 package org.matswuuu.field;
 
+import com.destroystokyo.paper.antixray.ChunkPacketBlockControllerAntiXray;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
@@ -7,9 +8,8 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 
-@Setter
-@Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@Data
 @SuppressWarnings("deprecation")
 public class FlowerBlock {
 
@@ -20,17 +20,6 @@ public class FlowerBlock {
 
     @NonFinal
     long goo;
-
-    public FlowerBlock(Location location, Field.FlowerColor color, int value, Field.FieldColor fieldColor) {
-        this.location = location;
-        this.color = color;
-        this.value = value;
-        this.fieldColor = fieldColor;
-
-        var block = location.getBlock();
-        block.setType(Material.RED_ROSE);
-        block.setData((byte) color.getIds()[value]);
-    }
 
     public Block getBlock() {
         return location.getBlock();

@@ -53,7 +53,7 @@ public class HiveConverterTask implements Runnable {
             if (!user.isConverting()) continue;
 
             var hasSubscription = user.getSubscriptions().containsKey("honey_speed");
-            for (var b : user.getBees().values())
+            for (var b : user.getBees())
                 if ((b != null) && (hasSubscription || random.nextInt() < 75)) convert(user, b);
         }
     }

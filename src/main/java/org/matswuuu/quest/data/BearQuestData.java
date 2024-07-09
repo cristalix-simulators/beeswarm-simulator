@@ -8,7 +8,8 @@ import org.matswuuu.bear.BearQuest;
 import java.util.HashMap;
 import java.util.Map;
 
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@NoArgsConstructor
+@FieldDefaults(level = AccessLevel.PRIVATE)
 @Data
 public class BearQuestData {
 
@@ -21,8 +22,6 @@ public class BearQuestData {
     Map<String, Integer> itemReward;
     Map<QuestRequirement, Map<String, Long>> requirements;
     Map<QuestRequirement, Map<String, Long>> completedRequirements = new HashMap<>();
-
-    @NonFinal
     QuestState state;
 
     public BearQuestData(String name, String localizedName, String start, String during,
