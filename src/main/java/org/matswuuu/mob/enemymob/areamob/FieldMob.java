@@ -5,7 +5,7 @@ import org.matswuuu.utils.ProbabilityMap;
 import org.matswuuu.utils.annotations.JsonCache;
 
 @JsonCache(files = "fieldMob")
-public final class FieldMob extends AreaMob {
+public class FieldMob extends AreaMob {
 
     public FieldMob(String name, String localizedName, String description, int maxHealth, int damage, double speed,
                     float width, float height, int battlePoints, int respawnCooldown, int honeyReward,

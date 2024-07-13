@@ -1,26 +1,20 @@
 package org.matswuuu.item.special.nightbell;
 
-import com.google.gson.JsonDeserializationContext;
-import com.google.gson.JsonDeserializer;
-import com.google.gson.JsonElement;
-import com.google.inject.Inject;
-import com.google.inject.Singleton;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
 import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
-import org.matswuuu.injection.Manager;
-import org.matswuuu.event.item.UserActivateUsableItemEvent;
+import org.bukkit.event.Listener;
+import org.matswuuu.event.user.item.usable.UserActivateUsableItemEvent;
 import org.matswuuu.user.UserRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 
-import java.lang.reflect.Type;
-
-@Singleton
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor = @__(@Inject))
-public final class NightBellManager implements Manager, JsonDeserializer<NightBell> {
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
+public class NightBellManager implements Listener {
 
     UserRepository userRepository;
 
@@ -31,20 +25,8 @@ public final class NightBellManager implements Manager, JsonDeserializer<NightBe
         for (var w : Bukkit.getWorlds())
             w.setTime(12_250);
 
-        var user = event.getUser();
+        var user = event.getGamePlayer();
         userRepository.changeItemAmount(user, nightBell, -1);
-    }
-
-    @Override
-    public NightBell deserialize(JsonElement json, Type type,
-                                 JsonDeserializationContext context) {
-        var jsonObject = json.getAsJsonObject();
-
-        var name = jsonObject.get("name").getAsString();
-        var localizedName = jsonObject.get("localizedName").getAsString();
-        var description = jsonObject.get("description").getAsString();
-
-        return new NightBell(name, localizedName, description);
     }
 
 }

@@ -18,7 +18,6 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.DependsOn;
 import org.springframework.stereotype.Service;
 import ru.cristalix.wada.Wada;
-import ru.cristalix.wada.module.flexiblenpc.IFlexibleNPC;
 
 import java.util.*;
 import java.util.function.Consumer;

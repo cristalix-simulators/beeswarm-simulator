@@ -1,6 +1,6 @@
 package org.matswuuu.quest;
 
-import dev.matswuuu.util.AdvancedModTransfer;
+import dev.matswuuu.modtransfer.AdvancedModTransfer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;

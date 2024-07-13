@@ -1,6 +1,6 @@
 package org.matswuuu.utils;
 
-import dev.matswuuu.util.AdvancedModTransfer;
+import dev.matswuuu.modtransfer.AdvancedModTransfer;
 import lombok.experimental.UtilityClass;
 import org.matswuuu.user.data.User;
 import ru.cristalix.core.i18n.I18n;

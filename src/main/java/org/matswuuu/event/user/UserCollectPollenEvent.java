@@ -1,16 +1,17 @@
 package org.matswuuu.event.user;
 
+import dev.matswuuu.event.gameplayer.GamePlayerQuitEvent;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
+import org.bukkit.entity.Player;
 import org.bukkit.event.HandlerList;
-import org.matswuuu.event.UserEvent;
 import org.matswuuu.field.FlowerBlock;
 import org.matswuuu.user.data.User;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class UserCollectPollenEvent extends UserEvent {
+public class UserCollectPollenEvent extends GamePlayerQuitEvent<User> {
 
     public static final HandlerList handlers = new HandlerList();
 
@@ -22,6 +23,7 @@ public class UserCollectPollenEvent extends UserEvent {
         this.flowerBlock = flowerBlock;
         this.pollen = pollen;
     }
+
 
     public static HandlerList getHandlerList() {
         return handlers;

@@ -1,8 +1,9 @@
 package org.matswuuu.item.shopitem.sprinkler;
 
-import dev.matswuuu.util.AdvancedModTransfer;
-import jakarta.annotation.PostConstruct;
+import dev.matswuuu.event.gameplayer.GamePlayerQuitEvent;
+import dev.matswuuu.modtransfer.AdvancedModTransfer;
 import lombok.AccessLevel;
+import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.GameMode;
@@ -11,11 +12,9 @@ import org.bukkit.entity.EntityType;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerArmorStandManipulateEvent;
-import org.bukkit.scheduler.BukkitRunnable;
-import org.matswuuu.event.user.UserQuitEvent;
 import org.matswuuu.user.data.Equipment;
 import org.matswuuu.utils.MessageUtil;
-import org.matswuuu.event.item.UserEquipShopItemEvent;
+import org.matswuuu.event.user.item.shopitem.UserEquipShopItemEvent;
 import org.matswuuu.field.FieldService;
 import org.matswuuu.user.data.User;
 import org.matswuuu.utils.Utils;
@@ -29,15 +28,9 @@ import java.util.*;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class SprinklerManager implements Listener {
 
+    @Getter
     Map<Sprinkler, Map<UUID, List<SprinklerData>>> active = new HashMap<>();
     FieldService fieldService;
-    List<Sprinkler> sprinklers;
-
-    @PostConstruct
-    public void init() {
-        for (var s : sprinklers)
-            active.put(s, new HashMap<>());
-    }
 
     public void place(User user) {
         var uuid = user.getId();
@@ -56,6 +49,8 @@ public class SprinklerManager implements Listener {
             MessageUtil.sendMessage(user, "beeswarm.field.notification");
             return;
         }
+
+        active.putIfAbsent(sprinkler, new HashMap<>());
 
         var sprinklers = active.get(sprinkler);
         sprinklers.putIfAbsent(uuid, new ArrayList<>());
@@ -127,67 +122,23 @@ public class SprinklerManager implements Listener {
         var item = event.getItem();
         if (!(item instanceof Sprinkler sprinkler)) return;
 
-        var user = event.getUser();
+        var user = event.getGamePlayer();
 
         removeAll(sprinkler, user);
         user.getEquipment().put(Equipment.SPRINKLER, sprinkler);
     }
 
     @EventHandler
-    public void onUserQuit(UserQuitEvent event) {
-        var user = event.getUser();
-
+    public void onUserQuit(GamePlayerQuitEvent<User> event) {
+        var user = event.getGamePlayer();
         var sprinkler = (Sprinkler) user.getEquipment().get(Equipment.SPRINKLER);
-        if (sprinkler != null)
-            removeAll(sprinkler, user);
+        if (sprinkler != null) removeAll(sprinkler, user);
     }
 
     @EventHandler
     public void onPlayerArmorStandManipulate(PlayerArmorStandManipulateEvent event) {
         var player = event.getPlayer();
         if (player.getGameMode() != GameMode.CREATIVE) event.setCancelled(true);
-    }
-
-    @FieldDefaults(level = AccessLevel.PRIVATE)
-    public class SprinklerExecutor extends BukkitRunnable {
-
-        final SortedMap<Integer, Sprinkler> rateMap = new TreeMap<>();
-        int tick = 1;
-
-        public SprinklerExecutor() {
-            for (var s : active.keySet())
-                rateMap.put(s.getRate(), s);
-        }
-
-        @Override
-        public void run() {
-            for (var e : rateMap.entrySet()) {
-                var k = e.getKey();
-                var v = e.getValue();
-
-                if (tick % k == 0) execute(v);
-            }
-
-            tick++;
-            if (tick == rateMap.lastKey()) tick = 1;
-        }
-
-        private void execute(Sprinkler sprinkler) {
-            for (var list : active.get(sprinkler).values()) {
-                for (var sprinklerData : list) {
-                    var radius = sprinkler.getRadius();
-                    var mid = sprinklerData.block().getLocation().getBlock();
-                    var loc1 = mid.getRelative(radius, -1, radius).getLocation();
-                    var loc2 = mid.getRelative(-radius, -1, -radius).getLocation();
-
-                    for (var l : Utils.getVolume(loc1, loc2)) {
-                        var fb = fieldService.getFlowerBlock(l.getBlock());
-                        if (fb != null) fb.increase();
-                    }
-                }
-            }
-        }
-
     }
 
 }

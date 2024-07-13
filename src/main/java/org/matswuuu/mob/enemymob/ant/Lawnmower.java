@@ -3,7 +3,6 @@ package org.matswuuu.mob.enemymob.ant;
 import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
-import lombok.val;
 import org.matswuuu.mob.enemymob.EnemyMob;
 import org.matswuuu.utils.annotations.GsonSerializer;
 

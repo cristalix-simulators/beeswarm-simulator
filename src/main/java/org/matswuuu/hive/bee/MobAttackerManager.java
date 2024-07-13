@@ -1,13 +1,13 @@
 package org.matswuuu.hive.bee;
 
 import dev.matswuuu.scheduler.Scheduler;
-import dev.matswuuu.util.AdvancedModTransfer;
+import dev.matswuuu.modtransfer.AdvancedModTransfer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import org.matswuuu.event.mob.EventMobDefeatedEvent;
-import org.matswuuu.event.mob.UserAttackEnemyMobEvent;
-import org.matswuuu.event.mob.UserDefeatEnemyMobEvent;
+import org.matswuuu.event.user.mob.EventMobDefeatedEvent;
+import org.matswuuu.event.user.mob.UserAttackEnemyMobEvent;
+import org.matswuuu.event.user.mob.UserDefeatEnemyMobEvent;
 import org.matswuuu.mob.enemymob.areamob.event.EventMob;
 import org.matswuuu.user.data.Stats;
 import org.matswuuu.user.UserService;

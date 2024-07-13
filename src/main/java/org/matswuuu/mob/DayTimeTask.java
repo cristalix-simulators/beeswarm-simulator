@@ -2,7 +2,6 @@ package org.matswuuu.mob;
 
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
 import org.bukkit.Bukkit;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.matswuuu.event.DayTimeChangeEvent;

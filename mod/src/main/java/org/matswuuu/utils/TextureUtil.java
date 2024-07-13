@@ -41,15 +41,13 @@ public class TextureUtil {
         });
     }
 
-    @SneakyThrows
     private BufferedImage loadImage(String url, String hash) {
-        BufferedImage image;
         val imagePath = TEXTURES_PATH.resolve(hash);
 
         try {
             Files.createDirectories(TEXTURES_PATH);
             val inputStream = Files.newInputStream(imagePath);
-            image = ImageIO.read(inputStream);
+            return ImageIO.read(inputStream);
         } catch (IOException e) {
             try (val inputStream = new URL(url).openStream()) {
                 val bytesOutput = new ByteArrayOutputStream();
@@ -61,13 +59,11 @@ public class TextureUtil {
 
                 Files.write(imagePath, bytesOutput.toByteArray(),
                         StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING);
-                image = ImageIO.read(new ByteArrayInputStream(bytesOutput.toByteArray()));
+                return ImageIO.read(new ByteArrayInputStream(bytesOutput.toByteArray()));
             } catch (Exception ex) {
                 throw new RuntimeException(ex);
             }
         }
-
-        return image;
     }
 
 }

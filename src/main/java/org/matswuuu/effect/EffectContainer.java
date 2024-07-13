@@ -10,7 +10,7 @@ public class EffectContainer {
     final Effect effect;
     final String texture;
 
-    long start = System.currentTimeMillis();
+    long start;
     long end;
     int amount;
 

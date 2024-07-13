@@ -3,7 +3,6 @@ package org.matswuuu.item.shopitem;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
 import net.minecraft.server.v1_12_R1.NBTTagCompound;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemFlag;
@@ -15,7 +14,7 @@ import org.matswuuu.user.data.Stats;
 import org.matswuuu.utils.Utils;
 import ru.cristalix.core.i18n.I18n;
 
-import java.util.LinkedList;
+import java.util.ArrayList;
 import java.util.Map;
 import java.util.stream.Collectors;
 
@@ -39,7 +38,7 @@ public abstract class AbstractShopItem extends AbstractItem {
         this.shop = shop;
         this.price = price;
         this.shopCost = shopCost;
-        this.buffs = buffs.entrySet().stream()
+        this.buffs = buffs == null ? Map.of() : buffs.entrySet().stream()
                 .collect(Collectors.toMap(e -> Stats.valueOf(e.getKey()), Map.Entry::getValue));
         this.part = Equipment.valueOf(part);
 
@@ -52,7 +51,7 @@ public abstract class AbstractShopItem extends AbstractItem {
             case SPRINKLER -> Material.STONE;
         };
 
-        var lore = new LinkedList<String>();
+        var lore = new ArrayList<String>();
         for (var s : this.buffs.entrySet())
             lore.add(I18n.of(s.getKey().getName(), s.getValue()));
 

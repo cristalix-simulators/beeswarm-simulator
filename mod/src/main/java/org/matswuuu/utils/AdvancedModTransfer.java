@@ -41,9 +41,8 @@ public class AdvancedModTransfer {
         return new AdvancedModTransfer(buffer.copy());
     }
 
-    public AdvancedModTransfer send(String channel) {
+    public void send(String channel) {
         Enginex.getClientConnection().sendPayload(channel, buffer);
-        return this;
     }
 
     public AdvancedModTransfer writeItem(ItemStack item) {

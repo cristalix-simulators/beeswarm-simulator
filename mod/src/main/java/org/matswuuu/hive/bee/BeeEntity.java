@@ -9,8 +9,6 @@ import org.matswuuu.entity.EntityUtil;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.util.V3;
 
-import java.util.UUID;
-
 @ToString
 @Setter
 @Getter

@@ -1,29 +1,26 @@
 package org.matswuuu.invoice;
 
 import com.google.gson.JsonDeserializationContext;
-import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import com.google.gson.reflect.TypeToken;
-import com.google.inject.Inject;
-import com.google.inject.Singleton;
 import dev.matswuuu.listener.message.MessageHandler;
 import dev.matswuuu.listener.message.MessageListener;
-import dev.matswuuu.util.AdvancedModTransfer;
+import dev.matswuuu.modtransfer.AdvancedModTransfer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
-import lombok.val;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
-import org.matswuuu.event.invoice.UserDonateEvent;
-import org.matswuuu.injection.GsonManager;
-import org.matswuuu.injection.InitializableManager;
+import org.bukkit.event.Listener;
+import org.matswuuu.event.user.invoice.UserDonateEvent;
 import org.matswuuu.user.data.User;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.user.mongo.UserDataService;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.MessageUtil;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 import ru.cristalix.core.invoice.IInvoiceService;
 import ru.cristalix.core.invoice.Invoice;
 import ru.cristalix.core.invoice.TransactionCategory;
@@ -31,24 +28,23 @@ import ru.cristalix.core.invoice.TransactionCategory;
 import java.lang.reflect.Type;
 import java.util.*;
 
+@Component
 @Slf4j
-@Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor = @__(@Inject))
-public final class InvoiceManager implements MessageListener, InitializableManager, JsonDeserializer<InvoiceData> {
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
+public class InvoiceManager implements Listener, MessageListener {
 
     Map<String, InvoiceData> invoices = new LinkedHashMap<>();
-    GsonManager gsonManager;
     UserRepository userRepository;
     UserDataService userDataService;
     IInvoiceService invoiceService;
 
-    @Override
-    public void initialize() {
-        List<InvoiceData> list = gsonManager.getGsonList("donate/invoice.json", InvoiceData.class);
-        for (var invoice : list)
-            invoices.put(invoice.name(), invoice);
-    }
+//    @Override
+//    public void initialize() {
+//        List<InvoiceData> list = gsonManager.getGsonList("donate/invoice.json", InvoiceData.class);
+//        for (var invoice : list)
+//            invoices.put(invoice.name(), invoice);
+//    }
 
     public void loadInvoiceMenu(User user) {
         var limitedItemsPurchased = user.getLimitedItemsPurchased();
@@ -122,7 +118,7 @@ public final class InvoiceManager implements MessageListener, InitializableManag
 
     @EventHandler
     public void onUserDonate(UserDonateEvent event) {
-        var user = event.getUser();
+        var user = event.getGamePlayer();
         var name = event.getName();
         var amount = event.getAmount();
 
@@ -139,7 +135,6 @@ public final class InvoiceManager implements MessageListener, InitializableManag
         }
     }
 
-    @Override
     public InvoiceData deserialize(JsonElement json, Type type,
                                    JsonDeserializationContext context) {
         var jsonObject = json.getAsJsonObject();

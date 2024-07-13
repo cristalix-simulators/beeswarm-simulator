@@ -5,7 +5,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.matswuuu.event.hive.PlayerUseSlotItemEvent;
+import org.matswuuu.event.user.hive.UserUseSlotItemEvent;
 import org.matswuuu.hive.bee.BeeService;
 import org.matswuuu.item.base.treat.Treat;
 import org.matswuuu.quest.data.QuestRequirement;
@@ -22,16 +22,15 @@ import java.util.Map;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class PlayerUseTreatListener implements Listener {
 
-    UserDataService userDataService;
     UserRepository userRepository;
     UserService userService;
     BeeService beeService;
 
     @EventHandler
-    public void onPlayerUseSlotItem(PlayerUseSlotItemEvent event) {
+    public void onPlayerUseSlotItem(UserUseSlotItemEvent event) {
         if (!(event.getItem() instanceof Treat treat)) return;
 
-        var user = userDataService.getUser(event.getPlayer());
+        var user = event.getGamePlayer();
         var bee = user.getBees().get(event.getIndex());
         var amount = event.getAmount();
 

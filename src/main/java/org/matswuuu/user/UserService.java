@@ -1,15 +1,15 @@
 package org.matswuuu.user;
 
-import dev.matswuuu.util.AdvancedModTransfer;
+import dev.matswuuu.event.gameplayer.GamePlayerInitializeEvent;
+import dev.matswuuu.modtransfer.AdvancedModTransfer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import org.bukkit.event.EventHandler;
 import org.matswuuu.badge.BadgeService;
-import org.matswuuu.event.mob.UserDefeatEnemyMobEvent;
+import org.matswuuu.event.user.mob.UserDefeatEnemyMobEvent;
 import org.matswuuu.event.user.UserCollectPollenEvent;
-import org.matswuuu.event.user.UserJoinEvent;
 import org.matswuuu.field.Field;
 import org.matswuuu.field.FieldService;
 import org.matswuuu.field.FlowerBlock;
@@ -31,8 +31,8 @@ import java.util.*;
 @Service
 @Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor = @__(@Autowired))
-public final class UserService {
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
+public class UserService {
 
     BeeSwarmWorldService beeSwarmWorldService;
     UserRepository userRepository;
@@ -40,11 +40,11 @@ public final class UserService {
     FieldService fieldService;
     BadgeService badgeService;
     BearQuestService bearQuestService;
-//    GuideManager guideManager;
+//    GuideManager guideManager; // todo: move to event, if user.getguideindex != -1 or use collectpollentevent instead
 
     @EventHandler
-    public void onUserJoin(UserJoinEvent event) {
-        var user = event.getUser();
+    public void onUserJoin(GamePlayerInitializeEvent<User> event) {
+        var user = event.getGamePlayer();
 
         var items = user.getItems();
         var outData = new AdvancedModTransfer();
@@ -67,7 +67,7 @@ public final class UserService {
 
     @EventHandler
     public void onUserDefeatEnemyMob(UserDefeatEnemyMobEvent event) {
-        var user = event.getUser();
+        var user = event.getGamePlayer();
         var mob = event.getMob();
         var mobName = mob.getName();
         var battlePoints = mob.getBattlePoints();

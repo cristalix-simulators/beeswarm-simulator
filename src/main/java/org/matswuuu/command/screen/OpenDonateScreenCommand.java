@@ -18,7 +18,7 @@ import org.springframework.stereotype.Component;
 @ConfigurationProperties("command.other.donate")
 @Data
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @__(@Autowired))
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class OpenDonateScreenCommand implements CommandListener {
 
 //    InvoiceManager invoiceManager;

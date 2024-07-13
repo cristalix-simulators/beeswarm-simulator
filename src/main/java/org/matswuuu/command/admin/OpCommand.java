@@ -23,7 +23,7 @@ import java.util.List;
 @ConfigurationProperties("command.other.op")
 @Data
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor = @__(@Autowired))
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class OpCommand implements CommandListener {
 
     SchedulerService schedulerService;

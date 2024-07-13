@@ -1,14 +1,12 @@
 package org.matswuuu.structures.booster;
 
-import com.google.inject.Inject;
-import com.google.inject.Singleton;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.matswuuu.field.Field;
 import org.matswuuu.hive.bee.BeeService;
 import org.matswuuu.item.craftable.usable.fieldboost.FieldBoostItem;
-import org.matswuuu.item.craftable.usable.fieldboost.FieldEffectService;
+import org.matswuuu.item.craftable.usable.fieldboost.FieldEffectManager;
 import org.matswuuu.structures.StructureExecutor;
 import org.matswuuu.structures.StructureService;
 import org.matswuuu.user.data.User;
@@ -28,7 +26,7 @@ public class BoosterManager implements StructureExecutor<Booster> {
     BeeSwarmWorldService beeSwarmWorldService;
     StructureService structureService;
     BeeService beeService;
-    FieldEffectService fieldEffectService;
+    FieldEffectManager fieldEffectManager;
     Map<String, Field> fields;
 
     public void initialize() {
@@ -56,7 +54,7 @@ public class BoosterManager implements StructureExecutor<Booster> {
 
         var field = filteredFields.get(random.nextInt(filteredFields.size()));
         var boost = new FieldBoostItem("", "", "", Map.of(), boosterColor + "_booster", 60 * 15, 1, 1);
-        fieldEffectService.execute(user, List.of(field), boost);
+        fieldEffectManager.execute(user, List.of(field), boost);
 
         return true;
     }

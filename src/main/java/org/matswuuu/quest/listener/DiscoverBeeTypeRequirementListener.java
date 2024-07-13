@@ -5,7 +5,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.matswuuu.event.quest.UserStartQuestEvent;
+import org.matswuuu.event.user.quest.UserStartQuestEvent;
 import org.matswuuu.quest.data.QuestRequirement;
 import org.matswuuu.user.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -27,7 +27,7 @@ public class DiscoverBeeTypeRequirementListener implements Listener {
         var quest = event.getQuest();
         if (!quest.getRequirements().containsKey(QuestRequirement.RAISE_BEE_LEVEL)) return;
 
-        var user = event.getUser();
+        var user = event.getGamePlayer();
         var uniqueTypesAmount = user.getBees().stream()
                 .filter(Objects::nonNull)
                 .map(bee -> bee.getBeeType().getName())

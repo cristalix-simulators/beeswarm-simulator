@@ -4,7 +4,6 @@ import org.bson.Document;
 import org.jetbrains.annotations.NotNull;
 import org.matswuuu.hive.bee.Bee;
 import org.springframework.core.convert.converter.Converter;
-import org.springframework.data.convert.WritingConverter;
 import org.springframework.stereotype.Component;
 
 @Component

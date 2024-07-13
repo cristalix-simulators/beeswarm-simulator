@@ -33,7 +33,7 @@ public class HudManager implements InitializableManager {
     public void initialize() {
         createElement("beeswarm.hud.donate", "I", InvoiceScreen.key, invoiceManager::open);
         createElement("beeswarm.hud.beeglossary", "U", BeeGlossaryScreen.key, beeGlossaryManager::openGlossary);
-        createElement("beeswarm.hud.hideplayers", "H", Keyboard.KEY_H, () -> Utils.sendCommand("hideplayers"));
+        createElement("beeswarm.hud.hideplayers", "H", Keyboard.KEY_H, () -> Utils.sendCommand("hide"));
 
         layout.setPos(new V3(-10, -30)).setOriginAndAlign(Relative.BOTTOM_RIGHT);
         Overlay.add(layout);

@@ -1,42 +1,39 @@
 package org.matswuuu.invoice.subscription;
 
 import com.google.gson.*;
-import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
 import org.bukkit.event.EventHandler;
-import org.matswuuu.event.invoice.UserDonateEvent;
-import org.matswuuu.event.user.UserEquipPassiveAbilityEvent;
-import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.utils.GsonUtility;
+import org.bukkit.event.Listener;
+import org.matswuuu.event.user.invoice.UserDonateEvent;
+import org.matswuuu.event.user.passiveability.UserEquipPassiveAbilityEvent;
 import org.matswuuu.utils.Utils;
+import org.springframework.beans.factory.annotation.Autowired;
 import ru.cristalix.core.invoice.TransactionCategory;
 
-import java.lang.reflect.Type;
 import java.util.HashMap;
 import java.util.Map;
 
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor = @__(@Inject))
-public class SubscriptionManager implements InitializableManager, JsonDeserializer<Subscription> {
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
+public class SubscriptionManager implements Listener {
 
     Map<String, JsonObject> subscriptions = new HashMap<>();
 
-    @Override
-    public void initialize() {
-        for (var j : GsonUtility.readJsonArray("donate/subscription.json"))
-            subscriptions.put(j.getAsJsonObject().get("name").getAsString(), j.getAsJsonObject());
-    }
+//    @Override
+//    public void initialize() {
+//        for (var j : GsonUtility.readJsonArray("donate/subscription.json"))
+//            subscriptions.put(j.getAsJsonObject().get("name").getAsString(), j.getAsJsonObject());
+//    }
 
     @EventHandler
     public void onUserDonate(UserDonateEvent event) {
         if (event.getCategory() != TransactionCategory.SUBSCRIPTION) return;
 
-        var user = event.getUser();
+        var user = event.getGamePlayer();
         var name = event.getName();
         if (user.getSubscriptions().containsKey(name)) return;
 
@@ -53,14 +50,6 @@ public class SubscriptionManager implements InitializableManager, JsonDeserializ
         var texture = Utils.getTexturedItemStack(name);
 
         return new Subscription(name, localizedName, texture);
-    }
-
-    @Override
-    public Subscription deserialize(JsonElement jsonElement, Type type,
-                                    JsonDeserializationContext context) {
-        var name = jsonElement.getAsString();
-
-        return deserialize(name);
     }
 
 }

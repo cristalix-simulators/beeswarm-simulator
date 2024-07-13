@@ -6,6 +6,7 @@ import lombok.experimental.FieldDefaults;
 import org.matswuuu.item.PassiveAbility;
 import org.matswuuu.item.shopitem.AbstractShopItem;
 import org.matswuuu.user.data.Stats;
+import org.springframework.data.mongodb.core.mapping.Field;
 
 import java.util.Map;
 

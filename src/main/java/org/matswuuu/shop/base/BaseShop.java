@@ -10,7 +10,7 @@ import java.util.List;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public final class BaseShop extends AbstractShop {
+public class BaseShop extends AbstractShop {
 
     List<BaseShopItemData> items = new ArrayList<>();
 

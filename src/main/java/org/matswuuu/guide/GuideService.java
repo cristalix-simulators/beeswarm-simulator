@@ -1,13 +1,13 @@
 package org.matswuuu.guide;
 
+import dev.matswuuu.event.gameplayer.GamePlayerInitializeEvent;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.matswuuu.event.user.UserJoinEvent;
+import org.matswuuu.event.user.guide.UserStartNextGuideStageEvent;
 import org.matswuuu.user.data.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -16,11 +16,10 @@ import java.util.*;
 
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @__(@Autowired))
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class GuideService implements Listener {
 
     Map<Integer, GuideNPC> npcs = new HashMap<>();
-//    INpcModule npcModule = Wada.get().getNpcModule();
 //    WorldService worldService;
 
 //    @Override
@@ -28,11 +27,13 @@ public class GuideService implements Listener {
 //        gsonManager.getGsonList("guide.json", GuideNPC.class);
 //    }
 
-    public void sendNextPath(Player player, int number) {
-        User user = player.getBungeePlayer();
+    @EventHandler
+    public void onUserStartNextGuideStage(UserStartNextGuideStageEvent event) {
+        var user = event.getGamePlayer();
         var index = user.getGuideIndex();
-        if ((index == -1) || (index != number)) return;
+        if (index == -1 || index != event.getIndex()) return;
 
+        var player = event.getPlayer();
         var previousNpc = npcs.get(index);
         previousNpc.path().remove(player);
         previousNpc.npc().remove(player);
@@ -49,18 +50,15 @@ public class GuideService implements Listener {
     public void start(Player player, int index) {
         if (index == -1) return;
 
-//        var npc = npcs.get(index);
-//        npc.path().send(player);
-//        npc.npc().send(player);
+        var npc = npcs.get(index);
+        npc.path().send(player);
+        npc.npc().send(player);
     }
 
     @EventHandler
-    public void onUserJoin(UserJoinEvent event) {
-        var user = event.getUser();
-        var player = user.getPlayer();
-        var index = user.getGuideIndex();
-
-        start(player, index);
+    public void onGamePlayerJoin(GamePlayerInitializeEvent<User> event) {
+        var user = event.getGamePlayer();
+        start(user.getPlayer(), user.getGuideIndex());
     }
 
 //    @Override

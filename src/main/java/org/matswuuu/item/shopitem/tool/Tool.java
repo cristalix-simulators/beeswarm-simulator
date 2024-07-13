@@ -27,7 +27,7 @@ public class Tool extends AbstractShopItem {
         this.pollen = pollen;
         this.pattern = Pattern.PatternEnum.valueOf(pattern).getPattern();
         this.cooldown = cooldown;
-        this.color = Field.FlowerColor.valueOf(color);
+        this.color = color == null ? Field.FlowerColor.ANY : Field.FlowerColor.valueOf(color);
     }
 
 }

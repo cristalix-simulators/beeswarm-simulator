@@ -1,6 +1,6 @@
 package org.matswuuu.hive.bee;
 
-import dev.matswuuu.util.AdvancedModTransfer;
+import dev.matswuuu.modtransfer.AdvancedModTransfer;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
@@ -24,7 +24,7 @@ import java.util.stream.Collectors;
 @Service
 @Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @__(@Autowired))
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class BeeService extends BukkitRunnable {
 
     UserRepository userRepository;

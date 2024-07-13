@@ -3,6 +3,7 @@ package org.matswuuu.user.mongo;
 import dev.matswuuu.scheduler.Scheduler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
+import lombok.SneakyThrows;
 import lombok.experimental.FieldDefaults;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -17,6 +18,7 @@ public class UserDataSaveTask implements Runnable {
 
     UserDataService userDataService;
 
+    @SneakyThrows
     @Override
     public void run() {
         var users = userDataService.getOnlineUsers();

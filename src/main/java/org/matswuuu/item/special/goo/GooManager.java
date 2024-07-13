@@ -1,21 +1,14 @@
 package org.matswuuu.item.special.goo;
 
-import com.google.gson.JsonDeserializationContext;
-import com.google.gson.JsonDeserializer;
-import com.google.gson.JsonElement;
-import com.google.inject.Inject;
-import com.google.inject.Singleton;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.matswuuu.injection.Manager;
-import org.matswuuu.event.item.UserActivateUsableItemEvent;
-import org.matswuuu.event.item.RepeatableUsableItemActivatesEvent;
+import org.matswuuu.event.user.item.usable.UserActivateUsableItemEvent;
+import org.matswuuu.event.user.item.usable.RepeatableUsableItemActivateEvent;
 import org.matswuuu.field.FieldService;
 import org.matswuuu.user.data.User;
 import org.matswuuu.user.UserRepository;
@@ -23,12 +16,10 @@ import org.matswuuu.utils.Utils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-import java.lang.reflect.Type;
-
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public final class GooManager implements Listener {
+public class GooManager implements Listener {
 
     UserRepository userRepository;
     FieldService fieldService;
@@ -37,15 +28,15 @@ public final class GooManager implements Listener {
     public void onUserActivateUsableItem(UserActivateUsableItemEvent event) {
         if (!(event.getItem() instanceof Gumdrops gumdrops)) return;
 
-        var user = event.getUser();
+        var user = event.getGamePlayer();
         useGumdrops(user, gumdrops);
     }
 
     @EventHandler
-    public void onRepeatableUsableItemActivates(RepeatableUsableItemActivatesEvent event) {
+    public void onRepeatableUsableItemActivates(RepeatableUsableItemActivateEvent event) {
         if (!(event.getItem() instanceof Gumdrops gumdrops)) return;
 
-        var user = event.getUser();
+        var user = event.getGamePlayer();
         useGumdrops(user, gumdrops);
     }
 

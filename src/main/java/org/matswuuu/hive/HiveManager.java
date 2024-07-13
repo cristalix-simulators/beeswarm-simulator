@@ -1,7 +1,7 @@
 package org.matswuuu.hive;
 
 import dev.matswuuu.game.world.GameWorldService;
-import dev.matswuuu.util.AdvancedModTransfer;
+import dev.matswuuu.modtransfer.AdvancedModTransfer;
 import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -18,7 +18,7 @@ import ru.cristalix.wada.util.Color;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public final class HiveManager {
+public class HiveManager {
 
     GameWorldService gameWorldService;
     UserDataService userDataService;
@@ -27,8 +27,8 @@ public final class HiveManager {
     public void init() {
         var location = gameWorldService.getUniquePointLocation("hiveconvert");
         var zone = QuadZone.builder()
-                .size(5)
-                .color(new Color("#e29eff"))
+                .size(4.75)
+                .color(new Color("#baa332"))
                 .location(location.add(0.5, 0, 0.5))
                 .onCollisionStateChange(this::collisionStateChange)
                 .build();

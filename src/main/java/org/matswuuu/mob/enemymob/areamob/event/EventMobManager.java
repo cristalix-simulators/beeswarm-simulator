@@ -1,33 +1,32 @@
 package org.matswuuu.mob.enemymob.areamob.event;
 
-import com.google.inject.Inject;
-import com.google.inject.Singleton;
-import dev.matswuuu.util.AdvancedModTransfer;
+import dev.matswuuu.event.gameplayer.GamePlayerQuitEvent;
+import dev.matswuuu.modtransfer.AdvancedModTransfer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
 import org.bukkit.scheduler.BukkitRunnable;
-import org.matswuuu.event.mob.EventMobDefeatedEvent;
-import org.matswuuu.event.mob.UserAttackEnemyMobEvent;
-import org.matswuuu.event.user.UserQuitEvent;
+import org.matswuuu.event.user.mob.EventMobDefeatedEvent;
+import org.matswuuu.event.user.mob.UserAttackEnemyMobEvent;
 import org.matswuuu.field.FieldService;
-import org.matswuuu.injection.Manager;
 import org.matswuuu.mob.enemymob.EnemyMobManager;
 import org.matswuuu.user.data.User;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.user.mongo.UserDataService;
 import org.matswuuu.utils.Utils;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 
 import java.util.*;
 
-@Singleton
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public class EventMobManager implements Manager {
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
+public class EventMobManager implements Listener {
 
     UserRepository userRepository;
     UserDataService userDataService;
@@ -116,8 +115,8 @@ public class EventMobManager implements Manager {
     }
 
     @EventHandler
-    public void onUserQuit(UserQuitEvent event) {
-        var user = event.getUser();
+    public void onUserQuit(GamePlayerQuitEvent<User> event) {
+        var user = event.getGamePlayer();
         var uuid = user.getId();
 
         for (var mob : enemyMobManager.getEventMobs().values())
@@ -128,7 +127,7 @@ public class EventMobManager implements Manager {
     public void onUserAttackEnemyMob(UserAttackEnemyMobEvent event) {
         if (!(event.getMob() instanceof EventMob mob)) return;
 
-        var uuid = event.getUser().getId();
+        var uuid = event.getGamePlayer().getId();
         var damage = event.getDamage();
         mob.addAttackerDamage(uuid, damage);
     }

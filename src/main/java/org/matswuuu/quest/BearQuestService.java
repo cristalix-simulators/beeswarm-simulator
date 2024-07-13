@@ -1,14 +1,14 @@
 package org.matswuuu.quest;
 
-import dev.matswuuu.util.AdvancedModTransfer;
+import dev.matswuuu.modtransfer.AdvancedModTransfer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import org.bukkit.entity.Player;
 import org.matswuuu.bear.AbstractBear;
-import org.matswuuu.event.quest.UserEndQuestEvent;
-import org.matswuuu.event.quest.UserStartQuestEvent;
+import org.matswuuu.event.user.quest.UserEndQuestEvent;
+import org.matswuuu.event.user.quest.UserStartQuestEvent;
 import org.matswuuu.quest.data.BearQuestData;
 import org.matswuuu.quest.data.QuestRequirement;
 import org.matswuuu.quest.data.QuestState;

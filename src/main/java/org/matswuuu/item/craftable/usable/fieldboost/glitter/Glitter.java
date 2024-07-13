@@ -11,7 +11,7 @@ import java.util.Map;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public final class Glitter extends FieldBoostItem implements UsableItem {
+public class Glitter extends FieldBoostItem implements UsableItem {
 
     public Glitter(String name, String localizedName, String description,
                     Map<String, Integer> cost, double duration, double percent) {

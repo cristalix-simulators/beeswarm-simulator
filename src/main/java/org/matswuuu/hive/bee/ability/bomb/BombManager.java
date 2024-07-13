@@ -1,44 +1,37 @@
 package org.matswuuu.hive.bee.ability.bomb;
 
-import com.google.gson.JsonDeserializationContext;
-import com.google.gson.JsonDeserializer;
-import com.google.gson.JsonElement;
-import com.google.inject.Inject;
-import com.google.inject.Singleton;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
 import org.bukkit.Location;
 import org.bukkit.event.EventHandler;
-import org.matswuuu.injection.Manager;
-import org.matswuuu.event.token.UserCollectTokenEvent;
+import org.bukkit.event.Listener;
+import org.matswuuu.event.user.token.UserCollectTokenEvent;
 import org.matswuuu.field.Field;
 import org.matswuuu.hive.bee.BeeService;
-import org.matswuuu.item.craftable.usable.boostitem.BoostItemService;
+import org.matswuuu.item.craftable.usable.boostitem.BoostItemManager;
 import org.matswuuu.user.data.Stats;
 import org.matswuuu.user.UserService;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.field.FieldService;
-import ru.cristalix.core.i18n.I18n;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 
-import java.lang.reflect.Type;
-
-@Singleton
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor = @__(@Inject))
-public final class BombManager implements Manager, JsonDeserializer<Bomb> {
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
+public class BombManager implements Listener {
 
     UserService userService;
     FieldService fieldService;
     BeeService beeService;
-    BoostItemService boostItemService;
+    BoostItemManager boostItemManager;
 
     @EventHandler
     public void onPlayerCollectToken(UserCollectTokenEvent event) {
         if (!(event.getToken() instanceof Bomb bomb)) return;
 
-        var user = event.getUser();
+        var user = event.getGamePlayer();
         var mid = event.getFlowerBlock().getLocation();
         if (mid == null) return;
         var bombColor = bomb.getColor();
@@ -62,23 +55,7 @@ public final class BombManager implements Manager, JsonDeserializer<Bomb> {
                 userService.collectPollen(user, fb, collected);
         }
 
-        boostItemService.execute(user, bomb);
-    }
-
-    @Override
-    public Bomb deserialize(JsonElement json, Type type,
-                            JsonDeserializationContext context) {
-        var jsonObject = json.getAsJsonObject();
-
-        var name = jsonObject.get("name").getAsString();
-        var localizedName = jsonObject.get("localizedName").getAsString();
-        var pollenAmount = jsonObject.get("pollenAmount").getAsInt();
-        var pollenBlocks = jsonObject.get("pollenBlocks").getAsInt();
-        var description = I18n.of(jsonObject.get("description").getAsString(), pollenAmount, pollenBlocks);
-        var color = Field.FlowerColor.valueOf(
-                jsonObject.get("color").getAsString());
-
-        return new Bomb(name, localizedName, description, pollenAmount, pollenBlocks, color);
+        boostItemManager.execute(user, bomb);
     }
 
 }

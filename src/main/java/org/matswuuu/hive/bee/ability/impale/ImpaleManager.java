@@ -1,30 +1,25 @@
 package org.matswuuu.hive.bee.ability.impale;
 
-import com.google.gson.JsonDeserializationContext;
-import com.google.gson.JsonDeserializer;
-import com.google.gson.JsonElement;
-import com.google.inject.Inject;
-import dev.matswuuu.util.AdvancedModTransfer;
+import dev.matswuuu.modtransfer.AdvancedModTransfer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
 import org.bukkit.event.EventHandler;
-import org.matswuuu.event.token.UserCollectTokenEvent;
-import org.matswuuu.injection.Manager;
-import ru.cristalix.core.i18n.I18n;
+import org.bukkit.event.Listener;
+import org.matswuuu.event.user.token.UserCollectTokenEvent;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 
-import java.lang.reflect.Type;
-
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public final class ImpaleManager implements Manager, JsonDeserializer<Impale> {
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
+public class ImpaleManager implements Listener {
 
     @EventHandler
     public void onPlayerCollectToken(UserCollectTokenEvent event) {
         if (!(event.getToken() instanceof Impale)) return;
 
-        var user = event.getUser();
+        var user = event.getGamePlayer();
         var targets = user.getTargetMobs();
         for (var target : targets) {
             var health = (int) (target.getHealth() * 0.95);
@@ -32,18 +27,6 @@ public final class ImpaleManager implements Manager, JsonDeserializer<Impale> {
         }
 
         new AdvancedModTransfer().send("bss:impale", user);
-    }
-
-    @Override
-    public Impale deserialize(JsonElement json, Type type,
-                              JsonDeserializationContext context) {
-        var jsonObject = json.getAsJsonObject();
-
-        var name = jsonObject.get("name").getAsString();
-        var localizedName = jsonObject.get("localizedName").getAsString();
-        var description = I18n.of(jsonObject.get("description").getAsString(), "5%");
-
-        return new Impale(name, localizedName, description);
     }
 
 }

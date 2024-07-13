@@ -1,32 +1,33 @@
 package org.matswuuu.shop.single;
 
-import com.google.inject.Inject;
-import com.google.inject.Singleton;
+import dev.matswuuu.event.gameplayer.GamePlayerInitializeEvent;
 import dev.matswuuu.listener.message.MessageHandler;
 import dev.matswuuu.listener.message.MessageListener;
-import dev.matswuuu.util.AdvancedModTransfer;
+import dev.matswuuu.modtransfer.AdvancedModTransfer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
-import lombok.val;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
-import org.matswuuu.event.shop.single.UserBuySingleItemEvent;
-import org.matswuuu.event.shop.single.UserLoadSingleShopEvent;
-import org.matswuuu.event.shop.single.UserUpdateSingleShopEvent;
-import org.matswuuu.event.user.UserJoinEvent;
+import org.bukkit.event.Listener;
+import org.matswuuu.event.user.shop.single.UserBuySingleItemEvent;
+import org.matswuuu.event.user.shop.single.UserLoadSingleShopEvent;
+import org.matswuuu.event.user.shop.single.UserUpdateSingleShopEvent;
 import org.matswuuu.hive.bee.BeeService;
+import org.matswuuu.user.data.User;
 import org.matswuuu.user.mongo.UserDataService;
 import org.matswuuu.world.BeeSwarmWorldService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 
 import java.util.*;
 
+@Component
 @Slf4j
-@Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor = @__(@Inject))
-public final class SingleShopManager implements MessageListener {
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
+public class SingleShopManager implements Listener, MessageListener {
 
     Map<String, AbstractSingleShop> shops = new HashMap<>();
     BeeSwarmWorldService beeSwarmWorldService;
@@ -71,7 +72,7 @@ public final class SingleShopManager implements MessageListener {
     }
 
     @EventHandler
-    public void onUserJoin(UserJoinEvent event) {
+    public void onUserJoin(GamePlayerInitializeEvent<User> event) {
 //        var outData = new AdvancedModTransfer();
 //
 //        for (var shop : shops.values()) {
@@ -84,7 +85,7 @@ public final class SingleShopManager implements MessageListener {
 //                    .writeDouble(location.getZ());
 //        }
 //
-//        var user = event.getUser();
+//        var user = event.getGamePlayer();
 //        outData.send("bss:preload_ssshops", user);
     }
 

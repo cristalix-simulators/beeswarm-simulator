@@ -1,18 +1,18 @@
 package org.matswuuu.structures.antaccessor;
 
 import com.google.gson.*;
-import dev.matswuuu.util.AdvancedModTransfer;
+import dev.matswuuu.event.gameplayer.GamePlayerQuitEvent;
+import dev.matswuuu.modtransfer.AdvancedModTransfer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
 import org.bukkit.scheduler.BukkitRunnable;
-import org.matswuuu.event.user.UserQuitEvent;
-import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.event.mob.UserDefeatEnemyMobEvent;
+import org.matswuuu.event.user.mob.UserDefeatEnemyMobEvent;
 import org.matswuuu.event.user.UserCollectPollenEvent;
-import org.matswuuu.event.mob.EnemyMobAttackUserEvent;
+import org.matswuuu.event.user.mob.EnemyMobAttackUserEvent;
 import org.matswuuu.field.FieldService;
 import org.matswuuu.mob.enemymob.ant.Ant;
 import org.matswuuu.user.mongo.UserDataService;
@@ -28,7 +28,7 @@ import java.util.*;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class AntChallengeManager extends BukkitRunnable implements InitializableManager, JsonDeserializer<Ant> {
+public class AntChallengeManager extends BukkitRunnable implements Listener {
 
     Map<int[], int[]> doors = new HashMap<>();
     Map<Integer, Map<JsonObject, Integer>> antPerRound = new HashMap<>();
@@ -41,7 +41,6 @@ public class AntChallengeManager extends BukkitRunnable implements Initializable
 //    EnemyMobManager enemyMobManager;
 //    AmuletManager amuletManager;
 
-    @Override
     public void initialize() {
 //        gsonManager.loadCacheJson("mob/enemymob/ant.json", Ant.class);
 //
@@ -91,7 +90,7 @@ public class AntChallengeManager extends BukkitRunnable implements Initializable
 
     @EventHandler
     public void onUserCollectPollen(UserCollectPollenEvent event) {
-        var user = event.getUser();
+        var user = event.getGamePlayer();
         var uuid = user.getId();
         var container = active.get(uuid);
         if (container == null) return;
@@ -117,7 +116,7 @@ public class AntChallengeManager extends BukkitRunnable implements Initializable
         var mob = event.getMob();
         if (!(mob instanceof Ant)) return;
 
-        var user = event.getUser();
+        var user = event.getGamePlayer();
         var player = user.getPlayer();
         if (mob.getName().equals("fire_ant")) player.setFireTicks(20 * 3);
     }
@@ -203,7 +202,7 @@ public class AntChallengeManager extends BukkitRunnable implements Initializable
     private void onUserDefeatEnemyMob(UserDefeatEnemyMobEvent event) {
         if (!(event.getMob() instanceof Ant)) return;
 
-        var user = event.getUser();
+        var user = event.getGamePlayer();
         var container = active.get(user.getId());
         if (container != null) container.setScore(container.getScore() + 1);
     }
@@ -261,14 +260,11 @@ public class AntChallengeManager extends BukkitRunnable implements Initializable
     }
 
     @EventHandler
-    public void onUserQuit(UserQuitEvent event) {
-        var user = event.getUser();
-        var uuid = user.getId();
-
-        active.remove(uuid);
+    public void onUserQuit(GamePlayerQuitEvent<User> event) {
+        var user = event.getGamePlayer();
+        active.remove(user.getId());
     }
 
-    @Override
     public Ant deserialize(JsonElement json, Type type,
                            JsonDeserializationContext context) {
         var jsonObject = json.getAsJsonObject();

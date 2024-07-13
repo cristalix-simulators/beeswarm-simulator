@@ -1,6 +1,5 @@
 package org.matswuuu.field;
 
-import com.destroystokyo.paper.antixray.ChunkPacketBlockControllerAntiXray;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;

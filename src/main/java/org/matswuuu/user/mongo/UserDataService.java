@@ -1,16 +1,16 @@
 package org.matswuuu.user.mongo;
 
-import com.mongodb.MongoClientSettings;
 import com.mongodb.client.model.Sorts;
 import com.mongodb.reactivestreams.client.MongoCollection;
-import jakarta.annotation.PostConstruct;
+import dev.matswuuu.event.gameplayer.GamePlayerCreateEvent;
+import dev.matswuuu.event.gameplayer.GamePlayerLoadEvent;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import lombok.experimental.NonFinal;
 import org.bson.Document;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import org.matswuuu.user.data.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.CachePut;
@@ -19,14 +19,11 @@ import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Flux;
-import ru.cristalix.core.data.PlayerDataService;
-import ru.cristalix.core.data.listener.PlayerChangeConnectionStateListener;
 
 import java.time.Duration;
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.logging.Logger;
 
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -59,7 +56,7 @@ public class UserDataService {
 
     @CachePut(value = "users", key = "#uuid")
     @NotNull
-    public CompletableFuture<User> findById(@NotNull UUID uuid) {
+    public CompletableFuture<@Nullable User> findById(@NotNull UUID uuid) {
         var future = new CompletableFuture<User>();
 
         var query = new Query().addCriteria(Criteria.where("id").is(uuid));
@@ -68,10 +65,13 @@ public class UserDataService {
                 template.find(new Query()
                                 .addCriteria(Criteria.where("id").is(uuid))
                                 .maxTime(Duration.ofSeconds(5)), User.class)
-                        .subscribe(future::complete);
+                        .subscribe(user -> {
+                            new GamePlayerLoadEvent<>(user).callEvent();
+                            future.complete(user);
+                        });
             } else {
-                var user = new User(uuid);
-                future.complete(user);
+                future.complete(null);
+//                user.getMobs().putAll(enemyMobManager.createMobs());
             }
         });
 
@@ -91,15 +91,15 @@ public class UserDataService {
     }
 
     @CachePut(value = "users", key = "#user.id")
-    public void save(@NotNull User user) {
+    public void save(@NotNull User user) throws Exception {
         template.save(user).subscribe();
     }
 
-    public void save(@NotNull Player player) {
+    public void save(@NotNull Player player) throws Exception {
         save(getUser(player));
     }
 
-    public void saveAll(@NotNull Collection<User> users) {
+    public void saveAll(@NotNull Collection<User> users) throws Exception {
         for (var user : users)
             save(user);
     }

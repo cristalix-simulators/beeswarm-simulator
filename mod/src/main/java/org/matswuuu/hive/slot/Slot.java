@@ -5,6 +5,7 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import org.matswuuu.entity.AbstractEntity;
+import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.util.V3;
 
 import java.util.UUID;
@@ -30,10 +31,8 @@ public final class Slot extends AbstractEntity {
 
         onWorldChange((e, previousWorldName, currentWorldName) -> removeEntity());
         onVisibilityStateChange((e, state) -> {
-            if (state)
-                createEntity();
-            else
-                removeEntity();
+            if (state) createEntity();
+            else removeEntity();
         });
     }
 

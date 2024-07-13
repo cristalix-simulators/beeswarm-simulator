@@ -7,25 +7,12 @@ import java.util.Map;
 
 public interface Effect {
 
-    String effectName = "";
-    Map<Stats, Double> buffs = new EnumMap<>(Stats.class);
-    double duration = 0;
-    int max = 0;
+    String getEffectName();
 
-    default String getEffectName() {
-        return effectName;
-    }
+    Map<Stats, Double> getBuffs();
 
-    default Map<Stats, Double> getBuffs() {
-        return buffs;
-    }
+    double getDuration();
 
-    default double getDuration() {
-        return duration;
-    }
-
-    default int getMax() {
-        return max;
-    }
+    int getMax();
 
 }

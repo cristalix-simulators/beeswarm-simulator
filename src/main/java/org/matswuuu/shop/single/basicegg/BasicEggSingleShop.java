@@ -10,7 +10,7 @@ import org.matswuuu.shop.single.AbstractSingleShop;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public final class BasicEggSingleShop extends AbstractSingleShop {
+public class BasicEggSingleShop extends AbstractSingleShop {
 
     ItemStack itemStack;
     long[] prices;

@@ -13,7 +13,7 @@ import java.util.Map;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public final class BuffItem extends AbstractItem implements UsableItem, Effect {
+public class BuffItem extends AbstractItem implements UsableItem, Effect {
 
     String effectName;
     Map<Stats, Double> buffs;

@@ -33,7 +33,7 @@ item:
               buffs:
                 INSTANT_CONVERSION: 0.1
           sharingBonusBean:
-            name: sharing_bonus
+            name: sharing_bonus_bean
             buffs:
               CONVERT_RATE: 1
               WHITE_POLLEN: 0.1

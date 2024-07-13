@@ -1,39 +1,36 @@
 package org.matswuuu.mob.enemymob.areamob;
 
 import com.google.gson.*;
-import com.google.inject.Inject;
-import com.google.inject.Singleton;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.event.EventHandler;
-import org.matswuuu.event.mob.UserDefeatEnemyMobEvent;
-import org.matswuuu.injection.InitializableManager;
+import org.bukkit.event.Listener;
+import org.matswuuu.event.user.mob.UserDefeatEnemyMobEvent;
 import org.matswuuu.item.amulet.AmuletService;
-import org.matswuuu.mob.enemymob.EnemyMob;
 import org.matswuuu.mob.enemymob.EnemyMobManager;
-import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.world.BeeSwarmWorldService;
-import ru.cristalix.core.GlobalSerializers;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 
 import java.lang.reflect.Type;
 import java.util.*;
 
-@Singleton
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor = @__(@Inject))
-public final class BossMobManager implements InitializableManager, MobDeserializer, JsonDeserializer<BossMob> {
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
+public class BossMobManager implements Listener {
 
     Set<JsonObject> mobTypes = new HashSet<>();
     BeeSwarmWorldService beeSwarmWorldService;
     EnemyMobManager enemyMobManager;
     AmuletService amuletService;
 
-    @Override
-    public void initialize() {
-        for (var j : GsonUtility.getGsonArray("mob/enemymob/bossMob.json"))
-            mobTypes.add(j.getAsJsonObject());
-    }
+//    @Override
+//    public void initialize() {
+//        for (var j : GsonUtility.getGsonArray("mob/enemymob/bossMob.json"))
+//            mobTypes.add(j.getAsJsonObject());
+//    }
 
     @EventHandler
     public void onUserDefeatEnemyMob(UserDefeatEnemyMobEvent event) {
@@ -44,22 +41,21 @@ public final class BossMobManager implements InitializableManager, MobDeserializ
         var amulet = amulets.get();
         if (amulet == null) return;
 
-        var user = event.getUser();
+        var user = event.getGamePlayer();
         amuletService.createAmulet(amulet, user);
     }
 
-    @Override
-    public Map<UUID, EnemyMob> deserializeMobs() {
-        var mobs = new HashMap<UUID, EnemyMob>();
-        for (var j : mobTypes) {
-            var mob = GlobalSerializers.fromJson(j, BossMob.class);
-            mobs.put(mob.getUuid(), mob);
-        }
+//    @Override
+//    public Map<UUID, EnemyMob> deserializeMobs() {
+//        var mobs = new HashMap<UUID, EnemyMob>();
+//        for (var j : mobTypes) {
+//            var mob = GlobalSerializers.fromJson(j, BossMob.class);
+//            mobs.put(mob.getUuid(), mob);
+//        }
+//
+//        return mobs;
+//    }
 
-        return mobs;
-    }
-
-    @Override
     public BossMob deserialize(JsonElement json, Type type,
                                JsonDeserializationContext context) {
 //        var jsonObject = json.getAsJsonObject();

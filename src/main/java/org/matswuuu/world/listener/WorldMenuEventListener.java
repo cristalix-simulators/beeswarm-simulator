@@ -1,8 +1,9 @@
 package org.matswuuu.world.listener;
 
+import dev.matswuuu.event.gameplayer.GamePlayerInitializeEvent;
 import dev.matswuuu.listener.message.MessageHandler;
 import dev.matswuuu.listener.message.MessageListener;
-import dev.matswuuu.util.AdvancedModTransfer;
+import dev.matswuuu.modtransfer.AdvancedModTransfer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -11,6 +12,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
+import org.matswuuu.user.data.User;
 import org.matswuuu.user.mongo.UserDataService;
 import org.matswuuu.world.BeeSwarmWorld;
 import org.matswuuu.world.BeeSwarmWorldService;
@@ -23,7 +25,7 @@ import java.util.Objects;
 @Component
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor = @__(@Autowired))
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class WorldMenuEventListener implements Listener, MessageListener {
 
     UserDataService userDataService;
@@ -31,7 +33,7 @@ public class WorldMenuEventListener implements Listener, MessageListener {
     Map<String, BeeSwarmWorld> gameWorlds;
 
     @EventHandler(priority = EventPriority.LOWEST)
-    public void onPlayerJoin(PlayerJoinEvent event) {
+    public void onGamePlayerJoin(GamePlayerInitializeEvent<User> event) {
         var player = event.getPlayer();
 
         new AdvancedModTransfer()

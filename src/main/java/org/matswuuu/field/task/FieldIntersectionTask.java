@@ -4,7 +4,7 @@ import dev.matswuuu.scheduler.Scheduler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import org.matswuuu.event.field.UserIntersectFieldEvent;
+import org.matswuuu.event.user.field.UserIntersectFieldEvent;
 import org.matswuuu.field.Field;
 import org.matswuuu.user.mongo.UserDataService;
 import org.springframework.beans.factory.annotation.Autowired;

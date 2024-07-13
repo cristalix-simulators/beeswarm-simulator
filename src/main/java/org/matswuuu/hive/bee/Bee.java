@@ -9,7 +9,7 @@ import java.util.*;
 
 @FieldDefaults(level = AccessLevel.PRIVATE)
 @Data
-public final class Bee {
+public class Bee {
 
     final BeeType beeType;
     final int index;

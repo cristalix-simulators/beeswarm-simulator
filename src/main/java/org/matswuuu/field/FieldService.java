@@ -7,12 +7,9 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.Location;
-import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.bukkit.event.block.BlockPhysicsEvent;
 import org.matswuuu.utils.*;
 import org.matswuuu.user.data.User;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,8 +19,8 @@ import java.util.*;
 
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @__(@Autowired))
-public final class FieldService implements Listener {
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
+public class FieldService implements Listener {
 
     GameWorldService gameWorldService;
     Map<String, Field> fields;

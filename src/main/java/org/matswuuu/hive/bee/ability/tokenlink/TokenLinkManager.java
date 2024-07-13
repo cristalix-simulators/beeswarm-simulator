@@ -1,26 +1,20 @@
 package org.matswuuu.hive.bee.ability.tokenlink;
 
-import com.google.gson.JsonDeserializationContext;
-import com.google.gson.JsonDeserializer;
-import com.google.gson.JsonElement;
-import com.google.inject.Inject;
-import com.google.inject.Singleton;
-import dev.matswuuu.util.AdvancedModTransfer;
+import dev.matswuuu.modtransfer.AdvancedModTransfer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
 import org.bukkit.event.EventHandler;
-import org.matswuuu.injection.Manager;
-import org.matswuuu.event.token.UserCollectTokenEvent;
+import org.bukkit.event.Listener;
+import org.matswuuu.event.user.token.UserCollectTokenEvent;
 import org.matswuuu.token.TokenService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 
-import java.lang.reflect.Type;
-
-@Singleton
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor = @__(@Inject))
-public class TokenLinkManager implements Manager, JsonDeserializer<TokenLink> {
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
+public class TokenLinkManager implements Listener {
 
     TokenService tokenService;
 
@@ -28,7 +22,7 @@ public class TokenLinkManager implements Manager, JsonDeserializer<TokenLink> {
     public void onPlayerCollectToken(UserCollectTokenEvent event) {
         if (!(event.getToken() instanceof TokenLink)) return;
 
-        var user = event.getUser();
+        var user = event.getGamePlayer();
         var fb = event.getFlowerBlock();
         if (fb == null) return;
 
@@ -40,18 +34,6 @@ public class TokenLinkManager implements Manager, JsonDeserializer<TokenLink> {
                 .writeInt(location.getBlockY() + 1)
                 .writeInt(location.getBlockZ())
                 .send("bss:token_link", user);
-    }
-
-    @Override
-    public TokenLink deserialize(JsonElement json, Type type,
-                                 JsonDeserializationContext context) {
-        var jsonObject = json.getAsJsonObject();
-
-        var name = jsonObject.get("name").getAsString();
-        var localizedName = jsonObject.get("localizedName").getAsString();
-        var description = jsonObject.get("description").getAsString();
-
-        return new TokenLink(name, localizedName, description);
     }
 
 }

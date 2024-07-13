@@ -24,7 +24,7 @@ import java.util.Objects;
 @ConfigurationProperties("command.other.createbee")
 @Data
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor = @__(@Autowired))
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class CreateBeeCommand implements CommandListener {
 
     EggService eggService;

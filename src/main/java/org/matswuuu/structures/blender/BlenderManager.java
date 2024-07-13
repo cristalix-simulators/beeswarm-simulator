@@ -1,8 +1,6 @@
 package org.matswuuu.structures.blender;
 
-import com.google.inject.Inject;
-import com.google.inject.Singleton;
-import dev.matswuuu.util.AdvancedModTransfer;
+import dev.matswuuu.modtransfer.AdvancedModTransfer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;

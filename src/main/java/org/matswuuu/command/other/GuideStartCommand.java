@@ -18,7 +18,7 @@ import org.springframework.stereotype.Component;
 @ConfigurationProperties("command.other.guidestart")
 @Data
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor = @__(@Autowired))
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class GuideStartCommand implements CommandListener {
 
     GuideService guideService;

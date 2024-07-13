@@ -1,29 +1,27 @@
 package org.matswuuu.hive.bee.ability.beamstorm;
 
-import com.google.inject.Inject;
-import com.google.inject.Singleton;
-import dev.matswuuu.util.AdvancedModTransfer;
+import dev.matswuuu.scheduler.SchedulerService;
+import dev.matswuuu.modtransfer.AdvancedModTransfer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
-import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.matswuuu.BeeSwarmPlugin;
-import org.matswuuu.event.token.UserCollectTokenEvent;
+import org.matswuuu.event.user.token.UserCollectTokenEvent;
 import org.matswuuu.field.Field;
 import org.matswuuu.field.FieldService;
 import org.matswuuu.hive.bee.BeeService;
 import org.matswuuu.user.data.User;
 import org.matswuuu.user.UserService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 
-@Singleton
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor = @__(@Inject))
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class BeamStormManager implements Listener {
 
-    BeeSwarmPlugin beeSwarm;
+    SchedulerService schedulerService;
     UserService userService;
     FieldService fieldService;
     BeeService beeService;
@@ -32,7 +30,7 @@ public class BeamStormManager implements Listener {
     public void onPlayerCollectToken(UserCollectTokenEvent event) {
         if (!(event.getToken() instanceof BeamStorm)) return;
 
-        var user = event.getUser();
+        var user = event.getGamePlayer();
         var field = fieldService.getField(user);
         if (field == null) return;
 
@@ -40,7 +38,7 @@ public class BeamStormManager implements Listener {
         var gifted = beeService.getBee(user, "photon").isGifted();
 
         summonBeamStorm(user, field, amount, gifted);
-        Bukkit.getScheduler().scheduleSyncDelayedTask(beeSwarm, () ->
+        schedulerService.scheduleSyncDelayedTask(() ->
                 summonBeamStorm(user, field, amount, gifted), 15);
     }
 

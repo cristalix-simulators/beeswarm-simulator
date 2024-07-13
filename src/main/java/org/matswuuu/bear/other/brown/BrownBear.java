@@ -13,7 +13,7 @@ import java.util.stream.Collectors;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public final class BrownBear extends AbstractBear {
+public class BrownBear extends AbstractBear {
 
     Map<Integer, Pair<String, Integer>> rewards;
     List<BrownBearPattern> patterns;

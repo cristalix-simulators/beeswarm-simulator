@@ -1,12 +1,11 @@
 package org.matswuuu.user;
 
-import com.google.inject.Inject;
 import com.google.inject.Singleton;
-import dev.matswuuu.util.AdvancedModTransfer;
+import dev.matswuuu.scheduler.Scheduler;
+import dev.matswuuu.modtransfer.AdvancedModTransfer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
 import org.bukkit.Statistic;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
@@ -15,19 +14,24 @@ import org.matswuuu.quest.data.QuestRequirement;
 import org.matswuuu.user.data.Stats;
 import org.matswuuu.user.data.User;
 import org.matswuuu.user.mongo.UserDataService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 
 import java.util.Map;
 
-@Singleton
+@Scheduler(period = 30)
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor = @__(@Inject))
-public final class UserStatsUpdater extends BukkitRunnable {
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
+public class UserStatsUpdater implements Runnable {
 
     UserDataService userDataService;
     UserService userService;
 
     private void addPotion(User user, Stats buff, PotionEffectType type) {
         var player = user.getPlayer();
+        if (player == null) return;
+
         player.removePotionEffect(type);
 
         var value = user.getStats().get(buff).intValue();
@@ -39,9 +43,11 @@ public final class UserStatsUpdater extends BukkitRunnable {
     }
 
     private void updatePlayTime(User user) {
+        var player = user.getPlayer();
+        if (player == null) return;
+
         user.setSecondsPlayed(user.getSecondsPlayed() + 1);
 
-        var player = user.getPlayer();
         var ticksPlayed = player.getStatistic(Statistic.PLAY_ONE_TICK);
         if (ticksPlayed / 20 / 60 / 60 >= 1) {
             player.setStatistic(Statistic.PLAY_ONE_TICK, 0);

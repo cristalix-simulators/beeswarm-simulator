@@ -16,7 +16,6 @@ public class Badge {
     BadgeType type;
     QuestRequirement requirement;
     String requirementValue;
-    long required;
     List<Long> requirementValues;
     Stats buff;
     List<Double> buffValues;

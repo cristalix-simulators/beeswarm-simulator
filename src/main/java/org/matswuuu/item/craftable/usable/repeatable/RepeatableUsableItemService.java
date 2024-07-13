@@ -1,19 +1,18 @@
 package org.matswuuu.item.craftable.usable.repeatable;
 
+import dev.matswuuu.event.gameplayer.GamePlayerQuitEvent;
 import dev.matswuuu.listener.message.MessageHandler;
 import dev.matswuuu.listener.message.MessageListener;
-import dev.matswuuu.util.AdvancedModTransfer;
+import dev.matswuuu.modtransfer.AdvancedModTransfer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.scheduler.BukkitRunnable;
-import org.matswuuu.event.user.UserQuitEvent;
-import org.matswuuu.event.item.RepeatableUsableItemActivatesEvent;
+import org.matswuuu.event.user.item.usable.RepeatableUsableItemActivateEvent;
 import org.matswuuu.item.AbstractItem;
 import org.matswuuu.item.ItemService;
 import org.matswuuu.user.data.User;
@@ -26,7 +25,7 @@ import java.util.UUID;
 
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @__(@Autowired))
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class RepeatableUsableItemService extends BukkitRunnable implements Listener, MessageListener {
 
     Map<UUID, RepeatableUsableItem> active = new HashMap<>();
@@ -48,7 +47,7 @@ public class RepeatableUsableItemService extends BukkitRunnable implements Liste
                 return;
             }
 
-            new RepeatableUsableItemActivatesEvent(user, item).callEvent();
+            new RepeatableUsableItemActivateEvent(user, item).callEvent();
         }
     }
 
@@ -66,11 +65,9 @@ public class RepeatableUsableItemService extends BukkitRunnable implements Liste
     }
 
     @EventHandler
-    public void onUserQuit(UserQuitEvent event) {
-        var user = event.getUser();
-        var uuid = user.getId();
-
-        active.remove(uuid);
+    public void onUserQuit(GamePlayerQuitEvent<User> event) {
+        var user = event.getGamePlayer();
+        active.remove(user.getId());
     }
 
 }

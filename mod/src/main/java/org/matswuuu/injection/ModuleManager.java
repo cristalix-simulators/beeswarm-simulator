@@ -23,7 +23,6 @@ import org.matswuuu.hive.bee.ability.beamstorm.BeamStormManager;
 import org.matswuuu.hive.bee.ability.impale.ImpaleManager;
 import org.matswuuu.hive.bee.ability.tokenlink.TokenLinkManager;
 import org.matswuuu.hive.slot.SlotManager;
-import org.matswuuu.hud.ClickManager;
 import org.matswuuu.hud.HealthBarManager;
 import org.matswuuu.hud.overlay.HudManager;
 import org.matswuuu.hud.OverlayManager;
@@ -35,6 +34,7 @@ import org.matswuuu.hud.stats.StatsManager;
 import org.matswuuu.hud.world.WorldSelectionManager;
 import org.matswuuu.inventory.InventoryManager;
 import org.matswuuu.invoice.InvoiceManager;
+import org.matswuuu.mouse.MouseManager;
 import org.matswuuu.particle.field.FieldBoostManager;
 import org.matswuuu.particle.sprinkler.SprinklerManager;
 import org.matswuuu.quest.QuestManager;
@@ -43,6 +43,7 @@ import org.matswuuu.shop.singleshop.SingleShopManager;
 import org.matswuuu.structure.WorldsManager;
 import org.matswuuu.structure.blender.BlenderManager;
 import org.matswuuu.utils.notification.NotificationManager;
+import ru.cristalix.enginex.Enginex;
 
 import java.util.*;
 
@@ -101,7 +102,7 @@ public class ModuleManager {
                 new ShopManager(),
                 new EffectsManager(),
                 new PassiveAbilitiesManager(),
-                new ClickManager(),
+                new MouseManager(),
                 new FieldBoostManager(),
                 new BlenderManager(),
                 new OverlayManager(),

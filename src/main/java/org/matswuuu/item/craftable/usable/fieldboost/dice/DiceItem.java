@@ -11,7 +11,7 @@ import java.util.Map;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public final class DiceItem extends FieldBoostItem implements UsableItem  {
+public class DiceItem extends FieldBoostItem implements UsableItem  {
 
     int fieldAmount;
 

@@ -1,26 +1,21 @@
 package org.matswuuu.shop.base;
 
 import com.google.gson.JsonDeserializationContext;
-import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
-import com.google.inject.Inject;
-import com.google.inject.Singleton;
 import dev.matswuuu.listener.message.MessageHandler;
 import dev.matswuuu.listener.message.MessageListener;
-import dev.matswuuu.util.AdvancedModTransfer;
+import dev.matswuuu.modtransfer.AdvancedModTransfer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
-import lombok.val;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
+import org.bukkit.event.Listener;
 import org.bukkit.inventory.ItemFlag;
-import org.matswuuu.event.item.UserEquipShopItemEvent;
+import org.matswuuu.event.user.item.shopitem.UserEquipShopItemEvent;
 import org.matswuuu.guide.GuideService;
 import org.matswuuu.hive.bee.BeeService;
-import org.matswuuu.injection.GsonManager;
-import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.item.ItemService;
 import org.matswuuu.item.shopitem.AbstractShopItem;
@@ -29,41 +24,41 @@ import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.world.BeeSwarmWorldService;
 import org.matswuuu.user.data.User;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 
 import java.lang.reflect.Type;
 import java.util.*;
-import java.util.stream.Collectors;
 
+@Component
 @Slf4j
-@Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public final class BaseShopManager implements MessageListener, InitializableManager, JsonDeserializer<BaseShop> {
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
+public class BaseShopManager implements Listener, MessageListener {
 
     Map<String, BaseShop> shops = new HashMap<>();
-    GsonManager gsonManager;
     UserRepository userRepository;
     UserDataService userDataService;
     BeeSwarmWorldService beeSwarmWorldService;
     ItemService itemService;
     BeeService beeService;
     GuideService guideService;
-
-    @Override
-    public void initialize() {
-        List<BaseShop> gsonList = gsonManager.getGsonList("shop/shop.json", BaseShop.class);
-        for (var shop : gsonList) {
-            var shopName = shop.getName();
-            var items = itemService.getItems(AbstractShopItem.class).stream()
-                    .filter(i -> i.getShop().equals(shopName))
-                    .collect(Collectors.toList());
-
-            var baseShopItemsData = itemService.sortItems(items).stream()
-                    .map(AbstractShopItem::getBaseShopItemData).toList();
-            shop.getItems().addAll(baseShopItemsData);
-            shops.put(shopName, shop);
-        }
-    }
+//
+//    @Override
+//    public void initialize() {
+//        List<BaseShop> gsonList = gsonManager.getGsonList("shop/shop.json", BaseShop.class);
+//        for (var shop : gsonList) {
+//            var shopName = shop.getName();
+//            var items = itemService.getItems(AbstractShopItem.class).stream()
+//                    .filter(i -> i.getShop().equals(shopName))
+//                    .collect(Collectors.toList());
+//
+//            var baseShopItemsData = itemService.sortItems(items).stream()
+//                    .map(AbstractShopItem::getBaseShopItemData).toList();
+//            shop.getItems().addAll(baseShopItemsData);
+//            shops.put(shopName, shop);
+//        }
+//    }
 
     private void preOpen(BaseShop shop, Player player) {
         guideService.sendNextPath(player, 4);
@@ -158,27 +153,23 @@ public final class BaseShopManager implements MessageListener, InitializableMana
     }
 
     @MessageHandler(channel = "bss:shop_buy")
-    public void buy(Player player, AdvancedModTransfer data) {
+    public void buy(Player player, AdvancedModTransfer data) { // todo: move to event
         var user = userDataService.getUser(player);
-        var name = data.readString();
-        var shop = shops.get(name);
-        var index = data.readInt();
-        var baseShopData = shop.getItems().get(index);
-        var limit = baseShopData.limit();
+        var shop = shops.get(data.readString());
+        var baseShopData = shop.getItems().get(data.readInt());
         var price = baseShopData.price();
         var item = itemService.getItem(baseShopData.item());
         var itemName = item.getName();
-        var shopCost = baseShopData.shopCost();
-        var userItems = user.getItems();
         var userLimitedItemsPurchased = user.getLimitedItemsPurchased();
 
-        if (userLimitedItemsPurchased.containsKey(itemName) && item instanceof AbstractShopItem shopItem) {
+        if (userLimitedItemsPurchased.containsKey(itemName) &&
+                item instanceof AbstractShopItem shopItem) {
             new UserEquipShopItemEvent(user, shopItem).callEvent();
-
             MessageUtil.sendMessage(user, "beeswarm.shop.playerquipeditem");
             return;
         }
 
+        var limit = baseShopData.limit();
         if (userLimitedItemsPurchased.containsKey(itemName) &&
                 userLimitedItemsPurchased.get(itemName) == limit) {
             MessageUtil.sendMessage(user, "beeswarm.shop.limit");
@@ -190,6 +181,8 @@ public final class BaseShopManager implements MessageListener, InitializableMana
             return;
         }
 
+        var shopCost = baseShopData.shopCost();
+        var userItems = user.getItems();
         for (var entry : shopCost.entrySet()) {
             var i = itemService.getItem(entry.getKey());
             var amount = entry.getValue();
@@ -200,17 +193,13 @@ public final class BaseShopManager implements MessageListener, InitializableMana
             }
         }
 
-        if (limit != -1)
-            userLimitedItemsPurchased.merge(itemName, 1, Integer::sum);
-
-        MessageUtil.sendMessage(user, "beeswarm.singleshop.success");
+        if (limit != -1) userLimitedItemsPurchased.merge(itemName, 1, Integer::sum);
 
         user.setHoney(user.getHoney() - price);
-        for (var e : shopCost.entrySet())
-            userRepository.changeItemAmount(user, itemService.getItem(e.getKey()), e.getValue());
-
+        userRepository.changeItemAmount(user, shopCost);
         userRepository.changeItemAmount(user, item, 1);
 
+        MessageUtil.sendMessage(user, "beeswarm.singleshop.success");
         log.info("{}({}) bought {}",
                 user.getPlayer().getName(), user.getId(), item.getName());
 
@@ -218,7 +207,6 @@ public final class BaseShopManager implements MessageListener, InitializableMana
             new UserEquipShopItemEvent(user, shopItem).callEvent();
     }
 
-    @Override
     public BaseShop deserialize(JsonElement json, Type type,
                                 JsonDeserializationContext context) {
 //        var jsonObject = json.getAsJsonObject();

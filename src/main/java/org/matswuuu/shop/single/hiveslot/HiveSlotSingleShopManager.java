@@ -1,50 +1,46 @@
 package org.matswuuu.shop.single.hiveslot;
 
 import com.google.gson.JsonDeserializationContext;
-import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
-import com.google.inject.Inject;
-import com.google.inject.Singleton;
-import dev.matswuuu.util.AdvancedModTransfer;
+import dev.matswuuu.modtransfer.AdvancedModTransfer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.event.EventHandler;
-import org.matswuuu.event.shop.single.UserBuySingleItemEvent;
-import org.matswuuu.event.shop.single.UserLoadSingleShopEvent;
-import org.matswuuu.event.shop.single.UserUpdateSingleShopEvent;
-import org.matswuuu.injection.GsonManager;
-import org.matswuuu.injection.InitializableManager;
+import org.bukkit.event.Listener;
+import org.matswuuu.event.user.shop.single.UserBuySingleItemEvent;
+import org.matswuuu.event.user.shop.single.UserLoadSingleShopEvent;
+import org.matswuuu.event.user.shop.single.UserUpdateSingleShopEvent;
 import org.matswuuu.hive.slot.SlotService;
 import org.matswuuu.shop.single.SingleShopManager;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.world.BeeSwarmWorldService;
 import org.matswuuu.user.data.User;
-import org.matswuuu.utils.GsonUtility;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 
 import java.lang.reflect.Type;
 import java.util.HashMap;
 import java.util.List;
 
-@Singleton
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public final class HiveSlotSingleShopManager implements InitializableManager, JsonDeserializer<HiveSlotSingleShop> {
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
+public class HiveSlotSingleShopManager implements Listener {
 
-    GsonManager gsonManager;
     BeeSwarmWorldService beeSwarmWorldService;
     UserRepository userRepository;
     SingleShopManager singleShopManager;
     SlotService slotService;
-
-    @Override
-    public void initialize() {
-        var jsonObject = GsonUtility.readJsonObject("shop/singleShop.json");
-        var json = jsonObject.get("other").getAsJsonObject().get("hiveslotshop");
-
-        singleShopManager.addShop(gsonManager.getGson(json, HiveSlotSingleShop.class));
-    }
+//
+//    @Override
+//    public void initialize() {
+//        var jsonObject = GsonUtility.readJsonObject("shop/singleShop.json");
+//        var json = jsonObject.get("other").getAsJsonObject().get("hiveslotshop");
+//
+//        singleShopManager.addShop(gsonManager.getGson(json, HiveSlotSingleShop.class));
+//    }
 
     private long getPrice(User user, HiveSlotSingleShop shop) {
         var index = user.getBees().size() - 25;
@@ -57,7 +53,7 @@ public final class HiveSlotSingleShopManager implements InitializableManager, Js
     public void onUserLoadSingleShop(UserLoadSingleShopEvent event) {
         if (!(event.getShop() instanceof HiveSlotSingleShop shop)) return;
 
-        var user = event.getUser();
+        var user = event.getGamePlayer();
 
         new AdvancedModTransfer()
                 .writeString(shop.getName())
@@ -73,7 +69,7 @@ public final class HiveSlotSingleShopManager implements InitializableManager, Js
     public void onUserUpdateSingleShop(UserUpdateSingleShopEvent event) {
         if (!(event.getShop() instanceof HiveSlotSingleShop shop)) return;
 
-        var user = event.getUser();
+        var user = event.getGamePlayer();
 
         new AdvancedModTransfer()
                 .writeString(shop.getName())
@@ -85,7 +81,7 @@ public final class HiveSlotSingleShopManager implements InitializableManager, Js
     public void onUserBuySingleItem(UserBuySingleItemEvent event) {
         if (!(event.getShop() instanceof HiveSlotSingleShop shop)) return;
 
-        var user = event.getUser();
+        var user = event.getGamePlayer();
         var bees = user.getBees();
         var amount = bees.size();
         var index = amount - 25;
@@ -106,7 +102,6 @@ public final class HiveSlotSingleShopManager implements InitializableManager, Js
         slotService.getSlotData(user, index).send("bss:create_slot", user);
     }
 
-    @Override
     public HiveSlotSingleShop deserialize(JsonElement json, Type type,
                                           JsonDeserializationContext context) {
 //        var jsonObject = json.getAsJsonObject();

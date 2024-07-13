@@ -13,7 +13,7 @@ import java.util.Map;
 @JsonCache(files = "bomb")
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public final class Bomb extends AbstractBoostAbility {
+public class Bomb extends AbstractBoostAbility {
 
     int pollenAmount;
     int pollenBlocks;

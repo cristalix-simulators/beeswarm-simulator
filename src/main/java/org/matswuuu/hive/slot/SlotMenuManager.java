@@ -1,15 +1,16 @@
 package org.matswuuu.hive.slot;
 
 import dev.matswuuu.listener.message.MessageHandler;
-import dev.matswuuu.util.AdvancedModTransfer;
+import dev.matswuuu.modtransfer.AdvancedModTransfer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.entity.Player;
-import org.matswuuu.event.hive.PlayerUseSlotItemEvent;
+import org.matswuuu.event.user.hive.UserUseSlotItemEvent;
 import org.matswuuu.guide.GuideService;
 import org.matswuuu.item.ItemService;
 import org.matswuuu.user.data.User;
+import org.matswuuu.user.mongo.UserDataService;
 import org.matswuuu.utils.Utils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -21,6 +22,7 @@ import java.util.TreeMap;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class SlotMenuManager {
 
+    UserDataService userDataService;
     ItemService itemService;
     GuideService guideService;
     TreeMap<Long, Integer> bondPerLevel;
@@ -52,11 +54,12 @@ public class SlotMenuManager {
 
     @MessageHandler(channel = "bss:slot_item_use")
     public void useItem(Player player, AdvancedModTransfer data) {
+        var user = userDataService.getUser(player);
         var index = data.readInt();
         var item = itemService.getItem(data.readString());
         var amount = data.readInt();
 
-        new PlayerUseSlotItemEvent(player, index, item, amount, data).callEvent();
+        new UserUseSlotItemEvent(user, index, item, amount, data).callEvent();
 
         guideService.sendNextPath(player, 1);
     }

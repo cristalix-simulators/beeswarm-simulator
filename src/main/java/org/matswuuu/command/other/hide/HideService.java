@@ -1,16 +1,16 @@
 package org.matswuuu.command.other.hide;
 
+import dev.matswuuu.event.gameplayer.GamePlayerInitializeEvent;
+import dev.matswuuu.event.gameplayer.GamePlayerQuitEvent;
 import dev.matswuuu.plugin.AbstractSpringPlugin;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.matswuuu.event.user.UserJoinEvent;
-import org.matswuuu.event.user.UserQuitEvent;
+import org.matswuuu.user.data.User;
 import org.matswuuu.user.mongo.UserDataService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -22,7 +22,7 @@ import java.util.UUID;
 
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor = @__(@Autowired))
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class HideService implements Listener {
 
     Map<UUID, Boolean> states = new HashMap<>();
@@ -48,17 +48,15 @@ public class HideService implements Listener {
     }
 
     @EventHandler
-    public void onUserJoin(UserJoinEvent event) {
+    public void onUserJoin(GamePlayerInitializeEvent<User> event) {
         for (var e : states.entrySet())
             hide(Bukkit.getPlayer(e.getKey()), e.getValue());
     }
 
     @EventHandler
-    public void onUserQuit(UserQuitEvent event) {
-        var user = event.getUser();
-        var uuid = user.getId();
-
-        states.remove(uuid);
+    public void onUserQuit(GamePlayerQuitEvent<User> event) {
+        var user = event.getGamePlayer();
+        states.remove(user.getId());
     }
 
 }

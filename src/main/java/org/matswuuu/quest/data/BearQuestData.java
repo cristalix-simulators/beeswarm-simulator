@@ -2,7 +2,6 @@ package org.matswuuu.quest.data;
 
 import lombok.*;
 import lombok.experimental.FieldDefaults;
-import lombok.experimental.NonFinal;
 import org.matswuuu.bear.BearQuest;
 
 import java.util.HashMap;

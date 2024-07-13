@@ -1,31 +1,30 @@
 package org.matswuuu.mob.firefly;
 
-import com.google.inject.Inject;
-import com.google.inject.Singleton;
-import dev.matswuuu.util.AdvancedModTransfer;
+import dev.matswuuu.modtransfer.AdvancedModTransfer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
-import lombok.val;
 import org.bukkit.event.EventHandler;
-import org.matswuuu.injection.InitializableManager;
+import org.bukkit.event.Listener;
 import org.matswuuu.event.DayTimeChangeEvent;
-import org.matswuuu.event.mob.UserIntersectEntityBBEvent;
+import org.matswuuu.event.user.mob.UserIntersectEntityBBEvent;
 import org.matswuuu.field.Field;
 import org.matswuuu.field.FieldService;
 import org.matswuuu.item.ItemService;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.Utils;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 
 import java.util.*;
 
+@Component
 @Slf4j
-@Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE)
-@RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public class FireflyManager implements InitializableManager {
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
+public class FireflyManager implements Listener {
 
     final Set<UUID> fireflies = new HashSet<>();
     final UserRepository userRepository;
@@ -37,7 +36,6 @@ public class FireflyManager implements InitializableManager {
     Map<String, Integer> itemReward;
     Field currentField;
 
-    @Override
     public void initialize() {
         var jsonObject = GsonUtility.readJsonObject("challenge/firefly.json");
         amount = jsonObject.get("amount").getAsInt();
@@ -81,7 +79,7 @@ public class FireflyManager implements InitializableManager {
         var uuid = event.getMobUuid();
         if (!fireflies.contains(uuid)) return;
 
-        var user = event.getUser();
+        var user = event.getGamePlayer();
         var random = new Random();
         var itemEntry = new ArrayList<>(itemReward.entrySet())
                 .get(random.nextInt(itemReward.size()));

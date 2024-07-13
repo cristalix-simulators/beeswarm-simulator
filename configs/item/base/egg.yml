@@ -1,19 +1,21 @@
 item:
   base:
-    eggList:
-      - name: basic_egg
-        localizedName: beeswarm.item.egg.basic.localizedname
-        description: beeswarm.item.egg.basic.description
-        rarity: COMMON
-      - name: silver_egg
-        localizedName: beeswarm.item.egg.silver.localizedname
-        description: beeswarm.item.egg.silver.description
-        rarity: RARE
-      - name: gold_egg
-        localizedName: beeswarm.item.egg.gold.localizedname
-        description: beeswarm.item.egg.gold.description
-        rarity: EPIC
-      - name: diamond_egg
-        localizedName: beeswarm.item.egg.diamond.localizedname
-        description: beeswarm.item.egg.diamond.description
-        rarity: LEGENDARY
+    egg:
+      class: org.matswuuu.item.base.egg.Egg
+      list:
+        - name: basic_egg
+          localizedName: beeswarm.item.egg.basic.localizedname
+          description: beeswarm.item.egg.basic.description
+          rarity: COMMON
+        - name: silver_egg
+          localizedName: beeswarm.item.egg.silver.localizedname
+          description: beeswarm.item.egg.silver.description
+          rarity: RARE
+        - name: gold_egg
+          localizedName: beeswarm.item.egg.gold.localizedname
+          description: beeswarm.item.egg.gold.description
+          rarity: EPIC
+        - name: diamond_egg
+          localizedName: beeswarm.item.egg.diamond.localizedname
+          description: beeswarm.item.egg.diamond.description
+          rarity: LEGENDARY

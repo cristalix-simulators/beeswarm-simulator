@@ -5,7 +5,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.matswuuu.event.hive.PlayerUseSlotItemEvent;
+import org.matswuuu.event.user.hive.UserUseSlotItemEvent;
 import org.matswuuu.item.base.egg.Egg;
 import org.matswuuu.item.base.egg.EggService;
 import org.matswuuu.user.UserRepository;
@@ -18,15 +18,14 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class PlayerUseEggListener implements Listener {
 
-    UserDataService userDataService;
     UserRepository userRepository;
     EggService eggService;
 
     @EventHandler
-    public void onPlayerUseSlotItem(PlayerUseSlotItemEvent event) {
+    public void onPlayerUseSlotItem(UserUseSlotItemEvent event) {
         if (!(event.getItem() instanceof Egg egg)) return;
 
-        var user = userDataService.getUser(event.getPlayer());
+        var user = event.getGamePlayer();
         var index = event.getIndex();
         var bee = user.getBees().get(index);
 

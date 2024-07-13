@@ -1,53 +1,49 @@
 package org.matswuuu.shop.single.amulet.star;
 
 import com.google.gson.JsonDeserializationContext;
-import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
-import com.google.inject.Inject;
-import com.google.inject.Singleton;
-import dev.matswuuu.util.AdvancedModTransfer;
+import dev.matswuuu.modtransfer.AdvancedModTransfer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.event.EventHandler;
-import org.matswuuu.event.shop.single.UserBuySingleItemEvent;
-import org.matswuuu.event.shop.single.UserLoadSingleShopEvent;
-import org.matswuuu.event.shop.single.UserUpdateSingleShopEvent;
-import org.matswuuu.injection.GsonManager;
-import org.matswuuu.injection.InitializableManager;
+import org.bukkit.event.Listener;
+import org.matswuuu.event.user.shop.single.UserBuySingleItemEvent;
+import org.matswuuu.event.user.shop.single.UserLoadSingleShopEvent;
+import org.matswuuu.event.user.shop.single.UserUpdateSingleShopEvent;
 import org.matswuuu.item.amulet.AmuletService;
 import org.matswuuu.shop.single.SingleShopManager;
-import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.world.BeeSwarmWorldService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 
 import java.lang.reflect.Type;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Objects;
 
-@Singleton
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public class StarAmuletBaseShopManager implements InitializableManager, JsonDeserializer<StarAmuletSingleShop> {
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
+public class StarAmuletBaseShopManager implements Listener {
 
-    GsonManager gsonManager;
     BeeSwarmWorldService beeSwarmWorldService;
     SingleShopManager singleShopManager;
     AmuletService amuletService;
 
-    @Override
-    public void initialize() {
-        var jsonObject = GsonUtility.readJsonObject("shop/singleShop.json");
-        for (var j : jsonObject.get("other").getAsJsonObject().get("staramulet").getAsJsonArray())
-            singleShopManager.addShop(gsonManager.getGson(j, StarAmuletSingleShop.class));
-    }
+//    @Override
+//    public void initialize() {
+//        var jsonObject = GsonUtility.readJsonObject("shop/singleShop.json");
+//        for (var j : jsonObject.get("other").getAsJsonObject().get("staramulet").getAsJsonArray())
+//            singleShopManager.addShop(gsonManager.getGson(j, StarAmuletSingleShop.class));
+//    }
 
     @EventHandler
     public void onUserLoadSingleShop(UserLoadSingleShopEvent event) {
         if (!(event.getShop() instanceof StarAmuletSingleShop shop)) return;
 
-        var user = event.getUser();
+        var user = event.getGamePlayer();
 
         new AdvancedModTransfer()
                 .writeString(shop.getName())
@@ -63,7 +59,7 @@ public class StarAmuletBaseShopManager implements InitializableManager, JsonDese
     public void onUserUpdateSingleShop(UserUpdateSingleShopEvent event) {
         if (!(event.getShop() instanceof StarAmuletSingleShop shop)) return;
 
-        var user = event.getUser();
+        var user = event.getGamePlayer();
 
         new AdvancedModTransfer()
                 .writeString(shop.getName())
@@ -75,7 +71,7 @@ public class StarAmuletBaseShopManager implements InitializableManager, JsonDese
     public void onUserBuyShopItem(UserBuySingleItemEvent event) {
         if (!(event.getShop() instanceof StarAmuletSingleShop shop)) return;
 
-        var user = event.getUser();
+        var user = event.getGamePlayer();
         var userHoney = user.getHoney();
         var honeyCost = shop.getHoneyCost();
 
@@ -99,7 +95,6 @@ public class StarAmuletBaseShopManager implements InitializableManager, JsonDese
         user.setHoney(userHoney - honeyCost);
     }
 
-    @Override
     public StarAmuletSingleShop deserialize(JsonElement json, Type type,
                                             JsonDeserializationContext context) {
 //        var jsonObject = json.getAsJsonObject();

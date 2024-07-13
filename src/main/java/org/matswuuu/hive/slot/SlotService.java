@@ -1,9 +1,8 @@
 package org.matswuuu.hive.slot;
 
-import com.google.inject.Inject;
 import dev.matswuuu.game.world.GameWorldService;
 import dev.matswuuu.listener.message.MessageListener;
-import dev.matswuuu.util.AdvancedModTransfer;
+import dev.matswuuu.modtransfer.AdvancedModTransfer;
 import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -20,7 +19,6 @@ import org.matswuuu.user.mongo.UserDataService;
 import org.matswuuu.user.data.User;
 import org.matswuuu.utils.Utils;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
@@ -67,19 +65,6 @@ public class SlotService implements Listener, MessageListener {
     public AdvancedModTransfer getSlotData(User user, int index) {
         var bees = user.getBees();
         return getSlotData(bees.size() <= index ? null : bees.get(index), index);
-    }
-
-    @EventHandler
-    public void onPlayerJoin(PlayerJoinEvent event) {
-        var user = userDataService.getUser(event.getPlayer());
-
-        var outData = new AdvancedModTransfer();
-        for (int i = 0; i < 25; i++) {
-            var slotData = getSlotData(user, i);
-            outData.writeData(slotData);
-        }
-
-        outData.send("bss:create_slots", user);
     }
 
     @EventHandler

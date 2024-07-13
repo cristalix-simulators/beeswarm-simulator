@@ -2,7 +2,7 @@ package org.matswuuu.badge;
 
 import dev.matswuuu.listener.message.MessageHandler;
 import dev.matswuuu.listener.message.MessageListener;
-import dev.matswuuu.util.AdvancedModTransfer;
+import dev.matswuuu.modtransfer.AdvancedModTransfer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -25,7 +25,7 @@ import java.util.*;
 @Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public final class BadgeService implements MessageListener {
+public class BadgeService implements MessageListener {
 
     UserRepository userRepository;
     UserDataService userDataService;
@@ -35,25 +35,11 @@ public final class BadgeService implements MessageListener {
         return badges.get(name);
     }
 
-    private BadgeData createBadge(String name, BadgeType type) {
-        var badgeData = new BadgeData(name, type);
-        updateBadgeState(badgeData);
-        return badgeData;
-    }
-
-    public Map<String, BadgeData> createBadges() {
-        var map = new HashMap<String, BadgeData>();
-        for (var badge : badges.values()) {
-            var name = badge.getName();
-            map.put(name, createBadge(name, BadgeType.CADET));
-        }
-
-        return map;
-    }
-
     private void updateBadgeState(BadgeData badgeData) {
         var badge = badges.get(badgeData.getName());
-        if (badgeData.getCompleted() >= badge.getRequired())
+        var index = badgeData.getType().ordinal();
+        var required = badge.getRequirementValues().get(index);
+        if (badgeData.getCompleted() >= required)
             badgeData.setState(QuestState.COMPLETED);
     }
 
@@ -66,7 +52,7 @@ public final class BadgeService implements MessageListener {
         }
 
         var nextType = BadgeType.VALUES[currentOrdinal + 1];
-        return createBadge(badgeData.getName(), nextType);
+        return new BadgeData(badgeData.getName(), nextType);
     }
 
     @MessageHandler(channel = "bss:reward_badge")
@@ -98,7 +84,8 @@ public final class BadgeService implements MessageListener {
     public void completeBadges(User user, QuestRequirement requirement, Map<String, Long> map) {
         for (var badgeData : user.getBadges().values()) {
             var badge = badges.get(badgeData.getName());
-            if (badge.getRequirement() != requirement) continue;
+            if (badge.getRequirement() != requirement ||
+                    badgeData.getState() == QuestState.FINISHED) continue;
 
             for (var e : map.entrySet()) {
                 if (e.getKey().equals(badge.getRequirementValue())) {

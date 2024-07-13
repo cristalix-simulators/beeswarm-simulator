@@ -13,7 +13,7 @@ import java.util.stream.Collectors;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public final class BoostItem extends DurationalItem implements Effect, UsableItem {
+public class BoostItem extends DurationalItem implements Effect, UsableItem {
 
     String effectName;
     Map<Stats, Double> buffs;

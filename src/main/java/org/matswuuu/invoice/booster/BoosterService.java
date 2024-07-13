@@ -1,13 +1,13 @@
 package org.matswuuu.invoice.booster;
 
+import dev.matswuuu.event.gameplayer.GamePlayerInitializeEvent;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.matswuuu.event.invoice.UserDonateEvent;
-import org.matswuuu.event.user.UserJoinEvent;
+import org.matswuuu.event.user.invoice.UserDonateEvent;
 import org.matswuuu.user.data.User;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.user.mongo.UserDataService;
@@ -27,7 +27,7 @@ import java.util.concurrent.TimeUnit;
 
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor = @__(@Autowired))
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class BoosterService implements Listener {
 
     UserRepository userRepository;
@@ -38,7 +38,7 @@ public class BoosterService implements Listener {
     public void onUserDonate(UserDonateEvent event) {
         if (event.getCategory() != TransactionCategory.BOOSTER) return;
 
-        var user = event.getUser();
+        var user = event.getGamePlayer();
         var boosterData = boosters.get(event.getName());
 
         for (int i = 0; i < event.getAmount(); i++)
@@ -46,8 +46,8 @@ public class BoosterService implements Listener {
     }
 
     @EventHandler
-    public void onUserJoin(UserJoinEvent event) {
-        var user = event.getUser();
+    public void onUserJoin(GamePlayerInitializeEvent<User> event) {
+        var user = event.getGamePlayer();
         var player = user.getPlayer();
 
         for (var boosterData : boosters.values()) {

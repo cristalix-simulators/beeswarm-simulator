@@ -1,41 +1,36 @@
 package org.matswuuu.mob.enemymob.areamob;
 
 import com.google.gson.JsonDeserializationContext;
-import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import com.google.inject.Inject;
-import com.google.inject.Singleton;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
-import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.field.FieldService;
 import org.matswuuu.mob.enemymob.EnemyMob;
 import org.matswuuu.mob.enemymob.EnemyMobManager;
 import org.matswuuu.utils.GsonUtility;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 import ru.cristalix.core.GlobalSerializers;
 
 import java.lang.reflect.Type;
 import java.util.*;
 
-@Singleton
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public final class FieldMobManager implements InitializableManager, MobDeserializer, JsonDeserializer<FieldMob> {
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
+public class FieldMobManager {
 
     Set<JsonObject> mobTypes = new HashSet<>();
     FieldService fieldService;
     EnemyMobManager enemyMobManager;
 
-    @Override
     public void initialize() {
         for (var j : GsonUtility.getGsonArray("mob/enemymob/fieldMob.json"))
             mobTypes.add(j.getAsJsonObject());
     }
 
-    @Override
     public Map<UUID, EnemyMob> deserializeMobs() {
         var mobs = new HashMap<UUID, EnemyMob>();
         for (var j : mobTypes) {
@@ -46,7 +41,6 @@ public final class FieldMobManager implements InitializableManager, MobDeseriali
         return mobs;
     }
 
-    @Override
     public FieldMob deserialize(JsonElement json, Type type,
                                  JsonDeserializationContext context) {
 //        var jsonObject = json.getAsJsonObject();

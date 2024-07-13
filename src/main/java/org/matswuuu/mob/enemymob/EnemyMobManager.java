@@ -1,28 +1,23 @@
 package org.matswuuu.mob.enemymob;
 
 import com.google.gson.*;
-import com.google.inject.Inject;
-import com.google.inject.Singleton;
 import dev.matswuuu.listener.message.MessageHandler;
 import dev.matswuuu.listener.message.MessageListener;
-import dev.matswuuu.util.AdvancedModTransfer;
+import dev.matswuuu.modtransfer.AdvancedModTransfer;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.extern.slf4j.Slf4j;
-import lombok.val;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageEvent;
-import org.matswuuu.event.mob.UserDefeatEnemyMobEvent;
-import org.matswuuu.injection.GsonManager;
-import org.matswuuu.injection.GuiceInjector;
-import org.matswuuu.injection.InitializableManager;
-import org.matswuuu.event.mob.EnemyMobAttackUserEvent;
-import org.matswuuu.event.mob.EnemyMobKillUserEvent;
+import org.matswuuu.event.user.mob.UserDefeatEnemyMobEvent;
+import org.matswuuu.event.user.mob.EnemyMobAttackUserEvent;
+import org.matswuuu.event.user.mob.EnemyMobKillUserEvent;
 import org.matswuuu.field.FieldService;
 import org.matswuuu.item.ItemService;
 import org.matswuuu.mob.enemymob.areamob.event.EventMob;
@@ -32,21 +27,19 @@ import org.matswuuu.user.mongo.UserDataService;
 import org.matswuuu.utils.ProbabilityMap;
 import org.matswuuu.world.BeeSwarmWorldService;
 import org.matswuuu.user.data.User;
-import ru.cristalix.core.GlobalSerializers;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 
-import java.lang.reflect.Type;
 import java.util.*;
 
+@Component
 @Slf4j
-@Singleton
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public class EnemyMobManager implements MessageListener, InitializableManager, JsonSerializer<EnemyMob>, JsonDeserializer<EnemyMob> {
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
+public class EnemyMobManager implements Listener, MessageListener {
 
     Map<UUID, EventMob> eventMobs = new HashMap<>();
-    GuiceInjector guiceInjector;
-    GsonManager gsonManager;
     BeeSwarmWorldService beeSwarmWorldService;
     UserRepository userRepository;
     UserDataService userDataService;
@@ -56,24 +49,24 @@ public class EnemyMobManager implements MessageListener, InitializableManager, J
     @NonFinal
     Set<MobDeserializer> mobDeserializers;
 
-    @Override
-    public void initialize() {
-        mobDeserializers = guiceInjector.getInstances(MobDeserializer.class);
-    }
-
-    public String getMobLocalizedName(String name) {
-        for (var pair : gsonManager.getJsonCache().entrySet()) {
-            var key = pair.getKey();
-            key = key.substring(0, key.length() - 2);
-
-            if (key.equals(name)) {
-                var jsonObject = pair.getValue().getFirst();
-                return jsonObject.get("localizedName").getAsString();
-            }
-        }
-
-        return null;
-    }
+//    @Override
+//    public void initialize() {
+//        mobDeserializers = guiceInjector.getInstances(MobDeserializer.class);
+//    }
+//
+//    public String getMobLocalizedName(String name) {
+//        for (var pair : gsonManager.getJsonCache().entrySet()) {
+//            var key = pair.getKey();
+//            key = key.substring(0, key.length() - 2);
+//
+//            if (key.equals(name)) {
+//                var jsonObject = pair.getValue().getFirst();
+//                return jsonObject.get("localizedName").getAsString();
+//            }
+//        }
+//
+//        return null;
+//    }
 
     public EventMob getEventMob(UUID uuid) {
         return eventMobs.get(uuid);
@@ -128,7 +121,7 @@ public class EnemyMobManager implements MessageListener, InitializableManager, J
 
     @EventHandler
     public void onUserDefeatEnemyMob(UserDefeatEnemyMobEvent event) {
-        var user = event.getUser();
+        var user = event.getGamePlayer();
         var mob = event.getMob();
 
         log.info("{}({}) killed {}",
@@ -175,31 +168,31 @@ public class EnemyMobManager implements MessageListener, InitializableManager, J
         return itemRewardBuilder.build();
     }
 
-    @Override
-    public JsonObject serialize(EnemyMob mob, Type type,
-                                JsonSerializationContext context) {
-        var jsonObject = new JsonObject();
-
-        jsonObject.addProperty("name", mob.getName());
-        jsonObject.addProperty("timeCreated", mob.getTimeCreated());
-        if (mob.isSaveHealth()) jsonObject.addProperty("health", mob.getHealth());
-
-        return jsonObject;
-    }
-
-    @Override
-    public EnemyMob deserialize(JsonElement json, Type type,
-                                JsonDeserializationContext context) {
-        var jsonObject = json.getAsJsonObject();
-
-        var name = jsonObject.get("name").getAsString();
-        var pair = gsonManager.getCacheJson(name);
-        var mob = (EnemyMob) GlobalSerializers.fromJson(pair.getFirst(), pair.getSecond());
-
-        mob.setTimeCreated(jsonObject.get("timeCreated").getAsLong());
-        if (jsonObject.has("health")) mob.setHealth(jsonObject.get("health").getAsInt());
-
-        return mob;
-    }
+//    @Override
+//    public JsonObject serialize(EnemyMob mob, Type type,
+//                                JsonSerializationContext context) {
+//        var jsonObject = new JsonObject();
+//
+//        jsonObject.addProperty("name", mob.getName());
+//        jsonObject.addProperty("timeCreated", mob.getTimeCreated());
+//        if (mob.isSaveHealth()) jsonObject.addProperty("health", mob.getHealth());
+//
+//        return jsonObject;
+//    }
+//
+//    @Override
+//    public EnemyMob deserialize(JsonElement json, Type type,
+//                                JsonDeserializationContext context) {
+//        var jsonObject = json.getAsJsonObject();
+//
+//        var name = jsonObject.get("name").getAsString();
+//        var pair = gsonManager.getCacheJson(name);
+//        var mob = (EnemyMob) GlobalSerializers.fromJson(pair.getFirst(), pair.getSecond());
+//
+//        mob.setTimeCreated(jsonObject.get("timeCreated").getAsLong());
+//        if (jsonObject.has("health")) mob.setHealth(jsonObject.get("health").getAsInt());
+//
+//        return mob;
+//    }
 
 }

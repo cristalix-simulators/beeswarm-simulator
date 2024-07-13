@@ -3,17 +3,18 @@ package org.matswuuu.item;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
 
 @Service
 @Slf4j
-@Data
-@FieldDefaults(level = AccessLevel.PRIVATE)
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class ItemService {
 
-    List<? extends AbstractItem> itemList;
+    List<AbstractItem> itemList;
 
     public AbstractItem getItem(String name) {
         return itemList.stream()
@@ -34,7 +35,7 @@ public class ItemService {
     }
 
     @SuppressWarnings("unchecked")
-    public <T> List<T> getItems(Class<T> clazz) {
+    public <T extends AbstractItem> List<T> getItems(Class<T> clazz) {
         return (List<T>) itemList.stream()
                 .filter(clazz::isInstance)
                 .toList();

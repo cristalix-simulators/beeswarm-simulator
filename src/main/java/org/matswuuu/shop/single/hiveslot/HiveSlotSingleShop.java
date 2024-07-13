@@ -9,7 +9,7 @@ import org.matswuuu.shop.single.AbstractSingleShop;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public final class HiveSlotSingleShop extends AbstractSingleShop {
+public class HiveSlotSingleShop extends AbstractSingleShop {
 
     ItemStack itemStack;
     long[] prices;

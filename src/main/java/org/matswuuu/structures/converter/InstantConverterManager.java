@@ -1,6 +1,5 @@
 package org.matswuuu.structures.converter;
 
-import com.google.inject.Inject;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;

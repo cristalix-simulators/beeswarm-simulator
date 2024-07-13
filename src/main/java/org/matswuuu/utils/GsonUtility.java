@@ -6,7 +6,6 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.reflect.TypeToken;
 import lombok.experimental.UtilityClass;
-import lombok.val;
 import org.apache.commons.io.IOUtils;
 import org.matswuuu.user.data.Stats;
 

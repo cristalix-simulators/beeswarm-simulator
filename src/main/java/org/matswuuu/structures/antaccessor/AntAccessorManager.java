@@ -1,8 +1,5 @@
 package org.matswuuu.structures.antaccessor;
 
-import com.google.inject.Inject;
-import com.google.inject.Singleton;
-import dev.matswuuu.game.world.GameWorld;
 import dev.matswuuu.game.world.GameWorldService;
 import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
@@ -14,7 +11,6 @@ import org.matswuuu.structures.StructureService;
 import org.matswuuu.user.data.User;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.MessageUtil;
-import org.matswuuu.world.BeeSwarmWorldService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 

@@ -1,69 +1,43 @@
 package org.matswuuu.hive.bee.ability.mark;
 
-import com.google.gson.JsonDeserializationContext;
-import com.google.gson.JsonDeserializer;
-import com.google.gson.JsonElement;
-import com.google.inject.Inject;
-import com.google.inject.Singleton;
+import dev.matswuuu.event.gameplayer.GamePlayerQuitEvent;
 import lombok.AccessLevel;
+import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
 import org.bukkit.event.EventHandler;
-import org.bukkit.scheduler.BukkitRunnable;
-import org.matswuuu.event.user.UserQuitEvent;
-import org.matswuuu.injection.Manager;
-import org.matswuuu.event.token.UserCollectTokenEvent;
+import org.bukkit.event.Listener;
+import org.matswuuu.event.user.token.UserCollectTokenEvent;
 import org.matswuuu.hive.bee.BeeService;
 import org.matswuuu.user.data.Stats;
 import org.matswuuu.user.UserRepository;
-import ru.cristalix.core.i18n.I18n;
+import org.matswuuu.user.data.User;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 import ru.cristalix.wada.Wada;
 import ru.cristalix.wada.module.zone.IQuadZone;
 import ru.cristalix.wada.module.zone.QuadZone;
 import ru.cristalix.wada.util.Color;
 
-import java.lang.reflect.Type;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
-@Singleton
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor = @__(@Inject))
-public final class MarkManager extends BukkitRunnable implements Manager, JsonDeserializer<Mark> {
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
+public class MarkManager implements Listener {
 
+    @Getter
     Map<UUID, Map<IQuadZone, Double>> active = new HashMap<>();
     UserRepository userRepository;
     BeeService beeService;
-
-    @Override
-    public void run() {
-        var zoneManager = Wada.get().getZoneManager();
-        var current = System.currentTimeMillis();
-
-        var iterator = active.entrySet().iterator();
-        while (iterator.hasNext()) {
-            var map = iterator.next().getValue();
-            var iterator1 = map.entrySet().iterator();
-
-            while (iterator1.hasNext()) {
-                var entry = iterator1.next();
-                if (entry.getValue() > current) continue;
-
-                iterator1.remove();
-                zoneManager.removeZone(entry.getKey());
-            }
-
-            if (map.isEmpty()) iterator.remove();
-        }
-    }
 
     @EventHandler
     public void onPlayerCollectToken(UserCollectTokenEvent event) {
         if (!(event.getToken() instanceof Mark mark)) return;
 
-        var user = event.getUser();
+        var user = event.getGamePlayer();
         var loc = event.getFlowerBlock().getBlock().getLocation().clone().add(0, 1, 0);
         var zone = QuadZone.builder()
                 .location(loc)
@@ -85,8 +59,8 @@ public final class MarkManager extends BukkitRunnable implements Manager, JsonDe
     }
 
     @EventHandler
-    public void onUserQuit(UserQuitEvent event) {
-        var user = event.getUser();
+    public void onUserQuit(GamePlayerQuitEvent<User> event) {
+        var user = event.getGamePlayer();
         var uuid = user.getId();
         if (!active.containsKey(uuid)) return;
 
@@ -95,19 +69,6 @@ public final class MarkManager extends BukkitRunnable implements Manager, JsonDe
             zoneManager.removeZone(k);
 
         active.remove(uuid);
-    }
-
-    @Override
-    public Mark deserialize(JsonElement json, Type type,
-                            JsonDeserializationContext context) {
-        var jsonObject = json.getAsJsonObject();
-
-        var name = jsonObject.get("name").getAsString();
-        var localizedName = jsonObject.get("localizedName").getAsString();
-        var description = I18n.of(jsonObject.get("description").getAsString(), "50%");
-        var duration = jsonObject.get("duration").getAsDouble();
-
-        return new Mark(name, localizedName, description, duration);
     }
 
 }

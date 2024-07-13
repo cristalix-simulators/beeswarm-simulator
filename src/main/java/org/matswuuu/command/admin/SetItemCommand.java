@@ -21,7 +21,7 @@ import org.springframework.stereotype.Component;
 @ConfigurationProperties("command.other.setitem")
 @Data
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor = @__(@Autowired))
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class SetItemCommand implements CommandListener {
 
     UserRepository userRepository;

@@ -1,29 +1,28 @@
 package org.matswuuu.mob.enemymob.areamob;
 
-import com.google.inject.Inject;
 import com.google.inject.Singleton;
-import dev.matswuuu.util.AdvancedModTransfer;
+import dev.matswuuu.event.gameplayer.GamePlayerQuitEvent;
+import dev.matswuuu.modtransfer.AdvancedModTransfer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
 import net.md_5.bungee.api.chat.BaseComponent;
 import net.md_5.bungee.api.chat.HoverEvent;
 import net.md_5.bungee.api.chat.TranslatableComponent;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerChangedWorldEvent;
-import org.matswuuu.event.mob.EnemyMobKillUserEvent;
-import org.matswuuu.event.mob.UserDefeatEnemyMobEvent;
-import org.matswuuu.event.mob.UserEnemyMobDespawnEvent;
-import org.matswuuu.event.mob.UserEnemyMobSpawnEvent;
-import org.matswuuu.event.user.UserQuitEvent;
-import org.matswuuu.injection.Manager;
+import org.matswuuu.event.user.mob.EnemyMobKillUserEvent;
+import org.matswuuu.event.user.mob.UserDefeatEnemyMobEvent;
+import org.matswuuu.event.user.mob.UserEnemyMobDespawnEvent;
+import org.matswuuu.event.user.mob.UserEnemyMobSpawnEvent;
 import org.matswuuu.item.ItemService;
 import org.matswuuu.mob.enemymob.EnemyMob;
 import org.matswuuu.mob.enemymob.EnemyMobManager;
 import org.matswuuu.user.data.User;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.Utils;
+import org.springframework.beans.factory.annotation.Autowired;
 import ru.cristalix.core.i18n.I18n;
 
 import java.util.ArrayList;
@@ -32,8 +31,8 @@ import java.util.Random;
 
 @Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor = @__(@Inject))
-public class AreaMobManager implements Manager {
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
+public class AreaMobManager implements Listener {
 
     UserRepository userRepository;
     ItemService itemService;
@@ -43,7 +42,7 @@ public class AreaMobManager implements Manager {
     public void onUserEnemyMobSpawn(UserEnemyMobSpawnEvent event) {
         if (!(event.getMob() instanceof AreaMob mob)) return;
 
-        var user = event.getUser();
+        var user = event.getGamePlayer();
         var x = event.getX();
         var y = event.getY();
         var z = event.getZ();
@@ -79,9 +78,8 @@ public class AreaMobManager implements Manager {
     }
 
     @EventHandler
-    private void onUserQuit(UserQuitEvent event) {
-        var user = event.getUser();
-        for (var mob : user.getTargetMobs())
+    private void onUserQuit(GamePlayerQuitEvent<User> event) {
+        for (var mob : event.getGamePlayer().getTargetMobs())
             if (mob instanceof AreaMob areaMob) areaMob.restore();
     }
 
@@ -102,7 +100,7 @@ public class AreaMobManager implements Manager {
         if (!(event.getMob() instanceof AreaMob areaMob)) return;
 
         areaMob.setAlive(false);
-        var user = event.getUser();
+        var user = event.getGamePlayer();
         userRepository.changeHoneyAmount(user, areaMob.getHoneyReward());
 
         var rewards = new HashSet<EnemyMob.ItemReward>();

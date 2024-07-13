@@ -1,11 +1,13 @@
 package org.matswuuu;
 
 import com.google.gson.JsonParser;
+import dev.xdark.clientapi.event.lifecycle.GameLoop;
 import gg.cristalix.particle.system.ParticleSystem;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import org.lwjgl.input.Mouse;
 import org.matswuuu.injection.ModuleManager;
 import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.TextureUtil;
@@ -37,10 +39,9 @@ public class BeeSwarmMod extends JavaMod {
         moduleManager.loadModules();
         moduleManager.initializeModules();
 
-//        AdvancedModTransfer.registerChannel("bss:guide", data ->
-//                guideEnabled = data.readBoolean());
-
-        new AdvancedModTransfer().send("bss:loaded");
+        new AdvancedModTransfer()
+                .writeString("bss")
+                .send("sprukkit:mod-loaded");
     }
 
     private void loadTextures() {

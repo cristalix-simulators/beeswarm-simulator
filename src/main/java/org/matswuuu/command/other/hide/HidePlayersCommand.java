@@ -18,7 +18,7 @@ import org.springframework.stereotype.Component;
 @ConfigurationProperties("command.other.hide")
 @Data
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor = @__(@Autowired))
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class HidePlayersCommand implements CommandListener {
 
     HideService hideService;

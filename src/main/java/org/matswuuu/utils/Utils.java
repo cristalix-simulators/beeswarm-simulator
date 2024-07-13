@@ -1,7 +1,6 @@
 package org.matswuuu.utils;
 
 import lombok.experimental.UtilityClass;
-import lombok.val;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.SkullType;

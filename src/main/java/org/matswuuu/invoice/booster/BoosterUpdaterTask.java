@@ -13,7 +13,7 @@ import java.util.Map;
 @Scheduler
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor = @__(@Autowired))
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class BoosterUpdaterTask implements Runnable {
 
     BoosterService boosterService;

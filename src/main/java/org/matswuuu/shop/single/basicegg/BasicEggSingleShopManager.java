@@ -1,53 +1,48 @@
 package org.matswuuu.shop.single.basicegg;
 
 import com.google.gson.JsonDeserializationContext;
-import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
-import com.google.inject.Inject;
-import com.google.inject.Singleton;
-import dev.matswuuu.util.AdvancedModTransfer;
+import dev.matswuuu.modtransfer.AdvancedModTransfer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
 import org.bukkit.event.EventHandler;
-import org.matswuuu.event.shop.single.UserBuySingleItemEvent;
-import org.matswuuu.event.shop.single.UserLoadSingleShopEvent;
-import org.matswuuu.event.shop.single.UserUpdateSingleShopEvent;
+import org.bukkit.event.Listener;
+import org.matswuuu.event.user.shop.single.UserBuySingleItemEvent;
+import org.matswuuu.event.user.shop.single.UserLoadSingleShopEvent;
+import org.matswuuu.event.user.shop.single.UserUpdateSingleShopEvent;
 import org.matswuuu.hive.bee.BeeService;
-import org.matswuuu.injection.GsonManager;
-import org.matswuuu.injection.InitializableManager;
 import org.matswuuu.item.ItemService;
 import org.matswuuu.shop.single.SingleShopManager;
 import org.matswuuu.user.data.User;
 import org.matswuuu.user.UserRepository;
-import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.world.BeeSwarmWorldService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 
 import java.lang.reflect.Type;
 import java.util.HashMap;
 import java.util.List;
 
-@Singleton
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public final class BasicEggSingleShopManager implements InitializableManager, JsonDeserializer<BasicEggSingleShop> {
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
+public class BasicEggSingleShopManager implements Listener {
 
-    GsonManager gsonManager;
     UserRepository userRepository;
     BeeSwarmWorldService beeSwarmWorldService;
     ItemService itemService;
     BeeService beeService;
     SingleShopManager singleShopManager;
 
-    @Override
-    public void initialize() {
-        var jsonObject = GsonUtility.readJsonObject("shop/singleShop.json");
-        var json = jsonObject.get("other").getAsJsonObject().get("basiceggshop");
-
-        singleShopManager.addShop(gsonManager.getGson(json, BasicEggSingleShop.class));
-    }
+//    @Override
+//    public void initialize() {
+//        var jsonObject = GsonUtility.readJsonObject("shop/singleShop.json");
+//        var json = jsonObject.get("other").getAsJsonObject().get("basiceggshop");
+//
+//        singleShopManager.addShop(gsonManager.getGson(json, BasicEggSingleShop.class));
+//    }
 
     private long getPrice(User user, BasicEggSingleShop shop) {
         var eggsAmount = user.getItems().get(shop.getItem());
@@ -64,7 +59,7 @@ public final class BasicEggSingleShopManager implements InitializableManager, Js
     public void onUserLoadSingleShop(UserLoadSingleShopEvent event) {
         if (!(event.getShop() instanceof BasicEggSingleShop shop)) return;
 
-        var user = event.getUser();
+        var user = event.getGamePlayer();
 
         new AdvancedModTransfer()
                 .writeString(shop.getName())
@@ -80,7 +75,7 @@ public final class BasicEggSingleShopManager implements InitializableManager, Js
     public void onUserUpdateSingleShop(UserUpdateSingleShopEvent event) {
         if (!(event.getShop() instanceof BasicEggSingleShop shop)) return;
 
-        var user = event.getUser();
+        var user = event.getGamePlayer();
 
         new AdvancedModTransfer()
                 .writeString(shop.getName())
@@ -92,7 +87,7 @@ public final class BasicEggSingleShopManager implements InitializableManager, Js
     public void onUserBuySingleItem(UserBuySingleItemEvent event) {
         if (!(event.getShop() instanceof BasicEggSingleShop shop)) return;
 
-        var user = event.getUser();
+        var user = event.getGamePlayer();
         var price = getPrice(user, shop);
 
         if (user.getHoney() < price) {
@@ -104,7 +99,6 @@ public final class BasicEggSingleShopManager implements InitializableManager, Js
         userRepository.changeItemAmount(user, shop.getItem(), 1);
     }
 
-    @Override
     public BasicEggSingleShop deserialize(JsonElement json, Type type,
                                           JsonDeserializationContext context) {
 //        var jsonObject = json.getAsJsonObject();

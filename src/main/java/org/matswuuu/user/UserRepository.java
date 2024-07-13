@@ -1,11 +1,9 @@
 package org.matswuuu.user;
 
-import com.google.inject.Inject;
-import dev.matswuuu.util.AdvancedModTransfer;
+import dev.matswuuu.modtransfer.AdvancedModTransfer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import org.matswuuu.injection.Manager;
 import org.matswuuu.item.AbstractItem;
 import org.matswuuu.item.InventoryItem;
 import org.matswuuu.item.ItemService;
@@ -13,14 +11,15 @@ import org.matswuuu.item.craftable.usable.UsableItem;
 import org.matswuuu.item.craftable.usable.repeatable.RepeatableUsableItem;
 import org.matswuuu.user.data.Stats;
 import org.matswuuu.user.data.User;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
 import java.util.*;
 
 @Repository
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor = @__(@Inject))
-public class UserRepository implements Manager {
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
+public class UserRepository {
 
     ItemService itemService;
 
@@ -37,7 +36,7 @@ public class UserRepository implements Manager {
     }
 
     public void changeStats(User user, Map<Stats, Double> stats, double multiplier) {
-        if (user == null) return;
+        if (user == null || stats == null) return;
         
         var userStats = user.getStats();
         for (var e : stats.entrySet())
@@ -50,14 +49,14 @@ public class UserRepository implements Manager {
 
         items.merge(item, amount, Integer::sum);
         var itemAmount = items.get(item);
+        if (itemAmount <= 0) items.remove(item);
 
-        if (!(item instanceof InventoryItem)) return;
+        if (!(item instanceof InventoryItem) || user.getPlayer() == null) return;
 
         var outData = new AdvancedModTransfer().writeString(item.getName());
-        if (itemAmount <= 0) {
-            items.remove(item);
+        if (itemAmount <= 0)
             outData.send("bss:remove_item", user);
-        } else if (!contained)
+        else if (!contained)
             outData.writeInt(itemService.getIndex(item))
                     .writeString(item.getLocalizedName())
                     .writeString(item.getDescription())

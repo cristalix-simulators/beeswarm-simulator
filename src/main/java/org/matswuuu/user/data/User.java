@@ -15,7 +15,6 @@ import org.matswuuu.quest.data.QuestMap;
 import org.matswuuu.structures.blender.BlenderItem;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.annotation.Transient;
-import org.springframework.data.convert.ValueConverter;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.util.*;
@@ -23,7 +22,7 @@ import java.util.*;
 @Document("BSS_players")
 @FieldDefaults(level = AccessLevel.PRIVATE)
 @Data
-public final class User implements GamePlayer {
+public class User implements GamePlayer {
 
     @Id
     UUID id;

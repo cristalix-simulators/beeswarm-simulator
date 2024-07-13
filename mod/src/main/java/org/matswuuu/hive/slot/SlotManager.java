@@ -24,7 +24,6 @@ public class SlotManager implements InitializableManager {
     @Override
     public void initialize() {
         AdvancedModTransfer.registerChannel("bss:create_slot", this::createSlot);
-        AdvancedModTransfer.registerChannel("bss:create_slots", this::createSlots);
         AdvancedModTransfer.registerChannel("bss:update_slot", this::updateSlot);
         AdvancedModTransfer.registerChannel("bss:open_slot", this::openSlot);
         AdvancedModTransfer.registerChannel("bss:open_empty_slot", this::openEmptySlot); 
@@ -43,14 +42,8 @@ public class SlotManager implements InitializableManager {
         val yaw = data.readFloat();
 
         val slot = new Slot(worldName, texture, x, y, z, yaw);
-
         entityManager.addEntity(slot);
         slots.add(slot);
-    }
-
-    private void createSlots(AdvancedModTransfer data) {
-        while (data.isReadable())
-            createSlot(data);
     }
 
     private void updateSlot(AdvancedModTransfer data) {
@@ -85,7 +78,6 @@ public class SlotManager implements InitializableManager {
 
     public void openEmptySlot(AdvancedModTransfer data) {
         val index = data.readInt();
-
         new EmptySlot(inventoryManager, index, "NONE").open();
     }
 

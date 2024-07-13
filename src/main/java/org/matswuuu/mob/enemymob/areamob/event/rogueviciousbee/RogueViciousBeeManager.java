@@ -1,37 +1,36 @@
 package org.matswuuu.mob.enemymob.areamob.event.rogueviciousbee;
 
-import com.google.inject.Inject;
-import com.google.inject.Singleton;
-import dev.matswuuu.util.AdvancedModTransfer;
+import dev.matswuuu.modtransfer.AdvancedModTransfer;
 import dev.matswuuu.util.boundingbox.AxisAlignedBB;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.extern.slf4j.Slf4j;
-import lombok.val;
 import net.md_5.bungee.api.chat.TranslatableComponent;
 import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
-import org.matswuuu.injection.InitializableManager;
+import org.bukkit.event.Listener;
 import org.matswuuu.event.DayTimeChangeEvent;
-import org.matswuuu.event.mob.EventMobDefeatedEvent;
-import org.matswuuu.event.token.UserCollectTokenEvent;
+import org.matswuuu.event.user.mob.EventMobDefeatedEvent;
+import org.matswuuu.event.user.token.UserCollectTokenEvent;
 import org.matswuuu.field.FieldService;
 import org.matswuuu.mob.enemymob.areamob.event.EventMobManager;
 import org.matswuuu.token.TokenService;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.GsonUtility;
 import org.matswuuu.world.BeeSwarmWorldService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 import ru.cristalix.core.i18n.I18n;
 
 import java.util.*;
 
+@Component
 @Slf4j
-@Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public class RogueViciousBeeManager implements InitializableManager {
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
+public class RogueViciousBeeManager implements Listener {
 
     Map<String, int[]> reward = new HashMap<>();
     BeeSwarmWorldService beeSwarmWorldService;
@@ -47,7 +46,6 @@ public class RogueViciousBeeManager implements InitializableManager {
     @NonFinal
     RogueViciousBee rogueViciousBee;
 
-    @Override
     public void initialize() {
         var jsonObject = GsonUtility.readJsonObject("mob/enemymob/rogueViciousBee.json");
         giftedBonus = jsonObject.get("giftedBonus").getAsInt();
@@ -67,7 +65,7 @@ public class RogueViciousBeeManager implements InitializableManager {
     private void onUserCollectToken(UserCollectTokenEvent event) {
         if (!(event.getToken() instanceof Spike)) return;
 
-        var user = event.getUser();
+        var user = event.getGamePlayer();
         var player = user.getPlayer();
         var field = spike.getField();
 

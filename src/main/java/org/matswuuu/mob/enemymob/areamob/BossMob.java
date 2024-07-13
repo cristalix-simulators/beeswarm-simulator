@@ -10,7 +10,7 @@ import org.matswuuu.utils.annotations.JsonCache;
 @JsonCache(files = "bossMob")
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public final class BossMob extends AreaMob {
+public class BossMob extends AreaMob {
 
     ProbabilityMap<String> amulets;
 

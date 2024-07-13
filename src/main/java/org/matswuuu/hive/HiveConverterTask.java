@@ -1,7 +1,7 @@
 package org.matswuuu.hive;
 
 import dev.matswuuu.scheduler.Scheduler;
-import dev.matswuuu.util.AdvancedModTransfer;
+import dev.matswuuu.modtransfer.AdvancedModTransfer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;

@@ -17,7 +17,7 @@ import org.springframework.stereotype.Component;
 @ConfigurationProperties("command.other.openbadgescreen")
 @Data
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @__(@Autowired))
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class OpenBadgeScreenCommand implements CommandListener {
 
 //    BadgeManager badgeManager;

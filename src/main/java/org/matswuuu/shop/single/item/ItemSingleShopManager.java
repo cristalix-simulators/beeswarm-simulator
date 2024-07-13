@@ -1,56 +1,51 @@
 package org.matswuuu.shop.single.item;
 
 import com.google.gson.JsonDeserializationContext;
-import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
-import com.google.inject.Inject;
-import com.google.inject.Singleton;
-import dev.matswuuu.util.AdvancedModTransfer;
+import dev.matswuuu.modtransfer.AdvancedModTransfer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
 import net.minecraft.server.v1_12_R1.NBTTagCompound;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
 import org.bukkit.inventory.ItemFlag;
-import org.matswuuu.event.shop.single.UserBuySingleItemEvent;
-import org.matswuuu.event.shop.single.UserLoadSingleShopEvent;
-import org.matswuuu.event.shop.single.UserUpdateSingleShopEvent;
-import org.matswuuu.injection.GsonManager;
-import org.matswuuu.injection.InitializableManager;
+import org.matswuuu.event.user.shop.single.UserBuySingleItemEvent;
+import org.matswuuu.event.user.shop.single.UserLoadSingleShopEvent;
+import org.matswuuu.event.user.shop.single.UserUpdateSingleShopEvent;
 import org.matswuuu.item.ItemService;
 import org.matswuuu.shop.single.SingleShopManager;
 import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.world.BeeSwarmWorldService;
 import org.matswuuu.user.UserRepository;
-import org.matswuuu.utils.GsonUtility;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 
 import java.lang.reflect.Type;
 
-@Singleton
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public class ItemSingleShopManager implements InitializableManager, JsonDeserializer<ItemSingleShop> {
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
+public class ItemSingleShopManager implements Listener {
 
-    GsonManager gsonManager;
     BeeSwarmWorldService beeSwarmWorldService;
     UserRepository userRepository;
     ItemService itemService;
     SingleShopManager singleShopManager;
 
-    @Override
-    public void initialize() {
-        var jsonObject = GsonUtility.readJsonObject("shop/singleShop.json");
-        for (var j : jsonObject.get("item").getAsJsonArray())
-            singleShopManager.addShop(gsonManager.getGson(j, ItemSingleShop.class));
-    }
+//    @Override
+//    public void initialize() {
+//        var jsonObject = GsonUtility.readJsonObject("shop/singleShop.json");
+//        for (var j : jsonObject.get("item").getAsJsonArray())
+//            singleShopManager.addShop(gsonManager.getGson(j, ItemSingleShop.class));
+//    }
 
     @EventHandler
     public void onUserLoadSingleShop(UserLoadSingleShopEvent event) {
         if (!(event.getShop() instanceof ItemSingleShop shop)) return;
 
-        var user = event.getUser();
+        var user = event.getGamePlayer();
 
         var name = shop.getItemName();
         var item = itemService.getItem(name);
@@ -77,7 +72,7 @@ public class ItemSingleShopManager implements InitializableManager, JsonDeserial
     public void onUserUpdateSingleShop(UserUpdateSingleShopEvent event) {
         if (!(event.getShop() instanceof ItemSingleShop shop)) return;
 
-        var user = event.getUser();
+        var user = event.getGamePlayer();
 
         new AdvancedModTransfer()
                 .writeString(shop.getName())
@@ -89,7 +84,7 @@ public class ItemSingleShopManager implements InitializableManager, JsonDeserial
     public void onUserBuySingleItem(UserBuySingleItemEvent event) {
         if (!(event.getShop() instanceof ItemSingleShop shop)) return;
 
-        var user = event.getUser();
+        var user = event.getGamePlayer();
         var amount = event.getAmount();
         var honeyCost = shop.getHoneyCost() * amount;
         var itemCost = shop.getItemCost();
@@ -132,7 +127,6 @@ public class ItemSingleShopManager implements InitializableManager, JsonDeserial
         userRepository.changeItemAmount(user, item, amount);
     }
 
-    @Override
     public ItemSingleShop deserialize(JsonElement json, Type type,
                                           JsonDeserializationContext context) {
 //        var jsonObject = json.getAsJsonObject();

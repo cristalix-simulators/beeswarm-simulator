@@ -1,28 +1,24 @@
 package org.matswuuu.guide.glossary.bee;
 
-import com.google.inject.Inject;
-import com.google.inject.Singleton;
 import dev.matswuuu.listener.message.MessageHandler;
 import dev.matswuuu.listener.message.MessageListener;
-import dev.matswuuu.util.AdvancedModTransfer;
+import dev.matswuuu.modtransfer.AdvancedModTransfer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
 import org.bukkit.entity.Player;
 import org.matswuuu.hive.bee.BeeType;
-import org.matswuuu.hive.bee.ability.AbstractAbility;
-import org.matswuuu.injection.GsonManager;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 
 import java.util.*;
 import java.util.stream.Collectors;
 
-@Singleton
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor = @__(@Inject))
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class BeeGlossaryManager implements MessageListener {
 
-    GsonManager gsonManager;
     List<BeeType> beeTypes;
 
     public void loadGlossary(Player player) {
@@ -55,14 +51,14 @@ public class BeeGlossaryManager implements MessageListener {
         var abilities = data.readStringList();
         var outData = new AdvancedModTransfer();
 
-        for (var abilityName : abilities) {
-            var pair = gsonManager.getCacheJson(abilityName);
-            var ability = (AbstractAbility) gsonManager.getGson(pair.getFirst(), pair.getSecond());
-
-            outData.writeString(ability.getName())
-                    .writeString(ability.getLocalizedName())
-                    .writeString(ability.getDescription());
-        }
+//        for (var abilityName : abilities) {
+//            var pair = gsonManager.getCacheJson(abilityName);
+//            var ability = (AbstractAbility) gsonManager.getGson(pair.getFirst(), pair.getSecond());
+//
+//            outData.writeString(ability.getName())
+//                    .writeString(ability.getLocalizedName())
+//                    .writeString(ability.getDescription());
+//        }
 
         outData.send("bss:load_bee_ability", player);
     }

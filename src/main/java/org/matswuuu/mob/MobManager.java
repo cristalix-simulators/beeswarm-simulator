@@ -1,29 +1,26 @@
 package org.matswuuu.mob;
 
-import com.google.inject.Inject;
-import com.google.inject.Singleton;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
 import org.bukkit.scheduler.BukkitRunnable;
-import org.matswuuu.event.mob.UserEnemyMobDespawnEvent;
-import org.matswuuu.event.mob.UserEnemyMobSpawnEvent;
-import org.matswuuu.injection.InitializableManager;
+import org.matswuuu.event.user.mob.UserEnemyMobDespawnEvent;
+import org.matswuuu.event.user.mob.UserEnemyMobSpawnEvent;
 import org.matswuuu.mob.enemymob.areamob.AreaMob;
 import org.matswuuu.user.data.Stats;
 import org.matswuuu.user.mongo.UserDataService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 
 import java.util.Random;
 
-@Singleton
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @__(@Inject))
-public class MobManager extends BukkitRunnable implements InitializableManager {
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
+public class MobManager extends BukkitRunnable {
 
     UserDataService userDataService;
 
-    @Override
     public void initialize() {
 //        AdvancedModTransfer.registerUserChannel("bss:bb_intersects", (u, data) -> {
 //            var uuid = data.readUUID();

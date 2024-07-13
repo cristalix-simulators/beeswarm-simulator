@@ -2,7 +2,6 @@ package org.matswuuu.quest.data;
 
 import lombok.AccessLevel;
 import lombok.Data;
-import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 
 import java.util.HashMap;
