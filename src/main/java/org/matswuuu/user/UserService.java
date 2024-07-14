@@ -8,6 +8,7 @@ import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import org.bukkit.event.EventHandler;
 import org.matswuuu.badge.BadgeService;
+import org.matswuuu.event.user.guide.PlayerStartNextGuideStageEvent;
 import org.matswuuu.event.user.mob.UserDefeatEnemyMobEvent;
 import org.matswuuu.event.user.UserCollectPollenEvent;
 import org.matswuuu.field.Field;
@@ -36,34 +37,9 @@ public class UserService {
 
     BeeSwarmWorldService beeSwarmWorldService;
     UserRepository userRepository;
-    ItemService itemService;
     FieldService fieldService;
     BadgeService badgeService;
     BearQuestService bearQuestService;
-//    GuideManager guideManager; // todo: move to event, if user.getguideindex != -1 or use collectpollentevent instead
-
-    @EventHandler
-    public void onUserJoin(GamePlayerInitializeEvent<User> event) {
-        var user = event.getGamePlayer();
-
-        var items = user.getItems();
-        var outData = new AdvancedModTransfer();
-
-        for (var e : items.entrySet()) {
-            var item = e.getKey();
-            if (item instanceof InventoryItem)
-                outData.writeString(item.getName())
-                        .writeInt(itemService.getIndex(item))
-                        .writeString(item.getLocalizedName())
-                        .writeString(item.getDescription())
-                        .writeString(item.getClass().getSimpleName())
-                        .writeBoolean(item instanceof UsableItem)
-                        .writeBoolean(item instanceof RepeatableUsableItem)
-                        .writeInt(items.get(item));
-        }
-
-        outData.send("bss:add_items", user);
-    }
 
     @EventHandler
     public void onUserDefeatEnemyMob(UserDefeatEnemyMobEvent event) {
@@ -196,8 +172,7 @@ public class UserService {
 
         log.info("{}({}) collected pollen {}, honey {}",
                 user.getPlayer().getName(), user.getId(), pollen, honey);
-
-//        guideManager.sendNextPath(user.getPlayer(), 2);
+        new PlayerStartNextGuideStageEvent(user.getPlayer(), 2).callEvent();
 
         userRepository.changeHoneyAmount(user, honey);
         userRepository.changePollenAmount(user, pollen);

@@ -9,9 +9,12 @@ import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.hive.bee.BeeService;
 import org.matswuuu.item.base.egg.EggService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.core.convert.converter.Converter;
+import org.springframework.data.convert.ReadingConverter;
 import org.springframework.stereotype.Component;
 
+@ReadingConverter
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)

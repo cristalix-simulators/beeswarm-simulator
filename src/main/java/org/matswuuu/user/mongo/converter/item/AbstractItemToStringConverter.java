@@ -10,6 +10,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 @WritingConverter
+@Component
 public class AbstractItemToStringConverter implements Converter<AbstractItem, String> {
 
     @Override

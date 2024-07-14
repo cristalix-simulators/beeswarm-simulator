@@ -13,7 +13,6 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
-import org.bukkit.event.player.PlayerJoinEvent;
 import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.user.mongo.UserDataService;
 import org.matswuuu.user.data.User;
@@ -26,7 +25,7 @@ import java.util.*;
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class SlotService implements Listener, MessageListener {
+public class SlotManager implements Listener, MessageListener {
 
     List<Location> hiveBlocks = new ArrayList<>();
     UserDataService userDataService;
@@ -41,7 +40,7 @@ public class SlotService implements Listener, MessageListener {
 
         for (var point : slotsPoints) {
             var v3 = point.getV3();
-            var yaw = Float.parseFloat(point.getTag());
+            var yaw = Float.parseFloat(point.getTag()) + 180;
             var location = new Location(world, v3.getX(), v3.getY(), v3.getZ(), yaw, 0);
             location.getBlock().setType(Material.BARRIER);
 

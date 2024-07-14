@@ -23,8 +23,6 @@ import java.util.stream.Collectors;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class BeeSwarmMod extends JavaMod {
 
-//    boolean guideEnabled;
-
     @Override
     public void onLoad() {
         loadTextures();

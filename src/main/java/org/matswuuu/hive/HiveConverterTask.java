@@ -5,7 +5,8 @@ import dev.matswuuu.modtransfer.AdvancedModTransfer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import org.matswuuu.guide.GuideService;
+import org.matswuuu.event.user.guide.PlayerStartNextGuideStageEvent;
+import org.matswuuu.guide.GuideManager;
 import org.matswuuu.hive.bee.Bee;
 import org.matswuuu.user.data.Stats;
 import org.matswuuu.user.data.User;
@@ -22,7 +23,6 @@ import java.util.Random;
 public class HiveConverterTask implements Runnable {
 
     UserDataService userDataService;
-    GuideService guideService;
 
     private void convert(User user, Bee bee) {
         var stats = user.getStats();
@@ -33,7 +33,7 @@ public class HiveConverterTask implements Runnable {
         user.setHoney(user.getHoney() + honey);
 
         if (pollen < 1) {
-            guideService.sendNextPath(user.getPlayer(), 3);
+            new PlayerStartNextGuideStageEvent(user.getPlayer(), 3).callEvent();
 
             user.setConverting(false);
             new AdvancedModTransfer()

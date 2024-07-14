@@ -1,0 +1,5 @@
+leaderboard:
+  honey:
+    title: beeswarm.board.honey.title
+    column2: beeswarm.board.honey.column2
+    key: honey

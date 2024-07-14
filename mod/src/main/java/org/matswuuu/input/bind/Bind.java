@@ -1,17 +1,21 @@
-package org.matswuuu.bind;
+package org.matswuuu.input.bind;
 
 import lombok.val;
 import org.matswuuu.utils.consumer.EmptyConsumer;
+import ru.cristalix.enginex.element.AbstractElement;
 import ru.cristalix.enginex.element.Image;
 import ru.cristalix.enginex.element.Text;
 import ru.cristalix.enginex.util.Palette;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.V3;
 
+import java.util.function.Consumer;
+
 public class Bind extends AbstractBind {
 
-    public Bind(String keyName, int key, EmptyConsumer onKeyPress, String imagePath) {
-        super(key, onKeyPress);
+    public Bind(String keyName, Consumer<AbstractElement<?>> consumer,
+                int key, String imagePath) {
+        super(key, consumer);
 
         setSize(new V3(45, 45));
         setColor(Palette.BLACK.alpha(0.62));

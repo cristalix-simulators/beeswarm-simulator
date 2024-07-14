@@ -1,4 +1,4 @@
-package org.matswuuu.bind;
+package org.matswuuu.input.bind;
 
 import dev.xdark.clientapi.event.gui.ScreenDisplay;
 import dev.xdark.clientapi.event.input.KeyPress;
@@ -23,6 +23,8 @@ import org.matswuuu.utils.AdvancedModTransfer;
 import org.matswuuu.utils.Utils;
 import org.matswuuu.utils.consumer.EmptyConsumer;
 import ru.cristalix.enginex.Enginex;
+import ru.cristalix.enginex.element.AbstractElement;
+import ru.cristalix.enginex.element.CarvedRectangle;
 import ru.cristalix.enginex.element.HorizontalLayout;
 import ru.cristalix.enginex.renderer.contexts.Overlay;
 import ru.cristalix.enginex.util.Relative;
@@ -30,6 +32,8 @@ import ru.cristalix.enginex.util.V3;
 
 import java.util.HashSet;
 import java.util.Set;
+import java.util.function.BiConsumer;
+import java.util.function.Consumer;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
@@ -51,13 +55,16 @@ public class BindManager implements InitializableManager {
     public void initialize() {
         Overlay.add(layout);
 
-        createBind("E", InventoryScreen.key, "inventory", inventoryManager::openInventory);
-        createBind("1", WorldSelection.key, "worlds", () ->
-                new AdvancedModTransfer().send("bss:update_worlds"));
-        createBind("2", QuestScreen.key, "quests", questManager::open);
-        createBind("3", BadgeScreen.key, "badges", badgeManager::open);
-        createBind("4", SprinklerManager.key, "sprinkler", () ->
-                Utils.sendCommand("placesprinkler"));
+        createBind("E", InventoryScreen.key, "inventory",
+                (e) -> inventoryManager.openInventory());
+        createBind("1", WorldSelection.key, "worlds",
+                (e) -> new AdvancedModTransfer().send("bss:update_worlds"));
+        createBind("2", QuestScreen.key, "quests",
+                (e) -> questManager.open());
+        createBind("3", BadgeScreen.key, "badges",
+                (e) -> badgeManager.open());
+        createBind("4", SprinklerManager.key, "sprinkler",
+                (e) -> Utils.sendCommand("placesprinkler"));
 
         Enginex.registerEvent(KeyPress.class, event -> {
             val key = event.getKey();
@@ -73,7 +80,7 @@ public class BindManager implements InitializableManager {
                     if (current - last < 1_500) return;
                     last = current;
 
-                    bind.getOnKeyPress().accept();
+                    bind.getConsumer().accept(bind);
                 }
             }
         });
@@ -87,10 +94,10 @@ public class BindManager implements InitializableManager {
         });
     }
 
-    private void createBind(String keyName, int key, String imagePath, EmptyConsumer onKeyPress) {
-        val bind = new Bind(keyName, key, onKeyPress, imagePath);
+    private void createBind(String keyName, int key, String imagePath,
+                            Consumer<AbstractElement<?>> consumer) {
+        val bind = new Bind(keyName, consumer, key, imagePath);
         add(bind);
-
         layout.addChild(bind);
     }
 

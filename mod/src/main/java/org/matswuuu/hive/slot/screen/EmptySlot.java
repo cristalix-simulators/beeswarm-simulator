@@ -14,6 +14,7 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.matswuuu.inventory.InventoryItem;
 import org.matswuuu.inventory.InventoryManager;
+import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.renderer.TooltipData;

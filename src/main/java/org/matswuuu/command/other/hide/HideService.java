@@ -30,21 +30,22 @@ public class HideService implements Listener {
     AbstractSpringPlugin plugin;
     ITideService tideService;
 
-    private void hide(Player player, boolean state) {
+    private void hide(Player player, boolean hidden) {
         for (var user : userDataService.getOnlineUsers()) {
             var p = user.getPlayer();
-            if (state) player.hidePlayer(plugin, p);
-            else if (!tideService.isVanished(p.getUniqueId())) player.showPlayer(plugin, p);
+            if (hidden && !tideService.isVanished(p.getUniqueId())) player.showPlayer(plugin, p);
+            else player.hidePlayer(plugin, p);
         }
     }
 
     public boolean hide(Player player) {
         var uuid = player.getUniqueId();
-        var state = states.containsKey(uuid) && !states.get(uuid);
+        var hidden = !states.containsKey(uuid) && !states.get(uuid);
 
-        hide(player, state);
+        hide(player, hidden);
+        states.put(uuid, hidden);
 
-        return state;
+        return hidden;
     }
 
     @EventHandler

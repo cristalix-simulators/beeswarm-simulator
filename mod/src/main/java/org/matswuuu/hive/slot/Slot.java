@@ -26,8 +26,7 @@ public final class Slot extends AbstractEntity {
         this.y = y;
         this.z = z;
         this.yaw = yaw;
-
-        mid = new V3(x, y, z);
+        this.mid = new V3(x, y, z);
 
         onWorldChange((e, previousWorldName, currentWorldName) -> removeEntity());
         onVisibilityStateChange((e, state) -> {

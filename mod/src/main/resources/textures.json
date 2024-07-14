@@ -750,6 +750,11 @@
     "hash": "972da25478ae47d12d22d3e0967b6f00de6446f1"
   },
   {
+    "name": "book",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/gui/book.png",
+    "hash": "3e9db4b9f6ac05a0835f03d13434d10d04af4b87"
+  },
+  {
     "name": "ant_pass",
     "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/item/ant_pass.png",
     "hash": "ae4b1b888bebe4d56a8d459a19d1c2b4288f4813"
@@ -1047,7 +1052,7 @@
   {
     "name": "sprinkler",
     "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/other/sprinkler.png",
-    "hash": "2e5f05612a69f2269eeda076b6f1f59b6093ae1f"
+    "hash": "28f4bb8d2eaf5326d6ce488325639682186cd650"
   },
   {
     "name": "worlds",

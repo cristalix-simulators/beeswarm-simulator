@@ -21,7 +21,9 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.data.convert.ReadingConverter;
 import org.springframework.data.convert.ValueConverterRegistry;
+import org.springframework.data.convert.WritingConverter;
 import org.springframework.data.mongodb.ReactiveMongoDatabaseFactory;
 import org.springframework.data.mongodb.config.AbstractReactiveMongoConfiguration;
 import org.springframework.data.mongodb.core.ReactiveMongoTemplate;
@@ -67,11 +69,10 @@ public class MongoConfiguration extends AbstractReactiveMongoConfiguration {
     }
 
     @Bean
-    public MongoCustomConversions customConversions(ItemService itemService) {
+    public MongoCustomConversions customConversions(ApplicationContext context) {
         var converters = new ArrayList<>(){{
-            add(new AbstractItemToStringConverter());
-            add(new StringToAbstractItemConverter(itemService));
-            add(new StringToAbstractShopItemConverter(itemService));
+            addAll(context.getBeansWithAnnotation(ReadingConverter.class).values());
+            addAll(context.getBeansWithAnnotation(WritingConverter.class).values());
         }};
 
         return new MongoCustomConversions(converters);

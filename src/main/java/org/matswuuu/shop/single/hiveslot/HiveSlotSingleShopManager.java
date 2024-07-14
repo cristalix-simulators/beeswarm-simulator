@@ -11,7 +11,7 @@ import org.bukkit.event.Listener;
 import org.matswuuu.event.user.shop.single.UserBuySingleItemEvent;
 import org.matswuuu.event.user.shop.single.UserLoadSingleShopEvent;
 import org.matswuuu.event.user.shop.single.UserUpdateSingleShopEvent;
-import org.matswuuu.hive.slot.SlotService;
+import org.matswuuu.hive.slot.SlotManager;
 import org.matswuuu.shop.single.SingleShopManager;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.utils.MessageUtil;
@@ -32,7 +32,7 @@ public class HiveSlotSingleShopManager implements Listener {
     BeeSwarmWorldService beeSwarmWorldService;
     UserRepository userRepository;
     SingleShopManager singleShopManager;
-    SlotService slotService;
+    SlotManager slotManager;
 //
 //    @Override
 //    public void initialize() {
@@ -98,8 +98,8 @@ public class HiveSlotSingleShopManager implements Listener {
     }
 
     public void createSlot(User user, int index) {
-        user.getBees().add(index, null);
-        slotService.getSlotData(user, index).send("bss:create_slot", user);
+        user.getBees().set(index, null);
+        slotManager.getSlotData(user, index).send("bss:create_slot", user);
     }
 
     public HiveSlotSingleShop deserialize(JsonElement json, Type type,

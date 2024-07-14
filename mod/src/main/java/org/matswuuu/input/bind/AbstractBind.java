@@ -1,21 +1,26 @@
-package org.matswuuu.bind;
+package org.matswuuu.input.bind;
 
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
+import org.checkerframework.checker.units.qual.C;
 import org.matswuuu.utils.consumer.EmptyConsumer;
+import ru.cristalix.enginex.element.AbstractElement;
 import ru.cristalix.enginex.element.CarvedRectangle;
+
+import java.util.function.Consumer;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
 public abstract class AbstractBind extends CarvedRectangle {
 
     int key;
-    EmptyConsumer onKeyPress;
+    Consumer<AbstractElement<?>> consumer;
 
-    protected AbstractBind(int key, EmptyConsumer onKeyPress) {
+    protected AbstractBind(int key, Consumer<AbstractElement<?>> consumer) {
         super(2);
         this.key = key;
-        this.onKeyPress = onKeyPress;
+        this.consumer = consumer;
     }
+
 }

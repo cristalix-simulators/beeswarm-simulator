@@ -25,33 +25,16 @@ import java.util.stream.Collectors;
 @Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class BeeService extends BukkitRunnable {
+public class BeeService {
 
     UserRepository userRepository;
-    UserDataService userDataService;
-    UserService userService;
-    FieldService fieldService;
     TreeMap<Long, Integer> bondPerLevel;
-
-    @Override
-    public void run() {
-        var random = new Random();
-        for (var user : userDataService.getOnlineUsers()) {
-            var field = fieldService.getField(user);
-            if (field == null) continue;
-
-            if (!user.getTargetMobs().isEmpty()) continue;
-
-            for (var bee : user.getBees())
-                if (bee != null && random.nextBoolean()) gather(user, bee, field.getRandomFlowerBlock());
-        }
-    }
 
     public Bee createBee(User user, BeeType beeType, int index) {
         var bee = createBee(beeType, index);
         createEntity(user, bee);
 
-        user.getBees().add(index, bee);
+        user.getBees().set(index, bee);
 
         return bee;
     }
@@ -143,8 +126,8 @@ public class BeeService extends BukkitRunnable {
         var currentLevel = bee.getLevel();
 
         if (previousLevel != currentLevel) {
-            for (int i = 1; i <= currentLevel; i++)
-                userService.complete(user, QuestRequirement.RAISE_BEE_LEVEL, Map.of(String.valueOf(i), 1L));
+//            for (int i = 1; i <= currentLevel; i++)
+//                userService.complete(user, QuestRequirement.RAISE_BEE_LEVEL, Map.of(String.valueOf(i), 1L));
         }
     }
 
@@ -161,12 +144,6 @@ public class BeeService extends BukkitRunnable {
         }
 
         return total / beesAmount;
-    }
-
-    private void gather(User user, Bee bee, FlowerBlock fb) {
-        var pollen = bee.getGatherAmount() * user.getStats().get(Stats.BEE_POLLEN) *
-                (bee.isGifted() ? 1.5 : 1);
-        userService.collectPollen(user, fb, pollen);
     }
 
     public long countBees(User user) {

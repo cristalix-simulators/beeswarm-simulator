@@ -13,8 +13,8 @@ import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Listener;
 import org.bukkit.inventory.ItemFlag;
+import org.matswuuu.event.user.guide.PlayerStartNextGuideStageEvent;
 import org.matswuuu.event.user.item.shopitem.UserEquipShopItemEvent;
-import org.matswuuu.guide.GuideService;
 import org.matswuuu.hive.bee.BeeService;
 import org.matswuuu.user.UserRepository;
 import org.matswuuu.item.ItemService;
@@ -42,7 +42,6 @@ public class BaseShopManager implements Listener, MessageListener {
     BeeSwarmWorldService beeSwarmWorldService;
     ItemService itemService;
     BeeService beeService;
-    GuideService guideService;
 //
 //    @Override
 //    public void initialize() {
@@ -60,15 +59,13 @@ public class BaseShopManager implements Listener, MessageListener {
 //        }
 //    }
 
-    private void preOpen(BaseShop shop, Player player) {
-        guideService.sendNextPath(player, 4);
-
-        User user = player.getBungeePlayer();
+    private void preOpen(BaseShop shop, User user) {
+        new PlayerStartNextGuideStageEvent(user.getPlayer(), 4).callEvent();
         if (beeService.countBees(user) < shop.getBeesRequired()) return;
 
         new AdvancedModTransfer()
                 .writeString(shop.getName())
-                .send("bss:shop_pre_open", player);
+                .send("bss:shop_pre_open", user);
     }
 
     @MessageHandler(channel = "bss:request_preview")

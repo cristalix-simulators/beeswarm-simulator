@@ -1,19 +1,24 @@
-package org.matswuuu.hud.overlay;
+package org.matswuuu.input.bind.overlay;
 
 import lombok.val;
-import org.matswuuu.bind.AbstractBind;
+import org.matswuuu.input.bind.AbstractBind;
 import org.matswuuu.utils.consumer.EmptyConsumer;
+import ru.cristalix.enginex.element.AbstractElement;
 import ru.cristalix.enginex.element.Text;
 import ru.cristalix.enginex.util.Palette;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.V3;
 
+import java.util.function.Consumer;
+
 public class HudElement extends AbstractBind {
 
-    public HudElement(int key, EmptyConsumer onKeyPress, String description, String keyName) {
-        super(key, onKeyPress);
+    public HudElement(int key, Consumer<AbstractElement<?>> consumer,
+                      String description, String keyName) {
+        super(key, consumer);
 
         val descriptionElement = new Text(description)
+                .setId("description")
                 .setPos(new V3(-170, 0))
                 .setOriginAndAlign(Relative.LEFT);
 

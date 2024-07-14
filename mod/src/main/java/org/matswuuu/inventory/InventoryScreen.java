@@ -163,6 +163,7 @@ public class InventoryScreen extends GuiScreen {
 
     @Override
     public void close() {
+        if (Animation.hasAnimation(bgRectangle, "close")) return;
         val clip = Animation.play(bgRectangle, "close", 0.15, (e, progress) -> {
             val alpha = 1 - progress;
             val scale = 1 - 0.3 * progress;

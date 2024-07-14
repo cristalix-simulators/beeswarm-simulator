@@ -41,7 +41,7 @@ public class SlotManager implements InitializableManager {
         val z = data.readDouble();
         val yaw = data.readFloat();
 
-        val slot = new Slot(worldName, texture, x, y, z, yaw);
+        val slot = new Slot(worldName, texture, x, y - 0.2, z, yaw);
         entityManager.addEntity(slot);
         slots.add(slot);
     }
@@ -78,6 +78,7 @@ public class SlotManager implements InitializableManager {
 
     public void openEmptySlot(AdvancedModTransfer data) {
         val index = data.readInt();
+        val item = data.readItem();
         new EmptySlot(inventoryManager, index, "NONE").open();
     }
 

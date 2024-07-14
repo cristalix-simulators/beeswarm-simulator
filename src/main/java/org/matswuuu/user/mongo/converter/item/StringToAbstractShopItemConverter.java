@@ -9,8 +9,10 @@ import org.matswuuu.item.ItemService;
 import org.matswuuu.item.shopitem.AbstractShopItem;
 import org.springframework.core.convert.converter.Converter;
 import org.springframework.data.convert.ReadingConverter;
+import org.springframework.stereotype.Component;
 
 @ReadingConverter
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class StringToAbstractShopItemConverter implements Converter<String, AbstractShopItem> {

@@ -46,14 +46,12 @@ public class InventoryManager implements InitializableManager {
 
     private void removeItem(AdvancedModTransfer data) {
         val name = data.readString();
-
         itemMap.remove(name);
     }
 
     private void updateItem(AdvancedModTransfer data) {
         val name = data.readString();
         val amount = data.readInt();
-
         itemMap.get(name).setAmount(amount);
     }
 
@@ -64,7 +62,6 @@ public class InventoryManager implements InitializableManager {
 
     public void openInventory() {
         val items = getItems(InventoryItem.Type.values());
-
         inventoryScreen.open(items);
     }
 

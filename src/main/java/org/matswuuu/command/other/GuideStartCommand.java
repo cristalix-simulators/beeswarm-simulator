@@ -9,7 +9,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import org.bukkit.entity.Player;
-import org.matswuuu.guide.GuideService;
+import org.matswuuu.guide.GuideManager;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
@@ -21,14 +21,14 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class GuideStartCommand implements CommandListener {
 
-    GuideService guideService;
+    GuideManager guideManager;
 
     @NonFinal
     CommandData command;
 
     @CommandHandler
     public boolean execute(Player sender) {
-        guideService.start(sender, 0);
+        guideManager.start(sender, 0);
         return true;
     }
 
