@@ -1,5 +1,7 @@
 package org.matswuuu.structures.booster;
 
+import dev.matswuuu.game.world.GameWorldService;
+import dev.matswuuu.game.world.data.GameWorld;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -23,24 +25,26 @@ import java.util.Random;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class BoosterManager implements StructureExecutor<Booster> {
 
-    BeeSwarmWorldService beeSwarmWorldService;
+    GameWorldService gameWorldService;
     StructureService structureService;
     BeeService beeService;
     FieldEffectManager fieldEffectManager;
     Map<String, Field> fields;
+    Map<String, GameWorld> gameWorlds;
 
     public void initialize() {
-//        for (var world : worldService.getWorlds()) {
-//            var points = world.getMap().getBuildWorldState().getPoints().get("booster");
-//            if (points == null) continue;
-//
-//            for (var point : points) {
-//                var location = worldService.getLocation(world.getWorld(), point);
-//                var color = Field.FieldColor.valueOf(point.getTag().toUpperCase());
-//
-//                structureManager.createStructure(new Booster(location, color));
-//            }
-//        }
+        for (var e : gameWorlds.entrySet()) {
+            gameWorldService.getAllPoints()
+            var points = world.getMap().getBuildWorldState().getPoints().get("booster");
+            if (points == null) continue;
+
+            for (var point : points) {
+                var location = worldService.getLocation(world.getWorld(), point);
+                var color = Field.FieldColor.valueOf(point.getTag().toUpperCase());
+
+                structureManager.createStructure(new Booster(location, color));
+            }
+        }
     }
 
     @Override

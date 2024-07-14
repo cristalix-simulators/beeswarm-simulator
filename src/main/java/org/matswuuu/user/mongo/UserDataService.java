@@ -14,12 +14,14 @@ import org.jetbrains.annotations.Nullable;
 import org.matswuuu.user.data.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.CachePut;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.mongodb.core.ReactiveMongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Flux;
 
+import javax.print.Doc;
 import java.time.Duration;
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
@@ -79,11 +81,11 @@ public class UserDataService {
     }
 
     @NotNull
-    public CompletableFuture<List<Document>> findAll(@NotNull String sortKey, int limit) {
+    public CompletableFuture<List<Document>> findAll(int limit, String... keys) {
         var future = new CompletableFuture<List<Document>>();
 
         var publisher = playersCollection.find()
-                .sort(Sorts.descending(sortKey))
+                .sort(Sorts.descending(keys))
                 .limit(limit);
         Flux.from(publisher).collectList().subscribe(future::complete);
 

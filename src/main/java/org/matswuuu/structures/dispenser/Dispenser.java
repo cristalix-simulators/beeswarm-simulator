@@ -15,7 +15,8 @@ public class Dispenser extends Structure {
 
     Map<String, Integer> items;
 
-    public Dispenser(String id, Location location, long cooldown, TimeUnit timeUnit, Map<String, Integer> items) {
+    public Dispenser(String id, Location location, long cooldown,
+                     TimeUnit timeUnit, Map<String, Integer> items) {
         super(id,
                 "beeswarm.structure.dispenser.localizedname",
                 location,

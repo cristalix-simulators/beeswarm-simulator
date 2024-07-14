@@ -1,4 +1,4 @@
-package org.matswuuu.structures.converter;
+package org.matswuuu.structures.instantconverter;
 
 import org.bukkit.Location;
 import org.matswuuu.structures.Structure;

@@ -6,7 +6,7 @@ import lombok.experimental.FieldDefaults;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.matswuuu.event.user.item.usable.UserActivateUsableItemEvent;
-import org.matswuuu.structures.converter.InstantConverterManager;
+import org.matswuuu.structures.instantconverter.InstantConverterManager;
 import org.matswuuu.user.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;

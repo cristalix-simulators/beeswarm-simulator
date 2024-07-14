@@ -1,9 +1,13 @@
 package org.matswuuu.structures.blender;
 
+import dev.matswuuu.game.world.GameWorldService;
+import dev.matswuuu.listener.message.MessageHandler;
 import dev.matswuuu.modtransfer.AdvancedModTransfer;
+import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 import org.matswuuu.structures.StructureExecutor;
 import org.matswuuu.structures.StructureService;
 import org.matswuuu.utils.MessageUtil;
@@ -23,23 +27,26 @@ import java.util.List;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class BlenderManager implements StructureExecutor<Blender> {
 
-    List<CraftableItem> craftableItems = new ArrayList<>();
-    BeeSwarmWorldService beeSwarmWorldService;
+    GameWorldService gameWorldService;
     UserRepository userRepository;
-    ItemService itemService;
     StructureService structureService;
+    ItemService itemService;
 
-    public void initialize() {
-//        var location = beeSwarmWorldService.getLocation("blender");
-//        structureManager.createStructure(new Blender(location));
-//
-//        craftableItems.addAll(itemService.getItems(CraftableItem.class));
-//
-//        AdvancedModTransfer.registerUserChannel("bss:request_blender", this::load);
-//        AdvancedModTransfer.registerUserChannel("bss:urequest_blender", this::update);
-//        AdvancedModTransfer.registerUserChannel("bss:blender_start", this::start);
-//        AdvancedModTransfer.registerUserChannel("bss:blender_end", this::end);
-//        AdvancedModTransfer.registerUserChannel("bss:blender_speed", this::speed);
+    @NonFinal
+    List<CraftableItem> craftableItems;
+
+    @PostConstruct
+    public void init() {
+        var location = gameWorldService.getUniquePointLocation("blender");
+        structureService.createStructure(new Blender(location));
+
+        craftableItems = itemService.getItems(CraftableItem.class);
+
+        AdvancedModTransfer.registerUserChannel("bss:request_blender", this::load);
+        AdvancedModTransfer.registerUserChannel("bss:urequest_blender", this::update);
+        AdvancedModTransfer.registerUserChannel("bss:blender_start", this::start);
+        AdvancedModTransfer.registerUserChannel("bss:blender_end", this::end);
+        AdvancedModTransfer.registerUserChannel("bss:blender_speed", this::speed);
     }
 
     @Override
@@ -57,6 +64,7 @@ public class BlenderManager implements StructureExecutor<Blender> {
         return Blender.class;
     }
 
+    @MessageHandler(channel = "bss:request_blender")
     private void load(User user, AdvancedModTransfer data) {
         var outData = new AdvancedModTransfer();
 
