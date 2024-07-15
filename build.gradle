@@ -5,21 +5,21 @@ plugins {
     id 'io.spring.dependency-management' version '1.1.5'
 }
 
-project.version = "0.0.1"
+project.version = '0.0.1'
 
 repositories {
     mavenCentral()
     maven {
-        url "https://repo.c7x.dev/repository/maven-public/"
+        url 'https://repo.c7x.dev/repository/maven-public/'
         credentials {
-            username System.getenv("CRI_REPO_USER")
-            password System.getenv("CRI_REPO_PASSWORD")
+            username System.getenv('CRI_REPO_USER')
+            password System.getenv('CRI_REPO_PASSWORD')
         }
     }
 }
 
 dependencies {
-    implementation files("libs/sprukkit-0.0.1.jar")
+    implementation files('libs/sprukkit-0.0.1.jar')
 
     implementation 'ru.cristalix:wada:3.3.11'
     implementation 'com.google.guava:guava:33.2.0-jre'
@@ -34,8 +34,10 @@ dependencies {
 }
 
 jar {
-    from {configurations.runtimeClasspath.collect {
-        it.directory ? it : zipTree(it) }
+    from {
+        configurations.runtimeClasspath.collect {
+            it.directory ? it : zipTree(it)
+        }
     }
     duplicatesStrategy DuplicatesStrategy.EXCLUDE
 }
@@ -51,7 +53,7 @@ bootJar {
 tasks.withType(JavaCompile).tap {
     configureEach {
         it.options.compilerArgs.add('--enable-preview')
-        options.encoding = "UTF-8"
+        options.encoding = 'UTF-8'
         sourceCompatibility = targetCompatibility = JavaVersion.VERSION_21
     }
 }
@@ -62,9 +64,9 @@ remotes {
         port = 22
         knownHosts = allowAnyHosts
 
-        user = System.getenv("SSH_USER")
-        passphrase = System.getenv("SSH_PASSPHRASE")
-        identity = file(System.getenv("PRIVATE_KEY"))
+        user = System.getenv('SSH_USER')
+        passphrase = System.getenv('SSH_PASSPHRASE')
+        identity = file(System.getenv('PRIVATE_KEY'))
     }
 }
 
@@ -76,7 +78,7 @@ tasks.register('uploadPlugin') {
     doLast {
         ssh.run {
             session(remotes.webServer) {
-               put from: jar.archiveFile.get().asFile.path, into: "/home/matswuuu/beeswarm/plugins"
+               put from: jar.archiveFile.get().asFile.path, into: '/home/matswuuu/beeswarm/plugins'
             }
         }
     }

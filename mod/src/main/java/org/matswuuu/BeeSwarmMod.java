@@ -31,7 +31,7 @@ public class BeeSwarmMod extends JavaMod {
     @Override
     public void asyncOnLoad() {
         Enginex.getCustomTooltip().setEnableCustomTooltip(true);
-        ParticleSystem.initialize();
+        ParticleSystem.initialize(this);
 
         val moduleManager = new ModuleManager(this);
         moduleManager.loadModules();

@@ -104,11 +104,13 @@ public class FieldService implements Listener {
         return field.getBb().getMid();
     }
 
-    public Field getRandomField(long beesRequired, Field... except) {
+    public Field getRandomField(Field.FieldColor fieldColor, long beesRequired, Field... except) {
         var exceptList = List.of(except);
         var fieldList = fields.values().stream()
-                .filter(f -> (f.getBeesRequired() <= beesRequired) &&
-                        (f.getFieldColor() != Field.FieldColor.INFINITY) &&
+                .filter(f -> fieldColor == Field.FieldColor.ANY ||
+                        f.getFieldColor() == fieldColor &&
+                                f.getFieldColor() != Field.FieldColor.INFINITY &&
+                                f.getBeesRequired() <= beesRequired &&
                         !exceptList.contains(f))
                 .toList();
         var random = new Random();

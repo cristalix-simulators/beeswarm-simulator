@@ -1,5 +1,6 @@
 package org.matswuuu.structures.blender;
 
+import dev.matswuuu.game.player.GamePlayer;
 import dev.matswuuu.game.world.GameWorldService;
 import dev.matswuuu.listener.message.MessageHandler;
 import dev.matswuuu.modtransfer.AdvancedModTransfer;
@@ -17,10 +18,13 @@ import org.matswuuu.item.ItemService;
 import org.matswuuu.item.craftable.CraftableItem;
 import org.matswuuu.user.data.User;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.ApplicationContext;
+import org.springframework.core.convert.ConversionService;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

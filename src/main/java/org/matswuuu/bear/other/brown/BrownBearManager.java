@@ -78,7 +78,7 @@ public class BrownBearManager {
         var amount = beeService.countBees(user);
         var fieldsAmount = pattern.getFields();
         for (int i = 0; i < fieldsAmount; i++) {
-            var field = fieldService.getRandomField(amount);
+            var field = fieldService.getRandomField(Field.FieldColor.ANY, amount);
             requirements.get(QuestRequirement.COLLECT_ANY_POLLEN_FROM_FIELD)
                     .put(field.getName(), getAmountRequired(questsCompleted));
         }

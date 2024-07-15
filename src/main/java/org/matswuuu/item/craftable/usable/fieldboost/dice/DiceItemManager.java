@@ -33,9 +33,8 @@ public class DiceItemManager implements Listener {
         var user = event.getGamePlayer();
         var amount = beeService.countBees(user);
         var fields = new ArrayList<Field>();
-        for (int i = 0; i < diceItem.getFieldAmount(); i++) {
-            fields.add(fieldService.getRandomField(amount, fields.toArray(Field[]::new)));
-        }
+        for (int i = 0; i < diceItem.getFieldAmount(); i++)
+            fields.add(fieldService.getRandomField(Field.FieldColor.ANY, amount, fields.toArray(Field[]::new)));
 
         fieldEffectManager.execute(user, fields, diceItem);
         userRepository.changeItemAmount(user, diceItem, -1);

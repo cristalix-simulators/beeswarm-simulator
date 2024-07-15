@@ -5,7 +5,9 @@ import dev.matswuuu.game.world.data.GameWorld;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import org.bukkit.Location;
 import org.matswuuu.field.Field;
+import org.matswuuu.field.FieldService;
 import org.matswuuu.hive.bee.BeeService;
 import org.matswuuu.item.craftable.usable.fieldboost.FieldBoostItem;
 import org.matswuuu.item.craftable.usable.fieldboost.FieldEffectManager;
@@ -28,22 +30,17 @@ public class BoosterManager implements StructureExecutor<Booster> {
     GameWorldService gameWorldService;
     StructureService structureService;
     BeeService beeService;
+    FieldService fieldService;
     FieldEffectManager fieldEffectManager;
-    Map<String, Field> fields;
-    Map<String, GameWorld> gameWorlds;
 
     public void initialize() {
-        for (var e : gameWorlds.entrySet()) {
-            gameWorldService.getAllPoints()
-            var points = world.getMap().getBuildWorldState().getPoints().get("booster");
-            if (points == null) continue;
+        for (var e : gameWorldService.getAllPoints("booster").entrySet()) {
+            var point = e.getKey();
+            var v3 = point.getV3();
+            var location = new Location(e.getValue().getWorld(), v3.getX(), v3.getY(), v3.getZ());
+            var color = Field.FieldColor.valueOf(point.getTag().toUpperCase());
 
-            for (var point : points) {
-                var location = worldService.getLocation(world.getWorld(), point);
-                var color = Field.FieldColor.valueOf(point.getTag().toUpperCase());
-
-                structureManager.createStructure(new Booster(location, color));
-            }
+            structureService.createStructure(new Booster(location, color));
         }
     }
 
@@ -51,12 +48,8 @@ public class BoosterManager implements StructureExecutor<Booster> {
     public boolean execute(User user, Booster structure) {
         var boosterColor = structure.getColor();
         var amount = beeService.countBees(user);
-        var random = new Random();
-        var filteredFields = fields.values().stream()
-                .filter(f -> f.getFieldColor().equals(boosterColor) && (f.getBeesRequired() <= amount))
-                .toList();
 
-        var field = filteredFields.get(random.nextInt(filteredFields.size()));
+        var field = fieldService.getRandomField(boosterColor, amount);
         var boost = new FieldBoostItem("", "", "", Map.of(), boosterColor + "_booster", 60 * 15, 1, 1);
         fieldEffectManager.execute(user, List.of(field), boost);
 

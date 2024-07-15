@@ -71,12 +71,14 @@ public class SlotManager implements Listener, MessageListener {
         if (event.getAction() != Action.RIGHT_CLICK_BLOCK) return;
 
         var location = event.getClickedBlock().getLocation();
+        System.out.println(location);
         var index = hiveBlocks.stream()
                 .filter(l -> l.equals(location))
                 .findFirst()
                 .map(hiveBlocks::indexOf)
                 .orElse(null);
 
+        System.out.println(index);
         if (index == null) return;
 
         var player = event.getPlayer();

@@ -1,10 +1,14 @@
 package org.matswuuu.structures.instantconverter;
 
+import dev.matswuuu.game.world.GameWorldService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import org.bukkit.Location;
+import org.matswuuu.field.Field;
 import org.matswuuu.structures.StructureExecutor;
 import org.matswuuu.structures.StructureService;
+import org.matswuuu.structures.booster.Booster;
 import org.matswuuu.utils.MessageUtil;
 import org.matswuuu.world.BeeSwarmWorldService;
 import org.matswuuu.user.UserRepository;
@@ -19,24 +23,21 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class InstantConverterManager implements StructureExecutor<InstantConverter> {
 
-    BeeSwarmWorldService beeSwarmWorldService;
+    GameWorldService gameWorldService;
     StructureService structureService;
     UserRepository userRepository;
     ItemService itemService;
 
     public void initialize() {
-//        var id = 0;
-//        for (var world : worldService.getWorlds()) {
-//            var points = world.getMap().getBuildWorldState().getPoints().get("converter");
-//            if (points == null) continue;
-//
-//            for (var point : points) {
-//                var location = worldService.getLocation(world.getWorld(), point);
-//
-//                structureManager.createStructure(new InstantConverter(String.valueOf(id), location));
-//                id++;
-//            }
-//        }
+        var id = 0;
+
+        for (var e : gameWorldService.getAllPoints("converter").entrySet()) {
+            var point = e.getKey();
+            var v3 = point.getV3();
+            var location = new Location(e.getValue().getWorld(), v3.getX(), v3.getY(), v3.getZ());
+
+            structureService.createStructure(new InstantConverter(id++, location));
+        }
     }
 
     @Override
