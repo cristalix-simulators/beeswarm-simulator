@@ -16,6 +16,7 @@ import org.matswuuu.user.mongo.UserDataService;
 import org.matswuuu.utils.Utils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
+import ru.cristalix.wada.Wada;
 
 import java.util.TreeMap;
 

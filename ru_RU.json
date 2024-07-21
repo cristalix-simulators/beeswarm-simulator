@@ -1060,5 +1060,27 @@
   "beeswarm.quest.brown.localizedname": "Коричневый медведь",
   "beeswarm.quest.brown.start": "Добро пожаловать! Вы готовы к новому заданию? Завершите его! Каждое новое задание становится немного сложнее. Проверьте меню заданий, чтобы узнать, что будет дальше!",
   "beeswarm.quest.brown.during": "Похоже, Вы еще не закончили мое задание. Проверьте меню заданий, затем соберите всю необходимую пыльцу. Возвращайтесь, когда выполните его!",
-  "beeswarm.quest.brown.completion": "Отличная работа, приятель! У меня еще много заданий..."
+  "beeswarm.quest.brown.completion": "Отличная работа, приятель! У меня еще много заданий...",
+
+
+
+
+  "sprukkit.mod.reloaded": "§ai §rМод §a§l%s§rперезагружен!",
+
+  "sprukkit.command.error": "§cПроизошла ошибка при выполнении команды. \n%s",
+  "sprukkit.command.no-permission": "§cНедостаточно прав для использования команды.",
+  "sprukkit.command.help-message": "§e§l§m================================\n§6Справка по доступным командам:\n\n%s\n§e§l§m================================",
+  "sprukkit.command.no-description": "§oНет описания.",
+  "sprukkit.command.can-not-use": "§cВы не можете использовать данную команду!",
+  "sprukkit.command.not-enough-args": "§cНедостаточно аргументов!",
+  "sprukkit.command.cooldown": "§cПерезарядка. Пожалуйста, подождите.",
+  "sprukkit.command.validator.null": "§cНеверное значение: null.",
+  "sprukkit.command.validator.player-offline": "§cИгрок не найден или не в сети!",
+  "sprukkit.command.default.help.description": "Справка по всем доступным командам",
+  "sprukkit.command.default.debug.description": "Отладка пакетов",
+  "sprukkit.command.default.debug.enabled": "Отладка включена.",
+  "sprukkit.command.default.debug.disabled": "Отладка выключена.",
+
+
+  "sprukkit.test.player": "Игрок"
 }

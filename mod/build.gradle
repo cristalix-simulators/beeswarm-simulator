@@ -38,6 +38,7 @@ jar {
         configurations.runtimeClasspath.collect { it.directory ? it : zipTree(it) }
     }
     duplicatesStrategy DuplicatesStrategy.EXCLUDE
+    archiveFileName.set("beeswarm-mod-0.0.1")
 }
 
 tasks.withType(JavaCompile).tap {
