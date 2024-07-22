@@ -2,10 +2,13 @@ package dev.matswuuu.beeswarm.hive.bee;
 
 import dev.matswuuu.beeswarm.entity.EntityUtil;
 import dev.matswuuu.beeswarm.entity.mob.enemy.EnemyMob;
+import dev.matswuuu.beeswarm.entity.token.TokenManager;
 import dev.matswuuu.beeswarm.event.entity.EntityChangeWorldEvent;
 import dev.matswuuu.beeswarm.event.entity.EntityDieEvent;
 import dev.matswuuu.beeswarm.event.entity.EntityMoveEvent;
 import dev.matswuuu.beeswarm.event.entity.EntitySpawnEvent;
+import dev.matswuuu.beeswarm.hive.bee.ability.Ability;
+import dev.matswuuu.beeswarm.hive.slot.HiveSlotManager;
 import dev.matswuuu.sprukkit.event.EventManager;
 import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.module.Manager;
@@ -30,9 +33,7 @@ public class BeeManager implements Manager {
     Map<Bee, V3> bees = new HashMap<>();
     List<EnemyMob<?>> targetMobs = new ArrayList<>();
     Map<Bee, Ability> tokens = new HashMap<>();
-    WorldsManager worldsManager;
-    SlotManager slotManager;
-    TokenManager tokenManager;
+    HiveSlotManager hiveSlotManager;
 
     @NonFinal
     boolean converting;
@@ -43,6 +44,10 @@ public class BeeManager implements Manager {
             val entity = event.getEntity();
             if (entity instanceof Bee) ((Bee) entity).setGatheringBlock(null);
         });
+        eventManager.registerEventHandler(EntityDieEvent.class, event -> {
+            val entity = event.getEntity();
+            if (entity instanceof Bee) bees.remove((Bee) entity);
+        });
         eventManager.registerEventHandler(EntityMoveEvent.class, event -> {
             val entity = event.getEntity();
             if (!(entity instanceof Bee)) return;
@@ -52,7 +57,7 @@ public class BeeManager implements Manager {
 
             if (converting) convert(bee);
             else if (token != null) {
-                if (bee.moveTo(token.getLocation())) {
+                if (bee.moveTo(token.getLocation().getV3())) {
                     tokens.remove(bee);
                     token.setTimeCreated(System.currentTimeMillis());
                     new EntitySpawnEvent(token).call();
@@ -66,7 +71,8 @@ public class BeeManager implements Manager {
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
         modTransferManager.registerChannel("bss:create_bee", Bee.class, this::createBee);
-
+        modTransferManager.registerChannel("bss:convert", boolean.class,
+                state -> converting = state);
     }
 
     @Override
@@ -81,29 +87,15 @@ public class BeeManager implements Manager {
     }
 
     private void createBee(Bee bee) {
-
-        bee.onEntityMove(e -> {
-            val token = tokens.get(bee);
-
-            if (converting) convert(bee);
-            else if (token != null) {
-                if (bee.moveTo(token.getEntityV3())) {
-                    tokens.remove(bee);
-
-                    token.setTimeCreated(System.currentTimeMillis());
-                    entityManager.addEntity(token);
-                }
-            } else if (!targetMobs.isEmpty()) attackMob(bee);
-            else if (bee.getGatheringBlock() != null) gather(bee);
-            else bee.followPlayer(bees.get(bee));
-        });
-        bee.onEntityDie(e -> {
-            bees.remove(bee);
-            entityManager.removeEntity(bee);
-        });
-
         new EntitySpawnEvent(bee).call();
         bees.put(bee, EntityUtil.getPlayerV3());
+    }
+
+    public Bee getBee(int index) {
+        return bees.keySet().stream()
+                .filter(bee -> bee.getIndex() == index)
+                .findFirst()
+                .orElse(null);
     }
 
     private void shufflePositions() {
@@ -220,28 +212,27 @@ public class BeeManager implements Manager {
     private void convert(Bee bee) {
         val player = Enginex.getPlayer();
         val index = bee.getIndex();
-
-        val bLoc = bee.getEntityV3();
-        val pLoc = EntityUtil.getEntityV3(player);
+        val beeLocation = bee.getLocation();
+        val playerLocation = EntityUtil.getEntityV3(player);
 
         if (bee.isMovingToPlayer()) {
-            bee.moveTo(pLoc);
-            if (bLoc.squaredDistance(pLoc) < 0.01) bee.setMovingToPlayer(false);
-
+            bee.moveTo(playerLocation);
+            if (beeLocation.squaredDistance(playerLocation) < 0.01)
+                bee.setMovingToPlayer(false);
             return;
         }
 
-        val slot = slotManager.getSlot(index);
-        val sLoc = slot.getMid();
+        val slot = hiveSlotManager.getHiveSlot(index);
+        val slotLocation = slot.getMid();
 
-        if (bLoc.squaredDistance(sLoc) <= 0.01) {
-            val entity = (EntityArmorStand) bee.getEntity();
+        if (beeLocation.squaredDistance(slotLocation) <= 0.01) {
+            val entity = bee.getEntity();
             val yaw = entity.getPrevRotationYaw();
 
             if (yaw >= 360 * 2) bee.setMovingToPlayer(true);
             else entity.setYaw(yaw + 20);
         } else
-            bee.moveTo(sLoc);
+            bee.moveTo(slotLocation);
     }
 
 }

@@ -1,32 +1,30 @@
 package dev.matswuuu.beeswarm.hive.bee.ability.impale;
 
+import dev.matswuuu.beeswarm.entity.AbstractEntity;
+import dev.matswuuu.beeswarm.entity.Location;
 import dev.xdark.clientapi.item.ItemStack;
 import lombok.AccessLevel;
+import lombok.Getter;
 import lombok.experimental.FieldDefaults;
-import dev.matswuuu.sprukkit.entity.AbstractEntity;
-import ru.cristalix.enginex.util.V3;
 
 import java.util.UUID;
 
+@Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public final class ImpaleSpike extends AbstractEntity {
+public final class ImpaleSpike extends AbstractEntity<ImpaleSpike> {
 
     long timeCreated = System.currentTimeMillis();
-    V3 loc;
 
-    public ImpaleSpike(ItemStack texture, V3 loc) {
-        super(UUID.randomUUID(), null, 0, texture, 3, 5);
-        this.loc = loc;
-
-        onWorldChange((e, previousWorld, nextWorld) -> entityDie());
-        onEntityMove(e -> {
-            if (timeCreated < System.currentTimeMillis() - 1_000 * 2) entityDie();
-        });
+    public ImpaleSpike(Location location, ItemStack texture) {
+        this.location = location;
+        this.texture = texture;
+        this.width = 2;
+        this.height = 5;
     }
 
+    @Override
     public void create() {
-        super.createEntity();
-        entity.teleport(loc.getX(), loc.getY(), loc.getZ());
+        super.create();
         entity.scale(1, 5, 1);
     }
 

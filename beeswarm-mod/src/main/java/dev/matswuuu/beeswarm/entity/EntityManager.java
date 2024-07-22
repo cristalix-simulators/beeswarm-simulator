@@ -97,7 +97,7 @@ public class EntityManager implements Manager {
 
     @SuppressWarnings("unchecked")
     @SafeVarargs
-    public final <T extends AbstractEntity<T>> List<T> getEntities(Class<T>... types) {
+    public final <T extends AbstractEntity<?>> List<T> getEntities(Class<T>... types) {
         val list = Arrays.asList(types);
         return (List<T>) entityMap.values().stream()
                 .filter(e -> list.contains(e.getClass()))

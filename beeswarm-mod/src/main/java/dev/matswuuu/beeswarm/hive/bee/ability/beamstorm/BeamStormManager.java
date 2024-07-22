@@ -1,27 +1,27 @@
 package dev.matswuuu.beeswarm.hive.bee.ability.beamstorm;
 
+import dev.matswuuu.beeswarm.utils.line.Line;
+import dev.matswuuu.beeswarm.utils.line.LineDrawer;
+import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.modtransfer.bytebuf.AdvancedByteBuf;
+import dev.matswuuu.sprukkit.module.Manager;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import dev.matswuuu.sprukkit.injection.InitializableManager;
-import dev.matswuuu.sprukkit.utils.AdvancedModTransfer;
-import dev.matswuuu.sprukkit.utils.line.Line;
-import dev.matswuuu.sprukkit.utils.line.LineDrawer;
-import ru.cristalix.enginex.util.Palette;
-import ru.cristalix.enginex.util.V3;
+import ru.cristalix.enginex.util.color.Palette;
+import ru.cristalix.enginex.util.math.V3;
 
 import java.util.Random;
 import java.util.concurrent.TimeUnit;
 
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public final class BeamStormManager implements InitializableManager {
+public class BeamStormManager implements Manager {
 
     @Override
-    public void initialize() {
-        AdvancedModTransfer.registerChannel("bss:beamstorm", this::summonBeamStorm);
+    public void registerChannels(ModTransferManager modTransferManager) {
+        modTransferManager.registerChannel("bss:beamstorm", this::summonBeamStorm);
     }
     
-    private void summonBeamStorm(AdvancedModTransfer data) {
+    private void summonBeamStorm(AdvancedByteBuf data) {
         val gifted = data.readBoolean();
         val random = new Random();
 
@@ -30,7 +30,7 @@ public final class BeamStormManager implements InitializableManager {
             val point2 = point1.clone().add(0, 100, 0);
 
             val palette = gifted ? Palette.WHITE : random.nextBoolean() ? Palette.YELLOW : Palette.YELLOW_LIGHT;
-            LineDrawer.add(new Line(point1, point2, 5, palette.getColor(), 1, TimeUnit.SECONDS));
+            LineDrawer.add(new Line(point1, point2, 5, palette, 1, TimeUnit.SECONDS));
         }
     }
     

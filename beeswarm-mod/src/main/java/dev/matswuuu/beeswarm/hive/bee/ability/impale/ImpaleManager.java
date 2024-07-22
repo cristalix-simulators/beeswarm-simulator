@@ -1,48 +1,52 @@
 package dev.matswuuu.beeswarm.hive.bee.ability.impale;
 
+import dev.matswuuu.beeswarm.event.entity.EntityDieEvent;
+import dev.matswuuu.beeswarm.event.entity.EntityMoveEvent;
+import dev.matswuuu.beeswarm.event.entity.EntitySpawnEvent;
+import dev.matswuuu.beeswarm.hive.bee.BeeManager;
+import dev.matswuuu.sprukkit.event.EventManager;
+import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.module.Manager;
+import dev.matswuuu.sprukkit.util.ItemBuilder;
 import dev.xdark.clientapi.item.Item;
 import dev.xdark.clientapi.item.ItemStack;
-import dev.xdark.clientapi.nbt.NBTBase;
-import dev.xdark.clientapi.nbt.NBTTagCompound;
-import dev.xdark.clientapi.nbt.NBTTagString;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import dev.matswuuu.sprukkit.entity.EntityManager;
-import dev.matswuuu.sprukkit.hive.bee.BeeManager;
-import dev.matswuuu.sprukkit.injection.InitializableManager;
-import dev.matswuuu.sprukkit.utils.AdvancedModTransfer;
 
 import java.util.HashMap;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class ImpaleManager implements InitializableManager {
+public class ImpaleManager implements Manager {
 
-    EntityManager entityManager;
     BeeManager beeManager;
+    ItemStack stinger = ItemBuilder.builder(Item.of(337))
+            .tagCompound("beeswarm", "spike")
+            .get();
 
     @Override
-    public void initialize() {
-        AdvancedModTransfer.registerChannel("bss:impale", this::impale);
+    public void registerEvents(EventManager eventManager) {
+        eventManager.registerEventHandler(EntityMoveEvent.class, event -> {
+            val entity = event.getEntity();
+            if (!(entity instanceof ImpaleSpike)) return;
+            val impaleSpike = (ImpaleSpike) entity;
+            if (impaleSpike.getTimeCreated() < System.currentTimeMillis() - 2_000)
+                new EntityDieEvent(impaleSpike).call();
+        });
     }
 
-    private void impale(AdvancedModTransfer data) {
-        val nbtMap = new HashMap<String, NBTBase>(){{
-            put("beeswarm", NBTTagString.of("spike"));
-        }};
-        val nbt = NBTTagCompound.of(nbtMap);
-        val texture = ItemStack.of(Item.of(1), 0, 0);
-        texture.setTagCompound(nbt);
+    @Override
+    public void registerChannels(ModTransferManager modTransferManager) {
+        modTransferManager.registerChannel("bss:impale", data -> impale());
+    }
 
+    private void impale() {
         for (val mob : beeManager.getTargetMobs()) {
-            val spike = new ImpaleSpike(texture, mob.getEntityV3());
-            spike.onEntityDie(entityManager::removeEntity);
-
-            entityManager.addEntity(spike);
+            val spike = new ImpaleSpike(mob.getLocation(), stinger);
+            new EntitySpawnEvent(spike).call();
         }
-
     }
 
 }

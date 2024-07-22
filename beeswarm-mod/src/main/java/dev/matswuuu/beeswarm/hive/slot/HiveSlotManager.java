@@ -35,6 +35,10 @@ public class HiveSlotManager implements Manager {
                 BeeSlotScreen.class, this::openBeeScreen);
     }
 
+    public HiveSlot getHiveSlot(int index) {
+        return hiveSlots.get(index);
+    }
+
     private void createSlot(HiveSlot hiveSlot) {
         entityManager.addEntity(hiveSlot);
         hiveSlots.add(hiveSlot);

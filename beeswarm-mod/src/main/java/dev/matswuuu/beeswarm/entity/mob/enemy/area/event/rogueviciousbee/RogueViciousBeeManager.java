@@ -21,19 +21,12 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.lwjgl.opengl.GL11;
-import dev.matswuuu.sprukkit.entity.EntityManager;
-import dev.matswuuu.sprukkit.injection.InitializableManager;
-import dev.matswuuu.sprukkit.structure.WorldsManager;
-import dev.matswuuu.sprukkit.utils.AdvancedModTransfer;
-import dev.matswuuu.sprukkit.utils.Utils;
 import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.util.V3;
 import ru.cristalix.enginex.util.math.V3;
 
 import java.util.*;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
-
 
 @FieldDefaults(level = AccessLevel.PRIVATE)
 @RequiredArgsConstructor
