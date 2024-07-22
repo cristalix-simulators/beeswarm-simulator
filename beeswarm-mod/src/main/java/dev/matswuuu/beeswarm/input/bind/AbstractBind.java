@@ -3,7 +3,6 @@ package dev.matswuuu.beeswarm.input.bind;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
-import org.checkerframework.checker.units.qual.C;
 import dev.matswuuu.sprukkit.utils.consumer.EmptyConsumer;
 import ru.cristalix.enginex.element.AbstractElement;
 import ru.cristalix.enginex.element.CarvedRectangle;

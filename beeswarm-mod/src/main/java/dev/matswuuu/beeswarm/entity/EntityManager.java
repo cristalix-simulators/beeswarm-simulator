@@ -1,13 +1,13 @@
 package dev.matswuuu.beeswarm.entity;
 
-import dev.xdark.clientapi.event.lifecycle.GameLoop;
+import dev.matswuuu.beeswarm.event.entity.*;
+import dev.matswuuu.beeswarm.event.world.WorldChangeEvent;
+import dev.matswuuu.beeswarm.gameloop.PeriodicalGameLoop;
+import dev.matswuuu.beeswarm.structure.WorldManager;
+import dev.matswuuu.sprukkit.event.EventManager;
+import dev.matswuuu.sprukkit.module.Manager;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
-import lombok.experimental.NonFinal;
-import dev.matswuuu.sprukkit.injection.InitializableManager;
-import dev.matswuuu.sprukkit.structure.WorldsManager;
-import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.util.V3;
 
 import java.util.*;
 import java.util.stream.Collectors;
@@ -15,68 +15,91 @@ import java.util.stream.Collectors;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class EntityManager implements InitializableManager {
+public class EntityManager implements Manager {
 
-    Map<UUID, AbstractEntity> entities = new HashMap<>();
-    WorldsManager worldsManager;
-
-    @NonFinal
-    long last;
+    Map<UUID, AbstractEntity<?>> entityMap = new HashMap<>();
+    WorldManager worldManager;
 
     @Override
-    public void initialize() {
-        Enginex.registerEvent(GameLoop.class, (event) -> {
-            val current = System.currentTimeMillis();
-            if (current - last < 5) return;
-            last = current;
+    public void registerEvents(EventManager eventManager) {
+        PeriodicalGameLoop.onTick(5, this::onTick);
 
-            val worldName = worldsManager.getWorldName();
-            for (val e : new HashSet<>(entities.values())) {
-                val entityWorld = e.getWorld();
-                if ((entityWorld != null) && !worldName.equals(entityWorld)) continue;
+        eventManager.registerEventHandler(WorldChangeEvent.class, event -> {
+            for (val entity : new HashSet<>(entityMap.values()))
+                new EntityChangeWorldEvent(entity, event.getFrom(), event.getTo()).call();
+        });
+        eventManager.registerEventHandler(EntityChangeWorldEvent.class, event -> {
+            val entity = event.getEntity();
+            val world = entity.getWorld();
+            if (world != null && !event.getTo().equals(world)) entity.remove();
+            else if (event.getTo().equals(world)) entity.create();
+            else entity.create();
+        });
+        eventManager.registerEventHandler(EntityVisibilityChangeEvent.class, event -> {
+            val entity = event.getEntity();
+            if (event.isVisible()) entity.create();
+            else entity.remove();
+        });
+        eventManager.registerEventHandler(EntityMoveEvent.class, event -> {
+            val entity = event.getEntity();
+            if (entity instanceof Moving) ((Moving) entity).move();
+        });
+        eventManager.registerEventHandler(EntitySpawnEvent.class, event -> addEntity(event.getEntity()));
+        eventManager.registerEventHandler(EntityDieEvent.class, event -> removeEntity(event.getEntity()));
+    }
 
-                e.entityMove();
+    private void onTick() {
+        val worldName = worldManager.getWorldName();
+        for (val entity : new HashSet<>(entityMap.values())) {
+            val location = entity.getLocation();
+            val entityWorld = location.getWorld();
+            if (entityWorld != null && !worldName.equals(entityWorld)) continue;
 
-                val far = e.getEntityV3().squaredDistance(V3.playerPos) > 512;
-                val alive = e.isAlive();
-                if (alive && far) e.visibilityStateChange(false);
-                else if (!alive && !far) e.visibilityStateChange(true);
+            new EntityMoveEvent(entity).call();
 
-                val intersectsPlayer = e.intersectsPlayer();
-                val wasIntersected = e.isWasIntersected();
-                if (!wasIntersected && intersectsPlayer) e.collisionStateChange(true);
-                else if (wasIntersected && !intersectsPlayer) e.collisionStateChange(false);
+            val far = location.squaredDistance(EntityUtil.getPlayerV3()) > 512;
+            val alive = entity.isAlive();
+            if (alive && far)
+                new EntityVisibilityChangeEvent(entity, false).call();
+            else if (!alive && !far)
+                new EntityVisibilityChangeEvent(entity, true).call();
+
+            val intersectsPlayer = EntityUtil.intersectsPlayer(entity);
+            val wasIntersected = entity.isWasIntersected();
+            if (!wasIntersected && intersectsPlayer) {
+                entity.setWasIntersected(true);
+                new EntityCollisionChangeEvent(entity, true).call();
+            } else if (wasIntersected && !intersectsPlayer) {
+                entity.setWasIntersected(false);
+                new EntityCollisionChangeEvent(entity, false).call();
             }
-        });
-
-        worldsManager.onWorldChanges((previousWorldName, currentWorldName) -> {
-            for (val e : new HashSet<>(entities.values()))
-                e.worldChange(previousWorldName, currentWorldName);
-        });
+        }
     }
 
-    public void addEntity(AbstractEntity entity) {
-        entities.put(entity.getUuid(), entity);
-        entity.createEntity();
+    public void addEntity(AbstractEntity<?> entity) {
+        entityMap.put(entity.getUuid(), entity);
+        entity.create();
 
-        val entityWorld = entity.getWorld();
-        if ((entityWorld != null) && !worldsManager.getWorldName().equals(entityWorld))
-            entity.removeEntity();
+        val entityWorld = entity.getLocation().getWorld();
+        if ((entityWorld != null) && !worldManager.getWorldName().equals(entityWorld))
+            entity.remove();
     }
 
-    public void removeEntity(AbstractEntity entity) {
-        entities.remove(entity.getUuid());
-        entity.removeEntity();
+    public void removeEntity(AbstractEntity<?> entity) {
+        entityMap.remove(entity.getUuid());
+        entity.remove();
     }
 
-    public AbstractEntity getEntity(UUID uuid) {
-        return entities.get(uuid);
+    @SuppressWarnings("unchecked")
+    public <T extends AbstractEntity<T>> T getEntity(UUID uuid) {
+        return (T) entityMap.get(uuid);
     }
 
+    @SuppressWarnings("unchecked")
     @SafeVarargs
-    public final List<AbstractEntity> getEntities(Class<? extends AbstractEntity>... clazzes) {
-        val list = Arrays.asList(clazzes);
-        return entities.values().stream()
+    public final <T extends AbstractEntity<T>> List<T> getEntities(Class<T>... types) {
+        val list = Arrays.asList(types);
+        return (List<T>) entityMap.values().stream()
                 .filter(e -> list.contains(e.getClass()))
                 .collect(Collectors.toList());
     }

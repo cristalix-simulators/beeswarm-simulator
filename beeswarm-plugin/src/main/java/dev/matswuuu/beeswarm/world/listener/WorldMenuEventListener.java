@@ -55,7 +55,7 @@ public class WorldMenuEventListener implements Listener, MessageListener {
         outData.send("bss:load_worlds_gui", player);
     }
 
-    @MessageHandler(channel = "bss:update_worlds")
+    @MessageHandler("bss:update_worlds")
     public void updateWorldMenu(Player player, AdvancedModTransfer data) {
         var user = userDataService.getUser(player);
         var amount = user.getBees().stream()

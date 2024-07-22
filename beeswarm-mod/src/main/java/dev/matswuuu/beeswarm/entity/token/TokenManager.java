@@ -1,38 +1,28 @@
 package dev.matswuuu.beeswarm.entity.token;
 
-import lombok.AccessLevel;
-import lombok.Getter;
-import lombok.RequiredArgsConstructor;
-import lombok.experimental.FieldDefaults;
+import dev.matswuuu.beeswarm.event.entity.*;
+import dev.matswuuu.sprukkit.event.EventManager;
+import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.module.Manager;
 import lombok.val;
-import dev.matswuuu.sprukkit.entity.EntityManager;
-import dev.matswuuu.sprukkit.injection.InitializableManager;
-import dev.matswuuu.sprukkit.utils.AdvancedModTransfer;
 
-@Getter
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor
-public final class TokenManager implements InitializableManager {
-
-    EntityManager entityManager;
+public class TokenManager implements Manager {
 
     @Override
-    public void initialize() {
-        AdvancedModTransfer.registerChannel("bss:spawn_token", this::spawnToken);
+    public void registerEvents(EventManager eventManager) {
+        eventManager.registerEventHandler(EntityChangeWorldEvent.class, this::removeEntity);
+        eventManager.registerEventHandler(EntityCollisionChangeEvent.class, this::removeEntity);
     }
 
-    private void spawnToken(AdvancedModTransfer data) {
-        val tokenUuid = data.readUUID();
-        val world = data.readString();
-        val texture = data.readItem();
-        val x = data.readDouble();
-        val y = data.readDouble();
-        val z = data.readDouble();
+    private void removeEntity(AbstractEntityEvent event) {
+        val entity = event.getEntity();
+        if (entity instanceof Token) new EntityDieEvent(entity).call();
+    }
 
-        val token = new Token(tokenUuid, world, texture, x, y, z);
-        token.onEntityDie(e -> entityManager.removeEntity(token));
-
-        entityManager.addEntity(token);
+    @Override
+    public void registerChannels(ModTransferManager modTransferManager) {
+        modTransferManager.registerChannel("bss:spawn_token", Token.class,
+                token -> new EntitySpawnEvent(token).call());
     }
 
 }

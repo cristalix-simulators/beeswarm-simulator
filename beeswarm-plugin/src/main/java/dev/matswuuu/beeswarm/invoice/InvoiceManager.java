@@ -68,7 +68,7 @@ public class InvoiceManager implements Listener, MessageListener {
         outData.send("bss:load_invoice_menu", user);
     }
 
-    @MessageHandler(channel = "bss:urequest_invoice")
+    @MessageHandler("bss:urequest_invoice")
     public void updateInvoiceMenu(Player player, AdvancedModTransfer data) {
         var user = userDataService.getUser(player);
 
@@ -89,7 +89,7 @@ public class InvoiceManager implements Listener, MessageListener {
         });
     }
 
-    @MessageHandler(channel = "bss:donate")
+    @MessageHandler("bss:donate")
     private void donate(Player player, AdvancedModTransfer data) {
         var user = userDataService.getUser(player);
         var name = data.readString();

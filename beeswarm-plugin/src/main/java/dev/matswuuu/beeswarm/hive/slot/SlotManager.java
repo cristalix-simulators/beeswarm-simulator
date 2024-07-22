@@ -55,11 +55,12 @@ public class SlotManager implements Listener, MessageListener {
         var texture = Utils.getTexturedItemStack(name + "_slot");
 
         return new AdvancedModTransfer()
-                .writeItem(texture)
-                .writeDouble(location.getX() + 0.5)
-                .writeDouble(location.getY() - 0.5)
-                .writeDouble(location.getZ() + 0.5)
-                .writeFloat(location.getYaw());
+                .writeString(world name)
+                .writeDouble(location.getX())
+                .writeDouble(location.getY())
+                .writeDouble(location.getZ())
+                .writeFloat(location.getYaw())
+                .writeItem(texture);
     }
 
     public AdvancedModTransfer getSlotData(User user, int index) {

@@ -62,7 +62,7 @@ public class BlenderManager implements StructureExecutor<Blender> {
         return Blender.class;
     }
 
-    @MessageHandler(channel = "bss:request_blender")
+    @MessageHandler("bss:request_blender")
     private void load(User user, AdvancedModTransfer data) {
         var outData = new AdvancedModTransfer();
 

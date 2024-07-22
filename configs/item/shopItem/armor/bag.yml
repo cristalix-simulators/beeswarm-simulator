@@ -1,0 +1,108 @@
+item:
+  shopItem:
+    armor:
+      bag:
+        class: org.matswuuu.item.shopitem.armor.ArmorItem
+        list:
+          - name: pouch
+            localizedName: beeswarm.item.shopitem.armor.pouch.localizedname
+            description: beeswarm.item.shopitem.armor.pouch.description
+            part: BAG
+            shop: noobshop
+            price: 0
+            capacity: 200
+          - name: jar
+            localizedName: beeswarm.item.shopitem.armor.jar.localizedname
+            description: beeswarm.item.shopitem.armor.jar.description
+            part: BAG
+            shop: noobshop
+            price: 650
+            capacity: 750
+          - name: backpack
+            localizedName: beeswarm.item.shopitem.armor.backpack.localizedname
+            description: beeswarm.item.shopitem.armor.backpack.description
+            part: BAG
+            shop: noobshop
+            price: 5500
+            capacity: 3500
+          - name: canister
+            localizedName: beeswarm.item.shopitem.armor.canister.localizedname
+            description: beeswarm.item.shopitem.armor.canister.description
+            part: BAG
+            shop: noobshop
+            price: 14000
+            capacity: 10000
+            buffs:
+              CONVERT_RATE: 0.3
+          - name: megajug
+            localizedName: beeswarm.item.shopitem.armor.megajug.localizedname
+            description: beeswarm.item.shopitem.armor.megajug.description
+            part: BAG
+            shop: proshop
+            price: 50000
+            capacity: 25000
+            buffs:
+              CONVERT_RATE: 0.4
+          - name: compressor
+            localizedName: beeswarm.item.shopitem.armor.compressor.localizedname
+            description: beeswarm.item.shopitem.armor.compressor.description
+            part: BAG
+            shop: proshop
+            price: 160000
+            capacity: 50000
+            buffs:
+              CONVERT_RATE: 0.55
+          - name: elitebarrel
+            localizedName: beeswarm.item.shopitem.armor.elitebarrel.localizedname
+            description: beeswarm.item.shopitem.armor.elitebarrel.description
+            part: BAG
+            shop: proshop
+            price: 650000
+            capacity: 125000
+            buffs:
+              CONVERT_RATE: 0.7
+          - name: portohive
+            localizedName: beeswarm.item.shopitem.armor.portohive.localizedname
+            description: beeswarm.item.shopitem.armor.portohive.description
+            part: BAG
+            shop: proshop
+            price: 1250000
+            capacity: 250000
+            buffs:
+              CONVERT_RATE: 1
+              INSTANT_CONVERSION: 0.05
+          - name: porcelainportohive
+            localizedName: beeswarm.item.shopitem.armor.porcelainportohive.localizedname
+            description: beeswarm.item.shopitem.armor.porcelainportohive.description
+            part: BAG
+            shop: topshop
+            price: 250000000
+            capacity: 500000
+            buffs:
+              CONVERT_RATE: 2.5
+              INSTANT_CONVERSION: 0.1
+              WHITE_POLLEN: 0.5
+              RED_POLLEN: 0.1
+              BLUE_POLLEN: 0.1
+          - name: redportohive
+            localizedName: beeswarm.item.shopitem.armor.redportohive.localizedname
+            description: beeswarm.item.shopitem.armor.redportohive.description
+            part: BAG
+            shop: redshop
+            price: 12500000
+            capacity: 375000
+            buffs:
+              CONVERT_RATE: 1.5
+              INSTANT_RED_CONVERSION: 0.1
+              RED_POLLEN: 0.1
+          - name: blueportohive
+            localizedName: beeswarm.item.shopitem.armor.blueportohive.localizedname
+            description: beeswarm.item.shopitem.armor.blueportohive.description
+            part: BAG
+            shop: blueshop
+            price: 12500000
+            capacity: 375000
+            buffs:
+              CONVERT_RATE: 1.5
+              INSTANT_BLUE_CONVERSION: 0.1
+              BLUE_POLLEN: 0.1

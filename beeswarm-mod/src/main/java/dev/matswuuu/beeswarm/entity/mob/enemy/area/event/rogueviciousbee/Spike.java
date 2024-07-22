@@ -1,40 +1,26 @@
 package dev.matswuuu.beeswarm.entity.mob.enemy.area.event.rogueviciousbee;
 
+import dev.matswuuu.beeswarm.entity.AbstractEntity;
+import dev.matswuuu.beeswarm.entity.Location;
+import dev.matswuuu.sprukkit.util.ItemBuilder;
+import dev.xdark.clientapi.item.Item;
 import dev.xdark.clientapi.item.ItemStack;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
-import dev.matswuuu.sprukkit.entity.AbstractEntity;
 import ru.cristalix.enginex.util.ModTransfer;
 
 import java.util.UUID;
 
-@Getter
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class Spike extends AbstractEntity {
+public class Spike extends AbstractEntity<Spike> {
 
-    double x;
-    double y;
-    double z;
-
-    protected Spike(String world, ItemStack texture, double x, double y, double z) {
-        super(UUID.randomUUID(), world, 0, texture, 3, 3);
-        this.x = x;
-        this.y = y;
-        this.z = z;
-
-        onCollisionStateChange((e, state) -> new ModTransfer().send("bss:spike_damage"));
-        onWorldChange((e, previousWorldName, currentWorldName) -> removeEntity());
-        onVisibilityStateChange((e, state) -> {
-            if (state) createEntity();
-            else removeEntity();
-        });
-    }
-
-    @Override
-    public void createEntity() {
-        super.createEntity();
-        entity.teleport(x, y, z);
+    public Spike(Location location) {
+        this.width = 2;
+        this.height = 3;
+        this.location = location;
+        setTexture(ItemBuilder.builder(Item.of(337))
+                .tagCompound("beeswarm", "spike")
+                .get());
     }
 
 }

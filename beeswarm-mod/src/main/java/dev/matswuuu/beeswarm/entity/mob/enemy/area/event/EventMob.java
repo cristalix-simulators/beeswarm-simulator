@@ -1,58 +1,50 @@
 package dev.matswuuu.beeswarm.entity.mob.enemy.area.event;
 
+import dev.matswuuu.beeswarm.entity.Location;
+import dev.matswuuu.beeswarm.entity.Moving;
+import dev.matswuuu.beeswarm.entity.mob.enemy.EnemyMob;
 import dev.xdark.clientapi.item.ItemStack;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 import lombok.val;
-import dev.matswuuu.sprukkit.entity.mob.enemy.EnemyMob;
-import ru.cristalix.enginex.util.V3;
+import ru.cristalix.enginex.util.math.V3;
 
 import java.util.UUID;
 
 @Getter
-@FieldDefaults(level = AccessLevel.PRIVATE)
-public class EventMob extends EnemyMob {
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+public class EventMob extends EnemyMob<EventMob> implements Moving {
 
-    final boolean gifted;
+    boolean gifted;
 
+    @NonFinal
     V3 target;
 
-    public EventMob(UUID uuid, double speed, ItemStack texture, float width, float height,
-                    V3 spawnLoc, int maxHealth, boolean gifted) {
-        super(uuid, null, speed, texture, width, height, spawnLoc.add(0, 3, 0), maxHealth);
+    public EventMob(UUID uuid, int maxHealth, Location location,
+                    double speed, float width, float height,
+                    ItemStack texture, boolean gifted) {
+        super(uuid, maxHealth, location, speed, width, height, texture);
         this.gifted = gifted;
-
-        onCollisionStateChange((e, state) -> {
-            if (state) attack();
-        });
-        onEntityMove(e -> move());
     }
 
     public void setTarget(V3 target) {
         this.target = target.add(0, 3, 0);
     }
 
+    @Override
     public void move() {
-        val loc = getEntityV3();
-        if (loc.squaredDistance(target) < 0.01) {
+        // todo: check uselessness
+        if (location.squaredDistance(target) < 0.01) {
             val yaw = entity.getPrevRotationYaw() + 20;
             entity.setYaw(yaw);
             entity.setRotationYawHead(yaw);
-
             return;
         }
 
-        val yaw = getYaw(target);
-        entity.setYaw(yaw);
-        entity.setRotationYawHead(yaw);
-
-        val vector = loc.clone().subtract(target).normalize().multiply(-speed).add(loc);
-        val x = vector.getX();
-        val y = vector.getY();
-        val z = vector.getZ();
-
-        entity.teleport(x, y, z);
+        val vector = location.clone().subtract(target).normalize().multiply(-speed).add(location);
+        setLocation(vector.setYaw(getYaw(target)));
     }
 
 }

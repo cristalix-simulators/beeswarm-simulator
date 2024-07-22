@@ -24,8 +24,7 @@ public final class ImpaleSpike extends AbstractEntity {
         });
     }
 
-    @Override
-    public void createEntity() {
+    public void create() {
         super.createEntity();
         entity.teleport(loc.getX(), loc.getY(), loc.getZ());
         entity.scale(1, 5, 1);

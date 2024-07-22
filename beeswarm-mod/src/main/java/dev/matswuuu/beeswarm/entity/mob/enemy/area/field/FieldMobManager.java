@@ -1,39 +1,36 @@
 package dev.matswuuu.beeswarm.entity.mob.enemy.area.field;
 
-import lombok.AccessLevel;
-import lombok.RequiredArgsConstructor;
-import lombok.experimental.FieldDefaults;
+import dev.matswuuu.beeswarm.event.entity.EntityCollisionChangeEvent;
+import dev.matswuuu.beeswarm.event.entity.EntitySpawnEvent;
+import dev.matswuuu.sprukkit.event.EventManager;
+import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.module.Manager;
 import lombok.val;
-import dev.matswuuu.sprukkit.entity.mob.enemy.EnemyMobManager;
-import dev.matswuuu.sprukkit.injection.InitializableManager;
-import dev.matswuuu.sprukkit.utils.AdvancedModTransfer;
-import ru.cristalix.enginex.util.V3;
+import ru.cristalix.enginex.util.math.V3;
 
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor
-public class FieldMobManager implements InitializableManager {
+import java.util.Random;
 
-    EnemyMobManager enemyMobManager;
+public class FieldMobManager implements Manager {
 
     @Override
-    public void initialize() {
-        AdvancedModTransfer.registerChannel("bss:create_field_mob", this::spawnEntity);
+    public void registerEvents(EventManager eventManager) {
+        eventManager.registerEventHandler(EntityCollisionChangeEvent.class, event -> {
+            val entity = event.getEntity();
+            if (entity instanceof FieldMob)
+                ((FieldMob) entity).setRandomLocation(new V3(getRandomValue(), 0, getRandomValue()));
+        });
     }
 
-    public void spawnEntity(AdvancedModTransfer data) {
-        val uuid = data.readUUID();
-        val texture = data.readItem();
-        val x = data.readInt();
-        val y = data.readInt();
-        val z = data.readInt();
-        val maxHealth = data.readInt();
-        val speed = data.readDouble();
-        val width = data.readFloat();
-        val height = data.readFloat();
-        val scale = data.readDouble();
-        val mob = new FieldMobEntity(uuid, speed, texture, width, height, new V3(x, y, z), maxHealth, scale);
-
-        enemyMobManager.addEntity(mob);
+    @Override
+    public void registerChannels(ModTransferManager modTransferManager) {
+        modTransferManager.registerChannel("bss:create_field_mob", FieldMob.class,
+                mob -> new EntitySpawnEvent(mob).call());
     }
-    
+
+    private double getRandomValue() {
+        val random = new Random();
+        val number = random.nextDouble();
+        return random.nextBoolean() ? number : -number;
+    }
+
 }

@@ -1,20 +1,20 @@
 package dev.matswuuu.beeswarm.hive.bee;
 
+import dev.matswuuu.beeswarm.entity.EntityUtil;
+import dev.matswuuu.beeswarm.entity.mob.enemy.EnemyMob;
+import dev.matswuuu.beeswarm.event.entity.EntityChangeWorldEvent;
+import dev.matswuuu.beeswarm.event.entity.EntityDieEvent;
+import dev.matswuuu.beeswarm.event.entity.EntityMoveEvent;
+import dev.matswuuu.beeswarm.event.entity.EntitySpawnEvent;
+import dev.matswuuu.sprukkit.event.EventManager;
+import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.module.Manager;
 import dev.xdark.clientapi.entity.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
-import dev.matswuuu.sprukkit.entity.EntityManager;
-import dev.matswuuu.sprukkit.entity.EntityUtil;
-import dev.matswuuu.sprukkit.entity.mob.enemy.EnemyMob;
-import dev.matswuuu.sprukkit.entity.token.TokenManager;
-import dev.matswuuu.sprukkit.hive.bee.ability.Ability;
-import dev.matswuuu.sprukkit.injection.InitializableManager;
-import dev.matswuuu.sprukkit.structure.WorldsManager;
-import dev.matswuuu.sprukkit.hive.slot.SlotManager;
-import dev.matswuuu.sprukkit.utils.AdvancedModTransfer;
 import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.util.V3;
+import ru.cristalix.enginex.util.math.V3;
 
 import java.util.*;
 import java.util.concurrent.TimeUnit;
@@ -22,21 +22,52 @@ import java.util.concurrent.TimeUnit;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public final class BeeManager implements InitializableManager {
+public class BeeManager implements Manager {
 
     private static final List<Integer> POLLEN_ID = Collections.singletonList(38);
 
     List<V3> possiblePositions = new ArrayList<>();
-    Map<BeeEntity, V3> bees = new HashMap<>();
-    List<EnemyMob> targetMobs = new ArrayList<>();
-    Map<BeeEntity, Ability> tokens = new HashMap<>();
+    Map<Bee, V3> bees = new HashMap<>();
+    List<EnemyMob<?>> targetMobs = new ArrayList<>();
+    Map<Bee, Ability> tokens = new HashMap<>();
     WorldsManager worldsManager;
-    EntityManager entityManager;
     SlotManager slotManager;
     TokenManager tokenManager;
 
     @NonFinal
     boolean converting;
+
+    @Override
+    public void registerEvents(EventManager eventManager) {
+        eventManager.registerEventHandler(EntityChangeWorldEvent.class, event -> {
+            val entity = event.getEntity();
+            if (entity instanceof Bee) ((Bee) entity).setGatheringBlock(null);
+        });
+        eventManager.registerEventHandler(EntityMoveEvent.class, event -> {
+            val entity = event.getEntity();
+            if (!(entity instanceof Bee)) return;
+
+            val bee = (Bee) entity;
+            val token = tokens.get(bee);
+
+            if (converting) convert(bee);
+            else if (token != null) {
+                if (bee.moveTo(token.getLocation())) {
+                    tokens.remove(bee);
+                    token.setTimeCreated(System.currentTimeMillis());
+                    new EntitySpawnEvent(token).call();
+                }
+            } else if (!targetMobs.isEmpty()) attackMob(bee);
+            else if (bee.getGatheringBlock() != null) gather(bee);
+            else bee.followPlayer(bees.get(bee));
+        });
+    }
+
+    @Override
+    public void registerChannels(ModTransferManager modTransferManager) {
+        modTransferManager.registerChannel("bss:create_bee", Bee.class, this::createBee);
+
+    }
 
     @Override
     public void initialize() {
@@ -47,18 +78,10 @@ public final class BeeManager implements InitializableManager {
         val syncExecutorService = Enginex.getClientApi().syncExecutorService();
         syncExecutorService.scheduleAtFixedRate(this::shufflePositions, 0, 3, TimeUnit.SECONDS);
         syncExecutorService.scheduleAtFixedRate(this::gather, 0, 3, TimeUnit.SECONDS);
-
-        AdvancedModTransfer.registerChannel("bss:create_bee", this::createBee);
-        AdvancedModTransfer.registerChannel("bss:remove_bee", this::removeBee);
-        AdvancedModTransfer.registerChannel("bss:convert", data ->
-                converting = data.readBoolean());
     }
 
-    private void createBee(AdvancedModTransfer data) {
-        val index = data.readInt();
-        val texture = data.readItem();
+    private void createBee(Bee bee) {
 
-        val bee = new BeeEntity(texture, index);
         bee.onEntityMove(e -> {
             val token = tokens.get(bee);
 
@@ -79,22 +102,8 @@ public final class BeeManager implements InitializableManager {
             entityManager.removeEntity(bee);
         });
 
-        entityManager.addEntity(bee);
-        bees.put(bee, new V3(0, 0, 0));
-    }
-
-    private void removeBee(AdvancedModTransfer data) {
-        val uuid = data.readUUID();
-        val bee = getBee(uuid);
-
-        bee.entityDie();
-    }
-
-    public BeeEntity getBee(UUID beeUuid) {
-        return bees.keySet().stream()
-                .filter(b -> b.getUuid().equals(beeUuid))
-                .findFirst()
-                .orElse(null);
+        new EntitySpawnEvent(bee).call();
+        bees.put(bee, EntityUtil.getPlayerV3());
     }
 
     private void shufflePositions() {
@@ -104,10 +113,9 @@ public final class BeeManager implements InitializableManager {
         val iterator = new ArrayList<>(bees.keySet()).listIterator();
         while (iterator.hasNext()) {
             val bee = iterator.next();
-            val loc = bee.getEntityV3();
-            if (loc.squaredDistance(V3.playerPos) > 64) continue;
-
-            bees.replace(bee, positions.get(iterator.nextIndex()));
+            val loc = bee.getLocation();
+            if (loc.squaredDistance(EntityUtil.getPlayerV3()) < 64)
+                bees.replace(bee, positions.get(iterator.nextIndex()));
         }
     }
 
@@ -116,15 +124,12 @@ public final class BeeManager implements InitializableManager {
 
         for (val bee : bees.keySet()) {
             if (!iterator.hasNext()) return;
-
-            val block = iterator.next();
-            bee.setGatheringBlock(block);
-
+            bee.setGatheringBlock(iterator.next());
             iterator.remove();
         }
     }
 
-    private void gather(BeeEntity bee) {
+    private void gather(Bee bee) {
         val block = bee.getGatheringBlock();
         val entity = bee.getEntity();
         val rotations = bee.getRotations();
@@ -171,7 +176,7 @@ public final class BeeManager implements InitializableManager {
         return Enginex.getWorld().getBlockState(x, y, z).getBlock().getId();
     }
 
-    private void attackMob(BeeEntity bee) {
+    private void attackMob(Bee bee) {
         val mobEntity = targetMobs.get(0).getEntity();
 
         val prevX = mobEntity.getPrevX();
@@ -212,7 +217,7 @@ public final class BeeManager implements InitializableManager {
         return new V3(x, 0, z).multiply(m);
     }
 
-    private void convert(BeeEntity bee) {
+    private void convert(Bee bee) {
         val player = Enginex.getPlayer();
         val index = bee.getIndex();
 

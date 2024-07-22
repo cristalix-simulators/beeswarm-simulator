@@ -1,0 +1,362 @@
+badge:
+  badges:
+    - name: makehoney
+      localizedName: beeswarm.badges.makehoney.localizedname
+      requirement:
+        name: MAKE_HONEY
+        key: ''
+      requirementValues:
+        - 1000000
+        - 10000000
+        - 100000000
+        - 1000000000
+        - 20000000000
+      buff: CONVERT_RATE
+      buffValues:
+        - 0.3
+        - 0.6
+        - 0.9
+        - 1.2
+        - 1.5
+    - name: questcomplete
+      localizedName: beeswarm.badges.questcomplete.localizedname
+      requirement:
+        name: COMPLETE_QUEST
+        key: ''
+      requirementValues:
+        - 10
+        - 50
+        - 150
+        - 300
+        - 600
+      buff: CAPACITY_MULTIPLIER
+      buffValues:
+        - 0.25
+        - 0.5
+        - 0.75
+        - 1
+        - 1.25
+    - name: battlepoints
+      localizedName: beeswarm.badges.battlepoints.localizedname
+      requirement:
+        name: ADD_BATTLEPOINT
+        key: ''
+      requirementValues:
+        - 100
+        - 1000
+        - 10000
+        - 50000
+        - 100000
+      buff: CRITICAL_POWER
+      buffValues:
+        - 0.1
+        - 0.2
+        - 0.4
+        - 0.7
+        - 1
+    - name: ability
+      localizedName: beeswarm.badges.ability.localizedname
+      requirement:
+        name: COLLECT_ABILITY
+        key: ''
+      requirementValues:
+        - 2500
+        - 25000
+        - 50000
+        - 100000
+        - 500000
+      buff: CAPACITY_MULTIPLIER
+      buffValues:
+        - 0.25
+        - 0.5
+        - 0.75
+        - 1
+        - 1.25
+    - name: goo
+      localizedName: beeswarm.badges.goo.localizedname
+      requirement:
+        name: COLLECT_GOO
+        key: ''
+      requirementValues:
+        - 500000
+        - 5000000
+        - 50000000
+        - 500000000
+        - 1000000000
+      buff: HONEY_PER_POLLEN
+      buffValues:
+        - 0.02
+        - 0.04
+        - 0.06
+        - 0.08
+        - 0.1
+    - name: playtime
+      localizedName: beeswarm.badges.playtime.localizedname
+      requirement:
+        name: PLAYTIME
+        key: ''
+      requirementValues:
+        - 8
+        - 24
+        - 168
+        - 336
+        - 720
+      buff: MOVE_SPEED
+      buffValues:
+        - 0.1
+        - 0.2
+        - 0.3
+        - 0.4
+        - 0.5
+    - name: sunflower
+      localizedName: beeswarm.badges.sunflower.localizedname
+      requirement:
+        name: COLLECT_ANY_POLLEN_FROM_FIELD
+        key: sunflower
+      requirementValues:
+        - 250000
+        - 2500000
+        - 25000000
+        - 250000000
+        - 5000000000
+      buff: CAPACITY_MULTIPLIER
+      buffValues:
+        - 0.1
+        - 0.2
+        - 0.3
+        - 0.4
+        - 0.5
+    - name: dandelion
+      localizedName: beeswarm.badges.dandelion.localizedname
+      requirement:
+        name: COLLECT_ANY_POLLEN_FROM_FIELD
+        key: dandelion
+      requirementValues:
+        - 250000
+        - 2500000
+        - 25000000
+        - 250000000
+        - 5000000000
+      buff: INSTANT_CONVERSION
+      buffValues:
+        - 0.01
+        - 0.02
+        - 0.03
+        - 0.04
+        - 0.05
+    - name: mushroom
+      localizedName: beeswarm.badges.mushroom.localizedname
+      requirement:
+        name: COLLECT_ANY_POLLEN_FROM_FIELD
+        key: mushroom
+      requirementValues:
+        - 250000
+        - 2500000
+        - 25000000
+        - 250000000
+        - 5000000000
+      buff: INSTANT_RED_CONVERSION
+      buffValues:
+        - 0.02
+        - 0.04
+        - 0.06
+        - 0.08
+        - 0.1
+    - name: blueflower
+      localizedName: beeswarm.badges.blueflower.localizedname
+      requirement:
+        name: COLLECT_ANY_POLLEN_FROM_FIELD
+        key: blueflower
+      requirementValues:
+        - 250000
+        - 2500000
+        - 25000000
+        - 250000000
+        - 5000000000
+      buff: INSTANT_BLUE_CONVERSION
+      buffValues:
+        - 0.02
+        - 0.04
+        - 0.06
+        - 0.08
+        - 0.1
+    - name: clover
+      localizedName: beeswarm.badges.clover.localizedname
+      requirement:
+        name: COLLECT_ANY_POLLEN_FROM_FIELD
+        key: clover
+      requirementValues:
+        - 250000
+        - 2500000
+        - 25000000
+        - 250000000
+        - 5000000000
+      buff: LOOT_LUCK
+      buffValues:
+        - 0.1
+        - 0.2
+        - 0.3
+        - 0.4
+        - 0.5
+    - name: spider
+      localizedName: beeswarm.badges.spider.localizedname
+      requirement:
+        name: COLLECT_ANY_POLLEN_FROM_FIELD
+        key: spider
+      requirementValues:
+        - 250000
+        - 2500000
+        - 25000000
+        - 250000000
+        - 5000000000
+      buff: WHITE_POLLEN
+      buffValues:
+        - 0.1
+        - 0.2
+        - 0.3
+        - 0.4
+        - 0.5
+    - name: strawberry
+      localizedName: beeswarm.badges.strawberry.localizedname
+      requirement:
+        name: COLLECT_ANY_POLLEN_FROM_FIELD
+        key: strawberry
+      requirementValues:
+        - 250000
+        - 2500000
+        - 25000000
+        - 250000000
+        - 5000000000
+      buff: RED_POLLEN
+      buffValues:
+        - 0.05
+        - 0.1
+        - 0.15
+        - 0.2
+        - 0.25
+    - name: bamboo
+      localizedName: beeswarm.badges.bamboo.localizedname
+      requirement:
+        name: COLLECT_ANY_POLLEN_FROM_FIELD
+        key: bamboo
+      requirementValues:
+        - 250000
+        - 2500000
+        - 25000000
+        - 250000000
+        - 5000000000
+      buff: BLUE_POLLEN
+      buffValues:
+        - 0.05
+        - 0.1
+        - 0.15
+        - 0.2
+        - 0.25
+    - name: pineapple
+      localizedName: beeswarm.badges.pineapple.localizedname
+      requirement:
+        name: COLLECT_ANY_POLLEN_FROM_FIELD
+        key: pineapple
+      requirementValues:
+        - 250000
+        - 2500000
+        - 25000000
+        - 250000000
+        - 5000000000
+      buff: INSTANT_WHITE_CONVERSION
+      buffValues:
+        - 0.03
+        - 0.06
+        - 0.09
+        - 0.12
+        - 0.15
+    - name: stump
+      localizedName: beeswarm.badges.stump.localizedname
+      requirement:
+        name: COLLECT_ANY_POLLEN_FROM_FIELD
+        key: stump
+      requirementValues:
+        - 250000
+        - 2500000
+        - 25000000
+        - 250000000
+        - 5000000000
+      buff: TOOL_POLLEN
+      buffValues:
+        - 0.05
+        - 0.1
+        - 0.15
+        - 0.2
+        - 0.25
+    - name: pumpkin
+      localizedName: beeswarm.badges.pumpkin.localizedname
+      requirement:
+        name: COLLECT_ANY_POLLEN_FROM_FIELD
+        key: pumpkin
+      requirementValues:
+        - 250000
+        - 2500000
+        - 25000000
+        - 250000000
+        - 5000000000
+      buff: CONVERT_RATE
+      buffValues:
+        - 0.2
+        - 0.4
+        - 0.6
+        - 0.8
+        - 1
+    - name: cactus
+      localizedName: beeswarm.badges.cactus.localizedname
+      requirement:
+        name: COLLECT_ANY_POLLEN_FROM_FIELD
+        key: cactus
+      requirementValues:
+        - 250000
+        - 2500000
+        - 25000000
+        - 250000000
+        - 5000000000
+      buff: BOMB_POLLEN
+      buffValues:
+        - 0.05
+        - 0.1
+        - 0.15
+        - 0.2
+        - 0.25
+    - name: rose
+      localizedName: beeswarm.badges.rose.localizedname
+      requirement:
+        name: COLLECT_ANY_POLLEN_FROM_FIELD
+        key: rose
+      requirementValues:
+        - 250000
+        - 2500000
+        - 25000000
+        - 250000000
+        - 5000000000
+      buff: RED_FIELD_CAPACITY
+      buffValues:
+        - 0.05
+        - 0.1
+        - 0.15
+        - 0.2
+        - 0.25
+    - name: pinetree
+      localizedName: beeswarm.badges.pinetree.localizedname
+      requirement:
+        name: COLLECT_ANY_POLLEN_FROM_FIELD
+        key: pinetree
+      requirementValues:
+        - 250000
+        - 2500000
+        - 25000000
+        - 250000000
+        - 5000000000
+      buff: BLUE_FIELD_CAPACITY
+      buffValues:
+        - 0.05
+        - 0.1
+        - 0.15
+        - 0.2
+        - 0.25

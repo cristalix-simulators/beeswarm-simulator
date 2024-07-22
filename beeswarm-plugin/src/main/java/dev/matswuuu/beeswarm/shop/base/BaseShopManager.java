@@ -69,7 +69,7 @@ public class BaseShopManager implements Listener, MessageListener {
                 .send("bss:shop_pre_open", user);
     }
 
-    @MessageHandler(channel = "bss:request_preview")
+    @MessageHandler("bss:request_preview")
     private void openPreview(Player player, AdvancedModTransfer data) {
         var name = data.readString();
         var shop = shops.get(name);
@@ -101,7 +101,7 @@ public class BaseShopManager implements Listener, MessageListener {
         outData.send("bss:shop_preview_open", player);
     }
 
-    @MessageHandler(channel = "bss:request_item")
+    @MessageHandler("bss:request_item")
     private void open(Player player, AdvancedModTransfer data) {
         var user = userDataService.getUser(player);
         var name = data.readString();
@@ -129,7 +129,7 @@ public class BaseShopManager implements Listener, MessageListener {
         outData.send("bss:shop_open_item", user);
     }
 
-    @MessageHandler(channel = "bss:request_upd_item")
+    @MessageHandler("bss:request_upd_item")
     private void updateItem(Player player, AdvancedModTransfer data) {
         var user = userDataService.getUser(player);
         var name = data.readString();
@@ -150,7 +150,7 @@ public class BaseShopManager implements Listener, MessageListener {
                 .send("bss:shop_update_item", user);
     }
 
-    @MessageHandler(channel = "bss:shop_buy")
+    @MessageHandler("bss:shop_buy")
     public void buy(Player player, AdvancedModTransfer data) { // todo: move to event
         var user = userDataService.getUser(player);
         var shop = shops.get(data.readString());

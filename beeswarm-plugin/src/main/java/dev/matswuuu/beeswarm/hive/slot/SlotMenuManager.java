@@ -52,7 +52,7 @@ public class SlotMenuManager implements MessageListener {
         }
     }
 
-    @MessageHandler(channel = "bss:slot_item_use")
+    @MessageHandler("bss:slot_item_use")
     public void useItem(Player player, AdvancedModTransfer data) {
         new PlayerStartNextGuideStageEvent(player, 1).callEvent();
 

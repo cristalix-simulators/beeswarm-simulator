@@ -1,0 +1,358 @@
+bear:
+  basicBears:
+    - name: pandabear
+      localizedName: beeswarm.npc.pandabear.name
+      quests:
+        - name: lessononLadybugs
+          localizedName: beeswarm.quest.lessononladybugs.localizedname
+          start: beeswarm.quest.lessononladybugs.start
+          during: beeswarm.quest.lessononladybugs.during
+          completion: beeswarm.quest.lessononladybugs.completion
+          honeyReward: 250
+          requirements:
+            KILL_MOB:
+              ladybug: 1
+        - name: rhinoRumble
+          localizedName: beeswarm.quest.rhinorumble.localizedname
+          start: beeswarm.quest.rhinorumble.start
+          during: beeswarm.quest.rhinorumble.during
+          completion: beeswarm.quest.rhinorumble.completion
+          honeyReward: 500
+          requirements:
+            KILL_MOB:
+              rhino_beetle: 2
+        - name: beetleBattle
+          localizedName: beeswarm.quest.beetlebattle.localizedname
+          start: beeswarm.quest.beetlebattle.start
+          during: beeswarm.quest.beetlebattle.during
+          completion: beeswarm.quest.beetlebattle.completion
+          honeyReward: 1000
+          requirements:
+            KILL_MOB:
+              rhino_beetle: 3
+              ladybug: 3
+        - name: spiderSlayer
+          localizedName: beeswarm.quest.spiderslayer.localizedname
+          start: beeswarm.quest.spiderslayer.start
+          during: beeswarm.quest.spiderslayer.during
+          completion: beeswarm.quest.spiderslayer.completion
+          honeyReward: 1000
+          itemReward:
+            royal_jelly: 1
+          requirements:
+            KILL_MOB:
+              spider: 1
+        - name: ladybugBonker
+          localizedName: beeswarm.quest.ladybugbonker.localizedname
+          start: beeswarm.quest.ladybugbonker.start
+          during: beeswarm.quest.ladybugbonker.during
+          completion: beeswarm.quest.ladybugbonker.completion
+          honeyReward: 4000
+          requirements:
+            KILL_MOB:
+              ladybug: 15
+        - name: spiderSlayer2
+          localizedName: beeswarm.quest.spiderslayer2.localizedname
+          start: beeswarm.quest.spiderslayer2.start
+          during: beeswarm.quest.spiderslayer2.during
+          completion: beeswarm.quest.spiderslayer2.completion
+          honeyReward: 10000
+          requirements:
+            KILL_MOB:
+              spider: 5
+        - name: rhinoWrecking
+          localizedName: beeswarm.quest.rhinowrecking.localizedname
+          start: beeswarm.quest.rhinowrecking.start
+          during: beeswarm.quest.rhinowrecking.during
+          completion: beeswarm.quest.rhinowrecking.completion
+          honeyReward: 8000
+          requirements:
+            KILL_MOB:
+              rhino_beetle: 20
+        - name: finalShowdown
+          localizedName: beeswarm.quest.finalshowdown.localizedname
+          start: beeswarm.quest.finalshowdown.start
+          during: beeswarm.quest.finalshowdown.during
+          completion: beeswarm.quest.finalshowdown.completion
+          honeyReward: 15000
+          itemReward:
+            silver_egg: 1
+          requirements:
+            KILL_MOB:
+              rhino_beetle: 20
+              ladybug: 20
+              spider: 10
+        - name: werewolfHunter
+          localizedName: beeswarm.quest.werewolfhunter.localizedname
+          start: beeswarm.quest.werewolfhunter.start
+          during: beeswarm.quest.werewolfhunter.during
+          completion: beeswarm.quest.werewolfhunter.completion
+          honeyReward: 1000
+          itemReward:
+            royal_jelly: 1
+          requirements:
+            KILL_MOB:
+              werewolf: 1
+        - name: skirmishwithScorpions
+          localizedName: beeswarm.quest.skirmishwithscorpions.localizedname
+          start: beeswarm.quest.skirmishwithscorpions.start
+          during: beeswarm.quest.skirmishwithscorpions.during
+          completion: beeswarm.quest.skirmishwithscorpions.completion
+          honeyReward: 5000
+          itemReward:
+            royal_jelly: 1
+          requirements:
+            KILL_MOB:
+              scorpion: 15
+        - name: mantisMassacre
+          localizedName: beeswarm.quest.mantismassacre.localizedname
+          start: beeswarm.quest.mantismassacre.start
+          during: beeswarm.quest.mantismassacre.during
+          completion: beeswarm.quest.mantismassacre.completion
+          honeyReward: 10000
+          itemReward:
+            royal_jelly: 1
+          requirements:
+            KILL_MOB:
+              mantis: 20
+        - name: theREALFinalShowdown
+          localizedName: beeswarm.quest.therealfinalshowdown.localizedname
+          start: beeswarm.quest.therealfinalshowdown.start
+          during: beeswarm.quest.therealfinalshowdown.during
+          completion: beeswarm.quest.therealfinalshowdown.completion
+          honeyReward: 100000
+          itemReward:
+            gold_egg: 1
+          requirements:
+            KILL_MOB:
+              rhino_beetle: 10
+              ladybug: 10
+              scorpion: 10
+              mantis: 10
+              spider: 10
+              werewolf: 5
+        - name: antArrival
+          localizedName: beeswarm.quest.antarrival.localizedname
+          start: beeswarm.quest.antarrival.start
+          during: beeswarm.quest.antarrival.during
+          completion: beeswarm.quest.antarrival.completion
+          honeyReward: 50000
+          itemReward:
+            ticket: 1
+            ant_pass: 1
+          requirements:
+            KILL_MOB:
+              regular_ant: 10
+        - name: wingedWackAttack
+          localizedName: beeswarm.quest.wingedwackattack.localizedname
+          start: beeswarm.quest.wingedwackattack.start
+          during: beeswarm.quest.wingedwackattack.during
+          completion: beeswarm.quest.wingedwackattack.completion
+          honeyReward: 75000
+          itemReward:
+            ticket: 1
+            ant_pass: 1
+          requirements:
+            KILL_MOB:
+              regular_ant: 15
+              flying_ant: 10
+        - name: fireFighter
+          localizedName: beeswarm.quest.firefighter.localizedname
+          start: beeswarm.quest.firefighter.start
+          during: beeswarm.quest.firefighter.during
+          completion: beeswarm.quest.firefighter.completion
+          honeyReward: 100000
+          itemReward:
+            ticket: 1
+            ant_pass: 1
+            royal_jelly: 1
+          requirements:
+            KILL_MOB:
+              fire_ant: 15
+        - name: armyAntAssault
+          localizedName: beeswarm.quest.armyantassault.localizedname
+          start: beeswarm.quest.armyantassault.start
+          during: beeswarm.quest.armyantassault.during
+          completion: beeswarm.quest.armyantassault.completion
+          honeyReward: 200000
+          itemReward:
+            ticket: 1
+            ant_pass: 1
+            royal_jelly: 1
+          requirements:
+            KILL_MOB:
+              regular_ant: 25
+              army_ant: 15
+        - name: colossalCombat
+          localizedName: beeswarm.quest.colossalcombat.localizedname
+          start: beeswarm.quest.colossalcombat.start
+          during: beeswarm.quest.colossalcombat.during
+          completion: beeswarm.quest.colossalcombat.completion
+          honeyReward: 400000
+          itemReward:
+            ticket: 1
+            ant_pass: 1
+            diamond_egg: 1
+          requirements:
+            KILL_MOB:
+              giant_ant: 10
+              army_ant: 10
+        - name: eagerExterminator
+          localizedName: beeswarm.quest.eagerexterminator.localizedname
+          start: beeswarm.quest.eagerexterminator.start
+          during: beeswarm.quest.eagerexterminator.during
+          completion: beeswarm.quest.eagerexterminator.completion
+          honeyReward: 750000
+          itemReward:
+            ticket: 6
+            ant_pass: 1
+            royal_jelly: 3
+          requirements:
+            KILL_MOB:
+              regular_ant: 50
+              ladybug: 15
+              spider: 5
+              werewolf: 1
+        - name: leaperLickin
+          localizedName: beeswarm.quest.leaperlickin.localizedname
+          start: beeswarm.quest.leaperlickin.start
+          during: beeswarm.quest.leaperlickin.during
+          completion: beeswarm.quest.leaperlickin.completion
+          honeyReward: 1000000
+          itemReward:
+            ticket: 7
+            ant_pass: 1
+            royal_jelly: 3
+          requirements:
+            KILL_MOB:
+              flying_ant: 30
+              mantis: 15
+              werewolf: 3
+        - name: colossalCombat2
+          localizedName: beeswarm.quest.colossalcombat2.localizedname
+          start: beeswarm.quest.colossalcombat2.start
+          during: beeswarm.quest.colossalcombat2.during
+          completion: beeswarm.quest.colossalcombat2.completion
+          honeyReward: 1500000
+          itemReward:
+            ticket: 8
+            ant_pass: 1
+            royal_jelly: 3
+          requirements:
+            KILL_MOB:
+              regular_ant: 50
+              giant_ant: 20
+              scorpion: 20
+              rhino_beetle: 40
+        - name: outrageousOnslaught
+          localizedName: beeswarm.quest.outrageousonslaught.localizedname
+          start: beeswarm.quest.outrageousonslaught.start
+          during: beeswarm.quest.outrageousonslaught.during
+          completion: beeswarm.quest.outrageousonslaught.completion
+          honeyReward: 2500000
+          itemReward:
+            ticket: 9
+            ant_pass: 1
+            royal_jelly: 3
+          requirements:
+            KILL_MOB:
+              regular_ant: 100
+              army_ant: 50
+              ladybug: 30
+              mantis: 20
+              werewolf: 5
+        - name: royalRumble
+          localizedName: beeswarm.quest.royalrumble.localizedname
+          start: beeswarm.quest.royalrumble.start
+          during: beeswarm.quest.royalrumble.during
+          completion: beeswarm.quest.royalrumble.completion
+          honeyReward: 5000000
+          itemReward:
+            ticket: 100
+            ant_pass: 1
+            royal_jelly: 3
+          requirements:
+            KILL_MOB:
+              fire_ant: 100
+              giant_ant: 30
+              kingbeetle: 2
+        - name: ultimateAntAnnihilation1
+          localizedName: beeswarm.quest.ultimateantannihilation1.localizedname
+          start: beeswarm.quest.ultimateantannihilation1.start
+          during: beeswarm.quest.ultimateantannihilation1.during
+          completion: beeswarm.quest.ultimateantannihilation1.completion
+          honeyReward: 10000000
+          itemReward:
+            ticket: 11
+            ant_pass: 1
+            royal_jelly: 5
+          requirements:
+            KILL_MOB:
+              regular_ant: 250
+              spider: 10
+              werewolf: 5
+        - name: ultimateAntAnnihilation2
+          localizedName: beeswarm.quest.ultimateantannihilation2.localizedname
+          start: beeswarm.quest.ultimateantannihilation2.start
+          during: beeswarm.quest.ultimateantannihilation2.during
+          completion: beeswarm.quest.ultimateantannihilation2.completion
+          honeyReward: 15000000
+          itemReward:
+            ticket: 12
+            ant_pass: 1
+            royal_jelly: 6
+          requirements:
+            KILL_MOB:
+              regular_ant: 250
+              flying_ant: 150
+              scorpion: 50
+              kingbeetle: 1
+        - name: ultimateAntAnnihilation3
+          localizedName: beeswarm.quest.ultimateantannihilation3.localizedname
+          start: beeswarm.quest.ultimateantannihilation3.start
+          during: beeswarm.quest.ultimateantannihilation3.during
+          completion: beeswarm.quest.ultimateantannihilation3.completion
+          honeyReward: 20000000
+          itemReward:
+            ticket: 13
+            ant_pass: 1
+            royal_jelly: 7
+          requirements:
+            KILL_MOB:
+              regular_ant: 500
+              army_ant: 150
+              mantis: 75
+              kingbeetle: 1
+        - name: ultimateAntAnnihilation4
+          localizedName: beeswarm.quest.ultimateantannihilation4.localizedname
+          start: beeswarm.quest.ultimateantannihilation4.start
+          during: beeswarm.quest.ultimateantannihilation4.during
+          completion: beeswarm.quest.ultimateantannihilation4.completion
+          honeyReward: 25000000
+          itemReward:
+            ticket: 14
+            ant_pass: 1
+            royal_jelly: 8
+          requirements:
+            KILL_MOB:
+              fire_ant: 500
+              flying_ant: 250
+              ladybug: 250
+              rhino_beetle: 250
+              kingbeetle: 1
+        - name: ultimateAntAnnihilation5
+          localizedName: beeswarm.quest.ultimateantannihilation5.localizedname
+          start: beeswarm.quest.ultimateantannihilation5.start
+          during: beeswarm.quest.ultimateantannihilation5.during
+          completion: beeswarm.quest.ultimateantannihilation5.completion
+          honeyReward: 50000000
+          itemReward:
+            ticket: 25
+            star_treat: 1
+          requirements:
+            KILL_MOB:
+              regular_ant: 1000
+              army_ant: 500
+              giant_ant: 100
+              kingbeetle: 5
+              cavebear: 1

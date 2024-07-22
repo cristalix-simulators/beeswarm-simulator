@@ -1,0 +1,9 @@
+command:
+  other:
+    guidestart:
+      command:
+        name: "guidestart"
+        description: "Начать гайд по режиму с нуля"
+        usageMessage: "/guidestart"
+        time: 5
+        timeUnit: "SECONDS"

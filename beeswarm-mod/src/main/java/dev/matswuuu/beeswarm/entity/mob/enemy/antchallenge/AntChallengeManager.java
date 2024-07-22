@@ -1,27 +1,30 @@
 package dev.matswuuu.beeswarm.entity.mob.enemy.antchallenge;
 
+import dev.matswuuu.beeswarm.event.entity.EntityCollisionChangeEvent;
+import dev.matswuuu.beeswarm.event.entity.EntityDieEvent;
+import dev.matswuuu.beeswarm.event.entity.EntitySpawnEvent;
+import dev.matswuuu.sprukkit.event.EventManager;
+import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.modtransfer.bytebuf.AdvancedByteBuf;
+import dev.matswuuu.sprukkit.modtransfer.bytebuf.ByteBufHandlerService;
+import dev.matswuuu.sprukkit.modtransfer.bytebuf.context.ByteBufReadContext;
+import dev.matswuuu.sprukkit.module.Manager;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import dev.matswuuu.sprukkit.entity.EntityManager;
-import dev.matswuuu.sprukkit.entity.mob.enemy.EnemyMobManager;
-import dev.matswuuu.sprukkit.injection.InitializableManager;
-import dev.matswuuu.sprukkit.utils.AdvancedModTransfer;
+import ru.cristalix.enginex.event.tick.PreTickEvent;
 import ru.cristalix.enginex.renderer.contexts.WorldContext;
-import ru.cristalix.enginex.util.V3;
+import ru.cristalix.enginex.util.ModTransfer;
 
 import java.util.HashSet;
 import java.util.Set;
 
 @FieldDefaults(level = AccessLevel.PRIVATE)
 @RequiredArgsConstructor
-public class AntChallengeManager implements InitializableManager {
+public class AntChallengeManager implements Manager {
 
     final TextInfo info = new TextInfo();
-    final Set<Ant> ants = new HashSet<>();
-    final EntityManager entityManager;
-    final EnemyMobManager enemyMobManager;
 
     long timeStarted;
     int round;
@@ -31,17 +34,29 @@ public class AntChallengeManager implements InitializableManager {
     Lawnmower lawnmower;
 
     @Override
-    public void initialize() {
-        AdvancedModTransfer.registerChannel("bss:ant_start", data -> start());
-        AdvancedModTransfer.registerChannel("bss:ant_new_round", this::startNewRound);
-        AdvancedModTransfer.registerChannel("bss:ant_update", data -> collected = data.readLong());
-        AdvancedModTransfer.registerChannel("bss:spawn_lawnmower", this::spawnLawnmower);
-        AdvancedModTransfer.registerChannel("bss:ant_time_end", data -> end());
+    public void registerEvents(EventManager eventManager) {
+        eventManager.registerEventHandler(EntityCollisionChangeEvent.class, event -> {
+            val entity = event.getEntity();
+            if (entity instanceof Ant && event.isIntersects())
+                ModTransferManager.get().send("bss:spike_damage");
+            else if (entity instanceof Lawnmower)
+                ModTransferManager.get().send("bss:mob-attack", entity.getUuid());
+        });
+        eventManager.registerEventHandler(EntityDieEvent.class, event -> {
+            if (event.getEntity() instanceof Ant) score++;
+        });
     }
 
-    private void removeMob(Ant mob) {
-        enemyMobManager.removeEntity(mob);
-        ants.remove(mob);
+    @Override
+    public void registerChannels(ModTransferManager modTransferManager) {
+        modTransferManager.registerChannel("bss:ant_start", data -> start());
+        modTransferManager.registerContextChannel("bss:ant_new_round",
+                AdvancedByteBuf.class, this::startNewRound);
+        modTransferManager.registerChannel("bss:ant_update",
+                data -> collected = data.readLong());
+        modTransferManager.registerChannel("bss:ant_time_end", data -> end());
+        modTransferManager.registerChannel("bss:spawn_lawnmower", Lawnmower.class,
+                lawnmower -> new EntitySpawnEvent(lawnmower).call());
     }
 
     private void start() {
@@ -50,8 +65,7 @@ public class AntChallengeManager implements InitializableManager {
         score = 0;
         collected = 0;
         required = 2_000;
-
-        info.onPreTick(e -> update());
+        info.registerEvent(PreTickEvent.class, event -> update());
         WorldContext.add(info);
     }
 
@@ -65,57 +79,16 @@ public class AntChallengeManager implements InitializableManager {
     }
 
     private void end() {
-        for (val ant : new HashSet<>(ants))
-            removeMob(ant);
-
-        if (lawnmower != null) lawnmower.entityDie();
-
+        if (lawnmower != null) new EntityDieEvent(lawnmower).call();
         WorldContext.remove(info);
     }
 
-    private void startNewRound(AdvancedModTransfer data) {
+    private void startNewRound(ByteBufHandlerService byteBufHandlerService, AdvancedByteBuf data) {
         round = data.readInt();
         required = data.readLong();
         collected = 0;
-
-        while (data.isReadable()) {
-            val uuid = data.readUUID();
-            val texture = data.readItem();
-            val x = data.readInt();
-            val y = data.readInt();
-            val z = data.readInt();
-            val maxHealth = data.readInt() + (round * 10);
-            val speed = data.readDouble();
-            val width = data.readFloat();
-            val height = data.readFloat();
-
-            val ant = new Ant(uuid, speed, texture, width, height, new V3(x, y, z), maxHealth);
-            ant.onEntityDie(mob -> {
-                score++;
-                removeMob(ant);
-            });
-
-            ants.add(ant);
-            enemyMobManager.addEntity(ant);
-        }
-    }
-
-    private void spawnLawnmower(AdvancedModTransfer data) {
-        val texture = data.readItem();
-        val speed = data.readDouble();
-        val width = data.readFloat();
-        val height = data.readFloat();
-        val x1 = data.readInt();
-        val y1 = data.readInt();
-        val z1 = data.readInt();
-        val x2 = data.readInt();
-        val y2 = data.readInt();
-        val z2 = data.readInt();
-
-        lawnmower = new Lawnmower(speed, texture, width, height, x1, y1, z1, new V3(x2, y2, z2));
-        lawnmower.onEntityDie(entityManager::removeEntity);
-
-        entityManager.addEntity(lawnmower);
+        for (val ant : byteBufHandlerService.readCollection(data, Ant.class))
+            new EntitySpawnEvent(ant).call();
     }
 
 }

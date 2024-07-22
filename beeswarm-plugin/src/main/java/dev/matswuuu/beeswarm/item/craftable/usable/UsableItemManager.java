@@ -21,7 +21,7 @@ public class UsableItemManager implements MessageListener {
     UserDataService userDataService;
     ItemService itemService;
 
-    @MessageHandler(channel = "bss:usable_activate")
+    @MessageHandler("bss:usable_activate")
     public void onPlayerActivateUsableItem(Player player, AdvancedModTransfer data) {
         var itemName = data.readString();
         var item = (UsableItem) itemService.getItem(itemName);

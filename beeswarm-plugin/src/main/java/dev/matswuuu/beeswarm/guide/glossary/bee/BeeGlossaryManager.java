@@ -46,7 +46,7 @@ public class BeeGlossaryManager implements MessageListener {
         outData.send("bss:load_bee_glossary", player);
     }
 
-    @MessageHandler(channel = "bss:request_ability")
+    @MessageHandler("bss:request_ability")
     private void loadAbility(Player player, AdvancedModTransfer data) {
         var abilities = data.readStringList();
         var outData = new AdvancedModTransfer();

@@ -9,7 +9,7 @@ import dev.matswuuu.beeswarm.item.shopitem.AbstractShopItem;
 import dev.matswuuu.beeswarm.mob.enemymob.EnemyMob;
 import dev.matswuuu.beeswarm.quest.data.QuestMap;
 import dev.matswuuu.beeswarm.structures.blender.BlenderItem;
-import dev.matswuuu.game.player.GamePlayer;
+import dev.matswuuu.sprukkit.sprukkit.game.player.GamePlayer;
 import lombok.AccessLevel;
 import lombok.Data;
 import lombok.experimental.FieldDefaults;
@@ -31,7 +31,7 @@ public class User implements GamePlayer {
     List<Bee> bees = new ArrayList<>();
     Map<String, Amulet> amulets = new HashMap<>();
     Map<AbstractItem, Integer> items = new HashMap<>();
-    Map<String, Long> cooldowns = new HashMap<>();
+    Map<String, Long> cooldownMap = new HashMap<>();
     Map<UUID, EnemyMob> mobs = new HashMap<>();
     QuestMap quests = new QuestMap();
     Map<String, BadgeData> badges = new HashMap<>();

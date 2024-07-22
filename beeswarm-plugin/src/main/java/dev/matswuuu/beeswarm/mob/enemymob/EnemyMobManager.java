@@ -91,7 +91,7 @@ public class EnemyMobManager implements Listener, MessageListener {
         user.getTargetMobs().remove(mob);
     }
 
-    @MessageHandler(channel = "bss:rem_target_mob")
+    @MessageHandler("bss:rem_target_mob")
     private void removeTargetMob(Player player, AdvancedModTransfer data) {
         var user = userDataService.getUser(player);
         var mobUuid = data.readUUID();
@@ -100,7 +100,7 @@ public class EnemyMobManager implements Listener, MessageListener {
         removeTargetMob(user, mob);
     }
 
-    @MessageHandler(channel = "bss:mobattack_player")
+    @MessageHandler("bss:mob-attack")
     private void mobAttackPlayer(Player player, AdvancedModTransfer data) {
         User user = player.getBungeePlayer();
         var uuid = data.readUUID();

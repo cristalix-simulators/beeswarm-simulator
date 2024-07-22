@@ -1,79 +1,53 @@
 package dev.matswuuu.beeswarm.entity.mob.enemy.area.event;
 
+import dev.matswuuu.beeswarm.entity.EntityManager;
+import dev.matswuuu.beeswarm.event.entity.EntityDieEvent;
+import dev.matswuuu.beeswarm.event.entity.EntitySpawnEvent;
+import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.modtransfer.bytebuf.AdvancedByteBuf;
+import dev.matswuuu.sprukkit.module.Manager;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import dev.matswuuu.sprukkit.entity.mob.enemy.EnemyMobManager;
-import dev.matswuuu.sprukkit.injection.InitializableManager;
-import dev.matswuuu.sprukkit.utils.AdvancedModTransfer;
-import ru.cristalix.enginex.util.V3;
+import ru.cristalix.enginex.util.math.V3;
 
-import java.util.HashMap;
-import java.util.Map;
 import java.util.UUID;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class EventMobManager implements InitializableManager {
+public class EventMobManager implements Manager {
     
-    Map<UUID, EventMob> eventMobs = new HashMap<>();
-    EnemyMobManager enemyMobManager;
+    EntityManager entityManager;
 
     @Override
-    public void initialize() {
-        AdvancedModTransfer.registerChannel("bss:spawn_event_mob", this::spawnEventMob);
-        AdvancedModTransfer.registerChannel("bss:remove_event_mob", this::removeEventMob);
-        AdvancedModTransfer.registerChannel("bss:event_set_target", this::setTargetLocation);
-        AdvancedModTransfer.registerChannel("bss:event_health", this::updateEventMobHealth);  
+    public void registerChannels(ModTransferManager modTransferManager) {
+        modTransferManager.registerChannel("bss:spawn_event_mob",
+                EventMob.class, mob -> new EntitySpawnEvent(mob).call());
+        modTransferManager.registerChannel("bss:remove_event_mob", UUID.class, this::removeEventMob);
+        modTransferManager.registerChannel("bss:event_set_target", this::setTargetLocation);
+        modTransferManager.registerChannel("bss:event_health", this::updateEventMobHealth);
     }
 
-    private void spawnEventMob(AdvancedModTransfer data) {
-        val uuid = data.readUUID();
-        val texture = data.readItem();
-        val maxHealth = data.readInt();
-        val speed = data.readDouble();
-        val width = data.readFloat();
-        val height = data.readFloat();
-        val x = data.readInt();
-        val y = data.readInt();
-        val z = data.readInt();
-        val gifted = data.readBoolean();
-
-        val mob = new EventMob(uuid, speed, texture, width, height, new V3(x, y, z), maxHealth, gifted);
-        mob.onVisibilityStateChange((e, state) -> {
-            if (state) mob.createEntity();
-            else mob.removeEntity();
-        });
-
-        eventMobs.put(uuid, mob);
-        enemyMobManager.addEntity(mob);
+    public void removeEventMob(UUID uuid) {
+        val mob = entityManager.getEntity(uuid);
+        if (mob != null) new EntityDieEvent(mob).call();
     }
 
-    public void removeEventMob(AdvancedModTransfer data) {
+    private void setTargetLocation(AdvancedByteBuf data) {
         val uuid = data.readUUID();
-        val mob = eventMobs.remove(uuid);
-        if (mob == null) return;
-
-        enemyMobManager.removeEntity(mob);
-    }
-
-    private void setTargetLocation(AdvancedModTransfer data) {
-        val uuid = data.readUUID();
+        val mob = (EventMob) entityManager.getEntity(uuid);
         val x = data.readInt();
         val y = data.readInt();
         val z = data.readInt();
 
-        val mob = eventMobs.get(uuid);
         if (mob != null) mob.setTarget(new V3(x, y, z));
     }
 
-    private void updateEventMobHealth(AdvancedModTransfer data) {
+    private void updateEventMobHealth(AdvancedByteBuf data) {
         val uuid = data.readUUID();
-        val health = data.readInt();
-
-        val mob = eventMobs.get(uuid);
-        if (mob != null) mob.setHealth(health);
+        val mob = (EventMob) entityManager.getEntity(uuid);
+        if (mob != null) mob.setHealth(data.readInt());
     }
     
 }

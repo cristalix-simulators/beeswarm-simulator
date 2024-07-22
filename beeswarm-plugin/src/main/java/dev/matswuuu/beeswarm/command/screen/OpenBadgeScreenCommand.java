@@ -1,9 +1,13 @@
 package dev.matswuuu.beeswarm.command.screen;
 
+import dev.matswuuu.beeswarm.badge.BadgeMenuManager;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.command.annotation.CommandHandler;
-import dev.matswuuu.command.data.CommandData;
-import dev.matswuuu.command.data.CommandListener;
+import dev.matswuuu.sprukkit.sprukkit.command.annotations.ArgName;
+import dev.matswuuu.sprukkit.sprukkit.command.annotations.Command;
+import dev.matswuuu.sprukkit.sprukkit.command.annotations.CommandHandler;
+import dev.matswuuu.sprukkit.sprukkit.command.annotations.validation.DefaultValue;
+import dev.matswuuu.sprukkit.sprukkit.command.annotations.validation.Sender;
+import dev.matswuuu.sprukkit.sprukkit.game.cooldown.annotation.Cooldown;
 import lombok.AccessLevel;
 import lombok.Data;
 import lombok.RequiredArgsConstructor;
@@ -13,24 +17,23 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
 
+@Command(
+        aliases = "openbadgescreen",
+        description = "beeswarm.screen.badge.description"
+)
 @Component
-@ConfigurationProperties("command.other.openbadgescreen")
-@Data
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class OpenBadgeScreenCommand implements CommandListener {
+public class OpenBadgeScreenCommand {
 
-//    BadgeManager badgeManager;
+    BadgeMenuManager badgeMenuManager;
 
-    @NonFinal
-    CommandData command;
-
+    @Cooldown(value = 3, id = "badge-screen")
     @CommandHandler
-    public boolean execute(User sender, boolean loaded) {
-//        if (loaded) badgeManager.updateBadges(sender);
-//        else badgeManager.sendBadges(sender);
-
-        return true;
+    public void execute(@Sender User sender,
+                        @DefaultValue @ArgName("beeswarm.screen.badge.arg.loaded") boolean loaded) {
+        if (loaded) badgeMenuManager.updateBadges(sender);
+        else badgeMenuManager.sendBadges(sender);
     }
 
 }

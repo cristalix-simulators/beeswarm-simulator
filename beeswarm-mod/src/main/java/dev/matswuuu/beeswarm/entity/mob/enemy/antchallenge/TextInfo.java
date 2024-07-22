@@ -1,35 +1,38 @@
 package dev.matswuuu.beeswarm.entity.mob.enemy.antchallenge;
 
+import dev.matswuuu.beeswarm.utils.Utils;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import lombok.var;
-import dev.matswuuu.sprukkit.utils.Utils;
+import ru.cristalix.core.i18n.I18n;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.ProgressBar;
 import ru.cristalix.enginex.element.Text;
 import ru.cristalix.enginex.element.VerticalLayout;
-import ru.cristalix.enginex.util.Palette;
+import ru.cristalix.enginex.event.tick.PreTransformEvent;
 import ru.cristalix.enginex.util.Relative;
-import ru.cristalix.enginex.util.V3;
+import ru.cristalix.enginex.util.color.Palette;
+import ru.cristalix.enginex.util.math.V3;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class TextInfo extends VerticalLayout {
 
-    Text text = (Text) new Text()
-            .setLineHeight(24)
-            .setOrigin(Relative.CENTER)
-            .setAlign(new V3(0.5, 0.5, 0.5))
-            .setPos(new V3(0, 0, -0.5));
-
-    ProgressBar progressBar = (ProgressBar) new ProgressBar()
-            .setColor(Palette.GREEN_LIGHT)
-            .setSize(new V3(200, 30))
-            .setAlign(new V3(0.5, 0.5, 0.5))
-            .setPos(new V3(0, 0, -0.5))
-            .setOriginAndAlign(Relative.BOTTOM);
+    Text text;
+    ProgressBar progressBar;
     
     public TextInfo() {
+        text = new Text()
+                .setLineHeight(24)
+                .setOrigin(Relative.CENTER)
+                .setAlign(new V3(0.5, 0.5, 0.5))
+                .setPos(new V3(0, 0, -0.5));
+        progressBar = new ProgressBar()
+                .setColor(Palette.GREEN_LIGHT)
+                .setSize(new V3(200, 30))
+                .setAlign(new V3(0.5, 0.5, 0.5))
+                .setPos(new V3(0, 0, -0.5))
+                .setOriginAndAlign(Relative.BOTTOM);
+
         setPos(new V3(-47, 106, 31));
         setInset(new V3(14, 14));
         setOrigin(new V3(0.5, 0.5, 0.5));
@@ -48,7 +51,7 @@ public class TextInfo extends VerticalLayout {
                 .setAlign(new V3(0.5, 0.5, 0.5))
                 .setPos(new V3(0, 0, -0.5));
 
-        onPreTransform((element) -> {
+        registerEvent(PreTransformEvent.class, event -> {
             val renderViewEntity = Enginex.getMinecraft().getRenderViewEntity();
             val rotation = getRotation()
                     .setX(-renderViewEntity.getPrevRotationPitch())
@@ -60,17 +63,12 @@ public class TextInfo extends VerticalLayout {
     }
 
     public void update(int minutes, int seconds, int round, int score, long collected, long required) {
-        var time = minutes + ":" + seconds;
-        if (seconds < 10) time = minutes + ":0" + seconds;
-
-        val template = "Время: §c%s \n§rРаунд: §c%s \n§rСчет: §c%s";
-        text.setValue(String.format(template, time, round, score));
-
+        text.setValue(I18n.of("beeswarm.antchallenge.time-template", minutes, seconds, round, score));
         progressBar.setProgress((double) collected / required)
                 .setText(Utils.formatNumber(collected) + "/" + Utils.formatNumber(required));
 
         rescale();
-        setRenderSize(new V3(super.size.getX(), super.size.getY(), super.size.getX()));
+        setRenderSize(super.size.clone());
     }
 
 }

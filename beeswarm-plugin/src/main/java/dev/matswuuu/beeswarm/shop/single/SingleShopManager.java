@@ -39,7 +39,7 @@ public class SingleShopManager implements Listener, MessageListener {
         shops.put(shop.getName(), shop);
     }
 
-    @MessageHandler(channel = "bss:sshop_request")
+    @MessageHandler("bss:sshop_request")
     public void loadSingleShop(Player player, AdvancedModTransfer data) {
         var user = userDataService.getUser(player);
         var name = data.readString();
@@ -49,7 +49,7 @@ public class SingleShopManager implements Listener, MessageListener {
         new UserLoadSingleShopEvent(user, shop).callEvent();
     }
 
-    @MessageHandler(channel = "bss:sshop_urequest")
+    @MessageHandler("bss:sshop_urequest")
     private void updateSingleShop(Player player, AdvancedModTransfer data) {
         var user = userDataService.getUser(player);
         var name = data.readString();
@@ -59,7 +59,7 @@ public class SingleShopManager implements Listener, MessageListener {
         new UserUpdateSingleShopEvent(user, shop).callEvent();
     }
 
-    @MessageHandler(channel = "bss:sshop_buy")
+    @MessageHandler("bss:sshop_buy")
     private void buy(Player player, AdvancedModTransfer data) {
         var user = userDataService.getUser(player);
         var name = data.readString();

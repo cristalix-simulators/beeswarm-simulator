@@ -49,7 +49,7 @@ public class ToolManager implements MessageListener {
         }
     }
 
-    @MessageHandler(channel = "bss:click")
+    @MessageHandler("bss:click")
     public void click(Player player, AdvancedModTransfer data) {
         var user = userDataService.getUser(player.getUniqueId());
 

@@ -49,7 +49,7 @@ public class CooldownService implements Listener {
         var next = System.currentTimeMillis() + cooldown;
         cooldowns.get(uuid).put(actionId, next);
 
-        if (shouldSave) user.getCooldowns().put(actionId, next);
+        if (shouldSave) user.getCooldownMap().put(actionId, next);
     }
 
     public void cooldown(UUID uuid, String actionId, long cooldown, boolean shouldSave) {

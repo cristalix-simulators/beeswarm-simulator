@@ -3,7 +3,6 @@ package dev.matswuuu.beeswarm.badge;
 import dev.matswuuu.beeswarm.quest.Quest;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
-import dev.xdark.clientapi.text.ClickEvent;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
@@ -23,18 +22,14 @@ import java.util.List;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class Badge extends CarvedRectangle {
 
-    ProgressBar progressBar = new ProgressBar()
-            .setInteractive(false)
-            .setOutline(2)
-            .setColor(Palette.GREEN)
-            .setSize(new V3(365, 30))
-            .setPos(new V3(0, -20))
-            .setTooltip("beeswarm.badges.screen.receivereward")
-            .setOriginAndAlign(Relative.BOTTOM);
-    HorizontalLayout layout = new HorizontalLayout(10)
-            .setPos(new V3(20, 20))
-            .setOriginAndAlign(Relative.LEFT);
+    String name;
+    String localizedName;
     List<Long> requirementValues;
+    String buff;
+    List<Double> buffValues;
+
+    ProgressBar progressBar = new ProgressBar();
+    HorizontalLayout layout = new HorizontalLayout(10);
 
     @NonFinal
     int current;
@@ -43,26 +38,20 @@ public class Badge extends CarvedRectangle {
 
     public Badge(String name, String localizedName, int current,
                  List<Long> requirementValues, String buff, List<Double> buffValues) {
+        this.name = name;
+        this.localizedName = localizedName;
         this.current = current;
         this.requirementValues = requirementValues;
+        this.buff = buff;
+        this.buffValues = buffValues;
 
-        val badgeNameText = new Text(localizedName)
-            .setLineHeight(25)
-            .setAutoSkip(280)
-            .setScale(new V3(1.15, 1.15))
-            .setPos(new V3(20, 20))
-            .setOriginAndAlign(Relative.TOP_LEFT);
-
-        val buffText = new Text(buff)
-                .setLineHeight(25)
-                .setAutoSkip(380)
-                .setPos(new V3(20, -30))
-                .setOriginAndAlign(Relative.LEFT);
-
-        for (val buffValue : buffValues)
-            layout.addChild(createBuffRectangle(buffValue));
-        updateColor();
-
+        progressBar.setInteractive(false)
+                .setOutline(2)
+                .setColor(Palette.GREEN)
+                .setSize(new V3(365, 30))
+                .setPos(new V3(0, -20))
+                .setTooltip("beeswarm.badges.screen.receivereward")
+                .setOriginAndAlign(Relative.BOTTOM);
         progressBar.getBar().setColor(ButtonColor.RED.getDefaultColor());
         progressBar.registerEvent(HoverEvent.class, event ->
                 progressBar.getBar().setColor(event.isHover() ?
@@ -77,13 +66,34 @@ public class Badge extends CarvedRectangle {
             ModTransferManager.get().send("bss:reward_badge", name);
         });
 
+        layout.setPos(new V3(20, 20))
+                .setOriginAndAlign(Relative.LEFT);
+
+        val badgeNameText = new Text(localizedName)
+                .setLineHeight(25)
+                .setAutoSkip(280)
+                .setScale(new V3(1.15, 1.15))
+                .setPos(new V3(20, 20))
+                .setOriginAndAlign(Relative.TOP_LEFT);
+
+        val buffText = new Text(buff)
+                .setLineHeight(25)
+                .setAutoSkip(380)
+                .setPos(new V3(20, -30))
+                .setOriginAndAlign(Relative.LEFT);
+
+        for (val buffValue : buffValues)
+            layout.addChild(createBuffRectangle(buffValue));
+        updateColor();
+
         setSize(new V3(405, 200));
         setColor(Palette.BLACK.alpha(0.3));
         addChild(progressBar, badgeNameText, buffText, layout);
     }
 
     private CarvedRectangle createBuffRectangle(double value) {
-        val text = new Text((int) (value * 100) + "%").setOriginAndAlign(Relative.CENTER);
+        val text = new Text((int) (value * 100) + "%")
+                .setOriginAndAlign(Relative.CENTER);
 
         return new CarvedRectangle()
                 .setSize(new V3(65, 30))

@@ -8,9 +8,8 @@ import dev.matswuuu.beeswarm.quest.data.QuestState;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.user.mongo.UserDataService;
-import dev.matswuuu.listener.message.MessageHandler;
-import dev.matswuuu.listener.message.MessageListener;
-import dev.matswuuu.modtransfer.AdvancedModTransfer;
+import dev.matswuuu.sprukkit.sprukkit.command.annotations.validation.Sender;
+import dev.matswuuu.sprukkit.sprukkit.modtransfer.annotations.MessageHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -25,14 +24,17 @@ import java.util.Map;
 @Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class BadgeService implements MessageListener {
+public class BadgeService {
 
     UserRepository userRepository;
-    UserDataService userDataService;
     Map<String, Badge> badges;
 
     public Badge getBadge(String name) {
         return badges.get(name);
+    }
+
+    public Badge getBadge(BadgeData badgeData) {
+        return badges.get(badgeData.getName());
     }
 
     private void updateBadgeState(BadgeData badgeData) {
@@ -55,16 +57,14 @@ public class BadgeService implements MessageListener {
         return new BadgeData(badgeData.getName(), nextType);
     }
 
-    @MessageHandler(channel = "bss:reward_badge")
-    private void reward(Player player, AdvancedModTransfer data) {
-        var user = userDataService.getUser(player);
-        var name = data.readString();
+    @MessageHandler("bss:reward_badge")
+    private void reward(@Sender User user, String name) {
         var userBadges = user.getBadges();
         var badgeData = userBadges.get(name);
         if (badgeData.getState() != QuestState.COMPLETED) return;
 
-        log.info("{}({}) got reward for {}:{}",
-                player.getName(), user.getId(), badgeData.getName(), badgeData.getType());
+        log.info("{} got reward for {}:{}",
+                user.getId(), badgeData.getName(), badgeData.getType());
 
         var nextBadge = nextBadge(badgeData);
         userBadges.replace(name, nextBadge);

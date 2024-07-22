@@ -4,11 +4,9 @@ import dev.xdark.clientapi.gui.Screen;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import org.lwjgl.input.Keyboard;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.element.AbstractElement;
-import ru.cristalix.enginex.element.CarvedRectangle;
 import ru.cristalix.enginex.element.GuiScreen;
 
 @SuppressWarnings({"rawtypes", "unchecked"})

@@ -16,14 +16,12 @@ import dev.matswuuu.sprukkit.invoice.InvoiceManager;
 import dev.matswuuu.sprukkit.invoice.InvoiceScreen;
 import dev.matswuuu.sprukkit.utils.Utils;
 import ru.cristalix.enginex.element.AbstractElement;
-import ru.cristalix.enginex.element.CarvedRectangle;
 import ru.cristalix.enginex.element.Text;
 import ru.cristalix.enginex.element.VerticalLayout;
 import ru.cristalix.enginex.renderer.contexts.Overlay;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.V3;
 
-import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
 @Getter

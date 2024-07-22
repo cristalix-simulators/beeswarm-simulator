@@ -3,7 +3,8 @@ package dev.matswuuu.beeswarm.hive.slot.screen;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
-import ru.cristalix.enginex.util.Palette;
+import ru.cristalix.enginex.util.color.Color;
+import ru.cristalix.enginex.util.color.Palette;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -16,9 +17,9 @@ public enum BeeRarity {
     NONE(30, Palette.PURPLE_LIGHT, Palette.PURPLE, Palette.PURPLE_MIDDLE, Palette.PURPLE_DARK),;
 
     int particles;
-    Palette[] colors;
+    Color[] colors;
 
-    BeeRarity(int particles, Palette... colors) {
+    BeeRarity(int particles, Color... colors) {
         this.particles = particles;
         this.colors = colors;
     }

@@ -1,21 +1,20 @@
 package dev.matswuuu.beeswarm.entity.amulet;
 
+import dev.matswuuu.beeswarm.entity.AbstractEntity;
 import dev.xdark.clientapi.item.ItemStack;
-import dev.matswuuu.sprukkit.entity.AbstractEntity;
 
-import java.util.UUID;
-
-public final class Amulet extends AbstractEntity {
+public class Amulet extends AbstractEntity<Amulet> {
 
     public Amulet(ItemStack texture) {
-        super(UUID.randomUUID(), null, 0, texture, 0.1f, 0.1f);
-
-        onWorldChange((e, previousWorldName, currentWorldName) -> createEntity());
+        this.width = 0.1f;
+        this.height = 0.1f;
+        this.texture = texture;
+// todo:        onWorldChange((e, previousWorldName, currentWorldName) -> create());
     }
 
     @Override
-    public void createEntity() {
-        super.createEntity();
+    public void create() {
+        super.create();
         entity.scale(0.3, 0.3, 0.3);
     }
 

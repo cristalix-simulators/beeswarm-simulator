@@ -38,7 +38,7 @@ public class AmuletService implements MessageListener {
     UserDataService userDataService;
     UserRepository userRepository;
 
-    @MessageHandler(channel = "bss:amulet_confirm")
+    @MessageHandler("bss:amulet_confirm")
     public void onPlayerConfirm(Player player, AdvancedModTransfer data) {
         var user = userDataService.getUser(player);
         var uuid = user.getId();
@@ -49,7 +49,7 @@ public class AmuletService implements MessageListener {
         newAmuletsCache.invalidate(uuid);
     }
 
-    @MessageHandler(channel = "bss:amulet_decline")
+    @MessageHandler("bss:amulet_decline")
     public void onPlayerDecline(Player player, AdvancedModTransfer data) {
         newAmuletsCache.invalidate(player.getUniqueId());
     }

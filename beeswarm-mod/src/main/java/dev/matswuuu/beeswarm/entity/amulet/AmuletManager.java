@@ -1,50 +1,48 @@
 package dev.matswuuu.beeswarm.entity.amulet;
 
+import dev.matswuuu.beeswarm.element.AdvancedGuiScreen;
+import dev.matswuuu.beeswarm.event.entity.EntityDieEvent;
+import dev.matswuuu.beeswarm.event.entity.EntitySpawnEvent;
+import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.modtransfer.bytebuf.AdvancedByteBuf;
+import dev.matswuuu.sprukkit.module.Manager;
 import dev.xdark.clientapi.event.lifecycle.GameLoop;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import lombok.var;
-import dev.matswuuu.sprukkit.entity.EntityManager;
-import dev.matswuuu.sprukkit.injection.InitializableManager;
-import dev.matswuuu.sprukkit.utils.AdvancedModTransfer;
 import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.element.Button;
-import ru.cristalix.enginex.util.ButtonColor;
-import ru.cristalix.enginex.util.Relative;
-import ru.cristalix.enginex.util.V3;
+import ru.cristalix.enginex.util.math.V3;
 
 import java.util.*;
-import java.util.concurrent.TimeUnit;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class AmuletManager implements InitializableManager {
+public class AmuletManager implements Manager {
 
     Map<String, Amulet> amulets = new HashMap<>();
-    EntityManager entityManager;
 
     @Override
-    public void initialize() {
-        AdvancedModTransfer.registerChannel("bss:equip_amulet", this::createAmulet);
-        AdvancedModTransfer.registerChannel("bss:open_amulet_menu", this::open);
+    public void registerChannels(ModTransferManager modTransferManager) {
+        modTransferManager.registerChannel("bss:equip_amulet", this::createAmulet);
+        modTransferManager.registerChannel("bss:open_amulet_menu", AmuletConfirmationScreen.class, AdvancedGuiScreen::open);
     }
 
-    public void createAmulet(AdvancedModTransfer data) {
+    public void createAmulet(AdvancedByteBuf data) {
         val type = data.readString();
         val texture = data.readItem();
 
         if (amulets.containsKey(type)) {
             val amulet = amulets.remove(type);
-            entityManager.removeEntity(amulet);
+            new EntityDieEvent(amulet).call();
         }
 
         val amulet = new Amulet(texture);
         Enginex.registerEvent(GameLoop.class, event -> move());
 
         amulets.put(type, amulet);
-        entityManager.addEntity(amulet);
+        new EntitySpawnEvent(amulet).call();
     }
 
     private void move() {
@@ -86,45 +84,6 @@ public class AmuletManager implements InitializableManager {
 
             i++;
         }
-    }
-
-    private void open(AdvancedModTransfer data) {
-        val previousName = data.readString();
-        val previousLocalizedName = data.readString();
-        val previousBuffs = data.readStringArray();
-        val name = data.readString();
-        val localizedName = data.readString();
-        val buffs = data.readStringArray();
-
-        val screen = new AmuletConfirmation();
-        val mustClose = System.currentTimeMillis() + TimeUnit.MINUTES.toMillis(5);
-        screen.onPreTick(e -> {
-            if (System.currentTimeMillis() >= mustClose) screen.close();
-        });
-
-        val keepOldButton = new Button("beeswarm.amulet.keepold", ButtonColor.RED)
-                .setPos(new V3(0, 60))
-                .setOriginAndAlign(Relative.BOTTOM);
-        keepOldButton.onLeftClick(e -> {
-            screen.close();
-            new AdvancedModTransfer().send("bss:amulet_decline");
-        });
-        screen.createView(previousName, previousLocalizedName, previousBuffs)
-                .setOriginAndAlign(Relative.LEFT)
-                .addChild(keepOldButton);
-
-        val equipNewButton = new Button("beeswarm.amulet.equipnew", ButtonColor.GREEN)
-                .setPos(new V3(0, 60))
-                .setOriginAndAlign(Relative.BOTTOM);
-        equipNewButton.onLeftClick(e -> {
-            screen.close();
-            new AdvancedModTransfer().send("bss:amulet_confirm");
-        });
-        screen.createView(name, localizedName, buffs)
-                .setOriginAndAlign(Relative.RIGHT)
-                .addChild(equipNewButton);
-
-        screen.open();
     }
 
 }

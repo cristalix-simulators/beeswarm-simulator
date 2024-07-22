@@ -51,7 +51,7 @@ public class RepeatableUsableItemService extends BukkitRunnable implements Liste
         }
     }
 
-    @MessageHandler(channel = "bss:repeatable_item")
+    @MessageHandler("bss:repeatable_item")
     private void switchRepeatable(Player player, AdvancedModTransfer data) {
         var playerUuid = player.getUniqueId();
         if (active.containsKey(playerUuid)) {

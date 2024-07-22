@@ -24,7 +24,6 @@ import dev.matswuuu.sprukkit.utils.Utils;
 import dev.matswuuu.sprukkit.utils.consumer.EmptyConsumer;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.AbstractElement;
-import ru.cristalix.enginex.element.CarvedRectangle;
 import ru.cristalix.enginex.element.HorizontalLayout;
 import ru.cristalix.enginex.renderer.contexts.Overlay;
 import ru.cristalix.enginex.util.Relative;
@@ -32,7 +31,6 @@ import ru.cristalix.enginex.util.V3;
 
 import java.util.HashSet;
 import java.util.Set;
-import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
