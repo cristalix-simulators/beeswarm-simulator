@@ -1,0 +1,55 @@
+package dev.matswuuu.beeswarm.item.base.egg.certain;
+
+import dev.matswuuu.beeswarm.event.user.invoice.UserDonateEvent;
+import dev.matswuuu.beeswarm.hive.bee.Bee;
+import dev.matswuuu.beeswarm.hive.bee.BeeService;
+import dev.matswuuu.beeswarm.item.ItemService;
+import dev.matswuuu.beeswarm.user.UserRepository;
+import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.beeswarm.utils.MessageUtil;
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import ru.cristalix.core.invoice.TransactionCategory;
+
+@Service
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
+public class CertainEggService implements Listener {
+
+    UserRepository userRepository;
+    ItemService itemService;
+    BeeService beeService;
+
+    public void hatch(CertainEgg egg, User user, int index) {
+        beeService.createBee(user, egg.getBeeType(), index);
+    }
+
+    public void transform(CertainEgg egg, User user, int index, Bee bee) {
+        var newBee = beeService.createBee(user, egg.getBeeType(), index);
+        beeService.increaseBond(user, newBee, bee.getBond());
+    }
+
+    @EventHandler
+    public void onUserDonate(UserDonateEvent event) {
+        if (event.getCategory() != TransactionCategory.PET) return;
+
+        var user = event.getGamePlayer();
+        var name = event.getName();
+        var egg = itemService.getItem("certain_egg_" + name);
+
+        var limitedItemsPurchased = user.getLimitedItemsPurchased();
+        if (limitedItemsPurchased.containsKey(name)) {
+            MessageUtil.sendMessage(user, "beeswarm.shop.limit");
+            return;
+        }
+
+        limitedItemsPurchased.put(name, 1);
+        userRepository.changeItemAmount(user, egg, 1);
+    }
+
+}

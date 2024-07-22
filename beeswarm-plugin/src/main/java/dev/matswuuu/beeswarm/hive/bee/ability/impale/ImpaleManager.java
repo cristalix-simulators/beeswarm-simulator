@@ -1,0 +1,32 @@
+package dev.matswuuu.beeswarm.hive.bee.ability.impale;
+
+import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
+import dev.matswuuu.modtransfer.AdvancedModTransfer;
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+
+@Component
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
+public class ImpaleManager implements Listener {
+
+    @EventHandler
+    public void onPlayerCollectToken(UserCollectTokenEvent event) {
+        if (!(event.getToken() instanceof Impale)) return;
+
+        var user = event.getGamePlayer();
+        var targets = user.getTargetMobs();
+        for (var target : targets) {
+            var health = (int) (target.getHealth() * 0.95);
+            target.setHealth(Math.min(health, 7_500));
+        }
+
+        new AdvancedModTransfer().send("bss:impale", user);
+    }
+
+}

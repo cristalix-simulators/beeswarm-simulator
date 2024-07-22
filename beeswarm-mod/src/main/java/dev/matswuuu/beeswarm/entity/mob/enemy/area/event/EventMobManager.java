@@ -1,0 +1,79 @@
+package dev.matswuuu.beeswarm.entity.mob.enemy.area.event;
+
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
+import lombok.val;
+import dev.matswuuu.sprukkit.entity.mob.enemy.EnemyMobManager;
+import dev.matswuuu.sprukkit.injection.InitializableManager;
+import dev.matswuuu.sprukkit.utils.AdvancedModTransfer;
+import ru.cristalix.enginex.util.V3;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
+
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor
+public class EventMobManager implements InitializableManager {
+    
+    Map<UUID, EventMob> eventMobs = new HashMap<>();
+    EnemyMobManager enemyMobManager;
+
+    @Override
+    public void initialize() {
+        AdvancedModTransfer.registerChannel("bss:spawn_event_mob", this::spawnEventMob);
+        AdvancedModTransfer.registerChannel("bss:remove_event_mob", this::removeEventMob);
+        AdvancedModTransfer.registerChannel("bss:event_set_target", this::setTargetLocation);
+        AdvancedModTransfer.registerChannel("bss:event_health", this::updateEventMobHealth);  
+    }
+
+    private void spawnEventMob(AdvancedModTransfer data) {
+        val uuid = data.readUUID();
+        val texture = data.readItem();
+        val maxHealth = data.readInt();
+        val speed = data.readDouble();
+        val width = data.readFloat();
+        val height = data.readFloat();
+        val x = data.readInt();
+        val y = data.readInt();
+        val z = data.readInt();
+        val gifted = data.readBoolean();
+
+        val mob = new EventMob(uuid, speed, texture, width, height, new V3(x, y, z), maxHealth, gifted);
+        mob.onVisibilityStateChange((e, state) -> {
+            if (state) mob.createEntity();
+            else mob.removeEntity();
+        });
+
+        eventMobs.put(uuid, mob);
+        enemyMobManager.addEntity(mob);
+    }
+
+    public void removeEventMob(AdvancedModTransfer data) {
+        val uuid = data.readUUID();
+        val mob = eventMobs.remove(uuid);
+        if (mob == null) return;
+
+        enemyMobManager.removeEntity(mob);
+    }
+
+    private void setTargetLocation(AdvancedModTransfer data) {
+        val uuid = data.readUUID();
+        val x = data.readInt();
+        val y = data.readInt();
+        val z = data.readInt();
+
+        val mob = eventMobs.get(uuid);
+        if (mob != null) mob.setTarget(new V3(x, y, z));
+    }
+
+    private void updateEventMobHealth(AdvancedModTransfer data) {
+        val uuid = data.readUUID();
+        val health = data.readInt();
+
+        val mob = eventMobs.get(uuid);
+        if (mob != null) mob.setHealth(health);
+    }
+    
+}

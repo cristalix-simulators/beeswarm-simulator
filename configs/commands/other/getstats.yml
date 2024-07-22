@@ -1,9 +1,0 @@
-command:
-  other:
-    getstats:
-      command:
-        name: "getstats"
-        description: "Вывести характеристики игрока"
-        usageMessage: "/getstats"
-        time: 15
-        timeUnit: "SECONDS"

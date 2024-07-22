@@ -1,7 +1,0 @@
-structure:
-  dispensers:
-    - name: antpassdispenser
-      cooldown: 2
-      timeUnit: HOURS
-      items:
-        ant_pass: 1

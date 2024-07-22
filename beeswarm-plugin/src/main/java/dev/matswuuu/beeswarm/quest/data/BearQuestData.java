@@ -1,0 +1,76 @@
+package dev.matswuuu.beeswarm.quest.data;
+
+import dev.matswuuu.beeswarm.bear.BearQuest;
+import lombok.*;
+import lombok.experimental.FieldDefaults;
+
+import java.util.HashMap;
+import java.util.Map;
+
+@NoArgsConstructor
+@FieldDefaults(level = AccessLevel.PRIVATE)
+@Data
+public class BearQuestData {
+
+    String name;
+    String localizedName;
+    String start;
+    String during;
+    String completion;
+    long honeyReward;
+    Map<String, Integer> itemReward;
+    Map<QuestRequirement, Map<String, Long>> requirements;
+    Map<QuestRequirement, Map<String, Long>> completedRequirements = new HashMap<>();
+    QuestState state;
+
+    public BearQuestData(String name, String localizedName, String start, String during,
+                         String completion, long honeyReward, Map<String, Integer> itemReward,
+                         Map<QuestRequirement, Map<String, Long>> requirements) {
+        this.name = name;
+        this.localizedName = localizedName;
+        this.start = start;
+        this.during = during;
+        this.completion = completion;
+        this.honeyReward = honeyReward;
+        this.itemReward = itemReward;
+        this.requirements = requirements;
+    }
+
+    public BearQuestData(BearQuest bearQuest) {
+        this(bearQuest.getName(), bearQuest.getLocalizedName(), bearQuest.getStart(),
+                bearQuest.getDuring(), bearQuest.getCompletion(), bearQuest.getHoneyReward(),
+                bearQuest.getItemReward(), bearQuest.getRequirements());
+    }
+
+    public void complete(QuestRequirement requirement, Map<String, Long> map) {
+        if (state != QuestState.IN_PROGRESS || !requirements.containsKey(requirement)) return;
+
+        for (var e : requirements.entrySet()) {
+            var r = e.getKey();
+            if (r != requirement) continue;
+
+            completedRequirements.putIfAbsent(r, new HashMap<>());
+            var completed = completedRequirements.get(r);
+
+            for (var key : e.getValue().keySet()) {
+                if (!map.containsKey(key)) continue;
+                completed.merge(key, map.get(key), Long::sum);
+            }
+        }
+
+        for (var e : requirements.entrySet()) {
+            var r = e.getKey();
+
+            var completed = completedRequirements.get(r);
+            for (var e1 : e.getValue().entrySet()) {
+                if (completed.get(e1.getKey()) < e1.getValue()) {
+                    state = QuestState.IN_PROGRESS;
+                    return;
+                }
+            }
+        }
+
+        state = QuestState.COMPLETED;
+    }
+
+}
