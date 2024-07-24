@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.user.data;
 
 import dev.matswuuu.beeswarm.badge.data.BadgeData;
+import dev.matswuuu.beeswarm.effect.EffectContainer;
 import dev.matswuuu.beeswarm.hive.bee.Bee;
 import dev.matswuuu.beeswarm.invoice.subscription.Subscription;
 import dev.matswuuu.beeswarm.item.AbstractItem;
@@ -37,6 +38,7 @@ public class User implements GamePlayer {
     Map<String, BadgeData> badges = new HashMap<>();
     Map<String, Subscription> subscriptions = new HashMap<>();
     Map<String, Integer> limitedItemsPurchased = new HashMap<>();
+    Map<String, EffectContainer> activeEffects = new HashMap<>();
 
     @Transient
     Map<Stats, Double> stats = new EnumMap<>(Stats.class);

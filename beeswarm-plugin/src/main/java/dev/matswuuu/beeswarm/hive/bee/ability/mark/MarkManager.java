@@ -32,6 +32,7 @@ public class MarkManager implements Listener {
     Map<UUID, Map<IQuadZone, Double>> active = new HashMap<>();
     UserRepository userRepository;
     BeeService beeService;
+    Wada wada;
 
     @EventHandler
     public void onPlayerCollectToken(UserCollectTokenEvent event) {
@@ -47,7 +48,7 @@ public class MarkManager implements Listener {
                 .onCollisionStateChange((_, state) ->
                         userRepository.changeStats(user, Stats.POLLEN, state ? 0.5 : -0.5))
                 .build();
-        Wada.get().getZoneManager().addZone(zone);
+        wada.getZoneManager().addZone(zone);
 
         var duration = mark.getDuration() + beeService.getAverage(user) * 0.1;
         var uuid = user.getId();
@@ -64,7 +65,7 @@ public class MarkManager implements Listener {
         var uuid = user.getId();
         if (!active.containsKey(uuid)) return;
 
-        var zoneManager = Wada.get().getZoneManager();
+        var zoneManager = wada.getZoneManager();
         for (var k : active.get(uuid).keySet())
             zoneManager.removeZone(k);
 

@@ -44,6 +44,7 @@ public class SproutManager {
     ItemService itemService;
     FieldService fieldService;
     Map<String, Sprout> sprouts;
+    Wada wada;
 
     @SuppressWarnings("deprecation")
     public void spawnSprout(User sender, Field field, String sproutName) {
@@ -83,7 +84,7 @@ public class SproutManager {
         var required = random.nextLong(sprout.getMinPollen(), sprout.getMaxPollen()) *
                 (field.getBeesRequired() + 1) / 200d;
 
-        var worldText = Wada.get().getWorldTextModule().createWorldText("?/?",
+        var worldText = wada.getWorldTextModule().createWorldText("?/?",
                 fieldMid.clone().add(0, 15, 0), true, Color.DARKEST_GREY, 15);
         sendWorldText(worldText);
 

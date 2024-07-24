@@ -22,6 +22,7 @@ public class HiveManager {
 
     GameWorldService gameWorldService;
     UserDataService userDataService;
+    Wada wada;
 
     @PostConstruct
     public void init() {
@@ -32,7 +33,7 @@ public class HiveManager {
                 .location(location.add(0.5, 0, 0.5))
                 .onCollisionStateChange(this::collisionStateChange)
                 .build();
-        Wada.get().getZoneManager().addZone(zone);
+        wada.getZoneManager().addZone(zone);
     }
 
     private void collisionStateChange(Player player, boolean state) {

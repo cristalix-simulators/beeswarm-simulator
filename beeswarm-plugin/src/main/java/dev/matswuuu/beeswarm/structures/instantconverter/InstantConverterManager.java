@@ -57,7 +57,7 @@ public class InstantConverterManager implements StructureExecutor<InstantConvert
 
     @Override
     public Class<InstantConverter> getStructureClass() {
-        return null;
+        return InstantConverter.class;
     }
 
     public boolean convert(User user) {

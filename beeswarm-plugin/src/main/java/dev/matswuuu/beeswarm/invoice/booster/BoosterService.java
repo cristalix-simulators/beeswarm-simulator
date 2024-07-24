@@ -33,6 +33,7 @@ public class BoosterService implements Listener {
     UserRepository userRepository;
     UserDataService userDataService;
     Map<String, BoosterData> boosters;
+    Wada wada;
 
     @EventHandler
     public void onUserDonate(UserDonateEvent event) {
@@ -64,7 +65,7 @@ public class BoosterService implements Listener {
     public void startBooster(BoosterData boosterData, UUID uuid) {
         var global = boosterData.isGlobal();
 
-        var boosterBuilder = Wada.get().getBoosterDispatcher().boosterBuilder()
+        var boosterBuilder = wada.getBoosterDispatcher().boosterBuilder()
                 .emoji(boosterData.getEmoji())
                 .boost("+100%")
                 .color(Color.LIGHT_CIAN)

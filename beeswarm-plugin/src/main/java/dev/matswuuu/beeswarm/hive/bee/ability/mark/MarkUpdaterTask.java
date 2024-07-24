@@ -17,15 +17,17 @@ import java.util.UUID;
 public class MarkUpdaterTask implements Runnable {
 
     Map<UUID, Map<IQuadZone, Double>> active;
+    Wada wada;
 
     @Autowired
-    public MarkUpdaterTask(MarkManager markManager) {
+    public MarkUpdaterTask(MarkManager markManager, Wada wada) {
         this.active = markManager.getActive();
+        this.wada = wada;
     }
 
     @Override
     public void run() {
-        var zoneManager = Wada.get().getZoneManager();
+        var zoneManager = wada.getZoneManager();
         var current = System.currentTimeMillis();
 
         var iterator = active.entrySet().iterator();

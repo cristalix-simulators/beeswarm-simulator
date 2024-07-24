@@ -32,6 +32,7 @@ public class DispenserManager implements StructureExecutor<Dispenser> {
 
     @PostConstruct
     public void init() {
+        // todo: wait until builders finished maps =(
 //        for (var dispenser : dispensers)
 //            structureService.createStructure(dispenser);
     }

@@ -30,10 +30,6 @@ public class ItemConfiguration {
         }
     }
 
-    private boolean hasChildJsonObject(JsonObject jsonObject) {
-        return jsonObject.entrySet().stream().anyMatch(e -> e.getValue().isJsonObject());
-    }
-
     @SuppressWarnings("all")
     @SneakyThrows
     private List<AbstractItem> createItems(JsonObject jsonObject) {

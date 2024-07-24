@@ -10,7 +10,7 @@ public class EffectContainer {
 
     final Effect effect;
     final String texture;
-
+// start time for boost item
     long start;
     long end;
     int amount;

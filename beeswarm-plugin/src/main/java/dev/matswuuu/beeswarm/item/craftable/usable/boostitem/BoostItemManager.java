@@ -25,38 +25,28 @@ import java.util.*;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class BoostItemManager implements Listener {
 
-    @Getter
-    Map<UUID, Map<String, EffectContainer>> active = new HashMap<>();
     UserRepository userRepository;
     List<BoostItem> boostItems;
 
-    public Map<String, EffectContainer> getUserEffects(User user) {
-        var uuid = user.getId();
-        active.putIfAbsent(uuid, new LinkedHashMap<>());
-
-        return active.get(uuid);
-    }
-
     public void send(User user, EffectContainer container) {
         var name = container.getEffect().getEffectName();
-        var amount = getUserEffects(user).get(name).getAmount();
-//
-//        new AdvancedModTransfer()
-//                .writeString(name)
-//                .writeString(container.getTexture())
-//                .writeInt(amount)
-//                .writeLong(container.getStart())
-//                .writeLong(container.getEnd())
-//                .send("bss:add_effect", user);
+        var amount = user.getActiveEffects().get(name).getAmount();
+
+        ModTransferManager.get().send("bss:add_effect", user,
+                name,
+                container.getTexture(),
+                amount,
+                container.getStart(),
+                container.getEnd()
+        );
     }
 
     public void execute(User user, Effect effect) {
-        var effects = getUserEffects(user);
+        var effects = user.getActiveEffects();
         var name = effect.getEffectName();
 
-        effects.putIfAbsent(name, new EffectContainer(effect, name));
-        effects.computeIfPresent(name, (_, v) -> update(user, v));
-
+        effects.compute(name, (_, v) ->
+                v == null ? update(user, new EffectContainer(effect, name)) : update(user, v));
         send(user, effects.get(name));
     }
 
@@ -78,11 +68,8 @@ public class BoostItemManager implements Listener {
         userRepository.changeStats(user, effect.getBuffs(), -1 * container.getAmount());
 
         var name = effect.getEffectName();
-        getUserEffects(user).remove(name);
-//
-//        new AdvancedModTransfer()
-//                .writeString(name)
-//                .send("bss:remove_effect", user);
+        user.getActiveEffects().remove(name);
+        ModTransferManager.get().send("bss:remove_effect", user, name);
     }
 
     @EventHandler
@@ -90,7 +77,7 @@ public class BoostItemManager implements Listener {
         if (!(event.getItem() instanceof BoostItem boostItem)) return;
 
         var user = event.getGamePlayer();
-        var effects = getUserEffects(user);
+        var effects = user.getActiveEffects();
 
         var stop = boostItem.getStop();
         for (var i : stop) {

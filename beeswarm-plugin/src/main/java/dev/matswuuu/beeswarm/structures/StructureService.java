@@ -24,10 +24,11 @@ public class StructureService {
     Map<Class<? extends Structure>, StructureExecutor<Structure>> structureExecutors;
     UserDataService userDataService;
     CooldownService cooldownService;
+    Wada wada;
 
     public void createStructure(Structure structure) {
         var localizedName = structure.getLocalizedName();
-        var dialogueModule = Wada.get().getDialogModule();
+        var dialogueModule = wada.getDialogModule();
         var informationDialogue = dialogueModule.dialogBuilder()
                 .title(localizedName)
                 .focused(true)
@@ -42,7 +43,7 @@ public class StructureService {
                 .addAnswer(structure.getAnswer().getText(), p -> playerPressStructure(p, structure))
                 .build();
 
-        var npcModule = Wada.get().getFlexibleNPCManager();
+        var npcModule = wada.getFlexibleNPCManager();
         var npc = npcModule.npcBuilder()
                 .name(localizedName)
                 .location(structure.getLocation())

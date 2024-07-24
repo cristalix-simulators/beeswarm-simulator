@@ -34,6 +34,7 @@ public class BearService {
     GameWorldService gameWorldService;
     UserDataService userDataService;
     BearQuestService questService;
+    Wada wada;
 
     @NonFinal
     List<Bear> basicBears;
@@ -46,7 +47,7 @@ public class BearService {
 
     public void addBear(AbstractBear bear, Consumer<Player> onClick) {
         var name = bear.getName();
-        var npcModule = Wada.get().getFlexibleNPCManager();
+        var npcModule = wada.getFlexibleNPCManager();
         var npc = npcModule.npcBuilder()
                 .name(bear.getLocalizedName())
                 .skinFromUrl(Utils.getPngStorageUrl("entity/bear/" + name))

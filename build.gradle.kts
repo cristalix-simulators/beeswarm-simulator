@@ -70,7 +70,7 @@ subprojects {
                     hashMapOf(
                         "from" to
                                 if (project.ext.has("jar")) project.ext.get("jar")
-                                else "${buildDir}\\libs\\${jar.get().archiveFileName.get()}",
+                                else "${buildDir}/libs/${jar.get().archiveFileName.get()}",
                         "into" to project.ext.get("into")
                     )
                 )
