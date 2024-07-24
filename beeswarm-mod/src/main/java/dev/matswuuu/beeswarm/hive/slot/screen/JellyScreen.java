@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.hive.slot.screen;
 import dev.matswuuu.beeswarm.element.AdvancedGuiScreen;
 import dev.matswuuu.beeswarm.element.InputConfirmRectangle;
 import dev.matswuuu.beeswarm.event.element.InputConfirmEvent;
-import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;

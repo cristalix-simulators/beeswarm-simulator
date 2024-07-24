@@ -1,5 +1,5 @@
 name: BeeSwarm
-main: org.matswuuu.BeeSwarmPlugin
+main: dev.matswuuu.beeswarm.BeeSwarmPlugin
 version: 0.0.1
 api-version: 1.12.2
 author: matswuuu

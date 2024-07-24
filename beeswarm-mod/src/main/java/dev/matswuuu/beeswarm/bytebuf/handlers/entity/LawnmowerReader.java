@@ -2,9 +2,9 @@ package dev.matswuuu.beeswarm.bytebuf.handlers.entity;
 
 import dev.matswuuu.beeswarm.entity.Location;
 import dev.matswuuu.beeswarm.entity.mob.enemy.antchallenge.Lawnmower;
-import dev.matswuuu.sprukkit.modtransfer.bytebuf.AdvancedByteBuf;
-import dev.matswuuu.sprukkit.modtransfer.bytebuf.context.ByteBufReadContext;
-import dev.matswuuu.sprukkit.modtransfer.bytebuf.handler.ByteBufReader;
+import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
+import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.context.ByteBufReadContext;
+import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.handler.ByteBufReader;
 import lombok.val;
 import ru.cristalix.enginex.util.math.V3;
 

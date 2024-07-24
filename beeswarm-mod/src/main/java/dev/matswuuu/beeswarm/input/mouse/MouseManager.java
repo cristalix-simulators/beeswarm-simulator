@@ -1,26 +1,27 @@
 package dev.matswuuu.beeswarm.input.mouse;
 
+import dev.matswuuu.sprukkit.mod.event.EventManager;
+import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.mod.module.Manager;
 import dev.xdark.clientapi.event.input.MousePress;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import dev.matswuuu.sprukkit.injection.InitializableManager;
-import dev.matswuuu.sprukkit.utils.AdvancedModTransfer;
 import ru.cristalix.enginex.Enginex;
 
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class MouseManager implements InitializableManager {
+public class MouseManager implements Manager {
 
     long last;
 
     @Override
-    public void initialize() {
+    public void registerEvents(EventManager eventManager) {
         Enginex.registerEvent(MousePress.class, event -> {
             val current = System.currentTimeMillis();
             if (event.getButton() != 0 || !event.getState() ||
                     Enginex.getCurrentScreen() != null || last + 500 > current) return;
 
-            new AdvancedModTransfer().send("bss:click");
+            ModTransferManager.get().send("bss:click");
             last = current;
         });
     }

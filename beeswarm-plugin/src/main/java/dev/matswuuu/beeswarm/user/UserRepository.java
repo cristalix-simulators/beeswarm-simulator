@@ -7,7 +7,7 @@ import dev.matswuuu.beeswarm.item.craftable.usable.UsableItem;
 import dev.matswuuu.beeswarm.item.craftable.usable.repeatable.RepeatableUsableItem;
 import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.modtransfer.AdvancedModTransfer;
+import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -53,21 +53,21 @@ public class UserRepository {
 
         if (!(item instanceof InventoryItem) || user.getPlayer() == null) return;
 
-        var outData = new AdvancedModTransfer().writeString(item.getName());
         if (itemAmount <= 0)
-            outData.send("bss:remove_item", user);
+            ModTransferManager.get().send("bss:remove_item", user, item.getName());
         else if (!contained)
-            outData.writeInt(itemService.getIndex(item))
-                    .writeString(item.getLocalizedName())
-                    .writeString(item.getDescription())
-                    .writeString(item.getClass().getSimpleName())
-                    .writeBoolean(item instanceof UsableItem)
-                    .writeBoolean(item instanceof RepeatableUsableItem)
-                    .writeInt(items.get(item))
-                    .send("bss:add_item", user);
+            ModTransferManager.get().send("bss:add_item", user,
+                    item.getName(),
+                    itemService.getIndex(item),
+                    item.getLocalizedName(),
+                    item.getDescription(),
+                    item.getClass().getSimpleName(),
+                    item instanceof UsableItem,
+                    item instanceof RepeatableUsableItem,
+                    items.get(item)
+            );
         else
-            outData.writeInt(itemAmount)
-                    .send("bss:update_item", user);
+            ModTransferManager.get().send("bss:update_item", user, itemAmount);
     }
 
     public void changeItemAmount(User user, String itemName, int amount) {

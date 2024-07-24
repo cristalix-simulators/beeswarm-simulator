@@ -1,11 +1,12 @@
 package dev.matswuuu.beeswarm.bear;
 
+import com.destroystokyo.paper.console.TerminalConsoleCommandSender;
 import dev.matswuuu.beeswarm.quest.BearQuestService;
 import dev.matswuuu.beeswarm.quest.data.BearQuestData;
 import dev.matswuuu.beeswarm.quest.data.QuestState;
 import dev.matswuuu.beeswarm.user.mongo.UserDataService;
 import dev.matswuuu.beeswarm.utils.Utils;
-import dev.matswuuu.game.world.GameWorldService;
+import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
 import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;

@@ -4,7 +4,7 @@ import dev.matswuuu.beeswarm.item.AbstractItem;
 import dev.matswuuu.beeswarm.item.shopitem.AbstractShopItem;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.event.gameplayer.GamePlayerCreateEvent;
+import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerCreateEvent;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;

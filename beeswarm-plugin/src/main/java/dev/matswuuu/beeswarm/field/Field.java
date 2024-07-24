@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.field;
 
 import dev.matswuuu.beeswarm.utils.ProbabilityMap;
-import dev.matswuuu.util.boundingbox.CylinderBB;
+import dev.matswuuu.sprukkit.library.util.boundingbox.CylinderBB;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;

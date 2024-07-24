@@ -12,8 +12,8 @@ import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.user.mongo.UserDataService;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
-import dev.matswuuu.event.gameplayer.GamePlayerInitializeEvent;
-import dev.matswuuu.game.world.GameWorldService;
+import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerInitializeEvent;
+import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -162,7 +162,7 @@ public class SproutManager {
     }
 
     @EventHandler
-    public void onUserJoin(GamePlayerInitializeEvent<User> event) {
+    public void onGamePlayerInitialize(GamePlayerInitializeEvent<User> event) {
         var user = event.getGamePlayer();
         var player = user.getPlayer();
 

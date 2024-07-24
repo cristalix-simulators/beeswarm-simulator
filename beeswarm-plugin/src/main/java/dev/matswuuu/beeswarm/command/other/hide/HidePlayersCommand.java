@@ -1,8 +1,8 @@
 package dev.matswuuu.beeswarm.command.other.hide;
 
-import dev.matswuuu.command.annotation.CommandHandler;
-import dev.matswuuu.command.data.CommandData;
-import dev.matswuuu.command.data.CommandListener;
+import dev.matswuuu.sprukkit.library.command.annotations.Command;
+import dev.matswuuu.sprukkit.library.command.annotations.CommandHandler;
+import dev.matswuuu.sprukkit.library.command.annotations.validation.Sender;
 import lombok.AccessLevel;
 import lombok.Data;
 import lombok.RequiredArgsConstructor;
@@ -14,24 +14,22 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
 
+@Command(
+        aliases = "hide",
+        description = "beeswarm.command.hide.description"
+)
 @Component
-@ConfigurationProperties("command.other.hide")
-@Data
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class HidePlayersCommand implements CommandListener {
+public class HidePlayersCommand {
 
     HideService hideService;
 
-    @NonFinal
-    CommandData command;
-
     @CommandHandler
-    public boolean execute(Player sender) {
+    public void execute(@Sender Player sender) {
         var state = hideService.hide(sender);
-        sender.sendMessage(new TranslatableComponent(state ? "beeswarm.playershiden" : "beeswarm.playersshown"));
-
-        return true;
+        sender.sendMessage(new TranslatableComponent(state ?
+                "beeswarm.playershiden" : "beeswarm.playersshown"));
     }
 
 }

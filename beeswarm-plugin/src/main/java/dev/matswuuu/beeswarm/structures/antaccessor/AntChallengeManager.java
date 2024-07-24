@@ -12,8 +12,7 @@ import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.user.mongo.UserDataService;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.beeswarm.world.BeeSwarmWorldService;
-import dev.matswuuu.event.gameplayer.GamePlayerQuitEvent;
-import dev.matswuuu.modtransfer.AdvancedModTransfer;
+import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerQuitEvent;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -131,12 +130,12 @@ public class AntChallengeManager extends BukkitRunnable implements Listener {
         var mid = fieldService.getMid(antField).clone().add(0, 1, 0);
         player.teleport(mid);
 
-        new AdvancedModTransfer().send("bss:ant_start", player);
+//        new AdvancedModTransfer().send("bss:ant_start", player);
         startNewRound(user);
     }
 
     private void end(User user) {
-        new AdvancedModTransfer().send("bss:ant_time_end", user);
+//        new AdvancedModTransfer().send("bss:ant_time_end", user);
 
         var container = active.remove(user.getId());
         beeSwarmWorldService.teleportToSpawn(user, "start");
@@ -156,29 +155,29 @@ public class AntChallengeManager extends BukkitRunnable implements Listener {
         var antField = fieldService.getField("ant");
         var area = antField.getArea();
         var mobs = createAnts(round);
-
-        var outData = new AdvancedModTransfer()
-                .writeInt(round)
-                .writeLong(required);
-
-        for (var e : mobs.entrySet()) {
-            var mob = e.getValue();
-            var loc = area.get(random.nextInt(area.size())).getLocation();
-
-            outData.writeUUID(e.getKey())
-                    .writeItem(Utils.getProfileSkull("enemy/" + mob.getName()))
-                    .writeInt(loc.getBlockX())
-                    .writeInt(loc.getBlockY() + 1)
-                    .writeInt(loc.getBlockZ())
-                    .writeInt(mob.getMaxHealth())
-                    .writeDouble(mob.getSpeed())
-                    .writeFloat(mob.getWidth())
-                    .writeFloat(mob.getHeight());
-
-//            enemyMobManager.addTargetMob(user, mob);
-        }
-
-        outData.send("bss:ant_new_round", user);
+//
+//        var outData = new AdvancedModTransfer()
+//                .writeInt(round)
+//                .writeLong(required);
+//
+//        for (var e : mobs.entrySet()) {
+//            var mob = e.getValue();
+//            var loc = area.get(random.nextInt(area.size())).getLocation();
+//
+//            outData.writeUUID(e.getKey())
+//                    .writeItem(Utils.getProfileSkull("enemy/" + mob.getName()))
+//                    .writeInt(loc.getBlockX())
+//                    .writeInt(loc.getBlockY() + 1)
+//                    .writeInt(loc.getBlockZ())
+//                    .writeInt(mob.getMaxHealth())
+//                    .writeDouble(mob.getSpeed())
+//                    .writeFloat(mob.getWidth())
+//                    .writeFloat(mob.getHeight());
+//
+////            enemyMobManager.addTargetMob(user, mob);
+//        }
+//
+//        outData.send("bss:ant_new_round", user);
 
         if (!container.isLawnmowerAlive() && (round >= 8))
             spawnLawnmower(user);
@@ -250,16 +249,16 @@ public class AntChallengeManager extends BukkitRunnable implements Listener {
 //                .send("bss:spawn_lawnmower", user);
     }
 
-    private void lawnmowerArrive(Player player, AdvancedModTransfer data) {
-        var user = userDataService.getUser(player);
-        var uuid = user.getId();
-        if (!active.containsKey(uuid)) return;
-
-        var container = active.get(uuid);
-
-        container.setLawnmowerAlive(false);
-        spawnLawnmower(user);
-    }
+//    private void lawnmowerArrive(Player player, AdvancedModTransfer data) {
+//        var user = userDataService.getUser(player);
+//        var uuid = user.getId();
+//        if (!active.containsKey(uuid)) return;
+//
+//        var container = active.get(uuid);
+//
+//        container.setLawnmowerAlive(false);
+//        spawnLawnmower(user);
+//    }
 
     @EventHandler
     public void onUserQuit(GamePlayerQuitEvent<User> event) {

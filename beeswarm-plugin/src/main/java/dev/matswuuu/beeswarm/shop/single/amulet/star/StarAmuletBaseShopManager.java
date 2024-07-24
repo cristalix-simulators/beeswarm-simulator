@@ -9,7 +9,6 @@ import dev.matswuuu.beeswarm.item.amulet.AmuletService;
 import dev.matswuuu.beeswarm.shop.single.SingleShopManager;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.beeswarm.world.BeeSwarmWorldService;
-import dev.matswuuu.modtransfer.AdvancedModTransfer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -45,14 +44,14 @@ public class StarAmuletBaseShopManager implements Listener {
 
         var user = event.getGamePlayer();
 
-        new AdvancedModTransfer()
-                .writeString(shop.getName())
-                .writeString(shop.getLocalizedName())
-                .writeItem(shop.getItemStack())
-                .writeIntCollection(List.of(1))
-                .writeMap(new HashMap<>())
-                .writeLong(shop.getHoneyCost())
-                .send("bss:load_sshop", user);
+//        new AdvancedModTransfer()
+//                .writeString(shop.getName())
+//                .writeString(shop.getLocalizedName())
+//                .writeItem(shop.getItemStack())
+//                .writeIntCollection(List.of(1))
+//                .writeMap(new HashMap<>())
+//                .writeLong(shop.getHoneyCost())
+//                .send("bss:load_sshop", user);
     }
 
     @EventHandler
@@ -61,10 +60,10 @@ public class StarAmuletBaseShopManager implements Listener {
 
         var user = event.getGamePlayer();
 
-        new AdvancedModTransfer()
-                .writeString(shop.getName())
-                .writeLong(shop.getHoneyCost())
-                .send("bss:update_sshop", user);
+//        new AdvancedModTransfer()
+//                .writeString(shop.getName())
+//                .writeLong(shop.getHoneyCost())
+//                .send("bss:update_sshop", user);
     }
 
     @EventHandler

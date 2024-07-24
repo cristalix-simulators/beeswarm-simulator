@@ -1,7 +1,0 @@
-command:
-  other:
-    setHoney:
-      command:
-        name: "sethoney"
-        description: "Установить количество меда"
-        permission: "admin"

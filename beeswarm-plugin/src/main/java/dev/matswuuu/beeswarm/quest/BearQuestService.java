@@ -8,7 +8,7 @@ import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 import dev.matswuuu.beeswarm.quest.data.QuestState;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.modtransfer.AdvancedModTransfer;
+import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -73,10 +73,7 @@ public class BearQuestService {
         quest.setState(QuestState.FINISHED);
 
         new UserEndQuestEvent(user, quest).callEvent();
-
-        new AdvancedModTransfer()
-                .writeString(quest.getName())
-                .send("bss:remove_quest", user);
+        ModTransferManager.get().send("bss:remove_quest", user, quest.getName());
     }
 
     public void showDuring(Player player, BearQuestData quest) {

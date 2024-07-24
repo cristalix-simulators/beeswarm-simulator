@@ -6,8 +6,6 @@ import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import dev.matswuuu.sprukkit.shop.base.ItemScreen;
-import dev.matswuuu.sprukkit.shop.base.PreviewItemScreen;
 import ru.cristalix.enginex.util.ModTransfer;
 
 import java.util.ArrayList;
@@ -37,7 +35,7 @@ public class Shop {
     }
 
     public void openPreviewScreen() {
-        new PreviewItemScreen(this).open();
+//        new PreviewItemScreen(this).open();
     }
 
     public void preOpenItemScreen(int index) {
@@ -57,7 +55,7 @@ public class Shop {
     }
 
     public void openItemScreen(ShopItem item) {
-        new ItemScreen(name, item).open();
+//        new ItemScreen(name, item).open();
     }
 
 }

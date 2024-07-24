@@ -1,7 +1,7 @@
 item:
   base:
     jelly:
-      class: org.matswuuu.item.base.jelly.Jelly
+      class: dev.matswuuu.beeswarm.item.base.jelly.Jelly
       list:
         - name: royal_jelly
           localizedName: beeswarm.item.jelly.royaljelly.localizedname

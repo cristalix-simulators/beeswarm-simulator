@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.user.mongo;
 import com.mongodb.client.model.Sorts;
 import com.mongodb.reactivestreams.client.MongoCollection;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.event.gameplayer.GamePlayerLoadEvent;
+import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerLoadEvent;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -68,7 +68,7 @@ public class UserDataService {
                                 .addCriteria(Criteria.where("id").is(uuid))
                                 .maxTime(Duration.ofSeconds(5)), User.class)
                         .subscribe(user -> {
-                            new GamePlayerLoadEvent<>(user).callEvent();
+                            new GamePlayerLoadEvent<>(user).callEvent(); // todo: ???
                             future.complete(user);
                         });
             } else {

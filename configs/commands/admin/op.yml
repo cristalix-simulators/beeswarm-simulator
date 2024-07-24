@@ -1,7 +1,0 @@
-command:
-  other:
-    op:
-      command:
-        name: "op"
-        description: "Выдать права"
-        permission: "admin"

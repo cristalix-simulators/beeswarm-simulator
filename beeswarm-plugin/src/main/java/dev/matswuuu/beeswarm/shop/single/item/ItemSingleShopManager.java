@@ -11,7 +11,6 @@ import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.beeswarm.world.BeeSwarmWorldService;
-import dev.matswuuu.modtransfer.AdvancedModTransfer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -58,14 +57,14 @@ public class ItemSingleShopManager implements Listener {
         itemStack.setItemMeta(itemMeta);
         itemStack.addItemFlags(ItemFlag.values());
 
-        new AdvancedModTransfer()
-                .writeString(shop.getName())
-                .writeString(shop.getLocalizedName())
-                .writeItem(itemStack)
-                .writeIntCollection(shop.getAmounts())
-                .writeMap(shop.getItemCost())
-                .writeLong(shop.getHoneyCost())
-                .send("bss:load_sshop", user);
+//        new AdvancedModTransfer()
+//                .writeString(shop.getName())
+//                .writeString(shop.getLocalizedName())
+//                .writeItem(itemStack)
+//                .writeIntCollection(shop.getAmounts())
+//                .writeMap(shop.getItemCost())
+//                .writeLong(shop.getHoneyCost())
+//                .send("bss:load_sshop", user);
     }
 
     @EventHandler
@@ -74,10 +73,10 @@ public class ItemSingleShopManager implements Listener {
 
         var user = event.getGamePlayer();
 
-        new AdvancedModTransfer()
-                .writeString(shop.getName())
-                .writeLong(shop.getHoneyCost())
-                .send("bss:update_sshop", user);
+//        new AdvancedModTransfer()
+//                .writeString(shop.getName())
+//                .writeLong(shop.getHoneyCost())
+//                .send("bss:update_sshop", user);
     }
 
     @EventHandler

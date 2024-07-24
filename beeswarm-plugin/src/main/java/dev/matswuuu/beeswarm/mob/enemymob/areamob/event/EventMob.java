@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.mob.enemymob.areamob.event;
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.FlowerBlock;
 import dev.matswuuu.beeswarm.mob.enemymob.areamob.AreaMob;
-import dev.matswuuu.util.boundingbox.AxisAlignedBB;
+import dev.matswuuu.sprukkit.library.util.boundingbox.AxisAlignedBB;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;

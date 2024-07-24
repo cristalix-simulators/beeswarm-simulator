@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.entity.mob.publicmob.firefly;
 
-import dev.matswuuu.sprukkit.module.Manager;
+import dev.matswuuu.sprukkit.mod.module.Manager;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 

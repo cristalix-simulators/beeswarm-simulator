@@ -1,7 +1,7 @@
 item:
   base:
     treat:
-      class: org.matswuuu.item.base.treat.Treat
+      class: dev.matswuuu.beeswarm.item.base.treat.Treat
       list:
         - name: sunflower_seed
           localizedName: beeswarm.item.treat.sunflowerseed.localizedname

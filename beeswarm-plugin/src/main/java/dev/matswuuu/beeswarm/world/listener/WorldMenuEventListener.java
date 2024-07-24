@@ -4,10 +4,10 @@ import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.user.mongo.UserDataService;
 import dev.matswuuu.beeswarm.world.BeeSwarmWorld;
 import dev.matswuuu.beeswarm.world.BeeSwarmWorldService;
-import dev.matswuuu.event.gameplayer.GamePlayerInitializeEvent;
-import dev.matswuuu.listener.message.MessageHandler;
-import dev.matswuuu.listener.message.MessageListener;
-import dev.matswuuu.modtransfer.AdvancedModTransfer;
+import dev.matswuuu.sprukkit.library.command.annotations.validation.Sender;
+import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerInitializeEvent;
+import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.library.modtransfer.annotations.MessageHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -18,14 +18,17 @@ import org.bukkit.event.Listener;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+import java.util.ArrayList;
 import java.util.Map;
 import java.util.Objects;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 @Component
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class WorldMenuEventListener implements Listener, MessageListener {
+public class WorldMenuEventListener implements Listener {
 
     UserDataService userDataService;
     BeeSwarmWorldService beeSwarmWorldService;
@@ -35,10 +38,7 @@ public class WorldMenuEventListener implements Listener, MessageListener {
     public void onGamePlayerJoin(GamePlayerInitializeEvent<User> event) {
         var player = event.getPlayer();
 
-        new AdvancedModTransfer()
-                .writeString("start")
-                .send("bss:change_world", player);
-
+        ModTransferManager.get().send("bss:change_world", player, "start");
         loadWorldMenu(player);
 
         var user = userDataService.getUser(player);
@@ -46,29 +46,23 @@ public class WorldMenuEventListener implements Listener, MessageListener {
     }
 
     private void loadWorldMenu(Player player) {
-        var outData = new AdvancedModTransfer();
-
-        for (var w : gameWorlds.values())
-            outData.writeString(w.getName())
-                    .writeString(w.getLocalizedName());
-
-        outData.send("bss:load_worlds_gui", player);
+        var list = gameWorlds.values().stream()
+                .flatMap(w -> Stream.of(w.getName(), w.getLocalizedName()))
+                .toList();
+        ModTransferManager.get().send("bss:load_worlds_gui", player, list);
     }
 
     @MessageHandler("bss:update_worlds")
-    public void updateWorldMenu(Player player, AdvancedModTransfer data) {
+    public void updateWorldMenu(@Sender Player player) {
         var user = userDataService.getUser(player);
         var amount = user.getBees().stream()
                 .filter(Objects::nonNull)
                 .count();
 
-        var outData = new AdvancedModTransfer();
-
-        for (var w : gameWorlds.values())
-            outData.writeString(w.getName())
-                    .writeBoolean(amount >= w.getBeesRequired());
-
-        outData.send("bss:unlock_worlds", player);
+        var list = gameWorlds.values().stream()
+                .flatMap(w -> Stream.of(w.getName(), amount >= w.getBeesRequired()))
+                .toList();
+        ModTransferManager.get().send("bss:unlock_worlds", player, list);
     }
 
 }

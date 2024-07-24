@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.entity.mob.enemy.antchallenge;
 import dev.matswuuu.beeswarm.entity.AbstractEntity;
 import dev.matswuuu.beeswarm.entity.Location;
 import dev.matswuuu.beeswarm.entity.Moving;
-import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.xdark.clientapi.item.ItemStack;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -11,8 +11,6 @@ import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.val;
 import ru.cristalix.enginex.util.math.V3;
-
-import java.util.UUID;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

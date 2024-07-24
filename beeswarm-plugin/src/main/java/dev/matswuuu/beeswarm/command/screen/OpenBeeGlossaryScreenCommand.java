@@ -1,8 +1,7 @@
 package dev.matswuuu.beeswarm.command.screen;
 
-import dev.matswuuu.command.annotation.CommandHandler;
-import dev.matswuuu.command.data.CommandData;
-import dev.matswuuu.command.data.CommandListener;
+import dev.matswuuu.sprukkit.library.command.annotations.validation.Sender;
+import dev.matswuuu.sprukkit.library.game.cooldown.annotation.Cooldown;
 import lombok.AccessLevel;
 import lombok.Data;
 import lombok.RequiredArgsConstructor;
@@ -15,22 +14,16 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
 
 @Component
-@ConfigurationProperties("command.other.beeglossary")
 @Data
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class OpenBeeGlossaryScreenCommand implements CommandListener {
+public class OpenBeeGlossaryScreenCommand {
 
 //    BeeGlossaryManager beeGlossaryManager;
 
-    @Setter
-    @NonFinal
-    CommandData command;
-
-    @CommandHandler
-    public boolean execute(Player sender) {
+    @Cooldown(value = 3, id = "glossary-bee-screen")
+    public void execute(@Sender Player sender) {
 //        beeGlossaryManager.loadGlossary(sender);
-        return true;
     }
 
 }

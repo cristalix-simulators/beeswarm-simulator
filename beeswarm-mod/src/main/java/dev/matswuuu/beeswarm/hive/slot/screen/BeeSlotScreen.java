@@ -2,9 +2,9 @@ package dev.matswuuu.beeswarm.hive.slot.screen;
 
 import dev.matswuuu.beeswarm.element.InputConfirmRectangle;
 import dev.matswuuu.beeswarm.event.element.InputConfirmEvent;
-import dev.matswuuu.beeswarm.inventory.InventoryItem;
+import dev.matswuuu.beeswarm.screen.inventory.InventoryItem;
 import dev.matswuuu.beeswarm.utils.Utils;
-import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.xdark.clientapi.item.ItemStack;
 import gg.cristalix.particle.system.Curve;
 import gg.cristalix.particle.system.ParticleData;
@@ -223,8 +223,8 @@ public class BeeSlotScreen extends GuiScreen {
         lastSelected.setOutline(0);
 
         val clip = Animation.play(inputRectangle, "close", 0.15, (e1, progress) -> {
-            val alpha = 1 - progress;
-            val scale = 1 - 0.3 * progress;
+            double alpha = 1 - progress;
+            double scale = 1 - 0.3 * progress;
             e1.setAlpha(alpha).getScale().set(scale);
         });
 
@@ -258,8 +258,8 @@ public class BeeSlotScreen extends GuiScreen {
         particleSpawnTask.cancel();
 
         val clip = Animation.play(backgroundElement, "close", 0.1, (e, progress) -> {
-            val alpha = 1 - progress;
-            val scale = 1 - 0.3 * progress;
+            double alpha = 1 - progress;
+            double scale = 1 - 0.3 * progress;
 
             e.setAlpha(alpha).getScale().set(scale);
             particleSystem.setAlpha(alpha);

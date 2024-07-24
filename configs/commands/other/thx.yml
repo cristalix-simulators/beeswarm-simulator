@@ -1,7 +1,0 @@
-command:
-  other:
-    thx:
-      command:
-        name: "thx"
-        description: "Поблагодарить игрока за бустер"
-        usageMessage: "/thx"

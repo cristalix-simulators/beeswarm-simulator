@@ -8,8 +8,7 @@ import dev.matswuuu.beeswarm.item.craftable.usable.fieldboost.FieldEffectManager
 import dev.matswuuu.beeswarm.structures.StructureExecutor;
 import dev.matswuuu.beeswarm.structures.StructureService;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.game.world.GameWorldService;
-import dev.matswuuu.game.world.data.GameWorld;
+import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;

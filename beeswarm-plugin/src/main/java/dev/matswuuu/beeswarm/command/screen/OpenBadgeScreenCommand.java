@@ -2,12 +2,14 @@ package dev.matswuuu.beeswarm.command.screen;
 
 import dev.matswuuu.beeswarm.badge.BadgeMenuManager;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.sprukkit.sprukkit.command.annotations.ArgName;
-import dev.matswuuu.sprukkit.sprukkit.command.annotations.Command;
-import dev.matswuuu.sprukkit.sprukkit.command.annotations.CommandHandler;
-import dev.matswuuu.sprukkit.sprukkit.command.annotations.validation.DefaultValue;
-import dev.matswuuu.sprukkit.sprukkit.command.annotations.validation.Sender;
-import dev.matswuuu.sprukkit.sprukkit.game.cooldown.annotation.Cooldown;
+import dev.matswuuu.sprukkit.library.command.annotations.ArgName;
+import dev.matswuuu.sprukkit.library.command.annotations.Command;
+import dev.matswuuu.sprukkit.library.command.annotations.CommandHandler;
+import dev.matswuuu.sprukkit.library.command.annotations.completer.Completer;
+import dev.matswuuu.sprukkit.library.command.annotations.validation.DefaultValue;
+import dev.matswuuu.sprukkit.library.command.annotations.validation.Sender;
+import dev.matswuuu.sprukkit.library.command.tabcompleter.impl.PlayerCompleterHandler;
+import dev.matswuuu.sprukkit.library.game.cooldown.annotation.Cooldown;
 import lombok.AccessLevel;
 import lombok.Data;
 import lombok.RequiredArgsConstructor;
@@ -18,8 +20,8 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
 
 @Command(
-        aliases = "openbadgescreen",
-        description = "beeswarm.screen.badge.description"
+        aliases = "badges",
+        description = "beeswarm.command.open-badge-screen.description"
 )
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

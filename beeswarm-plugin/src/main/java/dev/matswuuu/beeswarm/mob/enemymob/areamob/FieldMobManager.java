@@ -6,7 +6,6 @@ import com.google.gson.JsonObject;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.mob.enemymob.EnemyMob;
 import dev.matswuuu.beeswarm.mob.enemymob.EnemyMobManager;
-import dev.matswuuu.beeswarm.utils.GsonUtility;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -27,8 +26,8 @@ public class FieldMobManager {
     EnemyMobManager enemyMobManager;
 
     public void initialize() {
-        for (var j : GsonUtility.getGsonArray("mob/enemymob/fieldMob.json"))
-            mobTypes.add(j.getAsJsonObject());
+//        for (var j : GsonUtility.getGsonArray("mob/enemymob/fieldMob.json"))
+//            mobTypes.add(j.getAsJsonObject());
     }
 
     public Map<UUID, EnemyMob> deserializeMobs() {

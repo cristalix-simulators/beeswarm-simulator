@@ -9,10 +9,8 @@ import dev.matswuuu.beeswarm.item.ItemService;
 import dev.matswuuu.beeswarm.item.amulet.AmuletService;
 import dev.matswuuu.beeswarm.shop.single.SingleShopManager;
 import dev.matswuuu.beeswarm.user.UserRepository;
-import dev.matswuuu.beeswarm.utils.GsonUtility;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.beeswarm.world.BeeSwarmWorldService;
-import dev.matswuuu.modtransfer.AdvancedModTransfer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -36,8 +34,8 @@ public class MoonAmuletSingleShopManager implements Listener {
     AmuletService amuletService;
 
     public void initialize() {
-        var jsonObject = GsonUtility.readJsonObject("shop/singleShop.json");
-        var json = jsonObject.get("other").getAsJsonObject().get("moonamuletshop");
+//        var jsonObject = GsonUtility.readJsonObject("shop/singleShop.json");
+//        var json = jsonObject.get("other").getAsJsonObject().get("moonamuletshop");
 
 //        singleShopManager.addShop(gsonManager.getGson(json, MoonAmuletSingleShop.class));
     }
@@ -48,14 +46,14 @@ public class MoonAmuletSingleShopManager implements Listener {
 
         var user = event.getGamePlayer();
 
-        new AdvancedModTransfer()
-                .writeString(shop.getName())
-                .writeString(shop.getLocalizedName())
-                .writeItem(shop.getItemStack())
-                .writeIntCollection(List.of(1))
-                .writeMap(shop.getItemCost())
-                .writeLong(0)
-                .send("bss:load_sshop", user);
+//        new AdvancedModTransfer()
+//                .writeString(shop.getName())
+//                .writeString(shop.getLocalizedName())
+//                .writeItem(shop.getItemStack())
+//                .writeIntCollection(List.of(1))
+//                .writeMap(shop.getItemCost())
+//                .writeLong(0)
+//                .send("bss:load_sshop", user);
     }
 
     @EventHandler
@@ -64,10 +62,10 @@ public class MoonAmuletSingleShopManager implements Listener {
 
         var user = event.getGamePlayer();
 
-        new AdvancedModTransfer()
-                .writeString(shop.getName())
-                .writeLong(0)
-                .send("bss:update_sshop", user);
+//        new AdvancedModTransfer()
+//                .writeString(shop.getName())
+//                .writeLong(0)
+//                .send("bss:update_sshop", user);
     }
 
     @EventHandler

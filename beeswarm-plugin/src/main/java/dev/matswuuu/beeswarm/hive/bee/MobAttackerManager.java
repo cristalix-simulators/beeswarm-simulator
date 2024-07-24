@@ -7,8 +7,8 @@ import dev.matswuuu.beeswarm.mob.enemymob.areamob.event.EventMob;
 import dev.matswuuu.beeswarm.user.UserService;
 import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.user.mongo.UserDataService;
-import dev.matswuuu.modtransfer.AdvancedModTransfer;
-import dev.matswuuu.scheduler.Scheduler;
+import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.library.scheduler.Scheduler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -54,10 +54,7 @@ public class MobAttackerManager implements Runnable {
 
             new UserAttackEnemyMobEvent(user, target, totalDamage).callEvent();
 
-            new AdvancedModTransfer()
-                    .writeUUID(target.getUuid())
-                    .writeInt(health)
-                    .send("bss:upd_mob_health", user);
+            ModTransferManager.get().send("bss:upd_mob_health", user, target.getUuid(), health);
 
             if (health <= 0) {
                 if (target instanceof EventMob eventMob)

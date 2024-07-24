@@ -11,8 +11,9 @@ import ru.cristalix.enginex.util.math.V3;
 
 import java.util.*;
 
+@Setter
+@Getter
 @FieldDefaults(level = AccessLevel.PROTECTED)
-@Data
 public abstract class AbstractEntity<T extends AbstractEntity<T>> {
 
     @SuppressWarnings("unchecked")

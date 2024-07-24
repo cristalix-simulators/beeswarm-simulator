@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.mob.enemymob;
 
 import dev.matswuuu.beeswarm.mob.AbstractMob;
 import dev.matswuuu.beeswarm.utils.ProbabilityMap;
-import dev.matswuuu.modtransfer.AdvancedModTransfer;
+import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
@@ -50,9 +50,7 @@ public abstract class EnemyMob extends AbstractMob {
         alive = false;
         if (!saveHealth) health = maxHealth;
 
-        new AdvancedModTransfer()
-                .writeUUID(uuid)
-                .sendToEveryone("bss:remove_mob");
+        ModTransferManager.get().sendAll("bss:remove_mob", uuid);
     }
 
     public record ItemReward(String itemName, int min, int max) {}

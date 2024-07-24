@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.event.user.quest;
 
 import dev.matswuuu.beeswarm.quest.data.BearQuestData;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.event.gameplayer.GamePlayerEvent;
+import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerEvent;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;

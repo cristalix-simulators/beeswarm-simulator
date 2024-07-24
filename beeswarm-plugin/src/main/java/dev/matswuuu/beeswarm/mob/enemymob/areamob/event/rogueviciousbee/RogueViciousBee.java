@@ -2,8 +2,7 @@ package dev.matswuuu.beeswarm.mob.enemymob.areamob.event.rogueviciousbee;
 
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.mob.enemymob.areamob.event.EventMob;
-import dev.matswuuu.modtransfer.AdvancedModTransfer;
-import dev.matswuuu.util.boundingbox.AxisAlignedBB;
+import dev.matswuuu.sprukkit.library.util.boundingbox.AxisAlignedBB;
 import org.bukkit.Bukkit;
 
 import java.util.UUID;
@@ -36,7 +35,7 @@ public class RogueViciousBee extends EventMob {
     public void removeActive(UUID uuid) {
         super.removeActive(uuid);
 
-        new AdvancedModTransfer().send("bss:vicious_left", Bukkit.getPlayer(uuid));
+//        new AdvancedModTransfer().send("bss:vicious_left", Bukkit.getPlayer(uuid));
     }
 
 }

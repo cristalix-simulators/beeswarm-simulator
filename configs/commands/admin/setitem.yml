@@ -1,7 +1,0 @@
-command:
-  other:
-    setItem:
-      command:
-        name: "setitem"
-        description: "Установить количество предметов"
-        permission: "admin"

@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.invoice.booster;
 
-import dev.matswuuu.scheduler.Scheduler;
+import dev.matswuuu.sprukkit.library.scheduler.Scheduler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;

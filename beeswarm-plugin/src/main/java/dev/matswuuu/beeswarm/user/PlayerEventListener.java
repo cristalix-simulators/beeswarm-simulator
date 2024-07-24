@@ -1,21 +1,35 @@
 package dev.matswuuu.beeswarm.user;
 
+import dev.matswuuu.beeswarm.world.BeeSwarmWorldService;
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
 import org.bukkit.GameMode;
 import org.bukkit.attribute.Attribute;
+import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.entity.EntityDamageByBlockEvent;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.FoodLevelChangeEvent;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.player.PlayerDropItemEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
+import org.bukkit.event.player.PlayerTeleportEvent;
+import org.bukkit.event.server.TabCompleteEvent;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Component;
 
 @Component
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class PlayerEventListener implements Listener {
+
+    BeeSwarmWorldService beeSwarmWorldService;
 
     @EventHandler
     public void onPlayerJoin(PlayerJoinEvent event) {
@@ -43,16 +57,6 @@ public class PlayerEventListener implements Listener {
     }
 
     @EventHandler
-    public void onPlayerDamageByEntity(EntityDamageByEntityEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void onPlayerDamageByBlock(EntityDamageByBlockEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
     public void onBlockBreak(BlockBreakEvent event) {
         event.setCancelled(event.getPlayer().getGameMode() != GameMode.CREATIVE);
     }
@@ -60,6 +64,28 @@ public class PlayerEventListener implements Listener {
     @EventHandler
     public void onPlayerPressBlock(PlayerInteractEvent event) {
         event.setCancelled(true);
+    }
+
+    @EventHandler
+    public void onPlayerDamageByEntity(EntityDamageByEntityEvent event) {
+        event.setCancelled(event.getEntity() instanceof Player);
+    }
+
+    @EventHandler
+    public void onPlayerDamageByBlock(EntityDamageByBlockEvent event) {
+        event.setCancelled(event.getEntity() instanceof Player);
+    }
+
+    @EventHandler
+    public void onPlayerDamage(EntityDamageEvent event) {
+        if (!(event.getEntity() instanceof Player player)) return;
+
+        var cause = event.getCause();
+        if (cause == EntityDamageEvent.DamageCause.VOID)
+           beeSwarmWorldService.teleportToSpawn(player, "start");
+
+        event.setCancelled(cause != EntityDamageEvent.DamageCause.CUSTOM &&
+                cause != EntityDamageEvent.DamageCause.FIRE_TICK);
     }
 
 }

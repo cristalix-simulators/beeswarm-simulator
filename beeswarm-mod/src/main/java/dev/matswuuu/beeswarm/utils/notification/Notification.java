@@ -6,9 +6,9 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import ru.cristalix.enginex.element.CarvedRectangle;
 import ru.cristalix.enginex.element.Text;
-import ru.cristalix.enginex.util.Palette;
 import ru.cristalix.enginex.util.Relative;
-import ru.cristalix.enginex.util.V3;
+import ru.cristalix.enginex.util.color.Palette;
+import ru.cristalix.enginex.util.math.V3;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;

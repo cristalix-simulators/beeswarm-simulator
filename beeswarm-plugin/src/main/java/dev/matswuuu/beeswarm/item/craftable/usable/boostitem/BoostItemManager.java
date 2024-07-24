@@ -7,8 +7,8 @@ import dev.matswuuu.beeswarm.event.user.item.usable.UserActivateUsableItemEvent;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
-import dev.matswuuu.event.gameplayer.GamePlayerInitializeEvent;
-import dev.matswuuu.modtransfer.AdvancedModTransfer;
+import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerInitializeEvent;
+import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
@@ -40,14 +40,14 @@ public class BoostItemManager implements Listener {
     public void send(User user, EffectContainer container) {
         var name = container.getEffect().getEffectName();
         var amount = getUserEffects(user).get(name).getAmount();
-
-        new AdvancedModTransfer()
-                .writeString(name)
-                .writeString(container.getTexture())
-                .writeInt(amount)
-                .writeLong(container.getStart())
-                .writeLong(container.getEnd())
-                .send("bss:add_effect", user);
+//
+//        new AdvancedModTransfer()
+//                .writeString(name)
+//                .writeString(container.getTexture())
+//                .writeInt(amount)
+//                .writeLong(container.getStart())
+//                .writeLong(container.getEnd())
+//                .send("bss:add_effect", user);
     }
 
     public void execute(User user, Effect effect) {
@@ -79,10 +79,10 @@ public class BoostItemManager implements Listener {
 
         var name = effect.getEffectName();
         getUserEffects(user).remove(name);
-
-        new AdvancedModTransfer()
-                .writeString(name)
-                .send("bss:remove_effect", user);
+//
+//        new AdvancedModTransfer()
+//                .writeString(name)
+//                .send("bss:remove_effect", user);
     }
 
     @EventHandler
@@ -122,7 +122,7 @@ public class BoostItemManager implements Listener {
     }
 
     @EventHandler
-    public void onUserJoin(GamePlayerInitializeEvent<User> event) {
+    public void onGamePlayerInitialize(GamePlayerInitializeEvent<User> event) {
         var user = event.getGamePlayer();
         var uuid = user.getId();
 

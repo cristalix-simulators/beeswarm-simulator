@@ -1,45 +1,26 @@
 package dev.matswuuu.beeswarm.structure;
 
-import dev.xdark.clientapi.world.World;
+import dev.matswuuu.beeswarm.event.world.WorldChangeEvent;
+import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.mod.module.Manager;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
-import dev.matswuuu.sprukkit.injection.InitializableManager;
-import dev.matswuuu.sprukkit.utils.AdvancedModTransfer;
-import ru.cristalix.enginex.Enginex;
-
-import java.util.HashSet;
-import java.util.Set;
-import java.util.function.BiConsumer;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class WorldManager implements InitializableManager {
+public class WorldManager implements Manager {
     
-    final Set<BiConsumer<String, String>> onWorldChangesConsumers = new HashSet<>();
-
-    World world = Enginex.getWorld();
     String worldName = "";
 
     @Override
-    public void initialize() {
-        AdvancedModTransfer.registerChannel("bss:change_world", this::changeWorld);
+    public void registerChannels(ModTransferManager modTransferManager) {
+        modTransferManager.registerChannel("bss:change_world", String.class, this::changeWorld);
     }
 
-    private void changeWorld(AdvancedModTransfer data) {
-        val currentWorld = Enginex.getWorld();
-        val currentWorldName = data.readString();
-
-        for (val consumer : onWorldChangesConsumers)
-            consumer.accept(worldName, currentWorldName);
-
-        world = currentWorld;
+    private void changeWorld(String currentWorldName) {
+        new WorldChangeEvent(worldName, currentWorldName).call();
         worldName = currentWorldName;
-    }
-
-    public void onWorldChanges(BiConsumer<String, String> consumer) {
-        onWorldChangesConsumers.add(consumer);
     }
 
 }

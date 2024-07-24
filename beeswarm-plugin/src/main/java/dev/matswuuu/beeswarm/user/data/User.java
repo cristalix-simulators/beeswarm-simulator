@@ -9,7 +9,7 @@ import dev.matswuuu.beeswarm.item.shopitem.AbstractShopItem;
 import dev.matswuuu.beeswarm.mob.enemymob.EnemyMob;
 import dev.matswuuu.beeswarm.quest.data.QuestMap;
 import dev.matswuuu.beeswarm.structures.blender.BlenderItem;
-import dev.matswuuu.sprukkit.sprukkit.game.player.GamePlayer;
+import dev.matswuuu.sprukkit.library.game.player.GamePlayer;
 import lombok.AccessLevel;
 import lombok.Data;
 import lombok.experimental.FieldDefaults;

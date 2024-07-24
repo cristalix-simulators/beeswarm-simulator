@@ -1,7 +1,7 @@
 item:
   shopItem:
     sprinkler:
-      class: org.matswuuu.item.shopitem.sprinkler.Sprinkler
+      class: dev.matswuuu.beeswarm.item.shopitem.sprinkler.Sprinkler
       list:
         - name: basic
           localizedName: beeswarm.item.shopitem.sprinkler.basic.localizedname

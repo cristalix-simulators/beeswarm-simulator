@@ -8,8 +8,8 @@ import dev.matswuuu.beeswarm.quest.data.QuestState;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.user.mongo.UserDataService;
-import dev.matswuuu.sprukkit.sprukkit.command.annotations.validation.Sender;
-import dev.matswuuu.sprukkit.sprukkit.modtransfer.annotations.MessageHandler;
+import dev.matswuuu.sprukkit.library.command.annotations.validation.Sender;
+import dev.matswuuu.sprukkit.library.modtransfer.annotations.MessageHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -18,6 +18,7 @@ import org.bukkit.entity.Player;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Map;
 
 @Service
@@ -27,18 +28,21 @@ import java.util.Map;
 public class BadgeService {
 
     UserRepository userRepository;
-    Map<String, Badge> badges;
+    List<Badge> badges;
 
     public Badge getBadge(String name) {
-        return badges.get(name);
+        return badges.stream()
+                .filter(v -> v.getName().equals(name))
+                .findFirst()
+                .orElse(null);
     }
 
     public Badge getBadge(BadgeData badgeData) {
-        return badges.get(badgeData.getName());
+        return getBadge(badgeData.getName());
     }
 
     private void updateBadgeState(BadgeData badgeData) {
-        var badge = badges.get(badgeData.getName());
+        var badge = getBadge(badgeData.getName());
         var index = badgeData.getType().ordinal();
         var required = badge.getRequirementValues().get(index);
         if (badgeData.getCompleted() >= required)
@@ -83,7 +87,7 @@ public class BadgeService {
 
     public void completeBadges(User user, QuestRequirement requirement, Map<String, Long> map) {
         for (var badgeData : user.getBadges().values()) {
-            var badge = badges.get(badgeData.getName());
+            var badge = getBadge(badgeData);
             if (badge.getRequirement() != requirement ||
                     badgeData.getState() == QuestState.FINISHED) continue;
 

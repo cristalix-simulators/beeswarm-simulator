@@ -1,8 +1,8 @@
 package dev.matswuuu.beeswarm.item.special.sprout;
 
 import dev.matswuuu.beeswarm.item.special.sprout.data.Sprout;
-import dev.matswuuu.game.world.GameWorldService;
-import dev.matswuuu.util.boundingbox.AxisAlignedBB;
+import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
+import dev.matswuuu.sprukkit.library.util.boundingbox.AxisAlignedBB;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;

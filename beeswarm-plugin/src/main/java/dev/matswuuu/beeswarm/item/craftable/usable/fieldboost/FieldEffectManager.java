@@ -6,8 +6,7 @@ import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.item.craftable.usable.boostitem.BoostItemManager;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.world.BeeSwarmWorldService;
-import dev.matswuuu.event.gameplayer.GamePlayerInitializeEvent;
-import dev.matswuuu.modtransfer.AdvancedModTransfer;
+import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerInitializeEvent;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -84,17 +83,17 @@ public class FieldEffectManager implements Listener {
         for (var field : fields) {
             var map = field.getBoostPercent().get(uuid);
             map.remove(effectName);
-
-            new AdvancedModTransfer()
-                    .writeString(effectName)
-                    .send("bss:remove_effect", player);
+//
+//            new AdvancedModTransfer()
+//                    .writeString(effectName)
+//                    .send("bss:remove_effect", player);
 
             if (map.isEmpty()) removeParticles(field, user);
         }
     }
 
     @EventHandler
-    public void onUserJoin(GamePlayerInitializeEvent<User> event) {
+    public void onGamePlayerInitialize(GamePlayerInitializeEvent<User> event) {
         var user = event.getGamePlayer();
         var uuid = user.getId();
 
@@ -145,9 +144,9 @@ public class FieldEffectManager implements Listener {
     }
 
     private void removeParticles(Field field, User user) {
-        new AdvancedModTransfer()
-                .writeString(field.getName())
-                .send("bss:field_boost_rem", user);
+//        new AdvancedModTransfer()
+//                .writeString(field.getName())
+//                .send("bss:field_boost_rem", user);
     }
 
     @EventHandler

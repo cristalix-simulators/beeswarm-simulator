@@ -5,8 +5,8 @@ import dev.matswuuu.beeswarm.hive.bee.Bee;
 import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.user.mongo.UserDataService;
-import dev.matswuuu.modtransfer.AdvancedModTransfer;
-import dev.matswuuu.scheduler.Scheduler;
+import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.library.scheduler.Scheduler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -35,10 +35,7 @@ public class HiveConverterTask implements Runnable {
             new PlayerStartNextGuideStageEvent(user.getPlayer(), 3).callEvent();
 
             user.setConverting(false);
-            new AdvancedModTransfer()
-                    .writeBoolean(false)
-                    .send("bss:convert", user);
-
+            ModTransferManager.get().send("bss:convert", user, false);
             user.setPollen(0);
         } else {
             user.setPollen(pollen);

@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.invoice.subscription;
 
 import dev.matswuuu.beeswarm.event.user.passiveability.UserEquipPassiveAbilityEvent;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.event.gameplayer.GamePlayerInitializeEvent;
+import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerInitializeEvent;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.springframework.stereotype.Component;

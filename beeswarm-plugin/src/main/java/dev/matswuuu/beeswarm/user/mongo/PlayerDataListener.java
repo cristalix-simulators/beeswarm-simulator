@@ -1,10 +1,10 @@
 package dev.matswuuu.beeswarm.user.mongo;
 
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.event.gameplayer.GamePlayerCreateEvent;
-import dev.matswuuu.event.gameplayer.GamePlayerInitializeEvent;
-import dev.matswuuu.event.gameplayer.GamePlayerQuitEvent;
-import dev.matswuuu.scheduler.SchedulerService;
+import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerCreateEvent;
+import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerInitializeEvent;
+import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerQuitEvent;
+import dev.matswuuu.sprukkit.library.scheduler.SchedulerService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
@@ -33,7 +33,6 @@ public class PlayerDataListener implements Listener {
     private static final long DEFAULT_TIMEOUT = Duration.ofMinutes(5).toMillis();
 
     UserDataService userDataService;
-    SchedulerService schedulerService;
 
     @EventHandler
     public void onAsyncPlayerJoin(AsyncPlayerJoinEvent event) {
@@ -47,18 +46,16 @@ public class PlayerDataListener implements Listener {
                     var u = user;
                     if (user == null) {
                         u = new User(uuid);
-                        userDataService.addUser(u);
-                        event.allow();
-
                         new GamePlayerCreateEvent<>(u).callEvent();
                     } else {
                         var timeout = u.getTimeout();
                         if (timeout > 0 && timeout > System.currentTimeMillis() - DEFAULT_TIMEOUT)
                             throw new RuntimeException("Player " + u.getId() + " data was not loaded");
-
-                        userDataService.addUser(u);
-                        event.allow();
                     }
+
+                    player.setBungeePlayer(u);
+                    userDataService.addUser(u);
+                    event.allow();
                 }))
                 .exceptionally(e -> {
                     player.sendMessage(new TranslatableComponent("beeswarm.data.notloaded"));

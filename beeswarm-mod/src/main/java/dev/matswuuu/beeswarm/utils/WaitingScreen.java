@@ -23,8 +23,7 @@ public class WaitingScreen extends GuiScreen {
 
         Animation.play(text, "show", 0.2, (e, progress) -> {
             val scale = 1 + 14 * progress;
-
-            e.setAlpha(progress).getScale().set(scale);
+            text.setAlpha(progress).setScale(scale);
         });
     }
 

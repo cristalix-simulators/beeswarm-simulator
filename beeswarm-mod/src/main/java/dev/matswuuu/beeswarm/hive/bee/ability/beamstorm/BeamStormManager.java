@@ -2,11 +2,9 @@ package dev.matswuuu.beeswarm.hive.bee.ability.beamstorm;
 
 import dev.matswuuu.beeswarm.utils.line.Line;
 import dev.matswuuu.beeswarm.utils.line.LineDrawer;
-import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
-import dev.matswuuu.sprukkit.modtransfer.bytebuf.AdvancedByteBuf;
-import dev.matswuuu.sprukkit.module.Manager;
-import lombok.AccessLevel;
-import lombok.experimental.FieldDefaults;
+import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
+import dev.matswuuu.sprukkit.mod.module.Manager;
 import lombok.val;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;

@@ -6,20 +6,16 @@ import dev.matswuuu.beeswarm.event.entity.EntityCollisionChangeEvent;
 import dev.matswuuu.beeswarm.event.entity.EntityDieEvent;
 import dev.matswuuu.beeswarm.event.entity.EntitySpawnEvent;
 import dev.matswuuu.beeswarm.hive.bee.BeeManager;
-import dev.matswuuu.sprukkit.event.EventManager;
-import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
-import dev.matswuuu.sprukkit.modtransfer.bytebuf.AdvancedByteBuf;
-import dev.matswuuu.sprukkit.module.Manager;
+import dev.matswuuu.sprukkit.mod.event.EventManager;
+import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
+import dev.matswuuu.sprukkit.mod.module.Manager;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.val;
-import dev.matswuuu.sprukkit.entity.EntityManager;
-import dev.matswuuu.sprukkit.hive.bee.BeeManager;
-import dev.matswuuu.sprukkit.injection.InitializableManager;
-import dev.matswuuu.sprukkit.utils.AdvancedModTransfer;
 
 import java.util.*;
 

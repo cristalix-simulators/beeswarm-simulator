@@ -1,7 +1,7 @@
 item:
   base:
     other:
-      class: org.matswuuu.item.base.other.OtherItem
+      class: dev.matswuuu.beeswarm.item.base.other.OtherItem
       list:
         - name: ticket
           localizedName: beeswarm.item.other.ticket.localizedname

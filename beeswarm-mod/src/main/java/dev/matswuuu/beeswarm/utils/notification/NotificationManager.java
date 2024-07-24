@@ -1,39 +1,39 @@
 package dev.matswuuu.beeswarm.utils.notification;
 
+import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.mod.module.Manager;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import dev.matswuuu.sprukkit.injection.InitializableManager;
-import dev.matswuuu.sprukkit.utils.AdvancedModTransfer;
 import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.animation.EasingFunc;
 import ru.cristalix.enginex.element.VerticalLayout;
 import ru.cristalix.enginex.renderer.contexts.Overlay;
 import ru.cristalix.enginex.util.Relative;
-import ru.cristalix.enginex.util.V3;
+import ru.cristalix.enginex.util.math.V3;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class NotificationManager implements InitializableManager {
+public class NotificationManager implements Manager {
 
     VerticalLayout layout = new VerticalLayout(10);
 
     @Override
+    public void registerChannels(ModTransferManager modTransferManager) {
+        modTransferManager.registerChannel("bss:notify", String.class, this::notify);
+    }
+
+    @Override
     public void initialize() {
-        AdvancedModTransfer.registerChannel("bss:notify", this::notify);
-
-        layout.setPos(new V3(-10, 10))
-                .setOriginAndAlign(Relative.TOP_RIGHT);
-
+        layout.setPos(new V3(-10, 10)).setOriginAndAlign(Relative.TOP_RIGHT);
         Overlay.add(layout);
     }
 
-    private void notify(AdvancedModTransfer data) {
-        val message = data.readString();
+    private void notify(String message) {
         val notification = new Notification(message);
         layout.addChild(0, notification);
 
         Animation.play(notification, "play", 0.3, EasingFunc.EASE_OUT_BACK, (e, progress) ->
-                e.getPos().setX(50 * (1 - progress)));
+                e.setPosX(50 * (1 - progress)));
 
         Animation.play(notification, "waiting", 5, (e, p) -> {
             val children = layout.getChilds();
@@ -41,7 +41,7 @@ public class NotificationManager implements InitializableManager {
 
             if ((p == 1) || ((size > 5 && children.indexOf(e) < size - 5))) {
                 Animation.play(e, "play", 0.3, EasingFunc.EASE_IN_BACK, (e2, p2) -> {
-                    e2.getPos().setX(50 * p2);
+                    e2.setPosX(50 * p2);
                     if (p2 == 1) layout.removeChild(e2);
                 });
 

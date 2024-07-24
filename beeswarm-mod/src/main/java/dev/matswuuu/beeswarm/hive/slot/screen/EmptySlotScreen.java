@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.hive.slot.screen;
 
-import dev.matswuuu.beeswarm.inventory.InventoryItem;
-import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
+import dev.matswuuu.beeswarm.screen.inventory.InventoryItem;
+import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import gg.cristalix.particle.system.Curve;
 import gg.cristalix.particle.system.ParticleData;
 import gg.cristalix.particle.system.ParticleSpawnTask;
@@ -101,7 +101,7 @@ public class EmptySlotScreen extends GuiScreen {
     public void open(List<InventoryItem> items) {
         val empty = items.isEmpty();
 
-        val scrollView = new HorizontalScrollView<>()
+        val scrollView = new HorizontalScrollView<HorizontalLayout>()
                 .setPos(new V3(0, 10))
                 .setColor(Palette.GREY_MIDDLE.alpha(0.5))
                 .setOriginAndAlign(Relative.CENTER);
@@ -126,8 +126,8 @@ public class EmptySlotScreen extends GuiScreen {
         particleSpawnTask.cancel();
 
         val clip = Animation.play(backgroundElement, "close", 0.15, (e, progress) -> {
-            val alpha = 1 - progress;
-            val scale = 1 - 0.3 * progress;
+            double alpha = 1 - progress;
+            double scale = 1 - 0.3 * progress;
 
             e.setAlpha(alpha).getScale().set(scale);
             particleSystem.setAlpha(alpha);

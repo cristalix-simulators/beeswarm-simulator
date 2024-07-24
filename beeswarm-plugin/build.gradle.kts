@@ -9,7 +9,7 @@ java {
 }
 
 project.ext {
-    set("directory", "/home/matswuuu/beeswarm/plugins")
+    set("into", "/home/matswuuu/beeswarm/plugins")
 }
 
 dependencies {
@@ -17,8 +17,8 @@ dependencies {
     compileOnly("dev.matswuuu.sprukkit:sprukkit-boot-starter:+")
 
     implementation("ru.cristalix:wada:+")
-    compileOnly("net.diamondden:diamondpaper:1.0.13")
-    compileOnly("ru.cristalix.core:bukkit-api:1.3.5")
+    compileOnly("net.diamondden:diamondpaper:+")
+    compileOnly("ru.cristalix.core:bukkit-api:+")
 
     implementation("org.jetbrains:annotations:24.0.0")
 }
@@ -43,6 +43,6 @@ tasks {
         }
 
         duplicatesStrategy = DuplicatesStrategy.EXCLUDE
-        archiveFileName.set("${rootProject.name}-plugin-${version}.jar")
+        archiveFileName = "${rootProject.name}-plugin-${version}.jar"
     }
 }

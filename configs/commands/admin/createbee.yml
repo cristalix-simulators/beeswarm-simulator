@@ -1,7 +1,0 @@
-command:
-  other:
-    createBee:
-      command:
-        name: "createbee"
-        description: "Создать пчелу"
-        permission: "admin"

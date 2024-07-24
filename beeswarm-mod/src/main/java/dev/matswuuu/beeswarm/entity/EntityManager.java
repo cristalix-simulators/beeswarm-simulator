@@ -4,8 +4,8 @@ import dev.matswuuu.beeswarm.event.entity.*;
 import dev.matswuuu.beeswarm.event.world.WorldChangeEvent;
 import dev.matswuuu.beeswarm.gameloop.PeriodicalGameLoop;
 import dev.matswuuu.beeswarm.structure.WorldManager;
-import dev.matswuuu.sprukkit.event.EventManager;
-import dev.matswuuu.sprukkit.module.Manager;
+import dev.matswuuu.sprukkit.mod.event.EventManager;
+import dev.matswuuu.sprukkit.mod.module.Manager;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 

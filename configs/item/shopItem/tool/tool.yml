@@ -1,7 +1,7 @@
 item:
   shopItem:
     tool:
-      class: org.matswuuu.item.shopitem.tool.Tool
+      class: dev.matswuuu.beeswarm.item.shopitem.tool.Tool
       list:
         - name: scooper
           localizedName: beeswarm.item.shopitem.tool.scooper.localizedname

@@ -1,9 +1,7 @@
 package dev.matswuuu.beeswarm.command.screen;
 
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.command.annotation.CommandHandler;
-import dev.matswuuu.command.data.CommandData;
-import dev.matswuuu.command.data.CommandListener;
+import dev.matswuuu.sprukkit.library.command.annotations.CommandHandler;
 import lombok.AccessLevel;
 import lombok.Data;
 import lombok.RequiredArgsConstructor;
@@ -15,22 +13,16 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
 
 @Component
-@ConfigurationProperties("command.other.donate")
 @Data
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class OpenDonateScreenCommand implements CommandListener {
+public class OpenDonateScreenCommand {
 
 //    InvoiceManager invoiceManager;
 
-    @Setter
-    @NonFinal
-    CommandData command;
-
     @CommandHandler
-    public boolean execute(User sender) {
+    public void execute(User sender) {
 //        invoiceManager.loadInvoiceMenu(sender);
-        return true;
     }
 
 }

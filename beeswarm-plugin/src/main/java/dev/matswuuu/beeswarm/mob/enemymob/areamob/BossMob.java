@@ -1,13 +1,12 @@
 package dev.matswuuu.beeswarm.mob.enemymob.areamob;
 
 import dev.matswuuu.beeswarm.utils.ProbabilityMap;
-import dev.matswuuu.beeswarm.utils.annotations.JsonCache;
-import dev.matswuuu.util.boundingbox.AxisAlignedBB;
+import dev.matswuuu.sprukkit.library.util.boundingbox.AxisAlignedBB;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 
-@JsonCache(files = "bossMob")
+//@JsonCache(files = "bossMob")
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class BossMob extends AreaMob {

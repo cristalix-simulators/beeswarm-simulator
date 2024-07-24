@@ -5,8 +5,8 @@ import dev.matswuuu.beeswarm.event.entity.EntityCollisionChangeEvent;
 import dev.matswuuu.beeswarm.hive.bee.ability.Ability;
 import dev.matswuuu.beeswarm.utils.line.Line;
 import dev.matswuuu.beeswarm.utils.line.LineDrawer;
-import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
-import dev.matswuuu.sprukkit.module.Manager;
+import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.mod.module.Manager;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -14,7 +14,6 @@ import lombok.val;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 
-import java.util.List;
 import java.util.concurrent.TimeUnit;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

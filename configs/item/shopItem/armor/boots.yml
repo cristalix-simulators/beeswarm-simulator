@@ -2,7 +2,7 @@ item:
   shopItem:
     armor:
       bag:
-        class: org.matswuuu.item.shopitem.armor.ArmorItem
+        class: dev.matswuuu.beeswarm.item.shopitem.armor.ArmorItem
         list:
           - name: basicboots
             localizedName: beeswarm.item.shopitem.armor.basicboots.localizedname

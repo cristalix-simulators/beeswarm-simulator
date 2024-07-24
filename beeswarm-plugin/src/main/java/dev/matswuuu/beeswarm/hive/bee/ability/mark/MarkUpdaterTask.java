@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.hive.bee.ability.mark;
 
-import dev.matswuuu.scheduler.Scheduler;
+import dev.matswuuu.sprukkit.library.scheduler.Scheduler;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import org.springframework.beans.factory.annotation.Autowired;

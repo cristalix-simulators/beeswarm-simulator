@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.item.special.sprout;
 
 import dev.matswuuu.beeswarm.item.special.sprout.data.Sprout;
 import dev.matswuuu.beeswarm.utils.Utils;
-import dev.matswuuu.scheduler.Scheduler;
+import dev.matswuuu.sprukkit.library.scheduler.Scheduler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;

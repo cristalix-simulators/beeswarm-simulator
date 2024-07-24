@@ -3,14 +3,13 @@ package dev.matswuuu.beeswarm.hive.bee.ability.bomb;
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.hive.bee.ability.AbstractBoostAbility;
 import dev.matswuuu.beeswarm.user.data.Stats;
-import dev.matswuuu.beeswarm.utils.annotations.JsonCache;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 
 import java.util.Map;
 
-@JsonCache(files = "bomb")
+//@JsonCache(files = "bomb")
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class Bomb extends AbstractBoostAbility {

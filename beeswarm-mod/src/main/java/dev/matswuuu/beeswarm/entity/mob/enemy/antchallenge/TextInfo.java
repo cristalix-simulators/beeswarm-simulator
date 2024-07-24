@@ -4,7 +4,6 @@ import dev.matswuuu.beeswarm.utils.Utils;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import ru.cristalix.core.i18n.I18n;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.ProgressBar;
 import ru.cristalix.enginex.element.Text;
@@ -13,6 +12,7 @@ import ru.cristalix.enginex.event.tick.PreTransformEvent;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
+import ru.cristalix.i18n.I18n;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class TextInfo extends VerticalLayout {

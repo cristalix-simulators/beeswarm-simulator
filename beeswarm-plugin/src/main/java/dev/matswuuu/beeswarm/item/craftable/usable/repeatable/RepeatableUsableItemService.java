@@ -4,10 +4,7 @@ import dev.matswuuu.beeswarm.event.user.item.usable.RepeatableUsableItemActivate
 import dev.matswuuu.beeswarm.item.AbstractItem;
 import dev.matswuuu.beeswarm.item.ItemService;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.event.gameplayer.GamePlayerQuitEvent;
-import dev.matswuuu.listener.message.MessageHandler;
-import dev.matswuuu.listener.message.MessageListener;
-import dev.matswuuu.modtransfer.AdvancedModTransfer;
+import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerQuitEvent;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -26,7 +23,7 @@ import java.util.UUID;
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class RepeatableUsableItemService extends BukkitRunnable implements Listener, MessageListener {
+public class RepeatableUsableItemService extends BukkitRunnable implements Listener {
 
     Map<UUID, RepeatableUsableItem> active = new HashMap<>();
     ItemService itemService;
@@ -51,18 +48,18 @@ public class RepeatableUsableItemService extends BukkitRunnable implements Liste
         }
     }
 
-    @MessageHandler("bss:repeatable_item")
-    private void switchRepeatable(Player player, AdvancedModTransfer data) {
-        var playerUuid = player.getUniqueId();
-        if (active.containsKey(playerUuid)) {
-            active.remove(playerUuid);
-        } else {
-            var itemName = data.readString();
-            var item = (RepeatableUsableItem) itemService.getItem(itemName);
-
-            active.put(playerUuid, item);
-        }
-    }
+//    @MessageHandler("bss:repeatable_item")
+//    private void switchRepeatable(Player player, AdvancedModTransfer data) {
+//        var playerUuid = player.getUniqueId();
+//        if (active.containsKey(playerUuid)) {
+//            active.remove(playerUuid);
+//        } else {
+//            var itemName = data.readString();
+//            var item = (RepeatableUsableItem) itemService.getItem(itemName);
+//
+//            active.put(playerUuid, item);
+//        }
+//    }
 
     @EventHandler
     public void onUserQuit(GamePlayerQuitEvent<User> event) {

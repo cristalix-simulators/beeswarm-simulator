@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.item.shopitem.sprinkler;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.item.ItemService;
 import dev.matswuuu.beeswarm.utils.Utils;
-import dev.matswuuu.scheduler.Scheduler;
+import dev.matswuuu.sprukkit.library.scheduler.Scheduler;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;

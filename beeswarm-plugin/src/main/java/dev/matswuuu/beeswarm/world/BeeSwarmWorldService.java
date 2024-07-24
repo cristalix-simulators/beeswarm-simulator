@@ -1,15 +1,18 @@
 package dev.matswuuu.beeswarm.world;
 
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.game.world.GameWorldService;
+import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
+import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.World;
+import org.bukkit.entity.Player;
 import org.bukkit.event.Listener;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
@@ -40,8 +43,7 @@ public class BeeSwarmWorldService implements Listener {
                 .count();
 
         if (amount >= beeSwarmWorld.getBeesRequired()) {
-            gameWorldService.teleportToSpawn(user.getPlayer(),
-                    gameWorldService.getGameWorld(beeSwarmWorld.getName()));
+            gameWorldService.teleportToSpawn(user.getPlayer(), beeSwarmWorld.getName());
             return true;
         }
 
@@ -50,6 +52,16 @@ public class BeeSwarmWorldService implements Listener {
 
     public boolean teleportToSpawn(User user, String worldName) {
         return teleportToSpawn(user, getBeeSwarmWorld(worldName));
+    }
+
+    public boolean teleportToSpawn(Player player, String worldName) {
+        return teleportToSpawn(player.getBungeePlayer(), getBeeSwarmWorld(worldName));
+    }
+
+    public List<BeeSwarmWorld> getAccessibleWorlds(User user) {
+        return beeSwarmWorlds.values().stream()
+                .filter(v -> v.getBeesRequired() <= user.getBees().size())
+                .toList();
     }
 
 }

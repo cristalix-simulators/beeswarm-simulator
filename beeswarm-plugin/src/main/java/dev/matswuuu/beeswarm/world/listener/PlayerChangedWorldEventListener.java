@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.world.listener;
 
 import dev.matswuuu.beeswarm.user.mongo.UserDataService;
 import dev.matswuuu.beeswarm.world.BeeSwarmWorldService;
-import dev.matswuuu.modtransfer.AdvancedModTransfer;
+import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -26,9 +26,7 @@ public class PlayerChangedWorldEventListener implements Listener {
         var playerWorld = player.getWorld();
         var beeSwarmWorld = beeSwarmWorldService.getBeeSwarmWorld(playerWorld);
 
-        new AdvancedModTransfer()
-                .writeString(beeSwarmWorld.getName()    )
-                .send("bss:change_world", player);
+        ModTransferManager.get().send("bss:change_world", player, beeSwarmWorld.getName());
 
         var user = userDataService.getUser(player);
         beeSwarmWorldService.teleportToSpawn(user, beeSwarmWorld);

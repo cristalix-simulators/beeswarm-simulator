@@ -3,9 +3,9 @@ package dev.matswuuu.beeswarm.entity.mob.enemy.area.event;
 import dev.matswuuu.beeswarm.entity.EntityManager;
 import dev.matswuuu.beeswarm.event.entity.EntityDieEvent;
 import dev.matswuuu.beeswarm.event.entity.EntitySpawnEvent;
-import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
-import dev.matswuuu.sprukkit.modtransfer.bytebuf.AdvancedByteBuf;
-import dev.matswuuu.sprukkit.module.Manager;
+import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
+import dev.matswuuu.sprukkit.mod.module.Manager;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -30,7 +30,7 @@ public class EventMobManager implements Manager {
     }
 
     public void removeEventMob(UUID uuid) {
-        val mob = entityManager.getEntity(uuid);
+        EventMob mob = entityManager.getEntity(uuid);
         if (mob != null) new EntityDieEvent(mob).call();
     }
 

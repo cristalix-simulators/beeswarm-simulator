@@ -1,7 +1,7 @@
 item:
   special:
     jellyBeans:
-      class: org.matswuuu.item.special.jellybeans.JellyBeans
+      class: dev.matswuuu.beeswarm.item.special.jellybeans.JellyBeans
       list:
         - name: jelly_beans
           localizedName: beeswarm.item.special.jellybeans.jellybeans.localizedname

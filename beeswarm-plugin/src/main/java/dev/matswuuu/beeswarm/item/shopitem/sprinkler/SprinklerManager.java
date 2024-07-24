@@ -6,8 +6,8 @@ import dev.matswuuu.beeswarm.user.data.Equipment;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.beeswarm.utils.Utils;
-import dev.matswuuu.event.gameplayer.GamePlayerQuitEvent;
-import dev.matswuuu.modtransfer.AdvancedModTransfer;
+import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerQuitEvent;
+import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
@@ -80,16 +80,15 @@ public class SprinklerManager implements Listener {
         Objects.requireNonNull(field, "Field not found");
 
         var sprinklerUuid = UUID.randomUUID();
-        new AdvancedModTransfer()
-                .writeUUID(sprinklerUuid)
-                .writeString(field.getWorld())
-                .writeInt(sprinkler.getRate())
-                .writeInt(block.getX())
-                .writeInt(block.getY())
-                .writeInt(block.getZ())
-                .writeInt(sprinkler.getRadius())
-                .send("bss:add_sprinkler", player);
-
+        ModTransferManager.get().send("bss:add_sprinkler", player,
+            sprinklerUuid,
+            field.getWorld(),
+            sprinkler.getRate(),
+            block.getX(),
+            block.getY(),
+            block.getZ(),
+            sprinkler.getRadius()
+        );
         list.add(new SprinklerData(sprinklerUuid, block, entity));
     }
 
@@ -99,10 +98,7 @@ public class SprinklerManager implements Listener {
 
         sprinklerData.entity().remove();
         sprinklers.remove(sprinklerData);
-
-        new AdvancedModTransfer()
-                .writeUUID(sprinklerData.uuid())
-                .send("bss:remove_sprinkler", user);
+        ModTransferManager.get().send("bss:remove_sprinkler", user, sprinklerData.uuid());
     }
 
     public void removeAll(Sprinkler sprinkler, User user) {

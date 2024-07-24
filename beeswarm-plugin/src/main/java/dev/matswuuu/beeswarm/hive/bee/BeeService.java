@@ -4,7 +4,7 @@ import dev.matswuuu.beeswarm.item.base.treat.Treat;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.Utils;
-import dev.matswuuu.modtransfer.AdvancedModTransfer;
+import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -50,11 +50,7 @@ public class BeeService {
 
     public void createEntity(User user, Bee bee) {
         var texture = Utils.getProfileSkull("bee/" + bee.getBeeType().getName() + "_bee");
-        new AdvancedModTransfer()
-                .writeInt(bee.getIndex())
-                .writeItem(texture)
-                .send("bss:create_bee", user);
-
+        ModTransferManager.get().send("bss:create_bee", user, bee.getIndex(), texture);
     }
 
     private long countUniqueBees(User user) {

@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.event.user;
 
 import dev.matswuuu.beeswarm.field.FlowerBlock;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.event.gameplayer.GamePlayerQuitEvent;
+import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerQuitEvent;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;

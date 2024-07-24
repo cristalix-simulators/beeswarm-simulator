@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.mob.enemymob.areamob;
 
-import com.google.inject.Singleton;
 import dev.matswuuu.beeswarm.event.user.mob.EnemyMobKillUserEvent;
 import dev.matswuuu.beeswarm.event.user.mob.UserDefeatEnemyMobEvent;
 import dev.matswuuu.beeswarm.event.user.mob.UserEnemyMobDespawnEvent;
@@ -11,8 +10,7 @@ import dev.matswuuu.beeswarm.mob.enemymob.EnemyMobManager;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.Utils;
-import dev.matswuuu.event.gameplayer.GamePlayerQuitEvent;
-import dev.matswuuu.modtransfer.AdvancedModTransfer;
+import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerQuitEvent;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -29,7 +27,6 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Random;
 
-@Singleton
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class AreaMobManager implements Listener {
@@ -53,18 +50,18 @@ public class AreaMobManager implements Listener {
         if (name.contains("%"))
             name = name.substring(0, name.length() - 2);
 
-        new AdvancedModTransfer()
-                .writeUUID(mob.getUuid())
-                .writeItem(Utils.getProfileSkull("enemy/" + name))
-                .writeInt(x)
-                .writeInt(y)
-                .writeInt(z)
-                .writeInt(mob.getHealth())
-                .writeDouble(mob.getSpeed())
-                .writeFloat(mob.getWidth())
-                .writeFloat(mob.getHeight())
-                .writeDouble(mob.getScale())
-                .send("bss:create_field_mob", user);
+//        new AdvancedModTransfer()
+//                .writeUUID(mob.getUuid())
+//                .writeItem(Utils.getProfileSkull("enemy/" + name))
+//                .writeInt(x)
+//                .writeInt(y)
+//                .writeInt(z)
+//                .writeInt(mob.getHealth())
+//                .writeDouble(mob.getSpeed())
+//                .writeFloat(mob.getWidth())
+//                .writeFloat(mob.getHeight())
+//                .writeDouble(mob.getScale())
+//                .send("bss:create_field_mob", user);
     }
 
     @EventHandler

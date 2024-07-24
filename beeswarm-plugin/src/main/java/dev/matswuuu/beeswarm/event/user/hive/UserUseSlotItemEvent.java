@@ -2,8 +2,8 @@ package dev.matswuuu.beeswarm.event.user.hive;
 
 import dev.matswuuu.beeswarm.item.AbstractItem;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.event.gameplayer.GamePlayerEvent;
-import dev.matswuuu.modtransfer.AdvancedModTransfer;
+import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerEvent;
+import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.AdvancedByteBuf;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
@@ -18,10 +18,10 @@ public class UserUseSlotItemEvent extends GamePlayerEvent<User> {
     int index;
     AbstractItem item;
     int amount;
-    AdvancedModTransfer data;
+    AdvancedByteBuf data;
 
     public UserUseSlotItemEvent(User user, int index, AbstractItem item,
-                                int amount, AdvancedModTransfer data) {
+                                int amount, AdvancedByteBuf data) {
         super(user);
         this.index = index;
         this.item = item;

@@ -11,7 +11,6 @@ import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.beeswarm.world.BeeSwarmWorldService;
-import dev.matswuuu.modtransfer.AdvancedModTransfer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -55,14 +54,14 @@ public class HiveSlotSingleShopManager implements Listener {
 
         var user = event.getGamePlayer();
 
-        new AdvancedModTransfer()
-                .writeString(shop.getName())
-                .writeString(shop.getLocalizedName())
-                .writeItem(shop.getItemStack())
-                .writeIntCollection(List.of(1))
-                .writeMap(new HashMap<>())
-                .writeLong(getPrice(user, shop))
-                .send("bss:load_sshop", user);
+//        new AdvancedModTransfer()
+//                .writeString(shop.getName())
+//                .writeString(shop.getLocalizedName())
+//                .writeItem(shop.getItemStack())
+//                .writeIntCollection(List.of(1))
+//                .writeMap(new HashMap<>())
+//                .writeLong(getPrice(user, shop))
+//                .send("bss:load_sshop", user);
     }
 
     @EventHandler
@@ -71,10 +70,10 @@ public class HiveSlotSingleShopManager implements Listener {
 
         var user = event.getGamePlayer();
 
-        new AdvancedModTransfer()
-                .writeString(shop.getName())
-                .writeLong(getPrice(user, shop))
-                .send("bss:update_sshop", user);
+//        new AdvancedModTransfer()
+//                .writeString(shop.getName())
+//                .writeLong(getPrice(user, shop))
+//                .send("bss:update_sshop", user);
     }
 
     @EventHandler
@@ -99,7 +98,7 @@ public class HiveSlotSingleShopManager implements Listener {
 
     public void createSlot(User user, int index) {
         user.getBees().set(index, null);
-        slotManager.getSlotData(user, index).send("bss:create_slot", user);
+//        slotManager.getSlotData(user, index).send("bss:create_slot", user);
     }
 
     public HiveSlotSingleShop deserialize(JsonElement json, Type type,

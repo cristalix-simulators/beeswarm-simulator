@@ -1,7 +1,0 @@
-command:
-  other:
-    setPollen:
-      command:
-        name: "setpollen"
-        description: "Установить количество пыльцы"
-        permission: "admin"

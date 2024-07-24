@@ -12,17 +12,30 @@ java {
 }
 
 project.ext {
-    set("directory", "/home/matswuuu/beeswarm/mods")
+    set("into", "/home/matswuuu/beeswarm/mods")
+    set("jar", "${buildDir}\\libs\\${rootProject.name}-mod-bundle-${version}.jar")
 }
 
 dependencies {
     implementation("dev.matswuuu.sprukkit:sprukkit-mod:+")
-    implementation("ru.cristalix:enginex:4.0.0-beta.11")
+    implementation("ru.cristalix:enginex:+")
 }
 
 tasks {
+    bundle {
+        modName = "BeeSwarm"
+        mainClass = "dev.matswuuu.beeswarm.BeeSwarmMod"
+        author = "matswuuu"
+        asyncModLoad = true
+        modVersion = version.toString()
+    }
+
     compileJava {
         options.encoding = "UTF-8"
+    }
+
+    build {
+        bundle.get()
     }
 
     jar {
@@ -31,6 +44,5 @@ tasks {
         })
 
         duplicatesStrategy = DuplicatesStrategy.EXCLUDE
-        archiveFileName.set("${rootProject.name}-mod-${version}.jar")
     }
 }

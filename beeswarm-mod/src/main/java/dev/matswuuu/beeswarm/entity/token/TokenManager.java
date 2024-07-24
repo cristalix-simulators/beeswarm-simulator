@@ -1,9 +1,9 @@
 package dev.matswuuu.beeswarm.entity.token;
 
 import dev.matswuuu.beeswarm.event.entity.*;
-import dev.matswuuu.sprukkit.event.EventManager;
-import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
-import dev.matswuuu.sprukkit.module.Manager;
+import dev.matswuuu.sprukkit.mod.event.EventManager;
+import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.mod.module.Manager;
 import lombok.val;
 
 public class TokenManager implements Manager {

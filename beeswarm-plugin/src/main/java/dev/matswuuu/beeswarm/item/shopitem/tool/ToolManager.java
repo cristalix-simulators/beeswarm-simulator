@@ -7,9 +7,8 @@ import dev.matswuuu.beeswarm.user.data.Equipment;
 import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.user.mongo.UserDataService;
-import dev.matswuuu.listener.message.MessageHandler;
-import dev.matswuuu.listener.message.MessageListener;
-import dev.matswuuu.modtransfer.AdvancedModTransfer;
+import dev.matswuuu.sprukkit.library.command.annotations.validation.Sender;
+import dev.matswuuu.sprukkit.library.modtransfer.annotations.MessageHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -23,9 +22,8 @@ import java.util.concurrent.TimeUnit;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class ToolManager implements MessageListener {
+public class ToolManager {
 
-    UserDataService userDataService;
     UserService userService;
     FieldService fieldService;
     CooldownService cooldownService;
@@ -50,9 +48,7 @@ public class ToolManager implements MessageListener {
     }
 
     @MessageHandler("bss:click")
-    public void click(Player player, AdvancedModTransfer data) {
-        var user = userDataService.getUser(player.getUniqueId());
-
+    public void click(@Sender User user) {
         var actionId = "dig";
         if (!cooldownService.isOnCooldown(user, actionId)) {
             dig(user);

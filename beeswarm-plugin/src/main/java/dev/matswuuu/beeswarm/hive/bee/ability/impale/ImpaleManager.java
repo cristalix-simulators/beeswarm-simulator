@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.hive.bee.ability.impale;
 
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
-import dev.matswuuu.modtransfer.AdvancedModTransfer;
+import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -26,7 +26,7 @@ public class ImpaleManager implements Listener {
             target.setHealth(Math.min(health, 7_500));
         }
 
-        new AdvancedModTransfer().send("bss:impale", user);
+        ModTransferManager.get().send("bss:impale", user);
     }
 
 }

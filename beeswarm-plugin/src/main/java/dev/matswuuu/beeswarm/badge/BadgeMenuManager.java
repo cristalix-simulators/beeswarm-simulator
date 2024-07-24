@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.badge;
 import dev.matswuuu.beeswarm.badge.data.Badge;
 import dev.matswuuu.beeswarm.badge.data.BadgeData;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.sprukkit.sprukkit.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -25,7 +25,7 @@ public class BadgeMenuManager {
         var sortedBadges = new ArrayList<>(user.getBadges().values());
         var comparator = Comparator.comparing(o -> {
             var badgeData = (BadgeData) o;
-            return badges.indexOf((badgeService.getBadge(badgeData.getName())));
+            return badges.indexOf((badgeService.getBadge(badgeData)));
         });
         sortedBadges.sort(comparator);
 

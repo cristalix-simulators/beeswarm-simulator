@@ -2,7 +2,6 @@ package dev.matswuuu.beeswarm.hive.slot;
 
 import dev.matswuuu.beeswarm.entity.AbstractEntity;
 import dev.matswuuu.beeswarm.entity.Location;
-import dev.matswuuu.sprukkit.util.ItemBuilder;
 import dev.xdark.clientapi.item.ItemStack;
 import lombok.AccessLevel;
 import lombok.Getter;

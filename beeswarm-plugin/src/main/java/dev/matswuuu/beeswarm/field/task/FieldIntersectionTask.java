@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.field.task;
 import dev.matswuuu.beeswarm.event.user.field.UserIntersectFieldEvent;
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.user.mongo.UserDataService;
-import dev.matswuuu.scheduler.Scheduler;
+import dev.matswuuu.sprukkit.library.scheduler.Scheduler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;

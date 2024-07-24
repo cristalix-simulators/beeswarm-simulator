@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.element;
 
 import dev.xdark.clientapi.gui.Screen;
 import lombok.AccessLevel;
+import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import ru.cristalix.enginex.Enginex;
@@ -9,6 +10,7 @@ import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.element.AbstractElement;
 import ru.cristalix.enginex.element.GuiScreen;
 
+@Getter
 @SuppressWarnings({"rawtypes", "unchecked"})
 @FieldDefaults(level = AccessLevel.PROTECTED)
 public abstract class AdvancedGuiScreen extends GuiScreen {
@@ -28,20 +30,23 @@ public abstract class AdvancedGuiScreen extends GuiScreen {
 
     @Override
     public void open() {
-        super.open();
+        if (Animation.hasAnimation(backgroundElement, "open")) return;
 
-        Animation.play(backgroundElement, "show", 0.2, (e, progress) -> {
+        super.open();
+        Animation.play(backgroundElement, "open", 0.2, (e, progress) -> {
             val scale = 0.75 + 0.25 * progress;
-            e.setAlpha(progress).getScale().set(scale);
+            e.setAlpha(alpha).setScale(scale);
         });
     }
 
     @Override
     public void close() {
+        if (Animation.hasAnimation(backgroundElement, "close")) return;
+
         val clip = Animation.play(backgroundElement, "close", 0.15, (e, progress) -> {
             val alpha = 1 - progress;
             val scale = 1 - 0.3 * progress;
-            e.setAlpha(alpha).getScale().set(scale);
+            e.setAlpha(alpha).setScale(scale);
         });
 
         clip.onComplete(element -> super.close());

@@ -6,7 +6,7 @@ import dev.matswuuu.beeswarm.structures.StructureService;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
-import dev.matswuuu.game.world.GameWorldService;
+import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
 import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;

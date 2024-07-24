@@ -11,9 +11,6 @@ import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.user.mongo.UserDataService;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.beeswarm.utils.Utils;
-import dev.matswuuu.listener.message.MessageHandler;
-import dev.matswuuu.listener.message.MessageListener;
-import dev.matswuuu.modtransfer.AdvancedModTransfer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -30,29 +27,29 @@ import java.util.concurrent.TimeUnit;
 @Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class AmuletService implements MessageListener {
+public class AmuletService {
 
     Cache<UUID, Amulet> newAmuletsCache = CacheBuilder.newBuilder()
             .expireAfterWrite(5, TimeUnit.MINUTES)
             .build();
     UserDataService userDataService;
     UserRepository userRepository;
-
-    @MessageHandler("bss:amulet_confirm")
-    public void onPlayerConfirm(Player player, AdvancedModTransfer data) {
-        var user = userDataService.getUser(player);
-        var uuid = user.getId();
-        var amulet = newAmuletsCache.getIfPresent(uuid);
-        if (amulet == null) return;
-
-        equipAmulet(amulet, user);
-        newAmuletsCache.invalidate(uuid);
-    }
-
-    @MessageHandler("bss:amulet_decline")
-    public void onPlayerDecline(Player player, AdvancedModTransfer data) {
-        newAmuletsCache.invalidate(player.getUniqueId());
-    }
+//
+//    @MessageHandler("bss:amulet_confirm")
+//    public void onPlayerConfirm(Player player, AdvancedModTransfer data) {
+//        var user = userDataService.getUser(player);
+//        var uuid = user.getId();
+//        var amulet = newAmuletsCache.getIfPresent(uuid);
+//        if (amulet == null) return;
+//
+//        equipAmulet(amulet, user);
+//        newAmuletsCache.invalidate(uuid);
+//    }
+//
+//    @MessageHandler("bss:amulet_decline")
+//    public void onPlayerDecline(Player player, AdvancedModTransfer data) {
+//        newAmuletsCache.invalidate(player.getUniqueId());
+//    }
 
     public void createAmulet(String name, User user) {
 //        var json = gsonManager.getCacheJson(name).getFirst();
@@ -70,14 +67,14 @@ public class AmuletService implements MessageListener {
     private void confirmAmulet(Amulet previousAmulet, Amulet amulet, User user) {
         newAmuletsCache.put(user.getId(), amulet);
 
-        new AdvancedModTransfer()
-                .writeString(previousAmulet.getName())
-                .writeString(previousAmulet.getLocalizedName())
-                .writeStringCollection(getBuffsArray(previousAmulet))
-                .writeString(amulet.getName())
-                .writeString(amulet.getLocalizedName())
-                .writeStringCollection(getBuffsArray(amulet))
-                .send("bss:open_amulet_menu", user);
+//        new AdvancedModTransfer()
+//                .writeString(previousAmulet.getName())
+//                .writeString(previousAmulet.getLocalizedName())
+//                .writeStringCollection(getBuffsArray(previousAmulet))
+//                .writeString(amulet.getName())
+//                .writeString(amulet.getLocalizedName())
+//                .writeStringCollection(getBuffsArray(amulet))
+//                .send("bss:open_amulet_menu", user);
     }
 
     private List<String> getBuffsArray(Amulet amulet) {
@@ -101,10 +98,10 @@ public class AmuletService implements MessageListener {
 
         var texture = Utils.getTexturedItemStack(amulet.getName());
 
-        new AdvancedModTransfer()
-                .writeString(amuletType)
-                .writeItem(texture)
-                .send("bss:equip_amulet", user);
+//        new AdvancedModTransfer()
+//                .writeString(amuletType)
+//                .writeItem(texture)
+//                .send("bss:equip_amulet", user);
 
         MessageUtil.sendMessage(user, "beeswarm.amulet.playerquipedamulet");
 

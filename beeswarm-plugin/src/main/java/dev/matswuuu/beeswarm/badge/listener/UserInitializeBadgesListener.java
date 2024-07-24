@@ -4,7 +4,7 @@ import dev.matswuuu.beeswarm.badge.BadgeService;
 import dev.matswuuu.beeswarm.badge.data.BadgeType;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.sprukkit.sprukkit.event.gameplayer.GamePlayerInitializeEvent;
+import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerInitializeEvent;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;

@@ -2,7 +2,7 @@ item:
   craftable:
     usable:
       glitter:
-        class: org.matswuuu.item.craftable.usable.fieldboost.glitter.Glitter
+        class: dev.matswuuu.beeswarm.item.craftable.usable.fieldboost.glitter.Glitter
         list:
           - name: glitter
             localizedName: beeswarm.item.craftable.usable.glitter.glitter.localizedname

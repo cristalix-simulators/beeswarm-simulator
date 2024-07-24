@@ -1,5 +1,14 @@
 package dev.matswuuu.beeswarm.particle.sprinkler;
 
+import dev.matswuuu.beeswarm.entity.EntityUtil;
+import dev.matswuuu.beeswarm.hud.bind.overlay.hotbar.HotBarBind;
+import dev.matswuuu.beeswarm.hud.bind.overlay.hotbar.HotBarBindElement;
+import dev.matswuuu.beeswarm.structure.WorldManager;
+import dev.matswuuu.beeswarm.utils.CommandUtils;
+import dev.matswuuu.beeswarm.utils.Utils;
+import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
+import dev.matswuuu.sprukkit.mod.module.Manager;
 import gg.cristalix.particle.system.Curve;
 import gg.cristalix.particle.system.ParticleData;
 import gg.cristalix.particle.system.ParticleSystem;
@@ -14,25 +23,25 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.lwjgl.input.Keyboard;
-import dev.matswuuu.sprukkit.injection.InitializableManager;
-import dev.matswuuu.sprukkit.structure.WorldsManager;
-import dev.matswuuu.sprukkit.utils.Utils;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.renderer.contexts.WorldContext;
-import ru.cristalix.enginex.util.ModTransfer;
-import ru.cristalix.enginex.util.V3;
+import ru.cristalix.enginex.util.math.V3;
 
 import java.util.*;
 import java.util.concurrent.TimeUnit;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class SprinklerManager implements InitializableManager {
-
-    public static final int key = Keyboard.KEY_4;
+public class SprinklerManager implements Manager, HotBarBind {
 
     Map<UUID, SprinklerData> sprinklers = new HashMap<>();
-    WorldsManager worldsManager;
+    WorldManager worldManager;
+
+    @Override
+    public void registerChannels(ModTransferManager modTransferManager) {
+        modTransferManager.registerChannel("bss:add_sprinkler", this::addSprinkler);
+        modTransferManager.registerChannel("bss:remove_sprinkler", UUID.class, sprinklers::remove);
+    }
 
     @Override
     public void initialize() {
@@ -62,7 +71,7 @@ public class SprinklerManager implements InitializableManager {
         Enginex.getClientApi().syncExecutorService().scheduleAtFixedRate(() -> {
             val current = System.currentTimeMillis();
             for (val v : sprinklers.values()) {
-                if (!worldsManager.getWorldName().equals(v.getWorld()) ||
+                if (!worldManager.getWorldName().equals(v.getWorld()) ||
                         v.getLast() > current - v.getRate()) continue;
 
                 val sprinkler = v.getLayers();
@@ -76,19 +85,16 @@ public class SprinklerManager implements InitializableManager {
 
                 val layers = sprinkler.get(index);
                 for (val l : layers) {
-                    if (V3.playerPos.squaredDistance(l) > 256) continue;
+                    if (EntityUtil.getPlayerV3().squaredDistance(l) > 256) continue;
                     particleSystem.spawnParticles(particle, new CubeParticleZone(new V3(1, 0.3, 1)), l.clone().add(0, 0.5, 0), 3);
                 }
 
                 v.setCurrentLayer(index + 1);
             }
         }, 0, 250, TimeUnit.MILLISECONDS);
-
-        ModTransfer.registerChannel("bss:add_sprinkler", this::addSprinkler);
-        ModTransfer.registerChannel("bss:remove_sprinkler", this::removeSprinkler);
     }
 
-    private void addSprinkler(ModTransfer data) {
+    private void addSprinkler(AdvancedByteBuf data) {
         val uuid = data.readUUID();
         val world = data.readString();
         val rate = data.readInt();
@@ -108,9 +114,19 @@ public class SprinklerManager implements InitializableManager {
         sprinklers.put(uuid, sprinklerData);
     }
 
-    private void removeSprinkler(ModTransfer data) {
-        val uuid = data.readUUID();
-        sprinklers.remove(uuid);
+    @Override
+    public HotBarBindElement getElement() {
+        return new HotBarBindElement(4, "4", "sprinkler");
+    }
+
+    @Override
+    public int getKey() {
+        return Keyboard.KEY_4;
+    }
+
+    @Override
+    public void onPress() {
+        CommandUtils.sendCommand("placesprinkler");
     }
 
 }

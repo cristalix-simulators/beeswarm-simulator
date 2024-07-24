@@ -2,7 +2,7 @@ item:
   craftable:
     usable:
       dice:
-        class: org.matswuuu.item.craftable.usable.fieldboost.dice.DiceItem
+        class: dev.matswuuu.beeswarm.item.craftable.usable.fieldboost.dice.DiceItem
         list:
           - name: field_dice
             localizedName: beeswarm.item.craftable.usable.dice.fielddice.localizedname

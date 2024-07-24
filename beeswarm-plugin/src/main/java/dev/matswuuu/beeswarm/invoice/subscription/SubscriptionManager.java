@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.invoice.subscription;
 
 import com.google.gson.JsonObject;
-import com.google.inject.Singleton;
 import dev.matswuuu.beeswarm.event.user.invoice.UserDonateEvent;
 import dev.matswuuu.beeswarm.event.user.passiveability.UserEquipPassiveAbilityEvent;
 import dev.matswuuu.beeswarm.utils.Utils;
@@ -11,12 +10,13 @@ import lombok.experimental.FieldDefaults;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 import ru.cristalix.core.invoice.TransactionCategory;
 
 import java.util.HashMap;
 import java.util.Map;
 
-@Singleton
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class SubscriptionManager implements Listener {

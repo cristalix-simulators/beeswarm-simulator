@@ -2,7 +2,7 @@ item:
   craftable:
     usable:
       boost:
-        class: org.matswuuu.item.craftable.usable.boostitem.BoostItem
+        class: dev.matswuuu.beeswarm.item.craftable.usable.boostitem.BoostItem
         list:
           - name: blue_extract
             localizedName: beeswarm.item.craftable.usable.blueextract.localizedname

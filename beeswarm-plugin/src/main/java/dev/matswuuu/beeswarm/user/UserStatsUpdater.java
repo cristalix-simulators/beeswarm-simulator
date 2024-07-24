@@ -4,8 +4,8 @@ import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.user.mongo.UserDataService;
-import dev.matswuuu.modtransfer.AdvancedModTransfer;
-import dev.matswuuu.scheduler.Scheduler;
+import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.library.scheduler.Scheduler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -60,16 +60,9 @@ public class UserStatsUpdater implements Runnable {
             addPotion(user, Stats.JUMP_POWER, PotionEffectType.JUMP);
 
             updatePlayTime(user);
-
-            var honey = user.getHoney();
-            var pollen = user.getPollen();
-            var capacity = user.getCapacity();
-
-            new AdvancedModTransfer()
-                    .writeDouble(honey)
-                    .writeDouble(pollen)
-                    .writeDouble(capacity)
-                    .send("bss:update_overlay", user);
+            ModTransferManager.get().send("bss:update_overlay", user,
+                    user.getHoney(), user.getPollen(), user.getCapacity()
+            );
         }
     }
 

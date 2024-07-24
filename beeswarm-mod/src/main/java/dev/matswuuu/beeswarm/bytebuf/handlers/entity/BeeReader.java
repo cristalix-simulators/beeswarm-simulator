@@ -1,9 +1,9 @@
 package dev.matswuuu.beeswarm.bytebuf.handlers.entity;
 
 import dev.matswuuu.beeswarm.hive.bee.Bee;
-import dev.matswuuu.sprukkit.modtransfer.bytebuf.AdvancedByteBuf;
-import dev.matswuuu.sprukkit.modtransfer.bytebuf.context.ByteBufReadContext;
-import dev.matswuuu.sprukkit.modtransfer.bytebuf.handler.ByteBufReader;
+import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
+import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.context.ByteBufReadContext;
+import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.handler.ByteBufReader;
 import lombok.val;
 
 public class BeeReader implements ByteBufReader<Bee> {

@@ -8,8 +8,7 @@ import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.user.mongo.UserDataService;
 import dev.matswuuu.beeswarm.utils.Utils;
-import dev.matswuuu.event.gameplayer.GamePlayerQuitEvent;
-import dev.matswuuu.modtransfer.AdvancedModTransfer;
+import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerQuitEvent;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -40,12 +39,12 @@ public class EventMobManager implements Listener {
 
     private void sendTarget(EventMob mob, Collection<? extends Player> players) {
         var targetLocation = mob.getTargetLocation().getLocation();
-        new AdvancedModTransfer()
-                .writeUUID(mob.getUuid())
-                .writeInt(targetLocation.getBlockX())
-                .writeInt(targetLocation.getBlockY())
-                .writeInt(targetLocation.getBlockZ())
-                .sendToPlayers("bss:event_set_target", players);
+//        new AdvancedModTransfer()
+//                .writeUUID(mob.getUuid())
+//                .writeInt(targetLocation.getBlockX())
+//                .writeInt(targetLocation.getBlockY())
+//                .writeInt(targetLocation.getBlockZ())
+//                .sendToPlayers("bss:event_set_target", players);
     }
 
     private void updateTargetLocation(EventMob mob) {
@@ -79,18 +78,18 @@ public class EventMobManager implements Listener {
 
         var mid = fieldService.getMid(mob.getField());
 
-        new AdvancedModTransfer()
-                .writeUUID(mob.getUuid())
-                .writeItem(Utils.getProfileSkull(mob.getName()))
-                .writeInt(mob.getMaxHealth())
-                .writeDouble(mob.getSpeed())
-                .writeFloat(mob.getWidth())
-                .writeFloat(mob.getHeight())
-                .writeInt(mid.getBlockX())
-                .writeInt(mid.getBlockY())
-                .writeInt(mid.getBlockZ())
-                .writeBoolean(mob.isGifted())
-                .send("bss:spawn_event_mob", player);
+//        new AdvancedModTransfer()
+//                .writeUUID(mob.getUuid())
+//                .writeItem(Utils.getProfileSkull(mob.getName()))
+//                .writeInt(mob.getMaxHealth())
+//                .writeDouble(mob.getSpeed())
+//                .writeFloat(mob.getWidth())
+//                .writeFloat(mob.getHeight())
+//                .writeInt(mid.getBlockX())
+//                .writeInt(mid.getBlockY())
+//                .writeInt(mid.getBlockZ())
+//                .writeBoolean(mob.isGifted())
+//                .send("bss:spawn_event_mob", player);
 
         sendTarget(mob, List.of(player));
     }
@@ -101,9 +100,9 @@ public class EventMobManager implements Listener {
             enemyMobManager.removeTargetMob(user, mob);
         }
 
-        new AdvancedModTransfer()
-                .writeUUID(mob.getUuid())
-                .sendToPlayers("bss:remove_event_mob", players);
+//        new AdvancedModTransfer()
+//                .writeUUID(mob.getUuid())
+//                .sendToPlayers("bss:remove_event_mob", players);
     }
 
     @EventHandler
@@ -183,11 +182,11 @@ public class EventMobManager implements Listener {
                         removeEventMob(mob, List.of(player));
                     }
                 }
-
-                new AdvancedModTransfer()
-                        .writeUUID(e.getKey())
-                        .writeInt(mob.getHealth())
-                        .sendToPlayers("bss:event_health", mob.getActivePlayers());
+//
+//                new AdvancedModTransfer()
+//                        .writeUUID(e.getKey())
+//                        .writeInt(mob.getHealth())
+//                        .sendToPlayers("bss:event_health", mob.getActivePlayers());
             }
         }
 

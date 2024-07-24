@@ -2,9 +2,9 @@ package dev.matswuuu.beeswarm.command.other.hide;
 
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.user.mongo.UserDataService;
-import dev.matswuuu.event.gameplayer.GamePlayerInitializeEvent;
-import dev.matswuuu.event.gameplayer.GamePlayerQuitEvent;
-import dev.matswuuu.plugin.AbstractSpringPlugin;
+import dev.matswuuu.sprukkit.bootstarter.plugin.AbstractSpringPlugin;
+import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerInitializeEvent;
+import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerQuitEvent;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -49,7 +49,7 @@ public class HideService implements Listener {
     }
 
     @EventHandler
-    public void onUserJoin(GamePlayerInitializeEvent<User> event) {
+    public void onGamePlayerInitialize(GamePlayerInitializeEvent<User> event) {
         for (var e : states.entrySet())
             hide(Bukkit.getPlayer(e.getKey()), e.getValue());
     }

@@ -30,6 +30,7 @@ public class ItemService {
     }
 
     public AbstractItem getItem(int index) {
+        System.out.println(itemList);
         return itemList.stream()
                 .filter(i -> getIndex(i) == index)
                 .findFirst()

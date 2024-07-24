@@ -1,14 +1,13 @@
 package dev.matswuuu.beeswarm.hive.bee.ability.festivegift;
 
 import dev.matswuuu.beeswarm.hive.bee.ability.AbstractBoostAbility;
-import dev.matswuuu.beeswarm.utils.annotations.JsonCache;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 
 import java.util.Map;
 
-@JsonCache(files = "festiveGift")
+//@JsonCache(files = "festiveGift")
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class FestiveGift extends AbstractBoostAbility {

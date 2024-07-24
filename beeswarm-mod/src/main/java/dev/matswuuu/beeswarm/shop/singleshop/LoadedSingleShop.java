@@ -36,7 +36,7 @@ public final class LoadedSingleShop extends PreLoadedSingleShop {
     }
 
     public void open() {
-        new SingleShopScreen(this).open();
+//        new SingleShopScreen(this).open();
     }
 
 }

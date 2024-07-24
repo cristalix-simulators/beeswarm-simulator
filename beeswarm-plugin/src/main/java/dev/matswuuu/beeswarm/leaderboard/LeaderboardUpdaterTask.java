@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.leaderboard;
 import dev.matswuuu.beeswarm.leaderboard.data.Leaderboard;
 import dev.matswuuu.beeswarm.user.mongo.UserDataService;
 import dev.matswuuu.beeswarm.utils.Utils;
-import dev.matswuuu.scheduler.Scheduler;
+import dev.matswuuu.sprukkit.library.scheduler.Scheduler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;

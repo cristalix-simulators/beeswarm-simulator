@@ -2,9 +2,9 @@ package dev.matswuuu.beeswarm.bytebuf.handlers;
 
 import dev.matswuuu.beeswarm.badge.BadgeService;
 import dev.matswuuu.beeswarm.badge.data.BadgeData;
-import dev.matswuuu.sprukkit.sprukkit.modtransfer.bytebuf.AdvancedByteBuf;
-import dev.matswuuu.sprukkit.sprukkit.modtransfer.bytebuf.context.ByteBufWriteContext;
-import dev.matswuuu.sprukkit.sprukkit.modtransfer.bytebuf.handler.ByteBufWriter;
+import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.AdvancedByteBuf;
+import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.context.ByteBufWriteContext;
+import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.handler.ByteBufWriter;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;

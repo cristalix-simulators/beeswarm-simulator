@@ -13,9 +13,6 @@ import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.user.mongo.UserDataService;
 import dev.matswuuu.beeswarm.utils.ProbabilityMap;
 import dev.matswuuu.beeswarm.world.BeeSwarmWorldService;
-import dev.matswuuu.listener.message.MessageHandler;
-import dev.matswuuu.listener.message.MessageListener;
-import dev.matswuuu.modtransfer.AdvancedModTransfer;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
@@ -40,7 +37,7 @@ import java.util.UUID;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class EnemyMobManager implements Listener, MessageListener {
+public class EnemyMobManager implements Listener {
 
     Map<UUID, EventMob> eventMobs = new HashMap<>();
     BeeSwarmWorldService beeSwarmWorldService;
@@ -91,49 +88,49 @@ public class EnemyMobManager implements Listener, MessageListener {
         user.getTargetMobs().remove(mob);
     }
 
-    @MessageHandler("bss:rem_target_mob")
-    private void removeTargetMob(Player player, AdvancedModTransfer data) {
-        var user = userDataService.getUser(player);
-        var mobUuid = data.readUUID();
-        var mob = user.getMobs().get(mobUuid);
-
-        removeTargetMob(user, mob);
-    }
-
-    @MessageHandler("bss:mob-attack")
-    private void mobAttackPlayer(Player player, AdvancedModTransfer data) {
-        User user = player.getBungeePlayer();
-        var uuid = data.readUUID();
-        var mob = user.getMobs().getOrDefault(uuid, getEventMob(uuid));
-
-        userRepository.damage(user, mob.getDamage());
-        if (player.getHealth() < 2)
-            new EnemyMobKillUserEvent(user, mob).callEvent();
-        else
-            new EnemyMobAttackUserEvent(user, mob).callEvent();
-    }
-
-    public Map<UUID, EnemyMob> createMobs() {
-        var mobs = new HashMap<UUID, EnemyMob>();
-
-        for (var deserializer : mobDeserializers)
-            mobs.putAll(deserializer.deserializeMobs());
-
-        return mobs;
-    }
-
-    @EventHandler
-    public void onUserDefeatEnemyMob(UserDefeatEnemyMobEvent event) {
-        var user = event.getGamePlayer();
-        var mob = event.getMob();
-
-        log.info("{}({}) killed {}",
-                user.getPlayer().getName(), user.getId(), mob.getName());
-
-        new AdvancedModTransfer()
-                .writeUUID(mob.getUuid())
-                .send("bss:remove_mob", user);
-    }
+//    @MessageHandler("bss:rem_target_mob")
+//    private void removeTargetMob(Player player, AdvancedModTransfer data) {
+//        var user = userDataService.getUser(player);
+//        var mobUuid = data.readUUID();
+//        var mob = user.getMobs().get(mobUuid);
+//
+//        removeTargetMob(user, mob);
+//    }
+//
+//    @MessageHandler("bss:mob-attack")
+//    private void mobAttackPlayer(Player player, AdvancedModTransfer data) {
+//        User user = player.getBungeePlayer();
+//        var uuid = data.readUUID();
+//        var mob = user.getMobs().getOrDefault(uuid, getEventMob(uuid));
+//
+//        userRepository.damage(user, mob.getDamage());
+//        if (player.getHealth() < 2)
+//            new EnemyMobKillUserEvent(user, mob).callEvent();
+//        else
+//            new EnemyMobAttackUserEvent(user, mob).callEvent();
+//    }
+//
+//    public Map<UUID, EnemyMob> createMobs() {
+//        var mobs = new HashMap<UUID, EnemyMob>();
+//
+//        for (var deserializer : mobDeserializers)
+//            mobs.putAll(deserializer.deserializeMobs());
+//
+//        return mobs;
+//    }
+//
+//    @EventHandler
+//    public void onUserDefeatEnemyMob(UserDefeatEnemyMobEvent event) {
+//        var user = event.getGamePlayer();
+//        var mob = event.getMob();
+//
+//        log.info("{}({}) killed {}",
+//                user.getPlayer().getName(), user.getId(), mob.getName());
+//
+//        new AdvancedModTransfer()
+//                .writeUUID(mob.getUuid())
+//                .send("bss:remove_mob", user);
+//    }
 
     @EventHandler
     public void onEntityDamage(EntityDamageEvent event) {

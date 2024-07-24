@@ -2,14 +2,24 @@
   "beeswarm.screen.badge.description": "Открыть меню с достижениями",
   "beeswarm.screen.badge.arg.loaded": "загружен",
 
-  "beeswarm.command.nopermission": "§cУ Вас нет прав использовать данную команду!",
-  "beeswarm.command.error": "§cОшибка в использовании команды!",
-  "beeswarm.command.erroroccurred": "§cПроизошла ошибка при использовании команды!",
-  "beeswarm.command.valueoutofbound": "§cВведено неправильно значение. (максимальное - %d, минимальное - %d).",
-  "beeswarm.command.lengthoutofbound": "§cВведеная строка превыашет допустимые значения. (максимальное - %d, минимальное - %d).",
-  "beeswarm.command.playernotfound": "§cИгрок не в сети или не найден.",
+  "beeswarm.command.create-ability-token.description": "Создает токен пчелы на месте игрока.",
+  "beeswarm.command.create-bee.description": "Создать новую пчелу для игрока.",
+  "beeswarm.command.op.description": "Выдать §c§lВСЕ§r права игроку.",
+  "beeswarm.command.pollen.description": "Установить количество пыльцы у игрока.",
+  "beeswarm.command.honey.description": "Установить количество меда у игрока.",
+  "beeswarm.command.item.description": "Установить количество определенного предмета у игрока.",
+  "beeswarm.command.hide.description": "Скрыть или показать всех игроков.",
+  "beeswarm.command.stats.description": "Характерестики игрока.",
+  "beeswarm.command.guide.description": "Начать гайд сначала.",
+  "beeswarm.command.place-sprinkler.description": "Начать гайд с начала.",
+  "beeswarm.command.thx.description": "Поблагодарить игрооков, запустивших бустеры.",
+  "beeswarm.command.world.description": "Телепортироваться на локацию.",
+  "beeswarm.command.open-badge-screen.description": "Открыть меню с достижениями.",
+  "beeswarm.command.open-bee-glossary-screen.description": "Открыть глоссарий пчел.",
+  "beeswarm.command.open-donate-screen.description": "Открыть меню с донатом.",
+  "beeswarm.command.open-quest-screen.description": "Открыть меню с заданиями.",
+
   "beeswarm.command.cooldown": "§cПерезарядка...",
-  "beeswarm.command.notenoughparameters": "§cКоманда введена неверно. Недостаточно аргументов.",
   "beeswarm.command.notenoughbees": "§cНедостаточно пчел.",
   "beeswarm.success": "§aУспешно!",
   "beeswarm.util.amount": " §c%d\n",
@@ -1064,27 +1074,5 @@
   "beeswarm.quest.brown.localizedname": "Коричневый медведь",
   "beeswarm.quest.brown.start": "Добро пожаловать! Вы готовы к новому заданию? Завершите его! Каждое новое задание становится немного сложнее. Проверьте меню заданий, чтобы узнать, что будет дальше!",
   "beeswarm.quest.brown.during": "Похоже, Вы еще не закончили мое задание. Проверьте меню заданий, затем соберите всю необходимую пыльцу. Возвращайтесь, когда выполните его!",
-  "beeswarm.quest.brown.completion": "Отличная работа, приятель! У меня еще много заданий...",
-
-
-
-
-  "sprukkit.mod.reloaded": "§ai §rМод §a§l%s§rперезагружен!",
-
-  "sprukkit.command.error": "§cПроизошла ошибка при выполнении команды. \n%s",
-  "sprukkit.command.no-permission": "§cНедостаточно прав для использования команды.",
-  "sprukkit.command.help-message": "§e§l§m================================\n§6Справка по доступным командам:\n\n%s\n§e§l§m================================",
-  "sprukkit.command.no-description": "§oНет описания.",
-  "sprukkit.command.can-not-use": "§cВы не можете использовать данную команду!",
-  "sprukkit.command.not-enough-args": "§cНедостаточно аргументов!",
-  "sprukkit.command.cooldown": "§cПерезарядка. Пожалуйста, подождите.",
-  "sprukkit.command.validator.null": "§cНеверное значение: null.",
-  "sprukkit.command.validator.player-offline": "§cИгрок не найден или не в сети!",
-  "sprukkit.command.default.help.description": "Справка по всем доступным командам",
-  "sprukkit.command.default.debug.description": "Отладка пакетов",
-  "sprukkit.command.default.debug.enabled": "Отладка включена.",
-  "sprukkit.command.default.debug.disabled": "Отладка выключена.",
-
-
-  "sprukkit.test.player": "Игрок"
+  "beeswarm.quest.brown.completion": "Отличная работа, приятель! У меня еще много заданий..."
 }

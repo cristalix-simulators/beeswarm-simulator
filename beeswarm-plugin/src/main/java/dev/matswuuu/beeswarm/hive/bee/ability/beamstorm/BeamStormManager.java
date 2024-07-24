@@ -6,8 +6,8 @@ import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.hive.bee.BeeService;
 import dev.matswuuu.beeswarm.user.UserService;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.modtransfer.AdvancedModTransfer;
-import dev.matswuuu.scheduler.SchedulerService;
+import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.library.scheduler.SchedulerService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -15,6 +15,8 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
+
+import java.util.ArrayList;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -43,20 +45,19 @@ public class BeamStormManager implements Listener {
     }
 
     private void summonBeamStorm(User user, Field field, long amount, boolean gifted) {
-        var outData = new AdvancedModTransfer().writeBoolean(gifted);
+        var objects = new ArrayList<>();
 
         for (int i = 0; i < amount; i++) {
             var fb = field.getRandomFlowerBlock();
-
             userService.collectPollen(user, fb, 10);
 
             var location = fb.getLocation();
-            outData.writeInt(location.getBlockX())
-                    .writeInt(location.getBlockY())
-                    .writeInt(location.getBlockZ());
+            objects.add(location.getBlockX());
+            objects.add(location.getBlockY());
+            objects.add(location.getBlockZ());
         }
 
-        outData.send("bss:beamstorm", user);
+        ModTransferManager.get().send("bss:beamstorm", user, gifted, objects);
     }
 
 }

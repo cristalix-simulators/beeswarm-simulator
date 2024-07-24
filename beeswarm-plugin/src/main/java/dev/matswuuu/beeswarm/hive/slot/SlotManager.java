@@ -4,9 +4,8 @@ import dev.matswuuu.beeswarm.hive.bee.Bee;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.user.mongo.UserDataService;
 import dev.matswuuu.beeswarm.utils.Utils;
-import dev.matswuuu.game.world.GameWorldService;
-import dev.matswuuu.listener.message.MessageListener;
-import dev.matswuuu.modtransfer.AdvancedModTransfer;
+import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
+import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -26,7 +25,7 @@ import java.util.List;
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class SlotManager implements Listener, MessageListener {
+public class SlotManager implements Listener {
 
     List<Location> hiveBlocks = new ArrayList<>();
     UserDataService userDataService;
@@ -49,23 +48,20 @@ public class SlotManager implements Listener, MessageListener {
         }
     }
 
-    public AdvancedModTransfer getSlotData(Bee bee, int index) {
+    public void updateSlot(User user, int index) {
+        var bee = user.getBees().get(index);
         var location = hiveBlocks.get(index);
         var name = bee == null ? "empty" : bee.getBeeType().getName();
         var texture = Utils.getTexturedItemStack(name + "_slot");
 
-        return new AdvancedModTransfer()
-                .writeString(world name)
-                .writeDouble(location.getX())
-                .writeDouble(location.getY())
-                .writeDouble(location.getZ())
-                .writeFloat(location.getYaw())
-                .writeItem(texture);
-    }
-
-    public AdvancedModTransfer getSlotData(User user, int index) {
-        var bees = user.getBees();
-        return getSlotData(bees.size() <= index ? null : bees.get(index), index);
+        ModTransferManager.get().send("bss:create-slot", user,
+                "start",
+                location.getX(),
+                location.getY(),
+                location.getZ(),
+                location.getYaw(),
+                texture
+        );
     }
 
     @EventHandler
@@ -73,14 +69,12 @@ public class SlotManager implements Listener, MessageListener {
         if (event.getAction() != Action.RIGHT_CLICK_BLOCK) return;
 
         var location = event.getClickedBlock().getLocation();
-        System.out.println(location);
         var index = hiveBlocks.stream()
                 .filter(l -> l.equals(location))
                 .findFirst()
                 .map(hiveBlocks::indexOf)
                 .orElse(null);
 
-        System.out.println(index);
         if (index == null) return;
 
         var player = event.getPlayer();

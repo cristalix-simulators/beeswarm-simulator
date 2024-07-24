@@ -48,33 +48,39 @@ subprojects {
     }
 
     afterEvaluate {
-        tasks.getByName("upload").dependsOn(tasks.getByName("build"))
+        tasks.getByName("upload").dependsOn(tasks.build)
     }
 
-    task("upload") {
-        val remote = Remote(
-            mapOf<String, Any>(
-                "host" to "mokou.dedi.c7x.dev",
-                "knownHosts" to AllowAnyHosts.instance,
-                "user" to System.getenv("SSH_USER"),
-                "passphrase" to System.getenv("SSH_PASSPHRASE"),
-                "identity" to File(System.getenv("PRIVATE_KEY"))
-            )
-        )
+    tasks {
+        val upload by registering {
+            dependsOn(build)
 
-        val closure = delegateClosureOf<SessionHandler> {
-            put(
-                hashMapOf(
-                    "from" to tasks.jar.get().archiveFile.get().asFile,
-                    "into" to project.ext.get("directory")
+            val remote = Remote(
+                mapOf<String, Any>(
+                    "host" to "mokou.dedi.c7x.dev",
+                    "knownHosts" to AllowAnyHosts.instance,
+                    "user" to System.getenv("SSH_USER"),
+                    "passphrase" to System.getenv("SSH_PASSPHRASE"),
+                    "identity" to File(System.getenv("PRIVATE_KEY"))
                 )
             )
-        }
 
-        doLast {
-            ssh.run(delegateClosureOf<RunHandler> {
-                session(remote, closure)
-            })
+            val closure = delegateClosureOf<SessionHandler> {
+                put(
+                    hashMapOf(
+                        "from" to
+                                if (project.ext.has("jar")) project.ext.get("jar")
+                                else "${buildDir}\\libs\\${jar.get().archiveFileName.get()}",
+                        "into" to project.ext.get("into")
+                    )
+                )
+            }
+
+            doLast {
+                ssh.run(delegateClosureOf<RunHandler> {
+                    session(remote, closure)
+                })
+            }
         }
     }
 }

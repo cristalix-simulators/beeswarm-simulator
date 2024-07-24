@@ -4,7 +4,6 @@ import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import dev.matswuuu.beeswarm.mob.enemymob.EnemyMob;
-import dev.matswuuu.beeswarm.utils.annotations.GsonSerializer;
 
 import java.lang.reflect.Type;
 
@@ -14,7 +13,6 @@ public class Lawnmower extends EnemyMob {
         super(name, "", "", 0, damage, speed, width, height, 0, 0, 0, null, false, 1);
     }
 
-    @GsonSerializer
     public static class Deserializer implements JsonDeserializer<Lawnmower> {
 
         @Override

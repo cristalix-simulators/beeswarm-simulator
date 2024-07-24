@@ -2,7 +2,6 @@ package dev.matswuuu.beeswarm.hive.bee.ability.tokenlink;
 
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.token.TokenService;
-import dev.matswuuu.modtransfer.AdvancedModTransfer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -29,11 +28,11 @@ public class TokenLinkManager implements Listener {
         tokenService.collectAll(user.getPlayer());
 
         var location = fb.getLocation();
-        new AdvancedModTransfer()
-                .writeInt(location.getBlockX())
-                .writeInt(location.getBlockY() + 1)
-                .writeInt(location.getBlockZ())
-                .send("bss:token_link", user);
+//        new AdvancedModTransfer()
+//                .writeInt(location.getBlockX())
+//                .writeInt(location.getBlockY() + 1)
+//                .writeInt(location.getBlockZ())
+//                .send("bss:token_link", user);
     }
 
 }

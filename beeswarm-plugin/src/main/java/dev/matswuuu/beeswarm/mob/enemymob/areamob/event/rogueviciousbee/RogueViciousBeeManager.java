@@ -7,10 +7,8 @@ import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.mob.enemymob.areamob.event.EventMobManager;
 import dev.matswuuu.beeswarm.token.TokenService;
 import dev.matswuuu.beeswarm.user.UserRepository;
-import dev.matswuuu.beeswarm.utils.GsonUtility;
 import dev.matswuuu.beeswarm.world.BeeSwarmWorldService;
-import dev.matswuuu.modtransfer.AdvancedModTransfer;
-import dev.matswuuu.util.boundingbox.AxisAlignedBB;
+import dev.matswuuu.sprukkit.library.util.boundingbox.AxisAlignedBB;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -47,15 +45,15 @@ public class RogueViciousBeeManager implements Listener {
     RogueViciousBee rogueViciousBee;
 
     public void initialize() {
-        var jsonObject = GsonUtility.readJsonObject("mob/enemymob/rogueViciousBee.json");
-        giftedBonus = jsonObject.get("giftedBonus").getAsInt();
-        for (var j : jsonObject.get("reward").getAsJsonArray()) {
-            var obj = j.getAsJsonObject();
-            var item = obj.get("item").getAsString();
-            var amount = GsonUtility.getGson(obj.get("amount"), int[].class);
-
-            reward.put(item, amount);
-        }
+//        var jsonObject = GsonUtility.readJsonObject("mob/enemymob/rogueViciousBee.json");
+//        giftedBonus = jsonObject.get("giftedBonus").getAsInt();
+//        for (var j : jsonObject.get("reward").getAsJsonArray()) {
+//            var obj = j.getAsJsonObject();
+//            var item = obj.get("item").getAsString();
+//            var amount = GsonUtility.getGson(obj.get("amount"), int[].class);
+//
+//            reward.put(item, amount);
+//        }
 
 //        AdvancedModTransfer.registerUserChannel("bss:spike_damage", (user, _) ->
 //                userRepository.damage(user, 20));
@@ -87,7 +85,7 @@ public class RogueViciousBeeManager implements Listener {
     }
 
     private void defeat(String message) {
-        new AdvancedModTransfer().sendToEveryone("bss:vicious_left");
+//        new AdvancedModTransfer().sendToEveryone("bss:vicious_left");
 
         rogueViciousBee = null;
 

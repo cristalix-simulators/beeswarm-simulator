@@ -7,7 +7,7 @@ import dev.matswuuu.beeswarm.user.mongo.UserDataService;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.beeswarm.utils.Pair;
 import dev.matswuuu.beeswarm.utils.Utils;
-import dev.matswuuu.event.gameplayer.GamePlayerInitializeEvent;
+import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerInitializeEvent;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -46,7 +46,7 @@ public class BoosterService implements Listener {
     }
 
     @EventHandler
-    public void onUserJoin(GamePlayerInitializeEvent<User> event) {
+    public void onGamePlayerInitialize(GamePlayerInitializeEvent<User> event) {
         var user = event.getGamePlayer();
         var player = user.getPlayer();
 

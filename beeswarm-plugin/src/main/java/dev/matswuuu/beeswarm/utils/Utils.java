@@ -12,8 +12,6 @@ import ru.cristalix.wada.util.PlayerProfileUtil;
 
 import java.util.*;
 
-import static org.matswuuu.BeeSwarmPlugin.STORAGE_PATH;
-
 @UtilityClass
 public class Utils {
 
@@ -99,7 +97,7 @@ public class Utils {
     }
 
     public String getPngStorageUrl(String path) {
-        return STORAGE_PATH + path + ".png";
+        return "https://storage.c7x.dev/matswuuu/beeswarm/textures/" + path + ".png";
     }
 
 }

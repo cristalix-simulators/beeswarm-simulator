@@ -1,7 +1,7 @@
 item:
   base:
     egg:
-      class: org.matswuuu.item.base.egg.Egg
+      class: dev.matswuuu.beeswarm.item.base.egg.Egg
       list:
         - name: basic_egg
           localizedName: beeswarm.item.egg.basic.localizedname

@@ -2,9 +2,9 @@ package dev.matswuuu.beeswarm.entity.mob.enemy.area.field;
 
 import dev.matswuuu.beeswarm.event.entity.EntityCollisionChangeEvent;
 import dev.matswuuu.beeswarm.event.entity.EntitySpawnEvent;
-import dev.matswuuu.sprukkit.event.EventManager;
-import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
-import dev.matswuuu.sprukkit.module.Manager;
+import dev.matswuuu.sprukkit.mod.event.EventManager;
+import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.mod.module.Manager;
 import lombok.val;
 import ru.cristalix.enginex.util.math.V3;
 

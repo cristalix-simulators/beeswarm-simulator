@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.event.world;
 
-import dev.matswuuu.sprukkit.event.AbstractEvent;
+import dev.matswuuu.sprukkit.mod.event.AbstractEvent;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;

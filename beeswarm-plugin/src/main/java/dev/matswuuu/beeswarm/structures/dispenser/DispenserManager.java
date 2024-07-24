@@ -32,8 +32,8 @@ public class DispenserManager implements StructureExecutor<Dispenser> {
 
     @PostConstruct
     public void init() {
-        for (var dispenser : dispensers)
-            structureService.createStructure(dispenser);
+//        for (var dispenser : dispensers)
+//            structureService.createStructure(dispenser);
     }
 
     @Override

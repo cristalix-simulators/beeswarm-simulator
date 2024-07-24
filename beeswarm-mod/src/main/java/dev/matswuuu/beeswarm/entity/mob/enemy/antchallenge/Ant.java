@@ -6,7 +6,6 @@ import dev.matswuuu.beeswarm.entity.Moving;
 import dev.matswuuu.beeswarm.entity.mob.enemy.EnemyMob;
 import dev.xdark.clientapi.item.ItemStack;
 import lombok.val;
-import ru.cristalix.enginex.Enginex;
 
 import java.util.UUID;
 

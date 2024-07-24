@@ -7,10 +7,7 @@ import dev.matswuuu.beeswarm.hive.bee.BeeService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.user.mongo.UserDataService;
 import dev.matswuuu.beeswarm.world.BeeSwarmWorldService;
-import dev.matswuuu.event.gameplayer.GamePlayerInitializeEvent;
-import dev.matswuuu.listener.message.MessageHandler;
-import dev.matswuuu.listener.message.MessageListener;
-import dev.matswuuu.modtransfer.AdvancedModTransfer;
+import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerInitializeEvent;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -28,7 +25,7 @@ import java.util.Map;
 @Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class SingleShopManager implements Listener, MessageListener {
+public class SingleShopManager implements Listener {
 
     Map<String, AbstractSingleShop> shops = new HashMap<>();
     BeeSwarmWorldService beeSwarmWorldService;
@@ -39,41 +36,41 @@ public class SingleShopManager implements Listener, MessageListener {
         shops.put(shop.getName(), shop);
     }
 
-    @MessageHandler("bss:sshop_request")
-    public void loadSingleShop(Player player, AdvancedModTransfer data) {
-        var user = userDataService.getUser(player);
-        var name = data.readString();
-        var shop = shops.get(name);
-        if (beeService.countBees(user) < shop.getBeesRequired()) return;
-
-        new UserLoadSingleShopEvent(user, shop).callEvent();
-    }
-
-    @MessageHandler("bss:sshop_urequest")
-    private void updateSingleShop(Player player, AdvancedModTransfer data) {
-        var user = userDataService.getUser(player);
-        var name = data.readString();
-        var shop = shops.get(name);
-        if (beeService.countBees(user) < shop.getBeesRequired()) return;
-
-        new UserUpdateSingleShopEvent(user, shop).callEvent();
-    }
-
-    @MessageHandler("bss:sshop_buy")
-    private void buy(Player player, AdvancedModTransfer data) {
-        var user = userDataService.getUser(player);
-        var name = data.readString();
-        var shop = shops.get(name);
-        var amount = data.readInt();
-
-        log.info("{}({}) bought {}:{}",
-                user.getPlayer().getName(), user.getId(), shop, amount);
-
-        new UserBuySingleItemEvent(user, shop, amount).callEvent();
-    }
+//    @MessageHandler("bss:sshop_request")
+//    public void loadSingleShop(Player player, AdvancedModTransfer data) {
+//        var user = userDataService.getUser(player);
+//        var name = data.readString();
+//        var shop = shops.get(name);
+//        if (beeService.countBees(user) < shop.getBeesRequired()) return;
+//
+//        new UserLoadSingleShopEvent(user, shop).callEvent();
+//    }
+//
+//    @MessageHandler("bss:sshop_urequest")
+//    private void updateSingleShop(Player player, AdvancedModTransfer data) {
+//        var user = userDataService.getUser(player);
+//        var name = data.readString();
+//        var shop = shops.get(name);
+//        if (beeService.countBees(user) < shop.getBeesRequired()) return;
+//
+//        new UserUpdateSingleShopEvent(user, shop).callEvent();
+//    }
+//
+//    @MessageHandler("bss:sshop_buy")
+//    private void buy(Player player, AdvancedModTransfer data) {
+//        var user = userDataService.getUser(player);
+//        var name = data.readString();
+//        var shop = shops.get(name);
+//        var amount = data.readInt();
+//
+//        log.info("{}({}) bought {}:{}",
+//                user.getPlayer().getName(), user.getId(), shop, amount);
+//
+//        new UserBuySingleItemEvent(user, shop, amount).callEvent();
+//    }
 
     @EventHandler
-    public void onUserJoin(GamePlayerInitializeEvent<User> event) {
+    public void onGamePlayerInitialize(GamePlayerInitializeEvent<User> event) {
 //        var outData = new AdvancedModTransfer();
 //
 //        for (var shop : shops.values()) {

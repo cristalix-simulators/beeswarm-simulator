@@ -1,7 +1,0 @@
-command:
-  other:
-    hide:
-      command:
-        name: "hide"
-        description: "string"
-        usageMessage: "/hide"

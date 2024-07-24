@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.token;
 
-import dev.matswuuu.util.boundingbox.AxisAlignedBB;
+import dev.matswuuu.sprukkit.library.util.boundingbox.AxisAlignedBB;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;

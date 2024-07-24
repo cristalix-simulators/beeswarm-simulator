@@ -2,8 +2,8 @@ package dev.matswuuu.beeswarm.hive;
 
 import dev.matswuuu.beeswarm.user.mongo.UserDataService;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
-import dev.matswuuu.game.world.GameWorldService;
-import dev.matswuuu.modtransfer.AdvancedModTransfer;
+import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
+import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -46,9 +46,7 @@ public class HiveManager {
         }
 
         user.setConverting(state);
-        new AdvancedModTransfer()
-                .writeBoolean(state)
-                .send("bss:convert", user);
+        ModTransferManager.get().send("bss:convert", user, state);
     }
 
 }

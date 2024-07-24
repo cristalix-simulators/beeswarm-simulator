@@ -1,5 +1,8 @@
 package dev.matswuuu.beeswarm.particle.field;
 
+import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
+import dev.matswuuu.sprukkit.mod.module.Manager;
 import gg.cristalix.particle.system.Curve;
 import gg.cristalix.particle.system.ParticleData;
 import gg.cristalix.particle.system.ParticleSystem;
@@ -12,16 +15,14 @@ import gg.cristalix.particle.system.zone.CubeParticleZone;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import dev.matswuuu.sprukkit.injection.InitializableManager;
-import dev.matswuuu.sprukkit.utils.AdvancedModTransfer;
 import ru.cristalix.enginex.renderer.contexts.WorldContext;
-import ru.cristalix.enginex.util.V3;
+import ru.cristalix.enginex.util.math.V3;
 
 import java.util.HashMap;
 import java.util.Map;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class FieldBoostManager implements InitializableManager {
+public class FieldBoostManager implements Manager {
 
     Map<String, ParticleSystem> active = new HashMap<>();
     ParticleData particle = ParticleData.builder()
@@ -46,12 +47,12 @@ public class FieldBoostManager implements InitializableManager {
             .build();
 
     @Override
-    public void initialize() {
-        AdvancedModTransfer.registerChannel("bss:field_boost_add", this::add);
-        AdvancedModTransfer.registerChannel("bss:field_boost_rem", this::remove);
+    public void registerChannels(ModTransferManager modTransferManager) {
+        modTransferManager.registerChannel("bss:field_boost_add", this::add);
+        modTransferManager.registerChannel("bss:field_boost_rem", String.class, this::remove);
     }
 
-    private void add(AdvancedModTransfer data) {
+    private void add(AdvancedByteBuf data) {
         val name = data.readString();
         val x1 = data.readDouble() + 1;
         val z1 = data.readDouble() + 1;
@@ -77,11 +78,6 @@ public class FieldBoostManager implements InitializableManager {
     private void remove(String name) {
         val particleSystem = active.get(name);
         WorldContext.remove(particleSystem);
-    }
-
-    private void remove(AdvancedModTransfer data) {
-        val name = data.readString();
-        remove(name);
     }
 
 }

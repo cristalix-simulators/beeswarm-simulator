@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.item;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import dev.matswuuu.initializer.PropertiesReader;
+import dev.matswuuu.sprukkit.bootstarter.initializer.PropertiesReader;
 import lombok.SneakyThrows;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

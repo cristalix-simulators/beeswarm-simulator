@@ -21,8 +21,8 @@ public class BadgeConfiguration {
     List<Badge> badges;
 
     @Bean
-    public Map<String, Badge> badges() {
-        return badges.stream().collect(Collectors.toMap(Badge::getName, v -> v));
+    public List<Badge> badges() {
+        return badges;
     }
 
 }
