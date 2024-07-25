@@ -25,7 +25,7 @@ import java.util.HashMap;
 @Component
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class FestiveGiftManager implements Listener {
+public class PlayerCollectFestiveGiftTokenListener implements Listener {
 
     UserRepository userRepository;
     UserDataService userDataService;

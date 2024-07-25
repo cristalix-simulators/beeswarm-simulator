@@ -17,21 +17,17 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class PlayerUseEggListener implements Listener {
 
-    UserRepository userRepository;
     EggService eggService;
 
     @EventHandler
-    public void onPlayerUseSlotItem(UserUseSlotItemEvent event) {
-        if (!(event.getItem() instanceof Egg egg)) return;
-
+    public void onPlayerUseSlotItem(UserUseSlotItemEvent<Egg> event) {
         var user = event.getGamePlayer();
+        var item = event.getItem();
         var index = event.getIndex();
         var bee = user.getBees().get(index);
 
-        if (bee == null) eggService.hatch(egg, user, index);
-        else eggService.transform(egg, user, index, bee);
-
-        userRepository.changeItemAmount(user, egg, -event.getAmount());
+        if (bee == null) eggService.hatch(item, user, index);
+        else eggService.transform(item, user, index, bee);
     }
 
 }

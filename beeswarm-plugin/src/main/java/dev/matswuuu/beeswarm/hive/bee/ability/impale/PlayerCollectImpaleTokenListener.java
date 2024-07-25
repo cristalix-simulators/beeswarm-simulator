@@ -13,7 +13,7 @@ import org.springframework.stereotype.Component;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class ImpaleManager implements Listener {
+public class PlayerCollectImpaleTokenListener implements Listener {
 
     @EventHandler
     public void onPlayerCollectToken(UserCollectTokenEvent event) {

@@ -10,7 +10,20 @@ public class BoostAbility extends AbstractBoostAbility {
 
     public BoostAbility(String name, String localizedName, String description,
                         AbilityType type, double duration, int max, Map<Stats, Double> buffs) {
-        super(name, localizedName, description, type, duration, max, buffs);
+        super(name,
+                localizedName,
+                I18n.of(jsonObject.get("description").getAsString(),
+                        max, value, (int) duration),
+                type,
+                duration,
+                max,
+                buffs);
+        var value = buffs.values().stream()
+                .map(v -> STR."\{(int) (v * 100)}%")
+                .findFirst()
+                .orElse(null);
+        var description = I18n.of(jsonObject.get("description").getAsString(),
+                max, value, (int) duration);
     }
 
     @Override

@@ -16,7 +16,7 @@ import org.springframework.stereotype.Component;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class GlobManager implements Listener {
+public class PlayerCollectGlobTokenListener implements Listener {
 
     GooManager gooManager;
 

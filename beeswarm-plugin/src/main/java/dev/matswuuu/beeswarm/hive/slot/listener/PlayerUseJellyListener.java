@@ -23,15 +23,13 @@ import java.util.Random;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class PlayerUseJellyListener implements Listener {
 
-    UserRepository userRepository;
     UserService userService;
     EggService eggService;
 
     @EventHandler
-    public void onPlayerUseSlotItem(UserUseSlotItemEvent event) {
-        if (!(event.getItem() instanceof Jelly jelly)) return;
-
+    public void onPlayerUseSlotItem(UserUseSlotItemEvent<Jelly> event) {
         var user = event.getGamePlayer();
+        var item = event.getItem();
         var index = event.getIndex();
         var bee = user.getBees().get(index);
         var amount = event.getAmount();
@@ -46,14 +44,14 @@ public class PlayerUseJellyListener implements Listener {
         var requireGiftedness = data.readBoolean();
 
         forAmount: for (int i = 1; i <= amount; i++) {
-            var chances = jelly.getChances();
+            var chances = item.getChances();
             var random = new Random().nextInt(100);
             for (var e : chances.entrySet()) {
                 var pair = e.getValue();
 
                 if ((pair.getFirst() <= random) && (random <= pair.getSecond())) {
                     var rarity = e.getKey();
-                    var gifted = Math.random() <= jelly.getGiftedChance();
+                    var gifted = Math.random() <= item.getGiftedChance();
 
                     if (!gifted && requireGiftedness) continue;
                     if (requireRarity && (rarity != rarityRequired)) continue;
@@ -65,15 +63,13 @@ public class PlayerUseJellyListener implements Listener {
             }
 
             if (i == amount) {
-                var gifted = Math.random() <= jelly.getGiftedChance();
+                var gifted = Math.random() <= item.getGiftedChance();
                 eggService.transform(Bee.Rarity.RARE, user, index, bee, gifted);
             }
         }
 
         userService.complete(user, QuestRequirement.FEED_TREAT_TO_BEE,
-                Map.of(jelly.getName(), (long) amount));
-
-        userRepository.changeItemAmount(user, jelly, -event.getAmount());
+                Map.of(item.getName(), (long) amount));
     }
 
 }

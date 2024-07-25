@@ -5,7 +5,6 @@ import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.hive.bee.BeeService;
-import dev.matswuuu.beeswarm.item.craftable.usable.boostitem.PlayerUseBoostItemListener;
 import dev.matswuuu.beeswarm.user.UserService;
 import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.utils.Utils;
@@ -21,7 +20,7 @@ import org.springframework.stereotype.Component;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class BombManager implements Listener {
+public class PlayerCollectBombTokenListener implements Listener {
 
     UserService userService;
     FieldService fieldService;

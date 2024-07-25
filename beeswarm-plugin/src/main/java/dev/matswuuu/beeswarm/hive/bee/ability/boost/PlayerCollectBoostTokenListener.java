@@ -2,17 +2,12 @@ package dev.matswuuu.beeswarm.hive.bee.ability.boost;
 
 import dev.matswuuu.beeswarm.event.user.stats.effect.UserEffectStartEvent;
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
-import dev.matswuuu.beeswarm.item.craftable.usable.boostitem.PlayerUseBoostItemListener;
-import lombok.AccessLevel;
-import lombok.RequiredArgsConstructor;
-import lombok.experimental.FieldDefaults;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 @Component
-public class BoostManager implements Listener {
+public class PlayerCollectBoostTokenListener implements Listener {
 
     @EventHandler
     public void onPlayerCollectToken(UserCollectTokenEvent event) {

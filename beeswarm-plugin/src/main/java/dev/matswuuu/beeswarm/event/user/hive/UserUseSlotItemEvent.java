@@ -1,8 +1,10 @@
 package dev.matswuuu.beeswarm.event.user.hive;
 
+import dev.matswuuu.beeswarm.event.user.item.ItemAmountChangeEvent;
 import dev.matswuuu.beeswarm.item.AbstractItem;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerEvent;
+import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericField;
 import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.AdvancedByteBuf;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -11,21 +13,17 @@ import org.bukkit.event.HandlerList;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class UserUseSlotItemEvent extends GamePlayerEvent<User> {
+public class UserUseSlotItemEvent<T extends AbstractItem> extends ItemAmountChangeEvent<T> {
 
     public static final HandlerList handlers = new HandlerList();
 
     int index;
-    AbstractItem item;
-    int amount;
     AdvancedByteBuf data;
 
-    public UserUseSlotItemEvent(User user, int index, AbstractItem item,
-                                int amount, AdvancedByteBuf data) {
-        super(user);
+    public UserUseSlotItemEvent(User user, T item, int amount,
+                                int index, AdvancedByteBuf data) {
+        super(user, item, amount);
         this.index = index;
-        this.item = item;
-        this.amount = amount;
         this.data = data;
     }
 

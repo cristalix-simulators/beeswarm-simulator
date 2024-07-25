@@ -20,7 +20,7 @@ public class MarkUpdaterTask implements Runnable {
     Wada wada;
 
     @Autowired
-    public MarkUpdaterTask(MarkManager markManager, Wada wada) {
+    public MarkUpdaterTask(PlayerCollectMarkTokenListener markManager, Wada wada) {
         this.active = markManager.getActive();
         this.wada = wada;
     }

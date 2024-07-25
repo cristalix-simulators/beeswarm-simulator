@@ -6,7 +6,9 @@ import dev.matswuuu.beeswarm.item.ItemService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.user.mongo.UserDataService;
 import dev.matswuuu.beeswarm.utils.Utils;
+import dev.matswuuu.sprukkit.library.command.annotations.validation.Sender;
 import dev.matswuuu.sprukkit.library.modtransfer.annotations.MessageHandler;
+import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.AdvancedByteBuf;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -21,7 +23,6 @@ import java.util.TreeMap;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class SlotMenuManager {
 
-    UserDataService userDataService;
     ItemService itemService;
     TreeMap<Long, Integer> bondPerLevel;
 
@@ -50,15 +51,14 @@ public class SlotMenuManager {
 //        }
     }
 
-//    @MessageHandler("bss:slot_item_use")
-//    public void useItem(Player player, AdvancedModTransfer data) {
-//        new PlayerStartNextGuideStageEvent(player, 1).callEvent();
-//
-//        var user = userDataService.getUser(player);
-//        var index = data.readInt();
-//        var item = itemService.getItem(data.readString());
-//        var amount = data.readInt();
-//        new UserUseSlotItemEvent(user, index, item, amount, data).callEvent();
-//    }
+    @MessageHandler("bss:slot_item_use")
+    public void useItem(@Sender User user, AdvancedByteBuf data) {
+        new PlayerStartNextGuideStageEvent(user.getPlayer(), 1).callEvent();
+
+        var index = data.readInt();
+        var item = itemService.getItem(data.readString());
+        var amount = data.readInt();
+        new UserUseSlotItemEvent<>(user, item, amount, index, data).callEvent();
+    }
 
 }

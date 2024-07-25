@@ -21,23 +21,19 @@ import java.util.Map;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class PlayerUseTreatListener implements Listener {
 
-    UserRepository userRepository;
     UserService userService;
     BeeService beeService;
 
     @EventHandler
-    public void onPlayerUseSlotItem(UserUseSlotItemEvent event) {
-        if (!(event.getItem() instanceof Treat treat)) return;
-
+    public void onPlayerUseSlotItem(UserUseSlotItemEvent<Treat> event) {
         var user = event.getGamePlayer();
+        var item = event.getItem();
         var bee = user.getBees().get(event.getIndex());
         var amount = event.getAmount();
 
-        beeService.feed(user, bee, treat, amount);
+        beeService.feed(user, bee, item, amount);
         userService.complete(user, QuestRequirement.FEED_TREAT_TO_BEE,
-                Map.of(treat.getName(), (long) amount));
-
-        userRepository.changeItemAmount(user, treat, -amount);
+                Map.of(item.getName(), (long) amount));
     }
 
 }

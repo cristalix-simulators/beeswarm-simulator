@@ -21,7 +21,7 @@ import java.util.ArrayList;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class BeamStormManager implements Listener {
+public class PlayerCollectBeamStormTokenListener implements Listener {
 
     SchedulerService schedulerService;
     UserService userService;

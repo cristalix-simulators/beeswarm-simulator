@@ -21,17 +21,16 @@ public class PlayerUseCertainEggListener implements Listener {
     CertainEggService certainEggService;
 
     @EventHandler
-    public void onPlayerUseSlotItem(UserUseSlotItemEvent event) {
-        if (!(event.getItem() instanceof CertainEgg egg)) return;
-
+    public void onPlayerUseSlotItem(UserUseSlotItemEvent<CertainEgg> event) {
         var user = event.getGamePlayer();
+        var item = event.getItem();
         var index = event.getIndex();
         var bee = user.getBees().get(index);
 
-        if (bee == null) certainEggService.hatch(egg, user, index);
-        else certainEggService.transform(egg, user, index, bee);
+        if (bee == null) certainEggService.hatch(item, user, index);
+        else certainEggService.transform(item, user, index, bee);
 
-        userRepository.changeItemAmount(user, egg, -event.getAmount());
+        userRepository.changeItemAmount(user, item, -event.getAmount());
     }
 
 }
