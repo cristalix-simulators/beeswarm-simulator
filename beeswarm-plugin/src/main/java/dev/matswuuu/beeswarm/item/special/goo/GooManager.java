@@ -6,6 +6,7 @@ import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.Utils;
+import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -24,20 +25,14 @@ public class GooManager implements Listener {
     UserRepository userRepository;
     FieldService fieldService;
 
-    @EventHandler
-    public void onUserActivateUsableItem(UserActivateUsableItemEvent event) {
-        if (!(event.getItem() instanceof Gumdrops gumdrops)) return;
-
-        var user = event.getGamePlayer();
-        useGumdrops(user, gumdrops);
+    @GenericEventHandler
+    public void onUserActivateUsableItem(UserActivateUsableItemEvent<Gumdrops> event) {
+        useGumdrops(event.getGamePlayer(), event.getItem());
     }
 
     @EventHandler
-    public void onRepeatableUsableItemActivates(RepeatableUsableItemActivateEvent event) {
-        if (!(event.getItem() instanceof Gumdrops gumdrops)) return;
-
-        var user = event.getGamePlayer();
-        useGumdrops(user, gumdrops);
+    public void onRepeatableUsableItemActivates(RepeatableUsableItemActivateEvent<Gumdrops> event) {
+        useGumdrops(event.getGamePlayer(), event.getItem());
     }
 
     private void useGumdrops(User user, Gumdrops gumdrops) {
@@ -45,7 +40,7 @@ public class GooManager implements Listener {
     }
 
     public boolean gumdrop(User user, int radius, int amount) {
-        if (fieldService.isOnField(user)) return false;
+        if (fieldService.verifyOnField(user) == null) return false;
 
         var player = user.getPlayer();
         var loc = player.getLocation().clone().subtract(0, 1, 0);

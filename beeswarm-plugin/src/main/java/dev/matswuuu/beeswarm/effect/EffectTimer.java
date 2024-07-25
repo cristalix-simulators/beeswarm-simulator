@@ -1,6 +1,6 @@
-package dev.matswuuu.beeswarm.item.craftable.usable.boostitem;
+package dev.matswuuu.beeswarm.effect;
 
-import dev.matswuuu.beeswarm.event.user.effect.UserEffectEndEvent;
+import dev.matswuuu.beeswarm.event.user.stats.effect.UserEffectEndEvent;
 import dev.matswuuu.beeswarm.user.mongo.UserDataService;
 import dev.matswuuu.sprukkit.library.scheduler.Scheduler;
 import lombok.AccessLevel;
@@ -19,18 +19,12 @@ import java.util.Set;
 public class EffectTimer extends BukkitRunnable {
 
     UserDataService userDataService;
-    BoostItemManager boostItemManager;
 
     @Override
     public void run() {
-        var current = System.currentTimeMillis();
-
         for (var user : userDataService.getOnlineUsers()) {
-            for (var container : Set.copyOf(boostItemManager.getUserEffects(user).values())) {
-                var effect = container.getEffect();
-
-                if (container.getStart() < current - effect.getDuration() * 1_000L)
-                    new UserEffectEndEvent(user, container).callEvent();
+            for (var container : Set.copyOf(user.getActiveEffects().values())) {
+                if (container.isEnded()) new UserEffectEndEvent<>(user, container).callEvent();
             }
         }
     }

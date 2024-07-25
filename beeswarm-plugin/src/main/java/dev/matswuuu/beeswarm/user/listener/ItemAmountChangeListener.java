@@ -1,0 +1,56 @@
+package dev.matswuuu.beeswarm.user.listener;
+
+import dev.matswuuu.beeswarm.event.user.item.ItemAmountChangeEvent;
+import dev.matswuuu.beeswarm.item.InventoryItem;
+import dev.matswuuu.beeswarm.item.ItemService;
+import dev.matswuuu.beeswarm.item.craftable.usable.UsableItem;
+import dev.matswuuu.beeswarm.item.craftable.usable.repeatable.RepeatableUsableItem;
+import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
+import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+
+@Component
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
+public class ItemAmountChangeListener implements Listener {
+
+    ItemService itemService;
+
+    @GenericEventHandler(inheritedEvents = true)
+    public void onItemAmountChange(ItemAmountChangeEvent<?> event) {
+        var user = event.getGamePlayer();
+        var item = event.getItem();
+        var amount = event.getAmount();
+        var items = user.getItems();
+        var contained = items.containsKey(item);
+
+        items.merge(item, amount, Integer::sum);
+        var itemAmount = items.get(item);
+        if (itemAmount <= 0) items.remove(item);
+
+        if (!(item instanceof InventoryItem) || user.getPlayer() == null) return;
+
+        if (itemAmount <= 0)
+            ModTransferManager.get().send("bss:remove_item", user, item.getName());
+        else if (!contained)
+            ModTransferManager.get().send("bss:add_item", user,
+                    item.getName(),
+                    itemService.getIndex(item),
+                    item.getLocalizedName(),
+                    item.getDescription(),
+                    item.getClass().getSimpleName(),
+                    item instanceof UsableItem,
+                    item instanceof RepeatableUsableItem,
+                    items.get(item)
+            );
+        else
+            ModTransferManager.get().send("bss:update_item", user, itemAmount);
+    }
+
+}

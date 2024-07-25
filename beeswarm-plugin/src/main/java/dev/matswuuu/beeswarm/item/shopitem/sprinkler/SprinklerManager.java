@@ -7,6 +7,7 @@ import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerQuitEvent;
+import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -113,15 +114,9 @@ public class SprinklerManager implements Listener {
         map.remove(uuid);
     }
 
-    @EventHandler
-    public void onUserEquipsShopItem(UserEquipShopItemEvent event) {
-        var item = event.getItem();
-        if (!(item instanceof Sprinkler sprinkler)) return;
-
-        var user = event.getGamePlayer();
-
-        removeAll(sprinkler, user);
-        user.getEquipment().put(Equipment.SPRINKLER, sprinkler);
+    @GenericEventHandler
+    public void onUserEquipsShopItem(UserEquipShopItemEvent<Sprinkler> event) {
+        removeAll(event.getItem(), event.getGamePlayer());
     }
 
     @EventHandler
@@ -133,8 +128,7 @@ public class SprinklerManager implements Listener {
 
     @EventHandler
     public void onPlayerArmorStandManipulate(PlayerArmorStandManipulateEvent event) {
-        var player = event.getPlayer();
-        if (player.getGameMode() != GameMode.CREATIVE) event.setCancelled(true);
+        event.setCancelled(event.getPlayer().getGameMode() != GameMode.CREATIVE);
     }
 
 }

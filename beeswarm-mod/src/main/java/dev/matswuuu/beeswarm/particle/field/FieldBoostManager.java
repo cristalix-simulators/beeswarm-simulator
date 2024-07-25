@@ -1,5 +1,7 @@
 package dev.matswuuu.beeswarm.particle.field;
 
+import dev.matswuuu.beeswarm.event.world.WorldChangeEvent;
+import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.module.Manager;
@@ -11,6 +13,7 @@ import gg.cristalix.particle.system.texture.RandomTexture;
 import gg.cristalix.particle.system.values.RandomDoubleValue;
 import gg.cristalix.particle.system.values.StableDoubleValue;
 import gg.cristalix.particle.system.values.StableIntValue;
+import gg.cristalix.particle.system.zone.CircleParticleZone;
 import gg.cristalix.particle.system.zone.CubeParticleZone;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
@@ -24,7 +27,7 @@ import java.util.Map;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class FieldBoostManager implements Manager {
 
-    Map<String, ParticleSystem> active = new HashMap<>();
+    Map<String, Map<String, ParticleSystem>> active = new HashMap<>();
     ParticleData particle = ParticleData.builder()
             .size(new StableDoubleValue(0.1))
             .velocityY(new StableDoubleValue(0.005))
@@ -47,37 +50,44 @@ public class FieldBoostManager implements Manager {
             .build();
 
     @Override
+    public void registerEvents(EventManager eventManager) {
+        eventManager.registerEventHandler(WorldChangeEvent.class, event -> {
+            for (val particleSystem : active.get(event.getFrom()).values())
+                particleSystem.setEnabled(false);
+
+            for (val particleSystem : active.get(event.getTo()).values())
+                particleSystem.setEnabled(true);
+        });
+    }
+
+    @Override
     public void registerChannels(ModTransferManager modTransferManager) {
         modTransferManager.registerChannel("bss:field_boost_add", this::add);
         modTransferManager.registerChannel("bss:field_boost_rem", String.class, this::remove);
     }
 
     private void add(AdvancedByteBuf data) {
-        val name = data.readString();
-        val x1 = data.readDouble() + 1;
-        val z1 = data.readDouble() + 1;
-        val x2 = data.readDouble();
-        val z2 = data.readDouble();
-        val y = data.readDouble() + 1.1;
-
-        val x = Math.abs(x1 - x2);
-        val z = Math.abs(z1 - z2);
-
-        val zone = new CubeParticleZone(new V3(x, 1, z));
-        val mid = new V3((x1 + x2) / 2, y, (z1 + z2) / 2);
-        val amount = (int) (x * z / 2);
+        val world = data.readString();
+        val fieldName = data.readString();
+        val radius = data.readDouble() + 1;
+        val zone = new CircleParticleZone(radius);
+        val x = data.readInt();
+        val y = data.readInt();
+        val z = data.readInt();
+        val count = (int) (radius * Math.PI);
 
         val particleSystem = new ParticleSystem();
-        particleSystem.spawnParticleRepeat(particle, zone, mid, amount, 20);
+        particleSystem.spawnParticleRepeat(particle, zone, new V3(x, y, z), count, 20);
         WorldContext.add(particleSystem);
 
-        if (active.containsKey(name)) remove(name);
-        active.put(name, particleSystem);
+        val map = active.compute(world, (k, v) -> v == null ? new HashMap<>() : v);
+        remove(fieldName);
+        map.put(fieldName, particleSystem);
     }
 
-    private void remove(String name) {
-        val particleSystem = active.get(name);
-        WorldContext.remove(particleSystem);
+    private void remove(String fieldName) {
+        for (val v : active.values())
+            if (v.containsKey(fieldName)) WorldContext.remove(v.remove(fieldName));
     }
 
 }

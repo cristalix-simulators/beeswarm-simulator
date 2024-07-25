@@ -22,7 +22,7 @@ public class DiceItem extends FieldBoostItem implements UsableItem {
                 localizedName,
                 I18n.of(description, (int) (percent * 100) + "%"),
                 cost,
-                "dice_boost",
+                "dice-boost",
                 duration,
                 1,
                 percent

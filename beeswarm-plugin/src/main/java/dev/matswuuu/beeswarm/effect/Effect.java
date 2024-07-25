@@ -6,7 +6,7 @@ import java.util.Map;
 
 public interface Effect {
 
-    String getEffectName();
+    String getEffectId();
 
     Map<Stats, Double> getBuffs();
 

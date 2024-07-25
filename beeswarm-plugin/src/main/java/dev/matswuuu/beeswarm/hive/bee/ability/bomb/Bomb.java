@@ -26,4 +26,9 @@ public class Bomb extends AbstractBoostAbility {
         this.color = color;
     }
 
+    @Override
+    public String getEffectId() {
+        return name;
+    }
+
 }

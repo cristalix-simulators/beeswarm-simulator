@@ -22,14 +22,4 @@ public abstract class AbstractBoostAbility extends AbstractAbility implements Ef
         this.max = max;
     }
 
-    @Override
-    public String getEffectName() {
-        return name;
-    }
-
-    @Override
-    public double getDuration() {
-        return duration;
-    }
-
 }

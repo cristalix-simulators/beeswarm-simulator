@@ -116,7 +116,7 @@ public class UserService {
             return;
         }
 
-        var fieldBoostPercent = field.getBoostPercent().get(user.getId());
+        var fieldBoostPercent = field.getActiveBoosts().get(user.getId());
         var percent = fieldBoostPercent == null ? 1 :
                 fieldBoostPercent.values().stream().mapToDouble(Double::doubleValue).sum() + 1;
 

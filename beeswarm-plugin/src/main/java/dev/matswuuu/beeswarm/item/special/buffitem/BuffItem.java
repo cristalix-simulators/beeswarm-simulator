@@ -15,7 +15,6 @@ import java.util.Map;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class BuffItem extends AbstractItem implements UsableItem, Effect {
 
-    String effectName;
     Map<Stats, Double> buffs;
     double duration;
     int max = 1;
@@ -25,9 +24,13 @@ public class BuffItem extends AbstractItem implements UsableItem, Effect {
         super(name,
                 localizedName,
                 I18n.of(description, buffs.values().stream().map(v -> STR."\{v * 100}%").toList()));
-        this.effectName = name;
         this.buffs = buffs;
         this.duration = duration;
+    }
+
+    @Override
+    public String getEffectId() {
+        return name;
     }
 
 }

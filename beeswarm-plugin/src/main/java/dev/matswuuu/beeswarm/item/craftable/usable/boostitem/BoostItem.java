@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.item.craftable.usable.boostitem;
 
 import dev.matswuuu.beeswarm.effect.Effect;
-import dev.matswuuu.beeswarm.item.craftable.usable.DurationalItem;
+import dev.matswuuu.beeswarm.item.craftable.usable.TemporalItem;
 import dev.matswuuu.beeswarm.item.craftable.usable.UsableItem;
 import dev.matswuuu.beeswarm.user.data.Stats;
 import lombok.AccessLevel;
@@ -10,11 +10,10 @@ import lombok.experimental.FieldDefaults;
 
 import java.util.Map;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class BoostItem extends DurationalItem implements Effect, UsableItem {
+public class BoostItem extends TemporalItem implements Effect, UsableItem {
 
     Map<Stats, Double> buffs;
     Set<String> stop;
@@ -28,7 +27,7 @@ public class BoostItem extends DurationalItem implements Effect, UsableItem {
     }
 
     @Override
-    public String getEffectName() {
+    public String getEffectId() {
         return name;
     }
 

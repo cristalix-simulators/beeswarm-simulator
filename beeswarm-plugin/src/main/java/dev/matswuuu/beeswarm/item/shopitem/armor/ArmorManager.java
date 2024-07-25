@@ -6,6 +6,7 @@ import dev.matswuuu.beeswarm.event.user.passiveability.UserRemovePassiveAbilityE
 import dev.matswuuu.beeswarm.item.shopitem.AbstractShopItem;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -15,34 +16,27 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 @Service
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class ArmorManager implements Listener {
 
-    UserRepository userRepository;
+    @GenericEventHandler
+    public void onUserEquipShopItem(UserEquipShopItemEvent<ArmorItem> event) {
+            var user = event.getGamePlayer();
+        var item = event.getItem();
+        unequip(item, user);
 
-    @EventHandler
-    public void onUserEquipShopItem(UserEquipShopItemEvent event) {
-        if (!(event.getItem() instanceof ArmorItem armor)) return;
-
-        var user = event.getGamePlayer();
-        unequip(armor, user);
-
-        user.getEquipment().put(armor.getPart(), armor);
-        user.setCapacity(user.getCapacity() + armor.getCapacity());
-        userRepository.changeStats(user, armor.getBuffs(), 1);
+        user.setCapacity(user.getCapacity() + item.getCapacity());
 
         var player = user.getPlayer();
         var equipment = player.getEquipment();
-        var itemStack = armor.getTexture();
-        switch (armor.getPart()) {
+        var itemStack = item.getTexture();
+        switch (item.getPart()) {
             case HAT -> equipment.setHelmet(itemStack);
             case BAG -> equipment.setChestplate(itemStack);
             case BELT -> equipment.setLeggings(itemStack);
             case BOOTS -> equipment.setBoots(itemStack);
         }
 
-        new UserEquipPassiveAbilityEvent(user, armor).callEvent();
+        new UserEquipPassiveAbilityEvent(user, item).callEvent();
     }
 
     private void unequip(AbstractShopItem item, User user) {
@@ -54,8 +48,6 @@ public class ArmorManager implements Listener {
         if (armor.equals(item)) return;
 
         user.setCapacity(user.getCapacity() - armor.getCapacity());
-        userRepository.changeStats(user, armor.getBuffs(), -1);
-
         new UserRemovePassiveAbilityEvent(user, armor).callEvent();
     }
 

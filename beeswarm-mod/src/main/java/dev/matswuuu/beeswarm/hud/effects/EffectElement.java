@@ -19,15 +19,15 @@ import ru.cristalix.enginex.util.math.V3;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class EffectElement extends CarvedRectangle {
 
-    final String name;
+    final String texture;
 
     int amount;
     long start;
     long end;
 
-    public EffectElement(String name, String texture, int amount, long start, long end) {
+    public EffectElement(String texture, int amount, long start, long end) {
         super(2, 0);
-        this.name = name;
+        this.texture = texture;
         this.amount = amount;
         this.start = start;
         this.end = end;

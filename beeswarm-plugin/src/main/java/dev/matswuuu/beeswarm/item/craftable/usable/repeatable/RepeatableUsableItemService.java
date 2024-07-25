@@ -29,7 +29,7 @@ import java.util.UUID;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class RepeatableUsableItemService implements Listener {
 
-    Map<UUID, RepeatableUsableItem> active = new HashMap<>();
+    Map<UUID, AbstractItem> active = new HashMap<>();
     SchedulerService schedulerService;
     ItemService itemService;
 

@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.utils;
 import lombok.Getter;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 
@@ -22,7 +23,9 @@ public class IndexedHashMap<K, V> extends HashMap<K, V> {
 
     @Override
     public V put(K key, V value) {
+        keyList.remove(key);
         keyList.add(key);
+        valueList.remove(value);
         valueList.add(value);
         return super.put(key, value);
     }

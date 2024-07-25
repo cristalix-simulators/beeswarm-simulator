@@ -187,21 +187,21 @@ public class SproutManager {
     }
 
     @EventHandler
-    public void onUserActivateUsableItem(UserActivateUsableItemEvent event) {
-        if (!(event.getItem() instanceof MagicBean magicBean)) return;
-
-        var user = event.getGamePlayer();
-        if (fieldService.isOnField(user)) return;
-
-        var time = user.getPlayer().getWorld().getTime();
-        var day = (time < 12_300) || (time > 23_850);
-        var sproutName = magicBean.getSprouts().get();
-        if (sproutName.equals("commonsprout") && !day) sproutName = "moonsprout";
-
-        var field = fieldService.getField(user);
-        spawnSprout(user, field, sproutName);
-
-        userRepository.changeItemAmount(user, magicBean, -1);
+    public void onUserActivateUsableItem(UserActivateUsableItemEvent<MagicBean> event) {
+//        if (!(event.getItem() instanceof MagicBean magicBean)) return;
+//
+//        var user = event.getGamePlayer();
+//        if (fieldService.verifyOnField(user)) return;
+//
+//        var time = user.getPlayer().getWorld().getTime();
+//        var day = (time < 12_300) || (time > 23_850);
+//        var sproutName = magicBean.getSprouts().get();
+//        if (sproutName.equals("commonsprout") && !day) sproutName = "moonsprout";
+//
+//        var field = fieldService.getField(user);
+//        spawnSprout(user, field, sproutName);
+//
+//        userRepository.changeItemAmount(user, magicBean, -1);
     }
 
     @EventHandler

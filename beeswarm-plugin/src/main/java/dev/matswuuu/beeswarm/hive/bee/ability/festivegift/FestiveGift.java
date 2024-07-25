@@ -22,4 +22,9 @@ public class FestiveGift extends AbstractBoostAbility {
         this.items = items;
     }
 
+    @Override
+    public String getEffectId() {
+        return name;
+    }
+
 }

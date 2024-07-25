@@ -19,7 +19,7 @@ public class Glitter extends FieldBoostItem implements UsableItem {
                 localizedName,
                 I18n.of(description, (int) (percent * 100) + "%"),
                 cost,
-                "glitter_boost",
+                "glitter-boost",
                 duration,
                 1,
                 percent

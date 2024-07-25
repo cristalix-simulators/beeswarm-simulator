@@ -17,24 +17,24 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class RepeatableItemTask implements Runnable {
 
-    Map<UUID, RepeatableUsableItem> active;
+    Map<UUID, AbstractItem> active;
 
     @Override
     public void run() {
         var iterator = active.entrySet().iterator();
 
         while (iterator.hasNext()) {
-            var e = iterator.next();
-            var item = e.getValue();
-            var player = Bukkit.getPlayer(e.getKey());
+            var entry = iterator.next();
+            var item = entry.getValue();
+            var player = Bukkit.getPlayer(entry.getKey());
             User user = player.getBungeePlayer();
 
-            if (!user.getItems().containsKey((AbstractItem) item)) {
+            if (!user.getItems().containsKey(item)) {
                 iterator.remove();
                 return;
             }
 
-            new RepeatableUsableItemActivateEvent(user, item, 1).callEvent();
+            new RepeatableUsableItemActivateEvent<>(user, item, 1).callEvent();
         }
     }
 

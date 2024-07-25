@@ -13,5 +13,10 @@ public class BoostAbility extends AbstractBoostAbility {
         super(name, localizedName, description, type, duration, max, buffs);
     }
 
+    @Override
+    public String getEffectId() {
+        return name;
+    }
+
 }
 

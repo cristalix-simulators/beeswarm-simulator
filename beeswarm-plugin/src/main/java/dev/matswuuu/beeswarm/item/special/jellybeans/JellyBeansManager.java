@@ -1,17 +1,20 @@
 package dev.matswuuu.beeswarm.item.special.jellybeans;
 
 import dev.matswuuu.beeswarm.event.user.item.usable.UserActivateUsableItemEvent;
+import dev.matswuuu.beeswarm.event.user.stats.effect.UserEffectStartEvent;
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.field.FieldService;
-import dev.matswuuu.beeswarm.item.craftable.usable.boostitem.BoostItemManager;
+import dev.matswuuu.beeswarm.item.craftable.usable.boostitem.PlayerUseBoostItemListener;
 import dev.matswuuu.beeswarm.token.TokenService;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.mongo.UserDataService;
+import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import org.bukkit.Bukkit;
+import org.bukkit.Effect;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,27 +28,24 @@ import java.util.*;
 public class JellyBeansManager implements Listener {
 
     UserDataService userDataService;
-    UserRepository userRepository;
     FieldService fieldService;
     TokenService tokenService;
-    BoostItemManager boostItemManager;
 
     @NonFinal
     Bean bonusBean;
 
-    @EventHandler
-    public void onUserActivateUsableItem(UserActivateUsableItemEvent event) {
-        if (!(event.getItem() instanceof JellyBeans jellyBeans)) return;
-
-        if (bonusBean == null) bonusBean = jellyBeans.getSharingBonusBean();
+    @GenericEventHandler
+    public void onUserActivateUsableItem(UserActivateUsableItemEvent<JellyBeans> event) {
+        var item = event.getItem();
+        if (bonusBean == null) bonusBean = item.getSharingBonusBean();
 
         var user = event.getGamePlayer();
-        if (fieldService.isOnField(user)) return;
+        if (fieldService.verifyOnField(user) == null) return;
 
         var field = fieldService.getField(user);
 
-        var amount = jellyBeans.getAmount();
-        var beans = new ArrayList<>(jellyBeans.getBeans());
+        var amount = item.getAmount();
+        var beans = new ArrayList<>(item.getBeans());
         Collections.shuffle(beans);
 
         for (int i = 0; i < amount; i++) {
@@ -55,8 +55,6 @@ public class JellyBeansManager implements Listener {
 
             tokenService.add(beanEffect, null, loc);
         }
-
-        userRepository.changeItemAmount(user, jellyBeans, -1);
     }
 
     @EventHandler
@@ -70,10 +68,10 @@ public class JellyBeansManager implements Listener {
         var ownerPlayer = Bukkit.getPlayer(ownerUuid);
         if (ownerPlayer.isOnline() && !ownerPlayer.equals(player)) {
             var ownerUser = userDataService.getUser(ownerUuid);
-            boostItemManager.execute(ownerUser, new BeanEffect(bonusBean, null));
+            new UserEffectStartEvent(ownerUser, new BeanEffect(bonusBean, null)).callEvent();
         }
 
-        boostItemManager.execute(user, beanEffect);
+        new UserEffectStartEvent(user, beanEffect).callEvent();
     }
 
 }

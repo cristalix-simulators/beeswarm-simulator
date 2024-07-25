@@ -1,7 +1,8 @@
 package dev.matswuuu.beeswarm.hive.bee.ability.boost;
 
+import dev.matswuuu.beeswarm.event.user.stats.effect.UserEffectStartEvent;
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
-import dev.matswuuu.beeswarm.item.craftable.usable.boostitem.BoostItemManager;
+import dev.matswuuu.beeswarm.item.craftable.usable.boostitem.PlayerUseBoostItemListener;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -11,18 +12,14 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 @Component
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class BoostManager implements Listener {
-
-    BoostItemManager boostItemManager;
 
     @EventHandler
     public void onPlayerCollectToken(UserCollectTokenEvent event) {
         if (!(event.getToken() instanceof BoostAbility boostAbility)) return;
 
         var user = event.getGamePlayer();
-        boostItemManager.execute(user, boostAbility);
+        new UserEffectStartEvent(user, boostAbility).callEvent();
     }
 
 //    public BoostAbility deserialize(JsonElement json, Type type,

@@ -15,17 +15,28 @@ import java.util.concurrent.TimeUnit;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class BeanEffect extends PublicToken implements Effect {
 
-    String effectName;
     Map<Stats, Double> buffs;
-    double duration = 30;
-    int max = 1;
     UUID ownerUuid;
 
     public BeanEffect(Bean bean, UUID ownerUuid) {
         super(bean.getName(), 5, TimeUnit.SECONDS);
         this.buffs = bean.getBuffs();
-        this.effectName = name;
         this.ownerUuid = ownerUuid;
+    }
+
+    @Override
+    public String getEffectId() {
+        return name;
+    }
+
+    @Override
+    public double getDuration() {
+        return 30;
+    }
+
+    @Override
+    public int getMax() {
+        return 1;
     }
 
 }

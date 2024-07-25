@@ -7,6 +7,7 @@ import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -28,15 +29,10 @@ public class CloudManager implements Listener {
     FieldService fieldService;
     Map<UUID, Boolean> clouds = new HashMap<>();
 
-    @EventHandler
-    public void onUserActivateUsableItem(UserActivateUsableItemEvent event) {
-        if (!(event.getItem() instanceof CloudVial cloudVial)) return;
-
+    @GenericEventHandler
+    public void onUserActivateUsableItem(UserActivateUsableItemEvent<CloudVial> event) {
         var user = event.getGamePlayer();
-        var field = fieldService.getField(user);
-
-        spawnCloud(user, field);
-        userRepository.changeItemAmount(user, cloudVial, -1);
+        spawnCloud(user, fieldService.getField(user));
     }
 
     @EventHandler

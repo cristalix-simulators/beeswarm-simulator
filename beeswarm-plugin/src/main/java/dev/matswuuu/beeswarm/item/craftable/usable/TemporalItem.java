@@ -9,12 +9,12 @@ import java.util.Map;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public abstract class DurationalItem extends CraftableItem {
+public abstract class TemporalItem extends CraftableItem {
 
     double duration;
 
-    public DurationalItem(String name, String localizedName, String description,
-                          Map<String, Integer> cost, double duration) {
+    public TemporalItem(String name, String localizedName, String description,
+                        Map<String, Integer> cost, double duration) {
         super(name, localizedName, description, cost);
         this.duration = duration;
     }

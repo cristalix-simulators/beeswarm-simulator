@@ -41,7 +41,6 @@ public class ItemService {
     public <T> List<T> sortItems(List<T> sortItems) {
         var comparator = Comparator.comparing(o -> getIndex((AbstractItem) o));
         sortItems.sort(comparator);
-
         return sortItems;
     }
 

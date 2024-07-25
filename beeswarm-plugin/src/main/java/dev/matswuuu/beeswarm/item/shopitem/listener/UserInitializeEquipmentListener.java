@@ -14,7 +14,7 @@ public class UserInitializeEquipmentListener implements Listener {
     public void onGamePlayerInitialize(GamePlayerInitializeEvent<User> event) {
         var user = event.getGamePlayer();
         for (var item : user.getEquipment().values())
-            new UserEquipShopItemEvent(user, item).callEvent();
+            new UserEquipShopItemEvent<>(user, item).callEvent();
     }
 
 }

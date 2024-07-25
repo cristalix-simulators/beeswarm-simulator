@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm;
 
 import dev.matswuuu.beeswarm.bytebuf.handlers.entity.*;
-import dev.matswuuu.beeswarm.bytebuf.handlers.hud.EffectElementReader;
 import dev.matswuuu.beeswarm.bytebuf.handlers.hud.PassiveAbilityReader;
 import dev.matswuuu.beeswarm.bytebuf.handlers.inventory.InventoryItemReader;
 import dev.matswuuu.beeswarm.bytebuf.handlers.menu.AmuletConfirmationScreenReader;
@@ -76,7 +75,6 @@ public class BeeSwarmMod extends AbstractSprukkitMod {
                 new FireflyReader(),
                 new LawnmowerReader(),
                 new TokenReader(),
-                new EffectElementReader(),
                 new PassiveAbilityReader(),
                 new InventoryItemReader(),
                 new AmuletConfirmationScreenReader(),

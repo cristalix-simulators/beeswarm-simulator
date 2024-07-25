@@ -15,7 +15,7 @@ import java.util.*;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class Field {
 
-    Map<UUID, Map<String, Double>> boostPercent = new HashMap<>();
+    Map<UUID, Map<String, Double>> activeBoosts = new HashMap<>();
     String name;
     String localizedName;
     FieldColor fieldColor;

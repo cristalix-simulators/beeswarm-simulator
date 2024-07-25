@@ -1,10 +1,11 @@
 package dev.matswuuu.beeswarm.hive.bee.ability.bomb;
 
+import dev.matswuuu.beeswarm.event.user.stats.effect.UserEffectStartEvent;
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.hive.bee.BeeService;
-import dev.matswuuu.beeswarm.item.craftable.usable.boostitem.BoostItemManager;
+import dev.matswuuu.beeswarm.item.craftable.usable.boostitem.PlayerUseBoostItemListener;
 import dev.matswuuu.beeswarm.user.UserService;
 import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.utils.Utils;
@@ -25,7 +26,6 @@ public class BombManager implements Listener {
     UserService userService;
     FieldService fieldService;
     BeeService beeService;
-    BoostItemManager boostItemManager;
 
     @EventHandler
     public void onPlayerCollectToken(UserCollectTokenEvent event) {
@@ -55,7 +55,7 @@ public class BombManager implements Listener {
                 userService.collectPollen(user, fb, collected);
         }
 
-        boostItemManager.execute(user, bomb);
+        new UserEffectStartEvent(user, bomb).callEvent();
     }
 
 }

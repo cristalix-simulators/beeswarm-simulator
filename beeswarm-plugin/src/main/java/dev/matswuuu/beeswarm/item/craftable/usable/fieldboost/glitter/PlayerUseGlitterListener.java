@@ -6,6 +6,7 @@ import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.item.craftable.usable.fieldboost.FieldEffectManager;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
+import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -19,31 +20,24 @@ import java.util.List;
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class GlitterManager implements Listener {
+public class PlayerUseGlitterListener implements Listener {
 
-    UserRepository userRepository;
     FieldService fieldService;
     FieldEffectManager fieldEffectManager;
 
-    @EventHandler
-    public void onPlayerActivateUsableItem(UserActivateUsableItemEvent event) {
-        if (!(event.getItem() instanceof Glitter glitter)) return;
-
+    @GenericEventHandler
+    public void onPlayerActivateUsableItem(UserActivateUsableItemEvent<Glitter> event) {
         var user = event.getGamePlayer();
 
-        var field = fieldService.getField(user);
-        if (field == null) {
-            MessageUtil.sendMessage(user, "beeswarm.field.notification");
-            return;
-        }
+        var field = fieldService.verifyOnField(user);
+        if (field == null) return;
 
         if (field.getFieldColor() == Field.FieldColor.INFINITY) {
             MessageUtil.sendMessage(user, "beeswarm.field.notification1");
             return;
         }
 
-        fieldEffectManager.execute(user, List.of(field), glitter);
-        userRepository.changeItemAmount(user, glitter, -1);
+        fieldEffectManager.execute(user, List.of(field), event.getItem());
     }
 
 }

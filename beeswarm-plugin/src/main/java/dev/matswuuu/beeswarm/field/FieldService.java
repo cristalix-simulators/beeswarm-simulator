@@ -122,14 +122,12 @@ public class FieldService implements Listener {
         return fieldList.get(random.nextInt(fieldList.size()));
     }
 
-    public boolean isOnField(User user) {
+    public Field verifyOnField(User user) {
         var field = getField(user);
-        if (field == null) {
+        if (field == null)
             MessageUtil.sendMessage(user, "beeswarm.field.notification");
-            return true;
-        }
 
-        return false;
+        return field;
     }
 
 }

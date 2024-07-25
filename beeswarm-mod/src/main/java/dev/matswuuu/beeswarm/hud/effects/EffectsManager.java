@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.hud.effects;
 
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
@@ -12,6 +13,7 @@ import ru.cristalix.enginex.util.LayoutPriority;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.math.V3;
 
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -22,12 +24,11 @@ public class EffectsManager implements Manager {
 
     @NonFinal
     GridLayout layout;
-// todo: do
+
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
-        modTransferManager.registerChannel("bss:add_effect", EffectElement.class, this::add);
-//        modTransferManager.registerChannel("bss:add_effects", this::addEffects);
-        modTransferManager.registerChannel("bss:remove_effect", String.class, this::remove);
+        modTransferManager.registerChannel("bss:add_effect", this::add);
+        modTransferManager.registerCollectionChannel("bss:remove_effect", String.class, this::remove);
     }
 
     @Override
@@ -40,16 +41,26 @@ public class EffectsManager implements Manager {
         Overlay.add(layout);
     }
 
-    private void add(EffectElement effectElement) {
+    private void add(AdvancedByteBuf data) {
         if (!layout.isEnabled()) layout.setEnabled(true);
 
-        effects.put(effectElement.getName(), effectElement);
+        val j = data.readInt();
+        for (int i = 0; i < j; i++) {
+            val textures = data.readStringList();
+            val amount = data.readInt();
+            val start = data.readLong();
+            val end = data.readLong();
+            for (val texture : textures)
+                effects.put(texture, new EffectElement(texture, amount, start, end));
+        }
     }
 
-    private void remove(String name) {
-        val effectElement = effects.remove(name);
-        if (effectElement != null)
-            layout.removeChild(effectElement).setEnabled(!layout.getChilds().isEmpty());
+    private void remove(Collection<String> textures) {
+        for (val texture : textures) {
+            val effectElement = effects.remove(texture);
+            if (effectElement != null)
+                layout.removeChild(effectElement).setEnabled(!layout.getChilds().isEmpty());
+        }
     }
 
 }
