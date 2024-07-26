@@ -3,11 +3,12 @@ package dev.matswuuu.beeswarm.invoice.booster;
 import dev.matswuuu.beeswarm.event.user.invoice.UserDonateEvent;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.beeswarm.user.mongo.UserDataService;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.beeswarm.utils.Pair;
+import dev.matswuuu.beeswarm.utils.UserUtil;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerInitializeEvent;
+import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -20,6 +21,7 @@ import ru.cristalix.core.invoice.TransactionCategory;
 import ru.cristalix.wada.Wada;
 import ru.cristalix.wada.util.Color;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -30,8 +32,8 @@ import java.util.concurrent.TimeUnit;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class BoosterService implements Listener {
 
+    GamePlayerService gamePlayerService;
     UserRepository userRepository;
-    UserDataService userDataService;
     Map<String, BoosterData> boosters;
     Wada wada;
 
@@ -81,7 +83,7 @@ public class BoosterService implements Listener {
         boosterData.getActive().put(global ? null : uuid, new Pair<>(booster, uuid));
         boosterData.getQueue().remove(uuid);
 
-        for (var user : userDataService.getOnlineUsers())
+        for (var user : gamePlayerService.getOnlineGamePlayers(User.class))
             userRepository.changeStats(user, boosterData.getBuff(), 1);
     }
 
@@ -89,10 +91,10 @@ public class BoosterService implements Listener {
         boosterData.getActive().remove(uuid);
 
         if (boosterData.isGlobal()) {
-            for (var user : userDataService.getOnlineUsers())
+            for (var user : gamePlayerService.getOnlineGamePlayers(User.class))
                 userRepository.changeStats(user, boosterData.getBuff(), -1);
         } else {
-            userRepository.changeStats(userDataService.getUser(uuid), boosterData.getBuff(), -1);
+            userRepository.changeStats(UserUtil.getUser(uuid), boosterData.getBuff(), -1);
         }
     }
 
@@ -110,7 +112,7 @@ public class BoosterService implements Listener {
             var pair = boosterData.getActive().get(null);
             if (pair == null) continue;
 
-            User ownerUser = userDataService.getUser(pair.getSecond());
+            User ownerUser = UserUtil.getUser(pair.getSecond());
             if (ownerUser.equals(user)) continue;
 
             thx(ownerUser, "beeswarm.boost.thx1");

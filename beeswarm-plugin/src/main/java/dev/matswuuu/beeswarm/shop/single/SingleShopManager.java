@@ -1,19 +1,14 @@
 package dev.matswuuu.beeswarm.shop.single;
 
-import dev.matswuuu.beeswarm.event.user.shop.single.UserBuySingleItemEvent;
-import dev.matswuuu.beeswarm.event.user.shop.single.UserLoadSingleShopEvent;
-import dev.matswuuu.beeswarm.event.user.shop.single.UserUpdateSingleShopEvent;
 import dev.matswuuu.beeswarm.hive.bee.BeeService;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.beeswarm.user.mongo.UserDataService;
 import dev.matswuuu.beeswarm.world.BeeSwarmWorldService;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerInitializeEvent;
+import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
-import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -29,7 +24,6 @@ public class SingleShopManager implements Listener {
 
     Map<String, AbstractSingleShop> shops = new HashMap<>();
     BeeSwarmWorldService beeSwarmWorldService;
-    UserDataService userDataService;
     BeeService beeService;
 
     public void addShop(AbstractSingleShop shop) {
@@ -69,7 +63,7 @@ public class SingleShopManager implements Listener {
 //        new UserBuySingleItemEvent(user, shop, amount).callEvent();
 //    }
 
-    @EventHandler
+    @GenericEventHandler
     public void onGamePlayerInitialize(GamePlayerInitializeEvent<User> event) {
 //        var outData = new AdvancedModTransfer();
 //

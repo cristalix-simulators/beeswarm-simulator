@@ -5,7 +5,7 @@ import dev.matswuuu.beeswarm.field.FlowerBlock;
 import dev.matswuuu.beeswarm.user.UserService;
 import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.beeswarm.user.mongo.UserDataService;
+import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
 import dev.matswuuu.sprukkit.library.scheduler.Scheduler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -19,14 +19,14 @@ import java.util.Random;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class BeeGatherTask implements Runnable {
 
-    UserDataService userDataService;
+    GamePlayerService gamePlayerService;
     UserService userService;
     FieldService fieldService;
 
     @Override
     public void run() {
         var random = new Random();
-        for (var user : userDataService.getOnlineUsers()) {
+        for (var user : gamePlayerService.getOnlineGamePlayers(User.class)) {
             var field = fieldService.getField(user);
             if (field == null || !user.getTargetMobs().isEmpty()) continue;
 

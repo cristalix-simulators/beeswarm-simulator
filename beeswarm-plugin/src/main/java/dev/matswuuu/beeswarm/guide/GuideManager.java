@@ -2,8 +2,9 @@ package dev.matswuuu.beeswarm.guide;
 
 import dev.matswuuu.beeswarm.event.user.guide.PlayerStartNextGuideStageEvent;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.beeswarm.user.mongo.UserDataService;
+import dev.matswuuu.beeswarm.utils.UserUtil;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerInitializeEvent;
+import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -20,13 +21,12 @@ import java.util.List;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class GuideManager implements Listener {
 
-    UserDataService userDataService;
     List<GuideNPC> guideNPCS;
 
     @EventHandler
     public void onUserStartNextGuideStage(PlayerStartNextGuideStageEvent event) {
         var player = event.getPlayer();
-        var user = userDataService.getUser(player);
+        var user = UserUtil.getUser(player);
         var index = user.getGuideIndex();
         if (index == -1 || index != event.getIndex()) return;
 
@@ -51,8 +51,8 @@ public class GuideManager implements Listener {
         npc.getNpc().send(player);
     }
 
-    @EventHandler
-    public void onGamePlayerJoin(GamePlayerInitializeEvent<User> event) {
+    @GenericEventHandler
+    public void onGamePlayerInitialize(GamePlayerInitializeEvent<User> event) {
         var user = event.getGamePlayer();
         start(user.getPlayer(), user.getGuideIndex());
     }

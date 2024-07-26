@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.hive;
 
-import dev.matswuuu.beeswarm.user.mongo.UserDataService;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
+import dev.matswuuu.beeswarm.utils.UserUtil;
 import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import jakarta.annotation.PostConstruct;
@@ -21,7 +21,6 @@ import ru.cristalix.wada.util.Color;
 public class HiveManager {
 
     GameWorldService gameWorldService;
-    UserDataService userDataService;
     Wada wada;
 
     @PostConstruct
@@ -37,7 +36,7 @@ public class HiveManager {
     }
 
     private void collisionStateChange(Player player, boolean state) {
-        var user = userDataService.getUser(player);
+        var user = UserUtil.getUser(player);
 
         if (state && user.getPollen() == 0) {
             MessageUtil.sendMessage(user, "beeswarm.instantconverter.notenoughtpollen");

@@ -10,8 +10,8 @@ import ru.cristalix.enginex.util.math.V3;
 public class HotBarManager extends OverlayBindManager {
 
     public HotBarManager(BindManager bindManager) {
-        super(new HorizontalLayout(10), bindManager);
-        layout.setPos(new V3(0, -10)).setOriginAndAlign(Relative.BOTTOM);
+        super(new HorizontalLayout(8), bindManager);
+        layout.setPos(new V3(0, -4)).setOriginAndAlign(Relative.BOTTOM);
     }
 
     @Override

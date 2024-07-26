@@ -5,7 +5,7 @@ import dev.matswuuu.beeswarm.item.AbstractItem;
 import dev.matswuuu.beeswarm.item.ItemService;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.beeswarm.user.mongo.UserDataService;
+import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -27,8 +27,8 @@ import java.util.HashMap;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class PlayerCollectFestiveGiftTokenListener implements Listener {
 
+    GamePlayerService gamePlayerService;
     UserRepository userRepository;
-    UserDataService userDataService;
     ItemService itemService;
 
     @EventHandler
@@ -41,7 +41,7 @@ public class PlayerCollectFestiveGiftTokenListener implements Listener {
         player.sendMessage(component);
 
         var userName = player.getName();
-        var onlineUsers = new ArrayList<>(userDataService.getOnlineUsers());
+        var onlineUsers = new ArrayList<>(gamePlayerService.getOnlineGamePlayers(User.class));
         Collections.shuffle(onlineUsers);
         for (int i = 0; i < festiveGift.getPlayers(); i++) {
             var u = onlineUsers.get(i);

@@ -6,9 +6,8 @@ import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.mob.enemymob.EnemyMobManager;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.beeswarm.user.mongo.UserDataService;
-import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerQuitEvent;
+import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -27,8 +26,8 @@ import java.util.*;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class EventMobManager implements Listener {
 
+    GamePlayerService gamePlayerService;
     UserRepository userRepository;
-    UserDataService userDataService;
     FieldService fieldService;
     EnemyMobManager enemyMobManager;
 
@@ -58,7 +57,7 @@ public class EventMobManager implements Listener {
     public int countMobHealth() {
         var health = 2_000;
 
-        for (var user : userDataService.getOnlineUsers()) {
+        for (var user : gamePlayerService.getOnlineGamePlayers(User.class)) {
             var bees = user.getBees();
 
             var total = 0;
@@ -169,7 +168,7 @@ public class EventMobManager implements Listener {
                 var mob = e.getValue();
                 if (40 >= random.nextInt(100)) updateTargetLocation(mob);
 
-                for (var user : userDataService.getOnlineUsers()) {
+                for (var user : gamePlayerService.getOnlineGamePlayers(User.class)) {
                     var uuid = user.getId();
                     var player = user.getPlayer();
                     var isOnArea = mob.getArea().contains(player.getLocation());

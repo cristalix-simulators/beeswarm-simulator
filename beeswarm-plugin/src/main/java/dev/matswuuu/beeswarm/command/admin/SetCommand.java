@@ -80,6 +80,7 @@ public class SetCommand {
                         @ArgName("target") @Completer(PlayerCompleterHandler.class) @PlayerOnline User user,
                         @ArgName("item") @Completer(ItemCompleter.class) @NotNullValue AbstractItem item,
                         @ArgName("amount") @Range(min = 0) int amount) {
+        userRepository.changeItemAmount(user, item, -user.getItems().get(item));
         userRepository.changeItemAmount(user, item, amount);
         sender.sendMessage(I18n.SUCCESSFUL);
         log.info("{} set item {} for {}", item.getName(), sender.getName(), user.getId());

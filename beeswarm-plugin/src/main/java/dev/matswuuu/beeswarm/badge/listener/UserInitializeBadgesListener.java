@@ -5,6 +5,7 @@ import dev.matswuuu.beeswarm.badge.data.BadgeType;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerInitializeEvent;
+import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -21,7 +22,7 @@ public class UserInitializeBadgesListener implements Listener {
     UserRepository userRepository;
     BadgeService badgeService;
 
-    @EventHandler
+    @GenericEventHandler
     public void onGamePlayerInitialize(GamePlayerInitializeEvent<User> event) {
         var user = event.getGamePlayer();
         for (var badgeData : user.getBadges().values()) {

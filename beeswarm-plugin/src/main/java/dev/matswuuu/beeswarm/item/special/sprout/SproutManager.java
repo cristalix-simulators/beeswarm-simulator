@@ -10,10 +10,11 @@ import dev.matswuuu.beeswarm.item.special.sprout.data.Sprout;
 import dev.matswuuu.beeswarm.item.special.sprout.data.SproutData;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.beeswarm.user.mongo.UserDataService;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerInitializeEvent;
 import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
+import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
+import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -39,8 +40,8 @@ import java.util.stream.Collectors;
 public class SproutManager {
 
     GameWorldService gameWorldService;
+    GamePlayerService gamePlayerService;
     UserRepository userRepository;
-    UserDataService userDataService;
     ItemService itemService;
     FieldService fieldService;
     Map<String, Sprout> sprouts;
@@ -99,7 +100,7 @@ public class SproutManager {
             b.setType(Material.AIR);
 
         var worldText = data.getWorldText();
-        for (var user : userDataService.getOnlineUsers())
+        for (var user : gamePlayerService.getOnlineGamePlayers(User.class))
             worldText.remove(user.getPlayer());
     }
 
@@ -156,13 +157,13 @@ public class SproutManager {
     private void sendWorldText(WorldText worldText) {
         var world = worldText.getLocation().getWorld();
 
-        for (var user : userDataService.getOnlineUsers()) {
+        for (var user : gamePlayerService.getOnlineGamePlayers(User.class)) {
             var player = user.getPlayer();
             if (player.getWorld().equals(world)) worldText.send(player);
         }
     }
 
-    @EventHandler
+    @GenericEventHandler
     public void onGamePlayerInitialize(GamePlayerInitializeEvent<User> event) {
         var user = event.getGamePlayer();
         var player = user.getPlayer();

@@ -36,21 +36,22 @@ public class TopBar extends Container {
         honeyText = new Text()
                 .setShadow(true)
                 .setOriginAndAlign(Relative.CENTER);
-        val honeyRectangle = new CarvedRectangle(2)
+        val honeyRectangle = new CarvedRectangle(2, 2)
                 .setColor(Palette.BLACK.alpha(0.62))
-                .setSize(new V3(150, 30))
+                .setSize(new V3(150, 32))
                 .setOriginAndAlign(Relative.LEFT)
                 .addChild(honeyText);
 
         pollenBar = new ProgressBar(0, 0, Palette.BLUE_LIGHT.alpha(0.62))
                 .setCarveSize(2)
+                .setOutline(2)
                 .setColor(Palette.BLACK.alpha(0.62))
-                .setSize(new V3(150, 30))
+                .setSize(new V3(150, 32))
                 .setOriginAndAlign(Relative.RIGHT);
         pollenBar.getText().setShadow(true);
 
         setSize(new V3(360, 30));
-        setPos(new V3(0, 20));
+        setPos(new V3(0, 16));
         setOriginAndAlign(Relative.TOP);
         addChild(honeyRectangle, pollenBar);
 

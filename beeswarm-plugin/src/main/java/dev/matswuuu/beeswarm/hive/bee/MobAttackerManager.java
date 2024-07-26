@@ -6,8 +6,9 @@ import dev.matswuuu.beeswarm.event.user.mob.UserDefeatEnemyMobEvent;
 import dev.matswuuu.beeswarm.mob.enemymob.areamob.event.EventMob;
 import dev.matswuuu.beeswarm.user.UserService;
 import dev.matswuuu.beeswarm.user.data.Stats;
-import dev.matswuuu.beeswarm.user.mongo.UserDataService;
+import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
 import dev.matswuuu.sprukkit.library.scheduler.Scheduler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -21,12 +22,12 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class MobAttackerManager implements Runnable {
 
-    UserDataService userDataService;
+    GamePlayerService gamePlayerService;
     UserService userService;
 
     @Override
     public void run() {
-        for (var user : userDataService.getOnlineUsers()) {
+        for (var user : gamePlayerService.getOnlineGamePlayers(User.class)) {
             var targetMobs = user.getTargetMobs();
             if (targetMobs.isEmpty()) continue;
 

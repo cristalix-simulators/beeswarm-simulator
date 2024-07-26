@@ -53,7 +53,13 @@ import dev.matswuuu.beeswarm.utils.notification.NotificationManager;
 import dev.matswuuu.sprukkit.mod.AbstractSprukkitMod;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.ByteBufHandlerService;
 import dev.matswuuu.sprukkit.mod.module.ManagerInjector;
+import lombok.val;
 import ru.cristalix.enginex.Enginex;
+import ru.cristalix.enginex.element.CarvedRectangle;
+import ru.cristalix.enginex.renderer.contexts.Overlay;
+import ru.cristalix.enginex.util.Relative;
+import ru.cristalix.enginex.util.color.Palette;
+import ru.cristalix.enginex.util.math.V3;
 
 public class BeeSwarmMod extends AbstractSprukkitMod {
 
@@ -63,6 +69,14 @@ public class BeeSwarmMod extends AbstractSprukkitMod {
         Enginex.getCustomTooltip().setEnableCustomTooltip(true);
 
         registerBinds();
+
+        val a = new CarvedRectangle()
+                .setColor(Palette.GREY_DARK.alpha(0.62))
+                .setSize(new V3(200, 100))
+                .setOriginAndAlign(Relative.CENTER);
+
+
+//        Overlay.add(a);
     }
 
     @Override

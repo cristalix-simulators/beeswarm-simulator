@@ -20,7 +20,7 @@ public class ArmorManager implements Listener {
 
     @GenericEventHandler
     public void onUserEquipShopItem(UserEquipShopItemEvent<ArmorItem> event) {
-            var user = event.getGamePlayer();
+        var user = event.getGamePlayer();
         var item = event.getItem();
         unequip(item, user);
 
@@ -45,7 +45,7 @@ public class ArmorManager implements Listener {
         if (!equipment.containsKey(part)) return;
 
         var armor = (ArmorItem) equipment.get(part);
-        if (armor.equals(item)) return;
+        if (armor.equals(item)) return  ;
 
         user.setCapacity(user.getCapacity() - armor.getCapacity());
         new UserRemovePassiveAbilityEvent(user, armor).callEvent();

@@ -1,8 +1,8 @@
 package dev.matswuuu.beeswarm.structures;
 
 import dev.matswuuu.beeswarm.user.CooldownService;
-import dev.matswuuu.beeswarm.user.mongo.UserDataService;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
+import dev.matswuuu.beeswarm.utils.UserUtil;
 import dev.matswuuu.beeswarm.utils.Utils;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -22,7 +22,6 @@ import java.util.Map;
 public class StructureService {
 
     Map<Class<? extends Structure>, StructureExecutor<Structure>> structureExecutors;
-    UserDataService userDataService;
     CooldownService cooldownService;
     Wada wada;
 
@@ -54,7 +53,7 @@ public class StructureService {
     }
 
     private void playerPressStructure(Player player, Structure structure) {
-        var user = userDataService.getUser(player);
+        var user = UserUtil.getUser(player);
         var id = structure.getId();
 
         if (cooldownService.isOnCooldown(user, id)) {

@@ -28,8 +28,8 @@ public class HealthBarManager implements Manager {
     public void initialize() {
         val healthBar = new ProgressBar(0, 0, Palette.RED)
                 .setCarveSize(2)
-                .setPos(new V3(0, -65))
-                .setSize(new V3(285, 22))
+                .setPos(new V3(0, -60))
+                .setSize(new V3(292, 24))
                 .setOriginAndAlign(Relative.BOTTOM);
         healthBar.getText().setShadow(true);
 
@@ -40,7 +40,7 @@ public class HealthBarManager implements Manager {
             val progress = health / maxHealth;
 
             healthBar.setProgress(progress);
-            healthBar.getText().setValue("\uE19A " + health);
+            healthBar.getText().setValue("\uE19A " + health + "/" + (int) maxHealth);
         });
 
         Overlay.add(healthBar);

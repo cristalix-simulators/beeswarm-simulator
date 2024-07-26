@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.leaderboard;
 
 import dev.matswuuu.beeswarm.leaderboard.data.Leaderboard;
-import dev.matswuuu.beeswarm.user.mongo.UserDataService;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.library.scheduler.Scheduler;
 import lombok.AccessLevel;
@@ -22,8 +21,6 @@ import java.util.stream.Collectors;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class LeaderboardUpdaterTask implements Runnable {
-
-    UserDataService userDataService;
     Set<Leaderboard> leaderboards;
 
     @Override
@@ -34,28 +31,28 @@ public class LeaderboardUpdaterTask implements Runnable {
             var keys = leaderboard.getKeys();
             board.clearContent();
 
-            userDataService.findAll(500, keys).thenAccept(documents -> {
-                var ids = documents.stream().map(d -> d.get("_id", UUID.class)).toList();
-                var documentMap = documents.stream()
-                        .collect(Collectors.toMap(d -> d.get("_id", UUID.class), d -> d));
-
-                permissionService.getPermissionContextList(ids).thenAccept(contexts -> {
-                    for (var context : contexts) {
-                        var document = documentMap.get(context.getId());
-                        var args = new String[keys.length];
-
-                        for (int i = 0; i < keys.length; i++) {
-                            var key = keys[i];
-                            args[i] = key.equals("player") ?
-                                    context.toDisplayName() : Utils.formatNumber(document.getLong(key));
-                        }
-
-                        board.addContent(args);
-                    }
-
-                    log.info("leaderboard '{}' updated", board.getTitle());
-                });
-            });
+//            userDataService.findAll(500, keys).thenAccept(documents -> {
+//                var ids = documents.stream().map(d -> d.get("_id", UUID.class)).toList();
+//                var documentMap = documents.stream()
+//                        .collect(Collectors.toMap(d -> d.get("_id", UUID.class), d -> d));
+//
+//                permissionService.getPermissionContextList(ids).thenAccept(contexts -> {
+//                    for (var context : contexts) {
+//                        var document = documentMap.get(context.getId());
+//                        var args = new String[keys.length];
+//
+//                        for (int i = 0; i < keys.length; i++) {
+//                            var key = keys[i];
+//                            args[i] = key.equals("player") ?
+//                                    context.toDisplayName() : Utils.formatNumber(document.getLong(key));
+//                        }
+//
+//                        board.addContent(args);
+//                    }
+//
+//                    log.info("leaderboard '{}' updated", board.getTitle());
+//                });
+//            });
         }
     }
 

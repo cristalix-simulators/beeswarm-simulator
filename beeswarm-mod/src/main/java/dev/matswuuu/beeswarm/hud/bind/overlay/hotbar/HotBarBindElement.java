@@ -17,7 +17,7 @@ public class HotBarBindElement extends OverlayBindElement {
 
     public HotBarBindElement(int index, String keyName, String imagePath) {
         super(index);
-        setSize(new V3(45, 45));
+        setSize(new V3(52, 52));
         setColor(Palette.BLACK.alpha(0.62));
 
         val image = new Image(imagePath)

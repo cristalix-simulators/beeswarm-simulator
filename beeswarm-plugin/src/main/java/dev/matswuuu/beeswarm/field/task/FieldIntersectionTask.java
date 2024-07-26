@@ -2,7 +2,8 @@ package dev.matswuuu.beeswarm.field.task;
 
 import dev.matswuuu.beeswarm.event.user.field.UserIntersectFieldEvent;
 import dev.matswuuu.beeswarm.field.Field;
-import dev.matswuuu.beeswarm.user.mongo.UserDataService;
+import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
 import dev.matswuuu.sprukkit.library.scheduler.Scheduler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -22,15 +23,13 @@ import java.util.UUID;
 public class FieldIntersectionTask implements Runnable {
 
     Set<UUID> intersected = new HashSet<>();
-    UserDataService userDataService;
+    GamePlayerService gamePlayerService;
     Map<String, Field> fields;
 
     @Override
     public void run() {
-        for (var user : userDataService.getOnlineUsers()) {
+        for (var user : gamePlayerService.getOnlineGamePlayers(User.class)) {
             var player = user.getPlayer();
-            if (player == null) continue;
-
             var uuid = user.getId();
             var playerLocation = player.getLocation();
 

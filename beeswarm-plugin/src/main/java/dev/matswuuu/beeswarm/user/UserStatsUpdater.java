@@ -3,8 +3,8 @@ package dev.matswuuu.beeswarm.user;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.beeswarm.user.mongo.UserDataService;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
 import dev.matswuuu.sprukkit.library.scheduler.Scheduler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -15,6 +15,7 @@ import org.bukkit.potion.PotionEffectType;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+import java.util.Collection;
 import java.util.Map;
 
 @Scheduler(period = 30)
@@ -23,7 +24,7 @@ import java.util.Map;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class UserStatsUpdater implements Runnable {
 
-    UserDataService userDataService;
+    GamePlayerService gamePlayerService;
     UserService userService;
 
     private void addPotion(User user, Stats buff, PotionEffectType type) {
@@ -55,7 +56,8 @@ public class UserStatsUpdater implements Runnable {
 
     @Override
     public void run() {
-        for (var user : userDataService.getOnlineUsers()) {
+        Collection<User> users = gamePlayerService.getOnlineGamePlayers();
+        for (var user : users) {
             addPotion(user, Stats.MOVE_SPEED, PotionEffectType.SPEED);
             addPotion(user, Stats.JUMP_POWER, PotionEffectType.JUMP);
 

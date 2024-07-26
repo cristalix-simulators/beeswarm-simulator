@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.world.listener;
 
-import dev.matswuuu.beeswarm.user.mongo.UserDataService;
+import dev.matswuuu.beeswarm.utils.UserUtil;
 import dev.matswuuu.beeswarm.world.BeeSwarmWorldService;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
@@ -17,7 +17,6 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class PlayerChangedWorldEventListener implements Listener {
 
-    UserDataService userDataService;
     BeeSwarmWorldService beeSwarmWorldService;
 
     @EventHandler
@@ -27,9 +26,7 @@ public class PlayerChangedWorldEventListener implements Listener {
         var beeSwarmWorld = beeSwarmWorldService.getBeeSwarmWorld(playerWorld);
 
         ModTransferManager.get().send("bss:change_world", player, beeSwarmWorld.getName());
-
-        var user = userDataService.getUser(player);
-        beeSwarmWorldService.teleportToSpawn(user, beeSwarmWorld);
+        beeSwarmWorldService.teleportToSpawn(UserUtil.getUser(player), beeSwarmWorld);
     }
 
 }

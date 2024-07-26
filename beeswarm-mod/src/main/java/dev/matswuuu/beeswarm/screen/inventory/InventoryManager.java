@@ -5,6 +5,8 @@ import dev.matswuuu.beeswarm.hud.bind.overlay.hotbar.HotBarBindElement;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
+import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.ByteBufHandlerService;
+import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.context.ByteBufReadContext;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import dev.xdark.clientapi.event.gui.ScreenDisplay;
 import dev.xdark.clientapi.gui.ingame.InventorySurvivalScreen;
@@ -40,7 +42,7 @@ public class InventoryManager implements Manager, HotBarBind {
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
         modTransferManager.registerChannel("bss:add_item", InventoryItem.class, this::addItem);
-        modTransferManager.registerCollectionChannel("bss:add_items", InventoryItem.class, this::addItems);
+        modTransferManager.registerContextChannel("bss:add_items", this::addItems);
         modTransferManager.registerChannel("bss:remove_item", String.class, itemMap::remove);
         modTransferManager.registerChannel("bss:update_item", this::updateItem);
     }
@@ -49,9 +51,10 @@ public class InventoryManager implements Manager, HotBarBind {
         itemMap.put(item.getName(), item);
     }
 
-    private void addItems(Iterable<InventoryItem> items) {
-        for (val item : items)
-            addItem(item);
+    private void addItems(ByteBufHandlerService service,
+                          AdvancedByteBuf data) {
+        while (data.isReadable())
+            addItem(service.read(data, InventoryItem.class));
     }
 
     private void updateItem(AdvancedByteBuf data) {

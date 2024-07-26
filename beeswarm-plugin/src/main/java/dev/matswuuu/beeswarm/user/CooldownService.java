@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.user;
 
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.beeswarm.user.mongo.UserDataService;
+import dev.matswuuu.beeswarm.utils.UserUtil;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerQuitEvent;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -23,7 +23,6 @@ import java.util.concurrent.TimeUnit;
 public class CooldownService implements Listener {
 
     Map<UUID, Map<String, Long>> cooldowns = new HashMap<>();
-    UserDataService userDataService;
 
     public long getNext(UUID uuid, String actionId) {
         var map = cooldowns.get(uuid);
@@ -53,11 +52,11 @@ public class CooldownService implements Listener {
     }
 
     public void cooldown(UUID uuid, String actionId, long cooldown, boolean shouldSave) {
-        cooldown(userDataService.getUser(uuid), actionId, cooldown, shouldSave);
+        cooldown(UserUtil.getUser(uuid), actionId, cooldown, shouldSave);
     }
 
     public void cooldown(Player player, String actionId, long cooldown, boolean shouldSave) {
-        cooldown(userDataService.getUser(player), actionId, cooldown, shouldSave);
+        cooldown(UserUtil.getUser(player), actionId, cooldown, shouldSave);
     }
 
     public void cooldown(User user, String actionId, TimeUnit timeUnit, long cooldown, boolean shouldSave) {

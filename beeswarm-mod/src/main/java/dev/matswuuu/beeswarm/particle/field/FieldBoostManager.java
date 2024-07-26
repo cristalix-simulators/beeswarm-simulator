@@ -52,11 +52,16 @@ public class FieldBoostManager implements Manager {
     @Override
     public void registerEvents(EventManager eventManager) {
         eventManager.registerEventHandler(WorldChangeEvent.class, event -> {
-            for (val particleSystem : active.get(event.getFrom()).values())
-                particleSystem.setEnabled(false);
+            val from = event.getFrom();
+            val to = event.getTo();
 
-            for (val particleSystem : active.get(event.getTo()).values())
-                particleSystem.setEnabled(true);
+            if (active.containsKey(from))
+                for (val particleSystem : active.get(from).values())
+                    particleSystem.setEnabled(false);
+
+            if (active.containsKey(to))
+                for (val particleSystem : active.get(to).values())
+                    particleSystem.setEnabled(true);
         });
     }
 

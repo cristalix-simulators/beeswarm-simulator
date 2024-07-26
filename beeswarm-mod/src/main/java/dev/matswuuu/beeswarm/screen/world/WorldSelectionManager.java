@@ -21,11 +21,9 @@ public class WorldSelectionManager implements Manager, HotBarBind {
     }
 
     private void loadWorlds(AdvancedByteBuf data) {
-        while (data.isReadable()) {
-            val worldName = data.readString();
-            val description = data.readString();
-            screen.addWorld(worldName, description);
-        }
+        val map = data.readMap(String.class, String.class);
+        for (val e : map.entrySet())
+            screen.addWorld(e.getKey(), e.getValue());
     }
 
     private void unlockWorlds(AdvancedByteBuf data) {

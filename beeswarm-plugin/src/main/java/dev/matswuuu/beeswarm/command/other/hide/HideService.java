@@ -1,10 +1,10 @@
 package dev.matswuuu.beeswarm.command.other.hide;
 
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.beeswarm.user.mongo.UserDataService;
 import dev.matswuuu.sprukkit.bootstarter.plugin.AbstractSpringPlugin;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerInitializeEvent;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerQuitEvent;
+import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -16,6 +16,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import ru.cristalix.core.tide.ITideService;
 
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -26,12 +27,13 @@ import java.util.UUID;
 public class HideService implements Listener {
 
     Map<UUID, Boolean> states = new HashMap<>();
-    UserDataService userDataService;
+    GamePlayerService gamePlayerService;
     AbstractSpringPlugin plugin;
     ITideService tideService;
 
     private void hide(Player player, boolean hidden) {
-        for (var user : userDataService.getOnlineUsers()) {
+        Collection<User> users = gamePlayerService.getOnlineGamePlayers();
+        for (var user : users) {
             var p = user.getPlayer();
             if (hidden && !tideService.isVanished(p.getUniqueId())) player.showPlayer(plugin, p);
             else player.hidePlayer(plugin, p);

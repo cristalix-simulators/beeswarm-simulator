@@ -1,11 +1,11 @@
 package dev.matswuuu.beeswarm.hive.slot;
 
-import dev.matswuuu.beeswarm.hive.bee.Bee;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.beeswarm.user.mongo.UserDataService;
+import dev.matswuuu.beeswarm.utils.UserUtil;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
 import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -28,7 +28,6 @@ import java.util.List;
 public class SlotManager implements Listener {
 
     List<Location> hiveBlocks = new ArrayList<>();
-    UserDataService userDataService;
     GameWorldService gameWorldService;
     SlotMenuManager slotMenuManager;
 
@@ -78,9 +77,7 @@ public class SlotManager implements Listener {
         if (index == null) return;
 
         var player = event.getPlayer();
-        var user = userDataService.getUser(player);
-
-        slotMenuManager.openSlot(user, index);
+        slotMenuManager.openSlot(UserUtil.getUser(player), index);
     }
 
 }

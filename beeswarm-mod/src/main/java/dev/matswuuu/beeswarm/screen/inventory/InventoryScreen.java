@@ -16,6 +16,7 @@ import ru.cristalix.enginex.event.input.MouseLeftClickEvent;
 import ru.cristalix.enginex.event.input.MouseRightClickEvent;
 import ru.cristalix.enginex.renderer.TooltipData;
 import ru.cristalix.enginex.util.*;
+import ru.cristalix.enginex.util.color.Color;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 
@@ -30,7 +31,8 @@ public class InventoryScreen extends AdvancedGuiScreen {
 
     public InventoryScreen() {
         key = Keyboard.KEY_E;
-        layout = new GridLayout(LayoutPriority.HORIZONTAL, 0, 5, 10);
+        layout = new GridLayout(LayoutPriority.HORIZONTAL, 0, 5, 14);
+//                .setSize(new V3(618, 356));
         useItemLabel = new Text("beeswarm.inventory.use")
                 .setScale(new V3(1.1, 1.1))
                 .setPos(new V3(0, 30))
@@ -43,20 +45,25 @@ public class InventoryScreen extends AdvancedGuiScreen {
                 .setEnabled(false);
 
         val label = new Text("beeswarm.inventory.name")
-                .setPos(new V3(0, -30))
+                .setPos(new V3(14, 14))
                 .setOriginAndAlign(Relative.TOP_LEFT);
 
         val itemScroll = new VerticalScrollView<GridLayout>()
-                .setDisableBarOnInactive(true)
-                .setSize(new V3(600, 400))
-                .setPos(new V3(10, 10))
-                .setColor(Palette.GREY_MIDDLE.alpha(0.5))
+                .setSize(new V3(618, 356))
+                .setPos(new V3(0, 42))
+//                .setColor(Palette.WORLD_GREY.alpha(100))
                 .setOriginAndAlign(Relative.TOP)
                 .addChild(layout);
+        itemScroll.getHandle()
+                .setColor(Palette.GREY.alpha(0.62));
+        itemScroll.getBar()
+                .setColor(Palette.GREY_DARK.alpha(0.62))
+                .setSize(new V3(4, 356))
+                .setPos(new V3(-2, 0));
 
         backgroundElement = new CarvedRectangle()
-                .setSize(new V3(635, 420))
-                .setColor(Palette.GREY_DARK.alpha(0.3))
+                .setSize(new V3(646, 412))
+                .setColor(Palette.GREY_DARK.alpha(0.62))
                 .setOriginAndAlign(Relative.CENTER)
                 .addChild(label, useItemLabel, repeatItemLabel, itemScroll);
 
@@ -75,9 +82,11 @@ public class InventoryScreen extends AdvancedGuiScreen {
         val text = new Text(Utils.formatNumber(item.getAmount()))
                 .setOriginAndAlign(Relative.CENTER);
 
-        val textRectangle = new CarvedRectangle(2, 0)
-                .setSize(new V3(110, 30))
-                .setColor(Palette.BLACK.alpha(0.55))
+        val textRectangle = new CarvedRectangle()
+                .setCarveCorners(false, false, true, true)
+                .setSize(new V3(110, 36))
+                .setOutlineColor(Palette.GREY_MIDDLE.alpha(0.28))
+                .setColor(Palette.BLACK.alpha(0.28))
                 .setOriginAndAlign(Relative.BOTTOM)
                 .addChild(text);
 
@@ -89,20 +98,19 @@ public class InventoryScreen extends AdvancedGuiScreen {
 
         val name = item.getName();
         val image = new Image(name)
-                .setSize(new V3(75, 75))
-                .setPos(new V3(0, 10))
+                .setSize(new V3(64, 64))
+                .setPos(new V3(0, 14))
                 .setOriginAndAlign(Relative.TOP)
-                .setInteractive(true)
                 .setTooltip(tooltip);
 
-        val itemRectangle = new CarvedRectangle(4, 0)
-                .setOutlineColor(Palette.GREY_LIGHT)
-                .setSize(new V3(110, 125))
+        val itemRectangle = new CarvedRectangle()
+                .setSize(new V3(110, 118))
+                .setOutlineColor(Palette.GREY_MIDDLE.alpha(0.62))
                 .setColor(Palette.GREY_DARK.alpha(0.62))
                 .setOriginAndAlign(Relative.CENTER)
                 .addChild(textRectangle, image);
-        image.registerEvent(HoverEvent.class, event ->
-                itemRectangle.setOutline(event.isHover() ? 2 : 0));
+//        image.registerEvent(HoverEvent.class, event ->
+//                itemRectangle.setOutline(event.isHover() ? 2 : 0));
 
         if (item.isUsable()) {
             image.registerEvent(MouseLeftClickEvent.class, event -> {

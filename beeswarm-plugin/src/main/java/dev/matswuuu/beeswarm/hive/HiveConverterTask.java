@@ -4,8 +4,8 @@ import dev.matswuuu.beeswarm.event.user.guide.PlayerStartNextGuideStageEvent;
 import dev.matswuuu.beeswarm.hive.bee.Bee;
 import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.beeswarm.user.mongo.UserDataService;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
 import dev.matswuuu.sprukkit.library.scheduler.Scheduler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -21,7 +21,7 @@ import java.util.Random;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class HiveConverterTask implements Runnable {
 
-    UserDataService userDataService;
+    GamePlayerService gamePlayerService;
 
     private void convert(User user, Bee bee) {
         var stats = user.getStats();
@@ -45,7 +45,7 @@ public class HiveConverterTask implements Runnable {
     @Override
     public void run() {
         var random = new Random();
-        for (var user : userDataService.getOnlineUsers()) {
+        for (var user : gamePlayerService.getOnlineGamePlayers(User.class)) {
             if (!user.isConverting()) continue;
 
             var hasSubscription = user.getSubscriptions().containsKey("honey_speed");

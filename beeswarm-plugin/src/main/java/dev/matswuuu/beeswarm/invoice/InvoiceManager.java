@@ -1,31 +1,20 @@
 package dev.matswuuu.beeswarm.invoice;
 
-import com.google.gson.JsonDeserializationContext;
-import com.google.gson.JsonElement;
-import com.google.gson.reflect.TypeToken;
 import dev.matswuuu.beeswarm.event.user.invoice.UserDonateEvent;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.beeswarm.user.mongo.UserDataService;
-import dev.matswuuu.beeswarm.utils.MessageUtil;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
-import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import ru.cristalix.core.invoice.IInvoiceService;
-import ru.cristalix.core.invoice.Invoice;
-import ru.cristalix.core.invoice.TransactionCategory;
 
-import java.lang.reflect.Type;
-import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
-import java.util.TreeMap;
 
 @Component
 @Slf4j
@@ -35,7 +24,6 @@ public class InvoiceManager implements Listener {
 
     Map<String, InvoiceData> invoices = new LinkedHashMap<>();
     UserRepository userRepository;
-    UserDataService userDataService;
     IInvoiceService invoiceService;
 
 //    @Override

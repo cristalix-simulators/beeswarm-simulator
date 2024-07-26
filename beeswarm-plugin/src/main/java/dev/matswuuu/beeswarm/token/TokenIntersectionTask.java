@@ -2,7 +2,8 @@ package dev.matswuuu.beeswarm.token;
 
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.field.FieldService;
-import dev.matswuuu.beeswarm.user.mongo.UserDataService;
+import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
 import dev.matswuuu.sprukkit.library.scheduler.Scheduler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -18,7 +19,7 @@ import java.util.Map;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class TokenIntersectionTask implements Runnable {
 
-    UserDataService userDataService;
+    GamePlayerService gamePlayerService;
     FieldService fieldService;
     TokenService tokenService;
 
@@ -30,7 +31,7 @@ public class TokenIntersectionTask implements Runnable {
             var pair = e.getValue();
             var ownerUuid = pair.getFirst();
             var loc = pair.getSecond();
-            var user = userDataService.getOnlineUsers().stream()
+            var user = gamePlayerService.getOnlineGamePlayers(User.class).stream()
                     .filter(u -> {
                         var p = u.getPlayer();
                         return p.getWorld().equals(loc.getWorld()) &&

@@ -4,17 +4,14 @@ import dev.matswuuu.beeswarm.event.user.item.usable.UserActivateUsableItemEvent;
 import dev.matswuuu.beeswarm.event.user.stats.effect.UserEffectStartEvent;
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.field.FieldService;
-import dev.matswuuu.beeswarm.item.craftable.usable.boostitem.PlayerUseBoostItemListener;
 import dev.matswuuu.beeswarm.token.TokenService;
-import dev.matswuuu.beeswarm.user.UserRepository;
-import dev.matswuuu.beeswarm.user.mongo.UserDataService;
+import dev.matswuuu.beeswarm.utils.UserUtil;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import org.bukkit.Bukkit;
-import org.bukkit.Effect;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -27,7 +24,6 @@ import java.util.*;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class JellyBeansManager implements Listener {
 
-    UserDataService userDataService;
     FieldService fieldService;
     TokenService tokenService;
 
@@ -67,7 +63,7 @@ public class JellyBeansManager implements Listener {
         var ownerUuid = beanEffect.getOwnerUuid();
         var ownerPlayer = Bukkit.getPlayer(ownerUuid);
         if (ownerPlayer.isOnline() && !ownerPlayer.equals(player)) {
-            var ownerUser = userDataService.getUser(ownerUuid);
+            var ownerUser = UserUtil.getUser(ownerUuid);
             new UserEffectStartEvent(ownerUser, new BeanEffect(bonusBean, null)).callEvent();
         }
 

@@ -10,6 +10,7 @@ import dev.matswuuu.beeswarm.item.shopitem.AbstractShopItem;
 import dev.matswuuu.beeswarm.mob.enemymob.EnemyMob;
 import dev.matswuuu.beeswarm.quest.data.QuestMap;
 import dev.matswuuu.beeswarm.structures.blender.BlenderItem;
+import dev.matswuuu.beeswarm.user.mongo.converter.item.AbstractItemToStringConverter;
 import dev.matswuuu.sprukkit.library.game.player.GamePlayer;
 import lombok.AccessLevel;
 import lombok.Data;
@@ -17,6 +18,7 @@ import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.annotation.Transient;
+import org.springframework.data.convert.ValueConverter;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.util.*;
@@ -45,8 +47,6 @@ public class User implements GamePlayer {
     @Transient
     List<EnemyMob> targetMobs = new ArrayList<>();
 
-    @NonFinal
-    long timeout;
     @NonFinal
     double pollen;
     @NonFinal

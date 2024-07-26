@@ -9,7 +9,7 @@ import dev.matswuuu.beeswarm.quest.data.BearQuestData;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 import dev.matswuuu.beeswarm.quest.data.QuestState;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.beeswarm.user.mongo.UserDataService;
+import dev.matswuuu.beeswarm.utils.UserUtil;
 import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -33,7 +33,6 @@ import java.util.Random;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class BrownBearManager {
 
-    UserDataService userDataService;
     FieldService fieldService;
     BearQuestService bearQuestService;
     BearService bearService;
@@ -111,7 +110,7 @@ public class BrownBearManager {
     }
 
     private void npcClick(Player player) {
-        var user = userDataService.getUser(player);
+        var user = UserUtil.getUser(player);
         var quest = user.getQuests().getCurrentQuest(bear.getName());
 
         if ((quest == null) || (quest.getState() == QuestState.FINISHED))

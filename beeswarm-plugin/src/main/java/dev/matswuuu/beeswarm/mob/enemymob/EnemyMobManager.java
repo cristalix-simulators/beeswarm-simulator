@@ -1,16 +1,12 @@
 package dev.matswuuu.beeswarm.mob.enemymob;
 
 import com.google.gson.JsonElement;
-import dev.matswuuu.beeswarm.event.user.mob.EnemyMobAttackUserEvent;
-import dev.matswuuu.beeswarm.event.user.mob.EnemyMobKillUserEvent;
-import dev.matswuuu.beeswarm.event.user.mob.UserDefeatEnemyMobEvent;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.item.ItemService;
 import dev.matswuuu.beeswarm.mob.enemymob.areamob.MobDeserializer;
 import dev.matswuuu.beeswarm.mob.enemymob.areamob.event.EventMob;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.beeswarm.user.mongo.UserDataService;
 import dev.matswuuu.beeswarm.utils.ProbabilityMap;
 import dev.matswuuu.beeswarm.world.BeeSwarmWorldService;
 import lombok.AccessLevel;
@@ -42,7 +38,6 @@ public class EnemyMobManager implements Listener {
     Map<UUID, EventMob> eventMobs = new HashMap<>();
     BeeSwarmWorldService beeSwarmWorldService;
     UserRepository userRepository;
-    UserDataService userDataService;
     ItemService itemService;
     FieldService fieldService;
 

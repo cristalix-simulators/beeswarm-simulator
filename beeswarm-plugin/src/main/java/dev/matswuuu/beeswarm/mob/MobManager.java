@@ -4,7 +4,8 @@ import dev.matswuuu.beeswarm.event.user.mob.UserEnemyMobDespawnEvent;
 import dev.matswuuu.beeswarm.event.user.mob.UserEnemyMobSpawnEvent;
 import dev.matswuuu.beeswarm.mob.enemymob.areamob.AreaMob;
 import dev.matswuuu.beeswarm.user.data.Stats;
-import dev.matswuuu.beeswarm.user.mongo.UserDataService;
+import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -19,7 +20,7 @@ import java.util.Random;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class MobManager extends BukkitRunnable {
 
-    UserDataService userDataService;
+    GamePlayerService gamePlayerService;
 
     public void initialize() {
 //        AdvancedModTransfer.registerUserChannel("bss:bb_intersects", (u, data) -> {
@@ -35,7 +36,7 @@ public class MobManager extends BukkitRunnable {
         var random = new Random();
         var current = System.currentTimeMillis();
 
-        for (var user : userDataService.getOnlineUsers()) {
+        for (var user : gamePlayerService.getOnlineGamePlayers(User.class)) {
             var player = user.getPlayer();
             var pLoc = player.getLocation();
 

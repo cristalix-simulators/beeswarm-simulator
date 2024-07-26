@@ -1,10 +1,9 @@
 package dev.matswuuu.beeswarm.bear;
 
-import com.destroystokyo.paper.console.TerminalConsoleCommandSender;
 import dev.matswuuu.beeswarm.quest.BearQuestService;
 import dev.matswuuu.beeswarm.quest.data.BearQuestData;
 import dev.matswuuu.beeswarm.quest.data.QuestState;
-import dev.matswuuu.beeswarm.user.mongo.UserDataService;
+import dev.matswuuu.beeswarm.utils.UserUtil;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
 import jakarta.annotation.PostConstruct;
@@ -32,7 +31,6 @@ import java.util.function.Consumer;
 public class BearService {
 
     GameWorldService gameWorldService;
-    UserDataService userDataService;
     BearQuestService questService;
     Wada wada;
 
@@ -73,7 +71,7 @@ public class BearService {
     }
 
     private void npcClick(Player player, Bear bear) {
-        var user = userDataService.getUser(player);
+        var user = UserUtil.getUser(player);
         var quest = user.getQuests().getCurrentQuest(bear.getName());
 
         if (quest == null)

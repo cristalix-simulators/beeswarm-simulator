@@ -1,7 +1,8 @@
 package dev.matswuuu.beeswarm.effect;
 
 import dev.matswuuu.beeswarm.event.user.stats.effect.UserEffectEndEvent;
-import dev.matswuuu.beeswarm.user.mongo.UserDataService;
+import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
 import dev.matswuuu.sprukkit.library.scheduler.Scheduler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -18,11 +19,11 @@ import java.util.Set;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class EffectTimer extends BukkitRunnable {
 
-    UserDataService userDataService;
+    GamePlayerService gamePlayerService;
 
     @Override
     public void run() {
-        for (var user : userDataService.getOnlineUsers()) {
+        for (var user : gamePlayerService.getOnlineGamePlayers(User.class)) {
             for (var container : Set.copyOf(user.getActiveEffects().values())) {
                 if (container.isEnded()) new UserEffectEndEvent<>(user, container).callEvent();
             }
