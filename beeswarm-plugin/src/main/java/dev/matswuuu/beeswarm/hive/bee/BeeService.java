@@ -4,6 +4,7 @@ import dev.matswuuu.beeswarm.item.base.treat.Treat;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.Utils;
+import dev.matswuuu.sprukkit.bootstarter.initializer.PropertiesReader;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -22,6 +23,7 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class BeeService {
 
+    PropertiesReader propertiesReader;
     UserRepository userRepository;
     TreeMap<Long, Integer> bondPerLevel;
 
@@ -38,7 +40,7 @@ public class BeeService {
         var bee = new Bee(beeType, index);
         var abilities = bee.getAbilities();
         for (var abilityName : beeType.getAbilities()) {
-            // todo: create abilities
+
         }
 
 //        var uniqueBees = countUniqueBees(user);

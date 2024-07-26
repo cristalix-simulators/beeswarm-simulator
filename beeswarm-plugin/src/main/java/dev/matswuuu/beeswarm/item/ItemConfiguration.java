@@ -1,12 +1,15 @@
 package dev.matswuuu.beeswarm.item;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import dev.matswuuu.beeswarm.utils.IndexedHashMap;
 import dev.matswuuu.sprukkit.bootstarter.initializer.PropertiesReader;
+import lombok.AccessLevel;
 import lombok.SneakyThrows;
+import lombok.experimental.FieldDefaults;
 import org.apache.commons.lang3.reflect.ConstructorUtils;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -22,9 +25,6 @@ public class ItemConfiguration {
         var json = propertiesReader.getJsonObject();
         var itemList = new ArrayList<AbstractItem>();
         initializeItems(itemList, json.get("item").getAsJsonObject());
-        var b = itemList.stream()
-                .map(AbstractItem::getName)
-                .toList();
 
         var map = new IndexedHashMap<String, AbstractItem>();
         for (var item : itemList)
@@ -60,7 +60,7 @@ public class ItemConfiguration {
                     .map(p ->  parseType(p.getType(), obj.get(p.getName())))
                     .toArray();
 
-            itemList.add((AbstractItem) constructor.newInstance(args));
+            itemList.add((AbstractItem)  constructor.newInstance(args));
         }
 
         return itemList;

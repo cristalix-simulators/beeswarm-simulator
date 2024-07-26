@@ -21,8 +21,8 @@ public class BeeType {
     int gatherAmount;
     int productionAmount;
     int damage;
-    List<String> abilities = new ArrayList<>();
     Map<Stats, Double> giftedBonus;
+    List<String> abilities = new ArrayList<>();
 
     public BeeType(String name, String localizedName, String color, String rarity,
                    int gatherAmount, int productionAmount, int damage, List<String> abilities,

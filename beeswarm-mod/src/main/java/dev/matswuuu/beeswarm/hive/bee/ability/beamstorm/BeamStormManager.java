@@ -26,7 +26,6 @@ public class BeamStormManager implements Manager {
         while (data.isReadable()) {
             val point1 = new V3(data.readInt() + 0.5, data.readInt(), data.readInt() + 0.5);
             val point2 = point1.clone().add(0, 100, 0);
-
             val palette = gifted ? Palette.WHITE : random.nextBoolean() ? Palette.YELLOW : Palette.YELLOW_LIGHT;
             LineDrawer.add(new Line(point1, point2, 5, palette, 1, TimeUnit.SECONDS));
         }

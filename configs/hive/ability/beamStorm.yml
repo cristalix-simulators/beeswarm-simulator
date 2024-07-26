@@ -1,17 +1,7 @@
 hive:
   bee:
-    ability:
+    abilities:
       beamStorm:
-        beamStorm:
-          name: beamStorm
-          localizedName: beeswarm.bee.ability.beamstorm.localizedname
-          description: beeswarm.bee.ability.beamstorm.description
-      bomb:
-        blueBomb:
-          name: beamStorm
-          localizedName: beeswarm.bee.ability.beamstorm.localizedname
-          description: beeswarm.bee.ability.beamstorm.description
-        redBomb:
-          name: beamStorm
-          localizedName: beeswarm.bee.ability.beamstorm.localizedname
-          description: beeswarm.bee.ability.beamstorm.description
+        name: beamStorm
+        localizedName: beeswarm.bee.ability.beamstorm.localizedname
+        description: beeswarm.bee.ability.beamstorm.description

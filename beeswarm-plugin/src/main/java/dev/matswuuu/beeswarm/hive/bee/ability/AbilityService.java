@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.hive.bee.ability;
 
 import dev.matswuuu.beeswarm.hive.bee.Bee;
 import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.sprukkit.bootstarter.initializer.PropertiesReader;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -21,6 +22,14 @@ public class AbilityService extends BukkitRunnable {
 //    FieldService fieldService;
 //    TokenManager tokenManager;
 //
+
+    PropertiesReader propertiesReader;
+
+    public AbstractAbility createAbility(String name) {
+        return null;
+    }
+
+
     @Override
     public void run() {
 //        for (var user : userRepository.getOnlineUsers()) {
