@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.quest.listener;
 
-import dev.matswuuu.beeswarm.event.user.quest.UserStartQuestEvent;
+import dev.matswuuu.beeswarm.event.user.task.quest.UserStartQuestEvent;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 import dev.matswuuu.beeswarm.user.UserService;
 import lombok.AccessLevel;

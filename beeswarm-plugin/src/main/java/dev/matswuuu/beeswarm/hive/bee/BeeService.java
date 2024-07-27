@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.hive.bee;
 
+import dev.matswuuu.beeswarm.hive.bee.ability.AbilityService;
 import dev.matswuuu.beeswarm.hive.slot.SlotManager;
 import dev.matswuuu.beeswarm.item.base.treat.Treat;
 import dev.matswuuu.beeswarm.user.UserRepository;
@@ -24,9 +25,9 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class BeeService {
 
-    PropertiesReader propertiesReader;
     UserRepository userRepository;
     SlotManager slotManager;
+    AbilityService abilityService;
     TreeMap<Long, Integer> bondPerLevel;
 
     public Bee createBee(User user, BeeType beeType, int index) {
@@ -42,9 +43,8 @@ public class BeeService {
     public Bee createBee(BeeType beeType, int index) {
         var bee = new Bee(beeType, index);
         var abilities = bee.getAbilities();
-        for (var abilityName : beeType.getAbilities()) {
-
-        }
+        for (var abilityName : beeType.getAbilities())
+            abilities.add(abilityService.createAbility(abilityName));
 
 //        var uniqueBees = countUniqueBees(user);
 //        bees.put(index, bee);
@@ -87,7 +87,7 @@ public class BeeService {
             giftBee(user, bee, true);
 
         var bond = isFavorite ? 50L : treat.getBond();
-        increaseBond(user, bee, bond * amount);
+        increaseBond(bee, bond * amount);
     }
 
     public void giftBee(User user, Bee bee, boolean gifted) {
@@ -112,17 +112,6 @@ public class BeeService {
         var higherEntry = bondPerLevel.higherEntry(bond);
         if ((higherEntry != null) && (higherEntry.getKey() <= bond))
             bee.setLevel(higherEntry.getValue());
-    }
-
-    public void increaseBond(User user, Bee bee, long b) {
-        var previousLevel = bee.getLevel();
-        increaseBond(bee, b);
-        var currentLevel = bee.getLevel();
-
-        if (previousLevel != currentLevel) {
-//            for (int i = 1; i <= currentLevel; i++)
-//                userService.complete(user, QuestRequirement.RAISE_BEE_LEVEL, Map.of(String.valueOf(i), 1L));
-        }
     }
 
     public long getAverage(User user) {

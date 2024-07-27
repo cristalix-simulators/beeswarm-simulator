@@ -5,6 +5,7 @@ import dev.matswuuu.beeswarm.item.AbstractItem;
 import dev.matswuuu.beeswarm.item.ItemService;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -31,21 +32,20 @@ public class PlayerCollectFestiveGiftTokenListener implements Listener {
     UserRepository userRepository;
     ItemService itemService;
 
-    @EventHandler
-    public void onPlayerCollectToken(UserCollectTokenEvent event) {
-        if (!(event.getToken() instanceof FestiveGift festiveGift)) return;
-
+    @GenericEventHandler
+    public void onPlayerCollectToken(UserCollectTokenEvent<FestiveGift> event) {
         var user = event.getGamePlayer();
+        var token = event.getToken();
         var player = user.getPlayer();
-        var component = giveReward(user, festiveGift, "beeswarm.bee.ability.festivegift.gift2");
+        var component = giveReward(user, token, "beeswarm.bee.ability.festivegift.gift2");
         player.sendMessage(component);
 
         var userName = player.getName();
         var onlineUsers = new ArrayList<>(gamePlayerService.getOnlineGamePlayers(User.class));
         Collections.shuffle(onlineUsers);
-        for (int i = 0; i < festiveGift.getPlayers(); i++) {
+        for (int i = 0; i < token.getPlayers(); i++) {
             var u = onlineUsers.get(i);
-            var c = giveReward(u, festiveGift, I18n.of("beeswarm.bee.ability.festivegift.gift", userName));
+            var c = giveReward(u, token, I18n.of("beeswarm.bee.ability.festivegift.gift", userName));
             u.getPlayer().sendMessage(c);
         }
     }

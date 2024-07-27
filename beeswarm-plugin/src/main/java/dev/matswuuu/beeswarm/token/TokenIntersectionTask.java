@@ -12,8 +12,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.util.Map;
+import java.util.Set;
 
-@Scheduler(period = 1)
+@Scheduler
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
@@ -28,14 +29,13 @@ public class TokenIntersectionTask implements Runnable {
         var active = tokenService.getActive();
         for (var e : Map.copyOf(active).entrySet()) {
             var token = e.getKey();
-            var pair = e.getValue();
-            var ownerUuid = pair.getFirst();
-            var loc = pair.getSecond();
+            var location = token.getLocation();
+            var ownerUuid = e.getValue();
             var user = gamePlayerService.getOnlineGamePlayers(User.class).stream()
                     .filter(u -> {
                         var p = u.getPlayer();
-                        return p.getWorld().equals(loc.getWorld()) &&
-                                (p.getLocation().distanceSquared(loc) <= 3);
+                        return p.getWorld().equals(location.getWorld()) &&
+                                (p.getLocation().distanceSquared(location) <= 3);
                     })
                     .findFirst()
                     .orElse(null);
@@ -43,8 +43,8 @@ public class TokenIntersectionTask implements Runnable {
             if (user != null) {
                 if ((ownerUuid != null) && !ownerUuid.equals(user.getId())) continue;
 
-                var fb = fieldService.getFlowerBlock(loc.getBlock());
-                new UserCollectTokenEvent(user, token, fb).callEvent();
+                var fb = fieldService.getFlowerBlock(location.getBlock());
+                new UserCollectTokenEvent<>(user, token, fb).callEvent();
             }
 
             if (token.getTimeCreated() > System.currentTimeMillis() - token.getExpireAfter()) {

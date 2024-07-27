@@ -1,27 +1,24 @@
 package dev.matswuuu.beeswarm.token;
 
+import dev.matswuuu.beeswarm.event.user.token.TokenSpawnEvent;
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.hive.bee.ability.tokenlink.TokenLink;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 import dev.matswuuu.beeswarm.user.UserService;
-import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.beeswarm.utils.Pair;
+import dev.matswuuu.beeswarm.utils.UserUtil;
+import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
-import org.bukkit.Location;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.HashMap;
-import java.util.Map;
-import java.util.UUID;
+import java.util.*;
 
 @Service
 @Slf4j
@@ -30,12 +27,13 @@ import java.util.UUID;
 public class TokenService implements Listener {
 
     @Getter
-    Map<AbstractToken, Pair<UUID, Location>> active = new HashMap<>();
+    Map<AbstractToken, UUID> active = new HashMap<>();
     UserService userService;
     FieldService fieldService;
 
-    public void add(AbstractToken token, UUID uuid, Location location) {
-        active.put(token, new Pair<>(uuid, location));
+    @GenericEventHandler
+    public void onTokenSpawn(TokenSpawnEvent<?> event) {
+        active.put(event.getToken(), event.getGamePlayer().getId());
     }
 
     public void collectAll(Player player) {
@@ -43,20 +41,16 @@ public class TokenService implements Listener {
             var token = e.getKey();
             if (token instanceof TokenLink) continue;
 
-            var pair = e.getValue();
-            var ownerUuid = pair.getFirst();
-            var loc = pair.getSecond();
-
+            var ownerUuid = e.getValue();
             if ((ownerUuid != null) && ownerUuid.equals(player.getUniqueId())) {
-                User user = player.getBungeePlayer();
-                var fb = fieldService.getFlowerBlock(loc.getBlock());
-                new UserCollectTokenEvent(user, token, fb).callEvent();
+                var fb = fieldService.getFlowerBlock(token.getLocation());
+                new UserCollectTokenEvent<>(UserUtil.getUser(player), token, fb).callEvent();
             }
         }
     }
 
-    @EventHandler
-    public void onUserCollectsToken(UserCollectTokenEvent event) {
+    @GenericEventHandler
+    public void onUserCollectsToken(UserCollectTokenEvent<?> event) {
         var user = event.getGamePlayer();
         var token = event.getToken();
 

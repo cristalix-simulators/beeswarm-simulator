@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.hive.slot.listener;
 
 import dev.matswuuu.beeswarm.event.user.hive.UserUseSlotItemEvent;
+import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.hive.bee.BeeService;
 import dev.matswuuu.beeswarm.item.base.treat.Treat;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
@@ -22,7 +23,6 @@ import java.util.Map;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class PlayerUseTreatListener implements Listener {
 
-    UserService userService;
     BeeService beeService;
 
     @GenericEventHandler
@@ -32,9 +32,18 @@ public class PlayerUseTreatListener implements Listener {
         var bee = user.getBees().get(event.getIndex());
         var amount = event.getAmount();
 
+        var previousLevel = bee.getLevel();
         beeService.feed(user, bee, item, amount);
-        userService.complete(user, QuestRequirement.FEED_TREAT_TO_BEE,
-                Map.of(item.getName(), (long) amount));
+        var currentLevel = bee.getLevel();
+
+        if (previousLevel != currentLevel) {
+            for (int i = 1; i <= currentLevel; i++)
+                new UserCompleteTaskEvent(user, QuestRequirement.RAISE_BEE_LEVEL,
+                        Map.of(String.valueOf(i), 1L)).callEvent();
+        }
+
+        new UserCompleteTaskEvent(user, QuestRequirement.FEED_TREAT_TO_BEE,
+                item.getName(), amount).callEvent();
     }
 
 }

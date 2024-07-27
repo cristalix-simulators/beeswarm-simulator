@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.hive.slot.listener;
 
 import dev.matswuuu.beeswarm.event.user.hive.UserUseSlotItemEvent;
+import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.hive.bee.Bee;
 import dev.matswuuu.beeswarm.item.base.egg.EggService;
 import dev.matswuuu.beeswarm.item.base.jelly.Jelly;
@@ -24,7 +25,6 @@ import java.util.Random;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class PlayerUseJellyListener implements Listener {
 
-    UserService userService;
     EggService eggService;
 
     @GenericEventHandler
@@ -68,9 +68,7 @@ public class PlayerUseJellyListener implements Listener {
                 eggService.transform(Bee.Rarity.RARE, user, index, bee, gifted);
             }
         }
-
-        userService.complete(user, QuestRequirement.FEED_TREAT_TO_BEE,
-                Map.of(item.getName(), (long) amount));
+        new UserCompleteTaskEvent(user, QuestRequirement.FEED_TREAT_TO_BEE,
+                item.getName(), amount).callEvent();
     }
-
 }

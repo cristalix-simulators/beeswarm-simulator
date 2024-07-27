@@ -1,5 +1,5 @@
 plugins {
-    id("gg.cristalix.bundler") version "6.0.0"
+    id("gg.cristalix.bundler") version "6.0.4"
 }
 
 apply {

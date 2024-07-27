@@ -6,7 +6,6 @@ import dev.matswuuu.sprukkit.library.util.I18n;
 
 import java.util.Map;
 
-//@JsonCache(files = "boost")
 public class BoostAbility extends AbstractBoostAbility {
 
     public BoostAbility(String name, String localizedName, String description,

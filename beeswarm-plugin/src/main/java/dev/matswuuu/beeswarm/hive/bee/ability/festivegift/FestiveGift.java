@@ -7,7 +7,6 @@ import lombok.experimental.FieldDefaults;
 
 import java.util.Map;
 
-//@JsonCache(files = "festiveGift")
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class FestiveGift extends AbstractBoostAbility {

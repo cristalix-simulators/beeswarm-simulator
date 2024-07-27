@@ -9,7 +9,6 @@ import lombok.experimental.FieldDefaults;
 
 import java.util.Map;
 
-//@JsonCache(files = "bomb")
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class Bomb extends AbstractBoostAbility {

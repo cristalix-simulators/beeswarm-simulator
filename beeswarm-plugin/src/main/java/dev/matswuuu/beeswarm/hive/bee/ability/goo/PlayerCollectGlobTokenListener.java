@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.hive.bee.ability.goo;
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.item.special.goo.GooManager;
 import dev.matswuuu.beeswarm.utils.Utils;
+import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -20,10 +21,8 @@ public class PlayerCollectGlobTokenListener implements Listener {
 
     GooManager gooManager;
 
-    @EventHandler
-    public void onPlayerCollectToken(UserCollectTokenEvent event) {
-        if (!(event.getToken() instanceof Glob)) return;
-
+    @GenericEventHandler
+    public void onPlayerCollectToken(UserCollectTokenEvent<Glob> event) {
         var user = event.getGamePlayer();
         var player = user.getPlayer();
         var radius = 3;

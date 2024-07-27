@@ -11,7 +11,7 @@ import ru.cristalix.wada.module.zone.IQuadZone;
 import java.util.Map;
 import java.util.UUID;
 
-@Scheduler(period = 1)
+@Scheduler
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class MarkUpdaterTask implements Runnable {

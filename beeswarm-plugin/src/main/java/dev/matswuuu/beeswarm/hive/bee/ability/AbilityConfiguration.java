@@ -7,28 +7,33 @@ import dev.matswuuu.beeswarm.hive.bee.ability.beamstorm.BeamStorm;
 import dev.matswuuu.sprukkit.bootstarter.initializer.PropertiesReader;
 import lombok.AccessLevel;
 import lombok.Setter;
+import lombok.SneakyThrows;
 import lombok.experimental.FieldDefaults;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 @Configuration
 public class AbilityConfiguration {
 
-//    List<? extends AbstractAbility> abilities;
-//
-//    @Bean
-//    public Map<String, AbstractAbility> abilityMap() {
-//        return abilities.stream().collect(Collectors.toMap(AbstractToken::getName, a -> a));
-//    }
+    @Bean
+    @SneakyThrows
+    public Map<String, Map.Entry<Class<?>, JsonObject>> jsonAbilities(PropertiesReader propertiesReader) {
+        var jsons = propertiesReader.getJsonElement("hive", "bee", "abilities")
+                .getAsJsonObject();
 
-    @Autowired
-    public void a(PropertiesReader propertiesReader) {
-        var a = propertiesReader.getJsonElement("hive.bee.abilities.beamStorm");
-        System.out.println(a);
-        System.out.println(new Gson().fromJson(a, BeamStorm.class));
+        var map = new HashMap<String, Map.Entry<Class<?>, JsonObject>>();
+        for (var e : jsons.entrySet()) {
+            var obj = e.getValue().getAsJsonObject();
+            var abilityClass = Class.forName(obj.get("class").getAsString());
+            map.put(e.getKey(), Map.entry(abilityClass, obj));
+        }
+        return map;
     }
 
 }

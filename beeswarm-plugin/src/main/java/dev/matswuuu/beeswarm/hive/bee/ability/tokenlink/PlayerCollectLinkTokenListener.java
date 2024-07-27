@@ -2,6 +2,8 @@ package dev.matswuuu.beeswarm.hive.bee.ability.tokenlink;
 
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.token.TokenService;
+import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
+import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -17,10 +19,8 @@ public class PlayerCollectLinkTokenListener implements Listener {
 
     TokenService tokenService;
 
-    @EventHandler
-    public void onPlayerCollectToken(UserCollectTokenEvent event) {
-        if (!(event.getToken() instanceof TokenLink)) return;
-
+    @GenericEventHandler
+    public void onPlayerCollectToken(UserCollectTokenEvent<TokenLink> event) {
         var user = event.getGamePlayer();
         var fb = event.getFlowerBlock();
         if (fb == null) return;
@@ -28,11 +28,11 @@ public class PlayerCollectLinkTokenListener implements Listener {
         tokenService.collectAll(user.getPlayer());
 
         var location = fb.getLocation();
-//        new AdvancedModTransfer()
-//                .writeInt(location.getBlockX())
-//                .writeInt(location.getBlockY() + 1)
-//                .writeInt(location.getBlockZ())
-//                .send("bss:token_link", user);
+        ModTransferManager.get().send("bss:token_link", user,
+                location.getBlock(),
+                location.getBlockY() + 1,
+                location.getBlockZ()
+        );
     }
 
 }

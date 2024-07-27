@@ -18,7 +18,6 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class PlayerUseCertainEggListener implements Listener {
 
-    UserRepository userRepository;
     CertainEggService certainEggService;
 
     @GenericEventHandler
@@ -30,8 +29,6 @@ public class PlayerUseCertainEggListener implements Listener {
 
         if (bee == null) certainEggService.hatch(item, user, index);
         else certainEggService.transform(item, user, index, bee);
-
-        userRepository.changeItemAmount(user, item, -event.getAmount());
     }
 
 }

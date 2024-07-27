@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.hive.bee.ability.goo;
 
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.item.special.goo.GooManager;
+import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -17,12 +18,9 @@ public class PlayerCollectGumdropsTokenListener implements Listener {
 
     GooManager gooManager;
 
-    @EventHandler
-    public void onPlayerCollectToken(UserCollectTokenEvent event) {
-        if (!(event.getToken() instanceof GumdropBarrage)) return;
-
-        var user = event.getGamePlayer();
-        gooManager.gumdrop(user, 13, 13);
+    @GenericEventHandler
+    public void onPlayerCollectToken(UserCollectTokenEvent<GumdropBarrage> event) {
+        gooManager.gumdrop(event.getGamePlayer(), 13, 13);
     }
 
 }

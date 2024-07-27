@@ -31,7 +31,7 @@ public class CertainEggService implements Listener {
 
     public void transform(CertainEgg egg, User user, int index, Bee bee) {
         var newBee = beeService.createBee(user, egg.getBeeType(), index);
-        beeService.increaseBond(user, newBee, bee.getBond());
+        beeService.increaseBond(newBee, bee.getBond());
     }
 
     @EventHandler

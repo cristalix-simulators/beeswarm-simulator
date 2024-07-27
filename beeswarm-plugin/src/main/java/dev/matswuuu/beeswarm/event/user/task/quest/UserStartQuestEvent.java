@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.event.user.quest;
+package dev.matswuuu.beeswarm.event.user.task.quest;
 
 import dev.matswuuu.beeswarm.quest.data.BearQuestData;
 import dev.matswuuu.beeswarm.user.data.User;
@@ -10,13 +10,13 @@ import org.bukkit.event.HandlerList;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class UserEndQuestEvent extends GamePlayerEvent<User> {
+public class UserStartQuestEvent extends GamePlayerEvent<User> {
 
     public static final HandlerList handlers = new HandlerList();
 
     BearQuestData quest;
 
-    public UserEndQuestEvent(User user, BearQuestData quest) {
+    public UserStartQuestEvent(User user, BearQuestData quest) {
         super(user);
         this.quest = quest;
     }

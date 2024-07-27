@@ -1,9 +1,10 @@
 package dev.matswuuu.beeswarm.user;
 
 import dev.matswuuu.beeswarm.badge.BadgeService;
-import dev.matswuuu.beeswarm.event.user.UserCollectPollenEvent;
+import dev.matswuuu.beeswarm.event.user.pollen.UserCollectPollenEvent;
 import dev.matswuuu.beeswarm.event.user.guide.PlayerStartNextGuideStageEvent;
 import dev.matswuuu.beeswarm.event.user.mob.UserDefeatEnemyMobEvent;
+import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.field.FlowerBlock;
@@ -34,8 +35,6 @@ public class UserService {
     BeeSwarmWorldService beeSwarmWorldService;
     UserRepository userRepository;
     FieldService fieldService;
-    BadgeService badgeService;
-    BearQuestService bearQuestService;
 
     @EventHandler
     public void onUserDefeatEnemyMob(UserDefeatEnemyMobEvent event) {
@@ -48,13 +47,8 @@ public class UserService {
         if (mobName.contains("%"))
             mobName = mobName.substring(0, mobName.length() - 2);
 
-        complete(user, QuestRequirement.ADD_BATTLEPOINT, Map.of("VALUE", (long) battlePoints));
-        complete(user, QuestRequirement.KILL_MOB, Map.of(mobName, 1L));
-    }
-
-    public void complete(User user, QuestRequirement requirement, Map<String, Long> map) {
-        badgeService.completeBadges(user, requirement, map);
-        bearQuestService.completeQuests(user, requirement, map);
+        new UserCompleteTaskEvent(user, QuestRequirement.ADD_BATTLEPOINT, battlePoints).callEvent();
+        new UserCompleteTaskEvent(user, QuestRequirement.KILL_MOB, mobName, 1L).callEvent();
     }
 
     public double multiplyCritical(User user, double base) {
@@ -132,10 +126,10 @@ public class UserService {
         new UserCollectPollenEvent(user, fb, pollen).callEvent();
 
         var fieldName = field.getName();
-        complete(user, fieldRequirementColorPollen, Map.of(fieldName, pollen));
-        complete(user, QuestRequirement.COLLECT_ANY_POLLEN_FROM_FIELD, Map.of(fieldName, pollen));
-        complete(user, QuestRequirement.COLLECT_ANY_POLLEN, Map.of("VALUE", pollen));
-        complete(user, requirementColorPollen, Map.of("VALUE", pollen));
+        new UserCompleteTaskEvent(user, fieldRequirementColorPollen, fieldName, pollen).callEvent();
+        new UserCompleteTaskEvent(user, QuestRequirement.COLLECT_ANY_POLLEN_FROM_FIELD, fieldName, pollen).callEvent();
+        new UserCompleteTaskEvent(user, QuestRequirement.COLLECT_ANY_POLLEN, pollen).callEvent();
+        new UserCompleteTaskEvent(user, requirementColorPollen, pollen).callEvent();
 
         if (fb.getFieldColor() == Field.FieldColor.INFINITY) {
             userRepository.changeHoneyAmount(user, pollen);
@@ -146,8 +140,8 @@ public class UserService {
         if (fb.getGoo() != 0) {
             honey += (long) (pollen * (0.4 + stats.get(Stats.GOO)));
 
-            complete(user, QuestRequirement.COLLECT_GOO_FROM_FIELD, Map.of(field.getName(), pollen));
-            complete(user, QuestRequirement.COLLECT_GOO, Map.of("VALUE", pollen));
+            new UserCompleteTaskEvent(user, QuestRequirement.COLLECT_GOO_FROM_FIELD, field.getName(), pollen).callEvent();
+            new UserCompleteTaskEvent(user, QuestRequirement.COLLECT_GOO, pollen).callEvent();
         }
 
         var instantHoney = (long) (pollen * stats.get(Stats.INSTANT_CONVERSION));
@@ -164,7 +158,7 @@ public class UserService {
 
         honey *= stats.get(Stats.HONEY_PER_POLLEN);
 
-        complete(user, QuestRequirement.MAKE_HONEY, Map.of("VALUE", honey));
+        new UserCompleteTaskEvent(user, QuestRequirement.MAKE_HONEY, honey).callEvent();
 
         log.info("{}({}) collected pollen {}, honey {}",
                 user.getPlayer().getName(), user.getId(), pollen, honey);

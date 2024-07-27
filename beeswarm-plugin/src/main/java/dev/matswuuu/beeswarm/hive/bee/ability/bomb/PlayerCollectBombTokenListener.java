@@ -8,6 +8,7 @@ import dev.matswuuu.beeswarm.hive.bee.BeeService;
 import dev.matswuuu.beeswarm.user.UserService;
 import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.utils.Utils;
+import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -26,16 +27,15 @@ public class PlayerCollectBombTokenListener implements Listener {
     FieldService fieldService;
     BeeService beeService;
 
-    @EventHandler
-    public void onPlayerCollectToken(UserCollectTokenEvent event) {
-        if (!(event.getToken() instanceof Bomb bomb)) return;
-
+    @GenericEventHandler
+    public void onPlayerCollectToken(UserCollectTokenEvent<Bomb> event) {
         var user = event.getGamePlayer();
+        var token = event.getToken();
         var mid = event.getFlowerBlock().getLocation();
         if (mid == null) return;
-        var bombColor = bomb.getColor();
+        var bombColor = token.getColor();
 
-        var radius = (int) (Math.sqrt(bomb.getPollenBlocks()) / 2);
+        var radius = (int) (Math.sqrt(token.getPollenBlocks()) / 2);
         var world = mid.getWorld();
         var x = mid.getX();
         var y = mid.getY();
@@ -44,7 +44,7 @@ public class PlayerCollectBombTokenListener implements Listener {
         var loc2 = new Location(world, x - radius, y, z - radius);
 
         var collected = user.getStats().get(Stats.BOMB_POLLEN) *
-                (bomb.getPollenAmount() * beeService.getAverage(user));
+                (token.getPollenAmount() * beeService.getAverage(user));
         for (var l : Utils.getVolume(loc1, loc2)) {
             var fb = fieldService.getFlowerBlock(l.getBlock());
             if (fb == null) continue;
@@ -54,7 +54,7 @@ public class PlayerCollectBombTokenListener implements Listener {
                 userService.collectPollen(user, fb, collected);
         }
 
-        new UserEffectStartEvent(user, bomb).callEvent();
+        new UserEffectStartEvent(user, token).callEvent();
     }
 
 }

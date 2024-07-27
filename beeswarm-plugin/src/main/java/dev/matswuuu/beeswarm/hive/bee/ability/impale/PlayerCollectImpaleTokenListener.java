@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.hive.bee.ability.impale;
 
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
+import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -15,10 +16,8 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class PlayerCollectImpaleTokenListener implements Listener {
 
-    @EventHandler
-    public void onPlayerCollectToken(UserCollectTokenEvent event) {
-        if (!(event.getToken() instanceof Impale)) return;
-
+    @GenericEventHandler
+    public void onPlayerCollectToken(UserCollectTokenEvent<Impale> event) {
         var user = event.getGamePlayer();
         var targets = user.getTargetMobs();
         for (var target : targets) {

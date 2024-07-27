@@ -36,9 +36,11 @@ public class CreateAbilityTokenCommand {
                         int beeIndex,
                         String abilityName) {
         var bee = target.getBees().get(beeIndex);
-        var ability = bee.getAbilities().get(abilityName);
+        var ability = bee.getAbilities().stream()
+                .filter(a -> a.getName().equals(abilityName))
+                .findFirst()
+                .orElse(null);
         var location = target.getPlayer().getLocation();
-
         abilityService.createToken(bee, target, ability, location);
     }
 

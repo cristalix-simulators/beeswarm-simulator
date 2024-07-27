@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.structures.antaccessor;
 import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import dev.matswuuu.beeswarm.event.user.UserCollectPollenEvent;
+import dev.matswuuu.beeswarm.event.user.pollen.UserCollectPollenEvent;
 import dev.matswuuu.beeswarm.event.user.mob.EnemyMobAttackUserEvent;
 import dev.matswuuu.beeswarm.event.user.mob.UserDefeatEnemyMobEvent;
 import dev.matswuuu.beeswarm.field.FieldService;

@@ -8,9 +8,7 @@ import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import org.springframework.data.annotation.Transient;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 @FieldDefaults(level = AccessLevel.PRIVATE)
 @Data
@@ -20,7 +18,7 @@ public class Bee {
     final int index;
 
     @Transient
-    final Map<String, AbstractAbility> abilities = new HashMap<>();
+    final Set<AbstractAbility> abilities = new HashSet<>();
 
     long bond;
     boolean gifted;
@@ -28,7 +26,7 @@ public class Bee {
     @Transient
     int level = 1;
     @Transient
-    long lastToken;
+    long nextToken;
 
     public int getGatherAmount() {
         return (int) (beeType.getGatherAmount() * (1 + 0.1 * (level - 1)));

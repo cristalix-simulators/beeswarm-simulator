@@ -6,6 +6,7 @@ import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerQuitEvent;
+import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
@@ -34,11 +35,10 @@ public class PlayerCollectMarkTokenListener implements Listener {
     BeeService beeService;
     Wada wada;
 
-    @EventHandler
-    public void onPlayerCollectToken(UserCollectTokenEvent event) {
-        if (!(event.getToken() instanceof Mark mark)) return;
-
+    @GenericEventHandler
+    public void onPlayerCollectToken(UserCollectTokenEvent<Mark> event) {
         var user = event.getGamePlayer();
+        var token = event.getToken();
         var loc = event.getFlowerBlock().getBlock().getLocation().clone().add(0, 1, 0);
         var zone = QuadZone.builder()
                 .location(loc)
@@ -50,7 +50,7 @@ public class PlayerCollectMarkTokenListener implements Listener {
                 .build();
         wada.getZoneManager().addZone(zone);
 
-        var duration = mark.getDuration() + beeService.getAverage(user) * 0.1;
+        var duration = token.getDuration() + beeService.getAverage(user) * 0.1;
         var uuid = user.getId();
         active.putIfAbsent(uuid, new HashMap<>());
         active.computeIfPresent(uuid, (_, v) -> {
@@ -59,7 +59,7 @@ public class PlayerCollectMarkTokenListener implements Listener {
         });
     }
 
-    @EventHandler
+    @GenericEventHandler
     public void onUserQuit(GamePlayerQuitEvent<User> event) {
         var user = event.getGamePlayer();
         var uuid = user.getId();

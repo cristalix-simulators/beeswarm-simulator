@@ -44,7 +44,7 @@ public class EggService {
     public void hatch(String beeTypeName, User user, int index, long bond) {
         var beeType = getBeeType(beeTypeName);
         var bee = beeService.createBee(user, beeType, index);
-        beeService.increaseBond(user, bee, bond);
+        beeService.increaseBond(bee, bond);
     }
 
     public void hatch(Egg egg, User user, int index) {
@@ -55,13 +55,13 @@ public class EggService {
     public void transform(Egg egg, User user, int index, Bee bee) {
         var beeType = getRandomBeeType(egg);
         var newBee = beeService.createBee(user, beeType, index);
-        beeService.increaseBond(user, newBee, bee.getBond());
+        beeService.increaseBond(newBee, bee.getBond());
     }
 
     public void transform(Bee.Rarity rarity, User user, int index, Bee bee, boolean gifted) {
         var beeType = getRandomBeeType(rarity);
         var newBee = beeService.createBee(user, beeType, index);
-        beeService.increaseBond(user, newBee, bee.getBond());
+        beeService.increaseBond(newBee, bee.getBond());
         beeService.giftBee(user, bee, gifted);
     }
 

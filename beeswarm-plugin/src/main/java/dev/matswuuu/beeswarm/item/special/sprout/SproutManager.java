@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.item.special.sprout;
 
-import dev.matswuuu.beeswarm.event.user.UserCollectPollenEvent;
+import dev.matswuuu.beeswarm.event.user.pollen.UserCollectPollenEvent;
 import dev.matswuuu.beeswarm.event.user.item.usable.UserActivateUsableItemEvent;
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.FieldService;

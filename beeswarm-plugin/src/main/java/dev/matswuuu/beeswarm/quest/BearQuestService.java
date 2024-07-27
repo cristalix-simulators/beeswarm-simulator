@@ -1,8 +1,8 @@
 package dev.matswuuu.beeswarm.quest;
 
 import dev.matswuuu.beeswarm.bear.AbstractBear;
-import dev.matswuuu.beeswarm.event.user.quest.UserEndQuestEvent;
-import dev.matswuuu.beeswarm.event.user.quest.UserStartQuestEvent;
+import dev.matswuuu.beeswarm.event.user.task.quest.UserEndQuestEvent;
+import dev.matswuuu.beeswarm.event.user.task.quest.UserStartQuestEvent;
 import dev.matswuuu.beeswarm.quest.data.BearQuestData;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 import dev.matswuuu.beeswarm.quest.data.QuestState;

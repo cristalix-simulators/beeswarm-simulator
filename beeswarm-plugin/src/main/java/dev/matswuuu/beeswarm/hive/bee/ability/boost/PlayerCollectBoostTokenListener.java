@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.hive.bee.ability.boost;
 
 import dev.matswuuu.beeswarm.event.user.stats.effect.UserEffectStartEvent;
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
+import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.springframework.stereotype.Component;
@@ -9,35 +10,9 @@ import org.springframework.stereotype.Component;
 @Component
 public class PlayerCollectBoostTokenListener implements Listener {
 
-    @EventHandler
-    public void onPlayerCollectToken(UserCollectTokenEvent event) {
-        if (!(event.getToken() instanceof BoostAbility boostAbility)) return;
-
-        var user = event.getGamePlayer();
-        new UserEffectStartEvent(user, boostAbility).callEvent();
+    @GenericEventHandler
+    public void onPlayerCollectToken(UserCollectTokenEvent<BoostAbility> event) {
+        new UserEffectStartEvent(event.getGamePlayer(), event.getToken()).callEvent();
     }
-
-//    public BoostAbility deserialize(JsonElement json, Type type,
-//                                    JsonDeserializationContext context) {
-//        var jsonObject = json.getAsJsonObject();
-//
-//        var name = jsonObject.get("name").getAsString();
-//        var localizedName = jsonObject.get("localizedName").getAsString();
-//        var abilityType = AbstractAbility.AbilityType.valueOf(
-//                jsonObject.get("type").getAsString());
-//        var duration = jsonObject.get("duration").getAsDouble();
-//        var max = jsonObject.get("max").getAsInt();
-//        var buffs = GsonUtility.getBuffsMap(jsonObject.get("buffs"));
-//
-//        var value = buffs.values().stream()
-//                .map(v -> STR."\{(int) (v * 100)}%")
-//                .findFirst()
-//                .orElse(null);
-//        var description = I18n.of(jsonObject.get("description").getAsString(),
-//                max, value, (int) duration);
-//
-//        return new BoostAbility(name, localizedName, description, abilityType,
-//                duration, max, buffs);
-//    }
 
 }
