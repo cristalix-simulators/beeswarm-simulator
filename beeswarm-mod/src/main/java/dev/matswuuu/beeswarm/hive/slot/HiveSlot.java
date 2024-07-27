@@ -10,13 +10,13 @@ import ru.cristalix.enginex.util.math.V3;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public final class HiveSlot extends AbstractEntity<HiveSlot> {
+public class HiveSlot extends AbstractEntity<HiveSlot> {
 
     V3 mid;
 
     public HiveSlot(Location location, ItemStack texture) {
         this.location = location;
-        this.mid = location.getV3();
+        this.mid = location.getV3().add(0, 0.45, 0);
         this.texture = texture;
     }
 

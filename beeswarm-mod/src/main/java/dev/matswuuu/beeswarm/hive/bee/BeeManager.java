@@ -85,8 +85,16 @@ public class BeeManager implements Manager {
     }
 
     private void createBee(Bee bee) {
+        bees.keySet().stream()
+                .filter(b -> b.getIndex() == bee.getIndex())
+                .findFirst()
+                .ifPresent(b -> {
+                    bees.remove(b);
+                    new EntityDieEvent(b).call();
+                });
+
+        bees.put(bee, new V3());
         new EntitySpawnEvent(bee).call();
-        bees.put(bee, EntityUtil.getPlayerV3());
     }
 
     public Bee getBee(int index) {
@@ -203,15 +211,13 @@ public class BeeManager implements Manager {
         val radians = Math.toRadians(yaw);
         val x = -Math.sin(radians);
         val z = Math.cos(radians);
-
         return new V3(x, 0, z).multiply(m);
     }
 
     private void convert(Bee bee) {
-        val player = Enginex.getPlayer();
         val index = bee.getIndex();
         val beeLocation = bee.getLocation();
-        val playerLocation = EntityUtil.getEntityV3(player);
+        val playerLocation = EntityUtil.getPlayerV3();
 
         if (bee.isMovingToPlayer()) {
             bee.moveTo(playerLocation);

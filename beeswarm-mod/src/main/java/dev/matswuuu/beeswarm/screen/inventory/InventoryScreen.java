@@ -21,6 +21,7 @@ import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 
 import java.util.List;
+import java.util.function.Consumer;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class InventoryScreen extends AdvancedGuiScreen {
@@ -32,7 +33,6 @@ public class InventoryScreen extends AdvancedGuiScreen {
     public InventoryScreen() {
         key = Keyboard.KEY_E;
         layout = new GridLayout(LayoutPriority.HORIZONTAL, 0, 5, 14);
-//                .setSize(new V3(618, 356));
         useItemLabel = new Text("beeswarm.inventory.use")
                 .setScale(new V3(1.1, 1.1))
                 .setPos(new V3(0, 30))
@@ -51,7 +51,6 @@ public class InventoryScreen extends AdvancedGuiScreen {
         val itemScroll = new VerticalScrollView<GridLayout>()
                 .setSize(new V3(618, 356))
                 .setPos(new V3(0, 42))
-//                .setColor(Palette.WORLD_GREY.alpha(100))
                 .setOriginAndAlign(Relative.TOP)
                 .addChild(layout);
         itemScroll.getHandle()
@@ -109,8 +108,15 @@ public class InventoryScreen extends AdvancedGuiScreen {
                 .setColor(Palette.GREY_DARK.alpha(0.62))
                 .setOriginAndAlign(Relative.CENTER)
                 .addChild(textRectangle, image);
-//        image.registerEvent(HoverEvent.class, event ->
-//                itemRectangle.setOutline(event.isHover() ? 2 : 0));
+        Consumer<HoverEvent> hoverConsumer = (event) -> {
+            val hover = event.isHover();
+            itemRectangle.setOutlineColor(
+                    (hover ? Palette.WHITE : Palette.GREY_MIDDLE).alpha(0.62));
+            textRectangle.setOutlineColor(Palette.GREY_MIDDLE.alpha(0.28));
+        };
+        textRectangle.registerEvent(HoverEvent.class, hoverConsumer);
+        image.registerEvent(HoverEvent.class, hoverConsumer);
+        itemRectangle.registerEvent(HoverEvent.class, hoverConsumer);
 
         if (item.isUsable()) {
             image.registerEvent(MouseLeftClickEvent.class, event -> {

@@ -8,8 +8,10 @@ import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
+import ru.cristalix.enginex.Enginex;
 
 import java.util.*;
+import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 @Getter
@@ -44,8 +46,10 @@ public class EntityManager implements Manager {
             val entity = event.getEntity();
             if (entity instanceof Moving) ((Moving) entity).move();
         });
-        eventManager.registerEventHandler(EntitySpawnEvent.class, event -> addEntity(event.getEntity()));
-        eventManager.registerEventHandler(EntityDieEvent.class, event -> removeEntity(event.getEntity()));
+        eventManager.registerEventHandler(EntitySpawnEvent.class, event ->
+                addEntity(event.getEntity()));
+        eventManager.registerEventHandler(EntityDieEvent.class, event ->
+                removeEntity(event.getEntity()));
     }
 
     private void onTick() {

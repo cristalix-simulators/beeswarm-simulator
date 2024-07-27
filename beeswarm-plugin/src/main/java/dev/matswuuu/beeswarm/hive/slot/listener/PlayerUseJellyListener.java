@@ -7,6 +7,7 @@ import dev.matswuuu.beeswarm.item.base.jelly.Jelly;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.UserService;
+import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -26,7 +27,7 @@ public class PlayerUseJellyListener implements Listener {
     UserService userService;
     EggService eggService;
 
-    @EventHandler
+    @GenericEventHandler
     public void onPlayerUseSlotItem(UserUseSlotItemEvent<Jelly> event) {
         var user = event.getGamePlayer();
         var item = event.getItem();

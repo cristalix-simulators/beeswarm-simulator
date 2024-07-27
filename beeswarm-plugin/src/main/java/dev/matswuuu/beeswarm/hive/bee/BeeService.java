@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.hive.bee;
 
+import dev.matswuuu.beeswarm.hive.slot.SlotManager;
 import dev.matswuuu.beeswarm.item.base.treat.Treat;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
@@ -25,6 +26,7 @@ public class BeeService {
 
     PropertiesReader propertiesReader;
     UserRepository userRepository;
+    SlotManager slotManager;
     TreeMap<Long, Integer> bondPerLevel;
 
     public Bee createBee(User user, BeeType beeType, int index) {
@@ -32,6 +34,7 @@ public class BeeService {
         createEntity(user, bee);
 
         user.getBees().set(index, bee);
+        slotManager.updateSlot(user, index);
 
         return bee;
     }
@@ -88,8 +91,6 @@ public class BeeService {
     }
 
     public void giftBee(User user, Bee bee, boolean gifted) {
-        if (bee.isGifted() == gifted) return;
-
         var beeType = bee.getBeeType();
         var similar = user.getBees().stream()
                 .anyMatch(b -> (b != null) && b.getBeeType().getName()

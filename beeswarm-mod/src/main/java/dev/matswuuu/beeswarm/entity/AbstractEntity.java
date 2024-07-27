@@ -10,6 +10,7 @@ import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.util.math.V3;
 
 import java.util.*;
+import java.util.concurrent.TimeUnit;
 
 @Setter
 @Getter
@@ -82,7 +83,13 @@ public abstract class AbstractEntity<T extends AbstractEntity<T>> {
         return location.getWorld();
     }
 
+    public Location getLocation() {
+        if (location == null) location = new Location();
+        return location;
+    }
+
     public T setLocation(Location location) {
+        if (location == null) return genericThis;
         this.location = location;
         entity.teleport(location.getX(), location.getY(), location.getZ());
         entity.setYaw(location.getYaw());

@@ -6,6 +6,7 @@ import dev.matswuuu.beeswarm.item.base.treat.Treat;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.UserService;
+import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -24,7 +25,7 @@ public class PlayerUseTreatListener implements Listener {
     UserService userService;
     BeeService beeService;
 
-    @EventHandler
+    @GenericEventHandler
     public void onPlayerUseSlotItem(UserUseSlotItemEvent<Treat> event) {
         var user = event.getGamePlayer();
         var item = event.getItem();

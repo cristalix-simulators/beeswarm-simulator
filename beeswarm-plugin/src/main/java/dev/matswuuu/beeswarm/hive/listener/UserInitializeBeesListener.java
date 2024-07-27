@@ -27,11 +27,11 @@ public class UserInitializeBeesListener implements Listener {
         var bees = user.getBees();
         for (int i = 0; i < bees.size(); i++) {
             var bee = bees.get(i);
-//            slotManager.getSlotData(bee, i).send("bss:create_slot", user);
-//            if (bee != null) {
-//                beeService.giftBee(user, bee, bee.isGifted());
-//                beeService.createEntity(user, bee);
-//            }
+            slotManager.updateSlot(user, i);
+            if (bee != null) {
+                beeService.giftBee(user, bee, bee.isGifted());
+                beeService.createEntity(user, bee);
+            }
         }
     }
 

@@ -2,11 +2,13 @@ package dev.matswuuu.beeswarm.entity;
 
 import lombok.AccessLevel;
 import lombok.Getter;
+import lombok.ToString;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import ru.cristalix.enginex.util.math.AbstractV3;
 import ru.cristalix.enginex.util.math.V3;
 
+@ToString
 @Getter
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
 public class Location extends AbstractV3<Location> {
@@ -45,6 +47,10 @@ public class Location extends AbstractV3<Location> {
 
     public Location(String world) {
         this(world, 0, 0, 0);
+    }
+
+    public Location() {
+        this(0, 0, 0);
     }
 
     public Location setWorld(String world) {
@@ -95,7 +101,11 @@ public class Location extends AbstractV3<Location> {
 
     @Override
     public Location of(double x, double y, double z) {
-        return null;
+        return new Location(x, y, z);
+    }
+
+    public Location of(String world, double x, double y, double z, float yaw, float pitch) {
+        return new Location(world, x, y, z, yaw, pitch);
     }
 
     @Override
@@ -174,4 +184,10 @@ public class Location extends AbstractV3<Location> {
         val x2 = x * cos + y * sin;
         return new Location(this.world, x2, tempY, z, this.yaw, this.pitch);
     }
+
+    @Override
+    public Location clone() {
+        return of(getWorld(), getX(), getY(), getZ(), getYaw(), getPitch());
+    }
+
 }

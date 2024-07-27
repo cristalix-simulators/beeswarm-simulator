@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.hive.slot;
 
+import dev.matswuuu.beeswarm.event.entity.EntityDieEvent;
 import dev.matswuuu.beeswarm.event.entity.EntitySpawnEvent;
 import dev.matswuuu.beeswarm.hive.slot.screen.BeeSlotScreen;
 import dev.matswuuu.beeswarm.hive.slot.screen.EmptySlotScreen;
@@ -26,8 +27,6 @@ public class HiveSlotManager implements Manager {
     public void registerChannels(ModTransferManager modTransferManager) {
         modTransferManager.registerChannel("bss:create-slot",
                 HiveSlot.class, this::createSlot);
-        modTransferManager.registerChannel("bss:update_slot",
-                this::updateSlot);
         modTransferManager.registerChannel("bss:open_empty_slot",
                 EmptySlotScreen.class, this::openEmptyScreen);
         modTransferManager.registerChannel("bss:open_slot",
@@ -39,14 +38,16 @@ public class HiveSlotManager implements Manager {
     }
 
     private void createSlot(HiveSlot hiveSlot) {
-        new EntitySpawnEvent(hiveSlot).call();
-        hiveSlots.add(hiveSlot);
-    }
+        hiveSlots.stream()
+                .filter(v -> v.getMid().equals(hiveSlot.getMid()))
+                .findFirst()
+                .ifPresent(v -> {
+                    hiveSlots.remove(v);
+                    new EntityDieEvent(v).call();
+                });
 
-    private void updateSlot(AdvancedByteBuf data) {
-        val index = data.readInt();
-        val texture = data.readItem();
-        hiveSlots.get(index).setTexture(texture);
+        hiveSlots.add(hiveSlot);
+        new EntitySpawnEvent(hiveSlot).call();
     }
 
     private void openEmptyScreen(EmptySlotScreen screen) {

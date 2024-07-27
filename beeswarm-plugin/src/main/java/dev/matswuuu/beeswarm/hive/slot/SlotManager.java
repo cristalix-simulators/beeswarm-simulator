@@ -51,7 +51,6 @@ public class SlotManager implements Listener {
         var bee = user.getBees().get(index);
         var location = hiveBlocks.get(index);
         var name = bee == null ? "empty" : bee.getBeeType().getName();
-        var texture = Utils.getTexturedItemStack(name + "_slot");
 
         ModTransferManager.get().send("bss:create-slot", user,
                 "start",
@@ -59,7 +58,7 @@ public class SlotManager implements Listener {
                 location.getY(),
                 location.getZ(),
                 location.getYaw(),
-                texture
+                Utils.getTexturedItemStack(name + "_slot")
         );
     }
 
@@ -68,8 +67,15 @@ public class SlotManager implements Listener {
         if (event.getAction() != Action.RIGHT_CLICK_BLOCK) return;
 
         var location = event.getClickedBlock().getLocation();
+        var world = location.getWorld();
+        var x = location.getX();
+        var y = location.getY();
+        var z = location.getZ();
         var index = hiveBlocks.stream()
-                .filter(l -> l.equals(location))
+                .filter(l -> l.getWorld().equals(world) &&
+                        l.getBlockX() == x &&
+                        l.getBlockY() == y &&
+                        l.getBlockZ() == z)
                 .findFirst()
                 .map(hiveBlocks::indexOf)
                 .orElse(null);

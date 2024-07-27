@@ -15,7 +15,7 @@ public class InventoryItemReader implements ByteBufReader<InventoryItem> {
 
     @Override
     public InventoryItem read(ByteBufReadContext context, AdvancedByteBuf source) {
-        InventoryItem a=  new InventoryItem(
+        return new InventoryItem(
                 source.readString(),
                 source.readInt(),
                 source.readString(),
@@ -26,8 +26,6 @@ public class InventoryItemReader implements ByteBufReader<InventoryItem> {
                 source.readInt(),
                 false
         );
-        System.out.println(a);
-        return a;
     }
 
 }

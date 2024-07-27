@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.hive.slot.screen;
 
 import dev.matswuuu.beeswarm.screen.inventory.InventoryItem;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
+import dev.xdark.clientapi.item.ItemStack;
 import gg.cristalix.particle.system.Curve;
 import gg.cristalix.particle.system.ParticleData;
 import gg.cristalix.particle.system.ParticleSpawnTask;
@@ -24,6 +25,7 @@ import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 
 import java.util.List;
+import java.util.function.Consumer;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class EmptySlotScreen extends GuiScreen {
@@ -33,23 +35,22 @@ public class EmptySlotScreen extends GuiScreen {
     ParticleSpawnTask particleSpawnTask;
     int index;
 
-    public EmptySlotScreen(int index, String rarity) {
+    public EmptySlotScreen(int index, ItemStack texture, BeeRarity beeRarity) {
         backgroundElement = new CarvedRectangle()
                 .setPos(new V3(0, 150))
-                .setColor(Palette.GREY_DARK.alpha(0.2))
+                .setColor(Palette.GREY_DARK.alpha(0.62))
                 .setOriginAndAlign(Relative.CENTER);
 
-        val text = new Text("?")
-                .setScale(new V3(6, 6))
-                .setSize(new V3(200, 150))
+        val itemRender = new ItemRender(texture)
+                .setSize(new V3(220, 220))
                 .setOriginAndAlign(Relative.CENTER);
+
         particleSystem = new ParticleSystem()
                 .setScale(new V3(1.5, 1.5))
                 .setPos(new V3(0, -180))
                 .setOriginAndAlign(Relative.CENTER)
-                .addChild(text);
+                .addChild(itemRender);
 
-        val beeRarity = BeeRarity.valueOf(rarity);
         val particleData = ParticleData.builder()
                 .size(new StableDoubleValue(5))
                 .color(new RandomPatternColorValue(beeRarity.getColors()))
@@ -71,6 +72,30 @@ public class EmptySlotScreen extends GuiScreen {
         addChild(particleSystem, backgroundElement);
     }
 
+    public void open(List<InventoryItem> items) {
+        val empty = items.isEmpty();
+
+        val layout = new HorizontalLayout(14);
+        val scrollView = new HorizontalScrollView<HorizontalLayout>()
+                .setOriginAndAlign(Relative.CENTER)
+                .addChild(layout);
+
+        if (!items.isEmpty()) {
+            val itemSize = items.size();
+//            val newX = itemSize > 3 ? 380 : itemSize * 90 + 20;
+            val newX = itemSize * 94 + 14;
+            backgroundElement.setSize(new V3(newX, 100));
+            scrollView.setSize(new V3(newX - 28, 80));
+
+            for (val i : items)
+                layout.addChild(createItemRect(i, index));
+        }
+
+        backgroundElement.addChild(scrollView).setEnabled(!empty);
+
+        super.open();
+    }
+
     private CarvedRectangle createItemRect(InventoryItem item, int index) {
         val tooltipData = TooltipData.builder()
                 .title(item.getLocalizedName())
@@ -81,44 +106,25 @@ public class EmptySlotScreen extends GuiScreen {
                 .setSize(new V3(65, 65))
                 .setOriginAndAlign(Relative.CENTER)
                 .setTooltip(tooltipData);
-        val carved = new CarvedRectangle(4, 0)
-                .setOutlineColor(Palette.GREY_LIGHT)
-                .setColor(Palette.BLACK.alpha(0.3))
+        val carved = new CarvedRectangle()
+                .setOutlineColor(Palette.GREY_MIDDLE.alpha(0.62))
+                .setColor(Palette.GREY_DARK.alpha(0.62))
                 .setSize(new V3(80, 80))
                 .addChild(image);
 
-        image.registerEvent(HoverEvent.class, event ->
-                carved.setOutline(event.isHover() ? 2 : 0)
-        );
+        Consumer<HoverEvent> hoverConsumer = (event) -> {
+            val color = event.isHover() ? Palette.WHITE : Palette.GREY_MIDDLE;
+            carved.setOutlineColor(color.alpha(0.62));
+        };
+        carved.registerEvent(HoverEvent.class, hoverConsumer);
+        image.registerEvent(HoverEvent.class, hoverConsumer);
+
         image.registerEvent(MouseLeftClickEvent.class, event -> {
             close();
             ModTransferManager.get().send("bss:slot_item_use", index, item.getName(), 1);
         });
 
         return carved;
-    }
-
-    public void open(List<InventoryItem> items) {
-        val empty = items.isEmpty();
-
-        val scrollView = new HorizontalScrollView<HorizontalLayout>()
-                .setPos(new V3(0, 10))
-                .setColor(Palette.GREY_MIDDLE.alpha(0.5))
-                .setOriginAndAlign(Relative.CENTER);
-
-        val layout = new HorizontalLayout(10);
-        if (!items.isEmpty()) {
-            val itemSize = items.size();
-            val newX = itemSize > 3 ? 380 : itemSize * 90 + 20;
-            backgroundElement.setSize(new V3(newX, 100));
-            scrollView.setSize(new V3(newX - 30, 100));
-
-            for (val i : items)
-                layout.addChild(createItemRect(i, index));
-        }
-
-        scrollView.addChild(layout);
-        backgroundElement.addChild(scrollView).setEnabled(!empty);
     }
 
     @Override

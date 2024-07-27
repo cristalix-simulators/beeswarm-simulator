@@ -56,6 +56,7 @@ import dev.matswuuu.sprukkit.mod.module.ManagerInjector;
 import lombok.val;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.CarvedRectangle;
+import ru.cristalix.enginex.event.tick.PreRenderEvent;
 import ru.cristalix.enginex.renderer.contexts.Overlay;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Palette;
@@ -67,16 +68,7 @@ public class BeeSwarmMod extends AbstractSprukkitMod {
     public void asyncOnLoad() {
         super.asyncOnLoad();
         Enginex.getCustomTooltip().setEnableCustomTooltip(true);
-
         registerBinds();
-
-        val a = new CarvedRectangle()
-                .setColor(Palette.GREY_DARK.alpha(0.62))
-                .setSize(new V3(200, 100))
-                .setOriginAndAlign(Relative.CENTER);
-
-
-//        Overlay.add(a);
     }
 
     @Override

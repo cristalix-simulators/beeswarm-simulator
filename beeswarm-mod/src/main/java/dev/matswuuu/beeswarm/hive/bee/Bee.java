@@ -7,6 +7,7 @@ import dev.xdark.clientapi.item.ItemStack;
 import dev.xdark.clientapi.math.AxisAlignedBB;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
+import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.util.math.V3;
 
 @Setter
@@ -18,11 +19,11 @@ public final class Bee extends AbstractEntity<Bee> {
 
     V3 gatheringBlock;
     boolean movingToPlayer;
-    int rotations;
+    int rotations; // ???
 
     public Bee(int index, ItemStack texture) {
         this.index = index;
-        this.speed = 0.2;
+        this.speed = 0.02;
         this.width = 2;
         this.height = 2;
         this.texture = texture;
@@ -44,7 +45,7 @@ public final class Bee extends AbstractEntity<Bee> {
         val yaw = getYaw(targetV3);
         val currentSpeed = speed + 0.007 * location.squaredDistance(targetV3) / 100;
         val loc = location.clone().subtract(targetV3).normalize().multiply(-currentSpeed).add(location);
-        setLocation(loc.set(yaw));
+        setLocation(loc.setYaw(yaw));
 
         return false;
     }
@@ -55,7 +56,7 @@ public final class Bee extends AbstractEntity<Bee> {
         val yaw = getYaw(targetV3);
         val currentSpeed = speed + 0.01 * location.squaredDistance(targetV3) / 100;
         val loc = location.clone().subtract(targetV3).normalize().multiply(-currentSpeed).add(location);
-        setLocation(loc.set(yaw));
+        setLocation(loc.setYaw(yaw));
     }
 
 }

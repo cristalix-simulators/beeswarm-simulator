@@ -19,8 +19,8 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class DocumentToBeeConverter implements Converter<Document, Bee> {
 
-//    EggService eggService;
-//    BeeService beeService;
+    EggService eggService;
+    BeeService beeService;
 
     @Override
     public Bee convert(@NotNull Document source) {
@@ -29,13 +29,12 @@ public class DocumentToBeeConverter implements Converter<Document, Bee> {
         var bond = source.getLong("bond");
         var gifted = source.getBoolean("gifted");
 
-//        var beeType = eggService.getBeeType(beeTypeName);
-//        var bee = beeService.createBee(beeType, index);
-//        beeService.increaseBond(bee, bond);
-//        bee.setGifted(gifted);
+        var beeType = eggService.getBeeType(beeTypeName);
+        var bee = beeService.createBee(beeType, index);
+        beeService.increaseBond(bee, bond);
+        bee.setGifted(gifted);
 
-//        return bee;
-        return null;
+        return bee;
     }
 
 }

@@ -16,7 +16,7 @@ import java.util.concurrent.TimeUnit;
 public class PeriodicalGameLoop {
 
     private final Map<Loop, Long> map = new HashMap<>();
-// todo: Enginex.getClientApi().syncExecutorService().scheduleAtFixedRate(() -> {
+
     static {
         Enginex.registerEvent(GameLoop.class, event -> {
             val current = System.currentTimeMillis();

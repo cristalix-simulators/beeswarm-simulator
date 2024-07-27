@@ -4,6 +4,7 @@ import dev.matswuuu.beeswarm.event.user.hive.UserUseSlotItemEvent;
 import dev.matswuuu.beeswarm.item.base.egg.Egg;
 import dev.matswuuu.beeswarm.item.base.egg.EggService;
 import dev.matswuuu.beeswarm.user.UserRepository;
+import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -19,7 +20,7 @@ public class PlayerUseEggListener implements Listener {
 
     EggService eggService;
 
-    @EventHandler
+    @GenericEventHandler
     public void onPlayerUseSlotItem(UserUseSlotItemEvent<Egg> event) {
         var user = event.getGamePlayer();
         var item = event.getItem();
