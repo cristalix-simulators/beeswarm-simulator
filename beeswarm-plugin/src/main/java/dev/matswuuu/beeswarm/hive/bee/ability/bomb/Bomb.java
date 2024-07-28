@@ -5,6 +5,7 @@ import dev.matswuuu.beeswarm.hive.bee.ability.AbstractBoostAbility;
 import dev.matswuuu.beeswarm.user.data.Stats;
 import lombok.AccessLevel;
 import lombok.Getter;
+import lombok.ToString;
 import lombok.experimental.FieldDefaults;
 
 import java.util.Map;

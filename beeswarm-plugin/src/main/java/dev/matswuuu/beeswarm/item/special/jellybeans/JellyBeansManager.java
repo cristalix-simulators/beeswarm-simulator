@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.item.special.jellybeans;
 
 import dev.matswuuu.beeswarm.event.user.item.usable.UserActivateUsableItemEvent;
 import dev.matswuuu.beeswarm.event.user.stats.effect.UserEffectStartEvent;
+import dev.matswuuu.beeswarm.event.user.token.TokenSpawnEvent;
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.token.TokenService;
@@ -48,26 +49,23 @@ public class JellyBeansManager implements Listener {
             var beanEffect = new BeanEffect(beans.get(i), user.getId());
             var loc = field.getRandomFlowerBlock().getBlock().getLocation();
             beanEffect.create(loc);
-
-            tokenService.add(beanEffect, null, loc);
         }
     }
 
-    @EventHandler
-    public void onUserCollectsToken(UserCollectTokenEvent event) {
-        if (!(event.getToken() instanceof BeanEffect beanEffect)) return;
-
+    @GenericEventHandler
+    public void onUserCollectsToken(UserCollectTokenEvent<BeanEffect> event) {
         var user = event.getGamePlayer();
+        var token = event.getToken();
         var player = user.getPlayer();
 
-        var ownerUuid = beanEffect.getOwnerUuid();
+        var ownerUuid = token.getOwnerUuid();
         var ownerPlayer = Bukkit.getPlayer(ownerUuid);
         if (ownerPlayer.isOnline() && !ownerPlayer.equals(player)) {
             var ownerUser = UserUtil.getUser(ownerUuid);
             new UserEffectStartEvent(ownerUser, new BeanEffect(bonusBean, null)).callEvent();
         }
 
-        new UserEffectStartEvent(user, beanEffect).callEvent();
+        new UserEffectStartEvent(user, token).callEvent();
     }
 
 }

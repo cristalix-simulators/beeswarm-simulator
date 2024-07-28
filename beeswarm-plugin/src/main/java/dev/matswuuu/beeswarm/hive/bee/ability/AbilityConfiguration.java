@@ -33,6 +33,7 @@ public class AbilityConfiguration {
             var abilityClass = Class.forName(obj.get("class").getAsString());
             map.put(e.getKey(), Map.entry(abilityClass, obj));
         }
+
         return map;
     }
 

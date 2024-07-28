@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.hive.slot;
 
+import dev.matswuuu.beeswarm.entity.AbstractArmorStandEntity;
 import dev.matswuuu.beeswarm.entity.AbstractEntity;
 import dev.matswuuu.beeswarm.entity.Location;
 import dev.xdark.clientapi.item.ItemStack;
@@ -10,7 +11,7 @@ import ru.cristalix.enginex.util.math.V3;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class HiveSlot extends AbstractEntity<HiveSlot> {
+public class HiveSlot extends AbstractArmorStandEntity<HiveSlot> {
 
     V3 mid;
 

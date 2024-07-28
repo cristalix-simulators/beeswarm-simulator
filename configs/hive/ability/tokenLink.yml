@@ -1,0 +1,8 @@
+hive:
+  bee:
+    abilities:
+      tokenLink:
+        class: dev.matswuuu.beeswarm.hive.bee.ability.tokenlink.TokenLink
+        name: tokenLink
+        localizedName: beeswarm.bee.ability.tokenlink.localizedname
+        description: beeswarm.bee.ability.tokenlink.description

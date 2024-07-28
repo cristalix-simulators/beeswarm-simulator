@@ -16,12 +16,12 @@ public class UserIntersectEntityBBEvent extends GamePlayerEvent<User> {
     public static final HandlerList handlers = new HandlerList();
 
     UUID mobUuid;
-    boolean intersects;
+    boolean intersect;
 
-    public UserIntersectEntityBBEvent(User user, UUID mobUuid, boolean intersects) {
+    public UserIntersectEntityBBEvent(User user, UUID mobUuid, boolean intersect) {
         super(user);
         this.mobUuid = mobUuid;
-        this.intersects = intersects;
+        this.intersect = intersect;
     }
 
     public static HandlerList getHandlerList() {

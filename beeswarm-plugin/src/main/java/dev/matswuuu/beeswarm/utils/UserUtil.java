@@ -5,7 +5,9 @@ import lombok.experimental.UtilityClass;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
+import java.util.Objects;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 @UtilityClass
 public class UserUtil {
@@ -16,6 +18,14 @@ public class UserUtil {
 
     public User getUser(UUID uuid) {
         return Bukkit.getPlayer(uuid).getBungeePlayer();
+    }
+
+    public long countUniqueBees(User user) {
+        return user.getBees().stream()
+                .filter(Objects::nonNull)
+                .map(b -> b.getBeeType().getName())
+                .collect(Collectors.toSet())
+                .size();
     }
 
 }

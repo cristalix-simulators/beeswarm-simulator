@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.entity;
 
+import dev.matswuuu.beeswarm.entity.token.Token;
 import dev.matswuuu.beeswarm.event.entity.*;
 import dev.matswuuu.beeswarm.event.world.WorldChangeEvent;
 import dev.matswuuu.beeswarm.gameloop.PeriodicalGameLoop;
@@ -19,7 +20,7 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class EntityManager implements Manager {
 
-    Map<UUID, AbstractEntity<?>> entityMap = new HashMap<>();
+    Map<UUID, AbstractEntity<?, ?>> entityMap = new HashMap<>();
     WorldManager worldManager;
 
     @Override
@@ -39,6 +40,8 @@ public class EntityManager implements Manager {
         });
         eventManager.registerEventHandler(EntityVisibilityChangeEvent.class, event -> {
             val entity = event.getEntity();
+            if (entity instanceof Token) return;
+
             if (event.isVisible()) entity.create();
             else entity.remove();
         });
@@ -50,6 +53,12 @@ public class EntityManager implements Manager {
                 addEntity(event.getEntity()));
         eventManager.registerEventHandler(EntityDieEvent.class, event ->
                 removeEntity(event.getEntity()));
+    }
+
+    @Override
+    public void unload() {
+        for (val entity : entityMap.values())
+            new EntityDieEvent(entity).call();
     }
 
     private void onTick() {
@@ -80,7 +89,7 @@ public class EntityManager implements Manager {
         }
     }
 
-    public void addEntity(AbstractEntity<?> entity) {
+    public void addEntity(AbstractEntity<?, ?> entity) {
         entityMap.put(entity.getUuid(), entity);
         entity.create();
 
@@ -89,19 +98,19 @@ public class EntityManager implements Manager {
             entity.remove();
     }
 
-    public void removeEntity(AbstractEntity<?> entity) {
+    public void removeEntity(AbstractEntity<?, ?> entity) {
         entityMap.remove(entity.getUuid());
         entity.remove();
     }
 
     @SuppressWarnings("unchecked")
-    public <T extends AbstractEntity<T>> T getEntity(UUID uuid) {
+    public <T extends AbstractEntity<T, ?>> T getEntity(UUID uuid) {
         return (T) entityMap.get(uuid);
     }
 
     @SuppressWarnings("unchecked")
     @SafeVarargs
-    public final <T extends AbstractEntity<?>> List<T> getEntities(Class<T>... types) {
+    public final <T extends AbstractEntity<?, ?>> List<T> getEntities(Class<T>... types) {
         val list = Arrays.asList(types);
         return (List<T>) entityMap.values().stream()
                 .filter(e -> list.contains(e.getClass()))

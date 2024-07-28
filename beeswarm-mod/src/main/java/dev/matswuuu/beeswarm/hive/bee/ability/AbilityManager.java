@@ -34,7 +34,6 @@ public final class AbilityManager implements Manager {
     }
 
     private void createToken(Ability ability) {
-        new EntitySpawnEvent(ability).call();
         val bee = beeManager.getBee(ability.getBeeIndex());
         beeManager.getTokens().put(bee, ability);
     }

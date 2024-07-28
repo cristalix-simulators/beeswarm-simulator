@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.quest.listener;
 
+import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.event.user.task.quest.UserEndQuestEvent;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 import dev.matswuuu.beeswarm.user.UserService;
@@ -14,16 +15,11 @@ import org.springframework.stereotype.Component;
 import java.util.Map;
 
 @Component
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class UserEndQuestListener implements Listener {
-
-    UserService userService;
 
     @EventHandler
     public void onUserEndQuest(UserEndQuestEvent event) {
-        // todo: move to event
-        userService.complete(event.getGamePlayer(), QuestRequirement.COMPLETE_QUEST, Map.of("VALUE", 1L));
+        new UserCompleteTaskEvent(event.getGamePlayer(), QuestRequirement.RAISE_BEE_LEVEL, 1L).callEvent();
     }
 
 }

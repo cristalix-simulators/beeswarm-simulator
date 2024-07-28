@@ -1,11 +1,13 @@
-package dev.matswuuu.beeswarm.utils;
+package dev.matswuuu.beeswarm.utils.probability;
 
 import lombok.AccessLevel;
+import lombok.ToString;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 
 import java.util.*;
 
+@ToString
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class ProbabilityMap<T> {
 
@@ -15,10 +17,18 @@ public class ProbabilityMap<T> {
     @NonFinal
     double sum;
 
-    private ProbabilityMap(Iterable<Pair<Double, T>> entries) {
+    private ProbabilityMap(Iterable<Map.Entry<Double, T>> entries) {
         for (var e : entries) {
-            objects.put(sum, e.getSecond());
-            sum += e.getFirst();
+            objects.put(sum, e.getValue());
+            sum += e.getKey();
+        }
+    }
+
+    @SuppressWarnings("unchecked")
+    public ProbabilityMap(Collection<? extends Probable> entries) {
+        for (var e : entries) {
+            objects.put(sum, (T) e);
+            sum += e.getProbability();
         }
     }
 
@@ -65,17 +75,14 @@ public class ProbabilityMap<T> {
     @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
     public static class Builder<T> {
 
-        List<Pair<Double, T>> entries = new ArrayList<>();
+        List<Map.Entry<Double, T>> entries = new ArrayList<>();
 
         public Builder<T> put(double probability, T object) {
-            if (probability < 0) probability = 0;
-            else if (probability > 100) probability = 100;
-
-            entries.add(new Pair<>(probability, object));
+            entries.add(new AbstractMap.SimpleEntry<>(probability, object));
             return this;
         }
 
-        public Builder<T> ofMap(Map<Integer, T> map) {
+        public Builder<T> ofMap(Map<Double, T> map) {
             for (var entry : map.entrySet())
                 put(entry.getKey(), entry.getValue());
             return this;

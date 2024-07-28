@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.token;
 
+import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.event.user.token.TokenSpawnEvent;
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.field.FieldService;
@@ -28,7 +29,6 @@ public class TokenService implements Listener {
 
     @Getter
     Map<AbstractToken, UUID> active = new HashMap<>();
-    UserService userService;
     FieldService fieldService;
 
     @GenericEventHandler
@@ -54,11 +54,9 @@ public class TokenService implements Listener {
         var user = event.getGamePlayer();
         var token = event.getToken();
 
-        userService.complete(user, QuestRequirement.COLLECT_ABILITY,
-                Map.of(token.getName(), 1L));
+        new UserCompleteTaskEvent(user, QuestRequirement.COLLECT_ABILITY, token.getName(), 1L).callEvent();
 
-        log.info("{}({}) collected token {}",
-                user.getPlayer().getName(), user.getId(), token.getName());
+        log.debug("{} collected token {}", user.getId(), token.getName());
 
         active.remove(token);
         if (token instanceof PublicToken publicToken) publicToken.remove();

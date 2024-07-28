@@ -1,13 +1,17 @@
 package dev.matswuuu.beeswarm.mob;
 
 import dev.matswuuu.beeswarm.event.DayTimeChangeEvent;
+import dev.matswuuu.sprukkit.library.scheduler.Scheduler;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.Bukkit;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.springframework.stereotype.Component;
 
+@Scheduler(period = 20)
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class DayTimeTask extends BukkitRunnable {
+public class DayTimeTask implements Runnable {
 
     boolean wasDay;
 

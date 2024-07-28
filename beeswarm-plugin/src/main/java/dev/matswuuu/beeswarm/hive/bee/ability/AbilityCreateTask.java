@@ -5,6 +5,7 @@ import dev.matswuuu.beeswarm.hive.bee.Bee;
 import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
+import dev.matswuuu.sprukkit.library.scheduler.Scheduler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -13,6 +14,7 @@ import org.springframework.stereotype.Component;
 
 import java.util.Random;
 
+@Scheduler(period = 20)
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
@@ -31,13 +33,13 @@ public class AbilityCreateTask implements Runnable {
                 if (field == null) continue;
 
                 for (var bee : user.getBees()) {
-                    if ((bee != null) && checkCooldown(bee, user))
+                    if (bee != null && checkCooldown(bee, user))
                         abilityService.createToken(bee, user, AbstractAbility.AbilityType.POLLEN,
                                 field.getRandomFlowerBlock().getBlock().getLocation());
                 }
             } else {
                 for (var bee : user.getBees()) {
-                    if ((bee != null) && checkCooldown(bee, user))
+                    if (bee != null && checkCooldown(bee, user))
                         abilityService.createToken(bee, user, AbstractAbility.AbilityType.ATTACK,
                                 player.getLocation());
                 }

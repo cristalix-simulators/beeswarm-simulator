@@ -1,14 +1,12 @@
 package dev.matswuuu.beeswarm.user;
 
-import dev.matswuuu.beeswarm.badge.BadgeService;
 import dev.matswuuu.beeswarm.event.user.pollen.UserCollectPollenEvent;
 import dev.matswuuu.beeswarm.event.user.guide.PlayerStartNextGuideStageEvent;
-import dev.matswuuu.beeswarm.event.user.mob.UserDefeatEnemyMobEvent;
+import dev.matswuuu.beeswarm.event.user.mob.enemy.UserDefeatEnemyMobEvent;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.field.FlowerBlock;
-import dev.matswuuu.beeswarm.quest.BearQuestService;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.user.data.User;
@@ -22,7 +20,6 @@ import org.bukkit.event.EventHandler;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.Map;
 import java.util.Objects;
 import java.util.Random;
 
@@ -160,8 +157,7 @@ public class UserService {
 
         new UserCompleteTaskEvent(user, QuestRequirement.MAKE_HONEY, honey).callEvent();
 
-        log.info("{}({}) collected pollen {}, honey {}",
-                user.getPlayer().getName(), user.getId(), pollen, honey);
+        log.debug("{} collected pollen {}, honey {}", user.getId(), pollen, honey);
         new PlayerStartNextGuideStageEvent(user.getPlayer(), 2).callEvent();
 
         userRepository.changeHoneyAmount(user, honey);

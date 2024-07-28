@@ -5,7 +5,9 @@ import dev.matswuuu.beeswarm.item.craftable.usable.fieldboost.FieldEffectContain
 import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.context.ByteBufWriteContext;
 import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.handler.ByteBufWriter;
+import org.springframework.stereotype.Component;
 
+@Component
 public class FieldEffectContainerWriter implements ByteBufWriter<FieldEffectContainer> {
 
     @Override

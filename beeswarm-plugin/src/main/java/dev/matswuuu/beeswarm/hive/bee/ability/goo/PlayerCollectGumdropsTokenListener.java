@@ -20,7 +20,8 @@ public class PlayerCollectGumdropsTokenListener implements Listener {
 
     @GenericEventHandler
     public void onPlayerCollectToken(UserCollectTokenEvent<GumdropBarrage> event) {
-        gooManager.gumdrop(event.getGamePlayer(), 13, 13);
+        var token = event.getToken();
+        gooManager.gumdrop(event.getGamePlayer(), token.getRadius(), token.getAmount());
     }
 
 }

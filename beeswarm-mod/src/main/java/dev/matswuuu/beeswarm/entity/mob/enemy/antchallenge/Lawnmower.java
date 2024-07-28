@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.entity.mob.enemy.antchallenge;
 
+import dev.matswuuu.beeswarm.entity.AbstractArmorStandEntity;
 import dev.matswuuu.beeswarm.entity.AbstractEntity;
 import dev.matswuuu.beeswarm.entity.Location;
 import dev.matswuuu.beeswarm.entity.Moving;
@@ -14,7 +15,7 @@ import ru.cristalix.enginex.util.math.V3;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class Lawnmower extends AbstractEntity<Lawnmower> implements Moving {
+public class Lawnmower extends AbstractArmorStandEntity<Lawnmower> implements Moving {
 
     long timeCreated = System.currentTimeMillis();
     V3 targetDoor;

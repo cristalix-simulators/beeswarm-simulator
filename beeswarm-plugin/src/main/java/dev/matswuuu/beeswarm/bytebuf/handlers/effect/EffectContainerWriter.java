@@ -6,7 +6,9 @@ import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.context.ByteBufWriteContext;
 import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.handler.ByteBufWriter;
+import org.springframework.stereotype.Component;
 
+@Component
 public class EffectContainerWriter implements ByteBufWriter<EffectContainer> {
 
     @Override

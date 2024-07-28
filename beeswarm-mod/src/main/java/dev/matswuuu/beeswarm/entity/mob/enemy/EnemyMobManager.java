@@ -30,6 +30,7 @@ public class EnemyMobManager implements Manager {
     @NonFinal
     List<EnemyMob<?>> targets;
 
+    @SuppressWarnings("rawtypes")
     @Override
     public void registerEvents(EventManager eventManager) {
         eventManager.registerEventHandler(EntityChangeWorldEvent.class, event -> {
@@ -43,11 +44,11 @@ public class EnemyMobManager implements Manager {
         });
         eventManager.registerEventHandler(EntitySpawnEvent.class, event -> {
             val entity = event.getEntity();
-            if (entity instanceof EnemyMob) targets.add((EnemyMob<?>) entity);
+            if (entity instanceof EnemyMob) targets.add((EnemyMob) entity);
         });
         eventManager.registerEventHandler(EntityDieEvent.class, event -> {
             val entity = event.getEntity();
-            if (entity instanceof EnemyMob) targets.remove((EnemyMob<?>) entity);
+            if (entity instanceof EnemyMob) targets.remove((EnemyMob) entity);
         });
     }
 
@@ -61,13 +62,6 @@ public class EnemyMobManager implements Manager {
     public void initialize() {
         this.targets = beeManager.getTargetMobs();
     }
-
-// todo: rewrite
-//    public void removeEntity(EnemyMob mob) {
-//        new AdvancedModTransfer()
-//                .writeUUID(mob.getUuid())
-//                .send("bss:rem_target_mob"); // ???
-//    }
 
     private void updateMobHealth(AdvancedByteBuf data) {
         val uuid = data.readUUID();

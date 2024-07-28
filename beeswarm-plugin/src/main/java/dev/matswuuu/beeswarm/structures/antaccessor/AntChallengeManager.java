@@ -1,16 +1,12 @@
 package dev.matswuuu.beeswarm.structures.antaccessor;
 
-import com.google.gson.JsonDeserializationContext;
-import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import dev.matswuuu.beeswarm.event.user.pollen.UserCollectPollenEvent;
-import dev.matswuuu.beeswarm.event.user.mob.EnemyMobAttackUserEvent;
-import dev.matswuuu.beeswarm.event.user.mob.UserDefeatEnemyMobEvent;
+import dev.matswuuu.beeswarm.event.user.mob.enemy.EnemyMobAttackUserEvent;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.mob.enemymob.ant.Ant;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.world.BeeSwarmWorldService;
-import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerQuitEvent;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -20,7 +16,6 @@ import org.bukkit.scheduler.BukkitRunnable;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-import java.lang.reflect.Type;
 import java.util.*;
 
 @Component
@@ -110,12 +105,12 @@ public class AntChallengeManager extends BukkitRunnable implements Listener {
 
     @EventHandler
     public void onEnemyMobAttackUser(EnemyMobAttackUserEvent event) {
-        var mob = event.getMob();
-        if (!(mob instanceof Ant)) return;
-
-        var user = event.getGamePlayer();
-        var player = user.getPlayer();
-        if (mob.getName().equals("fire_ant")) player.setFireTicks(20 * 3);
+//        var mob = event.getMob();
+//        if (!(mob instanceof Ant)) return;
+//
+//        var user = event.getGamePlayer();
+//        var player = user.getPlayer();
+//        if (mob.getName().equals("fire_ant")) player.setFireTicks(20 * 3);
     }
 
     public void start(User user) {
@@ -195,14 +190,14 @@ public class AntChallengeManager extends BukkitRunnable implements Listener {
         return ants;
     }
 
-    @EventHandler
-    private void onUserDefeatEnemyMob(UserDefeatEnemyMobEvent event) {
-        if (!(event.getMob() instanceof Ant)) return;
-
-        var user = event.getGamePlayer();
-        var container = active.get(user.getId());
-        if (container != null) container.setScore(container.getScore() + 1);
-    }
+//    @EventHandler
+//    private void onUserDefeatEnemyMob(UserDefeatEnemyMobEvent event) {
+//        if (!(event.getMob() instanceof Ant)) return;
+//
+//        var user = event.getGamePlayer();
+//        var container = active.get(user.getId());
+//        if (container != null) container.setScore(container.getScore() + 1);
+//    }
 
     private void spawnLawnmower(User user) {
 //        var uuid = user.getId();
@@ -256,28 +251,28 @@ public class AntChallengeManager extends BukkitRunnable implements Listener {
 //        spawnLawnmower(user);
 //    }
 
-    @EventHandler
-    public void onUserQuit(GamePlayerQuitEvent<User> event) {
-        var user = event.getGamePlayer();
-        active.remove(user.getId());
-    }
-
-    public Ant deserialize(JsonElement json, Type type,
-                           JsonDeserializationContext context) {
-        var jsonObject = json.getAsJsonObject();
-
-        var name = jsonObject.get("name").getAsString();
-        var localizedName = jsonObject.get("localizedName").getAsString();
-        var description = jsonObject.get("description").getAsString();
-        var maxHealth = jsonObject.get("health").getAsInt();
-        var damage = jsonObject.get("damage").getAsInt();
-        var speed = jsonObject.get("speed").getAsDouble();
-        var width = jsonObject.get("width").getAsFloat();
-        var height = jsonObject.get("height").getAsFloat();
-        var scale = jsonObject.get("scale").getAsDouble();
-
-        return new Ant(name, localizedName, description, maxHealth, damage,
-                speed, width, height, scale);
-    }
+//    @EventHandler
+//    public void onUserQuit(GamePlayerQuitEvent<User> event) {
+//        var user = event.getGamePlayer();
+//        active.remove(user.getId());
+//    }
+//
+//    public Ant deserialize(JsonElement json, Type type,
+//                           JsonDeserializationContext context) {
+//        var jsonObject = json.getAsJsonObject();
+//
+//        var name = jsonObject.get("name").getAsString();
+//        var localizedName = jsonObject.get("localizedName").getAsString();
+//        var description = jsonObject.get("description").getAsString();
+//        var maxHealth = jsonObject.get("health").getAsInt();
+//        var damage = jsonObject.get("damage").getAsInt();
+//        var speed = jsonObject.get("speed").getAsDouble();
+//        var width = jsonObject.get("width").getAsFloat();
+//        var height = jsonObject.get("height").getAsFloat();
+//        var scale = jsonObject.get("scale").getAsDouble();
+//
+//        return new Ant(name, localizedName, description, maxHealth, damage,
+//                speed, width, height, scale);
+//    }
 
 }

@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.entity.mob.enemy;
 
+import dev.matswuuu.beeswarm.entity.AbstractArmorStandEntity;
 import dev.matswuuu.beeswarm.entity.AbstractEntity;
 import dev.matswuuu.beeswarm.entity.Location;
 import dev.xdark.clientapi.item.ItemStack;
@@ -12,7 +13,7 @@ import java.util.UUID;
 @Setter
 @Getter
 @FieldDefaults(level = AccessLevel.PROTECTED)
-public abstract class EnemyMob<T extends EnemyMob<T>> extends AbstractEntity<T> {
+public abstract class EnemyMob<T extends EnemyMob<T>> extends AbstractArmorStandEntity<T> {
 
     final int maxHealth;
 

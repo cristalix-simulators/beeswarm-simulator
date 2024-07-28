@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.hive.bee;
 
+import dev.matswuuu.beeswarm.entity.AbstractArmorStandEntity;
 import dev.matswuuu.beeswarm.entity.AbstractEntity;
 import dev.matswuuu.beeswarm.entity.EntityUtil;
 import dev.matswuuu.beeswarm.entity.Location;
@@ -13,13 +14,13 @@ import ru.cristalix.enginex.util.math.V3;
 @Setter
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public final class Bee extends AbstractEntity<Bee> {
+public final class Bee extends AbstractArmorStandEntity<Bee> {
 
     final int index;
 
     V3 gatheringBlock;
     boolean movingToPlayer;
-    int rotations; // ???
+    int rotations;
 
     public Bee(int index, ItemStack texture) {
         this.index = index;

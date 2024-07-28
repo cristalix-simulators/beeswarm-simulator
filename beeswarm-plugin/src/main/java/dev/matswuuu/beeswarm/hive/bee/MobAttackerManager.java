@@ -1,8 +1,8 @@
 package dev.matswuuu.beeswarm.hive.bee;
 
-import dev.matswuuu.beeswarm.event.user.mob.EventMobDefeatedEvent;
-import dev.matswuuu.beeswarm.event.user.mob.UserAttackEnemyMobEvent;
-import dev.matswuuu.beeswarm.event.user.mob.UserDefeatEnemyMobEvent;
+import dev.matswuuu.beeswarm.event.user.mob.enemy.event.EventMobDefeatedEvent;
+import dev.matswuuu.beeswarm.event.user.mob.enemy.BeeAttackEnemyMobEvent;
+import dev.matswuuu.beeswarm.event.user.mob.enemy.UserDefeatEnemyMobEvent;
 import dev.matswuuu.beeswarm.mob.enemymob.areamob.event.EventMob;
 import dev.matswuuu.beeswarm.user.UserService;
 import dev.matswuuu.beeswarm.user.data.Stats;
@@ -53,7 +53,7 @@ public class MobAttackerManager implements Runnable {
             var health = target.getHealth() - totalDamage;
             target.setHealth(health);
 
-            new UserAttackEnemyMobEvent(user, target, totalDamage).callEvent();
+            new BeeAttackEnemyMobEvent(user, target, totalDamage).callEvent();
 
             ModTransferManager.get().send("bss:upd_mob_health", user, target.getUuid(), health);
 

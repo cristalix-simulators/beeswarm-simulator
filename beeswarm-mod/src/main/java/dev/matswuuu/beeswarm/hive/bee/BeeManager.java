@@ -69,8 +69,7 @@ public class BeeManager implements Manager {
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
         modTransferManager.registerChannel("bss:create_bee", Bee.class, this::createBee);
-        modTransferManager.registerChannel("bss:convert", boolean.class,
-                state -> converting = state);
+        modTransferManager.registerChannel("bss:convert", boolean.class, this::setConverting);
     }
 
     @Override
@@ -95,6 +94,12 @@ public class BeeManager implements Manager {
 
         bees.put(bee, new V3());
         new EntitySpawnEvent(bee).call();
+    }
+
+    private void setConverting(boolean state) {
+        converting = state;
+        for (val bee : bees.keySet())
+            bee.setGatheringBlock(null);
     }
 
     public Bee getBee(int index) {

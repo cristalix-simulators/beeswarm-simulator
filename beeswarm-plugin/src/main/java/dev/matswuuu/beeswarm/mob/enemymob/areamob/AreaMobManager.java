@@ -1,31 +1,24 @@
 package dev.matswuuu.beeswarm.mob.enemymob.areamob;
 
-import dev.matswuuu.beeswarm.event.user.mob.EnemyMobKillUserEvent;
-import dev.matswuuu.beeswarm.event.user.mob.UserDefeatEnemyMobEvent;
-import dev.matswuuu.beeswarm.event.user.mob.UserEnemyMobDespawnEvent;
-import dev.matswuuu.beeswarm.event.user.mob.UserEnemyMobSpawnEvent;
+import dev.matswuuu.beeswarm.event.user.mob.enemy.EnemyMobDieEvent;
+import dev.matswuuu.beeswarm.event.user.mob.enemy.EnemyMobKillUserEvent;
+import dev.matswuuu.beeswarm.event.user.mob.enemy.UserDefeatEnemyMobEvent;
 import dev.matswuuu.beeswarm.item.ItemService;
-import dev.matswuuu.beeswarm.mob.enemymob.EnemyMob;
 import dev.matswuuu.beeswarm.mob.enemymob.EnemyMobManager;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.beeswarm.utils.Utils;
+import dev.matswuuu.beeswarm.utils.UserUtil;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerQuitEvent;
+import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import net.md_5.bungee.api.chat.BaseComponent;
-import net.md_5.bungee.api.chat.HoverEvent;
-import net.md_5.bungee.api.chat.TranslatableComponent;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerChangedWorldEvent;
 import org.springframework.beans.factory.annotation.Autowired;
-import ru.cristalix.core.i18n.I18n;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Random;
+import java.awt.geom.Area;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
@@ -35,20 +28,20 @@ public class AreaMobManager implements Listener {
     ItemService itemService;
     EnemyMobManager enemyMobManager;
 
-    @EventHandler
-    public void onUserEnemyMobSpawn(UserEnemyMobSpawnEvent event) {
-        if (!(event.getMob() instanceof AreaMob mob)) return;
-
-        var user = event.getGamePlayer();
-        var x = event.getX();
-        var y = event.getY();
-        var z = event.getZ();
-
-        enemyMobManager.addTargetMob(user, mob);
-
-        var name = mob.getName();
-        if (name.contains("%"))
-            name = name.substring(0, name.length() - 2);
+//    @EventHandler
+//    public void onUserEnemyMobSpawn(UserEnemyMobSpawnEvent event) {
+//        if (!(event.getMob() instanceof AreaMob mob)) return;
+//
+//        var user = event.getGamePlayer();
+//        var x = event.getX();
+//        var y = event.getY();
+//        var z = event.getZ();
+//
+//        enemyMobManager.addTargetMob(user, mob);
+//
+//        var name = mob.getName();
+//        if (name.contains("%"))
+//            name = name.substring(0, name.length() - 2);
 
 //        new AdvancedModTransfer()
 //                .writeUUID(mob.getUuid())
@@ -62,37 +55,35 @@ public class AreaMobManager implements Listener {
 //                .writeFloat(mob.getHeight())
 //                .writeDouble(mob.getScale())
 //                .send("bss:create_field_mob", user);
-    }
-
+//    }
+//
     @EventHandler
     public void onPlayerChangedWorld(PlayerChangedWorldEvent event) {
         var player = event.getPlayer();
-        User user = player.getBungeePlayer();
+        User user = UserUtil.getUser(player);
 
         for (var mob : user.getMobs().values())
             if (mob.isAlive() && mob instanceof AreaMob)
-                new UserEnemyMobDespawnEvent(user, mob).callEvent();
+                new EnemyMobDieEvent<>(user, mob).callEvent();
     }
 
-    @EventHandler
-    private void onUserQuit(GamePlayerQuitEvent<User> event) {
+    @GenericEventHandler
+    private void onGamePlayerQuit(GamePlayerQuitEvent<User> event) {
         for (var mob : event.getGamePlayer().getTargetMobs())
             if (mob instanceof AreaMob areaMob) areaMob.restore();
     }
 
-    @EventHandler
-    private void onUserEnemyMobDespawn(UserEnemyMobDespawnEvent event) {
-        if (!(event.getMob() instanceof AreaMob areaMob)) return;
-        areaMob.restore();
+    @GenericEventHandler
+    private void onEnemyMobDie(EnemyMobDieEvent<AreaMob> event) {
+        event.getMob().restore();
     }
 
-    @EventHandler
-    private void onEnemyMobKillUserEvent(EnemyMobKillUserEvent event) {
-        if (!(event.getMob() instanceof AreaMob areaMob)) return;
-        areaMob.restore();
+    @GenericEventHandler
+    private void onEnemyMobKillUserEvent(EnemyMobKillUserEvent<AreaMob> event) {
+        event.getMob().restore();
     }
 
-    @EventHandler
+    @GenericEventHandler
     private void onUserDefeatEnemyMob(UserDefeatEnemyMobEvent event) {
         if (!(event.getMob() instanceof AreaMob areaMob)) return;
 

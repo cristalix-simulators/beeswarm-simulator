@@ -41,6 +41,10 @@ public class Location extends AbstractV3<Location> {
         this(null, x, y, z);
     }
 
+    public Location(double x, double y, double z, float yaw, float pitch) {
+        this(null, x, y, z, yaw, pitch);
+    }
+
     public Location(V3 v3) {
         this(null, v3.getX(), v3.getY(), v3.getZ());
     }
@@ -54,7 +58,19 @@ public class Location extends AbstractV3<Location> {
     }
 
     public Location setWorld(String world) {
-        return new Location(world, this.x, this.y, this.z);
+        return new Location(world, this.x, this.y, this.z, this.yaw, this.pitch);
+    }
+
+    public Location setX(double x) {
+        return new Location(this.world, x, this.y, this.z, this.yaw, this.pitch);
+    }
+
+    public Location setY(double y) {
+        return new Location(this.world, this.x, y, this.z, this.yaw, this.pitch);
+    }
+
+    public Location setZ(double z) {
+        return new Location(this.world, this.x, this.y, z, this.yaw, this.pitch);
     }
 
     public Location setYaw(float yaw) {

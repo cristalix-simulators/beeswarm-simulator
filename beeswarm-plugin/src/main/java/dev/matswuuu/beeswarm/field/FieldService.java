@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.field;
 
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
-import dev.matswuuu.beeswarm.utils.ProbabilityMap;
+import dev.matswuuu.beeswarm.utils.probability.ProbabilityMap;
 import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
 import dev.matswuuu.sprukkit.library.util.boundingbox.CylinderBB;
 import jakarta.annotation.PostConstruct;

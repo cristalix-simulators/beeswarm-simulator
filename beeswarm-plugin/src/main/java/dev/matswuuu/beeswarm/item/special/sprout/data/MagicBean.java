@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.item.special.sprout.data;
 
 import dev.matswuuu.beeswarm.item.AbstractItem;
 import dev.matswuuu.beeswarm.item.craftable.usable.UsableItem;
-import dev.matswuuu.beeswarm.utils.ProbabilityMap;
+import dev.matswuuu.beeswarm.utils.probability.ProbabilityMap;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;

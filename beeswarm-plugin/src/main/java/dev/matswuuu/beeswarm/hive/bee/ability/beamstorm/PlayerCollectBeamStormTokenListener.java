@@ -32,10 +32,11 @@ public class PlayerCollectBeamStormTokenListener implements Listener {
     @GenericEventHandler
     public void onPlayerCollectToken(UserCollectTokenEvent<BeamStorm> event) {
         var user = event.getGamePlayer();
+        var token = event.getToken();
         var field = fieldService.getField(user);
         if (field == null) return;
 
-        var amount = 15 + beeService.getAverage(user);
+        var amount = token.getBaseAmount() + beeService.getAverage(user);
         var gifted = beeService.getBee(user, "photon").isGifted();
 
         summonBeamStorm(user, field, amount, gifted);

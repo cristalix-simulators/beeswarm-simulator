@@ -41,29 +41,15 @@ public class BeeService {
     }
 
     public Bee createBee(BeeType beeType, int index) {
-        var bee = new Bee(beeType, index);
-        var abilities = bee.getAbilities();
-        for (var abilityName : beeType.getAbilities())
-            abilities.add(abilityService.createAbility(abilityName));
-
-//        var uniqueBees = countUniqueBees(user);
-//        bees.put(index, bee);
-//        userService.complete(user, QuestRequirement.DISCOVER_BEE_TYPE, Map.of("VALUE", countUniqueBees(user) - uniqueBees));
-
-        return bee;
+        var abilities = beeType.getAbilities().stream()
+                .map(abilityService::createAbility)
+                .toList();
+        return new Bee(beeType, index, abilities);
     }
 
     public void createEntity(User user, Bee bee) {
         var texture = Utils.getProfileSkull("bee/" + bee.getBeeType().getName() + "_bee");
         ModTransferManager.get().send("bss:create_bee", user, bee.getIndex(), texture);
-    }
-
-    private long countUniqueBees(User user) {
-        return user.getBees().stream()
-                .filter(Objects::nonNull)
-                .map(b -> b.getBeeType().getName())
-                .collect(Collectors.toSet())
-                .size();
     }
 
     public Bee getBee(User user, String name) {

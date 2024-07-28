@@ -6,6 +6,7 @@ import dev.xdark.clientapi.item.ItemStack;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
+import ru.cristalix.enginex.Enginex;
 
 import java.util.UUID;
 
@@ -15,8 +16,7 @@ public class Ability extends Token {
 
     int beeIndex;
 
-    public Ability(UUID uuid, Location location, ItemStack texture,
-                   int beeIndex) {
+    public Ability(UUID uuid, int beeIndex, Location location, ItemStack texture) {
         super(uuid, location, texture);
         this.beeIndex = beeIndex;
     }

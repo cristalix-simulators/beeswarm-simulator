@@ -19,10 +19,14 @@ public class PlayerCollectImpaleTokenListener implements Listener {
     @GenericEventHandler
     public void onPlayerCollectToken(UserCollectTokenEvent<Impale> event) {
         var user = event.getGamePlayer();
+        var token = event.getToken();
+        var damagePercent = token.getDamagePercent();
+        var maxDamage = token.getMaxDamage();
+
         var targets = user.getTargetMobs();
         for (var target : targets) {
-            var health = (int) (target.getHealth() * 0.95);
-            target.setHealth(Math.min(health, 7_500));
+            var health = target.getHealth();
+            target.setHealth((int) (health - Math.min(health * damagePercent, maxDamage)));
         }
 
         ModTransferManager.get().send("bss:impale", user);

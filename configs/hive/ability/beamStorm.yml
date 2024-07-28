@@ -2,6 +2,8 @@ hive:
   bee:
     abilities:
       beamStorm:
+        class: dev.matswuuu.beeswarm.hive.bee.ability.beamstorm.BeamStorm
         name: beamStorm
         localizedName: beeswarm.bee.ability.beamstorm.localizedname
         description: beeswarm.bee.ability.beamstorm.description
+        baseAmount: 15

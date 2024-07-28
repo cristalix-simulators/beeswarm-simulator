@@ -11,7 +11,7 @@ public class EntityCollisionChangeEvent extends AbstractEntityEvent {
 
     boolean intersects;
 
-    public EntityCollisionChangeEvent(AbstractEntity<?> entity, boolean intersects) {
+    public EntityCollisionChangeEvent(AbstractEntity<?, ?> entity, boolean intersects) {
         super(entity);
         this.intersects = intersects;
     }

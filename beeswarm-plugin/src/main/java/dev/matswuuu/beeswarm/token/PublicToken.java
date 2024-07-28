@@ -22,6 +22,7 @@ public abstract class PublicToken extends AbstractToken {
     }
 
     public void create(Location location) {
+        setLocation(location);
         y = location.getY() - 2;
 
         entity = (ArmorStand) location.getWorld().spawnEntity(location, EntityType.ARMOR_STAND);

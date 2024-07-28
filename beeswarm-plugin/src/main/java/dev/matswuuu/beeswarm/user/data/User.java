@@ -29,7 +29,8 @@ import java.util.*;
 public class User implements GamePlayer {
 
     @Id
-    UUID id;
+    final UUID id;
+
     Map<Equipment, AbstractShopItem> equipment = new EnumMap<>(Equipment.class);
     List<Bee> bees = new ArrayList<>();
     Map<String, Amulet> amulets = new HashMap<>();
@@ -40,7 +41,6 @@ public class User implements GamePlayer {
     Map<String, BadgeData> badges = new HashMap<>();
     Map<String, Subscription> subscriptions = new HashMap<>();
     Map<String, Integer> limitedItemsPurchased = new HashMap<>();
-    Map<String, EffectContainer> activeEffects = new HashMap<>();
 
     @Transient
     Map<Stats, Double> stats = new EnumMap<>(Stats.class);
@@ -62,7 +62,7 @@ public class User implements GamePlayer {
 
     @Transient
     @NonFinal
-    double capacity;
+    long capacity;
     @Transient
     @NonFinal
     boolean converting;

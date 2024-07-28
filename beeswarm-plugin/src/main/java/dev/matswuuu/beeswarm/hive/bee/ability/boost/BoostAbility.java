@@ -4,6 +4,8 @@ import dev.matswuuu.beeswarm.hive.bee.ability.AbstractBoostAbility;
 import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.sprukkit.library.util.I18n;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 
 public class BoostAbility extends AbstractBoostAbility {
@@ -15,11 +17,8 @@ public class BoostAbility extends AbstractBoostAbility {
                 I18n.of(
                         description,
                         max,
-                        buffs.values().stream()
-                                .map(v -> STR."\{(int) (v * 100)}%")
-                                .findFirst()
-                                .orElse(null),
-                        (int) duration),
+                        (int) (buffs.values().toArray(Number[]::new)[0].doubleValue() * 100) + "%",
+                        duration),
                 type,
                 duration,
                 max,

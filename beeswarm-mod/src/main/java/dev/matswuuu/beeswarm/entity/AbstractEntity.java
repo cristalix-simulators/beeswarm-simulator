@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.entity;
 
+import dev.xdark.clientapi.entity.Entity;
 import dev.xdark.clientapi.entity.EntityArmorStand;
 import dev.xdark.clientapi.entity.EntityProvider;
 import dev.xdark.clientapi.inventory.EntityEquipmentSlot;
@@ -15,7 +16,7 @@ import java.util.concurrent.TimeUnit;
 @Setter
 @Getter
 @FieldDefaults(level = AccessLevel.PROTECTED)
-public abstract class AbstractEntity<T extends AbstractEntity<T>> {
+public abstract class AbstractEntity<T extends AbstractEntity<T, E>, E extends Entity> {
 
     @SuppressWarnings("unchecked")
     final T genericThis = (T) this;
@@ -25,7 +26,7 @@ public abstract class AbstractEntity<T extends AbstractEntity<T>> {
     float width;
     float height;
     ItemStack texture;
-    EntityArmorStand entity;
+    E entity;
     Location location;
 
     @Setter(AccessLevel.NONE)
@@ -40,14 +41,20 @@ public abstract class AbstractEntity<T extends AbstractEntity<T>> {
         this(UUID.randomUUID());
     }
 
+    protected abstract int getEntityId();
+
+    public abstract ItemStack getTexture();
+
+    public abstract T setTexture(ItemStack texture);
+
+    @SuppressWarnings("unchecked")
     public void create() {
         val ep = Enginex.getClientApi().entityProvider();
         val world = Enginex.getWorld();
-        entity = (EntityArmorStand) ep.newEntity(EntityProvider.ARMOR_STAND, world);
+        entity = (E) ep.newEntity(getEntityId(), world);
         entity.setNoGravity(false);
         entity.setEntityId((int) (-Math.random() * 100_000));
         entity.setInvisible(true);
-        entity.setSmall(true);
         rescale();
         setLocation(location);
         setTexture(texture);
@@ -56,7 +63,7 @@ public abstract class AbstractEntity<T extends AbstractEntity<T>> {
         alive = true;
     }
 
-    private void rescale() {
+    protected void rescale() {
         entity.setSize(width, height);
     }
 
@@ -97,15 +104,6 @@ public abstract class AbstractEntity<T extends AbstractEntity<T>> {
         return genericThis;
     }
 
-    public ItemStack getTexture() {
-        return entity.getItemStackFromSlot(EntityEquipmentSlot.HEAD);
-    }
-
-    public T setTexture(ItemStack texture) {
-        this.texture = texture;
-        entity.setItemInSlot(EntityEquipmentSlot.HEAD, texture);
-        return genericThis;
-    }
 
     public void remove() {
         Enginex.getWorld().removeEntity(entity);

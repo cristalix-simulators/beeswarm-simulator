@@ -4,7 +4,7 @@ import dev.matswuuu.beeswarm.entity.AbstractEntity;
 
 public class EntitySpawnEvent extends AbstractEntityEvent {
 
-    public EntitySpawnEvent(AbstractEntity<?> entity) {
+    public EntitySpawnEvent(AbstractEntity<?, ?> entity) {
         super(entity);
     }
 

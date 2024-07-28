@@ -25,7 +25,7 @@ public class PlayerCollectGlobTokenListener implements Listener {
     public void onPlayerCollectToken(UserCollectTokenEvent<Glob> event) {
         var user = event.getGamePlayer();
         var player = user.getPlayer();
-        var radius = 3;
+        var radius = event.getToken().getRadius();
         var loc = player.getLocation().clone().subtract(0, 1, 0);
         var pos1 = loc.clone().add(radius, 0, radius);
         var pos2 = loc.clone().add(-radius, 0, -radius);

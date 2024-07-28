@@ -41,7 +41,7 @@ public class CloudManager implements Listener {
         if (!clouds.containsKey(uuid) || clouds.get(uuid)) return;
 
         var user = event.getGamePlayer();
-        var state = event.isIntersects();
+        var state = event.isIntersect();
 
         clouds.put(uuid, state);
         userRepository.changeStats(user, Stats.POLLEN, state ? 0.25 : -0.25);

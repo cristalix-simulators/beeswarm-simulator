@@ -16,9 +16,8 @@ public class Bee {
 
     final BeeType beeType;
     final int index;
-
     @Transient
-    final Set<AbstractAbility> abilities = new HashSet<>();
+    final Collection<AbstractAbility> abilities;
 
     long bond;
     boolean gifted;

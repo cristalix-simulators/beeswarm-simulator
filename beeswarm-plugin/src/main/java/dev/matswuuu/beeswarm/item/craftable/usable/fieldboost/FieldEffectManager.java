@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.item.craftable.usable.fieldboost;
 
+import dev.matswuuu.beeswarm.effect.EffectManager;
 import dev.matswuuu.beeswarm.event.user.stats.effect.UserEffectEndEvent;
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.user.data.User;
@@ -23,6 +24,8 @@ import java.util.List;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class FieldEffectManager implements Listener {
 
+    EffectManager effectManager;
+
     private void addParticles(User user, FieldEffectContainer container) {
         for (var field : container.getFields()) {
             var bb = field.getBb();
@@ -35,7 +38,7 @@ public class FieldEffectManager implements Listener {
     public void execute(User user, Collection<Field> fields, FieldBoostItem fieldBoostItem) {
         var effectName = fieldBoostItem.getEffectId();
 
-        var effects = user.getActiveEffects();
+        var effects = effectManager.getUserEffects(user);
         if (effects.containsKey(effectName))
             new UserEffectEndEvent<>(user, effects.get(effectName));
 
@@ -57,17 +60,17 @@ public class FieldEffectManager implements Listener {
     @GenericEventHandler
     public void onGamePlayerInitialize(GamePlayerInitializeEvent<User> event) {
         var user = event.getGamePlayer();
-        for (var v : user.getActiveEffects().values())
+        for (var v : effectManager.getUserEffects(user).values())
             if (v instanceof FieldEffectContainer container) addParticles(user, container);
     }
 
-    @EventHandler
+    @GenericEventHandler
     public void onUserEffectEnd(UserEffectEndEvent<FieldEffectContainer> event) {
         var user = event.getGamePlayer();
         var container = event.getEffectContainer();
         var effectId = container.getEffect().getEffectId();
 
-        user.getActiveEffects().remove(effectId);
+        effectManager.getUserEffects(user).remove(effectId);
 
         var uuid = user.getId();
         for (var field : container.getFields()) {

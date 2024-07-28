@@ -11,7 +11,7 @@ public class EntityVisibilityChangeEvent extends AbstractEntityEvent {
 
     boolean visible;
 
-    public EntityVisibilityChangeEvent(AbstractEntity<?> entity, boolean visible) {
+    public EntityVisibilityChangeEvent(AbstractEntity<?, ?> entity, boolean visible) {
         super(entity);
         this.visible = visible;
     }

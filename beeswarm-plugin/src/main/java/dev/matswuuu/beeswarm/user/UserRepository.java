@@ -34,7 +34,7 @@ public class UserRepository {
     public void changeStats(User user, Stats stat, double percent) {
         if (user != null) user.getStats().merge(stat, percent, Double::sum);
     }
-// todo: move to events
+
     public void changeStats(User user, Map<Stats, Double> stats, double multiplier) {
         if (user == null || stats == null) return;
         

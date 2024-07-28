@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.hive.bee.ability.impale;
 
+import dev.matswuuu.beeswarm.entity.AbstractArmorStandEntity;
 import dev.matswuuu.beeswarm.entity.AbstractEntity;
 import dev.matswuuu.beeswarm.entity.Location;
 import dev.xdark.clientapi.item.ItemStack;
@@ -9,7 +10,7 @@ import lombok.experimental.FieldDefaults;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public final class ImpaleSpike extends AbstractEntity<ImpaleSpike> {
+public final class ImpaleSpike extends AbstractArmorStandEntity<ImpaleSpike> {
 
     long timeCreated = System.currentTimeMillis();
 

@@ -19,11 +19,11 @@ public class AbilityReader implements ByteBufReader<Ability> {
         val tokenUuid = source.readUUID();
         val world = source.readString();
         val texture = source.readItem();
-        val beeIndex = source.readInt(); // todo: change on plugin
+        val beeIndex = source.readInt();
         val x = source.readDouble();
         val y = source.readDouble();
         val z = source.readDouble();
-        return new Ability(tokenUuid, new Location(world, x, y + 0.3, z), texture, beeIndex);
+        return new Ability(tokenUuid, beeIndex, new Location(world, x, y + 0.7, z), texture);
     }
 
 }

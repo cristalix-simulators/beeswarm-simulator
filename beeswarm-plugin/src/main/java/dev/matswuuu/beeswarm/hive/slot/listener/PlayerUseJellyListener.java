@@ -8,6 +8,7 @@ import dev.matswuuu.beeswarm.item.base.jelly.Jelly;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.UserService;
+import dev.matswuuu.beeswarm.utils.UserUtil;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -44,6 +45,8 @@ public class PlayerUseJellyListener implements Listener {
         };
         var requireGiftedness = data.readBoolean();
 
+        var uniqueBees = UserUtil.countUniqueBees(user);
+
         forAmount: for (int i = 1; i <= amount; i++) {
             var chances = item.getChances();
             var random = new Random().nextInt(100);
@@ -68,7 +71,10 @@ public class PlayerUseJellyListener implements Listener {
                 eggService.transform(Bee.Rarity.RARE, user, index, bee, gifted);
             }
         }
+
         new UserCompleteTaskEvent(user, QuestRequirement.FEED_TREAT_TO_BEE,
                 item.getName(), amount).callEvent();
+        new UserCompleteTaskEvent(user, QuestRequirement.DISCOVER_BEE_TYPE,
+                UserUtil.countUniqueBees(user) - uniqueBees).callEvent();
     }
 }

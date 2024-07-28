@@ -39,7 +39,7 @@ public class PlayerCollectMarkTokenListener implements Listener {
     public void onPlayerCollectToken(UserCollectTokenEvent<Mark> event) {
         var user = event.getGamePlayer();
         var token = event.getToken();
-        var loc = event.getFlowerBlock().getBlock().getLocation().clone().add(0, 1, 0);
+        var loc = event.getFlowerBlock().getLocation();
         var zone = QuadZone.builder()
                 .location(loc)
                 .whoCanView(user.getPlayer())

@@ -15,8 +15,8 @@ public class EntityUtil {
         return bb1.intersects(bb2);
     }
 
-    public boolean intersectsEntity(AbstractEntity<?> abstractEntity1,
-                                    AbstractEntity<?> abstractEntity2) {
+    public boolean intersectsEntity(AbstractEntity<?, ?> abstractEntity1,
+                                    AbstractEntity<?, ?> abstractEntity2) {
         return intersectsEntity(abstractEntity1.getEntity(), abstractEntity2.getEntity());
     }
 
@@ -24,7 +24,7 @@ public class EntityUtil {
         return intersectsEntity(Enginex.getPlayer(), entity);
     }
 
-    public boolean intersectsPlayer(AbstractEntity<?> abstractEntity) {
+    public boolean intersectsPlayer(AbstractEntity<?, ?> abstractEntity) {
         return intersectsEntity(Enginex.getPlayer(), abstractEntity.getEntity());
     }
 

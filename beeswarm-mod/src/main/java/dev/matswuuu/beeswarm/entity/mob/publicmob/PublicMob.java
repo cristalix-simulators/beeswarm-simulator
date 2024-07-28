@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.entity.mob.publicmob;
 
+import dev.matswuuu.beeswarm.entity.AbstractArmorStandEntity;
 import dev.matswuuu.beeswarm.entity.AbstractEntity;
 import dev.matswuuu.beeswarm.entity.Location;
 import dev.xdark.clientapi.item.ItemStack;
@@ -17,7 +18,7 @@ import java.util.UUID;
 @Setter
 @Getter
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
-public class PublicMob<T extends PublicMob<T>> extends AbstractEntity<T> {
+public class PublicMob<T extends PublicMob<T>> extends AbstractArmorStandEntity<T> {
 
     List<V3> targets = new ArrayList<>();
 

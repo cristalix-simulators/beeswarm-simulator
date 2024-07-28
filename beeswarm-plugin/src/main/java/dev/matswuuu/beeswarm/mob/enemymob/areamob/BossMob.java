@@ -1,25 +1,19 @@
 package dev.matswuuu.beeswarm.mob.enemymob.areamob;
 
-import dev.matswuuu.beeswarm.utils.ProbabilityMap;
-import dev.matswuuu.sprukkit.library.util.boundingbox.AxisAlignedBB;
+import dev.matswuuu.beeswarm.mob.enemymob.reward.AmuletReward;
+import dev.matswuuu.beeswarm.utils.probability.ProbabilityMap;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.SuperBuilder;
+import lombok.extern.jackson.Jacksonized;
 
-//@JsonCache(files = "bossMob")
+@Jacksonized
+@SuperBuilder
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class BossMob extends AreaMob {
 
-    ProbabilityMap<String> amulets;
-
-    public BossMob(String name, String localizedName, String description, int maxHealth, int damage, double speed,
-                   float width, float height, int battlePoints, int respawnCooldown, int honeyReward,
-                   ProbabilityMap<ItemReward> itemReward, boolean saveHealth, AxisAlignedBB area,
-                   ProbabilityMap<String> amulets, double scale) {
-        super(name, localizedName, description, maxHealth, damage, speed, width, height, battlePoints,
-                respawnCooldown, honeyReward, itemReward, saveHealth, area, scale);
-        this.amulets = amulets;
-    }
+    ProbabilityMap<AmuletReward> amulets;
 
 }

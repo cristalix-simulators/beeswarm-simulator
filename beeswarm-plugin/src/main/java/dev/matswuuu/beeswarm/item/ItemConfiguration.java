@@ -6,6 +6,7 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import dev.matswuuu.beeswarm.utils.IndexedHashMap;
+import dev.matswuuu.beeswarm.utils.JsonUtil;
 import dev.matswuuu.sprukkit.bootstarter.initializer.PropertiesReader;
 import lombok.AccessLevel;
 import lombok.SneakyThrows;
@@ -49,32 +50,13 @@ public class ItemConfiguration {
     private List<AbstractItem> createItems(JsonObject jsonObject) {
         var itemClass = Class.forName(jsonObject.get("class").getAsString());
         var itemList = new ArrayList<AbstractItem>();
-        var constructor = Arrays.stream(itemClass.getConstructors())
-                .filter(c -> !c.isSynthetic())
-                .findFirst()
-                .get();
 
         for (var itemJson : jsonObject.get("list").getAsJsonArray()) {
-            var obj = itemJson.getAsJsonObject();
-            var args = Arrays.stream(constructor.getParameters())
-                    .map(p ->  parseType(p.getType(), obj.get(p.getName())))
-                    .toArray();
-
-            itemList.add((AbstractItem)  constructor.newInstance(args));
+            var item = JsonUtil.fromJson(itemClass, itemJson.getAsJsonObject());
+            itemList.add((AbstractItem) item);
         }
 
         return itemList;
-    }
-
-    @SneakyThrows
-    private Object parseType(Class<?> type, JsonElement jsonElement) {
-        if (jsonElement == null) {
-            if (type.isAssignableFrom(Map.class)) return new HashMap<>();
-            else if (type.isAssignableFrom(List.class)) return new ArrayList<>();
-            return null;
-        }
-
-        return new ObjectMapper().readValue(jsonElement.toString(), type);
     }
 
 }

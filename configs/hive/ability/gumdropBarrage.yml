@@ -1,0 +1,10 @@
+hive:
+  bee:
+    abilities:
+      gumdropBarrage:
+        class: dev.matswuuu.beeswarm.hive.bee.ability.goo.GumdropBarrage
+        name: gumdropBarrage
+        localizedName: beeswarm.bee.ability.gumdropbarrage.localizedname
+        description: beeswarm.bee.ability.gumdropbarrage.description
+        radius: 13
+        amount: 13

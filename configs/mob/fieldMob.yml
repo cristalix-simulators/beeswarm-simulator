@@ -1,0 +1,726 @@
+mob:
+  enemy:
+    - name: rhino_beetle%1
+      localizedName: beeswarm.mob.enemy.rhinobeetle.localizedname
+      description: ''
+      health: 35
+      damage: 10
+      speed: 0.015
+      width: 2
+      height: 2
+      respawnCooldown: 600
+      honeyReward: 75
+      battlePointsReward: 1
+      itemReward:
+        - min: 1
+          max: 5
+          probability: 80
+          itemName: treat
+        - min: 1
+          max: 1
+          probability: 5
+          itemName: blue_extract
+        - min: 1
+          max: 3
+          probability: 60
+          itemName: blueberry
+        - min: 1
+          max: 1
+          probability: 3
+          itemName: ticket
+        - min: 1
+          max: 1
+          probability: 3
+          itemName: magicbean
+        - min: 1
+          max: 2
+          probability: 30
+          itemName: royal_jelly
+        - min: 1
+          max: 3
+          probability: 15
+          itemName: gumdrops
+      class: dev.matswuuu.beeswarm.mob.enemymob.areamob.FieldMob
+      spawnArea: blueflower
+    - name: rhino_beetle%2
+      localizedName: beeswarm.mob.enemy.rhinobeetle.localizedname
+      description: ''
+      health: 35
+      damage: 10
+      speed: 0.015
+      width: 2
+      height: 2
+      respawnCooldown: 600
+      honeyReward: 75
+      battlePointsReward: 1
+      itemReward:
+        - min: 1
+          max: 5
+          probability: 80
+          itemName: treat
+        - min: 1
+          max: 1
+          probability: 5
+          itemName: blue_extract
+        - min: 1
+          max: 3
+          probability: 60
+          itemName: blueberry
+        - min: 1
+          max: 1
+          probability: 3
+          itemName: ticket
+        - min: 1
+          max: 1
+          probability: 3
+          itemName: magicbean
+        - min: 1
+          max: 2
+          probability: 30
+          itemName: royal_jelly
+        - min: 1
+          max: 3
+          probability: 15
+          itemName: gumdrops
+      class: dev.matswuuu.beeswarm.mob.enemymob.areamob.FieldMob
+      spawnArea: clover
+    - name: rhino_beetle%3
+      localizedName: beeswarm.mob.enemy.rhinobeetle.localizedname
+      description: ''
+      health: 35
+      damage: 10
+      speed: 0.015
+      width: 2
+      height: 2
+      respawnCooldown: 600
+      honeyReward: 75
+      battlePointsReward: 1
+      itemReward:
+        - min: 1
+          max: 5
+          probability: 80
+          itemName: treat
+        - min: 1
+          max: 1
+          probability: 5
+          itemName: blue_extract
+        - min: 1
+          max: 3
+          probability: 60
+          itemName: blueberry
+        - min: 1
+          max: 1
+          probability: 3
+          itemName: ticket
+        - min: 1
+          max: 1
+          probability: 3
+          itemName: magicbean
+        - min: 1
+          max: 2
+          probability: 30
+          itemName: royal_jelly
+        - min: 1
+          max: 3
+          probability: 15
+          itemName: gumdrops
+      class: dev.matswuuu.beeswarm.mob.enemymob.areamob.FieldMob
+      spawnArea: bamboo
+    - name: rhino_beetle%4
+      localizedName: beeswarm.mob.enemy.rhinobeetle.localizedname
+      description: ''
+      health: 35
+      damage: 10
+      speed: 0.015
+      width: 2
+      height: 2
+      respawnCooldown: 600
+      honeyReward: 75
+      battlePointsReward: 1
+      itemReward:
+        - min: 1
+          max: 5
+          probability: 80
+          itemName: treat
+        - min: 1
+          max: 1
+          probability: 5
+          itemName: blue_extract
+        - min: 1
+          max: 3
+          probability: 60
+          itemName: blueberry
+        - min: 1
+          max: 1
+          probability: 3
+          itemName: ticket
+        - min: 1
+          max: 1
+          probability: 3
+          itemName: magicbean
+        - min: 1
+          max: 2
+          probability: 30
+          itemName: royal_jelly
+        - min: 1
+          max: 3
+          probability: 15
+          itemName: gumdrops
+      class: dev.matswuuu.beeswarm.mob.enemymob.areamob.FieldMob
+      spawnArea: bamboo
+    - name: rhino_beetle%5
+      localizedName: beeswarm.mob.enemy.rhinobeetle.localizedname
+      description: ''
+      health: 35
+      damage: 10
+      speed: 0.015
+      width: 2
+      height: 2
+      respawnCooldown: 600
+      honeyReward: 75
+      battlePointsReward: 1
+      itemReward:
+        - min: 1
+          max: 5
+          probability: 80
+          itemName: treat
+        - min: 1
+          max: 1
+          probability: 5
+          itemName: blue_extract
+        - min: 1
+          max: 3
+          probability: 60
+          itemName: blueberry
+        - min: 1
+          max: 1
+          probability: 3
+          itemName: ticket
+        - min: 1
+          max: 1
+          probability: 3
+          itemName: magicbean
+        - min: 1
+          max: 2
+          probability: 30
+          itemName: royal_jelly
+        - min: 1
+          max: 3
+          probability: 15
+          itemName: gumdrops
+      class: dev.matswuuu.beeswarm.mob.enemymob.areamob.FieldMob
+      spawnArea: pineapple
+    - name: ladybug%1
+      localizedName: beeswarm.mob.enemy.ladybug.localizedname
+      description: ''
+      health: 35
+      damage: 10
+      speed: 0.015
+      width: 3
+      height: 3
+      respawnCooldown: 600
+      honeyReward: 75
+      battlePointsReward: 1
+      itemReward:
+        - min: 1
+          max: 5
+          probability: 80
+          itemName: treat
+        - min: 1
+          max: 1
+          probability: 3
+          itemName: ticket
+        - min: 1
+          max: 3
+          probability: 60
+          itemName: strawberry
+        - min: 1
+          max: 1
+          probability: 0
+          itemName: magicbean
+        - min: 1
+          max: 2
+          probability: 30
+          itemName: royal_jelly
+        - min: 1
+          max: 3
+          probability: 15
+          itemName: gumdrops
+        - min: 1
+          max: 1
+          probability: 5
+          itemName: red_extract
+      class: dev.matswuuu.beeswarm.mob.enemymob.areamob.FieldMob
+      spawnArea: mushroom
+    - name: ladybug%2
+      localizedName: beeswarm.mob.enemy.ladybug.localizedname
+      description: ''
+      health: 35
+      damage: 10
+      speed: 0.015
+      width: 3
+      height: 3
+      respawnCooldown: 600
+      honeyReward: 75
+      battlePointsReward: 1
+      itemReward:
+        - min: 1
+          max: 5
+          probability: 80
+          itemName: treat
+        - min: 1
+          max: 1
+          probability: 3
+          itemName: ticket
+        - min: 1
+          max: 3
+          probability: 60
+          itemName: strawberry
+        - min: 1
+          max: 1
+          probability: 0
+          itemName: magicbean
+        - min: 1
+          max: 2
+          probability: 30
+          itemName: royal_jelly
+        - min: 1
+          max: 3
+          probability: 15
+          itemName: gumdrops
+        - min: 1
+          max: 1
+          probability: 5
+          itemName: red_extract
+      class: dev.matswuuu.beeswarm.mob.enemymob.areamob.FieldMob
+      spawnArea: clover
+    - name: ladybug%3
+      localizedName: beeswarm.mob.enemy.ladybug.localizedname
+      description: ''
+      health: 35
+      damage: 10
+      speed: 0.015
+      width: 3
+      height: 3
+      respawnCooldown: 600
+      honeyReward: 75
+      battlePointsReward: 1
+      itemReward:
+        - min: 1
+          max: 5
+          probability: 80
+          itemName: treat
+        - min: 1
+          max: 1
+          probability: 3
+          itemName: ticket
+        - min: 1
+          max: 3
+          probability: 60
+          itemName: strawberry
+        - min: 1
+          max: 1
+          probability: 0
+          itemName: magicbean
+        - min: 1
+          max: 2
+          probability: 30
+          itemName: royal_jelly
+        - min: 1
+          max: 3
+          probability: 15
+          itemName: gumdrops
+        - min: 1
+          max: 1
+          probability: 5
+          itemName: red_extract
+      class: dev.matswuuu.beeswarm.mob.enemymob.areamob.FieldMob
+      spawnArea: strawberry
+    - name: ladybug%4
+      localizedName: beeswarm.mob.enemy.ladybug.localizedname
+      description: ''
+      health: 35
+      damage: 10
+      speed: 0.015
+      width: 3
+      height: 3
+      respawnCooldown: 600
+      honeyReward: 75
+      battlePointsReward: 1
+      itemReward:
+        - min: 1
+          max: 5
+          probability: 80
+          itemName: treat
+        - min: 1
+          max: 1
+          probability: 3
+          itemName: ticket
+        - min: 1
+          max: 3
+          probability: 60
+          itemName: strawberry
+        - min: 1
+          max: 1
+          probability: 0
+          itemName: magicbean
+        - min: 1
+          max: 2
+          probability: 30
+          itemName: royal_jelly
+        - min: 1
+          max: 3
+          probability: 15
+          itemName: gumdrops
+        - min: 1
+          max: 1
+          probability: 5
+          itemName: red_extract
+      class: dev.matswuuu.beeswarm.mob.enemymob.areamob.FieldMob
+      spawnArea: strawberry
+    - name: spider%1
+      localizedName: beeswarm.mob.enemy.spider.localizedname
+      description: ''
+      health: 100
+      damage: 5
+      speed: 0.015
+      width: 2
+      height: 2
+      respawnCooldown: 600
+      honeyReward: 75
+      battlePointsReward: 1
+      itemReward:
+        - min: 1
+          max: 5
+          probability: 40
+          itemName: sunflower_seed
+        - min: 1
+          max: 10
+          probability: 80
+          itemName: treat
+        - min: 1
+          max: 5
+          probability: 40
+          itemName: blueberry
+        - min: 1
+          max: 5
+          probability: 40
+          itemName: pineapple
+        - min: 1
+          max: 1
+          probability: 5
+          itemName: ticket
+        - min: 1
+          max: 1
+          probability: 5
+          itemName: glue
+        - min: 1
+          max: 3
+          probability: 1
+          itemName: stinger
+        - min: 1
+          max: 5
+          probability: 40
+          itemName: strawberry
+        - min: 1
+          max: 1
+          probability: 3
+          itemName: magicbean
+        - min: 1
+          max: 2
+          probability: 30
+          itemName: royal_jelly
+        - min: 1
+          max: 5
+          probability: 15
+          itemName: gumdrops
+      class: dev.matswuuu.beeswarm.mob.enemymob.areamob.FieldMob
+      spawnArea: spider
+    - name: mantis%1
+      localizedName: beeswarm.mob.enemy.mantis.localizedname
+      description: ''
+      health: 165
+      damage: 20
+      speed: 0.015
+      width: 2
+      height: 2
+      respawnCooldown: 1200
+      honeyReward: 250
+      battlePointsReward: 5
+      itemReward:
+        - min: 1
+          max: 3
+          probability: 40
+          itemName: sunflower_seed
+        - min: 1
+          max: 7
+          probability: 80
+          itemName: treat
+        - min: 1
+          max: 1
+          probability: 3
+          itemName: blue_extract
+        - min: 1
+          max: 3
+          probability: 40
+          itemName: blueberry
+        - min: 1
+          max: 1
+          probability: 1
+          itemName: stinger
+        - min: 1
+          max: 1
+          probability: 3
+          itemName: magicbean
+        - min: 1
+          max: 2
+          probability: 30
+          itemName: royal_jelly
+        - min: 1
+          max: 3
+          probability: 15
+          itemName: gumdrops
+      class: dev.matswuuu.beeswarm.mob.enemymob.areamob.FieldMob
+      spawnArea: pineapple
+    - name: mantis%2
+      localizedName: beeswarm.mob.enemy.mantis.localizedname
+      description: ''
+      health: 165
+      damage: 20
+      speed: 0.015
+      width: 2
+      height: 2
+      respawnCooldown: 1200
+      honeyReward: 250
+      battlePointsReward: 5
+      itemReward:
+        - min: 1
+          max: 3
+          probability: 40
+          itemName: sunflower_seed
+        - min: 1
+          max: 7
+          probability: 80
+          itemName: treat
+        - min: 1
+          max: 1
+          probability: 3
+          itemName: blue_extract
+        - min: 1
+          max: 3
+          probability: 40
+          itemName: blueberry
+        - min: 1
+          max: 1
+          probability: 1
+          itemName: stinger
+        - min: 1
+          max: 1
+          probability: 3
+          itemName: magicbean
+        - min: 1
+          max: 2
+          probability: 30
+          itemName: royal_jelly
+        - min: 1
+          max: 3
+          probability: 15
+          itemName: gumdrops
+      class: dev.matswuuu.beeswarm.mob.enemymob.areamob.FieldMob
+      spawnArea: pinetree
+    - name: mantis%3
+      localizedName: beeswarm.mob.enemy.mantis.localizedname
+      description: ''
+      health: 165
+      damage: 20
+      speed: 0.015
+      width: 2
+      height: 2
+      respawnCooldown: 1200
+      honeyReward: 250
+      battlePointsReward: 5
+      itemReward:
+        - min: 1
+          max: 3
+          probability: 40
+          itemName: sunflower_seed
+        - min: 1
+          max: 7
+          probability: 80
+          itemName: treat
+        - min: 1
+          max: 1
+          probability: 3
+          itemName: blue_extract
+        - min: 1
+          max: 3
+          probability: 40
+          itemName: blueberry
+        - min: 1
+          max: 1
+          probability: 1
+          itemName: stinger
+        - min: 1
+          max: 1
+          probability: 3
+          itemName: magicbean
+        - min: 1
+          max: 2
+          probability: 30
+          itemName: royal_jelly
+        - min: 1
+          max: 3
+          probability: 15
+          itemName: gumdrops
+      class: dev.matswuuu.beeswarm.mob.enemymob.areamob.FieldMob
+      spawnArea: pinetree
+    - name: werewolf%1
+      localizedName: beeswarm.mob.enemy.werewolf.localizedname
+      description: ''
+      health: 250
+      damage: 35
+      speed: 0.015
+      width: 3
+      height: 3
+      respawnCooldown: 1200
+      honeyReward: 5000
+      battlePointsReward: 25
+      itemReward:
+        - min: 1
+          max: 6
+          probability: 40
+          itemName: sunflower_seed
+        - min: 1
+          max: 20
+          probability: 80
+          itemName: treat
+        - min: 1
+          max: 6
+          probability: 40
+          itemName: blueberry
+        - min: 1
+          max: 6
+          probability: 40
+          itemName: pineapple
+        - min: 1
+          max: 2
+          probability: 8
+          itemName: ticket
+        - min: 1
+          max: 1
+          probability: 5
+          itemName: glue
+        - min: 1
+          max: 3
+          probability: 1
+          itemName: stinger
+        - min: 1
+          max: 6
+          probability: 40
+          itemName: strawberry
+        - min: 1
+          max: 1
+          probability: 5
+          itemName: magicbean
+        - min: 1
+          max: 3
+          probability: 30
+          itemName: royal_jelly
+        - min: 1
+          max: 10
+          probability: 15
+          itemName: gumdrops
+      class: dev.matswuuu.beeswarm.mob.enemymob.areamob.FieldMob
+      spawnArea: cactus
+    - name: scorpion%1
+      localizedName: beeswarm.mob.enemy.scorpion.localizedname
+      description: ''
+      health: 220
+      damage: 25
+      speed: 0.015
+      width: 3
+      height: 3
+      respawnCooldown: 1200
+      honeyReward: 1000
+      battlePointsReward: 5
+      itemReward:
+        - min: 1
+          max: 7
+          probability: 80
+          itemName: treat
+        - min: 1
+          max: 3
+          probability: 40
+          itemName: pineapple
+        - min: 1
+          max: 1
+          probability: 1
+          itemName: stinger
+        - min: 1
+          max: 3
+          probability: 40
+          itemName: strawberry
+        - min: 1
+          max: 1
+          probability: 3
+          itemName: magicbean
+        - min: 1
+          max: 2
+          probability: 30
+          itemName: royal_jelly
+        - min: 1
+          max: 3
+          probability: 15
+          itemName: gumdrops
+        - min: 1
+          max: 1
+          probability: 5
+          itemName: red_extract
+      class: dev.matswuuu.beeswarm.mob.enemymob.areamob.FieldMob
+      spawnArea: rose
+    - name: scorpion%2
+      localizedName: beeswarm.mob.enemy.scorpion.localizedname
+      description: ''
+      health: 220
+      damage: 25
+      speed: 0.015
+      width: 3
+      height: 3
+      respawnCooldown: 1200
+      honeyReward: 1000
+      battlePointsReward: 5
+      itemReward:
+        - min: 1
+          max: 7
+          probability: 80
+          itemName: treat
+        - min: 1
+          max: 3
+          probability: 40
+          itemName: pineapple
+        - min: 1
+          max: 1
+          probability: 1
+          itemName: stinger
+        - min: 1
+          max: 3
+          probability: 40
+          itemName: strawberry
+        - min: 1
+          max: 1
+          probability: 3
+          itemName: magicbean
+        - min: 1
+          max: 2
+          probability: 30
+          itemName: royal_jelly
+        - min: 1
+          max: 3
+          probability: 15
+          itemName: gumdrops
+        - min: 1
+          max: 1
+          probability: 5
+          itemName: red_extract
+      class: dev.matswuuu.beeswarm.mob.enemymob.areamob.FieldMob
+      spawnArea: rose

@@ -12,7 +12,7 @@ public class EntityChangeWorldEvent extends AbstractEntityEvent {
     String from;
     String to;
 
-    public EntityChangeWorldEvent(AbstractEntity<?> entity, String from, String to) {
+    public EntityChangeWorldEvent(AbstractEntity<?, ?> entity, String from, String to) {
         super(entity);
         this.from = from;
         this.to = to;

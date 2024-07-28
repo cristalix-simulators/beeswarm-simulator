@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.quest.listener;
 
+import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.event.user.task.quest.UserStartQuestEvent;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 import dev.matswuuu.beeswarm.user.UserService;
@@ -16,11 +17,7 @@ import java.util.Objects;
 import java.util.stream.Collectors;
 
 @Component
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class DiscoverBeeTypeRequirementListener implements Listener {
-
-    UserService userService;
 
     @EventHandler
     public void onUserStartQuest(UserStartQuestEvent event) {
@@ -34,7 +31,7 @@ public class DiscoverBeeTypeRequirementListener implements Listener {
                 .collect(Collectors.toSet())
                 .size();
 
-        userService.complete(user, QuestRequirement.DISCOVER_BEE_TYPE, Map.of("VALUE", (long) uniqueTypesAmount));
+        new UserCompleteTaskEvent(user, QuestRequirement.DISCOVER_BEE_TYPE, uniqueTypesAmount).callEvent();
     }
 
 }

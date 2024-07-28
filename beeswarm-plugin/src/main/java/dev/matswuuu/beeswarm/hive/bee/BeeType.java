@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.hive.bee;
 import dev.matswuuu.beeswarm.user.data.Stats;
 import lombok.AccessLevel;
 import lombok.Getter;
+import lombok.ToString;
 import lombok.experimental.FieldDefaults;
 
 import java.util.ArrayList;
@@ -22,7 +23,7 @@ public class BeeType {
     int productionAmount;
     int damage;
     Map<Stats, Double> giftedBonus;
-    List<String> abilities = new ArrayList<>();
+    List<String> abilities;
 
     public BeeType(String name, String localizedName, String color, String rarity,
                    int gatherAmount, int productionAmount, int damage, List<String> abilities,
@@ -34,7 +35,7 @@ public class BeeType {
         this.gatherAmount = gatherAmount;
         this.productionAmount = productionAmount;
         this.damage = damage;
-//        this.abilities = abilities;
+        this.abilities = abilities == null ? new ArrayList<>() : abilities;
         this.giftedBonus = giftedBonus.entrySet().stream()
                 .collect(Collectors.toMap(e -> Stats.valueOf(e.getKey()), Map.Entry::getValue));
     }

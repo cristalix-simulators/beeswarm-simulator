@@ -1,21 +1,19 @@
-package dev.matswuuu.beeswarm.event.user.mob;
+package dev.matswuuu.beeswarm.event.user.mob.enemy;
 
-import dev.matswuuu.beeswarm.mob.enemymob.areamob.event.EventMob;
+import dev.matswuuu.beeswarm.mob.enemymob.EnemyMob;
+import dev.matswuuu.beeswarm.user.data.User;
 import lombok.AccessLevel;
-import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
-import org.bukkit.event.Event;
 import org.bukkit.event.HandlerList;
 
-@Getter
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@AllArgsConstructor
-public class EventMobDefeatedEvent extends Event {
+public class EnemyMobAttackUserEvent<T extends EnemyMob> extends AbstractEnemyMobEvent<T> {
 
     public static final HandlerList handlers = new HandlerList();
 
-    EventMob mob;
+    public EnemyMobAttackUserEvent(User gamePlayer, T mob) {
+        super(gamePlayer, mob);
+    }
 
     public static HandlerList getHandlerList() {
         return handlers;

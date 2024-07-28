@@ -20,11 +20,12 @@ import java.util.Set;
 public class EffectTimer extends BukkitRunnable {
 
     GamePlayerService gamePlayerService;
+    EffectManager effectManager;
 
     @Override
     public void run() {
         for (var user : gamePlayerService.getOnlineGamePlayers(User.class)) {
-            for (var container : Set.copyOf(user.getActiveEffects().values())) {
+            for (var container : Set.copyOf(effectManager.getUserEffects(user).values())) {
                 if (container.isEnded()) new UserEffectEndEvent<>(user, container).callEvent();
             }
         }
