@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.structures;
 
+import dev.matswuuu.beeswarm.event.user.structure.UserPressStructureEvent;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.beeswarm.utils.UserUtil;
 import dev.matswuuu.beeswarm.utils.Utils;
@@ -63,6 +64,7 @@ public class StructureService {
         log.info("{}({}) user pressed structure {}",
                 player.getName(), user.getId(), structure.getId());
 
+        new UserPressStructureEvent<>(user, structure).callEvent();
         var executor = structureExecutors.get(structure.getClass());
         var success = executor.execute(user, structure);
 //        if (success) cooldownService.cooldown(user, id, structure.getCooldown(), true);

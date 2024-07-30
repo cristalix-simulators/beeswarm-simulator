@@ -17,7 +17,6 @@ import java.util.Map;
 public class BoosterUpdaterTask implements Runnable {
 
     BoosterService boosterService;
-    @Qualifier("boosters")
     Map<String, BoosterData> boosters;
 
     @Override

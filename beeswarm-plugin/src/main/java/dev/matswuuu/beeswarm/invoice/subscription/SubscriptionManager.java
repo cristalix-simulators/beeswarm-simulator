@@ -4,9 +4,12 @@ import com.google.gson.JsonObject;
 import dev.matswuuu.beeswarm.event.user.invoice.UserDonateEvent;
 import dev.matswuuu.beeswarm.event.user.passiveability.UserEquipPassiveAbilityEvent;
 import dev.matswuuu.beeswarm.utils.Utils;
+import dev.matswuuu.sprukkit.bootstarter.initializer.PropertiesReader;
+import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import lombok.extern.slf4j.Slf4j;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,17 +20,19 @@ import java.util.HashMap;
 import java.util.Map;
 
 @Component
+@Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class SubscriptionManager implements Listener {
 
     Map<String, JsonObject> subscriptions = new HashMap<>();
 
-//    @Override
-//    public void initialize() {
-//        for (var j : GsonUtility.readJsonArray("donate/subscription.json"))
-//            subscriptions.put(j.getAsJsonObject().get("name").getAsString(), j.getAsJsonObject());
-//    }
+    @Autowired
+    public void setSubscriptions(PropertiesReader propertiesReader) {
+        var subscriptionJson = propertiesReader.getJsonElement("donate", "subscriptions");
+        for (var e : subscriptionJson.getAsJsonObject().entrySet())
+            subscriptions.put(e.getKey(), e.getValue().getAsJsonObject());
+    }
 
     @EventHandler
     public void onUserDonate(UserDonateEvent event) {
@@ -35,21 +40,15 @@ public class SubscriptionManager implements Listener {
 
         var user = event.getGamePlayer();
         var name = event.getName();
-        if (user.getSubscriptions().containsKey(name)) return;
+        if (user.getSubscriptions().containsKey(name)) {
+            log.error("Duplicate subscription purchase! Player: {}, subscription: {}", user.getId(), name);
+            return;
+        }
 
-        var subscription = deserialize(name);
-
+        var subscription = new Subscription(name);
         user.getSubscriptions().put(name, subscription);
         user.getLimitedItemsPurchased().put(name, 1);
         new UserEquipPassiveAbilityEvent(user, subscription).callEvent();
-    }
-
-    private Subscription deserialize(String name) {
-        var obj = subscriptions.get(name);
-        var localizedName = obj.get("localizedName").getAsString();
-        var texture = Utils.getTexturedItemStack(name);
-
-        return new Subscription(name, localizedName, texture);
     }
 
 }

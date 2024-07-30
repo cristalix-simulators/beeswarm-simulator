@@ -17,7 +17,7 @@ public class Booster extends Structure {
     Field.FieldColor color;
 
     public Booster(Location location, Field.FieldColor color) {
-        super(STR."\{color}_booster",
+        super(color + "_booster",
                 "beeswarm.structure.booster.localizedname",
                 location,
                 1,

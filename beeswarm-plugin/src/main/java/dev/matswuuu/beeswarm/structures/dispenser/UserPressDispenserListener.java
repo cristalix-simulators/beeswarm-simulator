@@ -1,16 +1,19 @@
 package dev.matswuuu.beeswarm.structures.dispenser;
 
-import dev.matswuuu.beeswarm.structures.StructureExecutor;
+import dev.matswuuu.beeswarm.event.user.item.ItemAmountChangeEvent;
+import dev.matswuuu.beeswarm.event.user.structure.UserPressStructureEvent;
 import dev.matswuuu.beeswarm.structures.StructureService;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
+import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
+import org.bukkit.event.Listener;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
@@ -22,7 +25,7 @@ import java.util.List;
 @Setter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class DispenserManager implements StructureExecutor<Dispenser> {
+public class UserPressDispenserListener implements Listener {
 
     StructureService structureService;
     UserRepository userRepository;
@@ -37,16 +40,12 @@ public class DispenserManager implements StructureExecutor<Dispenser> {
 //            structureService.createStructure(dispenser);
     }
 
-    @Override
-    public boolean execute(User user, Dispenser structure) {
-        userRepository.changeItemAmount(user, structure.getItems());
+    @GenericEventHandler
+    public void onUserPressStructure(UserPressStructureEvent<Dispenser> event) {
+        var user = event.getGamePlayer();
+        new ItemAmountChangeEvent<>(user, event.getStructure().getItems()).callEvent();
         MessageUtil.sendMessage(user, "beeswarm.success");
-        return true;
-    }
-
-    @Override
-    public Class<Dispenser> getStructureClass() {
-        return Dispenser.class;
+        event.setSucceed(true);
     }
 
 }
