@@ -2,7 +2,6 @@ package dev.matswuuu.beeswarm.user;
 
 import dev.matswuuu.beeswarm.event.user.pollen.UserCollectPollenEvent;
 import dev.matswuuu.beeswarm.event.user.guide.PlayerStartNextGuideStageEvent;
-import dev.matswuuu.beeswarm.event.user.mob.enemy.UserDefeatEnemyMobEvent;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.FieldService;
@@ -16,7 +15,6 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
-import org.bukkit.event.EventHandler;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -32,21 +30,6 @@ public class UserService {
     BeeSwarmWorldService beeSwarmWorldService;
     UserRepository userRepository;
     FieldService fieldService;
-
-    @EventHandler
-    public void onUserDefeatEnemyMob(UserDefeatEnemyMobEvent event) {
-        var user = event.getGamePlayer();
-        var mob = event.getMob();
-        var mobName = mob.getName();
-        var battlePoints = mob.getBattlePoints();
-        user.setBattlePoints(user.getBattlePoints() + battlePoints);
-
-        if (mobName.contains("%"))
-            mobName = mobName.substring(0, mobName.length() - 2);
-
-        new UserCompleteTaskEvent(user, QuestRequirement.ADD_BATTLEPOINT, battlePoints).callEvent();
-        new UserCompleteTaskEvent(user, QuestRequirement.KILL_MOB, mobName, 1L).callEvent();
-    }
 
     public double multiplyCritical(User user, double base) {
         var random = new Random();
@@ -134,7 +117,7 @@ public class UserService {
         }
 
         long honey = 0;
-        if (fb.getGoo() != 0) {
+        if (fb.getGooRemoveTime() != 0) {
             honey += (long) (pollen * (0.4 + stats.get(Stats.GOO)));
 
             new UserCompleteTaskEvent(user, QuestRequirement.COLLECT_GOO_FROM_FIELD, field.getName(), pollen).callEvent();

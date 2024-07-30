@@ -19,10 +19,10 @@ public class Jelly extends AbstractItem implements InventoryItem {
     Map<Bee.Rarity, Pair<Integer, Integer>> chances = new HashMap<>();
     double giftedChance;
 
-    public Jelly(String name, String localizedName, String description, double giftedChance, Map<String, Integer> chances) {
-        super(name, localizedName, description);
+    public Jelly(String name, double giftedChance, Map<String, Integer> chances) {
+        super(name);
         this.giftedChance = giftedChance;
-
+// todo: refactor?
         var entryList = new ArrayList<>(chances.entrySet());
         entryList.sort(Map.Entry.comparingByValue());
         var size = entryList.size();

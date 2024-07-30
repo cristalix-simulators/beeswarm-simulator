@@ -44,7 +44,7 @@ public class EventMob extends EnemyMob<EventMob> implements Moving {
         }
 
         val vector = location.clone().subtract(target).normalize().multiply(-speed).add(location);
-        setLocation(vector.setYaw(getYaw(target)));
+        setLocation(vector.setYaw(getTargetYaw(target)));
     }
 
 }

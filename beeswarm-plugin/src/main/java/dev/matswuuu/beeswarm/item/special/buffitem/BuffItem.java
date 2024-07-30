@@ -4,10 +4,11 @@ import dev.matswuuu.beeswarm.effect.Effect;
 import dev.matswuuu.beeswarm.item.AbstractItem;
 import dev.matswuuu.beeswarm.item.craftable.usable.UsableItem;
 import dev.matswuuu.beeswarm.user.data.Stats;
+import dev.matswuuu.beeswarm.utils.Utils;
+import dev.matswuuu.sprukkit.library.util.I18n;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
-import ru.cristalix.core.i18n.I18n;
 
 import java.util.Map;
 
@@ -19,13 +20,13 @@ public class BuffItem extends AbstractItem implements UsableItem, Effect {
     double duration;
     int max = 1;
 
-    public BuffItem(String name, String localizedName, String description,
-                    Map<Stats, Double> buffs, double duration) {
-        super(name,
-                localizedName,
-                I18n.of(description, buffs.values().stream().map(v -> STR."\{v * 100}%").toList()));
+    public BuffItem(String name, Map<Stats, Double> buffs, double duration) {
+        super(name);
         this.buffs = buffs;
         this.duration = duration;
+        this.characteristics = buffs.entrySet().stream()
+                .map(e -> I18n.of("beeswarm.buff", e.getKey().getName(), Utils.formatNumber(e.getValue() * 100)))
+                .toList();
     }
 
     @Override

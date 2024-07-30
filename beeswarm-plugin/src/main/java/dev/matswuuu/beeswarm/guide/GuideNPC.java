@@ -6,6 +6,7 @@ import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.Location;
 import ru.cristalix.wada.Wada;
+import ru.cristalix.wada.module.marker.WorldMarker;
 import ru.cristalix.wada.module.npc.Npc;
 import ru.cristalix.wada.module.patharrows.PathArrow;
 import ru.cristalix.wada.util.Color;
@@ -17,7 +18,7 @@ import java.util.List;
 public class GuideNPC {
 
     Npc npc;
-    PathArrow path;
+    WorldMarker marker;
 
     public GuideNPC(List<String> dialogues, Location location) {
         var dialogBuilder = Wada.get().getDialogModule().dialogBuilder()
@@ -39,7 +40,7 @@ public class GuideNPC {
                 true,
                 dialogue::send
         );
-        this.path = new PathArrow(location, Color.YELLOW);
+        this.marker = new WorldMarker(location, "\uE432", Color.GREEN);
     }
 
 }

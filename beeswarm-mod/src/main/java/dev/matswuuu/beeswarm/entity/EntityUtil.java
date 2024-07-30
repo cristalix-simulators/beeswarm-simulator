@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.entity;
 
 import dev.xdark.clientapi.entity.Entity;
+import dev.xdark.clientapi.math.AxisAlignedBB;
 import lombok.experimental.UtilityClass;
 import lombok.val;
 import ru.cristalix.enginex.Enginex;
@@ -9,23 +10,23 @@ import ru.cristalix.enginex.util.math.V3;
 @UtilityClass
 public class EntityUtil {
 
-    public boolean intersectsEntity(Entity entity1, Entity entity2) {
-        val bb1 = entity1.getEntityBoundingBox();
-        val bb2 = entity2.getEntityBoundingBox();
+    public boolean intersectsEntity(AxisAlignedBB bb1, AxisAlignedBB bb2) {
         return bb1.intersects(bb2);
     }
 
     public boolean intersectsEntity(AbstractEntity<?, ?> abstractEntity1,
                                     AbstractEntity<?, ?> abstractEntity2) {
-        return intersectsEntity(abstractEntity1.getEntity(), abstractEntity2.getEntity());
-    }
-
-    public boolean intersectsPlayer(Entity entity) {
-        return intersectsEntity(Enginex.getPlayer(), entity);
+        return intersectsEntity(
+                abstractEntity1.getEntity().getEntityBoundingBox(),
+                abstractEntity2.getEntity().getEntityBoundingBox()
+        );
     }
 
     public boolean intersectsPlayer(AbstractEntity<?, ?> abstractEntity) {
-        return intersectsEntity(Enginex.getPlayer(), abstractEntity.getEntity());
+        return intersectsEntity(
+                Enginex.getPlayer().getEntityBoundingBox(),
+                abstractEntity.getEntity().getEntityBoundingBox()
+        );
     }
 
     public V3 getEntityV3(Entity entity) {

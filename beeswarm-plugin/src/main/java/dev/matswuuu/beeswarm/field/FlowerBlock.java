@@ -7,19 +7,33 @@ import lombok.experimental.NonFinal;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
+import org.bukkit.block.BlockState;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @Data
 @SuppressWarnings("deprecation")
 public class FlowerBlock {
 
+    private static final Material FLOWER = Material.RED_ROSE;
+    private static final Material NO_FLOWER = Material.AIR;
+    private static final Material GOO = Material.WOOL;
+
     Location location;
     Field.FlowerColor color;
     int value;
     Field.FieldColor fieldColor;
+    BlockState underBlockState;
 
     @NonFinal
-    long goo;
+    long gooRemoveTime;
+
+    public FlowerBlock(Location location, Field.FlowerColor color, int value, Field.FieldColor fieldColor) {
+        this.location = location;
+        this.color = color;
+        this.value = value;
+        this.fieldColor = fieldColor;
+        this.underBlockState = location.clone().subtract(0, 1, 0).getBlock().getState();
+    }
 
     public Block getBlock() {
         return location.getBlock();
@@ -32,10 +46,9 @@ public class FlowerBlock {
         var state = block.getState();
         int data = state.getRawData();
 
-        if (block.getType() != Material.RED_ROSE) {
+        if (block.getType() != FLOWER) {
             data = color.getIds()[0] - 1;
-
-            block.setType(Material.RED_ROSE);
+            block.setType(FLOWER);
             state = block.getState();
         } else if (data >= color.getIds()[value]) return;
 
@@ -50,27 +63,34 @@ public class FlowerBlock {
         var state = block.getState();
         var data = state.getRawData();
 
-        if (data == color.getIds()[0]) block.setType(Material.AIR);
+        if (data == color.getIds()[0]) block.setType(NO_FLOWER);
         else state.setRawData((byte) (data - 1));
 
         state.update();
     }
 
-    public void setGoo() {
-        goo = System.currentTimeMillis();
+    public void setGoo(byte id) {
+        gooRemoveTime = System.currentTimeMillis() + 4_000;
 
-        var gooBlock = location.clone().add(0, 1, 0).getBlock();
-        if (gooBlock.getType() == Material.AIR) gooBlock.setType(Material.SNOW);
+        var gooBlock = location.clone().subtract(0, 1, 0).getBlock();
+        gooBlock.setType(GOO);
+        var state = gooBlock.getState();
+        state.setRawData(id);
+        state.update();
     }
 
     public void removeGoo() {
         var current = System.currentTimeMillis();
-        if (goo + 4_000 > current) return;
+        if (gooRemoveTime > current || underBlockState == null) return;
+        gooRemoveTime = 0;
 
-        goo = 0;
-
-        var gooBlock = location.clone().add(0, 1, 0).getBlock();
-        if (gooBlock.getType() == Material.SNOW) gooBlock.setType(Material.AIR);
+        var gooBlock = location.clone().subtract(0, 1, 0).getBlock();
+        if (gooBlock.getType() == GOO) {
+            gooBlock.setType(underBlockState.getType());
+            var state = gooBlock.getState();
+            state.setRawData(underBlockState.getRawData());
+            state.update();
+        }
     }
 
 }

@@ -1,5 +1,6 @@
-package dev.matswuuu.beeswarm.user;
+package dev.matswuuu.beeswarm.user.listener;
 
+import dev.matswuuu.beeswarm.utils.UserUtil;
 import dev.matswuuu.beeswarm.world.BeeSwarmWorldService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -18,10 +19,7 @@ import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.player.PlayerDropItemEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
-import org.bukkit.event.player.PlayerTeleportEvent;
-import org.bukkit.event.server.TabCompleteEvent;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -84,8 +82,22 @@ public class PlayerEventListener implements Listener {
         if (cause == EntityDamageEvent.DamageCause.VOID)
            beeSwarmWorldService.teleportToSpawn(player, "start");
 
-        event.setCancelled(cause != EntityDamageEvent.DamageCause.CUSTOM &&
-                cause != EntityDamageEvent.DamageCause.FIRE_TICK);
+        var cancelled = cause != EntityDamageEvent.DamageCause.CUSTOM &&
+                cause != EntityDamageEvent.DamageCause.FIRE_TICK;
+        event.setCancelled(cancelled);
+
+        if (!cancelled) {
+            var playerHealth = player.getHealth();
+            var damage = event.getFinalDamage();
+            if (playerHealth - damage <= 2) {
+                var user = UserUtil.getUser(player);
+                user.setPollen(0);
+
+                var maxHealth = player.getAttribute(Attribute.GENERIC_MAX_HEALTH).getValue();
+                player.setHealth(maxHealth);
+                beeSwarmWorldService.teleportToSpawn(player, "start");
+            }
+        }
     }
 
 }

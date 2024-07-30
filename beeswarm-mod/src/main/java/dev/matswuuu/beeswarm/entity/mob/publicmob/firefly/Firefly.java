@@ -43,7 +43,7 @@ public class Firefly extends PublicMob<Firefly> implements Moving {
             return;
         }
 
-        val yaw = getYaw(target);
+        val yaw = getTargetYaw(target);
         entity.setYaw(yaw);
         entity.setRotationYawHead(yaw);
 

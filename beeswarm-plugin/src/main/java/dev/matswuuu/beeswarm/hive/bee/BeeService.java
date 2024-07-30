@@ -63,7 +63,7 @@ public class BeeService {
         var beeType = bee.getBeeType();
         var favoriteTreats = beeType.getColor().getFavoriteTreats();
 
-        if (treat.getName().equals("star_treat")) giftBee(user, bee, true);
+        if (treat.getName().equals("star-treat")) giftBee(user, bee, true);
         log.info("{}({}) fed bee {} with {}:{}",
                 user.getPlayer().getName(), user.getId(), beeType.getName(),
                 treat.getName(), amount);

@@ -14,6 +14,7 @@ import lombok.experimental.FieldDefaults;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
+import java.util.ArrayList;
 import java.util.Map;
 
 @Repository
@@ -57,10 +58,12 @@ public class UserRepository {
             ModTransferManager.get().send("bss:remove_item", user, item.getName());
         else if (!contained)
             ModTransferManager.get().send("bss:add_item", user,
-                    item.getName(),
                     itemService.getIndex(item),
+                    item.getName(),
                     item.getLocalizedName(),
+                    item.getInventoryLocalizedName(),
                     item.getDescription(),
+                    item.getCharacteristics(),
                     item.getClass().getSimpleName(),
                     item instanceof UsableItem,
                     item instanceof RepeatableUsableItem,

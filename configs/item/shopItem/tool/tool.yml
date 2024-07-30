@@ -4,137 +4,109 @@ item:
       class: dev.matswuuu.beeswarm.item.shopitem.tool.Tool
       list:
         - name: scooper
-          localizedName: beeswarm.item.shopitem.tool.scooper.localizedname
-          description: beeswarm.item.shopitem.tool.scooper.description
           price: 0
-          shop: noobshop
+          shop: noob-shop
           patches: 2
           pollen: 2
           cooldown: 0.8
           pattern: LINE
         - name: rake
-          localizedName: beeswarm.item.shopitem.tool.rake.localizedname
-          description: beeswarm.item.shopitem.tool.rake.description
           price: 800
-          shop: noobshop
+          shop: noob-shop
           patches: 3
           pollen: 2
           cooldown: 0.7
           pattern: LINE
         - name: clippers
-          localizedName: beeswarm.item.shopitem.tool.clippers.localizedname
-          description: beeswarm.item.shopitem.tool.clippers.description
           price: 2200
-          shop: noobshop
+          shop: noob-shop
           patches: 1
           pollen: 9
           cooldown: 0.6
           pattern: LINE
         - name: magnet
-          localizedName: beeswarm.item.shopitem.tool.magnet.localizedname
-          description: beeswarm.item.shopitem.tool.magnet.description
           price: 5500
-          shop: noobshop
+          shop: noob-shop
           patches: 9
           pollen: 2
           cooldown: 0.8
           pattern: SURROUND
         - name: vacuum
-          localizedName: beeswarm.item.shopitem.tool.vacuum.localizedname
-          description: beeswarm.item.shopitem.tool.vacuum.description
           price: 14000
-          shop: noobshop
+          shop: noob-shop
           patches: 13
           pollen: 2
           cooldown: 0.8
           pattern: SURROUND
-        - name: superscooper
-          localizedName: beeswarm.item.shopitem.tool.superscooper.localizedname
-          description: beeswarm.item.shopitem.tool.superscooper.description
+        - name: super-scooper
           price: 40000
-          shop: proshop
+          shop: pro-shop
           patches: 5
           pollen: 4
           cooldown: 0.5
           pattern: LINE
         - name: pulsar
-          localizedName: beeswarm.item.shopitem.tool.pulsar.localizedname
-          description: beeswarm.item.shopitem.tool.pulsar.description
           price: 125000
-          shop: proshop
+          shop: pro-shop
           patches: 29
           pollen: 2
           cooldown: 1
           pattern: SURROUND
         - name: electromagnet
-          localizedName: beeswarm.item.shopitem.tool.electromagnet.localizedname
-          description: beeswarm.item.shopitem.tool.electromagnet.description
           price: 300000
-          shop: proshop
+          shop: pro-shop
           patches: 9
           pollen: 4
           cooldown: 0.5
           pattern: SURROUND
         - name: scissors
-          localizedName: beeswarm.item.shopitem.tool.scissors.localizedname
-          description: beeswarm.item.shopitem.tool.scissors.description
           price: 850000
-          shop: proshop
+          shop: pro-shop
           patches: 1
           pollen: 60
           cooldown: 0.5
           pattern: LINE
-        - name: honeydipper
-          localizedName: beeswarm.item.shopitem.tool.honeydipper.localizedname
-          description: beeswarm.item.shopitem.tool.honeydipper.description
+        - name: honey-dipper
           price: 1500000
-          shop: proshop
+          shop: pro-shop
           patches: 49
           pollen: 2
           cooldown: 0.9
           pattern: SURROUND
-        - name: bubblewand
-          localizedName: beeswarm.item.shopitem.tool.bubblewand.localizedname
-          description: beeswarm.item.shopitem.tool.bubblewand.description
+        - name: bubble-wand
           price: 3500000
-          shop: blueshop
+          shop: blue-shop
           patches: 16
           pollen: 6
           cooldown: 0.8
           pattern: BUBBLE
           color: BLUE
         - name: scythe
-          localizedName: beeswarm.item.shopitem.tool.scythe.localizedname
-          description: beeswarm.item.shopitem.tool.scythe.description
           price: 3500000
-          shop: redshop
+          shop: red-shop
           patches: 8
           pollen: 7
           cooldown: 0.47
           pattern: LINE
           'color:': RED
-        - name: porcelaindipper
-          localizedName: beeswarm.item.shopitem.tool.porcelaindipper.localizedname
-          description: beeswarm.item.shopitem.tool.porcelaindipper.description
+        - name: porcelain-dipper
           price: 150000000
-          shop: topshop
+          shop: top-shop
           patches: 49
           pollen: 3
           cooldown: 0.7
           pattern: SURROUND
           color: WHITE
-        - name: petalwand
-          localizedName: beeswarm.item.shopitem.tool.petalwand.localizedname
-          description: beeswarm.item.shopitem.tool.petalwand.description
+        - name: petal-wand
           price: 1500000000
-          shop: petalshop
+          shop: petal-shop
           patches: 49
           pollen: 6
           cooldown: 0.7
           pattern: SURROUND
           color: WHITE
           shopCost:
-            star_jelly: 10
+            star-jelly: 10
             glitter: 25
             enzyme: 75
             spiritpetal: 1

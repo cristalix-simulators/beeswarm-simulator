@@ -4,8 +4,6 @@ item:
       class: dev.matswuuu.beeswarm.item.shopitem.sprinkler.Sprinkler
       list:
         - name: basic
-          localizedName: beeswarm.item.shopitem.sprinkler.basic.localizedname
-          description: beeswarm.item.shopitem.sprinkler.basic.description
           price: 1111111
           count: 1
           radius: 4
@@ -13,8 +11,6 @@ item:
           rate: 5
           badge: CADET
         - name: silver
-          localizedName: beeswarm.item.shopitem.sprinkler.silver.localizedname
-          description: beeswarm.item.shopitem.sprinkler.silver.description
           price: 22222222
           count: 2
           radius: 6
@@ -22,8 +18,6 @@ item:
           rate: 4
           badge: HOTSHOT
         - name: golden
-          localizedName: beeswarm.item.shopitem.sprinkler.golden.localizedname
-          description: beeswarm.item.shopitem.sprinkler.golden.description
           price: 333333333
           count: 3
           radius: 8
@@ -31,8 +25,6 @@ item:
           rate: 4
           badge: ACE
         - name: diamond
-          localizedName: beeswarm.item.shopitem.sprinkler.diamond.localizedname
-          description: beeswarm.item.shopitem.sprinkler.diamond.description
           price: 4444444444
           count: 4
           radius: 10
@@ -40,8 +32,6 @@ item:
           rate: 3
           badge: MASTER
         - name: emerald
-          localizedName: beeswarm.item.shopitem.sprinkler.emerald.
-          description: beeswarm.item.shopitem.sprinkler.emerald.description
           price: 55555555555
           count: 1
           radius: 14

@@ -19,10 +19,10 @@ public class Tool extends AbstractShopItem {
     long cooldown;
     Field.FlowerColor color;
 
-    public Tool(String name, String localizedName, String description, String shop,
-                long price, Map<String, Integer> shopCost, Map<String, Double> stats,
+    public Tool(String name, String shop, long price,
+                Map<String, Integer> shopCost, Map<String, Double> stats,
                 int patches, int pollen, String pattern, long cooldown, String color) {
-        super(name, localizedName, description, shop, price, shopCost, stats, "TOOL");
+        super(name, shop, price, shopCost, stats, "TOOL");
         this.patches = patches;
         this.pollen = pollen;
         this.pattern = Pattern.PatternEnum.valueOf(pattern).getPattern();

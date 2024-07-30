@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.mob.enemymob;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import dev.matswuuu.beeswarm.mob.AbstractMob;
 import dev.matswuuu.beeswarm.mob.enemymob.reward.ItemReward;
-import dev.matswuuu.beeswarm.utils.probability.ProbabilityItemMapDeserializer;
+import dev.matswuuu.beeswarm.mob.enemymob.deserializer.ProbabilityItemMapDeserializer;
 import dev.matswuuu.beeswarm.utils.probability.ProbabilityMap;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import lombok.*;
@@ -26,7 +26,8 @@ public abstract class EnemyMob extends AbstractMob {
     @JsonDeserialize(using = ProbabilityItemMapDeserializer.class)
     ProbabilityMap<ItemReward> itemReward;
     boolean saveHealth;
-    double scale;
+    @Builder.Default
+    double scale = 1;
 
     @NonFinal
     int health;
@@ -40,7 +41,7 @@ public abstract class EnemyMob extends AbstractMob {
         alive = false;
         if (!saveHealth) health = maxHealth;
 
-        ModTransferManager.get().sendAll("bss:remove_mob", uuid);// todo ????
+        ModTransferManager.get().sendAll("bss:remove_mob", uuid); // todo ??????????
     }
 
     public static abstract class EnemyMobBuilder<C extends EnemyMob, B extends EnemyMobBuilder<C, B>>

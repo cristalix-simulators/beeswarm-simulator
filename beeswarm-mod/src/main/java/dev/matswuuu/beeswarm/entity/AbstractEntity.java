@@ -1,18 +1,19 @@
 package dev.matswuuu.beeswarm.entity;
 
+import dev.matswuuu.beeswarm.hive.bee.Bee;
+import dev.matswuuu.beeswarm.utils.AxisAlignedBBDrawer;
 import dev.xdark.clientapi.entity.Entity;
-import dev.xdark.clientapi.entity.EntityArmorStand;
-import dev.xdark.clientapi.entity.EntityProvider;
-import dev.xdark.clientapi.inventory.EntityEquipmentSlot;
 import dev.xdark.clientapi.item.ItemStack;
+import dev.xdark.clientapi.math.AxisAlignedBB;
 import lombok.*;
+import lombok.experimental.Accessors;
 import lombok.experimental.FieldDefaults;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.util.math.V3;
 
 import java.util.*;
-import java.util.concurrent.TimeUnit;
 
+@Accessors(chain = true)
 @Setter
 @Getter
 @FieldDefaults(level = AccessLevel.PROTECTED)
@@ -86,6 +87,16 @@ public abstract class AbstractEntity<T extends AbstractEntity<T, E>, E extends E
         return genericThis;
     }
 
+    public T setScale(double x, double y, double z) {
+        entity.scale(x, y, z);
+        rescale();
+        return genericThis;
+    }
+
+    public T setScale(double scale) {
+        return setScale(scale, scale, scale);
+    }
+
     public String getWorld() {
         return location.getWorld();
     }
@@ -98,19 +109,26 @@ public abstract class AbstractEntity<T extends AbstractEntity<T, E>, E extends E
     public T setLocation(Location location) {
         if (location == null) return genericThis;
         this.location = location;
+
         entity.teleport(location.getX(), location.getY(), location.getZ());
         entity.setYaw(location.getYaw());
         entity.setPitch(location.getPitch());
+
+//        val x = location.getX();
+//        val y = location.getY();
+//        val z = location.getZ();
+//        val w = width / 2D;
+//        boundingBox = AxisAlignedBB.of(x - w, y, z - w, x + w, y + height, z + w);
+
         return genericThis;
     }
-
 
     public void remove() {
         Enginex.getWorld().removeEntity(entity);
         alive = false;
     }
 
-    public float getYaw(V3 loc) {
+    public float getTargetYaw(V3 loc) {
         val dx = location.getX() - loc.getX();
         val dz = location.getZ() - loc.getZ();
         return (float) (Math.atan2(dx, -dz) / Math.PI * 180D);

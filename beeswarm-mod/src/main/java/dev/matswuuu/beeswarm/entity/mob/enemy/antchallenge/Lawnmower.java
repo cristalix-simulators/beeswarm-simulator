@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.entity.mob.enemy.antchallenge;
 
 import dev.matswuuu.beeswarm.entity.AbstractArmorStandEntity;
-import dev.matswuuu.beeswarm.entity.AbstractEntity;
 import dev.matswuuu.beeswarm.entity.Location;
 import dev.matswuuu.beeswarm.entity.Moving;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
@@ -47,7 +46,7 @@ public class Lawnmower extends AbstractArmorStandEntity<Lawnmower> implements Mo
             return;
         }
 
-        val yaw = getYaw(targetDoor);
+        val yaw = getTargetYaw(targetDoor);
         val loc = location.clone().subtract(targetDoor).normalize().multiply(-speed).add(location);
         setLocation(loc.setYaw(yaw));
     }

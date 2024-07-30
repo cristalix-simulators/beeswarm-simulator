@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.entity.amulet;
 import dev.matswuuu.beeswarm.element.AdvancedGuiScreen;
 import dev.matswuuu.beeswarm.event.entity.EntityDieEvent;
 import dev.matswuuu.beeswarm.event.entity.EntitySpawnEvent;
+import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.module.Manager;
@@ -18,10 +19,14 @@ import ru.cristalix.enginex.util.math.V3;
 import java.util.*;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor
 public class AmuletManager implements Manager {
 
     Map<String, Amulet> amulets = new HashMap<>();
+
+    @Override
+    public void registerEvents(EventManager eventManager) {
+        Enginex.registerEvent(GameLoop.class, event -> move());
+    }
 
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
@@ -33,14 +38,10 @@ public class AmuletManager implements Manager {
         val type = data.readString();
         val texture = data.readItem();
 
-        if (amulets.containsKey(type)) {
-            val amulet = amulets.remove(type);
-            new EntityDieEvent(amulet).call();
-        }
+        if (amulets.containsKey(type))
+            new EntityDieEvent(amulets.remove(type)).call();
 
         val amulet = new Amulet(texture);
-        Enginex.registerEvent(GameLoop.class, event -> move());
-
         amulets.put(type, amulet);
         new EntitySpawnEvent(amulet).call();
     }
@@ -65,7 +66,7 @@ public class AmuletManager implements Manager {
         else if (yaw < -180) yaw += 360;
 
         val size = amulets.size();
-        int i = 0;
+        var i = 0;
         for (val amulet : amulets.values()) {
             val amuletYaw = (yaw + 245 - (25 * size) + 35 * i) % 360;
 

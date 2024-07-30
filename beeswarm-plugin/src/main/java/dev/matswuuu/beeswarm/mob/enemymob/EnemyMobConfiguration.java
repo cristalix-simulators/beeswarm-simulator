@@ -15,14 +15,15 @@ public class EnemyMobConfiguration {
     @Bean
     @SneakyThrows
     public Map<String, Map.Entry<Class<?>, JsonObject>> jsonEnemyMobs(PropertiesReader propertiesReader) {
-        var jsons = propertiesReader.getJsonElement("mob", "enemy")
-                .getAsJsonObject();
+        var array = propertiesReader.getJsonElement("mob", "enemy")
+                .getAsJsonArray();
 
         var map = new HashMap<String, Map.Entry<Class<?>, JsonObject>>();
-        for (var e : jsons.entrySet()) {
-            var obj = e.getValue().getAsJsonObject();
+        for (var j : array) {
+            var obj = j.getAsJsonObject();
+            var name = obj.get("name").getAsString();
             var abilityClass = Class.forName(obj.get("class").getAsString());
-            map.put(e.getKey(), Map.entry(abilityClass, obj));
+            map.put(name, Map.entry(abilityClass, obj));
         }
 
         return map;

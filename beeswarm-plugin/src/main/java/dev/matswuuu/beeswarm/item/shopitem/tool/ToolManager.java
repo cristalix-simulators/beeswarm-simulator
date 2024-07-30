@@ -1,12 +1,14 @@
 package dev.matswuuu.beeswarm.item.shopitem.tool;
 
+import com.google.common.cache.Cache;
+import com.google.common.cache.CacheBuilder;
 import dev.matswuuu.beeswarm.field.FieldService;
-import dev.matswuuu.beeswarm.user.CooldownService;
 import dev.matswuuu.beeswarm.user.UserService;
 import dev.matswuuu.beeswarm.user.data.Equipment;
 import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.command.annotations.validation.Sender;
+import dev.matswuuu.sprukkit.library.game.cooldown.annotation.Cooldown;
 import dev.matswuuu.sprukkit.library.modtransfer.annotations.MessageHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -15,6 +17,9 @@ import org.bukkit.Material;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
 @Component
@@ -22,9 +27,11 @@ import java.util.concurrent.TimeUnit;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class ToolManager {
 
+    Cache<UUID, Long> cooldownCache = new CacheBuilder<UUID, Long>()
+            .expireAfterWrite(5, TimeUnit.SECONDS)
+            .build();
     UserService userService;
     FieldService fieldService;
-    CooldownService cooldownService;
 
     private void dig(User user) {
         var tool = (Tool) user.getEquipment().get(Equipment.TOOL);
@@ -47,13 +54,16 @@ public class ToolManager {
 
     @MessageHandler("bss:click")
     public void click(@Sender User user) {
-        var actionId = "dig";
-        if (!cooldownService.isOnCooldown(user, actionId)) {
+        var uuid = user.getId();
+        var next = cooldownCache.asMap().compute(uuid, (_, v) -> v == null ? 0 : v);
+        var current = System.currentTimeMillis();
+
+        if (next < current) {
             dig(user);
 
             var tool = (Tool) user.getEquipment().get(Equipment.TOOL);
             var cooldown = tool.getCooldown();
-            cooldownService.cooldown(user, actionId, TimeUnit.MILLISECONDS, cooldown, false);
+            cooldownCache.put(uuid, current + cooldown);
         }
     }
 

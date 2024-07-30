@@ -1,6 +1,5 @@
-package dev.matswuuu.beeswarm.user;
+package dev.matswuuu.beeswarm.user.listener;
 
-import com.google.common.collect.Lists;
 import dev.matswuuu.beeswarm.item.InventoryItem;
 import dev.matswuuu.beeswarm.item.ItemService;
 import dev.matswuuu.beeswarm.item.craftable.usable.UsableItem;
@@ -13,14 +12,11 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.apache.commons.lang3.ArrayUtils;
-import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
-import ru.cristalix.wada.Wada;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -39,10 +35,12 @@ public class UserInitializeItemListener implements Listener {
             var item = e.getKey();
             if (item instanceof InventoryItem) {
                 objects = ArrayUtils.addAll(objects,
-                        item.getName(),
                         itemService.getIndex(item),
+                        item.getName(),
                         item.getLocalizedName(),
+                        item.getInventoryLocalizedName(),
                         item.getDescription(),
+                        item.getCharacteristics(),
                         item.getClass().getSimpleName(),
                         item instanceof UsableItem,
                         item instanceof RepeatableUsableItem,

@@ -4,34 +4,28 @@ item:
       dice:
         class: dev.matswuuu.beeswarm.item.craftable.usable.fieldboost.dice.DiceItem
         list:
-          - name: field_dice
-            localizedName: beeswarm.item.craftable.usable.dice.fielddice.localizedname
-            description: beeswarm.item.craftable.usable.dice.fielddice.description
+          - name: field-dice
             duration: 900
             percent: 1
-            cost:
-              blue_extract: 1
-              red_extract: 1
-              enzyme: 1
             fieldAmount: 1
-          - name: smooth_dice
-            localizedName: beeswarm.item.craftable.usable.dice.smoothdice.localizedname
-            description: beeswarm.item.craftable.usable.dice.smoothdice.description
+            cost:
+              blue-extract: 1
+              red-extract: 1
+              enzyme: 1
+          - name: smooth-dice
             duration: 900
             percent: 2
+            fieldAmount: 2
             cost:
-              field_dice: 3
+              field-dice: 3
               oil: 4
               enzyme: 1
-            fieldAmount: 2
-          - name: loaded_dice
-            localizedName: beeswarm.item.craftable.usable.dice.loadeddice.localizedname
-            description: beeswarm.item.craftable.usable.dice.loadeddice.description
+          - name: loaded-dice
             duration: 900
             percent: 3
+            fieldAmount: 3
             cost:
-              smooth_dice: 3
+              smooth-dice: 3
               oil: 12
               enzyme: 25
               glue: 3
-            fieldAmount: 3

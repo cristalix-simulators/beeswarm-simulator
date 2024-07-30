@@ -26,8 +26,6 @@ public class TopBar extends Container {
     ProgressBar pollenBar;
 
     @NonFinal
-    boolean screenOpen;
-    @NonFinal
     boolean previousState;
     @NonFinal
     boolean hide;
@@ -55,9 +53,6 @@ public class TopBar extends Container {
         setOriginAndAlign(Relative.TOP);
         addChild(honeyRectangle, pollenBar);
 
-        Enginex.registerEvent(ScreenDisplay.class, event ->
-                screenOpen = event.getScreen() != null);
-
         val defaultY = pos.getY();
         registerEvent(PreTickEvent.class, event -> {
             val settingsManager = Enginex.getClientApi().settingsManager();
@@ -73,7 +68,7 @@ public class TopBar extends Container {
                     setPosY(defaultY * progress);
                     setAlpha(progress);
                 });
-            } else if (!screenOpen && state && !hide) {
+            } else if (Enginex.getScreen() == null && state && !hide) {
                 hide = true;
                 Animation.play(this, "hide", 0.1, (e, progress) -> {
                     setPosY(defaultY * (1 - progress));

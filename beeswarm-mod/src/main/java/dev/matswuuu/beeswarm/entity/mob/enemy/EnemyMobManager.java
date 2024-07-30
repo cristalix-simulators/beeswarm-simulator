@@ -1,10 +1,8 @@
 package dev.matswuuu.beeswarm.entity.mob.enemy;
 
 import dev.matswuuu.beeswarm.entity.EntityManager;
-import dev.matswuuu.beeswarm.event.entity.EntityChangeWorldEvent;
-import dev.matswuuu.beeswarm.event.entity.EntityCollisionChangeEvent;
-import dev.matswuuu.beeswarm.event.entity.EntityDieEvent;
-import dev.matswuuu.beeswarm.event.entity.EntitySpawnEvent;
+import dev.matswuuu.beeswarm.entity.EntityUtil;
+import dev.matswuuu.beeswarm.event.entity.*;
 import dev.matswuuu.beeswarm.hive.bee.BeeManager;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
@@ -37,10 +35,9 @@ public class EnemyMobManager implements Manager {
             val entity = event.getEntity();
             if (entity instanceof EnemyMob) new EntityDieEvent(entity).call();
         });
-        eventManager.registerEventHandler(EntityCollisionChangeEvent.class, event -> {
+        eventManager.registerEventHandler(EntityMoveEvent.class, event -> {
             val entity = event.getEntity();
-            if (entity instanceof EnemyMob && event.isIntersects())
-                ModTransferManager.get().send("bss:mob-attack", entity.getUuid());
+            if (entity instanceof EnemyMob) attackPlayer((EnemyMob) entity);
         });
         eventManager.registerEventHandler(EntitySpawnEvent.class, event -> {
             val entity = event.getEntity();
@@ -61,6 +58,14 @@ public class EnemyMobManager implements Manager {
     @Override
     public void initialize() {
         this.targets = beeManager.getTargetMobs();
+    }
+
+    private void attackPlayer(EnemyMob<?> mob) {
+        val current = System.currentTimeMillis();
+        if (EntityUtil.intersectsPlayer(mob) && mob.getNextAttack() < current) {
+            mob.setNextAttack(current + 1_000);
+            ModTransferManager.get().send("bss:mob-attack", mob.getUuid());
+        }
     }
 
     private void updateMobHealth(AdvancedByteBuf data) {

@@ -64,9 +64,9 @@ public class BrownBearManager {
 
         var itemReward = new HashMap<String, Integer>(){{
             put("ticket", questsCompleted / 10 + 1);
-            put("royal_jelly", questsCompleted / 5 + 1);
+            put("royal-jelly", questsCompleted / 5 + 1);
         }};
-        if (questsCompleted % 3 == 0) itemReward.put("jelly_beans", 1);
+        if (questsCompleted % 3 == 0) itemReward.put("jellybeans", 1);
         var itemPair = rewards.get(questsCompleted);
         if (itemPair != null) itemReward.put(itemPair.getFirst(), itemPair.getSecond());
 

@@ -1,14 +1,11 @@
-package dev.matswuuu.beeswarm.hive.slot.screen;
+package dev.matswuuu.beeswarm.screen.slot;
 
-import dev.matswuuu.beeswarm.element.AdvancedGuiScreen;
 import dev.matswuuu.beeswarm.element.InputConfirmRectangle;
 import dev.matswuuu.beeswarm.event.element.InputConfirmEvent;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.event.element.ToggleUpdateEvent;
 import ru.cristalix.enginex.util.Relative;

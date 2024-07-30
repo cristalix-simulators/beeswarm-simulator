@@ -13,7 +13,7 @@ import lombok.extern.jackson.Jacksonized;
 @Data
 public class AmuletReward implements Probable {
 
-    String amuletName;
+    String name;
     double probability;
 
 }

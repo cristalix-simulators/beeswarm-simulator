@@ -1,10 +1,11 @@
-package dev.matswuuu.beeswarm.utils.probability;
+package dev.matswuuu.beeswarm.mob.enemymob.deserializer;
 
 import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.DeserializationContext;
 import com.fasterxml.jackson.databind.JsonDeserializer;
 import dev.matswuuu.beeswarm.mob.enemymob.reward.ItemReward;
+import dev.matswuuu.beeswarm.utils.probability.ProbabilityMap;
 import lombok.val;
 import org.springframework.stereotype.Component;
 

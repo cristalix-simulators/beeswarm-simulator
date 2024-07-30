@@ -5,8 +5,8 @@ import dev.matswuuu.beeswarm.item.craftable.usable.repeatable.RepeatableUsableIt
 
 public class Gumdrops extends AbstractItem implements RepeatableUsableItem {
 
-    public Gumdrops(String name, String localizedName, String description) {
-        super(name, localizedName, description);
+    public Gumdrops(String name) {
+        super(name);
     }
 
 }

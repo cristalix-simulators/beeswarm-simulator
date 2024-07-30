@@ -37,7 +37,10 @@ public class JellyBeansManager implements Listener {
         if (bonusBean == null) bonusBean = item.getSharingBonusBean();
 
         var user = event.getGamePlayer();
-        if (fieldService.verifyOnField(user) == null) return;
+        if (fieldService.verifyOnField(user) == null) {
+            event.setAmount(0);
+            return;
+        }
 
         var field = fieldService.getField(user);
 

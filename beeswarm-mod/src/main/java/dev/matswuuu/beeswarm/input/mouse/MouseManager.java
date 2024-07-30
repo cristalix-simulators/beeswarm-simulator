@@ -18,8 +18,11 @@ public class MouseManager implements Manager {
     public void registerEvents(EventManager eventManager) {
         Enginex.registerEvent(MousePress.class, event -> {
             val current = System.currentTimeMillis();
-            if (event.getButton() != 0 || !event.getState() ||
-                    Enginex.getCurrentScreen() != null || last + 500 > current) return;
+            if (event.getButton() != 0 ||
+                    !event.getState() ||
+                    Enginex.getCurrentScreen() != null ||
+                    Enginex.getScreen() != null ||
+                    last + 500 > current) return;
 
             ModTransferManager.get().send("bss:click");
             last = current;

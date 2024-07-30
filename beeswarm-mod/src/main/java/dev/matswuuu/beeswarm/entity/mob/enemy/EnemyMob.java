@@ -6,6 +6,7 @@ import dev.matswuuu.beeswarm.entity.Location;
 import dev.xdark.clientapi.item.ItemStack;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
+import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.renderer.contexts.WorldContext;
 
 import java.util.UUID;
@@ -19,13 +20,14 @@ public abstract class EnemyMob<T extends EnemyMob<T>> extends AbstractArmorStand
 
     int health;
     HealthBar healthBar;
+    long nextAttack;
 
     public EnemyMob(UUID uuid, int maxHealth, Location location, double speed,
                     float width, float height, ItemStack texture) {
         super(uuid);
         this.maxHealth = maxHealth;
         this.health = maxHealth;
-        this.location = location;
+        this.location = location.subtract(0, 0.6, 0);
         this.speed = speed;
         this.width = width;
         this.height = height;
@@ -35,7 +37,7 @@ public abstract class EnemyMob<T extends EnemyMob<T>> extends AbstractArmorStand
     @Override
     public void create() {
         super.create();
-        healthBar = new HealthBar(entity, health, maxHealth);
+        healthBar = new HealthBar(this);
         WorldContext.add(healthBar);
     }
 

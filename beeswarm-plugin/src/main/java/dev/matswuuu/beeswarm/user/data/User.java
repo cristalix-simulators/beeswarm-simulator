@@ -36,7 +36,7 @@ public class User implements GamePlayer {
     Map<String, Amulet> amulets = new HashMap<>();
     Map<AbstractItem, Integer> items = new HashMap<>();
     Map<String, Long> cooldownMap = new HashMap<>();
-    Map<UUID, EnemyMob> mobs = new HashMap<>();
+    Set<EnemyMob> mobs = new HashSet<>();
     QuestMap quests = new QuestMap();
     Map<String, BadgeData> badges = new HashMap<>();
     Map<String, Subscription> subscriptions = new HashMap<>();

@@ -131,24 +131,24 @@ public class AmuletService {
         return map;
     }
 
-    private Amulet deserialize(JsonElement json) {
-        var jsonObject = json.getAsJsonObject();
-
-        var name = jsonObject.get("name").getAsString();
-        var localizedName = jsonObject.get("localizedName").getAsString();
-        var description = jsonObject.get("description").getAsString();
-        var amuletType = jsonObject.get("type").getAsString();
-
-        var buffs = new EnumMap<Stats, Double>(Stats.class);
-        if (jsonObject.has("guaranteedBuffs")) {
-            buffs.putAll(deserializeBuffs(jsonObject.get("guaranteedBuffs"), 0));
-            buffs.putAll(deserializeBuffs(jsonObject.get("possibleBuffs"), 0));
-        } else {
-            var buffsAmount = jsonObject.get("buffsAmount").getAsInt();
-            buffs.putAll(deserializeBuffs(jsonObject.get("buffs"), buffsAmount));
-        }
-
-        return new Amulet(name, localizedName, description, amuletType, buffs);
-    }
+//    private Amulet deserialize(JsonElement json) {
+//        var jsonObject = json.getAsJsonObject();
+//
+//        var name = jsonObject.get("name").getAsString();
+//        var localizedName = jsonObject.get("localizedName").getAsString();
+//        var description = jsonObject.get("description").getAsString();
+//        var amuletType = jsonObject.get("type").getAsString();
+//
+//        var buffs = new EnumMap<Stats, Double>(Stats.class);
+//        if (jsonObject.has("guaranteedBuffs")) {
+//            buffs.putAll(deserializeBuffs(jsonObject.get("guaranteedBuffs"), 0));
+//            buffs.putAll(deserializeBuffs(jsonObject.get("possibleBuffs"), 0));
+//        } else {
+//            var buffsAmount = jsonObject.get("buffsAmount").getAsInt();
+//            buffs.putAll(deserializeBuffs(jsonObject.get("buffs"), buffsAmount));
+//        }
+//
+//        return new Amulet(name, localizedName, description, amuletType, buffs);
+//    }
 
 }

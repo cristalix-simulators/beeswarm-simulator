@@ -1,0 +1,6 @@
+item:
+  special:
+    nightBell:
+      class: dev.matswuuu.beeswarm.item.special.nightbell.NightBell
+      list:
+        - name: night-bell

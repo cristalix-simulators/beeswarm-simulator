@@ -14,9 +14,8 @@ public class CraftableItem extends AbstractItem implements InventoryItem {
 
     Map<String, Integer> cost;
 
-    public CraftableItem(String name, String localizedName, String description,
-                         Map<String, Integer> cost) {
-        super(name, localizedName, description);
+    public CraftableItem(String name, Map<String, Integer> cost) {
+        super(name);
         this.cost = cost;
     }
 

@@ -19,9 +19,8 @@ public class Ant extends EnemyMob<Ant> implements Moving {
     @Override
     public void move() {
         val playerV3 = EntityUtil.getPlayerV3();
-        val targetYaw = getYaw(playerV3);
+        val targetYaw = getTargetYaw(playerV3);
         val loc = location.clone().subtract(playerV3).normalize().multiply(-speed).add(location);
-
         setLocation(loc.setYaw(targetYaw));
     }
 

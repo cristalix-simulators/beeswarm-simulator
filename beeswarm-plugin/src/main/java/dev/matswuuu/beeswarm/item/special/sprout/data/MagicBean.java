@@ -13,8 +13,8 @@ public class MagicBean extends AbstractItem implements UsableItem {
 
     ProbabilityMap<String> sprouts;
 
-    public MagicBean(String name, String localizedName, String description, ProbabilityMap<String> sprouts) {
-        super(name, localizedName, description);
+    public MagicBean(String name, ProbabilityMap<String> sprouts) {
+        super(name);
         this.sprouts = sprouts;
     }
 

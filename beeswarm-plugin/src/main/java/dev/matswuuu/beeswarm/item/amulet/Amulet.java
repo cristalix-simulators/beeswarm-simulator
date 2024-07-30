@@ -28,9 +28,8 @@ public class Amulet extends AbstractItem implements PassiveAbility {
 
     String amuletType;
 
-    public Amulet(String name, String localizedName, String description, String amuletType,
-                  Map<Stats, Double> buffs) {
-        super(name, localizedName, description);
+    public Amulet(String name, String amuletType, Map<Stats, Double> buffs) {
+        super(name);
         this.buffs = buffs;
         this.amuletType = amuletType;
 

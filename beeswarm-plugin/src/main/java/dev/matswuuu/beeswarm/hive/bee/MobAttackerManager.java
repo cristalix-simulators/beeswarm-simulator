@@ -33,11 +33,10 @@ public class MobAttackerManager implements Runnable {
 
             var stats = user.getStats();
 
-            var total = 0d;
+            var total = 0D;
             for (var bee : user.getBees()) {
                 if (bee == null) continue;
                 var beeType = bee.getBeeType();
-
                 var additionalDamage = switch (beeType.getColor()) {
                     case COLORLESS -> Stats.BEE_COLORLESS_ATTACK;
                     case BLUE -> Stats.BEE_BLUE_ATTACK;
@@ -53,7 +52,7 @@ public class MobAttackerManager implements Runnable {
             var health = target.getHealth() - totalDamage;
             target.setHealth(health);
 
-            new BeeAttackEnemyMobEvent(user, target, totalDamage).callEvent();
+            new BeeAttackEnemyMobEvent<>(user, target, totalDamage).callEvent();
 
             ModTransferManager.get().send("bss:upd_mob_health", user, target.getUuid(), health);
 
@@ -61,7 +60,7 @@ public class MobAttackerManager implements Runnable {
                 if (target instanceof EventMob eventMob)
                     new EventMobDefeatedEvent(eventMob).callEvent();
                 else
-                    new UserDefeatEnemyMobEvent(user, target).callEvent();
+                    new UserDefeatEnemyMobEvent<>(user, target).callEvent();
 
                 target.setHealth(target.getMaxHealth());
                 targetMobs.remove(target);

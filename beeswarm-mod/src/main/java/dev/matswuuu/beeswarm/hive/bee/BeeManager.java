@@ -180,7 +180,8 @@ public class BeeManager implements Manager {
     }
 
     private void attackMob(Bee bee) {
-        val mobEntity = targetMobs.get(0).getEntity();
+        val mob = targetMobs.get(0);
+        val mobEntity = mob.getEntity();
 
         val prevX = mobEntity.getPrevX();
         val prevY = mobEntity.getPrevY();
@@ -209,7 +210,7 @@ public class BeeManager implements Manager {
         val currentY = y + sideOffset.getY() + Math.random();
         val currentZ = z + sideOffset.getZ();
 
-        bee.moveTo(new V3(currentX, currentY, currentZ), mobEntity.getEntityBoundingBox());
+        bee.moveTo(new V3(currentX, currentY, currentZ), mob.getEntity().getEntityBoundingBox());
     }
 
     public V3 multiply(float yaw, double m) {

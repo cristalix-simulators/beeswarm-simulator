@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.item.craftable.usable.repeatable;
 
-import dev.matswuuu.beeswarm.event.user.item.usable.RepeatableUsableItemActivateEvent;
 import dev.matswuuu.beeswarm.item.AbstractItem;
 import dev.matswuuu.beeswarm.item.ItemService;
 import dev.matswuuu.beeswarm.user.data.User;
@@ -12,22 +11,20 @@ import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.bukkit.scheduler.BukkitRunnable;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
+import org.springframework.stereotype.Component;
 
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
-@Service
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class RepeatableUsableItemService implements Listener {
+public class RepeatableUsableItemManager implements Listener {
 
     Map<UUID, AbstractItem> active = new HashMap<>();
     SchedulerService schedulerService;
@@ -39,16 +36,15 @@ public class RepeatableUsableItemService implements Listener {
     }
 
     @MessageHandler("bss:repeatable_item")
-    private void switchRepeatable(@Sender Player player, String itemName) {
-        var playerUuid = player.getUniqueId();
-        if (active.containsKey(playerUuid)) active.remove(playerUuid);
-        else active.put(playerUuid, itemService.getItem(itemName));
+    public void switchRepeatable(@Sender Player player, String itemName) {
+        var uuid = player.getUniqueId();
+        if (active.containsKey(uuid)) active.remove(uuid);
+        else active.put(uuid, itemService.getItem(itemName));
     }
 
     @EventHandler
     public void onUserQuit(GamePlayerQuitEvent<User> event) {
-        var user = event.getGamePlayer();
-        active.remove(user.getId());
+        active.remove(event.getGamePlayer().getId());
     }
 
 }

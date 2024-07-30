@@ -1,0 +1,9 @@
+item:
+  special:
+    buffItem:
+      class: dev.matswuuu.beeswarm.item.special.buffitem.BuffItem
+      list:
+        - name: stinger
+          duration: 30
+          buffs:
+            BEE_ATTACK: 0.5

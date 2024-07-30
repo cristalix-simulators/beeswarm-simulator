@@ -3,7 +3,7 @@ mob:
     - name: rhino_beetle%1
       localizedName: beeswarm.mob.enemy.rhinobeetle.localizedname
       description: ''
-      health: 35
+      maxHealth: 35
       damage: 10
       speed: 0.015
       width: 2
@@ -45,7 +45,7 @@ mob:
     - name: rhino_beetle%2
       localizedName: beeswarm.mob.enemy.rhinobeetle.localizedname
       description: ''
-      health: 35
+      maxHealth: 35
       damage: 10
       speed: 0.015
       width: 2
@@ -87,7 +87,7 @@ mob:
     - name: rhino_beetle%3
       localizedName: beeswarm.mob.enemy.rhinobeetle.localizedname
       description: ''
-      health: 35
+      maxHealth: 35
       damage: 10
       speed: 0.015
       width: 2
@@ -129,7 +129,7 @@ mob:
     - name: rhino_beetle%4
       localizedName: beeswarm.mob.enemy.rhinobeetle.localizedname
       description: ''
-      health: 35
+      maxHealth: 35
       damage: 10
       speed: 0.015
       width: 2
@@ -171,7 +171,7 @@ mob:
     - name: rhino_beetle%5
       localizedName: beeswarm.mob.enemy.rhinobeetle.localizedname
       description: ''
-      health: 35
+      maxHealth: 35
       damage: 10
       speed: 0.015
       width: 2
@@ -213,7 +213,7 @@ mob:
     - name: ladybug%1
       localizedName: beeswarm.mob.enemy.ladybug.localizedname
       description: ''
-      health: 35
+      maxHealth: 35
       damage: 10
       speed: 0.015
       width: 3
@@ -255,7 +255,7 @@ mob:
     - name: ladybug%2
       localizedName: beeswarm.mob.enemy.ladybug.localizedname
       description: ''
-      health: 35
+      maxHealth: 35
       damage: 10
       speed: 0.015
       width: 3
@@ -297,7 +297,7 @@ mob:
     - name: ladybug%3
       localizedName: beeswarm.mob.enemy.ladybug.localizedname
       description: ''
-      health: 35
+      maxHealth: 35
       damage: 10
       speed: 0.015
       width: 3
@@ -339,7 +339,7 @@ mob:
     - name: ladybug%4
       localizedName: beeswarm.mob.enemy.ladybug.localizedname
       description: ''
-      health: 35
+      maxHealth: 35
       damage: 10
       speed: 0.015
       width: 3
@@ -381,7 +381,7 @@ mob:
     - name: spider%1
       localizedName: beeswarm.mob.enemy.spider.localizedname
       description: ''
-      health: 100
+      maxHealth: 100
       damage: 5
       speed: 0.015
       width: 2
@@ -439,7 +439,7 @@ mob:
     - name: mantis%1
       localizedName: beeswarm.mob.enemy.mantis.localizedname
       description: ''
-      health: 165
+      maxHealth: 165
       damage: 20
       speed: 0.015
       width: 2
@@ -485,7 +485,7 @@ mob:
     - name: mantis%2
       localizedName: beeswarm.mob.enemy.mantis.localizedname
       description: ''
-      health: 165
+      maxHealth: 165
       damage: 20
       speed: 0.015
       width: 2
@@ -531,7 +531,7 @@ mob:
     - name: mantis%3
       localizedName: beeswarm.mob.enemy.mantis.localizedname
       description: ''
-      health: 165
+      maxHealth: 165
       damage: 20
       speed: 0.015
       width: 2
@@ -577,7 +577,7 @@ mob:
     - name: werewolf%1
       localizedName: beeswarm.mob.enemy.werewolf.localizedname
       description: ''
-      health: 250
+      maxHealth: 250
       damage: 35
       speed: 0.015
       width: 3
@@ -635,7 +635,7 @@ mob:
     - name: scorpion%1
       localizedName: beeswarm.mob.enemy.scorpion.localizedname
       description: ''
-      health: 220
+      maxHealth: 220
       damage: 25
       speed: 0.015
       width: 3
@@ -681,7 +681,7 @@ mob:
     - name: scorpion%2
       localizedName: beeswarm.mob.enemy.scorpion.localizedname
       description: ''
-      health: 220
+      maxHealth: 220
       damage: 25
       speed: 0.015
       width: 3
@@ -724,3 +724,4 @@ mob:
           itemName: red_extract
       class: dev.matswuuu.beeswarm.mob.enemymob.areamob.FieldMob
       spawnArea: rose
+  

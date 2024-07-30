@@ -4,11 +4,9 @@ item:
       bag:
         class: dev.matswuuu.beeswarm.item.shopitem.armor.ArmorItem
         list:
-          - name: basicboots
-            localizedName: beeswarm.item.shopitem.armor.basicboots.localizedname
-            description: beeswarm.item.shopitem.armor.basicboots.description
+          - name: basic-boots
             part: BOOTS
-            shop: noobshop
+            shop: noob-shop
             price: 4400
             capacity: 0
             buffs:
@@ -16,12 +14,10 @@ item:
               DEFENSE: 0.05
             shopCost:
               pineapple: 5
-              moon_charm: 1
-          - name: hikingboots
-            localizedName: beeswarm.item.shopitem.armor.hikingboots.localizedname
-            description: beeswarm.item.shopitem.armor.hikingboots.description
+              moon-charm: 1
+          - name: hiking-boots
             part: BOOTS
-            shop: proshop
+            shop: pro-shop
             price: 2200000
             capacity: 0
             buffs:
@@ -30,11 +26,9 @@ item:
             shopCost:
               blueberry: 50
               strawberry: 50
-          - name: beekeepersboots
-            localizedName: beeswarm.item.shopitem.armor.beekeepersboots.localizedname
-            description: beeswarm.item.shopitem.armor.beekeepersboots.description
+          - name: beekeepers-boots
             part: BOOTS
-            shop: topshop
+            shop: top-shop
             price: 15000000
             capacity: 0
             buffs:
@@ -43,13 +37,11 @@ item:
               BEE_POLLEN: 0.2
             shopCost:
               oil: 5
-              red_extract: 3
-              blue_extract: 3
-          - name: gummyboots
-            localizedName: beeswarm.item.shopitem.armor.gummyboots.localizedname
-            description: beeswarm.item.shopitem.armor.gummyboots.description
+              red-extract: 3
+              blue-extract: 3
+          - name: gummy-boots
             part: BOOTS
-            shop: gummyshop
+            shop: gummy-shop
             price: 100000000000
             capacity: 0
             buffs:
@@ -61,5 +53,5 @@ item:
             shopCost:
               glue: 500
               glitter: 250
-              red_extract: 250
-              blue_extract: 250
+              red-extract: 250
+              blue-extract: 250

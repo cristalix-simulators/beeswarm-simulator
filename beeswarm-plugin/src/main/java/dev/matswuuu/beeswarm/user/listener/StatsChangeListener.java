@@ -19,7 +19,6 @@ public class StatsChangeListener implements Listener {
     @GenericEventHandler(inheritedEvents = true)
     public void onUserStatsChange(UserStatsChangeEvent event) {
         var user = event.getGamePlayer();
-
         var userStats = user.getStats();
         var multiplier = event.getMultiplier();
         for (var e : event.getStats().entrySet())

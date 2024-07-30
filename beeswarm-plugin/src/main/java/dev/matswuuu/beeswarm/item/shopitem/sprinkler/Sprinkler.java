@@ -18,9 +18,9 @@ public class Sprinkler extends AbstractShopItem {
     int rate;
     BadgeType badge;
 
-    public Sprinkler(String name, String localizedName, String description, long price,
-                     int count, int radius, int power, int rate, String badge) {
-        super(name, localizedName, description, "sprinklershop", price, Map.of(), Map.of(), "SPRINKLER");
+    public Sprinkler(String name, long price, int count,
+                     int radius, int power, int rate, String badge) {
+        super(name, "sprinklershop", price, Map.of(), Map.of(), "SPRINKLER");
         this.count = count;
         this.radius = radius;
         this.power = power;

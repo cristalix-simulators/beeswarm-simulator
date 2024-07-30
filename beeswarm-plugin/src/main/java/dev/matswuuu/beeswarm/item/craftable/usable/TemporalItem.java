@@ -13,9 +13,8 @@ public abstract class TemporalItem extends CraftableItem {
 
     double duration;
 
-    public TemporalItem(String name, String localizedName, String description,
-                        Map<String, Integer> cost, double duration) {
-        super(name, localizedName, description, cost);
+    public TemporalItem(String name, Map<String, Integer> cost, double duration) {
+        super(name, cost);
         this.duration = duration;
     }
 

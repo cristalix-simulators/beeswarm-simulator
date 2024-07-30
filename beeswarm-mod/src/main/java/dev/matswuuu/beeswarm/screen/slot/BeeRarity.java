@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.hive.slot.screen;
+package dev.matswuuu.beeswarm.screen.slot;
 
 import lombok.AccessLevel;
 import lombok.Getter;

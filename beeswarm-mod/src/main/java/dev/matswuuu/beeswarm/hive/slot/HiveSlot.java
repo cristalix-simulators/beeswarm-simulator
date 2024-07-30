@@ -24,7 +24,7 @@ public class HiveSlot extends AbstractArmorStandEntity<HiveSlot> {
     @Override
     public void create() {
         super.create();
-        entity.scale(1.28, 1.28, 1.28);
+        setScale(1.28);
     }
 
 }

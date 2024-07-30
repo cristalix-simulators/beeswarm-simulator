@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.structures;
 
-import dev.matswuuu.beeswarm.user.CooldownService;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.beeswarm.utils.UserUtil;
 import dev.matswuuu.beeswarm.utils.Utils;
@@ -22,7 +21,7 @@ import java.util.Map;
 public class StructureService {
 
     Map<Class<? extends Structure>, StructureExecutor<Structure>> structureExecutors;
-    CooldownService cooldownService;
+//    CooldownService cooldownService;
     Wada wada;
 
     public void createStructure(Structure structure) {
@@ -56,17 +55,17 @@ public class StructureService {
         var user = UserUtil.getUser(player);
         var id = structure.getId();
 
-        if (cooldownService.isOnCooldown(user, id)) {
-            MessageUtil.sendMessage(user, "beeswarm.command.cooldown");
-            return;
-        }
+//        if (cooldownService.isOnCooldown(user, id)) {
+//            MessageUtil.sendMessage(user, "beeswarm.command.cooldown");
+//            return;
+//        }
 
         log.info("{}({}) user pressed structure {}",
                 player.getName(), user.getId(), structure.getId());
 
         var executor = structureExecutors.get(structure.getClass());
         var success = executor.execute(user, structure);
-        if (success) cooldownService.cooldown(user, id, structure.getCooldown(), true);
+//        if (success) cooldownService.cooldown(user, id, structure.getCooldown(), true);
     }
 
 }

@@ -3,7 +3,6 @@ package dev.matswuuu.beeswarm.item.special.goo;
 import dev.matswuuu.beeswarm.event.user.item.usable.RepeatableUsableItemActivateEvent;
 import dev.matswuuu.beeswarm.event.user.item.usable.UserActivateUsableItemEvent;
 import dev.matswuuu.beeswarm.field.FieldService;
-import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
@@ -12,38 +11,35 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
-import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
+
+import java.util.Random;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class GooManager implements Listener {
 
-    UserRepository userRepository;
+    byte[] blockIds = new byte[]{2, 5, 10};
     FieldService fieldService;
 
     @GenericEventHandler
     public void onUserActivateUsableItem(UserActivateUsableItemEvent<Gumdrops> event) {
-        useGumdrops(event.getGamePlayer(), event.getItem());
+        if (!gumdrop(event.getGamePlayer(), 10, 10)) event.setAmount(0);
     }
 
-    @EventHandler
+    @GenericEventHandler
     public void onRepeatableUsableItemActivates(RepeatableUsableItemActivateEvent<Gumdrops> event) {
-        useGumdrops(event.getGamePlayer(), event.getItem());
-    }
-
-    private void useGumdrops(User user, Gumdrops gumdrops) {
-        if (gumdrop(user, 10, 10)) userRepository.changeItemAmount(user, gumdrops, -1);
+        if (!gumdrop(event.getGamePlayer(), 10, 10)) event.setAmount(0);
     }
 
     public boolean gumdrop(User user, int radius, int amount) {
         if (fieldService.verifyOnField(user) == null) return false;
 
         var player = user.getPlayer();
-        var loc = player.getLocation().clone().subtract(0, 1, 0);
+        var loc = player.getLocation();
         var blocks = Utils.getRelativeBlocks(loc.getBlock(), radius, amount, true, false, true);
         for (var b : blocks) {
             setGoo(b, b.getRelative(BlockFace.NORTH), b.getRelative(BlockFace.SOUTH),
@@ -54,9 +50,11 @@ public class GooManager implements Listener {
     }
 
     public void setGoo(Block... blocks) {
+        var random = new Random();
         for (var b : blocks) {
+            var id = blockIds[random.nextInt(blockIds.length)];
             var fb = fieldService.getFlowerBlock(b);
-            if (fb != null) fb.setGoo();
+            if (fb != null) fb.setGoo(id);
         }
     }
 

@@ -47,7 +47,7 @@ public class BoosterManager implements StructureExecutor<Booster> {
         var amount = beeService.countBees(user);
 
         var field = fieldService.getRandomField(boosterColor, amount);
-        var boost = new FieldBoostItem("", "", "", Map.of(), boosterColor + "_booster", 60 * 15, 1, 1);
+        var boost = new FieldBoostItem("", Map.of(), boosterColor + "-booster", 60 * 15, 1, 1);
         fieldEffectManager.execute(user, List.of(field), boost);
 
         return true;

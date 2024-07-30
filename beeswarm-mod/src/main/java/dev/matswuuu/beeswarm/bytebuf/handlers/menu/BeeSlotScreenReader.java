@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.bytebuf.handlers.menu;
 
-import dev.matswuuu.beeswarm.hive.slot.screen.BeeSlotScreen;
+import dev.matswuuu.beeswarm.screen.slot.BeeSlotScreen;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.context.ByteBufReadContext;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.handler.ByteBufReader;

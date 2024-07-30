@@ -15,6 +15,8 @@ import org.bukkit.event.Listener;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+import java.util.ArrayList;
+
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
@@ -24,9 +26,11 @@ public class ItemAmountChangeListener implements Listener {
 
     @GenericEventHandler(inheritedEvents = true)
     public void onItemAmountChange(ItemAmountChangeEvent<?> event) {
+        var amount = event.getAmount();
+        if (amount == 0) return;
+
         var user = event.getGamePlayer();
         var item = event.getItem();
-        var amount = event.getAmount();
         var items = user.getItems();
         var contained = items.containsKey(item);
 
@@ -40,17 +44,19 @@ public class ItemAmountChangeListener implements Listener {
             ModTransferManager.get().send("bss:remove_item", user, item.getName());
         else if (!contained)
             ModTransferManager.get().send("bss:add_item", user,
-                    item.getName(),
                     itemService.getIndex(item),
+                    item.getName(),
                     item.getLocalizedName(),
+                    item.getInventoryLocalizedName(),
                     item.getDescription(),
+                    item.getCharacteristics(),
                     item.getClass().getSimpleName(),
                     item instanceof UsableItem,
                     item instanceof RepeatableUsableItem,
                     items.get(item)
             );
         else
-            ModTransferManager.get().send("bss:update_item", user, itemAmount);
+            ModTransferManager.get().send("bss:update_item", user, item.getName(), itemAmount);
     }
 
 }

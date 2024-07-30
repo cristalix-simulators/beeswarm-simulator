@@ -4,51 +4,43 @@ item:
       bag:
         class: dev.matswuuu.beeswarm.item.shopitem.armor.ArmorItem
         list:
-          - name: beltpocket
-            localizedName: beeswarm.item.shopitem.armor.beltpocket.localizedname
-            description: beeswarm.item.shopitem.armor.beltpocket.description
+          - name: belt-pocket
             part: BELT
-            shop: noobshop
+            shop: noob-shop
             price: 14000
             capacity: 5000
             buffs:
               LOOT_LUCK: 0.25
               CONVERT_RATE: 0.05
             shopCost:
-              sunflower_seed: 10
-          - name: beltbag
-            localizedName: beeswarm.item.shopitem.armor.beltbag.localizedname
-            description: beeswarm.item.shopitem.armor.beltbag.description
+              sunflower-seed: 10
+          - name: belt-bag
             part: BELT
-            shop: proshop
+            shop: pro-shop
             price: 440000
             capacity: 25000
             buffs:
               LOOT_LUCK: 0.5
               CONVERT_RATE: 0.1
             shopCost:
-              sunflower_seed: 50
+              sunflower-seed: 50
               pineapple: 50
               stinger: 3
-          - name: mondobeltbag
-            localizedName: beeswarm.item.shopitem.armor.mondobeltbag.localizedname
-            description: beeswarm.item.shopitem.armor.mondobeltbag.description
+          - name: mondo-belt-bag
             part: BELT
-            shop: topshop
+            shop: top-shop
             price: 12400000
             capacity: 100000
             buffs:
               LOOT_LUCK: 0.75
               CONVERT_RATE: 0.2
             shopCost:
-              sunflower_seed: 150
+              sunflower-seed: 150
               pineapple: 150
               stinger: 10
-          - name: honeycombelt
-            localizedName: beeswarm.item.shopitem.armor.honeycombelt.localizedname
-            description: beeswarm.item.shopitem.armor.honeycombelt.description
+          - name: honey-combelt
             part: BELT
-            shop: badgeshop
+            shop: badge-shop
             price: 75000000
             capacity: 150000
             buffs:

@@ -24,7 +24,7 @@ public final class ImpaleSpike extends AbstractArmorStandEntity<ImpaleSpike> {
     @Override
     public void create() {
         super.create();
-        entity.scale(1, 5, 1);
+        setScale(1, 5, 1);
     }
 
 }

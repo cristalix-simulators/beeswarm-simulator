@@ -4,15 +4,19 @@ import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 
+import java.util.List;
+
 @Data
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @AllArgsConstructor
 public class InventoryItem {
 
-    String name;
     int index;
+    String name;
     String localizedName;
+    String inventoryLocalizedName;
     String description;
+    List<String> characteristics;
     Type type;
     boolean usable;
     boolean repeatable;
@@ -36,8 +40,6 @@ public class InventoryItem {
                     type = Type.TREAT;
                     break;
                 case "egg":
-                    type = Type.EGG;
-                    break;
                 case "certainegg":
                     type = Type.EGG;
                     break;

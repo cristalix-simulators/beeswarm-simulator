@@ -14,7 +14,10 @@ public class CertainEgg extends AbstractItem implements InventoryItem {
     BeeType beeType;
 
     public CertainEgg(String name, String description, BeeType beeType) {
-        super(name, "beeswarm.item.egg.certainegg.localizedname", description);
+        super(name);
+        this.localizedName = "beeswarm.item.certain-egg.localized-name";
+        this.inventoryLocalizedName = "beeswarm.item.certain-egg.inventory-localized-name";
+        this.description = description;
         this.beeType = beeType;
     }
 

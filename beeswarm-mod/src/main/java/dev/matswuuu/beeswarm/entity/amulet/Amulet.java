@@ -7,8 +7,8 @@ import dev.xdark.clientapi.item.ItemStack;
 public class Amulet extends AbstractArmorStandEntity<Amulet> {
 
     public Amulet(ItemStack texture) {
-        this.width = 0.1f;
-        this.height = 0.1f;
+        this.width = 0.1F;
+        this.height = 0.1F;
         this.texture = texture;
 // todo:        onWorldChange((e, previousWorldName, currentWorldName) -> create());
     }
@@ -16,7 +16,7 @@ public class Amulet extends AbstractArmorStandEntity<Amulet> {
     @Override
     public void create() {
         super.create();
-        entity.scale(0.3, 0.3, 0.3);
+        setScale(0.3);
     }
 
 }

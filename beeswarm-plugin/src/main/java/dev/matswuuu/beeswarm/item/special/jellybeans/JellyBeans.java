@@ -16,9 +16,9 @@ public class JellyBeans extends AbstractItem implements UsableItem {
     Set<Bean> beans;
     Bean sharingBonusBean;
 
-    public JellyBeans(String name, String localizedName, String description, int amount,
+    public JellyBeans(String name, int amount,
                       Set<Bean> beans, Bean sharingBonusBean) {
-        super(name, localizedName, description);
+        super(name);
         this.amount = amount;
         this.beans = beans;
         this.sharingBonusBean = sharingBonusBean;

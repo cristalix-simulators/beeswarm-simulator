@@ -15,6 +15,7 @@ import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import org.lwjgl.input.Keyboard;
 import ru.cristalix.enginex.Enginex;
 
 import java.util.*;
@@ -43,12 +44,13 @@ public class InventoryManager implements Manager, HotBarBind {
     public void registerChannels(ModTransferManager modTransferManager) {
         modTransferManager.registerChannel("bss:add_item", InventoryItem.class, this::addItem);
         modTransferManager.registerContextChannel("bss:add_items", this::addItems);
-        modTransferManager.registerChannel("bss:remove_item", String.class, itemMap::remove);
+        modTransferManager.registerChannel("bss:remove_item", String.class, this::removeItem);
         modTransferManager.registerChannel("bss:update_item", this::updateItem);
     }
 
     private void addItem(InventoryItem item) {
         itemMap.put(item.getName(), item);
+        inventoryScreen.addItem(item);
     }
 
     private void addItems(ByteBufHandlerService service,
@@ -57,10 +59,16 @@ public class InventoryManager implements Manager, HotBarBind {
             addItem(service.read(data, InventoryItem.class));
     }
 
+    private void removeItem(String itemName) {
+        itemMap.remove(itemName);
+        inventoryScreen.removeItem(itemName);
+    }
+
     private void updateItem(AdvancedByteBuf data) {
-        val name = data.readString();
+        val itemName = data.readString();
         val amount = data.readInt();
-        itemMap.get(name).setAmount(amount);
+        itemMap.get(itemName).setAmount(amount);
+        inventoryScreen.updateItem(itemName, amount);
     }
 
     public List<InventoryItem> getItems(InventoryItem.Type... type) {
@@ -86,8 +94,7 @@ public class InventoryManager implements Manager, HotBarBind {
 
     @Override
     public void onPress() {
-        val items = getItems(InventoryItem.Type.values());
-        inventoryScreen.open(items);
+        inventoryScreen.open(getItems(InventoryItem.Type.values()));
     }
 
 }

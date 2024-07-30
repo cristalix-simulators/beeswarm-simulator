@@ -5,17 +5,13 @@ item:
         class: dev.matswuuu.beeswarm.item.shopitem.armor.ArmorItem
         list:
           - name: helmet
-            localizedName: beeswarm.item.shopitem.armor.helmet.localizedname
-            description: beeswarm.item.shopitem.armor.helmet.description
             part: HAT
-            shop: noobshop
+            shop: noob-shop
             price: 30000
             capacity: 0
-          - name: ocelothat
-            localizedName: beeswarm.item.shopitem.armor.ocelothat.localizedname
-            description: beeswarm.item.shopitem.armor.ocelothat.description
+          - name: ocelot-hat
             part: HAT
-            shop: proshop
+            shop: pro-shop
             price: 2500000
             capacity: 0
             buffs:
@@ -25,12 +21,10 @@ item:
             shopCost:
               gumdrops: 25
               pineapple: 100
-              moon_charm: 5
-          - name: beekeepersmask
-            localizedName: beeswarm.item.shopitem.armor.beekeepersmask.localizedname
-            description: beeswarm.item.shopitem.armor.beekeepersmask.description
+              moon-charm: 5
+          - name: beekeepers-mask
             part: HAT
-            shop: topshop
+            shop: top-shop
             price: 20000000
             capacity: 0
             buffs:
@@ -42,11 +36,9 @@ item:
               enzyme: 5
               glue: 3
               glitter: 1
-          - name: honeymask
-            localizedName: beeswarm.item.shopitem.armor.honeymask.localizedname
-            description: beeswarm.item.shopitem.armor.honeymask.description
+          - name: honey-mask
             part: HAT
-            shop: badgeshop
+            shop: badge-shop
             price: 100000000
             capacity: 0
             buffs:
@@ -60,11 +52,9 @@ item:
               oil: 50
               enzyme: 25
               gold_egg: 1
-          - name: firemask
-            localizedName: beeswarm.item.shopitem.armor.firemask.localizedname
-            description: beeswarm.item.shopitem.armor.firemask.description
+          - name: fire-mask
             part: HAT
-            shop: redshop
+            shop: red-shop
             price: 100000000
             capacity: 0
             buffs:
@@ -75,14 +65,12 @@ item:
               DEFENSE: 0.35
             shopCost:
               strawberry: 500
-              red_extract: 50
+              red-extract: 50
               enzyme: 25
               glue: 15
-          - name: bubblemask
-            localizedName: beeswarm.item.shopitem.armor.bubblemask.localizedname
-            description: beeswarm.item.shopitem.armor.bubblemask.description
+          - name: bubble-mask
             part: HAT
-            shop: blueshop
+            shop: blue-shop
             price: 100000000
             capacity: 0
             buffs:
@@ -93,14 +81,12 @@ item:
               DEFENSE: 0.35
             shopCost:
               blueberry: 500
-              blue_extract: 50
+              blue-extract: 50
               oil: 25
               glitter: 15
-          - name: demonmask
-            localizedName: beeswarm.item.shopitem.armor.demonmask.localizedname
-            description: beeswarm.item.shopitem.armor.demonmask.description
+          - name: demon-mask
             part: HAT
-            shop: redshop
+            shop: red-shop
             price: 5000000000
             capacity: 0
             buffs:
@@ -114,14 +100,12 @@ item:
               BEE_ABILITY_RATE: 0.2
             shopCost:
               stinger: 500
-              red_extract: 250
+              red-extract: 250
               enzyme: 150
               glue: 100
-          - name: diamondmask
-            localizedName: beeswarm.item.shopitem.armor.diamondmask.localizedname
-            description: beeswarm.item.shopitem.armor.diamondmask.description
+          - name: diamond-mask
             part: HAT
-            shop: blueshop
+            shop: blue-shop
             price: 5000000000
             capacity: 0
             buffs:
@@ -134,14 +118,12 @@ item:
               BEE_ABILITY_RATE: 0.2
             shopCost:
               stinger: 500
-              red_extract: 250
+              red-extract: 250
               enzyme: 150
               glue: 100
-          - name: gummymask
-            localizedName: beeswarm.item.shopitem.armor.gummymask.localizedname
-            description: beeswarm.item.shopitem.armor.gummymask.description
+          - name: gummy-mask
             part: HAT
-            shop: gummyshop
+            shop: gummy-shop
             price: 5000000000
             capacity: 0
             buffs:

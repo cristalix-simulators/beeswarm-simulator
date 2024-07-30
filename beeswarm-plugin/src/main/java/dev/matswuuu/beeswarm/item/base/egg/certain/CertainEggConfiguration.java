@@ -15,8 +15,8 @@ public class CertainEggConfiguration {
     @Autowired
     public void createCertainEggs(List<BeeType> beeTypes, IndexedHashMap<String, AbstractItem> itemMap) {
        beeTypes.stream().map(type -> {
-            var name = "certain_egg_" + type.getName();
-            var description = I18n.of("beeswarm.item.egg.certainegg.description", type.getLocalizedName());
+            var name = "certain-egg-" + type.getName();
+            var description = I18n.of("beeswarm.item.certain-egg.description", type.getLocalizedName());
 
             return new CertainEgg(name, description, type);
         }).forEach(v -> itemMap.put(v.getName(), v));

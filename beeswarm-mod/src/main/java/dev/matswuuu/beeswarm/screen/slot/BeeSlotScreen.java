@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.hive.slot.screen;
+package dev.matswuuu.beeswarm.screen.slot;
 
 import dev.matswuuu.beeswarm.element.InputConfirmRectangle;
 import dev.matswuuu.beeswarm.event.element.InputConfirmEvent;
@@ -24,7 +24,7 @@ import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.event.HoverEvent;
 import ru.cristalix.enginex.event.input.MouseLeftClickEvent;
-import ru.cristalix.enginex.renderer.TooltipData;
+import ru.cristalix.enginex.event.tick.PreRenderEvent;
 import ru.cristalix.enginex.util.*;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
@@ -36,21 +36,25 @@ import java.util.Map;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class BeeSlotScreen extends GuiScreen {
 
+    int index;
     CarvedRectangle backgroundElement;
     CarvedRectangle inputRectangle;
     ParticleSystem particleSystem;
     ParticleSpawnTask particleSpawnTask;
-    int index;
 
     @NonFinal
     CarvedRectangle lastSelected;
+    @NonFinal
+    double animationStep;
 
     public BeeSlotScreen(int index, String rarity, ItemStack item, String localizedName,
                          int level, long bond, long nextBond, Map<String, Object> description) {
+        this.index = index;
+
         backgroundElement = new CarvedRectangle()
                 .setSize(new V3(460, 100))
                 .setPos(new V3(250, 120))
-                .setColor(Palette.GREY_DARK.alpha(0.2))
+                .setColor(Palette.GREY_DARK.alpha(0.62))
                 .setOriginAndAlign(Relative.CENTER);
         inputRectangle = new CarvedRectangle()
                 .setColor(Palette.GREY_DARK.alpha(0.2))
@@ -80,24 +84,21 @@ public class BeeSlotScreen extends GuiScreen {
         particleSpawnTask = particleSystem.spawnParticleRepeat(
                 particleData, new CircleParticleZone(5), new V3(), beeRarity.getParticles(), 20);
 
-        this.index = index;
-
         val beeNameText = new Text(localizedName)
-                .setScale(new V3(1.4, 1.4))
-                .setPos(new V3(0, -65))
+                .setScale(new V3(1.32, 1.32))
+                .setPos(new V3(0, -64))
                 .setOriginAndAlign(Relative.TOP_LEFT);
 
         val levelText = new Text(I18n.of("beeswarm.bee.level", level))
-                .setPos(new V3(0, -25))
+                .setPos(new V3(0, -24))
                 .setOriginAndAlign(Relative.TOP_LEFT);
         val bondText = new Text("§8" + Utils.formatNumber(bond) + "/" + Utils.formatNumber(nextBond))
-                .setPos(new V3(0, -25))
+                .setPos(new V3(0, -24))
                 .setOriginAndAlign(Relative.TOP_RIGHT);
-
         val progressBar = new ProgressBar((double) bond / nextBond)
                 .setOutline(0)
                 .setCarveSize(0)
-                .setScale(new V3(1.15, 1.15))
+                .setScale(new V3(1.16, 1.16))
                 .setColor(Palette.GREY_DARK)
                 .setSize(new V3(400, 8))
                 .setPos(new V3(0, -190))
@@ -106,7 +107,7 @@ public class BeeSlotScreen extends GuiScreen {
         progressBar.getBar().setOutline(0);
 
         val descriptionLayout = new VerticalLayout(0)
-                .setScale(new V3(1.15, 1.15))
+                .setScale(new V3(1.16, 1.16))
                 .setPos(new V3(0, -160))
                 .setOriginAndAlign(Relative.TOP);
 
@@ -114,28 +115,33 @@ public class BeeSlotScreen extends GuiScreen {
         for (val e : description.entrySet())
             descriptionLayout.addChild(createDescription(e, descriptionIndex++));
 
-        val itemRender = new ItemRender(item)
+        val beeItemRender = new ItemRender(item)
                 .setSize(new V3(250, 250))
-                .setPos(new V3(-440, -120))
+                .setPos(new V3(-440, 0))
                 .setOriginAndAlign(Relative.CENTER);
+        beeItemRender.registerEvent(PreRenderEvent.class, event -> {
+            if (animationStep >= Math.PI * Math.PI * 2) animationStep = 1;
+            else animationStep += 0.05;
+            beeItemRender.setPosY(Math.sin(animationStep / 3) * 0.2 * 100 - 120);
+        });
 
-        backgroundElement.addChild(itemRender, progressBar, descriptionLayout, inputRectangle);
+        backgroundElement.addChild(beeItemRender, progressBar, descriptionLayout, inputRectangle);
 
         registerEvent(MouseLeftClickEvent.class, event -> closeInput());
         addChild(particleSystem, backgroundElement);
     }
 
     private CarvedRectangle createItemRect(InventoryItem item, int beeIndex) {
-        val tooltipData = TooltipData.builder()
-                .title(item.getLocalizedName())
-                .linesArray(item.getDescription(), "\n", "beeswarm.inventory.use")
-                .autoSkip(400)
-                .build();
+//        val tooltipData = TooltipData.builder()
+//                .title(item.getLocalizedName())
+//                .linesArray(item.getDescription(), "\n", "beeswarm.inventory.use")
+//                .autoSkip(400)
+//                .build();
 
         val image = new Image(item.getName())
                 .setSize(new V3(65, 65))
-                .setOriginAndAlign(Relative.CENTER)
-                .setTooltip(tooltipData);
+                .setOriginAndAlign(Relative.CENTER);
+//                .setTooltip(tooltipData);
 
         val carved = new CarvedRectangle(4, 0)
                 .setOutlineColor(Palette.GREY_LIGHT)
@@ -182,15 +188,15 @@ public class BeeSlotScreen extends GuiScreen {
 
     private Rectangle createDescription(Map.Entry<String, Object> entry, int index) {
         val leftText = new Text(entry.getKey())
-                .setPos(new V3(5, 0))
+                .setPos(new V3(6, 0))
                 .setOriginAndAlign(Relative.LEFT);
         val rightText = new Text(String.valueOf(entry.getValue()))
-                .setPos(new V3(-5, 0))
+                .setPos(new V3(-6, 0))
                 .setOriginAndAlign(Relative.RIGHT);
 
         return new Rectangle()
-                .setColor(index % 2 == 0 ? Palette.GREY.alpha(0.3) : Palette.GREY_DARK.alpha(0.1))
-                .setSize(new V3(400, 30))
+                .setColor((index % 2 == 0 ? Palette.GREY_MIDDLE : Palette.GREY_DARK).alpha(0.62))
+                .setSize(new V3(406, 28))
                 .addChild(leftText, rightText);
     }
 

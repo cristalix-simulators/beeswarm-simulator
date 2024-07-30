@@ -5,8 +5,8 @@ import dev.matswuuu.beeswarm.item.craftable.usable.UsableItem;
 
 public class NightBell extends AbstractItem implements UsableItem {
 
-    public NightBell(String name, String localizedName, String description) {
-        super(name, localizedName, description);
+    public NightBell(String name) {
+        super(name);
     }
 
 }

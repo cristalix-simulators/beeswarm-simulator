@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.hive.slot.screen;
+package dev.matswuuu.beeswarm.screen.slot;
 
 import dev.matswuuu.beeswarm.screen.inventory.InventoryItem;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
@@ -19,7 +19,6 @@ import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.event.HoverEvent;
 import ru.cristalix.enginex.event.input.MouseLeftClickEvent;
-import ru.cristalix.enginex.renderer.TooltipData;
 import ru.cristalix.enginex.util.*;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
@@ -36,12 +35,14 @@ public class EmptySlotScreen extends GuiScreen {
     int index;
 
     public EmptySlotScreen(int index, ItemStack texture, BeeRarity beeRarity) {
+        this.index = index;
+
         backgroundElement = new CarvedRectangle()
                 .setPos(new V3(0, 150))
                 .setColor(Palette.GREY_DARK.alpha(0.62))
                 .setOriginAndAlign(Relative.CENTER);
 
-        val itemRender = new ItemRender(texture)
+        val slotItemRender = new ItemRender(texture)
                 .setSize(new V3(220, 220))
                 .setOriginAndAlign(Relative.CENTER);
 
@@ -49,7 +50,7 @@ public class EmptySlotScreen extends GuiScreen {
                 .setScale(new V3(1.5, 1.5))
                 .setPos(new V3(0, -180))
                 .setOriginAndAlign(Relative.CENTER)
-                .addChild(itemRender);
+                .addChild(slotItemRender);
 
         val particleData = ParticleData.builder()
                 .size(new StableDoubleValue(5))
@@ -67,8 +68,6 @@ public class EmptySlotScreen extends GuiScreen {
         particleSpawnTask = particleSystem.spawnParticleRepeat(
                 particleData, new CircleParticleZone(5), new V3(), beeRarity.getParticles(), 20);
 
-        this.index = index;
-
         addChild(particleSystem, backgroundElement);
     }
 
@@ -82,10 +81,9 @@ public class EmptySlotScreen extends GuiScreen {
 
         if (!items.isEmpty()) {
             val itemSize = items.size();
-//            val newX = itemSize > 3 ? 380 : itemSize * 90 + 20;
-            val newX = itemSize * 94 + 14;
-            backgroundElement.setSize(new V3(newX, 100));
-            scrollView.setSize(new V3(newX - 28, 80));
+            val x = itemSize > 3 ? 380 : itemSize * 90 + 20;
+            backgroundElement.setSize(new V3(x, 100));
+            scrollView.setSize(new V3(x - 28, 80));
 
             for (val i : items)
                 layout.addChild(createItemRect(i, index));
@@ -97,15 +95,15 @@ public class EmptySlotScreen extends GuiScreen {
     }
 
     private CarvedRectangle createItemRect(InventoryItem item, int index) {
-        val tooltipData = TooltipData.builder()
-                .title(item.getLocalizedName())
-                .linesArray(item.getDescription(), "\n", "beeswarm.inventory.use")
-                .autoSkip(400)
-                .build();
+//        val tooltipData = TooltipData.builder()
+//                .title(item.getLocalizedName())
+//                .linesArray(item.getDescription(), "\n", "beeswarm.inventory.use")
+//                .autoSkip(400)
+//                .build();
         val image = new Image(item.getName())
                 .setSize(new V3(65, 65))
-                .setOriginAndAlign(Relative.CENTER)
-                .setTooltip(tooltipData);
+                .setOriginAndAlign(Relative.CENTER);
+//                .setTooltip(tooltipData);
         val carved = new CarvedRectangle()
                 .setOutlineColor(Palette.GREY_MIDDLE.alpha(0.62))
                 .setColor(Palette.GREY_DARK.alpha(0.62))

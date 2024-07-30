@@ -13,7 +13,7 @@ import org.springframework.stereotype.Component;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class BossMobManager implements Listener {
+public class PlayerKillBossMobListener implements Listener {
 
     AmuletService amuletService;
 
@@ -25,7 +25,7 @@ public class BossMobManager implements Listener {
         if (amulet == null) return;
 
         var user = event.getGamePlayer();
-        amuletService.createAmulet(amulet.getAmuletName(), user);
+        amuletService.createAmulet(amulet.getName(), user);
     }
 
 }

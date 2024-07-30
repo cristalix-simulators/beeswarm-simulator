@@ -3,9 +3,7 @@ item:
     craftable:
       class: dev.matswuuu.beeswarm.item.craftable.CraftableItem
       list:
-        - name: moon_charm
-          localizedName: beeswarm.item.craftable.mooncharm.localizedname
-          description: beeswarm.item.craftable.mooncharm.description
+        - name: moon-charm
           cost:
             pineapple: 20
             blueberry: 20

@@ -2,12 +2,20 @@ package dev.matswuuu.beeswarm.mob.enemymob;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.gson.JsonObject;
+import dev.matswuuu.beeswarm.event.user.mob.enemy.EnemyMobAttackUserEvent;
+import dev.matswuuu.beeswarm.event.user.mob.enemy.EnemyMobDieEvent;
+import dev.matswuuu.beeswarm.event.user.mob.enemy.EnemyMobKillUserEvent;
 import dev.matswuuu.beeswarm.event.user.mob.enemy.UserDefeatEnemyMobEvent;
+import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
+import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
+import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.UserUtil;
+import dev.matswuuu.sprukkit.library.command.annotations.validation.Sender;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerCreateEvent;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.library.modtransfer.annotations.MessageHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
@@ -22,6 +30,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.util.Map;
+import java.util.UUID;
 
 @Component
 @Slf4j
@@ -29,21 +38,22 @@ import java.util.Map;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class EnemyMobManager implements Listener {
 
-
+    UserRepository userRepository;
     ObjectMapper objectMapper;
     Map<String, Map.Entry<Class<?>, JsonObject>> jsonEnemyMobs;
-
 
     @SneakyThrows
     @GenericEventHandler
     public void onGamePlayerCreate(GamePlayerCreateEvent<User> event) {
         var userMobs = event.getGamePlayer().getMobs();
-        for (var v : jsonEnemyMobs.values()) {
-            var mob = (EnemyMob) objectMapper.readValue(v.getValue().toString(), v.getKey());
-            userMobs.put(mob.getUuid(), mob);
-        }
+        for (var v : jsonEnemyMobs.values()) 
+            userMobs.add((EnemyMob) objectMapper.readValue(v.getValue().toString(), v.getKey()));
     }
 
+    @GenericEventHandler
+    public void onEnemyMobDie(EnemyMobDieEvent<?> event) {
+        event.getGamePlayer().getTargetMobs().remove(event.getMob());
+    }
 
 // ???????????????????????????
 //    public String getMobLocalizedName(String name) {
@@ -60,65 +70,38 @@ public class EnemyMobManager implements Listener {
 //        return null;
 //    }
 
-//    public EventMob getEventMob(UUID uuid) {
-//        return eventMobs.get(uuid);
-//    }
-//
-//    public void addEventMob(EventMob mob) {
-//        eventMobs.put(mob.getUuid(), mob);
-//    }
-//
-//    public void removeEventMob(EventMob mob) {
-//        eventMobs.remove(mob.getUuid());
-//    }
-//
-//    public void addTargetMob(User user, EnemyMob mob) {
-//        user.getTargetMobs().add(mob);
-//    }
-//
-//    public void removeTargetMob(User user, EnemyMob mob) {
-//        user.getTargetMobs().remove(mob);
-//    }
-
 // todo: move to nms
-//    @MessageHandler("bss:mob-attack")
-//    private void mobAttackPlayer(Player player, AdvancedModTransfer data) {
-//        User user = player.getBungeePlayer();
-//        var uuid = data.readUUID();
-//        var mob = user.getMobs().getOrDefault(uuid, getEventMob(uuid));
-//
-//        userRepository.damage(user, mob.getDamage());
-//        if (player.getHealth() < 2)
-//            new EnemyMobKillUserEvent(user, mob).callEvent();
-//        else
-//            new EnemyMobAttackUserEvent(user, mob).callEvent();
-//    }
-//
-//
+    @MessageHandler("bss:mob-attack")
+    public void mobAttackPlayer(@Sender User user, UUID uuid) {
+        user.getMobs().stream()
+                .filter(m -> m.getUuid().equals(uuid))
+                .findFirst()
+                .ifPresent(mob -> {
+                    userRepository.damage(user, mob.getDamage());
+                    if (user.getPlayer().getHealth() < 2)
+                        new EnemyMobKillUserEvent<>(user, mob).callEvent();
+                    else
+                        new EnemyMobAttackUserEvent<>(user, mob).callEvent();
+                });
+    }
+
     @GenericEventHandler
     public void onUserDefeatEnemyMob(UserDefeatEnemyMobEvent<?> event) {
         var user = event.getGamePlayer();
         var mob = event.getMob();
 
+        var mobName = mob.getName();
+        var battlePoints = mob.getBattlePoints();
+        user.setBattlePoints(user.getBattlePoints() + battlePoints);
+
+        if (mobName.contains("%"))
+            mobName = mobName.substring(0, mobName.length() - 2);
+
+        new UserCompleteTaskEvent(user, QuestRequirement.ADD_BATTLEPOINT, battlePoints).callEvent();
+        new UserCompleteTaskEvent(user, QuestRequirement.KILL_MOB, mobName, 1L).callEvent();
+
         log.debug("{} killed {}", user.getId(), mob.getName());
         ModTransferManager.get().send("bss:remove_mob", user, mob.getUuid());
-    }
-
-    @EventHandler
-    public void onEntityDamage(EntityDamageEvent event) {
-        if (!(event.getEntity() instanceof Player player)) return;
-
-        var playerHealth = player.getHealth();
-        var damage = event.getFinalDamage();
-        if (playerHealth - damage <= 2) {
-            event.setCancelled(true);
-
-            var user = UserUtil.getUser(player);
-            user.setPollen(0);
-
-            var maxHealth = player.getAttribute(Attribute.GENERIC_MAX_HEALTH).getValue();
-            player.setHealth(maxHealth);
-        }
     }
 
 }

@@ -3,17 +3,13 @@ item:
     jelly:
       class: dev.matswuuu.beeswarm.item.base.jelly.Jelly
       list:
-        - name: royal_jelly
-          localizedName: beeswarm.item.jelly.royaljelly.localizedname
-          description: beeswarm.item.jelly.royaljelly.description
+        - name: royal-jelly
           giftedChance: 0.4
           chances:
             RARE: 70
             EPIC: 27
             LEGENDARY: 3
-        - name: star_jelly
-          localizedName: beeswarm.item.jelly.starjelly.localizedname
-          description: beeswarm.item.jelly.starjelly.description
+        - name: star-jelly
           giftedChance: 100
           chances:
             RARE: 60
