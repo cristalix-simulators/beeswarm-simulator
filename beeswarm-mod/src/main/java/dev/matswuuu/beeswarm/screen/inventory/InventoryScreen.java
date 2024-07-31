@@ -1,31 +1,24 @@
 package dev.matswuuu.beeswarm.screen.inventory;
 
-import dev.matswuuu.beeswarm.element.Confirmation;
+import dev.matswuuu.beeswarm.element.ConfirmationModal;
+import dev.matswuuu.beeswarm.item.InventoryItem;
 import dev.matswuuu.beeswarm.utils.Utils;
-import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.xdark.clientapi.gui.Screen;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.lwjgl.input.Keyboard;
-import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.element.*;
-import ru.cristalix.enginex.event.HoverEvent;
-import ru.cristalix.enginex.event.input.MouseLeftClickEvent;
-import ru.cristalix.enginex.event.input.MouseRightClickEvent;
 import ru.cristalix.enginex.event.tick.PreRenderEvent;
-import ru.cristalix.enginex.renderer.TooltipData;
 import ru.cristalix.enginex.util.*;
-import ru.cristalix.enginex.util.color.Color;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.function.Consumer;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class InventoryScreen extends GuiScreen {
@@ -37,8 +30,7 @@ public class InventoryScreen extends GuiScreen {
     Text repeatItemLabel;
     VerticalScrollView<GridLayout> itemScroll;
     CarvedRectangle backgroundElement;
-
-    Confirmation confirmation = new Confirmation();
+    ConfirmationModal confirmationModal = new ConfirmationModal();
 
     public InventoryScreen() {
         useItemLabel = new Text("beeswarm.inventory.use")
@@ -74,7 +66,7 @@ public class InventoryScreen extends GuiScreen {
                 .addChild(useItemLabel, repeatItemLabel, itemScroll, label);
 
         addChild(backgroundElement);
-        addModal(confirmation);
+        addModal(confirmationModal);
     }
 
     public void open(List<InventoryItem> items) {
@@ -109,9 +101,10 @@ public class InventoryScreen extends GuiScreen {
 
     public void addItem(InventoryItem item) {
         val element = new InventoryItemElement(
-                confirmation, item, useItemLabel, repeatItemLabel);
+                confirmationModal, item, useItemLabel, repeatItemLabel
+        );
 
-        val tooltip = new ItemTooltip(item);
+        val tooltip = item.getTooltip();
         element.registerEvent(PreRenderEvent.class, event -> {
             if (element.isHover() && !Animation.hasAnimation(backgroundElement, "open-close"))
                 tooltip.render();
@@ -124,9 +117,9 @@ public class InventoryScreen extends GuiScreen {
         itemScroll.removeChild(itemElements.remove(itemName));
     }
 
-    public void updateItem(String itemName, int amount) {
-        itemElements.get(itemName).getAmountText()
-                .setValue(Utils.formatNumber(amount));
+    public void updateItem(InventoryItem item) {
+        itemElements.get(item.getName()).getAmountText()
+                .setValue(Utils.formatNumber(item.getAmount()));
     }
 
 }

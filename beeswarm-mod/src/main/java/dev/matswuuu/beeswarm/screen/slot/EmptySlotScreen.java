@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.screen.slot;
 
-import dev.matswuuu.beeswarm.screen.inventory.InventoryItem;
+import dev.matswuuu.beeswarm.item.InventoryItem;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.xdark.clientapi.item.ItemStack;
 import gg.cristalix.particle.system.Curve;
@@ -95,15 +95,9 @@ public class EmptySlotScreen extends GuiScreen {
     }
 
     private CarvedRectangle createItemRect(InventoryItem item, int index) {
-//        val tooltipData = TooltipData.builder()
-//                .title(item.getLocalizedName())
-//                .linesArray(item.getDescription(), "\n", "beeswarm.inventory.use")
-//                .autoSkip(400)
-//                .build();
         val image = new Image(item.getName())
                 .setSize(new V3(65, 65))
                 .setOriginAndAlign(Relative.CENTER);
-//                .setTooltip(tooltipData);
         val carved = new CarvedRectangle()
                 .setOutlineColor(Palette.GREY_MIDDLE.alpha(0.62))
                 .setColor(Palette.GREY_DARK.alpha(0.62))

@@ -2,16 +2,11 @@ package dev.matswuuu.beeswarm.hive.slot;
 
 import dev.matswuuu.beeswarm.event.entity.EntityDieEvent;
 import dev.matswuuu.beeswarm.event.entity.EntitySpawnEvent;
-import dev.matswuuu.beeswarm.screen.slot.BeeSlotScreen;
-import dev.matswuuu.beeswarm.screen.slot.EmptySlotScreen;
-import dev.matswuuu.beeswarm.screen.inventory.InventoryItem;
-import dev.matswuuu.beeswarm.screen.inventory.InventoryManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
 
 import java.util.*;
 

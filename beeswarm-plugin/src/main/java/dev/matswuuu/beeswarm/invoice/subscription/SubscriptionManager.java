@@ -29,9 +29,9 @@ public class SubscriptionManager implements Listener {
 
     @Autowired
     public void setSubscriptions(PropertiesReader propertiesReader) {
-        var subscriptionJson = propertiesReader.getJsonElement("donate", "subscriptions");
-        for (var e : subscriptionJson.getAsJsonObject().entrySet())
-            subscriptions.put(e.getKey(), e.getValue().getAsJsonObject());
+//        var subscriptionJson = propertiesReader.getJsonElement("donate", "subscriptions");
+//        for (var e : subscriptionJson.getAsJsonObject().entrySet())
+//            subscriptions.put(e.getKey(), e.getValue().getAsJsonObject());
     }
 
     @EventHandler
@@ -40,12 +40,8 @@ public class SubscriptionManager implements Listener {
 
         var user = event.getGamePlayer();
         var name = event.getName();
-        if (user.getSubscriptions().containsKey(name)) {
-            log.error("Duplicate subscription purchase! Player: {}, subscription: {}", user.getId(), name);
-            return;
-        }
-
         var subscription = new Subscription(name);
+
         user.getSubscriptions().put(name, subscription);
         user.getLimitedItemsPurchased().put(name, 1);
         new UserEquipPassiveAbilityEvent(user, subscription).callEvent();

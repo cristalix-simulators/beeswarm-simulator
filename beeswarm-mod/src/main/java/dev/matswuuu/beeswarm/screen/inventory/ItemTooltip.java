@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.screen.inventory;
 
+import dev.matswuuu.beeswarm.item.InventoryItem;
 import dev.xdark.clientapi.event.render.ItemTooltipRender;
 import dev.xdark.clientapi.event.render.TooltipRender;
 import dev.xdark.clientapi.opengl.GlStateManager;

@@ -1,9 +1,9 @@
 package dev.matswuuu.beeswarm.screen.inventory;
 
-import dev.matswuuu.beeswarm.element.Confirmation;
+import dev.matswuuu.beeswarm.element.ConfirmationModal;
+import dev.matswuuu.beeswarm.item.InventoryItem;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
-import dev.matswuuu.sprukkit.mod.util.CollectionUtils;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
@@ -13,8 +13,6 @@ import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.event.HoverEvent;
 import ru.cristalix.enginex.event.input.MouseLeftClickEvent;
 import ru.cristalix.enginex.event.input.MouseRightClickEvent;
-import ru.cristalix.enginex.event.tick.PreRenderEvent;
-import ru.cristalix.enginex.renderer.TooltipData;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
@@ -25,7 +23,7 @@ public class InventoryItemElement extends CarvedRectangle {
 
     Text amountText;
 
-    public InventoryItemElement(Confirmation confirmation, InventoryItem item,
+    public InventoryItemElement(ConfirmationModal confirmationModal, InventoryItem item,
                                 Text useItemLabel, Text repeatItemLabel) {
         amountText = new Text(Utils.formatNumber(item.getAmount()))
                 .setOriginAndAlign(Relative.CENTER);
@@ -72,7 +70,7 @@ public class InventoryItemElement extends CarvedRectangle {
 
         if (item.isUsable()) {
             registerEvent(MouseLeftClickEvent.class, event -> {
-                confirmation.open("beeswarm.inventory.use2", () ->
+                confirmationModal.open("beeswarm.inventory.use2", () ->
                         ModTransferManager.get().send("bss:usable_activate", name)
                 );
             });

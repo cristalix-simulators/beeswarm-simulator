@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.bytebuf.handlers.inventory;
 
-import dev.matswuuu.beeswarm.screen.inventory.InventoryItem;
-import dev.matswuuu.beeswarm.screen.inventory.InventoryManager;
+import dev.matswuuu.beeswarm.item.InventoryItem;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.context.ByteBufReadContext;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.handler.ByteBufReader;
@@ -25,8 +24,7 @@ public class InventoryItemReader implements ByteBufReader<InventoryItem> {
                 InventoryItem.Type.getType(source.readString()),
                 source.readBoolean(),
                 source.readBoolean(),
-                source.readInt(),
-                false
+                source.readInt()
         );
     }
 

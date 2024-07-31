@@ -12,14 +12,14 @@ import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class Confirmation extends GuiModal {
+public class ConfirmationModal extends GuiModal {
 
     Text textElement;
 
     @NonFinal
     Runnable onAccept;
 
-    public Confirmation() {
+    public ConfirmationModal() {
         val confirmButton = new Button("beeswarm.util.confirm", ButtonColor.GREEN)
                 .setOriginAndAlign(Relative.BOTTOM_LEFT)
                 .setSize(new V3(188, 38))

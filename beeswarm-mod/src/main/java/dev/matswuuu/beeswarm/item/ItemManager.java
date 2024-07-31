@@ -1,12 +1,15 @@
-package dev.matswuuu.beeswarm.screen.inventory;
+package dev.matswuuu.beeswarm.item;
 
+import dev.matswuuu.beeswarm.event.item.ItemAddEvent;
+import dev.matswuuu.beeswarm.event.item.ItemRemoveEvent;
+import dev.matswuuu.beeswarm.event.item.ItemUpdateEvent;
 import dev.matswuuu.beeswarm.hud.bind.overlay.hotbar.HotBarBind;
 import dev.matswuuu.beeswarm.hud.bind.overlay.hotbar.HotBarBindElement;
+import dev.matswuuu.beeswarm.screen.inventory.InventoryScreen;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.ByteBufHandlerService;
-import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.context.ByteBufReadContext;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import dev.xdark.clientapi.event.gui.ScreenDisplay;
 import dev.xdark.clientapi.gui.ingame.InventorySurvivalScreen;
@@ -15,7 +18,6 @@ import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import org.lwjgl.input.Keyboard;
 import ru.cristalix.enginex.Enginex;
 
 import java.util.*;
@@ -24,21 +26,9 @@ import java.util.stream.Collectors;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class InventoryManager implements Manager, HotBarBind {
+public class ItemManager implements Manager {
 
     Map<String, InventoryItem> itemMap = new HashMap<>();
-    InventoryScreen inventoryScreen = new InventoryScreen();
-
-    @Override
-    public void registerEvents(EventManager eventManager) {
-        Enginex.registerEvent(ScreenDisplay.class, event -> {
-            if (!(event.getScreen() instanceof InventorySurvivalScreen) ||
-                    Enginex.getPlayer().isCreative()) return;
-
-            onPress();
-            event.setCancelled(true);
-        });
-    }
 
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
@@ -50,7 +40,7 @@ public class InventoryManager implements Manager, HotBarBind {
 
     private void addItem(InventoryItem item) {
         itemMap.put(item.getName(), item);
-        inventoryScreen.addItem(item);
+        new ItemAddEvent(item).call();
     }
 
     private void addItems(ByteBufHandlerService service,
@@ -60,15 +50,15 @@ public class InventoryManager implements Manager, HotBarBind {
     }
 
     private void removeItem(String itemName) {
-        itemMap.remove(itemName);
-        inventoryScreen.removeItem(itemName);
+        new ItemRemoveEvent(itemMap.remove(itemName)).call();
     }
 
     private void updateItem(AdvancedByteBuf data) {
         val itemName = data.readString();
         val amount = data.readInt();
-        itemMap.get(itemName).setAmount(amount);
-        inventoryScreen.updateItem(itemName, amount);
+        val item = itemMap.get(itemName);
+        item.setAmount(amount);
+        new ItemUpdateEvent(item).call();
     }
 
     public List<InventoryItem> getItems(InventoryItem.Type... type) {
@@ -80,21 +70,6 @@ public class InventoryManager implements Manager, HotBarBind {
         sortedItems.sort(comparator);
 
         return sortedItems;
-    }
-
-    @Override
-    public HotBarBindElement getElement() {
-        return new HotBarBindElement(0, "E", "inventory");
-    }
-
-    @Override
-    public int getKey() {
-        return inventoryScreen.getKey();
-    }
-
-    @Override
-    public void onPress() {
-        inventoryScreen.open(getItems(InventoryItem.Type.values()));
     }
 
 }

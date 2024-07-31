@@ -30,7 +30,7 @@ public class PlayerUseTreatListener implements Listener {
         var user = event.getGamePlayer();
         var item = event.getItem();
         var bee = user.getBees().get(event.getIndex());
-        var amount = event.getAmount();
+        var amount = Math.abs(event.getAmount());
 
         var previousLevel = bee.getLevel();
         beeService.feed(user, bee, item, amount);
@@ -39,7 +39,7 @@ public class PlayerUseTreatListener implements Listener {
         if (previousLevel != currentLevel) {
             for (int i = 1; i <= currentLevel; i++)
                 new UserCompleteTaskEvent(user, QuestRequirement.RAISE_BEE_LEVEL,
-                        Map.of(String.valueOf(i), 1L)).callEvent();
+                        String.valueOf(i), 1L).callEvent();
         }
 
         new UserCompleteTaskEvent(user, QuestRequirement.FEED_TREAT_TO_BEE,

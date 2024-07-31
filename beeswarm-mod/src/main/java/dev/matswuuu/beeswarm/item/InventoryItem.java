@@ -1,5 +1,6 @@
-package dev.matswuuu.beeswarm.screen.inventory;
+package dev.matswuuu.beeswarm.item;
 
+import dev.matswuuu.beeswarm.screen.inventory.ItemTooltip;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
@@ -8,7 +9,6 @@ import java.util.List;
 
 @Data
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@AllArgsConstructor
 public class InventoryItem {
 
     int index;
@@ -20,11 +20,29 @@ public class InventoryItem {
     Type type;
     boolean usable;
     boolean repeatable;
+    ItemTooltip tooltip;
 
     @NonFinal
     int amount;
     @NonFinal
     boolean enabled;
+
+    public InventoryItem(int index, String name, String localizedName,
+                         String inventoryLocalizedName, String description,
+                         List<String> characteristics, Type type, boolean usable,
+                         boolean repeatable, int amount) {
+        this.index = index;
+        this.name = name;
+        this.localizedName = localizedName;
+        this.inventoryLocalizedName = inventoryLocalizedName;
+        this.description = description;
+        this.characteristics = characteristics;
+        this.type = type;
+        this.usable = usable;
+        this.repeatable = repeatable;
+        this.amount = amount;
+        this.tooltip = new ItemTooltip(this);
+    }
 
     public enum Type {
         OTHER,

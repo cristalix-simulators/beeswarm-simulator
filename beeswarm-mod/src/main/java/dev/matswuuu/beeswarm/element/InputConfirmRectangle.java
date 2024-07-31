@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.element;
 
-import dev.matswuuu.beeswarm.event.element.InputConfirmEvent;
 import dev.matswuuu.beeswarm.utils.Utils;
 import lombok.val;
 import ru.cristalix.enginex.element.*;
@@ -20,8 +19,8 @@ public class InputConfirmRectangle extends AbstractCarvedRectangle<InputConfirmR
                 .setFilter(Input.NUMBERS_FILTER)
                 .setScale(new V3(1.05, 1.05))
                 .setSize(new V3(250, 35))
-                .setOriginAndAlign(Relative.LEFT);
-        input.setPlaceHolder(I18n.of("beeswarm.util.amountscreen", Utils.formatNumber(total)))
+                .setOriginAndAlign(Relative.LEFT)
+                .setPlaceHolder(I18n.of("beeswarm.util.amountscreen", Utils.formatNumber(total)))
                 .setEnabled(true);
 
         val confirmButton = new Button("\uE0EB", ButtonColor.GREEN)
@@ -43,7 +42,7 @@ public class InputConfirmRectangle extends AbstractCarvedRectangle<InputConfirmR
 
         confirmButton.registerEvent(MouseLeftClickEvent.class, event -> {
             val amount = Integer.parseInt(input.getText());
-            fireEvent(new InputConfirmEvent(this, amount));
+//            fireEvent(new InputConfirmEvent(this, amount));
         });
 
         setSize(new V3(320, 35));

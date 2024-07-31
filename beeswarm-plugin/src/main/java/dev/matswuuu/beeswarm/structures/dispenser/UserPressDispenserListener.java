@@ -28,7 +28,6 @@ import java.util.List;
 public class UserPressDispenserListener implements Listener {
 
     StructureService structureService;
-    UserRepository userRepository;
 
     @NonFinal
     List<Dispenser> dispensers;
@@ -43,7 +42,7 @@ public class UserPressDispenserListener implements Listener {
     @GenericEventHandler
     public void onUserPressStructure(UserPressStructureEvent<Dispenser> event) {
         var user = event.getGamePlayer();
-        new ItemAmountChangeEvent<>(user, event.getStructure().getItems()).callEvent();
+//        new ItemAmountChangeEvent<>(user, event.getStructure().getItems()).callEvent();
         MessageUtil.sendMessage(user, "beeswarm.success");
         event.setSucceed(true);
     }

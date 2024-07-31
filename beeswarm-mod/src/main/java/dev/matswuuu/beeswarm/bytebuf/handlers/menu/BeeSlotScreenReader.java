@@ -1,24 +1,26 @@
 package dev.matswuuu.beeswarm.bytebuf.handlers.menu;
 
-import dev.matswuuu.beeswarm.screen.slot.BeeSlotScreen;
+import dev.matswuuu.beeswarm.screen.slot.BeeRarity;
+import dev.matswuuu.beeswarm.screen.slot.HiveSlotScreen;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.context.ByteBufReadContext;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.handler.ByteBufReader;
+import dev.matswuuu.sprukkit.mod.util.CollectionUtils;
 import lombok.val;
 
-import java.util.LinkedHashMap;
+import java.util.Map;
 
-public class BeeSlotScreenReader implements ByteBufReader<BeeSlotScreen> {
+public class BeeSlotScreenReader implements ByteBufReader<HiveSlotScreen> {
 
     @Override
     public Class<?> getType() {
-        return BeeSlotScreen.class;
+        return HiveSlotScreen.class;
     }
 
     @Override
-    public BeeSlotScreen read(ByteBufReadContext context, AdvancedByteBuf source) {
+    public HiveSlotScreen read(ByteBufReadContext context, AdvancedByteBuf source) {
         val index = source.readInt();
-        val rarity = source.readString();
+        val rarity = BeeRarity.valueOf(source.readString());
         val item = source.readItem();
         val localizedName = source.readString();
         val damage = source.readInt();
@@ -29,14 +31,14 @@ public class BeeSlotScreenReader implements ByteBufReader<BeeSlotScreen> {
         val nextBond = source.readLong();
         val gifted = source.readBoolean();
 
-        val description = new LinkedHashMap<String, Object>(){{
-            put("beeswarm.bee.damage", damage);
-            put("beeswarm.bee.productionamount", gather);
-            put("beeswarm.bee.gatheramount", production);
-            put("beeswarm.bee.gifted", (gifted ? "beeswarm.util.yes" : "beeswarm.util.no"));
-        }};
+        Map<String, Object> description = CollectionUtils.linkedMapOf(
+                "beeswarm.bee.damage", damage,
+                "beeswarm.bee.productionamount", gather,
+                "beeswarm.bee.gatheramount", production,
+                "beeswarm.bee.gifted", (gifted ? "beeswarm.util.yes" : "beeswarm.util.no")
+        );
 
-        return new BeeSlotScreen(index, rarity, item, localizedName, level, bond, nextBond, description);
+        return new HiveSlotScreen(index, rarity, item, localizedName, level, bond, nextBond, description);
     }
 
 }

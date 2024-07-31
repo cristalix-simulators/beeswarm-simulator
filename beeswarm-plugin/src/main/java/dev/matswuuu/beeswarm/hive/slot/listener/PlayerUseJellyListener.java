@@ -13,6 +13,7 @@ import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHand
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import lombok.extern.slf4j.Slf4j;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,6 +23,7 @@ import java.util.Map;
 import java.util.Random;
 
 @Component
+@Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class PlayerUseJellyListener implements Listener {
@@ -31,12 +33,16 @@ public class PlayerUseJellyListener implements Listener {
     @GenericEventHandler
     public void onPlayerUseSlotItem(UserUseSlotItemEvent<Jelly> event) {
         var user = event.getGamePlayer();
-        var item = event.getItem();
         var index = event.getIndex();
         var bee = user.getBees().get(index);
-        var amount = event.getAmount();
+        if (bee == null) {
+            log.error("No bee was found for index when player used jelly.");
+            return;
+        }
+
+        var item = event.getItem();
+        var amount = Math.abs(event.getAmount());
         var data = event.getData();
-        var requireRarity = data.readBoolean();
         var rarityRequired = switch (data.readInt()) {
             case 0 -> Bee.Rarity.RARE;
             case 1 -> Bee.Rarity.EPIC;
@@ -44,7 +50,6 @@ public class PlayerUseJellyListener implements Listener {
             default -> throw new IllegalStateException("Unexpected value: " + data.readInt());
         };
         var requireGiftedness = data.readBoolean();
-
         var uniqueBees = UserUtil.countUniqueBees(user);
 
         forAmount: for (int i = 1; i <= amount; i++) {
@@ -58,7 +63,7 @@ public class PlayerUseJellyListener implements Listener {
                     var gifted = Math.random() <= item.getGiftedChance();
 
                     if (!gifted && requireGiftedness) continue;
-                    if (requireRarity && (rarity != rarityRequired)) continue;
+                    if (rarity != rarityRequired) continue;
 
                     eggService.transform(rarity, user, index, bee, gifted);
                     amount -= i;

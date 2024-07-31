@@ -56,7 +56,7 @@ public class EntityManager implements Manager {
     }
 
     @Override
-    public void unload() {
+    public void disable() {
         for (val entity : entityMap.values())
             new EntityDieEvent(entity).call();
     }

@@ -15,16 +15,6 @@ import ru.cristalix.enginex.util.math.V3;
 public class HealthBarManager implements Manager {
 
     @Override
-    public void registerEvents(EventManager eventManager) {
-        Enginex.registerEvent(HealthRender.class, event -> event.setCancelled(true));
-        Enginex.registerEvent(AirBarRender.class, event -> event.setCancelled(true));
-        Enginex.registerEvent(HungerRender.class, event -> event.setCancelled(true));
-        Enginex.registerEvent(ExpBarRender.class, event -> event.setCancelled(true));
-        Enginex.registerEvent(HotbarRender.class, event -> event.setCancelled(true));
-        Enginex.registerEvent(ArmorRender.class, event -> event.setCancelled(true));
-    }
-
-    @Override
     public void initialize() {
         val healthBar = new ProgressBar(0, 0, Palette.RED)
                 .setCarveSize(2)
