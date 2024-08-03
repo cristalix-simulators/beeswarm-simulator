@@ -5,14 +5,16 @@ import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.DependsOn;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-@Component
 @ConfigurationProperties(prefix = "field")
+@Configuration
 @Setter
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class FieldConfiguration {

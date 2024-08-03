@@ -75,11 +75,11 @@ public class FieldBoostManager implements Manager {
         val world = data.readString();
         val fieldName = data.readString();
         val radius = data.readDouble() + 1;
-        val zone = new CircleParticleZone(radius);
+        val zone = new WorldCircleParticleZone(radius);
         val x = data.readInt();
-        val y = data.readInt();
+        val y = data.readInt() + 1;
         val z = data.readInt();
-        val count = (int) (radius * Math.PI);
+        val count = (int) (radius * Math.PI * Math.PI);
 
         val particleSystem = new ParticleSystem();
         particleSystem.spawnParticleRepeat(particle, zone, new V3(x, y, z), count, 20);

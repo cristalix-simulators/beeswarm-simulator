@@ -43,6 +43,9 @@ public class FlowerBlock {
         if (fieldColor == Field.FieldColor.INFINITY) return;
 
         var block = getBlock();
+        var blockType = block.getType();
+        if (blockType != FLOWER && blockType != NO_FLOWER) return;
+
         var state = block.getState();
         int data = state.getRawData();
 
@@ -60,6 +63,9 @@ public class FlowerBlock {
         if (fieldColor == Field.FieldColor.INFINITY) return;
 
         var block = getBlock();
+        var blockType = block.getType();
+        if (blockType != FLOWER && blockType != NO_FLOWER) return;
+        
         var state = block.getState();
         var data = state.getRawData();
 

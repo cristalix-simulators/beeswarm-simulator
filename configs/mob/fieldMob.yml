@@ -19,7 +19,7 @@ mob:
         - min: 1
           max: 1
           probability: 5
-          itemName: blue_extract
+          itemName: blue-extract
         - min: 1
           max: 3
           probability: 60
@@ -31,11 +31,11 @@ mob:
         - min: 1
           max: 1
           probability: 3
-          itemName: magicbean
+          itemName: magic-bean
         - min: 1
           max: 2
           probability: 30
-          itemName: royal_jelly
+          itemName: royal-jelly
         - min: 1
           max: 3
           probability: 15
@@ -61,7 +61,7 @@ mob:
         - min: 1
           max: 1
           probability: 5
-          itemName: blue_extract
+          itemName: blue-extract
         - min: 1
           max: 3
           probability: 60
@@ -73,11 +73,11 @@ mob:
         - min: 1
           max: 1
           probability: 3
-          itemName: magicbean
+          itemName: magic-bean
         - min: 1
           max: 2
           probability: 30
-          itemName: royal_jelly
+          itemName: royal-jelly
         - min: 1
           max: 3
           probability: 15
@@ -103,7 +103,7 @@ mob:
         - min: 1
           max: 1
           probability: 5
-          itemName: blue_extract
+          itemName: blue-extract
         - min: 1
           max: 3
           probability: 60
@@ -115,11 +115,11 @@ mob:
         - min: 1
           max: 1
           probability: 3
-          itemName: magicbean
+          itemName: magic-bean
         - min: 1
           max: 2
           probability: 30
-          itemName: royal_jelly
+          itemName: royal-jelly
         - min: 1
           max: 3
           probability: 15
@@ -145,7 +145,7 @@ mob:
         - min: 1
           max: 1
           probability: 5
-          itemName: blue_extract
+          itemName: blue-extract
         - min: 1
           max: 3
           probability: 60
@@ -157,11 +157,11 @@ mob:
         - min: 1
           max: 1
           probability: 3
-          itemName: magicbean
+          itemName: magic-bean
         - min: 1
           max: 2
           probability: 30
-          itemName: royal_jelly
+          itemName: royal-jelly
         - min: 1
           max: 3
           probability: 15
@@ -187,7 +187,7 @@ mob:
         - min: 1
           max: 1
           probability: 5
-          itemName: blue_extract
+          itemName: blue-extract
         - min: 1
           max: 3
           probability: 60
@@ -199,11 +199,11 @@ mob:
         - min: 1
           max: 1
           probability: 3
-          itemName: magicbean
+          itemName: magic-bean
         - min: 1
           max: 2
           probability: 30
-          itemName: royal_jelly
+          itemName: royal-jelly
         - min: 1
           max: 3
           probability: 15
@@ -237,11 +237,11 @@ mob:
         - min: 1
           max: 1
           probability: 0
-          itemName: magicbean
+          itemName: magic-bean
         - min: 1
           max: 2
           probability: 30
-          itemName: royal_jelly
+          itemName: royal-jelly
         - min: 1
           max: 3
           probability: 15
@@ -249,7 +249,7 @@ mob:
         - min: 1
           max: 1
           probability: 5
-          itemName: red_extract
+          itemName: red-extract
       class: dev.matswuuu.beeswarm.mob.enemymob.areamob.FieldMob
       spawnArea: mushroom
     - name: ladybug%2
@@ -279,11 +279,11 @@ mob:
         - min: 1
           max: 1
           probability: 0
-          itemName: magicbean
+          itemName: magic-bean
         - min: 1
           max: 2
           probability: 30
-          itemName: royal_jelly
+          itemName: royal-jelly
         - min: 1
           max: 3
           probability: 15
@@ -291,7 +291,7 @@ mob:
         - min: 1
           max: 1
           probability: 5
-          itemName: red_extract
+          itemName: red-extract
       class: dev.matswuuu.beeswarm.mob.enemymob.areamob.FieldMob
       spawnArea: clover
     - name: ladybug%3
@@ -321,11 +321,11 @@ mob:
         - min: 1
           max: 1
           probability: 0
-          itemName: magicbean
+          itemName: magic-bean
         - min: 1
           max: 2
           probability: 30
-          itemName: royal_jelly
+          itemName: royal-jelly
         - min: 1
           max: 3
           probability: 15
@@ -333,7 +333,7 @@ mob:
         - min: 1
           max: 1
           probability: 5
-          itemName: red_extract
+          itemName: red-extract
       class: dev.matswuuu.beeswarm.mob.enemymob.areamob.FieldMob
       spawnArea: strawberry
     - name: ladybug%4
@@ -363,11 +363,11 @@ mob:
         - min: 1
           max: 1
           probability: 0
-          itemName: magicbean
+          itemName: magic-bean
         - min: 1
           max: 2
           probability: 30
-          itemName: royal_jelly
+          itemName: royal-jelly
         - min: 1
           max: 3
           probability: 15
@@ -375,7 +375,7 @@ mob:
         - min: 1
           max: 1
           probability: 5
-          itemName: red_extract
+          itemName: red-extract
       class: dev.matswuuu.beeswarm.mob.enemymob.areamob.FieldMob
       spawnArea: strawberry
     - name: spider%1
@@ -393,7 +393,7 @@ mob:
         - min: 1
           max: 5
           probability: 40
-          itemName: sunflower_seed
+          itemName: sunflower-seed
         - min: 1
           max: 10
           probability: 80
@@ -425,11 +425,11 @@ mob:
         - min: 1
           max: 1
           probability: 3
-          itemName: magicbean
+          itemName: magic-bean
         - min: 1
           max: 2
           probability: 30
-          itemName: royal_jelly
+          itemName: royal-jelly
         - min: 1
           max: 5
           probability: 15
@@ -451,7 +451,7 @@ mob:
         - min: 1
           max: 3
           probability: 40
-          itemName: sunflower_seed
+          itemName: sunflower-seed
         - min: 1
           max: 7
           probability: 80
@@ -459,7 +459,7 @@ mob:
         - min: 1
           max: 1
           probability: 3
-          itemName: blue_extract
+          itemName: blue-extract
         - min: 1
           max: 3
           probability: 40
@@ -471,11 +471,11 @@ mob:
         - min: 1
           max: 1
           probability: 3
-          itemName: magicbean
+          itemName: magic-bean
         - min: 1
           max: 2
           probability: 30
-          itemName: royal_jelly
+          itemName: royal-jelly
         - min: 1
           max: 3
           probability: 15
@@ -497,7 +497,7 @@ mob:
         - min: 1
           max: 3
           probability: 40
-          itemName: sunflower_seed
+          itemName: sunflower-seed
         - min: 1
           max: 7
           probability: 80
@@ -505,7 +505,7 @@ mob:
         - min: 1
           max: 1
           probability: 3
-          itemName: blue_extract
+          itemName: blue-extract
         - min: 1
           max: 3
           probability: 40
@@ -517,11 +517,11 @@ mob:
         - min: 1
           max: 1
           probability: 3
-          itemName: magicbean
+          itemName: magic-bean
         - min: 1
           max: 2
           probability: 30
-          itemName: royal_jelly
+          itemName: royal-jelly
         - min: 1
           max: 3
           probability: 15
@@ -543,7 +543,7 @@ mob:
         - min: 1
           max: 3
           probability: 40
-          itemName: sunflower_seed
+          itemName: sunflower-seed
         - min: 1
           max: 7
           probability: 80
@@ -551,7 +551,7 @@ mob:
         - min: 1
           max: 1
           probability: 3
-          itemName: blue_extract
+          itemName: blue-extract
         - min: 1
           max: 3
           probability: 40
@@ -563,11 +563,11 @@ mob:
         - min: 1
           max: 1
           probability: 3
-          itemName: magicbean
+          itemName: magic-bean
         - min: 1
           max: 2
           probability: 30
-          itemName: royal_jelly
+          itemName: royal-jelly
         - min: 1
           max: 3
           probability: 15
@@ -589,7 +589,7 @@ mob:
         - min: 1
           max: 6
           probability: 40
-          itemName: sunflower_seed
+          itemName: sunflower-seed
         - min: 1
           max: 20
           probability: 80
@@ -621,11 +621,11 @@ mob:
         - min: 1
           max: 1
           probability: 5
-          itemName: magicbean
+          itemName: magic-bean
         - min: 1
           max: 3
           probability: 30
-          itemName: royal_jelly
+          itemName: royal-jelly
         - min: 1
           max: 10
           probability: 15
@@ -663,11 +663,11 @@ mob:
         - min: 1
           max: 1
           probability: 3
-          itemName: magicbean
+          itemName: magic-bean
         - min: 1
           max: 2
           probability: 30
-          itemName: royal_jelly
+          itemName: royal-jelly
         - min: 1
           max: 3
           probability: 15
@@ -675,7 +675,7 @@ mob:
         - min: 1
           max: 1
           probability: 5
-          itemName: red_extract
+          itemName: red-extract
       class: dev.matswuuu.beeswarm.mob.enemymob.areamob.FieldMob
       spawnArea: rose
     - name: scorpion%2
@@ -709,11 +709,11 @@ mob:
         - min: 1
           max: 1
           probability: 3
-          itemName: magicbean
+          itemName: magic-bean
         - min: 1
           max: 2
           probability: 30
-          itemName: royal_jelly
+          itemName: royal-jelly
         - min: 1
           max: 3
           probability: 15
@@ -721,7 +721,7 @@ mob:
         - min: 1
           max: 1
           probability: 5
-          itemName: red_extract
+          itemName: red-extract
       class: dev.matswuuu.beeswarm.mob.enemymob.areamob.FieldMob
       spawnArea: rose
   

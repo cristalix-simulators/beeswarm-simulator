@@ -1,24 +1,17 @@
 package dev.matswuuu.beeswarm.item;
 
-import dev.matswuuu.beeswarm.event.item.ItemAddEvent;
-import dev.matswuuu.beeswarm.event.item.ItemRemoveEvent;
-import dev.matswuuu.beeswarm.event.item.ItemUpdateEvent;
-import dev.matswuuu.beeswarm.hud.bind.overlay.hotbar.HotBarBind;
-import dev.matswuuu.beeswarm.hud.bind.overlay.hotbar.HotBarBindElement;
-import dev.matswuuu.beeswarm.screen.inventory.InventoryScreen;
-import dev.matswuuu.sprukkit.mod.event.EventManager;
+import dev.matswuuu.beeswarm.event.item.AddItemEvent;
+import dev.matswuuu.beeswarm.event.item.RemoveItemEvent;
+import dev.matswuuu.beeswarm.event.item.UpdateItemEvent;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.ByteBufHandlerService;
 import dev.matswuuu.sprukkit.mod.module.Manager;
-import dev.xdark.clientapi.event.gui.ScreenDisplay;
-import dev.xdark.clientapi.gui.ingame.InventorySurvivalScreen;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import ru.cristalix.enginex.Enginex;
 
 import java.util.*;
 import java.util.stream.Collectors;
@@ -40,7 +33,7 @@ public class ItemManager implements Manager {
 
     private void addItem(InventoryItem item) {
         itemMap.put(item.getName(), item);
-        new ItemAddEvent(item).call();
+        new AddItemEvent(item).call();
     }
 
     private void addItems(ByteBufHandlerService service,
@@ -50,15 +43,15 @@ public class ItemManager implements Manager {
     }
 
     private void removeItem(String itemName) {
-        new ItemRemoveEvent(itemMap.remove(itemName)).call();
+        new RemoveItemEvent(itemMap.remove(itemName)).call();
     }
 
     private void updateItem(AdvancedByteBuf data) {
         val itemName = data.readString();
-        val amount = data.readInt();
+        val amount = data.readLong();
         val item = itemMap.get(itemName);
         item.setAmount(amount);
-        new ItemUpdateEvent(item).call();
+        new UpdateItemEvent(item).call();
     }
 
     public List<InventoryItem> getItems(InventoryItem.Type... type) {

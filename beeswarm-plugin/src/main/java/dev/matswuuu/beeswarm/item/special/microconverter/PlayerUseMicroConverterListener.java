@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.item.special.microconverter;
 
 import dev.matswuuu.beeswarm.event.user.item.usable.UserActivateUsableItemEvent;
-import dev.matswuuu.beeswarm.structures.instantconverter.InstantConverterManager;
+import dev.matswuuu.beeswarm.structure.instantconverter.InstantConverterManager;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;

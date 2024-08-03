@@ -1,29 +1,25 @@
 package dev.matswuuu.beeswarm.user;
 
+import com.google.common.cache.Cache;
+import com.google.common.cache.CacheBuilder;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerQuitEvent;
-import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
 import dev.matswuuu.sprukkit.library.scheduler.Scheduler;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.Statistic;
-import org.bukkit.entity.ArmorStand;
-import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.TimeUnit;
 
 @Scheduler(period = 30)
 @Component
@@ -31,7 +27,9 @@ import java.util.UUID;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class UserStatsUpdater implements Runnable, Listener {
 
-    Map<UUID, LastData> map = new HashMap<>();
+    Cache<UUID, LastData> cache = new CacheBuilder<>()
+            .expireAfterWrite(1, TimeUnit.MINUTES)
+            .build();
     GamePlayerService gamePlayerService;
 
     private void addPotion(User user, Stats buff, PotionEffectType type) {
@@ -59,6 +57,7 @@ public class UserStatsUpdater implements Runnable, Listener {
         }
     }
 
+    @SuppressWarnings("ConstantConditions")
     @Override
     public void run() {
         for (var user : gamePlayerService.getOnlineGamePlayers(User.class)) {
@@ -72,8 +71,9 @@ public class UserStatsUpdater implements Runnable, Listener {
             var honey = user.getHoney();
             var capacity = user.getCapacity();
             var data = new LastData(pollen, honey, capacity);
-            if (!map.containsKey(uuid) || !map.get(uuid).equals(data)) {
-                map.put(uuid, data);
+
+            if (!cache.asMap().containsKey(uuid) || !cache.getIfPresent(uuid).equals(data)) {
+                cache.put(uuid, data);
                 ModTransferManager.get().send("bss:update_overlay", user,
                         honey, pollen, capacity
                 );
@@ -81,14 +81,7 @@ public class UserStatsUpdater implements Runnable, Listener {
         }
     }
 
-    @GenericEventHandler
-    public void onGamePlayerQuit(GamePlayerQuitEvent<User> event) {
-        map.remove(event.getPlayer().getUniqueId());
-    }
-
-    @Data
-    @FieldDefaults(level = AccessLevel.PRIVATE)
-    @AllArgsConstructor
+    @Value
     private static class LastData {
 
         double pollen;

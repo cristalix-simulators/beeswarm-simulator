@@ -23,14 +23,14 @@ public class InventoryItem {
     ItemTooltip tooltip;
 
     @NonFinal
-    int amount;
+    long amount;
     @NonFinal
     boolean enabled;
 
     public InventoryItem(int index, String name, String localizedName,
                          String inventoryLocalizedName, String description,
                          List<String> characteristics, Type type, boolean usable,
-                         boolean repeatable, int amount) {
+                         boolean repeatable, long amount) {
         this.index = index;
         this.name = name;
         this.localizedName = localizedName;
@@ -41,7 +41,7 @@ public class InventoryItem {
         this.usable = usable;
         this.repeatable = repeatable;
         this.amount = amount;
-        this.tooltip = new ItemTooltip(this);
+        this.tooltip = new ItemTooltip(inventoryLocalizedName, characteristics, description);
     }
 
     public enum Type {

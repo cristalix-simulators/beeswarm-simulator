@@ -59,7 +59,7 @@ public class BeeService {
                 .orElse(null);
     }
 
-    public void feed(User user, Bee bee, Treat treat, int amount) {
+    public void feed(User user, Bee bee, Treat treat, long amount) {
         var beeType = bee.getBeeType();
         var favoriteTreats = beeType.getColor().getFavoriteTreats();
 

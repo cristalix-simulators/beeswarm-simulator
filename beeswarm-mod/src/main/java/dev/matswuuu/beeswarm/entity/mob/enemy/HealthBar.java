@@ -13,13 +13,6 @@ import ru.cristalix.enginex.util.math.V3;
 
 public class HealthBar extends ProgressBar {
 
-    private static boolean isThirdPerson;
-
-    static {
-        Enginex.registerEvent(RenderTickPost.class, event ->
-                isThirdPerson = (int) Enginex.getClientApi().settingsManager().getOptionValue("thirdPersonView") == 2);
-    }
-
     public HealthBar(EnemyMob<?> mob) {
         super(1, 0, Palette.RED);
 
@@ -28,11 +21,11 @@ public class HealthBar extends ProgressBar {
 
         setChangeSpeed(1);
         setCarveSize(0.5);
-        setOrigin(new V3(0.5, 0.5, 0.5));
-        setSize(new V3(30, 3, 0));
+        setOrigin(0.5, 0.5, 0.5);
+        setSize(30, 3, 0);
         setColor(Palette.WORLD_GREY);
         getBar().setPosZ(-0.01);
-        getText().setScale(new V3(0.15, 0.15, 0.15)).setPosZ(-0.015);
+        getText().setScale(0.15).setPosZ(-0.015);
 
         registerEvent(PreTransformEvent.class, event -> {
             updateBarPos(entity);
@@ -40,7 +33,7 @@ public class HealthBar extends ProgressBar {
             setRotationY(renderViewEntity.getPrevRotationYaw());
             setRotationX(-renderViewEntity.getPrevRotationPitch());
 
-            if (isThirdPerson) {
+            if (Enginex.getGameSettings().getThirdPersonView() == 2) {
                 addRotation(0, 180, 0);
                 multiplyRotation(-1, 1, 1);
             }
@@ -53,11 +46,11 @@ public class HealthBar extends ProgressBar {
 
             getText().setValue(formattedHealth);
             getBar().setColor(Palette.RED.progressTo(
-                            Palette.GREEN, getRenderProgress()).setAlpha(1.0));
+                            Palette.GREEN, getRenderProgress()).setAlpha(1));
 
             val barSize = Math.min(maxHealth / 20, 1);
             setSizeX(barSize * 30);
-            setRenderSize(new V3(size.getX(), size.getY(), size.getX()));
+            setRenderSize(size);
             updateBarPos(entity);
         });
 

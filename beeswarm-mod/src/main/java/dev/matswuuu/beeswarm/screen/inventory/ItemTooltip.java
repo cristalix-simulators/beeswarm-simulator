@@ -13,18 +13,21 @@ import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.event.tick.PostRenderEvent;
 import ru.cristalix.enginex.event.tick.PreRenderEvent;
 import ru.cristalix.enginex.gl.GLUtils;
+import ru.cristalix.enginex.renderer.CustomTooltip;
 import ru.cristalix.enginex.renderer.contexts.PostOverlay;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
+
+import java.util.List;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class ItemTooltip {
 
     CarvedRectangle panel;
 
-    public ItemTooltip(InventoryItem item) {
-        val nameText = new Text(item.getInventoryLocalizedName())
+    public ItemTooltip(String localizedName, List<String> characteristics, String description) {
+        val nameText = new Text(localizedName)
                 .setScale(1.24)
                 .setPos(new V3(14, 14))
                 .setOriginAndAlign(Relative.TOP_LEFT);
@@ -33,7 +36,6 @@ public class ItemTooltip {
                 .setOriginAndAlign(Relative.TOP)
                 .addChild(nameText);
 
-        val characteristics = item.getCharacteristics();
         val hasCharacteristics = !characteristics.isEmpty();
         val characteristicsLayout = new VerticalLayout(8)
                 .setPos(new V3(0, 8))
@@ -43,7 +45,7 @@ public class ItemTooltip {
             characteristicsLayout.addChild(text);
         }
 
-        val descriptionText = new Text(item.getDescription()).setAutoSkip(280);
+        val descriptionText = new Text(description).setAutoSkip(280);
         if (hasCharacteristics) descriptionText.setPos(new V3(0, 20));
 
         val layout = new VerticalLayout(8)
@@ -78,10 +80,10 @@ public class ItemTooltip {
 
     public void render() {
         val guiScreen = Enginex.getCurrentScreen();
-        if (guiScreen == null) return;
+        if (guiScreen == null) panel.setScale(0.74);
+        else panel.setScale(guiScreen.getScale().multiply(2));
 
-        panel.setScale(guiScreen.getScale().multiply(2))
-                .setPos(GLUtils.getMousePos().multiply(2).add(panel.getScale().multiply(new V3(24, -24))));
+        panel.setPos(GLUtils.getMousePos().multiply(2).add(panel.getScale().multiply(new V3(24, -24))));
 
         var pos = panel.getPos();
         val size = panel.getSize().multiply(panel.getScale());

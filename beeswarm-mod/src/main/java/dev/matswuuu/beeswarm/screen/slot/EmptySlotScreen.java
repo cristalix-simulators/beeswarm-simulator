@@ -113,7 +113,7 @@ public class EmptySlotScreen extends GuiScreen {
 
         image.registerEvent(MouseLeftClickEvent.class, event -> {
             close();
-            ModTransferManager.get().send("bss:slot_item_use", index, item.getName(), 1);
+            ModTransferManager.get().send("bss:slot_item_use", index, item.getName(), 1L);
         });
 
         return carved;

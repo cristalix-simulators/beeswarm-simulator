@@ -32,6 +32,13 @@ public class ProbabilityMap<T> {
         }
     }
 
+    public ProbabilityMap(Map<T, Double> map) {
+        for (var e : map.entrySet()) {
+            objects.put(sum, e.getKey());
+            sum += e.getValue();
+        }
+    }
+
     public T get() {
         var index = random.nextDouble(0, sum) + 1;
         var view = objects.headMap(index);

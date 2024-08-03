@@ -100,7 +100,7 @@ public class JellyModal extends GuiModal {
             ModTransferManager.get().send("bss:slot_item_use",
                     beeIndex,
                     itemName,
-                    Integer.parseInt(inputText),
+                    Long.parseLong(inputText),
                     rarityDropDown.getSelected().getIndex(),
                     giftednessToggle.getStatus() == Toggle.Status.ON
             );
@@ -119,7 +119,7 @@ public class JellyModal extends GuiModal {
                 .addChild(confirmButton, cancelButton);
     }
 
-    private void updateTotal(int total) {
+    private void updateTotal(long total) {
         input.setPlaceHolder(I18n.of("beeswarm.util.amountscreen", Utils.formatNumber(total)))
                 .setText("");
 
@@ -144,7 +144,7 @@ public class JellyModal extends GuiModal {
         }
     }
 
-    public void open(String itemName, int total, boolean certainlyGifted) {
+    public void open(String itemName, long total, boolean certainlyGifted) {
         this.itemName = itemName;
         updateTotal(total);
         setCertainlyGifted(certainlyGifted);

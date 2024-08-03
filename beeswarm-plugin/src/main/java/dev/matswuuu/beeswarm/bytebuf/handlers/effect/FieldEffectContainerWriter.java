@@ -13,7 +13,7 @@ public class FieldEffectContainerWriter implements ByteBufWriter<FieldEffectCont
     @Override
     public void write(ByteBufWriteContext context, FieldEffectContainer source,
                       AdvancedByteBuf byteBuf) {
-        byteBuf.writeStringCollection(source.getTextures())
+        byteBuf.writeMap(source.getTextures())
                 .writeInt(source.getAmount())
                 .writeLong(source.getStart())
                 .writeLong(source.getEnd());

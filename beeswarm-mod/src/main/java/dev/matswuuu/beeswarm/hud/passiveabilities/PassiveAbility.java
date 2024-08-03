@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.hud.passiveabilities;
 
+import dev.matswuuu.beeswarm.screen.inventory.ItemTooltip;
 import dev.xdark.clientapi.item.ItemStack;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -18,24 +19,22 @@ public class PassiveAbility extends CarvedRectangle {
 
     String name;
     ItemStack texture;
+    ItemTooltip tooltip;
 
     public PassiveAbility(String name, String localizedName,
-                          List<String> description, ItemStack texture) {
-        super(2, 0);
+                          List<String> characteristics, ItemStack texture) {
+        super(2);
         this.name = name;
         this.texture = texture;
-
-        val tooltip = TooltipData.builder()
-                .title(localizedName)
-                .lines(description)
-                .build();
+        this.tooltip = new ItemTooltip(localizedName, characteristics, "");
 
         val itemRender = new ItemRender(texture, false, false)
-                .setSize(new V3(27, 27))
+                .setSize(new V3(24, 24))
                 .setOriginAndAlign(Relative.CENTER)
-                .setTooltip(tooltip);
+                .setInteractive(false);
 
-        setSize(new V3(35, 35));
+        setInteractive(true);
+        setSize(new V3(32, 32));
         setColor(Palette.BLACK.alpha(0.62));
         addChild(itemRender);
     }

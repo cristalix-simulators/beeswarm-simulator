@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.field;
 
+import dev.matswuuu.beeswarm.field.sprout.Sprout;
 import dev.matswuuu.beeswarm.utils.probability.ProbabilityMap;
 import dev.matswuuu.sprukkit.library.util.boundingbox.CylinderBB;
 import lombok.AccessLevel;
@@ -15,7 +16,6 @@ import java.util.*;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class Field {
 
-    Map<UUID, Map<String, Double>> activeBoosts = new HashMap<>();
     String name;
     String localizedName;
     FieldColor fieldColor;
@@ -26,12 +26,15 @@ public class Field {
     @NonFinal
     String world;
     @NonFinal
-    CylinderBB bb;
+    CylinderBB boundingBox;
     @NonFinal
     List<FlowerBlock> area;
 
+    @NonFinal
+    Sprout sprout;
+
     public Field(String name, String localizedName, FieldColor fieldColor, int beesRequired,
-                 int value, Map<String, Integer> colors, List<String> mobs) {
+                 int value, Map<String, Integer> colors) {
         this.name = name;
         this.localizedName = localizedName;
         this.fieldColor = fieldColor;

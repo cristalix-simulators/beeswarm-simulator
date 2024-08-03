@@ -16,6 +16,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import org.bukkit.command.CommandSender;
+import org.bukkit.event.player.PlayerSwapHandItemsEvent;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -48,7 +49,7 @@ public class ItemCommand {
                           @ArgName("target") @Completer(PlayerCompleterHandler.class) @PlayerOnline User target,
                           @ArgName("item") @Completer(ItemCompleter.class) @NotNullValue AbstractItem item) {
         var targetItems = target.getItems();
-        userRepository.changeItemAmount(target, item, -targetItems.getOrDefault(item, 0));
+        userRepository.changeItemAmount(target, item, -targetItems.getOrDefault(item, 0L));
         log.info("{} cleared {}'s item {}", sender.getName(), target.getId(), item.getName());
     }
 
@@ -77,7 +78,7 @@ public class ItemCommand {
     )
     public void addAllItems(@Sender CommandSender sender,
                             @ArgName("target") @Completer(PlayerCompleterHandler.class) @PlayerOnline User target,
-                            @DefaultValue int amount) {
+                            @DefaultValue long amount) {
         var random = new Random();
         for (var item : itemMap.values())
             userRepository.changeItemAmount(target, item,

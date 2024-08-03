@@ -370,7 +370,7 @@
   "beeswarm.structure.booster.localizedname": "Бустер пыльцы",
   "beeswarm.structure.booster.information": "Бустер - это механизм, который усиливает случайное поле определенного цвета на 15 минут. Перезарядка длится 1 час.",
   "beeswarm.structure.booster.dialogue": "",
-  "beeswarm.structure.instantconverter.localizedname": "Моментальный конвертер",
+  "beeswarm.structure.instantconverter.localizedname": "Моментальный\nконвертер",
   "beeswarm.structure.instantconverter.information": "Моментальный конвертер - это механизм, используемый для конвертирования пыльцы в мёд, похожий на улей, но мнгновенно и без использования пчёл.",
   "beeswarm.structure.instantconverter.dialogue": "",
   "beeswarm.structure.dispenser.localizedname": "Раздатчик",

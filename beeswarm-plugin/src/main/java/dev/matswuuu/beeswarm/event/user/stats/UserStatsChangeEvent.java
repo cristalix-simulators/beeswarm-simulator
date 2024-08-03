@@ -26,10 +26,6 @@ public class UserStatsChangeEvent extends GamePlayerEvent<User> {
         this.multiplier = multiplier;
     }
 
-    public UserStatsChangeEvent(User user, Map<Stats, Double> stats) {
-        this(user, stats, 1);
-    }
-
     public static HandlerList getHandlerList() {
         return handlers;
     }

@@ -1,21 +1,13 @@
 package dev.matswuuu.beeswarm.mob.enemymob.deserializer;
 
-import com.fasterxml.jackson.core.JacksonException;
 import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.databind.DeserializationContext;
-import com.fasterxml.jackson.databind.JsonDeserializer;
 import com.fasterxml.jackson.databind.deser.std.StdDeserializer;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
 import dev.matswuuu.sprukkit.library.util.boundingbox.AxisAlignedBB;
 import dev.matswuuu.sprukkit.library.util.boundingbox.BoundingBox;
-import lombok.AccessLevel;
-import lombok.RequiredArgsConstructor;
-import lombok.Setter;
 import lombok.SneakyThrows;
-import lombok.experimental.FieldDefaults;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Component;
 
 import java.io.IOException;
@@ -41,7 +33,7 @@ public class BoundingBoxDeserializer extends StdDeserializer<BoundingBox> {
         var bbName = jsonParser.getValueAsString();
         var field = fieldService.getField(bbName);
         return field == null ?
-                ((AxisAlignedBB) gameWorldService.getUniqueBoundingBox(bbName)).addMaxY(5) : field.getBb().addHeight(5);
+                ((AxisAlignedBB) gameWorldService.getUniqueBoundingBox(bbName)).addMaxY(5) : field.getBoundingBox().addHeight(5);
     }
 
 }

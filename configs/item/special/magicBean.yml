@@ -1,13 +1,13 @@
 item:
   special:
     magicBean:
-      class: dev.matswuuu.beeswarm.item.special.sprout.data.MagicBean
+      class: dev.matswuuu.beeswarm.item.special.magicbean.MagicBean
       list:
         - name: magic-bean
           sprouts:
-            common-sprout: 60
-            rare-sprout: 25
-            epic-sprout: 6
-            legendary-sprout: 3
-            emerald-sprout: 1
-            gummy-sprout: 5
+            commonsprout: 60
+            raresprout: 25
+            epicsprout: 6
+            legendarysprout: 3
+            emeraldsprout: 1
+            gummysprout: 5

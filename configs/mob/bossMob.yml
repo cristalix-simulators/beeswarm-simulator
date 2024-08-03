@@ -33,7 +33,7 @@ mob:
         - min: 1
           max: 25
           probability: 15
-          itemName: magicbean
+          itemName: magic-bean
         - min: 1
           max: 5
           probability: 40
@@ -76,7 +76,7 @@ mob:
         - min: 1
           max: 3
           probability: 30
-          itemName: blue_extract
+          itemName: blue-extract
         - min: 1
           max: 3
           probability: 30
@@ -92,23 +92,23 @@ mob:
         - min: 1
           max: 2
           probability: 20
-          itemName: field_dice
+          itemName: field-dice
         - min: 1
           max: 3
           probability: 15
-          itemName: magicbean
+          itemName: magic-bean
         - min: 1
           max: 3
           probability: 80
-          itemName: moon_charm
+          itemName: moon-charm
         - min: 1
           max: 10
           probability: 90
-          itemName: royal_jelly
+          itemName: royal-jelly
         - min: 1
           max: 3
           probability: 30
-          itemName: red_extract
+          itemName: red-extract
       amulets:
         - probability: 90
         - name: kingbeetleamulet
@@ -136,7 +136,7 @@ mob:
         - min: 1
           max: 3
           probability: 30
-          itemName: blue_extract
+          itemName: blue-extract
         - min: 1
           max: 3
           probability: 30
@@ -152,26 +152,26 @@ mob:
         - min: 1
           max: 3
           probability: 20
-          itemName: field_dice
+          itemName: field-dice
         - min: 1
           max: 5
           probability: 25
-          itemName: magicbean
+          itemName: magic-bean
         - min: 1
           max: 5
           probability: 0
-          itemName: moon_charm
+          itemName: moon-charm
         - min: 1
           max: 25
           probability: 90
-          itemName: royal_jelly
+          itemName: royal-jelly
         - min: 1
           max: 3
           probability: 30
-          itemName: red_extract
+          itemName: red-extract
         - min: 1
           max: 1
           probability: 1
-          itemName: star_jelly
+          itemName: star-jelly
       class: dev.matswuuu.beeswarm.mob.enemymob.areamob.BossMob
       spawnArea: cavebear

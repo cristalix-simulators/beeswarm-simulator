@@ -79,7 +79,7 @@ public class SetCommand {
     public void setItem(@Sender CommandSender sender,
                         @ArgName("target") @Completer(PlayerCompleterHandler.class) @PlayerOnline User user,
                         @ArgName("item") @Completer(ItemCompleter.class) @NotNullValue AbstractItem item,
-                        @ArgName("amount") @Range(min = 0) int amount) {
+                        @ArgName("amount") @Range(min = 0) long amount) {
         var userItems = user.getItems();
         if (userItems.containsKey(item)) userRepository.changeItemAmount(user, item, -userItems.get(item));
         userRepository.changeItemAmount(user, item, amount);

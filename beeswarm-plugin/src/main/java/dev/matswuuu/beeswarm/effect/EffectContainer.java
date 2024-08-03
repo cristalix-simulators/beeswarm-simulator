@@ -1,39 +1,43 @@
 package dev.matswuuu.beeswarm.effect;
 
-import lombok.AccessLevel;
-import lombok.Data;
+import dev.matswuuu.beeswarm.user.data.Stats;
+import lombok.*;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 
 import java.util.Collection;
+import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
 
-@Data
-@FieldDefaults(level = AccessLevel.PRIVATE)
+@Builder
+@Setter
+@Getter
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class EffectContainer {
 
-    final String name;
-    final Collection<String> textures;
-    final Effect effect;
-// start time for boost item
+    String id;
+    Map<Stats, Double> buffs;
+    double duration;
+    int max;
+    String texture;
+
+    @NonFinal
     long start;
+    @NonFinal
     long end;
-    int amount;
 
-    public EffectContainer(Collection<String> textures, Effect effect) {
-        this.name = effect.getEffectId();
-        this.textures = textures;
-        this.effect = effect;
-        resetTime();
-    }
-
-    public EffectContainer(String texture, Effect effect) {
-        this(Set.of(texture), effect);
+    public EffectContainer(Effect effect, String texture) {
+        this.id = effect.getEffectId();
+        this.buffs = effect.getBuffs();
+        this.duration = effect.getDuration();
+        this.max = effect.getMax();
+        this.texture = texture;
     }
 
     public void resetTime() {
         this.start = System.currentTimeMillis();
-        this.end = (long) (start + effect.getDuration() * 1_000);
+        this.end = (long) (start + duration * 1_000);
     }
 
     public boolean isEnded() {

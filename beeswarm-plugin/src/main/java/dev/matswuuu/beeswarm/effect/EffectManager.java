@@ -2,8 +2,6 @@ package dev.matswuuu.beeswarm.effect;
 
 import dev.matswuuu.beeswarm.event.user.stats.effect.UserEffectEndEvent;
 import dev.matswuuu.beeswarm.event.user.stats.effect.UserEffectStartEvent;
-import dev.matswuuu.beeswarm.event.user.stats.effect.UserEffectUpdateEvent;
-import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerInitializeEvent;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
@@ -11,12 +9,11 @@ import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import org.bukkit.Location;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
-import ru.cristalix.wada.Wada;
 
 import java.util.*;
 
@@ -25,51 +22,57 @@ import java.util.*;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class EffectManager implements Listener {
 
-    Map<UUID, Map<String, EffectContainer>> active = new HashMap<>();
-
-    public Map<String, EffectContainer> getUserEffects(User user) {
-        return active.compute(user.getId(), (_, v) -> v == null ? new HashMap<>() : v);
-    }
-
     @GenericEventHandler
     public void onGamePlayerInitialize(GamePlayerInitializeEvent<User> event) {
         var user = event.getGamePlayer();
-        if (active.containsKey(user.getId()))
-            ModTransferManager.get().send("bss:add_effect", user, getUserEffects(user).values());
-    }
+        var userEffects = user.getEffects();
 
-    public EffectContainer updateEffect(User user, EffectContainer container) {
-        container.resetTime();
+        if (!userEffects.isEmpty()) {
+            var iterator = userEffects.entrySet().iterator();
+            while (iterator.hasNext()) {
+                var containers = iterator.next().getValue();
+                containers.removeIf(EffectContainer::isEnded);
 
-        var effect = container.getEffect();
-        var amount = container.getAmount();
-        if (amount < effect.getMax()) {
-            container.setAmount(amount + 1);
-            new UserEffectUpdateEvent<>(user, container).callEvent();
+                if (containers.isEmpty()) {
+                    iterator.remove();
+                } else {
+                    for (var c : containers)
+                        new UserEffectEndEvent<>(user, c).callEvent();
+                }
+            }
         }
-
-        return container;
-    }
-
-    @EventHandler
-    public void onUserEffectStart(UserEffectStartEvent event) {
-        var user = event.getGamePlayer();
-        var effect = event.getEffect();
-        var name = effect.getEffectId();
-        var container = getUserEffects(user).compute(name, (_, v) ->
-                v == null ? updateEffect(user, new EffectContainer(name, effect)) : updateEffect(user, v));
-
-        ModTransferManager.get().send("bss:add_effect", user, List.of(container));
     }
 
     @GenericEventHandler
+    public void onUserEffectStart(UserEffectStartEvent<?> event) {
+        var user = event.getGamePlayer();
+        var container = event.getEffectContainer();
+        ModTransferManager.get().send("bss:add_effect", user, List.of(container));
+    }
+
+    @GenericEventHandler(inheritedEvents = true, priority = EventPriority.MONITOR)
     public void onUserEffectEnd(UserEffectEndEvent<?> event) {
         var user = event.getGamePlayer();
         var container = event.getEffectContainer();
-        var name = container.getName();
+        var name = container.getId();
 
-        getUserEffects(user).remove(name);
+        user.getEffects().remove(name);
         ModTransferManager.get().send("bss:remove_effect", user, container.getTextures());
+    }
+
+    @GenericEventHandler
+    public void onUserStackableEffectStart(UserEffectStartEvent<StackableEffectContainer> event) {
+        var user = event.getGamePlayer();
+        var userEffects = user.getEffects();
+        var container = event.getEffectContainer();
+        var effectId = container.getId();
+
+        if (userEffects.containsKey(effectId))
+            container = (StackableEffectContainer) userEffects.get(effectId).getFirst();
+
+        container.resetTime();
+        var amount = container.getAmount();
+        if (amount < container.getMax()) container.setAmount(amount + 1);
     }
 
 }

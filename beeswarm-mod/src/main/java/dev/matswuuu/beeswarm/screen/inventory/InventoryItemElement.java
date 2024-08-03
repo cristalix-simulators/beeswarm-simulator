@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.screen.inventory;
 
-import dev.matswuuu.beeswarm.element.ConfirmationModal;
+import dev.matswuuu.beeswarm.element.modal.ConfirmationModal;
 import dev.matswuuu.beeswarm.item.InventoryItem;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;

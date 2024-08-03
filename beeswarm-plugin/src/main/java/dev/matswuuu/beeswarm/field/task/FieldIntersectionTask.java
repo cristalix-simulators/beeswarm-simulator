@@ -34,7 +34,7 @@ public class FieldIntersectionTask implements Runnable {
             var playerLocation = player.getLocation();
 
             for (var field : fields.values()) {
-                var isOnArea = field.getBb().contains(playerLocation);
+                var isOnArea = field.getBoundingBox().contains(playerLocation);
                 var intersects = !intersected.contains(uuid);
 
                 if (isOnArea && intersects) {

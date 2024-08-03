@@ -7,6 +7,7 @@ import dev.matswuuu.beeswarm.gameloop.PeriodicalGameLoop;
 import dev.matswuuu.beeswarm.structure.WorldManager;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
+import dev.matswuuu.sprukkit.mod.util.CollectionUtils;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import ru.cristalix.enginex.Enginex;
@@ -57,7 +58,7 @@ public class EntityManager implements Manager {
 
     @Override
     public void disable() {
-        for (val entity : entityMap.values())
+        for (val entity : new HashSet<>(entityMap.values()))
             new EntityDieEvent(entity).call();
     }
 

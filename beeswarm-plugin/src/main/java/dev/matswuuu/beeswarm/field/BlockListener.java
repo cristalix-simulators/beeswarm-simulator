@@ -39,7 +39,7 @@ public class BlockListener implements Listener {
     }
 
     @EventHandler
-    public void onBlockFade(BlockFormEvent event) {
+    public void onBlockForm(BlockFormEvent event) {
         event.setCancelled(true);
     }
 

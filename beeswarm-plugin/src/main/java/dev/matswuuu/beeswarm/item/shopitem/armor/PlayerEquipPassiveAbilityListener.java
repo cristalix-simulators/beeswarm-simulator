@@ -2,10 +2,12 @@ package dev.matswuuu.beeswarm.item.shopitem.armor;
 
 import dev.matswuuu.beeswarm.event.user.passiveability.UserEquipPassiveAbilityEvent;
 import dev.matswuuu.beeswarm.event.user.passiveability.UserRemovePassiveAbilityEvent;
+import dev.matswuuu.beeswarm.utils.Utils;
+import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.library.util.I18n;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.springframework.stereotype.Component;
-import ru.cristalix.core.i18n.I18n;
 
 @Component
 public class PlayerEquipPassiveAbilityListener implements Listener {
@@ -14,19 +16,16 @@ public class PlayerEquipPassiveAbilityListener implements Listener {
     public void onUserEquipPassiveAbility(UserEquipPassiveAbilityEvent event) {
         var ability = event.getPassiveAbility();
         var buffs = ability.getBuffs();
-        if (buffs == null) return;
-
-        var user = event.getGamePlayer();
-        var description = buffs.entrySet().stream()
-                .map(e -> I18n.of(e.getKey().getName(), e.getValue()))
+        var characteristics = buffs.entrySet().stream()
+                .map(e -> I18n.of("beeswarm.buff", e.getKey().getName(), Utils.formatNumber(e.getValue() * 100)))
                 .toList();
-//
-//        new AdvancedModTransfer()
-//                .writeString(ability.getName())
-//                .writeString(ability.getLocalizedName())
-//                .writeStringCollection(description)
-//                .writeItem(ability.getTexture())
-//                .send("bss:add_passive", user);
+
+        ModTransferManager.get().send("bss:add_passive", event.getGamePlayer(),
+                ability.getName(),
+                ability.getLocalizedName(),
+                characteristics,
+                ability.getTexture()
+        );
     }
 
     @EventHandler
@@ -34,9 +33,7 @@ public class PlayerEquipPassiveAbilityListener implements Listener {
         var user = event.getGamePlayer();
         var ability = event.getPassiveAbility();
 
-//        new AdvancedModTransfer()
-//                .writeString(ability.getName())
-//                .send("bss:remove_passive", user);
+        ModTransferManager.get().send("bss:remove_passive", user, ability.getName());
     }
 
 }

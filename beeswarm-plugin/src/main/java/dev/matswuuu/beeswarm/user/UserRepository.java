@@ -44,11 +44,11 @@ public class UserRepository {
             userStats.merge(e.getKey(), e.getValue() * multiplier, Double::sum);
     }
 
-    public void changeItemAmount(User user, AbstractItem item, int amount) {
+    public void changeItemAmount(User user, AbstractItem item, long amount) {
         var items = user.getItems();
         var contained = items.containsKey(item);
 
-        items.merge(item, amount, Integer::sum);
+        items.merge(item, amount, Long::sum);
         var itemAmount = items.get(item);
         if (itemAmount <= 0) items.remove(item);
 

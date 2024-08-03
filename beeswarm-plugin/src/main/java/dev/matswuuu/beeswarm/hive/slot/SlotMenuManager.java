@@ -57,8 +57,8 @@ public class SlotMenuManager {
 
         var index = data.readInt();
         var item = itemService.getItem(data.readString());
-        var amount = data.readInt();
-        new UserUseSlotItemEvent<>(user, item, amount, index, data).callEvent();
+        var amount = data.readLong();
+        new UserUseSlotItemEvent<>(user, item, -amount, index, data).callEvent();
     }
 
 }

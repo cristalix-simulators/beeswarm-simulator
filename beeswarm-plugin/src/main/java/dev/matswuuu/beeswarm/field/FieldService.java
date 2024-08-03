@@ -14,12 +14,14 @@ import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Listener;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.autoconfigure.context.ConfigurationPropertiesAutoConfiguration;
+import org.springframework.boot.context.properties.ConfigurationPropertiesBean;
+import org.springframework.boot.context.properties.ConfigurationPropertiesBinding;
+import org.springframework.boot.context.properties.ConfigurationPropertiesBindingPostProcessor;
+import org.springframework.context.ApplicationContext;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
-import java.util.Map;
-import java.util.Random;
-import java.util.Set;
+import java.util.*;
 
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -31,7 +33,6 @@ public class FieldService implements Listener {
 
     @PostConstruct
     public void init() {
-        // todo: remove later
         for (var field : Set.copyOf(fields.values())) {
             var value = field.getValue();
             ProbabilityMap<Integer> colorMap;
@@ -64,7 +65,7 @@ public class FieldService implements Listener {
 
             aabb.addHeight(5);
             field.setWorld(gameWorldService.getGameWorld(aabb.getWorld()).getName());
-            field.setBb(aabb);
+            field.setBoundingBox(aabb);
             field.setArea(area);
         }
     }
@@ -87,7 +88,7 @@ public class FieldService implements Listener {
 
     public Field getField(Block block) {
         for (var f : fields.values())
-            if (f.getBb().contains(block)) return f;
+            if (f.getBoundingBox().contains(block)) return f;
 
         return null;
     }
@@ -109,20 +110,19 @@ public class FieldService implements Listener {
     }
 
     public Location getMid(Field field) {
-        return field.getBb().getMid();
+        return field.getBoundingBox().getMid();
     }
 
     public Field getRandomField(Field.FieldColor fieldColor, long beesRequired, Field... except) {
         var exceptList = List.of(except);
         var fieldList = fields.values().stream()
-                .filter(f -> fieldColor == Field.FieldColor.ANY ||
-                        f.getFieldColor() == fieldColor &&
+                .filter(f -> (fieldColor == Field.FieldColor.ANY || f.getFieldColor() == fieldColor) &&
                                 f.getFieldColor() != Field.FieldColor.INFINITY &&
                                 f.getBeesRequired() <= beesRequired &&
                         !exceptList.contains(f))
                 .toList();
-        var random = new Random();
 
+        var random = new Random();
         return fieldList.get(random.nextInt(fieldList.size()));
     }
 

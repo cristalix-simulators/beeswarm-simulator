@@ -31,8 +31,8 @@ public class GetStatsCommand {
 
     @Cooldown(value = 5, id = "thx")
     @CommandHandler
-    public void execute(@Sender @Completer(PlayerCompleterHandler.class) Player sender,
-                        @PlayerOnline User target) {
+    public void execute(@Sender Player sender,
+                        @PlayerOnline @Completer(PlayerCompleterHandler.class) User target) {
         var builder = new StringBuilder();
         for (var e : target.getStats().entrySet())
             builder.append(I18n.of(e.getKey().getName(), e.getValue() * 100)).append("\n");

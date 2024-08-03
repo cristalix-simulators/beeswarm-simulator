@@ -20,9 +20,9 @@ public class UserUseSlotItemEvent<T extends AbstractItem> extends ItemAmountChan
     int index;
     AdvancedByteBuf data;
 
-    public UserUseSlotItemEvent(User user, T item, int amount,
+    public UserUseSlotItemEvent(User user, T item, long amount,
                                 int index, AdvancedByteBuf data) {
-        super(user, item, -amount);
+        super(user, item, amount);
         this.index = index;
         this.data = data;
     }

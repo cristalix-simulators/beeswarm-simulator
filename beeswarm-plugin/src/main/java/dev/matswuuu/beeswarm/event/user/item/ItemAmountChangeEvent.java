@@ -22,9 +22,9 @@ public class ItemAmountChangeEvent<T extends AbstractItem> extends GamePlayerEve
     T item;
 
     @NonFinal
-    int amount;
+    long amount;
 
-    public ItemAmountChangeEvent(User user, T item, int amount) {
+    public ItemAmountChangeEvent(User user, T item, long amount) {
         super(user);
         this.item = item;
         this.amount = amount;

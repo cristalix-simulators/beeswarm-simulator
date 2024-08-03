@@ -14,13 +14,11 @@ import java.util.Map;
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
 public class ArmorItem extends AbstractShopItem implements PassiveAbility {
 
-    Map<Stats, Double> buffs;
     long capacity;
 
     public ArmorItem(String name, String shop, long price, long capacity, String part,
                      Map<String, Integer> shopCost, Map<String, Double> buffs) {
         super(name, shop, price, shopCost, buffs, part);
-        this.buffs = getBuffs();
         this.capacity = capacity;
     }
 

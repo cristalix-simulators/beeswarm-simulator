@@ -10,16 +10,14 @@ import org.bukkit.event.HandlerList;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class UserIntersectFieldEvent extends GamePlayerEvent<User> {
+public class UserIntersectFieldEvent extends UserFieldEvent {
 
     public static final HandlerList handlers = new HandlerList();
 
-    Field field;
     boolean state;
 
-    public UserIntersectFieldEvent(User user, Field field, boolean state) {
-        super(user);
-        this.field = field;
+    public UserIntersectFieldEvent(User gamePlayer, Field field, boolean state) {
+        super(gamePlayer, field);
         this.state = state;
     }
 

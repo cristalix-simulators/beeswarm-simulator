@@ -28,13 +28,15 @@ public class PlayerUseDiceItemListener implements Listener {
     @GenericEventHandler
     public void onUserActivateUsableItem(UserActivateUsableItemEvent<DiceItem> event) {
         var user = event.getGamePlayer();
-        var amount = ObjectUtils.countNotNull(user.getBees());
-        var fields = new ArrayList<Field>();
-
+        var beesAmount = ObjectUtils.countNotNull(user.getBees());
         var item = event.getItem();
-        for (int i = 0; i < item.getFieldAmount(); i++)
-            fields.add(fieldService.getRandomField(
-                    Field.FieldColor.ANY, amount, fields.toArray(Field[]::new)));
+
+        var fields = new ArrayList<Field>();
+        for (int i = 0; i < item.getFieldAmount(); i++) {
+            var randomField = fieldService.getRandomField(
+                    Field.FieldColor.ANY, beesAmount, fields.toArray(Field[]::new));
+            fields.add(randomField);
+        }
 
         fieldEffectManager.execute(user, fields, item);
     }

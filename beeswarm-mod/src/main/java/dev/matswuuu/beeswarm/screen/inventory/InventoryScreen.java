@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.screen.inventory;
 
-import dev.matswuuu.beeswarm.element.ConfirmationModal;
+import dev.matswuuu.beeswarm.element.modal.ConfirmationModal;
 import dev.matswuuu.beeswarm.item.InventoryItem;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.xdark.clientapi.gui.Screen;
@@ -97,6 +97,12 @@ public class InventoryScreen extends GuiScreen {
     public void keyTyped(Screen screen, char c, int code) {
         if (code == key) close();
         else super.keyTyped(screen, c, code);
+    }
+
+    public void reopen(List<InventoryItem> items) {
+        itemScroll.clearChilds();
+        for (val item : items)
+            itemScroll.addChild(itemElements.get(item.getName()));
     }
 
     public void addItem(InventoryItem item) {

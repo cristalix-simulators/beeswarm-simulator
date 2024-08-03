@@ -24,7 +24,7 @@ public class InventoryItemReader implements ByteBufReader<InventoryItem> {
                 InventoryItem.Type.getType(source.readString()),
                 source.readBoolean(),
                 source.readBoolean(),
-                source.readInt()
+                source.readLong()
         );
     }
 

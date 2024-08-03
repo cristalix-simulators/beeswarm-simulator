@@ -30,6 +30,7 @@ public class ItemConfiguration {
         var map = new IndexedHashMap<String, AbstractItem>();
         for (var item : itemList)
             map.put(item.getName(), item);
+
         return map;
     }
 

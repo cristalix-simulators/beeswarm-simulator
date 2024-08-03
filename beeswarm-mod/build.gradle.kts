@@ -18,7 +18,10 @@ project.ext {
 
 dependencies {
     implementation("dev.matswuuu.sprukkit:sprukkit-mod:+")
-    implementation("ru.cristalix:enginex:4.0.16")
+    implementation("ru.cristalix:enginex:4.0.21") {
+//        exclude("ru.cristalix.client", "clientapi")
+    }
+//    implementation("ru.cristalix.client:clientapi:2.0.39")
 }
 
 tasks {

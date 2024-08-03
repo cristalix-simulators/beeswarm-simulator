@@ -14,7 +14,7 @@ public class EffectContainerWriter implements ByteBufWriter<EffectContainer> {
     @Override
     public void write(ByteBufWriteContext context, EffectContainer source,
                       AdvancedByteBuf byteBuf) {
-        byteBuf.writeStringCollection(source.getTextures())
+        byteBuf.writeMap(source.getTextures())
                 .writeInt(source.getAmount())
                 .writeLong(source.getStart())
                 .writeLong(source.getEnd());

@@ -25,7 +25,7 @@ import dev.matswuuu.beeswarm.hive.bee.ability.beamstorm.BeamStormManager;
 import dev.matswuuu.beeswarm.hive.bee.ability.impale.ImpaleManager;
 import dev.matswuuu.beeswarm.hive.bee.ability.tokenlink.TokenLinkManager;
 import dev.matswuuu.beeswarm.hive.slot.HiveSlotManager;
-import dev.matswuuu.beeswarm.hud.RenderManager;
+import dev.matswuuu.beeswarm.hud.CancellableRenderManager;
 import dev.matswuuu.beeswarm.hud.bind.Bind;
 import dev.matswuuu.beeswarm.hud.bind.BindManager;
 import dev.matswuuu.beeswarm.hud.bind.overlay.bottomright.BottomRightBind;
@@ -56,8 +56,6 @@ import dev.matswuuu.beeswarm.utils.notification.NotificationManager;
 import dev.matswuuu.sprukkit.mod.AbstractSprukkitMod;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.ByteBufHandlerService;
 import dev.matswuuu.sprukkit.mod.module.ManagerInjector;
-import dev.xdark.clientapi.event.render.*;
-import ru.cristalix.enginex.Enginex;
 
 public class BeeSwarmMod extends AbstractSprukkitMod {
 
@@ -91,7 +89,7 @@ public class BeeSwarmMod extends AbstractSprukkitMod {
     @Override
     protected void registerManagers(ManagerInjector managerInjector) {
         managerInjector.register(
-                new RenderManager(),
+                new CancellableRenderManager(),
                 new WorldManager(),
                 new BadgeManager(),
                 new QuestManager(),

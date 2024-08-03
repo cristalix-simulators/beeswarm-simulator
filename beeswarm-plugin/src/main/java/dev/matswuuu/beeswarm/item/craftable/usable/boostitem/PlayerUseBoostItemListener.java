@@ -35,12 +35,12 @@ public class PlayerUseBoostItemListener implements Listener {
     public void onUserActivateUsableItem(UserActivateUsableItemEvent<BoostItem> event) {
         var user = event.getGamePlayer();
         var item = event.getItem();
-        var effects = effectManager.getUserEffects(user);
+        var userEffects = user.getEffects();
 
         var stop = item.getStop();
         if (stop != null) {
             for (var i : stop) {
-                var container = effects.get(i);
+                var container = userEffects.get(i);
                 if (container != null) new UserEffectEndEvent<>(user, container).callEvent();
             }
         }
@@ -48,11 +48,15 @@ public class PlayerUseBoostItemListener implements Listener {
         var itemName = item.getName();
         for (var i : boostItems) {
             var s = i.getStop();
-            if (s != null && s.contains(itemName) && effects.containsKey(i.getName())) {
+            if (s != null && s.contains(itemName) && userEffects.containsKey(i.getName())) {
                 MessageUtil.sendMessage(user, "beeswarm.boostitem.parallelusage");
+                event.setAmount(0);
                 return;
             }
         }
+
+        if (userEffects.containsKey(itemName))
+            new UserEffectEndEvent<>(user, userEffects.get(itemName)).callEvent();
 
         new UserEffectStartEvent(user, item).callEvent();
     }

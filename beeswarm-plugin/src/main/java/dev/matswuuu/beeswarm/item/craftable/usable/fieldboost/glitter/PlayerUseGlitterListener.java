@@ -30,10 +30,14 @@ public class PlayerUseGlitterListener implements Listener {
         var user = event.getGamePlayer();
 
         var field = fieldService.verifyOnField(user);
-        if (field == null) return;
+        if (field == null) {
+            event.setAmount(0);
+            return;
+        }
 
         if (field.getFieldColor() == Field.FieldColor.INFINITY) {
             MessageUtil.sendMessage(user, "beeswarm.field.notification1");
+            event.setAmount(0);
             return;
         }
 

@@ -15,11 +15,12 @@ public class PassiveAbilityReader implements ByteBufReader<PassiveAbility> {
     
     @Override
     public PassiveAbility read(ByteBufReadContext context, AdvancedByteBuf source) {
-        val name = source.readString();
-        val localizedName = source.readString();
-        val description = source.readStringList();
-        val texture = source.readItem();
-        return new PassiveAbility(name, localizedName, description, texture);
+        return new PassiveAbility(
+                source.readString(),
+                source.readString(),
+                source.readStringList(),
+                source.readItem()
+        );
     }
     
 }

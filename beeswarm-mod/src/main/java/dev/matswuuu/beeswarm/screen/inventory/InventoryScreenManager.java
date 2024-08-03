@@ -1,8 +1,8 @@
 package dev.matswuuu.beeswarm.screen.inventory;
 
-import dev.matswuuu.beeswarm.event.item.ItemAddEvent;
-import dev.matswuuu.beeswarm.event.item.ItemUpdateEvent;
-import dev.matswuuu.beeswarm.event.item.ItemRemoveEvent;
+import dev.matswuuu.beeswarm.event.item.AddItemEvent;
+import dev.matswuuu.beeswarm.event.item.UpdateItemEvent;
+import dev.matswuuu.beeswarm.event.item.RemoveItemEvent;
 import dev.matswuuu.beeswarm.hud.bind.overlay.hotbar.HotBarBind;
 import dev.matswuuu.beeswarm.hud.bind.overlay.hotbar.HotBarBindElement;
 import dev.matswuuu.beeswarm.item.InventoryItem;
@@ -16,6 +16,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import ru.cristalix.enginex.Enginex;
 
+import java.util.List;
+
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class InventoryScreenManager implements Manager, HotBarBind {
@@ -25,11 +27,10 @@ public class InventoryScreenManager implements Manager, HotBarBind {
 
     @Override
     public void registerEvents(EventManager eventManager) {
-        eventManager.registerEventHandler(ItemAddEvent.class, event ->
-                inventoryScreen.addItem(event.getItem()));
-        eventManager.registerEventHandler(ItemRemoveEvent.class, event ->
+        eventManager.registerEventHandler(AddItemEvent.class, this::addItem);
+        eventManager.registerEventHandler(RemoveItemEvent.class, event ->
                 inventoryScreen.removeItem(event.getItem().getName()));
-        eventManager.registerEventHandler(ItemUpdateEvent.class, event ->
+        eventManager.registerEventHandler(UpdateItemEvent.class, event ->
                 inventoryScreen.updateItem(event.getItem()));
 
         Enginex.registerEvent(ScreenDisplay.class, event -> {
@@ -39,6 +40,15 @@ public class InventoryScreenManager implements Manager, HotBarBind {
             onPress();
             event.setCancelled(true);
         });
+    }
+
+    private List<InventoryItem> getSortedItems() {
+        return itemManager.getItems(InventoryItem.Type.values());
+    }
+
+    private void addItem(AddItemEvent event) {
+        inventoryScreen.addItem(event.getItem());
+        inventoryScreen.reopen(getSortedItems());
     }
 
     @Override
@@ -53,7 +63,7 @@ public class InventoryScreenManager implements Manager, HotBarBind {
 
     @Override
     public void onPress() {
-        inventoryScreen.open(itemManager.getItems(InventoryItem.Type.values()));
+        inventoryScreen.open(getSortedItems());
     }
 
 }
