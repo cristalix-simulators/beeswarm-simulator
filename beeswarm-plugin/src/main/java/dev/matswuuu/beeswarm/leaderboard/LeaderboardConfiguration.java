@@ -10,7 +10,7 @@ import org.springframework.context.annotation.Configuration;
 
 import java.util.Set;
 
-@ConfigurationProperties("leadeboard")
+@ConfigurationProperties("leaderboard")
 @Configuration
 @Setter
 @FieldDefaults(level = AccessLevel.PRIVATE)

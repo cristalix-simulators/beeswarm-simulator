@@ -2,6 +2,17 @@ leaderboard:
   boards:
     - location: alltimehoneytop
       title: beeswarm.board.honey.title
+      sortKey: honey
+      columns:
+        - name: beeswarm.board.player
+          size: 35
+          key: player
+        - name: beeswarm.board.honey.column2
+          size: 35
+          key: honey
+    - location: alltimehoneytop
+      title: beeswarm.board.honey.title
+      sortKey: honey
       columns:
         - name: beeswarm.board.player
           size: 35

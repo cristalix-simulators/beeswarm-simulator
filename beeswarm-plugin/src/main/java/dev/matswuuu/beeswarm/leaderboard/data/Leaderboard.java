@@ -15,9 +15,11 @@ import java.util.List;
 public class Leaderboard {
 
     Board board;
+    String sortKey;
     String[] keys;
 
-    public Leaderboard(Location location, String title, List<LeaderboardColumn> columns) {
+    public Leaderboard(Location location, String title,
+                       String sortKey, List<LeaderboardColumn> columns) {
         var builder = Wada.get().getBoardModule().boardBuilder()
                 .location(location)
                 .title(title);
@@ -29,6 +31,7 @@ public class Leaderboard {
         }
 
         this.board = builder.build();
+        this.sortKey = sortKey;
         this.keys = keys.toArray(new String[0]);
     }
 
