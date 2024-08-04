@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.entity.mob.publicmob;
 
 import dev.matswuuu.beeswarm.entity.AbstractArmorStandEntity;
-import dev.matswuuu.beeswarm.entity.AbstractEntity;
 import dev.matswuuu.beeswarm.entity.Location;
 import dev.xdark.clientapi.item.ItemStack;
 import lombok.AccessLevel;

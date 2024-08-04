@@ -30,39 +30,39 @@ public class SprinklerExecutorTask implements Runnable {
         this.active = sprinklerManager.getActive();
         this.fieldService = fieldService;
 
-        for (var v : itemService.getItems(Sprinkler.class))
-            rateMap.put(v.getRate(), v);
+//        for (var v : itemService.getItems(Sprinkler.class))
+//            rateMap.put(v.getRate(), v);
     }
 
     @Override
     public void run() {
-        for (var e : rateMap.entrySet()) {
-            var k = e.getKey();
-            var v = e.getValue();
-
-            if (tick % k == 0) execute(v);
-        }
-
-        tick++;
-        if (tick == rateMap.lastKey()) tick = 1;
+//        for (var e : rateMap.entrySet()) {
+//            var k = e.getKey();
+//            var v = e.getValue();
+//
+//            if (tick % k == 0) execute(v);
+//        }
+//
+//        tick++;
+//        if (tick == rateMap.lastKey()) tick = 1;
     }
 
     private void execute(Sprinkler sprinkler) {
-        if (!active.containsKey(sprinkler)) return;
-
-        for (var list : active.get(sprinkler).values()) {
-            for (var sprinklerData : list) {
-                var radius = sprinkler.getRadius();
-                var mid = sprinklerData.block().getLocation().getBlock();
-                var loc1 = mid.getRelative(radius, -1, radius).getLocation();
-                var loc2 = mid.getRelative(-radius, -1, -radius).getLocation();
-
-                for (var l : Utils.getVolume(loc1, loc2)) {
-                    var fb = fieldService.getFlowerBlock(l.getBlock());
-                    if (fb != null) fb.increase();
-                }
-            }
-        }
+//        if (!active.containsKey(sprinkler)) return;
+//
+//        for (var list : active.get(sprinkler).values()) {
+//            for (var sprinklerData : list) {
+//                var radius = sprinkler.getRadius();
+//                var mid = sprinklerData.block().getLocation().getBlock();
+//                var loc1 = mid.getRelative(radius, -1, radius).getLocation();
+//                var loc2 = mid.getRelative(-radius, -1, -radius).getLocation();
+//
+//                for (var l : Utils.getVolume(loc1, loc2)) {
+//                    var fb = fieldService.getFlowerBlock(l.getBlock());
+//                    if (fb != null) fb.increase();
+//                }
+//            }
+//        }
     }
 
 }

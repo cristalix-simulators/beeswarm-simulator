@@ -1,12 +1,7 @@
 package dev.matswuuu.beeswarm.hud.bind.overlay.hotbar;
 
-import dev.matswuuu.beeswarm.hud.bind.BindElement;
 import dev.matswuuu.beeswarm.hud.bind.overlay.OverlayBindElement;
-import lombok.AccessLevel;
-import lombok.Getter;
-import lombok.experimental.FieldDefaults;
 import lombok.val;
-import ru.cristalix.enginex.element.CarvedRectangle;
 import ru.cristalix.enginex.element.Image;
 import ru.cristalix.enginex.element.Text;
 import ru.cristalix.enginex.util.Relative;

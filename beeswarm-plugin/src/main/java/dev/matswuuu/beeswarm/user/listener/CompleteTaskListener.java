@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.user.listener;
 
-import dev.matswuuu.beeswarm.badge.BadgeService;
-import dev.matswuuu.beeswarm.bear.BearQuest;
+import dev.matswuuu.beeswarm.badge.BadgeManager;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.quest.BearQuestService;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
@@ -17,7 +16,7 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class CompleteTaskListener implements Listener {
 
-    BadgeService badgeService;
+    BadgeManager badgeManager;
     BearQuestService bearQuestService;
 
     @GenericEventHandler
@@ -26,7 +25,7 @@ public class CompleteTaskListener implements Listener {
         var requirement = event.getRequirement();
         var map = event.getMap();
 
-        badgeService.completeBadges(user, requirement, map);
+        badgeManager.completeBadges(user, requirement, map);
         bearQuestService.completeQuests(user, requirement, map);
     }
 

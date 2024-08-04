@@ -5,7 +5,6 @@ import dev.matswuuu.sprukkit.library.scheduler.Scheduler;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.Bukkit;
-import org.bukkit.scheduler.BukkitRunnable;
 import org.springframework.stereotype.Component;
 
 @Scheduler(period = 20)

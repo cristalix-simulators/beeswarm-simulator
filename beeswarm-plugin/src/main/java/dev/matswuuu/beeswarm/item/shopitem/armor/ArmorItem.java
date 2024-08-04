@@ -2,7 +2,6 @@ package dev.matswuuu.beeswarm.item.shopitem.armor;
 
 import dev.matswuuu.beeswarm.item.PassiveAbility;
 import dev.matswuuu.beeswarm.item.shopitem.AbstractShopItem;
-import dev.matswuuu.beeswarm.user.data.Stats;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;

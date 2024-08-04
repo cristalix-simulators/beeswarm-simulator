@@ -1,26 +1,36 @@
 package dev.matswuuu.beeswarm.hive.bee.ability;
 
-import dev.matswuuu.beeswarm.effect.Effect;
+import dev.matswuuu.beeswarm.effect.StackableEffect;
 import dev.matswuuu.beeswarm.user.data.Stats;
 import lombok.AccessLevel;
 import lombok.Getter;
+import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 
 import java.util.Map;
-import java.util.UUID;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
-public abstract class AbstractBoostAbility extends AbstractAbility implements Effect {
+public abstract class AbstractBoostAbility extends AbstractAbility implements StackableEffect {
 
     Map<Stats, Double> buffs;
-    int max;
+    int maxAmount;
 
     protected AbstractBoostAbility(String name, String localizedName, String description,
-                                   AbilityType type, double duration, int max, Map<Stats, Double> buffs) {
+                                   AbilityType type, double duration, int maxAmount, Map<Stats, Double> buffs) {
         super(name, localizedName, description, type, duration);
         this.buffs = buffs;
-        this.max = max;
+        this.maxAmount = maxAmount;
+    }
+
+    @Override
+    public String getEffectId() {
+        return name;
+    }
+
+    @Override
+    public String getTexture() {
+        return name;
     }
 
 }

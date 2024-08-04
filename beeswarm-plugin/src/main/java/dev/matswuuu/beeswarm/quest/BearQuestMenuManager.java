@@ -2,17 +2,12 @@ package dev.matswuuu.beeswarm.quest;
 
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.item.ItemService;
-import dev.matswuuu.beeswarm.quest.data.QuestState;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.beeswarm.utils.Utils;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
-import ru.cristalix.core.i18n.I18n;
-
-import java.util.Map;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -24,8 +19,8 @@ public class BearQuestMenuManager {
 //    EnemyMobManager enemyMobManager;
 
     private String getLocalizationKey(String key) {
-        var item = itemService.getItem(key);
-        if (item != null) key = item.getLocalizedName();
+//        var item = itemService.getItem(key);
+//        if (item != null) key = item.getLocalizedName();
 
         var field = fieldService.getField(key);
         if (field != null) key = field.getLocalizedName();

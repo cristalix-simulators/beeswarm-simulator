@@ -6,7 +6,6 @@ import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerEvent;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
-import org.bukkit.event.HandlerList;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)

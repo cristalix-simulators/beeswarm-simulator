@@ -5,7 +5,6 @@ import dev.matswuuu.beeswarm.utils.UserUtil;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
-import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
 import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;

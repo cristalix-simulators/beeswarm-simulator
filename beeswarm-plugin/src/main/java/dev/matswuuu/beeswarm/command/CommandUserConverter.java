@@ -1,13 +1,10 @@
 package dev.matswuuu.beeswarm.command;
 
-import com.destroystokyo.paper.console.TerminalConsoleCommandSender;
 import dev.matswuuu.beeswarm.user.data.User;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
-import org.jetbrains.annotations.NotNull;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.core.convert.converter.Converter;
 import org.springframework.core.convert.support.DefaultConversionService;
 import org.springframework.stereotype.Component;
 

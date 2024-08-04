@@ -1,7 +1,5 @@
 package dev.matswuuu.beeswarm.mob.enemymob.ant;
 
-import dev.matswuuu.beeswarm.mob.enemymob.EnemyMob;
-
 
 public class Ant  {
 

@@ -1,10 +1,5 @@
 package dev.matswuuu.beeswarm.hive.bee.ability;
 
-import com.fasterxml.jackson.core.StreamReadFeature;
-import com.fasterxml.jackson.databind.DeserializationFeature;
-import com.fasterxml.jackson.databind.MapperFeature;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import dev.matswuuu.beeswarm.event.user.token.TokenSpawnEvent;
 import dev.matswuuu.beeswarm.hive.bee.Bee;
@@ -19,7 +14,6 @@ import lombok.experimental.FieldDefaults;
 import org.bukkit.Location;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import ru.cristalix.core.GlobalSerializers;
 
 import java.util.Map;
 import java.util.Random;
@@ -58,7 +52,7 @@ public class AbilityService {
         ModTransferManager.get().send("bss:spawn_bee_token", user,
                 ability.getId(),
                 gameWorldService.getGameWorld(user.getPlayer().getWorld()).getName(),
-                ability.getTexture(),
+                ability.getItemTexture(),
                 bee.getIndex(),
                 location.getX(),
                 location.getY(),

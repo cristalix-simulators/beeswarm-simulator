@@ -15,7 +15,7 @@ import java.util.stream.Collectors;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class BrownBear extends AbstractBear {
 
-    Map<Integer, Pair<String, Integer>> rewards;
+    Map<Integer, Pair<String, Long>> rewards;
     List<BrownBearPattern> patterns;
 
     public BrownBear(String name, String localizedName, Set<BrownBearQuestReward> rewards,

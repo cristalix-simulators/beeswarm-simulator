@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.hive.bee.ability;
 
 import dev.matswuuu.beeswarm.event.entity.EntityDieEvent;
-import dev.matswuuu.beeswarm.event.entity.EntitySpawnEvent;
 import dev.matswuuu.beeswarm.hive.bee.BeeManager;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;

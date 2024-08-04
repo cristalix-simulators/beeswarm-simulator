@@ -21,7 +21,6 @@ import ru.cristalix.core.invoice.TransactionCategory;
 import ru.cristalix.wada.Wada;
 import ru.cristalix.wada.util.Color;
 
-import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;

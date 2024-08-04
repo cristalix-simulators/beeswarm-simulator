@@ -4,6 +4,7 @@ import dev.matswuuu.beeswarm.bear.BearService;
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.hive.bee.BeeService;
+import dev.matswuuu.beeswarm.item.ItemName;
 import dev.matswuuu.beeswarm.quest.BearQuestService;
 import dev.matswuuu.beeswarm.quest.data.BearQuestData;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
@@ -62,11 +63,11 @@ public class BrownBearManager {
         var questsCompleted = quests.getCompletedQuestsAmount(bear.getName());
         var rewards = bear.getRewards();
 
-        var itemReward = new HashMap<String, Integer>(){{
-            put("ticket", questsCompleted / 10 + 1);
-            put("royal-jelly", questsCompleted / 5 + 1);
+        var itemReward = new HashMap<String, Long>(){{
+            put(ItemName.TICKET, questsCompleted / 10 + 1L);
+            put(ItemName.ROYAL_JELLY, questsCompleted / 5 + 1L);
         }};
-        if (questsCompleted % 3 == 0) itemReward.put("jellybeans", 1);
+        if (questsCompleted % 3 == 0) itemReward.put(ItemName.JELLYBEANS, 1L);
         var itemPair = rewards.get(questsCompleted);
         if (itemPair != null) itemReward.put(itemPair.getFirst(), itemPair.getSecond());
 

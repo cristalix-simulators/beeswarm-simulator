@@ -3,7 +3,6 @@ package dev.matswuuu.beeswarm.hive.bee.ability.festivegift;
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.item.AbstractItem;
 import dev.matswuuu.beeswarm.item.ItemService;
-import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
@@ -13,7 +12,6 @@ import lombok.experimental.FieldDefaults;
 import net.md_5.bungee.api.chat.BaseComponent;
 import net.md_5.bungee.api.chat.HoverEvent;
 import net.md_5.bungee.api.chat.TranslatableComponent;
-import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -29,7 +27,6 @@ import java.util.HashMap;
 public class PlayerCollectFestiveGiftTokenListener implements Listener {
 
     GamePlayerService gamePlayerService;
-    UserRepository userRepository;
     ItemService itemService;
 
     @GenericEventHandler
@@ -51,17 +48,19 @@ public class PlayerCollectFestiveGiftTokenListener implements Listener {
     }
 
     private BaseComponent giveReward(User user, FestiveGift festiveGift, String i18n) {
+        var userItems = user.getItems();
         var list = new ArrayList<>(festiveGift.getItems().entrySet());
         Collections.shuffle(list);
 
         var map = new HashMap<AbstractItem, Integer>();
         for (int i = 0; i < list.size() / 2; i++) {
             var entry = list.get(i);
-            var item = itemService.getItem(entry.getKey());
+            var itemName = entry.getKey();
+            var item = userItems.getOrDefault(itemName, itemService.deserializeItem(itemName));
             var amount = entry.getValue();
 
             map.put(item, amount);
-            userRepository.changeItemAmount(user, item, amount);
+            item.setAmount(item.getAmount() + amount);
         }
 
         var components = new ArrayList<BaseComponent>();

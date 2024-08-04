@@ -1,7 +1,5 @@
 package dev.matswuuu.beeswarm.item.base.treat;
 
-import com.fasterxml.jackson.annotation.JsonCreator;
-import com.fasterxml.jackson.annotation.JsonProperty;
 import dev.matswuuu.beeswarm.item.AbstractItem;
 import dev.matswuuu.beeswarm.item.InventoryItem;
 import dev.matswuuu.beeswarm.utils.Utils;

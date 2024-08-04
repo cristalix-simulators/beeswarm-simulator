@@ -27,7 +27,7 @@ public abstract class PublicToken extends AbstractToken {
 
         entity = (ArmorStand) location.getWorld().spawnEntity(location, EntityType.ARMOR_STAND);
         entity.setVisible(false);
-        entity.setHelmet(texture);
+        entity.setHelmet(itemTexture);
         entity.setGravity(false);
     }
 

@@ -6,7 +6,6 @@ import dev.matswuuu.beeswarm.item.base.treat.Treat;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.Utils;
-import dev.matswuuu.sprukkit.bootstarter.initializer.PropertiesReader;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -17,7 +16,6 @@ import org.springframework.stereotype.Service;
 
 import java.util.Objects;
 import java.util.TreeMap;
-import java.util.stream.Collectors;
 
 @Service
 @Slf4j

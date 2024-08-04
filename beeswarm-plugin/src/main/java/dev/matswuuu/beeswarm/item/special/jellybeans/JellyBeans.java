@@ -12,14 +12,14 @@ import java.util.Set;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class JellyBeans extends AbstractItem implements UsableItem {
 
-    int amount;
+    long beansAmount;
     Set<Bean> beans;
     Bean sharingBonusBean;
 
-    public JellyBeans(String name, int amount,
+    public JellyBeans(String name, int beansAmount,
                       Set<Bean> beans, Bean sharingBonusBean) {
         super(name);
-        this.amount = amount;
+        this.beansAmount = beansAmount;
         this.beans = beans;
         this.sharingBonusBean = sharingBonusBean;
     }

@@ -46,16 +46,16 @@ public class ItemSingleShopManager implements Listener {
 
         var user = event.getGamePlayer();
 
-        var name = shop.getItemName();
-        var item = itemService.getItem(name);
-        var nbt = new NBTTagCompound();
-        nbt.setString("beeswarm", name);
-
-        var itemStack = Utils.getTexturedItemStack(name);
-        var itemMeta = itemStack.getItemMeta();
-        itemMeta.setDisplayName(item.getLocalizedName());
-        itemStack.setItemMeta(itemMeta);
-        itemStack.addItemFlags(ItemFlag.values());
+//        var name = shop.getItemName();
+//        var item = itemService.getItem(name);
+//        var nbt = new NBTTagCompound();
+//        nbt.setString("beeswarm", name);
+//
+//        var itemStack = Utils.getTexturedItemStack(name);
+//        var itemMeta = itemStack.getItemMeta();
+//        itemMeta.setDisplayName(item.getLocalizedName());
+//        itemStack.setItemMeta(itemMeta);
+//        itemStack.addItemFlags(ItemFlag.values());
 
 //        new AdvancedModTransfer()
 //                .writeString(shop.getName())
@@ -83,47 +83,47 @@ public class ItemSingleShopManager implements Listener {
     public void onUserBuySingleItem(UserBuySingleItemEvent event) {
         if (!(event.getShop() instanceof ItemSingleShop shop)) return;
 
-        var user = event.getGamePlayer();
-        var amount = event.getAmount();
-        var honeyCost = shop.getHoneyCost() * amount;
-        var itemCost = shop.getItemCost();
-        var item = itemService.getItem(shop.getItemName());
-        var limit = shop.getLimit();
-        var userHoney = user.getHoney();
-        var userItems = user.getItems();
-        var userLimitedItemsPurchased = user.getLimitedItemsPurchased();
-
-        var itemName = item.getName();
-        if (userLimitedItemsPurchased.containsKey(itemName) &&
-                (userLimitedItemsPurchased.get(itemName) == limit)) {
-            MessageUtil.sendMessage(user, "beeswarm.shop.limit");
-            return;
-        }
-
-        if (userHoney < honeyCost) {
-            MessageUtil.sendMessage(user, "beeswarm.shop.notenoughhoney");
-            return;
-        }
-
-        for (var entry : itemCost.entrySet()) {
-            var i = itemService.getItem(entry.getKey());
-
-            if (!userItems.containsKey(i) || (userItems.get(i) < entry.getValue() * amount)) {
-                MessageUtil.sendMessage(user, "beeswarm.singleshop.notenoughitems");
-                return;
-            }
-        }
-
-        MessageUtil.sendMessage(user, "beeswarm.singleshop.success");
-
-        if (limit != -1)
-            user.getLimitedItemsPurchased().merge(itemName, 1, Integer::sum);
-
-        user.setHoney(userHoney - honeyCost);
-        for (var e : itemCost.entrySet())
-            userRepository.changeItemAmount(user, e.getKey(), e.getValue() * amount);
-
-        userRepository.changeItemAmount(user, item, amount);
+//        var user = event.getGamePlayer();
+//        var amount = event.getAmount();
+//        var honeyCost = shop.getHoneyCost() * amount;
+//        var itemCost = shop.getItemCost();
+//        var item = itemService.getItem(shop.getItemName());
+//        var limit = shop.getLimit();
+//        var userHoney = user.getHoney();
+//        var userItems = user.getItems();
+//        var userLimitedItemsPurchased = user.getLimitedItemsPurchased();
+//
+//        var itemName = item.getName();
+//        if (userLimitedItemsPurchased.containsKey(itemName) &&
+//                (userLimitedItemsPurchased.get(itemName) == limit)) {
+//            MessageUtil.sendMessage(user, "beeswarm.shop.limit");
+//            return;
+//        }
+//
+//        if (userHoney < honeyCost) {
+//            MessageUtil.sendMessage(user, "beeswarm.shop.notenoughhoney");
+//            return;
+//        }
+//
+//        for (var entry : itemCost.entrySet()) {
+//            var i = itemService.getItem(entry.getKey());
+//
+//            if (!userItems.containsKey(i) || (userItems.get(i) < entry.getValue() * amount)) {
+//                MessageUtil.sendMessage(user, "beeswarm.singleshop.notenoughitems");
+//                return;
+//            }
+//        }
+//
+//        MessageUtil.sendMessage(user, "beeswarm.singleshop.success");
+//
+//        if (limit != -1)
+//            user.getLimitedItemsPurchased().merge(itemName, 1, Integer::sum);
+//
+//        user.setHoney(userHoney - honeyCost);
+//        for (var e : itemCost.entrySet())
+//            userRepository.changeItemAmount(user, e.getKey(), e.getValue() * amount);
+//
+//        userRepository.changeItemAmount(user, item, amount);
     }
 
     public ItemSingleShop deserialize(JsonElement json, Type type,

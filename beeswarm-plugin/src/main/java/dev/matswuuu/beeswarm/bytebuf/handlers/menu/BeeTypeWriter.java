@@ -3,7 +3,6 @@ package dev.matswuuu.beeswarm.bytebuf.handlers.menu;
 import dev.matswuuu.beeswarm.hive.bee.BeeType;
 import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.context.ByteBufWriteContext;
-import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.handler.ByteBufHandler;
 import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.handler.ByteBufWriter;
 import org.springframework.stereotype.Component;
 

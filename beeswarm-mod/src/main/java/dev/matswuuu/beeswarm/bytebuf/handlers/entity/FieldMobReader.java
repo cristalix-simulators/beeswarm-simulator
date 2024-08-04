@@ -6,7 +6,6 @@ import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.context.ByteBufReadContext;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.handler.ByteBufReader;
 import lombok.val;
-import ru.cristalix.enginex.Enginex;
 
 public class FieldMobReader implements ByteBufReader<FieldMob> {
 

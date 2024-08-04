@@ -2,7 +2,6 @@ package dev.matswuuu.beeswarm.item.special.jellybeans;
 
 import dev.matswuuu.beeswarm.event.user.item.usable.UserActivateUsableItemEvent;
 import dev.matswuuu.beeswarm.event.user.stats.effect.UserEffectStartEvent;
-import dev.matswuuu.beeswarm.event.user.token.TokenSpawnEvent;
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.token.TokenService;
@@ -13,7 +12,6 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import org.bukkit.Bukkit;
-import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -44,7 +42,7 @@ public class JellyBeansManager implements Listener {
 
         var field = fieldService.getField(user);
 
-        var amount = item.getAmount();
+        var amount = item.getBeansAmount();
         var beans = new ArrayList<>(item.getBeans());
         Collections.shuffle(beans);
 
@@ -65,10 +63,10 @@ public class JellyBeansManager implements Listener {
         var ownerPlayer = Bukkit.getPlayer(ownerUuid);
         if (ownerPlayer.isOnline() && !ownerPlayer.equals(player)) {
             var ownerUser = UserUtil.getUser(ownerUuid);
-            new UserEffectStartEvent(ownerUser, new BeanEffect(bonusBean, null)).callEvent();
+            new UserEffectStartEvent<>(ownerUser, new BeanEffect(bonusBean, null)).callEvent();
         }
 
-        new UserEffectStartEvent(user, token).callEvent();
+        new UserEffectStartEvent<>(user, token).callEvent();
     }
 
 }

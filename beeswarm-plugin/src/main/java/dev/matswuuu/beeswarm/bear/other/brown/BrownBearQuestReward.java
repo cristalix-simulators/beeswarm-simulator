@@ -10,6 +10,6 @@ public class BrownBearQuestReward {
 
     int questNumber;
     String item;
-    int amount;
+    long amount;
 
 }

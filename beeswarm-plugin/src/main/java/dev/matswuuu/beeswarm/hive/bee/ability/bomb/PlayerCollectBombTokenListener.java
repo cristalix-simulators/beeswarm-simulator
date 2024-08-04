@@ -13,7 +13,6 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.Location;
-import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -54,7 +53,7 @@ public class PlayerCollectBombTokenListener implements Listener {
                 userService.collectPollen(user, fb, collected);
         }
 
-        new UserEffectStartEvent(user, token).callEvent();
+        new UserEffectStartEvent<>(user, token).callEvent();
     }
 
 }

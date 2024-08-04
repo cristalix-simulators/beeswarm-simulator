@@ -14,7 +14,6 @@ import lombok.experimental.FieldDefaults;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
-import java.util.ArrayList;
 import java.util.Map;
 
 @Repository
@@ -24,16 +23,60 @@ public class UserRepository {
 
     ItemService itemService;
 
+    public AbstractItem changeItemAmount(User user, AbstractItem item, long amount) {
+        if (amount == 0) return item;
+
+        var itemName = item.getName();
+        var items = user.getItems();
+        var contained = items.containsKey(itemName);
+
+        var itemAmount = item.getAmount() + amount;
+        item.setAmount(itemAmount);
+
+        if (itemAmount <= 0) items.remove(itemName);
+        else items.put(itemName, item);
+
+        if (item instanceof InventoryItem) {
+            if (itemAmount <= 0)
+                ModTransferManager.get().send("bss:remove_item", user, item.getName());
+            else if (!contained)
+                ModTransferManager.get().send("bss:add_item", user,
+                        item.getName(),
+                        item.getLocalizedName(),
+                        item.getInventoryLocalizedName(),
+                        item.getDescription(),
+                        item.getCharacteristics(),
+                        item.getClass().getSimpleName(),
+                        item instanceof UsableItem,
+                        item instanceof RepeatableUsableItem,
+                        itemAmount
+                );
+            else
+                ModTransferManager.get().send("bss:update_item", user, item.getName(), itemAmount);
+        }
+
+        return item;
+    }
+
+    public AbstractItem changeItemAmount(User user, String itemName, long amount) {
+        return changeItemAmount(user, itemService.getItem(user, itemName), amount);
+    }
+
+    public void changeItemAmount(User user, Map<String, Long> items) {
+        for (var e : items.entrySet())
+            changeItemAmount(user, itemService.getItem(user, e.getKey()), e.getValue());
+    }
+
     public void changeHoneyAmount(User user, double amount) {
-        if (user != null) user.setHoney(user.getHoney() + amount);
+        user.setHoney(user.getHoney() + amount);
     }
 
     public void changePollenAmount(User user, double amount) {
-        if (user != null) user.setPollen(user.getPollen() + amount);
+        user.setPollen(user.getPollen() + amount);
     }
 
     public void changeStats(User user, Stats stat, double percent) {
-        if (user != null) user.getStats().merge(stat, percent, Double::sum);
+        user.getStats().merge(stat, percent, Double::sum);
     }
 
     public void changeStats(User user, Map<Stats, Double> stats, double multiplier) {
@@ -42,44 +85,6 @@ public class UserRepository {
         var userStats = user.getStats();
         for (var e : stats.entrySet())
             userStats.merge(e.getKey(), e.getValue() * multiplier, Double::sum);
-    }
-
-    public void changeItemAmount(User user, AbstractItem item, long amount) {
-        var items = user.getItems();
-        var contained = items.containsKey(item);
-
-        items.merge(item, amount, Long::sum);
-        var itemAmount = items.get(item);
-        if (itemAmount <= 0) items.remove(item);
-
-        if (!(item instanceof InventoryItem) || user.getPlayer() == null) return;
-
-        if (itemAmount <= 0)
-            ModTransferManager.get().send("bss:remove_item", user, item.getName());
-        else if (!contained)
-            ModTransferManager.get().send("bss:add_item", user,
-                    itemService.getIndex(item),
-                    item.getName(),
-                    item.getLocalizedName(),
-                    item.getInventoryLocalizedName(),
-                    item.getDescription(),
-                    item.getCharacteristics(),
-                    item.getClass().getSimpleName(),
-                    item instanceof UsableItem,
-                    item instanceof RepeatableUsableItem,
-                    items.get(item)
-            );
-        else
-            ModTransferManager.get().send("bss:update_item", user, itemAmount);
-    }
-
-    public void changeItemAmount(User user, String itemName, int amount) {
-        changeItemAmount(user, itemService.getItem(itemName), amount);
-    }
-
-    public void changeItemAmount(User user, Map<String, Integer> map) {
-        for (var e : map.entrySet())
-            changeItemAmount(user, itemService.getItem(e.getKey()), e.getValue());
     }
 
     public void damage(User user, double damage) {

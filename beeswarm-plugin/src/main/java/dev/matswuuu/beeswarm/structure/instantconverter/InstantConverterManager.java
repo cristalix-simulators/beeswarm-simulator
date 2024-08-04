@@ -2,8 +2,10 @@ package dev.matswuuu.beeswarm.structure.instantconverter;
 
 import dev.matswuuu.beeswarm.event.user.item.ItemAmountChangeEvent;
 import dev.matswuuu.beeswarm.event.user.structure.UserPressStructureEvent;
+import dev.matswuuu.beeswarm.item.ItemName;
 import dev.matswuuu.beeswarm.item.ItemService;
 import dev.matswuuu.beeswarm.structure.StructureService;
+import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
@@ -25,7 +27,7 @@ public class InstantConverterManager implements Listener {
 
     GameWorldService gameWorldService;
     StructureService structureService;
-    ItemService itemService;
+    UserRepository userRepository;
 
     @PostConstruct
     public void init() {
@@ -42,15 +44,14 @@ public class InstantConverterManager implements Listener {
     public void onUserPressStructure(UserPressStructureEvent<InstantConverter> event) {
         var user = event.getGamePlayer();
         var items = user.getItems();
-        var ticket = itemService.getItem("ticket");
 
-        if (!items.containsKey(ticket)) {
+        if (!items.containsKey(ItemName.TICKET)) {
             MessageUtil.sendMessage(user, "beeswarm.instantconverter.notenoughttickets");
             event.setCancelled(true);
             return;
         }
 
-        if (convert(user)) new ItemAmountChangeEvent<>(user, ticket, -1).callEvent();
+        if (convert(user)) userRepository.changeItemAmount(user, ItemName.TICKET, -1);
     }
 
     public boolean convert(User user) {

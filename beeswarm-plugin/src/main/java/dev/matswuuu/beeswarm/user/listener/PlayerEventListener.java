@@ -70,7 +70,7 @@ public class PlayerEventListener implements Listener {
 
     @EventHandler
     public void onPlayerPressBlock(PlayerInteractEvent event) {
-        event.setCancelled(true);
+        event.setCancelled(event.getPlayer().getGameMode() != GameMode.CREATIVE);
     }
 
     @EventHandler

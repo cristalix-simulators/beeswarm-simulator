@@ -11,9 +11,9 @@ import lombok.experimental.FieldDefaults;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class CertainEgg extends AbstractItem implements InventoryItem {
 
-    BeeType beeType;
+    String beeType;
 
-    public CertainEgg(String name, String description, BeeType beeType) {
+    public CertainEgg(String name, String description, String beeType) {
         super(name);
         this.localizedName = "beeswarm.item.certain-egg.localized-name";
         this.inventoryLocalizedName = "beeswarm.item.certain-egg.inventory-localized-name";

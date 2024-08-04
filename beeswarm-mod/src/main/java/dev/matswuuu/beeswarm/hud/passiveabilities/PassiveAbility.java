@@ -6,7 +6,6 @@ import lombok.*;
 import lombok.experimental.FieldDefaults;
 import ru.cristalix.enginex.element.CarvedRectangle;
 import ru.cristalix.enginex.element.ItemRender;
-import ru.cristalix.enginex.renderer.TooltipData;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;

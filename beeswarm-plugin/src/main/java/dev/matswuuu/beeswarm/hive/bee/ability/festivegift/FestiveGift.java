@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.hive.bee.ability.festivegift;
 
 import dev.matswuuu.beeswarm.hive.bee.ability.AbstractAbility;
-import dev.matswuuu.beeswarm.hive.bee.ability.AbstractBoostAbility;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;

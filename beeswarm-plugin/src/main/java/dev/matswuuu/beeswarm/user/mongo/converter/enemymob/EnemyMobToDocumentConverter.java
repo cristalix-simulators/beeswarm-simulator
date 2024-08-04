@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.user.mongo.converter.enemymob;
 
-import dev.matswuuu.beeswarm.hive.bee.Bee;
 import dev.matswuuu.beeswarm.mob.enemymob.EnemyMob;
 import org.bson.Document;
 import org.jetbrains.annotations.NotNull;

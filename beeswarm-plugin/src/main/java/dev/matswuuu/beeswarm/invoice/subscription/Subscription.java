@@ -4,7 +4,6 @@ import dev.matswuuu.beeswarm.item.PassiveAbility;
 import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.utils.Utils;
 import lombok.AccessLevel;
-import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.inventory.ItemStack;

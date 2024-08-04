@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.item.shopitem;
 
 import dev.matswuuu.beeswarm.event.user.item.shopitem.UserEquipShopItemEvent;
-import dev.matswuuu.beeswarm.item.shopitem.armor.ArmorItem;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;

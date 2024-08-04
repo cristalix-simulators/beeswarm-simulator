@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.item.craftable.usable.repeatable;
 
 import dev.matswuuu.beeswarm.item.AbstractItem;
-import dev.matswuuu.beeswarm.item.ItemService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.command.annotations.validation.Sender;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerQuitEvent;
@@ -11,7 +10,6 @@ import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -28,7 +26,6 @@ public class RepeatableUsableItemManager implements Listener {
 
     Map<UUID, AbstractItem> active = new HashMap<>();
     SchedulerService schedulerService;
-    ItemService itemService;
 
     @PostConstruct
     public void init() {
@@ -36,10 +33,10 @@ public class RepeatableUsableItemManager implements Listener {
     }
 
     @MessageHandler("bss:repeatable_item")
-    public void switchRepeatable(@Sender Player player, String itemName) {
-        var uuid = player.getUniqueId();
+    public void switchRepeatable(@Sender User user, String itemName) {
+        var uuid = user.getId();
         if (active.containsKey(uuid)) active.remove(uuid);
-        else active.put(uuid, itemService.getItem(itemName));
+        else active.put(uuid, user.getItems().get(itemName));
     }
 
     @EventHandler

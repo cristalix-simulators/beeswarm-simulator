@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.entity.amulet;
 
 import dev.matswuuu.beeswarm.entity.AbstractArmorStandEntity;
-import dev.matswuuu.beeswarm.entity.AbstractEntity;
 import dev.xdark.clientapi.item.ItemStack;
 
 public class Amulet extends AbstractArmorStandEntity<Amulet> {

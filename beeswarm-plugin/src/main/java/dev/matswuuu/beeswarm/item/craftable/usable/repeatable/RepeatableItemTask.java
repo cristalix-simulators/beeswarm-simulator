@@ -10,7 +10,6 @@ import lombok.experimental.FieldDefaults;
 import org.bukkit.Bukkit;
 import org.springframework.stereotype.Component;
 
-import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
@@ -31,7 +30,7 @@ public class RepeatableItemTask implements Runnable {
             var player = Bukkit.getPlayer(entry.getKey());
             User user = player.getBungeePlayer();
 
-            if (!user.getItems().containsKey(item)) {
+            if (!user.getItems().containsKey(item.getName())) {
                 iterator.remove();
                 return;
             }

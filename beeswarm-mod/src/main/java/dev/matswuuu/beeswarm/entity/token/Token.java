@@ -4,18 +4,11 @@ import dev.matswuuu.beeswarm.entity.AbstractEntity;
 import dev.matswuuu.beeswarm.entity.Location;
 import dev.matswuuu.beeswarm.entity.Moving;
 import dev.matswuuu.beeswarm.event.entity.EntityDieEvent;
-import dev.xdark.clientapi.entity.Entity;
-import dev.xdark.clientapi.entity.EntityArmorStand;
 import dev.xdark.clientapi.entity.EntityItem;
 import dev.xdark.clientapi.entity.EntityProvider;
-import dev.xdark.clientapi.inventory.EntityEquipmentSlot;
-import dev.xdark.clientapi.item.Item;
 import dev.xdark.clientapi.item.ItemStack;
-import dev.xdark.clientapi.math.Rotations;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
-import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.util.math.V3;
 
 import java.util.UUID;
 

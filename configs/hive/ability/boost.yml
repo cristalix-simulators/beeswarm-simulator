@@ -8,7 +8,7 @@ hive:
         description: beeswarm.bee.ability.whiteboost.description
         type: POLLEN
         duration: 15
-        max: 10
+        maxAmount: 10
         buffs:
           WHITE_POLLEN: 0.2
       redBoost:
@@ -18,7 +18,7 @@ hive:
         description: beeswarm.bee.ability.redboost.description
         type: POLLEN
         duration: 15
-        max: 10
+        maxAmount: 10
         buffs:
           RED_POLLEN: 0.2
       blueBoost:
@@ -28,7 +28,7 @@ hive:
         description: beeswarm.bee.ability.blueboost.description
         type: POLLEN
         duration: 15
-        max: 10
+        maxAmount: 10
         buffs:
           BLUE_POLLEN: 0.2
       haste:
@@ -38,7 +38,7 @@ hive:
         description: beeswarm.bee.ability.haste.description
         type: POLLEN
         duration: 20
-        max: 10
+        maxAmount: 10
         buffs:
           MOVE_SPEED: 1
       babyLove:
@@ -48,7 +48,7 @@ hive:
         description: beeswarm.bee.ability.babylove.description
         type: POLLEN
         duration: 30
-        max: 1
+        maxAmount: 1
         buffs:
           POLLEN: 1
       focus:
@@ -58,7 +58,7 @@ hive:
         description: beeswarm.bee.ability.focus.description
         type: OTHER
         duration: 20
-        max: 10
+        maxAmount: 10
         buffs:
           CRITICAL_CHANCE: 0.03
       rage:
@@ -68,7 +68,7 @@ hive:
         description: beeswarm.bee.ability.rage.description
         type: ATTACK
         duration: 45
-        max: 3
+        maxAmount: 3
         buffs:
           BEE_ATTACK: 0.2
       melody:
@@ -78,7 +78,7 @@ hive:
         description: beeswarm.bee.ability.melody.description
         type: ATTACK
         duration: 30
-        max: 1
+        maxAmount: 1
         buffs:
           CRITICAL_POWER: 1
       inspire:
@@ -88,7 +88,7 @@ hive:
         description: beeswarm.bee.ability.inspire.description
         type: POLLEN
         duration: 5
-        max: 50
+        maxAmount: 50
         buffs:
           POLLEN: 1
       bearMorph:
@@ -98,7 +98,7 @@ hive:
         description: beeswarm.bee.ability.bearmorph.description
         type: POLLEN
         duration: 30
-        max: 1
+        maxAmount: 1
         buffs:
           POLLEN: 1
           BEE_POLLEN: 1

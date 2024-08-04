@@ -6,7 +6,6 @@ import dev.xdark.clientapi.item.ItemStack;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
-import ru.cristalix.enginex.Enginex;
 
 import java.util.UUID;
 

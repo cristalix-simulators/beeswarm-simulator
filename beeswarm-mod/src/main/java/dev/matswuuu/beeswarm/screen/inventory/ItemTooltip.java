@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.screen.inventory;
 
-import dev.matswuuu.beeswarm.item.InventoryItem;
 import dev.xdark.clientapi.event.render.ItemTooltipRender;
 import dev.xdark.clientapi.event.render.TooltipRender;
 import dev.xdark.clientapi.opengl.GlStateManager;
@@ -13,7 +12,6 @@ import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.event.tick.PostRenderEvent;
 import ru.cristalix.enginex.event.tick.PreRenderEvent;
 import ru.cristalix.enginex.gl.GLUtils;
-import ru.cristalix.enginex.renderer.CustomTooltip;
 import ru.cristalix.enginex.renderer.contexts.PostOverlay;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Palette;

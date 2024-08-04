@@ -1,11 +1,8 @@
 package dev.matswuuu.beeswarm.mob.enemymob.areamob.event.rogueviciousbee;
 
-import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.mob.enemymob.areamob.event.EventMob;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
-import dev.matswuuu.sprukkit.library.util.boundingbox.AxisAlignedBB;
 import lombok.experimental.SuperBuilder;
-import lombok.extern.jackson.Jacksonized;
 import org.bukkit.Bukkit;
 
 import java.util.UUID;

@@ -3,10 +3,8 @@ package dev.matswuuu.beeswarm.structure.booster;
 import dev.matswuuu.beeswarm.event.user.structure.UserPressStructureEvent;
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.FieldService;
-import dev.matswuuu.beeswarm.item.craftable.usable.fieldboost.FieldBoostItem;
 import dev.matswuuu.beeswarm.item.craftable.usable.fieldboost.FieldEffectManager;
 import dev.matswuuu.beeswarm.structure.StructureService;
-import dev.matswuuu.beeswarm.utils.ObjectUtils;
 import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import jakarta.annotation.PostConstruct;
@@ -17,9 +15,6 @@ import org.bukkit.Location;
 import org.bukkit.event.Listener;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
-
-import java.util.List;
-import java.util.Map;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -45,14 +40,14 @@ public class PlayerPressBoosterListener implements Listener {
 
     @GenericEventHandler
     public void onUserPressStructure(UserPressStructureEvent<Booster> event) {
-        var user = event.getGamePlayer();
-        var structure = event.getStructure();
-        var boosterColor = structure.getColor();
-        var amount = ObjectUtils.countNotNull(user.getBees());
-
-        var field = fieldService.getRandomField(boosterColor, amount);
-        var boost = new FieldBoostItem("", Map.of(), "booster-" + boosterColor, 60 * 15, 1, 1);
-        fieldEffectManager.execute(user, List.of(field), boost);
+//        var user = event.getGamePlayer();
+//        var structure = event.getStructure();
+//        var boosterColor = structure.getColor();
+//        var amount = ObjectUtils.countNotNull(user.getBees());
+//
+//        var field = fieldService.getRandomField(boosterColor, amount);
+//        var boost = new FieldBoostItem("", Map.of(), "booster-" + boosterColor, 60 * 15, 1, 1);
+//        fieldEffectManager.execute(user, List.of(field), boost);
     }
 
 }

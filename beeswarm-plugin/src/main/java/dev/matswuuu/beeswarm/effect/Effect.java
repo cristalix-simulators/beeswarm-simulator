@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.effect;
 
+import dev.matswuuu.beeswarm.effect.container.EffectContainer;
 import dev.matswuuu.beeswarm.user.data.Stats;
 
 import java.util.Map;
@@ -8,10 +9,21 @@ public interface Effect {
 
     String getEffectId();
 
+    String getTexture();
+
     Map<Stats, Double> getBuffs();
 
     double getDuration();
 
-    int getMax();
+    default EffectContainer getContainer() {
+        var container = EffectContainer.builder()
+                .effectId(getEffectId())
+                .texture(getTexture())
+                .buffs(getBuffs())
+                .duration(getDuration())
+                .build();
+        container.resetTime();
+        return container;
+    }
 
 }

@@ -8,7 +8,9 @@ import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.library.util.I18n;
 import lombok.AccessLevel;
 import lombok.Getter;
+import lombok.Setter;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 
 import java.util.Map;
 
@@ -18,7 +20,6 @@ public class BuffItem extends AbstractItem implements UsableItem, Effect {
 
     Map<Stats, Double> buffs;
     double duration;
-    int max = 1;
 
     public BuffItem(String name, Map<Stats, Double> buffs, double duration) {
         super(name);
@@ -33,5 +34,12 @@ public class BuffItem extends AbstractItem implements UsableItem, Effect {
     public String getEffectId() {
         return name;
     }
+
+    @Override
+    public String getTexture() {
+        return name;
+    }
+
+
 
 }

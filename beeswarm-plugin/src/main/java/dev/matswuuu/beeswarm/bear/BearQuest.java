@@ -17,7 +17,7 @@ public class BearQuest {
     String during;
     String completion;
     long honeyReward;
-    Map<String, Integer> itemReward;
+    Map<String, Long> itemReward;
     Map<QuestRequirement, Map<String, Long>> requirements;
 
 }

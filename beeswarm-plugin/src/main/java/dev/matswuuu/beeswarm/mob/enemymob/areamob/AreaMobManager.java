@@ -108,9 +108,7 @@ public class AreaMobManager implements Listener {
             var min = i.getMin();
             var max = i.getMax();
             var amount = min >= max ? max : random.nextInt(min, max);
-            var item = itemService.getItem(i.getItemName());
-
-            userRepository.changeItemAmount(user, item, amount);
+            var item = userRepository.changeItemAmount(user, i.getItemName(), amount);
             components.add(new TranslatableComponent(
                     I18n.of(item.getLocalizedName(), I18n.of("beeswarm.util.amount", amount))));
         }

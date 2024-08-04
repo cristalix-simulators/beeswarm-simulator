@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.particle.field;
 
+import com.google.common.collect.HashBasedTable;
 import dev.matswuuu.beeswarm.event.world.WorldChangeEvent;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
@@ -13,8 +14,6 @@ import gg.cristalix.particle.system.texture.RandomTexture;
 import gg.cristalix.particle.system.values.RandomDoubleValue;
 import gg.cristalix.particle.system.values.StableDoubleValue;
 import gg.cristalix.particle.system.values.StableIntValue;
-import gg.cristalix.particle.system.zone.CircleParticleZone;
-import gg.cristalix.particle.system.zone.CubeParticleZone;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
@@ -27,7 +26,7 @@ import java.util.Map;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class FieldBoostManager implements Manager {
 
-    Map<String, Map<String, ParticleSystem>> active = new HashMap<>();
+    Map<String, Map<String, FieldParticle>> active = new HashMap<>();
     ParticleData particle = ParticleData.builder()
             .size(new StableDoubleValue(0.1))
             .velocityY(new StableDoubleValue(0.005))
@@ -56,12 +55,12 @@ public class FieldBoostManager implements Manager {
             val to = event.getTo();
 
             if (active.containsKey(from))
-                for (val particleSystem : active.get(from).values())
-                    particleSystem.setEnabled(false);
+                for (val fieldParticle : active.get(from).values())
+                    fieldParticle.getParticleSystem().setEnabled(false);
 
             if (active.containsKey(to))
-                for (val particleSystem : active.get(to).values())
-                    particleSystem.setEnabled(true);
+                for (val fieldParticle : active.get(to).values())
+                    fieldParticle.getParticleSystem().setEnabled(true);
         });
     }
 
@@ -86,13 +85,19 @@ public class FieldBoostManager implements Manager {
         WorldContext.add(particleSystem);
 
         val map = active.compute(world, (k, v) -> v == null ? new HashMap<>() : v);
-        remove(fieldName);
-        map.put(fieldName, particleSystem);
+        if (map.containsKey(fieldName)) map.get(fieldName).increaseAmount();
+        else map.put(fieldName, new FieldParticle(particleSystem));
     }
 
     private void remove(String fieldName) {
-        for (val v : active.values())
-            if (v.containsKey(fieldName)) WorldContext.remove(v.remove(fieldName));
+        for (val map : active.values()) {
+            if (map.containsKey(fieldName)) {
+                val fieldParticle = map.get(fieldName);
+                fieldParticle.decreaseAmount();
+                if (fieldParticle.getAmount() == 0)
+                    WorldContext.remove(fieldParticle.getParticleSystem());
+            }
+        }
     }
 
 }

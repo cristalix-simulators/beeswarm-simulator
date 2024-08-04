@@ -3,7 +3,6 @@ package dev.matswuuu.beeswarm.hive.bee;
 import dev.matswuuu.beeswarm.user.data.Stats;
 import lombok.AccessLevel;
 import lombok.Getter;
-import lombok.ToString;
 import lombok.experimental.FieldDefaults;
 
 import java.util.ArrayList;

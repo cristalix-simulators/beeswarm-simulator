@@ -15,13 +15,12 @@ public class InventoryItemReader implements ByteBufReader<InventoryItem> {
     @Override
     public InventoryItem read(ByteBufReadContext context, AdvancedByteBuf source) {
         return new InventoryItem(
-                source.readInt(),
                 source.readString(),
                 source.readString(),
                 source.readString(),
                 source.readString(),
                 source.readStringList(),
-                InventoryItem.Type.getType(source.readString()),
+                source.readString(),
                 source.readBoolean(),
                 source.readBoolean(),
                 source.readLong()

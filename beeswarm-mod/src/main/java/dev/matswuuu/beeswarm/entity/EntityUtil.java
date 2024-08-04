@@ -3,7 +3,6 @@ package dev.matswuuu.beeswarm.entity;
 import dev.xdark.clientapi.entity.Entity;
 import dev.xdark.clientapi.math.AxisAlignedBB;
 import lombok.experimental.UtilityClass;
-import lombok.val;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.util.math.V3;
 

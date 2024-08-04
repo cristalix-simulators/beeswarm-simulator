@@ -3,6 +3,9 @@ package dev.matswuuu.beeswarm.badge;
 import dev.matswuuu.beeswarm.badge.data.Badge;
 import dev.matswuuu.beeswarm.badge.data.BadgeData;
 import dev.matswuuu.beeswarm.badge.data.BadgeType;
+import dev.matswuuu.beeswarm.event.user.stats.UserStatsChangeEvent;
+import dev.matswuuu.beeswarm.item.ItemName;
+import dev.matswuuu.beeswarm.item.ItemService;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 import dev.matswuuu.beeswarm.quest.data.QuestState;
 import dev.matswuuu.beeswarm.user.UserRepository;
@@ -23,8 +26,9 @@ import java.util.Map;
 @Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class BadgeService {
+public class BadgeManager {
 
+    ItemService itemService;
     UserRepository userRepository;
     List<Badge> badges;
 
@@ -77,10 +81,10 @@ public class BadgeService {
         var buff = badge.getBuff();
         var buffValues = badge.getBuffValues();
 
-        if (ordinal > 0) userRepository.changeStats(user, buff, -buffValues.get(ordinal - 1));
+        if (ordinal > 0) new UserStatsChangeEvent(user, buff, -buffValues.get(ordinal - 1), - 1).callEvent();
 
-        userRepository.changeStats(user, buff, buffValues.get(ordinal));
-        userRepository.changeItemAmount(user, "ticket", type.getTickets());
+        new UserStatsChangeEvent(user, buff, buffValues.get(ordinal), 1).callEvent();
+        userRepository.changeItemAmount(user, ItemName.TICKET, type.getTickets());
     }
 
     public void completeBadges(User user, QuestRequirement requirement, Map<String, Long> map) {

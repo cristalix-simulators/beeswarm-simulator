@@ -5,7 +5,6 @@ import dev.matswuuu.beeswarm.item.ItemService;
 import dev.matswuuu.beeswarm.item.craftable.CraftableItem;
 import dev.matswuuu.beeswarm.structure.StructureService;
 import dev.matswuuu.beeswarm.user.UserRepository;
-import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import jakarta.annotation.PostConstruct;
@@ -36,7 +35,7 @@ public class BlenderManager {
         var location = gameWorldService.getUniquePointLocation("blender");
         structureService.createStructure(new Blender(location));
 
-        craftableItems = itemService.getItems(CraftableItem.class);
+//        craftableItems = itemService.getItems(CraftableItem.class);
 
 //        AdvancedModTransfer.registerUserChannel("bss:request_blender", this::load);
 //        AdvancedModTransfer.registerUserChannel("bss:urequest_blender", this::update);

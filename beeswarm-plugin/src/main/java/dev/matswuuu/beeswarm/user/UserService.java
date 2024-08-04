@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.user;
 
+import dev.matswuuu.beeswarm.effect.container.FieldEffectContainer;
 import dev.matswuuu.beeswarm.event.user.pollen.UserCollectPollenEvent;
 import dev.matswuuu.beeswarm.event.user.guide.PlayerStartNextGuideStageEvent;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
@@ -90,9 +91,10 @@ public class UserService {
             return;
         }
 
-        var fieldBoostPercent = field.getActiveBoosts().get(user.getId());
-        var percent = fieldBoostPercent == null ? 1 :
-                fieldBoostPercent.values().stream().mapToDouble(Double::doubleValue).sum() + 1;
+        var percent = 1 + user.getEffects().entrySet(FieldEffectContainer.class).stream()
+                .filter(c -> ((FieldEffectContainer) c.getValue()).getField().equals(field.getName()))
+                .mapToDouble(c -> ((FieldEffectContainer) c.getValue()).getFieldBuffs().get(Stats.POLLEN))
+                .sum();
 
         var pollen = (long) ((collected + fb.getValue()) * stats.get(Stats.POLLEN) * stats.get(colorPollen) * percent);
         var userPollen = user.getPollen();

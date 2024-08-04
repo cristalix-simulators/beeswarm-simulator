@@ -59,7 +59,8 @@ public class ItemManager implements Manager {
         val sortedItems = itemMap.values().stream()
                 .filter(i -> types.contains(i.getType()))
                 .collect(Collectors.toList());
-        val comparator = Comparator.comparing(o -> ((InventoryItem) o).getIndex());
+        val comparator = Comparator.comparing(o -> ((InventoryItem) o).getClassName())
+                .thenComparing(o -> ((InventoryItem) o).getName());
         sortedItems.sort(comparator);
 
         return sortedItems;

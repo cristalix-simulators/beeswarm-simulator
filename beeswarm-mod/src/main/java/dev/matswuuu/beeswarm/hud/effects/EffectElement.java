@@ -7,25 +7,21 @@ import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.val;
-import org.lwjgl.input.Mouse;
-import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.Image;
 import ru.cristalix.enginex.element.Text;
-import ru.cristalix.enginex.event.tick.PostRenderEvent;
-import ru.cristalix.enginex.event.tick.PreTickEvent;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 
-@Setter
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class EffectElement extends OutlinedTemporalCarved {
 
     String texture;
+    Text text;
 
     @NonFinal
-    Text text;
+    int amount;
 
     public EffectElement(String texture, int amount, long start, long end) {
         super(2);
@@ -49,6 +45,7 @@ public class EffectElement extends OutlinedTemporalCarved {
     }
 
     public EffectElement setAmount(int amount) {
+        this.amount = amount;
         if (amount > 1) text.setValue(String.valueOf(amount));
         return this;
     }

@@ -20,7 +20,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.lang.reflect.Type;
-import java.util.List;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -71,24 +70,24 @@ public class MoonAmuletSingleShopManager implements Listener {
     @EventHandler
     public void onUserBuySingleItem(UserBuySingleItemEvent event) {
         if (!(event.getShop() instanceof MoonAmuletSingleShop shop)) return;
-
-        var user = event.getGamePlayer();
-        var itemCost = shop.getItemCost();
-        var userItems = user.getItems();
-
-        for (var entry : itemCost.entrySet()) {
-            var item = itemService.getItem(entry.getKey());
-
-            if (!userItems.containsKey(item) || (userItems.get(item) < entry.getValue())) {
-                MessageUtil.sendMessage(user, "beeswarm.singleshop.notenoughitems");
-                return;
-            }
-        }
-
-        for (var e : itemCost.entrySet())
-            userRepository.changeItemAmount(user, e.getKey(), e.getValue());
-
-        amuletService.createAmulet(shop.getAmulet(), user);
+//
+//        var user = event.getGamePlayer();
+//        var itemCost = shop.getItemCost();
+//        var userItems = user.getItems();
+//
+//        for (var entry : itemCost.entrySet()) {
+//            var item = itemService.getItem(entry.getKey());
+//
+//            if (!userItems.containsKey(item) || (userItems.get(item) < entry.getValue())) {
+//                MessageUtil.sendMessage(user, "beeswarm.singleshop.notenoughitems");
+//                return;
+//            }
+//        }
+//
+//        for (var e : itemCost.entrySet())
+//            userRepository.changeItemAmount(user, e.getKey(), e.getValue());
+//
+//        amuletService.createAmulet(shop.getAmulet(), user);
     }
 
     public MoonAmuletSingleShop deserialize(JsonElement json, Type type,

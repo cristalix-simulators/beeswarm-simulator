@@ -1,30 +1,15 @@
 package dev.matswuuu.beeswarm.element;
 
 import dev.xdark.clientapi.opengl.GlStateManager;
-import dev.xdark.clientapi.opengl.RenderHelper;
 import lombok.*;
 import lombok.experimental.Accessors;
 import lombok.experimental.FieldDefaults;
-import org.lwjgl.input.Mouse;
-import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.animation.Animation;
-import ru.cristalix.enginex.animation.EasingFunc;
 import ru.cristalix.enginex.element.CarvedRectangle;
-import ru.cristalix.enginex.element.Mask;
-import ru.cristalix.enginex.element.ProgressBar;
-import ru.cristalix.enginex.event.element.ProgressBarTimerTickEvent;
-import ru.cristalix.enginex.event.tick.PostRenderEvent;
-import ru.cristalix.enginex.event.tick.PreRenderEvent;
 import ru.cristalix.enginex.renderer.CarvedRectangleRender;
 import ru.cristalix.enginex.renderer.SimpleDrawer;
 import ru.cristalix.enginex.util.color.Color;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.MathUtil;
-import ru.cristalix.enginex.util.math.V3;
-
-import java.time.Instant;
-
-import static java.awt.SystemColor.text;
 
 @Accessors(chain = true)
 @Setter

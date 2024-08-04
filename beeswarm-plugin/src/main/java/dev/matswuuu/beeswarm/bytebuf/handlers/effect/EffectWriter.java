@@ -1,20 +1,20 @@
 package dev.matswuuu.beeswarm.bytebuf.handlers.effect;
 
-import dev.matswuuu.beeswarm.effect.EffectContainer;
-import dev.matswuuu.beeswarm.item.craftable.usable.fieldboost.FieldEffectContainer;
+import dev.matswuuu.beeswarm.effect.Effect;
+import dev.matswuuu.beeswarm.effect.container.EffectContainer;
 import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.context.ByteBufWriteContext;
 import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.handler.ByteBufWriter;
 import org.springframework.stereotype.Component;
 
 @Component
-public class FieldEffectContainerWriter implements ByteBufWriter<FieldEffectContainer> {
+public class EffectWriter implements ByteBufWriter<EffectContainer> {
 
     @Override
-    public void write(ByteBufWriteContext context, FieldEffectContainer source,
+    public void write(ByteBufWriteContext context, EffectContainer source,
                       AdvancedByteBuf byteBuf) {
-        byteBuf.writeMap(source.getTextures())
-                .writeInt(source.getAmount())
+        byteBuf.writeString(source.getTexture())
+                .writeInt(1)
                 .writeLong(source.getStart())
                 .writeLong(source.getEnd());
     }

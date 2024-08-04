@@ -11,13 +11,12 @@ import java.util.List;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class InventoryItem {
 
-    int index;
     String name;
     String localizedName;
     String inventoryLocalizedName;
     String description;
     List<String> characteristics;
-    Type type;
+    String className;
     boolean usable;
     boolean repeatable;
     ItemTooltip tooltip;
@@ -27,21 +26,23 @@ public class InventoryItem {
     @NonFinal
     boolean enabled;
 
-    public InventoryItem(int index, String name, String localizedName,
-                         String inventoryLocalizedName, String description,
-                         List<String> characteristics, Type type, boolean usable,
-                         boolean repeatable, long amount) {
-        this.index = index;
+    public InventoryItem(String name, String localizedName, String inventoryLocalizedName,
+                         String description, List<String> characteristics, String className,
+                         boolean usable, boolean repeatable, long amount) {
         this.name = name;
         this.localizedName = localizedName;
         this.inventoryLocalizedName = inventoryLocalizedName;
         this.description = description;
         this.characteristics = characteristics;
-        this.type = type;
+        this.className = className;
         this.usable = usable;
         this.repeatable = repeatable;
         this.amount = amount;
         this.tooltip = new ItemTooltip(inventoryLocalizedName, characteristics, description);
+    }
+
+    public Type getType() {
+        return Type.getType(className);
     }
 
     public enum Type {
@@ -50,10 +51,10 @@ public class InventoryItem {
         EGG,
         JELLY;
 
-        public static Type getType(String string) {
+        public static Type getType(String className) {
             Type type;
 
-            switch (string.toLowerCase()) {
+            switch (className.toLowerCase()) {
                 case "treat":
                     type = Type.TREAT;
                     break;

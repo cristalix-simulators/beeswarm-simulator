@@ -1,8 +1,6 @@
 package dev.matswuuu.beeswarm.hud.healthbar;
 
-import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
-import dev.xdark.clientapi.event.render.*;
 import lombok.val;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.ProgressBar;

@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.item.amulet;
 
-import com.google.gson.*;
 import dev.matswuuu.beeswarm.item.AbstractItem;
 import dev.matswuuu.beeswarm.item.PassiveAbility;
 import dev.matswuuu.beeswarm.user.data.Stats;
@@ -11,11 +10,9 @@ import net.minecraft.server.v1_12_R1.NBTTagCompound;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
-import org.springframework.data.mongodb.core.mapping.Field;
 import ru.cristalix.core.i18n.I18n;
 import ru.cristalix.core.item.ItemModifier;
 
-import java.lang.reflect.Type;
 import java.util.*;
 
 //@JsonCache(files = {"moonAmulet", "antAmulet", "kingBeetle", "shellAmulet", "starAmulet"})

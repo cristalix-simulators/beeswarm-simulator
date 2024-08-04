@@ -1,63 +1,48 @@
 package dev.matswuuu.beeswarm.item;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
-import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import dev.matswuuu.beeswarm.utils.IndexedHashMap;
-import dev.matswuuu.beeswarm.utils.JsonUtil;
 import dev.matswuuu.sprukkit.bootstarter.initializer.PropertiesReader;
-import lombok.AccessLevel;
 import lombok.SneakyThrows;
-import lombok.experimental.FieldDefaults;
-import org.apache.commons.lang3.reflect.ConstructorUtils;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 import java.util.*;
-import java.util.stream.Collectors;
 
 @Configuration
 public class ItemConfiguration {
 
     @Bean
-    public IndexedHashMap<String, AbstractItem> itemMap(PropertiesReader propertiesReader) {
-        var json = propertiesReader.getJsonObject();
-        var itemList = new ArrayList<AbstractItem>();
-        initializeItems(itemList, json.get("item").getAsJsonObject());
-
-        var map = new IndexedHashMap<String, AbstractItem>();
-        for (var item : itemList)
-            map.put(item.getName(), item);
-
-        return map;
+    public Map<String, Map.Entry<JsonObject, Class<?>>> itemsJson(PropertiesReader propertiesReader) {
+        JsonObject itemJsonObject = propertiesReader.getJsonElement("item");
+        var jsons = new LinkedHashMap<String, Map.Entry<JsonObject, Class<?>>>();
+        getInnerJsons(jsons, itemJsonObject);
+        return jsons;
     }
 
-    private void initializeItems(List<AbstractItem> list, JsonObject jsonObject) {
+    private void getInnerJsons(Map<String, Map.Entry<JsonObject, Class<?>>> map, JsonObject jsonObject) {
         for (var e : jsonObject.entrySet()) {
             var value = e.getValue();
             if (value.isJsonObject()) {
-                initializeItems(list, value.getAsJsonObject());
+                getInnerJsons(map, value.getAsJsonObject());
             } else {
-                list.addAll(createItems(jsonObject));
+                map.putAll(createItems(jsonObject));
                 break;
             }
         }
     }
 
-    @SuppressWarnings("all")
     @SneakyThrows
-    private List<AbstractItem> createItems(JsonObject jsonObject) {
+    private Map<String, Map.Entry<JsonObject, Class<?>>> createItems(JsonObject jsonObject) {
         var itemClass = Class.forName(jsonObject.get("class").getAsString());
-        var itemList = new ArrayList<AbstractItem>();
+        var map = new HashMap<String, Map.Entry<JsonObject, Class<?>>>();
 
         for (var itemJson : jsonObject.get("list").getAsJsonArray()) {
-            var item = JsonUtil.fromJson(itemClass, itemJson.getAsJsonObject());
-            itemList.add((AbstractItem) item);
+            var obj = itemJson.getAsJsonObject();
+            var name = obj.get("name").getAsString();
+            map.put(name, Map.entry(obj, itemClass));
         }
 
-        return itemList;
+        return map;
     }
 
 }

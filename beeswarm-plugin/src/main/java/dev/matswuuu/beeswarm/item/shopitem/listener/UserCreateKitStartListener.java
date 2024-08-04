@@ -28,7 +28,7 @@ public class UserCreateKitStartListener implements Listener {
     UserRepository userRepository;
 
     @NonFinal
-    Map<AbstractItem, Integer> items;
+    Map<String, Integer> items;
 
     @EventHandler
     public void onGamePlayerCreate(GamePlayerCreateEvent<User> event) {
@@ -36,9 +36,8 @@ public class UserCreateKitStartListener implements Listener {
         var equipment = user.getEquipment();
         var limitedItemsPurchased = user.getLimitedItemsPurchased();
         for (var e : items.entrySet()) {
-            var item = e.getKey();
             var amount = e.getValue();
-            userRepository.changeItemAmount(user, item, amount);
+            var item = userRepository.changeItemAmount(user, e.getKey(), amount);
 
             if (item instanceof AbstractShopItem shopItem) {
                 equipment.put(shopItem.getPart(), shopItem);

@@ -4,7 +4,7 @@ item:
       class: dev.matswuuu.beeswarm.item.special.jellybeans.JellyBeans
       list:
         - name: jellybeans
-          amount: 6
+          beansAmount: 6
           beans:
             - name: red_bean
               buffs:

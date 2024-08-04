@@ -1,12 +1,10 @@
 package dev.matswuuu.beeswarm.event.user.stats.effect;
 
 import dev.matswuuu.beeswarm.effect.Effect;
-import dev.matswuuu.beeswarm.effect.EffectContainer;
+import dev.matswuuu.beeswarm.effect.container.EffectContainer;
 import dev.matswuuu.beeswarm.event.user.stats.UserStatsChangeEvent;
 import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.beeswarm.user.listener.StatsChangeListener;
-import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerEvent;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericField;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -22,11 +20,20 @@ public abstract class UserEffectEvent<T extends EffectContainer> extends UserSta
     public static final HandlerList handlers = new HandlerList();
 
     @GenericField
-    T effectContainer;
+    T effect;
 
-    public UserEffectEvent(User user, int multiplier, T effectContainer) {
-        super(user, effectContainer.getBuffs(), multiplier);
-        this.effectContainer = effectContainer;
+    public UserEffectEvent(User user, Map<Stats, Double> buffs, int multiplier, T effect) {
+        super(user, buffs, multiplier);
+        this.effect = effect;
+    }
+
+    public UserEffectEvent(User user, int multiplier, T effect) {
+        this(user, effect.getBuffs(), multiplier, effect);
+    }
+
+    @SuppressWarnings("unchecked")
+    public UserEffectEvent(User user, int multiplier, Effect effect) {
+        this(user, multiplier, (T) effect.getContainer());
     }
 
     public static HandlerList getHandlerList() {

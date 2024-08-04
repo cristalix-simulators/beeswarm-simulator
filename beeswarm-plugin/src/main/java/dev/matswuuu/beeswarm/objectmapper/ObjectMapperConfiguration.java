@@ -3,12 +3,10 @@ package dev.matswuuu.beeswarm.objectmapper;
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.InjectableValues;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.module.SimpleModule;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.core.ResolvableType;
 
 @Configuration
 public class ObjectMapperConfiguration {

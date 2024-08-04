@@ -6,12 +6,15 @@ import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerQuitEvent;
+import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
 import dev.matswuuu.sprukkit.library.scheduler.Scheduler;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.Statistic;
+import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
@@ -79,6 +82,11 @@ public class UserStatsUpdater implements Runnable, Listener {
                 );
             }
         }
+    }
+
+    @GenericEventHandler
+    public void onGamePlayerQuit(GamePlayerQuitEvent<User> event) {
+        cache.invalidate(event.getPlayer().getUniqueId());
     }
 
     @Value

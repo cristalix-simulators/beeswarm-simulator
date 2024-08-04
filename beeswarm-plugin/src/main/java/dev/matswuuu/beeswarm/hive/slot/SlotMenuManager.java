@@ -22,7 +22,6 @@ import java.util.TreeMap;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class SlotMenuManager {
 
-    ItemService itemService;
     TreeMap<Long, Integer> bondPerLevel;
 
     public void openSlot(User user, int index) {
@@ -53,10 +52,12 @@ public class SlotMenuManager {
 
     @MessageHandler("bss:slot_item_use")
     public void useItem(@Sender User user, AdvancedByteBuf data) {
+        var index = data.readInt();
+        var item = user.getItems().get(data.readString());
+        if (item == null) return;
+
         new PlayerStartNextGuideStageEvent(user.getPlayer(), 1).callEvent();
 
-        var index = data.readInt();
-        var item = itemService.getItem(data.readString());
         var amount = data.readLong();
         new UserUseSlotItemEvent<>(user, item, -amount, index, data).callEvent();
     }

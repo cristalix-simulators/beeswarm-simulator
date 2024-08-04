@@ -1,20 +1,19 @@
 package dev.matswuuu.beeswarm.bytebuf.handlers.effect;
 
-import dev.matswuuu.beeswarm.effect.Effect;
-import dev.matswuuu.beeswarm.effect.EffectContainer;
-import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
+import dev.matswuuu.beeswarm.effect.StackableEffect;
+import dev.matswuuu.beeswarm.effect.container.StackableEffectContainer;
 import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.context.ByteBufWriteContext;
 import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.handler.ByteBufWriter;
 import org.springframework.stereotype.Component;
 
 @Component
-public class EffectContainerWriter implements ByteBufWriter<EffectContainer> {
+public class StackableEffectWriter implements ByteBufWriter<StackableEffectContainer> {
 
     @Override
-    public void write(ByteBufWriteContext context, EffectContainer source,
+    public void write(ByteBufWriteContext context, StackableEffectContainer source,
                       AdvancedByteBuf byteBuf) {
-        byteBuf.writeMap(source.getTextures())
+        byteBuf.writeString(source.getTexture())
                 .writeInt(source.getAmount())
                 .writeLong(source.getStart())
                 .writeLong(source.getEnd());

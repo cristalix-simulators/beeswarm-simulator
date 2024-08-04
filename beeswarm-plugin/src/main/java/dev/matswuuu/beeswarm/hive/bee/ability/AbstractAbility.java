@@ -5,7 +5,6 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 
-import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
 @Getter

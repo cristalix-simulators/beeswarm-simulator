@@ -10,10 +10,6 @@ import lombok.experimental.NonFinal;
 import lombok.val;
 import org.lwjgl.input.Keyboard;
 import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.element.HorizontalLayout;
-import ru.cristalix.enginex.renderer.contexts.Overlay;
-import ru.cristalix.enginex.util.Relative;
-import ru.cristalix.enginex.util.math.V3;
 
 import java.util.Arrays;
 import java.util.Collection;

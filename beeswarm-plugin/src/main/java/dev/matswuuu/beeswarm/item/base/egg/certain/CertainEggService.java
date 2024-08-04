@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.item.base.egg.certain;
 import dev.matswuuu.beeswarm.event.user.invoice.UserDonateEvent;
 import dev.matswuuu.beeswarm.hive.bee.Bee;
 import dev.matswuuu.beeswarm.hive.bee.BeeService;
+import dev.matswuuu.beeswarm.hive.bee.BeeType;
 import dev.matswuuu.beeswarm.item.ItemService;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
@@ -16,21 +17,31 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import ru.cristalix.core.invoice.TransactionCategory;
 
+import java.util.List;
+
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class CertainEggService implements Listener {
 
     UserRepository userRepository;
-    ItemService itemService;
     BeeService beeService;
+    List<BeeType> beeTypes;
+
+    private BeeType getBeeType(CertainEgg egg) {
+        var name = egg.getBeeType();
+        return beeTypes.stream()
+                .filter(type -> type.getName().equals(name))
+                .findFirst()
+                .orElse(null);
+    }
 
     public void hatch(CertainEgg egg, User user, int index) {
-        beeService.createBee(user, egg.getBeeType(), index);
+        beeService.createBee(user, getBeeType(egg), index);
     }
 
     public void transform(CertainEgg egg, User user, int index, Bee bee) {
-        var newBee = beeService.createBee(user, egg.getBeeType(), index);
+        var newBee = beeService.createBee(user, getBeeType(egg), index);
         beeService.increaseBond(newBee, bee.getBond());
     }
 
@@ -40,7 +51,6 @@ public class CertainEggService implements Listener {
 
         var user = event.getGamePlayer();
         var name = event.getName();
-        var egg = itemService.getItem("certain_egg_" + name);
 
         var limitedItemsPurchased = user.getLimitedItemsPurchased();
         if (limitedItemsPurchased.containsKey(name)) {
@@ -49,7 +59,7 @@ public class CertainEggService implements Listener {
         }
 
         limitedItemsPurchased.put(name, 1);
-        userRepository.changeItemAmount(user, egg, 1);
+        userRepository.changeItemAmount(user, "certain_egg_" + name, 1);
     }
 
 }

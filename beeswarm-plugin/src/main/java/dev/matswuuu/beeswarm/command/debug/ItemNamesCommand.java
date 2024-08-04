@@ -1,26 +1,18 @@
 package dev.matswuuu.beeswarm.command.debug;
 
+import com.google.gson.JsonObject;
 import dev.matswuuu.beeswarm.item.AbstractItem;
-import dev.matswuuu.beeswarm.item.ItemService;
 import dev.matswuuu.beeswarm.utils.IndexedHashMap;
 import dev.matswuuu.sprukkit.library.command.annotations.Command;
 import dev.matswuuu.sprukkit.library.command.annotations.CommandHandler;
-import dev.matswuuu.sprukkit.library.command.annotations.completer.Completer;
-import dev.matswuuu.sprukkit.library.command.annotations.validation.PlayerOnline;
-import dev.matswuuu.sprukkit.library.command.annotations.validation.Sender;
-import dev.matswuuu.sprukkit.library.command.tabcompleter.impl.PlayerCompleterHandler;
-import dev.matswuuu.sprukkit.library.scheduler.SchedulerService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
-import org.bukkit.command.CommandSender;
-import org.bukkit.entity.Player;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
-import ru.cristalix.core.permissions.IPermissionService;
 
-import java.util.List;
+import java.util.Map;
 
 @Command(
         aliases = "itemdebug",
@@ -32,12 +24,12 @@ import java.util.List;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class ItemNamesCommand {
 
-    IndexedHashMap<String, AbstractItem> itemMap;
+    Map<String, Map.Entry<JsonObject, Class<?>>> itemsJson;
 
     @CommandHandler
     public void execute() {
-        for (var i : itemMap.valueList())
-            System.out.println("public final String " + i.getName().replace("-", "_").toUpperCase() + " = \"" + i.getName() + "\";");
+        for (var name : itemsJson.keySet())
+            System.out.println("public final String " + name.replace("-", "_").toUpperCase() + " = \"" + name + "\";");
     }
 
 }

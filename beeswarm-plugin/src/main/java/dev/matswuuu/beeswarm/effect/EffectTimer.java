@@ -24,9 +24,8 @@ public class EffectTimer extends BukkitRunnable {
     @Override
     public void run() {
         for (var user : gamePlayerService.getOnlineGamePlayers(User.class)) {
-            for (var containers : Set.copyOf(user.getEffects().values())) {
-                for (var container : containers)
-                    if (container.isEnded()) new UserEffectEndEvent<>(user, container).callEvent();
+            for (var effect : user.getEffects().values()) {
+                if (effect.isEnded()) new UserEffectEndEvent<>(user, effect).callEvent();
             }
         }
     }

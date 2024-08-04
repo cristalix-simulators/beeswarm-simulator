@@ -1,10 +1,7 @@
 package dev.matswuuu.beeswarm.entity;
 
-import dev.matswuuu.beeswarm.hive.bee.Bee;
-import dev.matswuuu.beeswarm.utils.AxisAlignedBBDrawer;
 import dev.xdark.clientapi.entity.Entity;
 import dev.xdark.clientapi.item.ItemStack;
-import dev.xdark.clientapi.math.AxisAlignedBB;
 import lombok.*;
 import lombok.experimental.Accessors;
 import lombok.experimental.FieldDefaults;

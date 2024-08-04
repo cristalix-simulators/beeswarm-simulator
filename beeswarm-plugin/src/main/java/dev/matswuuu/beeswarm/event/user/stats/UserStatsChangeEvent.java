@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.event.user.stats;
 
-import dev.matswuuu.beeswarm.effect.Effect;
 import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerEvent;
@@ -23,6 +22,12 @@ public class UserStatsChangeEvent extends GamePlayerEvent<User> {
     public UserStatsChangeEvent(User user, Map<Stats, Double> stats, int multiplier) {
         super(user);
         this.stats = stats;
+        this.multiplier = multiplier;
+    }
+
+    public UserStatsChangeEvent(User user, Stats stat, double value, int multiplier) {
+        super(user);
+        this.stats = Map.of(stat, value);
         this.multiplier = multiplier;
     }
 

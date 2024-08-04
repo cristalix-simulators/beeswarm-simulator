@@ -21,8 +21,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.lang.reflect.Type;
-import java.util.HashMap;
-import java.util.List;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -44,14 +42,15 @@ public class BasicEggSingleShopManager implements Listener {
 //    }
 
     private long getPrice(User user, BasicEggSingleShop shop) {
-        var eggsAmount = user.getItems().get(shop.getItem());
-        var beesAmount = beeService.countBees(user);
-        var index = (int) (beesAmount - 1);
-        if (eggsAmount != null) index += eggsAmount;
-        var prices = shop.getPrices();
-        var length = prices.length;
-
-        return index >= length ? prices[length - 1] : prices[index];
+//        var eggsAmount = user.getItems().get(shop.getItem());
+//        var beesAmount = beeService.countBees(user);
+//        var index = (int) (beesAmount - 1);
+//        if (eggsAmount != null) index += eggsAmount;
+//        var prices = shop.getPrices();
+//        var length = prices.length;
+//
+//        return index >= length ? prices[length - 1] : prices[index];
+        return 0;
     }
 
     @EventHandler

@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.hud.top;
 
-import dev.xdark.clientapi.event.gui.ScreenDisplay;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;

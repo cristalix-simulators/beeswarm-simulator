@@ -2,14 +2,12 @@ package dev.matswuuu.beeswarm.entity.mob.enemy;
 
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.xdark.clientapi.entity.Entity;
-import dev.xdark.clientapi.event.render.RenderTickPost;
 import lombok.val;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.ProgressBar;
 import ru.cristalix.enginex.event.tick.PreTickEvent;
 import ru.cristalix.enginex.event.tick.PreTransformEvent;
 import ru.cristalix.enginex.util.color.Palette;
-import ru.cristalix.enginex.util.math.V3;
 
 public class HealthBar extends ProgressBar {
 

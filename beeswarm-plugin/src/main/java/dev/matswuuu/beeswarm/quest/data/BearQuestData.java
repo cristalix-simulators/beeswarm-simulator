@@ -18,13 +18,13 @@ public class BearQuestData {
     String during;
     String completion;
     long honeyReward;
-    Map<String, Integer> itemReward;
+    Map<String, Long> itemReward;
     Map<QuestRequirement, Map<String, Long>> requirements;
     Map<QuestRequirement, Map<String, Long>> completedRequirements = new HashMap<>();
     QuestState state;
 
     public BearQuestData(String name, String localizedName, String start, String during,
-                         String completion, long honeyReward, Map<String, Integer> itemReward,
+                         String completion, long honeyReward, Map<String, Long> itemReward,
                          Map<QuestRequirement, Map<String, Long>> requirements) {
         this.name = name;
         this.localizedName = localizedName;

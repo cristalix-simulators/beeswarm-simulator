@@ -2,7 +2,6 @@ package dev.matswuuu.beeswarm.token;
 
 import dev.matswuuu.beeswarm.utils.Utils;
 import lombok.AccessLevel;
-import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
@@ -23,7 +22,7 @@ public abstract class AbstractToken {
     UUID id = UUID.randomUUID();
     long expireAfter;
     String name;
-    ItemStack texture;
+    ItemStack itemTexture;
 
     @NonFinal
     long timeCreated = System.currentTimeMillis();
@@ -32,7 +31,7 @@ public abstract class AbstractToken {
 
     protected AbstractToken(String name, long expireAfter, TimeUnit unit) {
         this.name = name;
-        this.texture = Utils.getTexturedItemStack(name);
+        this.itemTexture = Utils.getTexturedItemStack(name);
         this.expireAfter = unit.toMillis(expireAfter);
     }
 

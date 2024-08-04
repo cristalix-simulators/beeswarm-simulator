@@ -18,14 +18,14 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class BadgeMenuManager {
 
-    BadgeService badgeService;
+    BadgeManager badgeManager;
     List<Badge> badges;
 
     public void sendBadges(User user) {
         var sortedBadges = new ArrayList<>(user.getBadges().values());
         var comparator = Comparator.comparing(o -> {
             var badgeData = (BadgeData) o;
-            return badges.indexOf((badgeService.getBadge(badgeData)));
+            return badges.indexOf((badgeManager.getBadge(badgeData)));
         });
         sortedBadges.sort(comparator);
 

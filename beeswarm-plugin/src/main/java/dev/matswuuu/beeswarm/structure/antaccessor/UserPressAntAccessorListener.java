@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.structure.antaccessor;
 
 import dev.matswuuu.beeswarm.event.user.structure.UserPressStructureEvent;
+import dev.matswuuu.beeswarm.item.ItemName;
 import dev.matswuuu.beeswarm.item.ItemService;
 import dev.matswuuu.beeswarm.structure.StructureService;
 import dev.matswuuu.beeswarm.user.UserRepository;
@@ -22,7 +23,6 @@ public class UserPressAntAccessorListener {
     GameWorldService gameWorldService;
     UserRepository userRepository;
     StructureService structureService;
-    ItemService itemService;
     AntChallengeManager antChallengeManager;
 
     @PostConstruct
@@ -35,15 +35,14 @@ public class UserPressAntAccessorListener {
     public void onUserPressStructure(UserPressStructureEvent<AntAccessor> event) {
         var user = event.getGamePlayer();
         var items = user.getItems();
-        var antPass = itemService.getItem("ant_pass");
 
-        if (!items.containsKey(antPass)) {
+        if (!items.containsKey(ItemName.ANT_PASS)) {
             MessageUtil.sendMessage(user, "beeswarm.antchallenge.notenoughpasses");
             event.setCancelled(true);
             return;
         }
 
-        userRepository.changeItemAmount(user, antPass, -1);
+        userRepository.changeItemAmount(user, ItemName.ANT_PASS, -1);
         antChallengeManager.start(user);
     }
 
