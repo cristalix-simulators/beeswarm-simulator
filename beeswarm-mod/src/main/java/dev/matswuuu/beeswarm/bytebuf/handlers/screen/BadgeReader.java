@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.bytebuf.handlers.menu;
+package dev.matswuuu.beeswarm.bytebuf.handlers.screen;
 
 import dev.matswuuu.beeswarm.screen.badge.Badge;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;

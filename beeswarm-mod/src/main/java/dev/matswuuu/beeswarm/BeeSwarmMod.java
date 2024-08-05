@@ -3,11 +3,7 @@ package dev.matswuuu.beeswarm;
 import dev.matswuuu.beeswarm.bytebuf.handlers.entity.*;
 import dev.matswuuu.beeswarm.bytebuf.handlers.hud.PassiveAbilityReader;
 import dev.matswuuu.beeswarm.bytebuf.handlers.inventory.InventoryItemReader;
-import dev.matswuuu.beeswarm.bytebuf.handlers.menu.AmuletConfirmationScreenReader;
-import dev.matswuuu.beeswarm.bytebuf.handlers.menu.BadgeReader;
-import dev.matswuuu.beeswarm.bytebuf.handlers.menu.QuestReader;
-import dev.matswuuu.beeswarm.bytebuf.handlers.menu.BeeSlotScreenReader;
-import dev.matswuuu.beeswarm.bytebuf.handlers.menu.EmptySlotScreenReader;
+import dev.matswuuu.beeswarm.bytebuf.handlers.screen.*;
 import dev.matswuuu.beeswarm.bytebuf.handlers.slot.HiveSlotReader;
 import dev.matswuuu.beeswarm.entity.EntityManager;
 import dev.matswuuu.beeswarm.entity.amulet.AmuletManager;
@@ -38,7 +34,7 @@ import dev.matswuuu.beeswarm.hud.passiveabilities.PassiveAbilitiesManager;
 import dev.matswuuu.beeswarm.hud.top.TopBarManager;
 import dev.matswuuu.beeswarm.input.mouse.MouseManager;
 import dev.matswuuu.beeswarm.screen.badge.BadgeManager;
-import dev.matswuuu.beeswarm.screen.donate.InvoiceManager;
+import dev.matswuuu.beeswarm.screen.donate.DonateScreenManager;
 import dev.matswuuu.beeswarm.screen.glossary.bee.BeeGlossaryManager;
 import dev.matswuuu.beeswarm.item.ItemManager;
 import dev.matswuuu.beeswarm.screen.inventory.InventoryScreenManager;
@@ -56,7 +52,6 @@ import dev.matswuuu.beeswarm.utils.notification.NotificationManager;
 import dev.matswuuu.sprukkit.mod.AbstractSprukkitMod;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.ByteBufHandlerService;
 import dev.matswuuu.sprukkit.mod.module.ManagerInjector;
-import ru.cristalix.enginex.Enginex;
 
 public class BeeSwarmMod extends AbstractSprukkitMod {
 
@@ -83,7 +78,8 @@ public class BeeSwarmMod extends AbstractSprukkitMod {
                 new QuestReader(),
                 new BeeSlotScreenReader(),
                 new EmptySlotScreenReader(),
-                new HiveSlotReader()
+                new HiveSlotReader(),
+                new DonateScreenReader()
         );
     }
 
@@ -94,7 +90,7 @@ public class BeeSwarmMod extends AbstractSprukkitMod {
                 new WorldManager(),
                 new BadgeManager(),
                 new QuestManager(),
-                new InvoiceManager(),
+                new DonateScreenManager(),
                 new BeeGlossaryManager(),
                 new ItemManager(),
                 new AmuletManager(),
