@@ -20,6 +20,9 @@ public class Leaderboard {
 
     public Leaderboard(Location location, String title,
                        String sortKey, List<LeaderboardColumn> columns) {
+        location.add(0.5, 0.1, 0.5);
+        location.setYaw(location.getYaw() + 180);
+
         var builder = Wada.get().getBoardModule().boardBuilder()
                 .location(location)
                 .title(title);

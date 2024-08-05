@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.effect.container;
 import dev.matswuuu.beeswarm.mob.AbstractMob;
 import dev.matswuuu.beeswarm.mob.enemymob.EnemyMob;
 import dev.matswuuu.beeswarm.user.data.Stats;
+import io.netty.util.SuppressForbidden;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;

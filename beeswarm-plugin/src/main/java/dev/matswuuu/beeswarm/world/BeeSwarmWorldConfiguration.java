@@ -7,6 +7,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -21,7 +22,12 @@ public class BeeSwarmWorldConfiguration  {
 
     @Bean
     public Map<String, BeeSwarmWorld> beeSwarmWorlds() {
-        return worlds.stream().collect(Collectors.toMap(BeeSwarmWorld::getName, w -> w));
+        return worlds.stream().collect(Collectors.toMap(
+                BeeSwarmWorld::getName,
+                w -> w,
+                (_, v) -> v,
+                LinkedHashMap::new)
+        );
     }
 
 }

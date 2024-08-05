@@ -28,7 +28,6 @@ import java.util.Map;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class BadgeManager {
 
-    ItemService itemService;
     UserRepository userRepository;
     List<Badge> badges;
 

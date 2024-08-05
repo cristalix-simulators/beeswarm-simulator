@@ -60,7 +60,6 @@ public class UserStatsUpdater implements Runnable, Listener {
         }
     }
 
-    @SuppressWarnings("ConstantConditions")
     @Override
     public void run() {
         for (var user : gamePlayerService.getOnlineGamePlayers(User.class)) {
@@ -75,7 +74,8 @@ public class UserStatsUpdater implements Runnable, Listener {
             var capacity = user.getCapacity();
             var data = new LastData(pollen, honey, capacity);
 
-            if (!cache.asMap().containsKey(uuid) || !cache.getIfPresent(uuid).equals(data)) {
+            var oldData = cache.getIfPresent(uuid);
+            if (oldData == null || !oldData.equals(data)) {
                 cache.put(uuid, data);
                 ModTransferManager.get().send("bss:update_overlay", user,
                         honey, pollen, capacity

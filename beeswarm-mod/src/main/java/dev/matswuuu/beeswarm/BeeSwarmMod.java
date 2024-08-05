@@ -45,7 +45,7 @@ import dev.matswuuu.beeswarm.screen.inventory.InventoryScreenManager;
 import dev.matswuuu.beeswarm.screen.quest.QuestManager;
 import dev.matswuuu.beeswarm.screen.slot.HiveSlotMenuManager;
 import dev.matswuuu.beeswarm.screen.stats.StatsManager;
-import dev.matswuuu.beeswarm.screen.world.WorldSelectionManager;
+import dev.matswuuu.beeswarm.screen.world.WorldScreenManager;
 import dev.matswuuu.beeswarm.particle.field.FieldBoostManager;
 import dev.matswuuu.beeswarm.particle.sprinkler.SprinklerManager;
 import dev.matswuuu.beeswarm.shop.base.ShopManager;
@@ -56,6 +56,7 @@ import dev.matswuuu.beeswarm.utils.notification.NotificationManager;
 import dev.matswuuu.sprukkit.mod.AbstractSprukkitMod;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.ByteBufHandlerService;
 import dev.matswuuu.sprukkit.mod.module.ManagerInjector;
+import ru.cristalix.enginex.Enginex;
 
 public class BeeSwarmMod extends AbstractSprukkitMod {
 
@@ -105,7 +106,7 @@ public class BeeSwarmMod extends AbstractSprukkitMod {
                 new BlenderManager(),
                 new TopBarManager(),
                 new NotificationManager(),
-                new WorldSelectionManager(),
+                new WorldScreenManager(),
                 new HealthBarManager(),
                 new StatsManager(),
                 new TokenManager(),

@@ -38,13 +38,12 @@ public class ItemCommand {
             parent = ItemCommand.class,
             value = @Command(
                     aliases = "clear",
-                    description = "beeswarm.command.item.clear.description", 
                     permissions = "beeswarm.admin"
             )
     )
     public void clearItem(@Sender CommandSender sender,
-                          @ArgName("target") @Completer(PlayerCompleterHandler.class) @PlayerOnline User target,
-                          @ArgName("item") @Completer(ItemCompleter.class) @NotNullValue String itemName) {
+                          @Completer(PlayerCompleterHandler.class) @PlayerOnline User target,
+                          @Completer(ItemCompleter.class) @NotNullValue String itemName) {
         var targetItems = target.getItems();
         var amount = targetItems.containsKey(itemName) ? targetItems.get(itemName).getAmount() : 0;
         userRepository.changeItemAmount(target, itemName, amount);
@@ -59,7 +58,7 @@ public class ItemCommand {
             )
     )
     public void clearAllItems(@Sender CommandSender sender,
-                              @ArgName("target") @Completer(PlayerCompleterHandler.class) @PlayerOnline User target) {
+                              @Completer(PlayerCompleterHandler.class) @PlayerOnline User target) {
         for (var item : target.getItems().values())
             userRepository.changeItemAmount(target, item, -item.getAmount());
         log.info("{} cleared all {}'s items", sender.getName(), target.getId());
@@ -73,9 +72,9 @@ public class ItemCommand {
             ) 
     )
     public void addItem(@Sender CommandSender sender,
-                        @ArgName("target") @Completer(PlayerCompleterHandler.class) @PlayerOnline User target,
-                        @ArgName("item") @Completer(ItemCompleter.class) @NotNullValue String itemName,
-                        @ArgName("amount") long amount) {
+                        @Completer(PlayerCompleterHandler.class) @PlayerOnline User target,
+                        @Completer(ItemCompleter.class) @NotNullValue String itemName,
+                        long amount) {
         userRepository.changeItemAmount(target, itemName, amount);
     }
 
@@ -87,7 +86,7 @@ public class ItemCommand {
             )
     )
     public void addAllItems(@Sender CommandSender sender,
-                            @ArgName("target") @Completer(PlayerCompleterHandler.class) @PlayerOnline User target,
+                            @Completer(PlayerCompleterHandler.class) @PlayerOnline User target,
                             @DefaultValue long amount) {
         var random = new Random();
         for (var item : itemsJson.keySet())

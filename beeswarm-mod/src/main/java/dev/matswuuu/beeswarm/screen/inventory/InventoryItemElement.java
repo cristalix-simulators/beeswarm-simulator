@@ -44,8 +44,8 @@ public class InventoryItemElement extends CarvedRectangle {
                 .setOriginAndAlign(Relative.TOP)
                 .setInteractive(false);
 
-        setOutlineColor(Palette.GREY_MIDDLE.alpha(0.62));
         setColor(Palette.GREY_DARK.alpha(0.62));
+        setOutlineColor(Palette.GREY_MIDDLE.alpha(0.62));
         setOriginAndAlign(Relative.TOP);
         setPos(new V3(0, 1));
         setSize(new V3(110, 118));

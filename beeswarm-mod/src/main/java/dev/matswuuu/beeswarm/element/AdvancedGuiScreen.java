@@ -20,12 +20,8 @@ public abstract class AdvancedGuiScreen extends GuiScreen {
 
     @Override
     public void keyTyped(Screen screen, char c, int code) {
-        if ((code == 1) || (code == key)) {
-            close();
-        } else {
-            val focusedElement = Enginex.getHoverController().getFocusedElement();
-            if (focusedElement != null) focusedElement.keyPress(code);
-        }
+        if (code == key) close();
+        else super.keyTyped(screen, c, code);
     }
 
     @Override

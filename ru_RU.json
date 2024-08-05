@@ -1,6 +1,5 @@
 {
   "beeswarm.screen.badge.description": "Открыть меню с достижениями",
-  "beeswarm.screen.badge.arg.loaded": "загружен",
 
   "beeswarm.command.create-ability-token.description": "Создает токен пчелы на месте игрока.",
   "beeswarm.command.create-bee.description": "Создать новую пчелу для игрока.",
@@ -9,10 +8,10 @@
   "beeswarm.command.pollen.description": "Установить количество пыльцы у игрока.",
   "beeswarm.command.honey.description": "Установить количество меда у игрока.",
   "beeswarm.command.item.description": "Установить количество определенного предмета у игрока.",
-  "beeswarm.command.hide.description": "Скрыть или показать всех игроков.",
-  "beeswarm.command.stats.description": "Характерестики игрока.",
+  "beeswarm.command.hide.description": "Скрыть/показать всех игроков.",
+  "beeswarm.command.stats.description": "Характеристики игрока.",
   "beeswarm.command.guide.description": "Начать гайд сначала.",
-  "beeswarm.command.place-sprinkler.description": "Начать гайд с начала.",
+  "beeswarm.command.place-sprinkler.description": "Установить разбрызгиватель.",
   "beeswarm.command.thx.description": "Поблагодарить игрооков, запустивших бустеры.",
   "beeswarm.command.world.description": "Телепортироваться на локацию.",
   "beeswarm.command.open-badge-screen.description": "Открыть меню с достижениями.",
@@ -90,14 +89,19 @@
   "beeswarm.hive.stopconvert": "§cКонвертация прекращена.",
 
   "beeswarm.world.start.localizedname": "Начальная локация",
-  "beeswarm.world.gate5.localizedname": "Локация за 5 пчел",
-  "beeswarm.world.gate10.localizedname": "Локация за 10 пчел",
-  "beeswarm.world.gate15.localizedname": "Локация за 15 пчел",
-  "beeswarm.world.gate20.localizedname": "Локация за 20 пчел",
-  "beeswarm.world.gate25.localizedname": "Локация за 25 пчел",
-  "beeswarm.world.gate30.localizedname": "Локация за 30 пчел",
-  "beeswarm.world.gate35.localizedname": "Локация за 35 пчел",
+  "beeswarm.world.gate5.localizedname": "Логово паука",
+  "beeswarm.world.gate10.localizedname": "Старый пень",
+  "beeswarm.world.gate15.localizedname": "Пещера обортня",
+  "beeswarm.world.gate20.localizedname": "Муравейник",
+  "beeswarm.world.gate25.localizedname": "Великая гора",
+  "beeswarm.world.gate30.localizedname": "Зал славы",
+  "beeswarm.world.gate35.localizedname": "Пляж",
   "beeswarm.world.screen.locations": "Локации",
+  "beeswarm.world.screen.description": "Открывайте новые локации с получением пчел",
+  "beeswarm.world.screen.total-locations": "%d из %d",
+  "beeswarm.world.screen.teleport": "Перейти",
+  "beeswarm.world.screen.accessible-for-all": "Доступно всем",
+  "beeswarm.world.screen.accessible-from": "Доступно от %d пчел",
 
   "beeswarm.field.sunflower.localizedname": "Подсолнечное",
   "beeswarm.field.dandelion.localizedname": "Одуванчиковое",
@@ -1176,5 +1180,32 @@
   "beeswarm.quest.brown.localizedname": "Коричневый медведь",
   "beeswarm.quest.brown.start": "Добро пожаловать! Вы готовы к новому заданию? Завершите его! Каждое новое задание становится немного сложнее. Проверьте меню заданий, чтобы узнать, что будет дальше!",
   "beeswarm.quest.brown.during": "Похоже, Вы еще не закончили мое задание. Проверьте меню заданий, затем соберите всю необходимую пыльцу. Возвращайтесь, когда выполните его!",
-  "beeswarm.quest.brown.completion": "Отличная работа, приятель! У меня еще много заданий..."
+  "beeswarm.quest.brown.completion": "Отличная работа, приятель! У меня еще много заданий...",
+
+
+
+  "sprukkit.util.successful": "§aУспешно!",
+
+  "sprukkit.mod.reloaded": "§ai §rМод §a§l%s §rперезагружен!",
+
+  "sprukkit.command.error": "§cПроизошла ошибка при выполнении команды. \n%s",
+  "sprukkit.command.no-permission": "§cНедостаточно прав для использования команды.",
+  "sprukkit.command.help-message": "§e§l§m================================\n§6Справка по доступным командам:\n\n%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a\n§e§l§m================================",
+  "sprukkit.command.help-message-description": "%a - %a\n",
+  "sprukkit.command.parameter": "",
+  "sprukkit.command.command-usage": "%s%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a",
+  "sprukkit.command.required-parameter": " <§c%a§r>",
+  "sprukkit.command.additional-parameter": " {§c%a§r}",
+  "sprukkit.command.no-description": "§oНет описания.",
+  "sprukkit.command.can-not-use": "§cВы не можете использовать данную команду!",
+  "sprukkit.command.not-enough-args": "§cНедостаточно аргументов!",
+  "sprukkit.command.cooldown": "§cПерезарядка. Пожалуйста, подождите.",
+  "sprukkit.command.validator.null": "§cНеверное значение: null.",
+  "sprukkit.command.validator.player-offline": "§cИгрок не найден или не в сети!",
+  "sprukkit.command.default.help.description": "Справка по всем доступным командам.",
+  "sprukkit.command.default.debug.description": "Отладка пакетов.",
+  "sprukkit.command.default.debug.enabled": "Отладка включена.",
+  "sprukkit.command.default.debug.disabled": "Отладка выключена.",
+
+  "sprukkit.test.player": "Игрок"
 }

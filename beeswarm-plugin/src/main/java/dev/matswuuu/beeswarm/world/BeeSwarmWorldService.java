@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.world;
 
 import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.beeswarm.utils.ObjectUtils;
 import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -58,8 +59,9 @@ public class BeeSwarmWorldService implements Listener {
     }
 
     public List<BeeSwarmWorld> getAccessibleWorlds(User user) {
+        var beesAmount = ObjectUtils.countNotNull(user.getBees());
         return beeSwarmWorlds.values().stream()
-                .filter(v -> v.getBeesRequired() <= user.getBees().size())
+                .filter(w -> w.getBeesRequired() <= beesAmount)
                 .toList();
     }
 

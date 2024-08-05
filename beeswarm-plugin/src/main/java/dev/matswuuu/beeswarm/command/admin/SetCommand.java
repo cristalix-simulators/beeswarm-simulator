@@ -28,23 +28,18 @@ import org.springframework.stereotype.Component;
 )
 @Component
 @Slf4j
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class SetCommand {
-
-    UserRepository userRepository;
 
     @SubCommand(
             parent = SetCommand.class,
             value = @Command(
                     aliases = "pollen",
-                    description = "beeswarm.command.pollen.description",
                     permissions = "beeswarm.admin"
             )
     )
     public void setPollen(@Sender CommandSender sender,
-                          @ArgName("target") @Completer(PlayerCompleterHandler.class) @PlayerOnline User user,
-                          @ArgName("amount") @Range(min = 0) long amount) {
+                          @Completer(PlayerCompleterHandler.class) @PlayerOnline User user,
+                          @Range(min = 0) long amount) {
         user.setPollen(amount);
         sender.sendMessage(I18n.SUCCESSFUL);
         log.info("{} set pollen for {}", sender.getName(), user.getId());
@@ -54,13 +49,12 @@ public class SetCommand {
             parent = SetCommand.class,
             value = @Command(
                     aliases = "honey",
-                    description = "beeswarm.command.honey.description",
                     permissions = "beeswarm.admin"
             )
     )
     public void setHoney(@Sender CommandSender sender,
-                         @ArgName("target") @Completer(PlayerCompleterHandler.class) @PlayerOnline User user,
-                         @ArgName("amount") @Range(min = 0) long amount) {
+                         @Completer(PlayerCompleterHandler.class) @PlayerOnline User user,
+                         @Range(min = 0) long amount) {
         user.setHoney(amount);
         sender.sendMessage(I18n.SUCCESSFUL);
         log.info("{} set honey for {}", sender.getName(), user.getId());

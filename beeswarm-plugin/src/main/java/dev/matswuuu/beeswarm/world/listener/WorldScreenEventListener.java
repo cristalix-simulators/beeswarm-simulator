@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.world.listener;
 
 import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.beeswarm.utils.ObjectUtils;
 import dev.matswuuu.beeswarm.utils.UserUtil;
 import dev.matswuuu.beeswarm.world.BeeSwarmWorld;
 import dev.matswuuu.beeswarm.world.BeeSwarmWorldService;
@@ -27,7 +28,8 @@ import java.util.stream.Stream;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class WorldMenuEventListener implements Listener {
+public class WorldScreenEventListener implements Listener {
+
     BeeSwarmWorldService beeSwarmWorldService;
     Map<String, BeeSwarmWorld> gameWorlds;
 
@@ -36,26 +38,33 @@ public class WorldMenuEventListener implements Listener {
         var player = event.getPlayer();
 
         ModTransferManager.get().send("bss:change_world", player, "start");
-        loadWorldMenu(player);
-        beeSwarmWorldService.teleportToSpawn(UserUtil.getUser(player), "start");
+        loadWorlds(player);
+        beeSwarmWorldService.teleportToSpawn(player, "start");
     }
 
-    private void loadWorldMenu(Player player) {
-        var map = gameWorlds.values().stream()
-                .collect(Collectors.toMap(BeeSwarmWorld::getName, BeeSwarmWorld::getLocalizedName));
-        ModTransferManager.get().send("bss:load_worlds_gui", player, map);
-    }
-
-    @MessageHandler("bss:update_worlds")
-    public void updateWorldMenu(@Sender User user) {
-        var amount = user.getBees().stream()
-                .filter(Objects::nonNull)
-                .count();
-
-        var list = gameWorlds.values().stream()
-                .flatMap(w -> Stream.of(w.getName(), amount >= w.getBeesRequired()))
+    private void loadWorlds(Player player) {
+        var total = gameWorlds.size();
+        var names = gameWorlds.keySet();
+        var localizedNames = gameWorlds.values().stream()
+                .map(BeeSwarmWorld::getLocalizedName)
                 .toList();
-        ModTransferManager.get().send("bss:unlock_worlds", user, list);
+        var descriptions = gameWorlds.values().stream()
+                .map(BeeSwarmWorld::getDescription)
+                .toList();
+
+        ModTransferManager.get().send("bss:load-worlds",
+                player, total, names, localizedNames, descriptions);
+    }
+
+    @MessageHandler("bss:update-worlds")
+    public void updateWorldScreen(@Sender User user) {
+        var beesAmount = ObjectUtils.countNotNull(user.getBees());
+        var states = gameWorlds.values().stream()
+                .map(w -> beesAmount < w.getBeesRequired())
+                .toList();
+        var unlocked = states.stream().filter(state -> !state).count();
+
+        ModTransferManager.get().send("bss:open-world-screen", user, unlocked, states);
     }
 
 }

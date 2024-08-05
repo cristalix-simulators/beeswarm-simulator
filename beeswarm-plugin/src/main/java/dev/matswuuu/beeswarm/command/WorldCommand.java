@@ -1,13 +1,16 @@
-package dev.matswuuu.beeswarm.command.other;
+package dev.matswuuu.beeswarm.command;
 
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.world.BeeSwarmWorld;
 import dev.matswuuu.beeswarm.world.BeeSwarmWorldService;
 import dev.matswuuu.sprukkit.library.command.annotations.Command;
 import dev.matswuuu.sprukkit.library.command.annotations.CommandHandler;
+import dev.matswuuu.sprukkit.library.command.annotations.completer.Completer;
+import dev.matswuuu.sprukkit.library.command.annotations.completer.CompleterHandler;
 import dev.matswuuu.sprukkit.library.command.annotations.completer.TabCompleter;
 import dev.matswuuu.sprukkit.library.command.annotations.validation.Sender;
 import dev.matswuuu.sprukkit.library.game.cooldown.annotation.Cooldown;
+import dev.matswuuu.sprukkit.library.util.I18n;
 import lombok.AccessLevel;
 import lombok.Data;
 import lombok.RequiredArgsConstructor;
@@ -31,11 +34,10 @@ public class WorldCommand {
 
     @Cooldown(value = 3, id = "world-teleport")
     @CommandHandler
-    public void execute(@Sender User sender, String worldName) {
-//        if (!beeSwarmWorldService.teleportToSpawn(sender, worldName)) {
-//            sender.getPlayer().sendMessage(
-//                    new TranslatableComponent("beeswarm.command.notenoughbees"));
-//        }
+    public void execute(@Sender User sender,
+                        @Completer(WorldCompleter.class) String worldName) {
+        if (!beeSwarmWorldService.teleportToSpawn(sender, worldName))
+            I18n.sendTranslatableMessage(sender, "beeswarm.command.notenoughbees");
     }
 
     @TabCompleter
@@ -46,7 +48,7 @@ public class WorldCommand {
 
         BeeSwarmWorldService beeSwarmWorldService;
 
-        @CommandHandler
+        @CompleterHandler
         public List<String> complete(@Sender User user) {
             return beeSwarmWorldService.getAccessibleWorlds(user).stream()
                     .map(BeeSwarmWorld::getName)

@@ -28,7 +28,7 @@ public class OpenBadgeScreenCommand {
     @Cooldown(value = 3, id = "badge-screen")
     @CommandHandler
     public void execute(@Sender User sender,
-                        @DefaultValue @ArgName("beeswarm.screen.badge.arg.loaded") boolean loaded) {
+                        @DefaultValue boolean loaded) {
         if (loaded) badgeMenuManager.updateBadges(sender);
         else badgeMenuManager.sendBadges(sender);
     }

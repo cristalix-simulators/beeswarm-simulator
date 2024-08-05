@@ -37,7 +37,7 @@ public class ConfirmationModal extends GuiModal {
 
         textElement = new Text()
                 .setLineHeight(24)
-                .setAutoSkip(404)
+                .setAutoSkip(300)
                 .setScale(1.24)
                 .setSize(new V3(350, 94))
                 .setPos(new V3(0, 24))

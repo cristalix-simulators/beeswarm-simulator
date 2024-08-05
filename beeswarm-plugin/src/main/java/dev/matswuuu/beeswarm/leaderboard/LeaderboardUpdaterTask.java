@@ -28,6 +28,7 @@ import reactor.core.publisher.Flux;
 import ru.cristalix.core.permissions.IPermissionService;
 
 import javax.print.Doc;
+import java.util.Arrays;
 import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Collectors;
@@ -77,13 +78,16 @@ public class LeaderboardUpdaterTask implements Runnable {
                         for (int i = 0; i < keys.length; i++) {
                             var key = keys[i];
                             args[i] = key.equals("player") ?
-                                    context.toDisplayName() : Utils.formatNumber(document.getLong(key));
+                                    context.toDisplayName() : Utils.formatNumber(document.getDouble(key));
                         }
 
-                        board.addContent(args);
+                         board.addContent(args);
                     }
 
+                    board.updateContent();
                     log.info("leaderboard '{}' updated", board.getTitle());
+                }).exceptionally(e -> {
+                    throw new RuntimeException(e);
                 });
             });
         }
