@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.particle.field;
 
-import com.google.common.collect.HashBasedTable;
 import dev.matswuuu.beeswarm.event.world.WorldChangeEvent;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;

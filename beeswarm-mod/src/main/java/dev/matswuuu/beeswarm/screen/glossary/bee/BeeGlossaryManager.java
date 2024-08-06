@@ -1,15 +1,20 @@
 package dev.matswuuu.beeswarm.screen.glossary.bee;
 
-import dev.matswuuu.beeswarm.hud.bind.BindElement;
+import dev.matswuuu.beeswarm.hud.bind.overlay.OverlayBindElement;
 import dev.matswuuu.beeswarm.hud.bind.overlay.bottomright.BottomRightBind;
 import dev.matswuuu.beeswarm.hud.bind.overlay.bottomright.BottomRightBindElement;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import lombok.AccessLevel;
+import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import org.lwjgl.input.Keyboard;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class BeeGlossaryManager implements Manager, BottomRightBind {
+
+    @Getter
+    OverlayBindElement element =
+            new BottomRightBindElement(1, Keyboard.KEY_U, "beeswarm.hud.beeglossary");
 
 //    List<BeeElement> beeElements = new ArrayList<>();
 //    Map<String, BeeAbilityElement> abilityElements = new HashMap<>();
@@ -80,19 +85,14 @@ public class BeeGlossaryManager implements Manager, BottomRightBind {
 //        }
 //    }
 
-    @Override
-    public BindElement getElement() {
-        return new BottomRightBindElement(1, "beeswarm.hud.beeglossary", "U");
-    }
-
-    @Override
-    public int getKey() {
-        return Keyboard.KEY_U;
-    }
 
     @Override
     public void onPress() {
-
     }
+
+//    @Override
+//    public void onKeyBindingChange(int newKey) {
+//        worldScreen.setKey(newKey);
+//    }
 
 }

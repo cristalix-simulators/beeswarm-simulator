@@ -4,7 +4,6 @@ import dev.matswuuu.beeswarm.effect.StackableEffect;
 import dev.matswuuu.beeswarm.user.data.Stats;
 import lombok.AccessLevel;
 import lombok.Getter;
-import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 
 import java.util.Map;

@@ -2,16 +2,16 @@ package dev.matswuuu.beeswarm.hud.bind.overlay.hotbar;
 
 import dev.matswuuu.beeswarm.hud.bind.overlay.OverlayBindElement;
 import lombok.val;
+import org.lwjgl.input.Keyboard;
 import ru.cristalix.enginex.element.Image;
-import ru.cristalix.enginex.element.Text;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 
 public class HotBarBindElement extends OverlayBindElement {
 
-    public HotBarBindElement(int index, String keyName, String imagePath) {
-        super(index);
+    public HotBarBindElement(int index, int key, String description, String imagePath) {
+        super(index, key, description);
         setSize(new V3(52, 52));
         setColor(Palette.BLACK.alpha(0.62));
 
@@ -19,12 +19,16 @@ public class HotBarBindElement extends OverlayBindElement {
                 .setSize(new V3(30, 30))
                 .setOriginAndAlign(Relative.CENTER);
 
-        val text = new Text(keyName)
-                .setSize(new V3(15, 15))
-                .setPos(new V3(-5, -5))
+        keyText.setSize(new V3(16, 16))
+                .setPos(new V3(-4, -4))
                 .setOriginAndAlign(Relative.BOTTOM_RIGHT);
 
-        addChild(image, text);
+        addChild(image);
+    }
+
+    @Override
+    public void setKey(int key) {
+        keyText.setValue(Keyboard.getKeyName(key));
     }
 
 }

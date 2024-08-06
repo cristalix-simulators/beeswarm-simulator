@@ -4,7 +4,7 @@ import dev.matswuuu.beeswarm.event.user.invoice.UserDonateEvent;
 import dev.matswuuu.beeswarm.hive.bee.Bee;
 import dev.matswuuu.beeswarm.hive.bee.BeeService;
 import dev.matswuuu.beeswarm.hive.bee.BeeType;
-import dev.matswuuu.beeswarm.item.ItemService;
+import dev.matswuuu.beeswarm.item.ItemName;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
@@ -47,10 +47,11 @@ public class CertainEggService implements Listener {
 
     @EventHandler
     public void onUserDonate(UserDonateEvent event) {
-        if (event.getCategory() != TransactionCategory.PET) return;
+        var element = event.getElement();
+        if (element.category() != TransactionCategory.PET) return;
 
         var user = event.getGamePlayer();
-        var name = event.getName();
+        var name = element.name();
 
         var limitedItemsPurchased = user.getLimitedItemsPurchased();
         if (limitedItemsPurchased.containsKey(name)) {
@@ -59,7 +60,7 @@ public class CertainEggService implements Listener {
         }
 
         limitedItemsPurchased.put(name, 1);
-        userRepository.changeItemAmount(user, "certain_egg_" + name, 1);
+        userRepository.changeItemAmount(user, "certain-egg-" + name, 1);
     }
 
 }

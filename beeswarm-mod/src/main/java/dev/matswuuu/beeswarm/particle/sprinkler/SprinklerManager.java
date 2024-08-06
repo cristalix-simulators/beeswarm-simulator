@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.particle.sprinkler;
 
 import dev.matswuuu.beeswarm.entity.EntityUtil;
+import dev.matswuuu.beeswarm.hud.bind.overlay.OverlayBindElement;
 import dev.matswuuu.beeswarm.hud.bind.overlay.hotbar.HotBarBind;
 import dev.matswuuu.beeswarm.hud.bind.overlay.hotbar.HotBarBindElement;
 import dev.matswuuu.beeswarm.structure.WorldManager;
@@ -19,6 +20,7 @@ import gg.cristalix.particle.system.values.StableDoubleValue;
 import gg.cristalix.particle.system.values.StableIntValue;
 import gg.cristalix.particle.system.zone.CubeParticleZone;
 import lombok.AccessLevel;
+import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
@@ -33,6 +35,10 @@ import java.util.concurrent.TimeUnit;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class SprinklerManager implements Manager, HotBarBind {
+
+    @Getter
+    OverlayBindElement element =
+            new HotBarBindElement(4, Keyboard.KEY_4, "beeswarm.bind.place-sprinkler", "sprinkler");
 
     Map<UUID, SprinklerData> sprinklers = new HashMap<>();
     WorldManager worldManager;
@@ -112,16 +118,6 @@ public class SprinklerManager implements Manager, HotBarBind {
         val sprinklerData = new SprinklerData(world, rate * 1_000);
         sprinklerData.getLayers().addAll(layers);
         sprinklers.put(uuid, sprinklerData);
-    }
-
-    @Override
-    public HotBarBindElement getElement() {
-        return new HotBarBindElement(4, "4", "sprinkler");
-    }
-
-    @Override
-    public int getKey() {
-        return Keyboard.KEY_4;
     }
 
     @Override

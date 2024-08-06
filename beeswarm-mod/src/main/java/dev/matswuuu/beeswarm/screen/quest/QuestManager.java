@@ -1,9 +1,5 @@
 package dev.matswuuu.beeswarm.screen.quest;
 
-import dev.matswuuu.beeswarm.hud.bind.BindElement;
-import dev.matswuuu.beeswarm.hud.bind.overlay.hotbar.HotBarBind;
-import dev.matswuuu.beeswarm.hud.bind.overlay.hotbar.HotBarBindElement;
-import dev.matswuuu.beeswarm.utils.CommandUtils;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import lombok.AccessLevel;
@@ -16,7 +12,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class QuestManager implements Manager, HotBarBind {
+public class QuestManager implements Manager {
 
     Map<String, Quest> quests = new HashMap<>();
     GridLayout container = new GridLayout(LayoutPriority.HORIZONTAL, 0, 2, 20)
@@ -75,19 +71,19 @@ public class QuestManager implements Manager, HotBarBind {
 //        container.removeChild(quest);
 //    }
 
-    @Override
-    public BindElement getElement() {
-        return new HotBarBindElement(2, "2", "quests");
-    }
-
-    @Override
-    public int getKey() {
-        return screen.getKey();
-    }
-
-    @Override
-    public void onPress() {
-        CommandUtils.sendCommand("quests");
-    }
+//    @Override
+//    public OverlayBindElement getElement() {
+//        return new HotBarBindElement(2, "2", "quests");
+//    }
+//
+//    @Override
+//    public int getKey() {
+//        return screen.getKey();
+//    }
+//
+//    @Override
+//    public void onPress() {
+//        CommandUtils.sendCommand("quests");
+//    }
 
 }

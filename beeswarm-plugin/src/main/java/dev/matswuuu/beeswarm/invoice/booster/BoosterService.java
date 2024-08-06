@@ -38,13 +38,16 @@ public class BoosterService implements Listener {
 
     @EventHandler
     public void onUserDonate(UserDonateEvent event) {
-        if (event.getCategory() != TransactionCategory.BOOSTER) return;
+        var element = event.getElement();
+        if (element.category() != TransactionCategory.BOOSTER) return;
 
         var user = event.getGamePlayer();
-        var boosterData = boosters.get(event.getName());
+        var boosterData = boosters.get(element.name());
 
+        var queue = boosterData.getQueue();
+        var uuid = user.getId();
         for (int i = 0; i < event.getAmount(); i++)
-            boosterData.getQueue().add(user.getId());
+            queue.add(uuid);
     }
 
     @EventHandler

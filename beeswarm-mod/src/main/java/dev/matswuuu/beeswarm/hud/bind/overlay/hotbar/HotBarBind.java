@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.hud.bind.overlay.hotbar;
 
-import dev.matswuuu.beeswarm.hud.bind.Bind;
+import dev.matswuuu.beeswarm.hud.bind.overlay.OverlayBind;
 
-public interface HotBarBind extends Bind {
+public interface HotBarBind extends OverlayBind {
 }

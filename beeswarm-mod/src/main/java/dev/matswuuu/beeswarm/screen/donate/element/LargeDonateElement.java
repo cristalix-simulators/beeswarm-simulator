@@ -1,12 +1,8 @@
 package dev.matswuuu.beeswarm.screen.donate.element;
 
-import dev.matswuuu.beeswarm.element.modal.ConfirmationModal;
-import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
+import dev.matswuuu.beeswarm.utils.Utils;
 import lombok.AccessLevel;
-import lombok.Setter;
 import lombok.experimental.FieldDefaults;
-import lombok.experimental.NonFinal;
-import lombok.experimental.SuperBuilder;
 import lombok.val;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.event.input.MouseLeftReleaseEvent;
@@ -16,60 +12,53 @@ import ru.cristalix.enginex.util.math.V3;
 
 import java.util.List;
 
-@SuperBuilder
-@Setter
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@FieldDefaults(level = AccessLevel.PRIVATE)
 public class LargeDonateElement extends AbstractDonateElement {
 
-    ConfirmationModal confirmationModal;
-    String description;
-    int price;
-    List<Integer> amounts;
+    Button selected;
 
-    public LargeDonateElement(String name,
-                              boolean bought,
-                              ConfirmationModal confirmationModal,
-                              String description,
-                              int price,
-                              List<Integer> amounts)
-    {
-        super(name, bought);
-        this.confirmationModal = confirmationModal;
-        this.description = description;
-        this.price = price;
-        this.amounts = amounts;
+    public LargeDonateElement(String name, String texture, String description,
+                              List<Integer> prices, List<Integer> amounts) {
+        super(name, texture, description, prices.get(0));
 
-        val image = new Image(name)
-                .setSize(new V3(32, 32))
+        descriptionText.setAutoSkip(275)
+                .setPos(new V3(68, 12))
+                .setOriginAndAlign(Relative.TOP_LEFT);
+        image.setSize(new V3(42, 42))
                 .setPos(new V3(12, 12))
                 .setOriginAndAlign(Relative.TOP_LEFT);
-        val descriptionText = new Text(description)
-                .setAutoSkip(275)
-                .setPos(new V3(58, 12))
-                .setOriginAndAlign(Relative.TOP_LEFT);
+        buyButton.setSize(new V3(104, 34))
+                .setPos(new V3(-12, -12))
+                .setOriginAndAlign(Relative.BOTTOM_RIGHT);
 
         val amountsVertical = new HorizontalLayout(8)
                 .setPos(new V3(12, -12))
                 .setOriginAndAlign(Relative.BOTTOM_LEFT);
-        for (val amount : amounts) {
-            val button = new Button("x" + amount)
-                    .setSize(new V3(52, 34));
-            button.registerEvent(MouseLeftReleaseEvent.class, event ->
-                    confirmationModal.open("вы уверены в своей покупке?", () ->
-                            ModTransferManager.get().send("bss:donate-buy", name, amount)
-            ));
+        for (int i = 0; i < amounts.size(); i++) {
+            val amount = amounts.get(i);
+            val price = prices.get(i);
+
+            val button = new Button("x" + Utils.formatNumber(amount))
+                    .setSize(new V3(62, 34));
+            button.registerEvent(MouseLeftReleaseEvent.class, event -> {
+                this.amount = amount;
+                this.price = price;
+                buyButton.setText(price + " \uE03B");
+
+                if (selected != null) selected.setActive(true);
+                selected = button;
+                button.setActive(false);
+            });
 
             amountsVertical.addChild(button);
         }
 
-        val priceButton = new Button(price + "кристаллик эмодзи")
-                .setSize(new V3(88, 34))
-                .setOriginAndAlign(Relative.BOTTOM_RIGHT)
-                .setActive(!bought);
+        val firstButton = amountsVertical.getChilds().get(0);
+        firstButton.fireEvent(new MouseLeftReleaseEvent(firstButton));
 
-        setSize(new V3(364, 120));
-        setColor(Palette.GREY_DARK.alpha(0.62));
-        addChild(image, descriptionText, amountsVertical, priceButton);
+        backgroundElement.setSize(new V3(364, 120))
+                .setColor(Palette.GREY_DARK.alpha(0.62))
+                .addChild(amountsVertical);
     }
 
 }

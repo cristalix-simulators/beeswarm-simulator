@@ -1,13 +1,11 @@
 package dev.matswuuu.beeswarm.screen.world;
 
-import dev.xdark.clientapi.gui.Screen;
+import dev.matswuuu.beeswarm.element.screen.BindGuiScreen;
 import lombok.AccessLevel;
-import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.val;
-import org.lwjgl.input.Keyboard;
 import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.util.Relative;
@@ -17,10 +15,8 @@ import ru.cristalix.i18n.I18n;
 
 @Setter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class WorldScreen extends GuiScreen {
+public class WorldScreen extends BindGuiScreen {
 
-    @Getter
-    int key = Keyboard.KEY_1;
     Text totalLocationsText;
     VerticalScrollView<GridLayout> scroll;
     Container backgroundElement;
@@ -28,7 +24,8 @@ public class WorldScreen extends GuiScreen {
     @NonFinal
     int total;
 
-    public WorldScreen() {
+    public WorldScreen(int key) {
+        super(key);
         val locationText = new Text("beeswarm.world.screen.locations")
                 .setScale(1.16)
                 .setOriginAndAlign(Relative.TOP_LEFT);
@@ -62,12 +59,6 @@ public class WorldScreen extends GuiScreen {
                 .addChild(locationText, descriptionText, totalLocationsText, scroll);
 
         addChild(backgroundElement);
-    }
-
-    @Override
-    public void keyTyped(Screen screen, char c, int code) {
-        if (code == key) close();
-        else super.keyTyped(screen, c, code);
     }
 
     public void setUnlocked(long unlocked) {

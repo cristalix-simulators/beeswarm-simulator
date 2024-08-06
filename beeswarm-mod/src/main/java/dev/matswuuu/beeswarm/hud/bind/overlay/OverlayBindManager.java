@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.hud.bind.overlay;
 
-import dev.matswuuu.beeswarm.hud.bind.Bind;
 import dev.matswuuu.beeswarm.hud.bind.BindManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import lombok.AccessLevel;
@@ -25,7 +24,7 @@ public class OverlayBindManager implements Manager {
         Overlay.add(layout);
     }
 
-    public void register(Collection<? extends Bind> binds) {
+    public void register(Collection<? extends OverlayBind> binds) {
         for (val bind : binds)
             layout.addChild(bind.getElement());
 

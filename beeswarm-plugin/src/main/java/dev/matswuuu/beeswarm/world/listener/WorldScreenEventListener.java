@@ -2,7 +2,6 @@ package dev.matswuuu.beeswarm.world.listener;
 
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.ObjectUtils;
-import dev.matswuuu.beeswarm.utils.UserUtil;
 import dev.matswuuu.beeswarm.world.BeeSwarmWorld;
 import dev.matswuuu.beeswarm.world.BeeSwarmWorldService;
 import dev.matswuuu.sprukkit.library.command.annotations.validation.Sender;
@@ -20,9 +19,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.util.Map;
-import java.util.Objects;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
 @Component
 

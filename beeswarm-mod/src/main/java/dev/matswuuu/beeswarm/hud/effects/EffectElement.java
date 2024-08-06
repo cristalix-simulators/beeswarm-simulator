@@ -3,7 +3,6 @@ package dev.matswuuu.beeswarm.hud.effects;
 import dev.matswuuu.beeswarm.element.OutlinedTemporalCarved;
 import lombok.AccessLevel;
 import lombok.Getter;
-import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.val;

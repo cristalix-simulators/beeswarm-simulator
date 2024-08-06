@@ -2,10 +2,8 @@ package dev.matswuuu.beeswarm.hud;
 
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
-import dev.xdark.clientapi.entity.EntityPlayer;
 import dev.xdark.clientapi.event.lifecycle.GameTickPost;
 import dev.xdark.clientapi.event.render.*;
-import dev.xdark.clientapi.world.GameMode;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import ru.cristalix.enginex.Enginex;

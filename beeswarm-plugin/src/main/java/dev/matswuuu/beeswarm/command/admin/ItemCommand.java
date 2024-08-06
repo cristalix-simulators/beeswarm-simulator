@@ -3,7 +3,6 @@ package dev.matswuuu.beeswarm.command.admin;
 import com.google.gson.JsonObject;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.sprukkit.library.command.annotations.ArgName;
 import dev.matswuuu.sprukkit.library.command.annotations.Command;
 import dev.matswuuu.sprukkit.library.command.annotations.SubCommand;
 import dev.matswuuu.sprukkit.library.command.annotations.completer.Completer;

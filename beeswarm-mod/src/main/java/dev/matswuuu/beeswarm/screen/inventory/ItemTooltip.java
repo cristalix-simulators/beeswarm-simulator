@@ -2,7 +2,6 @@ package dev.matswuuu.beeswarm.screen.inventory;
 
 import dev.xdark.clientapi.event.render.ItemTooltipRender;
 import dev.xdark.clientapi.event.render.TooltipRender;
-import dev.xdark.clientapi.gui.ingame.InventoryCreativeScreen;
 import dev.xdark.clientapi.opengl.GlStateManager;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
@@ -19,7 +18,6 @@ import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 
 import java.util.List;
-import java.util.Objects;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class ItemTooltip {

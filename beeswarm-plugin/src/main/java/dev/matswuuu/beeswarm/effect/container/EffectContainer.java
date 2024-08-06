@@ -1,15 +1,10 @@
 package dev.matswuuu.beeswarm.effect.container;
 
-import dev.matswuuu.beeswarm.mob.AbstractMob;
-import dev.matswuuu.beeswarm.mob.enemymob.EnemyMob;
 import dev.matswuuu.beeswarm.user.data.Stats;
-import io.netty.util.SuppressForbidden;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.experimental.SuperBuilder;
-import org.bukkit.Effect;
-import org.bukkit.entity.Entity;
 import org.springframework.data.annotation.PersistenceCreator;
 
 import java.util.Map;

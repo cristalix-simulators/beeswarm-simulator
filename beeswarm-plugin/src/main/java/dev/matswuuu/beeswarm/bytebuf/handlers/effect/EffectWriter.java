@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.bytebuf.handlers.effect;
 
-import dev.matswuuu.beeswarm.effect.Effect;
 import dev.matswuuu.beeswarm.effect.container.EffectContainer;
 import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.context.ByteBufWriteContext;

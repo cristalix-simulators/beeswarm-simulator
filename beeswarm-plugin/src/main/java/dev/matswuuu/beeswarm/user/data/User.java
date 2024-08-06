@@ -1,11 +1,7 @@
 package dev.matswuuu.beeswarm.user.data;
 
-import com.google.common.collect.ArrayListMultimap;
-import com.google.common.collect.Multimap;
 import dev.matswuuu.beeswarm.badge.data.BadgeData;
-import dev.matswuuu.beeswarm.effect.Effect;
 import dev.matswuuu.beeswarm.effect.EffectMap;
-import dev.matswuuu.beeswarm.effect.container.EffectContainer;
 import dev.matswuuu.beeswarm.hive.bee.Bee;
 import dev.matswuuu.beeswarm.invoice.subscription.Subscription;
 import dev.matswuuu.beeswarm.item.AbstractItem;
@@ -63,6 +59,9 @@ public class User implements GamePlayer {
     @NonFinal
     int guideIndex;
 
+    @NonFinal
+    double totalHoney;
+
     @Transient
     @NonFinal
     long capacity;
@@ -75,6 +74,11 @@ public class User implements GamePlayer {
 
         for (var value : Stats.VALUES)
             stats.put(value, value.getDefaultValue());
+    }
+
+    public void setHoney(double honey) {
+        this.honey = honey;
+        if (honey > 0) totalHoney += honey;
     }
 
 }

@@ -2,7 +2,6 @@ package dev.matswuuu.beeswarm.event.user.stats.effect;
 
 import dev.matswuuu.beeswarm.effect.Effect;
 import dev.matswuuu.beeswarm.effect.container.EffectContainer;
-import dev.matswuuu.beeswarm.effect.container.FieldEffectContainer;
 import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.user.data.User;
 import org.bukkit.event.HandlerList;

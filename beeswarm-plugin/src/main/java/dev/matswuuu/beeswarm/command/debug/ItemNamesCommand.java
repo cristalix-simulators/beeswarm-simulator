@@ -1,8 +1,6 @@
 package dev.matswuuu.beeswarm.command.debug;
 
 import com.google.gson.JsonObject;
-import dev.matswuuu.beeswarm.item.AbstractItem;
-import dev.matswuuu.beeswarm.utils.IndexedHashMap;
 import dev.matswuuu.sprukkit.library.command.annotations.Command;
 import dev.matswuuu.sprukkit.library.command.annotations.CommandHandler;
 import lombok.AccessLevel;

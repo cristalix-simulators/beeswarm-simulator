@@ -9,7 +9,6 @@ import dev.matswuuu.beeswarm.item.ItemService;
 import dev.matswuuu.beeswarm.item.amulet.AmuletService;
 import dev.matswuuu.beeswarm.shop.single.SingleShopManager;
 import dev.matswuuu.beeswarm.user.UserRepository;
-import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.beeswarm.world.BeeSwarmWorldService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;

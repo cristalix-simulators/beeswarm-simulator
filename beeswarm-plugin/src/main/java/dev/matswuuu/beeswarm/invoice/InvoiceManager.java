@@ -3,6 +3,12 @@ package dev.matswuuu.beeswarm.invoice;
 import dev.matswuuu.beeswarm.event.user.invoice.UserDonateEvent;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.beeswarm.utils.MessageUtil;
+import dev.matswuuu.sprukkit.library.command.annotations.validation.Sender;
+import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.library.modtransfer.annotations.MessageHandler;
+import dev.matswuuu.sprukkit.library.scheduler.SchedulerService;
+import dev.matswuuu.sprukkit.library.util.I18n;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -12,8 +18,13 @@ import org.bukkit.event.Listener;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import ru.cristalix.core.invoice.IInvoiceService;
+import ru.cristalix.core.invoice.Invoice;
+import ru.cristalix.core.invoice.InvoiceService;
+import ru.cristalix.core.network.ISocketClient;
 
+import java.util.HashMap;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 
 @Component
@@ -22,136 +33,63 @@ import java.util.Map;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class InvoiceManager implements Listener {
 
-    Map<String, InvoiceData> invoices = new LinkedHashMap<>();
-    UserRepository userRepository;
+    SchedulerService schedulerService;
     IInvoiceService invoiceService;
+    List<InvoiceGroup> invoiceGroups;
+    Map<String, InvoiceElement> invoiceElements;
 
-//    @Override
-//    public void initialize() {
-//        List<InvoiceData> list = gsonManager.getGsonList("donate/invoice.json", InvoiceData.class);
-//        for (var invoice : list)
-//            invoices.put(invoice.name(), invoice);
-//    }
-
-    public void loadInvoiceMenu(User user) {
-        var limitedItemsPurchased = user.getLimitedItemsPurchased();
-//        var outData = new AdvancedModTransfer();
-//
-//        for (var invoiceData : invoices.values()) {
-//            var name = invoiceData.name();
-//
-//            outData.writeString(invoiceData.groupType())
-//                    .writeString(invoiceData.groupName())
-//                    .writeString(name)
-//                    .writeString(invoiceData.texture())
-//                    .writeString(invoiceData.description())
-//                    .writeMap(invoiceData.prices())
-//                    .writeBoolean(limitedItemsPurchased.containsKey(name));
-//        }
-//
-//        outData.send("bss:load_invoice_menu", user);
+    @MessageHandler("bss:request-donate")
+    public void userRequestScreen(@Sender User user) {
+        ModTransferManager.get().send("bss:load-donate-screen", user, invoiceGroups);
+        openDonateScreen(user);
     }
 
-//    @MessageHandler("bss:urequest_invoice")
-//    public void updateInvoiceMenu(Player player, AdvancedModTransfer data) {
-//        var user = userDataService.getUser(player);
-//
-//        invoiceService.getBalanceData(user.getId()).thenAccept(balanceData -> {
-//            var outData = new AdvancedModTransfer().writeInt(balanceData.getTotalCrystals());
-//
-//            for (var invoiceData : invoices.values()) {
-//                var category = invoiceData.category();
-//                if ((category != TransactionCategory.SUBSCRIPTION) &&
-//                        (category != TransactionCategory.PET)) continue;
-//
-//                var name = invoiceData.name();
-//                outData.writeString(name)
-//                        .writeBoolean(user.getLimitedItemsPurchased().containsKey(name));
-//            }
-//
-//            outData.send("bss:update_invoice_menu", user);
-//        });
-//    }
-//
-//    @MessageHandler("bss:donate")
-//    private void donate(Player player, AdvancedModTransfer data) {
-//        var user = userDataService.getUser(player);
-//        var name = data.readString();
-//        var amount = data.readInt();
-//        var invoiceData = invoices.get(name);
-//        if (invoiceData == null) {
-//            MessageUtil.sendMessage(user, "beeswarm.util.error");
-//            return;
-//        }
-//
-//        var invoice = invoiceData.invoices().get(amount);
-//        if (invoice == null) {
-//            MessageUtil.sendMessage(user, "beeswarm.util.error");
-//            return;
-//        }
-//
-//        new UserDonateEvent(user, invoiceData.name(), invoiceData.category(), amount).callEvent();
-//        MessageUtil.sendMessage(user, "beeswarm.success");
-//
-//        var uuid = user.getId();
-////        invoiceService.bill(uuid, invoice).thenAccept(result -> Bukkit.getScheduler().runTask(beeSwarm, () -> {
-////            System.out.println(result.getError());
-////            System.out.println(result.getErrorMessage());
-////            System.out.println(result.getTransactionResult().getCrystalsLeft());
-////
-////            new UserDonateEvent(user, invoiceData.name(), invoiceData.category(), amount).callEvent();
-////        }));
-//    }
+    @MessageHandler("bss:update-donate")
+    public void openDonateScreen(@Sender User user) {
+        invoiceService.getBalanceData(user.getId()).thenAccept(balanceData -> {
+            var map = new HashMap<>();
 
-    @EventHandler
-    public void onUserDonate(UserDonateEvent event) {
-        var user = event.getGamePlayer();
-        var name = event.getName();
-        var amount = event.getAmount();
+            var limitedItemsPurchased = user.getLimitedItemsPurchased();
+            for (var group : invoiceGroups) {
+                for (var element : group.elements()) {
+                    var name = element.name();
+                    if (!limitedItemsPurchased.containsKey(name)) continue;
 
-        log.info("{}({}) bought {}:{}",
-                user.getPlayer().getName(), user.getId(), name, amount);
-
-        switch (event.getCategory()) {
-            case GAME_CURRENCY -> {
-                switch (name) {
-                    case "honey" -> userRepository.changeHoneyAmount(user, amount);
+                    var purchased = limitedItemsPurchased.containsKey(name);
+                    map.put(name, purchased);
                 }
             }
-            case GAME_ITEM -> userRepository.changeItemAmount(user, name, amount);
-        }
+
+            ModTransferManager.get().send("bss:open-donate-screen", user,
+                    balanceData.getTotalCrystals(), map);
+        });
     }
 
-//    public InvoiceData deserialize(JsonElement json, Type type,
-//                                   JsonDeserializationContext context) {
-//        var jsonObject = json.getAsJsonObject();
-//        var name = jsonObject.get("name").getAsString();
-//        var texture = jsonObject.get("texture").getAsString();
-//        var description = jsonObject.get("description").getAsString();
-//        var category = TransactionCategory.valueOf(
-//                jsonObject.get("category").getAsString());
-//        var invoiceDescription = jsonObject.get("invoiceDescription").getAsString();
-//        var humanDescription = jsonObject.get("humanDescription").getAsString();
-//        Map<Integer, Integer> prices = GsonUtility.getGsonMap(jsonObject.get("prices"),
-//                new TypeToken<TreeMap<Integer, Integer>>(){}.getType());
-//        var groupType = jsonObject.get("groupType").getAsString();
-//        var groupName = jsonObject.get("groupName").getAsString();
+    @MessageHandler("bss:donate-buy")
+    public void buy(@Sender User user, String name, int amount) {
+        var uuid = user.getId();
+        var element = invoiceElements.get(name);
+        var invoice = element.getInvoice(amount);
+
+        log.info("{} tries to buy {}:{}", uuid, name, amount);
+
+        // todo: remove
+        I18n.sendTranslatableMessage(user, "beeswarm.success");
+        new UserDonateEvent(user, element, amount).callEvent();
+
+
+        // todo: uncomment
+//        invoiceService.bill(uuid, invoice).thenAccept(result -> schedulerService.runTask(() -> {
+//            System.out.println(result.getError());
+//            System.out.println(result.getErrorMessage());
+//            System.out.println(result.getTransactionResult().getCrystalsLeft());
 //
-//        var invoices = new HashMap<Integer, Invoice>();
-//        for (var e : prices.entrySet()) {
-//            var invoice = Invoice.builder()
-//                    .price(e.getValue())
-//                    .category(category)
-//                    .allowBonuses(true)
-//                    .description(invoiceDescription)
-//                    .humanDescription(humanDescription)
-//                    .build();
+//        log.info("{}({}) bought {}:{}",
+//                user.getPlayer().getName(), user.getId(), name, amount);
 //
-//            invoices.put(e.getKey(), invoice);
-//        }
-//
-//        return new InvoiceData(name, texture, description, category, prices,
-//                invoices, groupType, groupName);
-//    }
+//        I18n.sendTranslatableMessage(user, "beeswarm.success");
+//            new UserDonateEvent(user, element, amount).callEvent();
+//        }));
+    }
 
 }

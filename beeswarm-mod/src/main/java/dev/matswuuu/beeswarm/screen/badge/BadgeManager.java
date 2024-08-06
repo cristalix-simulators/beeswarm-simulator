@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.screen.badge;
 
+import dev.matswuuu.beeswarm.hud.bind.overlay.OverlayBindElement;
 import dev.matswuuu.beeswarm.hud.bind.overlay.hotbar.HotBarBind;
 import dev.matswuuu.beeswarm.hud.bind.overlay.hotbar.HotBarBindElement;
 import dev.matswuuu.beeswarm.utils.CommandUtils;
@@ -7,8 +8,10 @@ import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import lombok.AccessLevel;
+import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import org.lwjgl.input.Keyboard;
 
 import java.util.Collection;
 import java.util.HashMap;
@@ -17,8 +20,12 @@ import java.util.Map;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class BadgeManager implements Manager, HotBarBind {
 
+    @Getter
+    OverlayBindElement element =
+            new HotBarBindElement(3, Keyboard.KEY_3, "beeswarm.bind.badges-screen", "badges");
+
     Map<String, Badge> badges = new HashMap<>();
-    BadgeScreen screen = new BadgeScreen();
+    BadgeScreen screen = new BadgeScreen(getKey());
 
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
@@ -45,17 +52,14 @@ public class BadgeManager implements Manager, HotBarBind {
     }
 
     @Override
-    public HotBarBindElement getElement() {
-        return new HotBarBindElement(3, "3", "badges");
-    }
-    @Override
-    public int getKey() {
-        return screen.getKey();
+    public void onPress() {
+        CommandUtils.sendCommand("badges", !badges.isEmpty());
     }
 
     @Override
-    public void onPress() {
-        CommandUtils.sendCommand("badges", !badges.isEmpty());
+    public void onKeyBindingChange(int newKey) {
+        HotBarBind.super.onKeyBindingChange(newKey);
+        screen.setKey(newKey);
     }
 
 }

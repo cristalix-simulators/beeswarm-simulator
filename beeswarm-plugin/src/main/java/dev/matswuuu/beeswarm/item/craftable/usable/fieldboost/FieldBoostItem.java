@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.item.craftable.usable.fieldboost;
 
 import dev.matswuuu.beeswarm.effect.FieldEffect;
-import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.item.craftable.CraftableItem;
 import dev.matswuuu.beeswarm.item.craftable.usable.UsableItem;
 import dev.matswuuu.beeswarm.user.data.Stats;
@@ -9,10 +8,8 @@ import dev.matswuuu.beeswarm.utils.Utils;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
-import lombok.experimental.NonFinal;
 import ru.cristalix.core.i18n.I18n;
 
-import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 

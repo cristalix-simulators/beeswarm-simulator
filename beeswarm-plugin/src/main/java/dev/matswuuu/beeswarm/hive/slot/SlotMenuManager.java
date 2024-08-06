@@ -2,7 +2,6 @@ package dev.matswuuu.beeswarm.hive.slot;
 
 import dev.matswuuu.beeswarm.event.user.guide.PlayerStartNextGuideStageEvent;
 import dev.matswuuu.beeswarm.event.user.hive.UserUseSlotItemEvent;
-import dev.matswuuu.beeswarm.item.ItemService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.library.command.annotations.validation.Sender;

@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.item.shopitem.listener;
 
-import dev.matswuuu.beeswarm.item.AbstractItem;
 import dev.matswuuu.beeswarm.item.shopitem.AbstractShopItem;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;

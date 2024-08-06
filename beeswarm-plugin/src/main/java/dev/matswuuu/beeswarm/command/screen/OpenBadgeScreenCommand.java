@@ -2,7 +2,6 @@ package dev.matswuuu.beeswarm.command.screen;
 
 import dev.matswuuu.beeswarm.badge.BadgeMenuManager;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.sprukkit.library.command.annotations.ArgName;
 import dev.matswuuu.sprukkit.library.command.annotations.Command;
 import dev.matswuuu.sprukkit.library.command.annotations.CommandHandler;
 import dev.matswuuu.sprukkit.library.command.annotations.validation.DefaultValue;

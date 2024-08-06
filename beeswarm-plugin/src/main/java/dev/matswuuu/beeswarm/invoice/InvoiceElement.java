@@ -1,0 +1,28 @@
+package dev.matswuuu.beeswarm.invoice;
+
+import lombok.Value;
+import ru.cristalix.core.invoice.Invoice;
+import ru.cristalix.core.invoice.TransactionCategory;
+
+import java.util.Map;
+import java.util.TreeMap;
+
+public record InvoiceElement(String name,
+                             String texture,
+                             String description,
+                             TransactionCategory category,
+                             String invoiceDescription,
+                             String humanDescription,
+                             TreeMap<Integer, Integer> prices) {
+
+    public Invoice getInvoice(int amount) {
+        return Invoice.builder()
+                .price(prices.get(amount))
+                .category(category)
+                .allowBonuses(true)
+                .description(invoiceDescription)
+                .humanDescription(humanDescription)
+                .build();
+    }
+
+}

@@ -1,31 +1,31 @@
 donate:
   boosters:
-    - name: white_global_boost
+    - name: white-global-boost
       global: true
       buff: WHITE_POLLEN
       emoji: "\uE3C7"
       hours: 1
-    - name: white_local_boost
+    - name: white-local-boost
       global: false
       buff: WHITE_POLLEN
       emoji: "\uE3C7"
       hours: 1
-    - name: red_global_boost
+    - name: red-global-boost
       global: true
       buff: RED_POLLEN
       emoji: "\uE3C9"
       hours: 1
-    - name: red_local_boost
+    - name: red-local-boost
       global: false
       buff: RED_POLLEN
       emoji: "RED_POLLEN"
       hours: 1
-    - name: blue_global_boost
+    - name: blue-global-boost
       global: true
       buff: BLUE_POLLEN
       emoji: "\uE1B8"
       hours: 1
-    - name: blue_local_boost
+    - name: blue-local-boost
       global: false
       buff: BLUE_POLLEN
       emoji: "\uE1B8"

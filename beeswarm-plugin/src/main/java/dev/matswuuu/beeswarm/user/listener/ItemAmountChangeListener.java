@@ -1,13 +1,8 @@
 package dev.matswuuu.beeswarm.user.listener;
 
 import dev.matswuuu.beeswarm.event.user.item.ItemAmountChangeEvent;
-import dev.matswuuu.beeswarm.item.InventoryItem;
-import dev.matswuuu.beeswarm.item.ItemService;
-import dev.matswuuu.beeswarm.item.craftable.usable.UsableItem;
-import dev.matswuuu.beeswarm.item.craftable.usable.repeatable.RepeatableUsableItem;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
-import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;

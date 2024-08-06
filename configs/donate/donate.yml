@@ -1,0 +1,149 @@
+donate:
+  groups:
+    - name: "beeswarm.invoice.group.subscription"
+      groupType: "MEDIUM"
+      elements:
+        - name: honey_speed
+          texture: honey_speed_pass
+          description: beeswarm.invoice.honeyspeed.description
+          category: SUBSCRIPTION
+          invoiceDescription: ""
+          humanDescription: ""
+          prices:
+            1: 449
+        - name: double_pollen
+          texture: double_pollen_pass
+          description: beeswarm.invoice.doublepollen.description
+          category: SUBSCRIPTION
+          invoiceDescription: ""
+          humanDescription: ""
+          prices:
+            1: 649
+    - name: "beeswarm.invoice.group.other"
+      groupType: "MEDIUM"
+      elements:
+        - name: bear
+          texture: bear_bee
+          description: beeswarm.invoice.bear.description
+          category: PET
+          invoiceDescription: ""
+          humanDescription: ""
+          prices:
+            1: 899
+    - name: "beeswarm.invoice.group.item"
+      groupType: "LARGE"
+      elements:
+        - name: royal-jelly
+          texture: royal-jelly
+          description: beeswarm.item.jelly.royaljelly.description
+          category: GAME_ITEM
+          invoiceDescription: ""
+          humanDescription: ""
+          prices:
+            1: 29
+            10: 259
+        - name: ticket
+          texture: ticket
+          description: beeswarm.item.other.ticket.description
+          category: GAME_ITEM
+          invoiceDescription: ""
+          humanDescription: ""
+          prices:
+            1: 10
+            100: 389
+            500: 1689
+        - name: magic-bean
+          texture: magic-bean
+          description: beeswarm.item.special.magicbean.magicbean.description
+          category: GAME_ITEM
+          invoiceDescription: ""
+          humanDescription: ""
+          prices:
+            1: 29
+            10: 189
+        - name: night-bell
+          texture: night-bell
+          description: beeswarm.item.special.nightbell.nightbell.description
+          category: GAME_ITEM
+          invoiceDescription: ""
+          humanDescription: ""
+          prices:
+            1: 59
+            3: 159
+    - name: "beeswarm.invoice.group.booster"
+      groupType: "LARGE"
+      elements:
+        - name: white-global-boost
+          texture: booster3
+          description: beeswarm.invoice.booster.whiteglobalboost
+          category: BOOSTER
+          invoiceDescription: ""
+          humanDescription: ""
+          prices:
+            1: 199
+            3: 549
+            5: 939
+        - name: white-local-boost
+          texture: booster3
+          description: beeswarm.invoice.booster.whitelocalboost
+          category: BOOSTER
+          invoiceDescription: ""
+          humanDescription: ""
+          prices:
+            1: 149
+            3: 419
+            5: 709
+        - name: red-global-boost
+          texture: booster2
+          description: beeswarm.invoice.booster.redglobalboost
+          category: BOOSTER
+          invoiceDescription: ""
+          humanDescription: ""
+          prices:
+            1: 199
+            3: 549
+            5: 939
+        - name: red-local-boost
+          texture: booster2
+          description: beeswarm.invoice.booster.redlocalboost
+          category: BOOSTER
+          invoiceDescription: ""
+          humanDescription: ""
+          prices:
+            1: 149
+            3: 419
+            5: 709
+        - name: blue-global-boost
+          texture: booster1
+          description: beeswarm.invoice.booster.blueglobalboost
+          category: BOOSTER
+          invoiceDescription: ""
+          humanDescription: ""
+          prices:
+            1: 199
+            3: 549
+            5: 939
+        - name: blue-local-boost
+          texture: booster1
+          description: beeswarm.invoice.booster.bluelocalboost
+          category: BOOSTER
+          invoiceDescription: ""
+          humanDescription: ""
+          prices:
+            1: 149
+            3: 419
+            5: 709
+    - name: "beeswarm.invoice.group.honey"
+      groupType: "SMALL"
+      elements:
+        - name: "honey"
+          texture: "honey"
+          description: beeswarm.invoice.honey.description
+          category: GAME_CURRENCY
+          invoiceDescription: ""
+          humanDescription: ""
+          prices:
+            10000: 169
+            50000: 299
+            250000: 999
+            500000: 1789

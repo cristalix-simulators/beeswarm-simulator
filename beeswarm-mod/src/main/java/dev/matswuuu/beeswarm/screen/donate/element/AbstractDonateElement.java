@@ -5,23 +5,46 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
-import lombok.experimental.SuperBuilder;
+import ru.cristalix.enginex.element.Button;
 import ru.cristalix.enginex.element.CarvedRectangle;
+import ru.cristalix.enginex.element.Image;
+import ru.cristalix.enginex.element.Text;
+import ru.cristalix.enginex.util.Relative;
+import ru.cristalix.enginex.util.math.V3;
 
-@SuperBuilder
 @Setter
 @Getter
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
-public class AbstractDonateElement extends CarvedRectangle {
+public class AbstractDonateElement {
 
+    CarvedRectangle backgroundElement = new CarvedRectangle();
+    Image image;
+    Text descriptionText;
+    Button buyButton;
     String name;
+    String description;
 
     @NonFinal
     boolean bought;
+    @NonFinal
+    int amount = 1;
+    @NonFinal
+    int price;
 
-    public AbstractDonateElement(String name, boolean bought) {
+    public AbstractDonateElement(String name, String texture,
+                                 String description, int price) {
         this.name = name;
-        this.bought = bought;
+        this.description = description;
+        this.price = price;
+        this.image = new Image(texture);
+        this.descriptionText = new Text(description);
+        this.buyButton = new Button(price + " \uE03B");
+
+        backgroundElement.addChild(image, descriptionText, buyButton);
+    }
+
+    public void setBought(boolean bought) {
+        if (bought) buyButton.setText("beeswarm.invoice.purchased").setActive(false);
     }
 
 }

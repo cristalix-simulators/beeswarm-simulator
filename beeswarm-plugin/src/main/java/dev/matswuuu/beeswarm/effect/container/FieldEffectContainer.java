@@ -2,9 +2,7 @@ package dev.matswuuu.beeswarm.effect.container;
 
 import dev.matswuuu.beeswarm.user.data.Stats;
 import lombok.AccessLevel;
-import lombok.Generated;
 import lombok.Getter;
-import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.SuperBuilder;
 import org.springframework.data.annotation.PersistenceCreator;

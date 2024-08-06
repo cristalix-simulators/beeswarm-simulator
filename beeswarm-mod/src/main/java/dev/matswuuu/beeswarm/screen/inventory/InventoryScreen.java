@@ -1,14 +1,13 @@
 package dev.matswuuu.beeswarm.screen.inventory;
 
 import dev.matswuuu.beeswarm.element.modal.ConfirmationModal;
+import dev.matswuuu.beeswarm.element.screen.BindGuiScreen;
 import dev.matswuuu.beeswarm.item.InventoryItem;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.xdark.clientapi.gui.Screen;
 import lombok.AccessLevel;
-import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import org.lwjgl.input.Keyboard;
 import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.event.tick.PreRenderEvent;
@@ -21,18 +20,18 @@ import java.util.List;
 import java.util.Map;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class InventoryScreen extends GuiScreen {
+public class InventoryScreen extends BindGuiScreen {
 
     Map<String, InventoryItemElement> itemElements = new HashMap<>();
-    @Getter
-    int key = Keyboard.KEY_E;
     Text useItemLabel;
     Text repeatItemLabel;
     VerticalScrollView<GridLayout> itemScroll;
     CarvedRectangle backgroundElement;
     ConfirmationModal confirmationModal = new ConfirmationModal();
 
-    public InventoryScreen() {
+    public InventoryScreen(int key) {
+        super(key);
+
         useItemLabel = new Text("beeswarm.inventory.use")
                 .setPos(new V3(0, 30))
                 .setOriginAndAlign(Relative.BOTTOM_LEFT)

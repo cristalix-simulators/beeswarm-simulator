@@ -1,62 +1,79 @@
 package dev.matswuuu.beeswarm.screen.donate;
 
 import dev.matswuuu.beeswarm.element.modal.ConfirmationModal;
-import dev.matswuuu.beeswarm.item.InventoryItem;
-import dev.xdark.clientapi.gui.Screen;
+import dev.matswuuu.beeswarm.element.screen.BindGuiScreen;
+import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import org.lwjgl.input.Keyboard;
 import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.element.*;
+import ru.cristalix.enginex.event.input.MouseLeftReleaseEvent;
+import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 
-import java.util.ArrayList;
-import java.util.List;
-
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class DonateScreen extends GuiScreen {
+public class DonateScreen extends BindGuiScreen {
 
-    int key = Keyboard.KEY_I;
     ConfirmationModal confirmationModal = new ConfirmationModal();
-    List<DonateGroup> groups = new ArrayList<>();
+    Text balanceText;
     VerticalScrollView<VerticalLayout> scroll;
     CarvedRectangle backgroundElement;
 
-    public DonateScreen() {
-        val donateShopText = new Text("Донат-магазин")
+    public DonateScreen(int key) {
+        super(key);
+
+        val donateShopText = new Text("beeswarm.donate.screen.name")
                 .setScale(1.16)
-                .setPos(new V3(12, 12));
-        val balanceText = new Text("9999 <эмодзи кристаллика>")
+                .setPos(new V3(12, 12))
+                .setOriginAndAlign(Relative.TOP_LEFT);
+        balanceText = new Text()
                 .setScale(1.16)
-                .setPos(new V3(-12, 12));
+                .setPos(new V3(-12, 12))
+                .setOriginAndAlign(Relative.TOP_RIGHT);
 
         scroll = new VerticalScrollView<VerticalLayout>()
-                .setSize(new V3(760, 754));
+                .setSize(new V3(760, 754))
+                .setPos(new V3(0, 38))
+                .setOriginAndAlign(Relative.TOP);
+        scroll.getLayout()
+                .setSpacing(22);
         scroll.getHandle()
                 .setColor(Palette.GREY.alpha(0.62));
         scroll.getBar()
+                .setPos(new V3(0, 0))
                 .setColor(Palette.GREY_DARK.alpha(0.62));
 
         backgroundElement = new CarvedRectangle()
                 .setSize(new V3(802, 808))
                 .setColor(Palette.GREY_DARK.alpha(0.62))
-                .addChild(donateShopText, balanceText);
+                .setOriginAndAlign(Relative.CENTER)
+                .addChild(donateShopText, balanceText, scroll);
 
         addModal(confirmationModal);
         addChild(backgroundElement);
     }
 
     public void addGroup(DonateGroup group) {
-        groups.add(group);
         scroll.addChild(group);
+
+        for (val element : group.getElements()) {
+            element.getBuyButton().registerEvent(MouseLeftReleaseEvent.class, event ->
+                    confirmationModal.open("beeswarm.donate.confirmation", () -> {
+                        close();
+                        ModTransferManager.get().send("bss:donate-buy",
+                                element.getName(), element.getAmount());
+                    })
+            );
+        }
     }
 
-    @Override
-    public void open() {
+    public void open(int balance) {
+        balanceText.setValue("\uE03A " + balance);
+
         super.open();
         if (!Animation.hasAnimation(backgroundElement, "open-close")) {
             Animation.play(backgroundElement, "open-close", 0.15, (element, progress) ->
@@ -75,12 +92,5 @@ public class DonateScreen extends GuiScreen {
             ).onComplete(e -> super.close());
         }
     }
-
-    @Override
-    public void keyTyped(Screen screen, char c, int code) {
-        if (code == key) close();
-        else super.keyTyped(screen, c, code);
-    }
-
 
 }

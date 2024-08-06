@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.item.base.egg.certain;
 
-import dev.matswuuu.beeswarm.hive.bee.BeeType;
 import dev.matswuuu.beeswarm.item.AbstractItem;
 import dev.matswuuu.beeswarm.item.InventoryItem;
 import lombok.AccessLevel;

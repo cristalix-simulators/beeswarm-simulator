@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.item.craftable.usable.fieldboost;
 
-import dev.matswuuu.beeswarm.effect.FieldEffect;
 import dev.matswuuu.beeswarm.effect.container.FieldEffectContainer;
 import dev.matswuuu.beeswarm.event.user.stats.effect.UserEffectEndEvent;
 import dev.matswuuu.beeswarm.event.user.stats.effect.UserEffectStartEvent;

@@ -1,14 +1,11 @@
 package dev.matswuuu.beeswarm.item.special.jellybeans;
 
-import dev.matswuuu.beeswarm.effect.Effect;
 import dev.matswuuu.beeswarm.effect.StackableEffect;
 import dev.matswuuu.beeswarm.token.PublicToken;
 import dev.matswuuu.beeswarm.user.data.Stats;
 import lombok.AccessLevel;
 import lombok.Getter;
-import lombok.Setter;
 import lombok.experimental.FieldDefaults;
-import lombok.experimental.NonFinal;
 
 import java.util.Map;
 import java.util.UUID;

@@ -2,8 +2,6 @@ package dev.matswuuu.beeswarm.item.base.egg.certain;
 
 import com.google.gson.JsonObject;
 import dev.matswuuu.beeswarm.hive.bee.BeeType;
-import dev.matswuuu.beeswarm.item.AbstractItem;
-import dev.matswuuu.beeswarm.utils.IndexedHashMap;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Configuration;
 import ru.cristalix.core.i18n.I18n;

@@ -1,20 +1,27 @@
 package dev.matswuuu.beeswarm.screen.world;
 
+import dev.matswuuu.beeswarm.hud.bind.overlay.OverlayBindElement;
 import dev.matswuuu.beeswarm.hud.bind.overlay.hotbar.HotBarBind;
 import dev.matswuuu.beeswarm.hud.bind.overlay.hotbar.HotBarBindElement;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import lombok.AccessLevel;
+import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import org.lwjgl.input.Keyboard;
 
 import java.util.List;
 
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class WorldScreenManager implements Manager, HotBarBind {
 
-    final WorldScreen worldScreen = new WorldScreen();
+    @Getter
+    final OverlayBindElement element =
+            new HotBarBindElement(1, Keyboard.KEY_1, "beeswarm.bind.world-screen", "worlds");
+
+    final WorldScreen worldScreen = new WorldScreen(getKey());
 
     List<String> names;
     List<String> localizedNames;
@@ -45,18 +52,14 @@ public class WorldScreenManager implements Manager, HotBarBind {
     }
 
     @Override
-    public HotBarBindElement getElement() {
-        return new HotBarBindElement(1, "1", "worlds");
-    }
-
-    @Override
-    public int getKey() {
-        return worldScreen.getKey();
-    }
-
-    @Override
     public void onPress() {
         ModTransferManager.get().send("bss:update-worlds");
+    }
+
+    @Override
+    public void onKeyBindingChange(int newKey) {
+        HotBarBind.super.onKeyBindingChange(newKey);
+        worldScreen.setKey(newKey);
     }
 
 }

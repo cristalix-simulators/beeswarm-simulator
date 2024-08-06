@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.event.user.invoice;
 
+import dev.matswuuu.beeswarm.invoice.InvoiceElement;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerEvent;
 import lombok.AccessLevel;
@@ -14,14 +15,12 @@ public class UserDonateEvent extends GamePlayerEvent<User> {
 
     public static final HandlerList handlers = new HandlerList();
 
-    String name;
-    TransactionCategory category;
+    InvoiceElement element;
     int amount;
 
-    public UserDonateEvent(User user, String name, TransactionCategory category, int amount) {
-        super(user);
-        this.name = name;
-        this.category = category;
+    public UserDonateEvent(User gamePlayer, InvoiceElement element, int amount) {
+        super(gamePlayer);
+        this.element = element;
         this.amount = amount;
     }
 

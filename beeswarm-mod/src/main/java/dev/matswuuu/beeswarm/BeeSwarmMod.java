@@ -14,7 +14,7 @@ import dev.matswuuu.beeswarm.entity.mob.enemy.area.event.rogueviciousbee.RogueVi
 import dev.matswuuu.beeswarm.entity.mob.enemy.area.field.FieldMobManager;
 import dev.matswuuu.beeswarm.entity.mob.publicmob.firefly.FireflyManager;
 import dev.matswuuu.beeswarm.entity.token.TokenManager;
-import dev.matswuuu.beeswarm.hide.HideManager;
+import dev.matswuuu.beeswarm.settings.HideManager;
 import dev.matswuuu.beeswarm.hive.bee.BeeManager;
 import dev.matswuuu.beeswarm.hive.bee.ability.AbilityManager;
 import dev.matswuuu.beeswarm.hive.bee.ability.beamstorm.BeamStormManager;
@@ -79,7 +79,7 @@ public class BeeSwarmMod extends AbstractSprukkitMod {
                 new BeeSlotScreenReader(),
                 new EmptySlotScreenReader(),
                 new HiveSlotReader(),
-                new DonateScreenReader()
+                new DonateGroupReader()
         );
     }
 

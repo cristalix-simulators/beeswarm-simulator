@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.screen.inventory;
 import dev.matswuuu.beeswarm.event.item.AddItemEvent;
 import dev.matswuuu.beeswarm.event.item.UpdateItemEvent;
 import dev.matswuuu.beeswarm.event.item.RemoveItemEvent;
+import dev.matswuuu.beeswarm.hud.bind.overlay.OverlayBindElement;
 import dev.matswuuu.beeswarm.hud.bind.overlay.hotbar.HotBarBind;
 import dev.matswuuu.beeswarm.hud.bind.overlay.hotbar.HotBarBindElement;
 import dev.matswuuu.beeswarm.item.InventoryItem;
@@ -12,8 +13,10 @@ import dev.matswuuu.sprukkit.mod.module.Manager;
 import dev.xdark.clientapi.event.gui.ScreenDisplay;
 import dev.xdark.clientapi.gui.ingame.InventorySurvivalScreen;
 import lombok.AccessLevel;
+import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import org.lwjgl.input.Keyboard;
 import ru.cristalix.enginex.Enginex;
 
 import java.util.List;
@@ -22,7 +25,11 @@ import java.util.List;
 @RequiredArgsConstructor
 public class InventoryScreenManager implements Manager, HotBarBind {
 
-    InventoryScreen inventoryScreen = new InventoryScreen();
+    @Getter
+    OverlayBindElement element =
+            new HotBarBindElement(0, Keyboard.KEY_E, "beeswarm.bind.inventory-screen", "inventory");
+
+    InventoryScreen inventoryScreen = new InventoryScreen(getKey());
     ItemManager itemManager;
 
     @Override
@@ -52,18 +59,14 @@ public class InventoryScreenManager implements Manager, HotBarBind {
     }
 
     @Override
-    public HotBarBindElement getElement() {
-        return new HotBarBindElement(0, "E", "inventory");
-    }
-
-    @Override
-    public int getKey() {
-        return inventoryScreen.getKey();
-    }
-
-    @Override
     public void onPress() {
         inventoryScreen.open(getSortedItems());
+    }
+
+    @Override
+    public void onKeyBindingChange(int newKey) {
+        HotBarBind.super.onKeyBindingChange(newKey);
+        inventoryScreen.setKey(newKey);
     }
 
 }

@@ -2,9 +2,6 @@ package dev.matswuuu.beeswarm.effect;
 
 import dev.matswuuu.beeswarm.effect.container.EffectContainer;
 import dev.matswuuu.beeswarm.effect.container.FieldEffectContainer;
-import dev.matswuuu.beeswarm.effect.container.StackableEffectContainer;
-
-import java.util.Map;
 
 public interface FieldEffect extends StackableEffect {
 

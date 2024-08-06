@@ -14,7 +14,6 @@ import dev.matswuuu.sprukkit.library.scheduler.Scheduler;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.Statistic;
-import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
@@ -89,13 +88,7 @@ public class UserStatsUpdater implements Runnable, Listener {
         cache.invalidate(event.getPlayer().getUniqueId());
     }
 
-    @Value
-    private static class LastData {
-
-        double pollen;
-        double honey;
-        long capacity;
-
+    private record LastData(double pollen, double honey, long capacity) {
     }
 
 }
