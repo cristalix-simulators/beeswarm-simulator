@@ -9,13 +9,14 @@ import lombok.experimental.FieldDefaults;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @AllArgsConstructor
 public enum BadgeType {
-    CADET(5),
-    HOTSHOT(10),
-    ACE(15),
-    MASTER(25),
-    GRANDMASTER(40);
+    CADET(5, "beeswarm.badge.cadet"),
+    HOTSHOT(10, "beeswarm.badge.hotshot"),
+    ACE(15, "beeswarm.badge.ace"),
+    MASTER(25, "beeswarm.badge.master"),
+    GRANDMASTER(40, "beeswarm.badge.grandmaster");
 
     public static final BadgeType[] VALUES = BadgeType.values();
 
     int tickets;
+    String rank;
 }

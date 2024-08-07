@@ -3,12 +3,10 @@ package dev.matswuuu.beeswarm.screen.badge;
 import dev.matswuuu.beeswarm.screen.quest.Quest;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
-import lombok.AccessLevel;
-import lombok.Builder;
-import lombok.Getter;
+import lombok.*;
+import lombok.experimental.Accessors;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
-import lombok.val;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.event.HoverEvent;
@@ -22,6 +20,8 @@ import ru.cristalix.i18n.I18n;
 import java.util.List;
 
 @Builder
+@Accessors(chain = true)
+@Setter
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class Badge extends Mask {
@@ -30,22 +30,30 @@ public class Badge extends Mask {
 
     String imagePath;
     String name;
+    String localizedName;
     String buff;
-    int buffPercent,
+
+    @NonFinal
+    int buffPercent;
+    @NonFinal
     long completed;
-    long required;
+    @NonFinal
+    double required;
+    @NonFinal
     String rank;
 
     public Badge(String imagePath,
                  String name,
+                 String localizedName,
                  String buff,
                  int buffPercent,
                  long completed,
-                 long required,
+                 double required,
                  String rank
     ) {
         this.imagePath = imagePath;
         this.name = name;
+        this.localizedName = localizedName;
         this.buff = buff;
         this.buffPercent = buffPercent;
         this.completed = completed;

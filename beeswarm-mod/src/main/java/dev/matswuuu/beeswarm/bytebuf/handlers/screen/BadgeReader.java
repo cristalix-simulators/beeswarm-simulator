@@ -15,14 +15,16 @@ public class BadgeReader implements ByteBufReader<Badge> {
 
     @Override
     public Badge read(ByteBufReadContext context, AdvancedByteBuf source) {
-        val name = source.readString();
-        val localizedName = source.readString();
-        val buff = source.readString();
-        val requirementValues = source.readLongList();
-        val buffValues = source.readDoubleList();
-        val current = source.readInt();
-//        return new Badge(name, localizedName, current, requirementValues, buff, buffValues);
-        return null;
+        return Badge.builder()
+                .imagePath(source.readString())
+                .name(source.readString())
+                .localizedName(source.readString())
+                .buff(source.readString())
+                .buffPercent(source.readInt())
+                .completed(source.readLong())
+                .required(source.readDouble())
+                .rank(source.readString())
+                .build();
     }
 
 }

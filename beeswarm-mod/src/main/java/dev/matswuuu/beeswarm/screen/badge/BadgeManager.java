@@ -23,7 +23,6 @@ public class BadgeManager implements Manager, HotBarBind {
     @Getter
     OverlayBindElement element =
             new HotBarBindElement(3, Keyboard.KEY_3, "beeswarm.bind.badges-screen", "badges");
-
     Map<String, Badge> badges = new HashMap<>();
     BadgeScreen screen = new BadgeScreen(getKey());
 
@@ -34,21 +33,24 @@ public class BadgeManager implements Manager, HotBarBind {
     }
 
     private void addBadges(Collection<Badge> badgeCollection) {
-//        badges.clear();
-//        screen.clearBadges();
-//
-//        for (val badge : badgeCollection) {
-//            badges.put(badge.getName(), badge);
-//            screen.addBadge(badge);
-//        }
+        badges.clear();
+        screen.clearBadges();
+
+        for (val badge : badgeCollection) {
+            badges.put(badge.getName(), badge);
+            screen.addBadge(badge);
+        }
     }
 
     private void updateBadges(AdvancedByteBuf data) {
-//        val map = data.readMap(String.class, Long.class);
-//        for (val e : map.entrySet())
-//            badges.get(e.getKey()).update(e.getValue());
-//
-//        screen.open();
+        while (data.isReadable())
+            badges.get(data.readString())
+                    .setBuffPercent(data.readInt())
+                    .setCompleted(data.readLong())
+                    .setRequired(data.readLong())
+                    .setRank(data.readString());
+
+        screen.open();
     }
 
     @Override

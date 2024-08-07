@@ -7,7 +7,10 @@ import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import org.apache.commons.lang.ArrayUtils;
+import org.apache.logging.log4j.core.util.SetUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cglib.core.CollectionUtils;
 import org.springframework.stereotype.Component;
 
 import java.util.*;
@@ -32,9 +35,23 @@ public class BadgeMenuManager {
     }
 
     public void updateBadges(User user) {
-        var map = user.getBadges().entrySet().stream()
-                .collect(Collectors.toMap(Map.Entry::getKey, e -> e.getValue().getCompleted()));
-        ModTransferManager.get().send("bss:update-badges", user, map);
+        var args = new ArrayList<>();
+
+        for (var badgeData : user.getBadges().values()) {
+            var badge = badgeManager.getBadge(badgeData);
+            var type = badgeData.getType();
+            var ordinal = type.ordinal();
+
+            args.addAll(List.of(
+                    badgeData.getName(),
+                    badge.getBuffValues().get(ordinal),
+                    badgeData.getCompleted(),
+                    badge.getRequirementValues().get(ordinal),
+                    type.getRank()
+            ));
+        }
+
+        ModTransferManager.get().send("bss:update-badges", user, args);
     }
 
 }

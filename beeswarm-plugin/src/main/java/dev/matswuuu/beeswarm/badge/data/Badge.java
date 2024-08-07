@@ -14,10 +14,11 @@ public class Badge {
 
     String name;
     String localizedName;
+    String imagePath;
     BadgeType type;
     QuestRequirement requirement;
     String requirementValue;
-    List<Long> requirementValues;
+    List<Double> requirementValues;
     Stats buff;
     List<Double> buffValues;
 
