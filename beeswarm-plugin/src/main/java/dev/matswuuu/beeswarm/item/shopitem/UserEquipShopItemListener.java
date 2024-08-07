@@ -20,7 +20,7 @@ public class UserEquipShopItemListener implements Listener {
     @GenericEventHandler(inheritedEvents = true)
     public void onUserEquipShopItem(UserEquipShopItemEvent<?> event) {
         var user = event.getGamePlayer();
-        var item = event.getItem();
+        var item = event.getCurrentItem();
         var part = item.getPart();
 
         user.getEquipment().put(part, item);

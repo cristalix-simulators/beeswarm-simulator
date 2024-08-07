@@ -11,7 +11,7 @@ public class PlayerEquipToolListener implements Listener {
     @GenericEventHandler
     public void onUserEquipShopItem(UserEquipShopItemEvent<Tool> event) {
         var inventory = event.getPlayer().getInventory();
-        var itemStack = event.getItem().getTexture();
+        var itemStack = event.getCurrentItem().getTexture();
         for (int i = 0; i < 9; i++)
             inventory.setItem(i, itemStack);
     }

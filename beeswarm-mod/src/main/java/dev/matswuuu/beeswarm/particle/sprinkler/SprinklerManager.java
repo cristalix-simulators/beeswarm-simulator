@@ -39,14 +39,13 @@ public class SprinklerManager implements Manager, HotBarBind {
     @Getter
     OverlayBindElement element =
             new HotBarBindElement(4, Keyboard.KEY_4, "beeswarm.bind.place-sprinkler", "sprinkler");
-
-    Map<UUID, SprinklerData> sprinklers = new HashMap<>();
+    Set<SprinklerData> sprinklers = new HashSet<>();
     WorldManager worldManager;
 
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
-        modTransferManager.registerChannel("bss:add_sprinkler", this::addSprinkler);
-        modTransferManager.registerChannel("bss:remove_sprinkler", UUID.class, sprinklers::remove);
+        modTransferManager.registerChannel("bss:add_sprinkler", this::add);
+        modTransferManager.registerChannel("bss:remove_sprinkler", this::remove);
     }
 
     @Override
@@ -76,37 +75,35 @@ public class SprinklerManager implements Manager, HotBarBind {
 
         Enginex.getClientApi().syncExecutorService().scheduleAtFixedRate(() -> {
             val current = System.currentTimeMillis();
-            for (val v : sprinklers.values()) {
-                if (!worldManager.getWorldName().equals(v.getWorld()) ||
-                        v.getLast() > current - v.getRate()) continue;
+            for (val sprinkler : sprinklers) {
+                if (!worldManager.getWorldName().equals(sprinkler.getWorld()) ||
+                        sprinkler.getLast() > current - sprinkler.getRate()) continue;
 
-                val sprinkler = v.getLayers();
-                val index = v.getCurrentLayer();
+                val layers = sprinkler.getLayers();
+                val index = sprinkler.getCurrentLayer();
 
-                if (sprinkler.size() <= index) {
-                    v.setLast(current);
-                    v.setCurrentLayer(0);
+                if (layers.size() <= index) {
+                    sprinkler.setLast(current);
+                    sprinkler.setCurrentLayer(0);
                     continue;
                 }
 
-                val layers = sprinkler.get(index);
-                for (val l : layers) {
+                for (val l : layers.get(index)) {
                     if (EntityUtil.getPlayerV3().squaredDistance(l) > 256) continue;
                     particleSystem.spawnParticles(particle, new CubeParticleZone(new V3(1, 0.3, 1)), l.clone().add(0, 0.5, 0), 3);
                 }
 
-                v.setCurrentLayer(index + 1);
+                sprinkler.setCurrentLayer(index + 1);
             }
-        }, 0, 250, TimeUnit.MILLISECONDS);
+        }, 0, 125, TimeUnit.MILLISECONDS);
     }
 
-    private void addSprinkler(AdvancedByteBuf data) {
-        val uuid = data.readUUID();
+    private void add(AdvancedByteBuf data) {
         val world = data.readString();
-        val rate = data.readInt();
         val x = data.readInt();
         val y = data.readInt();
         val z = data.readInt();
+        val rate = data.readInt();
         val radius = data.readInt();
 
         val layers = new ArrayList<List<V3>>();
@@ -115,9 +112,18 @@ public class SprinklerManager implements Manager, HotBarBind {
             layers.add(area);
         }
 
-        val sprinklerData = new SprinklerData(world, rate * 1_000);
+        val sprinklerData = new SprinklerData(world, x, y, z, rate * 1_000);
         sprinklerData.getLayers().addAll(layers);
-        sprinklers.put(uuid, sprinklerData);
+        sprinklers.add(sprinklerData);
+    }
+
+    private void remove(AdvancedByteBuf data) {
+        val world = data.readString();
+        val x = data.readInt();
+        val y = data.readInt();
+        val z = data.readInt();
+        sprinklers.removeIf(v -> v.getWorld().equals(world)
+                && v.getX() == x && v.getY() == y && v.getZ() == z);
     }
 
     @Override

@@ -2,23 +2,26 @@ package dev.matswuuu.beeswarm.item.shopitem.sprinkler;
 
 import dev.matswuuu.beeswarm.event.user.item.shopitem.UserEquipShopItemEvent;
 import dev.matswuuu.beeswarm.field.FieldService;
+import dev.matswuuu.beeswarm.field.FlowerBlock;
 import dev.matswuuu.beeswarm.user.data.Equipment;
 import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.beeswarm.utils.BlockUtil;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
-import dev.matswuuu.beeswarm.utils.Utils;
+import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerInitializeEvent;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerQuitEvent;
+import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
+import dev.matswuuu.sprukkit.library.util.boundingbox.AxisAlignedBB;
+import dev.matswuuu.sprukkit.library.util.boundingbox.BoundingBox;
 import lombok.AccessLevel;
-import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import org.bukkit.GameMode;
-import org.bukkit.entity.ArmorStand;
-import org.bukkit.entity.EntityType;
-import org.bukkit.event.EventHandler;
+import org.bukkit.Location;
+import org.bukkit.Material;
+import org.bukkit.block.Block;
 import org.bukkit.event.Listener;
-import org.bukkit.event.player.PlayerArmorStandManipulateEvent;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -29,13 +32,10 @@ import java.util.*;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class SprinklerManager implements Listener {
 
-    @Getter
-    Map<Sprinkler, Map<UUID, List<SprinklerData>>> active = new HashMap<>();
     FieldService fieldService;
+    Map<String, BoundingBox> uniqueBoundingBoxes;
 
     public void place(User user) {
-        var uuid = user.getId();
-        var player = user.getPlayer();
         var sprinkler = (Sprinkler) user.getEquipment().get(Equipment.SPRINKLER);
 
         if (sprinkler == null) {
@@ -43,92 +43,83 @@ public class SprinklerManager implements Listener {
             return;
         }
 
-        var block = player.getLocation().getBlock();
-        var fb = fieldService.getFlowerBlock(block.getRelative(0, -1, 0));
+        var playerMid = user.getPlayer().getLocation();
 
-        if (fb == null) {
+        var field = fieldService.getField(user);
+        var flowerBlock = fieldService.getFlowerBlock(playerMid);
+        if (field == null || flowerBlock == null) {
             MessageUtil.sendMessage(user, "beeswarm.field.notification");
             return;
         }
 
-        active.putIfAbsent(sprinkler, new HashMap<>());
-
-        var sprinklers = active.get(sprinkler);
-        sprinklers.putIfAbsent(uuid, new ArrayList<>());
-        var list = sprinklers.get(uuid);
-
-        for (var data : list) {
-            var loc1 = data.block().getLocation();
-            var loc2 = block.getLocation();
-
-            if (loc1.getWorld().equals(loc2.getWorld()) && loc1.distanceSquared(loc2) < 49) {
-                MessageUtil.sendMessage(user, "beeswarm.sprinkler.tooclose");
-                return;
-            }
+        var map = sprinkler.getBlocks();
+        if (checkDistance(sprinkler, playerMid)) {
+            MessageUtil.sendMessage(user, "beeswarm.sprinkler.tooclose");
+            return;
         }
 
-        if (list.size() == sprinkler.getCount())
-            remove(sprinkler, list.getFirst(), user);
+        map.put(flowerBlock, copyBlocks(playerMid, sprinkler));
 
-        var texture = Utils.getTexturedItemStack(sprinkler.getName());
-        var entityLoc = block.getLocation().clone().subtract(0, 1, 0);
-        var entity = (ArmorStand) fb.getLocation().getWorld().spawnEntity(entityLoc, EntityType.ARMOR_STAND);
-        entity.setVisible(false);
-        entity.setHelmet(texture);
-        entity.setGravity(false);
+        if (map.size() > sprinkler.getCount()) {
+            var first = map.firstEntry();
+            map.remove(first.getKey());
+            removeBlocks(user, first);
+        }
 
-        var field = fieldService.getField(fb);
-        Objects.requireNonNull(field, "Field not found");
-
-        var sprinklerUuid = UUID.randomUUID();
-        ModTransferManager.get().send("bss:add_sprinkler", player,
-            sprinklerUuid,
+        ModTransferManager.get().send("bss:add_sprinkler", user,
             field.getWorld(),
+            playerMid.getBlockX(),
+            playerMid.getBlockY(),
+            playerMid.getBlockZ(),
             sprinkler.getRate(),
-            block.getX(),
-            block.getY(),
-            block.getZ(),
             sprinkler.getRadius()
         );
-        list.add(new SprinklerData(sprinklerUuid, block, entity));
     }
 
-    private void remove(Sprinkler sprinkler, SprinklerData sprinklerData, User user) {
-        var uuid = user.getId();
-        var sprinklers = active.get(sprinkler).get(uuid);
+    private boolean checkDistance(Sprinkler sprinkler, Location sprinklerLocation) {
+        for (var flowerBlock : sprinkler.getBlocks().keySet()) {
+            var loc1 = flowerBlock.getLocation();
+            if (loc1.getWorld().equals(sprinklerLocation.getWorld()) &&
+                    loc1.distanceSquared(sprinklerLocation) < 49)
+                return true;
+        }
 
-        sprinklerData.entity().remove();
-        sprinklers.remove(sprinklerData);
-        ModTransferManager.get().send("bss:remove_sprinkler", user, sprinklerData.uuid());
+        return false;
     }
 
-    public void removeAll(Sprinkler sprinkler, User user) {
-        var map = active.get(sprinkler);
-        var uuid = user.getId();
-        if (!map.containsKey(uuid)) return;
+    private Collection<Block> copyBlocks(Location sprinkelrLocation, Sprinkler sprinkler) {
+        var boundingBox = (AxisAlignedBB) uniqueBoundingBoxes.get(
+                sprinkler.getName().replace("-sprinkler", "-spr"));
+        return BlockUtil.copyBlocks(sprinkelrLocation.clone().add(0, 1, 0),
+                boundingBox.getCenter(), sprinkelrLocation.getWorld(), boundingBox.getBlocks());
+    }
 
-        var list = new HashSet<>(map.get(uuid));
-        for (var sprinklerData : list)
-            remove(sprinkler, sprinklerData, user);
+    private void removeBlocks(User user, Map.Entry<FlowerBlock, Collection<Block>> entry) {
+        for (var block : entry.getValue())
+            block.setType(Material.AIR);
 
-        map.remove(uuid);
+        var location = entry.getKey().getLocation();
+        var field = fieldService.getField(location);
+        ModTransferManager.get().send("bss:remove_sprinkler", user,
+                field.getWorld(), location.getBlockX(), location.getBlockY(), location.getBlockZ());
+    }
+
+    private void removeAll(User user, Sprinkler sprinkler) {
+        for (var e : sprinkler.getBlocks().entrySet())
+            removeBlocks(user, e);
     }
 
     @GenericEventHandler
-    public void onUserEquipsShopItem(UserEquipShopItemEvent<Sprinkler> event) {
-        removeAll(event.getItem(), event.getGamePlayer());
+    public void onUserEquipShopItem(UserEquipShopItemEvent<Sprinkler> event) {
+        var previous = event.getPreviousItem();
+        if (previous != null) removeAll(event.getGamePlayer(), previous);
     }
 
-    @EventHandler
-    public void onUserQuit(GamePlayerQuitEvent<User> event) {
+    @GenericEventHandler
+    public void onGamePlayerQuit(GamePlayerQuitEvent<User> event) {
         var user = event.getGamePlayer();
-        var sprinkler = (Sprinkler) user.getEquipment().get(Equipment.SPRINKLER);
-        if (sprinkler != null) removeAll(sprinkler, user);
-    }
-
-    @EventHandler
-    public void onPlayerArmorStandManipulate(PlayerArmorStandManipulateEvent event) {
-        event.setCancelled(event.getPlayer().getGameMode() != GameMode.CREATIVE);
+        var sprinkler = user.getEquipment().get(Equipment.SPRINKLER);
+        if (sprinkler != null) removeAll(user, (Sprinkler) sprinkler);
     }
 
 }

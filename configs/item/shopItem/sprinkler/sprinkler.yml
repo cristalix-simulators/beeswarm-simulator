@@ -7,34 +7,29 @@ item:
           price: 1111111
           count: 1
           radius: 4
-          power: 1
           rate: 5
           badge: CADET
         - name: silver-sprinkler
           price: 22222222
           count: 2
           radius: 6
-          power: 1
           rate: 4
           badge: HOTSHOT
         - name: golden-sprinkler
           price: 333333333
           count: 3
           radius: 8
-          power: 2
           rate: 4
           badge: ACE
         - name: diamond-sprinkler
           price: 4444444444
           count: 4
           radius: 10
-          power: 2
           rate: 3
           badge: MASTER
         - name: emerald-sprinkler
           price: 55555555555
           count: 1
           radius: 14
-          power: 3
           rate: 1
           badge: GRANDMASTER

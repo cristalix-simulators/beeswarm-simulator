@@ -15,6 +15,9 @@ public class SprinklerData {
 
     List<List<V3>> layers = new ArrayList<>();
     String world;
+    int x;
+    int y;
+    int z;
     int rate;
 
     @NonFinal

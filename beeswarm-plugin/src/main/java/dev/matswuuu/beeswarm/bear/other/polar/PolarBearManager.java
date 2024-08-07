@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.bear.other.polar;
 
 import dev.matswuuu.beeswarm.bear.Bear;
-import dev.matswuuu.beeswarm.bear.BearService;
+import dev.matswuuu.beeswarm.bear.BearManager;
 import dev.matswuuu.beeswarm.quest.BearQuestService;
 import dev.matswuuu.beeswarm.quest.data.BearQuestData;
 import dev.matswuuu.beeswarm.quest.data.QuestState;
@@ -27,14 +27,14 @@ import java.util.Random;
 public class PolarBearManager {
 
     BearQuestService bearQuestService;
-    BearService bearService;
+    BearManager bearManager;
 
     @NonFinal
     Bear bear;
 
     @PostConstruct
     public void init() {
-        bearService.addBear(bear, this::npcClick);
+        bearManager.addBear(bear, this::npcClick);
     }
 
     private BearQuestData getQuest() {

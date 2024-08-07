@@ -5,6 +5,7 @@ import dev.matswuuu.beeswarm.badge.data.BadgeData;
 import dev.matswuuu.beeswarm.badge.data.BadgeType;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerCreateEvent;
+import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -13,6 +14,7 @@ import org.bukkit.event.Listener;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
 import java.util.Map;
 
 @Component
@@ -20,13 +22,12 @@ import java.util.Map;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class UserCreateBadgesListener implements Listener {
 
-    Map<String, Badge> badges;
+    List<Badge> badges;
 
-    @EventHandler
+    @GenericEventHandler
     public void onGamePlayerCreate(GamePlayerCreateEvent<User> event) {
-        var user = event.getGamePlayer();
-        var map = user.getBadges();
-        for (var badge : badges.values()) {
+        var map = event.getGamePlayer().getBadges();
+        for (var badge : badges) {
             var name = badge.getName();
             map.put(name, new BadgeData(name, BadgeType.CADET));
         }

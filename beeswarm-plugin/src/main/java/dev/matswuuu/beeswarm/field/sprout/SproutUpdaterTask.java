@@ -21,13 +21,11 @@ import java.util.concurrent.TimeUnit;
 public class SproutUpdaterTask implements Runnable {
 
     Cache<Sprout, Long> collectedPollenCache = new CacheBuilder<>()
-            .expireAfterWrite(5, TimeUnit.MINUTES)
+            .expireAfterWrite(10, TimeUnit.MINUTES)
             .build();
-
     SproutManager sproutManager;
     long sproutFadeTime;
 
-    @SuppressWarnings("ConstantConditions")
     @Override
     public void run() {
         var current = System.currentTimeMillis();
@@ -47,11 +45,10 @@ public class SproutUpdaterTask implements Runnable {
                 return;
             }
 
-            if (collectedPollenCache.asMap().containsKey(sprout) &&
-                    collectedPollenCache.getIfPresent(sprout) != collected) {
-                var worldText = sprout.getWorldText();
-                worldText.setText(Utils.formatNumber(collected) + "\\" + Utils.formatNumber(required));
-            }
+            var collectedPollen = collectedPollenCache.getIfPresent(sprout);
+            if (collectedPollen == null || collectedPollen != collected)
+                sprout.getWorldText().setText(
+                        Utils.formatNumber(collected) + "/" + Utils.formatNumber(required));
         }
     }
 

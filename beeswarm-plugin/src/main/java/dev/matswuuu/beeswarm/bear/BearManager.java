@@ -28,7 +28,7 @@ import java.util.function.Consumer;
 @Setter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class BearService {
+public class BearManager {
 
     GameWorldService gameWorldService;
     BearQuestService questService;

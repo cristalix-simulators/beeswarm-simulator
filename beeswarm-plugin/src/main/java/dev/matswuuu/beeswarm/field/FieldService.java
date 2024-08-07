@@ -88,6 +88,10 @@ public class FieldService implements Listener {
         return null;
     }
 
+    public Field getField(Location location) {
+        return getField(location.getBlock());
+    }
+
     public Field getField(FlowerBlock fb) {
         for (var f : fields.values())
             if (f.getArea().contains(fb)) return f;

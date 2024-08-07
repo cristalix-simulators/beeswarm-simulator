@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.bear.other.brown;
 
-import dev.matswuuu.beeswarm.bear.BearService;
+import dev.matswuuu.beeswarm.bear.BearManager;
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.hive.bee.BeeService;
@@ -36,7 +36,7 @@ public class BrownBearManager {
 
     FieldService fieldService;
     BearQuestService bearQuestService;
-    BearService bearService;
+    BearManager bearManager;
     BeeService beeService;
 
     @NonFinal
@@ -44,7 +44,7 @@ public class BrownBearManager {
 
     @PostConstruct
     public void init() {
-        bearService.addBear(bear, this::npcClick);
+        bearManager.addBear(bear, this::npcClick);
     }
 
     private long getAmountRequired(int questsCompleted) {

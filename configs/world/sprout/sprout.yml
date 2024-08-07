@@ -1,14 +1,3 @@
-game:
-  world:
-    uniqueBoundingBoxes:
-      - commonsprout
-      - raresprout
-      - epicsprout
-      - legendarysprout
-      - emeraldsprout
-      - gummysprout
-      - moonsprout
-
 sprout:
   fadeTime: 300
   list:

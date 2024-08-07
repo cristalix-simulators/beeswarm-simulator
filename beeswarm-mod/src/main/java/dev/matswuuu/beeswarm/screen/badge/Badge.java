@@ -4,6 +4,7 @@ import dev.matswuuu.beeswarm.screen.quest.Quest;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
+import lombok.Builder;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
@@ -13,122 +14,94 @@ import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.event.HoverEvent;
 import ru.cristalix.enginex.event.input.MouseLeftClickEvent;
 import ru.cristalix.enginex.util.*;
+import ru.cristalix.enginex.util.color.Color;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
+import ru.cristalix.i18n.I18n;
 
 import java.util.List;
 
+@Builder
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class Badge extends CarvedRectangle {
+public class Badge extends Mask {
 
+    private static final Color BROWN = new Color("#4F44429E");
+
+    String imagePath;
     String name;
-    String localizedName;
-    List<Long> requirementValues;
     String buff;
-    List<Double> buffValues;
+    int buffPercent,
+    long completed;
+    long required;
+    String rank;
 
-    ProgressBar progressBar = new ProgressBar();
-    HorizontalLayout layout = new HorizontalLayout(10);
-
-    @NonFinal
-    int current;
-    @NonFinal
-    Quest.State state = Quest.State.IN_PROGRESS;
-
-    public Badge(String name, String localizedName, int current,
-                 List<Long> requirementValues, String buff, List<Double> buffValues) {
+    public Badge(String imagePath,
+                 String name,
+                 String buff,
+                 int buffPercent,
+                 long completed,
+                 long required,
+                 String rank
+    ) {
+        this.imagePath = imagePath;
         this.name = name;
-        this.localizedName = localizedName;
-        this.current = current;
-        this.requirementValues = requirementValues;
         this.buff = buff;
-        this.buffValues = buffValues;
+        this.buffPercent = buffPercent;
+        this.completed = completed;
+        this.required = required;
+        this.rank = rank;
 
-        progressBar.setOutline(2)
-                .setColor(Palette.GREEN)
-                .setSize(new V3(365, 30))
-                .setPos(new V3(0, -20))
-                .setOriginAndAlign(Relative.BOTTOM);
-        progressBar.getBar().setColor(ButtonColor.RED.getDefaultColor());
-        progressBar.registerEvent(HoverEvent.class, event ->
-                progressBar.getBar().setColor(event.isHover() ?
-                        ButtonColor.RED.getHoverColor() : ButtonColor.RED.getDefaultColor())
-        );
-        progressBar.registerEvent(MouseLeftClickEvent.class, event -> {
-            Enginex.getCurrentScreen().close();
-
-            event.getElement().setInteractive(false);
-            next();
-
-            ModTransferManager.get().send("bss:reward_badge", name);
-        });
-
-        layout.setPos(new V3(20, 20))
-                .setOriginAndAlign(Relative.LEFT);
-
-        val badgeNameText = new Text(localizedName)
-                .setLineHeight(25)
-                .setAutoSkip(280)
-                .setScale(new V3(1.15, 1.15))
-                .setPos(new V3(20, 20))
-                .setOriginAndAlign(Relative.TOP_LEFT);
-
-        val buffText = new Text(buff)
-                .setLineHeight(25)
-                .setAutoSkip(380)
-                .setPos(new V3(20, -30))
-                .setOriginAndAlign(Relative.LEFT);
-
-        for (val buffValue : buffValues)
-            layout.addChild(createBuffRectangle(buffValue));
-        updateColor();
-
-        setSize(new V3(405, 200));
-        setColor(Palette.BLACK.alpha(0.3));
-        addChild(progressBar, badgeNameText, buffText, layout);
-    }
-
-    private CarvedRectangle createBuffRectangle(double value) {
-        val text = new Text((int) (value * 100) + "%")
+        val image = new Image(imagePath)
+                .setSize(new V3(32, 32))
                 .setOriginAndAlign(Relative.CENTER);
+        val imageCarved = new Mask()
+                .setSize(new V3(48, 48))
+                .setPos(new V3(14, 14))
+                .setOutlineColor(BROWN.alpha(0.62))
+                .setOriginAndAlign(Relative.TOP_LEFT)
+                .addChild(image);
 
-        return new CarvedRectangle()
-                .setSize(new V3(65, 30))
-                .addChild(text);
-    }
+        val nameText = new Text(name)
+                .setAutoSkip(220)
+                .setScale(1.24)
+                .setPos(new V3(76, 14))
+                .setColor(Palette.GREY_DARK.alpha(0.86))
+                .setOriginAndAlign(Relative.TOP_LEFT);
+        val rewardText = new Text(I18n.of("beeswarm.badge.reward", buff, buffPercent))
+                .setAutoSkip(374)
+                .setPos(new V3(14, -54))
+                .setOriginAndAlign(Relative.BOTTOM_LEFT);
 
-    private void updateColor() {
-        val children = layout.getChilds();
-        val size = children.size();
+        val completedText = new Text(Utils.formatNumber(completed) + "/" + Utils.formatNumber(required))
+                .setPos(new V3(0, 24))
+                .setColor(Palette.GREY_DARK.alpha(0.86))
+                .setOriginAndAlign(Relative.BOTTOM_LEFT);
+        val rankText = new Text(rank)
+                .setPos(new V3(0, 24))
+                .setColor(Palette.GREY_DARK.alpha(0.86))
+                .setOriginAndAlign(Relative.BOTTOM_RIGHT);
 
-        for (int i = 0; i < size; i++)
-            children.get(i).setColor(current == i ? Palette.GREEN : Palette.RED_LIGHT);
-    }
+        val progressBar = new ProgressBar(0.23)
+                .setInset(0)
+                .setCarveSize(2)
+                .setSize(new V3(362, 6))
+                .setPos(new V3(0, -36))
+                .setOriginAndAlign(Relative.BOTTOM)
+                .addChild(completedText, rankText);
+        progressBar.getBar()
+                .setSizeY(8)
+                .setColor(Palette.GREEN);
 
-    public void update(double completed) {
-        if (state != Quest.State.IN_PROGRESS) return;
-
-        val required = requirementValues.get(current);
-        progressBar.setText(Utils.formatNumber(Math.min(completed, required)) + "/" + Utils.formatNumber(required))
-                .setProgress(completed / required);
-
-        if (completed >= required) {
-            state = Quest.State.COMPLETED;
-            progressBar.setTooltip("beeswarm.badges.screen.receivereward");
-        }
-    }
-
-    public void next() {
-        if (current + 1 == requirementValues.size()) {
-            state = Quest.State.FINISHED;
-            progressBar.setText("beeswarm.quest.screen.done").setProgress(1);
-        } else {
-            current++;
-            updateColor();
-            state = Quest.State.IN_PROGRESS;
-            progressBar.setInteractive(false).setTooltip((String) null);
-        }
+        setOutline(2);
+        setOutlineColor(BROWN.alpha(0.62));
+        setSize(new V3(384, 24 + 54 +
+                imageCarved.getSize().getY() +
+                progressBar.getSize().getY() +
+                rewardText.getSize().getY() +
+                completedText.getSize().getY())
+        );
+        addChild(imageCarved, nameText, rewardText, progressBar);
     }
 
 }

@@ -30,6 +30,7 @@ public class HiveConverterTask implements Runnable {
 
         var pollen = user.getPollen() - honey;
         user.setHoney(user.getHoney() + honey);
+        user.setTotalHoney(user.getTotalHoney() + honey);
 
         if (pollen < 1) {
             new PlayerStartNextGuideStageEvent(user.getPlayer(), 3).callEvent();

@@ -16,11 +16,17 @@ public class UserEquipShopItemEvent<T extends AbstractShopItem> extends UserStat
     public static final HandlerList handlers = new HandlerList();
 
     @GenericField
-    T item;
+    T currentItem;
+    T previousItem;
 
-    public UserEquipShopItemEvent(User user, T item) {
-        super(user, item.getBuffs(), 1);
-        this.item = item;
+    public UserEquipShopItemEvent(User user, T currentItem, T previousItem) {
+        super(user, currentItem.getBuffs(), 1);
+        this.currentItem = currentItem;
+        this.previousItem = previousItem;
+    }
+
+    public UserEquipShopItemEvent(User user, T currentItem) {
+        this(user, currentItem, null);
     }
 
     public static HandlerList getHandlerList() {

@@ -4,6 +4,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.reflect.TypeToken;
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.FieldService;
+import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.library.util.boundingbox.AxisAlignedBB;
 import dev.matswuuu.sprukkit.library.util.boundingbox.BoundingBox;
 import lombok.AccessLevel;
@@ -43,7 +44,7 @@ public class SproutManager {
 
         var fieldMid = fieldService.getMid(field).clone().add(0, 15, 0);
         var worldTextModule = Wada.get().getWorldTextModule();
-        var worldText = worldTextModule.createWorldText("?/?",
+        var worldText = worldTextModule.createWorldText("0/" + Utils.formatNumber(required),
                 fieldMid, true, Color.DARKEST_GREY, 15);
         worldTextModule.addTextGlobal(worldText);
 

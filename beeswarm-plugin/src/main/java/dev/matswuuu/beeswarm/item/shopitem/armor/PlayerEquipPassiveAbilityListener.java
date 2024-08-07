@@ -32,7 +32,6 @@ public class PlayerEquipPassiveAbilityListener implements Listener {
     public void onUserRemovePassiveAbility(UserRemovePassiveAbilityEvent event) {
         var user = event.getGamePlayer();
         var ability = event.getPassiveAbility();
-
         ModTransferManager.get().send("bss:remove_passive", user, ability.getName());
     }
 

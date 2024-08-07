@@ -21,7 +21,8 @@ public class BadgeReader implements ByteBufReader<Badge> {
         val requirementValues = source.readLongList();
         val buffValues = source.readDoubleList();
         val current = source.readInt();
-        return new Badge(name, localizedName, current, requirementValues, buff, buffValues);
+//        return new Badge(name, localizedName, current, requirementValues, buff, buffValues);
+        return null;
     }
 
 }

@@ -23,10 +23,8 @@ public class BadgeMenuManager {
 
     public void sendBadges(User user) {
         var sortedBadges = new ArrayList<>(user.getBadges().values());
-        var comparator = Comparator.comparing(o -> {
-            var badgeData = (BadgeData) o;
-            return badges.indexOf((badgeManager.getBadge(badgeData)));
-        });
+        var comparator = Comparator.comparing(o ->
+                badges.indexOf((badgeManager.getBadge((BadgeData) o))));
         sortedBadges.sort(comparator);
 
         ModTransferManager.get().send("bss:add-badges", user, sortedBadges);
@@ -36,7 +34,6 @@ public class BadgeMenuManager {
     public void updateBadges(User user) {
         var map = user.getBadges().entrySet().stream()
                 .collect(Collectors.toMap(Map.Entry::getKey, e -> e.getValue().getCompleted()));
-
         ModTransferManager.get().send("bss:update-badges", user, map);
     }
 

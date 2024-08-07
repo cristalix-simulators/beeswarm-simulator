@@ -18,6 +18,7 @@ import org.springframework.stereotype.Component;
 
 import java.util.Map;
 import java.util.Random;
+import java.util.Set;
 
 @Command(
         aliases = "item",
@@ -58,7 +59,7 @@ public class ItemCommand {
     )
     public void clearAllItems(@Sender CommandSender sender,
                               @Completer(PlayerCompleterHandler.class) @PlayerOnline User target) {
-        for (var item : target.getItems().values())
+        for (var item : Set.copyOf(target.getItems().values()))
             userRepository.changeItemAmount(target, item, -item.getAmount());
         log.info("{} cleared all {}'s items", sender.getName(), target.getId());
     }

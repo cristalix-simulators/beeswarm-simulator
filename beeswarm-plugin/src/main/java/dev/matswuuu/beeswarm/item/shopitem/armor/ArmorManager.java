@@ -15,8 +15,8 @@ public class ArmorManager implements Listener {
     @GenericEventHandler
     public void onUserEquipShopItem(UserEquipShopItemEvent<ArmorItem> event) {
         var user = event.getGamePlayer();
-        var item = event.getItem();
-        unequip(item, user);
+        var item = event.getCurrentItem();
+        unequip(event.getPreviousItem(), user);
 
         user.setCapacity(user.getCapacity() + item.getCapacity());
 
@@ -34,6 +34,8 @@ public class ArmorManager implements Listener {
     }
 
     private void unequip(AbstractShopItem item, User user) {
+        if (item == null) return;
+
         var equipment = user.getEquipment();
         var part = item.getPart();
         if (!equipment.containsKey(part)) return;

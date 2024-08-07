@@ -34,21 +34,21 @@ public class BadgeManager implements Manager, HotBarBind {
     }
 
     private void addBadges(Collection<Badge> badgeCollection) {
-        badges.clear();
-        screen.clearBadges();
-
-        for (val badge : badgeCollection) {
-            badges.put(badge.getName(), badge);
-            screen.addBadge(badge);
-        }
+//        badges.clear();
+//        screen.clearBadges();
+//
+//        for (val badge : badgeCollection) {
+//            badges.put(badge.getName(), badge);
+//            screen.addBadge(badge);
+//        }
     }
 
     private void updateBadges(AdvancedByteBuf data) {
-        val map = data.readMap(String.class, Long.class);
-        for (val e : map.entrySet())
-            badges.get(e.getKey()).update(e.getValue());
-
-        screen.open();
+//        val map = data.readMap(String.class, Long.class);
+//        for (val e : map.entrySet())
+//            badges.get(e.getKey()).update(e.getValue());
+//
+//        screen.open();
     }
 
     @Override

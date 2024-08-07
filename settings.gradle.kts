@@ -15,5 +15,6 @@ pluginManagement {
 }
 
 rootProject.name = "beeswarm"
-include("beeswarm-plugin", "beeswarm-mod")
 include("beeswarm-plugin")
+include("beeswarm-mod")
+include("beeswarm-service")

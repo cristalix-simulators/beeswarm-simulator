@@ -36,7 +36,6 @@ import java.util.Random;
 public class AreaMobManager implements Listener {
 
     UserRepository userRepository;
-    ItemService itemService;
 
     @GenericEventHandler
     public void onEnemyMobSpawn(EnemyMobSpawnEvent<AreaMob> event) {
@@ -94,7 +93,10 @@ public class AreaMobManager implements Listener {
         var user = event.getGamePlayer();
         var mob = event.getMob();
         mob.setAlive(false);
-        userRepository.changeHoneyAmount(user, mob.getHoneyReward());
+
+        var honey = mob.getHoneyReward();
+        user.setHoney(user.getHoney() + honey);
+        user.setTotalHoney(user.getTotalHoney() + honey);
 
         var rewards = new HashSet<ItemReward>();
         var itemReward = mob.getItemReward();

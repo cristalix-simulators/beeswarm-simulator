@@ -147,6 +147,7 @@ public class UserService {
 
         userRepository.changeHoneyAmount(user, honey);
         userRepository.changePollenAmount(user, pollen);
+        user.setTotalHoney(user.getTotalHoney() + honey);
     }
 
 }

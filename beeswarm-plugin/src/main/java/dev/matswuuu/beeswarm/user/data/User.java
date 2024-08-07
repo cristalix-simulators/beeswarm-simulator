@@ -76,9 +76,4 @@ public class User implements GamePlayer {
             stats.put(value, value.getDefaultValue());
     }
 
-    public void setHoney(double honey) {
-        this.honey = honey;
-        if (honey > 0) totalHoney += honey;
-    }
-
 }
