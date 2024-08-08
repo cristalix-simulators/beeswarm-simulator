@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.bear.other.polar;
 
 import dev.matswuuu.beeswarm.bear.Bear;
 import dev.matswuuu.beeswarm.bear.BearManager;
-import dev.matswuuu.beeswarm.quest.BearQuestService;
+import dev.matswuuu.beeswarm.quest.BearQuestManager;
 import dev.matswuuu.beeswarm.quest.data.BearQuestData;
 import dev.matswuuu.beeswarm.quest.data.QuestState;
 import dev.matswuuu.beeswarm.utils.UserUtil;
@@ -26,7 +26,7 @@ import java.util.Random;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class PolarBearManager {
 
-    BearQuestService bearQuestService;
+    BearQuestManager bearQuestManager;
     BearManager bearManager;
 
     @NonFinal
@@ -50,11 +50,11 @@ public class PolarBearManager {
         var quest = user.getQuests().getCurrentQuest(bear.getName());
 
         if ((quest == null) || (quest.getState() == QuestState.FINISHED))
-            bearQuestService.startQuest(user, bear, getQuest());
+            bearQuestManager.startQuest(user, bear, getQuest());
         else if (quest.getState() == QuestState.COMPLETED)
-            bearQuestService.endQuest(user, bear, quest);
+            bearQuestManager.endQuest(user, bear, quest);
         else
-            bearQuestService.showDuring(player, quest);
+            bearQuestManager.showDuring(player, quest);
     }
 
 }

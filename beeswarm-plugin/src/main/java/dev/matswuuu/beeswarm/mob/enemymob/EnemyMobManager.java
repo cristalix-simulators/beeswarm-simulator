@@ -50,22 +50,7 @@ public class EnemyMobManager implements Listener {
         event.getGamePlayer().getTargetMobs().remove(event.getMob());
     }
 
-// ???????????????????????????
-//    public String getMobLocalizedName(String name) {
-//        for (var pair : gsonManager.getJsonCache().entrySet()) {
-//            var key = pair.getKey();
-//            key = key.substring(0, key.length() - 2);
-//
-//            if (key.equals(name)) {
-//                var jsonObject = pair.getValue().getFirst();
-//                return jsonObject.get("localizedName").getAsString();
-//            }
-//        }
-//
-//        return null;
-//    }
-
-// todo: move to nms
+    // todo: move to nms
     @MessageHandler("bss:mob-attack")
     public void mobAttackPlayer(@Sender User user, UUID uuid) {
         user.getMobs().stream()

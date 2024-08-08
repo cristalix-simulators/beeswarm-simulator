@@ -5,7 +5,7 @@ import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.hive.bee.BeeService;
 import dev.matswuuu.beeswarm.item.ItemName;
-import dev.matswuuu.beeswarm.quest.BearQuestService;
+import dev.matswuuu.beeswarm.quest.BearQuestManager;
 import dev.matswuuu.beeswarm.quest.data.BearQuestData;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 import dev.matswuuu.beeswarm.quest.data.QuestState;
@@ -35,7 +35,7 @@ import java.util.Random;
 public class BrownBearManager {
 
     FieldService fieldService;
-    BearQuestService bearQuestService;
+    BearQuestManager bearQuestManager;
     BearManager bearManager;
     BeeService beeService;
 
@@ -95,7 +95,7 @@ public class BrownBearManager {
             if (!requirements.containsKey(requirementColorPollen))
                 requirements.put(requirementColorPollen, new HashMap<>());
 
-            requirements.get(requirementColorPollen).put("VALUE", getAmountRequired(questsCompleted));
+            requirements.get(requirementColorPollen).put(QuestRequirement.EMPTY_KEY, getAmountRequired(questsCompleted));
         }
 
         return new BearQuestData(
@@ -115,11 +115,11 @@ public class BrownBearManager {
         var quest = user.getQuests().getCurrentQuest(bear.getName());
 
         if ((quest == null) || (quest.getState() == QuestState.FINISHED))
-            bearQuestService.startQuest(user, bear, getQuest(user));
+            bearQuestManager.startQuest(user, bear, getQuest(user));
         else if (quest.getState() == QuestState.COMPLETED)
-            bearQuestService.endQuest(user, bear, quest);
+            bearQuestManager.endQuest(user, bear, quest);
         else
-            bearQuestService.showDuring(player, quest);
+            bearQuestManager.showDuring(player, quest);
     }
 
 }

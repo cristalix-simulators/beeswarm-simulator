@@ -13,7 +13,6 @@ import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 
 import java.util.Collection;
-import java.util.HashMap;
 import java.util.Map;
 import java.util.stream.Collectors;
 
@@ -25,7 +24,7 @@ public class Quest extends Mask {
 
     public Quest(String localizedName, Collection<QuestRequirement> requirements) {
         this.requirements = requirements.stream()
-                .collect(Collectors.toMap(QuestRequirement::getName, v -> v));
+                .collect(Collectors.toMap(QuestRequirement::getKey, v -> v));
 
         val nameText = new Text(localizedName)
                 .setScale(1.24)

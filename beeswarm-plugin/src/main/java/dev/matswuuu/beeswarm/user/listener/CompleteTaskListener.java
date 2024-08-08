@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.user.listener;
 
 import dev.matswuuu.beeswarm.badge.BadgeManager;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
-import dev.matswuuu.beeswarm.quest.BearQuestService;
+import dev.matswuuu.beeswarm.quest.BearQuestManager;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -17,7 +17,7 @@ import org.springframework.stereotype.Component;
 public class CompleteTaskListener implements Listener {
 
     BadgeManager badgeManager;
-    BearQuestService bearQuestService;
+    BearQuestManager bearQuestManager;
 
     @GenericEventHandler
     public void onUserCompleteTask(UserCompleteTaskEvent event) {
@@ -26,7 +26,7 @@ public class CompleteTaskListener implements Listener {
         var map = event.getMap();
 
         badgeManager.completeBadges(user, requirement, map);
-        bearQuestService.completeQuests(user, requirement, map);
+        bearQuestManager.completeQuests(user, requirement, map);
     }
 
 }

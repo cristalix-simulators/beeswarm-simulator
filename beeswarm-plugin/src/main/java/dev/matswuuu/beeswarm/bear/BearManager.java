@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.bear;
 
-import dev.matswuuu.beeswarm.quest.BearQuestService;
+import dev.matswuuu.beeswarm.quest.BearQuestManager;
 import dev.matswuuu.beeswarm.quest.data.BearQuestData;
 import dev.matswuuu.beeswarm.quest.data.QuestState;
 import dev.matswuuu.beeswarm.utils.UserUtil;
@@ -31,7 +31,7 @@ import java.util.function.Consumer;
 public class BearManager {
 
     GameWorldService gameWorldService;
-    BearQuestService questService;
+    BearQuestManager questService;
     Wada wada;
 
     @NonFinal

@@ -35,7 +35,7 @@ public class UserCompleteTaskEvent extends GamePlayerEvent<User> {
     }
 
     public UserCompleteTaskEvent(User gamePlayer, QuestRequirement requirement, long value) {
-        this(gamePlayer, requirement, "VALUE", value);
+        this(gamePlayer, requirement, QuestRequirement.EMPTY_KEY, value);
     }
 
     public UserCompleteTaskEvent(User gamePlayer, QuestRequirement requirement, double value) {

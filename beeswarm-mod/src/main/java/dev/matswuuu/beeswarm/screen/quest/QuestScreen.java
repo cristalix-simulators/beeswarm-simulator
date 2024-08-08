@@ -11,6 +11,7 @@ import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.math.V3;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -19,7 +20,7 @@ public class QuestScreen extends BookScreen {
     List<List<Quest>> quests = new ArrayList<>();
     VerticalLayout layout;
 
-    public QuestScreen(int key) {
+    public QuestScreen(int key, Collection<Quest> quests) {
         super(key);
 
         layout = new VerticalLayout()
@@ -28,6 +29,9 @@ public class QuestScreen extends BookScreen {
 
         backgroundElement.setSize(new V3(1248, 660))
                 .addChild(layout);
+
+        for (val quest : quests)
+            addQuest(quest);
     }
 
     @Override
@@ -41,7 +45,7 @@ public class QuestScreen extends BookScreen {
             layout.addChild(e);
     }
 
-    public void addQuest(Quest quest) {
+    protected void addQuest(Quest quest) {
         if (quests.isEmpty()) quests.add(new ArrayList<>());
 
         var list = quests.get(quests.size() - 1);

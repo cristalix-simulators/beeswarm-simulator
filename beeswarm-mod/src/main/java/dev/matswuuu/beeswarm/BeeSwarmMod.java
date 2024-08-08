@@ -63,10 +63,6 @@ public class BeeSwarmMod extends AbstractSprukkitMod {
     public void asyncOnLoad() {
         super.asyncOnLoad();
         registerBinds();
-
-        Enginex.registerEvent(ChatSend.class, event -> {
-            new QuestScreen(Keyboard.KEY_2).open();
-        });
     }
 
     @Override

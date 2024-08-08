@@ -3,34 +3,70 @@ package dev.matswuuu.beeswarm.quest.data;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import org.jetbrains.annotations.Range;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@AllArgsConstructor
 public enum QuestRequirement {
-    COLLECT_ANY_POLLEN_FROM_FIELD("beeswarm.quest.requirement.collectanypollenfromfield.template"),
-    COLLECT_RED_POLLEN_FROM_FIELD("beeswarm.quest.requirement.collectredpollenfromfield.template"),
-    COLLECT_BLUE_POLLEN_FROM_FIELD("beeswarm.quest.requirement.collectbluepollenfromfield.template"),
-    COLLECT_WHITE_POLLEN_FROM_FIELD("beeswarm.quest.requirement.collectwhitepollenfromfield.template"),
-    COLLECT_GOO_FROM_FIELD("beeswarm.quest.requirement.collectgoofromfield.template"),
-    COLLECT_ANY_POLLEN("beeswarm.quest.requirement.collectanypollen.template"),
-    COLLECT_RED_POLLEN("beeswarm.quest.requirement.collectredpollen.template"),
-    COLLECT_BLUE_POLLEN("beeswarm.quest.requirement.collectbluepollen.template"),
-    COLLECT_WHITE_POLLEN("beeswarm.quest.requirement.collectwhitepollen.template"),
-    COLLECT_GOO("beeswarm.quest.requirement.collectgoo.template"),
+    COLLECT_ANY_POLLEN_FROM_FIELD(Type.FIELD),
+    COLLECT_RED_POLLEN_FROM_FIELD(Type.FIELD),
+    COLLECT_BLUE_POLLEN_FROM_FIELD(Type.FIELD),
+    COLLECT_WHITE_POLLEN_FROM_FIELD(Type.FIELD),
+    COLLECT_GOO_FROM_FIELD(Type.FIELD),
+    COLLECT_ANY_POLLEN(Type.FIELD),
+    COLLECT_RED_POLLEN(Type.FIELD),
+    COLLECT_BLUE_POLLEN(Type.FIELD),
+    COLLECT_WHITE_POLLEN(Type.FIELD),
+    COLLECT_GOO(Type.FIELD),
 
-    DISCOVER_BEE_TYPE("beeswarm.quest.requirement.discoverbeetype.template"),
-    COLLECT_ABILITY("beeswarm.quest.requirement.collectability.template"),
-    MAKE_HONEY("beeswarm.quest.requirement.makehoney.template"),
-    ADD_BATTLEPOINT("beeswarm.quest.requirement.addbattlepoint.template"),
-    COMPLETE_QUEST("beeswarm.quest.requirement.completequest.template"),
-    PLAYTIME("beeswarm.quest.requirement.playtime.template"),
+    DISCOVER_BEE_TYPE(Type.OTHER),
+    COLLECT_ABILITY(Type.OTHER),
+    MAKE_HONEY(Type.OTHER),
+    ADD_BATTLEPOINT(Type.OTHER),
+    COMPLETE_QUEST(Type.OTHER),
+    PLAYTIME(Type.OTHER),
 
-    RAISE_BEE_LEVEL("beeswarm.quest.requirement.raisebeelevel.template"),
-    FEED_TREAT_TO_BEE("beeswarm.quest.requirement.feedtreattobee.template"),
+    RAISE_BEE_LEVEL(Type.OTHER),
+    FEED_TREAT_TO_BEE(Type.ITEM),
 
-    KILL_MOB("beeswarm.quest.requirement.killmob.template");
+    KILL_MOB(Type.MOB);
 
     String template;
+    Type type;
+
+    public static final String EMPTY_KEY = "VALUE";
+
+    QuestRequirement(Type type) {
+        this.type = type;
+        var key = name().toLowerCase().replace("_", "-");
+        this.template = "beeswarm.quest.requirement." + key + ".template";
+    }
+
+    public String getLocalizedName(String object) {
+        if (object.equals(EMPTY_KEY)) return object;
+
+        return switch (type) {
+            case FIELD, ITEM -> type.getTemplate().formatted(object);
+            case MOB -> {
+                object = object.substring(0, object.length() - 2);
+                yield  type.getTemplate().formatted(object);
+            }
+            case OTHER -> throw new UnsupportedOperationException();
+        };
+    }
+
+    @Getter
+    @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+    @RequiredArgsConstructor
+    private enum Type {
+        FIELD("beeswarm.field.%s.localizedname"),
+        ITEM("beeswarm.item.%s.localized-name"),
+        MOB("beeswarm.mob.%s.ladybug.localizedname"),
+        OTHER(null);
+
+        String template;
+    }
+
 }

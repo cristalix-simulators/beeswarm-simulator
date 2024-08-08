@@ -20,12 +20,12 @@ public class QuestRequirement extends Mask {
     ProgressBar progressBar;
 
     @Getter
-    String name;
+    String key;
     long required;
 
-    public QuestRequirement(String name, long required, String requirement) {
+    public QuestRequirement(String key, long required, String requirement) {
         this.required = required;
-        this.name = name;
+        this.key = key;
 
         val requirementText = new Text(requirement)
                 .setAutoSkip(422)
