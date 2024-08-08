@@ -3,13 +3,16 @@ package dev.matswuuu.beeswarm.quest.data;
 import dev.matswuuu.beeswarm.bear.BearQuest;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
+import org.springframework.data.annotation.PersistenceCreator;
 
 import java.util.HashMap;
 import java.util.Map;
 
-@NoArgsConstructor
-@FieldDefaults(level = AccessLevel.PRIVATE)
-@Data
+@Setter
+@Getter
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor(onConstructor_ = @PersistenceCreator)
 public class BearQuestData {
 
     String name;
@@ -21,20 +24,9 @@ public class BearQuestData {
     Map<String, Long> itemReward;
     Map<QuestRequirement, Map<String, Long>> requirements;
     Map<QuestRequirement, Map<String, Long>> completedRequirements = new HashMap<>();
-    QuestState state;
 
-    public BearQuestData(String name, String localizedName, String start, String during,
-                         String completion, long honeyReward, Map<String, Long> itemReward,
-                         Map<QuestRequirement, Map<String, Long>> requirements) {
-        this.name = name;
-        this.localizedName = localizedName;
-        this.start = start;
-        this.during = during;
-        this.completion = completion;
-        this.honeyReward = honeyReward;
-        this.itemReward = itemReward;
-        this.requirements = requirements;
-    }
+    @NonFinal
+    QuestState state = QuestState.IN_PROGRESS;
 
     public BearQuestData(BearQuest bearQuest) {
         this(bearQuest.getName(), bearQuest.getLocalizedName(), bearQuest.getStart(),
@@ -52,10 +44,8 @@ public class BearQuestData {
             completedRequirements.putIfAbsent(r, new HashMap<>());
             var completed = completedRequirements.get(r);
 
-            for (var key : e.getValue().keySet()) {
-                if (!map.containsKey(key)) continue;
-                completed.merge(key, map.get(key), Long::sum);
-            }
+            for (var key : e.getValue().keySet())
+                if (map.containsKey(key)) completed.merge(key, map.get(key), Long::sum);
         }
 
         for (var e : requirements.entrySet()) {

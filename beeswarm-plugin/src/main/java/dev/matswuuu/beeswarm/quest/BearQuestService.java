@@ -30,7 +30,7 @@ public class BearQuestService {
     Wada wada;
 
     public void startQuest(User user, AbstractBear bear, BearQuestData questData) {
-        log.info("{}({}) started new quest {}",
+        log.debug("{}({}) started new quest {}",
                 user.getPlayer().getName(), user.getId(), questData.getName());
 
         wada.getDialogModule().dialogBuilder()
@@ -55,7 +55,7 @@ public class BearQuestService {
 
 
     public void endQuest(User user, AbstractBear bear, BearQuestData quest) {
-        log.info("{}({}) ended quest {}",
+        log.debug("{}({}) ended quest {}",
                 user.getPlayer().getName(), user.getId(), quest.getName());
 
         userRepository.changeHoneyAmount(user, quest.getHoneyReward());

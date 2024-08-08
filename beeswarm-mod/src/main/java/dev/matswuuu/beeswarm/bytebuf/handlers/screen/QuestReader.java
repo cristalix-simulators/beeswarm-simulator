@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.bytebuf.handlers.screen;
 
 import dev.matswuuu.beeswarm.screen.quest.Quest;
-import dev.matswuuu.beeswarm.screen.quest.QuestElement;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.context.ByteBufReadContext;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.handler.ByteBufReader;

@@ -25,11 +25,11 @@ public class UserInitializeBadgesListener implements Listener {
     public void onGamePlayerInitialize(GamePlayerInitializeEvent<User> event) {
         var user = event.getGamePlayer();
         for (var badgeData : user.getBadges().values()) {
-            if (badgeData.getType() != BadgeType.CADET) {
+            var type = badgeData.getType();
+            if (type != BadgeType.JUNIOR) {
                 var badge = badgeManager.getBadge(badgeData.getName());
-                var ordinal = badgeData.getType().ordinal() - 1;
                 userRepository.changeStats(user,
-                        badge.getBuff(), badge.getBuffValues().get(ordinal));
+                        badge.getBuff(), badge.getBuffValues().get(type.ordinal() - 1));
             }
         }
     }

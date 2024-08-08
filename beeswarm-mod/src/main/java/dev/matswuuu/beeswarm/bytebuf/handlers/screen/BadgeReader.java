@@ -15,16 +15,11 @@ public class BadgeReader implements ByteBufReader<Badge> {
 
     @Override
     public Badge read(ByteBufReadContext context, AdvancedByteBuf source) {
-        return Badge.builder()
-                .imagePath(source.readString())
-                .name(source.readString())
-                .localizedName(source.readString())
-                .buff(source.readString())
-                .buffPercent(source.readInt())
-                .completed(source.readLong())
-                .required(source.readDouble())
-                .rank(source.readString())
-                .build();
+        return new Badge(source.readString(), source.readString(), source.readString())
+                .setBuffPercent(source.readInt())
+                .setCompleted(source.readLong())
+                .setRequired(source.readDouble())
+                .setRank(source.readString());
     }
 
 }

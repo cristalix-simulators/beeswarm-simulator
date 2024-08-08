@@ -30,9 +30,18 @@ public class UserCompleteTaskEvent extends GamePlayerEvent<User> {
         this(gamePlayer, requirement, Map.of(key, value));
     }
 
+    public UserCompleteTaskEvent(User gamePlayer, QuestRequirement requirement, String key, double value) {
+        this(gamePlayer, requirement, key, (long) value);
+    }
+
     public UserCompleteTaskEvent(User gamePlayer, QuestRequirement requirement, long value) {
         this(gamePlayer, requirement, "VALUE", value);
     }
+
+    public UserCompleteTaskEvent(User gamePlayer, QuestRequirement requirement, double value) {
+        this(gamePlayer, requirement, (long) value);
+    }
+
 
     public static HandlerList getHandlerList() {
         return handlers;

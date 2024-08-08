@@ -1,23 +1,28 @@
 package dev.matswuuu.beeswarm.screen.quest;
 
+import dev.matswuuu.beeswarm.hud.bind.overlay.OverlayBindElement;
+import dev.matswuuu.beeswarm.hud.bind.overlay.hotbar.HotBarBind;
+import dev.matswuuu.beeswarm.hud.bind.overlay.hotbar.HotBarBindElement;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import lombok.AccessLevel;
+import lombok.Getter;
 import lombok.experimental.FieldDefaults;
+import org.lwjgl.input.Keyboard;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.util.LayoutPriority;
 import ru.cristalix.enginex.util.math.V3;
 
-import java.util.HashMap;
-import java.util.Map;
-
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class QuestManager implements Manager {
+public class QuestManager implements Manager, HotBarBind {
 
-    Map<String, Quest> quests = new HashMap<>();
+    @Getter
+    OverlayBindElement element =
+            new HotBarBindElement(2, Keyboard.KEY_2, "beeswarm.bind.quests-screen", "quests");
+//    Map<String, Quest> quests = new HashMap<>();
     GridLayout container = new GridLayout(LayoutPriority.HORIZONTAL, 0, 2, 20)
             .setSize(new V3(840, 420));
-    QuestScreen screen = new QuestScreen(container);
+    QuestScreen questScreen = new QuestScreen(getKey());
 
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
@@ -25,7 +30,7 @@ public class QuestManager implements Manager {
 //        modTransferManager.registerChannel("bss:update_quests", this::updateQuests);
 //        modTransferManager.registerChannel("bss:remove_quest", this::removeQuest);
     }
-//
+
 //    private void addQuest(AdvancedModTransfer data) {
 //        container.removeChild(quests.get(name));
 //        container.addChild(quest);
@@ -71,19 +76,17 @@ public class QuestManager implements Manager {
 //        container.removeChild(quest);
 //    }
 
-//    @Override
-//    public OverlayBindElement getElement() {
-//        return new HotBarBindElement(2, "2", "quests");
-//    }
-//
-//    @Override
-//    public int getKey() {
-//        return screen.getKey();
-//    }
-//
-//    @Override
-//    public void onPress() {
-//        CommandUtils.sendCommand("quests");
-//    }
+
+
+    @Override
+    public void onPress() {
+//        CommandUtils.sendCommand("badges", !quests.isEmpty());
+    }
+
+    @Override
+    public void onKeyBindingChange(int newKey) {
+        HotBarBind.super.onKeyBindingChange(newKey);
+        questScreen.setKey(newKey);
+    }
 
 }

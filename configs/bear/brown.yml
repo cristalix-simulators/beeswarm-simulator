@@ -5,55 +5,55 @@ bear:
       localizedName: beeswarm.npc.brownbear.name
       rewards:
         - questNumber: 5
-          item: field_dice
+          item: field-dice
           amount: 3
         - questNumber: 10
-          item: micro_converter
+          item: micro-converter
           amount: 5
         - questNumber: 15
-          item: field_dice
+          item: field-dice
           amount: 5
         - questNumber: 20
-          item: neonberry
+          item: neon-berry
           amount: 10
         - questNumber: 25
           item: silver_egg
           amount: 1
         - questNumber: 30
-          item: micro_converter
+          item: micro-converter
           amount: 5
         - questNumber: 35
           item: oil
           amount: 1
         - questNumber: 40
-          item: neonberry
+          item: neon-berry
           amount: 20
         - questNumber: 45
           item: enzyme
           amount: 1
         - questNumber: 50
-          item: gold_egg
+          item: gold-egg
           amount: 1
         - questNumber: 60
-          item: neonberry
+          item: neon-berry
           amount: 20
         - questNumber: 65
-          item: field_dice
+          item: field-dice
           amount: 5
         - questNumber: 70
-          item: micro_converter
+          item: micro-converter
           amount: 5
         - questNumber: 75
-          item: diamond_egg
+          item: diamond-egg
           amount: 1
         - questNumber: 80
-          item: micro_converter
+          item: micro-converter
           amount: 10
         - questNumber: 85
-          item: tropical_drink
+          item: tropical-drink
           amount: 1
         - questNumber: 90
-          item: star_jelly
+          item: star- jelly
           amount: 1
         - questNumber: 95
           item: gumdrops

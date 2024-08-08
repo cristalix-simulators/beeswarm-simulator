@@ -29,7 +29,7 @@ public class UserCreateBadgesListener implements Listener {
         var map = event.getGamePlayer().getBadges();
         for (var badge : badges) {
             var name = badge.getName();
-            map.put(name, new BadgeData(name, BadgeType.CADET));
+            map.put(name, new BadgeData(name, BadgeType.JUNIOR));
         }
     }
 

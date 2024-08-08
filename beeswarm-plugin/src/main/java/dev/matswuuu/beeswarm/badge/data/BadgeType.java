@@ -9,6 +9,7 @@ import lombok.experimental.FieldDefaults;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @AllArgsConstructor
 public enum BadgeType {
+    JUNIOR(0, "beeswarm.badge.junior"),
     CADET(5, "beeswarm.badge.cadet"),
     HOTSHOT(10, "beeswarm.badge.hotshot"),
     ACE(15, "beeswarm.badge.ace"),

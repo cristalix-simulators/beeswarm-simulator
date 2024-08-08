@@ -15,7 +15,6 @@ public class Badge {
     String name;
     String localizedName;
     String imagePath;
-    BadgeType type;
     QuestRequirement requirement;
     String requirementValue;
     List<Double> requirementValues;

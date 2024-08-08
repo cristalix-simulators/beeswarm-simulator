@@ -14,6 +14,7 @@ import dev.matswuuu.beeswarm.entity.mob.enemy.area.event.rogueviciousbee.RogueVi
 import dev.matswuuu.beeswarm.entity.mob.enemy.area.field.FieldMobManager;
 import dev.matswuuu.beeswarm.entity.mob.publicmob.firefly.FireflyManager;
 import dev.matswuuu.beeswarm.entity.token.TokenManager;
+import dev.matswuuu.beeswarm.screen.quest.QuestScreen;
 import dev.matswuuu.beeswarm.settings.HideManager;
 import dev.matswuuu.beeswarm.hive.bee.BeeManager;
 import dev.matswuuu.beeswarm.hive.bee.ability.AbilityManager;
@@ -52,6 +53,9 @@ import dev.matswuuu.beeswarm.utils.notification.NotificationManager;
 import dev.matswuuu.sprukkit.mod.AbstractSprukkitMod;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.ByteBufHandlerService;
 import dev.matswuuu.sprukkit.mod.module.ManagerInjector;
+import dev.xdark.clientapi.event.chat.ChatSend;
+import org.lwjgl.input.Keyboard;
+import ru.cristalix.enginex.Enginex;
 
 public class BeeSwarmMod extends AbstractSprukkitMod {
 
@@ -59,6 +63,10 @@ public class BeeSwarmMod extends AbstractSprukkitMod {
     public void asyncOnLoad() {
         super.asyncOnLoad();
         registerBinds();
+
+        Enginex.registerEvent(ChatSend.class, event -> {
+            new QuestScreen(Keyboard.KEY_2).open();
+        });
     }
 
     @Override

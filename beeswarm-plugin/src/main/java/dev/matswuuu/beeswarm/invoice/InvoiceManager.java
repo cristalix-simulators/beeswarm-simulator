@@ -1,9 +1,7 @@
 package dev.matswuuu.beeswarm.invoice;
 
 import dev.matswuuu.beeswarm.event.user.invoice.UserDonateEvent;
-import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.sprukkit.library.command.annotations.validation.Sender;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.library.modtransfer.annotations.MessageHandler;
@@ -13,17 +11,12 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
-import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import ru.cristalix.core.invoice.IInvoiceService;
-import ru.cristalix.core.invoice.Invoice;
-import ru.cristalix.core.invoice.InvoiceService;
-import ru.cristalix.core.network.ISocketClient;
 
 import java.util.HashMap;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -38,14 +31,12 @@ public class InvoiceManager implements Listener {
     List<InvoiceGroup> invoiceGroups;
     Map<String, InvoiceElement> invoiceElements;
 
-    @MessageHandler("bss:request-donate")
-    public void userRequestScreen(@Sender User user) {
+    public void loadScreen(User user) {
         ModTransferManager.get().send("bss:load-donate-screen", user, invoiceGroups);
         openDonateScreen(user);
     }
 
-    @MessageHandler("bss:update-donate")
-    public void openDonateScreen(@Sender User user) {
+    public void openDonateScreen(User user) {
         invoiceService.getBalanceData(user.getId()).thenAccept(balanceData -> {
             var map = new HashMap<>();
 

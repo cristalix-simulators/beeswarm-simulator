@@ -20,7 +20,7 @@ import ru.cristalix.core.i18n.I18n;
 @Component
 public class GetStatsCommand {
 
-    @Cooldown(value = 5, id = "thx")
+    @Cooldown(value = 5, id = "stats")
     @CommandHandler
     public void execute(@Sender Player sender,
                         @PlayerOnline @Completer(PlayerCompleterHandler.class) User target) {

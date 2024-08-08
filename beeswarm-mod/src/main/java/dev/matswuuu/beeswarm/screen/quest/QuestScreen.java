@@ -1,37 +1,62 @@
 package dev.matswuuu.beeswarm.screen.quest;
 
-import dev.matswuuu.beeswarm.element.AdvancedGuiScreen;
+import dev.matswuuu.beeswarm.element.screen.BookScreen;
+import dev.matswuuu.beeswarm.screen.badge.Badge;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import org.lwjgl.input.Keyboard;
+import lombok.var;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.util.Relative;
-import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class QuestScreen extends AdvancedGuiScreen {
+public class QuestScreen extends BookScreen {
 
-    public QuestScreen(GridLayout container) {
-        key = Keyboard.KEY_2;
+    List<List<Quest>> quests = new ArrayList<>();
+    VerticalLayout layout;
 
-        val label = new Text("beeswarm.quest.screen.quests")
-                .setPos(new V3(0, -30))
+    public QuestScreen(int key) {
+        super(key);
+
+        layout = new VerticalLayout()
+                .setPos(new V3(94, 32))
                 .setOriginAndAlign(Relative.TOP_LEFT);
 
-        val scrollView = new VerticalScrollView<GridLayout>()
-                .setSize(new V3(840, 420))
-                .setColor(Palette.GREY_MIDDLE.alpha(0.5))
-                .setOriginAndAlign(Relative.CENTER)
-                .addChild(container);
+        backgroundElement.setSize(new V3(1248, 660))
+                .addChild(layout);
+    }
 
-        backgroundElement = new CarvedRectangle().setSize(new V3(880, 460))
-                .setColor(Palette.GREY_DARK.alpha(0.3))
-                .setOriginAndAlign(Relative.CENTER)
-                .addChild(scrollView, label);
+    @Override
+    protected void move(int index) {
+        this.index = index;
+        leftButton.setEnabled(index != 0);
+        rightButton.setEnabled(index != quests.size() - 1);
 
-        addChild(backgroundElement);
+        layout.clearChilds();
+        for (val e : quests.get(index))
+            layout.addChild(e);
+    }
+
+    public void addQuest(Quest quest) {
+        if (quests.isEmpty()) quests.add(new ArrayList<>());
+
+        var list = quests.get(quests.size() - 1);
+        if (list.size() == 2 ||
+                (list.size() == 1 && list.get(0).getRequirements().size() > 4)) {
+            list = new ArrayList<>();
+            quests.add(list);
+        }
+
+        list.add(quest);
+    }
+
+    public void clearElements() {
+        quests.clear();
+        layout.clearChilds();
     }
 
 }

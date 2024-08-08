@@ -16,12 +16,13 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Map;
 
-@Service
+@Component
 @Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
@@ -41,12 +42,17 @@ public class BadgeManager {
         return getBadge(badgeData.getName());
     }
 
-    private void updateBadgeState(BadgeData badgeData) {
+    private boolean updateBadgeState(BadgeData badgeData) {
         var badge = getBadge(badgeData.getName());
         var index = badgeData.getType().ordinal();
         var required = badge.getRequirementValues().get(index);
-        if (badgeData.getCompleted() >= required)
+
+        if (badgeData.getCompleted() >= required) {
             badgeData.setState(QuestState.COMPLETED);
+            return true;
+        }
+
+        return false;
     }
 
     private BadgeData nextBadge(BadgeData badgeData) {
@@ -61,15 +67,13 @@ public class BadgeManager {
         return new BadgeData(badgeData.getName(), nextType);
     }
 
-    @MessageHandler("bss:reward_badge")
-    private void reward(@Sender User user, String name) {
+    private void reward(User user, BadgeData badgeData) {
         var userBadges = user.getBadges();
-        var badgeData = userBadges.get(name);
-        if (badgeData.getState() != QuestState.COMPLETED) return;
 
-        log.info("{} got reward for {}:{}",
+        log.debug("{} got reward for {}:{}",
                 user.getId(), badgeData.getName(), badgeData.getType());
 
+        var name = badgeData.getName();
         var nextBadge = nextBadge(badgeData);
         userBadges.replace(name, nextBadge);
 
@@ -94,7 +98,7 @@ public class BadgeManager {
             for (var e : map.entrySet()) {
                 if (e.getKey().equals(badge.getRequirementValue())) {
                     badgeData.setCompleted(badgeData.getCompleted() + e.getValue());
-                    updateBadgeState(badgeData);
+                    if (updateBadgeState(badgeData)) reward(user, badgeData);
                 }
             }
         }

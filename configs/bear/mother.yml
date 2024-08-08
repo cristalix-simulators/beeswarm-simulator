@@ -46,7 +46,7 @@ bear:
               '3': 3
             FEED_TREAT_TO_BEE:
               treat: 10
-              sunflower_seed: 1
+              sunflower-seed: 1
         - name: theGistOfJellies
           localizedName: beeswarm.quest.thegistofjellies.localizedname
           start: beeswarm.quest.thegistofjellies.start
@@ -54,7 +54,7 @@ bear:
           completion: beeswarm.quest.thegistofjellies.completion
           honeyReward: 5000
           itemReward:
-            royal_jelly: 1
+            royal-jelly: 1
             treat: 5
             ticket: 2
           requirements:
@@ -62,7 +62,7 @@ bear:
               '4': 3
             FEED_TREAT_TO_BEE:
               treat: 15
-              royal_jelly: 1
+              royal-jelly: 1
         - name: searchForStrawberries
           localizedName: beeswarm.quest.searchforstrawberries.localizedname
           start: beeswarm.quest.searchforstrawberries.start
@@ -109,7 +109,7 @@ bear:
               '6': 1
             FEED_TREAT_TO_BEE:
               treat: 50
-              royal_jelly: 3
+              royal-jelly: 3
         - name: searchForSunflowerSeeds
           localizedName: beeswarm.quest.searchforsunflowerseeds.localizedname
           start: beeswarm.quest.searchforsunflowerseeds.start
@@ -119,13 +119,13 @@ bear:
           itemReward:
             treat: 30
             ticket: 4
-            royal_jelly: 1
+            royal-jelly: 1
           requirements:
             RAISE_BEE_LEVEL:
               '6': 6
             FEED_TREAT_TO_BEE:
               treat: 100
-              sunflower_seed: 25
+              sunflower-seed: 25
         - name: pickingOutPineapples
           localizedName: beeswarm.quest.pickingoutpineapples.localizedname
           start: beeswarm.quest.pickingoutpineapples.start
@@ -135,7 +135,7 @@ bear:
           itemReward:
             treat: 40
             ticket: 5
-            royal_jelly: 1
+            royal-jelly: 1
           requirements:
             RAISE_BEE_LEVEL:
               '5': 12
@@ -153,7 +153,7 @@ bear:
           itemReward:
             treat: 50
             ticket: 6
-            royal_jelly: 1
+            royal-jelly: 1
             star_jelly: 1
           requirements:
             RAISE_BEE_LEVEL:
@@ -171,7 +171,7 @@ bear:
           itemReward:
             treat: 100
             ticket: 7
-            royal_jelly: 2
+            royal-jelly: 2
           requirements:
             RAISE_BEE_LEVEL:
               '6': 15
@@ -179,7 +179,7 @@ bear:
               '8': 3
             FEED_TREAT_TO_BEE:
               treat: 1000
-              sunflower_seed: 30
+              sunflower-seed: 30
               pineapple: 30
               strawberry: 30
               blueberry: 30
@@ -192,14 +192,14 @@ bear:
           itemReward:
             treat: 250
             ticket: 8
-            royal_jelly: 3
+            royal-jelly: 3
           requirements:
             RAISE_BEE_LEVEL:
               '8': 8
             FEED_TREAT_TO_BEE:
               treat: 2500
-              sunflower_seed: 100
-              royal_jelly: 8
+              sunflower-seed: 100
+              royal-jelly: 8
         - name: sightsOnTheStars
           localizedName: beeswarm.quest.sightsonthestars.localizedname
           start: beeswarm.quest.sightsonthestars.start
@@ -209,7 +209,7 @@ bear:
           itemReward:
             treat: 1000
             ticket: 9
-            royal_jelly: 4
+            royal-jelly: 4
           requirements:
             RAISE_BEE_LEVEL:
               '9': 3
@@ -225,7 +225,7 @@ bear:
           itemReward:
             treat: 2500
             ticket: 10
-            royal_jelly: 5
+            royal-jelly: 5
             star_treat: 1
           requirements:
             RAISE_BEE_LEVEL:
@@ -234,7 +234,7 @@ bear:
               '10': 1
             FEED_TREAT_TO_BEE:
               treat: 10000
-              sunflower_seed: 250
+              sunflower-seed: 250
               pineapple: 250
               strawberry: 250
               blueberry: 250

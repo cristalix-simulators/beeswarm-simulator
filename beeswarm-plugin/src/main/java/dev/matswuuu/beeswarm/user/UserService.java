@@ -91,12 +91,12 @@ public class UserService {
             return;
         }
 
-        var percent = 1 + user.getEffects().entrySet(FieldEffectContainer.class).stream()
+        var fieldBoost = 1 + user.getEffects().entrySet(FieldEffectContainer.class).stream()
                 .filter(c -> ((FieldEffectContainer) c.getValue()).getField().equals(field.getName()))
                 .mapToDouble(c -> ((FieldEffectContainer) c.getValue()).getFieldBuffs().get(Stats.POLLEN))
                 .sum();
 
-        var pollen = (long) ((collected + fb.getValue()) * stats.get(Stats.POLLEN) * stats.get(colorPollen) * percent);
+        var pollen = (collected + fb.getValue()) * stats.get(Stats.POLLEN) * stats.get(colorPollen) * fieldBoost;
         var userPollen = user.getPollen();
         var userCapacity = user.getCapacity();
         if (userPollen + pollen > userCapacity) {
@@ -118,7 +118,7 @@ public class UserService {
             return;
         }
 
-        long honey = 0;
+        double honey = 0;
         if (fb.getGooRemoveTime() != 0) {
             honey += (long) (pollen * (0.4 + stats.get(Stats.GOO)));
 
@@ -126,21 +126,21 @@ public class UserService {
             new UserCompleteTaskEvent(user, QuestRequirement.COLLECT_GOO, pollen).callEvent();
         }
 
-        var instantHoney = (long) (pollen * stats.get(Stats.INSTANT_CONVERSION));
+        var instantHoney = pollen * stats.get(Stats.INSTANT_CONVERSION);
         honey += instantHoney;
         pollen -= instantHoney;
 
-        instantHoney = (long) (pollen * stats.get(instantColorPollen));
+        instantHoney = pollen * stats.get(instantColorPollen);
         honey += instantHoney;
         pollen -= instantHoney;
 
-        instantHoney = (long) (pollen * stats.get(Stats.GOO_CONVERSION));
+        instantHoney = pollen * stats.get(Stats.GOO_CONVERSION);
         honey += instantHoney;
         pollen -= instantHoney;
 
         honey *= stats.get(Stats.HONEY_PER_POLLEN);
 
-        new UserCompleteTaskEvent(user, QuestRequirement.MAKE_HONEY, honey).callEvent();
+        if (honey > 0) new UserCompleteTaskEvent(user, QuestRequirement.MAKE_HONEY, honey).callEvent();
 
         log.debug("{} collected pollen {}, honey {}", user.getId(), pollen, honey);
         new PlayerStartNextGuideStageEvent(user.getPlayer(), 2).callEvent();

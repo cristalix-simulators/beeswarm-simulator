@@ -2,11 +2,14 @@ package dev.matswuuu.beeswarm.badge;
 
 import dev.matswuuu.beeswarm.badge.data.Badge;
 import dev.matswuuu.beeswarm.badge.data.BadgeData;
+import dev.matswuuu.beeswarm.badge.data.BadgeType;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.library.util.I18n;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import net.md_5.bungee.api.chat.TranslatableComponent;
 import org.apache.commons.lang.ArrayUtils;
 import org.apache.logging.log4j.core.util.SetUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -40,18 +43,20 @@ public class BadgeMenuManager {
         for (var badgeData : user.getBadges().values()) {
             var badge = badgeManager.getBadge(badgeData);
             var type = badgeData.getType();
-            var ordinal = type.ordinal();
+            var ordinal = type.ordinal() - 1;
+            var required = type == BadgeType.GRANDMASTER ?
+                    -1 : badge.getRequirementValues().get(ordinal);
 
             args.addAll(List.of(
-                    badgeData.getName(),
-                    badge.getBuffValues().get(ordinal),
+                    badge.getLocalizedName(),
+                    (int) (badge.getBuffValues().get(ordinal) * 100),
                     badgeData.getCompleted(),
-                    badge.getRequirementValues().get(ordinal),
+                    required,
                     type.getRank()
             ));
         }
 
-        ModTransferManager.get().send("bss:update-badges", user, args);
+        ModTransferManager.get().send("bss:update-badges", user, args.toArray());
     }
 
 }

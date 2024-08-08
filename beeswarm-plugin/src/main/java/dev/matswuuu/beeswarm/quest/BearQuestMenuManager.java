@@ -32,6 +32,10 @@ public class BearQuestMenuManager {
     }
 
     public void sendQuests(User user) {
+        for (var quest : user.getQuests().getCurrentQuests().values()) {
+
+        }
+
 //        for (var questData : user.getQuests().getCurrentQuests().values()) {
 //            if (questData.getState() == QuestState.FINISHED) continue;
 //

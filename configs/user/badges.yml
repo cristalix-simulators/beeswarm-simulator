@@ -3,9 +3,8 @@ badge:
     - name: makehoney
       localizedName: beeswarm.badges.makehoney.localizedname
       imagePath: "honey"
-      requirement:
-        name: MAKE_HONEY
-        key: ''
+      requirement: "MAKE_HONEY"
+      requirementValue: "VALUE"
       requirementValues:
         - 1000000
         - 10000000
@@ -22,9 +21,8 @@ badge:
     - name: questcomplete
       localizedName: beeswarm.badges.questcomplete.localizedname
       imagePath: "quests"
-      requirement:
-        name: COMPLETE_QUEST
-        key: ''
+      requirement: "COMPLETE_QUEST"
+      requirementValue: "VALUE"
       requirementValues:
         - 10
         - 50
@@ -41,9 +39,8 @@ badge:
     - name: battlepoints
       localizedName: beeswarm.badges.battlepoints.localizedname
       imagePath: "battle_points"
-      requirement:
-        name: ADD_BATTLEPOINT
-        key: ''
+      requirement: ADD_BATTLEPOINT
+      requirementValue: "VALUE"
       requirementValues:
         - 100
         - 1000
@@ -60,9 +57,8 @@ badge:
     - name: ability
       localizedName: beeswarm.badges.ability.localizedname
       imagePath: "abilities"
-      requirement:
-        name: COLLECT_ABILITY
-        key: ''
+      requirement: COLLECT_ABILITY
+      requirementValue: "VALUE"
       requirementValues:
         - 2500
         - 25000
@@ -79,9 +75,8 @@ badge:
     - name: goo
       localizedName: beeswarm.badges.goo.localizedname
       imagePath: "goo"
-      requirement:
-        name: COLLECT_GOO
-        key: ''
+      requirement: COLLECT_GOO
+      requirementValue: "VALUE"
       requirementValues:
         - 500000
         - 5000000
@@ -98,9 +93,8 @@ badge:
     - name: playtime
       localizedName: beeswarm.badges.playtime.localizedname
       imagePath: "playtime"
-      requirement:
-        name: PLAYTIME
-        key: ''
+      requirement: PLAYTIME
+      requirementValue: "VALUE"
       requirementValues:
         - 8
         - 24
@@ -117,9 +111,8 @@ badge:
     - name: sunflower
       localizedName: beeswarm.badges.sunflower.localizedname
       imagePath: "sunflower_field"
-      requirement:
-        name: COLLECT_ANY_POLLEN_FROM_FIELD
-        key: sunflower
+      requirement: COLLECT_ANY_POLLEN_FROM_FIELD
+      requirementValue: sunflower
       requirementValues:
         - 250000
         - 2500000
@@ -136,9 +129,8 @@ badge:
     - name: dandelion
       localizedName: beeswarm.badges.dandelion.localizedname
       imagePath: "dandelion_field"
-      requirement:
-        name: COLLECT_ANY_POLLEN_FROM_FIELD
-        key: dandelion
+      requirement: COLLECT_ANY_POLLEN_FROM_FIELD
+      requirementValue: dandelion
       requirementValues:
         - 250000
         - 2500000
@@ -155,9 +147,8 @@ badge:
     - name: mushroom
       localizedName: beeswarm.badges.mushroom.localizedname
       imagePath: "mushroom_field"
-      requirement:
-        name: COLLECT_ANY_POLLEN_FROM_FIELD
-        key: mushroom
+      requirement: COLLECT_ANY_POLLEN_FROM_FIELD
+      requirementValue: mushroom
       requirementValues:
         - 250000
         - 2500000
@@ -174,9 +165,8 @@ badge:
     - name: blueflower
       localizedName: beeswarm.badges.blueflower.localizedname
       imagePath: "blueflower_field"
-      requirement:
-        name: COLLECT_ANY_POLLEN_FROM_FIELD
-        key: blueflower
+      requirement: COLLECT_ANY_POLLEN_FROM_FIELD
+      requirementValue: blueflower
       requirementValues:
         - 250000
         - 2500000
@@ -193,9 +183,8 @@ badge:
     - name: clover
       localizedName: beeswarm.badges.clover.localizedname
       imagePath: "clover_field"
-      requirement:
-        name: COLLECT_ANY_POLLEN_FROM_FIELD
-        key: clover
+      requirement: COLLECT_ANY_POLLEN_FROM_FIELD
+      requirementValue: clover
       requirementValues:
         - 250000
         - 2500000
@@ -212,9 +201,8 @@ badge:
     - name: spider
       localizedName: beeswarm.badges.spider.localizedname
       imagePath: "spider_field"
-      requirement:
-        name: COLLECT_ANY_POLLEN_FROM_FIELD
-        key: spider
+      requirement: COLLECT_ANY_POLLEN_FROM_FIELD
+      requirementValue: spider
       requirementValues:
         - 250000
         - 2500000
@@ -231,9 +219,8 @@ badge:
     - name: strawberry
       localizedName: beeswarm.badges.strawberry.localizedname
       imagePath: "strawberry_field"
-      requirement:
-        name: COLLECT_ANY_POLLEN_FROM_FIELD
-        key: strawberry
+      requirement: COLLECT_ANY_POLLEN_FROM_FIELD
+      requirementValue: strawberry
       requirementValues:
         - 250000
         - 2500000
@@ -250,9 +237,8 @@ badge:
     - name: bamboo
       localizedName: beeswarm.badges.bamboo.localizedname
       imagePath: "bamboo_field"
-      requirement:
-        name: COLLECT_ANY_POLLEN_FROM_FIELD
-        key: bamboo
+      requirement: COLLECT_ANY_POLLEN_FROM_FIELD
+      requirementValue: bamboo
       requirementValues:
         - 250000
         - 2500000
@@ -269,9 +255,8 @@ badge:
     - name: pineapple
       localizedName: beeswarm.badges.pineapple.localizedname
       imagePath: "pineapple_field"
-      requirement:
-        name: COLLECT_ANY_POLLEN_FROM_FIELD
-        key: pineapple
+      requirement: COLLECT_ANY_POLLEN_FROM_FIELD
+      requirementValue: pineapple
       requirementValues:
         - 250000
         - 2500000
@@ -288,9 +273,8 @@ badge:
     - name: stump
       localizedName: beeswarm.badges.stump.localizedname
       imagePath: "stump_field"
-      requirement:
-        name: COLLECT_ANY_POLLEN_FROM_FIELD
-        key: stump
+      requirement: COLLECT_ANY_POLLEN_FROM_FIELD
+      requirementValue: stump
       requirementValues:
         - 250000
         - 2500000
@@ -307,9 +291,8 @@ badge:
     - name: pumpkin
       localizedName: beeswarm.badges.pumpkin.localizedname
       imagePath: "pumpkin_field"
-      requirement:
-        name: COLLECT_ANY_POLLEN_FROM_FIELD
-        key: pumpkin
+      requirement: COLLECT_ANY_POLLEN_FROM_FIELD
+      requirementValue: pumpkin
       requirementValues:
         - 250000
         - 2500000
@@ -326,9 +309,8 @@ badge:
     - name: cactus
       localizedName: beeswarm.badges.cactus.localizedname
       imagePath: "cactus_field"
-      requirement:
-        name: COLLECT_ANY_POLLEN_FROM_FIELD
-        key: cactus
+      requirement: COLLECT_ANY_POLLEN_FROM_FIELD
+      requirementValue: cactus
       requirementValues:
         - 250000
         - 2500000
@@ -345,9 +327,8 @@ badge:
     - name: rose
       localizedName: beeswarm.badges.rose.localizedname
       imagePath: "rose_field"
-      requirement:
-        name: COLLECT_ANY_POLLEN_FROM_FIELD
-        key: rose
+      requirement: COLLECT_ANY_POLLEN_FROM_FIELD
+      requirementValue: rose
       requirementValues:
         - 250000
         - 2500000
@@ -364,9 +345,8 @@ badge:
     - name: pinetree
       localizedName: beeswarm.badges.pinetree.localizedname
       imagePath: "pinetree_field"
-      requirement:
-        name: COLLECT_ANY_POLLEN_FROM_FIELD
-        key: pinetree
+      requirement: COLLECT_ANY_POLLEN_FROM_FIELD
+      requirementValue: pinetree
       requirementValues:
         - 250000
         - 2500000

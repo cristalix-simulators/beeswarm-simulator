@@ -4,6 +4,7 @@ import dev.matswuuu.beeswarm.hud.bind.overlay.OverlayBindElement;
 import dev.matswuuu.beeswarm.hud.bind.overlay.bottomright.BottomRightBind;
 import dev.matswuuu.beeswarm.hud.bind.overlay.bottomright.BottomRightBindElement;
 import dev.matswuuu.beeswarm.screen.donate.element.AbstractDonateElement;
+import dev.matswuuu.beeswarm.utils.CommandUtils;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.module.Manager;
@@ -36,6 +37,9 @@ public class DonateScreenManager implements Manager, BottomRightBind {
     }
 
     private void load(Collection<DonateGroup> groups) {
+        elements.clear();
+        donateScreen.getScroll().clearChilds();
+
         for (val group : groups) {
             donateScreen.addGroup(group);
             elements.putAll(group.getElements().stream()
@@ -55,8 +59,7 @@ public class DonateScreenManager implements Manager, BottomRightBind {
 
     @Override
     public void onPress() {
-        ModTransferManager.get().send(elements.isEmpty() ?
-                "bss:request-donate" : "bss:update-donate");
+        CommandUtils.sendCommand("donate", !elements.isEmpty());
     }
 
     @Override

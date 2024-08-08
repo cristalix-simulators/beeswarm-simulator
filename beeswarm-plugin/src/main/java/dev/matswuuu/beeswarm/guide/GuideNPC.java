@@ -39,7 +39,7 @@ public class GuideNPC {
                 true,
                 dialogue::send
         );
-        this.marker = new WorldMarker(location, "\uE432", Color.GREEN);
+        this.marker = new WorldMarker(location.clone().add(0, 2, 0), "\uE432", Color.GREEN);
     }
 
 }

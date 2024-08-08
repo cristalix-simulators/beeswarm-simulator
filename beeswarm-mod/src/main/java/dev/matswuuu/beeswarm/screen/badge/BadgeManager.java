@@ -34,10 +34,10 @@ public class BadgeManager implements Manager, HotBarBind {
 
     private void addBadges(Collection<Badge> badgeCollection) {
         badges.clear();
-        screen.clearBadges();
+        screen.clearElements();
 
         for (val badge : badgeCollection) {
-            badges.put(badge.getName(), badge);
+            badges.put(badge.getLocalizedName(), badge);
             screen.addBadge(badge);
         }
     }
@@ -47,7 +47,7 @@ public class BadgeManager implements Manager, HotBarBind {
             badges.get(data.readString())
                     .setBuffPercent(data.readInt())
                     .setCompleted(data.readLong())
-                    .setRequired(data.readLong())
+                    .setRequired(data.readDouble())
                     .setRank(data.readString());
 
         screen.open();
