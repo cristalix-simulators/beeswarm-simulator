@@ -25,18 +25,9 @@ public class BadgeWriter implements ByteBufWriter<BadgeData> {
     public void write(ByteBufWriteContext context, BadgeData source,
                       AdvancedByteBuf byteBuf) {
         var badge = badgeManager.getBadge(source);
-        var type = source.getType();
-        var ordinal = type.ordinal() - 1;
-        var required = type == BadgeType.GRANDMASTER ?
-                -1 : badge.getRequirementValues().get(ordinal);
-
         byteBuf.writeString(badge.getImagePath())
                 .writeString(badge.getLocalizedName())
-                .writeString(badge.getBuff().getName())
-                .writeInt((int) (badge.getBuffValues().get(ordinal) * 100))
-                .writeLong(source.getCompleted())
-                .writeDouble(required)
-                .writeString(type.getRank());
+                .writeString(badge.getBuff().getName());
     }
 
 }

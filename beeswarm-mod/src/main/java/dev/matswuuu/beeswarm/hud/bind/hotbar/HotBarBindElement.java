@@ -1,6 +1,6 @@
-package dev.matswuuu.beeswarm.hud.bind.overlay.hotbar;
+package dev.matswuuu.beeswarm.hud.bind.hotbar;
 
-import dev.matswuuu.beeswarm.hud.bind.overlay.OverlayBindElement;
+import dev.matswuuu.beeswarm.hud.bind.OverlayBindElement;
 import lombok.val;
 import org.lwjgl.input.Keyboard;
 import ru.cristalix.enginex.element.Image;

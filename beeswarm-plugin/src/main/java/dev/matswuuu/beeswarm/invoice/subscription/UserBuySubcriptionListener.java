@@ -23,7 +23,7 @@ public class UserBuySubcriptionListener implements Listener {
 
         user.getSubscriptions().put(name, subscription);
         user.getLimitedItemsPurchased().put(name, 1);
-        new UserEquipPassiveAbilityEvent(user, subscription).callEvent();
+        new UserEquipPassiveAbilityEvent<>(user, subscription).callEvent();
     }
 
 }

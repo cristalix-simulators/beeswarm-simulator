@@ -9,9 +9,9 @@ import ru.cristalix.enginex.util.math.V3;
 
 public class MediumDonateElement extends AbstractDonateElement {
 
-    public MediumDonateElement(String name, String texture,
-                               String description, int price) {
-        super(name, texture, description, price);
+    public MediumDonateElement(String name, String texture, String description,
+                               String tooltip, int price) {
+        super(name, texture, description, tooltip, price);
 
         image.setSize(new V3(42, 42))
                 .setPos(new V3(12, 12))

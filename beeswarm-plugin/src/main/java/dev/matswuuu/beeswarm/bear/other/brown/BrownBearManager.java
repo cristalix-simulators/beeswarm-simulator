@@ -106,7 +106,8 @@ public class BrownBearManager {
                 "beeswarm.quest.brown.completion",
                 0,
                 itemReward,
-                requirements
+                requirements,
+                new HashMap<>()
         );
     }
 

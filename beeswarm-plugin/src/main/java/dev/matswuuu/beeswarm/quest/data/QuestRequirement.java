@@ -53,7 +53,7 @@ public enum QuestRequirement {
                 object = object.substring(0, object.length() - 2);
                 yield  type.getTemplate().formatted(object);
             }
-            case OTHER -> throw new UnsupportedOperationException();
+            case OTHER -> object;
         };
     }
 

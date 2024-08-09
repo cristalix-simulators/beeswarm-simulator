@@ -1,7 +1,7 @@
-package dev.matswuuu.beeswarm.hud.bind.overlay.hotbar;
+package dev.matswuuu.beeswarm.hud.bind.hotbar;
 
-import dev.matswuuu.beeswarm.hud.bind.BindManager;
-import dev.matswuuu.beeswarm.hud.bind.overlay.OverlayBindManager;
+import dev.matswuuu.beeswarm.hud.bind.OverlayBindManager;
+import dev.matswuuu.beeswarm.input.bind.BindManager;
 import ru.cristalix.enginex.element.HorizontalLayout;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.math.V3;

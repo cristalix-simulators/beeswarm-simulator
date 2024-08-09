@@ -14,7 +14,7 @@ import dev.matswuuu.beeswarm.entity.mob.enemy.area.event.rogueviciousbee.RogueVi
 import dev.matswuuu.beeswarm.entity.mob.enemy.area.field.FieldMobManager;
 import dev.matswuuu.beeswarm.entity.mob.publicmob.firefly.FireflyManager;
 import dev.matswuuu.beeswarm.entity.token.TokenManager;
-import dev.matswuuu.beeswarm.screen.quest.QuestScreen;
+import dev.matswuuu.beeswarm.screen.amulet.AmuletConfirmationScreen;
 import dev.matswuuu.beeswarm.settings.HideManager;
 import dev.matswuuu.beeswarm.hive.bee.BeeManager;
 import dev.matswuuu.beeswarm.hive.bee.ability.AbilityManager;
@@ -23,12 +23,12 @@ import dev.matswuuu.beeswarm.hive.bee.ability.impale.ImpaleManager;
 import dev.matswuuu.beeswarm.hive.bee.ability.tokenlink.TokenLinkManager;
 import dev.matswuuu.beeswarm.hive.slot.HiveSlotManager;
 import dev.matswuuu.beeswarm.hud.CancellableRenderManager;
-import dev.matswuuu.beeswarm.hud.bind.Bind;
-import dev.matswuuu.beeswarm.hud.bind.BindManager;
-import dev.matswuuu.beeswarm.hud.bind.overlay.bottomright.BottomRightBind;
-import dev.matswuuu.beeswarm.hud.bind.overlay.hotbar.HotBarBind;
-import dev.matswuuu.beeswarm.hud.bind.overlay.hotbar.HotBarManager;
-import dev.matswuuu.beeswarm.hud.bind.overlay.bottomright.BottomRightManager;
+import dev.matswuuu.beeswarm.input.bind.Bind;
+import dev.matswuuu.beeswarm.input.bind.BindManager;
+import dev.matswuuu.beeswarm.hud.bind.bottomright.BottomRightBind;
+import dev.matswuuu.beeswarm.hud.bind.hotbar.HotBarBind;
+import dev.matswuuu.beeswarm.hud.bind.hotbar.HotBarManager;
+import dev.matswuuu.beeswarm.hud.bind.bottomright.BottomRightManager;
 import dev.matswuuu.beeswarm.hud.effects.EffectsManager;
 import dev.matswuuu.beeswarm.hud.healthbar.HealthBarManager;
 import dev.matswuuu.beeswarm.hud.passiveabilities.PassiveAbilitiesManager;
@@ -54,7 +54,6 @@ import dev.matswuuu.sprukkit.mod.AbstractSprukkitMod;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.ByteBufHandlerService;
 import dev.matswuuu.sprukkit.mod.module.ManagerInjector;
 import dev.xdark.clientapi.event.chat.ChatSend;
-import org.lwjgl.input.Keyboard;
 import ru.cristalix.enginex.Enginex;
 
 public class BeeSwarmMod extends AbstractSprukkitMod {
@@ -63,6 +62,10 @@ public class BeeSwarmMod extends AbstractSprukkitMod {
     public void asyncOnLoad() {
         super.asyncOnLoad();
         registerBinds();
+
+        Enginex.registerEvent(ChatSend.class, event -> {
+            new AmuletConfirmationScreen().open();
+        });
     }
 
     @Override
@@ -77,7 +80,6 @@ public class BeeSwarmMod extends AbstractSprukkitMod {
                 new TokenReader(),
                 new PassiveAbilityReader(),
                 new InventoryItemReader(),
-                new AmuletConfirmationScreenReader(),
                 new BadgeReader(),
                 new QuestReader(),
                 new BeeSlotScreenReader(),

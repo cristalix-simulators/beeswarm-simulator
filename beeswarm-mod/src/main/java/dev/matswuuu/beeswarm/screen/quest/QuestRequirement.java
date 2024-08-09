@@ -4,6 +4,7 @@ import dev.matswuuu.beeswarm.utils.Palette2;
 import dev.matswuuu.beeswarm.utils.Utils;
 import lombok.AccessLevel;
 import lombok.Getter;
+import lombok.ToString;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import ru.cristalix.enginex.element.Mask;

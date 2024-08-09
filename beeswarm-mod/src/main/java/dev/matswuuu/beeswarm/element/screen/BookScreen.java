@@ -10,6 +10,8 @@ import ru.cristalix.enginex.event.HoverEvent;
 import ru.cristalix.enginex.event.input.MouseLeftReleaseEvent;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.math.V3;
+import ru.cristalix.enginex.util.sound.Sound;
+import ru.cristalix.enginex.util.sound.SoundPlayer;
 
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
 public abstract class BookScreen extends BindGuiScreen {
@@ -27,7 +29,10 @@ public abstract class BookScreen extends BindGuiScreen {
         leftButton = new Image("book_left")
                 .setSize(new V3(46, 34))
                 .setOriginAndAlign(Relative.CENTER);
-        leftButton.registerEvent(MouseLeftReleaseEvent.class, event -> move(index - 1));
+        leftButton.registerEvent(MouseLeftReleaseEvent.class, event -> {
+            SoundPlayer.play(Sound.RANDOM_CLICK);
+            move(index - 1);
+        });
         leftButton.registerEvent(HoverEvent.class,
                 event -> scale(event.isHover(), leftButton));
         val leftButtonContainer = new Container()
@@ -38,7 +43,10 @@ public abstract class BookScreen extends BindGuiScreen {
         rightButton = new Image("book_right")
                 .setSize(new V3(46, 34))
                 .setOriginAndAlign(Relative.CENTER);
-        rightButton.registerEvent(MouseLeftReleaseEvent.class, event -> move(index + 1));
+        rightButton.registerEvent(MouseLeftReleaseEvent.class, event -> {
+            SoundPlayer.play(Sound.RANDOM_CLICK);
+            move(index + 1);
+        });
         rightButton.registerEvent(HoverEvent.class,
                 event -> scale(event.isHover(), rightButton));
         val rightButtonContainer = new Container()

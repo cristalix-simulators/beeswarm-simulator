@@ -1,8 +1,8 @@
 package dev.matswuuu.beeswarm.screen.badge;
 
-import dev.matswuuu.beeswarm.hud.bind.overlay.OverlayBindElement;
-import dev.matswuuu.beeswarm.hud.bind.overlay.hotbar.HotBarBind;
-import dev.matswuuu.beeswarm.hud.bind.overlay.hotbar.HotBarBindElement;
+import dev.matswuuu.beeswarm.hud.bind.OverlayBindElement;
+import dev.matswuuu.beeswarm.hud.bind.hotbar.HotBarBind;
+import dev.matswuuu.beeswarm.hud.bind.hotbar.HotBarBindElement;
 import dev.matswuuu.beeswarm.utils.CommandUtils;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;

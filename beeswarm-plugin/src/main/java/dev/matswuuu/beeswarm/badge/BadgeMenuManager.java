@@ -43,20 +43,25 @@ public class BadgeMenuManager {
         for (var badgeData : user.getBadges().values()) {
             var badge = badgeManager.getBadge(badgeData);
             var type = badgeData.getType();
-            var ordinal = type.ordinal() - 1;
-            var required = type == BadgeType.GRANDMASTER ?
-                    -1 : badge.getRequirementValues().get(ordinal);
+            var ordinal = getNextOrdinal(type);
 
             args.addAll(List.of(
                     badge.getLocalizedName(),
-                    (int) (badge.getBuffValues().get(ordinal) * 100),
+                    (int) ((ordinal == -1 ?
+                            badge.getBuffValues().getLast() : badge.getBuffValues().get(ordinal)) * 100),
                     badgeData.getCompleted(),
-                    required,
+                    ordinal == -1 ? -1 : badge.getRequirementValues().get(ordinal),
                     type.getRank()
             ));
         }
 
         ModTransferManager.get().send("bss:update-badges", user, args.toArray());
+    }
+
+    private int getNextOrdinal(BadgeType type) {
+        if (type == BadgeType.JUNIOR) return 0;
+        else if (type == BadgeType.GRANDMASTER) return -1;
+        else return type.ordinal();
     }
 
 }

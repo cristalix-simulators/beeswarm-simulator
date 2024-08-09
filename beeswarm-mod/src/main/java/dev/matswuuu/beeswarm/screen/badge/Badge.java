@@ -6,6 +6,7 @@ import lombok.*;
 import lombok.experimental.Accessors;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
+import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.util.*;
 import ru.cristalix.enginex.util.color.Palette;
@@ -96,7 +97,7 @@ public class Badge extends Mask {
     private void update() {
         completionText.setEnabled(required > 0)
                 .setValue(Utils.formatNumber(completed) + "/" + Utils.formatNumber(required));
-        progressBar.setProgress(completed / required);
+        progressBar.setProgress(required > 0 ? completed / required : 1);
     }
 
     public Badge setCompleted(long completed) {

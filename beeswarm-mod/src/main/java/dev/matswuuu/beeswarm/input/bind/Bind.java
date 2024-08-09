@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.hud.bind;
+package dev.matswuuu.beeswarm.input.bind;
 
 import dev.xdark.clientapi.settings.KeyBinding;
 

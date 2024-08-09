@@ -10,6 +10,7 @@ import java.util.TreeMap;
 public record InvoiceElement(String name,
                              String texture,
                              String description,
+                             String tooltip,
                              TransactionCategory category,
                              String invoiceDescription,
                              String humanDescription,

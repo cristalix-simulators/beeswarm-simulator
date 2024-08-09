@@ -15,11 +15,7 @@ public class BadgeReader implements ByteBufReader<Badge> {
 
     @Override
     public Badge read(ByteBufReadContext context, AdvancedByteBuf source) {
-        return new Badge(source.readString(), source.readString(), source.readString())
-                .setBuffPercent(source.readInt())
-                .setCompleted(source.readLong())
-                .setRequired(source.readDouble())
-                .setRank(source.readString());
+        return new Badge(source.readString(), source.readString(), source.readString());
     }
 
 }

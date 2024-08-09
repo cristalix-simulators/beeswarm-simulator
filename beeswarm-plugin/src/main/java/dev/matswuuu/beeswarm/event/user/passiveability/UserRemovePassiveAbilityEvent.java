@@ -21,7 +21,6 @@ public class UserRemovePassiveAbilityEvent extends GamePlayerEvent<User> {
         this.passiveAbility = passiveAbility;
     }
 
-
     public static HandlerList getHandlerList() {
         return handlers;
     }

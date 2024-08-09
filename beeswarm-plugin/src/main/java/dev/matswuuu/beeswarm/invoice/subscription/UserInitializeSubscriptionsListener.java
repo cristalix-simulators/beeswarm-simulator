@@ -14,7 +14,7 @@ public class UserInitializeSubscriptionsListener implements Listener {
     public void onGamePlayerInitialize(GamePlayerInitializeEvent<User> event) {
         var user = event.getGamePlayer();
         for (var subscription : user.getSubscriptions().values())
-            new UserEquipPassiveAbilityEvent(user, subscription).callEvent();
+            new UserEquipPassiveAbilityEvent<>(user, subscription).callEvent();
     }
 
 }

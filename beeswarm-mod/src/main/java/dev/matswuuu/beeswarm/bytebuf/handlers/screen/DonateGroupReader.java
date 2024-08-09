@@ -32,6 +32,7 @@ public class DonateGroupReader implements ByteBufReader<DonateGroup> {
             val name = source.readString();
             val texture = source.readString();
             val description = source.readString();
+            val tooltip = source.readString();
 
             AbstractDonateElement element = null;
             switch (groupType) {
@@ -40,12 +41,15 @@ public class DonateGroupReader implements ByteBufReader<DonateGroup> {
                     val amounts = source.readIntList();
 
                     for (int i = 0; i < prices.size(); i++) {
+                        val amount = amounts.get(i);
                         val e = new SmallDonateElement(
                                 name,
                                 texture,
-                                I18n.of(description, Utils.formatNumber(amounts.get(i))),
+                                I18n.of(description, Utils.formatNumber(amount)),
+                                tooltip,
                                 prices.get(i)
                         );
+                        e.setAmount(amount);
                         elements.add(e);
                     }
                     break;
@@ -54,6 +58,7 @@ public class DonateGroupReader implements ByteBufReader<DonateGroup> {
                             name,
                             texture,
                             description,
+                            tooltip,
                             source.readInt()
                     );
                     break;
@@ -62,6 +67,7 @@ public class DonateGroupReader implements ByteBufReader<DonateGroup> {
                             name,
                             texture,
                             description,
+                            tooltip,
                             source.readIntList(),
                             source.readIntList()
                     );

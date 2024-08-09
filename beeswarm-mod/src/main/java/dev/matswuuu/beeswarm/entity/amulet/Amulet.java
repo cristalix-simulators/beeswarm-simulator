@@ -9,7 +9,6 @@ public class Amulet extends AbstractArmorStandEntity<Amulet> {
         this.width = 0.1F;
         this.height = 0.1F;
         this.texture = texture;
-// todo:        onWorldChange((e, previousWorldName, currentWorldName) -> create());
     }
 
     @Override

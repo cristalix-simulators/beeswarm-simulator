@@ -5,7 +5,7 @@ import com.google.gson.JsonElement;
 import dev.matswuuu.beeswarm.event.user.shop.single.UserBuySingleItemEvent;
 import dev.matswuuu.beeswarm.event.user.shop.single.UserLoadSingleShopEvent;
 import dev.matswuuu.beeswarm.event.user.shop.single.UserUpdateSingleShopEvent;
-import dev.matswuuu.beeswarm.item.amulet.AmuletService;
+import dev.matswuuu.beeswarm.item.amulet.AmuletManager;
 import dev.matswuuu.beeswarm.shop.single.SingleShopManager;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.beeswarm.world.BeeSwarmWorldService;
@@ -27,7 +27,7 @@ public class StarAmuletBaseShopManager implements Listener {
 
     BeeSwarmWorldService beeSwarmWorldService;
     SingleShopManager singleShopManager;
-    AmuletService amuletService;
+    AmuletManager amuletManager;
 
 //    @Override
 //    public void initialize() {
@@ -87,7 +87,7 @@ public class StarAmuletBaseShopManager implements Listener {
             return;
         }
 
-        amuletService.createAmulet(shop.getAmulet(), user);
+        amuletManager.createAmulet(user, shop.getAmulet());
 
         user.setHoney(userHoney - honeyCost);
     }

@@ -1,9 +1,9 @@
 package dev.matswuuu.beeswarm.particle.sprinkler;
 
 import dev.matswuuu.beeswarm.entity.EntityUtil;
-import dev.matswuuu.beeswarm.hud.bind.overlay.OverlayBindElement;
-import dev.matswuuu.beeswarm.hud.bind.overlay.hotbar.HotBarBind;
-import dev.matswuuu.beeswarm.hud.bind.overlay.hotbar.HotBarBindElement;
+import dev.matswuuu.beeswarm.hud.bind.OverlayBindElement;
+import dev.matswuuu.beeswarm.hud.bind.hotbar.HotBarBind;
+import dev.matswuuu.beeswarm.hud.bind.hotbar.HotBarBindElement;
 import dev.matswuuu.beeswarm.structure.WorldManager;
 import dev.matswuuu.beeswarm.utils.CommandUtils;
 import dev.matswuuu.beeswarm.utils.Utils;

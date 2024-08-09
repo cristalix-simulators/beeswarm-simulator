@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.screen.quest;
 
+import dev.matswuuu.beeswarm.utils.ElementUtil;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
@@ -33,17 +34,14 @@ public class Quest extends Mask {
 
         val requirementsLayout = new GridLayout(LayoutPriority.VERTICAL, 4, 2, 8, 140)
                 .setPos(new V3(14, 36))
-                .setOriginAndAlign(Relative.TOP_LEFT);
+                .setOriginAndAlign(Relative.TOP_LEFT)
+                .addChild(ElementUtil.collectionToArray(requirements));
 
         setSize(new V3(470, 24 +
                 nameText.getSize().getY() * 1.32 +
                 requirementsLayout.getSize().getY())
         );
         addChild(nameText, requirementsLayout);
-    }
-
-    public void updateRequirement(String requirementName, long completed) {
-        requirements.get(requirementName).setCompleted(completed);
     }
 
 }

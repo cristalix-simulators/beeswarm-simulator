@@ -31,8 +31,8 @@ public class AbstractDonateElement {
     @NonFinal
     int price;
 
-    public AbstractDonateElement(String name, String texture,
-                                 String description, int price) {
+    public AbstractDonateElement(String name, String texture, String description,
+                                 String tooltip, int price) {
         this.name = name;
         this.description = description;
         this.price = price;
@@ -40,6 +40,7 @@ public class AbstractDonateElement {
         this.descriptionText = new Text(description);
         this.buyButton = new Button(price + " \uE03B");
 
+        if (!tooltip.isEmpty()) backgroundElement.setTooltip(tooltip);
         backgroundElement.addChild(image, descriptionText, buyButton);
     }
 

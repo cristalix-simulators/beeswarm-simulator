@@ -38,7 +38,7 @@ badge:
         - 1.25
     - name: battlepoints
       localizedName: beeswarm.badges.battlepoints.localizedname
-      imagePath: "battle_points"
+      imagePath: "battlepoints"
       requirement: ADD_BATTLEPOINT
       requirementValue: "VALUE"
       requirementValues:

@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.item.shopitem.armor;
 import dev.matswuuu.beeswarm.event.user.passiveability.UserEquipPassiveAbilityEvent;
 import dev.matswuuu.beeswarm.event.user.passiveability.UserRemovePassiveAbilityEvent;
 import dev.matswuuu.beeswarm.utils.Utils;
+import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.library.util.I18n;
 import org.bukkit.event.EventHandler;
@@ -12,8 +13,8 @@ import org.springframework.stereotype.Component;
 @Component
 public class PlayerEquipPassiveAbilityListener implements Listener {
 
-    @EventHandler
-    public void onUserEquipPassiveAbility(UserEquipPassiveAbilityEvent event) {
+    @GenericEventHandler
+    public void onUserEquipPassiveAbility(UserEquipPassiveAbilityEvent<?> event) {
         var ability = event.getPassiveAbility();
         var buffs = ability.getBuffs();
         var characteristics = buffs.entrySet().stream()

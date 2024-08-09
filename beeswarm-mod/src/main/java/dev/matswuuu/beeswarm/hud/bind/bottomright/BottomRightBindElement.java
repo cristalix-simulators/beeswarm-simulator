@@ -1,6 +1,6 @@
-package dev.matswuuu.beeswarm.hud.bind.overlay.bottomright;
+package dev.matswuuu.beeswarm.hud.bind.bottomright;
 
-import dev.matswuuu.beeswarm.hud.bind.overlay.OverlayBindElement;
+import dev.matswuuu.beeswarm.hud.bind.OverlayBindElement;
 import lombok.val;
 import org.lwjgl.input.Keyboard;
 import ru.cristalix.enginex.element.Text;

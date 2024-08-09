@@ -3,6 +3,8 @@ package dev.matswuuu.beeswarm.item.amulet;
 import dev.matswuuu.beeswarm.item.AbstractItem;
 import dev.matswuuu.beeswarm.item.PassiveAbility;
 import dev.matswuuu.beeswarm.user.data.Stats;
+import dev.matswuuu.beeswarm.utils.Utils;
+import dev.matswuuu.sprukkit.library.util.I18n;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
@@ -10,37 +12,33 @@ import net.minecraft.server.v1_12_R1.NBTTagCompound;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
-import ru.cristalix.core.i18n.I18n;
 import ru.cristalix.core.item.ItemModifier;
 
 import java.util.*;
 
-//@JsonCache(files = {"moonAmulet", "antAmulet", "kingBeetle", "shellAmulet", "starAmulet"})
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class Amulet extends AbstractItem implements PassiveAbility {
 
+    String amuletType;
     ItemStack texture;
     Map<Stats, Double> buffs;
 
-    String amuletType;
-
     public Amulet(String name, String amuletType, Map<Stats, Double> buffs) {
         super(name);
-        this.buffs = buffs;
         this.amuletType = amuletType;
-
-        var lore = new LinkedList<String>();
-        for (var s : buffs.entrySet())
-            lore.add(I18n.of(s.getKey().getName(), s.getValue()));
+        this.buffs = buffs;
+        this.characteristics = buffs.entrySet().stream()
+                .map(e -> I18n.of("beeswarm.buff", e.getKey().getName(), Utils.formatNumber(e.getValue() * 100)))
+                .toList();
 
         var nbt = new NBTTagCompound();
         nbt.setString("beeswarm", name);
 
-        this.texture = ItemModifier.modifier(new ItemStack(Material.CLAY_BALL))
+        this.texture = ItemModifier.modifier()
+                .type(Material.CLAY_BALL)
                 .nbt(nbt)
                 .name(localizedName)
-                .lore(lore)
                 .addFlags(ItemFlag.values())
                 .get();
     }

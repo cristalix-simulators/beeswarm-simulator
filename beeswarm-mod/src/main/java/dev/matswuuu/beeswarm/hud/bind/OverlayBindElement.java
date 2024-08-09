@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.hud.bind.overlay;
+package dev.matswuuu.beeswarm.hud.bind;
 
 import dev.xdark.clientapi.settings.KeyBinding;
 import lombok.AccessLevel;

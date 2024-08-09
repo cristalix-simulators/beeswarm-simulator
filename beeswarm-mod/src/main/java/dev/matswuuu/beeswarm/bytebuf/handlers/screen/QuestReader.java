@@ -22,11 +22,12 @@ public class QuestReader implements ByteBufReader<Quest> {
         val localizedName = source.readString();
         val requirements = new ArrayList<QuestRequirement>();
 
-        while (source.isReadable()) {
-            val key = source.readString();
-            val required = source.readLong();
-            val requirement = source.readString();
-            requirements.add(new QuestRequirement(key, required, requirement));
+        val size = source.readInt();
+        for (int i = 0; i < size; i++) {
+            val requirement = new QuestRequirement(source.readString(), source.readLong(), source.readString());
+            requirement.setCompleted(source.readLong());
+
+            requirements.add(requirement);
         }
 
         return new Quest(localizedName, requirements);

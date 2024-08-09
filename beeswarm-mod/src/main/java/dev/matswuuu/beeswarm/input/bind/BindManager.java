@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.hud.bind;
+package dev.matswuuu.beeswarm.input.bind;
 
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
@@ -31,7 +31,7 @@ public class BindManager implements Manager {
                 val settingsManager = Enginex.getClientApi().settingsManager();
                 val key = settingsManager.getBindingByName(bind.getDescription()).getKeyCode();
 
-                bind.onKeyBindingChange(key);
+                bind.onKeyBindingChange(key == 0 ? bind.getKeyBinding().getKeyCodeDefault() : key);
                 binds.put(key, bind);
             }
         }, 0, 3, TimeUnit.SECONDS);

@@ -30,7 +30,7 @@ public class AmuletManager implements Manager {
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
         modTransferManager.registerChannel("bss:equip_amulet", this::createAmulet);
-        modTransferManager.registerChannel("bss:open_amulet_menu", AmuletConfirmationScreen.class, AdvancedGuiScreen::open);
+//        modTransferManager.registerChannel("bss:open_amulet_menu", AmuletConfirmationScreen.class, AdvancedGuiScreen::open);
     }
 
     public void createAmulet(AdvancedByteBuf data) {

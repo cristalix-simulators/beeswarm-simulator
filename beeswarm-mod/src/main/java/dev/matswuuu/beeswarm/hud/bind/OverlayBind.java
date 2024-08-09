@@ -1,6 +1,6 @@
-package dev.matswuuu.beeswarm.hud.bind.overlay;
+package dev.matswuuu.beeswarm.hud.bind;
 
-import dev.matswuuu.beeswarm.hud.bind.Bind;
+import dev.matswuuu.beeswarm.input.bind.Bind;
 import dev.xdark.clientapi.settings.KeyBinding;
 
 public interface OverlayBind extends Bind {

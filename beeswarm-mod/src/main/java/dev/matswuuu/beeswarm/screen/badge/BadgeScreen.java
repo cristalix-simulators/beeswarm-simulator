@@ -47,6 +47,12 @@ public class BadgeScreen extends BookScreen {
             layout.addChild(e);
     }
 
+    @Override
+    public void clearElements() {
+        badges.clear();
+        layout.clearChilds();
+    }
+
     public void addBadge(Badge badge) {
         if (badges.isEmpty()) badges.add(new ArrayList<>());
 
@@ -57,11 +63,6 @@ public class BadgeScreen extends BookScreen {
         }
 
         list.add(badge);
-    }
-
-    public void clearElements() {
-        badges.clear();
-        layout.clearChilds();
     }
 
 }

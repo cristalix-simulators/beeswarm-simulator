@@ -6,7 +6,7 @@ import dev.matswuuu.beeswarm.event.user.shop.single.UserBuySingleItemEvent;
 import dev.matswuuu.beeswarm.event.user.shop.single.UserLoadSingleShopEvent;
 import dev.matswuuu.beeswarm.event.user.shop.single.UserUpdateSingleShopEvent;
 import dev.matswuuu.beeswarm.item.ItemService;
-import dev.matswuuu.beeswarm.item.amulet.AmuletService;
+import dev.matswuuu.beeswarm.item.amulet.AmuletManager;
 import dev.matswuuu.beeswarm.shop.single.SingleShopManager;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.world.BeeSwarmWorldService;
@@ -29,7 +29,7 @@ public class MoonAmuletSingleShopManager implements Listener {
     UserRepository userRepository;
     ItemService itemService;
     SingleShopManager singleShopManager;
-    AmuletService amuletService;
+    AmuletManager amuletManager;
 
     public void initialize() {
 //        var jsonObject = GsonUtility.readJsonObject("shop/singleShop.json");

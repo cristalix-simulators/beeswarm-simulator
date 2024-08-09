@@ -12,11 +12,11 @@ import java.util.Map;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class QuestMap {
 
-    Map<String, BearQuestData> currentQuests = new LinkedHashMap<>();
+    LinkedHashMap<String, BearQuestData> currentQuests = new LinkedHashMap<>();
     Map<String, Integer> completedQuests = new HashMap<>();
 
     public void putCurrentQuest(String questName, BearQuestData quest) {
-        currentQuests.put(questName, quest);
+        currentQuests.putFirst(questName, quest);
     }
 
     public BearQuestData getCurrentQuest(String questName) {

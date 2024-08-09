@@ -12,7 +12,6 @@ import java.util.Map;
 @Setter
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @PersistenceCreator)
 public class BearQuestData {
 
     String name;
@@ -23,15 +22,31 @@ public class BearQuestData {
     long honeyReward;
     Map<String, Long> itemReward;
     Map<QuestRequirement, Map<String, Long>> requirements;
-    Map<QuestRequirement, Map<String, Long>> completedRequirements = new HashMap<>();
+    Map<QuestRequirement, Map<String, Long>> completedRequirements;
 
     @NonFinal
     QuestState state = QuestState.IN_PROGRESS;
 
+    @PersistenceCreator
+    public BearQuestData(String name, String localizedName, String start, String during,
+                         String completion, long honeyReward, Map<String, Long> itemReward,
+                         Map<QuestRequirement, Map<String, Long>> requirements,
+                         Map<QuestRequirement, Map<String, Long>> completedRequirements) {
+        this.name = name;
+        this.localizedName = localizedName;
+        this.start = start;
+        this.during = during;
+        this.completion = completion;
+        this.honeyReward = honeyReward;
+        this.itemReward = itemReward;
+        this.requirements = requirements;
+        this.completedRequirements = completedRequirements;
+    }
+
     public BearQuestData(BearQuest bearQuest) {
         this(bearQuest.getName(), bearQuest.getLocalizedName(), bearQuest.getStart(),
                 bearQuest.getDuring(), bearQuest.getCompletion(), bearQuest.getHoneyReward(),
-                bearQuest.getItemReward(), bearQuest.getRequirements());
+                bearQuest.getItemReward(), bearQuest.getRequirements(), new HashMap<>());
     }
 
     public void complete(QuestRequirement requirement, Map<String, Long> map) {
@@ -52,8 +67,9 @@ public class BearQuestData {
             var r = e.getKey();
 
             var completed = completedRequirements.get(r);
-            for (var e1 : e.getValue().entrySet()) {
-                if (completed.get(e1.getKey()) < e1.getValue()) {
+            for (var e2 : e.getValue().entrySet()) {
+                var key = e2.getKey();
+                if (completed.containsKey(key) && completed.get(key) < e2.getValue()) {
                     state = QuestState.IN_PROGRESS;
                     return;
                 }

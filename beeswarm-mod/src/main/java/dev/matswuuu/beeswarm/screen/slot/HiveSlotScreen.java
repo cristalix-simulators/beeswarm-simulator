@@ -80,8 +80,7 @@ public class HiveSlotScreen extends GuiScreen {
         beeItemRender.registerEvent(PreRenderEvent.class, event -> {
             if (animationStep >= Math.PI * Math.PI * 2) animationStep = 1;
             else animationStep += 0.05;
-            val y = Math.sin(animationStep / 3) * 0.2 * 116;
-            beeContainer.setPosY(y);
+            beeContainer.setPosY(Math.sin(animationStep / 3) * 0.2 * 116);
         });
 
         val descriptionLayout = new VerticalLayout(0);

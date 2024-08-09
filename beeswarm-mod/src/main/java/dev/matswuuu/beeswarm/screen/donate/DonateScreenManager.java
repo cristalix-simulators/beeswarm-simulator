@@ -1,8 +1,8 @@
 package dev.matswuuu.beeswarm.screen.donate;
 
-import dev.matswuuu.beeswarm.hud.bind.overlay.OverlayBindElement;
-import dev.matswuuu.beeswarm.hud.bind.overlay.bottomright.BottomRightBind;
-import dev.matswuuu.beeswarm.hud.bind.overlay.bottomright.BottomRightBindElement;
+import dev.matswuuu.beeswarm.hud.bind.OverlayBindElement;
+import dev.matswuuu.beeswarm.hud.bind.bottomright.BottomRightBind;
+import dev.matswuuu.beeswarm.hud.bind.bottomright.BottomRightBindElement;
 import dev.matswuuu.beeswarm.screen.donate.element.AbstractDonateElement;
 import dev.matswuuu.beeswarm.utils.CommandUtils;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
@@ -17,7 +17,6 @@ import org.lwjgl.input.Keyboard;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.stream.Collectors;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class DonateScreenManager implements Manager, BottomRightBind {
@@ -42,8 +41,8 @@ public class DonateScreenManager implements Manager, BottomRightBind {
 
         for (val group : groups) {
             donateScreen.addGroup(group);
-            elements.putAll(group.getElements().stream()
-                    .collect(Collectors.toMap(AbstractDonateElement::getName, e -> e)));
+            for (val e : group.getElements())
+                elements.put(e.getName(), e);
         }
     }
 

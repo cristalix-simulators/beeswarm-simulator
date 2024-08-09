@@ -30,7 +30,7 @@ public class ArmorManager implements Listener {
             case BOOTS -> equipment.setBoots(itemStack);
         }
 
-        new UserEquipPassiveAbilityEvent(user, item).callEvent();
+        new UserEquipPassiveAbilityEvent<>(user, item).callEvent();
     }
 
     private void unequip(AbstractShopItem item, User user) {

@@ -6,6 +6,7 @@ donate:
         - name: honey_speed
           texture: honey_speed_pass
           description: beeswarm.invoice.honeyspeed.description
+          tooltip: "beeswarm.invoice.tooltip.active-until-end"
           category: SUBSCRIPTION
           invoiceDescription: ""
           humanDescription: ""
@@ -14,12 +15,13 @@ donate:
         - name: double_pollen
           texture: double_pollen_pass
           description: beeswarm.invoice.doublepollen.description
+          tooltip: "beeswarm.invoice.tooltip.active-until-end"
           category: SUBSCRIPTION
           invoiceDescription: ""
           humanDescription: ""
           prices:
             1: 649
-    - name: "beeswarm.invoice.group.other"
+    - name: "beeswarm.invoice.group.bee"
       groupType: "MEDIUM"
       elements:
         - name: bear
@@ -35,7 +37,7 @@ donate:
       elements:
         - name: royal-jelly
           texture: royal-jelly
-          description: beeswarm.item.jelly.royaljelly.description
+          description: beeswarm.item.royal-jelly.localized-name
           category: GAME_ITEM
           invoiceDescription: ""
           humanDescription: ""
@@ -44,7 +46,7 @@ donate:
             10: 259
         - name: ticket
           texture: ticket
-          description: beeswarm.item.other.ticket.description
+          description: beeswarm.item.ticket.localized-name
           category: GAME_ITEM
           invoiceDescription: ""
           humanDescription: ""
@@ -54,7 +56,7 @@ donate:
             500: 1689
         - name: magic-bean
           texture: magic-bean
-          description: beeswarm.item.special.magicbean.magicbean.description
+          description: beeswarm.item.magic-bean.localized-name
           category: GAME_ITEM
           invoiceDescription: ""
           humanDescription: ""
@@ -63,7 +65,7 @@ donate:
             10: 189
         - name: night-bell
           texture: night-bell
-          description: beeswarm.item.special.nightbell.nightbell.description
+          description: beeswarm.item.night-bell.localized-name
           category: GAME_ITEM
           invoiceDescription: ""
           humanDescription: ""

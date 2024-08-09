@@ -23,6 +23,9 @@ public class InvoiceGroupWriter implements ByteBufWriter<InvoiceGroup> {
                     .writeString(element.texture())
                     .writeString(element.description());
 
+            var tooltip = element.tooltip();
+            byteBuf.writeString(tooltip == null ? "" : tooltip);
+
             switch (groupType) {
                 case MEDIUM ->
                         byteBuf.writeInt(element.prices().get(1));
