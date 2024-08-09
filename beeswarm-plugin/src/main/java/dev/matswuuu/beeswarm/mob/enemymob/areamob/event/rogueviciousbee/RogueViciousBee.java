@@ -10,10 +10,6 @@ import java.util.UUID;
 @SuperBuilder
 public class RogueViciousBee extends EventMob {
 
-//    public RogueViciousBee(int health, AxisAlignedBB area, Field field) {
-//        super("rogueviciousbee", "beeswarm.rogueviciousbee.localizedName", "", health, 15, 0.015, 2, 2, 500, area, field);
-//    }
-
 
     // todo: move to event
     @Override

@@ -28,13 +28,6 @@ public abstract class EventMob extends AreaMob {
     @NonFinal
     FlowerBlock targetLocation;
 
-//    public EventMob(String name, String localizedName, String description, int maxHealth, int damage,
-//                    double speed, float width, float height, int battlePoints, AxisAlignedBB area, Field field) {
-////        super(name, localizedName, description, maxHealth, damage, speed, width, height,
-////                battlePoints, 0, 0, null, false, area, 1);
-//        this.field = field;
-//    }
-
     public List<? extends Player> getActivePlayers() {
         return active.stream().map(Bukkit::getPlayer).toList();
     }

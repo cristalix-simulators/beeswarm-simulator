@@ -11,6 +11,10 @@ import org.bukkit.event.Listener;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
+
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
@@ -20,6 +24,19 @@ public class EventMobManager implements Listener {
     UserRepository userRepository;
     FieldService fieldService;
     EnemyMobManager enemyMobManager;
+
+
+    Map<UUID, EventMob> mobs = new HashMap<>();
+
+    public void spawnMob() {
+
+    }
+
+    public void removeMob() {
+
+    }
+
+
 
 //    public void addMob(EventMob mob) {
 ////        enemyMobManager.addEventMob(mob);
