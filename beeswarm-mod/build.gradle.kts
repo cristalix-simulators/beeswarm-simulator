@@ -18,7 +18,7 @@ project.ext {
 
 dependencies {
     implementation("dev.matswuuu.sprukkit:sprukkit-mod:+")
-    implementation("ru.cristalix:enginex:4.0.23-beta.3")
+    implementation("ru.cristalix:enginex:4.0.26")
 }
 
 tasks {

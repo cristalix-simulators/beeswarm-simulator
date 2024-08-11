@@ -84,6 +84,8 @@
   "beeswarm.shop.playerquipeditem": "§aВы экипировали предмет",
   "beeswarm.shop.notenoughhoney": "§cНедостаточно мёда",
   "beeswarm.shop.limit": "§cВы уже купили максимум предметов!",
+  "beeswarm.shop.item-has-no-buffs": "Этот предмет не имеет усилений.",
+  "beeswarm.shop.required-items-for-purchase": "§7Предметы для покупки",
   "beeswarm.field.notification": "§cВы должны находиться на поле!",
   "beeswarm.field.notification1": "§cВы не можете применить это здесь!",
   "beeswarm.field.backpackisfull": "§cРюкзак полный!",
@@ -424,7 +426,7 @@
   "beeswarm.invoice.honeyspeed.description": "Ускоряет конвертацию в 2 раза",
   "beeswarm.invoice.doublepollen.localizedName": "Двойная пыльца",
   "beeswarm.invoice.doublepollen.description": "Удваивает всю собираемую пыльцу",
-  "beeswarm.invoice.honey.description": "Игровая валюта %s \uE32C",
+  "beeswarm.invoice.honey.description": "Игровая валюта %s",
   "beeswarm.invoice.tooltip.active-until-end": "§cДействует до конца сезона",
 
   "beeswarm.hud.hideplayers": "Скрыть игроков",

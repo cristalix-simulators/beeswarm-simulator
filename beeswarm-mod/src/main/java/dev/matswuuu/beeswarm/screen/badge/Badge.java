@@ -32,17 +32,14 @@ public class Badge extends Mask {
     @NonFinal
     double required;
 
-    public Badge(String imagePath,
-                 String localizedName,
-                 String buff
-    ) {
+    public Badge(String imagePath, String localizedName, String buff) {
         this.localizedName = localizedName;
         this.buff = buff;
 
         val image = new Image(imagePath)
                 .setSize(new V3(32, 32))
                 .setOriginAndAlign(Relative.CENTER);
-        val imageCarved = new Mask()
+        val imageMask = new Mask()
                 .setSize(new V3(48, 48))
                 .setPos(new V3(14, 14))
                 .setOutlineColor(Palette2.BROWN.alpha(0.62))
@@ -81,12 +78,12 @@ public class Badge extends Mask {
         setOutline(2);
         setOutlineColor(Palette2.BROWN.alpha(0.62));
         setSize(new V3(384, 24 + 54 +
-                imageCarved.getSize().getY() +
+                imageMask.getSize().getY() +
                 progressBar.getSize().getY() +
                 buffText.getSize().getY() +
                 completionText.getSize().getY())
         );
-        addChild(imageCarved, nameText, buffText, progressBar);
+        addChild(imageMask, nameText, buffText, progressBar);
     }
 
     public Badge setBuffPercent(int buffPercent) {

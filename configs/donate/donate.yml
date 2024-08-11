@@ -25,7 +25,7 @@ donate:
       groupType: "MEDIUM"
       elements:
         - name: bear
-          texture: bear_bee
+          texture: certain-egg-bear
           description: beeswarm.invoice.bear.description
           category: PET
           invoiceDescription: ""
@@ -76,7 +76,7 @@ donate:
       groupType: "LARGE"
       elements:
         - name: white-global-boost
-          texture: booster3
+          texture: white-booster
           description: beeswarm.invoice.booster.whiteglobalboost
           category: BOOSTER
           invoiceDescription: ""
@@ -86,7 +86,7 @@ donate:
             3: 549
             5: 939
         - name: white-local-boost
-          texture: booster3
+          texture: white-booster
           description: beeswarm.invoice.booster.whitelocalboost
           category: BOOSTER
           invoiceDescription: ""
@@ -96,7 +96,7 @@ donate:
             3: 419
             5: 709
         - name: red-global-boost
-          texture: booster2
+          texture: red-booster
           description: beeswarm.invoice.booster.redglobalboost
           category: BOOSTER
           invoiceDescription: ""
@@ -106,7 +106,7 @@ donate:
             3: 549
             5: 939
         - name: red-local-boost
-          texture: booster2
+          texture: red-booster
           description: beeswarm.invoice.booster.redlocalboost
           category: BOOSTER
           invoiceDescription: ""
@@ -116,7 +116,7 @@ donate:
             3: 419
             5: 709
         - name: blue-global-boost
-          texture: booster1
+          texture: blue-booster
           description: beeswarm.invoice.booster.blueglobalboost
           category: BOOSTER
           invoiceDescription: ""
@@ -126,7 +126,7 @@ donate:
             3: 549
             5: 939
         - name: blue-local-boost
-          texture: booster1
+          texture: blue-booster
           description: beeswarm.invoice.booster.bluelocalboost
           category: BOOSTER
           invoiceDescription: ""

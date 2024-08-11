@@ -79,23 +79,6 @@ public class PreviewItemScreen extends GuiScreen {
 //        if (currentItemIndex == index) shop.preOpenItemScreen(index);
 //    }
 //
-//    @Override
-//    public void keyTyped(Screen screen, char c, int code) {
-//        if (code == 1) {
-//            close();
-//            return;
-//        } else if (code == Keyboard.KEY_LEFT) {
-//            scroll(1);
-//            return;
-//        } else if (code == Keyboard.KEY_RIGHT) {
-//            scroll(-1);
-//            return;
-//        }
-//
-//        val focusedElement = Enginex.getHoverController().getFocusedElement();
-//        if (focusedElement != null)
-//            focusedElement.keyPress(code);
-//    }
 //
 //    private void scroll(int i) {
 //        val lastIndex = itemRenders.size() - 1;
@@ -146,26 +129,5 @@ public class PreviewItemScreen extends GuiScreen {
 //        }
 //    }
 //
-//    @Override
-//    public void open() {
-//        super.open();
-//
-//        Animation.play(itemLayout, "show", 0.2, (e, progress) -> {
-//            val scale = 0.75 + 0.25 * progress;
-//
-//            e.getScale().set(scale);
-//        });
-//    }
-//
-//    @Override
-//    public void close() {
-//        val clip = Animation.play(itemLayout, "close", 0.15, (e, progress) -> {
-//            val scale = 1 - 0.3 * progress;
-//
-//            e.getScale().set(scale);
-//        });
-//
-//        clip.onComplete(element -> super.close());
-//    }
 
 }

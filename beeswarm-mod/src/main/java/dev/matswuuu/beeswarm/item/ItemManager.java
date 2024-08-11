@@ -54,6 +54,10 @@ public class ItemManager implements Manager {
         new UpdateItemEvent(item).call();
     }
 
+    public InventoryItem getItem(String itemName) {
+        return itemMap.get(itemName);
+    }
+
     public List<InventoryItem> getItems(InventoryItem.Type... type) {
         val types = Arrays.asList(type);
         val sortedItems = itemMap.values().stream()

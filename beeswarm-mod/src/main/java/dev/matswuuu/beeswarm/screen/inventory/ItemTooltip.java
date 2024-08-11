@@ -77,6 +77,8 @@ public class ItemTooltip {
     }
 
     public void render() {
+        if (Enginex.getPlayer().isCreative()) return;
+
         val guiScreen = Enginex.getCurrentScreen();
         if (guiScreen == null) panel.setScale(0.74);
         else panel.setScale(guiScreen.getScale().multiply(2));
