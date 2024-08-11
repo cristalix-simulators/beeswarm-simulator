@@ -13,6 +13,8 @@ project.ext {
 }
 
 dependencies {
+    implementation(project(":beeswarm-service"))
+
     implementation("dev.matswuuu.sprukkit:sprukkit:+")
     compileOnly("dev.matswuuu.sprukkit:sprukkit-boot-starter:+")
 
