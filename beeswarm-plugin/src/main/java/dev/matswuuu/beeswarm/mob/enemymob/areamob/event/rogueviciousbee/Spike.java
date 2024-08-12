@@ -1,23 +1,18 @@
 package dev.matswuuu.beeswarm.mob.enemymob.areamob.event.rogueviciousbee;
 
-import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.token.PublicToken;
 import lombok.AccessLevel;
-import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.Location;
+import org.bukkit.entity.ArmorStand;
+import org.bukkit.entity.Entity;
 
 import java.util.concurrent.TimeUnit;
 
-@Getter
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class Spike extends PublicToken {
 
-    Field field;
-
-    public Spike(Field field, Location location) {
-        super("small_spike", 10, TimeUnit.MINUTES);
-        this.field = field;
+    public Spike(Location location) {
+        super("spike", 3, TimeUnit.SECONDS);
         create(location);
     }
 

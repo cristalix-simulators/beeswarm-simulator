@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm;
 import dev.matswuuu.beeswarm.bytebuf.handlers.entity.*;
 import dev.matswuuu.beeswarm.bytebuf.handlers.hud.PassiveAbilityReader;
 import dev.matswuuu.beeswarm.bytebuf.handlers.inventory.InventoryItemReader;
+import dev.matswuuu.beeswarm.bytebuf.handlers.render.SpikeCircleReader;
 import dev.matswuuu.beeswarm.bytebuf.handlers.screen.*;
 import dev.matswuuu.beeswarm.bytebuf.handlers.slot.HiveSlotReader;
 import dev.matswuuu.beeswarm.entity.EntityManager;
@@ -11,6 +12,7 @@ import dev.matswuuu.beeswarm.entity.mob.enemy.EnemyMobManager;
 import dev.matswuuu.beeswarm.entity.mob.enemy.antchallenge.AntChallengeManager;
 import dev.matswuuu.beeswarm.entity.mob.enemy.area.event.EventMobManager;
 import dev.matswuuu.beeswarm.entity.mob.enemy.area.event.rogueviciousbee.RogueViciousBeeManager;
+import dev.matswuuu.beeswarm.entity.mob.enemy.area.event.rogueviciousbee.SpikeCircle;
 import dev.matswuuu.beeswarm.entity.mob.enemy.area.field.FieldMobManager;
 import dev.matswuuu.beeswarm.entity.mob.publicmob.firefly.FireflyManager;
 import dev.matswuuu.beeswarm.entity.token.TokenManager;
@@ -50,23 +52,40 @@ import dev.matswuuu.beeswarm.shop.base.ShopManager;
 import dev.matswuuu.beeswarm.shop.singleshop.SingleShopManager;
 import dev.matswuuu.beeswarm.structure.WorldManager;
 import dev.matswuuu.beeswarm.structure.blender.BlenderManager;
+import dev.matswuuu.beeswarm.utils.Triple;
 import dev.matswuuu.beeswarm.utils.notification.NotificationManager;
 import dev.matswuuu.sprukkit.mod.AbstractSprukkitMod;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.ByteBufHandlerService;
 import dev.matswuuu.sprukkit.mod.module.ManagerInjector;
 import dev.matswuuu.sprukkit.mod.util.FileUtil;
+import dev.xdark.clientapi.entity.EntityLiving;
+import dev.xdark.clientapi.entity.EntityLivingBase;
+import dev.xdark.clientapi.entity.EntityProvider;
 import dev.xdark.clientapi.event.chat.ChatSend;
+import dev.xdark.clientapi.event.render.EntityRender;
+import dev.xdark.clientapi.event.render.RenderPass;
+import dev.xdark.clientapi.opengl.GlStateManager;
+import dev.xdark.clientapi.render.DefaultVertexFormats;
 import dev.xdark.clientapi.resource.ResourceLocation;
 import lombok.val;
+import org.lwjgl.opengl.GL11;
 import ru.cristalix.enginex.Enginex;
+import ru.cristalix.enginex.renderer.contexts.WorldContext;
+import ru.cristalix.enginex.util.color.Palette;
+import ru.cristalix.enginex.util.math.V3;
 
 import javax.imageio.ImageIO;
 import java.io.IOException;
 import java.nio.file.Paths;
+import java.util.ArrayList;
+import java.util.List;
 
 public class BeeSwarmMod extends AbstractSprukkitMod {
 
     double step;
+
+    List<V3> cache;
+    long last;
 
     @Override
     public void asyncOnLoad() {
@@ -93,7 +112,7 @@ public class BeeSwarmMod extends AbstractSprukkitMod {
             throw new RuntimeException(e);
         }
 
-        Enginex.registerEvent(ChatSend.class, event -> new Screen().open());
+//        Enginex.registerEvent(ChatSend.class, event -> new Screen().open());
 
 //        Enginex.registerEvent(ChatSend.class, event -> {
 //            new AmuletConfirmationScreen().open();
@@ -117,7 +136,8 @@ public class BeeSwarmMod extends AbstractSprukkitMod {
                 new BeeSlotScreenReader(),
                 new EmptySlotScreenReader(),
                 new HiveSlotReader(),
-                new DonateGroupReader()
+                new DonateGroupReader(),
+                new SpikeCircleReader()
         );
     }
 
@@ -166,7 +186,7 @@ public class BeeSwarmMod extends AbstractSprukkitMod {
         managerInjector.register(new AbilityManager(managerInjector.get(BeeManager.class)));
         managerInjector.register(new ImpaleManager(managerInjector.get(BeeManager.class)));
         managerInjector.register(new TokenLinkManager(managerInjector.get(EntityManager.class)));
-        managerInjector.register(new RogueViciousBeeManager(managerInjector.get(WorldManager.class), managerInjector.get(EntityManager.class)));
+        managerInjector.register(new RogueViciousBeeManager(managerInjector.get(WorldManager.class)));
     }
 
     private void registerBinds() {

@@ -3,6 +3,8 @@ package dev.matswuuu.beeswarm.mob;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.SuperBuilder;
+import org.bukkit.entity.ArmorStand;
+import org.bukkit.entity.Entity;
 
 import java.util.UUID;
 
@@ -12,6 +14,7 @@ import java.util.UUID;
 public abstract class   AbstractMob {
 
     UUID uuid = UUID.randomUUID();
+    Entity entity;
     String name;
     String localizedName;
     String description;

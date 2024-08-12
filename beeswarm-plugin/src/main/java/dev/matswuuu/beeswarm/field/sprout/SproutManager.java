@@ -34,7 +34,7 @@ public class SproutManager {
         var min = jsonObject.get("min").getAsLong();
         var max = jsonObject.get("max").getAsLong();
         var required = new Random().nextLong(min, max) *
-                (field.getBeesRequired() + 1) / 200D;;
+                (field.getBeesRequired() + 1) / 200D;
         Set<Sprout.SproutItem> items = GlobalSerializers.fromJson(
                 jsonObject.get("items"), new TypeToken<Set<Sprout.SproutItem>>(){}.getType());
 

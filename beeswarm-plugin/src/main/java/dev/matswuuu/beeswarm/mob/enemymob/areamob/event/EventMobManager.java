@@ -1,8 +1,11 @@
 package dev.matswuuu.beeswarm.mob.enemymob.areamob.event;
 
+import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.FieldService;
+import dev.matswuuu.beeswarm.hive.bee.Bee;
 import dev.matswuuu.beeswarm.mob.enemymob.EnemyMobManager;
 import dev.matswuuu.beeswarm.user.UserRepository;
+import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -13,6 +16,7 @@ import org.springframework.stereotype.Component;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 import java.util.UUID;
 
 @Component
@@ -28,11 +32,11 @@ public class EventMobManager implements Listener {
 
     Map<UUID, EventMob> mobs = new HashMap<>();
 
-    public void spawnMob() {
-
+    public void spawnMob(EventMob mob) {
+        mobs.put(mob.getUuid(), mob);
     }
 
-    public void removeMob() {
+    public void removeMob(EventMob mob) {
 
     }
 
@@ -61,22 +65,18 @@ public class EventMobManager implements Listener {
 //        sendTarget(mob, players);
 //    }
 //
-//    public int countMobHealth() {
-//        var health = 2_000;
-//
-//        for (var user : gamePlayerService.getOnlineGamePlayers(User.class)) {
-//            var bees = user.getBees();
-//
-//            var total = 0;
-//            for (var b : bees) {
-//                if (b != null) total += b.getLevel();
-//            }
-//
-//            health += total * bees.size();
-//        }
-//
-//        return health;
-//    }
+    public int countMobHealth(Field field, int health) {
+        for (var user : gamePlayerService.getOnlineGamePlayers(User.class)) {
+            var bees = user.getBees();
+            var total = bees.stream()
+                    .filter(Objects::nonNull)
+                    .mapToInt(Bee::getLevel)
+                    .sum();
+            health += total * bees.size();
+        }
+
+        return health * field.getBeesRequired() / 10;
+    }
 //
 //    public void spawnEventMob(EventMob mob, Player player) {
 //        User user = player.getBungeePlayer();

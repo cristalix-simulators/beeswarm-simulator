@@ -14,6 +14,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import org.bukkit.entity.Player;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -35,6 +36,13 @@ public class TokenService implements Listener {
         active.put(event.getToken(), event.getGamePlayer().getId());
     }
 
+    @SuppressWarnings("unchecked")
+    public <T extends AbstractToken> Collection<T> getTokens(Class<T> type) {
+        return (Collection<T>) active.keySet().stream()
+                .filter(type::isInstance)
+                .toList();
+    }
+
     public void collectAll(Player player) {
         for (var e : Map.copyOf(active).entrySet()) {
             var token = e.getKey();
@@ -48,7 +56,7 @@ public class TokenService implements Listener {
         }
     }
 
-    @GenericEventHandler
+    @GenericEventHandler(priority = EventPriority.MONITOR)
     public void onUserCollectsToken(UserCollectTokenEvent<?> event) {
         var user = event.getGamePlayer();
         var token = event.getToken();

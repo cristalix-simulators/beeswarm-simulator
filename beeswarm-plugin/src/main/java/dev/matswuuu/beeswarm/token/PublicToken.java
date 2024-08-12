@@ -14,8 +14,9 @@ import java.util.concurrent.TimeUnit;
 public abstract class PublicToken extends AbstractToken {
 
     ArmorStand entity;
-    double animationStep;
     double y;
+
+    double animationStep;
 
     public PublicToken(String name, long expireAfter, TimeUnit unit) {
         super(name, expireAfter, unit);
@@ -26,9 +27,14 @@ public abstract class PublicToken extends AbstractToken {
         y = location.getY() - 2;
 
         entity = (ArmorStand) location.getWorld().spawnEntity(location, EntityType.ARMOR_STAND);
-        entity.setVisible(false);
         entity.setHelmet(itemTexture);
+        entity.setVisible(false);
         entity.setGravity(false);
+        entity.setAI(false);
+        entity.setCanMove(false);
+        entity.setCanPickupItems(false);
+        entity.setCollidable(false);
+        entity.setCanTick(false);
     }
 
     public void remove() {
