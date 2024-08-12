@@ -7,6 +7,7 @@ import dev.matswuuu.beeswarm.gameloop.PeriodicalGameLoop;
 import dev.matswuuu.beeswarm.structure.WorldManager;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
+import dev.xdark.clientapi.event.render.EntityRender;
 import dev.xdark.clientapi.resource.ResourceLocation;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -53,6 +54,12 @@ public class EntityManager implements Manager {
                 addEntity(event.getEntity()));
         eventManager.registerEventHandler(EntityDieEvent.class, event ->
                 removeEntity(event.getEntity()));
+
+        Enginex.registerEvent(EntityRender.class, event -> {
+            val uuid = event.getEntity().getUniqueID();
+            event.setCancelled(entityMap.containsKey(uuid) &&
+                    entityMap.get(uuid).getModel() != null);
+        });
     }
 
     @Override
@@ -115,12 +122,6 @@ public class EntityManager implements Manager {
         return (List<T>) entityMap.values().stream()
                 .filter(e -> list.contains(e.getClass()))
                 .collect(Collectors.toList());
-    }
-
-    @SneakyThrows
-    public void addModel(String resourceLocation) {
-        var bedrockModelManager = Enginex.getClientApi().bedrockModelManager();
-        val bedrockModel = bedrockModelManager.parse(ResourceLocation.of(resourceLocation));
     }
 
 }

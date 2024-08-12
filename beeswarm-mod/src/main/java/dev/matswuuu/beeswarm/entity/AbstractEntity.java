@@ -2,10 +2,14 @@ package dev.matswuuu.beeswarm.entity;
 
 import dev.xdark.clientapi.entity.Entity;
 import dev.xdark.clientapi.item.ItemStack;
+import dev.xdark.clientapi.render.bedrock.BedrockModel;
+import dev.xdark.clientapi.resource.ResourceLocation;
 import lombok.*;
 import lombok.experimental.Accessors;
 import lombok.experimental.FieldDefaults;
 import ru.cristalix.enginex.Enginex;
+import ru.cristalix.enginex.element.AbstractElement;
+import ru.cristalix.enginex.renderer.contexts.WorldContext;
 import ru.cristalix.enginex.util.math.V3;
 
 import java.util.*;
@@ -14,17 +18,19 @@ import java.util.*;
 @Setter
 @Getter
 @FieldDefaults(level = AccessLevel.PROTECTED)
-public abstract class AbstractEntity<T extends AbstractEntity<T, E>, E extends Entity> {
+public abstract class AbstractEntity<T extends AbstractEntity<T, E>, E extends Entity> extends AbstractElement<T> {
 
     @SuppressWarnings("unchecked")
     final T genericThis = (T) this;
     final UUID uuid;
 
+    E entity;
+    BedrockModel model;
+
     double speed;
     float width;
     float height;
     ItemStack texture;
-    E entity;
     Location location;
 
     @Setter(AccessLevel.NONE)
@@ -51,14 +57,23 @@ public abstract class AbstractEntity<T extends AbstractEntity<T, E>, E extends E
         val world = Enginex.getWorld();
         entity = (E) ep.newEntity(getEntityId(), world);
         entity.setNoGravity(false);
+        entity.setUniqueId(uuid);
         entity.setEntityId((int) (-Math.random() * 100_000));
         entity.setInvisible(true);
         rescale();
         setLocation(location);
         setTexture(texture);
 
+        WorldContext.add(this);
         world.spawnEntity(entity);
         alive = true;
+    }
+
+    @SneakyThrows
+    public T setModel(String resourceLocation) {
+        var bedrockModelManager = Enginex.getClientApi().bedrockModelManager();
+        model = bedrockModelManager.parse(ResourceLocation.of(resourceLocation));
+        return genericThis;
     }
 
     protected void rescale() {
@@ -121,6 +136,7 @@ public abstract class AbstractEntity<T extends AbstractEntity<T, E>, E extends E
     }
 
     public void remove() {
+        WorldContext.remove(this);
         Enginex.getWorld().removeEntity(entity);
         alive = false;
     }
@@ -129,6 +145,11 @@ public abstract class AbstractEntity<T extends AbstractEntity<T, E>, E extends E
         val dx = location.getX() - loc.getX();
         val dz = location.getZ() - loc.getZ();
         return (float) (Math.atan2(dx, -dz) / Math.PI * 180D);
+    }
+
+    @Override
+    public void render(double partialTicks, double mouseX, double mouseY) {
+        if (model != null) model.render(uuid, (float) partialTicks);
     }
 
 }
