@@ -11,7 +11,8 @@ public class AntAccessor extends Structure {
                 location,
                 BaseAnswer.START,
                 "beeswarm.structure.antaccessor.information",
-                "beeswarm.structure.antaccessor.dialogue");
+                "beeswarm.structure.antaccessor.dialogue"
+        );
     }
 
 }

@@ -12,6 +12,7 @@ import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.AbstractElement;
 import ru.cristalix.enginex.element.CarvedRectangle;
 import ru.cristalix.enginex.element.Rectangle;
+import ru.cristalix.enginex.renderer.SimpleDrawer;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 
@@ -34,52 +35,33 @@ public class SpikeCircle extends AbstractElement<SpikeCircle> {
         if (passed >= 3_000) last = System.currentTimeMillis();
         val radius = passed / 300F;
 
-//        GlStateManager.disableLighting();
-//        GlStateManager.disableTexture2D();
-//        GlStateManager.disableAlpha();
-//        GlStateManager.shadeModel(GL11.GL_SMOOTH);
-//        GlStateManager.enableBlend();
-//        GlStateManager.blendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE);
-//        GlStateManager.disableCull();
-//        GlStateManager.depthMask(false);
+        GlStateManager.disableLighting();
+        GlStateManager.disableTexture2D();
+        GlStateManager.disableAlpha();
+        GlStateManager.shadeModel(GL11.GL_SMOOTH);
+        GlStateManager.disableCull();
+        GlStateManager.depthMask(false);
 
-//        val spikeX = pos.getX() - (entity.getX() - prevX) * partialTicks - prevX;
-//        val spikeY = pos.getY() - (entity.getY() - prevY) * partialTicks - prevY;
-//        val spikeZ = pos.getZ() - (entity.getZ() - prevZ) * partialTicks - prevZ;
-//
-//        val tessellator = Enginex.getClientApi().tessellator();
-//        val bufferBuilder = tessellator.getBufferBuilder();
+        val tessellator = Enginex.getClientApi().tessellator();
+        val bufferBuilder = tessellator.getBufferBuilder();
 
         Palette.RED.apply(0.86);
-//        bufferBuilder.begin(GL11.GL_TRIANGLE_FAN, DefaultVertexFormats.POSITION);
-
-        GlStateManager.matrixMode(GL11.GL_PROJECTION);
-        GL11.glLoadIdentity();
-        GL11.glOrtho(0, 800, 0, 600, 0, 0);
-
-        GL11.glBegin(GL11.GL_POLYGON);
+        bufferBuilder.begin(GL11.GL_TRIANGLE_FAN, DefaultVertexFormats.POSITION);
 
         val angles = 5;
         for (int i = 0; i < angles * 2 + 2; i++) {
             val radians = Math.toRadians(i * 360D / angles / 2 - 1 + 45);
             val x = Math.sin(radians) * radius;
             val z = Math.cos(radians) * radius;
-
-            GL11.glVertex3d(pos.getX() + x, pos.getY(), pos.getZ() + z);
-//            bufferBuilder.pos(pos.getX() + x, pos.getY(), pos.getZ() + z).endVertex();
+            bufferBuilder.pos(pos.getX() + x, pos.getY(), pos.getZ() + z).endVertex();
         }
 
-//        tessellator.draw();
+        tessellator.draw();
 
-        GL11.glEnd();
-        GL11.glFlush();
-
-//        GlStateManager.disableBlend();
-//        GlStateManager.depthMask(true);
-//        GlStateManager.blendFunc(GL11.GL_SRC_ALPHA, GL11.GL_CONSTANT_COLOR);
-//        GlStateManager.shadeModel(GL11.GL_FLAT);
-//        GlStateManager.enableTexture2D();
-//        GlStateManager.enableAlpha();
+        GlStateManager.depthMask(true);
+        GlStateManager.shadeModel(GL11.GL_FLAT);
+        GlStateManager.enableTexture2D();
+        GlStateManager.enableAlpha();
     }
 
 }
