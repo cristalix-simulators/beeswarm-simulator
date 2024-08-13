@@ -3,7 +3,6 @@ package dev.matswuuu.beeswarm;
 import dev.matswuuu.beeswarm.bytebuf.handlers.entity.*;
 import dev.matswuuu.beeswarm.bytebuf.handlers.hud.PassiveAbilityReader;
 import dev.matswuuu.beeswarm.bytebuf.handlers.inventory.InventoryItemReader;
-import dev.matswuuu.beeswarm.bytebuf.handlers.render.SpikeCircleReader;
 import dev.matswuuu.beeswarm.bytebuf.handlers.screen.*;
 import dev.matswuuu.beeswarm.bytebuf.handlers.slot.HiveSlotReader;
 import dev.matswuuu.beeswarm.entity.EntityManager;
@@ -16,6 +15,7 @@ import dev.matswuuu.beeswarm.entity.mob.enemy.area.event.rogueviciousbee.SpikeCi
 import dev.matswuuu.beeswarm.entity.mob.enemy.area.field.FieldMobManager;
 import dev.matswuuu.beeswarm.entity.mob.publicmob.firefly.FireflyManager;
 import dev.matswuuu.beeswarm.entity.token.TokenManager;
+import dev.matswuuu.beeswarm.event.entity.EntityDieEvent;
 import dev.matswuuu.beeswarm.screen.shop.Screen;
 import dev.matswuuu.beeswarm.screen.shop.ShopScreen;
 import dev.matswuuu.beeswarm.settings.HideManager;
@@ -58,13 +58,21 @@ import dev.matswuuu.sprukkit.mod.AbstractSprukkitMod;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.ByteBufHandlerService;
 import dev.matswuuu.sprukkit.mod.module.ManagerInjector;
 import dev.matswuuu.sprukkit.mod.util.FileUtil;
-import dev.xdark.clientapi.entity.EntityLiving;
-import dev.xdark.clientapi.entity.EntityLivingBase;
-import dev.xdark.clientapi.entity.EntityProvider;
+import dev.xdark.clientapi.block.Block;
+import dev.xdark.clientapi.block.handler.BlockPlacedHandler;
+import dev.xdark.clientapi.block.handler.BlockPlacementCheckHandler;
+import dev.xdark.clientapi.block.handler.BlockStateCreator;
+import dev.xdark.clientapi.entity.*;
 import dev.xdark.clientapi.event.chat.ChatSend;
+import dev.xdark.clientapi.event.entity.*;
+import dev.xdark.clientapi.event.network.PacketReceive;
+import dev.xdark.clientapi.event.network.PluginMessage;
 import dev.xdark.clientapi.event.render.EntityRender;
 import dev.xdark.clientapi.event.render.RenderPass;
+import dev.xdark.clientapi.inventory.EntityEquipmentSlot;
+import dev.xdark.clientapi.item.ItemStack;
 import dev.xdark.clientapi.opengl.GlStateManager;
+import dev.xdark.clientapi.realm.RealmInfo;
 import dev.xdark.clientapi.render.DefaultVertexFormats;
 import dev.xdark.clientapi.resource.ResourceLocation;
 import lombok.val;
@@ -77,15 +85,9 @@ import ru.cristalix.enginex.util.math.V3;
 import javax.imageio.ImageIO;
 import java.io.IOException;
 import java.nio.file.Paths;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 public class BeeSwarmMod extends AbstractSprukkitMod {
-
-    double step;
-
-    List<V3> cache;
-    long last;
 
     @Override
     public void asyncOnLoad() {
@@ -136,8 +138,7 @@ public class BeeSwarmMod extends AbstractSprukkitMod {
                 new BeeSlotScreenReader(),
                 new EmptySlotScreenReader(),
                 new HiveSlotReader(),
-                new DonateGroupReader(),
-                new SpikeCircleReader()
+                new DonateGroupReader()
         );
     }
 

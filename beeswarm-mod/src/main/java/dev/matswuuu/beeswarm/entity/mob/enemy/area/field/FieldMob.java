@@ -18,7 +18,7 @@ import java.util.UUID;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class FieldMob extends AreaMob<FieldMob> {
 
-    double scale;
+    double entityScale;
 
     @Setter
     @NonFinal
@@ -26,15 +26,15 @@ public class FieldMob extends AreaMob<FieldMob> {
 
     public FieldMob(UUID uuid, int maxHealth, Location location,
                     double speed, float width, float height,
-                    ItemStack texture, double scale) {
+                    ItemStack texture, double entityScale) {
         super(uuid, maxHealth, location, speed, width, height, texture);
-        this.scale = scale;
+        this.entityScale = entityScale;
     }
 
     @Override
     public void create() {
         super.create();
-        setScale(scale);
+        setScale(entityScale);
     }
 
     @Override

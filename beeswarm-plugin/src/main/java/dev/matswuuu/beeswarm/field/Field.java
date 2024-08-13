@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.field;
 
 import dev.matswuuu.beeswarm.field.sprout.Sprout;
+import dev.matswuuu.beeswarm.utils.RandomUtil;
 import dev.matswuuu.beeswarm.utils.probability.ProbabilityMap;
 import dev.matswuuu.sprukkit.library.util.boundingbox.CylinderBB;
 import lombok.AccessLevel;
@@ -48,8 +49,7 @@ public class Field {
     }
 
     public FlowerBlock getRandomFlowerBlock() {
-        var random = new Random();
-        return area.get(random.nextInt(area.size()));
+        return RandomUtil.getRandomElement(area);
     }
 
     public enum FieldColor {

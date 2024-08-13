@@ -13,7 +13,7 @@ project.ext {
 }
 
 dependencies {
-    compileOnly("ru.cristalix.core:bukkit-api:+")
+    compileOnly("ru.cristalix.core:bukkit-api:1.3.9")
 
     implementation("org.jetbrains:annotations:24.0.0")
 }

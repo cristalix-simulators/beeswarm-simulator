@@ -6,6 +6,7 @@ import dev.matswuuu.sprukkit.library.scheduler.Scheduler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -15,8 +16,12 @@ import java.util.List;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class SpikeSpawnerTask implements Runnable {
 
+    List<Spike> spikes = new ArrayList<>();
     int spikeAmount;
     Field field;
+
+    @NonFinal
+    int tick;
 
     public SpikeSpawnerTask(int spikeAmount, Field field) {
         this.spikeAmount = spikeAmount;
@@ -25,17 +30,29 @@ public class SpikeSpawnerTask implements Runnable {
 
     @Override
     public void run() {
-        var args = new ArrayList<>();
-        args.add(field.getWorld());
+        if (tick == 3) {
+            spikes.forEach(Spike::appear);
+        } else if (tick == 4) {
+            spikes.forEach(Spike::remove);
 
-        for (int i = 0; i < spikeAmount; i++) {
-            var block = field.getRandomFlowerBlock().getBlock();
-            args.add(block.getX());
-            args.add(block.getY());
-            args.add(block.getZ());
+            var args = new ArrayList<>();
+            args.add(field.getWorld());
+
+            for (int i = 0; i < spikeAmount; i++) {
+                var location = field.getRandomFlowerBlock().getLocation();
+                var spike = new Spike(location);
+
+                args.add(spike.getEntityId());
+                spikes.add(spike);
+            }
+
+            ModTransferManager.get().sendAll("bss:vicious-circles", args.toArray());
+
+            tick = 0;
+            return;
         }
 
-        ModTransferManager.get().sendAll("bss:load-vicious", args.toArray());
+        tick++;
     }
 
 }

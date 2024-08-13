@@ -24,6 +24,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageEvent;
+import org.bukkit.event.player.AsyncPlayerChatEvent;
 import org.bukkit.scheduler.BukkitTask;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -37,6 +38,7 @@ public class RogueViciousBeeManager implements Listener {
 
     SchedulerService schedulerService;
     FieldService fieldService;
+    TokenService tokenService;
     EventMobManager eventMobManager;
     RogueViciousBeeConfiguration rogueViciousBeeConfiguration;
 
@@ -60,6 +62,8 @@ public class RogueViciousBeeManager implements Listener {
         var fields = rogueViciousBeeConfiguration.getFields();
         var field = fieldService.getField(RandomUtil.getRandomElement(fields));
         var location = field.getRandomFlowerBlock().getLocation();
+
+        tokenService.removeToken(spike);
         spike = new SmallSpike(field, location);
 
         new TokenSpawnEvent<>(null, spike).callEvent();
@@ -69,6 +73,7 @@ public class RogueViciousBeeManager implements Listener {
     @SuppressWarnings("deprecation")
     public void onUserIntersectSpike(UserCollectTokenEvent<Spike> event) {
         event.setCancelled(true);
+        System.out.println(123);
         new EntityDamageEvent(event.getPlayer(), EntityDamageEvent.DamageCause.CUSTOM, 20).callEvent();
     }
 
@@ -82,12 +87,33 @@ public class RogueViciousBeeManager implements Listener {
                 .build();
 
         var runnable = new SpikeSpawnerTask(rogueViciousBeeConfiguration.getSpikeAmount(), field);
-        spikeSpawnerTask = schedulerService.runTaskTimer(runnable, 0, 20 * 3);
+        if (spikeSpawnerTask != null) spikeSpawnerTask.cancel();
+        spikeSpawnerTask = schedulerService.runTaskTimer(runnable, 0, 20);
 
         I18n.broadcastTranslatableMessage("beeswarm.rogueviciousbee.found",
                 event.getPlayer().getName(), field.getLocalizedName());
 
         eventMobManager.spawnMob(mob);
+    }
+
+    @EventHandler
+    public void a(AsyncPlayerChatEvent event) {
+        schedulerService.runTask(() -> {
+            var field = fieldService.getField("dandelion");
+            mob = RogueViciousBee.builder()
+                    .maxHealth(eventMobManager.countMobHealth(field, rogueViciousBeeConfiguration.getBasicHealth()))
+                    .field(field)
+                    .spawnArea(field.getBoundingBox())
+                    .build();
+
+            var runnable = new SpikeSpawnerTask(rogueViciousBeeConfiguration.getSpikeAmount(), field);
+            spikeSpawnerTask = schedulerService.runTaskTimer(runnable, 0, 20);
+
+            I18n.broadcastTranslatableMessage("beeswarm.rogueviciousbee.found",
+                    event.getPlayer().getName(), field.getLocalizedName());
+
+            eventMobManager.spawnMob(mob);
+        });
     }
 
     @EventHandler

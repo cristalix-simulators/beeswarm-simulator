@@ -36,6 +36,10 @@ public class TokenService implements Listener {
         active.put(event.getToken(), event.getGamePlayer().getId());
     }
 
+    public void removeToken(AbstractToken token) {
+        active.remove(token);
+    }
+
     @SuppressWarnings("unchecked")
     public <T extends AbstractToken> Collection<T> getTokens(Class<T> type) {
         return (Collection<T>) active.keySet().stream()
