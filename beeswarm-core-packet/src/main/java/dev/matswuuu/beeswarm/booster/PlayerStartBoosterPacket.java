@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.packets.booster;
+package dev.matswuuu.beeswarm.booster;
 
 import lombok.AccessLevel;
 import lombok.Getter;

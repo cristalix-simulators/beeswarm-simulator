@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.mob.enemymob.areamob.event.rogueviciousbee;
 
 import dev.matswuuu.beeswarm.token.PublicToken;
 import lombok.AccessLevel;
+import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import net.minecraft.server.v1_12_R1.*;
 import org.bukkit.Location;
@@ -19,17 +20,21 @@ import ru.cristalix.core.nbt.NbtString;
 
 import java.util.concurrent.TimeUnit;
 
+@Getter
+@FieldDefaults(level = AccessLevel.PRIVATE)
 public class Spike extends PublicToken {
 
+    boolean alive;
+
     public Spike(Location location) {
-        super("spike", 3, TimeUnit.SECONDS);
+        super("spike", 5, TimeUnit.SECONDS);
         create(location);
     }
 
     @Override
     public void create(Location location) {
         super.create(location.clone().add(0.5, 0, 0.5));
-        entity.setHelmet(null);
+        entity.setHelmet(new ItemStack());
     }
 
     @Override
@@ -42,6 +47,7 @@ public class Spike extends PublicToken {
     }
 
     public void appear() {
+        alive = true;
         entity.setHelmet(itemTexture);
     }
 

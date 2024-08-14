@@ -19,10 +19,10 @@ import ru.cristalix.enginex.util.math.V3;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class SpikeCircle extends AbstractElement<SpikeCircle> {
 
-    long last;
+    long last = System.currentTimeMillis();
 
     public SpikeCircle(Entity entity) {
-        setPos(new V3(entity.getX(), entity.getY() + 2.01, entity.getZ()));
+        setPos(new V3(entity.getX(), entity.getY() + 0.01, entity.getZ()));
         setRenderSize(new V3(16, 1, 16));
         setOrigin(0.5, 0, 0.5);
         setFrustumCulling(true);
@@ -32,7 +32,7 @@ public class SpikeCircle extends AbstractElement<SpikeCircle> {
     @Override
     public void render(double partialTicks, double mouseX, double mouseY) {
         val passed = System.currentTimeMillis() - last;
-        if (passed >= 3_000) last = System.currentTimeMillis();
+        if (passed >= 5_000) last = System.currentTimeMillis();
         val radius = passed / 300F;
 
         GlStateManager.disableLighting();
@@ -53,7 +53,7 @@ public class SpikeCircle extends AbstractElement<SpikeCircle> {
             val radians = Math.toRadians(i * 360D / angles / 2 - 1 + 45);
             val x = Math.sin(radians) * radius;
             val z = Math.cos(radians) * radius;
-            bufferBuilder.pos(pos.getX() + x, pos.getY(), pos.getZ() + z).endVertex();
+            bufferBuilder.pos(x, 0, z).endVertex();
         }
 
         tessellator.draw();

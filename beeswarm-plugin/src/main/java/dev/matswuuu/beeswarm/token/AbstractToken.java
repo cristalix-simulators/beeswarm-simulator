@@ -10,6 +10,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.bukkit.Location;
 import org.bukkit.inventory.ItemStack;
 
+import java.util.HashSet;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
@@ -23,6 +25,8 @@ public abstract class AbstractToken {
     long expireAfter;
     String name;
     ItemStack itemTexture;
+
+    Set<UUID> intersected = new HashSet<>();
 
     @NonFinal
     long timeCreated = System.currentTimeMillis();

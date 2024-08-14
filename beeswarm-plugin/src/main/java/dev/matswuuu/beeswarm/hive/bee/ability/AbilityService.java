@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.hive.bee.ability;
 
 import com.google.gson.JsonObject;
-import dev.matswuuu.beeswarm.event.user.token.TokenSpawnEvent;
+import dev.matswuuu.beeswarm.event.user.token.UserTokenSpawnEvent;
 import dev.matswuuu.beeswarm.hive.bee.Bee;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.JsonUtil;
@@ -59,7 +59,7 @@ public class AbilityService {
                 location.getZ()
         );
 
-        new TokenSpawnEvent<>(user, ability).callEvent();
+        new UserTokenSpawnEvent<>(user, ability).callEvent();
     }
 
 }

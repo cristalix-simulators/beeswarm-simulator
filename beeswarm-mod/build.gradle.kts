@@ -12,7 +12,7 @@ java {
 }
 
 project.ext {
-    set("into", "/home/matswuuu/beeswarm/mods")
+    set("into", "/home/matswuuu/beeswarm/server/mods")
     set("jar", "${buildDir}\\libs\\${rootProject.name}-mod-bundle-${version}.jar")
 }
 

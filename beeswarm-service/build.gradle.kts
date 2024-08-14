@@ -1,6 +1,6 @@
 plugins {
-//    id("org.springframework.boot") version "3.3.0"
-//    id("io.spring.dependency-management") version "1.1.5"
+    id("org.springframework.boot") version "3.3.0"
+    id("io.spring.dependency-management") version "1.1.5"
 }
 
 java {
@@ -9,19 +9,20 @@ java {
 }
 
 project.ext {
-//    set("into", "/home/matswuuu/beeswarm/plugins")
+    set("into", "/home/matswuuu/beeswarm/service")
 }
 
 dependencies {
-    compileOnly("ru.cristalix.core:bukkit-api:1.3.9")
+    implementation(project(":beeswarm-core-packet"))
 
+    compileOnly("dev.matswuuu.sprukkit:sprukkit-service:0.0.1")
     implementation("org.jetbrains:annotations:24.0.0")
 }
 
 tasks {
-//    bootJar {
-//        enabled = false
-//    }
+    bootJar {
+        enabled = false
+    }
 
     compileJava {
         options.encoding = "UTF-8"
@@ -32,12 +33,8 @@ tasks {
         from(configurations.getByName("runtimeClasspath").map {
             if (it.isDirectory) it else zipTree(it)
         })
-        manifest {
-            attributes["Manifest-Version"] = "1.0"
-            attributes["Class-Path"] = "./libs/sprukkit-boot-starter-0.0.1-plain.jar"
-        }
 
         duplicatesStrategy = DuplicatesStrategy.EXCLUDE
-        archiveFileName = "${rootProject.name}-plugin-${version}.jar"
+        archiveFileName = "${rootProject.name}-service-${version}.jar"
     }
 }

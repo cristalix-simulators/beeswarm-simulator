@@ -34,20 +34,14 @@ public abstract class PublicToken extends AbstractToken {
         this.location = location;
         y = location.getY() - 2;
 
-        var craftWorld = ((CraftWorld) location.getWorld());
-        var entityArmorStand = new EntityArmorStand(craftWorld.getHandle(),
-                location.getX(), y, location.getZ());
-        entity = new CraftArmorStand((CraftServer) Bukkit.getServer(), entityArmorStand);
-        entityArmorStand.setEquipment(EnumItemSlot.HEAD, CraftItemStack.asNMSCopy(itemTexture));
+        entity = location.getWorld().spawn(location, ArmorStand.class);
         entity.setHelmet(itemTexture);
-//        entity.setVisible(false);
+        entity.setVisible(false);
         entity.setGravity(false);
         entity.setAI(false);
         entity.setCanMove(false);
         entity.setCanPickupItems(false);
         entity.setCollidable(false);
-
-        craftWorld.world.addEntity(entityArmorStand, CreatureSpawnEvent.SpawnReason.CUSTOM);
     }
 
     public void remove() {

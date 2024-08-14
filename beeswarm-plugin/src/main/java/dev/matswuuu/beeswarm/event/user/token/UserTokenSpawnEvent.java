@@ -11,14 +11,14 @@ import org.bukkit.event.HandlerList;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class TokenSpawnEvent<T extends AbstractToken> extends GamePlayerEvent<User> {
+public class UserTokenSpawnEvent<T extends AbstractToken> extends GamePlayerEvent<User> {
 
     public static final HandlerList handlers = new HandlerList();
 
     @GenericField
     T token;
 
-    public TokenSpawnEvent(User gamePlayer, T token) {
+    public UserTokenSpawnEvent(User gamePlayer, T token) {
         super(gamePlayer);
         this.token = token;
     }

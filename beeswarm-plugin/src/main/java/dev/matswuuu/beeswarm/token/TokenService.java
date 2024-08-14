@@ -1,7 +1,8 @@
 package dev.matswuuu.beeswarm.token;
 
+import dev.matswuuu.beeswarm.event.token.TokenSpawnEvent;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
-import dev.matswuuu.beeswarm.event.user.token.TokenSpawnEvent;
+import dev.matswuuu.beeswarm.event.user.token.UserTokenSpawnEvent;
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.hive.bee.ability.tokenlink.TokenLink;
@@ -33,6 +34,11 @@ public class TokenService implements Listener {
 
     @GenericEventHandler
     public void onTokenSpawn(TokenSpawnEvent<?> event) {
+        active.put(event.getToken(), null);
+    }
+
+    @GenericEventHandler
+    public void onUserTokenSpawn(UserTokenSpawnEvent<?> event) {
         active.put(event.getToken(), event.getGamePlayer().getId());
     }
 

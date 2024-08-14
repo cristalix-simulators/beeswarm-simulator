@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.mob.enemymob.areamob.event.rogueviciousbee;
 
+import dev.matswuuu.beeswarm.event.token.TokenSpawnEvent;
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.library.scheduler.Scheduler;
@@ -30,10 +31,10 @@ public class SpikeSpawnerTask implements Runnable {
 
     @Override
     public void run() {
-        if (tick == 3) {
+        if (tick == 2) {
             spikes.forEach(Spike::appear);
         } else if (tick == 4) {
-            spikes.forEach(Spike::remove);
+            spikes.clear();
 
             var args = new ArrayList<>();
             args.add(field.getWorld());
@@ -41,6 +42,7 @@ public class SpikeSpawnerTask implements Runnable {
             for (int i = 0; i < spikeAmount; i++) {
                 var location = field.getRandomFlowerBlock().getLocation();
                 var spike = new Spike(location);
+                new TokenSpawnEvent<>(spike).callEvent();
 
                 args.add(spike.getEntityId());
                 spikes.add(spike);

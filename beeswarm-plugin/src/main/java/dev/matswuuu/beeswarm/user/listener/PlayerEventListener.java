@@ -45,14 +45,12 @@ public class PlayerEventListener implements Listener {
 
     @EventHandler
     public void onInventoryClick(InventoryClickEvent event) {
-        var player = event.getWhoClicked();
-        event.setCancelled(player.getGameMode() != GameMode.CREATIVE);
+        event.setCancelled(event.getWhoClicked().getGameMode() != GameMode.CREATIVE);
     }
 
     @EventHandler
     public void onPlayerDropItem(PlayerDropItemEvent event) {
-        var player = event.getPlayer();
-        event.setCancelled(player.getGameMode() != GameMode.CREATIVE);
+        event.setCancelled(event.getPlayer().getGameMode() != GameMode.CREATIVE);
     }
 
     @EventHandler
@@ -89,24 +87,24 @@ public class PlayerEventListener implements Listener {
     public void onPlayerDamage(EntityDamageEvent event) {
         if (!(event.getEntity() instanceof Player player)) return;
 
+        event.setCancelled(true);
+
         var cause = event.getCause();
-        if (cause == EntityDamageEvent.DamageCause.VOID)
-           beeSwarmWorldService.teleportToSpawn(player, "start");
+        if (cause == EntityDamageEvent.DamageCause.VOID) {
+            beeSwarmWorldService.teleportToSpawn(player, "start");
+            return;
+        }
 
-        var cancelled = cause != EntityDamageEvent.DamageCause.CUSTOM &&
-                cause != EntityDamageEvent.DamageCause.FIRE_TICK;
-        event.setCancelled(cancelled);
-
-        if (!cancelled) {
-            var playerHealth = player.getHealth();
-            var damage = event.getFinalDamage();
-            if (playerHealth - damage <= 2) {
-                var user = UserUtil.getUser(player);
-                user.setPollen(0);
+        if (cause == EntityDamageEvent.DamageCause.CUSTOM ||
+                cause == EntityDamageEvent.DamageCause.FIRE_TICK) {
+            if (player.getHealth() - event.getFinalDamage() <= 2) {
+                UserUtil.getUser(player).setPollen(0);
 
                 var maxHealth = player.getAttribute(Attribute.GENERIC_MAX_HEALTH).getValue();
                 player.setHealth(maxHealth);
                 beeSwarmWorldService.teleportToSpawn(player, "start");
+            } else {
+                player.setHealth(player.getHealth() - event.getFinalDamage());
             }
         }
     }

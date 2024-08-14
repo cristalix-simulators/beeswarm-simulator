@@ -16,6 +16,7 @@ import dev.matswuuu.beeswarm.entity.mob.enemy.area.field.FieldMobManager;
 import dev.matswuuu.beeswarm.entity.mob.publicmob.firefly.FireflyManager;
 import dev.matswuuu.beeswarm.entity.token.TokenManager;
 import dev.matswuuu.beeswarm.event.entity.EntityDieEvent;
+import dev.matswuuu.beeswarm.event.entity.EntitySpawnEvent;
 import dev.matswuuu.beeswarm.screen.shop.Screen;
 import dev.matswuuu.beeswarm.screen.shop.ShopScreen;
 import dev.matswuuu.beeswarm.settings.HideManager;
@@ -119,6 +120,10 @@ public class BeeSwarmMod extends AbstractSprukkitMod {
 //        Enginex.registerEvent(ChatSend.class, event -> {
 //            new AmuletConfirmationScreen().open();
 //        });
+
+        Enginex.registerEvent(EntitySpawn.class, event -> {
+            System.out.println(event.getEntity().getName());
+        });
     }
 
     @Override

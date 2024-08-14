@@ -9,11 +9,11 @@ java {
 }
 
 project.ext {
-    set("into", "/home/matswuuu/beeswarm/plugins")
+    set("into", "/home/matswuuu/beeswarm/server/plugins")
 }
 
 dependencies {
-    implementation(project(":beeswarm-service"))
+    implementation(project(":beeswarm-core-packet"))
 
     implementation("dev.matswuuu.sprukkit:sprukkit:+")
     compileOnly("dev.matswuuu.sprukkit:sprukkit-boot-starter:+")

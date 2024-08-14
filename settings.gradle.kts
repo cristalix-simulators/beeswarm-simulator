@@ -18,3 +18,4 @@ rootProject.name = "beeswarm"
 include("beeswarm-plugin")
 include("beeswarm-mod")
 include("beeswarm-service")
+include("beeswarm-core-packet")

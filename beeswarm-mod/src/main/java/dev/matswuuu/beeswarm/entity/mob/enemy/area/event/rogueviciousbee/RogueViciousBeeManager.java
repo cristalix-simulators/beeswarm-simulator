@@ -39,7 +39,7 @@ import java.util.concurrent.TimeUnit;
 public class RogueViciousBeeManager implements Manager {
 
     Cache<UUID, SpikeCircle> circles = CacheBuilder.newBuilder()
-            .expireAfterWrite(3, TimeUnit.SECONDS)
+            .expireAfterWrite(4, TimeUnit.SECONDS)
             .removalListener((RemovalListener<UUID, SpikeCircle>) notification -> {
                 WorldContext.remove(notification.getValue());
             })
