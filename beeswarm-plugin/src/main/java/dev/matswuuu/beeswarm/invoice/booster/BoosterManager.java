@@ -1,5 +1,7 @@
 package dev.matswuuu.beeswarm.invoice.booster;
 
+import dev.matswuuu.beeswarm.BeeSwarm;
+import dev.matswuuu.beeswarm.booster.PlayerBuyBoosterPacket;
 import dev.matswuuu.beeswarm.event.user.invoice.UserDonateEvent;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
@@ -18,9 +20,11 @@ import org.bukkit.event.Listener;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import ru.cristalix.core.invoice.TransactionCategory;
+import ru.cristalix.core.network.ISocketClient;
 import ru.cristalix.wada.Wada;
 import ru.cristalix.wada.util.Color;
 
+import java.time.Duration;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -29,7 +33,7 @@ import java.util.concurrent.TimeUnit;
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class BoosterService implements Listener {
+public class BoosterManager implements Listener {
 
     GamePlayerService gamePlayerService;
     UserRepository userRepository;
@@ -44,10 +48,15 @@ public class BoosterService implements Listener {
         var user = event.getGamePlayer();
         var boosterData = boosters.get(element.name());
 
-        var queue = boosterData.getQueue();
         var uuid = user.getId();
+        var socketClient = ISocketClient.get();
+        var packet = new PlayerBuyBoosterPacket(
+                uuid,
+                boosterData.getName(),
+                Duration.ofHours(boosterData.getHours()).toMillis()
+        );
         for (int i = 0; i < event.getAmount(); i++)
-            queue.add(uuid);
+            socketClient.write(BeeSwarm.NAMESPACE, packet);
     }
 
     @EventHandler
@@ -114,7 +123,7 @@ public class BoosterService implements Listener {
             var pair = boosterData.getActive().get(null);
             if (pair == null) continue;
 
-            User ownerUser = UserUtil.getUser(pair.getSecond());
+            var ownerUser = UserUtil.getUser(pair.getSecond());
             if (ownerUser.equals(user)) continue;
 
             thx(ownerUser, "beeswarm.boost.thx1");

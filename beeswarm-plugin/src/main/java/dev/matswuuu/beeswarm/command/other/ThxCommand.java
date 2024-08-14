@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.command.other;
 
-import dev.matswuuu.beeswarm.invoice.booster.BoosterService;
+import dev.matswuuu.beeswarm.invoice.booster.BoosterManager;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.command.annotations.Command;
 import dev.matswuuu.sprukkit.library.command.annotations.CommandHandler;
@@ -21,12 +21,12 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class ThxCommand {
 
-    BoosterService boosterService;
+    BoosterManager boosterManager;
 
     @Cooldown(value = 3, id = "thx")
     @CommandHandler
     public void execute(@Sender User sender) {
-        boosterService.thx(sender);
+        boosterManager.thx(sender);
     }
 
 }

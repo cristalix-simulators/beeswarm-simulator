@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.booster;
 
+import dev.matswuuu.beeswarm.GamePlayerPacket;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
@@ -8,12 +9,10 @@ import ru.cristalix.core.network.CorePackage;
 
 import java.util.UUID;
 
-@Getter
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor
-public class PlayerStartBoosterPacket extends CorePackage {
+public class BoosterEndPacket extends BoosterPacket {
 
-    UUID playerId;
-    String boosterName;
+    public BoosterEndPacket(UUID playerId, String boosterName) {
+        super(playerId, boosterName);
+    }
 
 }

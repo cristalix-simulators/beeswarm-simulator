@@ -15,7 +15,7 @@ import java.util.Map;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class BoosterUpdaterTask implements Runnable {
 
-    BoosterService boosterService;
+    BoosterManager boosterManager;
     Map<String, BoosterData> boosters;
 
     @Override
@@ -26,9 +26,9 @@ public class BoosterUpdaterTask implements Runnable {
                 if (!booster.isExpired()) continue;
 
                 var uuid = e.getKey();
-                boosterService.endBooster(boosterData, uuid);
+                boosterManager.endBooster(boosterData, uuid);
                 if (!boosterData.getQueue().isEmpty())
-                    boosterService.startBooster(boosterData, uuid);
+                    boosterManager.startBooster(boosterData, uuid);
             }
         }
     }
