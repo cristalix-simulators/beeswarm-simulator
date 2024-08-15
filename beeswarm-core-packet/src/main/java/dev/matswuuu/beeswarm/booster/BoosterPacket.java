@@ -3,7 +3,6 @@ package dev.matswuuu.beeswarm.booster;
 import dev.matswuuu.beeswarm.GamePlayerPacket;
 import lombok.AccessLevel;
 import lombok.Getter;
-import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 
 import java.util.UUID;

@@ -1,23 +1,21 @@
 package dev.matswuuu.beeswarm.chat;
 
 import dev.matswuuu.beeswarm.GamePlayerPacket;
-import lombok.AccessLevel;
-import lombok.Getter;
-import lombok.RequiredArgsConstructor;
+import lombok.*;
 import lombok.experimental.FieldDefaults;
 import ru.cristalix.core.network.CorePackage;
 
 import java.util.UUID;
 
+@Setter
 @Getter
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class PlayerSendChatMessagePacket extends GamePlayerPacket {
+@FieldDefaults(level = AccessLevel.PRIVATE)
+@AllArgsConstructor
+public class PlayerSendChatMessagePacket extends CorePackage {
 
+    UUID playerId;
+    String playerName;
+    int realmId;
     String message;
-
-    public PlayerSendChatMessagePacket(UUID playerId, String message) {
-        super(playerId);
-        this.message = message;
-    }
 
 }

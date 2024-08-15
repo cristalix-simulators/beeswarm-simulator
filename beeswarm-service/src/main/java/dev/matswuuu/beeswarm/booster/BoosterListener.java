@@ -16,7 +16,7 @@ import java.util.concurrent.TimeUnit;
 @Component
 public class BoosterListener {
 
-    Map<String, List<Booster>>> queue = new HashMap<>();
+//    Map<String, List<Booster>>> queue = new HashMap<>();
     Map<String, Booster> active = new HashMap<>();
 
     @SocketHandler(
@@ -29,9 +29,9 @@ public class BoosterListener {
         log.info("Player {} bought booster {} from {}",
                 playerId, boosterName, RealmUtil.getRealmName(realmId));
 
-        queue.compute(boosterName, (_, v) -> v == null ? new HashMap<>() : v)
-                .compute(playerId, (_, v) -> v == null ? new ArrayList<>() : v)
-                .add(new Booster(playerId, boosterName, packet.getDuration()));
+//        queue.compute(boosterName, (_, v) -> v == null ? new HashMap<>() : v)
+//                .compute(playerId, (_, v) -> v == null ? new ArrayList<>() : v)
+//                .add(new Booster(playerId, boosterName, packet.getDuration()));
     }
 
     @SocketHandler(
@@ -51,8 +51,8 @@ public class BoosterListener {
             if (thxPlayers.contains(playerId)) continue;
             thxPlayers.add(playerId);
 
-            accountService.getOriginalNameByUuid(booster.getPlayerId())
-                    .thenAccept(name -> honey.put(name, userHoney * 0.01));
+//            accountService.getOriginalNameByUuid(booster.getPlayerId())
+//                    .thenAccept(name -> honey.put(name, userHoney * 0.01));
 
         }
     }
@@ -60,7 +60,7 @@ public class BoosterListener {
     @Scheduled(fixedRate = 1, timeUnit = TimeUnit.SECONDS)
     public void update() {
         for (var boosterName : active.values()) {
-            if (!booster.isEnded()) continue;
+//            if (!booster.isEnded()) continue;
 
 
         }

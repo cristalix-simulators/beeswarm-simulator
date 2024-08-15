@@ -1,0 +1,138 @@
+package dev.matswuuu.beeswarm.chat;
+
+import dev.matswuuu.beeswarm.BeeSwarm;
+import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
+import dev.matswuuu.sprukkit.library.util.I18n;
+import lombok.AccessLevel;
+import lombok.experimental.FieldDefaults;
+import net.md_5.bungee.api.ChatColor;
+import net.md_5.bungee.api.chat.ComponentBuilder;
+import net.md_5.bungee.api.chat.TextComponent;
+import org.bukkit.Bukkit;
+import org.bukkit.OfflinePlayer;
+import org.bukkit.Server;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.HandlerList;
+import org.bukkit.event.Listener;
+import org.bukkit.event.player.AsyncPlayerChatEvent;
+import org.bukkit.event.player.PlayerJoinEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+import ru.cristalix.core.CoreApi;
+import ru.cristalix.core.IPlatform;
+import ru.cristalix.core.IServerPlatform;
+import ru.cristalix.core.chat.ChatContext;
+import ru.cristalix.core.chat.IChatService;
+import ru.cristalix.core.network.Capability;
+import ru.cristalix.core.network.ISocketClient;
+import ru.cristalix.core.permissions.IPermissionService;
+import ru.cristalix.core.realm.IRealmService;
+import ru.cristalix.core.realm.RealmId;
+
+import java.util.HashSet;
+import java.util.stream.Collectors;
+
+@Component
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+public final class ChatService extends ru.cristalix.core.chat.ChatService implements Listener {
+
+    ISocketClient socketClient = ISocketClient.get();
+    GamePlayerService gamePlayerService;
+    int realmId;
+
+    @Autowired
+    public ChatService(GamePlayerService gamePlayerService) {
+        super(IPlatform.get(), IPermissionService.get());
+        this.gamePlayerService = gamePlayerService;
+        this.realmId = IRealmService.get().getCurrentRealmInfo().getRealmId().getId();
+
+        CoreApi.get().unregisterService(IChatService.class);
+        CoreApi.get().registerService(IChatService.class, this);
+    }
+
+    @Override
+    public void enable() throws Exception {
+        super.enable();
+        var eventExecutor = IServerPlatform.get().getPlatformEventExecutor();
+
+        eventExecutor.registerListener(AsyncPlayerChatEvent.class, this, event -> {
+            var player = event.getPlayer();
+            var uuid = player.getUniqueId();
+            var chatView = getChatView(uuid);
+
+            event.setCancelled(true);
+
+            if (!player.hasPermission(IChatService.SILENCE_BYPASS) && chatView.isSilenced()) {
+                I18n.sendTranslatableMessage(player, "sprukkit.chat.silenced");
+            } else if (!player.hasPermission(IChatService.COOLDOWN_BYPASS) && chatView.isOnCooldown(uuid)) {
+                I18n.sendTranslatableMessage(player, "sprukkit.chat.cooldown");
+            } else {
+                var packet = new PlayerSendChatMessagePacket(
+                        player.getUniqueId(),
+                        player.getName(),
+                        realmId,
+                        event.getMessage()
+                );
+                socketClient.write(BeeSwarm.NAMESPACE, packet);
+            }
+        }, EventPriority.LOWEST, true);
+
+        socketClient.registerCapability(
+                Capability.builder()
+                        .className(PlayerSendChatMessagePacket.class.getName())
+                        .namespace(BeeSwarm.NAMESPACE)
+                        .notification(true)
+                        .build()
+        );
+        socketClient.addListener(PlayerSendChatMessagePacket.class, ((_, packet) -> {
+            var original = new HashSet<>(gamePlayerService.getOnlinePlayers());
+            var uuid = packet.getPlayerId();
+            var chatView = getChatView(uuid);
+
+            var legacy = ChatColor.stripColor(packet.getMessage());
+            var global = legacy.charAt(0) == '!';
+            if (global) legacy = legacy.substring(1);
+
+            chatView.setOnCooldown(uuid);
+            var recipients = original.stream()
+                    .map(OfflinePlayer::getUniqueId)
+                    .collect(Collectors.toSet());
+            var context = new ChatContext(legacy, global, recipients);
+
+            var builder = new ComponentBuilder(new TextComponent());
+            var finalLegacy = legacy;
+            var message = chatView.getFormattedComponent(uuid, context).thenApply(m ->
+                    builder.append(m).append(TextComponent.fromLegacyText(" §8[" + packet.getRealmId() + "] §7» "))
+            ).thenCompose(_ ->
+                    chatView.format(uuid, finalLegacy)
+                            .thenApply(formattedMessage -> builder.append(formattedMessage).create())
+            );
+
+            if (message != null) {
+                message.thenAccept(m -> {
+                    if (m.length != 0) Bukkit.broadcast(m);
+                });
+            }
+        }));
+    }
+
+    @Override
+    public void disable() throws Exception {
+        super.disable();
+        HandlerList.unregisterAll(this);
+    }
+
+    @EventHandler
+    public void onPlayerJoin(PlayerJoinEvent event) {
+        event.setJoinMessage(null);
+    }
+
+    @EventHandler
+    public void onPlayerQuit(PlayerQuitEvent event) {
+        event.setQuitMessage(null);
+        setChatView(event.getPlayer().getUniqueId(), null);
+    }
+
+}
