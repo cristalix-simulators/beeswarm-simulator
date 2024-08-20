@@ -1,24 +1,17 @@
 package dev.matswuuu.beeswarm.entity;
 
+import dev.matswuuu.beeswarm.entity.mob.enemy.EnemyMob;
 import dev.xdark.clientapi.entity.EntityArmorStand;
 import dev.xdark.clientapi.entity.EntityProvider;
 import dev.xdark.clientapi.inventory.EntityEquipmentSlot;
 import dev.xdark.clientapi.item.ItemStack;
+import lombok.experimental.SuperBuilder;
 
-import java.util.UUID;
-
-public abstract class AbstractArmorStandEntity<T extends AbstractEntity<T, EntityArmorStand>> extends AbstractEntity<T, EntityArmorStand> {
-
-    public AbstractArmorStandEntity(UUID uuid) {
-        super(uuid);
-    }
-
-    public AbstractArmorStandEntity() {
-        super();
-    }
+@SuperBuilder
+public abstract class AbstractArmorStandEntity<T extends AbstractArmorStandEntity<T>> extends AbstractEntity<T, EntityArmorStand> {
 
     @Override
-    protected int getEntityId() {
+    protected int getRenderEntityId() {
         return EntityProvider.ARMOR_STAND;
     }
 
@@ -29,7 +22,6 @@ public abstract class AbstractArmorStandEntity<T extends AbstractEntity<T, Entit
 
     @Override
     public T setTexture(ItemStack texture) {
-        this.texture = texture;
         entity.setItemInSlot(EntityEquipmentSlot.HEAD, texture);
         return genericThis;
     }
@@ -38,6 +30,7 @@ public abstract class AbstractArmorStandEntity<T extends AbstractEntity<T, Entit
     public void create() {
         super.create();
         entity.setSmall(true);
+        entity.setMarker(true);
         rescale();
     }
 

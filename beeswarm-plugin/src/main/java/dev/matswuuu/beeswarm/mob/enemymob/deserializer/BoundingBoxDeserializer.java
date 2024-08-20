@@ -7,6 +7,7 @@ import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
 import dev.matswuuu.sprukkit.library.util.boundingbox.AxisAlignedBB;
 import dev.matswuuu.sprukkit.library.util.boundingbox.BoundingBox;
+import dev.matswuuu.sprukkit.library.util.boundingbox.PolygonBB;
 import lombok.SneakyThrows;
 import org.springframework.stereotype.Component;
 
@@ -32,8 +33,20 @@ public class BoundingBoxDeserializer extends StdDeserializer<BoundingBox> {
         GameWorldService gameWorldService = getDependency("gameWorldService", context);
         var bbName = jsonParser.getValueAsString();
         var field = fieldService.getField(bbName);
-        return field == null ?
-                ((AxisAlignedBB) gameWorldService.getUniqueBoundingBox(bbName)).addMaxY(5) : field.getBoundingBox().addHeight(5);
+
+        BoundingBox bb;
+        if (field == null) {
+            var bb1 = gameWorldService.getUniqueBoundingBox(bbName);
+            var bbClass = bb1.getClass();
+
+            if (bbClass == AxisAlignedBB.class) bb = ((AxisAlignedBB) bb1).clone().addMaxY(5);
+            else if (bbClass == PolygonBB.class) bb = bb1;
+            else throw new IllegalArgumentException("Unknown bb type: " + bbClass);
+        } else {
+            bb = field.getBoundingBox().addHeight(5);
+        }
+
+        return bb;
     }
 
 }

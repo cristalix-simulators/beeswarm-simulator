@@ -1,68 +1,150 @@
 package dev.matswuuu.beeswarm.booster;
 
 import dev.matswuuu.beeswarm.BeeSwarm;
+import dev.matswuuu.beeswarm.event.RealmStartEvent;
 import dev.matswuuu.beeswarm.util.RealmUtil;
-import dev.matswuuu.sprukkit.service.packet.SocketHandler;
+import dev.matswuuu.sprukkit.commons.socket.SocketHandler;
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.event.EventListener;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
-import ru.cristalix.core.account.IAccountService;
+import ru.cristalix.core.network.ISocketClient;
 import ru.cristalix.core.realm.RealmId;
 
 import java.util.*;
 import java.util.concurrent.TimeUnit;
 
-@Slf4j
 @Component
+@Slf4j
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class BoosterListener {
 
-//    Map<String, List<Booster>>> queue = new HashMap<>();
-    Map<String, Booster> active = new HashMap<>();
+    Map<String, List<Booster>> globalQueue = new HashMap<>();
+    Map<String, Map<UUID, List<Booster>>> localQueue = new HashMap<>();
+    ISocketClient socketClient;
+
+    @EventListener(RealmStartEvent.class)
+    public void onRealmStart(RealmStartEvent event) {
+        var realmId = event.getRealmId();
+
+        for (var boosters : globalQueue.values()) {
+            if (!boosters.isEmpty() && boosters.getFirst().isStarted())
+                socketClient.forward(realmId, getBoosterStartPacket(boosters.getFirst()));
+        }
+
+        for (var map : localQueue.values()) {
+            for (var boosters : map.values()) {
+                if (!boosters.isEmpty() && boosters.getFirst().isStarted())
+                    socketClient.forward(realmId, getBoosterStartPacket(boosters.getFirst()));
+            }
+        }
+    }
 
     @SocketHandler(
             value = PlayerBuyBoosterPacket.class,
-            namespace = BeeSwarm.NAMESPACE
+            namespace = BeeSwarm.NAMESPACE,
+            notification = true
     )
     public void onPlayerBuyBooster(RealmId realmId, PlayerBuyBoosterPacket packet) {
         var playerId = packet.getPlayerId();
         var boosterName = packet.getBoosterName();
-        log.info("Player {} bought booster {} from {}",
-                playerId, boosterName, RealmUtil.getRealmName(realmId));
+        var global = packet.isGlobal();
+        var duration = packet.getDuration();
+        var amount = packet.getAmount();
 
-//        queue.compute(boosterName, (_, v) -> v == null ? new HashMap<>() : v)
-//                .compute(playerId, (_, v) -> v == null ? new ArrayList<>() : v)
-//                .add(new Booster(playerId, boosterName, packet.getDuration()));
+        log.info("Player {} bought booster {}:{} from {}",
+                playerId, boosterName, amount, RealmUtil.getRealmName(realmId));
+
+        for (int i = 0; i < amount; i++) {
+            var booster = Booster.builder()
+                    .initiator(playerId)
+                    .name(boosterName)
+                    .global(global)
+                    .duration(duration)
+                    .build();
+
+            if (global) {
+                globalQueue.compute(boosterName,
+                        (_, v) -> v == null ? new ArrayList<>() : v).add(booster);
+            } else {
+                localQueue.putIfAbsent(boosterName, new HashMap<>());
+                localQueue.get(boosterName).compute(playerId,
+                        (_, v) -> v == null ? new ArrayList<>() : v).add(booster);
+            }
+        }
+    }
+
+    private BoosterStartPacket getBoosterStartPacket(Booster booster) {
+        return BoosterStartPacket.builder()
+                .playerId(booster.getInitiator())
+                .boosterName(booster.getName())
+                .global(booster.isGlobal())
+                .build();
+    }
+
+    private BoosterEndPacket getBoosterEndPacket(Booster booster) {
+        return BoosterEndPacket.builder()
+                .playerId(booster.getInitiator())
+                .boosterName(booster.getName())
+                .global(booster.isGlobal())
+                .build();
+    }
+
+    private void startBooster(Booster booster) {
+        booster.start();
+        socketClient.write(BeeSwarm.NAMESPACE, getBoosterStartPacket(booster));
+    }
+
+    private void endBooster(Booster booster) {
+        socketClient.write(BeeSwarm.NAMESPACE, getBoosterEndPacket(booster));
     }
 
     @SocketHandler(
-            value = PlayerBuyBoosterPacket.class,
-            namespace = BeeSwarm.NAMESPACE
+            value = PlayerThxForBooster.class,
+            namespace = BeeSwarm.NAMESPACE,
+            notification = true
     )
-    public void onPlayerThxForBooster(RealmId realmId, PlayerThxForBoosterPacket packet) {
+    public void onPlayerThxForBooster(RealmId realmId, PlayerThxForBooster packet) {
         var playerId = packet.getPlayerId();
         log.debug("Player {} thx for booster from {}",
                 playerId, RealmUtil.getRealmName(realmId));
 
-        var accountService = IAccountService.get();
-        var honey = packet.getHoney();
-        var players = packet.getPlayers();
-        for (var booster : active.values()) {
-            var thxPlayers = booster.getThxPlayers();
-            if (thxPlayers.contains(playerId)) continue;
-            thxPlayers.add(playerId);
+        for (var booster : packet.getBoosters()) {
+            if (!globalQueue.containsKey(booster)) continue;
 
-//            accountService.getOriginalNameByUuid(booster.getPlayerId())
-//                    .thenAccept(name -> honey.put(name, userHoney * 0.01));
-
+            var boosters = globalQueue.get(booster);
+            if (!boosters.isEmpty())
+                boosters.getFirst().getThxPlayers().add(playerId);
         }
     }
 
-    @Scheduled(fixedRate = 1, timeUnit = TimeUnit.SECONDS)
-    public void update() {
-        for (var boosterName : active.values()) {
-//            if (!booster.isEnded()) continue;
+    @Scheduled(fixedRate = 5, timeUnit = TimeUnit.SECONDS)
+    public void tick() {
+        for (var boosters : globalQueue.values()) {
+            if (!boosters.isEmpty()) {
+                var first = boosters.getFirst();
+                if (!first.isStarted()) startBooster(first);
+                else if (first.isEnded()) endBooster(boosters.removeFirst());
+            }
+        }
 
+        for (var e : Map.copyOf(localQueue).entrySet()) {
+            for (var e2 : e.getValue().entrySet()) {
+                var boosters = e2.getValue();
+                var first = boosters.getFirst();
 
+                if (!first.isStarted()) {
+                    startBooster(first);
+                } else if (first.isEnded()) {
+                    endBooster(first);
+                    if (boosters.isEmpty()) localQueue.get(e.getKey()).remove(e2.getKey());
+                }
+            }
         }
     }
 

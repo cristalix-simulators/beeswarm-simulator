@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.event.user.mob.enemy.event;
 
-import dev.matswuuu.beeswarm.mob.enemymob.areamob.event.EventMob;
+import dev.matswuuu.beeswarm.mob.enemymob.area.event.EventMob;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Getter;

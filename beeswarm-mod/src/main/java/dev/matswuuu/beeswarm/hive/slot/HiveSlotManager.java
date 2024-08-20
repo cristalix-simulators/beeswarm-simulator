@@ -32,11 +32,11 @@ public class HiveSlotManager implements Manager {
                 .findFirst()
                 .ifPresent(v -> {
                     hiveSlots.remove(v);
-                    new EntityDieEvent(v).call();
+                    new EntityDieEvent<>(v).call();
                 });
 
         hiveSlots.add(hiveSlot);
-        new EntitySpawnEvent(hiveSlot).call();
+        new EntitySpawnEvent<>(hiveSlot).call();
     }
 
 }

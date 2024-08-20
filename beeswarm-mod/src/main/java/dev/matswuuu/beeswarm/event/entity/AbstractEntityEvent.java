@@ -10,8 +10,8 @@ import lombok.experimental.FieldDefaults;
 @Getter
 @AllArgsConstructor
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
-public abstract class AbstractEntityEvent extends AbstractEvent {
+public abstract class AbstractEntityEvent<T extends AbstractEntity<?, ?>> extends AbstractEvent {
 
-    AbstractEntity<?, ?> entity;
+    T entity;
 
 }

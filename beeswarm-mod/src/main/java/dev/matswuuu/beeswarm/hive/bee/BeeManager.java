@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.hive.bee;
 
-import dev.matswuuu.beeswarm.entity.EntityUtil;
+import dev.matswuuu.beeswarm.utils.EntityUtil;
 import dev.matswuuu.beeswarm.entity.mob.enemy.EnemyMob;
 import dev.matswuuu.beeswarm.event.entity.EntityChangeWorldEvent;
 import dev.matswuuu.beeswarm.event.entity.EntityDieEvent;
@@ -11,6 +11,7 @@ import dev.matswuuu.beeswarm.hive.slot.HiveSlotManager;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
+import dev.xdark.clientapi.block.state.BlockState;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
@@ -27,12 +28,12 @@ public class BeeManager implements Manager {
 
     private static final List<Integer> POLLEN_ID = Collections.singletonList(38);
 
-    List<V3> possiblePositions = new ArrayList<>();
-    Map<Bee, V3> bees = new HashMap<>();
-    List<EnemyMob<?>> targetMobs = new ArrayList<>();
+    List<Bee> bees = new ArrayList<>(Collections.nCopies(50, null));
+    List<EnemyMob> targetMobs = new ArrayList<>();
     Map<Bee, Ability> tokens = new HashMap<>();
     HiveSlotManager hiveSlotManager;
 
+    List<V3> possiblePositions = new ArrayList<>();
     @NonFinal
     boolean converting;
 
@@ -40,7 +41,11 @@ public class BeeManager implements Manager {
     public void registerEvents(EventManager eventManager) {
         eventManager.registerEventHandler(EntityChangeWorldEvent.class, event -> {
             val entity = event.getEntity();
-            if (entity instanceof Bee) ((Bee) entity).setGatheringBlock(null);
+            if (!(entity instanceof Bee)) return;
+
+            val bee = (Bee) entity;
+            bee.setGatheringBlock(null);
+            bee.setLocation(EntityUtil.getPlayerLocation());
         });
         eventManager.registerEventHandler(EntityDieEvent.class, event -> {
             val entity = event.getEntity();
@@ -58,11 +63,11 @@ public class BeeManager implements Manager {
                 if (bee.moveTo(token.getLocation().getV3())) {
                     tokens.remove(bee);
                     token.setTimeCreated(System.currentTimeMillis());
-                    new EntitySpawnEvent(token).call();
+                    new EntitySpawnEvent<>(token).call();
                 }
             } else if (!targetMobs.isEmpty()) attackMob(bee);
             else if (bee.getGatheringBlock() != null) gather(bee);
-            else bee.followPlayer(bees.get(bee));
+            else bee.followPlayer();
         });
     }
 
@@ -84,51 +89,48 @@ public class BeeManager implements Manager {
     }
 
     private void createBee(Bee bee) {
-        bees.keySet().stream()
-                .filter(b -> b.getIndex() == bee.getIndex())
-                .findFirst()
-                .ifPresent(b -> {
-                    bees.remove(b);
-                    new EntityDieEvent(b).call();
-                });
+        val index = bee.getIndex();
+        val oldBee = bees.get(index);
+        if (oldBee != null) new EntityDieEvent<>(oldBee).call();
 
-        bees.put(bee, new V3());
-        new EntitySpawnEvent(bee).call();
+        bees.set(index, bee);
+        new EntitySpawnEvent<>(bee).call();
     }
 
     private void setConverting(boolean state) {
         converting = state;
-        for (val bee : bees.keySet())
-            bee.setGatheringBlock(null);
+        for (val bee : bees) {
+            if (bee != null) bee.setGatheringBlock(null);
+        }
     }
 
     public Bee getBee(int index) {
-        return bees.keySet().stream()
-                .filter(bee -> bee.getIndex() == index)
-                .findFirst()
-                .orElse(null);
+        return bees.get(index);
     }
 
     private void shufflePositions() {
         val positions = new ArrayList<>(possiblePositions);
         Collections.shuffle(positions);
 
-        val iterator = new ArrayList<>(bees.keySet()).listIterator();
+        val iterator = new ArrayList<>(bees).listIterator();
         while (iterator.hasNext()) {
             val bee = iterator.next();
-            val loc = bee.getLocation();
-            if (loc.squaredDistance(EntityUtil.getPlayerV3()) < 64)
-                bees.replace(bee, positions.get(iterator.nextIndex()));
+            if (bee == null) continue;
+
+            if (bee.getLocation().squaredDistance(EntityUtil.getPlayerV3()) < 64)
+                bee.setPosition(positions.get(iterator.nextIndex()));
         }
     }
 
     private void gather() {
         val iterator = getBlocks().iterator();
 
-        for (val bee : bees.keySet()) {
+        for (val bee : bees) {
             if (!iterator.hasNext()) return;
-            bee.setGatheringBlock(iterator.next());
-            iterator.remove();
+            if (bee != null) {
+                bee.setGatheringBlock(iterator.next());
+                iterator.remove();
+            }
         }
     }
 
@@ -181,7 +183,7 @@ public class BeeManager implements Manager {
 
     private void attackMob(Bee bee) {
         val mob = targetMobs.get(0);
-        val mobEntity = mob.getEntity();
+        val mobEntity = mob.getRenderEntity();
 
         val prevX = mobEntity.getPrevX();
         val prevY = mobEntity.getPrevY();
@@ -200,23 +202,20 @@ public class BeeManager implements Manager {
         if (yaw > 180) yaw -= 360;
         else if (yaw < -180) yaw += 360;
 
-        val beesList = new ArrayList<>(bees.keySet());
-        val index = beesList.indexOf(bee);
-        val size = bees.size();
-        val yawBee = (yaw + 205 - (25 * size) + 50 * index) % 360;
-
+        val yawBee = (yaw + 205 - (25 * bees.size()) + 50 * bee.getIndex()) % 360;
         val sideOffset = multiply(yawBee, Math.random() * (0.7) + 0.3);
         val currentX = x + sideOffset.getX();
         val currentY = y + sideOffset.getY() + Math.random();
         val currentZ = z + sideOffset.getZ();
 
-        bee.moveTo(new V3(currentX, currentY, currentZ), mob.getEntity().getEntityBoundingBox());
+        bee.moveTo(new V3(currentX, currentY, currentZ), mob.getRenderEntity().getEntityBoundingBox());
     }
 
     public V3 multiply(float yaw, double m) {
         val radians = Math.toRadians(yaw);
         val x = -Math.sin(radians);
         val z = Math.cos(radians);
+
         return new V3(x, 0, z).multiply(m);
     }
 

@@ -7,11 +7,11 @@ import lombok.experimental.FieldDefaults;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
-public class EntityVisibilityChangeEvent extends AbstractEntityEvent {
+public class EntityVisibilityChangeEvent<T extends AbstractEntity<?, ?>> extends AbstractEntityEvent<T> {
 
     boolean visible;
 
-    public EntityVisibilityChangeEvent(AbstractEntity<?, ?> entity, boolean visible) {
+    public EntityVisibilityChangeEvent(T entity, boolean visible) {
         super(entity);
         this.visible = visible;
     }

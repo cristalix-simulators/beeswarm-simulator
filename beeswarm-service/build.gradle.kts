@@ -14,8 +14,8 @@ project.ext {
 
 dependencies {
     implementation(project(":beeswarm-core-packet"))
-
     compileOnly("dev.matswuuu.sprukkit:sprukkit-service:0.0.1")
+
     implementation("org.jetbrains:annotations:24.0.0")
 }
 

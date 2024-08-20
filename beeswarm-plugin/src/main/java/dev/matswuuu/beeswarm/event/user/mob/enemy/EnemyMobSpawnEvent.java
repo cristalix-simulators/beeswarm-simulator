@@ -5,6 +5,7 @@ import dev.matswuuu.beeswarm.user.data.User;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
+import org.bukkit.Location;
 import org.bukkit.event.HandlerList;
 
 @Getter
@@ -13,15 +14,11 @@ public class EnemyMobSpawnEvent<T extends EnemyMob> extends AbstractEnemyMobEven
 
     public static final HandlerList handlers = new HandlerList();
 
-    int x;
-    int y;
-    int z;
+    Location location;
 
-    public EnemyMobSpawnEvent(User gamePlayer, T mob, int x, int y, int z) {
+    public EnemyMobSpawnEvent(User gamePlayer, T mob, Location location) {
         super(gamePlayer, mob);
-        this.x = x;
-        this.y = y;
-        this.z = z;
+        this.location = location;
     }
 
     public static HandlerList getHandlerList() {

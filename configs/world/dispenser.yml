@@ -1,7 +1,7 @@
 structure:
   dispensers:
-    - name: antpassdispenser
+    - name: ant-pass-disp
       cooldown: 2
       timeUnit: HOURS
       items:
-        ant_pass: 1
+        ant-pass: 1

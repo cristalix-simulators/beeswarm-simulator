@@ -29,9 +29,9 @@ public class ImpaleManager implements Manager {
         eventManager.registerEventHandler(EntityMoveEvent.class, event -> {
             val entity = event.getEntity();
             if (!(entity instanceof ImpaleSpike)) return;
-            val impaleSpike = (ImpaleSpike) entity;
+            val  impaleSpike = (ImpaleSpike) entity;
             if (impaleSpike.getTimeCreated() < System.currentTimeMillis() - 2_000)
-                new EntityDieEvent(impaleSpike).call();
+                new EntityDieEvent<>(impaleSpike).call();
         });
     }
 
@@ -42,8 +42,13 @@ public class ImpaleManager implements Manager {
 
     private void impale() {
         for (val mob : beeManager.getTargetMobs()) {
-            val spike = new ImpaleSpike(mob.getLocation(), stinger);
-            new EntitySpawnEvent(spike).call();
+            val spike = ImpaleSpike.builder()
+                    .width(2)
+                    .height(5)
+                    .location(mob.getLocation())
+                    .texture(stinger)
+                    .build();
+            new EntitySpawnEvent<>(spike).call();
         }
     }
 

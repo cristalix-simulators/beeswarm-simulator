@@ -9,16 +9,11 @@ import dev.matswuuu.beeswarm.entity.EntityManager;
 import dev.matswuuu.beeswarm.entity.amulet.AmuletManager;
 import dev.matswuuu.beeswarm.entity.mob.enemy.EnemyMobManager;
 import dev.matswuuu.beeswarm.entity.mob.enemy.antchallenge.AntChallengeManager;
-import dev.matswuuu.beeswarm.entity.mob.enemy.area.event.EventMobManager;
 import dev.matswuuu.beeswarm.entity.mob.enemy.area.event.rogueviciousbee.RogueViciousBeeManager;
-import dev.matswuuu.beeswarm.entity.mob.enemy.area.event.rogueviciousbee.SpikeCircle;
-import dev.matswuuu.beeswarm.entity.mob.enemy.area.field.FieldMobManager;
+import dev.matswuuu.beeswarm.entity.mob.enemy.area.AreaMobManager;
 import dev.matswuuu.beeswarm.entity.mob.publicmob.firefly.FireflyManager;
 import dev.matswuuu.beeswarm.entity.token.TokenManager;
-import dev.matswuuu.beeswarm.event.entity.EntityDieEvent;
-import dev.matswuuu.beeswarm.event.entity.EntitySpawnEvent;
-import dev.matswuuu.beeswarm.screen.shop.Screen;
-import dev.matswuuu.beeswarm.screen.shop.ShopScreen;
+import dev.matswuuu.beeswarm.nametag.NameTagManager;
 import dev.matswuuu.beeswarm.settings.HideManager;
 import dev.matswuuu.beeswarm.hive.bee.BeeManager;
 import dev.matswuuu.beeswarm.hive.bee.ability.AbilityManager;
@@ -53,40 +48,18 @@ import dev.matswuuu.beeswarm.shop.base.ShopManager;
 import dev.matswuuu.beeswarm.shop.singleshop.SingleShopManager;
 import dev.matswuuu.beeswarm.structure.WorldManager;
 import dev.matswuuu.beeswarm.structure.blender.BlenderManager;
-import dev.matswuuu.beeswarm.utils.Triple;
 import dev.matswuuu.beeswarm.utils.notification.NotificationManager;
 import dev.matswuuu.sprukkit.mod.AbstractSprukkitMod;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.ByteBufHandlerService;
 import dev.matswuuu.sprukkit.mod.module.ManagerInjector;
 import dev.matswuuu.sprukkit.mod.util.FileUtil;
-import dev.xdark.clientapi.block.Block;
-import dev.xdark.clientapi.block.handler.BlockPlacedHandler;
-import dev.xdark.clientapi.block.handler.BlockPlacementCheckHandler;
-import dev.xdark.clientapi.block.handler.BlockStateCreator;
-import dev.xdark.clientapi.entity.*;
-import dev.xdark.clientapi.event.chat.ChatSend;
-import dev.xdark.clientapi.event.entity.*;
-import dev.xdark.clientapi.event.network.PacketReceive;
-import dev.xdark.clientapi.event.network.PluginMessage;
-import dev.xdark.clientapi.event.render.EntityRender;
-import dev.xdark.clientapi.event.render.RenderPass;
-import dev.xdark.clientapi.inventory.EntityEquipmentSlot;
-import dev.xdark.clientapi.item.ItemStack;
-import dev.xdark.clientapi.opengl.GlStateManager;
-import dev.xdark.clientapi.realm.RealmInfo;
-import dev.xdark.clientapi.render.DefaultVertexFormats;
 import dev.xdark.clientapi.resource.ResourceLocation;
 import lombok.val;
-import org.lwjgl.opengl.GL11;
 import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.renderer.contexts.WorldContext;
-import ru.cristalix.enginex.util.color.Palette;
-import ru.cristalix.enginex.util.math.V3;
 
 import javax.imageio.ImageIO;
 import java.io.IOException;
 import java.nio.file.Paths;
-import java.util.*;
 
 public class BeeSwarmMod extends AbstractSprukkitMod {
 
@@ -120,10 +93,6 @@ public class BeeSwarmMod extends AbstractSprukkitMod {
 //        Enginex.registerEvent(ChatSend.class, event -> {
 //            new AmuletConfirmationScreen().open();
 //        });
-
-        Enginex.registerEvent(EntitySpawn.class, event -> {
-            System.out.println(event.getEntity().getName());
-        });
     }
 
     @Override
@@ -131,10 +100,8 @@ public class BeeSwarmMod extends AbstractSprukkitMod {
         byteBufHandlerService.registerHandlers(
                 new AbilityReader(),
                 new BeeReader(),
-                new EventMobReader(),
-                new FieldMobReader(),
+                new EnemyMobReader(),
                 new FireflyReader(),
-                new LawnmowerReader(),
                 new TokenReader(),
                 new PassiveAbilityReader(),
                 new InventoryItemReader(),
@@ -151,6 +118,7 @@ public class BeeSwarmMod extends AbstractSprukkitMod {
     protected void registerManagers(ManagerInjector managerInjector) {
         managerInjector.register(
                 new CancellableRenderManager(),
+                new NameTagManager(),
                 new WorldManager(),
                 new BadgeManager(),
                 new QuestManager(),
@@ -172,7 +140,7 @@ public class BeeSwarmMod extends AbstractSprukkitMod {
                 new TokenManager(),
                 new SingleShopManager(),
                 new BindManager(),
-                new FieldMobManager(),
+                new AreaMobManager(),
                 new AntChallengeManager(),
                 new BeamStormManager(),
                 new FireflyManager(),
@@ -187,7 +155,6 @@ public class BeeSwarmMod extends AbstractSprukkitMod {
         managerInjector.register(new EnemyMobManager(managerInjector.get(EntityManager.class), managerInjector.get(BeeManager.class)));
         managerInjector.register(new BottomRightManager(managerInjector.get(BindManager.class)));
         managerInjector.register(new HotBarManager(managerInjector.get(BindManager.class)));
-        managerInjector.register(new EventMobManager(managerInjector.get(EntityManager.class)));
         managerInjector.register(new SprinklerManager(managerInjector.get(WorldManager.class)));
         managerInjector.register(new AbilityManager(managerInjector.get(BeeManager.class)));
         managerInjector.register(new ImpaleManager(managerInjector.get(BeeManager.class)));

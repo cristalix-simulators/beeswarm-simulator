@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.bytebuf.handlers.entity;
 
-import dev.matswuuu.beeswarm.entity.Location;
+import dev.matswuuu.beeswarm.utils.Location;
 import dev.matswuuu.beeswarm.hive.bee.ability.Ability;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.context.ByteBufReadContext;
@@ -16,14 +16,24 @@ public class AbilityReader implements ByteBufReader<Ability> {
 
     @Override
     public Ability read(ByteBufReadContext context, AdvancedByteBuf source) {
-        val tokenUuid = source.readUUID();
+        val uuid = source.readUUID();
         val world = source.readString();
         val texture = source.readItem();
         val beeIndex = source.readInt();
         val x = source.readDouble();
         val y = source.readDouble();
         val z = source.readDouble();
-        return new Ability(tokenUuid, beeIndex, new Location(world, x, y + 0.7, z), texture);
+        val location = new Location(world, x, y + 0.7, z);
+
+        return Ability.builder()
+                .uuid(uuid)
+                .width(1.5F)
+                .height(1.5F)
+                .texture(texture)
+                .location(location)
+                .originalLocation(location.clone().add(0.2, 0, 0.2))
+                .beeIndex(beeIndex)
+                .build();
     }
 
 }

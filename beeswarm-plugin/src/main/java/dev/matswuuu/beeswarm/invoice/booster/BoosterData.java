@@ -19,9 +19,6 @@ public class BoosterData {
     String emoji;
     int hours;
 
-    List<UUID> queue = new ArrayList<>();
-    Map<UUID, Pair<Booster, UUID>> active = new HashMap<>();
-
     public BoosterData(String name, boolean global, String buff, String emoji, int hours) {
         this.name = name;
         this.global = global;

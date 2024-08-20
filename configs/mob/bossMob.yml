@@ -1,18 +1,20 @@
 mob:
   enemy:
-    - name: stumpsnail
+    - class: dev.matswuuu.beeswarm.mob.enemymob.area.BossMob
+      name: stumpsnail
       localizedName: beeswarm.mob.enemy.stumpsnail.localizedname
-      description: ''
-      savemaxHealth: true
+      level: 6
+      saveHealth: true
       scale: 5
-      maxHealth: 30000000
+      maxHealth: 8300000
       damage: 30
       speed: 0
-      width: 5
-      height: 5
+      width: 1
+      height: 1
       respawnCooldown: 345600
       honeyReward: 30000000
       battlePointsReward: 500
+      spawnArea: stumpsnail
       itemReward:
         - min: 5
           max: 10
@@ -43,31 +45,30 @@ mob:
           probability: 15
           itemName: gumdrops
       amulets:
-        - name: shellbronze
+        - name: shell-bronze-amulet
           probability: 70
-        - name: silverbronze
+        - name: silver-bronze-amulet
           probability: 20
-        - name: goldbronze
+        - name: gold-bronze-amulet
           probability: 10
-        - name: diamondbronze
+        - name: diamond-bronze-amulet
           probability: 5
-        - name: emeraldbronze
+        - name: emerald-bronze-amulet
           probability: 1
-      class: dev.matswuuu.beeswarm.mob.enemymob.areamob.BossMob
-      spawnArea: stumpsnail
-    - name: kingbeetle
+    - class: dev.matswuuu.beeswarm.mob.enemymob.area.BossMob
+      name: kingbeetle
       localizedName: beeswarm.mob.enemy.kingbeetle.localizedname
-      description: ''
-      savemaxHealth: false
-      scale: 1.4
-      maxHealth: 2500
+      level: 7
+      maxHealth: 600
       damage: 40
-      speed: 0.013
-      width: 3
-      height: 3
+      speed: 0.35
+      width: 0.7
+      height: 0.7
+      scale: 1.4
       respawnCooldown: 86400
       honeyReward: 5000
       battlePointsReward: 150
+      spawnArea: kingbeetle
       itemReward:
         - min: 1
           max: 3
@@ -110,24 +111,22 @@ mob:
           probability: 30
           itemName: red-extract
       amulets:
-        - probability: 90
-        - name: kingbeetleamulet
+        - name: king-beetle-amulet
           probability: 10
-      class: dev.matswuuu.beeswarm.mob.enemymob.areamob.BossMob
-      spawnArea: kingbeetle
-    - name: cavebear
+    - class: dev.matswuuu.beeswarm.mob.enemymob.area.BossMob
+      name: cavebear
       localizedName: beeswarm.mob.enemy.cavebear.localizedname
-      description: ''
-      savemaxHealth: false
-      scale: 1.4
-      maxHealth: 10000
+      level: 9
+      maxHealth: 1800
       damage: 1000
-      speed: 0.01
-      width: 2
-      height: 6
+      speed: 0.2
+      width: 0.6
+      height: 1
+      scale: 1.4
       respawnCooldown: 172800
       honeyReward: 5000000
       battlePointsReward: 200
+      spawnArea: cavebear
       itemReward:
         - min: 1
           max: 3
@@ -173,5 +172,3 @@ mob:
           max: 1
           probability: 1
           itemName: star-jelly
-      class: dev.matswuuu.beeswarm.mob.enemymob.areamob.BossMob
-      spawnArea: cavebear

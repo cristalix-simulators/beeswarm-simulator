@@ -3,6 +3,7 @@ game:
     groups:
       - type: beeswarm
         maps:
+          - technical
           - start
           - gate_5
           - gate_10

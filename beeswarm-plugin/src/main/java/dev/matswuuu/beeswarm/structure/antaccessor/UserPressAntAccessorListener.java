@@ -26,7 +26,7 @@ public class UserPressAntAccessorListener {
 
     @PostConstruct
     public void init() {
-        var location = gameWorldService.getUniquePointLocation("antaccessor");
+        var location = gameWorldService.getUniquePointLocation("ant-accessor");
         structureService.createStructure(new AntAccessor(location));
     }
 

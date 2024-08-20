@@ -7,12 +7,12 @@ import lombok.experimental.FieldDefaults;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
-public class EntityChangeWorldEvent extends AbstractEntityEvent {
+public class EntityChangeWorldEvent<T extends AbstractEntity<?, ?>> extends AbstractEntityEvent<T> {
 
     String from;
     String to;
 
-    public EntityChangeWorldEvent(AbstractEntity<?, ?> entity, String from, String to) {
+    public EntityChangeWorldEvent(T entity, String from, String to) {
         super(entity);
         this.from = from;
         this.to = to;

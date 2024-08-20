@@ -20,10 +20,11 @@ public final class AbilityManager implements Manager {
     public void registerEvents(EventManager eventManager) {
         eventManager.registerEventHandler(EntityDieEvent.class, event -> {
             val entity = event.getEntity();
-            if (!(entity instanceof Ability)) return;
-            val ability = (Ability) entity;
-            val bee = beeManager.getBee(ability.getBeeIndex());
-            beeManager.getTokens().remove(bee);
+            if (entity instanceof Ability) {
+                val ability = (Ability) entity;
+                val bee = beeManager.getBee(ability.getBeeIndex());
+                beeManager.getTokens().remove(bee);
+            }
         });
     }
 

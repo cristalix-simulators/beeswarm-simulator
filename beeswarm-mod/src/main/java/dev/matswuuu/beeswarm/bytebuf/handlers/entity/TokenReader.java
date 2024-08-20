@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.bytebuf.handlers.entity;
 
-import dev.matswuuu.beeswarm.entity.Location;
+import dev.matswuuu.beeswarm.utils.Location;
 import dev.matswuuu.beeswarm.entity.token.Token;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.context.ByteBufReadContext;
@@ -24,7 +24,15 @@ public class TokenReader implements ByteBufReader<Token> {
         val z = source.readDouble();
         val location = new Location(world, x, y, z);
         val texture = source.readItem();
-        return new Token(uuid, location, texture);
+
+        return Token.builder()
+                .uuid(uuid)
+                .width(1.5F)
+                .height(1.5F)
+                .texture(texture)
+                .location(location)
+                .originalLocation(location.clone().add(0.2, 0, 0.2))
+                .build();
     }
 
 }

@@ -10,9 +10,7 @@ public class WadaConfiguration {
 
     @Bean
     public Wada wada(AbstractSpringPlugin plugin) {
-        var wada = Wada.initialize(plugin);
-        wada.getCustomNameTag().enable(false);
-        return wada;
+        return Wada.initialize(plugin);
     }
 
 }

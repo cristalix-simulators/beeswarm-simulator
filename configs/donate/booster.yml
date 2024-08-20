@@ -18,7 +18,7 @@ donate:
     - name: red-local-boost
       global: false
       buff: RED_POLLEN
-      emoji: "RED_POLLEN"
+      emoji: "\uE3C9"
       hours: 1
     - name: blue-global-boost
       global: true

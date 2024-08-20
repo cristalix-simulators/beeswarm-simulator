@@ -1,34 +1,37 @@
 package dev.matswuuu.beeswarm.invoice.booster;
 
 import dev.matswuuu.beeswarm.BeeSwarm;
+import dev.matswuuu.beeswarm.booster.BoosterEndPacket;
+import dev.matswuuu.beeswarm.booster.BoosterStartPacket;
 import dev.matswuuu.beeswarm.booster.PlayerBuyBoosterPacket;
+import dev.matswuuu.beeswarm.booster.PlayerThxForBooster;
 import dev.matswuuu.beeswarm.event.user.invoice.UserDonateEvent;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.beeswarm.utils.MessageUtil;
-import dev.matswuuu.beeswarm.utils.Pair;
 import dev.matswuuu.beeswarm.utils.UserUtil;
-import dev.matswuuu.beeswarm.utils.Utils;
+import dev.matswuuu.sprukkit.commons.socket.SocketHandler;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerInitializeEvent;
 import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
+import dev.matswuuu.sprukkit.library.util.I18n;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.Bukkit;
+import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import ru.cristalix.core.account.IAccountService;
 import ru.cristalix.core.invoice.TransactionCategory;
 import ru.cristalix.core.network.ISocketClient;
 import ru.cristalix.wada.Wada;
 import ru.cristalix.wada.util.Color;
 
 import java.time.Duration;
-import java.util.List;
-import java.util.Map;
-import java.util.UUID;
+import java.util.*;
 import java.util.concurrent.TimeUnit;
+import java.util.stream.Collectors;
 
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -38,25 +41,90 @@ public class BoosterManager implements Listener {
     GamePlayerService gamePlayerService;
     UserRepository userRepository;
     Map<String, BoosterData> boosters;
-    Wada wada;
+
+    ISocketClient socketClient = ISocketClient.get();
+    Map<String, Booster> globalBoosters = new HashMap<>();
+    Map<UUID, Booster> localBoosters = new HashMap<>();
 
     @EventHandler
     public void onUserDonate(UserDonateEvent event) {
         var element = event.getElement();
         if (element.category() != TransactionCategory.BOOSTER) return;
 
-        var user = event.getGamePlayer();
+        var player = event.getPlayer();
         var boosterData = boosters.get(element.name());
+        var packet = PlayerBuyBoosterPacket.builder()
+                .playerId(player.getUniqueId())
+                .playerName(player.getName())
+                .boosterName(boosterData.getName())
+                .amount(event.getAmount())
+                .global(boosterData.isGlobal())
+                .duration(Duration.ofHours(boosterData.getHours()).toMillis())
+                .build();
+        socketClient.write(BeeSwarm.NAMESPACE, packet);
+    }
 
-        var uuid = user.getId();
-        var socketClient = ISocketClient.get();
-        var packet = new PlayerBuyBoosterPacket(
-                uuid,
-                boosterData.getName(),
-                Duration.ofHours(boosterData.getHours()).toMillis()
-        );
-        for (int i = 0; i < event.getAmount(); i++)
-            socketClient.write(BeeSwarm.NAMESPACE, packet);
+    @SocketHandler(
+            value = BoosterStartPacket.class,
+            namespace = BeeSwarm.NAMESPACE,
+            notification = true
+    )
+    public void onBoosterStart(BoosterStartPacket packet) {
+        var boosterName = packet.getBoosterName();
+        var boosterData = boosters.get(boosterName);
+        var global = boosterData.isGlobal();
+
+        var boosterBuilder = Wada.get().getBoosterDispatcher().boosterBuilder()
+                .emoji(boosterData.getEmoji())
+                .boost("+100%")
+                .time(TimeUnit.HOURS.toSeconds(boosterData.getHours()))
+                .canThx(global);
+
+        var playerId = packet.getPlayerId();
+        if (global) {
+            var booster = boosterBuilder.color(Color.LIGHT_BLUE)
+                    .player(playerId)
+                    .build();
+            globalBoosters.put(boosterName,
+                    new Booster(playerId, boosterName, packet.getPlayerName(), booster));
+
+            booster.thxPlayer(playerId);
+
+            for (var user : gamePlayerService.getOnlineGamePlayers(User.class)) {
+                booster.send(user.getPlayer());
+                userRepository.changeStats(user, boosterData.getBuff(), 1);
+            }
+        } else {
+            var booster = boosterBuilder.color(Color.LIGHT_CIAN).build();
+            localBoosters.put(playerId,
+                    new Booster(playerId, boosterName, packet.getBoosterName(), booster));
+
+            var player = Bukkit.getPlayer(playerId);
+            if (player != null) {
+                booster.send(player);
+                userRepository.changeStats(UserUtil.getUser(player), boosterData.getBuff(), 1);
+            }
+        }
+    }
+
+    @SocketHandler(
+            value = BoosterEndPacket.class,
+            namespace = BeeSwarm.NAMESPACE,
+            notification = true
+    )
+    public void onBoosterEnd(BoosterEndPacket packet) {
+        var boosterName = packet.getBoosterName();
+        var boosterData = boosters.get(boosterName);
+
+        if (packet.isGlobal()) {
+            globalBoosters.remove(boosterName);
+            for (var user : gamePlayerService.getOnlineGamePlayers(User.class))
+                userRepository.changeStats(user, boosterData.getBuff(), -1);
+        } else {
+            var playerId = packet.getPlayerId();
+            localBoosters.remove(playerId);
+            userRepository.changeStats(UserUtil.getUser(playerId), boosterData.getBuff(), -1);
+        }
     }
 
     @EventHandler
@@ -64,70 +132,69 @@ public class BoosterManager implements Listener {
         var user = event.getGamePlayer();
         var player = user.getPlayer();
 
-        for (var boosterData : boosters.values()) {
-            var pair = boosterData.getActive().get(
-                    boosterData.isGlobal() ? null : user.getId());
+        for (var e : globalBoosters.entrySet()) {
+            e.getValue().send(player);
 
-            if (pair != null) {
-                pair.getFirst().send(player);
-                userRepository.changeStats(user, boosterData.getBuff(), 1);
-            }
-        }
-    }
-
-    public void startBooster(BoosterData boosterData, UUID uuid) {
-        var global = boosterData.isGlobal();
-
-        var boosterBuilder = wada.getBoosterDispatcher().boosterBuilder()
-                .emoji(boosterData.getEmoji())
-                .boost("+100%")
-                .color(Color.LIGHT_CIAN)
-                .time(TimeUnit.HOURS.toSeconds(boosterData.getHours()))
-                .canThx(global);
-        if (global) boosterBuilder.color(Color.LIGHT_BLUE).player(uuid);
-
-        var booster = boosterBuilder.build();
-        booster.thxPlayer(uuid);
-        booster.send(global ? Bukkit.getOnlinePlayers() :
-                List.of(Bukkit.getOfflinePlayer(uuid).getPlayer()));
-
-        boosterData.getActive().put(global ? null : uuid, new Pair<>(booster, uuid));
-        boosterData.getQueue().remove(uuid);
-
-        for (var user : gamePlayerService.getOnlineGamePlayers(User.class))
+            var boosterData = boosters.get(e.getKey());
             userRepository.changeStats(user, boosterData.getBuff(), 1);
-    }
+        }
 
-    public void endBooster(BoosterData boosterData, UUID uuid) {
-        boosterData.getActive().remove(uuid);
+        var playerId = player.getUniqueId();
+        if (localBoosters.containsKey(playerId)) {
+            var booster = localBoosters.get(player.getUniqueId());
+            booster.send(player);
 
-        if (boosterData.isGlobal()) {
-            for (var user : gamePlayerService.getOnlineGamePlayers(User.class))
-                userRepository.changeStats(user, boosterData.getBuff(), -1);
-        } else {
-            userRepository.changeStats(UserUtil.getUser(uuid), boosterData.getBuff(), -1);
+            var boosterData = boosters.get(booster.name());
+            userRepository.changeStats(user, boosterData.getBuff(), 1);
         }
     }
 
-    private void thx(User user, String message) {
-        var honey = user.getHoney();
-        var received = honey * 0.03;
+    public void thx(Player player) {
+        var playerId = player.getUniqueId();
 
-        user.setHoney(honey + received);
-        MessageUtil.sendMessage(user, message, Utils.formatNumber(received));
+        var thxBoosters = globalBoosters.values().stream()
+                .filter(booster -> booster.thxPlayer(playerId))
+                .toList();
+        var count = thxBoosters.size();
+
+        if (count > 0) {
+            var user = UserUtil.getUser(player);
+            var honey = user.getHoney() * (0.01 * count);
+            user.setHoney(user.getHoney() + honey);
+
+            var playerNames = thxBoosters.stream()
+                    .map(Booster::initiatorName)
+                    .collect(Collectors.joining(", "));
+            I18n.sendTranslatableMessage(player, count == 1 ?
+                    "beeswarm.boost.thx-player" : "beeswarm.boost.thx-players", playerNames, honey);
+
+            var names = thxBoosters.stream().map(Booster::name).toList();
+            socketClient.write(BeeSwarm.NAMESPACE,
+                    new PlayerThxForBooster(playerId, player.getName(), names));
+        }
     }
 
-    public void thx(User user) {
-        for (var boosterData : boosters.values()) {
-            if (!boosterData.isGlobal()) continue;
-            var pair = boosterData.getActive().get(null);
-            if (pair == null) continue;
+    @SocketHandler(
+            value = PlayerThxForBooster.class,
+            namespace = BeeSwarm.NAMESPACE,
+            notification = true
+    )
+    public void onPlayerThxForBooster(PlayerThxForBooster packet) {
+        var playerId = packet.getPlayerId();
 
-            var ownerUser = UserUtil.getUser(pair.getSecond());
-            if (ownerUser.equals(user)) continue;
+        for (var boosterName : packet.getBoosters()) {
+            if (!globalBoosters.containsKey(boosterName)) continue;
+            var booster = globalBoosters.get(boosterName);
+            booster.thxPlayer(playerId);
 
-            thx(ownerUser, "beeswarm.boost.thx1");
-            thx(user, "beeswarm.boost.thx");
+            var initiator = UserUtil.getUser(booster.initiator());
+            if (initiator != null) {
+                var honey = initiator.getHoney() * 0.01;
+                initiator.setHoney(initiator.getHoney() + honey);
+
+                I18n.sendTranslatableMessage(initiator,
+                        "beeswarm.boost.thx1", packet.getPlayerName() , honey);
+            }
         }
     }
 

@@ -2,9 +2,9 @@ package dev.matswuuu.beeswarm.event.entity;
 
 import dev.matswuuu.beeswarm.entity.AbstractEntity;
 
-public class EntityDieEvent extends AbstractEntityEvent {
+public class EntityDieEvent<T extends AbstractEntity<?, ?>> extends AbstractEntityEvent<T> {
 
-    public EntityDieEvent(AbstractEntity<?, ?> entity) {
+    public EntityDieEvent(T entity) {
         super(entity);
     }
 

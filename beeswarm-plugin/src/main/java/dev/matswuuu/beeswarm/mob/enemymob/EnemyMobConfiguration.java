@@ -22,8 +22,8 @@ public class EnemyMobConfiguration {
         for (var j : array) {
             var obj = j.getAsJsonObject();
             var name = obj.get("name").getAsString();
-            var abilityClass = Class.forName(obj.get("class").getAsString());
-            map.put(name, Map.entry(abilityClass, obj));
+            var mobClass = Class.forName(obj.get("class").getAsString());
+            map.put(name, Map.entry(mobClass, obj));
         }
 
         return map;

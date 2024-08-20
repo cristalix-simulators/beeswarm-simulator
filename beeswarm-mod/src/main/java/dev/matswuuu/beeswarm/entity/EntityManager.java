@@ -2,13 +2,16 @@ package dev.matswuuu.beeswarm.entity;
 
 import dev.matswuuu.beeswarm.entity.token.Token;
 import dev.matswuuu.beeswarm.event.entity.*;
+import dev.matswuuu.beeswarm.event.entity.collidable.EntityCollisionChangeEvent;
 import dev.matswuuu.beeswarm.event.world.WorldChangeEvent;
 import dev.matswuuu.beeswarm.gameloop.PeriodicalGameLoop;
+import dev.matswuuu.beeswarm.hive.bee.Bee;
 import dev.matswuuu.beeswarm.structure.WorldManager;
+import dev.matswuuu.beeswarm.utils.EntityUtil;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
+import dev.xdark.clientapi.event.entity.EntityDespawn;
 import dev.xdark.clientapi.event.render.EntityRender;
-import dev.xdark.clientapi.resource.ResourceLocation;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import ru.cristalix.enginex.Enginex;
@@ -16,32 +19,31 @@ import ru.cristalix.enginex.Enginex;
 import java.util.*;
 import java.util.stream.Collectors;
 
-@Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class EntityManager implements Manager {
 
+    @Getter
     Map<UUID, AbstractEntity<?, ?>> entityMap = new HashMap<>();
     WorldManager worldManager;
 
     @Override
     public void registerEvents(EventManager eventManager) {
-        PeriodicalGameLoop.onTick(5, this::onTick);
+        PeriodicalGameLoop.onTick(5, this::tick);
 
         eventManager.registerEventHandler(WorldChangeEvent.class, event -> {
             for (val entity : new HashSet<>(entityMap.values()))
-                new EntityChangeWorldEvent(entity, event.getFrom(), event.getTo()).call();
+                new EntityChangeWorldEvent<>(entity, event.getFrom(), event.getTo()).call();
         });
         eventManager.registerEventHandler(EntityChangeWorldEvent.class, event -> {
             val entity = event.getEntity();
-            val world = entity.getWorld();
+            val world = entity.getLocation().getWorld();
             if (world != null && !event.getTo().equals(world)) entity.remove();
-            else if (event.getTo().equals(world)) entity.create();
             else entity.create();
         });
         eventManager.registerEventHandler(EntityVisibilityChangeEvent.class, event -> {
             val entity = event.getEntity();
-            if (entity instanceof Token) return;
+            if (entity instanceof Token || entity instanceof Bee) return;
 
             if (event.isVisible()) entity.create();
             else entity.remove();
@@ -55,43 +57,49 @@ public class EntityManager implements Manager {
         eventManager.registerEventHandler(EntityDieEvent.class, event ->
                 removeEntity(event.getEntity()));
 
+        Enginex.registerEvent(EntityDespawn.class, event -> {
+            val entity = entityMap.get(event.getEntity().getUniqueID());
+            if (entity != null) new EntityDieEvent<>(entity).call();
+        });
         Enginex.registerEvent(EntityRender.class, event -> {
-            val uuid = event.getEntity().getUniqueID();
-            event.setCancelled(entityMap.containsKey(uuid) &&
-                    entityMap.get(uuid).getModel() != null);
+            val entity = entityMap.get(event.getEntity().getUniqueID());
+            if (entity == null) return;
+
+            if (entity instanceof BedrockModelEntity) {
+                var bedrockModelEntity = (BedrockModelEntity) entity;
+                event.setCancelled(bedrockModelEntity.getBedrockModel() != null);
+            }
         });
     }
 
-    @Override
-    public void disable() {
-        for (val entity : new HashSet<>(entityMap.values()))
-            new EntityDieEvent(entity).call();
-    }
-
-    private void onTick() {
+    private void tick() {
         val worldName = worldManager.getWorldName();
         for (val entity : new HashSet<>(entityMap.values())) {
             val location = entity.getLocation();
             val entityWorld = location.getWorld();
             if (entityWorld != null && !worldName.equals(entityWorld)) continue;
 
-            new EntityMoveEvent(entity).call();
+            new EntityMoveEvent<>(entity).call();
 
-            val far = location.squaredDistance(EntityUtil.getPlayerV3()) > 512;
+            val far = location.isValid() && location.squaredDistance(EntityUtil.getPlayerV3()) > 512;
             val alive = entity.isAlive();
             if (alive && far)
-                new EntityVisibilityChangeEvent(entity, false).call();
+                new EntityVisibilityChangeEvent<>(entity, false).call();
             else if (!alive && !far)
-                new EntityVisibilityChangeEvent(entity, true).call();
+                new EntityVisibilityChangeEvent<>(entity, true).call();
 
-            val intersectsPlayer = EntityUtil.intersectsPlayer(entity);
-            val wasIntersected = entity.isWasIntersected();
-            if (!wasIntersected && intersectsPlayer) {
-                entity.setWasIntersected(true);
-                new EntityCollisionChangeEvent(entity, true).call();
-            } else if (wasIntersected && !intersectsPlayer) {
-                entity.setWasIntersected(false);
-                new EntityCollisionChangeEvent(entity, false).call();
+            if (entity instanceof Collidable) {
+                val collidableEntity = (Collidable) entity;
+                val intersectsPlayer = EntityUtil.intersectsPlayer(entity);
+                val intersected = collidableEntity.isIntersected();
+
+                if (!intersected && intersectsPlayer) {
+                    collidableEntity.setIntersected(true);
+                    new EntityCollisionChangeEvent<>(collidableEntity, true).call();
+                } else if (intersected && !intersectsPlayer) {
+                    collidableEntity.setIntersected(false);
+                    new EntityCollisionChangeEvent<>(collidableEntity, false).call();
+                }
             }
         }
     }
@@ -101,7 +109,7 @@ public class EntityManager implements Manager {
         entity.create();
 
         val entityWorld = entity.getLocation().getWorld();
-        if ((entityWorld != null) && !worldManager.getWorldName().equals(entityWorld))
+        if (entityWorld != null && !worldManager.getWorldName().equals(entityWorld))
             entity.remove();
     }
 

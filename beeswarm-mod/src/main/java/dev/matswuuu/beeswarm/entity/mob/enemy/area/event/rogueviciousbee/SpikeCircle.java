@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.entity.mob.enemy.area.event.rogueviciousbee;
 
-import dev.matswuuu.beeswarm.entity.Location;
 import dev.xdark.clientapi.entity.Entity;
 import dev.xdark.clientapi.opengl.GlStateManager;
 import dev.xdark.clientapi.render.DefaultVertexFormats;
@@ -10,9 +9,6 @@ import lombok.val;
 import org.lwjgl.opengl.GL11;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.AbstractElement;
-import ru.cristalix.enginex.element.CarvedRectangle;
-import ru.cristalix.enginex.element.Rectangle;
-import ru.cristalix.enginex.renderer.SimpleDrawer;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 
@@ -25,7 +21,6 @@ public class SpikeCircle extends AbstractElement<SpikeCircle> {
         setPos(new V3(entity.getX(), entity.getY() + 0.01, entity.getZ()));
         setRenderSize(new V3(16, 1, 16));
         setOrigin(0.5, 0, 0.5);
-        setFrustumCulling(true);
         setWorldRenderDistance(64);
     }
 

@@ -6,7 +6,7 @@ import org.bukkit.Location;
 public class AntAccessor extends Structure {
 
     public AntAccessor(Location location) {
-        super("antaccessor",
+        super("ant-accessor",
                 "beeswarm.structure.antaccessor.localizedname",
                 location,
                 BaseAnswer.START,

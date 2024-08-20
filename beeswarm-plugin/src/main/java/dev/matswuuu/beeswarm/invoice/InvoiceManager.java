@@ -19,6 +19,7 @@ import ru.cristalix.core.invoice.IInvoiceService;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
 @Component
 @Slf4j
@@ -62,14 +63,15 @@ public class InvoiceManager implements Listener {
         var element = invoiceElements.get(name);
         var invoice = element.getInvoice(amount);
 
-        log.info("{} tries to buy {}:{}", uuid, name, amount);
-
         // todo: remove
         I18n.sendTranslatableMessage(user, "beeswarm.success");
         new UserDonateEvent(user, element, amount).callEvent();
 
-
-        // todo: uncomment
+//        todo: uncomment
+//        if (uuid.equals(UUID.fromString("b05e4b16-2b9c-11ee-8a22-a620890c036c"))) {
+//            new UserDonateEvent(user, element, amount).callEvent();
+//            return;
+//        }
 //        invoiceService.bill(uuid, invoice).thenAccept(result -> schedulerService.runTask(() -> {
 //            System.out.println(result.getError());
 //            System.out.println(result.getErrorMessage());

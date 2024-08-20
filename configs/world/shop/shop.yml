@@ -1,0 +1,37 @@
+shop:
+  big:
+    - name: noob-shop
+      localizedName: beeswarm.shop.noobshop.localizedname
+    - name: pro-shop
+      localizedName: beeswarm.shop.proshop.localizedname
+    - name: top-shop
+      localizedName: beeswarm.shop.topshop.localizedname
+    - name: ticket-shop
+      localizedName: beeswarm.shop.ticketshop.localizedname
+      items:
+    #    - name: certain-egg-festive
+    #      shopCost:
+    #        ticket: 500
+    #      limit: 1
+        - name: certain-egg-photon
+          shopCost:
+            ticket: 500
+          limit: 1
+    #    - name: certain-egg-crimson
+    #      shopCost:
+    #        ticket: 250
+    #      limit: 1
+    #    - name: certain-egg-cobalt
+    #      shopCost:
+    #        ticket: 250
+    #      limit: 1
+    - name: red-shop
+      localizedName: beeswarm.shop.redshop.localizedname
+    - name: blue-shop
+      localizedName: beeswarm.shop.blueshop.localizedname
+    - name: sprinkler-shop
+      localizedName: beeswarm.shop.sprinklershop.localizedname
+    - name: badge-shop
+      localizedName: beeswarm.shop.badgeshop.localizedname
+    - name: gummy-shop
+      localizedName: beeswarm.shop.gummyshop.localizedname

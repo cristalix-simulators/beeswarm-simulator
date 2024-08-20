@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.entity.amulet;
 
-import dev.matswuuu.beeswarm.element.AdvancedGuiScreen;
 import dev.matswuuu.beeswarm.event.entity.EntityDieEvent;
 import dev.matswuuu.beeswarm.event.entity.EntitySpawnEvent;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
@@ -38,11 +37,16 @@ public class AmuletManager implements Manager {
         val texture = data.readItem();
 
         if (amulets.containsKey(type))
-            new EntityDieEvent(amulets.remove(type)).call();
+            new EntityDieEvent<>(amulets.remove(type)).call();
 
-        val amulet = new Amulet(texture);
+        val amulet = Amulet.builder()
+                .width(0.1F)
+                .height(0.1F)
+                .texture(texture)
+                .build();
+
         amulets.put(type, amulet);
-        new EntitySpawnEvent(amulet).call();
+        new EntitySpawnEvent<>(amulet).call();
     }
 
     private void move() {
