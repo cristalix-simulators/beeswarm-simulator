@@ -25,7 +25,7 @@ import org.bukkit.inventory.ItemStack;
 @Setter
 @Getter
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
-public abstract class EnemyMob extends AbstractMob {
+public abstract class EnemyMob extends AbstractMob<EntityEnemyMob> {
 
     @Builder.Default
     int entityTypeId = EntityType.ARMOR_STAND.typeId;
@@ -49,14 +49,11 @@ public abstract class EnemyMob extends AbstractMob {
     @NonFinal
     boolean alive;
 
-    public EntityEnemyMob createEntity(Location location) {
-        entity = EntityEnemyMob.builder()
-                .spawnLocation(location)
-                .enemyMob(this)
-                .build();
-        var craftWorld = ((CraftWorld) location.getWorld());
+    @Override
+    public EntityEnemyMob createEntity(Location spawnLocation) {
+        entity = new EntityEnemyMob(this, spawnLocation);
+        var craftWorld = ((CraftWorld) spawnLocation.getWorld());
         craftWorld.addEntity(entity, CreatureSpawnEvent.SpawnReason.CUSTOM);
-
         return entity;
     }
 

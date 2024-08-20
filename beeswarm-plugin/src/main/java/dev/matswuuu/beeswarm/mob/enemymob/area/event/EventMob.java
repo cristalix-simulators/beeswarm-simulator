@@ -25,7 +25,6 @@ import java.util.*;
 public abstract class EventMob extends AreaMob {
 
     Map<UUID, Integer> attackers = new HashMap<>();
-    Set<UUID> active = new HashSet<>();
     boolean gifted = 5 <= new Random().nextInt(100);
     Field field;
 
@@ -33,32 +32,11 @@ public abstract class EventMob extends AreaMob {
     FlowerBlock targetLocation;
 
     @Override
-    public EntityEnemyMob createEntity(Location location) {
-        entity = EntityEventMob.builder()
-                .spawnLocation(location)
-                .enemyMob(this)
-                .build();
-        var craftWorld = ((CraftWorld) location.getWorld());
+    public EntityEnemyMob createEntity(Location spawnLocation) {
+        entity = new EntityEventMob(this, spawnLocation, field.getBoundingBox());
+        var craftWorld = ((CraftWorld) spawnLocation.getWorld());
         craftWorld.addEntity(entity, CreatureSpawnEvent.SpawnReason.CUSTOM);
-
         return entity;
-    }
-
-    public List<? extends Player> getActivePlayers() {
-        return active.stream().map(Bukkit::getPlayer).toList();
-    }
-
-    public boolean hasActive(UUID uuid) {
-        return active.contains(uuid);
-    }
-
-    public void addActive(UUID uuid) {
-        active.add(uuid);
-        if (!attackers.containsKey(uuid)) attackers.put(uuid, 0);
-    }
-
-    public void removeActive(UUID uuid) {
-        active.remove(uuid);
     }
 
     public void addAttackerDamage(UUID uuid, int damage) {

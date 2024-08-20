@@ -24,7 +24,6 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class SproutManager {
 
-    FieldService fieldService;
     Map<String, Field> fields;
     Map<String, JsonObject> sproutsJson;
     Map<String, BoundingBox> uniqueBoundingBoxes;
@@ -42,7 +41,7 @@ public class SproutManager {
         var mid = boundingBox.getCenter();
         mid.setY(boundingBox.getMinY());
 
-        var fieldMid = fieldService.getMid(field).clone().add(0, 15, 0);
+        var fieldMid = field.getBoundingBox().getMid().clone().add(0, 15, 0);
         var worldTextModule = Wada.get().getWorldTextModule();
         var worldText = worldTextModule.createWorldText("0/" + Utils.formatNumber(required),
                 fieldMid, true, Color.DARKEST_GREY, 15);

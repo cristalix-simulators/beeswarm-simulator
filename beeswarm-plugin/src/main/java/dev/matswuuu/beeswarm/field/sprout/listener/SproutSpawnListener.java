@@ -24,7 +24,6 @@ import java.util.Map;
 public class SproutSpawnListener implements Listener {
 
     GameWorldService gameWorldService;
-    FieldService fieldService;
     Map<String, BoundingBox> uniqueBoundingBoxes;
 
     @GenericEventHandler
@@ -45,7 +44,7 @@ public class SproutSpawnListener implements Listener {
     }
 
     private void copyBlocks(Field field, Sprout sprout) {
-        var fieldMid = fieldService.getMid(field);
+        var fieldMid = field.getBoundingBox().getMid();
         var sproutMid = sprout.getMid();
         var world = gameWorldService.getGameWorld(field.getWorld()).getWorld();
         var blocks = uniqueBoundingBoxes.get(sprout.getName()).getBlocks();

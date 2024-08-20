@@ -4,12 +4,14 @@ import lombok.AccessLevel;
 import lombok.Data;
 import lombok.experimental.FieldDefaults;
 
+import java.time.Duration;
+
 @FieldDefaults(level = AccessLevel.PRIVATE)
 @Data
-public class AntChallengeInfoContainer {
+public class PlayerAntChallengeData {
 
     final long timeStarted = System.currentTimeMillis();
-    final long timeEnd = timeStarted + 1000 * 60 * 5;
+    final long timeEnd = timeStarted + Duration.ofMinutes(5).toMillis();
 
     int round = 1;
     int score;

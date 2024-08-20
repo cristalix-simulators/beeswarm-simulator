@@ -118,7 +118,6 @@ public class BeeSwarmMod extends AbstractSprukkitMod {
     protected void registerManagers(ManagerInjector managerInjector) {
         managerInjector.register(
                 new CancellableRenderManager(),
-                new NameTagManager(),
                 new WorldManager(),
                 new BadgeManager(),
                 new QuestManager(),
@@ -160,6 +159,7 @@ public class BeeSwarmMod extends AbstractSprukkitMod {
         managerInjector.register(new ImpaleManager(managerInjector.get(BeeManager.class)));
         managerInjector.register(new TokenLinkManager(managerInjector.get(EntityManager.class)));
         managerInjector.register(new RogueViciousBeeManager(managerInjector.get(WorldManager.class)));
+        managerInjector.register(new NameTagManager(managerInjector.get(EntityManager.class)));
     }
 
     private void registerBinds() {

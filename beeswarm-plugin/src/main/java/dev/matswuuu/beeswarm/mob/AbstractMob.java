@@ -35,7 +35,7 @@ import java.util.UUID;
 @Setter
 @Getter
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
-public abstract class AbstractMob {
+public abstract class AbstractMob<T extends Entity> {
 
     UUID uuid = UUID.randomUUID();
     String name;
@@ -48,7 +48,9 @@ public abstract class AbstractMob {
     @JsonIgnore
     @Transient
     @NonFinal
-    EntityEnemyMob entity;
+    T entity;
+
+    abstract public T createEntity(Location spawnLocation);
 
     public String getOriginalName() {
         return name;

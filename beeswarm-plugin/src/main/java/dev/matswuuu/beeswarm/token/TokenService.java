@@ -44,6 +44,7 @@ public class TokenService implements Listener {
 
     public void removeToken(AbstractToken token) {
         active.remove(token);
+        if (token instanceof PublicToken publicToken) publicToken.remove();
     }
 
     @SuppressWarnings("unchecked")

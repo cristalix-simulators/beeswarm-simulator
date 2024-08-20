@@ -10,6 +10,8 @@ import lombok.experimental.SuperBuilder;
 import net.minecraft.server.v1_12_R1.*;
 import org.bukkit.Location;
 import org.bukkit.World;
+import org.bukkit.craftbukkit.v1_12_R1.entity.CraftItem;
+import org.bukkit.craftbukkit.v1_12_R1.inventory.CraftItemStack;
 
 @SuperBuilder
 @Getter
@@ -17,6 +19,15 @@ import org.bukkit.World;
 public class EntityEventMob extends EntityEnemyMob {
 
     BoundingBox area;
+
+    public EntityEventMob(EnemyMob enemyMob, Location spawnLocation,
+                          BoundingBox area) {
+        super(enemyMob, spawnLocation);
+        this.area = area;
+
+        setSlot(EnumItemSlot.HEAD, CraftItemStack.asNMSCopy(enemyMob.getTexture()));
+        goalSelector.a(5, new PathfinderGoalEventMob(this));
+    }
 
     @Override
     public void r() {

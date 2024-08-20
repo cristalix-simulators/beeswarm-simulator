@@ -2,20 +2,26 @@ package dev.matswuuu.beeswarm.mob.enemymob.area.event.rogueviciousbee;
 
 import dev.matswuuu.beeswarm.event.DayTimeChangeEvent;
 import dev.matswuuu.beeswarm.event.token.TokenSpawnEvent;
+import dev.matswuuu.beeswarm.event.user.mob.enemy.EnemyMobSpawnEvent;
 import dev.matswuuu.beeswarm.event.user.mob.enemy.event.EventMobDefeatedEvent;
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.field.FieldService;
+import dev.matswuuu.beeswarm.item.ItemName;
+import dev.matswuuu.beeswarm.mob.enemymob.area.event.EventMob;
 import dev.matswuuu.beeswarm.mob.enemymob.area.event.EventMobManager;
 import dev.matswuuu.beeswarm.token.TokenService;
+import dev.matswuuu.beeswarm.user.UserRepository;
+import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.RandomUtil;
+import dev.matswuuu.beeswarm.utils.UserUtil;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
-import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.library.scheduler.SchedulerService;
 import dev.matswuuu.sprukkit.library.util.I18n;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
+import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageEvent;
@@ -23,7 +29,7 @@ import org.bukkit.scheduler.BukkitTask;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-import java.util.*;
+import java.util.TreeMap;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -31,6 +37,7 @@ import java.util.*;
 public class RogueViciousBeeManager implements Listener {
 
     SchedulerService schedulerService;
+    UserRepository userRepository;
     FieldService fieldService;
     TokenService tokenService;
     EventMobManager eventMobManager;
@@ -45,8 +52,10 @@ public class RogueViciousBeeManager implements Listener {
 
     @EventHandler
     public void onDay(DayTimeChangeEvent event) {
-        if (!event.isDay() && spike == null && mob != null)
-            defeat("beeswarm.rogueviciousbee.left");
+        if (!event.isDay()) return;
+        if (mob != null)
+            I18n.broadcastTranslatableMessage("beeswarm.rogueviciousbee.left");
+        clear();
     }
 
     @EventHandler
@@ -75,8 +84,10 @@ public class RogueViciousBeeManager implements Listener {
     @GenericEventHandler
     public void onUserCollectSmallSpike(UserCollectTokenEvent<SmallSpike> event) {
         var field = event.getToken().getField();
+        var maxHealth = eventMobManager.countMobHealth(field,
+                rogueViciousBeeConfiguration.getBasicHealth());
         mob = RogueViciousBee.builder()
-                .maxHealth(eventMobManager.countMobHealth(field, rogueViciousBeeConfiguration.getBasicHealth()))
+                .maxHealth(maxHealth)
                 .field(field)
                 .spawnArea(field.getBoundingBox())
                 .build();
@@ -88,21 +99,46 @@ public class RogueViciousBeeManager implements Listener {
         I18n.broadcastTranslatableMessage("beeswarm.rogueviciousbee.found",
                 event.getPlayer().getName(), field.getLocalizedName());
 
-        eventMobManager.spawnMob(mob, field.getBoundingBox().getMid().add(0, 3, 0));
+        var spawnLocation = field.getBoundingBox().getMid().add(0, 3, 0);
+        new EnemyMobSpawnEvent<>(mob, spawnLocation).callEvent(); // todo: interface event
     }
 
     @EventHandler
     public void onEventMobDefeated(EventMobDefeatedEvent event) {
         if (event.getMob().equals(mob)) {
-//            eventMobManager.giveReward(rogueViciousBee, reward, giftedBonus);
-            defeat("beeswarm.rogueviciousbee.defeated");
+            I18n.broadcastTranslatableMessage("beeswarm.rogueviciousbee.defeated");
+            clear();
+
+            var maxHealth = mob.getMaxHealth();
+            var amounts = rogueViciousBeeConfiguration.getAmounts();
+            var giftedBonus = rogueViciousBeeConfiguration.getGiftedBonus();
+            var percent = 100 / amounts.size();
+
+            for (var e : mob.getAttackers().entrySet()) {
+                var player = Bukkit.getPlayer(e.getKey());
+                if (!player.isOnline()) continue;
+
+                var map = new TreeMap<Integer, Integer>();
+                for (var i = 0; i < amounts.size(); i++)
+                    map.put(percent * (i + 1), amounts.get(i));
+
+                var entry = map.floorEntry(e.getValue() / maxHealth);
+
+                if (entry != null) {
+                    userRepository.changeItemAmount(UserUtil.getUser(player), ItemName.STINGER,
+                            entry.getValue() + (mob.isGifted() ? giftedBonus : 0));
+                }
+            }
         }
     }
 
-    private void defeat(String message) {
+    private void clear() {
         spikeSpawnerTask.cancel();
         mob = null;
-        I18n.broadcastTranslatableMessage(message);
+        if (spike != null) {
+            tokenService.removeToken(spike);
+            spike = null;
+        }
     }
 
 }

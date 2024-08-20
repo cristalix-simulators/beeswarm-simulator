@@ -34,7 +34,10 @@ public class HealthBar extends ProgressBar {
             updateBarPos(mob.getRenderEntity());
 
             val renderViewEntity = Enginex.getMinecraft().getRenderViewEntity();
-            val rotation = new MutableV3(-renderViewEntity.getPrevRotationPitch(), renderViewEntity.getPrevRotationYaw());
+            val rotation = new MutableV3(
+                    -renderViewEntity.getPrevRotationPitch(),
+                    renderViewEntity.getPrevRotationYaw()
+            );
 
             if (Enginex.getGameSettings().getThirdPersonView() == 2)
                 rotation.add(0, 180, 0).multiply(-1, 1, 1);

@@ -17,19 +17,15 @@ import org.bukkit.event.entity.EntityTargetEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffectType;
 
-@SuperBuilder
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class EntityEnemyMob extends EntityBuilderEnabler {
+@FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
+public class EntityEnemyMob extends EntityMonster {
 
-    EnemyMob enemyMob;
-
-    protected EntityEnemyMob(EntityEnemyMobBuilder<?, ?> b) {
-        super(b);
-        this.enemyMob = b.enemyMob;
+    protected EntityEnemyMob(EnemyMob enemyMob, Location spawnLocation) {
+        super(WorldUtil.getNMSWorld(spawnLocation));
 
         a(enemyMob.getUuid()); // set unique id
         setSize(enemyMob.getWidth(), enemyMob.getHeight());
-        setLocation(b.spawnLocation.getX(), b.spawnLocation.getY(), b.spawnLocation.getZ(), 0, 0);
+        setLocation(spawnLocation.getX(), spawnLocation.getY(), spawnLocation.getZ(), 0, 0);
 
         setCustomNameVisible(true);
         setCustomName(I18n.of("beeswarm.mob.display-name", enemyMob.getLocalizedName(), enemyMob.getLevel()));

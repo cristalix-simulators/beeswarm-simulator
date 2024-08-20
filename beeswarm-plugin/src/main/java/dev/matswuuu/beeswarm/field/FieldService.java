@@ -108,10 +108,6 @@ public class FieldService implements Listener {
         return getField(user.getPlayer());
     }
 
-    public Location getMid(Field field) {
-        return field.getBoundingBox().getMid();
-    }
-
     public Field getRandomField(Field.FieldColor fieldColor, long beesRequired, Field... except) {
         var exceptList = List.of(except);
         var fieldList = fields.values().stream()

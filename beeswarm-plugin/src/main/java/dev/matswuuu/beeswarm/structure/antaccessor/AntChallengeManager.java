@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.structure.antaccessor;
 
-import com.google.gson.JsonObject;
 import dev.matswuuu.beeswarm.event.user.pollen.UserCollectPollenEvent;
 import dev.matswuuu.beeswarm.event.user.mob.enemy.EnemyMobAttackUserEvent;
 import dev.matswuuu.beeswarm.field.FieldService;
@@ -8,11 +7,12 @@ import dev.matswuuu.beeswarm.mob.enemymob.ant.Ant;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.world.BeeSwarmWorldService;
 import lombok.AccessLevel;
+import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import org.apache.logging.log4j.core.appender.rolling.action.IfAny;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.bukkit.scheduler.BukkitRunnable;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -21,64 +21,15 @@ import java.util.*;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class AntChallengeManager extends BukkitRunnable implements Listener {
+public class AntChallengeManager implements Listener {
 
-    Map<int[], int[]> doors = new HashMap<>();
-    Map<Integer, Map<JsonObject, Integer>> antPerRound = new HashMap<>();
-    NavigableMap<Integer, String> rewards = new TreeMap<>();
-    Map<UUID, AntChallengeInfoContainer> active = new HashMap<>();
-//    GsonManager gsonManager;
+    @Getter
+    Map<UUID, PlayerAntChallengeData> active = new HashMap<>();
     BeeSwarmWorldService beeSwarmWorldService;
     FieldService fieldService;
+    AntChallengeConfiguration antChallengeConfiguration;
 //    EnemyMobManager enemyMobManager;
 //    AmuletManager amuletManager;
-
-    public void initialize() {
-//        gsonManager.loadCacheJson("mob/enemymob/ant.json", Ant.class);
-//
-//        var configObject = GsonUtility.readJsonObject("challenge/ant/antChallenge.json");
-//        for (var j : configObject.get("waves").getAsJsonArray()) {
-//            var jsonObject = j.getAsJsonObject();
-//            var round = jsonObject.get("every").getAsInt();
-//            var ants = new HashMap<JsonObject, Integer>();
-//
-//            for (var e : jsonObject.get("ants").getAsJsonObject().entrySet())
-//                ants.put(gsonManager.getCacheJson(e.getKey()).getFirst(), e.getValue().getAsInt());
-//
-//            antPerRound.put(round, ants);
-//        }
-//
-//        for (var e : configObject.get("rewards").getAsJsonObject().entrySet())
-//            rewards.put(e.getValue().getAsInt(), e.getKey());
-//
-//        for (var j : configObject.get("doors").getAsJsonArray()) {
-//            var obj = j.getAsJsonObject();
-//
-//            var first = GsonUtility.getGson(obj.get("first").getAsJsonArray(), int[].class);
-//            var opposite = GsonUtility.getGson(obj.get("opposite").getAsJsonArray(), int[].class);
-//
-//            doors.put(first, opposite);
-//        }
-    }
-
-    @Override
-    public void run() {
-        var antField = fieldService.getField("ant");
-        var aabb = antField.getBoundingBox();
-//        var area = new AxisAlignedBB(aabb.getMin(), aabb.getMax()).addMaxX(15);
-//
-//        for (var e : new HashMap<>(active).entrySet()) {
-//            var player = Bukkit.getPlayer(e.getKey());
-//            User user = player.getBungeePlayer();
-//            var container = e.getValue();
-//
-//            if (!area.contains(player.getLocation()) || container.isEnded()) end(user);
-//
-//            new AdvancedModTransfer()
-//                    .writeLong(container.getCollected())
-//                    .send("bss:ant_update", player);
-//        }
-    }
 
     @EventHandler
     public void onUserCollectPollen(UserCollectPollenEvent event) {
@@ -100,7 +51,9 @@ public class AntChallengeManager extends BukkitRunnable implements Listener {
             container.setCollected(0);
 
             startNewRound(user);
-        } else container.setCollected((long) (collected + pollen));
+        } else {
+            container.setCollected((long) (collected + pollen));
+        }
     }
 
     @EventHandler
@@ -114,14 +67,13 @@ public class AntChallengeManager extends BukkitRunnable implements Listener {
     }
 
     public void start(User user) {
-        active.put(user.getId(), new AntChallengeInfoContainer());
+        active.put(user.getId(), new PlayerAntChallengeData());
 
         var player = user.getPlayer();
-        var antField = fieldService.getField("ant");
-        var mid = fieldService.getMid(antField).clone().add(0, 1, 0);
+        var antField = antChallengeConfiguration.getAntField();
+        var mid = antField.getBoundingBox().getMid().clone().add(0, 1, 0);
         player.teleport(mid);
 
-//        new AdvancedModTransfer().send("bss:ant_start", player);
         startNewRound(user);
     }
 
@@ -138,12 +90,12 @@ public class AntChallengeManager extends BukkitRunnable implements Listener {
     }
 
     private void startNewRound(User user) {
-        var container = active.get(user.getId());
-        var round = container.getRound();
-        var required = container.getRequired();
+        var data = active.get(user.getId());
+        var round = data.getRound();
+        var required = data.getRequired();
 
         var random = new Random();
-        var antField = fieldService.getField("ant");
+        var antField = antChallengeConfiguration.getAntField();
         var area = antField.getArea();
         var mobs = createAnts(round);
 //
@@ -170,7 +122,7 @@ public class AntChallengeManager extends BukkitRunnable implements Listener {
 //
 //        outData.send("bss:ant_new_round", user);
 
-        if (!container.isLawnmowerAlive() && (round >= 8))
+        if (!data.isLawnmowerAlive() && (round >= 8))
             spawnLawnmower(user);
     }
 
@@ -257,22 +209,5 @@ public class AntChallengeManager extends BukkitRunnable implements Listener {
 //        active.remove(user.getId());
 //    }
 //
-//    public Ant deserialize(JsonElement json, Type type,
-//                           JsonDeserializationContext context) {
-//        var jsonObject = json.getAsJsonObject();
-//
-//        var name = jsonObject.get("name").getAsString();
-//        var localizedName = jsonObject.get("localizedName").getAsString();
-//        var description = jsonObject.get("description").getAsString();
-//        var maxHealth = jsonObject.get("health").getAsInt();
-//        var damage = jsonObject.get("damage").getAsInt();
-//        var speed = jsonObject.get("speed").getAsDouble();
-//        var width = jsonObject.get("width").getAsFloat();
-//        var height = jsonObject.get("height").getAsFloat();
-//        var scale = jsonObject.get("scale").getAsDouble();
-//
-//        return new Ant(name, localizedName, description, maxHealth, damage,
-//                speed, width, height, scale);
-//    }
 
 }

@@ -1,0 +1,22 @@
+challenge:
+  ant:
+    waves:
+      2:
+        regular_ant: 3
+        flying_ant: 1
+      3:
+        regular_ant: 1
+        fire_ant: 2
+        army_ant: 2
+      5:
+        regular_ant: 3
+        giant_ant: 1
+      40:
+        regular_ant: 3
+        giant_ant: 2
+    rewards:
+      0: "bronze-ant-amulet"
+      25: "silver-ant-amulet"
+      50: "gold-ant-amulet"
+      100: "diamond-ant-amulet"
+      150: "emerald-ant-amulet"

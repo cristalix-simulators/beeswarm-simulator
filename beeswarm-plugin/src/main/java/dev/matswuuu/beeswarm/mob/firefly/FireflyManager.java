@@ -88,7 +88,7 @@ public class FireflyManager implements Listener {
         log.info("{}({}) collected firefly {}:{}",
                 user.getPlayer().getName(), user.getId(), item, amount);
 
-        var mid = fieldService.getMid(currentField).getBlock();
+        var mid = currentField.getBoundingBox().getMid().getBlock();
         var radius = (int) Math.sqrt(currentField.getArea().size());
         var blocks = Utils.getRelativeBlocks(mid, radius, 1, true, true, true);
 //

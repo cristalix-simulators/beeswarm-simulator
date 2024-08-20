@@ -55,6 +55,14 @@ public class EnemyMobManager implements Listener {
     ObjectMapper objectMapper;
     Map<String, Map.Entry<Class<?>, JsonObject>> jsonEnemyMobs;
 
+    public void removeEntity(Player player, EnemyMob enemyMob) {
+        var entityId = enemyMob.getEntity().id;
+        for (var p : Bukkit.getOnlinePlayers()) {
+            if (!p.equals(player))
+                PlayerUtil.sendPacket(p, new PacketPlayOutEntityDestroy(entityId));
+        }
+    }
+
     @SneakyThrows
     @GenericEventHandler
     public void onGamePlayerCreate(GamePlayerCreateEvent<User> event) {

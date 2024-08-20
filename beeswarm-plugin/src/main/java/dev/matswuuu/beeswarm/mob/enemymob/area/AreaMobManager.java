@@ -46,6 +46,7 @@ import java.util.*;
 public class AreaMobManager implements Listener {
 
     UserRepository userRepository;
+    EnemyMobManager enemyMobManager;
 
     @GenericEventHandler
     public void onEnemyMobSpawn(EnemyMobSpawnEvent<AreaMob> event) {
@@ -54,12 +55,8 @@ public class AreaMobManager implements Listener {
         var player = user.getPlayer();
         var entity = mob.createEntity(event.getLocation());
 
-        for (var p : Bukkit.getOnlinePlayers()) {
-            if (!p.equals(player))
-                PlayerUtil.sendPacket(p, new PacketPlayOutEntityDestroy(entity.id));
-        }
-
         entity.setTarget(player);
+        enemyMobManager.removeEntity(player, mob);
         user.getTargetMobs().add(mob);
         ModTransferManager.get().send("bss:create-area-mob", user, mob);
     }

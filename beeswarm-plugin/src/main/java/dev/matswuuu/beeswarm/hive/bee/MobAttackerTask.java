@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.hive.bee;
 
+import dev.matswuuu.beeswarm.event.user.mob.UserAttackEnemyMobEvent;
 import dev.matswuuu.beeswarm.event.user.mob.enemy.EnemyMobDieEvent;
 import dev.matswuuu.beeswarm.event.user.mob.enemy.event.EventMobDefeatedEvent;
 import dev.matswuuu.beeswarm.event.user.mob.enemy.UserDefeatEnemyMobEvent;
@@ -49,8 +50,13 @@ public class MobAttackerTask implements Runnable {
             }
             var totalDamage = (int) userService.multiplyCritical(user, total);
 
+            if (totalDamage == 0) {
+                // todo: send miss message
+            }
+
             var health = target.getHealth() - totalDamage;
             target.setHealth(health);
+            new UserAttackEnemyMobEvent<>(user, target, totalDamage).callEvent();
 
             if (health <= 0) {
                 if (target instanceof EventMob eventMob)
