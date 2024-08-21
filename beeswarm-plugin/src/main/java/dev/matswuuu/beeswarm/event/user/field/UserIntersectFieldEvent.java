@@ -13,11 +13,11 @@ public class UserIntersectFieldEvent extends UserFieldEvent {
 
     public static final HandlerList handlers = new HandlerList();
 
-    boolean state;
+    boolean intersect;
 
-    public UserIntersectFieldEvent(User gamePlayer, Field field, boolean state) {
+    public UserIntersectFieldEvent(User gamePlayer, Field field, boolean intersect) {
         super(gamePlayer, field);
-        this.state = state;
+        this.intersect = intersect;
     }
 
     public static HandlerList getHandlerList() {

@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.mob.enemymob.area.event;
 
 import dev.matswuuu.beeswarm.event.mob.EventMobDieEvent;
 import dev.matswuuu.beeswarm.event.mob.EventMobSpawnEvent;
+import dev.matswuuu.beeswarm.event.user.field.UserIntersectFieldEvent;
 import dev.matswuuu.beeswarm.event.user.mob.UserAttackEnemyMobEvent;
 import dev.matswuuu.beeswarm.event.user.mob.enemy.event.EventMobDefeatedEvent;
 import dev.matswuuu.beeswarm.field.Field;
@@ -14,9 +15,7 @@ import dev.matswuuu.sprukkit.library.util.I18n;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.bukkit.event.entity.EntitySpawnEvent;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -27,20 +26,43 @@ import java.util.*;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class EventMobManager implements Listener {
 
+    Map<UUID, EventMob> mobs = new HashMap<>();
     GamePlayerService gamePlayerService;
 
     @GenericEventHandler
     public void spawnMob(EventMobSpawnEvent<?> event) {
-        I18n.broadcastI18NMessage(event.getSpawnMessage());
-
         var mob = event.getMob();
+        mobs.put(mob.getUuid(), mob);
+
         var entity = mob.createEntity(event.getSpawnLocation());
         ModTransferManager.get().sendAll("bss:add-health-bar", entity.id, mob.getScale());
+
+        I18n.broadcastI18NMessage(event.getSpawnMessage());
+    }
+
+    @GenericEventHandler
+    public void onUserIntersectField(UserIntersectFieldEvent event) {
+        var mob = mobs.values().stream()
+                .filter(m -> m.getField().equals(event.getField()))
+                .findFirst()
+                .orElse(null);
+        if (mob == null) return;
+
+        var user = event.getGamePlayer();
+        if (event.isIntersect()) {
+            user.getTargetMobs().add(mob);
+            ModTransferManager.get().send("bss:add-target-mob", user, mob.getEntity().id);
+        } else {
+            user.getTargetMobs().remove(mob);
+            ModTransferManager.get().send("bss:remove-target-mob", user, mob.getEntity().id);
+        }
     }
 
     private void removeMob(EventMob mob) {
         mob.getEntity().die();
-        ModTransferManager.get().sendAll("bss:remove-health-bar", mob.getUuid());
+        var uuid = mob.getUuid();
+        mobs.remove(uuid);
+        ModTransferManager.get().sendAll("bss:remove-health-bar", uuid);
     }
 
     @GenericEventHandler

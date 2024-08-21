@@ -11,6 +11,7 @@ import dev.matswuuu.beeswarm.hive.slot.HiveSlotManager;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
+import dev.xdark.clientapi.entity.Entity;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
@@ -28,7 +29,7 @@ public class BeeManager implements Manager {
     private static final List<Integer> POLLEN_ID = Collections.singletonList(38);
 
     List<Bee> bees = new ArrayList<>(Collections.nCopies(50, null));
-    List<EnemyMob> targetMobs = new ArrayList<>();
+    List<Entity> targetMobs = new ArrayList<>();
     Map<Bee, Ability> tokens = new HashMap<>();
     HiveSlotManager hiveSlotManager;
 
@@ -182,9 +183,7 @@ public class BeeManager implements Manager {
     }
 
     private void attackMob(Bee bee) {
-        val mob = targetMobs.get(0);
-        val mobEntity = mob.getRenderEntity();
-
+        val mobEntity = targetMobs.get(0);
         val prevX = mobEntity.getPrevX();
         val prevY = mobEntity.getPrevY();
         val prevZ = mobEntity.getPrevZ();
@@ -208,7 +207,7 @@ public class BeeManager implements Manager {
         val currentY = y + sideOffset.getY() + Math.random();
         val currentZ = z + sideOffset.getZ();
 
-        bee.moveTo(new V3(currentX, currentY, currentZ), mob.getRenderEntity().getEntityBoundingBox());
+        bee.moveTo(new V3(currentX, currentY, currentZ), mobEntity.getEntityBoundingBox());
     }
 
     public V3 multiply(float yaw, double m) {

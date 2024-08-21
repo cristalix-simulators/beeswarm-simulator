@@ -3,72 +3,82 @@ package dev.matswuuu.beeswarm.entity.mob.enemy.antchallenge;
 import dev.matswuuu.beeswarm.utils.Utils;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 import lombok.val;
-import ru.cristalix.enginex.Enginex;
+import ru.cristalix.enginex.element.CarvedRectangle;
 import ru.cristalix.enginex.element.ProgressBar;
 import ru.cristalix.enginex.element.Text;
 import ru.cristalix.enginex.element.VerticalLayout;
-import ru.cristalix.enginex.event.tick.PreTransformEvent;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 import ru.cristalix.i18n.I18n;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class TextInfo extends VerticalLayout {
+public class TextInfo extends CarvedRectangle {
 
-    Text text;
+    Text roundText = new Text();
+    Text scoreText = new Text();
+    Text timeText = new Text();
     ProgressBar progressBar;
+
+    @NonFinal
+    long collected;
+    @NonFinal
+    long required;
     
     public TextInfo() {
-        text = new Text()
-                .setLineHeight(24)
-                .setOrigin(Relative.CENTER)
-                .setAlign(new V3(0.5, 0.5, 0.5))
-                .setPos(new V3(0, 0, -0.5));
+        val challengeNameText = new Text("Муравьиное испытание") // todo: move to localization
+                .setScale(1.16)
+                .setAutoSkip(150)
+                .setPos(new V3(0, 14))
+                .setOriginAndAlign(Relative.TOP);
+
+        // какое-то эмодзи раунд 1
+        // мечи счёт 1
+        // часы время 5:00
+        val informationLayout = new VerticalLayout(8)
+                .setPos(new V3(14, challengeNameText.getSize().getY() + 28))
+                .setOriginAndAlign(Relative.TOP_LEFT)
+                .addChild(roundText, scoreText, timeText);
+
         progressBar = new ProgressBar()
                 .setColor(Palette.GREEN_LIGHT)
                 .setSize(new V3(200, 30))
-                .setAlign(new V3(0.5, 0.5, 0.5))
-                .setPos(new V3(0, 0, -0.5))
+                .setPos(new V3(0, -28))
                 .setOriginAndAlign(Relative.BOTTOM);
 
-        setPos(new V3(-47, 106, 31));
-        setInset(new V3(14, 14));
-        setOrigin(new V3(0.5, 0.5, 0.5));
-        setRotation(new V3(0, 180));
-        setScale(new V3(0.15, 0.15, 0.15).multiply(5));
-        setOutline(16.65);
-        setSpacing(10);
-        setColor(Palette.BLACK.alpha(0.62));
-        addChild(text, progressBar);
-        setRenderSize(new V3(super.size.getX(), super.size.getY(), super.size.getX()));
+        setColor(Palette.GREY_DARK.alpha(0.62));
+        setPos(new V3(-14, 0));
+        setOriginAndAlign(Relative.RIGHT);
+        addChild(challengeNameText, informationLayout);
+    }
 
-        progressBar.getBar()
-                .setPos(new V3(0, 0, -0.5))
-                .setColor(Palette.RED_LIGHT);
-        progressBar.getText()
-                .setAlign(new V3(0.5, 0.5, 0.5))
-                .setPos(new V3(0, 0, -0.5));
+    private void updateProgressBarText() {
+        progressBar.setText(
+                Utils.formatNumber(collected) + "/" + Utils.formatNumber(required));
+    }
 
-        registerEvent(PreTransformEvent.class, event -> {
-            val renderViewEntity = Enginex.getMinecraft().getRenderViewEntity();
-            val rotation = getRotation()
-                    .setX(-renderViewEntity.getPrevRotationPitch())
-                    .setY(renderViewEntity.getPrevRotationYaw());
+    public void updateNewRound(int round, long required) {
+        this.required = required;
 
-            if (Enginex.getGameSettings().getThirdPersonView() == 2)
-                rotation.add(0, 180, 0).multiply(new V3(-1, 1, 1));
-        });
+        roundText.setValue(round);
+        progressBar.setProgress(0);
+        updateProgressBarText();
+    }
+
+    public void update(int score, long collected, long timeLeft) {
+        this.collected = collected;
+
+        scoreText.setValue(score);
+        progressBar.setProgress((double) collected / required);
+        updateProgressBarText();
     }
 
     public void update(int minutes, int seconds, int round, int score, long collected, long required) {
         text.setValue(I18n.of("beeswarm.antchallenge.time-template", minutes, seconds, round, score));
         progressBar.setProgress((double) collected / required)
                 .setText(Utils.formatNumber(collected) + "/" + Utils.formatNumber(required));
-
-        rescale();
-        setRenderSize(super.size.clone());
     }
 
 }

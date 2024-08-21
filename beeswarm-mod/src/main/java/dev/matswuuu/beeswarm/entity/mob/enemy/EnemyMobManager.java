@@ -9,6 +9,7 @@ import dev.matswuuu.beeswarm.hive.bee.BeeManager;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
+import dev.xdark.clientapi.entity.Entity;
 import dev.xdark.clientapi.event.render.RenderTickPost;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -29,17 +30,19 @@ public class EnemyMobManager implements Manager {
     BeeManager beeManager;
 
     @NonFinal
-    List<EnemyMob> targets;
+    List<Entity> targets;
 
     @Override
     public void registerEvents(EventManager eventManager) {
         eventManager.registerEventHandler(EntitySpawnEvent.class, event -> {
             val entity = event.getEntity();
-            if (entity instanceof EnemyMob) targets.add((EnemyMob) entity);
+            if (entity instanceof EnemyMob)
+                targets.add(((EnemyMob) entity).getRenderEntity());
         });
         eventManager.registerEventHandler(EntityDieEvent.class, event -> {
             val entity = event.getEntity();
-            if (entity instanceof EnemyMob) targets.remove((EnemyMob) entity);
+            if (entity instanceof EnemyMob)
+                targets.remove(((EnemyMob) entity).getRenderEntity());
         });
 
         Enginex.registerEvent(RenderTickPost.class, event -> {
