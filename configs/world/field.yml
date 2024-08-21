@@ -165,7 +165,7 @@ field:
         BLUE: 51
     - name: ant
       localizedName: beeswarm.field.ant.localizedname
-      fieldColor: INFINITY
+      fieldColor: INFINITIVE
       beesRequired: 20
       value: 2
       colors:

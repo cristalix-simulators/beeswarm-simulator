@@ -8,7 +8,6 @@ import dev.matswuuu.sprukkit.library.command.annotations.validation.DefaultValue
 import dev.matswuuu.sprukkit.library.command.annotations.validation.Sender;
 import dev.matswuuu.sprukkit.library.game.cooldown.annotation.Cooldown;
 import lombok.AccessLevel;
-import lombok.Data;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,7 +15,7 @@ import org.springframework.stereotype.Component;
 
 @Command(
         aliases = "donate",
-        description = "beeswarm.command.open-quest-screen.description"
+        description = "beeswarm.command.open-donate-screen.description"
 )
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

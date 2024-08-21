@@ -48,19 +48,15 @@ public class FieldService implements Listener {
                         .put(15, value - 2)
                         .build();
 
-            var costyl = gameWorldService.getUniqueBoundingBox(field.getName());
-            if (!(costyl instanceof CylinderBB aabb)) {
-                fields.remove(field.getName());
-                continue;
-            }
-            var area = aabb.getLocations().stream()
+            CylinderBB bb = gameWorldService.getUniqueBoundingBox(field.getName());
+            var area = bb.getLocations().stream()
                     .map(l -> new FlowerBlock(l, field.getColors().get(),
                             colorMap.get(), field.getFieldColor()))
                     .toList();
 
-            aabb.addHeight(5);
-            field.setWorld(gameWorldService.getGameWorld(aabb.getWorld()).getName());
-            field.setBoundingBox(aabb);
+            bb.addHeight(5);
+            field.setWorld(gameWorldService.getGameWorld(bb.getWorld()).getName());
+            field.setBoundingBox(bb);
             field.setArea(area);
         }
     }
@@ -112,7 +108,7 @@ public class FieldService implements Listener {
         var exceptList = List.of(except);
         var fieldList = fields.values().stream()
                 .filter(f -> (fieldColor == Field.FieldColor.ANY || f.getFieldColor() == fieldColor) &&
-                                f.getFieldColor() != Field.FieldColor.INFINITY &&
+                                f.getFieldColor() != Field.FieldColor.INFINITIVE &&
                                 f.getBeesRequired() <= beesRequired &&
                         !exceptList.contains(f))
                 .toList();

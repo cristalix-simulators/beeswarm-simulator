@@ -22,7 +22,6 @@ public class BeeReader implements ByteBufReader<Bee> {
                 .width(2)
                 .height(2)
                 .texture(source.readItem())
-                .location(new Location(EntityUtil.getPlayerV3()))
                 .build();
     }
 

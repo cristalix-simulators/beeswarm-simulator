@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.screen.quest;
 
 import dev.matswuuu.beeswarm.element.screen.BookScreen;
-import dev.matswuuu.beeswarm.screen.badge.Badge;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;

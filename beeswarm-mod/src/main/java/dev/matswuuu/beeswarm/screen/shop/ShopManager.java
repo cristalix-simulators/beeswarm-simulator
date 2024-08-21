@@ -8,7 +8,6 @@ import dev.matswuuu.sprukkit.mod.module.Manager;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
 
 import java.util.LinkedHashMap;
 import java.util.Map;

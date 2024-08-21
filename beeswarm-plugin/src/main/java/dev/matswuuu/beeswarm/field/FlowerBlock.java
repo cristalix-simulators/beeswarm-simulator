@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.field;
 
+import gg.cristalix.core.addon.DMaterial;
 import lombok.AccessLevel;
 import lombok.Data;
 import lombok.experimental.FieldDefaults;
@@ -15,6 +16,7 @@ import org.bukkit.block.BlockState;
 public class FlowerBlock {
 
     private static final Material FLOWER = Material.RED_ROSE;
+    private static final Material INFINITIVE_FLOWER = DMaterial.TORCHFLOWER;
     private static final Material NO_FLOWER = Material.AIR;
     private static final Material GOO = Material.WOOL;
 
@@ -27,12 +29,14 @@ public class FlowerBlock {
     @NonFinal
     long gooRemoveTime;
 
-    public FlowerBlock(Location location, Field.FlowerColor color, int value, Field.FieldColor fieldColor) {
+    public FlowerBlock(Location location, Field.FlowerColor color,
+                       int value, Field.FieldColor fieldColor) {
         this.location = location;
         this.color = color;
         this.value = value;
         this.fieldColor = fieldColor;
         this.underBlockState = location.clone().subtract(0, 1, 0).getBlock().getState();
+        if (fieldColor == Field.FieldColor.INFINITIVE) getBlock().setType(INFINITIVE_FLOWER);
     }
 
     public Block getBlock() {
@@ -40,7 +44,7 @@ public class FlowerBlock {
     }
 
     public void increase() {
-        if (fieldColor == Field.FieldColor.INFINITY) return;
+        if (fieldColor == Field.FieldColor.INFINITIVE) return;
 
         var block = getBlock();
         var blockType = block.getType();
@@ -60,7 +64,7 @@ public class FlowerBlock {
     }
 
     public void decrease() {
-        if (fieldColor == Field.FieldColor.INFINITY) return;
+        if (fieldColor == Field.FieldColor.INFINITIVE) return;
 
         var block = getBlock();
         var blockType = block.getType();

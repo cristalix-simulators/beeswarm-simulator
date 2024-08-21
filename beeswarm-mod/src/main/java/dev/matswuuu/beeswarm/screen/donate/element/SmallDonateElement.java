@@ -1,8 +1,5 @@
 package dev.matswuuu.beeswarm.screen.donate.element;
 
-import lombok.val;
-import ru.cristalix.enginex.element.Image;
-import ru.cristalix.enginex.element.Text;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;

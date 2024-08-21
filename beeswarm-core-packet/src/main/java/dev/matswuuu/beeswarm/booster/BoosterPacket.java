@@ -6,8 +6,6 @@ import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.SuperBuilder;
 
-import java.util.UUID;
-
 @SuperBuilder
 @Getter
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)

@@ -4,17 +4,13 @@ import dev.matswuuu.sprukkit.library.util.I18n;
 import dev.matswuuu.sprukkit.library.util.PlayerUtil;
 import dev.matswuuu.sprukkit.library.util.WorldUtil;
 import lombok.AccessLevel;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
 import lombok.experimental.FieldDefaults;
-import lombok.experimental.SuperBuilder;
 import net.minecraft.server.v1_12_R1.*;
 import org.bukkit.Location;
-import org.bukkit.World;
-import org.bukkit.craftbukkit.v1_12_R1.inventory.CraftItemStack;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityTargetEvent;
-import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffectType;
 
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
@@ -23,6 +19,7 @@ public class EntityEnemyMob extends EntityMonster {
     protected EntityEnemyMob(EnemyMob enemyMob, Location spawnLocation) {
         super(WorldUtil.getNMSWorld(spawnLocation));
 
+        hide();
         a(enemyMob.getUuid()); // set unique id
         setSize(enemyMob.getWidth(), enemyMob.getHeight());
         setLocation(spawnLocation.getX(), spawnLocation.getY(), spawnLocation.getZ(), 0, 0);
@@ -54,6 +51,17 @@ public class EntityEnemyMob extends EntityMonster {
 
     public void setTarget(Player target) {
         goalTarget = PlayerUtil.getEntity(target);
+    }
+
+    private void hide() {
+        var effect = new MobEffect(
+                MobEffectList.fromId(PotionEffectType.INVISIBILITY.id),
+                Integer.MAX_VALUE,
+                1,
+                false,
+                false
+        );
+        addEffect(effect);
     }
 
 }

@@ -6,7 +6,6 @@ import dev.matswuuu.beeswarm.mob.enemymob.reward.AmuletReward;
 import dev.matswuuu.beeswarm.utils.probability.ProbabilityMap;
 import lombok.AccessLevel;
 import lombok.Getter;
-import lombok.ToString;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.SuperBuilder;
 import lombok.extern.jackson.Jacksonized;

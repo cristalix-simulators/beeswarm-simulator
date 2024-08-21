@@ -10,7 +10,7 @@ mob:
       damage: 30
       speed: 0
       width: 1
-      height: 1
+      height: 2.3
       respawnCooldown: 345600
       honeyReward: 30000000
       battlePointsReward: 500
@@ -63,7 +63,7 @@ mob:
       damage: 40
       speed: 0.35
       width: 0.7
-      height: 0.7
+      height: 2.2
       scale: 1.4
       respawnCooldown: 86400
       honeyReward: 5000
@@ -121,7 +121,7 @@ mob:
       damage: 1000
       speed: 0.2
       width: 0.6
-      height: 1
+      height: 2.2
       scale: 1.4
       respawnCooldown: 172800
       honeyReward: 5000000

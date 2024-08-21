@@ -110,7 +110,7 @@
   "beeswarm.world.screen.description": "Открывайте новые локации с получением пчел",
   "beeswarm.world.screen.total-locations": "%d из %d",
   "beeswarm.world.screen.teleport": "Перейти",
-  "beeswarm.world.screen.accessible-for-all": "Доступно всем",
+  "beeswarm.world.screen.accessible-for-all": "Доступно",
   "beeswarm.world.screen.accessible-from": "Доступно от %d пчел",
 
   "beeswarm.field.sunflower.localizedname": "Подсолнечное",
@@ -149,6 +149,7 @@
   "beeswarm.singleshop.star.notenoughgiftedbees.name": "Недостаточно одаренных пчел %d/%d",
 
   "beeswarm.mob.display-name": "%a - %d уровень",
+  "beeswarm.mob.miss": "§7Промах",
   "beeswarm.mob.enemy.defeated": "\uE310 §aВы получили §6§l[награду] §aза убийситво моба!",
   "beeswarm.mob.enemy.regularant.localizedname": "Обычный муравей",
   "beeswarm.mob.enemy.fireant.localizedname": "Огненный муравей",

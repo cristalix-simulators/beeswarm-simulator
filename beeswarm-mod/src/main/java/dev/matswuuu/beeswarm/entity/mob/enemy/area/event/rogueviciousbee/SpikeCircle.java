@@ -9,26 +9,31 @@ import lombok.val;
 import org.lwjgl.opengl.GL11;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.AbstractElement;
+import ru.cristalix.enginex.event.tick.PostTickEvent;
+import ru.cristalix.enginex.renderer.contexts.WorldContext;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 
-@FieldDefaults(level = AccessLevel.PRIVATE)
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class SpikeCircle extends AbstractElement<SpikeCircle> {
 
-    long last = System.currentTimeMillis();
+    long created = System.currentTimeMillis();
 
     public SpikeCircle(Entity entity) {
         setPos(new V3(entity.getX(), entity.getY() + 0.01, entity.getZ()));
         setRenderSize(new V3(16, 1, 16));
         setOrigin(0.5, 0, 0.5);
         setWorldRenderDistance(64);
+
+        registerEvent(PostTickEvent.class, event -> {
+            if (System.currentTimeMillis() - created >= 4_000)
+                WorldContext.remove(this);
+        });
     }
 
     @Override
     public void render(double partialTicks, double mouseX, double mouseY) {
-        val passed = System.currentTimeMillis() - last;
-        if (passed >= 5_000) last = System.currentTimeMillis();
-        val radius = passed / 300F;
+        val radius = (System.currentTimeMillis() - created) / 450F;
 
         GlStateManager.disableLighting();
         GlStateManager.disableTexture2D();
@@ -40,7 +45,7 @@ public class SpikeCircle extends AbstractElement<SpikeCircle> {
         val tessellator = Enginex.getClientApi().tessellator();
         val bufferBuilder = tessellator.getBufferBuilder();
 
-        Palette.RED.apply(0.86);
+        Palette.RED.apply();
         bufferBuilder.begin(GL11.GL_TRIANGLE_FAN, DefaultVertexFormats.POSITION);
 
         val angles = 5;

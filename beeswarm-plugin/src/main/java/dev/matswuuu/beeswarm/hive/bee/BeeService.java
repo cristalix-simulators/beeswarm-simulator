@@ -32,7 +32,9 @@ public class BeeService {
         var bee = createBee(beeType, index);
         createEntity(user, bee);
 
-        user.getBees().set(index, bee);
+        var userBees = user.getBees();
+        if (userBees.size() - 1 < index) userBees.add(bee);
+        else userBees.set(index, bee);
         slotManager.updateSlot(user, index);
 
         return bee;

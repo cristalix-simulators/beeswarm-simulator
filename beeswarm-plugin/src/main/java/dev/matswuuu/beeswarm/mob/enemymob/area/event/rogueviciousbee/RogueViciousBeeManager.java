@@ -1,27 +1,30 @@
 package dev.matswuuu.beeswarm.mob.enemymob.area.event.rogueviciousbee;
 
 import dev.matswuuu.beeswarm.event.DayTimeChangeEvent;
+import dev.matswuuu.beeswarm.event.mob.EventMobDieEvent;
+import dev.matswuuu.beeswarm.event.mob.EventMobSpawnEvent;
 import dev.matswuuu.beeswarm.event.token.TokenSpawnEvent;
-import dev.matswuuu.beeswarm.event.user.mob.enemy.EnemyMobSpawnEvent;
 import dev.matswuuu.beeswarm.event.user.mob.enemy.event.EventMobDefeatedEvent;
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.item.ItemName;
-import dev.matswuuu.beeswarm.mob.enemymob.area.event.EventMob;
 import dev.matswuuu.beeswarm.mob.enemymob.area.event.EventMobManager;
 import dev.matswuuu.beeswarm.token.TokenService;
 import dev.matswuuu.beeswarm.user.UserRepository;
-import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.RandomUtil;
 import dev.matswuuu.beeswarm.utils.UserUtil;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.scheduler.SchedulerService;
 import dev.matswuuu.sprukkit.library.util.I18n;
+import dev.matswuuu.sprukkit.library.util.PlayerUtil;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
+import net.minecraft.server.v1_12_R1.EntityLiving;
+import net.minecraft.server.v1_12_R1.MathHelper;
 import org.bukkit.Bukkit;
+import org.bukkit.craftbukkit.v1_12_R1.entity.CraftEntity;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageEvent;
@@ -54,7 +57,7 @@ public class RogueViciousBeeManager implements Listener {
     public void onDay(DayTimeChangeEvent event) {
         if (!event.isDay()) return;
         if (mob != null)
-            I18n.broadcastTranslatableMessage("beeswarm.rogueviciousbee.left");
+            new EventMobDieEvent<>(mob, I18n.of("beeswarm.rogueviciousbee.left")).callEvent();
         clear();
     }
 
@@ -68,6 +71,8 @@ public class RogueViciousBeeManager implements Listener {
 
         tokenService.removeToken(spike);
         spike = new SmallSpike(field, location);
+        System.out.println(field.getName());
+        System.out.println(location);
 
         new TokenSpawnEvent<>(spike).callEvent();
     }
@@ -76,9 +81,19 @@ public class RogueViciousBeeManager implements Listener {
     @SuppressWarnings("deprecation")
     public void onUserIntersectSpike(UserCollectTokenEvent<Spike> event) {
         event.setCancelled(true);
-        if (event.getToken().isAlive()) {
-            new EntityDamageEvent(event.getPlayer(), EntityDamageEvent.DamageCause.CUSTOM, 20).callEvent();
-        }
+        if (!event.getToken().isAlive()) return;
+
+        var tokenEntity = ((CraftEntity) event.getToken().getEntity()).getHandle();
+        var player = event.getPlayer();
+        var yaw = player.getLocation().getYaw();
+        PlayerUtil.getEntity(player).moveTo(
+                tokenEntity,
+                0,
+                MathHelper.sin(yaw * 0.017453292F),
+                -MathHelper.cos(yaw * 0.017453292F)
+        );
+
+        new EntityDamageEvent(player, EntityDamageEvent.DamageCause.CUSTOM, 20).callEvent();
     }
 
     @GenericEventHandler
@@ -87,6 +102,10 @@ public class RogueViciousBeeManager implements Listener {
         var maxHealth = eventMobManager.countMobHealth(field,
                 rogueViciousBeeConfiguration.getBasicHealth());
         mob = RogueViciousBee.builder()
+                .name("rogueviciousbee")
+                .level(field.getBeesRequired() / 3 + 1)
+                .width(0.5F)
+                .height(0.5F)
                 .maxHealth(maxHealth)
                 .field(field)
                 .spawnArea(field.getBoundingBox())
@@ -96,11 +115,10 @@ public class RogueViciousBeeManager implements Listener {
         if (spikeSpawnerTask != null) spikeSpawnerTask.cancel();
         spikeSpawnerTask = schedulerService.runTaskTimer(runnable, 0, 20);
 
-        I18n.broadcastTranslatableMessage("beeswarm.rogueviciousbee.found",
+        var spawnLocation = field.getBoundingBox().getMid().add(0, 2, 0);
+        var spawnMessage = I18n.of("beeswarm.rogueviciousbee.found",
                 event.getPlayer().getName(), field.getLocalizedName());
-
-        var spawnLocation = field.getBoundingBox().getMid().add(0, 3, 0);
-        new EnemyMobSpawnEvent<>(mob, spawnLocation).callEvent(); // todo: interface event
+        new EventMobSpawnEvent<>(mob, spawnLocation, spawnMessage).callEvent();
     }
 
     @EventHandler
@@ -133,8 +151,11 @@ public class RogueViciousBeeManager implements Listener {
     }
 
     private void clear() {
-        spikeSpawnerTask.cancel();
         mob = null;
+        if (spikeSpawnerTask != null) {
+            spikeSpawnerTask.cancel();
+            spikeSpawnerTask = null;
+        }
         if (spike != null) {
             tokenService.removeToken(spike);
             spike = null;

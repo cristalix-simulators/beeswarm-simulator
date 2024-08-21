@@ -26,9 +26,9 @@ public class RogueViciousBeeManager implements Manager {
 
     Cache<UUID, SpikeCircle> circles = CacheBuilder.newBuilder()
             .expireAfterWrite(4, TimeUnit.SECONDS)
-            .removalListener((RemovalListener<UUID, SpikeCircle>) notification -> {
-                WorldContext.remove(notification.getValue());
-            })
+            .removalListener((RemovalListener<UUID, SpikeCircle>) notification ->
+                    WorldContext.remove(notification.getValue())
+            )
             .build();
     WorldManager worldManager;
 
@@ -54,8 +54,9 @@ public class RogueViciousBeeManager implements Manager {
 
         while (data.isReadable()) {
             val entity = Enginex.getWorld().getEntity(data.readInt());
-            val circle = new SpikeCircle(entity);
+            if (entity == null) continue;
 
+            val circle = new SpikeCircle(entity);
             if (worldManager.getWorldName().equals(world)) WorldContext.add(circle);
             circles.put(entity.getUniqueID(), circle);
         }

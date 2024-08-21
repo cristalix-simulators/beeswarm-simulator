@@ -7,7 +7,6 @@ import dev.matswuuu.beeswarm.event.user.mob.enemy.UserDefeatEnemyMobEvent;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerCreateEvent;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerInitializeEvent;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerQuitEvent;
@@ -20,29 +19,18 @@ import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
-import net.minecraft.server.v1_12_R1.Entity;
-import net.minecraft.server.v1_12_R1.EntityLiving;
 import net.minecraft.server.v1_12_R1.PacketPlayOutEntityDestroy;
 import net.minecraft.server.v1_12_R1.PacketPlayOutSpawnEntityLiving;
 import org.bukkit.Bukkit;
-import org.bukkit.Location;
-import org.bukkit.Material;
-import org.bukkit.craftbukkit.v1_12_R1.CraftWorld;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.bukkit.event.entity.CreatureSpawnEvent;
-import org.bukkit.event.player.PlayerJoinEvent;
-import org.bukkit.inventory.ItemStack;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
-import ru.cristalix.wada.Wada;
-import ru.cristalix.wada.module.healthdisplay.IHealthDisplayModule;
+import ru.cristalix.wada.util.ModTransfer;
 
+import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collection;
-import java.util.List;
 import java.util.Map;
 
 @Component
@@ -79,26 +67,29 @@ public class EnemyMobManager implements Listener {
             if (packet.c != -1) return;
 
             // set entity type id so the client could recognize it
-            user.getMobs().stream()
+            packet.c = user.getMobs().stream()
                     .filter(mob -> mob.getUuid().equals(packet.b))
+                    .map(EnemyMob::getEntityTypeId)
                     .findFirst()
-                    .ifPresent(mob -> packet.c = mob.getEntityTypeId());
+                    .orElse((int) EntityType.ARMOR_STAND.typeId);
         });
     }
 
     @GenericEventHandler
     public void onGamePlayerQuit(GamePlayerQuitEvent<User> event) {
         var user = event.getGamePlayer();
-        for (var mob : user.getTargetMobs())
-            mob.getEntity().die();
+        for (var mob : new ArrayList<>(user.getTargetMobs()))
+            new EnemyMobDieEvent<>(user, mob).callEvent();
     }
 
     @GenericEventHandler
     public void onEnemyMobDie(EnemyMobDieEvent<?> event) {
         var user = event.getGamePlayer();
         var mob = event.getMob();
+
         user.getTargetMobs().remove(mob);
         mob.getEntity().die();
+        ModTransferManager.get().send("bss:remove-enemy-mob", user, mob.getUuid());
     }
 
     @GenericEventHandler

@@ -4,7 +4,6 @@ import dev.matswuuu.beeswarm.screen.badge.Badge;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.context.ByteBufReadContext;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.handler.ByteBufReader;
-import lombok.val;
 
 public class BadgeReader implements ByteBufReader<Badge> {
 

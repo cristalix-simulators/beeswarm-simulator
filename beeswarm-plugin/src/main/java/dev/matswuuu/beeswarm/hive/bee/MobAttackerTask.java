@@ -1,13 +1,13 @@
 package dev.matswuuu.beeswarm.hive.bee;
 
 import dev.matswuuu.beeswarm.event.user.mob.UserAttackEnemyMobEvent;
-import dev.matswuuu.beeswarm.event.user.mob.enemy.EnemyMobDieEvent;
 import dev.matswuuu.beeswarm.event.user.mob.enemy.event.EventMobDefeatedEvent;
 import dev.matswuuu.beeswarm.event.user.mob.enemy.UserDefeatEnemyMobEvent;
 import dev.matswuuu.beeswarm.mob.enemymob.area.event.EventMob;
 import dev.matswuuu.beeswarm.user.UserService;
 import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
 import dev.matswuuu.sprukkit.library.scheduler.Scheduler;
 import lombok.AccessLevel;
@@ -50,9 +50,8 @@ public class MobAttackerTask implements Runnable {
             }
             var totalDamage = (int) userService.multiplyCritical(user, total);
 
-            if (totalDamage == 0) {
-                // todo: send miss message
-            }
+            if (totalDamage == 0)
+                ModTransferManager.get().send("bss:miss", user, target.getEntity().id);
 
             var health = target.getHealth() - totalDamage;
             target.setHealth(health);

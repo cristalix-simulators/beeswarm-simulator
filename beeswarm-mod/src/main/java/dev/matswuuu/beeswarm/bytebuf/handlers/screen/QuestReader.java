@@ -7,7 +7,6 @@ import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.context.ByteBufReadContext;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.handler.ByteBufReader;
 import lombok.val;
 
-import java.sql.Array;
 import java.util.ArrayList;
 
 public class QuestReader implements ByteBufReader<Quest> {

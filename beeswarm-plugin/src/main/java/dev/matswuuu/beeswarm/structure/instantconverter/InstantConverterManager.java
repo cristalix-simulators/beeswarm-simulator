@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.structure.instantconverter;
 
 import dev.matswuuu.beeswarm.event.user.structure.UserPressStructureEvent;
 import dev.matswuuu.beeswarm.item.ItemName;
-import dev.matswuuu.beeswarm.structure.StructureService;
+import dev.matswuuu.beeswarm.structure.StructureManager;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.user.data.User;
@@ -24,7 +24,7 @@ import org.springframework.stereotype.Component;
 public class InstantConverterManager implements Listener {
 
     GameWorldService gameWorldService;
-    StructureService structureService;
+    StructureManager structureManager;
     UserRepository userRepository;
 
     @PostConstruct
@@ -34,7 +34,7 @@ public class InstantConverterManager implements Listener {
         for (var e : gameWorldService.getAllPoints("converter").entrySet()) {
             var v3 = e.getKey().getV3();
             var location = new Location(e.getValue().getWorld(), v3.getX(), v3.getY(), v3.getZ());
-            structureService.createStructure(new InstantConverter(id++, location));
+            structureManager.createStructure(new InstantConverter(id++, location));
         }
     }
 

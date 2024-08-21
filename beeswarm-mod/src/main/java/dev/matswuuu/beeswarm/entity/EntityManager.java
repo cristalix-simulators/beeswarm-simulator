@@ -57,10 +57,6 @@ public class EntityManager implements Manager {
         eventManager.registerEventHandler(EntityDieEvent.class, event ->
                 removeEntity(event.getEntity()));
 
-        Enginex.registerEvent(EntityDespawn.class, event -> {
-            val entity = entityMap.get(event.getEntity().getUniqueID());
-            if (entity != null) new EntityDieEvent<>(entity).call();
-        });
         Enginex.registerEvent(EntityRender.class, event -> {
             val entity = entityMap.get(event.getEntity().getUniqueID());
             if (entity == null) return;

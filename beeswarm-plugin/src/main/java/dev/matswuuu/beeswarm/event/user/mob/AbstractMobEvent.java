@@ -10,7 +10,7 @@ import lombok.experimental.FieldDefaults;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
-public abstract class AbstractMobEvent<T extends AbstractMob> extends GamePlayerEvent<User> {
+public abstract class AbstractMobEvent<T extends AbstractMob<?>> extends GamePlayerEvent<User> {
 
     @GenericField
     T mob;

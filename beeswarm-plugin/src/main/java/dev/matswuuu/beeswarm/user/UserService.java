@@ -99,13 +99,15 @@ public class UserService {
         var pollen = (collected + fb.getValue()) * stats.get(Stats.POLLEN) * stats.get(colorPollen) * fieldBoost;
         var userPollen = user.getPollen();
         var userCapacity = user.getCapacity();
-        if (userPollen + pollen > userCapacity) {
+        if (fb.getFieldColor() != Field.FieldColor.INFINITIVE && userPollen + pollen > userCapacity) {
             user.setPollen(userCapacity);
             MessageUtil.sendMessage(user, "beeswarm.field.backpackisfull");
             return;
         }
 
-        new UserCollectPollenEvent(user, fb, pollen).callEvent();
+        var event = new UserCollectPollenEvent(user, fb, field, pollen);
+        event.callEvent();
+        if (event.isCancelled()) return;
 
         var fieldName = field.getName();
         new UserCompleteTaskEvent(user, fieldRequirementColorPollen, fieldName, pollen).callEvent();
@@ -113,7 +115,7 @@ public class UserService {
         new UserCompleteTaskEvent(user, QuestRequirement.COLLECT_ANY_POLLEN, pollen).callEvent();
         new UserCompleteTaskEvent(user, requirementColorPollen, pollen).callEvent();
 
-        if (fb.getFieldColor() == Field.FieldColor.INFINITY) {
+        if (fb.getFieldColor() == Field.FieldColor.INFINITIVE) {
             userRepository.changeHoneyAmount(user, pollen);
             return;
         }

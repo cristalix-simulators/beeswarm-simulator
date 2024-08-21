@@ -8,7 +8,7 @@ mob:
       damage: 10
       speed: 0.3
       width: 0.6
-      height: 0.6
+      height: 2.3
       respawnCooldown: 600
       honeyReward: 75
       battlePointsReward: 1
@@ -50,7 +50,7 @@ mob:
       damage: 10
       speed: 0.3
       width: 0.6
-      height: 0.6
+      height: 2.3
       respawnCooldown: 600
       honeyReward: 75
       battlePointsReward: 1
@@ -91,7 +91,7 @@ mob:
       damage: 10
       speed: 0.3
       width: 0.6
-      height: 0.6
+      height: 2.3
       respawnCooldown: 600
       honeyReward: 75
       battlePointsReward: 1
@@ -134,7 +134,7 @@ mob:
       damage: 10
       speed: 0.3
       width: 0.6
-      height: 0.6
+      height: 2.3
       respawnCooldown: 600
       honeyReward: 75
       battlePointsReward: 1
@@ -176,7 +176,7 @@ mob:
       damage: 10
       speed: 0.3
       width: 0.6
-      height: 0.6
+      height: 2.3
       respawnCooldown: 600
       honeyReward: 75
       battlePointsReward: 1
@@ -218,7 +218,7 @@ mob:
       damage: 10
       speed: 0.3
       width: 0.6
-      height: 0.6
+      height: 2.3
       respawnCooldown: 600
       honeyReward: 75
       battlePointsReward: 1
@@ -260,7 +260,7 @@ mob:
       damage: 10
       speed: 0.3
       width: 0.6
-      height: 0.6
+      height: 2.3
       respawnCooldown: 600
       honeyReward: 75
       battlePointsReward: 1
@@ -302,7 +302,7 @@ mob:
       damage: 10
       speed: 0.3
       width: 0.6
-      height: 0.6
+      height: 2.3
       respawnCooldown: 600
       honeyReward: 75
       battlePointsReward: 1
@@ -344,7 +344,7 @@ mob:
       damage: 10
       speed: 0.3
       width: 0.6
-      height: 0.6
+      height: 2.3
       respawnCooldown: 600
       honeyReward: 75
       battlePointsReward: 1
@@ -384,10 +384,10 @@ mob:
       entityTypeId: 52
       level: 4
       maxHealth: 60
-      damage: 5
+      damage: 20
       speed: 0.3
       width: 0.6
-      height: 0.6
+      height: 2.8
       respawnCooldown: 600
       honeyReward: 75
       battlePointsReward: 1
@@ -445,7 +445,7 @@ mob:
       damage: 20
       speed: 0.3
       width: 0.6
-      height: 0.6
+      height: 2.3
       respawnCooldown: 1200
       honeyReward: 250
       battlePointsReward: 5
@@ -491,7 +491,7 @@ mob:
       damage: 20
       speed: 0.3
       width: 0.6
-      height: 0.6
+      height: 2.3
       respawnCooldown: 1200
       honeyReward: 250
       battlePointsReward: 5
@@ -537,7 +537,7 @@ mob:
       damage: 20
       speed: 0.3
       width: 0.6
-      height: 0.6
+      height: 2.3
       respawnCooldown: 1200
       honeyReward: 250
       battlePointsReward: 5
@@ -584,7 +584,7 @@ mob:
       damage: 35
       speed: 0.3
       width: 0.6
-      height: 0.6
+      height: 5
       respawnCooldown: 1200
       honeyReward: 5000
       battlePointsReward: 25
@@ -642,7 +642,7 @@ mob:
       damage: 25
       speed: 0.3
       width: 0.6
-      height: 0.6
+      height: 2.3
       respawnCooldown: 1200
       honeyReward: 1000
       battlePointsReward: 5
@@ -688,7 +688,7 @@ mob:
       damage: 25
       speed: 0.3
       width: 0.6
-      height: 0.6
+      height: 2.3
       respawnCooldown: 1200
       honeyReward: 1000
       battlePointsReward: 5

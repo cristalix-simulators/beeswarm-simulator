@@ -5,6 +5,8 @@ import lombok.*;
 import lombok.experimental.Accessors;
 import lombok.experimental.FieldDefaults;
 import ru.cristalix.enginex.element.CarvedRectangle;
+import ru.cristalix.enginex.event.tick.PostRenderEvent;
+import ru.cristalix.enginex.event.tick.PreRenderEvent;
 import ru.cristalix.enginex.renderer.CarvedRectangleRender;
 import ru.cristalix.enginex.renderer.SimpleDrawer;
 import ru.cristalix.enginex.util.color.Color;
@@ -38,16 +40,16 @@ public class OutlinedTemporalCarved extends CarvedRectangle {
         return progress >= 1;
     }
 
-    public OutlinedTemporalCarved setTime(long start, long end) {
+    public void setTime(long start, long end) {
         this.start = start;
         this.end = end;
         this.progress = 0;
-        return this;
     }
 
     @Override
     public void render(double partialTicks, double mouseX, double mouseY) {
         super.render(partialTicks, mouseX, mouseY);
+        if (progress == 1) return;
 
         val size2 = size.subtract(4, 4, 4);
 
@@ -73,7 +75,7 @@ public class OutlinedTemporalCarved extends CarvedRectangle {
 
         val current = System.currentTimeMillis();
         val dif1 = end - start;
-        val dif2 = end - current;
+        val dif2 = end - (double) current;
         val needProgress = Math.min(Math.max(dif2 / dif1, 0), 1);
         progress = MathUtil.lerp(progress, needProgress, 0.45 * partialTicks);
     }

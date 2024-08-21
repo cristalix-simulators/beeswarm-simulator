@@ -4,7 +4,6 @@ import dev.matswuuu.beeswarm.event.user.invoice.UserDonateEvent;
 import dev.matswuuu.beeswarm.hive.bee.Bee;
 import dev.matswuuu.beeswarm.hive.bee.BeeService;
 import dev.matswuuu.beeswarm.hive.bee.BeeType;
-import dev.matswuuu.beeswarm.item.ItemName;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.MessageUtil;

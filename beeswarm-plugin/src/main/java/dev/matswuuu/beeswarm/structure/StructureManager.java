@@ -19,7 +19,7 @@ import ru.cristalix.wada.Wada;
 @Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class StructureService {
+public class StructureManager {
 
     Wada wada;
 

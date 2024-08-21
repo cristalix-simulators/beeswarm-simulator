@@ -3,7 +3,6 @@ package dev.matswuuu.beeswarm.invoice;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
-import lombok.Value;
 import lombok.experimental.FieldDefaults;
 
 import java.util.List;

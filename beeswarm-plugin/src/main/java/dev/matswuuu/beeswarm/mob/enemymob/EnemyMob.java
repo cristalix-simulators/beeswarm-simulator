@@ -6,18 +6,13 @@ import dev.matswuuu.beeswarm.mob.enemymob.reward.ItemReward;
 import dev.matswuuu.beeswarm.mob.enemymob.deserializer.ProbabilityItemMapDeserializer;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.beeswarm.utils.probability.ProbabilityMap;
-import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.experimental.SuperBuilder;
-import net.minecraft.server.v1_12_R1.EntityLiving;
 import org.bukkit.Location;
 import org.bukkit.craftbukkit.v1_12_R1.CraftWorld;
-import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
-import org.bukkit.entity.LivingEntity;
-import org.bukkit.entity.Zombie;
 import org.bukkit.event.entity.CreatureSpawnEvent;
 import org.bukkit.inventory.ItemStack;
 
@@ -78,7 +73,7 @@ public abstract class EnemyMob extends AbstractMob<EntityEnemyMob> {
     }
 
     public static abstract class EnemyMobBuilder<C extends EnemyMob, B extends EnemyMobBuilder<C, B>>
-            extends AbstractMobBuilder<C, B> {
+            extends AbstractMobBuilder<EntityEnemyMob, C, B>  {
 
         public B level(int level) {
             if (maxHealth > 0 && level > 1) {

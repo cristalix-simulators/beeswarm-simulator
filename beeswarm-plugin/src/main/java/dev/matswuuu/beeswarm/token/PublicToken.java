@@ -3,17 +3,8 @@ package dev.matswuuu.beeswarm.token;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
-import net.minecraft.server.v1_12_R1.EntityArmorStand;
-import net.minecraft.server.v1_12_R1.EnumItemSlot;
-import org.bukkit.Bukkit;
 import org.bukkit.Location;
-import org.bukkit.craftbukkit.v1_12_R1.CraftServer;
-import org.bukkit.craftbukkit.v1_12_R1.CraftWorld;
-import org.bukkit.craftbukkit.v1_12_R1.entity.CraftArmorStand;
-import org.bukkit.craftbukkit.v1_12_R1.inventory.CraftItemStack;
 import org.bukkit.entity.ArmorStand;
-import org.bukkit.entity.EntityType;
-import org.bukkit.event.entity.CreatureSpawnEvent;
 
 import java.util.concurrent.TimeUnit;
 
@@ -45,6 +36,7 @@ public abstract class PublicToken extends AbstractToken {
     }
 
     public void remove() {
+        entity.teleport(new Location(entity.getWorld(), 0, 0, 0));
         entity.remove();
     }
 

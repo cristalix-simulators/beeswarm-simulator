@@ -6,14 +6,10 @@ import dev.matswuuu.sprukkit.library.util.boundingbox.BoundingBox;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
-import lombok.experimental.SuperBuilder;
 import net.minecraft.server.v1_12_R1.*;
 import org.bukkit.Location;
-import org.bukkit.World;
-import org.bukkit.craftbukkit.v1_12_R1.entity.CraftItem;
 import org.bukkit.craftbukkit.v1_12_R1.inventory.CraftItemStack;
 
-@SuperBuilder
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class EntityEventMob extends EntityEnemyMob {
@@ -26,7 +22,7 @@ public class EntityEventMob extends EntityEnemyMob {
         this.area = area;
 
         setSlot(EnumItemSlot.HEAD, CraftItemStack.asNMSCopy(enemyMob.getTexture()));
-        goalSelector.a(5, new PathfinderGoalEventMob(this));
+//        goalSelector.a(5, new PathfinderGoalEventMob(this));
     }
 
     @Override

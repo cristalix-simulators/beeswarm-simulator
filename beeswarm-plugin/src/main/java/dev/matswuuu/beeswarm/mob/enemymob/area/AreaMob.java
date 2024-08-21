@@ -6,7 +6,6 @@ import dev.matswuuu.beeswarm.mob.enemymob.deserializer.BoundingBoxDeserializer;
 import dev.matswuuu.sprukkit.library.util.boundingbox.BoundingBox;
 import lombok.AccessLevel;
 import lombok.Getter;
-import lombok.ToString;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.SuperBuilder;
 import lombok.extern.jackson.Jacksonized;

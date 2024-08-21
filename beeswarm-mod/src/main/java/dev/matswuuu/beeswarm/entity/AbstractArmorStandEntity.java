@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.entity;
 
-import dev.matswuuu.beeswarm.entity.mob.enemy.EnemyMob;
 import dev.xdark.clientapi.entity.EntityArmorStand;
 import dev.xdark.clientapi.entity.EntityProvider;
 import dev.xdark.clientapi.inventory.EntityEquipmentSlot;
@@ -11,7 +10,7 @@ import lombok.experimental.SuperBuilder;
 public abstract class AbstractArmorStandEntity<T extends AbstractArmorStandEntity<T>> extends AbstractEntity<T, EntityArmorStand> {
 
     @Override
-    protected int getRenderEntityId() {
+    protected int getEntityId() {
         return EntityProvider.ARMOR_STAND;
     }
 
@@ -30,7 +29,6 @@ public abstract class AbstractArmorStandEntity<T extends AbstractArmorStandEntit
     public void create() {
         super.create();
         entity.setSmall(true);
-        entity.setMarker(true);
         rescale();
     }
 

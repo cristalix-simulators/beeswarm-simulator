@@ -41,6 +41,10 @@ public class EntityUtil {
         return new Location(getEntityV3(entity));
     }
 
+    public Location getEntityLocation(String world, Entity entity) {
+        return new Location(world, getEntityV3(entity));
+    }
+
     public Location getPlayerLocation() {
         return getEntityLocation(Enginex.getPlayer());
     }

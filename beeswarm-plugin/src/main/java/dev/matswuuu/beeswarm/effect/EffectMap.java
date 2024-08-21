@@ -1,8 +1,7 @@
 package dev.matswuuu.beeswarm.effect;
 
 import dev.matswuuu.beeswarm.effect.container.EffectContainer;
-import lombok.AccessLevel;
-import lombok.Setter;
+import lombok.*;
 import lombok.experimental.FieldDefaults;
 import org.jetbrains.annotations.NotNull;
 

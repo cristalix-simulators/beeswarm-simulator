@@ -33,7 +33,7 @@ public class PlayerUseGlitterListener implements Listener {
             return;
         }
 
-        if (field.getFieldColor() == Field.FieldColor.INFINITY) {
+        if (field.getFieldColor() == Field.FieldColor.INFINITIVE) {
             MessageUtil.sendMessage(user, "beeswarm.field.notification1");
             event.setAmount(0);
             return;

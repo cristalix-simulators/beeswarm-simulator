@@ -17,11 +17,18 @@ public class FieldEffectContainer extends StackableEffectContainer {
     Map<Stats, Double> fieldBuffs;
     String field;
 
-    // do not remove "texture" for correct deserialization
     @PersistenceCreator
-    public FieldEffectContainer(String effectId, String texture, Map<Stats, Double> buffs, double duration,
-                                int maxAmount, Map<Stats, Double> fieldBuffs, String field) {
-        super(effectId, field + "_field", buffs, duration, maxAmount);
+    public FieldEffectContainer(String effectId,
+                                String texture, // do not remove "texture" for correct deserialization
+                                Map<Stats, Double> buffs,
+                                double duration,
+                                long start,
+                                long end,
+                                int maxAmount,
+                                int amount,
+                                Map<Stats, Double> fieldBuffs,
+                                String field) {
+        super(effectId, field + "_field", buffs, duration, start, end, maxAmount, amount);
         this.fieldBuffs = fieldBuffs;
         this.field = field;
     }

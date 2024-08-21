@@ -1,15 +1,10 @@
 package dev.matswuuu.beeswarm.element;
 
-import dev.xdark.clientapi.opengl.GlStateManager;
 import lombok.*;
 import lombok.experimental.Accessors;
 import lombok.experimental.FieldDefaults;
 import ru.cristalix.enginex.element.AbstractCarvedRectangle;
-import ru.cristalix.enginex.element.CarvedRectangle;
 import ru.cristalix.enginex.element.Mask;
-import ru.cristalix.enginex.event.tick.PostRenderEvent;
-import ru.cristalix.enginex.renderer.CarvedRectangleRender;
-import ru.cristalix.enginex.renderer.SimpleDrawer;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Color;
 import ru.cristalix.enginex.util.color.Palette;

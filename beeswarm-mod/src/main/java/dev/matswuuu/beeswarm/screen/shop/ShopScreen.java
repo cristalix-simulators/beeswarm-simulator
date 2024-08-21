@@ -9,7 +9,6 @@ import lombok.val;
 import org.lwjgl.input.Keyboard;
 import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.element.*;
-import ru.cristalix.enginex.event.input.KeyPressEvent;
 import ru.cristalix.enginex.event.input.MouseWheelEvent;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Palette;
@@ -17,8 +16,6 @@ import ru.cristalix.enginex.util.math.V3;
 
 import java.util.HashMap;
 import java.util.List;
-
-import static dev.matswuuu.beeswarm.screen.shop.ShopManager.LOCALIZED_NAME_TEMPLATE;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @SuppressWarnings({"rawtypes", "unchecked"})

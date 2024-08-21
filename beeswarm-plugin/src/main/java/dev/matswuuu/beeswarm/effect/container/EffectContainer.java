@@ -26,12 +26,18 @@ public class EffectContainer {
     long end;
 
     @PersistenceCreator
-    public EffectContainer(String effectId, String texture,
-                           Map<Stats, Double> buffs, double duration) {
+    public EffectContainer(String effectId,
+                           String texture,
+                           Map<Stats, Double> buffs,
+                           double duration,
+                           long start,
+                           long end) {
         this.effectId = effectId;
         this.texture = texture;
         this.buffs = buffs; // lombok builder moment
         this.duration = duration;
+        this.start = start;
+        this.end = end;
     }
 
     public void resetTime() {

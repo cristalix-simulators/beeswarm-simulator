@@ -28,7 +28,7 @@ public class UserEffectListener implements Listener {
         var userEffects = user.getEffects();
         userEffects.entrySet().removeIf(e -> e.getValue().isEnded());
         for (var effect : userEffects.values())
-            new UserEffectStartEvent<>(user, effect).callEvent();
+            new UserEffectStartEvent<>(user, effect).setGamePlayerInitialize(true).callEvent();
     }
 
     @GenericEventHandler
@@ -61,6 +61,8 @@ public class UserEffectListener implements Listener {
 
     @GenericEventHandler
     public void onUserStackableEffectStart(UserEffectStartEvent<StackableEffectContainer> event) {
+        if (event.isGamePlayerInitialize()) return;
+
         var user = event.getGamePlayer();
         var userEffects = user.getEffects();
         var effect = event.getEffect();
@@ -69,8 +71,10 @@ public class UserEffectListener implements Listener {
         if (userEffects.containsKey(effectId)) {
             var texture = effect.getTexture();
             for (var v : userEffects.get(effectId))
-                if (v.getTexture().equals(texture) && !(v instanceof FieldEffectContainer))
+                if (v.getTexture().equals(texture) && !(v instanceof FieldEffectContainer)) {
                     updateStackableEffect((StackableEffectContainer) v);
+                    return;
+                }
         } else {
             updateStackableEffect(effect);
         }

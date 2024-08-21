@@ -25,7 +25,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.util.EnumSet;
-import java.util.HashMap;
 import java.util.Set;
 
 @Component
@@ -113,14 +112,14 @@ public class PlayerEventListener implements Listener {
         if (!(event.getEntity() instanceof Player player)) return;
 
         var cause = event.getCause();
-        if (!enabledDamageCauses.contains(cause)) {
-            event.setCancelled(true);
-            return;
-        }
-
         if (cause == EntityDamageEvent.DamageCause.VOID) {
             event.setCancelled(true);
             beeSwarmWorldService.teleportToSpawn(player, "start");
+            return;
+        }
+
+        if (!enabledDamageCauses.contains(cause)) {
+            event.setCancelled(true);
             return;
         }
 
@@ -131,6 +130,8 @@ public class PlayerEventListener implements Listener {
             var maxHealth = player.getAttribute(Attribute.GENERIC_MAX_HEALTH).getValue();
             player.setHealth(maxHealth);
             beeSwarmWorldService.teleportToSpawn(player, "start");
+        } else if (cause == EntityDamageEvent.DamageCause.CUSTOM) {
+            player.setHealth(player.getHealth() - event.getFinalDamage());
         }
     }
 

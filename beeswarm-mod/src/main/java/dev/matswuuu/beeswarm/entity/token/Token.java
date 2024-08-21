@@ -30,7 +30,7 @@ public class Token extends AbstractEntity<Token, EntityItem> implements Moving, 
     boolean intersected;
 
     @Override
-    protected int getRenderEntityId() {
+    protected int getEntityId() {
         return EntityProvider.ITEM;
     }
 

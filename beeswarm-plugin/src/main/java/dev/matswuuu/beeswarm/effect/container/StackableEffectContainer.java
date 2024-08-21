@@ -23,11 +23,17 @@ public class StackableEffectContainer extends EffectContainer {
     int amount = 1;
 
     @PersistenceCreator
-    public StackableEffectContainer(String effectId, String texture,
-                                    Map<Stats, Double> buffs, double duration,
-                                    int maxAmount) {
-        super(effectId, texture, buffs, duration);
+    public StackableEffectContainer(String effectId,
+                                    String texture,
+                                    Map<Stats, Double> buffs,
+                                    double duration,
+                                    long start,
+                                    long end,
+                                    int maxAmount,
+                                    int amount) {
+        super(effectId, texture, buffs, duration, start, end);
         this.maxAmount = maxAmount;
+        this.amount = amount;
     }
 
 }

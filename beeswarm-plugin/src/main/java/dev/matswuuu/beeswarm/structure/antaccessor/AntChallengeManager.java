@@ -10,7 +10,6 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import org.apache.logging.log4j.core.appender.rolling.action.IfAny;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -35,24 +34,27 @@ public class AntChallengeManager implements Listener {
     public void onUserCollectPollen(UserCollectPollenEvent event) {
         var user = event.getGamePlayer();
         var uuid = user.getId();
-        var container = active.get(uuid);
-        if (container == null) return;
+        var data = active.get(uuid);
+        if (data == null) {
+            event.setCancelled(event.getField().equals(antChallengeConfiguration.getAntField()));
+            return;
+        }
 
         var pollen = event.getPollen();
-        var collected = container.getCollected();
-        var required = container.getRequired();
+        var collected = data.getCollected();
+        var required = data.getRequired();
 
         if (collected + pollen >= required) {
-            var newRound = container.getRound() + 1;
+            var newRound = data.getRound() + 1;
             var newRequired = required + 2_000;
 
-            container.setRound(newRound);
-            container.setRequired(newRequired);
-            container.setCollected(0);
+            data.setRound(newRound);
+            data.setRequired(newRequired);
+            data.setCollected(0);
 
             startNewRound(user);
         } else {
-            container.setCollected((long) (collected + pollen));
+            data.setCollected((long) (collected + pollen));
         }
     }
 
@@ -84,7 +86,7 @@ public class AntChallengeManager implements Listener {
         beeSwarmWorldService.teleportToSpawn(user, "start");
 
         var score = container.getScore();
-        var amulet = rewards.floorEntry(score).getValue();
+//        var amulet = rewards.floorEntry(score).getValue();
 
 //        amuletManager.createAmulet(amulet, user);
     }

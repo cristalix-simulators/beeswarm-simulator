@@ -2,7 +2,6 @@ package dev.matswuuu.beeswarm.field.sprout.listener;
 
 import dev.matswuuu.beeswarm.event.user.field.sprout.UserSproutSpawnEvent;
 import dev.matswuuu.beeswarm.field.Field;
-import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.field.sprout.Sprout;
 import dev.matswuuu.beeswarm.utils.BlockUtil;
 import dev.matswuuu.sprukkit.library.game.world.GameWorldService;

@@ -1,10 +1,8 @@
 package dev.matswuuu.beeswarm.invoice;
 
-import lombok.Value;
 import ru.cristalix.core.invoice.Invoice;
 import ru.cristalix.core.invoice.TransactionCategory;
 
-import java.util.Map;
 import java.util.TreeMap;
 
 public record InvoiceElement(String name,

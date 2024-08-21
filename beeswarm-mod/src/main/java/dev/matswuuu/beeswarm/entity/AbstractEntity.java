@@ -36,7 +36,7 @@ public abstract class AbstractEntity<T extends AbstractEntity<T, E>, E extends E
     @Setter(AccessLevel.NONE)
     boolean alive;
 
-    protected abstract int getRenderEntityId();
+    protected abstract int getEntityId();
 
     public abstract ItemStack getTexture();
 
@@ -46,7 +46,7 @@ public abstract class AbstractEntity<T extends AbstractEntity<T, E>, E extends E
     public void create() {
         val entityProvider = Enginex.getClientApi().entityProvider();
         val world = Enginex.getWorld();
-        entity = (E) entityProvider.newEntity(getRenderEntityId(), world);
+        entity = (E) entityProvider.newEntity(getEntityId(), world);
         entity.setNoGravity(false);
         entity.setUniqueId(uuid);
         entity.setEntityId((int) (-Math.random() * 100_000));
@@ -96,6 +96,7 @@ public abstract class AbstractEntity<T extends AbstractEntity<T, E>, E extends E
     }
 
     public void remove() {
+        entity.teleport(0, 0, 0);
         Enginex.getWorld().removeEntity(entity);
         alive = false;
     }

@@ -3,7 +3,6 @@ package dev.matswuuu.beeswarm.field.sprout;
 import com.google.gson.JsonObject;
 import com.google.gson.reflect.TypeToken;
 import dev.matswuuu.beeswarm.field.Field;
-import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.library.util.boundingbox.AxisAlignedBB;
 import dev.matswuuu.sprukkit.library.util.boundingbox.BoundingBox;

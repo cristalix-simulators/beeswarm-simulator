@@ -11,7 +11,6 @@ import dev.matswuuu.beeswarm.hive.slot.HiveSlotManager;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
-import dev.xdark.clientapi.block.state.BlockState;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
@@ -45,7 +44,8 @@ public class BeeManager implements Manager {
 
             val bee = (Bee) entity;
             bee.setGatheringBlock(null);
-            bee.setLocation(EntityUtil.getPlayerLocation());
+            targetMobs.clear();
+            tokens.clear();
         });
         eventManager.registerEventHandler(EntityDieEvent.class, event -> {
             val entity = event.getEntity();
@@ -215,7 +215,6 @@ public class BeeManager implements Manager {
         val radians = Math.toRadians(yaw);
         val x = -Math.sin(radians);
         val z = Math.cos(radians);
-
         return new V3(x, 0, z).multiply(m);
     }
 
@@ -240,8 +239,9 @@ public class BeeManager implements Manager {
 
             if (yaw >= 360 * 2) bee.setMovingToPlayer(true);
             else entity.setYaw(yaw + 20);
-        } else
+        } else {
             bee.moveTo(slotLocation);
+        }
     }
 
 }

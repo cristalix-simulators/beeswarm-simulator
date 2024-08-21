@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.structure.blender;
 import dev.matswuuu.beeswarm.event.user.structure.UserPressStructureEvent;
 import dev.matswuuu.beeswarm.item.ItemService;
 import dev.matswuuu.beeswarm.item.craftable.CraftableItem;
-import dev.matswuuu.beeswarm.structure.StructureService;
+import dev.matswuuu.beeswarm.structure.StructureManager;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
@@ -12,6 +12,7 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
+import org.bukkit.event.Listener;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -20,11 +21,11 @@ import java.util.List;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class BlenderManager {
+public class BlenderManager implements Listener {
 
     GameWorldService gameWorldService;
     UserRepository userRepository;
-    StructureService structureService;
+    StructureManager structureManager;
     ItemService itemService;
 
     @NonFinal
@@ -33,7 +34,7 @@ public class BlenderManager {
     @PostConstruct
     public void init() {
         var location = gameWorldService.getUniquePointLocation("blender");
-        structureService.createStructure(new Blender(location));
+        structureManager.createStructure(new Blender(location));
 
 //        craftableItems = itemService.getItems(CraftableItem.class);
 

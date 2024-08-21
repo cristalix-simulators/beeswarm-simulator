@@ -24,11 +24,13 @@ public class PathfinderGoalEventMob extends PathfinderGoal {
 
     @Override
     public boolean a() {
-        if (!area.contains(new Location(bukkitWorld, entity.locX, entity.locY, entity.locZ))) {
-            var randomLocation = RandomUtil.getRandomElement(area.getBlocks());
-            entity.getNavigation().a(
-                    randomLocation.getX(), randomLocation.getY(), randomLocation.getZ());
-        }
+//        if (!area.contains(new Location(bukkitWorld, entity.locX, entity.locY, entity.locZ))) {
+//            var randomLocation = RandomUtil.getRandomElement(area.getBlocks());
+//            entity.getNavigation().a(
+//                    randomLocation.getX(), randomLocation.getY(), randomLocation.getZ());
+//        }
+
+        System.out.println(entity.getX() + " " + entity.getY() + " " + entity.getZ());
 
         return true;
     }

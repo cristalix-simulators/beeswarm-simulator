@@ -9,6 +9,7 @@ import dev.matswuuu.beeswarm.entity.EntityManager;
 import dev.matswuuu.beeswarm.entity.amulet.AmuletManager;
 import dev.matswuuu.beeswarm.entity.mob.enemy.EnemyMobManager;
 import dev.matswuuu.beeswarm.entity.mob.enemy.antchallenge.AntChallengeManager;
+import dev.matswuuu.beeswarm.entity.mob.enemy.area.event.EventMobManager;
 import dev.matswuuu.beeswarm.entity.mob.enemy.area.event.rogueviciousbee.RogueViciousBeeManager;
 import dev.matswuuu.beeswarm.entity.mob.enemy.area.AreaMobManager;
 import dev.matswuuu.beeswarm.entity.mob.publicmob.firefly.FireflyManager;
@@ -67,6 +68,7 @@ public class BeeSwarmMod extends AbstractSprukkitMod {
     public void asyncOnLoad() {
         super.asyncOnLoad();
         registerBinds();
+        postRegister();
 
         val renderEngine = Enginex.getClientApi().renderEngine();
         val minecraft = Enginex.getMinecraft();
@@ -100,7 +102,6 @@ public class BeeSwarmMod extends AbstractSprukkitMod {
         byteBufHandlerService.registerHandlers(
                 new AbilityReader(),
                 new BeeReader(),
-                new EnemyMobReader(),
                 new FireflyReader(),
                 new TokenReader(),
                 new PassiveAbilityReader(),
@@ -118,6 +119,7 @@ public class BeeSwarmMod extends AbstractSprukkitMod {
     protected void registerManagers(ManagerInjector managerInjector) {
         managerInjector.register(
                 new CancellableRenderManager(),
+                new NameTagManager(),
                 new WorldManager(),
                 new BadgeManager(),
                 new QuestManager(),
@@ -144,7 +146,8 @@ public class BeeSwarmMod extends AbstractSprukkitMod {
                 new BeamStormManager(),
                 new FireflyManager(),
                 new HideManager(),
-                new HiveSlotManager()
+                new HiveSlotManager(),
+                new EventMobManager()
         );
 
         managerInjector.register(new EntityManager(managerInjector.get(WorldManager.class)));
@@ -159,7 +162,6 @@ public class BeeSwarmMod extends AbstractSprukkitMod {
         managerInjector.register(new ImpaleManager(managerInjector.get(BeeManager.class)));
         managerInjector.register(new TokenLinkManager(managerInjector.get(EntityManager.class)));
         managerInjector.register(new RogueViciousBeeManager(managerInjector.get(WorldManager.class)));
-        managerInjector.register(new NameTagManager(managerInjector.get(EntityManager.class)));
     }
 
     private void registerBinds() {
@@ -169,6 +171,12 @@ public class BeeSwarmMod extends AbstractSprukkitMod {
                 .register(managerInjector.getAll(HotBarBind.class));
         managerInjector.get(BottomRightManager.class)
                 .register(managerInjector.getAll(BottomRightBind.class));
+    }
+
+    private void postRegister() {
+        managerInjector.get(ByteBufHandlerService.class).registerHandlers(
+                new EnemyMobReader(managerInjector.get(WorldManager.class))
+        );
     }
 
 }

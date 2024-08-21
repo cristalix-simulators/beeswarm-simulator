@@ -1,13 +1,9 @@
 package dev.matswuuu.beeswarm.invoice.booster;
 
 import dev.matswuuu.beeswarm.user.data.Stats;
-import dev.matswuuu.beeswarm.utils.Pair;
 import lombok.AccessLevel;
 import lombok.Data;
 import lombok.experimental.FieldDefaults;
-import ru.cristalix.wada.module.booster.Booster;
-
-import java.util.*;
 
 @Data
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

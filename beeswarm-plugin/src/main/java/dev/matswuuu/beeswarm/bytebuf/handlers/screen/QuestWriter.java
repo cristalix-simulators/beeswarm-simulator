@@ -9,9 +9,7 @@ import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.handler.ByteBufWriter;
 import dev.matswuuu.sprukkit.library.util.I18n;
 import org.springframework.stereotype.Component;
 
-import java.util.Arrays;
 import java.util.Map;
-import java.util.stream.IntStream;
 
 @Component
 public class QuestWriter implements ByteBufWriter<BearQuestData> {

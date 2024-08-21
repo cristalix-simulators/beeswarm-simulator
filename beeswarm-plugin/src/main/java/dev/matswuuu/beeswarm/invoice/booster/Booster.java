@@ -1,9 +1,5 @@
 package dev.matswuuu.beeswarm.invoice.booster;
 
-import lombok.AccessLevel;
-import lombok.Getter;
-import lombok.RequiredArgsConstructor;
-import lombok.experimental.FieldDefaults;
 import org.bukkit.entity.Player;
 
 import java.util.UUID;

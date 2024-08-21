@@ -1,7 +1,9 @@
-package dev.matswuuu.beeswarm.entity.mob.enemy;
+package dev.matswuuu.beeswarm.entity.mob.enemy.element;
 
+import dev.matswuuu.beeswarm.entity.mob.enemy.EnemyMob;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.xdark.clientapi.entity.Entity;
+import dev.xdark.clientapi.entity.EntityLivingBase;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
@@ -16,11 +18,14 @@ import ru.cristalix.enginex.util.math.V3;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class HealthBar extends ProgressBar {
 
-    EnemyMob mob;
+    double scale;
+    Entity renderEntity;
 
-    public HealthBar(EnemyMob mob) {
+    public HealthBar(double scale, EntityLivingBase renderEntity,
+                     EntityLivingBase originalEntity) {
         super(1, 0, Palette.RED);
-        this.mob = mob;
+        this.scale = scale;
+        this.renderEntity = renderEntity;
 
         setChangeSpeed(1);
         setCarveSize(0.5);
@@ -31,7 +36,7 @@ public class HealthBar extends ProgressBar {
         getText().setScale(0.16).setPosZ(-0.016);
 
         registerEvent(PreTransformEvent.class, event -> {
-            updateBarPos(mob.getRenderEntity());
+            updateBarPos();
 
             val renderViewEntity = Enginex.getMinecraft().getRenderViewEntity();
             val rotation = new MutableV3(
@@ -45,35 +50,34 @@ public class HealthBar extends ProgressBar {
             setRotation(new V3(rotation));
         });
         registerEvent(PreTickEvent.class, event -> {
-            val maxHealth = (double) mob.getMaxHealth();
-            val health = mob.getHealth();
+            val maxHealth = (double) originalEntity.getMaxHealth();
+            val health = originalEntity.getHealth();
 
             setProgress((double) health / maxHealth);
             val formattedHealth = Utils.formatNumber(health) + "/" + Utils.formatNumber(maxHealth);
 
             getText().setValue(formattedHealth);
-            getBar().setColor(Palette.RED.progressTo(
-                            Palette.GREEN, getRenderProgress()).setAlpha(1));
+            getBar().setColor(
+                    Palette.RED.progressTo(Palette.GREEN, getRenderProgress()).setAlpha(1));
 
             val barSize = Math.min(maxHealth / 20D, 1);
             val size = getSize().setX(barSize * 30);
             setRenderSize(new V3(size.getX(), size.getY(), size.getX()));
-            updateBarPos(mob.getRenderEntity());
+            updateBarPos();
         });
-
     }
 
-    private void updateBarPos(Entity entity) {
-        val lastX = entity.getLastX();
-        val lastY = entity.getLastY();
-        val lastZ = entity.getLastZ();
-        val partialTicks = Enginex.getRenderPartialTicks();
-        val box = entity.getEntityBoundingBox();
+    private void updateBarPos() {
+        val lastX = renderEntity.getLastX();
+        val lastY = renderEntity.getLastY();
+        val lastZ = renderEntity.getLastZ();
+        val box = renderEntity.getEntityBoundingBox();
         val entityHeight = box.getMaxY() - box.getMinY();
 
-        val x = lastX + (entity.getX() - lastX) * partialTicks;
-        val y = lastY + (entity.getY() - lastY) * partialTicks + entityHeight + 1.1 * mob.getScale();
-        val z = lastZ + (entity.getZ() - lastZ) * partialTicks;
+        val partialTicks = Enginex.getRenderPartialTicks();
+        val x = lastX + (renderEntity.getX() - lastX) * partialTicks;
+        val y = lastY + (renderEntity.getY() - lastY) * partialTicks + entityHeight + 0.2 * scale;
+        val z = lastZ + (renderEntity.getZ() - lastZ) * partialTicks;
 
         setPos(x, y, z);
     }

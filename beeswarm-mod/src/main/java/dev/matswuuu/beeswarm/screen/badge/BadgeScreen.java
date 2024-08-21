@@ -1,26 +1,16 @@
 package dev.matswuuu.beeswarm.screen.badge;
 
-import dev.matswuuu.beeswarm.element.screen.BindGuiScreen;
 import dev.matswuuu.beeswarm.element.screen.BookScreen;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
-import lombok.experimental.NonFinal;
 import lombok.val;
 import lombok.var;
-import ru.cristalix.enginex.animation.Animation;
-import ru.cristalix.enginex.animation.AnimationClip;
-import ru.cristalix.enginex.animation.EasingFunc;
 import ru.cristalix.enginex.element.*;
-import ru.cristalix.enginex.event.HoverEvent;
-import ru.cristalix.enginex.event.input.MouseLeftReleaseEvent;
 import ru.cristalix.enginex.util.LayoutPriority;
-import ru.cristalix.enginex.util.Relative;
-import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.function.Consumer;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class BadgeScreen extends BookScreen {

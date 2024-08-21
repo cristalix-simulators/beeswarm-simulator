@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.structure.dispenser;
 
 import dev.matswuuu.beeswarm.event.user.structure.UserPressStructureEvent;
-import dev.matswuuu.beeswarm.structure.StructureService;
+import dev.matswuuu.beeswarm.structure.StructureManager;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import jakarta.annotation.PostConstruct;
@@ -24,7 +24,7 @@ import java.util.List;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class UserPressDispenserListener implements Listener {
 
-    StructureService structureService;
+    StructureManager structureManager;
 
     @NonFinal
     List<Dispenser> dispensers;

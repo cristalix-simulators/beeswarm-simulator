@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.command.admin;
 import dev.matswuuu.beeswarm.hive.bee.BeeType;
 import dev.matswuuu.beeswarm.item.base.egg.EggService;
 import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.beeswarm.utils.ObjectUtils;
 import dev.matswuuu.sprukkit.library.command.annotations.Command;
 import dev.matswuuu.sprukkit.library.command.annotations.CommandHandler;
 import dev.matswuuu.sprukkit.library.command.annotations.completer.Completer;
@@ -38,10 +39,8 @@ public class CreateBeeCommand {
                         @Completer(BeeTypeCompleter.class) String beeType,
                         @DefaultValue @Range(min = 0) long bond
     ) {
-        var index = (int) target.getBees().stream()
-                .filter(Objects::nonNull)
-                .count();
-
+        var index = (int) ObjectUtils.countNotNull(target.getBees());
+        if (index > 0) index++;
         eggService.hatch(beeType, target, index, bond);
     }
 

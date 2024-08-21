@@ -9,10 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
-import ru.cristalix.core.CoreApi;
 import ru.cristalix.core.realm.IRealmService;
-import ru.cristalix.core.realm.RealmId;
-import ru.cristalix.core.realm.RealmService;
 
 import java.util.HashSet;
 import java.util.Set;

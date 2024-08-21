@@ -27,6 +27,7 @@ public class Bee extends AbstractArmorStandEntity<Bee> {
     public void create() {
         super.create();
         setScale(0.85);
+        setLocation(EntityUtil.getPlayerLocation());
     }
 
     public void followPlayer() {

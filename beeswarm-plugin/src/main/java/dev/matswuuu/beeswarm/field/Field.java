@@ -56,7 +56,7 @@ public class Field {
         RED,
         BLUE,
         WHITE,
-        INFINITY,
+        INFINITIVE,
         ANY;
 
         public static final FieldColor[] VALUES = FieldColor.values();
