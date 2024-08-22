@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.entity.mob.enemy.antchallenge;
 
-import dev.matswuuu.beeswarm.entity.mob.enemy.EnemyMob;
-import dev.matswuuu.beeswarm.entity.mob.enemy.area.AreaMob;
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.entity.EntityDieEvent;
 import dev.matswuuu.beeswarm.event.entity.EntitySpawnEvent;
 import dev.matswuuu.beeswarm.hive.bee.BeeManager;
@@ -37,17 +36,6 @@ public class AntChallengeManager implements Manager {
 
     @Override
     public void registerEvents(EventManager eventManager) {
-//        eventManager.registerEventHandler(EntityCollisionChangeEvent.class, event -> {
-//            val entity = event.getEntity();
-//            if (entity instanceof Ant && event.isIntersects())
-//                ModTransferManager.get().send("bss:spike_damage");
-//            else if (entity instanceof Lawnmower)
-//                ModTransferManager.get().send("bss:mob-attack", entity.getUuid());
-//        });
-//        eventManager.registerEventHandler(EntityDieEvent.class, event -> {
-//            if (event.getEntity() instanceof Ant) score++;
-//        });
-
         eventManager.registerEventHandler(EntitySpawnEvent.class, event -> {
             val mob = event.getEntity();
             if (mob instanceof Ant)
@@ -70,6 +58,8 @@ public class AntChallengeManager implements Manager {
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
         modTransferManager.registerCollectionChannel("bss:create-ants", Ant.class, this::spawnAnts);
+        modTransferManager.registerChannel(ModTransferChannel.ANT_CHALLENGE_NEW_ROUND,
+                this::startNewRound);
 
         modTransferManager.registerChannel("bss:ant_start", data -> start());
         modTransferManager.registerContextChannel("bss:ant_new_round",
@@ -110,12 +100,11 @@ public class AntChallengeManager implements Manager {
         WorldContext.remove(info);
     }
 
-    private void startNewRound(ByteBufHandlerService byteBufHandlerService, AdvancedByteBuf data) {
+    private void startNewRound(AdvancedByteBuf data) {
         round = data.readInt();
         required = data.readLong();
         collected = 0;
-//        for (val ant : byteBufHandlerService.readCollection(data, Ant.class))
-//            new EntitySpawnEvent(ant).call();
+        info
     }
 
 }

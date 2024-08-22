@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.structure.antaccessor;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.user.mob.enemy.EnemyMobAttackUserEvent;
 import dev.matswuuu.beeswarm.event.user.mob.enemy.EnemyMobDieEvent;
 import dev.matswuuu.beeswarm.event.user.mob.enemy.UserDefeatEnemyMobEvent;
@@ -111,8 +112,11 @@ public class AntChallengeManager implements Listener {
         var round = data.getRound();
         var required = data.getRequired();
 
-        var antField = antChallengeConfiguration.getAntField();
+        ModTransferManager.get().send(ModTransferChannel.ANT_CHALLENGE_NEW_ROUND,
+                user, round, required
+        );
 
+        var antField = antChallengeConfiguration.getAntField();
         var ants = spawnAnts(user.getPlayer(), antField.getArea(), round);
         user.getTargetMobs().addAll(ants);
         ModTransferManager.get().send("bss:create-ants", user, ants);

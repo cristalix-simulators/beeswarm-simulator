@@ -14,6 +14,7 @@ import lombok.experimental.FieldDefaults;
 import org.bukkit.event.Listener;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
+import ru.cristalix.wada.Wada;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -42,6 +43,9 @@ public class UserPressAntAccessorListener implements Listener {
         }
 
         userRepository.changeItemAmount(user, ItemName.ANT_PASS, -1);
+
+        var countingModule = Wada.get().getCountingModule();
+        countingModule.counting(user.getPlayer(), "§e3", "§62", "§c1", "§cSTART!");
         antChallengeManager.start(user);
     }
 

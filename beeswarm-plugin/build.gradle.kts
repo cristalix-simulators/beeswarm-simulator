@@ -13,6 +13,7 @@ project.ext {
 }
 
 dependencies {
+    implementation(project(":beeswarm-constants"))
     implementation(project(":beeswarm-core-packet"))
 
     implementation("dev.matswuuu.sprukkit:sprukkit:+")

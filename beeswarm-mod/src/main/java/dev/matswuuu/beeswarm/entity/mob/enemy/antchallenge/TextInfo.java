@@ -56,7 +56,7 @@ public class TextInfo extends CarvedRectangle {
                 .setText(Utils.formatNumber(collected) + "/" + Utils.formatNumber(required));
     }
 
-    public void updateNewRound(int round, long required) {
+    public void startNewRound(int round, long required) {
         this.required = required;
 
         roundText.setValue(I18n.of("beeswarm.challenge.ant.current-round", round));

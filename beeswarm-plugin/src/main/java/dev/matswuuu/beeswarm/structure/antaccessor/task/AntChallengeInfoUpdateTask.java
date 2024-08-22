@@ -33,11 +33,10 @@ public class AntChallengeInfoUpdateTask implements Runnable {
     public void run() {
         for (var e : Map.copyOf(antChallengeManager.getActive()).entrySet()) {
             var player = Bukkit.getPlayer(e.getKey());
-            var user = UserUtil.getUser(player);
             var data = e.getValue();
 
             if (!area.contains(player.getLocation()) || data.isEnded())
-                antChallengeManager.end(user);
+                antChallengeManager.end(UserUtil.getUser(player));
 
             ModTransferManager.get().send("bss:ant_update", player, data.getCollected());
         }

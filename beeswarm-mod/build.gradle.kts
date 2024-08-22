@@ -17,8 +17,10 @@ project.ext {
 }
 
 dependencies {
+    implementation(project(":beeswarm-constants"))
+
     implementation("dev.matswuuu.sprukkit:sprukkit-mod:+")
-    implementation("ru.cristalix:enginex:4.0.26")
+    implementation("ru.cristalix:enginex:4.1.0-beta.1")
 }
 
 tasks {
