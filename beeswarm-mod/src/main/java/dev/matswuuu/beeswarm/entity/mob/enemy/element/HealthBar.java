@@ -18,14 +18,11 @@ import ru.cristalix.enginex.util.math.V3;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class HealthBar extends ProgressBar {
 
-    double scale;
-    Entity renderEntity;
+    EnemyMob mob;
 
-    public HealthBar(double scale, EntityLivingBase renderEntity,
-                     EntityLivingBase originalEntity) {
+    public HealthBar(EnemyMob mob) {
         super(1, 0, Palette.RED);
-        this.scale = scale;
-        this.renderEntity = renderEntity;
+        this.mob = mob;
 
         setChangeSpeed(1);
         setCarveSize(0.5);
@@ -50,8 +47,8 @@ public class HealthBar extends ProgressBar {
             setRotation(new V3(rotation));
         });
         registerEvent(PreTickEvent.class, event -> {
-            val maxHealth = (double) originalEntity.getMaxHealth();
-            val health = originalEntity.getHealth();
+            val maxHealth = (double) mob.getOriginalEntity().getMaxHealth();
+            val health = mob.getOriginalEntity().getHealth();
 
             setProgress((double) health / maxHealth);
             val formattedHealth = Utils.formatNumber(health) + "/" + Utils.formatNumber(maxHealth);
@@ -68,6 +65,7 @@ public class HealthBar extends ProgressBar {
     }
 
     private void updateBarPos() {
+        val renderEntity = mob.getRenderEntity();
         val lastX = renderEntity.getLastX();
         val lastY = renderEntity.getLastY();
         val lastZ = renderEntity.getLastZ();
@@ -76,7 +74,7 @@ public class HealthBar extends ProgressBar {
 
         val partialTicks = Enginex.getRenderPartialTicks();
         val x = lastX + (renderEntity.getX() - lastX) * partialTicks;
-        val y = lastY + (renderEntity.getY() - lastY) * partialTicks + entityHeight + 0.2 * scale;
+        val y = lastY + (renderEntity.getY() - lastY) * partialTicks + entityHeight + 0.2 * mob.getScale();
         val z = lastZ + (renderEntity.getZ() - lastZ) * partialTicks;
 
         setPos(x, y, z);

@@ -1,27 +1,22 @@
 package dev.matswuuu.beeswarm.entity.mob.enemy;
 
+import dev.matswuuu.beeswarm.entity.AbstractEntity;
 import dev.matswuuu.beeswarm.entity.EntityManager;
 import dev.matswuuu.beeswarm.entity.mob.enemy.element.MissText;
-import dev.matswuuu.beeswarm.event.entity.EntityChangeWorldEvent;
 import dev.matswuuu.beeswarm.event.entity.EntityDieEvent;
-import dev.matswuuu.beeswarm.event.entity.EntitySpawnEvent;
 import dev.matswuuu.beeswarm.hive.bee.BeeManager;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
-import dev.xdark.clientapi.entity.Entity;
 import dev.xdark.clientapi.event.render.RenderTickPost;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
-import lombok.experimental.NonFinal;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.renderer.contexts.WorldPostContext;
-import ru.cristalix.enginex.util.math.V3;
 
-import java.util.List;
+import java.util.Objects;
 import java.util.UUID;
 
-@Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class EnemyMobManager implements Manager {
@@ -29,34 +24,25 @@ public class EnemyMobManager implements Manager {
     EntityManager entityManager;
     BeeManager beeManager;
 
-    @NonFinal
-    List<Entity> targets;
-
     @Override
     public void registerEvents(EventManager eventManager) {
-        eventManager.registerEventHandler(EntitySpawnEvent.class, event -> {
-            val entity = event.getEntity();
-            if (entity instanceof EnemyMob)
-                targets.add(((EnemyMob) entity).getRenderEntity());
-        });
         eventManager.registerEventHandler(EntityDieEvent.class, event -> {
-            val entity = event.getEntity();
-            if (entity instanceof EnemyMob)
-                targets.remove(((EnemyMob) entity).getRenderEntity());
+            val mob = event.getEntity();
+            if (mob instanceof EnemyMob)
+                beeManager.getTargetMobs().remove(mob);
         });
 
         Enginex.registerEvent(RenderTickPost.class, event -> {
-            for (val entity : entityManager.getEntityMap().values()) {
-                if (!(entity instanceof EnemyMob)) continue;
+            for (val mob : entityManager.getEntityMap().values()) {
+                if (!(mob instanceof EnemyMob)) continue;
 
-                val enemyMob = (EnemyMob) entity;
-                val scale = enemyMob.getScale();
-
+                val enemyMob = (EnemyMob) mob;
                 val originalEntity = enemyMob.getOriginalEntity();
                 val lastX = originalEntity.getLastX();
                 val lastY = originalEntity.getLastY();
                 val lastZ = originalEntity.getLastZ();
 
+                val scale = enemyMob.getScale();
                 val partialTicks = Enginex.getRenderPartialTicks();
                 val x = lastX + (originalEntity.getX() - lastX) * partialTicks;
                 val y = lastY + (originalEntity.getY() - lastY) * partialTicks -
@@ -77,13 +63,9 @@ public class EnemyMobManager implements Manager {
         modTransferManager.registerChannel("bss:miss", int.class, this::miss);
     }
 
-    @Override
-    public void initialize() {
-        this.targets = beeManager.getTargetMobs();
-    }
-
     private void removeMob(UUID uuid) {
-        new EntityDieEvent<>(entityManager.getEntity(uuid)).call();
+        AbstractEntity<?, ?> mob = entityManager.getEntity(uuid);
+        if (mob != null) new EntityDieEvent<>(mob).call();
     }
 
     private void miss(int entityId) {

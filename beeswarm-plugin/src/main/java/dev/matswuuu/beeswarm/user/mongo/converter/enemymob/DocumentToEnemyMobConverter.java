@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.user.mongo.converter.enemymob;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.gson.JsonObject;
-import dev.matswuuu.beeswarm.mob.enemymob.EnemyMob;
+import dev.matswuuu.beeswarm.mob.enemy.EnemyMob;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;

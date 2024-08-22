@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.hive.bee;
 import dev.matswuuu.beeswarm.event.user.mob.UserAttackEnemyMobEvent;
 import dev.matswuuu.beeswarm.event.user.mob.enemy.event.EventMobDefeatedEvent;
 import dev.matswuuu.beeswarm.event.user.mob.enemy.UserDefeatEnemyMobEvent;
-import dev.matswuuu.beeswarm.mob.enemymob.area.event.EventMob;
+import dev.matswuuu.beeswarm.mob.enemy.area.event.EventMob;
 import dev.matswuuu.beeswarm.user.UserService;
 import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.user.data.User;

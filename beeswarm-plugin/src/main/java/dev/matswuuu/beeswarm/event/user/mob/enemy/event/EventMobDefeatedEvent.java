@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.event.user.mob.enemy.event;
 
-import dev.matswuuu.beeswarm.mob.enemymob.area.event.EventMob;
+import dev.matswuuu.beeswarm.mob.enemy.area.event.EventMob;
+import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericField;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -11,11 +12,12 @@ import org.bukkit.event.HandlerList;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @AllArgsConstructor
-public class EventMobDefeatedEvent extends Event {
+public class EventMobDefeatedEvent<T extends EventMob> extends Event {
 
     public static final HandlerList handlers = new HandlerList();
 
-    EventMob mob;
+    @GenericField
+    T mob;
 
     public static HandlerList getHandlerList() {
         return handlers;

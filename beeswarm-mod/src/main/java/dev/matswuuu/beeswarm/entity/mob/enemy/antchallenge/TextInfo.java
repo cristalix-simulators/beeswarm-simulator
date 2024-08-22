@@ -28,15 +28,12 @@ public class TextInfo extends CarvedRectangle {
     long required;
     
     public TextInfo() {
-        val challengeNameText = new Text("Муравьиное испытание") // todo: move to localization
+        val challengeNameText = new Text("beeswarm.challenge.ant.name")
                 .setScale(1.16)
                 .setAutoSkip(150)
                 .setPos(new V3(0, 14))
                 .setOriginAndAlign(Relative.TOP);
 
-        // какое-то эмодзи раунд 1
-        // мечи счёт 1
-        // часы время 5:00
         val informationLayout = new VerticalLayout(8)
                 .setPos(new V3(14, challengeNameText.getSize().getY() + 28))
                 .setOriginAndAlign(Relative.TOP_LEFT)
@@ -48,37 +45,30 @@ public class TextInfo extends CarvedRectangle {
                 .setPos(new V3(0, -28))
                 .setOriginAndAlign(Relative.BOTTOM);
 
-        setColor(Palette.GREY_DARK.alpha(0.62));
-        setPos(new V3(-14, 0));
+        setColor(Palette.BLACK.alpha(0.62));
+        setPos(new V3(-16, 0));
         setOriginAndAlign(Relative.RIGHT);
         addChild(challengeNameText, informationLayout);
     }
 
-    private void updateProgressBarText() {
-        progressBar.setText(
-                Utils.formatNumber(collected) + "/" + Utils.formatNumber(required));
+    private void updateProgressBar(double progress) {
+        progressBar.setProgress(progress)
+                .setText(Utils.formatNumber(collected) + "/" + Utils.formatNumber(required));
     }
 
     public void updateNewRound(int round, long required) {
         this.required = required;
 
-        roundText.setValue(round);
-        progressBar.setProgress(0);
-        updateProgressBarText();
+        roundText.setValue(I18n.of("beeswarm.challenge.ant.current-round", round));
+        updateProgressBar(0);
     }
 
-    public void update(int score, long collected, long timeLeft) {
+    public void update(int score, long collected, String minutes, String seconds) {
         this.collected = collected;
 
-        scoreText.setValue(score);
-        progressBar.setProgress((double) collected / required);
-        updateProgressBarText();
-    }
-
-    public void update(int minutes, int seconds, int round, int score, long collected, long required) {
-        text.setValue(I18n.of("beeswarm.antchallenge.time-template", minutes, seconds, round, score));
-        progressBar.setProgress((double) collected / required)
-                .setText(Utils.formatNumber(collected) + "/" + Utils.formatNumber(required));
+        scoreText.setValue(I18n.of("beeswarm.challenge.ant.current-score", score));
+        timeText.setValue(I18n.of("beeswarm.challenge.ant.time-left", minutes, seconds));
+        updateProgressBar((double) collected / required);
     }
 
 }

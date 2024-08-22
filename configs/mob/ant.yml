@@ -1,0 +1,49 @@
+mob:
+  ant:
+    - class: "dev.matswuuu.beeswarm.mob.enemy.ant.regular.RegularAnt"
+      name: regular-ant
+      localizedName: beeswarm.mob.enemy.regularant.localizedname
+      maxHealth: 25
+      damage: 10
+      speed: 0.25
+      width: 0.6
+      height: 2.3
+    - class: "dev.matswuuu.beeswarm.mob.enemy.ant.fire.FireAnt"
+      name: fire-ant
+      localizedName: beeswarm.mob.enemy.fireant.localizedname
+      maxHealth: 25
+      damage: 15
+      speed: 0.25
+      width: 0.6
+      height: 2.3
+    - class: "dev.matswuuu.beeswarm.mob.enemy.ant.flying.FlyingAnt"
+      name: flying-ant
+      localizedName: beeswarm.mob.enemy.flyingant.localizedname
+      maxHealth: 100
+      damage: 20
+      speed: 0.35
+      width: 0.6
+      height: 2.3
+    - class: "dev.matswuuu.beeswarm.mob.enemy.ant.aiming.AimingAnt"
+      name: army-ant
+      localizedName: beeswarm.mob.enemy.armyant.localizedname
+      maxHealth: 50
+      damage: 20
+      speed: 0.3
+      width: 0.6
+      height: 2.3
+    - class: "dev.matswuuu.beeswarm.mob.enemy.ant.aiming.AimingAnt"
+      name: giant-ant
+      localizedName: beeswarm.mob.enemy.giantant.localizedname
+      scale: 2
+      maxHealth: 1500
+      damage: 30
+      speed: 0.2
+      width: 0.85
+      height: 4
+    - class: "dev.matswuuu.beeswarm.mob.enemy.ant.lawnmower.Lawnmower"
+      name: lawnmower
+      damage: 50
+      speed: 0.015
+      width: 5
+      height: 4

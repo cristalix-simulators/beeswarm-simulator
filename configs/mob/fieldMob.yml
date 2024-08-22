@@ -1,6 +1,6 @@
 mob:
   enemy:
-    - class: dev.matswuuu.beeswarm.mob.enemymob.area.FieldMob
+    - class: dev.matswuuu.beeswarm.mob.enemy.area.FieldMob
       name: rhino_beetle%1
       localizedName: beeswarm.mob.enemy.rhinobeetle.localizedname
       level: 1
@@ -42,7 +42,7 @@ mob:
           max: 3
           probability: 15
           itemName: gumdrops
-    - class: dev.matswuuu.beeswarm.mob.enemymob.area.FieldMob
+    - class: dev.matswuuu.beeswarm.mob.enemy.area.FieldMob
       name: rhino_beetle%2
       localizedName: beeswarm.mob.enemy.rhinobeetle.localizedname
       level: 2
@@ -84,7 +84,7 @@ mob:
           max: 3
           probability: 15
           itemName: gumdrops
-    - class: dev.matswuuu.beeswarm.mob.enemymob.area.FieldMob
+    - class: dev.matswuuu.beeswarm.mob.enemy.area.FieldMob
       name: rhino_beetle%3
       localizedName: beeswarm.mob.enemy.rhinobeetle.localizedname
       maxHealth: 35
@@ -126,7 +126,7 @@ mob:
           max: 3
           probability: 15
           itemName: gumdrops
-    - class: dev.matswuuu.beeswarm.mob.enemymob.area.FieldMob
+    - class: dev.matswuuu.beeswarm.mob.enemy.area.FieldMob
       name: rhino_beetle%4
       localizedName: beeswarm.mob.enemy.rhinobeetle.localizedname
       level: 3
@@ -168,7 +168,7 @@ mob:
           probability: 15
           itemName: gumdrops
       spawnArea: bamboo
-    - class: dev.matswuuu.beeswarm.mob.enemymob.area.FieldMob
+    - class: dev.matswuuu.beeswarm.mob.enemy.area.FieldMob
       name: rhino_beetle%5
       localizedName: beeswarm.mob.enemy.rhinobeetle.localizedname
       level: 5
@@ -210,7 +210,7 @@ mob:
           max: 3
           probability: 15
           itemName: gumdrops
-    - class: dev.matswuuu.beeswarm.mob.enemymob.area.FieldMob
+    - class: dev.matswuuu.beeswarm.mob.enemy.area.FieldMob
       name: ladybug%1
       localizedName: beeswarm.mob.enemy.ladybug.localizedname
       level: 1
@@ -252,7 +252,7 @@ mob:
           max: 1
           probability: 5
           itemName: red-extract
-    - class: dev.matswuuu.beeswarm.mob.enemymob.area.FieldMob
+    - class: dev.matswuuu.beeswarm.mob.enemy.area.FieldMob
       name: ladybug%2
       localizedName: beeswarm.mob.enemy.ladybug.localizedname
       level: 2
@@ -294,7 +294,7 @@ mob:
           max: 1
           probability: 5
           itemName: red-extract
-    - class: dev.matswuuu.beeswarm.mob.enemymob.area.FieldMob
+    - class: dev.matswuuu.beeswarm.mob.enemy.area.FieldMob
       name: ladybug%3
       localizedName: beeswarm.mob.enemy.ladybug.localizedname
       level: 2
@@ -336,7 +336,7 @@ mob:
           max: 1
           probability: 5
           itemName: red-extract
-    - class: dev.matswuuu.beeswarm.mob.enemymob.area.FieldMob
+    - class: dev.matswuuu.beeswarm.mob.enemy.area.FieldMob
       name: ladybug%4
       localizedName: beeswarm.mob.enemy.ladybug.localizedname
       level: 3
@@ -378,7 +378,7 @@ mob:
           max: 1
           probability: 5
           itemName: red-extract
-    - class: dev.matswuuu.beeswarm.mob.enemymob.area.FieldMob
+    - class: dev.matswuuu.beeswarm.mob.enemy.area.FieldMob
       name: spider%1
       localizedName: beeswarm.mob.enemy.spider.localizedname
       entityTypeId: 52
@@ -437,7 +437,7 @@ mob:
           max: 5
           probability: 15
           itemName: gumdrops
-    - class: dev.matswuuu.beeswarm.mob.enemymob.area.FieldMob
+    - class: dev.matswuuu.beeswarm.mob.enemy.area.FieldMob
       name: mantis%1
       localizedName: beeswarm.mob.enemy.mantis.localizedname
       level: 4
@@ -483,7 +483,7 @@ mob:
           max: 3
           probability: 15
           itemName: gumdrops
-    - class: dev.matswuuu.beeswarm.mob.enemymob.area.FieldMob
+    - class: dev.matswuuu.beeswarm.mob.enemy.area.FieldMob
       name: mantis%2
       localizedName: beeswarm.mob.enemy.mantis.localizedname
       level: 5
@@ -529,7 +529,7 @@ mob:
           max: 3
           probability: 15
           itemName: gumdrops
-    - class: dev.matswuuu.beeswarm.mob.enemymob.area.FieldMob
+    - class: dev.matswuuu.beeswarm.mob.enemy.area.FieldMob
       name: mantis%3
       localizedName: beeswarm.mob.enemy.mantis.localizedname
       level: 6
@@ -575,7 +575,7 @@ mob:
           max: 3
           probability: 15
           itemName: gumdrops
-    - class: dev.matswuuu.beeswarm.mob.enemymob.area.FieldMob
+    - class: dev.matswuuu.beeswarm.mob.enemy.area.FieldMob
       name: werewolf%1
       localizedName: beeswarm.mob.enemy.werewolf.localizedname
       entityTypeId: 54
@@ -634,7 +634,7 @@ mob:
           max: 10
           probability: 15
           itemName: gumdrops
-    - class: dev.matswuuu.beeswarm.mob.enemymob.area.FieldMob
+    - class: dev.matswuuu.beeswarm.mob.enemy.area.FieldMob
       name: scorpion%1
       localizedName: beeswarm.mob.enemy.scorpion.localizedname
       level: 5
@@ -680,7 +680,7 @@ mob:
           max: 1
           probability: 5
           itemName: red-extract
-    - class: dev.matswuuu.beeswarm.mob.enemymob.area.FieldMob
+    - class: dev.matswuuu.beeswarm.mob.enemy.area.FieldMob
       name: scorpion%2
       localizedName: beeswarm.mob.enemy.scorpion.localizedname
       level: 6

@@ -1,6 +1,6 @@
 mob:
   enemy:
-    - class: dev.matswuuu.beeswarm.mob.enemymob.area.BossMob
+    - class: dev.matswuuu.beeswarm.mob.enemy.area.BossMob
       name: stumpsnail
       localizedName: beeswarm.mob.enemy.stumpsnail.localizedname
       level: 6
@@ -55,7 +55,7 @@ mob:
           probability: 5
         - name: emerald-bronze-amulet
           probability: 1
-    - class: dev.matswuuu.beeswarm.mob.enemymob.area.BossMob
+    - class: dev.matswuuu.beeswarm.mob.enemy.area.BossMob
       name: kingbeetle
       localizedName: beeswarm.mob.enemy.kingbeetle.localizedname
       level: 7
@@ -113,7 +113,7 @@ mob:
       amulets:
         - name: king-beetle-amulet
           probability: 10
-    - class: dev.matswuuu.beeswarm.mob.enemymob.area.BossMob
+    - class: dev.matswuuu.beeswarm.mob.enemy.area.BossMob
       name: cavebear
       localizedName: beeswarm.mob.enemy.cavebear.localizedname
       level: 9

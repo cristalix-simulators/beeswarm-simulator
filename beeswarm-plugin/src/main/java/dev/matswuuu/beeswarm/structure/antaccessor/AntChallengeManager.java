@@ -1,17 +1,29 @@
 package dev.matswuuu.beeswarm.structure.antaccessor;
 
-import dev.matswuuu.beeswarm.event.user.pollen.UserCollectPollenEvent;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import dev.matswuuu.beeswarm.event.user.mob.enemy.EnemyMobAttackUserEvent;
-import dev.matswuuu.beeswarm.field.FieldService;
-import dev.matswuuu.beeswarm.mob.enemymob.ant.Ant;
+import dev.matswuuu.beeswarm.event.user.mob.enemy.EnemyMobDieEvent;
+import dev.matswuuu.beeswarm.event.user.mob.enemy.UserDefeatEnemyMobEvent;
+import dev.matswuuu.beeswarm.event.user.pollen.UserCollectPollenEvent;
+import dev.matswuuu.beeswarm.field.FlowerBlock;
+import dev.matswuuu.beeswarm.mob.enemy.ant.Ant;
+import dev.matswuuu.beeswarm.mob.enemy.ant.fire.FireAnt;
 import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.beeswarm.utils.RandomUtil;
+import dev.matswuuu.beeswarm.utils.UserUtil;
 import dev.matswuuu.beeswarm.world.BeeSwarmWorldService;
+import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerQuitEvent;
+import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
+import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
+import lombok.SneakyThrows;
 import lombok.experimental.FieldDefaults;
+import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerChangedWorldEvent;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -25,16 +37,16 @@ public class AntChallengeManager implements Listener {
     @Getter
     Map<UUID, PlayerAntChallengeData> active = new HashMap<>();
     BeeSwarmWorldService beeSwarmWorldService;
-    FieldService fieldService;
     AntChallengeConfiguration antChallengeConfiguration;
+    ObjectMapper objectMapper;
 //    EnemyMobManager enemyMobManager;
 //    AmuletManager amuletManager;
+
 
     @EventHandler
     public void onUserCollectPollen(UserCollectPollenEvent event) {
         var user = event.getGamePlayer();
-        var uuid = user.getId();
-        var data = active.get(uuid);
+        var data = active.get(user.getId());
         if (data == null) {
             event.setCancelled(event.getField().equals(antChallengeConfiguration.getAntField()));
             return;
@@ -45,27 +57,25 @@ public class AntChallengeManager implements Listener {
         var required = data.getRequired();
 
         if (collected + pollen >= required) {
-            var newRound = data.getRound() + 1;
-            var newRequired = required + 2_000;
-
-            data.setRound(newRound);
-            data.setRequired(newRequired);
-            data.setCollected(0);
-
+            data.setRound(data.getRound() + 1)
+                    .setRequired(required + antChallengeConfiguration.getRequirementPerRound())
+                    .setCollected(0);
             startNewRound(user);
         } else {
             data.setCollected((long) (collected + pollen));
         }
     }
 
-    @EventHandler
-    public void onEnemyMobAttackUser(EnemyMobAttackUserEvent event) {
-//        var mob = event.getMob();
-//        if (!(mob instanceof Ant)) return;
-//
-//        var user = event.getGamePlayer();
-//        var player = user.getPlayer();
-//        if (mob.getName().equals("fire_ant")) player.setFireTicks(20 * 3);
+    @GenericEventHandler
+    public void onUserDefeatAnt(UserDefeatEnemyMobEvent<Ant> event) {
+        var user = event.getGamePlayer();
+        var data = active.get(user.getId());
+        if (data != null) data.setScore(data.getScore() + 1);
+    }
+
+    @GenericEventHandler
+    public void onUserDefeatFireAnt(UserDefeatEnemyMobEvent<FireAnt> event) {
+        event.getMob().clearBlocks(event.getPlayer());
     }
 
     public void start(User user) {
@@ -79,13 +89,18 @@ public class AntChallengeManager implements Listener {
         startNewRound(user);
     }
 
-    private void end(User user) {
-//        new AdvancedModTransfer().send("bss:ant_time_end", user);
+    public void end(User user) {
+        var data = active.remove(user.getId());
+        if (data == null) return;
 
-        var container = active.remove(user.getId());
         beeSwarmWorldService.teleportToSpawn(user, "start");
 
-        var score = container.getScore();
+        var ants = data.getAnts();
+        user.getTargetMobs().removeAll(ants);
+        for (var ant : ants)
+            new EnemyMobDieEvent<>(user, ant).callEvent();
+
+        var score = data.getScore();
 //        var amulet = rewards.floorEntry(score).getValue();
 
 //        amuletManager.createAmulet(amulet, user);
@@ -96,62 +111,41 @@ public class AntChallengeManager implements Listener {
         var round = data.getRound();
         var required = data.getRequired();
 
-        var random = new Random();
         var antField = antChallengeConfiguration.getAntField();
-        var area = antField.getArea();
-        var mobs = createAnts(round);
-//
-//        var outData = new AdvancedModTransfer()
-//                .writeInt(round)
-//                .writeLong(required);
-//
-//        for (var e : mobs.entrySet()) {
-//            var mob = e.getValue();
-//            var loc = area.get(random.nextInt(area.size())).getLocation();
-//
-//            outData.writeUUID(e.getKey())
-//                    .writeItem(Utils.getProfileSkull("enemy/" + mob.getName()))
-//                    .writeInt(loc.getBlockX())
-//                    .writeInt(loc.getBlockY() + 1)
-//                    .writeInt(loc.getBlockZ())
-//                    .writeInt(mob.getMaxHealth())
-//                    .writeDouble(mob.getSpeed())
-//                    .writeFloat(mob.getWidth())
-//                    .writeFloat(mob.getHeight());
-//
-////            enemyMobManager.addTargetMob(user, mob);
-//        }
-//
-//        outData.send("bss:ant_new_round", user);
 
-        if (!data.isLawnmowerAlive() && (round >= 8))
-            spawnLawnmower(user);
+        var ants = spawnAnts(user.getPlayer(), antField.getArea(), round);
+        user.getTargetMobs().addAll(ants);
+        ModTransferManager.get().send("bss:create-ants", user, ants);
+
+//        if (!data.isLawnmowerAlive() && (round >= 8))
+//            spawnLawnmower(user);
     }
 
-    private Map<UUID, Ant> createAnts(int round) {
-        var ants = new HashMap<UUID, Ant>();
+    @SneakyThrows
+    private Set<Ant> spawnAnts(Player player, List<FlowerBlock> area, int round) {
+        var createdAnts = new HashSet<Ant>();
 
-//        for (var e : antPerRound.entrySet()) {
-//            if (round % e.getKey() != 0) continue;
-//
-//            for (var e1 : e.getValue().entrySet())
-//                for (int i = 0; i < e1.getValue(); i++) {
-//                    var ant = gsonManager.getGson(e1.getKey(), Ant.class);
-//                    ants.put(ant.getUuid(), ant);
-//                }
-//        }
+        var jsons = antChallengeConfiguration.getAntsJson();
+        for (var e : antChallengeConfiguration.getWaves().entrySet()) {
+            if (round % e.getKey() != 0) continue;
 
-        return ants;
+            for (var e2 : e.getValue().entrySet()) {
+                var entry = jsons.get(e2.getKey());
+                var antClass = entry.getKey();
+                var json = entry.getValue().toString();
+
+                for (int i = 0; i < e2.getValue(); i++) {
+                    var ant = (Ant) objectMapper.readValue(json, antClass);
+                    ant.setLevel(round / 3 + 1);
+                    var entity = ant.createEntity(RandomUtil.getRandomElement(area).getLocation());
+                    entity.setTarget(player);
+                    createdAnts.add(ant);
+                }
+            }
+        }
+
+        return createdAnts;
     }
-
-//    @EventHandler
-//    private void onUserDefeatEnemyMob(UserDefeatEnemyMobEvent event) {
-//        if (!(event.getMob() instanceof Ant)) return;
-//
-//        var user = event.getGamePlayer();
-//        var container = active.get(user.getId());
-//        if (container != null) container.setScore(container.getScore() + 1);
-//    }
 
     private void spawnLawnmower(User user) {
 //        var uuid = user.getId();
@@ -205,11 +199,9 @@ public class AntChallengeManager implements Listener {
 //        spawnLawnmower(user);
 //    }
 
-//    @EventHandler
-//    public void onUserQuit(GamePlayerQuitEvent<User> event) {
-//        var user = event.getGamePlayer();
-//        active.remove(user.getId());
-//    }
-//
+    @GenericEventHandler
+    public void onGamePlayerQuit(GamePlayerQuitEvent<User> event) {
+        end(event.getGamePlayer());
+    }
 
 }

@@ -26,10 +26,10 @@ import java.util.concurrent.TimeUnit;
 @RequiredArgsConstructor
 public class BeeManager implements Manager {
 
-    private static final List<Integer> POLLEN_ID = Collections.singletonList(38);
+    private static final List<Integer> POLLEN_ID = Arrays.asList(38, 3154);
 
     List<Bee> bees = new ArrayList<>(Collections.nCopies(50, null));
-    List<Entity> targetMobs = new ArrayList<>();
+    List<EnemyMob> targetMobs = new ArrayList<>();
     Map<Bee, Ability> tokens = new HashMap<>();
     HiveSlotManager hiveSlotManager;
 
@@ -183,7 +183,7 @@ public class BeeManager implements Manager {
     }
 
     private void attackMob(Bee bee) {
-        val mobEntity = targetMobs.get(0);
+        val mobEntity = targetMobs.get(0).getRenderEntity();
         val prevX = mobEntity.getPrevX();
         val prevY = mobEntity.getPrevY();
         val prevZ = mobEntity.getPrevZ();

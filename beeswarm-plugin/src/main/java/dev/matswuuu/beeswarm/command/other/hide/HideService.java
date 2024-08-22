@@ -32,8 +32,7 @@ public class HideService implements Listener {
     ITideService tideService;
 
     private void hide(Player player, boolean hidden) {
-        Collection<User> users = gamePlayerService.getOnlineGamePlayers();
-        for (var user : users) {
+        for (var user : gamePlayerService.getOnlineGamePlayers(User.class)) {
             var p = user.getPlayer();
             if (hidden && !tideService.isVanished(p.getUniqueId())) player.showPlayer(plugin, p);
             else player.hidePlayer(plugin, p);

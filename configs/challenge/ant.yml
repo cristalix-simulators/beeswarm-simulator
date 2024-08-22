@@ -1,19 +1,22 @@
 challenge:
   ant:
+    requirementPerRound: 2000
     waves:
+      1:
+        regular-ant: 2
       2:
-        regular_ant: 3
-        flying_ant: 1
+        regular-ant: 3
+        flying-ant: 1
       3:
-        regular_ant: 1
-        fire_ant: 2
-        army_ant: 2
+        regular-ant: 1
+        fire-ant: 2
+        army-ant: 2
       5:
-        regular_ant: 3
-        giant_ant: 1
+        regular-ant: 3
+        giant-ant: 1
       40:
-        regular_ant: 3
-        giant_ant: 2
+        regular-ant: 3
+        giant-ant: 2
     rewards:
       0: "bronze-ant-amulet"
       25: "silver-ant-amulet"

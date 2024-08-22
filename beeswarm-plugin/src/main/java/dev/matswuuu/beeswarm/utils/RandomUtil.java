@@ -17,7 +17,8 @@ public class RandomUtil {
     }
 
     public <T> T getRandomElement(Collection<T> collection) {
-        return getRandomElement(new ArrayList<>(collection));
+        collection = collection instanceof List<T> ? collection : new ArrayList<>(collection);
+        return getRandomElement((List<T>) collection);
     }
 
     public <T> T getRandomElement(T[] array) {

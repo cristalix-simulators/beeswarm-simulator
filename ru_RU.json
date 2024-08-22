@@ -148,7 +148,7 @@
   "beeswarm.singleshop.hiveslot.name": "§6Слот улья",
   "beeswarm.singleshop.star.notenoughgiftedbees.name": "Недостаточно одаренных пчел %d/%d",
 
-  "beeswarm.mob.display-name": "%a - %d уровень",
+  "beeswarm.mob.display-name": "%a\n%d уровень",
   "beeswarm.mob.miss": "§7Промах",
   "beeswarm.mob.enemy.defeated": "\uE310 §aВы получили §6§l[награду] §aза убийситво моба!",
   "beeswarm.mob.enemy.regularant.localizedname": "Обычный муравей",
@@ -400,10 +400,16 @@
   "beeswarm.structure.dispenser.localizedname": "Раздатчик",
   "beeswarm.structure.dispenser.information": "Раздатчик - это механизм, с помощью которого можно бесплатно получить предметы.",
   "beeswarm.structure.dispenser.dialogue": "",
+  "beeswarm.structure.dispenser.item": "%a %dшт.",
+  "beeswarm.structure.dispenser.got-items": "\uE310 §aВы бесплатно получили %s!",
   "beeswarm.instantconverter.notenoughttickets": "§cНедостаточно билетов!",
   "beeswarm.instantconverter.notenoughtpollen": "§cНет пыльцы!",
   "beeswarm.antchallenge.notenoughpasses": "§cНет пропуска!",
   "beeswarm.antchallenge.time-template": "Время: §c%02d:%02d\n§rРаунд: §c%s\n§rСчет: §c%s",
+  "beeswarm.challenge.ant.name": "Испытание муравьев",
+  "beeswarm.challenge.ant.current-round": "\uE0D2 Раунд %d",
+  "beeswarm.challenge.ant.current-score": "\uE175 Счёт %d",
+  "beeswarm.challenge.ant.time-left": "\uE0C4 Время %s:%s",
 
   "beeswarm.inventory.name": "Инвентарь",
   "beeswarm.inventory.notificationtoggle": "Скрыть уведомления",
@@ -1208,6 +1214,9 @@
 
 
 
+  "sprukkit.chat.silenced": "§c i §rВы сейчас не можете писать в чат!",
+  "sprukkit.chat.cooldown": "§c i §rПодождите перед отправкой следующего сообщения.",
+
   "sprukkit.util.successful": "§aУспешно!",
 
   "sprukkit.mod.reloaded": "§ai §rМод §a§l%s §rперезагружен!",
@@ -1225,6 +1234,8 @@
   "sprukkit.command.not-enough-args": "§cНедостаточно аргументов!",
   "sprukkit.command.cooldown": "§cПерезарядка. Пожалуйста, подождите.",
   "sprukkit.command.validator.null": "§cНеверное значение: null.",
+  "sprukkit.command.validator.out-of-length": "§cЗначение слишком короткое или слишком длинное.",
+  "sprukkit.command.validator.out-of-range": "§cЗначение вне диапозона.",
   "sprukkit.command.validator.player-offline": "§cИгрок не найден или не в сети!",
   "sprukkit.command.default.help.description": "Справка по всем доступным командам.",
   "sprukkit.command.default.debug.description": "Отладка пакетов.",

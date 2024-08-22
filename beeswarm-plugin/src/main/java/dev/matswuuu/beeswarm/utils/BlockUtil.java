@@ -1,10 +1,16 @@
 package dev.matswuuu.beeswarm.utils;
 
+import dev.matswuuu.sprukkit.library.util.PlayerUtil;
 import lombok.experimental.UtilityClass;
+import net.minecraft.server.v1_12_R1.BlockPosition;
+import net.minecraft.server.v1_12_R1.MCUtil;
+import net.minecraft.server.v1_12_R1.PacketPlayOutBlockChange;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.block.Block;
+import org.bukkit.craftbukkit.v1_12_R1.block.CraftBlock;
+import org.bukkit.entity.Player;
 
 import java.util.Collection;
 import java.util.HashSet;
@@ -41,6 +47,18 @@ public class BlockUtil {
         }
 
         return copiedBlocks.values();
+    }
+
+    public void sendFakeBlock(Player player, Block block,
+                              Material material, int data) {
+        sendFakeBlock(player, block.getLocation(), material, data);
+    }
+
+    public void sendFakeBlock(Player player, Location location,
+                              Material material, int data) {
+        var packet = new PacketPlayOutBlockChange(MCUtil.getNMSWorld(player), MCUtil.toBlockPosition(location));
+        packet.block = net.minecraft.server.v1_12_R1.Block.getByCombinedId(material.getId() + (data << 12));
+        PlayerUtil.sendPacket(player, packet);
     }
 
 }

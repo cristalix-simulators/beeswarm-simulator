@@ -25,7 +25,7 @@ public abstract class Structure {
                         String information, String dialogueText) {
         this.id = id;
         this.localizedName = localizedName;
-        this.location = location;
+        this.location = location.add(0.5, 0, 0.5);
         this.cooldown = timeUnit.toMillis(cooldown);
         this.answer = answer;
         this.information = information;

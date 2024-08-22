@@ -1,8 +1,11 @@
 package dev.matswuuu.beeswarm.entity.mob.enemy.element;
 
+import dev.xdark.clientapi.world.World;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 import lombok.val;
+import org.checkerframework.checker.units.qual.N;
 import org.lwjgl.opengl.GL11;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.animation.Animation;
@@ -10,15 +13,21 @@ import ru.cristalix.enginex.element.CarvedRectangle;
 import ru.cristalix.enginex.element.Text;
 import ru.cristalix.enginex.event.tick.PostRenderEvent;
 import ru.cristalix.enginex.event.tick.PreRenderEvent;
+import ru.cristalix.enginex.event.tick.PreTickEvent;
 import ru.cristalix.enginex.event.tick.PreTransformEvent;
 import ru.cristalix.enginex.renderer.contexts.WorldPostContext;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 
-@FieldDefaults(level = AccessLevel.PRIVATE)
+import java.util.Objects;
+
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class MissText extends CarvedRectangle {
 
+    World world = Enginex.getWorld();
+
+    @NonFinal
     double animationScale;
 
     public MissText(double x, double y, double z) {
@@ -35,6 +44,9 @@ public class MissText extends CarvedRectangle {
         setOrigin(Relative.CENTER);
         addChild(text);
 
+        registerEvent(PreTickEvent.class, event -> {
+            if (!Objects.equals(world, Enginex.getWorld())) WorldPostContext.remove(this);
+        });
         registerEvent(PreRenderEvent.class, event -> GL11.glDepthFunc(GL11.GL_ALWAYS));
         registerEvent(PostRenderEvent.class, event -> GL11.glDepthFunc(GL11.GL_LEQUAL));
         registerEvent(PreTransformEvent.class, event -> {
