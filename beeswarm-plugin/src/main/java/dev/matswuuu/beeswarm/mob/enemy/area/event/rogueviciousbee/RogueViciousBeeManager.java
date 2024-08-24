@@ -16,19 +16,16 @@ import dev.matswuuu.beeswarm.utils.UserUtil;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.scheduler.SchedulerService;
 import dev.matswuuu.sprukkit.library.util.I18n;
-import dev.matswuuu.sprukkit.library.util.PlayerUtil;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
-import net.minecraft.server.v1_12_R1.MathHelper;
 import org.bukkit.Bukkit;
-import org.bukkit.craftbukkit.v1_12_R1.entity.CraftEntity;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.scheduler.BukkitTask;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 
 import java.util.TreeMap;
@@ -43,7 +40,8 @@ public class RogueViciousBeeManager implements Listener {
     FieldService fieldService;
     TokenService tokenService;
     EventMobManager eventMobManager;
-    RogueViciousBeeConfiguration rogueViciousBeeConfiguration;
+    @Qualifier("rogueViciousBeeConfiguration")
+    RogueViciousBeeConfiguration configuration;
 
     @NonFinal
     SmallSpike spike;
@@ -64,7 +62,7 @@ public class RogueViciousBeeManager implements Listener {
     public void onNight(DayTimeChangeEvent event) {
         if (event.isDay()) return;
 
-        var fields = rogueViciousBeeConfiguration.getFields();
+        var fields = configuration.getFields();
         var field = fieldService.getField(RandomUtil.getRandomElement(fields));
         var location = field.getRandomFlowerBlock().getLocation();
 
@@ -74,29 +72,19 @@ public class RogueViciousBeeManager implements Listener {
     }
 
     @GenericEventHandler
-    @SuppressWarnings("deprecation")
     public void onUserIntersectSpike(UserCollectTokenEvent<Spike> event) {
         event.setCancelled(true);
         if (!event.getToken().isAlive()) return;
 
-        var tokenEntity = ((CraftEntity) event.getToken().getEntity()).getHandle();
-        var player = event.getPlayer();
-        var yaw = player.getLocation().getYaw();
-        PlayerUtil.getEntity(player).moveTo(
-                tokenEntity,
-                0,
-                MathHelper.sin(yaw * 0.017453292F),
-                -MathHelper.cos(yaw * 0.017453292F)
-        );
-
-        new EntityDamageEvent(player, EntityDamageEvent.DamageCause.CUSTOM, 20).callEvent();
+        var tokenEntity = event.getToken().getEntity();
+        event.getPlayer().damage(20, tokenEntity);
     }
 
     @GenericEventHandler
     public void onUserCollectSmallSpike(UserCollectTokenEvent<SmallSpike> event) {
         var field = event.getToken().getField();
         var maxHealth = eventMobManager.countMobHealth(field,
-                rogueViciousBeeConfiguration.getBasicHealth());
+                configuration.getBasicHealth());
         mob = RogueViciousBee.builder()
                 .name("rogueviciousbee")
                 .level(field.getBeesRequired() / 3 + 1)
@@ -112,7 +100,7 @@ public class RogueViciousBeeManager implements Listener {
                 event.getPlayer().getName(), field.getLocalizedName());
         new EventMobSpawnEvent<>(mob, spawnLocation, spawnMessage).callEvent();
 
-        var runnable = new SpikeSpawnerTask(rogueViciousBeeConfiguration.getSpikeAmount(), field);
+        var runnable = new SpikeSpawnerTask(configuration.getSpikeAmount(), field);
         if (spikeSpawnerTask != null) spikeSpawnerTask.cancel();
         spikeSpawnerTask = schedulerService.runTaskTimer(runnable, 0, 20);
     }
@@ -124,8 +112,8 @@ public class RogueViciousBeeManager implements Listener {
         clear();
 
         var maxHealth = mob.getMaxHealth();
-        var amounts = rogueViciousBeeConfiguration.getAmounts();
-        var giftedBonus = rogueViciousBeeConfiguration.getGiftedBonus();
+        var amounts = configuration.getAmounts();
+        var giftedBonus = configuration.getGiftedBonus();
         var percent = 100 / amounts.size();
 
         for (var e : mob.getAttackers().entrySet()) {

@@ -27,8 +27,6 @@ field:
         WHITE: 31
         RED: 69
         BLUE: 0
-      mobs:
-        - ladybug
     - name: blueflower
       localizedName: beeswarm.field.blueflower.localizedname
       fieldColor: BLUE
@@ -38,8 +36,6 @@ field:
         WHITE: 27
         RED: 0
         BLUE: 73
-      mobs:
-        - rhino_beetle
     - name: clover
       localizedName: beeswarm.field.clover.localizedname
       fieldColor: WHITE
@@ -49,9 +45,6 @@ field:
         WHITE: 32
         RED: 35
         BLUE: 33
-      mobs:
-        - rhino_beetle
-        - ladybug
     - name: strawberry
       localizedName: beeswarm.field.strawberry.localizedname
       fieldColor: RED
@@ -61,9 +54,6 @@ field:
         WHITE: 31
         RED: 69
         BLUE: 0
-      mobs:
-        - ladybug
-        - ladybug
     - name: spider
       localizedName: beeswarm.field.spider.localizedname
       fieldColor: WHITE
@@ -73,8 +63,6 @@ field:
         WHITE: 100
         RED: 0
         BLUE: 0
-      mobs:
-        - spider
     - name: bamboo
       localizedName: beeswarm.field.bamboo.localizedname
       fieldColor: BLUE
@@ -84,9 +72,6 @@ field:
         WHITE: 25
         RED: 0
         BLUE: 75
-      mobs:
-        - rhino_beetle
-        - rhino_beetle
     - name: pineapple
       localizedName: beeswarm.field.pineapple.localizedname
       fieldColor: WHITE
@@ -96,9 +81,6 @@ field:
         WHITE: 89
         RED: 6
         BLUE: 5
-      mobs:
-        - mantis
-        - rhino_beetle
     - name: stump
       localizedName: beeswarm.field.stump.localizedname
       fieldColor: BLUE
@@ -108,8 +90,6 @@ field:
         WHITE: 19
         RED: 6
         BLUE: 75
-      mobs:
-        - stump_snail
     - name: cactus
       localizedName: beeswarm.field.cactus.localizedname
       fieldColor: WHITE
@@ -119,8 +99,6 @@ field:
         WHITE: 7
         RED: 43
         BLUE: 50
-      mobs:
-        - werewolf
     - name: pumpkin
       localizedName: beeswarm.field.pumpkin.localizedname
       fieldColor: WHITE
@@ -139,9 +117,6 @@ field:
         WHITE: 16
         RED: 0
         BLUE: 84
-      mobs:
-        - mantis
-        - mantis
     - name: rose
       localizedName: beeswarm.field.rose.localizedname
       fieldColor: RED
@@ -151,9 +126,15 @@ field:
         WHITE: 18
         RED: 82
         BLUE: 0
-      mobs:
-        - scorpion
-        - scorpion
+    - name: ant
+      localizedName: beeswarm.field.ant.localizedname
+      fieldColor: INFINITIVE
+      beesRequired: 20
+      value: 1
+      colors:
+        WHITE: 2
+        RED: 35
+        BLUE: 45
     - name: mountain
       localizedName: beeswarm.field.mountain.localizedname
       fieldColor: WHITE
@@ -163,12 +144,3 @@ field:
         WHITE: 0
         RED: 49
         BLUE: 51
-    - name: ant
-      localizedName: beeswarm.field.ant.localizedname
-      fieldColor: INFINITIVE
-      beesRequired: 20
-      value: 2
-      colors:
-        WHITE: 2
-        RED: 35
-        BLUE: 45

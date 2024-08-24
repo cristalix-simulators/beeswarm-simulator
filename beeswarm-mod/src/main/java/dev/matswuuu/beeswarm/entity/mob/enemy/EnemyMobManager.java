@@ -21,7 +21,6 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class EnemyMobManager implements Manager {
 
-    EntityManager entityManager;
     BeeManager beeManager;
 
     @Override
@@ -31,41 +30,11 @@ public class EnemyMobManager implements Manager {
             if (mob instanceof EnemyMob)
                 beeManager.getTargetMobs().remove(mob);
         });
-
-        Enginex.registerEvent(RenderTickPost.class, event -> {
-            for (val mob : entityManager.getEntityMap().values()) {
-                if (!(mob instanceof EnemyMob)) continue;
-
-                val enemyMob = (EnemyMob) mob;
-                val originalEntity = enemyMob.getOriginalEntity();
-                val lastX = originalEntity.getLastX();
-                val lastY = originalEntity.getLastY();
-                val lastZ = originalEntity.getLastZ();
-
-                val scale = enemyMob.getScale();
-                val partialTicks = Enginex.getRenderPartialTicks();
-                val x = lastX + (originalEntity.getX() - lastX) * partialTicks;
-                val y = lastY + (originalEntity.getY() - lastY) * partialTicks -
-                        (scale == 1 ? 0.5 : scale * 0.7);
-                val z = lastZ + (originalEntity.getZ() - lastZ) * partialTicks;
-
-                val renderEntity = enemyMob.getRenderEntity();
-                renderEntity.teleport(x, y, z);
-                renderEntity.setYaw(originalEntity.getRotationYaw());
-                renderEntity.setPitch(originalEntity.getRotationPitch());
-            }
-        });
     }
 
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
-        modTransferManager.registerChannel("bss:remove-enemy-mob", UUID.class, this::removeMob);
         modTransferManager.registerChannel("bss:miss", int.class, this::miss);
-    }
-
-    private void removeMob(UUID uuid) {
-        AbstractEntity<?, ?> mob = entityManager.getEntity(uuid);
-        if (mob != null) new EntityDieEvent<>(mob).call();
     }
 
     private void miss(int entityId) {

@@ -71,7 +71,7 @@ public class ItemTooltip {
             render();
         });
         Enginex.registerEvent(TooltipRender.class, event -> {
-            val cancelled = !Enginex.getPlayer().isCreative();
+            val cancelled = Enginex.getPlayer().isCreative();
             event.setCancelled(cancelled);
             if (!cancelled) render();
         });

@@ -55,7 +55,9 @@ public class BindManager implements Manager {
     public void register(Collection<? extends Bind> binds) {
         val settingsManager = Enginex.getClientApi().settingsManager();
         for (val bind : binds) {
-            this.binds.put(bind.getKey(), bind);
+            val key = bind.getKey();
+            this.binds.put(key, bind);
+//            bind.onKeyBindingChange(key);
             if (settingsManager.getBindingByName(bind.getDescription()) == null)
                 settingsManager.registerBinding(bind.getKeyBinding());
         }

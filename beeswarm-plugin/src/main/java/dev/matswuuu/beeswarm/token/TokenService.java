@@ -55,7 +55,7 @@ public class TokenService implements Listener {
     }
 
     public void collectAll(Player player) {
-        for (var e : Map.copyOf(active).entrySet()) {
+        for (var e : new HashMap<>(active).entrySet()) {
             var token = e.getKey();
             if (token instanceof TokenLink) continue;
 

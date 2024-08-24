@@ -1,12 +1,12 @@
 {
 	"credit": "Made with Blockbench",
 	"textures": {
-		"0": "hardened_clay_stained_black",
-		"1": "lawnmower_overlay",
-		"2": "stone_slab_top",
-		"3": "iron_block",
-		"4": "stone",
-		"5": "cauldron_side"
+		"0": "./hardened_clay_stained_black",
+		"1": "./lawnmower_overlay",
+		"2": "./stone_slab_top",
+		"3": "./iron_block",
+		"4": "./stone",
+		"5": "./cauldron_side"
 	},
 	"elements": [
 		{

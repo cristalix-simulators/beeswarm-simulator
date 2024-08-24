@@ -6,15 +6,16 @@ import dev.matswuuu.beeswarm.bytebuf.handlers.inventory.InventoryItemReader;
 import dev.matswuuu.beeswarm.bytebuf.handlers.screen.*;
 import dev.matswuuu.beeswarm.bytebuf.handlers.slot.HiveSlotReader;
 import dev.matswuuu.beeswarm.entity.EntityManager;
+import dev.matswuuu.beeswarm.entity.ServerSideEntityManager;
 import dev.matswuuu.beeswarm.entity.amulet.AmuletManager;
 import dev.matswuuu.beeswarm.entity.mob.enemy.EnemyMobManager;
 import dev.matswuuu.beeswarm.entity.mob.enemy.antchallenge.AntChallengeManager;
+import dev.matswuuu.beeswarm.entity.mob.enemy.antchallenge.LawnmowerPath;
 import dev.matswuuu.beeswarm.entity.mob.enemy.area.event.EventMobManager;
 import dev.matswuuu.beeswarm.entity.mob.enemy.area.event.rogueviciousbee.RogueViciousBeeManager;
 import dev.matswuuu.beeswarm.entity.mob.enemy.area.AreaMobManager;
 import dev.matswuuu.beeswarm.entity.mob.publicmob.firefly.FireflyManager;
 import dev.matswuuu.beeswarm.entity.token.TokenManager;
-import dev.matswuuu.beeswarm.hive.bee.Bee;
 import dev.matswuuu.beeswarm.nametag.NameTagManager;
 import dev.matswuuu.beeswarm.settings.HideManager;
 import dev.matswuuu.beeswarm.hive.bee.BeeManager;
@@ -54,17 +55,9 @@ import dev.matswuuu.beeswarm.utils.notification.NotificationManager;
 import dev.matswuuu.sprukkit.mod.AbstractSprukkitMod;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.ByteBufHandlerService;
 import dev.matswuuu.sprukkit.mod.module.ManagerInjector;
-import dev.matswuuu.sprukkit.mod.util.FileUtil;
-import dev.xdark.clientapi.event.block.BlockRightClick;
-import dev.xdark.clientapi.event.input.RightClick;
-import dev.xdark.clientapi.resource.ResourceLocation;
-import dev.xdark.clientapi.util.ActionResult;
 import lombok.val;
-import ru.cristalix.enginex.Enginex;
-
-import javax.imageio.ImageIO;
-import java.io.IOException;
-import java.nio.file.Paths;
+import ru.cristalix.enginex.renderer.contexts.WorldContext;
+import ru.cristalix.enginex.util.math.V3;
 
 public class BeeSwarmMod extends AbstractSprukkitMod {
 
@@ -74,25 +67,25 @@ public class BeeSwarmMod extends AbstractSprukkitMod {
         registerBinds();
         postRegister();
 
-        val renderEngine = Enginex.getClientApi().renderEngine();
-        val minecraft = Enginex.getMinecraft();
-        try {
-            val image = ImageIO.read(FileUtil.load("", Paths.get("cache/sprukkit/textures/"), "shop"));
-            val texture = renderEngine.newImageTexture(image, false, false);
-            minecraft.execute(() ->
-                    renderEngine.loadTexture(ResourceLocation.of("shop"), texture));
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-
-        try {
-            val image = ImageIO.read(FileUtil.load("", Paths.get("cache/sprukkit/textures/"), "shop_sign"));
-            val texture = renderEngine.newImageTexture(image, false, false);
-            minecraft.execute(() ->
-                    renderEngine.loadTexture(ResourceLocation.of("shop_sign"), texture));
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
+//        val renderEngine = Enginex.getClientApi().renderEngine();
+//        val minecraft = Enginex.getMinecraft();
+//        try {
+//            val image = ImageIO.read(FileUtil.load("", Paths.get("cache/sprukkit/textures/"), "shop"));
+//            val texture = renderEngine.newImageTexture(image, false, false);
+//            minecraft.execute(() ->
+//                    renderEngine.loadTexture(ResourceLocation.of("shop"), texture));
+//        } catch (IOException e) {
+//            throw new RuntimeException(e);
+//        }
+//
+//        try {
+//            val image = ImageIO.read(FileUtil.load("", Paths.get("cache/sprukkit/textures/"), "shop_sign"));
+//            val texture = renderEngine.newImageTexture(image, false, false);
+//            minecraft.execute(() ->
+//                    renderEngine.loadTexture(ResourceLocation.of("shop_sign"), texture));
+//        } catch (IOException e) {
+//            throw new RuntimeException(e);
+//        }
 
 //        Enginex.registerEvent(ChatSend.class, event -> new Screen().open());
 
@@ -155,7 +148,8 @@ public class BeeSwarmMod extends AbstractSprukkitMod {
         managerInjector.register(new InventoryScreenManager(managerInjector.get(ItemManager.class)));
         managerInjector.register(new HiveSlotMenuManager(managerInjector.get(ItemManager.class)));
         managerInjector.register(new BeeManager(managerInjector.get(HiveSlotManager.class)));
-        managerInjector.register(new EnemyMobManager(managerInjector.get(EntityManager.class), managerInjector.get(BeeManager.class)));
+        managerInjector.register(new ServerSideEntityManager(managerInjector.get(EntityManager.class)));
+        managerInjector.register(new EnemyMobManager(managerInjector.get(BeeManager.class)));
         managerInjector.register(new AreaMobManager(managerInjector.get(BeeManager.class)));
         managerInjector.register(new EventMobManager(managerInjector.get(EntityManager.class), managerInjector.get(BeeManager.class)));
         managerInjector.register(new BottomRightManager(managerInjector.get(BindManager.class)));
@@ -181,7 +175,8 @@ public class BeeSwarmMod extends AbstractSprukkitMod {
         managerInjector.get(ByteBufHandlerService.class).registerHandlers(
                 new AreaMobReader(managerInjector.get(WorldManager.class)),
                 new EventMobReader(managerInjector.get(WorldManager.class)),
-                new AntReader(managerInjector.get(WorldManager.class))
+                new AntReader(managerInjector.get(WorldManager.class)),
+                new LawnmowerReader(managerInjector.get(WorldManager.class))
         );
     }
 

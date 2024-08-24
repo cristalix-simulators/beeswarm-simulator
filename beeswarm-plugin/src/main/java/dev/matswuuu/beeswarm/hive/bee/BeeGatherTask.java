@@ -15,7 +15,7 @@ import org.springframework.stereotype.Component;
 
 import java.util.Random;
 
-@Scheduler(period = 20 * 3)
+@Scheduler(period = 50)
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
@@ -33,7 +33,7 @@ public class BeeGatherTask implements Runnable {
             if (field == null || !user.getTargetMobs().isEmpty()) continue;
 
             for (var bee : user.getBees())
-                if (bee != null && random.nextBoolean()) gather(user, bee, field.getRandomFlowerBlock());
+                if (bee != null) gather(user, bee, field.getRandomFlowerBlock());
         }
     }
 

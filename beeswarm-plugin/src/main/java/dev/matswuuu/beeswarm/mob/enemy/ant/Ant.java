@@ -4,7 +4,6 @@ import dev.matswuuu.beeswarm.mob.enemy.EnemyMob;
 import lombok.experimental.SuperBuilder;
 import lombok.extern.jackson.Jacksonized;
 
-@Jacksonized
 @SuperBuilder
-public class Ant extends EnemyMob {
+public abstract class Ant extends EnemyMob {
 }

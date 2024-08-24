@@ -28,9 +28,9 @@ public class PlayerCollectLinkTokenListener implements Listener {
 
         var location = fb.getLocation();
         ModTransferManager.get().send("bss:token_link", user,
-                location.getBlockX(),
-                location.getBlockY() + 1,
-                location.getBlockZ()
+                location.getX(),
+                location.getY() + 1,
+                location.getZ()
         );
     }
 

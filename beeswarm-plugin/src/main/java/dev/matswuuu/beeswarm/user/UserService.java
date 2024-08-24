@@ -44,22 +44,22 @@ public class UserService {
         return base;
     }
 
-    public void collectPollen(User user, FlowerBlock fb, double collected) {
-        var field = fieldService.getField(fb);
+    public void collectPollen(User user, FlowerBlock flowerBlock, double collected) {
+        var field = fieldService.getField(flowerBlock);
         if (field == null) return;
 
         var hasSubscription = user.getSubscriptions().containsKey("double_pollen");
         if (hasSubscription) collected *= 2;
 
         collected = multiplyCritical(user, collected);
-        var fbColor = fb.getColor();
+        var fieldBlockColor = flowerBlock.getColor();
         var stats = user.getStats();
 
         Stats colorPollen;
         Stats instantColorPollen;
         QuestRequirement fieldRequirementColorPollen;
         QuestRequirement requirementColorPollen;
-        switch (fbColor) {
+        switch (fieldBlockColor) {
             case RED -> {
                 colorPollen = Stats.RED_POLLEN;
                 instantColorPollen = Stats.INSTANT_RED_CONVERSION;
@@ -96,18 +96,14 @@ public class UserService {
                 .mapToDouble(c -> ((FieldEffectContainer) c.getValue()).getFieldBuffs().get(Stats.POLLEN))
                 .sum();
 
-        var pollen = (collected + fb.getValue()) * stats.get(Stats.POLLEN) * stats.get(colorPollen) * fieldBoost;
+        var pollen = (collected + flowerBlock.getValue()) * stats.get(Stats.POLLEN) * stats.get(colorPollen) * fieldBoost;
         var userPollen = user.getPollen();
         var userCapacity = user.getCapacity();
-        if (fb.getFieldColor() != Field.FieldColor.INFINITIVE && userPollen + pollen > userCapacity) {
+        if (flowerBlock.getFieldColor() != Field.FieldColor.INFINITIVE && userPollen + pollen > userCapacity) {
             user.setPollen(userCapacity);
             MessageUtil.sendMessage(user, "beeswarm.field.backpackisfull");
             return;
         }
-
-        var event = new UserCollectPollenEvent(user, fb, field, pollen);
-        event.callEvent();
-        if (event.isCancelled()) return;
 
         var fieldName = field.getName();
         new UserCompleteTaskEvent(user, fieldRequirementColorPollen, fieldName, pollen).callEvent();
@@ -115,15 +111,13 @@ public class UserService {
         new UserCompleteTaskEvent(user, QuestRequirement.COLLECT_ANY_POLLEN, pollen).callEvent();
         new UserCompleteTaskEvent(user, requirementColorPollen, pollen).callEvent();
 
-        if (fb.getFieldColor() == Field.FieldColor.INFINITIVE) {
-            userRepository.changeHoneyAmount(user, pollen);
-            return;
-        }
+        var event = new UserCollectPollenEvent(user, flowerBlock, field, pollen);
+        event.callEvent();
+        if (event.isCancelled()) return;
 
-        double honey = 0;
-        if (fb.getGooRemoveTime() != 0) {
-            honey += (long) (pollen * (0.4 + stats.get(Stats.GOO)));
-
+        var honey = 0D;
+        if (flowerBlock.getGooRemoveTime() != 0) {
+            honey += pollen * (0.4 + stats.get(Stats.GOO));
             new UserCompleteTaskEvent(user, QuestRequirement.COLLECT_GOO_FROM_FIELD, field.getName(), pollen).callEvent();
             new UserCompleteTaskEvent(user, QuestRequirement.COLLECT_GOO, pollen).callEvent();
         }

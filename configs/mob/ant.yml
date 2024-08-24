@@ -41,9 +41,3 @@ mob:
       speed: 0.2
       width: 0.85
       height: 4
-    - class: "dev.matswuuu.beeswarm.mob.enemy.ant.lawnmower.Lawnmower"
-      name: lawnmower
-      damage: 50
-      speed: 0.015
-      width: 5
-      height: 4

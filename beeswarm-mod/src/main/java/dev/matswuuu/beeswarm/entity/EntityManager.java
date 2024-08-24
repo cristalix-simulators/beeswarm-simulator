@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.entity;
 
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.entity.token.Token;
 import dev.matswuuu.beeswarm.event.entity.*;
 import dev.matswuuu.beeswarm.event.entity.collidable.EntityCollisionChangeEvent;
@@ -9,8 +10,8 @@ import dev.matswuuu.beeswarm.hive.bee.Bee;
 import dev.matswuuu.beeswarm.structure.WorldManager;
 import dev.matswuuu.beeswarm.utils.EntityUtil;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
+import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
-import dev.xdark.clientapi.event.entity.EntityDespawn;
 import dev.xdark.clientapi.event.render.EntityRender;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -66,6 +67,18 @@ public class EntityManager implements Manager {
                 event.setCancelled(bedrockModelEntity.getBedrockModel() != null);
             }
         });
+    }
+
+    @Override
+    public void registerChannels(ModTransferManager modTransferManager) {
+        modTransferManager.registerChannel(
+                ModTransferChannel.REMOVE_ENTITY,
+                UUID.class, this::removeEntity);
+    }
+
+    private void removeEntity(UUID uuid) {
+        AbstractEntity<?, ?> entity = getEntity(uuid);
+        if (entity != null) new EntityDieEvent<>(entity).call();
     }
 
     private void tick() {

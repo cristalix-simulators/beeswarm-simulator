@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.structure.antaccessor.task;
 
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.structure.antaccessor.AntChallengeConfiguration;
 import dev.matswuuu.beeswarm.structure.antaccessor.AntChallengeManager;
 import dev.matswuuu.beeswarm.structure.antaccessor.PlayerAntChallengeData;
@@ -35,10 +36,17 @@ public class AntChallengeInfoUpdateTask implements Runnable {
             var player = Bukkit.getPlayer(e.getKey());
             var data = e.getValue();
 
-            if (!area.contains(player.getLocation()) || data.isEnded())
+            if (data.isEnded()) {
                 antChallengeManager.end(UserUtil.getUser(player));
+                return;
+            }
 
-            ModTransferManager.get().send("bss:ant_update", player, data.getCollected());
+            if (area.contains(player.getLocation())) {
+                ModTransferManager.get().send(
+                        ModTransferChannel.ANT_CHALLENGE_UPDATE_DATA, player, data.getScore(), data.getCollected());
+            } else {
+                antChallengeManager.end(UserUtil.getUser(player));
+            }
         }
     }
 

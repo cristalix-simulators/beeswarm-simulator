@@ -35,22 +35,28 @@ public class NameTagManager implements Manager {
         });
 
         Enginex.getClientApi().syncExecutorService().scheduleAtFixedRate(() -> {
+            var oldNameTags = new HashMap<>(nameTags);
+            nameTags.clear();
+
             for (val entity : Enginex.getWorld().getLoadedEntityList()) {
                 val uuid = entity.getUniqueID();
-                if (nameTags.containsKey(uuid) ||
-                        !entity.getAlwaysRenderNameTagForRender() ||
+                if (oldNameTags.containsKey(uuid)) {
+                    nameTags.put(uuid, oldNameTags.get(uuid));
+                    continue;
+                }
+
+                if (!entity.getAlwaysRenderNameTagForRender() ||
                         Objects.equals(entity, Enginex.getPlayer())) continue;
 
                 val nameTag = new NameTag(entity);
                 nameTags.put(uuid, nameTag);
                 WorldContext.add(nameTag);
             }
+
+            for (var e : oldNameTags.entrySet())
+                if (!nameTags.containsKey(e.getKey())) WorldContext.remove(e.getValue());
         }, 0, 500, TimeUnit.MILLISECONDS);
 
-        Enginex.registerEvent(EntityDespawn.class, event -> {
-            var nameTag = nameTags.remove(event.getEntity().getUniqueID());
-            WorldContext.remove(nameTag);
-        });
         Enginex.registerEvent(NameTemplateRender.class, event -> event.setCancelled(true));
     }
 

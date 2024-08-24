@@ -63,7 +63,7 @@ public class NameTag extends CarvedRectangle {
         val entityHeight = box.getMaxY() - box.getMinY();
 
         val x = lastX + (entity.getX() - lastX) * partialTicks;
-        var y = lastY + (entity.getY() - lastY) * partialTicks + entityHeight + 0.45;
+        var y = lastY + (entity.getY() - lastY) * partialTicks + entityHeight + (size.getY() - 36) / 100 + 0.45;
         val z = lastZ + (entity.getZ() - lastZ) * partialTicks;
 
         if (entity instanceof EntityArmorStand) y += 0.1;

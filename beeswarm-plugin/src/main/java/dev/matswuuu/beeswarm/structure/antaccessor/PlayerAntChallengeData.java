@@ -16,18 +16,23 @@ import java.util.Set;
 @Data
 public class PlayerAntChallengeData {
 
-    final long timeStarted = System.currentTimeMillis();
-    final long timeEnd = timeStarted + Duration.ofMinutes(5).toMillis();
+    final long startTime = System.currentTimeMillis();
+    final long endTime;
 
     int round = 1;
     int score;
     long collected;
-    long required = 2_000;
+    long required;
     Set<EnemyMob> ants = new HashSet<>();
     Lawnmower lawnmower;
 
+    public PlayerAntChallengeData(long duration, long required) {
+         this.endTime = startTime + duration;
+         this.required = required;
+    }
+
     public boolean isEnded() {
-        return System.currentTimeMillis() >= timeEnd;
+        return System.currentTimeMillis() >= endTime;
     }
 
 }

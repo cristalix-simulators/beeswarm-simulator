@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.mob.enemy.area.event;
 
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.mob.EventMobDieEvent;
 import dev.matswuuu.beeswarm.event.mob.EventMobSpawnEvent;
 import dev.matswuuu.beeswarm.event.user.field.UserIntersectFieldEvent;
@@ -79,7 +80,7 @@ public class EventMobManager implements Listener {
         mobs.remove(uuid);
 
         for (var player : gamePlayerService.getOnlinePlayers())
-            ModTransferManager.get().send("bss:remove-enemy-mob", player, uuid);
+            ModTransferManager.get().send(ModTransferChannel.REMOVE_ENTITY, player, uuid);
     }
 
     @GenericEventHandler

@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.item.shopitem.sprinkler;
 
 import dev.matswuuu.beeswarm.event.user.item.shopitem.UserEquipShopItemEvent;
+import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.field.FlowerBlock;
 import dev.matswuuu.beeswarm.user.data.Equipment;
@@ -43,6 +44,11 @@ public class SprinklerManager implements Listener {
         var playerMid = user.getPlayer().getLocation();
 
         var field = fieldService.getField(user);
+        if (field != null && field.getFieldColor() == Field.FieldColor.INFINITIVE) {
+            MessageUtil.sendMessage(user, "beeswarm.field.notification1");
+            return;
+        }
+
         var flowerBlock = fieldService.getFlowerBlock(playerMid);
         if (field == null || flowerBlock == null) {
             MessageUtil.sendMessage(user, "beeswarm.field.notification");

@@ -22,8 +22,6 @@ import org.bukkit.inventory.ItemStack;
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
 public abstract class EnemyMob extends AbstractMob<EntityEnemyMob> {
 
-    @Builder.Default
-    int entityTypeId = EntityType.ARMOR_STAND.typeId;
     int damage;
     int battlePoints;
     int respawnCooldown;
@@ -50,11 +48,6 @@ public abstract class EnemyMob extends AbstractMob<EntityEnemyMob> {
         this.level = level;
         maxHealth = level > 1 ? (int) (basicMaxHealth * (level * 0.6)) : basicMaxHealth;
         health = maxHealth;
-    }
-
-    protected void spawnEntity(Location spawnLocation) {
-        var craftWorld = ((CraftWorld) spawnLocation.getWorld());
-        craftWorld.addEntity(entity, CreatureSpawnEvent.SpawnReason.CUSTOM);
     }
 
     @Override

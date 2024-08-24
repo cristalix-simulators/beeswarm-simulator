@@ -9,6 +9,7 @@ import ru.cristalix.enginex.element.CarvedRectangle;
 import ru.cristalix.enginex.element.ProgressBar;
 import ru.cristalix.enginex.element.Text;
 import ru.cristalix.enginex.element.VerticalLayout;
+import ru.cristalix.enginex.renderer.contexts.Overlay;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
@@ -23,14 +24,15 @@ public class TextInfo extends CarvedRectangle {
     ProgressBar progressBar;
 
     @NonFinal
+    long endTime;
+    @NonFinal
     long collected;
     @NonFinal
     long required;
     
     public TextInfo() {
-        val challengeNameText = new Text("beeswarm.challenge.ant.name")
-                .setScale(1.16)
-                .setAutoSkip(150)
+        val challengeNameText = new Text("beeswarm.structure.antaccessor.localizedname")
+                .setAutoSkip(300)
                 .setPos(new V3(0, 14))
                 .setOriginAndAlign(Relative.TOP);
 
@@ -40,15 +42,29 @@ public class TextInfo extends CarvedRectangle {
                 .addChild(roundText, scoreText, timeText);
 
         progressBar = new ProgressBar()
-                .setColor(Palette.GREEN_LIGHT)
-                .setSize(new V3(200, 30))
-                .setPos(new V3(0, -28))
+                .setCarveSize(2)
+                .setColor(Palette.GREY_MIDDLE.alpha(0.62))
+                .setPos(new V3(0, -32))
                 .setOriginAndAlign(Relative.BOTTOM);
+        progressBar.getBar()
+                .setSizeY(8)
+                .setColor(Palette.GREEN);
+        progressBar.getText()
+                .setPos(new V3(0, 18));
 
+        val challengeNameTextSize = challengeNameText.getSize();
+        progressBar.setSize(new V3(challengeNameTextSize.getX(), 6));
+
+        val x = challengeNameTextSize.getX() + 28;
+        val y = 14 + challengeNameTextSize.getY() + 14 +
+                informationLayout.getSize().getY() + 14 +
+                progressBar.getSize().getY() + 18 + 14;
+
+        setSize(new V3(x, y));
         setColor(Palette.BLACK.alpha(0.62));
         setPos(new V3(-16, 0));
         setOriginAndAlign(Relative.RIGHT);
-        addChild(challengeNameText, informationLayout);
+        addChild(challengeNameText, informationLayout, progressBar);
     }
 
     private void updateProgressBar(double progress) {
@@ -56,19 +72,37 @@ public class TextInfo extends CarvedRectangle {
                 .setText(Utils.formatNumber(collected) + "/" + Utils.formatNumber(required));
     }
 
+    private void updateTimeLeft() {
+        val timeLeft = (endTime - System.currentTimeMillis()) / 1_000;
+        val minutes = timeLeft / 60;
+        val seconds = timeLeft % 60;
+        timeText.setValue(I18n.of("beeswarm.challenge.ant.time-left",
+                String.format("%02d:%02d", minutes, seconds)));
+    }
+
+    public void start(long duration) {
+        roundText.setValue(I18n.of("beeswarm.challenge.ant.current-round", 1));
+        scoreText.setValue(I18n.of("beeswarm.challenge.ant.current-score", 0));
+        updateProgressBar(0);
+
+        endTime = System.currentTimeMillis() + duration;
+        updateTimeLeft();
+        Overlay.add(this);
+    }
+
+    public void update(int score, long collected) {
+        this.collected = collected;
+
+        scoreText.setValue(I18n.of("beeswarm.challenge.ant.current-score", score));
+        updateTimeLeft();
+        updateProgressBar((double) collected / required);
+    }
+
     public void startNewRound(int round, long required) {
         this.required = required;
 
         roundText.setValue(I18n.of("beeswarm.challenge.ant.current-round", round));
         updateProgressBar(0);
-    }
-
-    public void update(int score, long collected, String minutes, String seconds) {
-        this.collected = collected;
-
-        scoreText.setValue(I18n.of("beeswarm.challenge.ant.current-score", score));
-        timeText.setValue(I18n.of("beeswarm.challenge.ant.time-left", minutes, seconds));
-        updateProgressBar((double) collected / required);
     }
 
 }

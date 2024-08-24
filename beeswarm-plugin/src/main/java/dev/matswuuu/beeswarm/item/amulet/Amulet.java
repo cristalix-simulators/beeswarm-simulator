@@ -35,43 +35,11 @@ public class Amulet extends AbstractItem implements PassiveAbility {
         var nbt = new NBTTagCompound();
         nbt.setString("beeswarm", name);
 
-        this.texture = ItemModifier.modifier()
-                .type(Material.CLAY_BALL)
-                .nbt(nbt)
+        this.texture = ItemModifier.modifier(new ItemStack(Material.CLAY_BALL))
                 .name(localizedName)
+                .nbt(nbt)
                 .addFlags(ItemFlag.values())
                 .get();
     }
-
-//    @GsonSerializer
-//    public static class Serializer implements JsonSerializer<Amulet>, JsonDeserializer<Amulet> {
-//
-//        public JsonElement serialize(Amulet amulet, Type type,
-//                                     JsonSerializationContext context) {
-//            var jsonObject = new JsonObject();
-//
-//            jsonObject.addProperty("name", amulet.getName());
-//            jsonObject.addProperty("localizedName", amulet.getLocalizedName());
-//            jsonObject.addProperty("description", amulet.getDescription());
-//            jsonObject.addProperty("amuletType", amulet.getAmuletType());
-//            jsonObject.add("buffs", GsonUtility.fromBuffsMap(amulet.getBuffs()));
-//
-//            return jsonObject;
-//        }
-//
-//        public Amulet deserialize(JsonElement json, Type type,
-//                                  JsonDeserializationContext context) {
-//            var jsonObject = json.getAsJsonObject();
-//
-//            var name = jsonObject.get("name").getAsString();
-//            var localizedName = jsonObject.get("localizedName").getAsString();
-//            var description = jsonObject.get("description").getAsString();
-//            var amuletType = jsonObject.get("amuletType").getAsString();
-//            var buffs = GsonUtility.getBuffsMap(jsonObject.get("buffs"));
-//
-//            return new Amulet(name, localizedName, description, amuletType, buffs);
-//        }
-//
-//    }
 
 }

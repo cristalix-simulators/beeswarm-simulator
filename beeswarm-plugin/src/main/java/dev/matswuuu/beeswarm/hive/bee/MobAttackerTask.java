@@ -13,8 +13,11 @@ import dev.matswuuu.sprukkit.library.scheduler.Scheduler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import net.minecraft.server.v1_12_R1.MCUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
+
+import java.util.Comparator;
 
 @Scheduler(period = 20)
 @Component
@@ -30,6 +33,13 @@ public class MobAttackerTask implements Runnable {
         for (var user : gamePlayerService.getOnlineGamePlayers(User.class)) {
             var targetMobs = user.getTargetMobs();
             if (targetMobs.isEmpty()) continue;
+
+            var playerLocation = user.getPlayer().getLocation();
+            targetMobs.sort(Comparator.comparing(mob -> {
+                var mobLocation = MCUtil.toLocation(mob.getEntity());
+                return mobLocation.getWorld().equals(playerLocation.getWorld()) ?
+                        mobLocation.distanceSquared(playerLocation) : Double.MAX_VALUE;
+            }));
 
             var target = targetMobs.getFirst();
             var stats = user.getStats();
@@ -59,7 +69,7 @@ public class MobAttackerTask implements Runnable {
 
             if (health <= 0) {
                 if (target instanceof EventMob eventMob)
-                    new EventMobDefeatedEvent(eventMob).callEvent();
+                    new EventMobDefeatedEvent<>(eventMob).callEvent();
                 else
                     new UserDefeatEnemyMobEvent<>(user, target).callEvent();
 

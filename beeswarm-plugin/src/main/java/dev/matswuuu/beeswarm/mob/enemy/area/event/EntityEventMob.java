@@ -23,7 +23,7 @@ public class EntityEventMob extends EntityEnemyMob {
 
         this.moveController = new ControllerMoveFlying(this);
 
-        goalSelector.a(4, new PathfinderGoalRandomMovement(this, 1.15, spawnLocation));
+        goalSelector.a(4, new PathfinderGoalRandomMovement(this, 1.15, 128, spawnLocation));
     }
 
     @Override

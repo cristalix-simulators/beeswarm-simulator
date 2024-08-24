@@ -183,6 +183,10 @@ public class BeeManager implements Manager {
     }
 
     private void attackMob(Bee bee) {
+        targetMobs.sort(Comparator.comparing(mob ->
+                EntityUtil.getEntityV3(mob.getOriginalEntity()).squaredDistance(EntityUtil.getPlayerV3())
+        ));
+
         val mobEntity = targetMobs.get(0).getRenderEntity();
         val prevX = mobEntity.getPrevX();
         val prevY = mobEntity.getPrevY();

@@ -35,6 +35,7 @@ public class PlayerEventListener implements Listener {
     BeeSwarmWorldService beeSwarmWorldService;
     Set<EntityDamageEvent.DamageCause> enabledDamageCauses = EnumSet.of(
             EntityDamageEvent.DamageCause.FIRE,
+            EntityDamageEvent.DamageCause.FIRE_TICK,
             EntityDamageEvent.DamageCause.ENTITY_ATTACK,
             EntityDamageEvent.DamageCause.CUSTOM
     );
@@ -130,8 +131,6 @@ public class PlayerEventListener implements Listener {
             var maxHealth = player.getAttribute(Attribute.GENERIC_MAX_HEALTH).getValue();
             player.setHealth(maxHealth);
             beeSwarmWorldService.teleportToSpawn(player, "start");
-        } else if (cause == EntityDamageEvent.DamageCause.CUSTOM) {
-            player.setHealth(player.getHealth() - event.getFinalDamage());
         }
     }
 

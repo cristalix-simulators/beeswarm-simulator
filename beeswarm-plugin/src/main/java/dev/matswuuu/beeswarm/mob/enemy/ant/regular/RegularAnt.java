@@ -1,18 +1,28 @@
 package dev.matswuuu.beeswarm.mob.enemy.ant.regular;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import dev.matswuuu.beeswarm.mob.enemy.EntityEnemyMob;
 import dev.matswuuu.beeswarm.mob.enemy.ant.Ant;
+import dev.matswuuu.beeswarm.mob.enemy.ant.CollidableAnt;
+import lombok.AccessLevel;
+import lombok.Setter;
+import lombok.experimental.FieldDefaults;
 import lombok.experimental.SuperBuilder;
 import lombok.extern.jackson.Jacksonized;
 import org.bukkit.Location;
 
 @Jacksonized
 @SuperBuilder
-public class RegularAnt extends Ant {
+@Setter
+@FieldDefaults(level = AccessLevel.PRIVATE)
+public class RegularAnt extends Ant implements CollidableAnt {
+
+    @JsonIgnore
+    Location midLocation;
 
     @Override
     public EntityEnemyMob createEntity(Location spawnLocation) {
-        entity = new EntityRegularAnt(this, spawnLocation);
+        entity = new EntityRegularAnt(this, spawnLocation, midLocation);
         spawnEntity(spawnLocation);
         return entity;
     }

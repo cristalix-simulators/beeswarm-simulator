@@ -31,6 +31,6 @@ game:
         - name: gate_25
           localizedName: beeswarm.world.gate25.localizedname
           beesRequired: 25
-        - name: gate_30
-          localizedName: beeswarm.world.gate30.localizedname
-          beesRequired: 30
+#        - name: gate_30
+#          localizedName: beeswarm.world.gate30.localizedname
+#          beesRequired: 30

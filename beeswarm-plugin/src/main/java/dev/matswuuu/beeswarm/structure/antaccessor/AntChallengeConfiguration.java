@@ -4,6 +4,8 @@ import com.google.gson.JsonObject;
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.sprukkit.bootstarter.initializer.PropertiesReader;
+import dev.matswuuu.sprukkit.library.util.boundingbox.BoundingBox;
+import dev.matswuuu.sprukkit.library.util.boundingbox.CylinderBB;
 import lombok.AccessLevel;
 import lombok.Data;
 import lombok.SneakyThrows;
@@ -14,9 +16,11 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.DependsOn;
 
+import java.time.Duration;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.TreeMap;
+import java.util.concurrent.TimeUnit;
 
 @ConfigurationProperties("challenge.ant")
 @Configuration
@@ -25,15 +29,13 @@ import java.util.TreeMap;
 public class AntChallengeConfiguration {
 
     Map<String, Map.Entry<Class<?>, JsonObject>> antsJson = new HashMap<>();
+    Duration duration;
+    int lawnmowerRound;
+    CylinderBB lawnmowerArea;
     int requirementPerRound;
     Map<Integer, Map<String, Integer>> waves;
     TreeMap<Integer, String> rewards;
     Field antField;
-
-    @Autowired
-    public void setAntField(FieldService fieldService) {
-        this.antField = fieldService.getField("ant");
-    }
 
     @Autowired
     @SneakyThrows
@@ -46,6 +48,14 @@ public class AntChallengeConfiguration {
             var mobClass = Class.forName(obj.get("class").getAsString());
             antsJson.put(name, Map.entry(mobClass, obj));
         }
+    }
+
+    @Autowired
+    public void setAntField(FieldService fieldService) {
+        this.antField = fieldService.getField("ant");
+        var fieldBoundingBox = antField.getBoundingBox();
+        this.lawnmowerArea = new CylinderBB(
+                fieldBoundingBox.getMid(), fieldBoundingBox.getRadius() - 2, 0);
     }
 
 }

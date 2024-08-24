@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.field;
 
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
+import dev.matswuuu.beeswarm.utils.RandomUtil;
 import dev.matswuuu.beeswarm.utils.probability.ProbabilityMap;
 import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
 import dev.matswuuu.sprukkit.library.util.boundingbox.CylinderBB;
@@ -96,8 +97,7 @@ public class FieldService implements Listener {
     }
 
     public Field getField(Player player) {
-        var loc = player.getLocation();
-        return getField(loc.getBlock());
+        return getField(player.getLocation().getBlock());
     }
 
     public Field getField(User user) {
@@ -113,15 +113,13 @@ public class FieldService implements Listener {
                         !exceptList.contains(f))
                 .toList();
 
-        var random = new Random();
-        return fieldList.get(random.nextInt(fieldList.size()));
+        return RandomUtil.getRandomElement(fieldList);
     }
 
     public Field verifyOnField(User user) {
         var field = getField(user);
         if (field == null)
             MessageUtil.sendMessage(user, "beeswarm.field.notification");
-
         return field;
     }
 

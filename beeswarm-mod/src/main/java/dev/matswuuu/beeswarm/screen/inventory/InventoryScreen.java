@@ -8,6 +8,7 @@ import dev.xdark.clientapi.gui.Screen;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.event.tick.PreRenderEvent;
@@ -25,6 +26,7 @@ public class InventoryScreen extends BindGuiScreen {
     Map<String, InventoryItemElement> itemElements = new HashMap<>();
     Text useItemLabel;
     Text repeatItemLabel;
+    Text emptyText;
     VerticalScrollView<GridLayout> itemScroll;
     CarvedRectangle backgroundElement;
     ConfirmationModal confirmationModal = new ConfirmationModal();
@@ -54,6 +56,10 @@ public class InventoryScreen extends BindGuiScreen {
                 .setColor(Palette.GREY_DARK.alpha(0.62))
                 .setPos(new V3(0, 1));
 
+        emptyText = new Text("beeswarm.inventory.empty")
+                .setScale(1.48)
+                .setOriginAndAlign(Relative.CENTER);
+
         val label = new Text("beeswarm.inventory.name")
                 .setPos(new V3(14, 14))
                 .setOriginAndAlign(Relative.TOP_LEFT);
@@ -62,13 +68,14 @@ public class InventoryScreen extends BindGuiScreen {
                 .setSize(new V3(646, 412))
                 .setColor(Palette.GREY_DARK.alpha(0.62))
                 .setOriginAndAlign(Relative.CENTER)
-                .addChild(useItemLabel, repeatItemLabel, itemScroll, label);
+                .addChild(useItemLabel, repeatItemLabel, itemScroll, emptyText, label);
 
         addChild(backgroundElement);
         addModal(confirmationModal);
     }
 
     public void open(List<InventoryItem> items) {
+        emptyText.setEnabled(items.isEmpty());
         itemScroll.clearChilds();
         for (val item : items)
             itemScroll.addChild(itemElements.get(item.getName()));
@@ -94,11 +101,13 @@ public class InventoryScreen extends BindGuiScreen {
 
     @Override
     public void keyTyped(Screen screen, char c, int code) {
-        if (code == key) close();
+        val inventoryKey = Enginex.getClientApi().settingsManager().getBindingByName("key.inventory");
+        if (code == key || code == inventoryKey.getKeyCode()) close();
         else super.keyTyped(screen, c, code);
     }
 
     public void reopen(List<InventoryItem> items) {
+        emptyText.setEnabled(items.isEmpty());
         itemScroll.clearChilds();
         for (val item : items)
             itemScroll.addChild(itemElements.get(item.getName()));

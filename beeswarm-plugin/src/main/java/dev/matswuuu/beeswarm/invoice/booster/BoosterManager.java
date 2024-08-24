@@ -96,7 +96,7 @@ public class BoosterManager implements Listener {
         } else {
             var booster = boosterBuilder.color(Color.LIGHT_CIAN).build();
             localBoosters.put(playerId,
-                    new Booster(playerId, boosterName, packet.getBoosterName(), booster));
+                    new Booster(playerId, boosterName, packet.getPlayerName(), booster));
 
             var player = Bukkit.getPlayer(playerId);
             if (player != null) {
@@ -158,7 +158,7 @@ public class BoosterManager implements Listener {
 
         if (count > 0) {
             var user = UserUtil.getUser(player);
-            var honey = user.getHoney() * (0.01 * count);
+            var honey = (long) user.getHoney() * (0.01 * count);
             user.setHoney(user.getHoney() + honey);
 
             var playerNames = thxBoosters.stream()

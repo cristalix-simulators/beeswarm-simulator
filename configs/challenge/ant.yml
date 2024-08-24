@@ -1,5 +1,7 @@
 challenge:
   ant:
+    duration: "5m"
+    lawnmowerRound: 6
     requirementPerRound: 2000
     waves:
       1:

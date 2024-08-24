@@ -40,8 +40,9 @@ public class EnemyMob extends AbstractArmorStandEntity<EnemyMob> implements Bedr
         if (item != null && item.getId() != 0) {
             setTexture(texture);
             originalEntity.setInvisible(true);
+            originalEntity.setAlwaysRenderNameTag(false);
         } else {
-            originalEntity.setRenderTexture(ResourceLocation.of("", textureLocation));
+            originalEntity.setRenderTexture(ResourceLocation.of(textureLocation));
         }
 
         world.spawnEntity(entity);

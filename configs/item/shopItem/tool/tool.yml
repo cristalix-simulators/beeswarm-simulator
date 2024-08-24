@@ -88,7 +88,7 @@ item:
           pollen: 7
           cooldown: 0.47
           pattern: LINE
-          'color:': RED
+          color: RED
         - name: porcelain-dipper
           price: 150000000
           shop: top-shop

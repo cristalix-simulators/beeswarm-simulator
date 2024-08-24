@@ -28,7 +28,6 @@ public final class TokenLinkManager implements Manager {
     }
 
     private void tokenLink(V3 v3) {
-        v3.add(0, 0.5, 0);
         for (val entity : entityManager.getEntities(Ability.class)) {
             val line = new Line(v3, entity.getLocation().add(0, 1, 0).getV3(), 3,
                     Palette.WHITE, 500, TimeUnit.MILLISECONDS);

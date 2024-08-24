@@ -12,6 +12,7 @@ import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.library.command.annotations.validation.Sender;
+import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerQuitEvent;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.modtransfer.annotations.MessageHandler;
 import lombok.AccessLevel;
@@ -84,7 +85,7 @@ public class AmuletManager {
 
         if (previousAmulet == null) {
             MessageUtil.sendMessage(user, "beeswarm.amulet.playerquipedamulet");
-            new UserEquipPassiveAbilityEvent<>(user, amulet ).callEvent();
+            new UserEquipPassiveAbilityEvent<>(user, amulet).callEvent();
         } else {
             newAmuletsCache.put(user.getId(), amulet);
 
@@ -113,6 +114,11 @@ public class AmuletManager {
     @MessageHandler("bss:decline-amulet")
     public void onDecline(@Sender Player player) {
         newAmuletsCache.invalidate(player.getUniqueId());
+    }
+
+    @GenericEventHandler
+    public void onGamePlayerQuit(GamePlayerQuitEvent<User> event) {
+        newAmuletsCache.invalidate(event.getGamePlayer().getId());
     }
 
     @GenericEventHandler

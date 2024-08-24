@@ -10,6 +10,4 @@ public abstract class EntityAnt extends EntityEnemyMob {
         super(enemyMob, spawnLocation);
     }
 
-    // todo: damage player when collides with ant
-
 }

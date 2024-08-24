@@ -2,9 +2,11 @@ package dev.matswuuu.beeswarm.mob.enemy;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.gson.JsonObject;
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.user.mob.enemy.EnemyMobDieEvent;
 import dev.matswuuu.beeswarm.event.user.mob.enemy.UserDefeatEnemyMobEvent;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
+import dev.matswuuu.beeswarm.mob.AbstractMob;
 import dev.matswuuu.beeswarm.mob.enemy.area.event.EventMobManager;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 import dev.matswuuu.beeswarm.user.data.User;
@@ -43,8 +45,8 @@ public class EnemyMobManager implements Listener {
     ObjectMapper objectMapper;
     Map<String, Map.Entry<Class<?>, JsonObject>> jsonEnemyMobs;
 
-    public void removeEntity(Player player, EnemyMob enemyMob) {
-        var entityId = enemyMob.getEntity().id;
+    public void removeEntity(Player player, AbstractMob<?> mob) {
+        var entityId = mob.getEntity().id;
         for (var p : Bukkit.getOnlinePlayers()) {
             if (!p.equals(player))
                 PlayerUtil.sendPacket(p, new PacketPlayOutEntityDestroy(entityId));
@@ -92,7 +94,7 @@ public class EnemyMobManager implements Listener {
 
         user.getTargetMobs().remove(mob);
         mob.getEntity().die();
-        ModTransferManager.get().send("bss:remove-enemy-mob", user, mob.getUuid());
+        ModTransferManager.get().send(ModTransferChannel.REMOVE_ENTITY, user, mob.getUuid());
     }
 
     @GenericEventHandler
@@ -109,7 +111,7 @@ public class EnemyMobManager implements Listener {
         log.debug("{} killed {}", user.getId(), mobName);
 
         mob.getEntity().die();
-        ModTransferManager.get().send("bss:remove-enemy-mob", user, mob.getUuid());
+        ModTransferManager.get().send(ModTransferChannel.REMOVE_ENTITY, user, mob.getUuid());
     }
 
 }

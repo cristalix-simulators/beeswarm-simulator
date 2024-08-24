@@ -6,8 +6,12 @@ import dev.xdark.clientapi.event.lifecycle.GameTickPost;
 import dev.xdark.clientapi.event.render.*;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
+import lombok.val;
 import ru.cristalix.enginex.Enginex;
+import ru.cristalix.enginex.element.AbstractElement;
 import ru.cristalix.enginex.renderer.contexts.Overlay;
+
+import java.util.List;
 
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class CancellableRenderManager implements Manager {
@@ -18,7 +22,8 @@ public class CancellableRenderManager implements Manager {
     public void registerEvents(EventManager eventManager) {
         Enginex.registerEvent(GameTickPost.class, event -> {
             survival = !Enginex.getPlayer().isCreative();
-            Overlay.get().getChilds().forEach(e -> e.setEnabled(survival));
+            for (val element : Overlay.get().getChilds())
+                element.setEnabled(survival);
         });
 
         Enginex.registerEvent(ItemNameRender.class, event -> event.setCancelled(survival));

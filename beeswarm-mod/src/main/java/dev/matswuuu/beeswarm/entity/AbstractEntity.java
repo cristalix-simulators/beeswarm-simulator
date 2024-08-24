@@ -27,8 +27,10 @@ public abstract class AbstractEntity<T extends AbstractEntity<T, E>, E extends E
 
     E entity;
 
-    float width;
-    float height;
+    @Builder.Default
+    float width = 1;
+    @Builder.Default
+    float height = 1;
     ItemStack texture;
     @Builder.Default
     Location location = new Location();
@@ -44,8 +46,10 @@ public abstract class AbstractEntity<T extends AbstractEntity<T, E>, E extends E
 
     @SuppressWarnings("unchecked")
     public void create() {
-        val entityProvider = Enginex.getClientApi().entityProvider();
         val world = Enginex.getWorld();
+        if (entity != null) world.removeEntity(entity);
+
+        val entityProvider = Enginex.getClientApi().entityProvider();
         entity = (E) entityProvider.newEntity(getEntityId(), world);
         entity.setNoGravity(false);
         entity.setUniqueId(uuid);
