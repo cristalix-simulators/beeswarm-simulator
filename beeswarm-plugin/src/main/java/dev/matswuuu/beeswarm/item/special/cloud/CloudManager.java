@@ -20,36 +20,36 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
-@Component
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+//@Component
+//@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+//@RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class CloudManager implements Listener {
 
-    UserRepository userRepository;
-    FieldService fieldService;
-    Map<UUID, Boolean> clouds = new HashMap<>();
-
-    @GenericEventHandler
-    public void onUserActivateUsableItem(UserActivateUsableItemEvent<CloudVial> event) {
-        var user = event.getGamePlayer();
-        spawnCloud(user, fieldService.getField(user));
-    }
-
-    @EventHandler
-    public void onUserIntersectsEntityBB(UserIntersectEntityBBEvent event) {
-        var uuid = event.getMobUuid();
-        if (!clouds.containsKey(uuid) || clouds.get(uuid)) return;
-
-        var user = event.getGamePlayer();
-        var state = event.isIntersect();
-
-        clouds.put(uuid, state);
-        userRepository.changeStats(user, Stats.POLLEN, state ? 0.25 : -0.25);
-    }
-
-    private void spawnCloud(User user, Field field) {
-        var uuid = UUID.randomUUID();
-        clouds.put(uuid, false);
+//    UserRepository userRepository;
+//    FieldService fieldService;
+//    Map<UUID, Boolean> clouds = new HashMap<>();
+//
+//    @GenericEventHandler
+//    public void onUserActivateUsableItem(UserActivateUsableItemEvent<CloudVial> event) {
+//        var user = event.getGamePlayer();
+//        spawnCloud(user, fieldService.getField(user));
+//    }
+//
+//    @EventHandler
+//    public void onUserIntersectsEntityBB(UserIntersectEntityBBEvent event) {
+//        var uuid = event.getMobUuid();
+//        if (!clouds.containsKey(uuid) || clouds.get(uuid)) return;
+//
+//        var user = event.getGamePlayer();
+//        var state = event.isIntersect();
+//
+//        clouds.put(uuid, state);
+//        userRepository.changeStats(user, Stats.POLLEN, state ? 0.25 : -0.25);
+//    }
+//
+//    private void spawnCloud(User user, Field field) {
+//        var uuid = UUID.randomUUID();
+//        clouds.put(uuid, false);
 
 //        var b = field.getRandomFlowerBlock().getBlock();
 //        var outData = new AdvancedModTransfer()
@@ -66,6 +66,6 @@ public class CloudManager implements Listener {
 //        }
 //
 //        outData.send("bss:create_cloud", user);
-    }
+//    }
 
 }

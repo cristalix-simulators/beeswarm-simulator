@@ -10,6 +10,7 @@ import dev.matswuuu.beeswarm.quest.data.BearQuestData;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 import dev.matswuuu.beeswarm.quest.data.QuestState;
 import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.beeswarm.utils.ObjectUtils;
 import dev.matswuuu.beeswarm.utils.UserUtil;
 import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
@@ -37,7 +38,6 @@ public class BrownBearManager {
     FieldService fieldService;
     BearQuestManager bearQuestManager;
     BearManager bearManager;
-    BeeService beeService;
 
     @NonFinal
     BrownBear bear;
@@ -75,7 +75,7 @@ public class BrownBearManager {
             put(QuestRequirement.COLLECT_ANY_POLLEN_FROM_FIELD, new HashMap<>());
         }};
 
-        var amount = beeService.countBees(user);
+        var amount = ObjectUtils.countNotNull(user.getBees());
         var fieldsAmount = pattern.getFields();
         for (int i = 0; i < fieldsAmount; i++) {
             var field = fieldService.getRandomField(Field.FieldColor.ANY, amount);

@@ -28,7 +28,7 @@ public class SlotManager implements Listener {
 
     List<Location> hiveBlocks = new ArrayList<>();
     GameWorldService gameWorldService;
-    SlotMenuManager slotMenuManager;
+    SlotScreenManager slotScreenManager;
 
     @PostConstruct
     public void init() {
@@ -82,7 +82,7 @@ public class SlotManager implements Listener {
         if (index == null) return;
 
         var player = event.getPlayer();
-        slotMenuManager.openSlot(UserUtil.getUser(player), index);
+        slotScreenManager.openSlot(UserUtil.getUser(player), index);
     }
 
 }

@@ -19,10 +19,10 @@ public class ItemSingleShop extends AbstractSingleShop {
     Map<String, Integer> itemCost;
     int limit;
 
-    public ItemSingleShop(String name, String localizedName, Location location, int beesRequired,
+    public ItemSingleShop(String name,  Location location, int beesRequired,
                           String itemName, List<Integer> amounts, long honeyCost,
                           Map<String, Integer> itemCost, int limit) {
-        super(name, localizedName, location, beesRequired);
+        super(name, location, beesRequired);
         this.itemName = itemName;
         this.amounts = amounts;
         this.honeyCost = honeyCost;

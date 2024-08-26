@@ -5,6 +5,14 @@ import lombok.experimental.UtilityClass;
 @UtilityClass
 public class ModTransferChannel {
 
+    public final String SHOP_BUY = "bss:shop-buy";
+    public final String LARGE_SHOP_PRE_OPEN = "bss:lshop-pre-open";
+    public final String LARGE_SHOP_REQUEST_PREVIEW = "bss:lshop-req-prev";
+    public final String LARGE_SHOP_OPEN_PREVIEW = "bss:lshop-open-prev";
+    public final String LARGE_SHOP_REQUEST_FULL = "bss:lshop-req-full";
+    public final String LARGE_SHOP_OPEN_FULL = "bss:lshop-open-full";
+    public final String LARGE_SHOP_UPDATE_ITEM = "bss:lshop-upd-item";
+
     public final String REMOVE_ENTITY = "bss:remove-entity";
 
     public final String ANT_CHALLENGE_SPAWN_ANTS = "bss:ant-chl-spawn-ants";

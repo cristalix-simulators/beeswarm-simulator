@@ -55,16 +55,13 @@ public class InventoryItemElement extends CarvedRectangle {
             Animation.stop(image, "scale");
             if (event.isHover()) {
                 smoothChangeColor(Palette.GREY_MIDDLE.alpha(0.62), 0.15);
-                Animation.play(image, "scale", 0.15, (e, progress) -> {
-                    val scale = 1 + 0.04 * progress;
-                    image.setScale(new V3(scale, scale));
-                });
+                Animation.play(image, "scale", 0.15, (e, progress) ->
+                        e.setScale(1 + 0.04 * progress)
+                );
             } else {
                 smoothChangeColor(Palette.GREY_DARK.alpha(0.62), 0.15);
-                Animation.play(image, "scale", 0.15, (e, progress) -> {
-                    val scale = 1 + 0.04 * (1 - progress);
-                    image.setScale(new V3(scale, scale));
-                });
+                Animation.play(image, "scale", 0.15, (e, progress) ->
+                        e.setScale(1 + 0.04 * (1 - progress)));
             }
         });
 

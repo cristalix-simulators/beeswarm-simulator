@@ -10,7 +10,7 @@ import java.util.function.BiFunction;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 @AllArgsConstructor
 @Data
-public class Pair<K, V> {
+public class Pair<K, V> { // todo: replace with Map.Entry
 
     K first;
     V second;

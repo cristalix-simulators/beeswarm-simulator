@@ -3,30 +3,29 @@ package dev.matswuuu.beeswarm.item.special.buffitem;
 import dev.matswuuu.beeswarm.effect.Effect;
 import dev.matswuuu.beeswarm.item.AbstractItem;
 import dev.matswuuu.beeswarm.item.craftable.usable.UsableItem;
+import dev.matswuuu.beeswarm.item.shopitem.AbstractShopItem;
+import dev.matswuuu.beeswarm.item.shopitem.tool.Tool;
+import dev.matswuuu.beeswarm.user.data.Equipment;
 import dev.matswuuu.beeswarm.user.data.Stats;
+import dev.matswuuu.beeswarm.utils.ItemUtil;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.library.util.I18n;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.SuperBuilder;
+import lombok.extern.jackson.Jacksonized;
 
 import java.util.Map;
 
+@Jacksonized
+@SuperBuilder
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class BuffItem extends AbstractItem implements UsableItem, Effect {
 
     Map<Stats, Double> buffs;
     double duration;
-
-    public BuffItem(String name, Map<Stats, Double> buffs, double duration) {
-        super(name);
-        this.buffs = buffs;
-        this.duration = duration;
-        this.characteristics = buffs.entrySet().stream()
-                .map(e -> I18n.of("beeswarm.buff", e.getKey().getName(), Utils.formatNumber(e.getValue() * 100)))
-                .toList();
-    }
 
     @Override
     public String getEffectId() {
@@ -38,6 +37,15 @@ public class BuffItem extends AbstractItem implements UsableItem, Effect {
         return name;
     }
 
+    public static abstract class BuffItemBuilder<C extends BuffItem, B extends BuffItemBuilder<C, B>>
+            extends AbstractItem.AbstractItemBuilder<C, B> {
 
+        public B buffs(Map<Stats, Double> buffs) {
+            this.buffs = buffs;
+            super.characteristics(ItemUtil.getCharacteristics(buffs, true));
+            return self();
+        }
+
+    }
 
 }

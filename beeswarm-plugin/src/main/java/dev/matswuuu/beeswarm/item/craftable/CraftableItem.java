@@ -5,18 +5,13 @@ import dev.matswuuu.beeswarm.item.InventoryItem;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.SuperBuilder;
+import lombok.extern.jackson.Jacksonized;
 
 import java.util.Map;
 
-@Getter
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class CraftableItem extends AbstractItem implements InventoryItem {
-
-    Map<String, Integer> cost;
-
-    public CraftableItem(String name, Map<String, Integer> cost) {
-        super(name);
-        this.cost = cost;
-    }
+@Jacksonized
+@SuperBuilder
+public class CraftableItem extends AbstractItem {
 
 }

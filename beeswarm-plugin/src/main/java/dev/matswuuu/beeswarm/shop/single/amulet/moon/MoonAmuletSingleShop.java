@@ -15,14 +15,14 @@ import java.util.Map;
 public class MoonAmuletSingleShop extends AbstractSingleShop {
 
     ItemStack itemStack;
-    String amulet = "moon_amulet";
+    String amulet = "moon-amulet";
     Map<String, Integer> itemCost = new HashMap<>(){{
-        put("moon_charm", 100);
+        put("moon-charm", 100);
     }};
 
-    public MoonAmuletSingleShop(String name, String localizedName, Location location, ItemStack itemStack,
+    public MoonAmuletSingleShop(String name, Location location, ItemStack itemStack,
                                 int beesRequired) {
-        super(name, localizedName, location, beesRequired);
+        super(name, location, beesRequired);
         this.itemStack = itemStack;
     }
 

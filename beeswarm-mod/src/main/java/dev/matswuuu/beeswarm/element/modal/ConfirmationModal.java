@@ -52,9 +52,9 @@ public class ConfirmationModal extends GuiModal {
         addChild(backgroundElement);
         setCloseOnEsc(true);
         setOpenAnimation(0.25, (element, progress) ->
-                backgroundElement.setScale(0.5 + 0.5 * progress).setAlpha(progress));
+                backgroundElement.setScale(0.5 + 0.5 * progress));
         setCloseAnimation(0.25, (element, progress) ->
-                backgroundElement.setScale(1 - 0.5 * progress).setAlpha(1 - progress));
+                backgroundElement.setScale(1 - 0.5 * progress));
     }
 
     public void open(String text, Runnable onAccept) {

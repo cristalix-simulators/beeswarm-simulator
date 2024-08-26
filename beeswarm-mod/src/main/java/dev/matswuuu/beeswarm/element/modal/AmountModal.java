@@ -26,7 +26,7 @@ public class AmountModal extends GuiModal {
         input = new Input()
                 .setFilter("0123456789")
                 .setSize(new V3(234, 34))
-                .setPos(new V3(0, 30))
+                .setPos(new V3(0, 14))
                 .setOriginAndAlign(Relative.TOP);
         input.registerEvent(InputTextUpdateEvent.class, event -> {
             val text = event.getText();
@@ -41,7 +41,7 @@ public class AmountModal extends GuiModal {
 
         val confirmButton = new Button("beeswarm.util.confirm", ButtonColor.GREEN)
                 .setSize(new V3(200, 34))
-                .setPos(new V3(0, -26))
+                .setPos(new V3(0, -14))
                 .setOriginAndAlign(Relative.BOTTOM);
         confirmButton.registerEvent(MouseLeftReleaseEvent.class, event -> {
             if (input.getText().isEmpty()) return;
@@ -50,7 +50,7 @@ public class AmountModal extends GuiModal {
         });
 
         val backgroundElement = new CarvedRectangle()
-                .setSize(new V3(258, 104))
+                .setSize(new V3(258, 110))
                 .setColor(Palette.GREY_DARK.alpha(0.62))
                 .setOriginAndAlign(Relative.CENTER)
                 .addChild(input, confirmButton);
@@ -58,9 +58,9 @@ public class AmountModal extends GuiModal {
         addChild(backgroundElement);
         setCloseOnEsc(true);
         setOpenAnimation(0.25, (element, progress) ->
-                backgroundElement.setScale(0.5 + 0.5 * progress).setAlpha(progress));
+                backgroundElement.setScale(0.5 + 0.5 * progress));
         setCloseAnimation(0.25, (element, progress) ->
-                backgroundElement.setScale(1 - 0.5 * progress).setAlpha(1 - progress));
+                backgroundElement.setScale(1 - 0.5 * progress));
     }
 
     public void open(long total, Consumer<Long> onAccept) {

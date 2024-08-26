@@ -6,16 +6,15 @@ import dev.matswuuu.beeswarm.item.InventoryItem;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.SuperBuilder;
+import lombok.extern.jackson.Jacksonized;
 
+@Jacksonized
+@SuperBuilder
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class Egg extends AbstractItem implements InventoryItem {
 
     Bee.Rarity rarity;
-
-    public Egg(String name, String rarity) {
-        super(name);
-        this.rarity = Bee.Rarity.valueOf(rarity);
-    }
 
 }

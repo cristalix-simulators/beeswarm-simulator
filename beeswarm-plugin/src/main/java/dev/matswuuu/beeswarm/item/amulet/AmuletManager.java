@@ -75,7 +75,11 @@ public class AmuletManager {
             buffs.putAll(deserializeBuffs(jsonObject.get("buffs"), buffsAmount));
         }
 
-        return new Amulet(name, amuletType, buffs);
+        return Amulet.builder()
+                .name(name)
+                .amuletType(amuletType)
+                .buffs(buffs)
+                .build();
     }
 
     public void createAmulet(User user, String amuletName) {

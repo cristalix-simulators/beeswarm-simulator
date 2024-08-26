@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.hive.bee;
 
 import dev.matswuuu.beeswarm.hive.bee.ability.AbstractAbility;
+import dev.matswuuu.beeswarm.item.ItemName;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -37,33 +38,36 @@ public class Bee {
 
     @Getter
     @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-    @AllArgsConstructor
     public enum Rarity {
-        COMMON("beeswarm.bee.rarity.common.localizedname"),
-        RARE("beeswarm.bee.rarity.rare.localizedname"),
-        EPIC("beeswarm.bee.rarity.epic.localizedname"),
-        LEGENDARY("beeswarm.bee.rarity.legendary.localizedname"),
-        EVENT("beeswarm.bee.rarity.event.localizedname");
+        COMMON,
+        RARE,
+        EPIC,
+        LEGENDARY,
+        EVENT;
 
         public static final Rarity[] VALUES = values();
 
         String name;
+
+        Rarity() {
+            this.name = "beeswarm.bee.rarity." + name().toLowerCase() + ".localized-name";
+        }
     }
 
     @Getter
     @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
     public enum Color {
-        COLORLESS("beeswarm.bee.color.colorless.localizedname", "sunflower_seed", "pineapple"),
-        BLUE("beeswarm.bee.color.blue.localizedname", "blueberry"),
-        RED("beeswarm.bee.color.red.localizedname", "strawberry");
+        COLORLESS(ItemName.SUNFLOWER_SEED, ItemName.PINEAPPLE),
+        BLUE(ItemName.BLUEBERRY),
+        RED(ItemName.STRAWBERRY);
 
         public static final Color[] VALUES = values();
 
         String name;
         List<String> favoriteTreats;
 
-        Color(String name, String... favoriteTreats) {
-            this.name = name;
+        Color(String... favoriteTreats) {
+            this.name = "beeswarm.bee.color." + name().toLowerCase() + ".localized-name";
             this.favoriteTreats = List.of(favoriteTreats);
         }
     }

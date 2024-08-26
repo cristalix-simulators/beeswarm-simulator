@@ -12,8 +12,8 @@ public abstract class AbstractSingleShop extends AbstractShop {
 
     Location location;
 
-    public AbstractSingleShop(String name, String localizedName, Location location, int beesRequired) {
-        super(name, localizedName, beesRequired);
+    public AbstractSingleShop(String name, Location location, int beesRequired) {
+        super(name, beesRequired);
         this.location = location;
     }
 

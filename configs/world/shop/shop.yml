@@ -1,37 +1,68 @@
 shop:
-  big:
-    - name: noob-shop
-      localizedName: beeswarm.shop.noobshop.localizedname
-    - name: pro-shop
-      localizedName: beeswarm.shop.proshop.localizedname
-    - name: top-shop
-      localizedName: beeswarm.shop.topshop.localizedname
-    - name: ticket-shop
-      localizedName: beeswarm.shop.ticketshop.localizedname
-      items:
-    #    - name: certain-egg-festive
-    #      shopCost:
-    #        ticket: 500
-    #      limit: 1
-        - name: certain-egg-photon
-          shopCost:
-            ticket: 500
-          limit: 1
-    #    - name: certain-egg-crimson
-    #      shopCost:
-    #        ticket: 250
-    #      limit: 1
-    #    - name: certain-egg-cobalt
-    #      shopCost:
-    #        ticket: 250
-    #      limit: 1
-    - name: red-shop
-      localizedName: beeswarm.shop.redshop.localizedname
-    - name: blue-shop
-      localizedName: beeswarm.shop.blueshop.localizedname
-    - name: sprinkler-shop
-      localizedName: beeswarm.shop.sprinklershop.localizedname
-    - name: badge-shop
-      localizedName: beeswarm.shop.badgeshop.localizedname
-    - name: gummy-shop
-      localizedName: beeswarm.shop.gummyshop.localizedname
+  large:
+    list:
+      - name: noob-shop
+        items:
+          # tools
+          - itemName: "scooper"
+            honeyPrice: 0
+          - itemName: "rake"
+            honeyPrice: 800
+          - itemName: "clippers"
+            honeyPrice: 2200
+          - itemName: "magnet"
+            honeyPrice: 5500
+          - itemName: "vacuum"
+            honeyPrice: 14000
+          # bags
+          - itemName: "pouch"
+            honeyPrice: 0
+          - itemName: "jar"
+            honeyPrice: 650
+          - itemName: "backpack"
+            honeyPrice: 5500
+          - itemName: "canister"
+            honeyPrice: 14000
+          # belts
+          - itemName: "belt-pocket"
+            honeyPrice: 14000
+            itemPrice:
+              sunflower-seed: 10
+          # boots
+          - itemName: "basic-boots"
+            honeyPrice: 4400
+            itemPrice:
+              sunflower-seed: 3
+              blueberry: 3
+          # hats
+          - itemName: "helmet"
+            honeyPrice: 30000
+            itemPrice:
+              pineapple: 5
+              moon-charm: 1
+#      - name: pro-shop
+#      - name: top-shop
+#      - name: ticket-shop
+#        items:
+#      #    - name: certain-egg-festive
+#      #      shopCost:
+#      #        ticket: 500
+#      #      limit: 1
+#          - name: certain-egg-photon
+#            shopCost:
+#              ticket: 500
+#            limit: 1
+#      #    - name: certain-egg-crimson
+#      #      shopCost:
+#      #        ticket: 250
+#      #      limit: 1
+#      #    - name: certain-egg-cobalt
+#      #      shopCost:
+#      #        ticket: 250
+#      #      limit: 1
+#      - name: red-shop
+#      - name: blue-shop
+#      - name: sprinkler-shop
+#      - name: badge-shop
+#      - name: gummy-shop
+#        localizedName: beeswarm.shop.gummyshop.localizedname

@@ -88,6 +88,7 @@ public class LawnmowerMovementTask implements Runnable {
                             lawnmower.getWidth(),
                             lawnmower.getHeight(),
                             lawnmower.getTexture(),
+                            3,
                             entity.id
                     );
                 } else if (lawnmower.isArrived()) {

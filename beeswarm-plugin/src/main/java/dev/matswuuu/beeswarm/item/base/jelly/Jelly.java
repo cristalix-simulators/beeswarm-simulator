@@ -3,15 +3,23 @@ package dev.matswuuu.beeswarm.item.base.jelly;
 import dev.matswuuu.beeswarm.hive.bee.Bee;
 import dev.matswuuu.beeswarm.item.AbstractItem;
 import dev.matswuuu.beeswarm.item.InventoryItem;
+import dev.matswuuu.beeswarm.item.base.treat.Treat;
 import dev.matswuuu.beeswarm.utils.Pair;
+import dev.matswuuu.beeswarm.utils.Utils;
+import dev.matswuuu.sprukkit.library.util.I18n;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.SuperBuilder;
+import lombok.extern.jackson.Jacksonized;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
+@Jacksonized
+@SuperBuilder
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class Jelly extends AbstractItem implements InventoryItem {
@@ -19,11 +27,15 @@ public class Jelly extends AbstractItem implements InventoryItem {
     Map<Bee.Rarity, Pair<Integer, Integer>> chances = new HashMap<>();
     double giftedChance;
 
-    public Jelly(String name, double giftedChance, Map<String, Integer> chances) {
-        super(name);
-        this.giftedChance = giftedChance;
-// todo: refactor?
-        var entryList = new ArrayList<>(chances.entrySet());
+    Map<String, Integer> rawChances;
+
+    // todo: refactor?
+    public Jelly(JellyBuilder<?, ?> builder) {
+        super(builder);
+        this.giftedChance = builder.giftedChance;
+        this.rawChances = builder.rawChances;
+
+        var entryList = new ArrayList<>(rawChances.entrySet());
         entryList.sort(Map.Entry.comparingByValue());
         var size = entryList.size();
         for (int i = 0; i < size; i++) {

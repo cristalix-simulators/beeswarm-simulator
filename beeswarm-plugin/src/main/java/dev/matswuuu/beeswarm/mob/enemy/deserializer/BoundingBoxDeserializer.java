@@ -2,35 +2,32 @@ package dev.matswuuu.beeswarm.mob.enemy.deserializer;
 
 import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.databind.DeserializationContext;
+import com.fasterxml.jackson.databind.JsonDeserializer;
 import com.fasterxml.jackson.databind.deser.std.StdDeserializer;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
 import dev.matswuuu.sprukkit.library.util.boundingbox.AxisAlignedBB;
 import dev.matswuuu.sprukkit.library.util.boundingbox.BoundingBox;
 import dev.matswuuu.sprukkit.library.util.boundingbox.PolygonBB;
-import lombok.SneakyThrows;
+import lombok.*;
+import lombok.experimental.FieldDefaults;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.jackson.JsonComponent;
 import org.springframework.stereotype.Component;
 
 import java.io.IOException;
 
-@Component
-public class BoundingBoxDeserializer extends StdDeserializer<BoundingBox> {
+@JsonComponent
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
+public class BoundingBoxDeserializer extends JsonDeserializer<BoundingBox> {
 
-    protected BoundingBoxDeserializer() {
-        super(BoundingBox.class);
-    }
-
-    @SneakyThrows
-    @SuppressWarnings("unchecked")
-    private <T> T getDependency(String name, DeserializationContext context) {
-        return (T) context.findInjectableValue(name, null, null);
-    }
+    GameWorldService gameWorldService;
+    FieldService fieldService;
 
     @Override
     public BoundingBox deserialize(JsonParser jsonParser,
                                    DeserializationContext context) throws IOException {
-        FieldService fieldService = getDependency("fieldService", context);
-        GameWorldService gameWorldService = getDependency("gameWorldService", context);
         var bbName = jsonParser.getValueAsString();
         var field = fieldService.getField(bbName);
 

@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.screen.slot;
 import dev.matswuuu.beeswarm.element.modal.AmountModal;
 import dev.matswuuu.beeswarm.element.modal.ConfirmationModal;
 import dev.matswuuu.beeswarm.item.InventoryItem;
+import dev.matswuuu.beeswarm.utils.ElementUtil;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.xdark.clientapi.item.ItemStack;
@@ -37,9 +38,10 @@ import java.util.Map;
 public class HiveSlotScreen extends GuiScreen {
 
     int index;
+    Text emptyText;
     HorizontalScrollView<HorizontalLayout> itemScroll;
     ParticleSpawnTask particleSpawnTask;
-    CarvedRectangle backgroundElement;
+    Container backgroundElement;
     ConfirmationModal confirmationModal = new ConfirmationModal();
     AmountModal amountModal = new AmountModal();
     JellyModal jellyModal;
@@ -48,7 +50,7 @@ public class HiveSlotScreen extends GuiScreen {
     double animationStep;
 
     public HiveSlotScreen(int index, BeeRarity beeRarity, ItemStack item, String localizedName,
-                          int level, long bond, long nextBond, Map<String, Object> description) {
+                          int level, long bond, long nextBond, List<Rectangle> descriptionElements) {
         this.index = index;
         this.jellyModal = new JellyModal(index);
 
@@ -73,32 +75,39 @@ public class HiveSlotScreen extends GuiScreen {
                 .setSize(new V3(250, 250))
                 .setOriginAndAlign(Relative.CENTER);
         val beeContainer = new Container()
-                .setPos(new V3(-200, 100))
                 .setSize(new V3(250, 250))
-                .setOriginAndAlign(Relative.CENTER)
+                .setOriginAndAlign(Relative.LEFT)
                 .addChild(particleSystem, beeItemRender);
         beeItemRender.registerEvent(PreRenderEvent.class, event -> {
             if (animationStep >= Math.PI * Math.PI * 2) animationStep = 1;
             else animationStep += 0.05;
-            beeContainer.setPosY(Math.sin(animationStep / 3) * 0.2 * 116);
+            beeContainer.setPosY(Math.sin(animationStep / 3) * 0.2 * 116 + 50);
         });
 
-        val descriptionLayout = new VerticalLayout(0);
-        var descriptionIndex = 1;
-        for (val e : description.entrySet())
-            descriptionLayout.addChild(createDescription(e, descriptionIndex++));
+        val descriptionLayout = new VerticalLayout(0)
+                .setOriginAndAlign(Relative.CENTER)
+                .addChild(ElementUtil.collectionToArray(descriptionElements));
+        val descriptionCarved = new Mask()
+                .setOutline(2)
+                .setOutlineColor(Palette.GREY.alpha(0.28))
+                .setSize(descriptionLayout.getSize())
+                .addChild(descriptionLayout);
 
         val layout = new VerticalLayout(14)
-                .setPos(new V3(0, 12))
+                .setPos(new V3(0, 14))
                 .setOriginAndAlign(Relative.TOP)
                 .addChild(
                         progressBarContainer(localizedName, level, bond, nextBond),
-                        descriptionLayout
+                        descriptionCarved
                 );
+
+        emptyText = new Text("beeswarm.inventory.empty")
+                .setScale(1.48)
+                .setOriginAndAlign(Relative.CENTER);
 
         itemScroll = new HorizontalScrollView<>(HorizontalLayout.class)
                 .setSize(new V3(406, 88))
-                .setPos(new V3(0, 12))
+                .setPos(new V3(0, 14))
                 .setColor(Palette.GREY_MIDDLE.alpha(0.62))
                 .setOriginAndAlign(Relative.TOP);
         itemScroll.getLayout()
@@ -108,21 +117,27 @@ public class HiveSlotScreen extends GuiScreen {
         itemScroll.getBar()
                 .setColor(Palette.GREY_DARK.alpha(0.62))
                 .setPos(new V3(0, 1));
-        val itemBackgroundElement = new CarvedRectangle()
-                .setSize(new V3(430, 88))
+
+        val itemCarved = new CarvedRectangle()
+                .setSize(new V3(430, 92))
                 .setPos(new V3(0, 110))
                 .setColor(Palette.GREY_DARK.alpha(0.62))
                 .setOriginAndAlign(Relative.BOTTOM)
-                .addChild(itemScroll);
+                .addChild(emptyText, itemScroll);
 
-        backgroundElement = new CarvedRectangle()
+        var itemBackgroundElement = new CarvedRectangle()
                 .setColor(Palette.GREY_DARK.alpha(0.62))
                 .setSize(new V3(430, layout.getSize().getY() + 24))
-                .setPos(new V3(200, 0))
-                .setOriginAndAlign(Relative.CENTER)
-                .addChild(layout, itemBackgroundElement);
+                .setOriginAndAlign(Relative.RIGHT)
+                .addChild(layout, itemCarved);
 
-        addChild(beeContainer, backgroundElement);
+        backgroundElement = new Container()
+                .setSize(new V3(beeContainer.getSize().getX() + 80 +
+                        itemBackgroundElement.getSize().getX(), 600))
+                .setOriginAndAlign(Relative.CENTER)
+                .addChild(beeContainer, itemBackgroundElement);
+
+        addChild(backgroundElement);
         addModal(confirmationModal);
         addModal(amountModal);
         addModal(jellyModal);
@@ -131,39 +146,28 @@ public class HiveSlotScreen extends GuiScreen {
     private Container progressBarContainer(String localizedName, int level,
                                            long bond, long nextBond) {
         val beeNameText = new Text(localizedName)
-                .setScale(new V3(1.32, 1.32))
+                .setScale(1.32)
                 .setOriginAndAlign(Relative.TOP_LEFT);
         val levelText = new Text(I18n.of("beeswarm.bee.level", level))
-                .setPos(new V3(0, 48))
+                .setPos(new V3(0, 36))
                 .setOriginAndAlign(Relative.TOP_LEFT);
         val bondText = new Text(Utils.formatNumber(bond) + "/" + Utils.formatNumber(nextBond))
-                .setPos(new V3(0, 48))
+                .setPos(new V3(0, 36))
                 .setOriginAndAlign(Relative.TOP_RIGHT);
         val progressBar = new ProgressBar((double) bond / nextBond)
                 .setOutline(0)
-                .setCarveSize(0)
+                .setCarveSize(2)
                 .setColor(Palette.GREY_DARK)
-                .setSize(new V3(406, 8))
-                .setPos(new V3(0, 72))
+                .setSize(new V3(406, 6))
+                .setPos(new V3(0, 64))
                 .setOriginAndAlign(Relative.TOP_LEFT);
-        progressBar.getBar().setOutline(0);
+        progressBar.getBar()
+                .setSizeY(8)
+                .setColor(Palette.GREEN);
 
         return new Container()
-                .setSize(new V3(406, beeNameText.getSize().getY() + 72))
+                .setSize(new V3(406, beeNameText.getSize().getY() + 64))
                 .addChild(beeNameText, levelText, bondText, progressBar);
-    }
-
-    private Rectangle createDescription(Map.Entry<String, Object> entry, int index) {
-        val leftText = new Text(entry.getKey())
-                .setPos(new V3(6, 0))
-                .setOriginAndAlign(Relative.LEFT);
-        val rightText = new Text(String.valueOf(entry.getValue()))
-                .setPos(new V3(-6, 0))
-                .setOriginAndAlign(Relative.RIGHT);
-        return new Rectangle()
-                .setColor((index % 2 == 0 ? Palette.GREY_MIDDLE : Palette.GREY_DARK).alpha(0.62))
-                .setSize(new V3(406, 28))
-                .addChild(leftText, rightText);
     }
 
     private CarvedRectangle createItemRect(InventoryItem item, int beeIndex) {
@@ -228,13 +232,14 @@ public class HiveSlotScreen extends GuiScreen {
     }
 
     public void open(List<InventoryItem> items) {
+        emptyText.setEnabled(items.isEmpty());
         for (val i : items)
             itemScroll.addChild(createItemRect(i, index));
 
         super.open();
         if (!Animation.hasAnimation(backgroundElement, "open-close")) {
             Animation.play(backgroundElement, "open-close", 0.15, (element, progress) ->
-                    backgroundElement.setAlpha(progress));
+                    backgroundElement.setScale(progress));
         }
     }
 
@@ -246,7 +251,7 @@ public class HiveSlotScreen extends GuiScreen {
 
             Animation.play(backgroundElement, "open-close", 0.15, (element, progress) -> {
                 particleSpawnTask.cancel();
-                backgroundElement.setAlpha(1 - progress);
+                backgroundElement.setScale(1 - progress);
             }).onComplete(e -> super.close());
         }
     }

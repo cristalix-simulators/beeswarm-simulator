@@ -31,9 +31,9 @@ public class JellyModal extends GuiModal {
         this.beeIndex = beeIndex;
 
         rarityDropDown = new DropDownList(
-                "beeswarm.bee.rarity.rare.localizedname",
-                "beeswarm.bee.rarity.epic.localizedname",
-                "beeswarm.bee.rarity.legendary.localizedname"
+                "beeswarm.bee.rarity.rare.localized-name",
+                "beeswarm.bee.rarity.epic.localized-name",
+                "beeswarm.bee.rarity.legendary.localized-name"
         )
                 .setSize(new V3(204, 34))
                 .setOriginAndAlign(Relative.RIGHT);
@@ -50,18 +50,18 @@ public class JellyModal extends GuiModal {
         ).addChild(giftednessToggle);
 
         val layout = new VerticalLayout(48)
-                .setPos(new V3(12, 12))
+                .setPos(new V3(14, 14))
                 .setOriginAndAlign(Relative.TOP_LEFT)
                 .addChild(rarityContainer, giftednessContainer);
 
         input = new Input()
                 .setFilter("0123456789")
                 .setSize(new V3(234, 34))
-                .setPos(new V3(0, -36))
+                .setPos(new V3(0, -14))
                 .setOriginAndAlign(Relative.BOTTOM);
 
         val backgroundElement = new CarvedRectangle()
-                .setSize(new V3(606, 292))
+                .setSize(new V3(606, 262))
                 .setColor(Palette.GREY_DARK.alpha(0.62))
                 .setOriginAndAlign(Relative.CENTER)
                 .addChild(layout, input)
@@ -70,9 +70,9 @@ public class JellyModal extends GuiModal {
         addChild(backgroundElement);
         setCloseOnEsc(true);
         setOpenAnimation(0.25, (element, progress) ->
-                backgroundElement.setScale(0.5 + 0.5 * progress).setAlpha(progress));
+                backgroundElement.setScale(0.5 + 0.5 * progress));
         setCloseAnimation(0.25, (element, progress) ->
-                backgroundElement.setScale(1 - 0.5 * progress).setAlpha(1 - progress));
+                backgroundElement.setScale(1 - 0.5 * progress));
     }
 
     private Container settingsTexts(String name, String description) {
@@ -81,7 +81,7 @@ public class JellyModal extends GuiModal {
          val descriptionText = new Text(description)
                  .setLineHeight(16)
                  .setAutoSkip(310)
-                 .setPos(new V3(0, 12))
+                 .setPos(new V3(0, 14))
                  .setColor(Palette.GREY_LIGHT)
                  .setOriginAndAlign(Relative.BOTTOM_LEFT);
          return new Container()
@@ -114,7 +114,7 @@ public class JellyModal extends GuiModal {
 
         return new HorizontalLayout(28)
                 .setSize(new V3(404, 38))
-                .setPos(new V3(0, 52))
+                .setPos(new V3(0, 54))
                 .setOriginAndAlign(Relative.BOTTOM)
                 .addChild(confirmButton, cancelButton);
     }
@@ -137,7 +137,7 @@ public class JellyModal extends GuiModal {
         if (state) {
             giftednessToggle.setActive(false)
                     .setStatus(Toggle.Status.MIDDLE)
-                    .setTooltip("\uE310 Вы используете звездное желе.\nПчела определенно станет одаренной."); // todo: move to localization
+                    .setTooltip("beeswarm.bee.slot.screen.jelly.certainly-gifted");
         } else {
             giftednessToggle.setActive(true)
                     .setStatus(Toggle.Status.OFF);

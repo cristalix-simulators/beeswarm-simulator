@@ -57,7 +57,7 @@ public class EnemyMobManager implements Listener {
     @GenericEventHandler
     public void onGamePlayerCreate(GamePlayerCreateEvent<User> event) {
         var userMobs = event.getGamePlayer().getMobs();
-        for (var v : jsonEnemyMobs.values()) 
+        for (var v : jsonEnemyMobs.values())
             userMobs.add((EnemyMob) objectMapper.readValue(v.getValue().toString(), v.getKey()));
     }
 

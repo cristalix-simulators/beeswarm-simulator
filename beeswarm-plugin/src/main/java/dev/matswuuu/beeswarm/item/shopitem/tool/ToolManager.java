@@ -36,7 +36,7 @@ public class ToolManager {
         var patches = tool.getPatches();
         var color = tool.getColor();
 
-        var blocks = tool.getPattern().getBlocks(patches, user.getPlayer());
+        var blocks = tool.getPattern().getPattern().getBlocks(patches, user.getPlayer());
         for (var l : blocks) {
             var fb = fieldService.getFlowerBlock(l.getBlock());
             if ((fb == null) || (fb.getBlock().getType() != Material.RED_ROSE)) continue;

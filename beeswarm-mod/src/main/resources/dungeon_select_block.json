@@ -1,0 +1,276 @@
+{
+  "type": "container",
+  "id": "block_layout",
+  "origin": "CENTER",
+  "size": [
+    265,
+    463
+  ],
+  "childs": [
+    {
+      "type": "mask",
+      "carveSize": 6,
+      "size": [
+        265,
+        463
+      ],
+      "childs": [
+        {
+          "type": "image",
+          "id": "dungeon_image",
+          "outlineColor": "GREY_DARK",
+          "outline": 2,
+          "carveSize": 6,
+          "size": [
+            265,
+            463
+          ]
+        },
+
+
+
+//        {
+//          "type": "carved_rectangle",
+//          "id": "no_access_rect",
+//          "size": [
+//            265,
+//            463
+//          ],
+//          "color": {
+//            "palette": "BLACK",
+//            "alpha": 0.62
+//          },
+//          "outline": 2,
+//          "childs": [
+//            {
+//              "type": "text",
+//              "text": "\uE347",
+//              "origin": "CENTER",
+//              "align": "CENTER",
+//              "scale": [
+//                2,
+//                2
+//              ]
+//            }
+//          ]
+//        },
+
+
+
+        {
+          "type": "vertical_layout",
+          "id": "dungeon_image_block_top",
+          "inset": [
+            14,
+            14
+          ],
+          "spacing": 8,
+          "origin": "TOP",
+          "align": "TOP",
+          "childs": [
+            {
+              "type": "text",
+              "id": "dungeon_image_name",
+              "lineHeight": 24,
+              "autoSkip": 257,
+              "shadow": true
+            },
+            {
+              "type": "text",
+              "id": "dungeon_image_level",
+              "lineHeight": 24,
+              "autoSkip": 257,
+              "shadow": true
+            }
+          ]
+        },
+        {
+          "type": "vertical_layout",
+          "id": "dungeon_image_block_bottom",
+          "inset": [
+            14,
+            14
+          ],
+          "spacing": 14,
+          "enabled": false,
+          "origin": "BOTTOM",
+          "align": "BOTTOM",
+          "childs": [
+//            {
+//              "type": "text",
+//              "id": "equipment_level",
+//              "origin": "CENTER",
+//              "align": "CENTER",
+//              "text": "Рекомендуемый уровень экипировки: &62475",
+//              "autoSkip": 237,
+//              "lineHeight": 24,
+//              "shadow": true
+//            },
+//            {
+//              "type": "carved_rectangle",
+//              "size": [
+//                237,
+//                38
+//              ],
+//              "carveSize": 4,
+//              "color": {
+//                "palette": "BLUE",
+//                "alpha": 0.62
+//              },
+//              "childs": [
+//                {
+//                  "type": "button",
+//                  "id": "button_previous",
+//                  "text": "\uE40C",
+//                  "color": "BLUE",
+//                  "origin": "LEFT",
+//                  "align": "LEFT",
+//                  "outline": 2,
+//                  "size": [
+//                    38,
+//                    38
+//                  ]
+//                },
+//                {
+//                  "type": "text",
+//                  "id": "dungeon_difficult_text",
+//                  "text": "Новичёк",
+//                  "origin": "CENTER",
+//                  "align": "CENTER",
+//                  "lineHeight": 24,
+//                  "autoSkip": 257
+//                },
+//                {
+//                  "type": "button",
+//                  "id": "button_next",
+//                  "text": "\uE40D",
+//                  "color": "BLUE",
+//                  "origin": "RIGHT",
+//                  "align": "RIGHT",
+//                  "outline": 2,
+//                  "size": [
+//                    38,
+//                    38
+//                  ]
+//                }
+//              ]
+//            },
+            {
+              "type": "horizontal_layout",
+              "spacing": 14,
+              "childs": [
+                {
+                  "type": "button",
+                  "id": "button_back",
+                  "text": "\uE0EA",
+                  "color": "RED",
+                  "origin": "LEFT",
+                  "align": "LEFT",
+                  "outline": 2,
+                  "size": [
+                    38,
+                    38
+                  ]
+                },
+                {
+                  "type": "button",
+                  "id": "button_join",
+                  "text": "i18n.dung.mod.selectdungeon.join",
+                  "color": "BLUE",
+                  "origin": "CENTER",
+                  "outline": 2,
+                  "size": [
+                    185,
+                    38
+                  ],
+                  "lineHeight": 24
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "carved_rectangle",
+      "id": "right_block_description",
+      "size": [
+        432,
+        463
+      ],
+      "pos": [
+        14,
+        0
+      ],
+      "origin": "LEFT",
+      "align": "RIGHT",
+      "enabled": false,
+      "carveSize": 6,
+      "outline": 2,
+      "color": {
+        "palette": "GREY",
+        "alpha": 0.28
+      },
+      "childs": [
+        {
+          "type": "vertical_layout",
+          "spacing": 18,
+          "inset": [
+            16,
+            16
+          ],
+          "childs": [
+            {
+              "type": "vertical_layout",
+              "spacing": 8,
+              "childs": [
+                {
+                  "type": "text",
+                  "id": "dungeon_name",
+                  "text": "&6Первое подземелье",
+                  "lineHeight": 24,
+                  "autoSkip": 400
+                },
+                {
+                  "type": "text",
+                  "id": "dungeon_level",
+                  "text": "&7Доступ от 1 уровня",
+                  "lineHeight": 24,
+                  "autoSkip": 400
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "dungeon_description",
+              "text": "",
+              "lineHeight": 24,
+              "autoSkip": 400
+            },
+            {
+              "type": "vertical_layout",
+              "spacing": 8,
+              "childs": [
+                {
+                  "type": "text",
+                  "id": "loot_text",
+                  "text": "i18n.dung.mod.selectdungeon.loot_text",
+                  "lineHeight": 24,
+                  "autoSkip": 400
+                },
+                {
+                  "type": "grid_layout",
+                  "id": "items_layout",
+                  "priority": "HORIZONTAL",
+                  "columns": 10,
+                  "rows": -1,
+                  "spacing": 8
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

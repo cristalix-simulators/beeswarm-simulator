@@ -16,9 +16,9 @@ public class BasicEggSingleShop extends AbstractSingleShop {
     long[] prices;
     AbstractItem item;
 
-    public BasicEggSingleShop(String name, String localizedName, Location location, ItemStack itemStack,
+    public BasicEggSingleShop(String name, Location location, ItemStack itemStack,
                               long[] prices, AbstractItem item) {
-        super(name, localizedName, location, 0);
+        super(name, location, 0);
         this.itemStack = itemStack;
         this.prices = prices;
         this.item = item;

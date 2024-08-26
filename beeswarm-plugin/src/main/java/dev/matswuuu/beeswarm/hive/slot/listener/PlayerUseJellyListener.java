@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.hive.slot.listener;
 import dev.matswuuu.beeswarm.event.user.hive.UserUseSlotItemEvent;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.hive.bee.Bee;
-import dev.matswuuu.beeswarm.item.base.egg.EggService;
+import dev.matswuuu.beeswarm.item.base.egg.EggManager;
 import dev.matswuuu.beeswarm.item.base.jelly.Jelly;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 import dev.matswuuu.beeswarm.utils.UserUtil;
@@ -24,7 +24,7 @@ import java.util.Random;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class PlayerUseJellyListener implements Listener {
 
-    EggService eggService;
+    EggManager eggManager;
 
     @GenericEventHandler
     public void onPlayerUseSlotItem(UserUseSlotItemEvent<Jelly> event) {
@@ -61,7 +61,7 @@ public class PlayerUseJellyListener implements Listener {
                     if (!gifted && requireGiftedness) continue;
                     if (rarity != rarityRequired) continue;
 
-                    eggService.transform(rarity, user, index, bee, gifted);
+                    eggManager.transform(rarity, user, index, bee, gifted);
                     amount -= i;
                     break forAmount;
                 }
@@ -69,7 +69,7 @@ public class PlayerUseJellyListener implements Listener {
 
             if (i == amount) {
                 var gifted = Math.random() <= item.getGiftedChance();
-                eggService.transform(Bee.Rarity.RARE, user, index, bee, gifted);
+                eggManager.transform(Bee.Rarity.RARE, user, index, bee, gifted);
             }
         }
 

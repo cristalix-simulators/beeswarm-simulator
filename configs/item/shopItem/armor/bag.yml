@@ -6,23 +6,15 @@ item:
         list:
           - name: pouch
             part: BAG
-            shop: noob-shop
-            price: 0
             capacity: 200
           - name: jar
             part: BAG
-            shop: noob-shop
-            price: 650
             capacity: 750
           - name: backpack
             part: BAG
-            shop: noob-shop
-            price: 5500
             capacity: 3500
           - name: canister
             part: BAG
-            shop: noob-shop
-            price: 14000
             capacity: 10000
             buffs:
               CONVERT_RATE: 0.3

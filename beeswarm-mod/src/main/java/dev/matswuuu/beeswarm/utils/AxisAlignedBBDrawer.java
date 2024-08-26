@@ -9,6 +9,7 @@ import lombok.val;
 import org.lwjgl.opengl.GL11;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.util.color.Palette;
+import ru.cristalix.enginex.util.math.V3;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -16,7 +17,7 @@ import java.util.Map;
 @UtilityClass
 public class AxisAlignedBBDrawer {
 
-    private final Map<Triple<Double, Double, Double>, AxisAlignedBB> points = new HashMap<>();
+    private final Map<V3, AxisAlignedBB> points = new HashMap<>();
 
     static {
         Enginex.registerEvent(RenderPass.class, event -> {
@@ -38,9 +39,9 @@ public class AxisAlignedBBDrawer {
                 val key = e.getKey();
                 val box = e.getValue();
 
-                val x = key.getFirst() - (entity.getX() - prevX) * pt - prevX;
-                val y = key.getSecond() - (entity.getY() - prevY) * pt - prevY;
-                val z = key.getThird() - (entity.getZ() - prevZ) * pt - prevZ;
+                val x = key.getX() - (entity.getX() - prevX) * pt - prevX;
+                val y = key.getY() - (entity.getY() - prevY) * pt - prevY;
+                val z = key.getZ() - (entity.getZ() - prevZ) * pt - prevZ;
 
                 val minX = box.getMinX() + x;
                 val minY = box.getMinY() + y;
@@ -89,12 +90,12 @@ public class AxisAlignedBBDrawer {
     }
 
     public void addPoint(double x, double y, double z, AxisAlignedBB box) {
-        points.put(new Triple<>(x, y, z), box);
+        points.put(new V3(x, y, z), box);
     }
 
     public void removePoint(int x, int y, int z) {
         for (val k : points.keySet()) {
-            if ((k.getFirst() == x) && (k.getSecond() == y) && (k.getThird() == z))
+            if ((k.getX() == x) && (k.getY() == y) && (k.getZ() == z))
                 points.remove(k);
         }
     }

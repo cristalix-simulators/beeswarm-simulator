@@ -6,9 +6,10 @@ item:
         list:
           - name: helmet
             part: HAT
-            shop: noob-shop
-            price: 30000
             capacity: 0
+            buffs:
+              POLLEN: 0.1
+              DEFENSE: 0.25
           - name: ocelot-hat
             part: HAT
             shop: pro-shop

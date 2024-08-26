@@ -18,6 +18,7 @@ public class CertainEggConfiguration {
             var jsonObject = new JsonObject();
             var name = "certain-egg-" + type.getName();
             jsonObject.addProperty("name", name);
+            jsonObject.addProperty("localizedName", "certain-egg");
             jsonObject.addProperty("description",
                     I18n.of("beeswarm.item.certain-egg.description", type.getLocalizedName()));
             jsonObject.addProperty("beeType", type.getName());

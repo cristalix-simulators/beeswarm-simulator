@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.user.mongo.converter.bee;
 
 import dev.matswuuu.beeswarm.hive.bee.Bee;
 import dev.matswuuu.beeswarm.hive.bee.BeeService;
-import dev.matswuuu.beeswarm.item.base.egg.EggService;
+import dev.matswuuu.beeswarm.item.base.egg.EggManager;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -19,7 +19,7 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class DocumentToBeeConverter implements Converter<Document, Bee> {
 
-    EggService eggService;
+    EggManager eggManager;
     BeeService beeService;
 
     @Override
@@ -29,7 +29,7 @@ public class DocumentToBeeConverter implements Converter<Document, Bee> {
         var bond = source.getLong("bond");
         var gifted = source.getBoolean("gifted");
 
-        var beeType = eggService.getBeeType(beeTypeName);
+        var beeType = eggManager.getBeeType(beeTypeName);
         var bee = beeService.createBee(beeType, index);
         beeService.increaseBond(bee, bond);
         bee.setGifted(gifted);

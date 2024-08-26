@@ -3,11 +3,8 @@ package dev.matswuuu.beeswarm.item.special.cloud;
 import dev.matswuuu.beeswarm.item.AbstractItem;
 import dev.matswuuu.beeswarm.item.craftable.usable.UsableItem;
 
-public class CloudVial extends AbstractItem implements UsableItem {
+public class CloudVial {
 
-    public CloudVial(String name) {
-        super(name);
-    }
 
 }
 

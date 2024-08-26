@@ -13,6 +13,11 @@ import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
+import net.md_5.bungee.api.ChatColor;
+import net.md_5.bungee.api.chat.BaseComponent;
+import net.md_5.bungee.api.chat.ComponentBuilder;
+import net.md_5.bungee.api.chat.TextComponent;
+import net.md_5.bungee.api.chat.TranslatableComponent;
 import org.bukkit.event.Listener;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.properties.ConfigurationProperties;
@@ -45,17 +50,20 @@ public class UserPressDispenserListener implements Listener {
     public void onUserPressStructure(UserPressStructureEvent<Dispenser> event) {
         var user = event.getGamePlayer();
 
-        var itemStrings = new ArrayList<String>();
-
+        var itemComponents = new ArrayList<BaseComponent>();
         for (var e : event.getStructure().getItems().entrySet()) {
             var amount = e.getValue();
             var item = userRepository.changeItemAmount(user, e.getKey(), amount);
-            itemStrings.add(I18n.of("beeswarm.structure.dispenser.item",
-                    item.getLocalizedName(), amount));
+
+            itemComponents.add(new TranslatableComponent(
+                    I18n.of("beeswarm.structure.dispenser.item", item.getLocalizedName(), amount))
+            );
         }
 
-        I18n.sendTranslatableMessage(user, "beeswarm.structure.dispenser.got-items",
-                String.join("; ", itemStrings));
+        var components = new ComponentBuilder(new TranslatableComponent("beeswarm.structure.dispenser.got-items"))
+                .append(itemComponents.toArray(BaseComponent[]::new))
+                .create();
+        user.getPlayer().sendMessage(components);
     }
 
 }

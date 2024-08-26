@@ -4,36 +4,26 @@ item:
       class: dev.matswuuu.beeswarm.item.shopitem.tool.Tool
       list:
         - name: scooper
-          price: 0
-          shop: noob-shop
           patches: 2
           pollen: 2
           cooldown: 0.8
           pattern: LINE
         - name: rake
-          price: 800
-          shop: noob-shop
           patches: 3
           pollen: 2
           cooldown: 0.7
           pattern: LINE
         - name: clippers
-          price: 2200
-          shop: noob-shop
           patches: 1
           pollen: 9
           cooldown: 0.6
           pattern: LINE
         - name: magnet
-          price: 5500
-          shop: noob-shop
           patches: 9
           pollen: 2
           cooldown: 0.8
           pattern: SURROUND
         - name: vacuum
-          price: 14000
-          shop: noob-shop
           patches: 13
           pollen: 2
           cooldown: 0.8

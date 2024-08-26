@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.hive.slot.listener;
 import dev.matswuuu.beeswarm.event.user.hive.UserUseSlotItemEvent;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.item.base.egg.Egg;
-import dev.matswuuu.beeswarm.item.base.egg.EggService;
+import dev.matswuuu.beeswarm.item.base.egg.EggManager;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 import dev.matswuuu.beeswarm.utils.UserUtil;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
@@ -19,7 +19,7 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class PlayerUseEggListener implements Listener {
 
-    EggService eggService;
+    EggManager eggManager;
 
     @GenericEventHandler
     public void onPlayerUseSlotItem(UserUseSlotItemEvent<Egg> event) {
@@ -30,8 +30,8 @@ public class PlayerUseEggListener implements Listener {
 
         var uniqueBees = UserUtil.countUniqueBees(user);
 
-        if (bee == null) eggService.hatch(item, user, index);
-        else eggService.transform(item, user, index, bee);
+        if (bee == null) eggManager.hatch(item, user, index);
+        else eggManager.transform(item, user, index, bee);
 
         new UserCompleteTaskEvent(user, QuestRequirement.DISCOVER_BEE_TYPE,
                 UserUtil.countUniqueBees(user) - uniqueBees).callEvent();

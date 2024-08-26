@@ -5,9 +5,13 @@ import dev.matswuuu.beeswarm.item.craftable.usable.UsableItem;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.SuperBuilder;
+import lombok.extern.jackson.Jacksonized;
 
 import java.util.Set;
 
+@Jacksonized
+@SuperBuilder
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class JellyBeans extends AbstractItem implements UsableItem {
@@ -15,13 +19,5 @@ public class JellyBeans extends AbstractItem implements UsableItem {
     long beansAmount;
     Set<Bean> beans;
     Bean sharingBonusBean;
-
-    public JellyBeans(String name, int beansAmount,
-                      Set<Bean> beans, Bean sharingBonusBean) {
-        super(name);
-        this.beansAmount = beansAmount;
-        this.beans = beans;
-        this.sharingBonusBean = sharingBonusBean;
-    }
 
 }

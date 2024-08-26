@@ -115,10 +115,4 @@ public class BeeService {
         return total / beesAmount;
     }
 
-    public long countBees(User user) {
-        return user.getBees().stream()
-                .filter(Objects::nonNull)
-                .count();
-    }
-
 }

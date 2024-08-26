@@ -7,11 +7,16 @@ import lombok.experimental.FieldDefaults;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@AllArgsConstructor
 public abstract class AbstractShop {
 
     String name;
     String localizedName;
     int beesRequired;
+
+    protected AbstractShop(String name, int beesRequired) {
+        this.name = name;
+        this.localizedName = "beeswarm.shop." + name + ".localized-name";
+        this.beesRequired = beesRequired;
+    }
 
 }

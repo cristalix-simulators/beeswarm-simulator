@@ -50,7 +50,11 @@ public class PlayerPressBoosterListener implements Listener {
         var beesAmount = ObjectUtils.countNotNull(user.getBees());
 
         var field = fieldService.getRandomField(boosterColor, beesAmount);
-        var boost = new FieldBoostItem("", null, "booster-" + boosterColor, 60 * 15, 1);
+        var boost = FieldBoostItem.builder()
+                .effectId("booster-" + boosterColor)
+                .duration(60 * 15)
+                .percent(1)
+                .build();
         fieldEffectManager.execute(user, List.of(field), boost);
     }
 

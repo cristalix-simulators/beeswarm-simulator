@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.screen.inventory;
 
+import dev.matswuuu.beeswarm.element.AbstractTooltip;
 import dev.xdark.clientapi.event.render.ItemTooltipRender;
 import dev.xdark.clientapi.event.render.TooltipRender;
 import dev.xdark.clientapi.opengl.GlStateManager;
@@ -19,10 +20,7 @@ import ru.cristalix.enginex.util.math.V3;
 
 import java.util.List;
 
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class ItemTooltip {
-
-    CarvedRectangle panel;
+public class ItemTooltip extends AbstractTooltip {
 
     public ItemTooltip(String localizedName, List<String> characteristics, String description) {
         val nameText = new Text(localizedName)
@@ -50,8 +48,7 @@ public class ItemTooltip {
                 .setPos(new V3(14, 58))
                 .addChild(characteristicsLayout, descriptionText);
 
-        panel = new CarvedRectangle()
-                .setShadowSize(36)
+        panel.setShadowSize(36)
                 .setColor(Palette.GREY_DARK)
                 .setEnabled(false)
                 .addChild(nameCarved, layout);
@@ -62,39 +59,6 @@ public class ItemTooltip {
         x += 14;
         nameCarved.setSize(new V3(x, 48));
         panel.setSize(new V3(x, 48 + 10 + layout.getSize().getY() + 18 + (hasCharacteristics ? 18 : 0)));
-
-        panel.registerEvent(PreRenderEvent.class, event -> GlStateManager.disableLighting());
-        panel.registerEvent(PostRenderEvent.class, event -> panel.setEnabled(false));
-
-        Enginex.registerEvent(ItemTooltipRender.class, event -> {
-            event.setCancelled(true);
-            render();
-        });
-        Enginex.registerEvent(TooltipRender.class, event -> {
-            val cancelled = Enginex.getPlayer().isCreative();
-            event.setCancelled(cancelled);
-            if (!cancelled) render();
-        });
-    }
-
-    public void render() {
-        val guiScreen = Enginex.getCurrentScreen();
-        if (guiScreen == null) panel.setScale(0.74);
-        else panel.setScale(guiScreen.getScale().multiply(2));
-
-        panel.setPos(GLUtils.getMousePos().multiply(2).add(panel.getScale().multiply(new V3(24, -24))));
-
-        var pos = panel.getPos();
-        val size = panel.getSize().multiply(panel.getScale());
-
-        val overlay = PostOverlay.get();
-        if (pos.getX() + size.getX() + 8 > overlay.getSize().getX())
-            pos = pos.subtract(size.getX() + 48 * panel.getScale().getX(), 0, 0);
-
-        val maxPos = overlay.getSize().subtract(size).subtract(8, 8, 0);
-        panel.setPosX(Math.max(Math.min(pos.getX(), maxPos.getX()), 8))
-                .setPosY(Math.max(Math.min(pos.getY(), maxPos.getY()), 8))
-                .setEnabled(true);
     }
 
 }

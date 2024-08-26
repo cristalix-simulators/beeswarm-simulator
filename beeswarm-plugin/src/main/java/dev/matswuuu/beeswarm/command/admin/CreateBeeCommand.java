@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.command.admin;
 
 import dev.matswuuu.beeswarm.hive.bee.BeeType;
-import dev.matswuuu.beeswarm.item.base.egg.EggService;
+import dev.matswuuu.beeswarm.item.base.egg.EggManager;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.ObjectUtils;
 import dev.matswuuu.sprukkit.library.command.annotations.Command;
@@ -20,7 +20,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
-import java.util.Objects;
 
 @Command(
         aliases = "createbee",
@@ -32,7 +31,7 @@ import java.util.Objects;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class CreateBeeCommand {
 
-    EggService eggService;
+    EggManager eggManager;
 
     @CommandHandler
     public void execute(@Completer(PlayerCompleterHandler.class) @PlayerOnline User target,
@@ -41,7 +40,7 @@ public class CreateBeeCommand {
     ) {
         var index = (int) ObjectUtils.countNotNull(target.getBees());
         if (index > 0) index++;
-        eggService.hatch(beeType, target, index, bond);
+        eggManager.hatch(beeType, target, index, bond);
     }
 
     @TabCompleter

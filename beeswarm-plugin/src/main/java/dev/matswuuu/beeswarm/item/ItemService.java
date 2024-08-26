@@ -1,10 +1,11 @@
 package dev.matswuuu.beeswarm.item;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.gson.JsonObject;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.beeswarm.utils.JsonUtil;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
+import lombok.SneakyThrows;
 import lombok.experimental.FieldDefaults;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -16,11 +17,17 @@ import java.util.Map;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class ItemService {
 
+    ObjectMapper objectMapper;
     Map<String, Map.Entry<JsonObject, Class<?>>> itemsJson;
 
+    public JsonObject getJson(String itemName) {
+        return itemsJson.get(itemName).getKey();
+    }
+
+    @SneakyThrows
     public AbstractItem deserializeItem(String itemName) {
         var entry = itemsJson.get(itemName);
-        return (AbstractItem) JsonUtil.fromJson(entry.getValue(), entry.getKey());
+        return (AbstractItem) objectMapper.readValue(entry.getKey().toString(), entry.getValue());
     }
 
     @SuppressWarnings("unchecked")

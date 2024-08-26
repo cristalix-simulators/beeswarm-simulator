@@ -18,6 +18,7 @@ import ru.cristalix.enginex.Enginex;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class Lawnmower extends AbstractArmorStandEntity<Lawnmower> implements ServerSideEntity {
 
+    double scale;
     EntityLivingBase originalEntity;
 
     @Override
@@ -31,14 +32,10 @@ public class Lawnmower extends AbstractArmorStandEntity<Lawnmower> implements Se
         entity.setInvisible(true);
         originalEntity.setInvisible(true);
         setTexture(texture);
+        setScale(scale);
 
         world.spawnEntity(entity);
         alive = true;
-    }
-
-    @Override
-    public double getScale() {
-        return 1;
     }
 
     @Override

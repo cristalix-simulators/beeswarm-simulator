@@ -16,7 +16,6 @@ import lombok.extern.jackson.Jacksonized;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class AreaMob extends EnemyMob {
 
-    @JsonDeserialize(using = BoundingBoxDeserializer.class)
     BoundingBox spawnArea;
 
 }

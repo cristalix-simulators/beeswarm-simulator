@@ -6,15 +6,10 @@ item:
         list:
           - name: basic-boots
             part: BOOTS
-            shop: noob-shop
-            price: 4400
             capacity: 0
             buffs:
-              POLLEN: 0.01
-              DEFENSE: 0.05
-            shopCost:
-              pineapple: 5
-              moon-charm: 1
+              POLLEN: 0.03
+              DEFENSE: 0.1
           - name: hiking-boots
             part: BOOTS
             shop: pro-shop
