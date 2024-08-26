@@ -6,7 +6,10 @@ import dev.matswuuu.beeswarm.mob.enemy.EnemyMob;
 import dev.matswuuu.beeswarm.mob.enemy.EntityEnemyMob;
 import dev.matswuuu.beeswarm.shop.AbstractShopItemData;
 import lombok.experimental.SuperBuilder;
+import lombok.extern.jackson.Jacksonized;
 
-public class LargeShopItemData extends AbstractShopItemData<AbstractShopItem> {
+@Jacksonized
+@SuperBuilder
+public class LargeShopItemData extends AbstractShopItemData {
 
 }

@@ -7,13 +7,19 @@ import dev.matswuuu.beeswarm.event.user.guide.PlayerStartNextGuideStageEvent;
 import dev.matswuuu.beeswarm.event.user.shop.single.UserPreOpenShopEvent;
 import dev.matswuuu.beeswarm.hive.bee.BeeService;
 import dev.matswuuu.beeswarm.item.ItemService;
+import dev.matswuuu.beeswarm.shop.AbstractShop;
+import dev.matswuuu.beeswarm.shop.ShopManager;
+import dev.matswuuu.beeswarm.shop.ShopService;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.ItemUtil;
 import dev.matswuuu.beeswarm.utils.ObjectUtils;
+import dev.matswuuu.beeswarm.utils.UserUtil;
+import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.beeswarm.world.BeeSwarmWorldService;
 import dev.matswuuu.sprukkit.library.command.annotations.validation.Sender;
+import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.library.modtransfer.annotations.MessageHandler;
@@ -28,6 +34,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 import ru.cristalix.core.GlobalSerializers;
+import ru.cristalix.wada.Wada;
 
 import java.util.*;
 
@@ -35,17 +42,30 @@ import java.util.*;
 @Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class LargeShopManager implements Listener {
+public class LargeShopManager implements ShopManager<LargeShop>, Listener {
 
-    ObjectMapper objectMapper;
-    @Qualifier("largeShops")
-    Map<String, LargeShop> shops;
+    GameWorldService gameWorldService;
+    ShopService shopService;
 
 
     UserRepository userRepository;
     BeeSwarmWorldService beeSwarmWorldService;
     ItemService itemService;
     BeeService beeService;
+
+    @Override
+    public void setupShop(LargeShop shop) {
+        var npcModule = Wada.get().getFlexibleNPCManager();
+        var npc = npcModule.npcBuilder()
+                .skinFromUrl(Utils.getPngStorageUrl("entity/other/shop-skin"))
+                .name("beeswarm.npc.seller.name")
+                .location(gameWorldService.getUniquePointLocation(shop.getName()))
+                .onPlayerRightClick(player ->
+                        new UserPreOpenShopEvent<>(UserUtil.getUser(player), shop).callEvent()
+                )
+                .build();
+        npcModule.addNpc(npc);
+    }
 
     @GenericEventHandler
     public void onUserPreOpenShop(UserPreOpenShopEvent<LargeShop> event) {
@@ -63,7 +83,7 @@ public class LargeShopManager implements Listener {
 
 
         args.add(shopName);
-        for (var item : shops.get(shopName).getItems()) {
+        for (var item : shopService.getShop(shopName, LargeShop.class).getItems()) {
             var itemName = item.getItemName();
             var json = itemService.getJson(itemName);
 
@@ -85,11 +105,10 @@ public class LargeShopManager implements Listener {
     @SneakyThrows
     public void onRequestFull(@Sender User user, String shopName, String itemName) {
         var json = itemService.getJson(itemName);
-        var localizedName = json.has("localizedName") ?
-                json.get("localizedName").getAsString() : itemName;
         Map<Stats, Double> buffs = json.has("buffs") ?
-                GlobalSerializers.fromJson(json.get("buffs"), new TypeToken<Map<Stats, Double>>(){}.getType()) : Map.of();
-        var data = shops.get(shopName).getItem(itemName);
+                GlobalSerializers.fromJson(json.get("buffs"),
+                        new TypeToken<Map<Stats, Double>>(){}.getType()) : Map.of();
+        var data = shopService.getShop(shopName, LargeShop.class).getItem(itemName);
 
         ModTransferManager.get().send(ModTransferChannel.LARGE_SHOP_OPEN_FULL, user,
             shopName,
@@ -100,55 +119,6 @@ public class LargeShopManager implements Listener {
         );
     }
 
-//    @MessageHandler("bss:request_item")
-//    private void open(Player player, AdvancedModTransfer data) {
-//        var user = userDataService.getUser(player);
-//        var name = data.readString();
-//        var itemIndex = data.readInt();
-//        var childIndex = data.readInt();
-//
-//        var shop = shops.get(name);
-//        var baseShopItemData = shop.getItems().get(itemIndex);
-//        var item = itemService.getItem(baseShopItemData.item());
-//        var itemName = item.getName();
-//        var limitedItemsPurchased = user.getLimitedItemsPurchased();
-//        var canPurchase = limitedItemsPurchased.containsKey(itemName) &&
-//                limitedItemsPurchased.get(itemName) == baseShopItemData.limit();
-//
-//        var outData = new AdvancedModTransfer()
-//                .writeString(name)
-//                .writeInt(childIndex)
-//                .writeString(item.getDescription())
-//                .writeBoolean(canPurchase);
-//
-//        for (var e : baseShopItemData.shopCost().entrySet())
-//            outData.writeString(e.getKey())
-//                    .writeInt(e.getValue());
-//
-//        outData.send("bss:shop_open_item", user);
-//    }
-//
-//    @MessageHandler("bss:request_upd_item")
-//    private void updateItem(Player player, AdvancedModTransfer data) {
-//        var user = userDataService.getUser(player);
-//        var name = data.readString();
-//        var itemIndex = data.readInt();
-//        var childIndex = data.readInt();
-//
-//        var shop = shops.get(name);
-//        var baseShopItemData = shop.getItems().get(itemIndex);
-//        var itemName = itemService.getItem(baseShopItemData.item()).getName();
-//        var limitedItemsPurchased = user.getLimitedItemsPurchased();
-//        var canPurchase = limitedItemsPurchased.containsKey(itemName) &&
-//                limitedItemsPurchased.get(itemName) == baseShopItemData.limit();
-//
-//        new AdvancedModTransfer()
-//                .writeString(name)
-//                .writeInt(childIndex)
-//                .writeBoolean(canPurchase)
-//                .send("bss:shop_update_item", user);
-//    }
-//
 //    @MessageHandler("bss:shop_buy")
 //    public void buy(Player player, AdvancedModTransfer data) { // todo: move to event
 //        var user = userDataService.getUser(player);

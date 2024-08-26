@@ -7,15 +7,16 @@ import lombok.experimental.SuperBuilder;
 
 import java.util.Map;
 
-@Setter
+@SuperBuilder
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public abstract class AbstractShopItemData<T extends AbstractItem> {
+public abstract class AbstractShopItemData {
 
-//    T item;
     String itemName;
     long honeyPrice; // per 1 item
+    @Builder.Default
     Map<String, Integer> itemPrice = Map.of(); // per 1 item
+    @Builder.Default
     int limit = 1;
 
 }
