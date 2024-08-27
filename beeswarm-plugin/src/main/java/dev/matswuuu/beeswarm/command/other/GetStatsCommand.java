@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.command.other;
 
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.command.annotations.Command;
 import dev.matswuuu.sprukkit.library.command.annotations.CommandHandler;
@@ -28,7 +29,7 @@ public class GetStatsCommand {
         for (var e : target.getStats().entrySet())
             builder.append(I18n.of(e.getKey().getName(), e.getValue() * 100)).append("\n");
 
-        ModTransferManager.get().send("bss:stats", sender, builder.toString());
+        ModTransferManager.get().send(ModTransferChannel.STATS_SCREEN_OPEN, sender, builder.toString());
     }
 
 }

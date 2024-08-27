@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.entity.mob.enemy.area;
 
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.entity.mob.enemy.EnemyMob;
 import dev.matswuuu.beeswarm.event.entity.EntityDieEvent;
 import dev.matswuuu.beeswarm.event.entity.EntitySpawnEvent;
@@ -34,8 +35,9 @@ public class AreaMobManager implements Manager {
 
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
-        modTransferManager.registerChannel("bss:create-area-mob", AreaMob.class,
-                mob -> new EntitySpawnEvent<>(mob).call());
+        modTransferManager.registerChannel(
+                ModTransferChannel.MOB_AREA_CREATE,
+                AreaMob.class, mob -> new EntitySpawnEvent<>(mob).call());
     }
 
 }

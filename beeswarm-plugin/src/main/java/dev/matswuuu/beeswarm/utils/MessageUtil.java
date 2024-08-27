@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.utils;
 
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import lombok.experimental.UtilityClass;
@@ -20,7 +21,7 @@ public class MessageUtil {
         if (cooldown.containsKey(uuid) && (current < cooldown.get(uuid))) return;
 
         cooldown.put(uuid, current + 500);
-        ModTransferManager.get().send("bss:notify", user, I18n.of(message, args));
+        ModTransferManager.get().send(ModTransferChannel.SEND_NOTIFICATION, user, I18n.of(message, args));
     }
 
 }

@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.screen.slot;
 
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.element.modal.AmountModal;
 import dev.matswuuu.beeswarm.element.modal.ConfirmationModal;
 import dev.matswuuu.beeswarm.item.InventoryItem;
@@ -212,7 +213,8 @@ public class HiveSlotScreen extends GuiScreen {
             switch (item.getType()) {
                 case EGG:
                     confirmationModal.open("beeswarm.inventory.use2", () -> {
-                        ModTransferManager.get().send("bss:slot_item_use", beeIndex, itemName, 1L);
+                        ModTransferManager.get().send(
+                                ModTransferChannel.HIVE_SLOT_ITEM_USE,, beeIndex, itemName, 1L);
                         close();
                     });
                     break;
@@ -221,7 +223,8 @@ public class HiveSlotScreen extends GuiScreen {
                     break;
                 case TREAT:
                     amountModal.open(amount, input -> {
-                        ModTransferManager.get().send("bss:slot_item_use", beeIndex, itemName, input);
+                        ModTransferManager.get().send(
+                                ModTransferChannel.HIVE_SLOT_ITEM_USE,, beeIndex, itemName, input);
                         close();
                     });
                     break;

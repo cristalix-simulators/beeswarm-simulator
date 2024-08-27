@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.hive.bee.ability.impale;
 
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.entity.EntityDieEvent;
 import dev.matswuuu.beeswarm.event.entity.EntityMoveEvent;
 import dev.matswuuu.beeswarm.event.entity.EntitySpawnEvent;
@@ -38,7 +39,10 @@ public class ImpaleManager implements Manager {
 
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
-        modTransferManager.registerChannel("bss:impale", data -> impale());
+        modTransferManager.registerChannel(
+                ModTransferChannel.HIVE_BEE_TOKEN_IMPALE,
+                data -> impale()
+        );
     }
 
     private void impale() {

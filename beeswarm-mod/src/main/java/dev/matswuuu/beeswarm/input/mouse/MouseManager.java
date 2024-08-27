@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.input.mouse;
 
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
@@ -24,7 +25,7 @@ public class MouseManager implements Manager {
                     Enginex.getScreen() != null ||
                     last + 500 > current) return;
 
-            ModTransferManager.get().send("bss:click");
+            ModTransferManager.get().send(ModTransferChannel.CLICK);
             last = current;
         });
     }

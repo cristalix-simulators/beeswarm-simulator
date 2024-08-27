@@ -79,7 +79,6 @@ public class SproutPopListener implements Listener {
 
                 components.add(new TranslatableComponent(
                         I18n.of(item.getLocalizedName(), I18n.of("beeswarm.util.amount", amount))));
-
             }
 
             var component = new TranslatableComponent("beeswarm.sprout.pop");

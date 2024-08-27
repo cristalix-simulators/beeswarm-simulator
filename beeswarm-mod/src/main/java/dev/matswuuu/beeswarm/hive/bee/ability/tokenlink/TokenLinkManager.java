@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.hive.bee.ability.tokenlink;
 
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.entity.EntityManager;
 import dev.matswuuu.beeswarm.event.entity.collidable.EntityCollisionChangeEvent;
 import dev.matswuuu.beeswarm.hive.bee.ability.Ability;
@@ -24,7 +25,10 @@ public final class TokenLinkManager implements Manager {
 
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
-        modTransferManager.registerChannel("bss:token_link", V3.class, this::tokenLink);
+        modTransferManager.registerChannel(
+                ModTransferChannel.HIVE_BEE_TOKEN_TOKEN_LINK,
+                V3.class, this::tokenLink
+        );
     }
 
     private void tokenLink(V3 v3) {

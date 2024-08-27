@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.hive.bee.ability.tokenlink;
 
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.token.TokenService;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
@@ -27,7 +28,7 @@ public class PlayerCollectLinkTokenListener implements Listener {
         tokenService.collectAll(user.getPlayer());
 
         var location = fb.getLocation();
-        ModTransferManager.get().send("bss:token_link", user,
+        ModTransferManager.get().send(ModTransferChannel.HIVE_BEE_TOKEN_TOKEN_LINK, user,
                 location.getX(),
                 location.getY() + 1,
                 location.getZ()

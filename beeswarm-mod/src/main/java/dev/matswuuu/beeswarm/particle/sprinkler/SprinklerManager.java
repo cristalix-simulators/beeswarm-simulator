@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.particle.sprinkler;
 
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.utils.EntityUtil;
 import dev.matswuuu.beeswarm.hud.bind.OverlayBindElement;
 import dev.matswuuu.beeswarm.hud.bind.hotbar.HotBarBind;
@@ -44,8 +45,14 @@ public class SprinklerManager implements Manager, HotBarBind {
 
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
-        modTransferManager.registerChannel("bss:add_sprinkler", this::add);
-        modTransferManager.registerChannel("bss:remove_sprinkler", this::remove);
+        modTransferManager.registerChannel(
+                ModTransferChannel.PLACE_SPRINKLER,
+                this::add
+        );
+        modTransferManager.registerChannel(
+                ModTransferChannel.DESTROY_SPRINKLER,
+                this::remove
+        );
     }
 
     @Override

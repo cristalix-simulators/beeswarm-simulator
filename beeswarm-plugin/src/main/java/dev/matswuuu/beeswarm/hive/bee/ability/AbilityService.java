@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.hive.bee.ability;
 
 import com.google.gson.JsonObject;
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.user.token.UserTokenSpawnEvent;
 import dev.matswuuu.beeswarm.hive.bee.Bee;
 import dev.matswuuu.beeswarm.user.data.User;
@@ -49,7 +50,7 @@ public class AbilityService {
         ability.setTimeCreated(System.currentTimeMillis());
         ability.setLocation(location);
 
-        ModTransferManager.get().send("bss:spawn_bee_token", user,
+        ModTransferManager.get().send(ModTransferChannel.HIVE_BEE_TOKEN_SPAWN, user,
                 ability.getId(),
                 gameWorldService.getGameWorld(user.getPlayer().getWorld()).getName(),
                 ability.getItemTexture(),

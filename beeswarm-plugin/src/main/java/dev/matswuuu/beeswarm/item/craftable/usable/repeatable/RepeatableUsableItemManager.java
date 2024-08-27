@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.item.craftable.usable.repeatable;
 
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.item.AbstractItem;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.command.annotations.validation.Sender;
@@ -32,7 +33,7 @@ public class RepeatableUsableItemManager implements Listener {
         schedulerService.runTaskTimer(new RepeatableItemTask(active), 0, 20);
     }
 
-    @MessageHandler("bss:repeatable_item")
+    @MessageHandler(ModTransferChannel.SWITCH_REPEATABLE_ITEM_STATE)
     public void switchRepeatable(@Sender User user, String itemName) {
         var uuid = user.getId();
         if (active.containsKey(uuid)) active.remove(uuid);

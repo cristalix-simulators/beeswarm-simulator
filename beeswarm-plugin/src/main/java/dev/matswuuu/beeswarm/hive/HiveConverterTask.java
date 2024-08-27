@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.hive;
 
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.user.guide.PlayerStartNextGuideStageEvent;
 import dev.matswuuu.beeswarm.hive.bee.Bee;
 import dev.matswuuu.beeswarm.user.data.Stats;
@@ -36,7 +37,7 @@ public class HiveConverterTask implements Runnable {
             new PlayerStartNextGuideStageEvent(user.getPlayer(), 3).callEvent();
 
             user.setConverting(false);
-            ModTransferManager.get().send("bss:convert", user, false);
+            ModTransferManager.get().send(ModTransferChannel.HIVE_CONVERT, user, false);
             user.setPollen(0);
         } else {
             user.setPollen(pollen);

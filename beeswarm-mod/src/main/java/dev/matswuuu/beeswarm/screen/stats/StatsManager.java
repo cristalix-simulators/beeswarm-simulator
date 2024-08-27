@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.screen.stats;
 
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import lombok.val;
@@ -13,7 +14,10 @@ public class StatsManager implements Manager {
 
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
-        modTransferManager.registerChannel("bss:stats", String.class, this::stats);
+        modTransferManager.registerChannel(
+                ModTransferChannel.STATS_SCREEN_OPEN,
+                String.class, this::stats
+        );
     }
 
     private void stats(String stats) {

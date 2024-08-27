@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.hud.top;
 
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
@@ -22,7 +23,10 @@ public class TopBarManager implements Manager {
 
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
-        modTransferManager.registerChannel("bss:update_overlay", this::update);
+        modTransferManager.registerChannel(
+                ModTransferChannel.OVERLAY_TOP_BAR_UPDATE,
+                this::update
+        );
     }
 
     @Override

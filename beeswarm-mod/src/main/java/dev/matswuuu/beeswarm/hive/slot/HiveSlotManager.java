@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.hive.slot;
 
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.entity.EntityDieEvent;
 import dev.matswuuu.beeswarm.event.entity.EntitySpawnEvent;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
@@ -18,8 +19,10 @@ public class HiveSlotManager implements Manager {
 
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
-        modTransferManager.registerChannel("bss:create-slot",
-                HiveSlot.class, this::createSlot);
+        modTransferManager.registerChannel(
+                ModTransferChannel.HIVE_SLOT_CREATE,
+                HiveSlot.class, this::createSlot
+        );
     }
 
     public HiveSlot getHiveSlot(int index) {

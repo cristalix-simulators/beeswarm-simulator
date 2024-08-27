@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.hive.bee.ability.impale;
 
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
@@ -28,7 +29,7 @@ public class PlayerCollectImpaleTokenListener implements Listener {
             target.setHealth((int) (health - Math.min(health * damagePercent, maxDamage)));
         }
 
-        ModTransferManager.get().send("bss:impale", user);
+        ModTransferManager.get().send(ModTransferChannel.HIVE_BEE_TOKEN_IMPALE, user);
     }
 
 }

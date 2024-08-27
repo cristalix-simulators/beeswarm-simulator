@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.hive.slot;
 
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.UserUtil;
 import dev.matswuuu.beeswarm.utils.Utils;
@@ -51,7 +52,7 @@ public class SlotManager implements Listener {
         var location = hiveBlocks.get(index);
         var name = bee == null ? "empty" : bee.getBeeType().getName();
 
-        ModTransferManager.get().send("bss:create-slot", user,
+        ModTransferManager.get().send(ModTransferChannel.HIVE_SLOT_CREATE, user,
                 "start",
                 location.getX(),
                 location.getY(),

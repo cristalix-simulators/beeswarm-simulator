@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.hud.effects;
 
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.module.Manager;
@@ -24,8 +25,12 @@ public class EffectsManager implements Manager {
 
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
-        modTransferManager.registerChannel("bss:add_effect", this::add);
-        modTransferManager.registerChannel("bss:remove_effect", this::remove);
+        modTransferManager.registerChannel(
+                ModTransferChannel.EFFECT_ADD, this::add
+        );
+        modTransferManager.registerChannel(
+                ModTransferChannel.EFFECT_REMOVE, this::remove
+        );
     }
 
     @Override

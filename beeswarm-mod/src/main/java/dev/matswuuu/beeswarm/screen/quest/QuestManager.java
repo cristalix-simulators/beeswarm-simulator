@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.screen.quest;
 
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.hud.bind.OverlayBindElement;
 import dev.matswuuu.beeswarm.hud.bind.hotbar.HotBarBind;
 import dev.matswuuu.beeswarm.hud.bind.hotbar.HotBarBindElement;
@@ -22,8 +23,10 @@ public class QuestManager implements Manager, HotBarBind {
 
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
-        modTransferManager.registerCollectionChannel("bss:quests-screen",
-                Quest.class, this::openScreen);
+        modTransferManager.registerCollectionChannel(
+                ModTransferChannel.QUEST_SCREEN_OPEN,
+                Quest.class, this::openScreen
+        );
     }
 
     private void openScreen(Collection<Quest> quests) {

@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.screen.slot;
 
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
@@ -97,7 +98,7 @@ public class JellyModal extends GuiModal {
             val inputText = input.getText();
             if (inputText.isEmpty()) return;
 
-            ModTransferManager.get().send("bss:slot_item_use",
+            ModTransferManager.get().send(ModTransferChannel.HIVE_SLOT_ITEM_USE,
                     beeIndex,
                     itemName,
                     Long.parseLong(inputText),

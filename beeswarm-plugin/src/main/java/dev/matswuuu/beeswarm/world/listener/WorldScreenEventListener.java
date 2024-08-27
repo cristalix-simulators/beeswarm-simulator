@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.world.listener;
 
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.ObjectUtils;
 import dev.matswuuu.beeswarm.world.BeeSwarmWorld;
@@ -33,7 +34,7 @@ public class WorldScreenEventListener implements Listener {
     public void onGamePlayerJoin(GamePlayerInitializeEvent<User> event) {
         var player = event.getPlayer();
 
-        ModTransferManager.get().send("bss:change_world", player, "start");
+        ModTransferManager.get().send(ModTransferChannel.CHANGE_WORLD, player, "start");
         loadWorlds(player);
         beeSwarmWorldService.teleportToSpawn(player, "start");
     }
@@ -48,11 +49,11 @@ public class WorldScreenEventListener implements Listener {
                 .map(BeeSwarmWorld::getDescription)
                 .toList();
 
-        ModTransferManager.get().send("bss:load-worlds",
-                player, total, names, localizedNames, descriptions);
+        ModTransferManager.get().send(ModTransferChannel.WORLDS_LOAD, player,
+                total, names, localizedNames, descriptions);
     }
 
-    @MessageHandler("bss:update-worlds")
+    @MessageHandler(ModTransferChannel.WORLD_SCREEN_UPDATE)
     public void updateWorldScreen(@Sender User user) {
         var beesAmount = ObjectUtils.countNotNull(user.getBees());
         var states = gameWorlds.values().stream()
@@ -60,7 +61,7 @@ public class WorldScreenEventListener implements Listener {
                 .toList();
         var unlocked = states.stream().filter(state -> !state).count();
 
-        ModTransferManager.get().send("bss:open-world-screen", user, unlocked, states);
+        ModTransferManager.get().send(ModTransferChannel.WORLD_SCREEN_OPEN, user, unlocked, states);
     }
 
 }

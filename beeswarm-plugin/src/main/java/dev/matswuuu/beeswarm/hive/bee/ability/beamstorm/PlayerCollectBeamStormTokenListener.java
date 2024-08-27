@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.hive.bee.ability.beamstorm;
 
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.FieldService;
@@ -56,7 +57,7 @@ public class PlayerCollectBeamStormTokenListener implements Listener {
             objects.add(location.getBlockZ());
         }
 
-        ModTransferManager.get().send("bss:beamstorm", user, gifted, objects);
+        ModTransferManager.get().send(ModTransferChannel.HIVE_BEE_TOKEN_BEAM_STORM, user, gifted, objects);
     }
 
 }

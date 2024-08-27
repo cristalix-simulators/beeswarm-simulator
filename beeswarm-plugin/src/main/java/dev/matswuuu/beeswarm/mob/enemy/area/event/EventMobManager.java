@@ -41,7 +41,7 @@ public class EventMobManager implements Listener {
         I18n.broadcastI18NMessage(event.getSpawnMessage());
 
         for (var p : gamePlayerService.getOnlinePlayers(spawnLocation.getWorld()))
-            ModTransferManager.get().send("bss:create-event-mob", p, mob);
+            ModTransferManager.get().send(ModTransferChannel.MOB_EVENT_CREATE, p, mob);
     }
 
     public EventMob getMob(UUID uuid) {
@@ -53,7 +53,7 @@ public class EventMobManager implements Listener {
         var player = event.getPlayer();
         mobs.values().stream()
                 .filter(mob -> mob.getLocation().getWorld().equals(player.getWorld()))
-                .forEach(mob -> ModTransferManager.get().send("bss:create-event-mob", player, mob));
+                .forEach(mob -> ModTransferManager.get().send(ModTransferChannel.MOB_EVENT_CREATE, player, mob));
     }
 
     @GenericEventHandler
@@ -66,10 +66,10 @@ public class EventMobManager implements Listener {
         for (var mob : currentMobs) {
             if (event.isIntersect()) {
                 user.getTargetMobs().add(mob);
-                ModTransferManager.get().send("bss:add-target-mob", user, mob.getUuid());
+                ModTransferManager.get().send(ModTransferChannel.TARGET_MOB_ADD, user, mob.getUuid());
             } else {
                 user.getTargetMobs().remove(mob);
-                ModTransferManager.get().send("bss:remove-target-mob", user, mob.getUuid());
+                ModTransferManager.get().send(ModTransferChannel.TARGET_MOB_REMOVE, user, mob.getUuid());
             }
         }
     }

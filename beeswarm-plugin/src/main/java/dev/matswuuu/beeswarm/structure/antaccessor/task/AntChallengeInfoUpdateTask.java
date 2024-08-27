@@ -3,7 +3,6 @@ package dev.matswuuu.beeswarm.structure.antaccessor.task;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.structure.antaccessor.AntChallengeConfiguration;
 import dev.matswuuu.beeswarm.structure.antaccessor.AntChallengeManager;
-import dev.matswuuu.beeswarm.structure.antaccessor.PlayerAntChallengeData;
 import dev.matswuuu.beeswarm.utils.UserUtil;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.library.scheduler.Scheduler;
@@ -14,7 +13,6 @@ import org.bukkit.Bukkit;
 import org.springframework.stereotype.Component;
 
 import java.util.Map;
-import java.util.UUID;
 
 @Scheduler(period = 20)
 @Component
@@ -43,7 +41,7 @@ public class AntChallengeInfoUpdateTask implements Runnable {
 
             if (area.contains(player.getLocation())) {
                 ModTransferManager.get().send(
-                        ModTransferChannel.ANT_CHALLENGE_UPDATE_DATA, player, data.getScore(), data.getCollected());
+                        ModTransferChannel.ANT_CHALLENGE_DATA_UPDATE, player, data.getScore(), data.getCollected());
             } else {
                 antChallengeManager.end(UserUtil.getUser(player));
             }

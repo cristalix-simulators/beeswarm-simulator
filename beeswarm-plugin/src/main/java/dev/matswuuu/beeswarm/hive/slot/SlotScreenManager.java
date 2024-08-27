@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.hive.slot;
 
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.user.guide.PlayerStartNextGuideStageEvent;
 import dev.matswuuu.beeswarm.event.user.hive.UserUseSlotItemEvent;
 import dev.matswuuu.beeswarm.user.data.User;
@@ -31,7 +32,7 @@ public class SlotScreenManager {
 
         if (bee == null) {
             var texture = Utils.getTexturedItemStack("honeycomb");
-            ModTransferManager.get().send("bss:open_empty_slot", user, index, texture);
+            ModTransferManager.get().send(ModTransferChannel.HIVE_SLOT_EMPTY_SCREEN_OPEN, user, index, texture);
         } else {
             var beeType = bee.getBeeType();
             var gifted = bee.isGifted();
@@ -40,7 +41,7 @@ public class SlotScreenManager {
                     .map(e -> I18n.of(key, e.getKey().getName(), Utils.formatNumber(e.getValue() * 100)))
                     .toList();
 
-            ModTransferManager.get().send("bss:open_slot", user,
+            ModTransferManager.get().send(ModTransferChannel.HIVE_SLOT_SCREEN_OPEN, user,
                     index,
                     beeType.getRarity().name(),
                     Utils.getProfileSkull("bee/" + beeType.getName() + "_bee"),
@@ -58,7 +59,7 @@ public class SlotScreenManager {
         }
     }
 
-    @MessageHandler("bss:slot_item_use")
+    @MessageHandler(ModTransferChannel.HIVE_SLOT_ITEM_USE)
     public void useItem(@Sender User user, AdvancedByteBuf data) {
         var index = data.readInt();
         var item = user.getItems().get(data.readString());

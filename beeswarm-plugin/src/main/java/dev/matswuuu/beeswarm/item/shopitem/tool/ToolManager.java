@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.item.shopitem.tool;
 
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.user.UserService;
 import dev.matswuuu.beeswarm.user.data.Equipment;
@@ -49,7 +50,7 @@ public class ToolManager {
         }
     }
 
-    @MessageHandler("bss:click")
+    @MessageHandler(ModTransferChannel.CLICK)
     public void click(@Sender User user) {
         var uuid = user.getId();
         var next = cooldownCache.asMap().compute(uuid, (_, v) -> v == null ? 0 : v);

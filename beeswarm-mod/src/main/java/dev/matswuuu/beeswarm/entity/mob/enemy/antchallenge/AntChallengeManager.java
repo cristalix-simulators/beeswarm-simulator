@@ -13,19 +13,11 @@ import dev.xdark.clientapi.util.ActionResult;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import lombok.experimental.NonFinal;
 import lombok.val;
 import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.animation.Animation;
-import ru.cristalix.enginex.animation.EasingFunc;
-import ru.cristalix.enginex.element.Mask;
-import ru.cristalix.enginex.event.tick.PreTickEvent;
 import ru.cristalix.enginex.renderer.contexts.Overlay;
 import ru.cristalix.enginex.renderer.contexts.WorldContext;
-import ru.cristalix.enginex.util.color.Palette;
-import ru.cristalix.enginex.util.math.V3;
 
-import java.time.Duration;
 import java.util.Collection;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -59,7 +51,7 @@ public class AntChallengeManager implements Manager {
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
         modTransferManager.registerCollectionChannel(
-                ModTransferChannel.ANT_CHALLENGE_SPAWN_ANTS,
+                ModTransferChannel.ANT_CHALLENGE_ANTS_SPAWN,
                 Ant.class, this::spawnAnts
         );
         modTransferManager.registerChannel(
@@ -75,7 +67,7 @@ public class AntChallengeManager implements Manager {
                 data -> info.startNewRound(data.readInt(), data.readLong())
         );
         modTransferManager.registerChannel(
-                ModTransferChannel.ANT_CHALLENGE_UPDATE_DATA,
+                ModTransferChannel.ANT_CHALLENGE_DATA_UPDATE,
                 data -> info.update(data.readInt(), data.readLong())
         );
         modTransferManager.registerChannel(

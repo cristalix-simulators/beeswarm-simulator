@@ -22,6 +22,7 @@ public class TokenManager implements Manager {
 
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
+        // todo: check usefullness
         modTransferManager.registerChannel("bss:spawn_token", Token.class,
                 token -> new EntitySpawnEvent<>(token).call());
     }

@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.item.shopitem.sprinkler;
 
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.user.item.shopitem.UserEquipShopItemEvent;
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.FieldService;
@@ -69,7 +70,7 @@ public class SprinklerManager implements Listener {
             removeBlocks(user, first);
         }
 
-        ModTransferManager.get().send("bss:add_sprinkler", user,
+        ModTransferManager.get().send(ModTransferChannel.PLACE_SPRINKLER, user,
             field.getWorld(),
             playerMid.getBlockX(),
             playerMid.getBlockY(),
@@ -103,7 +104,7 @@ public class SprinklerManager implements Listener {
 
         var location = entry.getKey().getLocation();
         var field = fieldService.getField(location);
-        ModTransferManager.get().send("bss:remove_sprinkler", user,
+        ModTransferManager.get().send(ModTransferChannel.DESTROY_SPRINKLER, user,
                 field.getWorld(), location.getBlockX(), location.getBlockY(), location.getBlockZ());
     }
 

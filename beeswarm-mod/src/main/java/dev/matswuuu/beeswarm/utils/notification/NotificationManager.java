@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.utils.notification;
 
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import lombok.AccessLevel;
@@ -19,7 +20,10 @@ public class NotificationManager implements Manager {
 
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
-        modTransferManager.registerChannel("bss:notify", String.class, this::notify);
+        modTransferManager.registerChannel(
+                ModTransferChannel.SEND_NOTIFICATION,
+                String.class, this::notify
+        );
     }
 
     @Override

@@ -113,7 +113,7 @@ public class AntChallengeManager implements Listener {
         data.getAnts().addAll(ants);
         user.getTargetMobs().addAll(ants);
         ModTransferManager.get().send(
-                ModTransferChannel.ANT_CHALLENGE_SPAWN_ANTS, user, ants);
+                ModTransferChannel.ANT_CHALLENGE_ANTS_SPAWN, user, ants);
     }
 
     @SneakyThrows

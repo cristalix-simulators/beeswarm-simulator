@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.structure;
 
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.world.WorldChangeEvent;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
@@ -15,7 +16,10 @@ public class WorldManager implements Manager {
 
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
-        modTransferManager.registerChannel("bss:change_world", String.class, this::changeWorld);
+        modTransferManager.registerChannel(
+                ModTransferChannel.CHANGE_WORLD,
+                String.class, this::changeWorld
+        );
     }
 
     private void changeWorld(String currentWorldName) {

@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.hive.bee.ability;
 
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.entity.EntityDieEvent;
 import dev.matswuuu.beeswarm.hive.bee.BeeManager;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
@@ -30,7 +31,9 @@ public final class AbilityManager implements Manager {
 
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
-        modTransferManager.registerChannel("bss:spawn_bee_token", Ability.class, this::createToken);
+        modTransferManager.registerChannel(
+                ModTransferChannel.HIVE_BEE_TOKEN_SPAWN, Ability.class, this::createToken
+        );
     }
 
     private void createToken(Ability ability) {

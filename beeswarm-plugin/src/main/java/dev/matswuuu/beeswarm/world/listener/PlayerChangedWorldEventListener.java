@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.world.listener;
 
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.utils.UserUtil;
 import dev.matswuuu.beeswarm.world.BeeSwarmWorldService;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
@@ -25,7 +26,7 @@ public class PlayerChangedWorldEventListener implements Listener {
         var playerWorld = player.getWorld();
         var beeSwarmWorld = beeSwarmWorldService.getBeeSwarmWorld(playerWorld);
 
-        ModTransferManager.get().send("bss:change_world", player, beeSwarmWorld.getName());
+        ModTransferManager.get().send(ModTransferChannel.CHANGE_WORLD, player, beeSwarmWorld.getName());
         beeSwarmWorldService.teleportToSpawn(UserUtil.getUser(player), beeSwarmWorld);
     }
 

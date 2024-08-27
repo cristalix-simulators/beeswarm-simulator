@@ -11,7 +11,7 @@ public class PlayerUseBuffItemListener implements Listener {
 
     @GenericEventHandler
     public void onUserActivateUsableItem(UserActivateUsableItemEvent<BuffItem> event) {
-        new UserEffectStartEvent(event.getGamePlayer(), event.getItem()).callEvent();
+        new UserEffectStartEvent<>(event.getGamePlayer(), event.getItem()).callEvent();
     }
 
 }

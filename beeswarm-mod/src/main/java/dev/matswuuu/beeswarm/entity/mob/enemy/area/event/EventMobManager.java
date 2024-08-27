@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.entity.mob.enemy.area.event;
 
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.entity.EntityManager;
 import dev.matswuuu.beeswarm.entity.mob.enemy.EnemyMob;
 import dev.matswuuu.beeswarm.entity.mob.enemy.element.HealthBar;
@@ -43,10 +44,18 @@ public class EventMobManager implements Manager {
 
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
-        modTransferManager.registerChannel("bss:create-event-mob", EventMob.class,
-                mob -> new EntitySpawnEvent<>(mob).call());
-        modTransferManager.registerChannel("bss:add-target-mob", UUID.class, this::addTarget);
-        modTransferManager.registerChannel("bss:remove-target-mob", UUID.class, this::removeTarget);
+        modTransferManager.registerChannel(
+                ModTransferChannel.MOB_EVENT_CREATE,
+                EventMob.class, mob -> new EntitySpawnEvent<>(mob).call()
+        );
+        modTransferManager.registerChannel(
+                ModTransferChannel.TARGET_MOB_ADD,
+                UUID.class, this::addTarget
+        );
+        modTransferManager.registerChannel(
+                ModTransferChannel.TARGET_MOB_REMOVE,
+                UUID.class, this::removeTarget
+        );
     }
 
     private void addTarget(UUID uuid) {

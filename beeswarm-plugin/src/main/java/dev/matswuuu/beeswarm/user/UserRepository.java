@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.user;
 
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.item.AbstractItem;
 import dev.matswuuu.beeswarm.item.InventoryItem;
 import dev.matswuuu.beeswarm.item.ItemService;
@@ -38,9 +39,9 @@ public class UserRepository {
 
         if (item instanceof InventoryItem) {
             if (itemAmount <= 0)
-                ModTransferManager.get().send("bss:remove_item", user, item.getName());
+                ModTransferManager.get().send(ModTransferChannel.ITEM_REMOVE, user, item.getName());
             else if (!contained)
-                ModTransferManager.get().send("bss:add_item", user,
+                ModTransferManager.get().send(ModTransferChannel.ITEM_ADD, user,
                         item.getName(),
                         item.getLocalizedName(),
                         item.getInventoryLocalizedName(),
@@ -52,7 +53,7 @@ public class UserRepository {
                         itemAmount
                 );
             else
-                ModTransferManager.get().send("bss:update_item", user, item.getName(), itemAmount);
+                ModTransferManager.get().send(ModTransferChannel.ITEM_UPDATE, user, item.getName(), itemAmount);
         }
 
         return item;

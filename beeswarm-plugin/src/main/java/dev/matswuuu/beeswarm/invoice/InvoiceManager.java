@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.invoice;
 
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.user.invoice.UserDonateEvent;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.command.annotations.validation.Sender;
@@ -32,7 +33,7 @@ public class InvoiceManager implements Listener {
     Map<String, InvoiceElement> invoiceElements;
 
     public void loadScreen(User user) {
-        ModTransferManager.get().send("bss:load-donate-screen", user, invoiceGroups);
+        ModTransferManager.get().send(ModTransferChannel.DONATE_SCREEN_LOAD, user, invoiceGroups);
         openDonateScreen(user);
     }
 
@@ -51,12 +52,12 @@ public class InvoiceManager implements Listener {
                 }
             }
 
-            ModTransferManager.get().send("bss:open-donate-screen", user,
+            ModTransferManager.get().send(ModTransferChannel.DONATE_SCREEN_OPEN, user,
                     balanceData.getTotalCrystals(), map);
         });
     }
 
-    @MessageHandler("bss:donate-buy")
+    @MessageHandler(ModTransferChannel.DONATE_BUY)
     public void buy(@Sender User user, String name, int amount) {
         var uuid = user.getId();
         var element = invoiceElements.get(name);

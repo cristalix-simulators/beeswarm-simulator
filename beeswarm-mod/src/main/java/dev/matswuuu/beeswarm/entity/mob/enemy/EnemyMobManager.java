@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.entity.mob.enemy;
 
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.entity.AbstractEntity;
 import dev.matswuuu.beeswarm.entity.EntityManager;
 import dev.matswuuu.beeswarm.entity.mob.enemy.element.MissText;
@@ -34,7 +35,10 @@ public class EnemyMobManager implements Manager {
 
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
-        modTransferManager.registerChannel("bss:miss", int.class, this::miss);
+        modTransferManager.registerChannel(
+                ModTransferChannel.MOB_MISS,
+                int.class, this::miss
+        );
     }
 
     private void miss(int entityId) {

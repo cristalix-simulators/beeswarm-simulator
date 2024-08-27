@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.quest;
 
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.bear.AbstractBear;
 import dev.matswuuu.beeswarm.event.user.task.quest.UserEndQuestEvent;
 import dev.matswuuu.beeswarm.event.user.task.quest.UserStartQuestEvent;
@@ -74,7 +75,6 @@ public class BearQuestManager {
         quest.setState(QuestState.FINISHED);
 
         new UserEndQuestEvent(user, quest).callEvent();
-        ModTransferManager.get().send("bss:remove_quest", user, quest.getName());
     }
 
     public void showDuring(Player player, BearQuestData quest) {

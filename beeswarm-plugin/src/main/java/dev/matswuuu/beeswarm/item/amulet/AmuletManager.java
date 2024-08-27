@@ -4,6 +4,7 @@ import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.user.passiveability.UserEquipPassiveAbilityEvent;
 import dev.matswuuu.beeswarm.event.user.passiveability.UserRemovePassiveAbilityEvent;
 import dev.matswuuu.beeswarm.event.user.stats.UserStatsChangeEvent;
@@ -104,7 +105,7 @@ public class AmuletManager {
         }
     }
 
-    @MessageHandler("bss:confirm-amulet")
+    @MessageHandler(ModTransferChannel.NEW_AMULET_CONFIRM)
     public void onConfirm(@Sender User user) {
         var uuid = user.getId();
         var amulet = newAmuletsCache.getIfPresent(uuid);
@@ -115,7 +116,7 @@ public class AmuletManager {
         newAmuletsCache.invalidate(uuid);
     }
 
-    @MessageHandler("bss:decline-amulet")
+    @MessageHandler(ModTransferChannel.NEW_AMULET_DECLINE)
     public void onDecline(@Sender Player player) {
         newAmuletsCache.invalidate(player.getUniqueId());
     }

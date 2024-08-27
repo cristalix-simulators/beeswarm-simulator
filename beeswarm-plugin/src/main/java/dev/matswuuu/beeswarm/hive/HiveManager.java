@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.hive;
 
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.beeswarm.utils.UserUtil;
 import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
@@ -46,7 +47,7 @@ public class HiveManager {
         }
 
         user.setConverting(state);
-        ModTransferManager.get().send("bss:convert", user, state);
+        ModTransferManager.get().send(ModTransferChannel.HIVE_CONVERT, user, state);
     }
 
 }

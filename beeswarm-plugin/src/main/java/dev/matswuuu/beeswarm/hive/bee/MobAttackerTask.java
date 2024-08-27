@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.hive.bee;
 
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.user.mob.UserAttackEnemyMobEvent;
 import dev.matswuuu.beeswarm.event.user.mob.enemy.event.EventMobDefeatedEvent;
 import dev.matswuuu.beeswarm.event.user.mob.enemy.UserDefeatEnemyMobEvent;
@@ -61,7 +62,7 @@ public class MobAttackerTask implements Runnable {
             var totalDamage = (int) userService.multiplyCritical(user, total);
 
             if (totalDamage == 0)
-                ModTransferManager.get().send("bss:miss", user, target.getEntity().id);
+                ModTransferManager.get().send(ModTransferChannel.MOB_MISS, user, target.getEntity().id);
 
             var health = target.getHealth() - totalDamage;
             target.setHealth(health);

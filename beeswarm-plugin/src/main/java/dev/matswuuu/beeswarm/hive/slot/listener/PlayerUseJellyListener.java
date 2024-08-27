@@ -31,10 +31,6 @@ public class PlayerUseJellyListener implements Listener {
         var user = event.getGamePlayer();
         var index = event.getIndex();
         var bee = user.getBees().get(index);
-        if (bee == null) {
-            log.error("No bee was found for index when player used jelly.");
-            return;
-        }
 
         var item = event.getItem();
         var amount = Math.abs(event.getAmount());

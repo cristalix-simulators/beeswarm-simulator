@@ -1,7 +1,9 @@
 package dev.matswuuu.beeswarm.hive.bee;
 
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.hive.bee.ability.AbilityService;
 import dev.matswuuu.beeswarm.hive.slot.SlotManager;
+import dev.matswuuu.beeswarm.item.ItemName;
 import dev.matswuuu.beeswarm.item.base.treat.Treat;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
@@ -49,7 +51,7 @@ public class BeeService {
 
     public void createEntity(User user, Bee bee) {
         var texture = Utils.getProfileSkull("bee/" + bee.getBeeType().getName() + "_bee");
-        ModTransferManager.get().send("bss:create_bee", user, bee.getIndex(), texture);
+        ModTransferManager.get().send(ModTransferChannel.HIVE_BEE_CREATE, user, bee.getIndex(), texture);
     }
 
     public Bee getBee(User user, String name) {
@@ -63,13 +65,13 @@ public class BeeService {
         var beeType = bee.getBeeType();
         var favoriteTreats = beeType.getColor().getFavoriteTreats();
 
-        if (treat.getName().equals("star-treat")) giftBee(user, bee, true);
-        log.info("{}({}) fed bee {} with {}:{}",
+        if (treat.getName().equals(ItemName.STAR_TREAT)) giftBee(user, bee, true);
+        log.debug("{}({}) fed bee {} with {}:{}",
                 user.getPlayer().getName(), user.getId(), beeType.getName(),
                 treat.getName(), amount);
 
         var isFavorite = favoriteTreats.contains(treat.getName());
-        if (isFavorite && amount / 8_000d >= Math.random()) // 0.0125% (100 / 0.0125)
+        if (isFavorite && amount / 8_000D >= Math.random()) // 0.0125% (100 / 0.0125)
             giftBee(user, bee, true);
 
         var bond = isFavorite ? 50L : treat.getBond();

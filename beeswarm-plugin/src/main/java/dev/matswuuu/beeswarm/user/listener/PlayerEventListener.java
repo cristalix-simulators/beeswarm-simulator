@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.user.listener;
 
+import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.utils.UserUtil;
 import dev.matswuuu.beeswarm.world.BeeSwarmWorldService;
 import lombok.AccessLevel;
@@ -123,6 +124,10 @@ public class PlayerEventListener implements Listener {
             event.setCancelled(true);
             return;
         }
+
+        var damage = event.getDamage();
+        damage -= damage * UserUtil.getUser(player).getStats().get(Stats.DEFENSE);
+        event.setDamage(damage);
 
         if (player.getHealth() - event.getFinalDamage() <= 2) {
             event.setCancelled(true);

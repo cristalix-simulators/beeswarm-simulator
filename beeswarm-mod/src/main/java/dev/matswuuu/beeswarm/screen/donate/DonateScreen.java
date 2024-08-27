@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.screen.donate;
 
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.element.modal.ConfirmationModal;
 import dev.matswuuu.beeswarm.element.screen.BindGuiScreen;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
@@ -64,7 +65,7 @@ public class DonateScreen extends BindGuiScreen {
             element.getBuyButton().registerEvent(MouseLeftReleaseEvent.class, event ->
                     confirmationModal.open("beeswarm.donate.confirmation", () -> {
                         close();
-                        ModTransferManager.get().send("bss:donate-buy",
+                        ModTransferManager.get().send(ModTransferChannel.DONATE_BUY,
                                 element.getName(), element.getAmount());
                     })
             );

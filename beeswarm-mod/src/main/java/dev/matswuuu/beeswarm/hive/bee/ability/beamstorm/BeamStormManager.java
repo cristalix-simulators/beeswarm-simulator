@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.hive.bee.ability.beamstorm;
 
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.utils.line.Line;
 import dev.matswuuu.beeswarm.utils.line.LineDrawer;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
@@ -16,7 +17,10 @@ public class BeamStormManager implements Manager {
 
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
-        modTransferManager.registerChannel("bss:beamstorm", this::summonBeamStorm);
+        modTransferManager.registerChannel(
+                ModTransferChannel.HIVE_BEE_TOKEN_BEAM_STORM,
+                this::summonBeamStorm
+        );
     }
     
     private void summonBeamStorm(AdvancedByteBuf data) {

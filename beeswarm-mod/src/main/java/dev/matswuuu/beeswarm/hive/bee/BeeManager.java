@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.hive.bee;
 
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.utils.EntityUtil;
 import dev.matswuuu.beeswarm.entity.mob.enemy.EnemyMob;
 import dev.matswuuu.beeswarm.event.entity.EntityChangeWorldEvent;
@@ -74,8 +75,14 @@ public class BeeManager implements Manager {
 
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
-        modTransferManager.registerChannel("bss:create_bee", Bee.class, this::createBee);
-        modTransferManager.registerChannel("bss:convert", boolean.class, this::setConverting);
+        modTransferManager.registerChannel(
+                ModTransferChannel.HIVE_BEE_CREATE,
+                Bee.class, this::createBee
+        );
+        modTransferManager.registerChannel(
+                ModTransferChannel.HIVE_CONVERT,
+                boolean.class, this::setConverting
+        );
     }
 
     @Override

@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.item.craftable.usable.fieldboost;
 
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.effect.container.FieldEffectContainer;
 import dev.matswuuu.beeswarm.event.user.stats.effect.UserEffectEndEvent;
 import dev.matswuuu.beeswarm.event.user.stats.effect.UserEffectStartEvent;
@@ -29,7 +30,7 @@ public class FieldEffectManager implements Listener {
         var field = fieldService.getField(effect.getField());
         var bb = field.getBoundingBox();
         var mid = bb.getMid();
-        ModTransferManager.get().send("bss:field_boost_add", user, field.getWorld(), field.getName(),
+        ModTransferManager.get().send(ModTransferChannel.FIELD_BOOST_ADD, user, field.getWorld(), field.getName(),
                 bb.getRadius(), mid.getBlockX(), mid.getBlockY(), mid.getBlockZ());
     }
 
@@ -57,7 +58,7 @@ public class FieldEffectManager implements Listener {
     public void onUserFieldEffectEnd(UserEffectEndEvent<FieldEffectContainer> event) {
         var user = event.getGamePlayer();
         var container = event.getEffect();
-        ModTransferManager.get().send("bss:field_boost_rem", user, container.getField());
+        ModTransferManager.get().send(ModTransferChannel.FIELD_BOOST_REMOVE, user, container.getField());
     }
 
 }

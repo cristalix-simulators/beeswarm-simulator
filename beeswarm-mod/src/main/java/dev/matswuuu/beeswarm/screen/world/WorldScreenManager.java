@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.screen.world;
 
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.hud.bind.OverlayBindElement;
 import dev.matswuuu.beeswarm.hud.bind.hotbar.HotBarBind;
 import dev.matswuuu.beeswarm.hud.bind.hotbar.HotBarBindElement;
@@ -29,8 +30,14 @@ public class WorldScreenManager implements Manager, HotBarBind {
 
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
-        modTransferManager.registerChannel("bss:load-worlds", this::loadWorldsNames);
-        modTransferManager.registerChannel("bss:open-world-screen", this::open);
+        modTransferManager.registerChannel(
+                ModTransferChannel.WORLDS_LOAD,
+                this::loadWorldsNames
+        );
+        modTransferManager.registerChannel(
+                ModTransferChannel.WORLD_SCREEN_OPEN,
+                this::open
+        );
     }
 
     private void loadWorldsNames(AdvancedByteBuf data) {
@@ -53,7 +60,7 @@ public class WorldScreenManager implements Manager, HotBarBind {
 
     @Override
     public void onPress() {
-        ModTransferManager.get().send("bss:update-worlds");
+        ModTransferManager.get().send(ModTransferChannel.WO);
     }
 
     @Override

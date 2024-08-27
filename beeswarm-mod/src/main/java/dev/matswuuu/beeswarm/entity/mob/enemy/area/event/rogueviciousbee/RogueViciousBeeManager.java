@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.entity.mob.enemy.area.event.rogueviciousbee;
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
 import com.google.common.cache.RemovalListener;
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.world.WorldChangeEvent;
 import dev.matswuuu.beeswarm.structure.WorldManager;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
@@ -46,7 +47,10 @@ public class RogueViciousBeeManager implements Manager {
 
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
-        modTransferManager.registerChannel("bss:vicious-circles", this::spawnCircles);
+        modTransferManager.registerChannel(
+                ModTransferChannel.SPAWN_ROGUE_VICIOUS_BEE_CIRCLES,
+                this::spawnCircles
+        );
     }
 
     private void spawnCircles(AdvancedByteBuf data) {

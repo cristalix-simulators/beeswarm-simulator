@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.mob.enemy.area;
 
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.user.mob.enemy.EnemyMobDieEvent;
 import dev.matswuuu.beeswarm.event.user.mob.enemy.EnemyMobSpawnEvent;
 import dev.matswuuu.beeswarm.event.user.mob.enemy.UserDefeatEnemyMobEvent;
@@ -42,7 +43,7 @@ public class AreaMobManager implements Listener {
         entity.setTarget(player);
         enemyMobManager.removeEntity(player, mob);
         user.getTargetMobs().add(mob);
-        ModTransferManager.get().send("bss:create-area-mob", user, mob);
+        ModTransferManager.get().send(ModTransferChannel.MOB_AREA_CREATE, user, mob);
     }
 
     @EventHandler

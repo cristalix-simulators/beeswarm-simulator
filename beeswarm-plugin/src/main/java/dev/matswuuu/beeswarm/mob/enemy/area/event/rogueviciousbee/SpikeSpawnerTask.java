@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.mob.enemy.area.event.rogueviciousbee;
 
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.token.TokenSpawnEvent;
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
@@ -44,7 +45,8 @@ public class SpikeSpawnerTask implements Runnable {
                 spikes.add(spike);
             }
 
-            ModTransferManager.get().sendAll("bss:vicious-circles", args.toArray());
+            ModTransferManager.get().sendAll(
+                    ModTransferChannel.SPAWN_ROGUE_VICIOUS_BEE_CIRCLES, args.toArray());
 
             tick = 0;
             return;

@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.effect;
 
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.effect.container.FieldEffectContainer;
 import dev.matswuuu.beeswarm.effect.container.StackableEffectContainer;
 import dev.matswuuu.beeswarm.event.user.stats.effect.UserEffectEndEvent;
@@ -37,7 +38,7 @@ public class UserEffectListener implements Listener {
         var effect = event.getEffect();
 
         user.getEffects().put(effect.getEffectId(), effect);
-        ModTransferManager.get().send("bss:add_effect", user, List.of(effect));
+        ModTransferManager.get().send(ModTransferChannel.EFFECT_ADD, user, List.of(effect));
     }
 
     @GenericEventHandler
@@ -46,7 +47,7 @@ public class UserEffectListener implements Listener {
         var effect = event.getEffect();
 
         user.getEffects().remove(effect.getEffectId());
-        ModTransferManager.get().send("bss:remove_effect", user, effect.getTexture(),
+        ModTransferManager.get().send(ModTransferChannel.EFFECT_REMOVE, user, effect.getTexture(),
                 effect instanceof StackableEffectContainer stackableEffect ? stackableEffect.getAmount() : 1);
     }
 

@@ -24,7 +24,6 @@ import java.util.*;
 public class JellyBeansManager implements Listener {
 
     FieldService fieldService;
-    TokenService tokenService;
 
     @NonFinal
     Bean bonusBean;

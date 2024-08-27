@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.user.listener;
 
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.item.InventoryItem;
 import dev.matswuuu.beeswarm.item.craftable.usable.UsableItem;
 import dev.matswuuu.beeswarm.item.craftable.usable.repeatable.RepeatableUsableItem;
@@ -35,7 +36,7 @@ public class UserInitializeItemListener implements Listener {
             }
         }
 
-        ModTransferManager.get().send("bss:add_items", user, objects);
+        ModTransferManager.get().send(ModTransferChannel.ITEMS_ADD, user, objects);
     }
 
 }

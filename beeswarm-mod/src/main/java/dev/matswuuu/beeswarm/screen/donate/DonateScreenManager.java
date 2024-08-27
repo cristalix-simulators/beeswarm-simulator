@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.screen.donate;
 
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.hud.bind.OverlayBindElement;
 import dev.matswuuu.beeswarm.hud.bind.bottomright.BottomRightBind;
 import dev.matswuuu.beeswarm.hud.bind.bottomright.BottomRightBindElement;
@@ -30,9 +31,14 @@ public class DonateScreenManager implements Manager, BottomRightBind {
 
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
-        modTransferManager.registerCollectionChannel("bss:load-donate-screen",
-                DonateGroup.class, this::load);
-        modTransferManager.registerChannel("bss:open-donate-screen", this::open);
+        modTransferManager.registerCollectionChannel(
+                ModTransferChannel.DONATE_SCREEN_LOAD,
+                DonateGroup.class, this::load
+        );
+        modTransferManager.registerChannel(
+                ModTransferChannel.DONATE_SCREEN_OPEN,
+                this::open
+        );
     }
 
     private void load(Collection<DonateGroup> groups) {

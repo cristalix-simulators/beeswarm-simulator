@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.screen.slot;
 
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.item.InventoryItem;
 import dev.matswuuu.beeswarm.item.ItemManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
@@ -27,9 +28,14 @@ public class HiveSlotScreenManager implements Manager {
 
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
-        modTransferManager.registerChannel("bss:open_empty_slot", this::openEmptyScreen);
-        modTransferManager.registerChannel("bss:open_slot",
-                HiveSlotScreen.class, this::openBeeScreen);
+        modTransferManager.registerChannel(
+                ModTransferChannel.HIVE_SLOT_EMPTY_SCREEN_OPEN,
+                this::openEmptyScreen
+        );
+        modTransferManager.registerChannel(
+                ModTransferChannel.HIVE_SLOT_SCREEN_OPEN,
+                HiveSlotScreen.class, this::openBeeScreen
+        );
     }
 
     public Rectangle createDescription(String text, Object value, int index) {

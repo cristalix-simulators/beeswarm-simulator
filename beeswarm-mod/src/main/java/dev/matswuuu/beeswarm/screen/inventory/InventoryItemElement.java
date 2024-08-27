@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.screen.inventory;
 
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.element.modal.ConfirmationModal;
 import dev.matswuuu.beeswarm.item.InventoryItem;
 import dev.matswuuu.beeswarm.utils.Utils;
@@ -66,11 +67,11 @@ public class InventoryItemElement extends CarvedRectangle {
         });
 
         if (item.isUsable()) {
-            registerEvent(MouseLeftClickEvent.class, event -> {
-                confirmationModal.open("beeswarm.inventory.use2", () ->
-                        ModTransferManager.get().send("bss:usable_activate", name)
-                );
-            });
+            registerEvent(MouseLeftClickEvent.class, event ->
+                    confirmationModal.open("beeswarm.inventory.use2", () ->
+                            ModTransferManager.get().send(ModTransferChannel.ACTIVATE_USABLE_ITEM, name)
+                    )
+            );
             registerEvent(HoverEvent.class, event -> {
                 Animation.stop(useItemLabel, "use-label");
 
@@ -94,7 +95,7 @@ public class InventoryItemElement extends CarvedRectangle {
                 item.setEnabled(!item.isEnabled());
                 setOutlineColor(
                         (item.isEnabled() ? Palette.GREEN : Palette.RED).alpha(0.62));
-                ModTransferManager.get().send("bss:repeatable_item", name);
+                ModTransferManager.get().send(ModTransferChannel.SWITCH_REPEATABLE_ITEM_STATE, name);
             });
             registerEvent(HoverEvent.class, event -> {
                 Animation.stop(repeatItemLabel, "repeat-label");

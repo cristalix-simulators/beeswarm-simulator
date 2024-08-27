@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.item;
 
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.item.AddItemEvent;
 import dev.matswuuu.beeswarm.event.item.RemoveItemEvent;
 import dev.matswuuu.beeswarm.event.item.UpdateItemEvent;
@@ -25,10 +26,22 @@ public class ItemManager implements Manager {
 
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
-        modTransferManager.registerChannel("bss:add_item", InventoryItem.class, this::addItem);
-        modTransferManager.registerContextChannel("bss:add_items", this::addItems);
-        modTransferManager.registerChannel("bss:remove_item", String.class, this::removeItem);
-        modTransferManager.registerChannel("bss:update_item", this::updateItem);
+        modTransferManager.registerChannel(
+                ModTransferChannel.ITEMS_ADD,
+                InventoryItem.class, this::addItem
+        );
+        modTransferManager.registerContextChannel(
+                ModTransferChannel.ITEMS_ADD,
+                this::addItems
+        );
+        modTransferManager.registerChannel(
+                ModTransferChannel.ITEM_REMOVE,
+                String.class, this::removeItem
+        );
+        modTransferManager.registerChannel(
+                ModTransferChannel.ITEM_UPDATE,
+                this::updateItem
+        );
     }
 
     private void addItem(InventoryItem item) {

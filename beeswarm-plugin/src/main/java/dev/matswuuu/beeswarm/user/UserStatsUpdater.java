@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.user;
 
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 import dev.matswuuu.beeswarm.user.data.Stats;
@@ -76,7 +77,7 @@ public class UserStatsUpdater implements Runnable, Listener {
             var oldData = cache.getIfPresent(uuid);
             if (oldData == null || !oldData.equals(data)) {
                 cache.put(uuid, data);
-                ModTransferManager.get().send("bss:update_overlay", user,
+                ModTransferManager.get().send(ModTransferChannel.OVERLAY_TOP_BAR_UPDATE, user,
                         honey, pollen, capacity
                 );
             }

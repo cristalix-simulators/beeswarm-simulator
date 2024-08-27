@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.hud.passiveabilities;
 
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import lombok.AccessLevel;
@@ -28,8 +29,14 @@ public class PassiveAbilitiesManager implements Manager {
 
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
-        modTransferManager.registerChannel("bss:add_passive", PassiveAbility.class, this::add);
-        modTransferManager.registerChannel("bss:remove_passive", String.class, this::remove);
+        modTransferManager.registerChannel(
+                ModTransferChannel.PASSIVE_ABILITY_ADD,
+                PassiveAbility.class, this::add
+        );
+        modTransferManager.registerChannel(
+                ModTransferChannel.PASSIVE_ABILITY_REMOVE,
+                String.class, this::remove
+        );
     }
 
     @Override
