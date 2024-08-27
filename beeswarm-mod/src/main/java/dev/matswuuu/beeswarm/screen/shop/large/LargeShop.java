@@ -28,14 +28,4 @@ public class LargeShop {
                 .orElse(null);
     }
 
-    public void loadItem(FullShopItemElement item) {
-        previewItems.stream()
-                .filter(v -> v.getName().equals(item.getName()))
-                .findFirst()
-                .ifPresent(v -> {
-                    v.addChild(item);
-                    v.setFullShopItemElement(item);
-                });
-    }
-
 }

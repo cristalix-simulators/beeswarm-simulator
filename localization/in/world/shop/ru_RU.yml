@@ -1,0 +1,45 @@
+beeswarm:
+  shop:
+    large:
+      # right description block
+      no-buffs: "§7Предмет не имеет усиливающих эффектов"
+      no-items-required: "§7Предмет не требует ингредиентов для покупки"
+    # buy/equip button
+    button:
+      # text
+      equip: "Экипировать"
+      buy: "Купить"
+      limit-reached: "Максимум куплено"
+      # tooltip
+      can-not-buy:
+        not-enough-honey: "\uE310 Недостаточно мёда для покупки"
+        not-enough-items: "\uE310 Недостаточно предметов для покупки"
+        not-enough-honey-and-items: "\uE310 Недостаточно мёда и предметов для покупки"
+  noob-shop:
+    localized-name: "Начальный магазин"
+  pro-shop:
+    localized-name: "Улучшенный магазин"
+  top-shop:
+    localized-name: "Лучший магазин"
+  ticket-shop:
+    localized-name: "Магазин за билеты"
+  red-shop:
+    localized-name: "Красный магазин"
+  blue-shop:
+    localized-name: "Синий магазин"
+  sprinkler-shop:
+    localized-name: "Магазин распылителей"
+  badge-shop:
+    localized-name: "Медовый магазин"
+  gummy-shop:
+    localized-name: "Липкий магазин"
+  singleshop:
+    itemalreadypurchased: "§cПредмет уже куплен!"
+    maxamount: "§cМаксимальное количество"
+    notenoughitems: "§cНедостаточно предметов!"
+    star:
+      notenoughgiftedbees: "§cУ Вас недостаточно одаренных пчел!"
+      notenoughgiftedbees.name: "Недостаточно одаренных пчел %d/%d"
+    success: "§aВы приобрели предмет!"
+    hiveslot:
+      name: "§6Слот улья"

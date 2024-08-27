@@ -1,0 +1,20 @@
+beeswarm:
+  sprout:
+    playerspawned: "\uE310 §aИгрок %s §aпризвал росток на %a §aполе!"
+    spawned: "\uE310 §aРосток появился на %s поле!"
+    hasalreadyspawned: "§сНа этом поле уже есть росток!"
+    pop: "\uE310 §aВы получили §6§l[награду] §aза уничтожение ростка!"
+    commonsprout:
+      localizedname: "Обычный росток"
+    raresprout:
+      localizedname: "Редкий росток"
+    epicsprout:
+      localizedname: "Эпический росток"
+    legendarysprout:
+      localizedname: "Легендарный росток"
+    emeraldsprout:
+      localizedname: "Изумрудный росток"
+    gummysprout:
+      localizedname: "Мармеладный росток"
+    moonsprout:
+      localizedname: "Лунный росток"

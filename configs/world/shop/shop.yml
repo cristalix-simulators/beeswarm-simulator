@@ -1,48 +1,220 @@
 shop:
-  large:
-    list:
-      - name: noob-shop
-        items:
-          # tools
-          - itemName: "scooper"
-            honeyPrice: 0
-          - itemName: "rake"
-            honeyPrice: 800
-          - itemName: "clippers"
-            honeyPrice: 2200
-          - itemName: "magnet"
-            honeyPrice: 5500
-          - itemName: "vacuum"
-            honeyPrice: 14000
-          # bags
-          - itemName: "pouch"
-            honeyPrice: 0
-          - itemName: "jar"
-            honeyPrice: 650
-          - itemName: "backpack"
-            honeyPrice: 5500
-          - itemName: "canister"
-            honeyPrice: 14000
-          # belts
-          - itemName: "belt-pocket"
-            honeyPrice: 14000
-            itemPrice:
-              sunflower-seed: 10
-          # boots
-          - itemName: "basic-boots"
-            honeyPrice: 4400
-            itemPrice:
-              sunflower-seed: 3
-              blueberry: 3
-          # hats
-          - itemName: "helmet"
-            honeyPrice: 30000
-            itemPrice:
-              pineapple: 5
-              moon-charm: 1
-#      - name: pro-shop
-#      - name: top-shop
-#      - name: ticket-shop
+  list:
+    - name: "noob-shop.png"
+      class: "dev.matswuuu.beeswarm.shop.png.base.LargeShop"
+      items:
+        # tools
+        - itemName: "scooper"
+          honeyPrice: 0
+        - itemName: "rake"
+          honeyPrice: 800
+        - itemName: "clippers"
+          honeyPrice: 2200
+        - itemName: "magnet"
+          honeyPrice: 5500
+        - itemName: "vacuum"
+          honeyPrice: 14000
+        # bags
+        - itemName: "pouch"
+          honeyPrice: 0
+        - itemName: "jar"
+          honeyPrice: 650
+        - itemName: "backpack"
+          honeyPrice: 5500
+        - itemName: "canister"
+          honeyPrice: 14000
+        # belts
+        - itemName: "belt-pocket"
+          honeyPrice: 14000
+          itemPrice:
+            sunflower-seed: 10
+        # boots
+        - itemName: "basic-boots"
+          honeyPrice: 4400
+          itemPrice:
+            sunflower-seed: 3
+            blueberry: 3
+        # hats
+        - itemName: "helmet"
+          honeyPrice: 30000
+          itemPrice:
+            pineapple: 5
+            moon-charm: 1
+    - name: "pro-shop.png"
+      class: "dev.matswuuu.beeswarm.shop.png.base.LargeShop"
+      items:
+        # tools
+        - itemName: "super-scooper"
+          honeyPrice: 40000
+        - itemName: "pulsar"
+          honeyPrice: 125000
+        - itemName: "electromagnet"
+          honeyPrice: 300000
+        - itemName: "scissors"
+          honeyPrice: 850000
+        - itemName: "honey-dipper"
+          honeyPrice: 1500000
+        # bags
+        - itemName: "mega-jug"
+          honeyPrice: 50000
+        - itemName: "compressor"
+          honeyPrice: 160000
+        - itemName: "elite-barrel"
+          honeyPrice: 650000
+        - itemName: "port-o-hive"
+          honeyPrice: 1250000
+        # belts
+        - itemName: "belt-bag"
+          price: 440000
+          itemPrice:
+            sunflower-seed: 50
+            pineapple: 50
+            stinger: 3
+        # boots
+        - itemName: "hiking-boots"
+          honeyPrice: 2200000
+          itemPrice:
+            blueberry: 50
+            strawberry: 50
+        # hats
+        - itemName: "ocelot-hat"
+          honeyPrice: 2500000
+          itemPrice:
+            gumdrops: 25
+            pineapple: 100
+            moon-charm: 5
+    - name: "top-shop.png"
+      class: "dev.matswuuu.beeswarm.shop.png.base.LargeShop"
+      items:
+        # tools
+        - itemName: "porcelain-dipper"
+          honeyPrice: 150000000
+        # bags
+        - itemName: "porcelain-port-o-hive"
+          honeyPrice: 250000000
+        # belts
+        - itemName: "mondo-belt-bag"
+          price: 12400000
+          itemPrice:
+            sunflower-seed: 150
+            pineapple: 150
+            stinger: 10
+        # boots
+        - itemName: "beekeepers-boots"
+          honeyPrice: 15000000
+          itemPrice:
+            oil: 5
+            red-extract: 3
+            blue-extract: 3
+        # hats
+        - itemName: "beekeepers-mask"
+          honeyPrice: 20000000
+          itemPrice:
+            enzyme: 5
+            glue: 3
+            glitter: 1
+    - name: "blue-shop.png"
+      class: "dev.matswuuu.beeswarm.shop.png.base.LargeShop"
+      items:
+        # tools
+        - itemName: "bubble-wand"
+          honeyPrice: 3500000
+        # bags
+        - itemName: "blue-port-o-hive"
+          honeyPrice: 12500000
+        # hats
+        - itemName: "bubble-mask"
+          honeyPrice: 100000000
+          itemPrice:
+            blueberry: 500
+            blue-extract: 50
+            oil: 25
+            glitter: 15
+        - itemName: "diamond-mask"
+          honeyPrice: 5000000000
+          itemPrice:
+            blue-extract: 250
+            oil: 150
+            glitter: 100
+            diamond-egg: 1
+    - name: "red-shop.png"
+      class: "dev.matswuuu.beeswarm.shop.png.base.LargeShop"
+      items:
+        # tools
+        - itemName: "scythe"
+          honeyPrice: 3500000
+        # bags
+        - itemName: "red-port-o-hive"
+          honeyPrice: 12500000
+        # hats
+        - itemName: "fire-mask"
+          honeyPrice: 100000000
+          itemPrice:
+            strawberry: 500
+            red-extract: 50
+            enzyme: 25
+            glue: 15
+        - itemName: "demon-mask"
+          honeyPrice: 5000000000
+          itemPrice:
+            stinger: 500
+            red-extract: 250
+            enzyme: 150
+            glue: 100
+    - name: "badge-shop.png"
+      class: "dev.matswuuu.beeswarm.shop.png.base.LargeShop"
+      items:
+        # belts
+        - itemName: "honey-combelt"
+          price: 75000000
+          itemPrice:
+            oil: 25
+            enzyme: 50
+            glue: 50
+        # hats
+        - itemName: "honey-mask"
+          honeyPrice: 100000000
+          itemPrice:
+            treat: 9999
+            oil: 50
+            enzyme: 25
+            gold_egg: 1
+    - name: "gummy-shop.png"
+      class: "dev.matswuuu.beeswarm.shop.png.base.LargeShop"
+      items:
+        # sprinklers
+        - itemName: "basic-sprinkler"
+          honeyPrice: 1111111
+        - itemName: "silver-sprinkler"
+          honeyPrice: 22222222
+        - itemName: "golden-sprinkler"
+          honeyPrice: 333333333
+        - itemName: "diamond-sprinkler"
+          honeyPrice: 4444444444
+        - itemName: "emerald-sprinkler"
+          honeyPrice: 55555555555
+    - name: "gummy-shop.png"
+      class: "dev.matswuuu.beeswarm.shop.png.base.LargeShop"
+      items:
+        # boots
+        - itemName: "gummy-boots"
+          honeyPrice: 100000000000
+          itemPrice:
+            glue: 500
+            glitter: 250
+            red-extract: 250
+            blue-extract: 250
+        # hats
+        - itemName: "bubble-mask"
+          honeyPrice: 5000000000
+          itemPrice:
+            glue: 250
+            enzyme: 100
+            oil: 100
+            glitter: 100
+
+
+#      - name: ticket-shop.png
 #        items:
 #      #    - name: certain-egg-festive
 #      #      shopCost:
@@ -60,9 +232,3 @@ shop:
 #      #      shopCost:
 #      #        ticket: 250
 #      #      limit: 1
-#      - name: red-shop
-#      - name: blue-shop
-#      - name: sprinkler-shop
-#      - name: badge-shop
-#      - name: gummy-shop
-#        localizedName: beeswarm.shop.gummyshop.localizedname

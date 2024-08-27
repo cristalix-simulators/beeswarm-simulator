@@ -28,14 +28,13 @@ public abstract class AbstractShopItem extends AbstractItem {
 
     @JsonIgnore
     ItemStack texture;
-    @Builder.Default
-    Map<Stats, Double> buffs = Map.of();
+    Map<Stats, Double> buffs;
     Equipment part;
 
     protected AbstractShopItem(AbstractShopItemBuilder<?, ?> builder) {
         super(builder);
         this.part = builder.part;
-        this.buffs = builder.buffs$set ? builder.buffs$value : $default$buffs();
+        this.buffs = builder.buffs == null ? Map.of() : builder.buffs;
         this.characteristics = ItemUtil.getCharacteristics(buffs, true);
 
         var nbt = new NBTTagCompound();

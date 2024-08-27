@@ -1,0 +1,44 @@
+beeswarm:
+  quest:
+    requirement:
+      collect-any-pollen-from-field:
+        template: "Соберите §2%s§r пыльцы с \"§2%a§r поле\""
+      collect-red-pollen-from-field:
+        template: "Соберите §2%s§r красной пыльцы с\"§2%a§r поле\""
+      collect-blue-pollen-from-field:
+        template: "Соберите §2%s§r синей пыльцы с \"§2%a§r полe\""
+      collect-white-pollen-from-field:
+        template: "Соберите §2%s§r белой пыльцы с \"§2%a§r полe\""
+      collect-goo-from-field:
+        template: "Соберите §2%s§r липкой слизи с \"§2%a§r полe\""
+      collect-any-pollen:
+        template: "Соберите §2%s§r пыльцы"
+      collect-red-pollen:
+        template: "Соберите §2%s§r красной пыльцы"
+      collect-blue-pollen:
+        template: "Соберите §2%s§r синей пыльцы"
+      collect-white-pollen:
+        template: "Соберите §2%s§r белой пыльцы"
+      collect-goo:
+        template: "Соберите §2%s§r липкой слизи"
+      make-honey:
+        template: "Добудьте §2%s§r мeда"
+      complete-quest:
+        template: "Выполните §2%s§r заданий"
+      discover-beet-ype:
+        template: "Откройте §2%s§r разных видов пчeл"
+      collect-ability:
+        template: "Соберите §2%s§r раз способность §2%a"
+      raise-bee-level:
+        template: "Повысьте уровень пчелы до §2%s"
+      feed-treat-to-bee:
+        template: "Покормите пчелу §2%s§r раз с помощью §2%a"
+      kill-mob:
+        template: "Убейте §2%s§r раз моба §2%a"
+      add-battlepoint:
+        template: "Заработайте §2%s§r боевых очков"
+      playtime:
+        template: "Пробудьте в игре §2%s§r часов"
+    screen:
+      done: "Завершено"
+      no-active: "Здесь пока нет активных заданий"

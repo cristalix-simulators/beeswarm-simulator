@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.screen.shop.large;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.event.screen.shop.BuyItemEvent;
 import dev.matswuuu.beeswarm.event.screen.shop.OpenFullItemEvent;
 import dev.matswuuu.beeswarm.hud.top.TopBarManager;
 import dev.matswuuu.beeswarm.item.ItemManager;
@@ -28,8 +29,21 @@ public class LargeShopScreenManager implements Manager {
 
     @Override
     public void registerEvents(EventManager eventManager) {
-        eventManager.registerEventHandler(OpenFullItemEvent.class,
-                event -> openFull(event.getPreviewItem().getFullShopItemElement()));
+        eventManager.registerEventHandler(OpenFullItemEvent.class, event ->
+                ModTransferManager.get().send(ModTransferChannel.LARGE_SHOP_REQUEST_UPDATE_ITEM,
+                        event.getShop().getName(),
+                        event.getPreviewItem().getName()
+                )
+        );
+        eventManager.registerEventHandler(BuyItemEvent.class, event -> {
+            val itemName = event.getItemName();
+            shops.entrySet().stream()
+                    .filter(e -> e.getValue().getPreviewItem(itemName) != null)
+                    .findFirst()
+                    .map(Map.Entry::getKey)
+                    .ifPresent(shopName -> ModTransferManager.get().send(
+                            ModTransferChannel.SHOP_BUY, shopName, itemName));
+        });
     }
 
     @Override
@@ -42,9 +56,13 @@ public class LargeShopScreenManager implements Manager {
                 ModTransferChannel.LARGE_SHOP_OPEN_PREVIEW,
                 LargeShop.class, this::loadPreview
         );
-        modTransferManager.registerChannel(
+        modTransferManager.registerContextChannel(
                 ModTransferChannel.LARGE_SHOP_OPEN_FULL,
-                FullShopItemElement.class, this::openFull
+                this::openFull
+        );
+        modTransferManager.registerChannel(
+                ModTransferChannel.LARGE_SHOP_UPDATE_ITEM,
+                this::updateItem
         );
     }
 
@@ -63,7 +81,37 @@ public class LargeShopScreenManager implements Manager {
         shop.getScreen().openPreview();
     }
 
-    private void openFull(FullShopItemElement item) {
+    private void openFull(ByteBufHandlerService byteBufHandlerService,
+                          AdvancedByteBuf data) {
+        val shop = shops.get(data.readString());
+        val itemName = data.readString();
+        val previewItem = shop.getPreviewItem(itemName);
+
+        val item = FullShopItemElement.builder()
+                .name(itemName)
+                .localizedName(previewItem.getLocalizedName())
+                .characteristics(data.readStringList())
+                .honeyPrice(previewItem.getHoneyPrice())
+                .itemPrice(data.readMap(String.class, Long.class))
+                .limitReached(data.readBoolean())
+                .build();
+        item.setCanEquip(data.readBoolean());
+        previewItem.setFullShopItemElement(item);
+
+        openFull(shop, item);
+    }
+
+    private void updateItem(AdvancedByteBuf data) {
+        val shop = shops.get(data.readString());
+        val itemName = data.readString();
+        val item = shop.getPreviewItem(itemName).getFullShopItemElement();
+        item.setLimitReached(data.readBoolean());
+        item.setCanEquip(data.readBoolean());
+
+        openFull(shop, item);
+    }
+
+    private void openFull(LargeShop shop, FullShopItemElement item) {
         val itemPrice = item.getItemPrice();
         val userItems = itemManager.getItemMap();
         val missingItems = itemPrice.entrySet().stream()
@@ -77,11 +125,8 @@ public class LargeShopScreenManager implements Manager {
 
         val isEnoughHoney = topBarManager.getHoney() >= item.getHoneyPrice();
         item.setCanPurchase(missingItems.isEmpty() && isEnoughHoney, missingItems, isEnoughHoney);
-        item.open();
-    }
 
-    public LargeShop getShop(String shopName) {
-        return shops.get(shopName);
+        shop.getScreen().openFull(item);
     }
 
 }

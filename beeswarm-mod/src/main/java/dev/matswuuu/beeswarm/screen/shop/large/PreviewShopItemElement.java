@@ -59,12 +59,4 @@ public class PreviewShopItemElement extends CarvedRectangle {
         return fullShopItemElement != null;
     }
 
-    public void closeFull() {
-        if (fullShopItemElement == null) return;
-
-        Animation.play(fullShopItemElement, "appear-hide", 0.2, (__, progress) -> {
-            fullShopItemElement.setScale(1 - progress);
-        }).onComplete(__ -> fullShopItemElement.setEnabled(false));
-    }
-
 }

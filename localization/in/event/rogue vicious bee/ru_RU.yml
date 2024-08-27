@@ -1,0 +1,6 @@
+beeswarm:
+  rogueviciousbee:
+    localizedname: "Злобная пчела"
+    found: "\uE310 §cЗлобная пчела §rатакует игрока §c%s §rна §c%a поле"
+    left: "\uE310 §aЗлобная пчела улетела..."
+    defeated: "\uE310 §aЗлобная пчела побеждена!"

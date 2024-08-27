@@ -12,35 +12,21 @@ item:
               DEFENSE: 0.25
           - name: ocelot-hat
             part: HAT
-            shop: pro-shop
-            price: 2500000
             capacity: 0
             buffs:
               POLLEN: 0.15
               BEE_ABILITY_RATE: 0.05
               DEFENSE: 0.1
-            shopCost:
-              gumdrops: 25
-              pineapple: 100
-              moon-charm: 5
           - name: beekeepers-mask
             part: HAT
-            shop: top-shop
-            price: 20000000
             capacity: 0
             buffs:
               POLLEN: 0.2
               BEE_POLLEN: 0.2
               BEE_ABILITY_RATE: 0.1
               DEFENSE: 0.25
-            shopCost:
-              enzyme: 5
-              glue: 3
-              glitter: 1
           - name: honey-mask
             part: HAT
-            shop: badge-shop
-            price: 100000000
             capacity: 0
             buffs:
               POLLEN: 0.25
@@ -48,15 +34,8 @@ item:
               CAPACITY_MULTIPLIER: 0.25
               BEE_ABILITY_RATE: 0.15
               DEFENSE: 0.3
-            shopCost:
-              treat: 9999
-              oil: 50
-              enzyme: 25
-              gold_egg: 1
           - name: fire-mask
             part: HAT
-            shop: red-shop
-            price: 100000000
             capacity: 0
             buffs:
               RED_POLLEN: 1.5
@@ -64,15 +43,8 @@ item:
               CAPACITY_MULTIPLIER: 0.25
               BEE_POLLEN: 0.15
               DEFENSE: 0.35
-            shopCost:
-              strawberry: 500
-              red-extract: 50
-              enzyme: 25
-              glue: 15
           - name: bubble-mask
             part: HAT
-            shop: blue-shop
-            price: 100000000
             capacity: 0
             buffs:
               BLUE_POLLEN: 1.5
@@ -80,15 +52,8 @@ item:
               CAPACITY_MULTIPLIER: 0.25
               BEE_POLLEN: 0.15
               DEFENSE: 0.35
-            shopCost:
-              blueberry: 500
-              blue-extract: 50
-              oil: 25
-              glitter: 15
           - name: demon-mask
             part: HAT
-            shop: red-shop
-            price: 5000000000
             capacity: 0
             buffs:
               RED_POLLEN: 0.5
@@ -99,15 +64,8 @@ item:
               BEE_ATTACK: 0.25
               DEFENSE: 0.35
               BEE_ABILITY_RATE: 0.2
-            shopCost:
-              stinger: 500
-              red-extract: 250
-              enzyme: 150
-              glue: 100
           - name: diamond-mask
             part: HAT
-            shop: blue-shop
-            price: 5000000000
             capacity: 0
             buffs:
               BLUE_POLLEN: 0.5
@@ -117,15 +75,8 @@ item:
               BLUE_FIELD_CAPACITY: 0.5
               DEFENSE: 0.35
               BEE_ABILITY_RATE: 0.2
-            shopCost:
-              stinger: 500
-              red-extract: 250
-              enzyme: 150
-              glue: 100
           - name: gummy-mask
             part: HAT
-            shop: gummy-shop
-            price: 5000000000
             capacity: 0
             buffs:
               GOO: 0.75
@@ -136,8 +87,3 @@ item:
               WHITE_FIELD_CAPACITY: 0.5
               DEFENSE: 0.3
               BEE_ABILITY_RATE: 0.2
-            shopCost:
-              glue: 250
-              enzyme: 100
-              oil: 100
-              glitter: 100

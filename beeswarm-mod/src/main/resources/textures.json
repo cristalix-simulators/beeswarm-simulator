@@ -1,5 +1,425 @@
 [
   {
+    "name": "bronze-ant-amulet",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/amulet/ant/bronze/bronze-ant-amulet.png",
+    "hash": "8b3f05680b33987a96426db53eb8023bf3a89b08"
+  },
+  {
+    "name": "diamond-ant-amulet",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/amulet/ant/diamond/diamond-ant-amulet.png",
+    "hash": "8f31c59f84644c0e98ff5964105059efefff33d5"
+  },
+  {
+    "name": "emerald-ant-amulet",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/amulet/ant/emerald/emerald-ant-amulet.png",
+    "hash": "e782a589a17e128206af3b830012b186533dab19"
+  },
+  {
+    "name": "gold-ant-amulet",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/amulet/ant/gold/gold-ant-amulet.png",
+    "hash": "f08ecfa2a4eaabe4647293edfc3835339781eacb"
+  },
+  {
+    "name": "silver-ant-amulet",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/amulet/ant/silver/silver-ant-amulet.png",
+    "hash": "60fae312b6eef73d3b760b792746d148c1bcfc34"
+  },
+  {
+    "name": "halfmoon",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/amulet/moon/halfmoon.png",
+    "hash": "c3c035ab2641bc45511a3b0d5308ef8aa2d33688"
+  },
+  {
+    "name": "star",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/amulet/star/gold/star.png",
+    "hash": "8017de0ed715bfc7ad8e83c8953cdd709956782c"
+  },
+  {
+    "name": "backpack",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/armor/bag/backpack/backpack.png",
+    "hash": "6b891f9ca5e91b924503786eaeb7213096912d65"
+  },
+  {
+    "name": "backpack_layer",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/armor/bag/backpack/backpack_layer.png",
+    "hash": "bdce9945fb3094a3474515fc36233784936d783f"
+  },
+  {
+    "name": "blue-port-o-hive",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/armor/bag/blue-port-o-hive/blue-port-o-hive.png",
+    "hash": "e0695b97d9bbe34172d7618e12beba69c1bd9b19"
+  },
+  {
+    "name": "blue-port-o-hive_layer",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/armor/bag/blue-port-o-hive/blue-port-o-hive_layer.png",
+    "hash": "269b1492c4b130fb965ca1968be362e5c4b0db0a"
+  },
+  {
+    "name": "canister",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/armor/bag/canister/canister.png",
+    "hash": "a117cda344b6565cf963bb5afe9735d9365f919e"
+  },
+  {
+    "name": "canister_layer",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/armor/bag/canister/canister_layer.png",
+    "hash": "db4010f915228d75ac3132efbbeff3b9185e0e3c"
+  },
+  {
+    "name": "compressor",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/armor/bag/compressor/compressor.png",
+    "hash": "f2f9ffe3cb300d0c578a6e852f3d952ce82c1f09"
+  },
+  {
+    "name": "compressor_layer",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/armor/bag/compressor/compressor_layer.png",
+    "hash": "7c1a4068780ebbf8bfe861e9146aa62a6aceb24e"
+  },
+  {
+    "name": "elite-barrel",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/armor/bag/elite-barrel/elite-barrel.png",
+    "hash": "cbe16b5b9d46fc211091ad2a9d1c71d2f878b654"
+  },
+  {
+    "name": "elite-barrel_layer",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/armor/bag/elite-barrel/elite-barrel_layer.png",
+    "hash": "e49455e8119831f02837d2025320250b518bf48f"
+  },
+  {
+    "name": "jar",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/armor/bag/jar/jar.png",
+    "hash": "04263f879f33bf9f7b57a8fc4ca28e054786d736"
+  },
+  {
+    "name": "jar_layer",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/armor/bag/jar/jar_layer.png",
+    "hash": "d1e3921dbd1d863b70acc8b9fa34158c61be22c6"
+  },
+  {
+    "name": "mega-jug",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/armor/bag/mega-jug/mega-jug.png",
+    "hash": "a2134933ff910f9923f617df1fe1feddb5d06b7b"
+  },
+  {
+    "name": "mega-jug_layer",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/armor/bag/mega-jug/mega-jug_layer.png",
+    "hash": "4dca161237ce11bb38072e6c1f5470315cc11fa2"
+  },
+  {
+    "name": "porcelain-port-o-hive",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/armor/bag/porcelain-port-o-hive/porcelain-port-o-hive.png",
+    "hash": "7cb6127025ac815ff57838e13fd38652f5e5f0bf"
+  },
+  {
+    "name": "porcelain-port-o-hive_layer",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/armor/bag/porcelain-port-o-hive/porcelain-port-o-hive_layer.png",
+    "hash": "165ad3da79812e7906632adba0599b05d6f198c2"
+  },
+  {
+    "name": "port-o-hive",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/armor/bag/port-o-hive/port-o-hive.png",
+    "hash": "edc95890a7b322c42b726831eb8fa7d653fe4364"
+  },
+  {
+    "name": "port-o-hive_layer",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/armor/bag/port-o-hive/port-o-hive_layer.png",
+    "hash": "6040cf054db2391b6264272953625539a2a6a8ee"
+  },
+  {
+    "name": "pouch",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/armor/bag/pouch/pouch.png",
+    "hash": "0998e9ede48a7ef23c587cf5b262c5f6fff2f1b1"
+  },
+  {
+    "name": "pouch_layer",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/armor/bag/pouch/pouch_layer.png",
+    "hash": "be8262289838d82bdacb2bfbce342a728df67728"
+  },
+  {
+    "name": "red-port-o-hive",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/armor/bag/red-port-o-hive/red-port-o-hive.png",
+    "hash": "5f3aa471bfec3db7e057458f372459d8e106b3c5"
+  },
+  {
+    "name": "red-port-o-hive_layer",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/armor/bag/red-port-o-hive/red-port-o-hive_layer.png",
+    "hash": "4057ed807aee406ca06ea6cc4cd7554a753e4afb"
+  },
+  {
+    "name": "belt-bag",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/armor/belt/belt-bag/belt-bag.png",
+    "hash": "12c9f5b2668acc99cdd0c4a4a669f389b029fbbe"
+  },
+  {
+    "name": "belt-bag_layer",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/armor/belt/belt-bag/belt-bag_layer.png",
+    "hash": "e14349d16751c87f4b41948468b7896bce9a0ba3"
+  },
+  {
+    "name": "belt-pocket",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/armor/belt/belt-pocket/belt-pocket.png",
+    "hash": "ec5faa486e3b0ed6b525c123c4dd4515ac061855"
+  },
+  {
+    "name": "belt-pocket_layer",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/armor/belt/belt-pocket/belt-pocket_layer.png",
+    "hash": "9f7d85a955b531107e631897d0b885a1b1de5b35"
+  },
+  {
+    "name": "honey-combelt",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/armor/belt/honey-combelt/honey-combelt.png",
+    "hash": "7880e0eb3a7a1782061efb36db5c2f7afd0b0af8"
+  },
+  {
+    "name": "honey-combelt_layer",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/armor/belt/honey-combelt/honey-combelt_layer.png",
+    "hash": "601098b6545687ea014b5c3ff574ee32d33c5e82"
+  },
+  {
+    "name": "mondo-belt-bag",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/armor/belt/mondo-belt-bag/mondo-belt-bag.png",
+    "hash": "7da148b26fe3969028a0554cd20fda97dfdc5541"
+  },
+  {
+    "name": "mondo-belt-bag_layer",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/armor/belt/mondo-belt-bag/mondo-belt-bag_layer.png",
+    "hash": "7d1b16325419a3bad0ae9e493858432e9f65e039"
+  },
+  {
+    "name": "basic-boots",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/armor/boots/basic-boots/basic-boots.png",
+    "hash": "7e86e4284fc34c65e70fbecbce5044a7f32c9c04"
+  },
+  {
+    "name": "basic-boots_layer",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/armor/boots/basic-boots/basic-boots_layer.png",
+    "hash": "61c6d4d32a16952c1ecffe6564ba6d9123bb986c"
+  },
+  {
+    "name": "beekeepers-boots",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/armor/boots/beekeepers-boots/beekeepers-boots.png",
+    "hash": "cbbb666e56adc59bfcb8f564ac108b0f2961cb7c"
+  },
+  {
+    "name": "beekeeprs-boots_layer",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/armor/boots/beekeepers-boots/beekeeprs-boots_layer.png",
+    "hash": "6952e9afbd64fae5a71a37db923441881814be3f"
+  },
+  {
+    "name": "gummy-boots",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/armor/boots/gummy-boots/gummy-boots.png",
+    "hash": "144a2703fe7beda1c59f5879a48ece63fd239434"
+  },
+  {
+    "name": "gummy-boots_layer",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/armor/boots/gummy-boots/gummy-boots_layer.png",
+    "hash": "04303c76ab66c00302b5781037a60e2627368ebf"
+  },
+  {
+    "name": "hiking-boots",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/armor/boots/hiking-boots/hiking-boots.png",
+    "hash": "44766ecc24fe5c44ec63baad894cd16918dfba9f"
+  },
+  {
+    "name": "hiking-boots_layer",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/armor/boots/hiking-boots/hiking-boots_layer.png",
+    "hash": "a10151c419a5759ccba3d43ebe6b5f94d49dc953"
+  },
+  {
+    "name": "beekeepers-mask",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/armor/hat/beekeepers-mask/beekeepers-mask.png",
+    "hash": "1e93b109ec46d89b79a9d54e08143733a9800e9f"
+  },
+  {
+    "name": "beekeepers-mask_layer",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/armor/hat/beekeepers-mask/beekeepers-mask_layer.png",
+    "hash": "6952e9afbd64fae5a71a37db923441881814be3f"
+  },
+  {
+    "name": "bubble-mask",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/armor/hat/bubble-mask/bubble-mask.png",
+    "hash": "c053314ee45281fd4cb336aeef23c496d11e6012"
+  },
+  {
+    "name": "bubble-mask_layer",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/armor/hat/bubble-mask/bubble-mask_layer.png",
+    "hash": "c79ab98b12b864b1ccde91299b04977c564d7cc0"
+  },
+  {
+    "name": "demon-mask",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/armor/hat/demon-mask/demon-mask.png",
+    "hash": "ae9c12947fd34b6e55a28eb602cba37ecf64c0f5"
+  },
+  {
+    "name": "demon-mask_layer",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/armor/hat/demon-mask/demon-mask_layer.png",
+    "hash": "4057ed807aee406ca06ea6cc4cd7554a753e4afb"
+  },
+  {
+    "name": "diamond-mask",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/armor/hat/diamond-mask/diamond-mask.png",
+    "hash": "ad38193a224b8ebfaf8f1856907aa0ba215363e0"
+  },
+  {
+    "name": "diamond-mask_layer",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/armor/hat/diamond-mask/diamond-mask_layer.png",
+    "hash": "4500d9cf6d9ab181b789eb627914279825141b72"
+  },
+  {
+    "name": "fire-mask",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/armor/hat/fire-mask/fire-mask.png",
+    "hash": "243b0318c6aee4029a4c2ced4b10be700d7330a5"
+  },
+  {
+    "name": "fire-mask_layer",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/armor/hat/fire-mask/fire-mask_layer.png",
+    "hash": "8b4627ab5400b48e43ea4a2650f81db80883611c"
+  },
+  {
+    "name": "gummy-mask",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/armor/hat/gummy-mask/gummy-mask.png",
+    "hash": "5d485582aced0b8a471ec3ac1ac66fe3ef214a58"
+  },
+  {
+    "name": "gummy-mask_layer",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/armor/hat/gummy-mask/gummy-mask_layer.png",
+    "hash": "04303c76ab66c00302b5781037a60e2627368ebf"
+  },
+  {
+    "name": "helmet",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/armor/hat/helmet/helmet.png",
+    "hash": "6115df15d441b9a488c4bb0b5494d0a190abeb31"
+  },
+  {
+    "name": "helmet_layer",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/armor/hat/helmet/helmet_layer.png",
+    "hash": "61c6d4d32a16952c1ecffe6564ba6d9123bb986c"
+  },
+  {
+    "name": "honey-mask",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/armor/hat/honey-mask/honey-mask.png",
+    "hash": "c2f604a43d706d65af50da398f12a03f521cb889"
+  },
+  {
+    "name": "honey-mask_layer",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/armor/hat/honey-mask/honey-mask_layer.png",
+    "hash": "165ad3da79812e7906632adba0599b05d6f198c2"
+  },
+  {
+    "name": "ocelot-hat",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/armor/hat/ocelot-hat/ocelot-hat.png",
+    "hash": "ac98bae2260e5a941de22917ac415b2903f0d7d8"
+  },
+  {
+    "name": "ocelot-hat_layer",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/armor/hat/ocelot-hat/ocelot-hat_layer.png",
+    "hash": "b59319de2e062b8cd450067cfd4ee241544ab09e"
+  },
+  {
+    "name": "bubble-wand",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/tool/bubble-wand/bubble-wand.png",
+    "hash": "08c51d0be6784db2e2c09880764d1f2ebdb661c8"
+  },
+  {
+    "name": "clippers",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/tool/clippers/clippers.png",
+    "hash": "a30625894613a54e68aa31be0576a661e9b255fe"
+  },
+  {
+    "name": "electromagnet",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/tool/electromagnet/electromagnet.png",
+    "hash": "051057855ca79a3d00ae9d686062a46ea56acd3d"
+  },
+  {
+    "name": "honey-dipper",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/tool/honey-dipper/honey-dipper.png",
+    "hash": "31ddb59be441db2d2f44196e5d0d87ccc9fc781e"
+  },
+  {
+    "name": "magnet",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/tool/magnet/magnet.png",
+    "hash": "084bdf21cf130464afea0ddb956316c8df26db4a"
+  },
+  {
+    "name": "porcelain-dipper",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/tool/porcelain-dipper/porcelain-dipper.png",
+    "hash": "ae2ae68fe0ebab9c01b61227248ba03a4c60da62"
+  },
+  {
+    "name": "pulsar",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/tool/pulsar/pulsar.png",
+    "hash": "56a93cdfb9536e916e8643f393b575cb65eb0a53"
+  },
+  {
+    "name": "rake",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/tool/rake/rake.png",
+    "hash": "8aea8423d7bf81172a3927a065850ad5fffc3a63"
+  },
+  {
+    "name": "scissors",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/tool/scissors/scissors.png",
+    "hash": "54c35746244116055a5712dc86476d06f571a2f5"
+  },
+  {
+    "name": "scooper",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/tool/scooper/scooper.png",
+    "hash": "0d78d9e3f8b8c546dd27883a379fe6f0821c3b22"
+  },
+  {
+    "name": "scythe",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/tool/scythe/scythe.png",
+    "hash": "3b4c5ed2b705b26ee3eb6eafdb7faaf401c25bba"
+  },
+  {
+    "name": "super-scooper",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/tool/super-scooper/super-scooper.png",
+    "hash": "0bd43e85952d08629fb79d46a00bb8b358cf751c"
+  },
+  {
+    "name": "vacuum",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/tool/vacuum/vacuum.png",
+    "hash": "d8a5adbd40f104bde185c8f4ab07d497ae181cc5"
+  },
+  {
+    "name": "cauldron_side",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/lawnmower/cauldron_side.png",
+    "hash": "28fb63b4bbe6915d8e3c6f44a64798b5e8e23299"
+  },
+  {
+    "name": "hardened_clay_stained_black",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/lawnmower/hardened_clay_stained_black.png",
+    "hash": "4fe759fb75022d387edec76b21cae7b64d2638e7"
+  },
+  {
+    "name": "iron_block",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/lawnmower/iron_block.png",
+    "hash": "29f51b0af547587b6483483a27d29d3bd7e64e4f"
+  },
+  {
+    "name": "lawnmower_overlay",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/lawnmower/lawnmower_overlay.png",
+    "hash": "049f6316c4172aee9fd3a5f272fe14d7bb7f2140"
+  },
+  {
+    "name": "red_concrete_powder",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/lawnmower/red_concrete_powder.png",
+    "hash": "ce138091aef7b0ad4e067baa8262829520c20abe"
+  },
+  {
+    "name": "stone",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/lawnmower/stone.png",
+    "hash": "c65a2b3a518002c6b193b00c954bb33cfc3f4289"
+  },
+  {
+    "name": "stone_slab_top",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/lawnmower/stone_slab_top.png",
+    "hash": "326d685841df8604dd3613525fa8f3a79f7da9e2"
+  },
+  {
+    "name": "spike",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/spike/spike.png",
+    "hash": "45afa6e132fc6215d3f0dc25a9bf2d53e9e337cf"
+  },
+  {
     "name": "baby_icon",
     "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/beeicon/baby_icon.png",
     "hash": "c86ad3b5b16f4f37c973c1aed1afd5d69b92a3c2"
@@ -420,8 +840,8 @@
     "hash": "937e4ba10d2dba11e2a6f54fbac8a96fac963f94"
   },
   {
-    "name": "blue_flower_fiield",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/field/blue_flower_fiield.png",
+    "name": "blueflower_fiield",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/field/blueflower_fiield.png",
     "hash": "36f22f979e57a17c4457d9a392577cf7e4134c2f"
   },
   {
@@ -716,33 +1136,28 @@
   },
   {
     "name": "army-ant",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/enemy/ant/army-ant.png",
-    "hash": "4543a024e1af8d7e5f85fd9cc896272dbb8689ae"
-  },
-  {
-    "name": "fire-ant",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/enemy/ant/fire-ant.png",
-    "hash": "4a2ebea7faf55177a386be80614919ccb4fc36d6"
-  },
-  {
-    "name": "flying-ant",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/enemy/ant/flying-ant.png",
-    "hash": "695825e1c04eecb61c33acde805c7a8641c4ddbd"
-  },
-  {
-    "name": "giant-ant",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/enemy/ant/giant-ant.png",
-    "hash": "4543a024e1af8d7e5f85fd9cc896272dbb8689ae"
-  },
-  {
-    "name": "regular-ant",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/enemy/ant/regular-ant.png",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/enemy/army-ant.png",
     "hash": "4543a024e1af8d7e5f85fd9cc896272dbb8689ae"
   },
   {
     "name": "cavebear",
     "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/enemy/cavebear.png",
     "hash": "3c148b51a2ac6d031c2d6aa18b78bb75b950780f"
+  },
+  {
+    "name": "fire-ant",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/enemy/fire-ant.png",
+    "hash": "4a2ebea7faf55177a386be80614919ccb4fc36d6"
+  },
+  {
+    "name": "flying-ant",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/enemy/flying-ant.png",
+    "hash": "695825e1c04eecb61c33acde805c7a8641c4ddbd"
+  },
+  {
+    "name": "giant-ant",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/enemy/giant-ant.png",
+    "hash": "4543a024e1af8d7e5f85fd9cc896272dbb8689ae"
   },
   {
     "name": "kingbeetle",
@@ -758,6 +1173,11 @@
     "name": "mantis",
     "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/enemy/mantis.png",
     "hash": "c1a893ea0056da21e0a8a63ae424f7a26c75a1c0"
+  },
+  {
+    "name": "regular-ant",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/enemy/regular-ant.png",
+    "hash": "4543a024e1af8d7e5f85fd9cc896272dbb8689ae"
   },
   {
     "name": "rhino_beetle",
@@ -790,8 +1210,13 @@
     "hash": "770398236a7a1ab2e226cae450b276eb90ba15da"
   },
   {
-    "name": "shopskin",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/other/shopskin.png",
+    "name": "guide-skin",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/other/guide-skin.png",
+    "hash": "8e278df305bec2591966bd07b1d5e9d059f0e5a3"
+  },
+  {
+    "name": "shop-skin",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/other/shop-skin.png",
     "hash": "20b58ba977df920a279657fef922096898cee859"
   },
   {
@@ -813,6 +1238,16 @@
     "name": "book_right",
     "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/gui/book_right.png",
     "hash": "e9e4885d2d2182fb934566fb316167808d5ab325"
+  },
+  {
+    "name": "shop",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/gui/shop.png",
+    "hash": "2fd9831d4923ce2ffbdc126a99175dfc1874bfca"
+  },
+  {
+    "name": "shop_sign",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/gui/shop_sign.png",
+    "hash": "930276dfd5072c6016de233a3db6fa9c091acacb"
   },
   {
     "name": "spinning_glow",
@@ -837,7 +1272,7 @@
   {
     "name": "sprinkler",
     "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/hotbar/sprinkler.png",
-    "hash": "28f4bb8d2eaf5326d6ce488325639682186cd650"
+    "hash": "ae92ec0efc91a367e19e25106d0a219c063710ec"
   },
   {
     "name": "worlds",
@@ -1058,40 +1493,5 @@
     "name": "stinger",
     "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/item/special/stinger.png",
     "hash": "fd41daa8d22f2e0e80dbbcb4ee98cee1bdb36c69"
-  },
-  {
-    "name": "cauldron_side",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/lawnmower/cauldron_side.png",
-    "hash": "28fb63b4bbe6915d8e3c6f44a64798b5e8e23299"
-  },
-  {
-    "name": "hardened_clay_stained_black",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/lawnmower/hardened_clay_stained_black.png",
-    "hash": "4fe759fb75022d387edec76b21cae7b64d2638e7"
-  },
-  {
-    "name": "iron_block",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/lawnmower/iron_block.png",
-    "hash": "29f51b0af547587b6483483a27d29d3bd7e64e4f"
-  },
-  {
-    "name": "lawnmower_overlay",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/lawnmower/lawnmower_overlay.png",
-    "hash": "049f6316c4172aee9fd3a5f272fe14d7bb7f2140"
-  },
-  {
-    "name": "stone",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/lawnmower/stone.png",
-    "hash": "c65a2b3a518002c6b193b00c954bb33cfc3f4289"
-  },
-  {
-    "name": "stone_slab_top",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/lawnmower/stone_slab_top.png",
-    "hash": "326d685841df8604dd3613525fa8f3a79f7da9e2"
-  },
-  {
-    "name": "lawnmower-arrow",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/world/lawnmower-arrow.png",
-    "hash": "428ebd85cfa5420a966f5aa2942ceae60d524bf2"
   }
 ]

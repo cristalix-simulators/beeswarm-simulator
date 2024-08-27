@@ -4,11 +4,15 @@ import dev.matswuuu.beeswarm.shop.single.AbstractSingleShop;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.SuperBuilder;
+import lombok.extern.jackson.Jacksonized;
 import org.bukkit.Location;
 
 import java.util.List;
 import java.util.Map;
 
+@Jacksonized
+@SuperBuilder
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class ItemSingleShop extends AbstractSingleShop {
@@ -19,15 +23,5 @@ public class ItemSingleShop extends AbstractSingleShop {
     Map<String, Integer> itemCost;
     int limit;
 
-    public ItemSingleShop(String name,  Location location, int beesRequired,
-                          String itemName, List<Integer> amounts, long honeyCost,
-                          Map<String, Integer> itemCost, int limit) {
-        super(name, location, beesRequired);
-        this.itemName = itemName;
-        this.amounts = amounts;
-        this.honeyCost = honeyCost;
-        this.itemCost = itemCost;
-        this.limit = limit;
-    }
 
 }

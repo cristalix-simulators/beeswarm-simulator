@@ -29,67 +29,51 @@ item:
           cooldown: 0.8
           pattern: SURROUND
         - name: super-scooper
-          price: 40000
-          shop: pro-shop
           patches: 5
           pollen: 4
           cooldown: 0.5
           pattern: LINE
         - name: pulsar
-          price: 125000
-          shop: pro-shop
-          patches: 29
           pollen: 2
           cooldown: 1
           pattern: SURROUND
         - name: electromagnet
-          price: 300000
-          shop: pro-shop
           patches: 9
           pollen: 4
           cooldown: 0.5
           pattern: SURROUND
         - name: scissors
-          price: 850000
-          shop: pro-shop
           patches: 1
           pollen: 60
           cooldown: 0.5
           pattern: LINE
         - name: honey-dipper
-          price: 1500000
-          shop: pro-shop
           patches: 49
           pollen: 2
           cooldown: 0.9
           pattern: SURROUND
         - name: bubble-wand
-          price: 3500000
-          shop: blue-shop
           patches: 16
           pollen: 6
           cooldown: 0.8
           pattern: BUBBLE
           color: BLUE
         - name: scythe
-          price: 3500000
-          shop: red-shop
           patches: 8
           pollen: 7
           cooldown: 0.47
           pattern: LINE
           color: RED
         - name: porcelain-dipper
-          price: 150000000
-          shop: top-shop
           patches: 49
           pollen: 3
           cooldown: 0.7
           pattern: SURROUND
           color: WHITE
+        # not done yet
         - name: petal-wand
           price: 1500000000
-          shop: petal-shop
+          shop: petal-shop.png
           patches: 49
           pollen: 6
           cooldown: 0.7

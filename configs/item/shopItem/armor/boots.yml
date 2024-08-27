@@ -12,32 +12,19 @@ item:
               DEFENSE: 0.1
           - name: hiking-boots
             part: BOOTS
-            shop: pro-shop
-            price: 2200000
             capacity: 0
             buffs:
               POLLEN: 0.02
               DEFENSE: 0.1
-            shopCost:
-              blueberry: 50
-              strawberry: 50
           - name: beekeepers-boots
             part: BOOTS
-            shop: top-shop
-            price: 15000000
             capacity: 0
             buffs:
               POLLEN: 0.05
               DEFENSE: 0.2
               BEE_POLLEN: 0.2
-            shopCost:
-              oil: 5
-              red-extract: 3
-              blue-extract: 3
           - name: gummy-boots
             part: BOOTS
-            shop: gummy-shop
-            price: 100000000000
             capacity: 0
             buffs:
               GOO: 0.25
@@ -45,8 +32,3 @@ item:
               CONVERT_RATE: 2
               BEE_ATTACK: 0.1
               DEFENSE: 0.3
-            shopCost:
-              glue: 500
-              glitter: 250
-              red-extract: 250
-              blue-extract: 250

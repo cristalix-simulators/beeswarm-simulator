@@ -11,33 +11,22 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.core.ResolvableType;
 import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 
 import java.util.Map;
 import java.util.Set;
 
-@Component
+@Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
-@SuppressWarnings({"unchecked", "rawtypes"})
+@RequiredArgsConstructor(onConstructor_ = {@Autowired, @Lazy})
 public class ShopService {
 
     Map<String, AbstractShop> shops;
-    Set<ShopManager> shopManagers;
 
-    @PostConstruct
-    public void init() {
-        for (var manager : shopManagers) {
-            var shopClass = ResolvableType.forInstance(manager)
-                    .getGeneric(0)
-                    .toClass();
-
-            for (var shop : shops.values())
-                if (shop.getClass().equals(shopClass)) manager.setupShop(shop);
-        }
-    }
-
+    @SuppressWarnings("unchecked")
     public <T extends AbstractShop> T getShop(String shopName, Class<T> shopClass) {
         return (T) shops.get(shopName);
     }

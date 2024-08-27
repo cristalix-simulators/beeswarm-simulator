@@ -11,7 +11,6 @@ import dev.matswuuu.beeswarm.bytebuf.handlers.hud.PassiveAbilityReader;
 import dev.matswuuu.beeswarm.bytebuf.handlers.inventory.InventoryItemReader;
 import dev.matswuuu.beeswarm.bytebuf.handlers.screen.*;
 import dev.matswuuu.beeswarm.bytebuf.handlers.entity.slot.HiveSlotReader;
-import dev.matswuuu.beeswarm.bytebuf.handlers.screen.shop.FullShopItemElementReader;
 import dev.matswuuu.beeswarm.bytebuf.handlers.screen.shop.LargeShopReader;
 import dev.matswuuu.beeswarm.entity.EntityManager;
 import dev.matswuuu.beeswarm.entity.ServerSideEntityManager;
@@ -78,32 +77,6 @@ public class BeeSwarmMod extends AbstractSprukkitMod {
         super.asyncOnLoad();
         registerBinds();
         postRegister();
-
-        val renderEngine = Enginex.getClientApi().renderEngine();
-        val minecraft = Enginex.getMinecraft();
-        try {
-            val image = ImageIO.read(FileUtil.load("", Paths.get("cache/sprukkit/textures/"), "shop"));
-            val texture = renderEngine.newImageTexture(image, false, false);
-            minecraft.execute(() ->
-                    renderEngine.loadTexture(ResourceLocation.of("shop"), texture));
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-
-        try {
-            val image = ImageIO.read(FileUtil.load("", Paths.get("cache/sprukkit/textures/"), "shop_sign"));
-            val texture = renderEngine.newImageTexture(image, false, false);
-            minecraft.execute(() ->
-                    renderEngine.loadTexture(ResourceLocation.of("shop_sign"), texture));
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-
-//        Enginex.registerEvent(ChatSend.class, event -> new Screen().open());
-
-//        Enginex.registerEvent(ChatSend.class, event -> {
-//            new AmuletConfirmationScreen().open();
-//        });
     }
 
     @Override
@@ -185,7 +158,6 @@ public class BeeSwarmMod extends AbstractSprukkitMod {
     private void postRegister() {
         managerInjector.get(ByteBufHandlerService.class).registerHandlers(
                 new BeeSlotScreenReader(managerInjector.get(HiveSlotScreenManager.class)),
-                new FullShopItemElementReader(managerInjector.get(LargeShopScreenManager.class)),
 
                 new AreaMobReader(managerInjector.get(WorldManager.class)),
                 new EventMobReader(managerInjector.get(WorldManager.class)),

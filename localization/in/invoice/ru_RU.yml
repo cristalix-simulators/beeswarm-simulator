@@ -1,0 +1,32 @@
+beeswarm:
+  donate:
+    screen:
+      name: "Донат-магазин"
+    confirmation: "Вы уверены, что хотите купить это?"
+  invoice:
+    purchased: "Куплено"
+    group:
+      booster: "Бустеры"
+      item: "Предметы"
+      honey: "Мeд"
+      subscription: "Подписки"
+      bee: "Пчелы"
+    booster:
+      whiteglobalboost: "Глобальный буст белой пыльцы на 1 час"
+      redglobalboost: "Глобальный буст красной пыльцы на 1 час"
+      blueglobalboost: "Глобальный буст синей пыльцы на 1 час"
+      whitelocalboost: "Локальный буст белой пыльцы на 1 час"
+      redlocalboost: "Локальный буст красной пыльцы на 1 час"
+      bluelocalboost: "Локальный буст синей пыльцы на 1 час"
+    bear:
+      description: "Яйцо медвежьей пчелы"
+    honeyspeed:
+      localizedName: "Двойная конвертация"
+      description: "Ускоряет конвертацию в 2 раза"
+    doublepollen:
+      localizedName: "Двойная пыльца"
+      description: "Удваивает всю собираемую пыльцу"
+    honey:
+      description: "Игровая валюта %s"
+    tooltip:
+      active-until-end: "§cДействует до конца сезона"

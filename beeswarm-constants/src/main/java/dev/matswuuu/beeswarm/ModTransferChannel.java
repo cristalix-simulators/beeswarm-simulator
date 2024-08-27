@@ -11,7 +11,8 @@ public class ModTransferChannel {
     public final String LARGE_SHOP_OPEN_PREVIEW = "bss:lshop-open-prev";
     public final String LARGE_SHOP_REQUEST_FULL = "bss:lshop-req-full";
     public final String LARGE_SHOP_OPEN_FULL = "bss:lshop-open-full";
-    public final String LARGE_SHOP_UPDATE_ITEM = "bss:lshop-upd-item";
+    public final String LARGE_SHOP_REQUEST_UPDATE_ITEM = "bss:lshop-req-upd";
+    public final String LARGE_SHOP_UPDATE_ITEM = "bss:lshop-upd";
 
     public final String REMOVE_ENTITY = "bss:remove-entity";
 

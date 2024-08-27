@@ -43,7 +43,8 @@ public class ItemManager implements Manager {
     }
 
     private void removeItem(String itemName) {
-        new RemoveItemEvent(itemMap.remove(itemName)).call();
+        val item = itemMap.remove(itemName);
+        if (item != null) new RemoveItemEvent(item).call();
     }
 
     private void updateItem(AdvancedByteBuf data) {

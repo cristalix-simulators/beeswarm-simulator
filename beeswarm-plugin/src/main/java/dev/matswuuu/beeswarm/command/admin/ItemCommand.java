@@ -67,7 +67,7 @@ public class ItemCommand {
     @SubCommand(
             parent = ItemCommand.class,
             value = @Command(
-                    aliases = "additem",
+                    aliases = "add",
                     permissions = "beeswarm.admin"
             ) 
     )

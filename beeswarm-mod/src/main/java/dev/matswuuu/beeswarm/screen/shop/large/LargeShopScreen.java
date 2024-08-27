@@ -77,14 +77,13 @@ public class LargeShopScreen extends GuiScreen {
             });
         }
 
-
         mainLayout.registerEvent(PreTransformEvent.class, event -> {
             var layoutOffsetX = mainLayout.getOffset().getX();
             for (val child : mainLayout.getChilds()) {
                 if (Animation.hasAnimation(child, "play") ||
                         (selected && child == currentElement)) continue;
                 val offsetX = Math.abs(child.getOffset().getX() + layoutOffsetX);
-                val progress = Math.max(1 - (offsetX / 843D), 0);
+                val progress = Math.max(1 - (offsetX / 1450D), 0);
                 child.setScale(0.25 + 0.75 * progress).setAlpha(progress * elementsAlpha);
             }
         });
@@ -96,6 +95,7 @@ public class LargeShopScreen extends GuiScreen {
         scroll(elements.get(0));
 
         val backgroundImage = new Image("shop")
+                .setId("background-image")
                 .setSize(new V3(1920, 1080))
                 .setOriginAndAlign(Relative.CENTER)
                 .addChild(mainLayout);
@@ -125,21 +125,11 @@ public class LargeShopScreen extends GuiScreen {
         selected = select;
         if (selected) {
             if (currentElement.isFullLoaded())
-                new OpenFullItemEvent(currentElement).call();
+                new OpenFullItemEvent(shop, currentElement).call();
             else ModTransferManager.get().send(
                     ModTransferChannel.LARGE_SHOP_REQUEST_FULL, shop.getName(), currentElement.getName());
-
-            Animation.play(currentElement, "play", 0.2, (__, progress) -> {
-                progress = 1 - progress;
-                currentElement.setAlpha(progress);
-                elementsAlpha = progress;
-            });
         } else {
-            currentElement.closeFull();
-            Animation.play(currentElement, "play", 0.2, (__, progress) -> {
-                currentElement.setAlpha(progress);
-                elementsAlpha = progress;
-            });
+            closeFull(currentElement.getFullShopItemElement());
         }
 
         mainLayout.rescale();
@@ -169,19 +159,34 @@ public class LargeShopScreen extends GuiScreen {
         }
     }
 
-    @Override
-    public void open() {
-        super.open();
-        if (!Animation.hasAnimation(this, "open-close")) {
-            Animation.play(mainLayout, "open-close", 0.2, (element, progress) -> mainLayout.setAlpha(progress));
-        }
+    public void openFull(FullShopItemElement item) {
+        getElementById("background-image").addChild(item);
+        Animation.play(item, "appear-hide", 0.2, (__, progress) -> item.setScale(progress));
+
+        Animation.play(currentElement, "play", 0.2, (__, progress) -> {
+            progress = 1 - progress;
+            currentElement.setAlpha(progress);
+            elementsAlpha = progress;
+        });
+    }
+
+    private void closeFull(FullShopItemElement item) {
+        Animation.play(item, "appear-hide", 0.2, (__, progress) ->
+                item.setScale(1 - progress)
+        ).onComplete(__ -> getElementById("background-image").removeChild(item));
+
+        Animation.play(currentElement, "play", 0.2, (__, progress) -> {
+            currentElement.setAlpha(progress);
+            elementsAlpha = progress;
+        });
     }
 
     @Override
     public void close() {
         if (!Animation.hasAnimation(this, "open-close")) {
-            Animation.play(this, "open-close", 0.2, (element, progress) -> setAlpha(1 - progress))
-                    .onComplete(element -> super.close());
+            Animation.play(this, "open-close", 0.2, (element, progress) ->
+                    setAlpha(1 - progress)
+            ).onComplete(element -> super.close());
         }
     }
 

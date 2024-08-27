@@ -1,0 +1,36 @@
+beeswarm:
+  field:
+    sunflower:
+      localizedname: "Подсолнечное"
+    dandelion:
+      localizedname: "Одуванчиковое"
+    mushroom:
+      localizedname: "Грибное"
+    blueflower:
+      localizedname: "Сине-цветочное"
+    clover:
+      localizedname: "Клеверное"
+    strawberry:
+      localizedname: "Клубничное"
+    spider:
+      localizedname: "Пауковое"
+    bamboo:
+      localizedname: "Бамбуковое"
+    pineapple:
+      localizedname: "Ананасовое"
+    stump:
+      localizedname: "Пеньковое"
+    cactus:
+      localizedname: "Кактусовое"
+    pumpkin:
+      localizedname: "Тыквенное"
+    pinetree:
+      localizedname: "Еловое"
+    rose:
+      localizedname: "Красно-цветочное"
+    mountain:
+      localizedname: "Горное"
+    pepper:
+      localizedname: "Перцовое"
+    ant:
+      localizedname: "Муравьиное"

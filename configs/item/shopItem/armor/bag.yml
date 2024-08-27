@@ -20,37 +20,27 @@ item:
               CONVERT_RATE: 0.3
           - name: mega-jug
             part: BAG
-            shop: pro-shop
-            price: 50000
             capacity: 25000
             buffs:
               CONVERT_RATE: 0.4
           - name: compressor
             part: BAG
-            shop: pro-shop
-            price: 160000
             capacity: 50000
             buffs:
               CONVERT_RATE: 0.55
           - name: elite-barrel
             part: BAG
-            shop: pro-shop
-            price: 650000
             capacity: 125000
             buffs:
               CONVERT_RATE: 0.7
           - name: port-o-hive
             part: BAG
-            shop: pro-shop
-            price: 1250000
             capacity: 250000
             buffs:
               CONVERT_RATE: 1
               INSTANT_CONVERSION: 0.05
           - name: porcelain-port-o-hive
             part: BAG
-            shop: top-shop
-            price: 250000000
             capacity: 500000
             buffs:
               CONVERT_RATE: 2.5
@@ -60,8 +50,6 @@ item:
               BLUE_POLLEN: 0.1
           - name: red-port-o-hive
             part: BAG
-            shop: red-shop
-            price: 12500000
             capacity: 375000
             buffs:
               CONVERT_RATE: 1.5
@@ -69,8 +57,6 @@ item:
               RED_POLLEN: 0.1
           - name: blue-port-o-hive
             part: BAG
-            shop: blue-shop
-            price: 12500000
             capacity: 375000
             buffs:
               CONVERT_RATE: 1.5

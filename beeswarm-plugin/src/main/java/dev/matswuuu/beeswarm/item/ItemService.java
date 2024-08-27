@@ -24,6 +24,11 @@ public class ItemService {
         return itemsJson.get(itemName).getKey();
     }
 
+    @SuppressWarnings("unchecked")
+    public Class<? extends AbstractItem> getItemClass(String itemName) {
+        return (Class<? extends AbstractItem>) itemsJson.get(itemName).getValue();
+    }
+
     @SneakyThrows
     public AbstractItem deserializeItem(String itemName) {
         var entry = itemsJson.get(itemName);

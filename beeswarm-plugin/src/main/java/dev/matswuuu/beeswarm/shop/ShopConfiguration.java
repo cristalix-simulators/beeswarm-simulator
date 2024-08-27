@@ -17,11 +17,8 @@ public class ShopConfiguration {
     public Map<String, AbstractShop> shops(PropertiesReader propertiesReader,
                                            ObjectMapper objectMapper) {
         var shops = new HashMap<String, AbstractShop>();
-        // todo: getJsonArray, getJsonObject
-        var array = propertiesReader.getJsonElement("shop", "list")
-                .getAsJsonArray();
 
-        for (var json : array) {
+        for (var json : propertiesReader.getJsonArray("shop", "list")) {
             var jsonObject = json.getAsJsonObject();
             var shopClass = Class.forName(jsonObject.get("class").getAsString());
             var shop = (AbstractShop) objectMapper.readValue(

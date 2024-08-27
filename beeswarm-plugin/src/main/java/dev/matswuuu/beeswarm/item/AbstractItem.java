@@ -27,8 +27,7 @@ public abstract class AbstractItem {
     String localizedName;
     String inventoryLocalizedName;
     String description;
-    @Builder.Default
-    List<String> characteristics = List.of();
+    List<String> characteristics;
 
     long amount;
 
@@ -37,9 +36,8 @@ public abstract class AbstractItem {
         this.localizedName = builder.localizedName;
         this.inventoryLocalizedName = builder.inventoryLocalizedName;
         this.description = builder.description;
-
-        if (builder.characteristics$set) characteristics = builder.characteristics$value;
-        else characteristics = $default$characteristics();
+        this.characteristics = builder.characteristics == null ?
+                List.of() : builder.characteristics;
     }
 
     public static abstract class AbstractItemBuilder<C extends AbstractItem, B extends AbstractItemBuilder<C, B>> {

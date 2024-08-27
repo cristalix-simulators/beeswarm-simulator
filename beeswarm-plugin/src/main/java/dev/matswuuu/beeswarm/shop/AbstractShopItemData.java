@@ -15,7 +15,7 @@ public abstract class AbstractShopItemData {
     String itemName;
     long honeyPrice; // per 1 item
     @Builder.Default
-    Map<String, Integer> itemPrice = Map.of(); // per 1 item
+    Map<String, Long> itemPrice = Map.of(); // per 1 item
     @Builder.Default
     int limit = 1;
 

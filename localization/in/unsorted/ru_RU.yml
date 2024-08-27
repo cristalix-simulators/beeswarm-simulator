@@ -1,0 +1,76 @@
+beeswarm:
+  screen:
+    badge:
+      description: "Открыть меню с достижениями"
+  command:
+    cooldown: "§cПерезарядка..."
+    notenoughbees: "§cНедостаточно пчел."
+  success: "§aУспешно!"
+  util:
+    bold: "§l%a"
+    italic: "§o%a"
+    underline: "§n%a"
+    amount: " §c%d\n"
+    amount2: "%a §c%d\n"
+    error: "§cОшибка"
+    back: "Назад"
+    confirm: "Подтвердить"
+    deny: "Отменить"
+    amountscreen: "Количество §c(%s)"
+    yes: "Да"
+    no: "Нет"
+    data:
+      notloaded: "§cНе удалось получить Ваши данные, попробуйте зайти через пару минут."
+  shop:
+    equip: "Экипироовать"
+    buy: "Купить"
+    playerquipeditem: "§aВы экипировали предмет"
+    notenoughhoney: "§cНедостаточно мeда"
+    limit: "§cВы уже купили максимум предметов!"
+    item-has-no-buffs: "Этот предмет не имеет усилений."
+    required-items-for-purchase: "§7Предметы для покупки"
+  field:
+    notification: "§cВы должны находиться на поле!"
+    notification1: "§cВы не можете применить это здесь!"
+    backpackisfull: "§cРюкзак полный!"
+  sprinkler:
+    nosprinkler: "§cУ Вас нет разбрызгивателя"
+    tooclose: "§cСлишком близко!"
+  boostitem:
+    parallelusage: "§cВы не можете применить данные предметы одновременно!"
+  amulet:
+    playerquipedamulet: "§aВы экипировали новый амулет!"
+    keepold: "Оставить старый"
+    equipnew: "Экипировать новый"
+  hive:
+    stopconvert: "§cКонвертация прекращена."
+  inventory:
+    name: "Инвентарь"
+    empty: "Инвентарь пуст"
+    notificationtoggle: "Скрыть уведомления"
+    use: "\uE3FE использовать предмет"
+    use2: "Вы уверены, что хотите использовать предмет?"
+    autouse: "\uE3FF переключить автоматическое применение"
+  hud:
+    hideplayers: "Скрыть игроков"
+    showplayers: "Показать игроков"
+    donate: "Донат меню"
+    beeglossary: "Глоссарий пчeл"
+    beeabilityglossary: "Глоссарий способностей пчeл"
+  players:
+    shown: "§ai§r Игроки показаны"
+    hidden: "§ci§r Игроки скрыты"
+  boost:
+    local: "Локальный"
+    thx-player: "§aВы поблагодарили игрока %s и получили §6§l%s §aмeда!"
+    thx-players: "§aВы поблагодарили игроков %s и получили §6§l%s §aмeда!"
+    thx1: "§aВас поблагодарил игрок %s, и Вы получили §6§l%s §aмeда!"
+  board:
+    player: "Игрок"
+    honey:
+      title: "Топ по мeду"
+      column2: "Мeд"
+  bond: "Опыт пчелы §a+%s"
+  buff: "%a§a+%s\\%"
+  buff-inactive: "%a§7+%s\\%"
+  field-pollen: "Пыльца на поле %a+%s\\%"

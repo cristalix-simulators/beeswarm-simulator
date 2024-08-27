@@ -1,9 +1,13 @@
 package dev.matswuuu.beeswarm.screen.shop.large;
 
+import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.event.screen.shop.BuyItemEvent;
 import dev.matswuuu.beeswarm.utils.Utils;
+import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
+import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.animation.EasingFunc;
 import ru.cristalix.enginex.element.*;
@@ -25,8 +29,11 @@ public class FullShopItemElement extends CarvedRectangle {
     String localizedName;
     List<String> characteristics;
     long honeyPrice;
-    Map<String, Integer> itemPrice;
+    Map<String, Long> itemPrice;
 
+    @Setter
+    @NonFinal
+    boolean limitReached;
     @NonFinal
     boolean canPurchase;
     @NonFinal
@@ -37,7 +44,8 @@ public class FullShopItemElement extends CarvedRectangle {
             String localizedName,
             List<String> characteristics,
             long honeyPrice,
-            Map<String, Integer> itemPrice,
+            Map<String, Long> itemPrice,
+            boolean limitReached,
             boolean canPurchase,
             boolean canEquip
     ) {
@@ -46,6 +54,7 @@ public class FullShopItemElement extends CarvedRectangle {
         this.characteristics = characteristics;
         this.honeyPrice = honeyPrice;
         this.itemPrice = itemPrice;
+        this.limitReached = limitReached;
         this.canPurchase = canPurchase;
         this.canEquip = canEquip;
 
@@ -66,10 +75,11 @@ public class FullShopItemElement extends CarvedRectangle {
 
         var rightY = 0D; // characteristics y + item layout y
         if (characteristics.isEmpty()) {
-            val noBuffsText = new Text("beeswarm.shop.item-has-no-buffs")
-                    .setAutoSkip(150)
+            val noBuffsText = new Text("§7Предмет не имеет усиливающих эффектов")
+                    .setAutoSkip(250)
                     .setScale(1.24)
-                    .setOriginAndAlign(Relative.CENTER);
+                    .setPos(new V3(24, nameCarvedY + 24))
+                    .setOriginAndAlign(Relative.TOP_LEFT);
             descriptionContainer.addChild(noBuffsText);
         } else {
             val characteristicsText = new Text(characteristics.toArray(new String[0]))
@@ -99,19 +109,30 @@ public class FullShopItemElement extends CarvedRectangle {
             }
         }
 
+        if (itemPrice.isEmpty()) {
+            val noItemsText = new Text("§7Предмет не требует ингредиентов для покупки")
+                    .setAutoSkip(250)
+                    .setScale(1.24)
+                    .setPos(new V3(24, -24))
+                    .setOriginAndAlign(Relative.BOTTOM_LEFT);
+            descriptionContainer.addChild(noItemsText);
+        }
+
         // item (left side)
         val itemImage = new Image(name)
                 .setSize(new V3(114, 114))
+                .setPos(new V3(0, -14))
                 .setOriginAndAlign(Relative.CENTER);
 
         val button = new Button(ButtonColor.GREEN)
                 .setId("equip-buy-button")
-                .setSize(new V3(166, 38))
                 .setPos(new V3(0, -14))
                 .setOriginAndAlign(Relative.BOTTOM)
                 .setActive(canEquip || canPurchase);
+        button.getText().setAutoSkip(138);
         button.registerEvent(MouseLeftReleaseEvent.class, event -> {
-
+            new BuyItemEvent(name).call();
+            Enginex.getCurrentScreen().close();
         });
 
         val outlinedMask = new Mask()
@@ -135,7 +156,6 @@ public class FullShopItemElement extends CarvedRectangle {
         setColor(Palette.GREY_DARK.alpha(0.62));
         setOriginAndAlign(Relative.CENTER);
         addChild(nameCarved, mask, descriptionContainer);
-        setEnabled(false);
     }
 
     private Container signElement() {
@@ -145,7 +165,7 @@ public class FullShopItemElement extends CarvedRectangle {
                 .setOriginAndAlign(new V3(0.5, 0.74));
 
         val sign = new Image("shop_sign")
-                .setSize(new V3(138, 160))
+                .setSize(new V3(152, 176))
                 .setOriginAndAlign(Relative.TOP)
                 .addChild(priceText);
         val signContainer = new Container()
@@ -168,7 +188,7 @@ public class FullShopItemElement extends CarvedRectangle {
         return signContainer;
     }
 
-    private CarvedRectangle createItemElement(String itemName, int amount) {
+    private CarvedRectangle createItemElement(String itemName, long amount) {
         val amountText = new Text(String.valueOf(amount))
                 .setPos(new V3(-4, -4))
                 .setOriginAndAlign(Relative.BOTTOM_RIGHT);
@@ -184,29 +204,44 @@ public class FullShopItemElement extends CarvedRectangle {
                 .addChild(image, amountText);
     }
 
+    private void updateButton() {
+        String text;
+        if (canEquip) text = "beeswarm.shop.equip";
+        else if (limitReached) text = "Максмиум куплено";
+        else text = "beeswarm.shop.buy";
+
+        boolean active;
+        if (limitReached && canEquip) active = true;
+        else if (limitReached) active = false;
+        else active = canPurchase;
+
+        val button = getElementById("equip-buy-button", Button.class);
+        button.setText(text)
+                .setSize(new V3(166, 38 + button.getText().getLines().length * 12 - 12))
+                .setActive(active);
+    }
+
     public void setCanPurchase(boolean state, Set<String> missingItems,
                                boolean isEnoughHoney) {
         this.canPurchase = state;
 
         for (var itemName : itemPrice.keySet()) {
-            val outlineColor = missingItems.contains(itemName) ? Palette.RED : Palette.GREY;
-            getElementById(itemName + "-carved").setColor(outlineColor.alpha(0.62));
+            val outlineColor = missingItems.contains(itemName) ? Palette.RED_LIGHT : Palette.GREY;
+            getElementById(itemName + "-carved", CarvedRectangle.class)
+                    .setOutlineColor(outlineColor.alpha(0.62));
         }
 
-        getElementById("price-text")
-                .setColor(isEnoughHoney ? Palette.WHITE : Palette.RED_LIGHT);
+        val text = isEnoughHoney ?
+                Utils.formatNumber(honeyPrice) + " \uE32C" :
+                "§c" + Utils.formatNumber(honeyPrice) + " §r\uE32C";
+        getElementById("price-text", Text.class).setValue(text);
+        updateButton();
     }
 
     public void setCanEquip(boolean state) {
+        System.out.println(state);;
         this.canEquip = state;
-        getElementById("equip-buy-button", Button.class)
-                .setText(state ? "beeswarm.shop.equip" : "beeswarm.shop.buy")
-                .setActive(canPurchase || state);
-    }
-
-    public void open() {
-        setEnabled(true);
-        Animation.play(this, "appear-hide", 0.2, (__, progress) -> setScale(progress));
+        updateButton();
     }
 
 }

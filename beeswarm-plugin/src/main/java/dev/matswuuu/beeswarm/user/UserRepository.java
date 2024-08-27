@@ -67,6 +67,11 @@ public class UserRepository {
             changeItemAmount(user, itemService.getItem(user, e.getKey()), e.getValue());
     }
 
+    public void changeItemAmount(User user, Map<String, Long> items, int multiplier) {
+        for (var e : items.entrySet())
+            changeItemAmount(user, itemService.getItem(user, e.getKey()), e.getValue() * multiplier);
+    }
+
     public void changeHoneyAmount(User user, double amount) {
         user.setHoney(user.getHoney() + amount);
     }

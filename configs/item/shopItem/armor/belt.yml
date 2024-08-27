@@ -12,39 +12,21 @@ item:
               CONVERT_RATE: 0.05
           - name: belt-bag
             part: BELT
-            shop: pro-shop
-            price: 440000
             capacity: 25000
             buffs:
               LOOT_LUCK: 0.5
               CONVERT_RATE: 0.1
-            shopCost:
-              sunflower-seed: 50
-              pineapple: 50
-              stinger: 3
           - name: mondo-belt-bag
             part: BELT
-            shop: top-shop
-            price: 12400000
             capacity: 100000
             buffs:
               LOOT_LUCK: 0.75
               CONVERT_RATE: 0.2
-            shopCost:
-              sunflower-seed: 150
-              pineapple: 150
-              stinger: 10
           - name: honey-combelt
             part: BELT
-            shop: badge-shop
-            price: 75000000
             capacity: 150000
             buffs:
               LOOT_LUCK: 1
               CAPACITY_MULTIPLIER: 0.25
               CONVERT_RATE: 0.3
               BOMB_POLLEN: 0.1
-            shopCost:
-              oil: 25
-              enzyme: 50
-              glue: 50

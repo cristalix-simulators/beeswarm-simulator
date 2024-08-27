@@ -1,7 +1,7 @@
 shop:
   single:
     item:
-      - name: jelly-shop
+      - name: jelly-shop.png
         item: royal-jelly
         amounts:
           - 1
@@ -12,7 +12,7 @@ shop:
           - 100000
         honeyCost: 1000000
         limit: -1
-      - name: treat-shop
+      - name: treat-shop.png
         item: treat
         amounts:
           - 1
@@ -49,7 +49,7 @@ shop:
         itemCost:
           ticket: 20
         limit: -1
-      - name: stinger-shop
+      - name: stinger-shop.png
         item: stinger
         amounts:
           - 1
@@ -58,7 +58,7 @@ shop:
         itemCost:
           ticket: 10
         limit: -1
-      - name: ant-pass-shop
+      - name: ant-pass-shop.png
         item: ant-pass
         amounts:
           - 1
@@ -67,7 +67,7 @@ shop:
         limit: -1
     other:
       basic-egg-shop:
-        name: basic-egg-shop
+        name: basic-egg-shop.png
         item: basic-egg
         prices:
           - 1000
@@ -93,7 +93,7 @@ shop:
           - 6978337
           - 10000000
       hive-slot-shop:
-        name: hive-slot-shop
+        name: hive-slot-shop.png
         localizedName: beeswarm.singleshop.hiveslot.name
         prices:
           - 3000000
