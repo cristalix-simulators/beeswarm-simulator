@@ -2,14 +2,12 @@ package dev.matswuuu.beeswarm.utils;
 
 import dev.matswuuu.sprukkit.library.util.PlayerUtil;
 import lombok.experimental.UtilityClass;
-import net.minecraft.server.v1_12_R1.BlockPosition;
 import net.minecraft.server.v1_12_R1.MCUtil;
 import net.minecraft.server.v1_12_R1.PacketPlayOutBlockChange;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.block.Block;
-import org.bukkit.craftbukkit.v1_12_R1.block.CraftBlock;
 import org.bukkit.entity.Player;
 
 import java.util.Collection;

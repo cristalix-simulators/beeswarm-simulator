@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.shop;
 
 import lombok.AccessLevel;
-import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.SuperBuilder;

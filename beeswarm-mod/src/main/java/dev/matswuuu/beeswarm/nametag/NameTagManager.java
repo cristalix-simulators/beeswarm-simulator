@@ -1,13 +1,10 @@
 package dev.matswuuu.beeswarm.nametag;
 
-import dev.matswuuu.beeswarm.entity.EntityManager;
 import dev.matswuuu.beeswarm.event.world.WorldChangeEvent;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
-import dev.xdark.clientapi.event.entity.EntityDespawn;
 import dev.xdark.clientapi.event.render.NameTemplateRender;
 import lombok.AccessLevel;
-import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import lombok.var;

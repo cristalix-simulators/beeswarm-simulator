@@ -3,7 +3,6 @@ package dev.matswuuu.beeswarm.item.shopitem.sprinkler;
 import dev.matswuuu.beeswarm.badge.data.BadgeType;
 import dev.matswuuu.beeswarm.field.FlowerBlock;
 import dev.matswuuu.beeswarm.item.shopitem.AbstractShopItem;
-import dev.matswuuu.beeswarm.item.shopitem.tool.Tool;
 import dev.matswuuu.beeswarm.user.data.Equipment;
 import lombok.AccessLevel;
 import lombok.Getter;

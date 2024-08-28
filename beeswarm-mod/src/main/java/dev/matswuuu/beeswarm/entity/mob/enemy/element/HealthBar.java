@@ -2,8 +2,6 @@ package dev.matswuuu.beeswarm.entity.mob.enemy.element;
 
 import dev.matswuuu.beeswarm.entity.mob.enemy.EnemyMob;
 import dev.matswuuu.beeswarm.utils.Utils;
-import dev.xdark.clientapi.entity.Entity;
-import dev.xdark.clientapi.entity.EntityLivingBase;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;

@@ -1,8 +1,6 @@
 package dev.matswuuu.beeswarm.mob.enemy.area;
 
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import dev.matswuuu.beeswarm.mob.enemy.EnemyMob;
-import dev.matswuuu.beeswarm.mob.enemy.deserializer.BoundingBoxDeserializer;
 import dev.matswuuu.sprukkit.library.util.boundingbox.BoundingBox;
 import lombok.AccessLevel;
 import lombok.Getter;

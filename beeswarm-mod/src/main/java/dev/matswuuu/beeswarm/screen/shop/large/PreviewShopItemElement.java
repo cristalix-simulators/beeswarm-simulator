@@ -1,11 +1,8 @@
 package dev.matswuuu.beeswarm.screen.shop.large;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
-import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
-import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.element.CarvedRectangle;
 import ru.cristalix.enginex.element.Image;
 import ru.cristalix.enginex.element.Text;
@@ -13,7 +10,6 @@ import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 
-@Builder
 @Setter
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -21,19 +17,13 @@ public class PreviewShopItemElement extends CarvedRectangle {
 
     String name;
     String localizedName;
-    long honeyPrice;
 
     @NonFinal
     FullShopItemElement fullShopItemElement;
 
-    public PreviewShopItemElement(String name,
-                                  String localizedName,
-                                  long honeyPrice,
-                                  FullShopItemElement fullShopItemElement
-    ) {
+    public PreviewShopItemElement(String name, String localizedName) {
         this.name = name;
         this.localizedName = localizedName;
-        this.honeyPrice = honeyPrice;
 
         val nameText = new Text(localizedName)
                 .setScale(1.24)

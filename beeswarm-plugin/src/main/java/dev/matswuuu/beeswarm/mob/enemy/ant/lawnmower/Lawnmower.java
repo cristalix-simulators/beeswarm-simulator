@@ -1,8 +1,6 @@
 package dev.matswuuu.beeswarm.mob.enemy.ant.lawnmower;
 
 import dev.matswuuu.beeswarm.mob.AbstractMob;
-import dev.matswuuu.beeswarm.mob.enemy.EnemyMob;
-import dev.matswuuu.beeswarm.mob.enemy.EntityEnemyMob;
 import dev.matswuuu.beeswarm.mob.enemy.ant.CollidableAnt;
 import dev.matswuuu.beeswarm.utils.Utils;
 import lombok.AccessLevel;
@@ -12,7 +10,6 @@ import lombok.experimental.SuperBuilder;
 import lombok.extern.jackson.Jacksonized;
 import net.minecraft.server.v1_12_R1.*;
 import org.bukkit.Location;
-import org.bukkit.entity.EntityType;
 import org.bukkit.inventory.ItemStack;
 
 @Jacksonized

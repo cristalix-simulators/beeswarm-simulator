@@ -1,16 +1,8 @@
 package dev.matswuuu.beeswarm.mob.enemy.ant.lawnmower;
 
-import dev.matswuuu.beeswarm.mob.enemy.EntityEnemyMob;
-import dev.matswuuu.beeswarm.mob.enemy.PathfinderGoalRandomMovement;
 import dev.matswuuu.sprukkit.library.util.WorldUtil;
-import lombok.AccessLevel;
-import lombok.Getter;
-import lombok.experimental.FieldDefaults;
 import net.minecraft.server.v1_12_R1.*;
 import org.bukkit.Location;
-import org.bukkit.Material;
-import org.bukkit.craftbukkit.v1_12_R1.inventory.CraftItemStack;
-import org.bukkit.inventory.ItemStack;
 
 public class LawnmowerEntity extends EntityMonster {
 

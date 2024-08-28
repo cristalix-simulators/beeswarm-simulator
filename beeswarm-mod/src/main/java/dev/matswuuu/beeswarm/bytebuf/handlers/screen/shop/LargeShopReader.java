@@ -21,14 +21,8 @@ public class LargeShopReader implements ByteBufReader<LargeShop> {
         val shopName = source.readString();
         val items = new ArrayList<PreviewShopItemElement>();
 
-        while (source.isReadable()) {
-            val item = PreviewShopItemElement.builder()
-                    .name(source.readString())
-                    .localizedName(source.readString())
-                    .honeyPrice(source.readLong())
-                    .build();
-            items.add(item);
-        }
+        while (source.isReadable())
+            items.add(new PreviewShopItemElement(source.readString(), source.readString()));
 
         return new LargeShop(shopName, items);
     }

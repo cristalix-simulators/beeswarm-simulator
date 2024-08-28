@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.structure;
+package dev.matswuuu.beeswarm.world;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.world.WorldChangeEvent;

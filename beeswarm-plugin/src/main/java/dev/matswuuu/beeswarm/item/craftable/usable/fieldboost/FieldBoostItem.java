@@ -2,7 +2,6 @@ package dev.matswuuu.beeswarm.item.craftable.usable.fieldboost;
 
 import dev.matswuuu.beeswarm.effect.FieldEffect;
 import dev.matswuuu.beeswarm.item.AbstractItem;
-import dev.matswuuu.beeswarm.item.craftable.CraftableItem;
 import dev.matswuuu.beeswarm.item.craftable.usable.UsableItem;
 import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.utils.Utils;

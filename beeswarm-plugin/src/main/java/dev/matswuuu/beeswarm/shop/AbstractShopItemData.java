@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.shop;
 
-import dev.matswuuu.beeswarm.item.AbstractItem;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.SuperBuilder;

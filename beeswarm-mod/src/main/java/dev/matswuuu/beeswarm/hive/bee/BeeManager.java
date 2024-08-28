@@ -12,7 +12,6 @@ import dev.matswuuu.beeswarm.hive.slot.HiveSlotManager;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
-import dev.xdark.clientapi.entity.Entity;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;

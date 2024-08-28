@@ -20,10 +20,10 @@ public class UserInitializeItemListener implements Listener {
         var user = event.getGamePlayer();
         var items = user.getItems();
 
-        var objects = new Object[0];
+        var args = new Object[0];
         for (var item : items.values()) {
             if (item instanceof InventoryItem) {
-                objects = ArrayUtils.addAll(objects,
+                args = ArrayUtils.addAll(args,
                         item.getName(),
                         item.getLocalizedName(),
                         item.getInventoryLocalizedName(),
@@ -36,7 +36,7 @@ public class UserInitializeItemListener implements Listener {
             }
         }
 
-        ModTransferManager.get().send(ModTransferChannel.ITEMS_ADD, user, objects);
+        ModTransferManager.get().send(ModTransferChannel.ITEMS_ADD, user, args);
     }
 
 }

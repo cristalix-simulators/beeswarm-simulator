@@ -8,10 +8,7 @@ import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.element.AbstractElement;
 import ru.cristalix.enginex.renderer.contexts.Overlay;
-
-import java.util.List;
 
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class CancellableRenderManager implements Manager {

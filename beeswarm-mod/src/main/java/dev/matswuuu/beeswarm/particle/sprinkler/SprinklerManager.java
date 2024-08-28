@@ -5,7 +5,7 @@ import dev.matswuuu.beeswarm.utils.EntityUtil;
 import dev.matswuuu.beeswarm.hud.bind.OverlayBindElement;
 import dev.matswuuu.beeswarm.hud.bind.hotbar.HotBarBind;
 import dev.matswuuu.beeswarm.hud.bind.hotbar.HotBarBindElement;
-import dev.matswuuu.beeswarm.structure.WorldManager;
+import dev.matswuuu.beeswarm.world.WorldManager;
 import dev.matswuuu.beeswarm.utils.CommandUtils;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;

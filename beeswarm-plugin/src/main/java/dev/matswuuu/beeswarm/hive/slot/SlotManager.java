@@ -62,6 +62,11 @@ public class SlotManager implements Listener {
         );
     }
 
+    public void createNewSlot(User user, int index) {
+        user.getBees().add(index, null);
+        updateSlot(user, index);
+    }
+
     @EventHandler
     public void onPlayerInteract(PlayerInteractEvent event) {
         if (event.getAction() != Action.RIGHT_CLICK_BLOCK) return;

@@ -218,8 +218,8 @@ beeswarm:
       inventory-localized-name: "§lПРОТОТИП УЛЬЯ"
       description: "§7Попытка заставить природу и инновационные технологии работать вместе."
     porcelain-port-o-hive:
-      localized-name: "Фарфоровый прототип улья"
-      inventory-localized-name: "§lФАРФОРОВЫЙ ПРОТОТИП УЛЬЯ"
+      localized-name: "Фарфоровый улей"
+      inventory-localized-name: "§lФАРФОРОВЫЙ УЛЕЙ"
       description: "§7Искусственно созданный улей, который так же является хранилищем мёда."
     red-port-o-hive:
       localized-name: "Красный прототип улья"
@@ -258,8 +258,8 @@ beeswarm:
       inventory-localized-name: "§lБОТИНКИ ПЧЕЛОВОДА"
       description: "§7Профессиональная обувь для истинных пчеловодов."
     gummy-boots:
-      localized-name: "Ботинки из липкой слизи"
-      inventory-localized-name: "§lБОТИНКИ ИЗ ЛИПКОЙ СЛИЗИ"
+      localized-name: "Ботинки из слизи"
+      inventory-localized-name: "§lБОТИНКИ ИЗ СЛИЗИ"
       description: "§7Странная разработка загадочного медведя и его компаньона - липкой пчелы."
     helmet:
       localized-name: "Шлем"
@@ -295,27 +295,27 @@ beeswarm:
       description: "§7Алмазная маска для любителей синих пчел."
     gummy-mask:
       localized-name: "Маска из липкой слизи"
-      inventory-localized-name: "§lМАСКА ИЗ ЛИПКОЙ СЛИЗИ"
+      inventory-localized-name: "§lМАСКА ИЗ СЛИЗИ"
       description: "§7Странная разработка загадочного медведя и его компаньона - липкой пчелы."
     basic-sprinkler:
-      localized-name: "Обычный распылитель"
-      inventory-localized-name: "§lОБЫЧНЫЙ РАСПЫЛИТЕЛЬ"
+      localized-name: "Обычный разбрызгиватель"
+      inventory-localized-name: "§lОБЫЧНЫЙ РАЗБРЫЗГИВАТЕЛЬ"
       description: "§7При посадке в землю близлежащие цветы быстрее отрастают."
     silver-sprinkler:
-      localized-name: "Серебряный распылитель"
-      inventory-localized-name: "§lСЕРЕБРЯНЫЙ РАСПЫЛИТЕЛЬ"
+      localized-name: "Серебряный разбрызгиватель"
+      inventory-localized-name: "§lСЕРЕБРЯНЫЙ РАЗБРЫЗГИВАТЕЛЬ"
       description: "§7Два разбрызгивателя, которые срабатывают быстрее обычного."
     golden-sprinkler:
-      localized-name: "Золотой распылитель"
-      inventory-localized-name: "§lЗОЛОТОЙ РАСПЫЛИТЕЛЬ"
+      localized-name: "Золотой разбрызгиватель"
+      inventory-localized-name: "§lЗОЛОТОЙ РАЗБРЫЗГИВАТЕЛЬ"
       description: "§7Три великолепных разбрызгивателя с огромным радиусом действия."
     diamond-sprinkler:
-      localized-name: "Алмазный распылитель"
-      inventory-localized-name: "§lАЛМАЗНЫЙ РАСПЫЛИТЕЛЬ"
+      localized-name: "Алмазный разбрызгиватель"
+      inventory-localized-name: "§lАЛМАЗНЫЙ РАЗБРЫЗГИВАТЕЛЬ"
       description: "§7Четыре усовершенствованных разбрызгивателя из прочного искусственного алмаза."
     emerald-sprinkler:
-      localized-name: "Изумрудный распылитель"
-      inventory-localized-name: "§lИЗУМРУДНЫЙ РАСПЫЛИТЕЛЬ"
+      localized-name: "Изумрудный разбрызгиватель"
+      inventory-localized-name: "§lИЗУМРУДНЫЙ РАЗБРЫЗГИВАТЕЛЬ"
       description: "§7Самый лучший разбрызгиватель. Никто не знает, как он работает и откуда он взялся."
     scooper:
       localized-name: "Лопата"

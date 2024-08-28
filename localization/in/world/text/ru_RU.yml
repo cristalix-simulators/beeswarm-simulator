@@ -1,0 +1,6 @@
+beeswarm:
+  world-text:
+    noob-shop:
+     text: "Начальный магазин"
+    ticket-shop:
+      text: "Билетная лавка"

@@ -9,7 +9,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.config.BeanPostProcessor;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.core.ResolvableType;
-import org.springframework.lang.Nullable;
 import org.springframework.stereotype.Component;
 
 import java.util.Map;
@@ -32,7 +31,7 @@ public class ShopBeanPostProcessor implements BeanPostProcessor {
                 .toClass();
 
         for (var shop : shops.values())
-            if (shop.getClass().equals(shopClass)) shopManager.setupShop(shop);
+            if (shopClass.isInstance(shop)) shopManager.setupShop(shop);
 
         return bean;
     }

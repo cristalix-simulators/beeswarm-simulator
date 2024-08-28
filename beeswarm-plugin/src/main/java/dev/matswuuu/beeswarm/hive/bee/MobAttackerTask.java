@@ -46,7 +46,8 @@ public class MobAttackerTask implements Runnable {
             var stats = user.getStats();
 
             var total = 0D;
-            for (var bee : user.getBees()) {
+            var userBess = user.getBees();
+            for (var bee : userBess) {
                 if (bee == null || bee.getLevel() < target.getLevel()) continue;
 
                 var beeType = bee.getBeeType();
@@ -61,7 +62,7 @@ public class MobAttackerTask implements Runnable {
             }
             var totalDamage = (int) userService.multiplyCritical(user, total);
 
-            if (totalDamage == 0)
+            if (totalDamage == 0 && !userBess.isEmpty())
                 ModTransferManager.get().send(ModTransferChannel.MOB_MISS, user, target.getEntity().id);
 
             var health = target.getHealth() - totalDamage;

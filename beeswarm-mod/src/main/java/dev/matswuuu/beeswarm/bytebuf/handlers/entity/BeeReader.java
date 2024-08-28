@@ -1,7 +1,5 @@
 package dev.matswuuu.beeswarm.bytebuf.handlers.entity;
 
-import dev.matswuuu.beeswarm.utils.EntityUtil;
-import dev.matswuuu.beeswarm.utils.Location;
 import dev.matswuuu.beeswarm.hive.bee.Bee;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.context.ByteBufReadContext;

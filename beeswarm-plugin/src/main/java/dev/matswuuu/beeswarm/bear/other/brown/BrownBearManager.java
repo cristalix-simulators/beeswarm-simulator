@@ -3,7 +3,6 @@ package dev.matswuuu.beeswarm.bear.other.brown;
 import dev.matswuuu.beeswarm.bear.BearManager;
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.FieldService;
-import dev.matswuuu.beeswarm.hive.bee.BeeService;
 import dev.matswuuu.beeswarm.item.ItemName;
 import dev.matswuuu.beeswarm.quest.BearQuestManager;
 import dev.matswuuu.beeswarm.quest.data.BearQuestData;

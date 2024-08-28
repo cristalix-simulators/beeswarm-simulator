@@ -1,10 +1,8 @@
 package dev.matswuuu.beeswarm.structure.dispenser;
 
 import dev.matswuuu.beeswarm.event.user.structure.UserPressStructureEvent;
-import dev.matswuuu.beeswarm.item.ItemName;
 import dev.matswuuu.beeswarm.structure.StructureManager;
 import dev.matswuuu.beeswarm.user.UserRepository;
-import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.util.I18n;
 import jakarta.annotation.PostConstruct;
@@ -13,10 +11,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
-import net.md_5.bungee.api.ChatColor;
 import net.md_5.bungee.api.chat.BaseComponent;
 import net.md_5.bungee.api.chat.ComponentBuilder;
-import net.md_5.bungee.api.chat.TextComponent;
 import net.md_5.bungee.api.chat.TranslatableComponent;
 import org.bukkit.event.Listener;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,7 +21,6 @@ import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 
 @ConfigurationProperties("structure")
 @Component

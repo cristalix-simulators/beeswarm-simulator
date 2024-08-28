@@ -7,7 +7,7 @@ import dev.matswuuu.beeswarm.event.entity.collidable.EntityCollisionChangeEvent;
 import dev.matswuuu.beeswarm.event.world.WorldChangeEvent;
 import dev.matswuuu.beeswarm.gameloop.PeriodicalGameLoop;
 import dev.matswuuu.beeswarm.hive.bee.Bee;
-import dev.matswuuu.beeswarm.structure.WorldManager;
+import dev.matswuuu.beeswarm.world.WorldManager;
 import dev.matswuuu.beeswarm.utils.EntityUtil;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;

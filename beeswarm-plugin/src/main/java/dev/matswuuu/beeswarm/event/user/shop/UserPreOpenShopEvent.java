@@ -1,7 +1,6 @@
-package dev.matswuuu.beeswarm.event.user.shop.single;
+package dev.matswuuu.beeswarm.event.user.shop;
 
 import dev.matswuuu.beeswarm.shop.AbstractShop;
-import dev.matswuuu.beeswarm.shop.single.AbstractSingleShop;
 import dev.matswuuu.beeswarm.user.data.User;
 import org.bukkit.event.HandlerList;
 

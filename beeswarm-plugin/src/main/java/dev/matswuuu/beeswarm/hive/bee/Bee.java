@@ -3,7 +3,6 @@ package dev.matswuuu.beeswarm.hive.bee;
 import dev.matswuuu.beeswarm.hive.bee.ability.AbstractAbility;
 import dev.matswuuu.beeswarm.item.ItemName;
 import lombok.AccessLevel;
-import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;

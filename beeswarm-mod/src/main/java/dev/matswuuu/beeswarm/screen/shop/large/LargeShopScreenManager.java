@@ -21,7 +21,7 @@ import java.util.stream.Collectors;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class LargeShopScreenManager implements Manager {
+public class  LargeShopScreenManager implements Manager {
 
     Map<String, LargeShop> shops = new HashMap<>();
     ItemManager itemManager;
@@ -90,8 +90,8 @@ public class LargeShopScreenManager implements Manager {
         val item = FullShopItemElement.builder()
                 .name(itemName)
                 .localizedName(previewItem.getLocalizedName())
+                .honeyPrice(data.readLong())
                 .characteristics(data.readStringList())
-                .honeyPrice(previewItem.getHoneyPrice())
                 .itemPrice(data.readMap(String.class, Long.class))
                 .limitReached(data.readBoolean())
                 .build();

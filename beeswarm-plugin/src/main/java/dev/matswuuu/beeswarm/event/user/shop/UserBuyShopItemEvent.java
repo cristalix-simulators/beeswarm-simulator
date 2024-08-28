@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.event.user.shop.single;
+package dev.matswuuu.beeswarm.event.user.shop;
 
 import dev.matswuuu.beeswarm.shop.AbstractShop;
 import dev.matswuuu.beeswarm.user.data.User;

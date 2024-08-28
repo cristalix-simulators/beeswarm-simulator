@@ -5,8 +5,6 @@ import lombok.*;
 import lombok.experimental.Accessors;
 import lombok.experimental.FieldDefaults;
 import ru.cristalix.enginex.element.CarvedRectangle;
-import ru.cristalix.enginex.event.tick.PostRenderEvent;
-import ru.cristalix.enginex.event.tick.PreRenderEvent;
 import ru.cristalix.enginex.renderer.CarvedRectangleRender;
 import ru.cristalix.enginex.renderer.SimpleDrawer;
 import ru.cristalix.enginex.util.color.Color;

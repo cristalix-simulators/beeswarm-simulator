@@ -1,7 +1,7 @@
 shop:
   list:
-    - name: "noob-shop.png"
-      class: "dev.matswuuu.beeswarm.shop.png.base.LargeShop"
+    - name: "noob-shop"
+      class: "dev.matswuuu.beeswarm.shop.large.LargeShop"
       items:
         # tools
         - itemName: "scooper"
@@ -40,8 +40,8 @@ shop:
           itemPrice:
             pineapple: 5
             moon-charm: 1
-    - name: "pro-shop.png"
-      class: "dev.matswuuu.beeswarm.shop.png.base.LargeShop"
+    - name: "pro-shop"
+      class: "dev.matswuuu.beeswarm.shop.large.LargeShop"
       items:
         # tools
         - itemName: "super-scooper"
@@ -83,8 +83,8 @@ shop:
             gumdrops: 25
             pineapple: 100
             moon-charm: 5
-    - name: "top-shop.png"
-      class: "dev.matswuuu.beeswarm.shop.png.base.LargeShop"
+    - name: "top-shop"
+      class: "dev.matswuuu.beeswarm.shop.large.LargeShop"
       items:
         # tools
         - itemName: "porcelain-dipper"
@@ -113,8 +113,8 @@ shop:
             enzyme: 5
             glue: 3
             glitter: 1
-    - name: "blue-shop.png"
-      class: "dev.matswuuu.beeswarm.shop.png.base.LargeShop"
+    - name: "blue-shop"
+      class: "dev.matswuuu.beeswarm.shop.large.LargeShop"
       items:
         # tools
         - itemName: "bubble-wand"
@@ -137,8 +137,8 @@ shop:
             oil: 150
             glitter: 100
             diamond-egg: 1
-    - name: "red-shop.png"
-      class: "dev.matswuuu.beeswarm.shop.png.base.LargeShop"
+    - name: "red-shop"
+      class: "dev.matswuuu.beeswarm.shop.large.LargeShop"
       items:
         # tools
         - itemName: "scythe"
@@ -161,8 +161,8 @@ shop:
             red-extract: 250
             enzyme: 150
             glue: 100
-    - name: "badge-shop.png"
-      class: "dev.matswuuu.beeswarm.shop.png.base.LargeShop"
+    - name: "badge-shop"
+      class: "dev.matswuuu.beeswarm.shop.large.LargeShop"
       items:
         # belts
         - itemName: "honey-combelt"
@@ -179,8 +179,8 @@ shop:
             oil: 50
             enzyme: 25
             gold_egg: 1
-    - name: "gummy-shop.png"
-      class: "dev.matswuuu.beeswarm.shop.png.base.LargeShop"
+    - name: "gummy-shop"
+      class: "dev.matswuuu.beeswarm.shop.large.LargeShop"
       items:
         # sprinklers
         - itemName: "basic-sprinkler"
@@ -193,8 +193,8 @@ shop:
           honeyPrice: 4444444444
         - itemName: "emerald-sprinkler"
           honeyPrice: 55555555555
-    - name: "gummy-shop.png"
-      class: "dev.matswuuu.beeswarm.shop.png.base.LargeShop"
+    - name: "gummy-shop"
+      class: "dev.matswuuu.beeswarm.shop.large.LargeShop"
       items:
         # boots
         - itemName: "gummy-boots"
@@ -214,7 +214,7 @@ shop:
             glitter: 100
 
 
-#      - name: ticket-shop.png
+#      - name: ticket-shop
 #        items:
 #      #    - name: certain-egg-festive
 #      #      shopCost:

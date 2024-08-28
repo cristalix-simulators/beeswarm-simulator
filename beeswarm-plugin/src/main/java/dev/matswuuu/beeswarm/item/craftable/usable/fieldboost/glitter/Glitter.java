@@ -1,14 +1,11 @@
 package dev.matswuuu.beeswarm.item.craftable.usable.fieldboost.glitter;
 
 import dev.matswuuu.beeswarm.item.craftable.usable.fieldboost.FieldBoostItem;
-import dev.matswuuu.beeswarm.item.craftable.usable.fieldboost.dice.DiceItem;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.SuperBuilder;
 import lombok.extern.jackson.Jacksonized;
-
-import java.util.Map;
 
 @Jacksonized
 @SuperBuilder

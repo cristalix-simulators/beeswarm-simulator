@@ -1,22 +1,16 @@
 package dev.matswuuu.beeswarm.entity.mob.enemy;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
-import dev.matswuuu.beeswarm.entity.AbstractEntity;
-import dev.matswuuu.beeswarm.entity.EntityManager;
 import dev.matswuuu.beeswarm.entity.mob.enemy.element.MissText;
 import dev.matswuuu.beeswarm.event.entity.EntityDieEvent;
 import dev.matswuuu.beeswarm.hive.bee.BeeManager;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
-import dev.xdark.clientapi.event.render.RenderTickPost;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.renderer.contexts.WorldPostContext;
-
-import java.util.Objects;
-import java.util.UUID;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor

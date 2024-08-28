@@ -27,7 +27,7 @@ public class ItemManager implements Manager {
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
         modTransferManager.registerChannel(
-                ModTransferChannel.ITEMS_ADD,
+                ModTransferChannel.ITEM_ADD,
                 InventoryItem.class, this::addItem
         );
         modTransferManager.registerContextChannel(

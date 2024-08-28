@@ -420,6 +420,11 @@
     "hash": "45afa6e132fc6215d3f0dc25a9bf2d53e9e337cf"
   },
   {
+    "name": "bee-buzz.ogg",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/sound/screen/bee-buzz.ogg",
+    "hash": "34df5c10e17acd5ea5ceea5705cdc051b3e8ac42"
+  },
+  {
     "name": "baby_icon",
     "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/beeicon/baby_icon.png",
     "hash": "c86ad3b5b16f4f37c973c1aed1afd5d69b92a3c2"
@@ -1242,7 +1247,7 @@
   {
     "name": "shop",
     "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/gui/shop.png",
-    "hash": "2fd9831d4923ce2ffbdc126a99175dfc1874bfca"
+    "hash": "be97c9d2a9d465d942312fdd41c1c64e06a2ba1e"
   },
   {
     "name": "shop_sign",

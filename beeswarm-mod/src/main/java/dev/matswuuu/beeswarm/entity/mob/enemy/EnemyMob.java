@@ -6,7 +6,6 @@ import dev.xdark.clientapi.entity.*;
 import dev.xdark.clientapi.resource.ResourceLocation;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
-import lombok.experimental.NonFinal;
 import lombok.experimental.SuperBuilder;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.renderer.contexts.WorldContext;

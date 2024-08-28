@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.entity;
 
-import dev.matswuuu.beeswarm.entity.mob.enemy.EnemyMob;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import dev.xdark.clientapi.event.render.RenderTickPost;

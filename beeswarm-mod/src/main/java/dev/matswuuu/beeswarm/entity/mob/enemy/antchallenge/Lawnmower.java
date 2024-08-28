@@ -5,7 +5,6 @@ import dev.matswuuu.beeswarm.entity.ServerSideEntity;
 import dev.xdark.clientapi.entity.Entity;
 import dev.xdark.clientapi.entity.EntityArmorStand;
 import dev.xdark.clientapi.entity.EntityLivingBase;
-import dev.xdark.clientapi.resource.ResourceLocation;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;

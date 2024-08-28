@@ -1,0 +1,4 @@
+beeswarm:
+  util:
+    yes-lower-case: "да"
+    no-lower-case: "нет"

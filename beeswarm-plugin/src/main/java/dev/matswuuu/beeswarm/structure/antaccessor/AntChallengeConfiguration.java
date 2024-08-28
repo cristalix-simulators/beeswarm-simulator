@@ -4,7 +4,6 @@ import com.google.gson.JsonObject;
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.sprukkit.bootstarter.initializer.PropertiesReader;
-import dev.matswuuu.sprukkit.library.util.boundingbox.BoundingBox;
 import dev.matswuuu.sprukkit.library.util.boundingbox.CylinderBB;
 import lombok.AccessLevel;
 import lombok.Data;
@@ -12,15 +11,12 @@ import lombok.SneakyThrows;
 import lombok.experimental.FieldDefaults;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.properties.ConfigurationProperties;
-import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.DependsOn;
 
 import java.time.Duration;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.TreeMap;
-import java.util.concurrent.TimeUnit;
 
 @ConfigurationProperties("challenge.ant")
 @Configuration

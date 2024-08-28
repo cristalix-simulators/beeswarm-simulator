@@ -2,7 +2,6 @@ package dev.matswuuu.beeswarm.item.base.treat;
 
 import dev.matswuuu.beeswarm.item.AbstractItem;
 import dev.matswuuu.beeswarm.item.InventoryItem;
-import dev.matswuuu.beeswarm.item.craftable.usable.fieldboost.glitter.Glitter;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.library.util.I18n;
 import lombok.AccessLevel;

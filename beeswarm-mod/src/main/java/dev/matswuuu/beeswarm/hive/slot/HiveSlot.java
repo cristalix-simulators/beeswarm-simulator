@@ -2,12 +2,10 @@ package dev.matswuuu.beeswarm.hive.slot;
 
 import dev.matswuuu.beeswarm.entity.AbstractArmorStandEntity;
 import dev.matswuuu.beeswarm.utils.Location;
-import dev.xdark.clientapi.event.render.EntityRender;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.SuperBuilder;
-import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.util.math.V3;
 
 @SuperBuilder

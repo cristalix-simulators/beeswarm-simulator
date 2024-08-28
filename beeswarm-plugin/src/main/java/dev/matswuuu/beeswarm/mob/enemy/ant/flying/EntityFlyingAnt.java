@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.mob.enemy.ant.flying;
 
 import dev.matswuuu.beeswarm.mob.enemy.EnemyMob;
-import dev.matswuuu.beeswarm.mob.enemy.EntityEnemyMob;
 import dev.matswuuu.beeswarm.mob.enemy.ant.EntityAnt;
 import net.minecraft.server.v1_12_R1.*;
 import org.bukkit.Location;

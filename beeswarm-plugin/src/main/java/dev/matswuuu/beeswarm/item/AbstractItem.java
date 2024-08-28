@@ -1,12 +1,7 @@
 package dev.matswuuu.beeswarm.item;
 
-import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.mob.AbstractMob;
-import dev.matswuuu.beeswarm.mob.enemy.EnemyMob;
-import dev.matswuuu.beeswarm.mob.enemy.EntityEnemyMob;
 import dev.matswuuu.beeswarm.utils.ItemUtil;
 import lombok.AccessLevel;
-import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.Accessors;

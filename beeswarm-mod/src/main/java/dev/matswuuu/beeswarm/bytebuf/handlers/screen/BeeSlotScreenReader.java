@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.bytebuf.handlers.screen;
 
+import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.screen.slot.BeeRarity;
 import dev.matswuuu.beeswarm.screen.slot.GiftedBonusTooltip;
 import dev.matswuuu.beeswarm.screen.slot.HiveSlotScreenManager;
@@ -42,7 +43,8 @@ public class BeeSlotScreenReader implements ByteBufReader<HiveSlotScreen> {
         val level = source.readInt();
         val bond = source.readLong();
         val nextBond = source.readLong();
-        val giftedness = source.readBoolean() ? "beeswarm.util.yes" : "beeswarm.util.no";
+        val giftedness = source.readBoolean() ?
+                I18N.BEESWARM_UTIL_YES_LOWER_CASE : I18N.BEESWARM_UTIL_NO_LOWER_CASE;
         val giftedBonus = source.readStringList();
 
         val localizedColor = "beeswarm.bee.color." + color.toLowerCase() + ".localized-name";
@@ -50,15 +52,20 @@ public class BeeSlotScreenReader implements ByteBufReader<HiveSlotScreen> {
 
         var i = 0;
         List<Rectangle> descriptionElements = CollectionUtils.listOf(
-                hiveSlotScreenManager.createDescription("beeswarm.bee.color", localizedColor, i++),
-                hiveSlotScreenManager.createDescription("beeswarm.bee.rarity", localizedRarity, i++),
-                hiveSlotScreenManager.createDescription("beeswarm.bee.damage", damage, i++),
-                hiveSlotScreenManager.createDescription("beeswarm.bee.gatheramount", gather, i++),
-                hiveSlotScreenManager.createDescription("beeswarm.bee.productionamount", production, i++)
+                hiveSlotScreenManager.createDescription(
+                        I18N.BEESWARM_BEE_HIVE_COLOR, localizedColor, i++),
+                hiveSlotScreenManager.createDescription(
+                        I18N.BEESWARM_BEE_HIVE_RARITY, localizedRarity, i++),
+                hiveSlotScreenManager.createDescription(
+                        I18N.BEESWARM_BEE_HIVE_DAMAGE, damage, i++),
+                hiveSlotScreenManager.createDescription(
+                        I18N.BEESWARM_BEE_HIVE_GATHER_AMOUNT, gather, i++),
+                hiveSlotScreenManager.createDescription(
+                        I18N.BEESWARM_BEE_HIVE_PRODUCTION_AMOUNT, production, i++)
         );
 
-        var giftednessDescription = hiveSlotScreenManager.createDescription("beeswarm.bee.gifted", giftedness, i)
-                .setInteractive(true);
+        var giftednessDescription = hiveSlotScreenManager.createDescription(
+                I18N.BEESWARM_BEE_HIVE_GIFTED, giftedness, i).setInteractive(true);
         val tooltip = new GiftedBonusTooltip(giftedBonus);
         giftednessDescription.registerEvent(PreRenderEvent.class, event -> {
             if (giftednessDescription.isHover()) tooltip.render();

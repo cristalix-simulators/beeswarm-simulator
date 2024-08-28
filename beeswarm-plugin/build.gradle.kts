@@ -19,7 +19,7 @@ dependencies {
     implementation("dev.matswuuu.sprukkit:sprukkit:+")
     compileOnly("dev.matswuuu.sprukkit:sprukkit-boot-starter:+")
 
-    implementation("ru.cristalix:wada:3.4.0-beta.6")
+    implementation("ru.cristalix:wada:3.4.1")
     compileOnly("net.diamondden:diamondpaper:+")
     compileOnly("ru.cristalix.core:bukkit-api:+")
 

@@ -1,23 +1,13 @@
 package dev.matswuuu.beeswarm.screen.slot;
 
 import dev.matswuuu.beeswarm.element.AbstractTooltip;
-import dev.xdark.clientapi.event.render.ItemTooltipRender;
-import dev.xdark.clientapi.event.render.TooltipRender;
-import dev.xdark.clientapi.opengl.GlStateManager;
-import lombok.AccessLevel;
-import lombok.experimental.FieldDefaults;
 import lombok.val;
 import lombok.var;
-import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.CarvedRectangle;
 import ru.cristalix.enginex.element.Text;
 import ru.cristalix.enginex.element.VerticalLayout;
-import ru.cristalix.enginex.event.tick.PostRenderEvent;
-import ru.cristalix.enginex.event.tick.PreRenderEvent;
-import ru.cristalix.enginex.gl.GLUtils;
 import ru.cristalix.enginex.renderer.contexts.PostOverlay;
 import ru.cristalix.enginex.util.Relative;
-import ru.cristalix.enginex.util.color.Color;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 

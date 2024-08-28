@@ -5,24 +5,21 @@ import dev.matswuuu.beeswarm.event.screen.shop.OpenFullItemEvent;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.util.CollectionUtils;
 import dev.xdark.clientapi.gui.Screen;
-import dev.xdark.clientapi.opengl.GlStateManager;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import lombok.var;
 import org.lwjgl.input.Keyboard;
-import org.lwjgl.opengl.GL41;
-import org.lwjgl.util.glu.GLU;
-import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.element.GuiScreen;
 import ru.cristalix.enginex.element.HorizontalLayout;
 import ru.cristalix.enginex.element.Image;
+import ru.cristalix.enginex.element.Text;
 import ru.cristalix.enginex.event.HoverEvent;
 import ru.cristalix.enginex.event.input.MouseLeftClickEvent;
+import ru.cristalix.enginex.event.input.MouseLeftReleaseEvent;
 import ru.cristalix.enginex.event.input.MouseWheelEvent;
 import ru.cristalix.enginex.event.tick.PreTransformEvent;
-import ru.cristalix.enginex.util.ModTransfer;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
@@ -163,6 +160,9 @@ public class LargeShopScreen extends GuiScreen {
         getElementById("background-image").addChild(item);
         Animation.play(item, "appear-hide", 0.2, (__, progress) -> item.setScale(progress));
 
+        var back = item.getElementById("back-button", Text.class);
+        back.registerEvent(MouseLeftReleaseEvent.class, __ -> setSelected(false));
+
         Animation.play(currentElement, "play", 0.2, (__, progress) -> {
             progress = 1 - progress;
             currentElement.setAlpha(progress);
@@ -174,6 +174,7 @@ public class LargeShopScreen extends GuiScreen {
         Animation.play(item, "appear-hide", 0.2, (__, progress) ->
                 item.setScale(1 - progress)
         ).onComplete(__ -> getElementById("background-image").removeChild(item));
+        item.clearEventListeners(MouseLeftReleaseEvent.class);
 
         Animation.play(currentElement, "play", 0.2, (__, progress) -> {
             currentElement.setAlpha(progress);

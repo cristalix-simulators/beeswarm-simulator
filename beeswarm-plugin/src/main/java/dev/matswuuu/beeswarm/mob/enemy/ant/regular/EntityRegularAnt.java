@@ -1,10 +1,8 @@
 package dev.matswuuu.beeswarm.mob.enemy.ant.regular;
 
 import dev.matswuuu.beeswarm.mob.enemy.EnemyMob;
-import dev.matswuuu.beeswarm.mob.enemy.EntityEnemyMob;
 import dev.matswuuu.beeswarm.mob.enemy.PathfinderGoalRandomMovement;
 import dev.matswuuu.beeswarm.mob.enemy.ant.EntityAnt;
-import net.minecraft.server.v1_12_R1.Entity;
 import net.minecraft.server.v1_12_R1.PathfinderGoalFloat;
 import net.minecraft.server.v1_12_R1.PathfinderGoalRandomLookaround;
 import org.bukkit.Location;

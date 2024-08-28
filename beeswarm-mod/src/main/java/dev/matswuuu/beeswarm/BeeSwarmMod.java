@@ -55,20 +55,13 @@ import dev.matswuuu.beeswarm.screen.world.WorldScreenManager;
 import dev.matswuuu.beeswarm.particle.field.FieldBoostManager;
 import dev.matswuuu.beeswarm.particle.sprinkler.SprinklerManager;
 import dev.matswuuu.beeswarm.shop.singleshop.SingleShopManager;
-import dev.matswuuu.beeswarm.structure.WorldManager;
+import dev.matswuuu.beeswarm.world.WorldManager;
 import dev.matswuuu.beeswarm.structure.blender.BlenderManager;
 import dev.matswuuu.beeswarm.utils.notification.NotificationManager;
 import dev.matswuuu.sprukkit.mod.AbstractSprukkitMod;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.ByteBufHandlerService;
 import dev.matswuuu.sprukkit.mod.module.ManagerInjector;
-import dev.matswuuu.sprukkit.mod.util.FileUtil;
-import dev.xdark.clientapi.resource.ResourceLocation;
-import lombok.val;
-import ru.cristalix.enginex.Enginex;
-
-import javax.imageio.ImageIO;
-import java.io.IOException;
-import java.nio.file.Paths;
+import ru.cristalix.enginex.renderer.contexts.Overlay;
 
 public class BeeSwarmMod extends AbstractSprukkitMod {
 

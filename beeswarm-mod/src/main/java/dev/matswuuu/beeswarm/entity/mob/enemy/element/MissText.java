@@ -5,7 +5,6 @@ import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.val;
-import org.checkerframework.checker.units.qual.N;
 import org.lwjgl.opengl.GL11;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.animation.Animation;

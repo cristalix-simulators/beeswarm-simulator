@@ -60,7 +60,7 @@ public class WorldScreenManager implements Manager, HotBarBind {
 
     @Override
     public void onPress() {
-        ModTransferManager.get().send(ModTransferChannel.WO);
+        ModTransferManager.get().send(ModTransferChannel.WORLD_SCREEN_UPDATE);
     }
 
     @Override

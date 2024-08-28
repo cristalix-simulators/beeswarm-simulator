@@ -6,18 +6,15 @@ import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.command.annotations.validation.Sender;
 import dev.matswuuu.sprukkit.library.modtransfer.annotations.MessageHandler;
 import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.AdvancedByteBuf;
-import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
-import org.springframework.core.ResolvableType;
-import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
 
+import java.util.Collection;
 import java.util.Map;
-import java.util.Set;
 
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -33,6 +30,13 @@ public class ShopService {
 
     public AbstractShop getShop(String shopName) {
         return getShop(shopName, AbstractShop.class);
+    }
+
+    @SuppressWarnings("unchecked")
+    public <T extends AbstractShop> Collection<T> getShops(Class<T> shopClass) {
+        return (Collection<T>) shops.values().stream()
+                .filter(shopClass::isInstance)
+                .toList();
     }
 
     @MessageHandler(ModTransferChannel.SHOP_BUY)

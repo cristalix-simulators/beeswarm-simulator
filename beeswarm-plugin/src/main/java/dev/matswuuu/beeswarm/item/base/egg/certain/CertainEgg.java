@@ -1,9 +1,7 @@
 package dev.matswuuu.beeswarm.item.base.egg.certain;
 
-import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.item.AbstractItem;
 import dev.matswuuu.beeswarm.item.InventoryItem;
-import dev.matswuuu.beeswarm.item.ItemName;
 import dev.matswuuu.beeswarm.utils.ItemUtil;
 import lombok.AccessLevel;
 import lombok.Getter;

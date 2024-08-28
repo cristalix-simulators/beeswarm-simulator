@@ -30,6 +30,8 @@ public class I18N {
     public final String SPRUKKIT_UTIL_SUCCESSFUL = "sprukkit.util.successful";
     public final String SPRUKKIT_CHAT_COOLDOWN = "sprukkit.chat.cooldown";
     public final String SPRUKKIT_CHAT_SILENCED = "sprukkit.chat.silenced";
+    public final String BEESWARM_WORLD_TEXT_TICKET_SHOP_TEXT = "beeswarm.world-text.ticket-shop.text";
+    public final String BEESWARM_WORLD_TEXT_NOOB_SHOP_TEXT = "beeswarm.world-text.noob-shop.text";
     public final String BEESWARM_ANTCHALLENGE_ANT_TIME_LEFT = "beeswarm.antchallenge.ant.time-left";
     public final String BEESWARM_ANTCHALLENGE_ANT_CURRENT_SCORE = "beeswarm.antchallenge.ant.current-score";
     public final String BEESWARM_ANTCHALLENGE_ANT_CURRENT_ROUND = "beeswarm.antchallenge.ant.current-round";
@@ -170,6 +172,7 @@ public class I18N {
     public final String BEESWARM_SHOP_BUTTON_LIMIT_REACHED = "beeswarm.shop.button.limit-reached";
     public final String BEESWARM_SHOP_BUTTON_BUY = "beeswarm.shop.button.buy";
     public final String BEESWARM_SHOP_BUTTON_EQUIP = "beeswarm.shop.button.equip";
+    public final String BEESWARM_SHOP_SMALL_VENDING_OPEN = "beeswarm.shop.small.vending.open";
     public final String BEESWARM_SHOP_LARGE_NO_ITEMS_REQUIRED = "beeswarm.shop.large.no-items-required";
     public final String BEESWARM_SHOP_LARGE_NO_BUFFS = "beeswarm.shop.large.no-buffs";
     public final String BEESWARM_SHOP_REQUIRED_ITEMS_FOR_PURCHASE = "beeswarm.shop.required-items-for-purchase";
@@ -179,6 +182,8 @@ public class I18N {
     public final String BEESWARM_SHOP_PLAYERQUIPEDITEM = "beeswarm.shop.playerquipeditem";
     public final String BEESWARM_SHOP_BUY = "beeswarm.shop.buy";
     public final String BEESWARM_SHOP_EQUIP = "beeswarm.shop.equip";
+    public final String BEESWARM_UTIL_NO_LOWER_CASE = "beeswarm.util.no-lower-case";
+    public final String BEESWARM_UTIL_YES_LOWER_CASE = "beeswarm.util.yes-lower-case";
     public final String BEESWARM_UTIL_DATA_NOTLOADED = "beeswarm.util.data.notloaded";
     public final String BEESWARM_UTIL_FALSE = "beeswarm.util.false";
     public final String BEESWARM_UTIL_TRUE = "beeswarm.util.true";
@@ -1208,26 +1213,9 @@ public class I18N {
     public final String BEESWARM_BADGE_CADET = "beeswarm.badge.cadet";
     public final String BEESWARM_BADGE_JUNIOR = "beeswarm.badge.junior";
     public final String BEESWARM_BADGE_REWARD = "beeswarm.badge.reward";
-    public final String BEESWARM_COMMAND_OPEN_QUEST_SCREEN_DESCRIPTION = "beeswarm.command.open-quest-screen.description";
-    public final String BEESWARM_COMMAND_OPEN_DONATE_SCREEN_DESCRIPTION = "beeswarm.command.open-donate-screen.description";
-    public final String BEESWARM_COMMAND_OPEN_BEE_GLOSSARY_SCREEN_DESCRIPTION = "beeswarm.command.open-bee-glossary-screen.description";
-    public final String BEESWARM_COMMAND_OPEN_BADGE_SCREEN_DESCRIPTION = "beeswarm.command.open-badge-screen.description";
-    public final String BEESWARM_COMMAND_WORLD_DESCRIPTION = "beeswarm.command.world.description";
-    public final String BEESWARM_COMMAND_THX_DESCRIPTION = "beeswarm.command.thx.description";
-    public final String BEESWARM_COMMAND_PLACE_SPRINKLER_DESCRIPTION = "beeswarm.command.place-sprinkler.description";
-    public final String BEESWARM_COMMAND_GUIDE_DESCRIPTION = "beeswarm.command.guide.description";
-    public final String BEESWARM_COMMAND_STATS_DESCRIPTION = "beeswarm.command.stats.description";
-    public final String BEESWARM_COMMAND_HIDE_DESCRIPTION = "beeswarm.command.hide.description";
-    public final String BEESWARM_COMMAND_ITEM_DESCRIPTION = "beeswarm.command.item.description";
-    public final String BEESWARM_COMMAND_HONEY_DESCRIPTION = "beeswarm.command.honey.description";
-    public final String BEESWARM_COMMAND_POLLEN_DESCRIPTION = "beeswarm.command.pollen.description";
-    public final String BEESWARM_COMMAND_ALL_ITEMS_DESCRIPTION = "beeswarm.command.all-items.description";
-    public final String BEESWARM_COMMAND_OP_DESCRIPTION = "beeswarm.command.op.description";
-    public final String BEESWARM_COMMAND_CREATE_BEE_DESCRIPTION = "beeswarm.command.create-bee.description";
-    public final String BEESWARM_COMMAND_CREATE_ABILITY_TOKEN_DESCRIPTION = "beeswarm.command.create-ability-token.description";
-
+    
     public final String ITEM_LOCALIZED_NAME_PATTERN = "beeswarm.item.%s.localized-name";
     public final String ITEM_INVENTORY_LOCALIZED_NAME_PATTERN = "beeswarm.item.%s.inventory-localized-name";
     public final String ITEM_DESCRIPTION_PATTERN = "beeswarm.item.%s.description";
-
+    public final String WORLD_TEXT_PATTERN = "beeswarm.world-text.%s.text";
 }

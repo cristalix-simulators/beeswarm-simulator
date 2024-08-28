@@ -4,6 +4,9 @@ beeswarm:
       # right description block
       no-buffs: "§7Предмет не имеет усиливающих эффектов"
       no-items-required: "§7Предмет не требует ингредиентов для покупки"
+    small:
+      vending:
+        open: "Открыть"
     # buy/equip button
     button:
       # text

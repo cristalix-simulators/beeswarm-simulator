@@ -1,18 +1,12 @@
-package dev.matswuuu.beeswarm.shop.base;
+package dev.matswuuu.beeswarm.shop.large;
 
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
-import dev.matswuuu.beeswarm.mob.AbstractMob;
-import dev.matswuuu.beeswarm.mob.enemy.EnemyMob;
-import dev.matswuuu.beeswarm.mob.enemy.EntityEnemyMob;
 import dev.matswuuu.beeswarm.shop.AbstractShop;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.SuperBuilder;
 import lombok.extern.jackson.Jacksonized;
-import org.bukkit.Location;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @Jacksonized

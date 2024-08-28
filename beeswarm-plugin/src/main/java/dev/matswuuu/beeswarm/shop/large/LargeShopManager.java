@@ -1,24 +1,19 @@
-package dev.matswuuu.beeswarm.shop.base;
+package dev.matswuuu.beeswarm.shop.large;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.gson.reflect.TypeToken;
-import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.user.guide.PlayerStartNextGuideStageEvent;
 import dev.matswuuu.beeswarm.event.user.item.shopitem.UserEquipShopItemEvent;
 import dev.matswuuu.beeswarm.event.user.shop.single.UserBuyShopItemEvent;
-import dev.matswuuu.beeswarm.event.user.shop.single.UserPreOpenShopEvent;
-import dev.matswuuu.beeswarm.hive.bee.BeeService;
+import dev.matswuuu.beeswarm.event.user.shop.UserPreOpenShopEvent;
 import dev.matswuuu.beeswarm.item.ItemService;
 import dev.matswuuu.beeswarm.item.shopitem.AbstractShopItem;
-import dev.matswuuu.beeswarm.shop.AbstractShop;
 import dev.matswuuu.beeswarm.shop.ShopManager;
 import dev.matswuuu.beeswarm.shop.ShopService;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.*;
-import dev.matswuuu.beeswarm.world.BeeSwarmWorldService;
 import dev.matswuuu.sprukkit.library.command.annotations.validation.Sender;
 import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
@@ -32,7 +27,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Listener;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 import ru.cristalix.core.GlobalSerializers;
 import ru.cristalix.wada.Wada;
@@ -88,8 +82,7 @@ public class LargeShopManager implements ShopManager<LargeShop>, Listener {
 
             Collections.addAll(args,
                     itemName,
-                    ItemUtil.getInventoryLocalizedName(localizedName),
-                    item.getHoneyPrice()
+                    ItemUtil.getInventoryLocalizedName(localizedName)
             );
         }
 
@@ -104,16 +97,17 @@ public class LargeShopManager implements ShopManager<LargeShop>, Listener {
         Map<Stats, Double> buffs = json.has("buffs") ?
                 GlobalSerializers.fromJson(json.get("buffs"),
                         new TypeToken<Map<Stats, Double>>(){}.getType()) : Map.of();
-        var data = shopService.getShop(shopName, LargeShop.class).getItem(itemName);
+        var itemData = shopService.getShop(shopName, LargeShop.class).getItem(itemName);
         var userItems = user.getItems();
         var userLimitedItems = user.getLimitedItemsPurchased();
 
         ModTransferManager.get().send(ModTransferChannel.LARGE_SHOP_OPEN_FULL, user,
             shopName,
             itemName,
+            itemData.getHoneyPrice(),
             ItemUtil.getCharacteristics(buffs, true),
-            data.getItemPrice(),
-            userLimitedItems.getOrDefault(itemName, 0) == data.getLimit(),
+            itemData.getItemPrice(),
+            userLimitedItems.getOrDefault(itemName, 0) == itemData.getLimit(),
             userItems.containsKey(itemName) && userItems.get(itemName) instanceof AbstractShopItem
         );
     }

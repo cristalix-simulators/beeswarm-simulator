@@ -33,7 +33,6 @@ import ru.cristalix.enginex.util.math.V3;
 import ru.cristalix.i18n.I18n;
 
 import java.util.List;
-import java.util.Map;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class HiveSlotScreen extends GuiScreen {
@@ -214,7 +213,7 @@ public class HiveSlotScreen extends GuiScreen {
                 case EGG:
                     confirmationModal.open("beeswarm.inventory.use2", () -> {
                         ModTransferManager.get().send(
-                                ModTransferChannel.HIVE_SLOT_ITEM_USE,, beeIndex, itemName, 1L);
+                                ModTransferChannel.HIVE_SLOT_ITEM_USE, beeIndex, itemName, 1L);
                         close();
                     });
                     break;
@@ -224,7 +223,7 @@ public class HiveSlotScreen extends GuiScreen {
                 case TREAT:
                     amountModal.open(amount, input -> {
                         ModTransferManager.get().send(
-                                ModTransferChannel.HIVE_SLOT_ITEM_USE,, beeIndex, itemName, input);
+                                ModTransferChannel.HIVE_SLOT_ITEM_USE, beeIndex, itemName, input);
                         close();
                     });
                     break;
