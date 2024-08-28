@@ -73,4 +73,5 @@ beeswarm:
   bond: "Опыт пчелы §a+%s"
   buff: "%a§a+%s\\%"
   buff-inactive: "%a§7+%s\\%"
+  amulet-possible-buff: "%a§7+%s - %s\\%"
   field-pollen: "Пыльца на поле %a+%s\\%"

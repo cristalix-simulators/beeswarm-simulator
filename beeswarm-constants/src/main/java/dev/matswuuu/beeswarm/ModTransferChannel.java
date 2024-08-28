@@ -67,6 +67,14 @@ public class ModTransferChannel {
     public final String LARGE_SHOP_OPEN_FULL = "bss:lshop-open-full";
     public final String LARGE_SHOP_REQUEST_UPDATE_ITEM = "bss:lshop-req-upd";
     public final String LARGE_SHOP_UPDATE_ITEM = "bss:lshop-upd";
+    public final String SMALL_SHOP_PRE_OPEN = "bss:sshop-pre-open";
+    public final String SMALL_SHOP_REQUEST_LOAD = "bss:sshop-req-load";
+    public final String SMALL_SHOP_LOAD = "bss:sshop-load";
+    public final String SMALL_SHOP_OPEN = "bss:sshop-open";
+    public final String AMULET_SHOP_PRE_OPEN = "bss:ashop-pre-open";
+    public final String AMULET_SHOP_REQUEST_LOAD = "bss:ashop-req-load";
+    public final String AMULET_SHOP_LOAD = "bss:ashop-load";
+    public final String AMULET_SHOP_OPEN = "bss:ashop-open";
 
     public final String MOB_MISS = "bss:miss";
     public final String TARGET_MOB_ADD = "bss:add-target-mob";

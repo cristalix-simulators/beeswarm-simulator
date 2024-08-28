@@ -1,5 +1,8 @@
-package dev.matswuuu.beeswarm;
+package dev.matswuuu.beeswarm.screen.shop.small;
 
+import lombok.AccessLevel;
+import lombok.Builder;
+import lombok.experimental.FieldDefaults;
 import lombok.val;
 import ru.cristalix.enginex.element.CarvedRectangle;
 import ru.cristalix.enginex.element.Text;
@@ -10,18 +13,29 @@ import ru.cristalix.enginex.util.math.V3;
 import java.util.List;
 import java.util.Map;
 
-public class Element extends CarvedRectangle {
+@Builder
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+public class SmallShopItemElement extends CarvedRectangle {
 
-    public Element(
+    String name;
+    String localizedName;
+    long honeyPrice;
+    Map<String, Long> itemPrice;
+    List<Integer> amounts;
+
+    public SmallShopItemElement(
             String name,
             String localizedName,
             long honeyPrice,
-            List<String> characteristics,
             Map<String, Long> itemPrice,
-            boolean limitReached,
-            boolean canPurchase,
-            boolean canEquip
+            List<Integer> amounts
     ) {
+        this.name = name;
+        this.localizedName = localizedName;
+        this.honeyPrice = honeyPrice;
+        this.itemPrice = itemPrice;
+        this.amounts = amounts;
+
         val nameText = new Text(localizedName)
                 .setScale(1.24)
                 .setOriginAndAlign(Relative.CENTER);
