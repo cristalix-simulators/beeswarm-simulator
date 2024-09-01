@@ -1,16 +1,14 @@
 package dev.matswuuu.beeswarm.structure.dispenser;
 
+import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.event.user.structure.UserPressStructureEvent;
-import dev.matswuuu.beeswarm.structure.StructureManager;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.util.I18n;
-import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
-import lombok.experimental.NonFinal;
 import net.md_5.bungee.api.chat.BaseComponent;
 import net.md_5.bungee.api.chat.ComponentBuilder;
 import net.md_5.bungee.api.chat.TranslatableComponent;
@@ -20,7 +18,6 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
-import java.util.List;
 
 @ConfigurationProperties("structure")
 @Component
@@ -29,17 +26,7 @@ import java.util.List;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class UserPressDispenserListener implements Listener {
 
-    StructureManager structureManager;
     UserRepository userRepository;
-
-    @NonFinal
-    List<Dispenser> dispensers;
-
-    @PostConstruct
-    public void init() {
-        for (var dispenser : dispensers)
-            structureManager.createStructure(dispenser);
-    }
 
     @GenericEventHandler
     public void onUserPressStructure(UserPressStructureEvent<Dispenser> event) {
@@ -51,11 +38,12 @@ public class UserPressDispenserListener implements Listener {
             var item = userRepository.changeItemAmount(user, e.getKey(), amount);
 
             itemComponents.add(new TranslatableComponent(
-                    I18n.of("beeswarm.structure.dispenser.item", item.getLocalizedName(), amount))
+                    I18n.of(I18N.BEESWARM_STRUCTURE_DISPENSER_ITEM, item.getLocalizedName(), amount))
             );
         }
 
-        var components = new ComponentBuilder(new TranslatableComponent("beeswarm.structure.dispenser.got-items"))
+        var components = new ComponentBuilder(
+                new TranslatableComponent(I18N.BEESWARM_STRUCTURE_DISPENSER_GOT_ITEMS))
                 .append(itemComponents.toArray(BaseComponent[]::new))
                 .create();
         user.getPlayer().sendMessage(components);

@@ -1,7 +1,9 @@
 package dev.matswuuu.beeswarm.screen.shop.large;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
-import dev.matswuuu.beeswarm.event.screen.shop.OpenFullItemEvent;
+import dev.matswuuu.beeswarm.event.screen.shop.large.PreOpenFullItemEvent;
+import dev.matswuuu.beeswarm.screen.shop.AbstractItemElement;
+import dev.matswuuu.beeswarm.utils.ScreenUtil;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.util.CollectionUtils;
 import dev.xdark.clientapi.gui.Screen;
@@ -22,7 +24,6 @@ import ru.cristalix.enginex.event.input.MouseWheelEvent;
 import ru.cristalix.enginex.event.tick.PreTransformEvent;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Palette;
-import ru.cristalix.enginex.util.math.V3;
 
 import java.util.Set;
 
@@ -93,7 +94,7 @@ public class LargeShopScreen extends GuiScreen {
 
         val backgroundImage = new Image("shop")
                 .setId("background-image")
-                .setSize(new V3(1920, 1080))
+                .setSize(ScreenUtil.getScreenSize())
                 .setOriginAndAlign(Relative.CENTER)
                 .addChild(mainLayout);
 
@@ -122,7 +123,7 @@ public class LargeShopScreen extends GuiScreen {
         selected = select;
         if (selected) {
             if (currentElement.isFullLoaded())
-                new OpenFullItemEvent(shop, currentElement).call();
+                new PreOpenFullItemEvent(shop, currentElement).call();
             else ModTransferManager.get().send(
                     ModTransferChannel.LARGE_SHOP_REQUEST_FULL, shop.getName(), currentElement.getName());
         } else {
@@ -156,7 +157,7 @@ public class LargeShopScreen extends GuiScreen {
         }
     }
 
-    public void openFull(FullShopItemElement item) {
+    public void openFull(AbstractItemElement item) {
         getElementById("background-image").addChild(item);
         Animation.play(item, "appear-hide", 0.2, (__, progress) -> item.setScale(progress));
 

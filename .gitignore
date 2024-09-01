@@ -38,4 +38,5 @@ bin/
 ### Mac OS ###
 .DS_Store
 
+/beeswarm-resourcepack-bundler/cache
 /beeswarm-plugin/src/main/resources/configs/database.yml

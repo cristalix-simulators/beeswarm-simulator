@@ -6,9 +6,6 @@ item:
         list:
           - name: blue-extract
             duration: 600
-            cost:
-              blueberry: 50
-              royal-jelly: 10
             buffs:
               BLUE_POLLEN: 0.25
             unusable:
@@ -16,9 +13,6 @@ item:
               - super-smoothie
           - name: red-extract
             duration: 600
-            cost:
-              strawberry: 50
-              royal-jelly: 10
             buffs:
               RED_POLLEN: 0.25
             unusable:
@@ -26,9 +20,6 @@ item:
               - super-smoothie
           - name: enzyme
             duration: 600
-            cost:
-              pineapple: 50
-              royal-jelly: 10
             buffs:
               INSTANT_CONVERSION: 0.1
               CONVERT_RATE: 0.25
@@ -37,9 +28,6 @@ item:
               - super-smoothie
           - name: oil
             duration: 600
-            cost:
-              sunflower-seed: 50
-              royal-jelly: 10
             buffs:
               MOVE_SPEED: 1
             unusable:
@@ -47,9 +35,6 @@ item:
               - super-smoothie
           - name: glue
             duration: 600
-            cost:
-              pineapple: 50
-              royal-jelly: 10
             buffs:
               TOOL_POLLEN: 0.25
               BEE_POLLEN: 0.25
@@ -58,10 +43,6 @@ item:
               - super-smoothie
           - name: tropical-drink
             duration: 600
-            cost:
-              coconut: 10
-              enzyme: 2
-              oil: 2
             buffs:
               CRITICAL_CHANCE: 0.05
               WHITE_POLLEN: 0.25
@@ -70,11 +51,6 @@ item:
               - super-smoothie
           - name: purple-potion
             duration: 900
-            cost:
-              red-extract: 3
-              blue-extract: 3
-              glue: 3
-              neon-berry: 3
             buffs:
               CAPACITY_MULTIPLIER: 0.25
               CONVERT_RATE: 0.25
@@ -89,11 +65,6 @@ item:
               - super-smoothie
           - name: super-smoothie
             duration: 1200
-            cost:
-              neon-berry: 3
-              purple-potion: 3
-              tropical-drink: 3
-              star-jelly: 3
             buffs:
               CAPACITY_MULTIPLIER: 0.5
               RED_POLLEN: 0.6

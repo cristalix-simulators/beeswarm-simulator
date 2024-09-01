@@ -60,17 +60,17 @@ public class ModTransferChannel {
     public final String NEW_AMULET_DECLINE = "bss:decline-amulet";
 
     public final String SHOP_BUY = "bss:shop-buy";
+    public final String SHOP_UPDATE_ITEM = "bss:shop-update-item";
     public final String LARGE_SHOP_PRE_OPEN = "bss:lshop-pre-open";
     public final String LARGE_SHOP_REQUEST_PREVIEW = "bss:lshop-req-prev";
     public final String LARGE_SHOP_OPEN_PREVIEW = "bss:lshop-open-prev";
     public final String LARGE_SHOP_REQUEST_FULL = "bss:lshop-req-full";
     public final String LARGE_SHOP_OPEN_FULL = "bss:lshop-open-full";
     public final String LARGE_SHOP_REQUEST_UPDATE_ITEM = "bss:lshop-req-upd";
-    public final String LARGE_SHOP_UPDATE_ITEM = "bss:lshop-upd";
     public final String SMALL_SHOP_PRE_OPEN = "bss:sshop-pre-open";
     public final String SMALL_SHOP_REQUEST_LOAD = "bss:sshop-req-load";
     public final String SMALL_SHOP_LOAD = "bss:sshop-load";
-    public final String SMALL_SHOP_OPEN = "bss:sshop-open";
+    public final String SMALL_SHOP_REQUEST_UPDATE_ITEM = "bss:sshop-req-upd";
     public final String AMULET_SHOP_PRE_OPEN = "bss:ashop-pre-open";
     public final String AMULET_SHOP_REQUEST_LOAD = "bss:ashop-req-load";
     public final String AMULET_SHOP_LOAD = "bss:ashop-load";
@@ -84,6 +84,13 @@ public class ModTransferChannel {
     public final String SPAWN_ROGUE_VICIOUS_BEE_CIRCLES = "bss:vicious-circles";
 
     public final String REMOVE_ENTITY = "bss:remove-entity";
+
+    public final String BLENDER_IS_CHOICE_SCREEN_LOADED = "bss:blender-ch-loaded";
+    public final String BLENDER_REQUEST_CHOICE_SCREEN_LOAD = "bss:blender-req-ch";
+    public final String BLENDER_CHOICE_SCREEN_LOAD = "bss:blender-load-ch";
+    public final String BLENDER_IS_CRAFT_SCREEN_LOADED = "bss:blender-cr-loaded";
+    public final String BLENDER_REQUEST_CRAFT_SCREEN_LOAD = "bss:blender-req-cr";
+    public final String BLENDER_CRAFT_SCREEN_LOAD = "bss:blender-load-cr";
 
     public final String ANT_CHALLENGE_ANTS_SPAWN = "bss:ant-chl-ants-spawn";
     public final String ANT_CHALLENGE_START = "bss:ant-chl-start";

@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.hive;
 
+import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.beeswarm.utils.UserUtil;
@@ -40,10 +41,10 @@ public class HiveManager {
         var user = UserUtil.getUser(player);
 
         if (state && user.getPollen() == 0) {
-            MessageUtil.sendMessage(user, "beeswarm.instantconverter.notenoughtpollen");
+            MessageUtil.sendMessage(user, I18N.BEESWARM_STRUCTURE_INSTANT_CONVERTER_NOT_ENOUGH_POLLEN);
             return;
         } else if (!state && user.isConverting()) {
-            MessageUtil.sendMessage(user, "beeswarm.hive.stopconvert");
+            MessageUtil.sendMessage(user, I18N.BEESWARM_HIVE_STOPCONVERT);
         }
 
         user.setConverting(state);

@@ -1,19 +1,16 @@
 package dev.matswuuu.beeswarm.structure.instantconverter;
 
+import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.event.user.structure.UserPressStructureEvent;
 import dev.matswuuu.beeswarm.item.ItemName;
-import dev.matswuuu.beeswarm.structure.StructureManager;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
-import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
-import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import org.bukkit.Location;
 import org.bukkit.event.Listener;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -23,20 +20,7 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class InstantConverterManager implements Listener {
 
-    GameWorldService gameWorldService;
-    StructureManager structureManager;
     UserRepository userRepository;
-
-    @PostConstruct
-    public void init() {
-        var id = 0;
-
-        for (var e : gameWorldService.getAllPoints("converter").entrySet()) {
-            var v3 = e.getKey().getV3();
-            var location = new Location(e.getValue().getWorld(), v3.getX(), v3.getY(), v3.getZ());
-            structureManager.createStructure(new InstantConverter(id++, location));
-        }
-    }
 
     @GenericEventHandler
     public void onUserPressStructure(UserPressStructureEvent<InstantConverter> event) {
@@ -44,7 +28,7 @@ public class InstantConverterManager implements Listener {
         var items = user.getItems();
 
         if (!items.containsKey(ItemName.TICKET)) {
-            MessageUtil.sendMessage(user, "beeswarm.instantconverter.notenoughttickets");
+            MessageUtil.sendMessage(user, I18N.BEESWARM_STRUCTURE_INSTANT_CONVERTER_NOT_ENOUGH_TICKETS);
             event.setCancelled(true);
             return;
         }
@@ -56,7 +40,7 @@ public class InstantConverterManager implements Listener {
         var pollen = user.getPollen();
 
         if (pollen == 0) {
-            MessageUtil.sendMessage(user, "beeswarm.instantconverter.notenoughtpollen");
+            MessageUtil.sendMessage(user, I18N.BEESWARM_STRUCTURE_INSTANT_CONVERTER_NOT_ENOUGH_POLLEN);
             return false;
         }
 

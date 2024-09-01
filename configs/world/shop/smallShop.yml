@@ -2,8 +2,28 @@ shop:
   list:
     - name: "basic-egg-shop"
       class: "dev.matswuuu.beeswarm.shop.small.vending.basicegg.BasicEggVendingShop"
+      itemData:
+        itemName: "basic-egg"
+        limit: -1
+        amounts:
+          - 1
+    - name: "treat-shop"
+      class: "dev.matswuuu.beeswarm.shop.small.vending.basicegg.BasicEggVendingShop"
+      itemData:
+        itemName: "treat"
+        honeyPrice: 100
+        limit: -1
+        amounts:
+          - 1
+          - 10
+          - 100
+          - 1000
+          - 10000
+          - 100000
+          - 1000000
+          - 10000000
     - name: "hive-slot-shop"
-      class: "dev.matswuuu.beeswarm.shop.small.vending.hiveslot.HiveSlotVendingShop"
+      class: "dev.matswuuu.beeswarm.shop.small.hiveslot.HiveSlotSmallShop"
       prices:
         - 3000000
         - 7750000

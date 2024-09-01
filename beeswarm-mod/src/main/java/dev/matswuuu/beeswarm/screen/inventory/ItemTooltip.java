@@ -13,7 +13,8 @@ import java.util.List;
 
 public class ItemTooltip extends AbstractTooltip {
 
-    public ItemTooltip(String localizedName, List<String> characteristics, String description) {
+    public ItemTooltip(String localizedName, List<String> characteristics,
+                       String description) {
         val nameText = new Text(localizedName)
                 .setScale(1.24)
                 .setPos(new V3(14, 14))

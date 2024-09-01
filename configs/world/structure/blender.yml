@@ -1,0 +1,70 @@
+structure:
+  - class: "dev.matswuuu.beeswarm.structure.blender.Blender"
+    location: "blender"
+    items:
+      - itemName: "blue-extract"
+        price:
+          blueberry: 50
+          royal-jelly: 10
+      - itemName: "red-extract"
+        price:
+          strawberry: 50
+          royal-jelly: 10
+      - itemName: "enzyme"
+        price:
+          pineapple: 50
+          royal-jelly: 10
+      - itemName: "oil"
+        price:
+          sunflower-seed: 50
+          royal-jelly: 10
+      - itemName: "glue"
+        price:
+          gumdrops: 50
+          royal-jelly: 10
+      - itemName: "tropical-drink"
+        price:
+          coconut: 10
+          enzyme: 2
+          oil: 2
+      - itemName: "purple-potion"
+        price:
+          red-extract: 3
+          blue-extract: 3
+          glue: 3
+          neon-berry: 3
+      - itemName: "super-smoothie"
+        price:
+          neon-berry: 3
+          purple-potion: 3
+          tropical-drink: 3
+          star-jelly: 3
+      - itemName: "field-dice"
+        price:
+          blue-extract: 1
+          red-extract: 1
+          enzyme: 1
+      - itemName: "smooth-dice"
+        price:
+          field-dice: 3
+          oil: 4
+          enzyme: 1
+      - itemName: "loaded-dice"
+        price:
+          smooth-dice: 3
+          oil: 12
+          enzyme: 25
+          glue: 3
+      - itemName: "glitter"
+        price:
+          moon-charm: 25
+          magic-bean: 1
+      - itemName: "moon-charm"
+        price:
+          pineapple: 20
+          blueberry: 20
+          strawberry: 20
+      - itemName: "star-jelly"
+        price:
+          royal-jelly: 100
+          glitter: 3

@@ -49,7 +49,7 @@ public class QuestRequirement extends Mask {
                 .setColor(Palette.GREEN);
 
         setOutline(2);
-        setOutlineColor(Palette2.BROWN.alpha(0.62));
+        setOutlineColor(Palette2.BROWN_LIGHT.alpha(0.62));
         setSize(new V3(446, 24 + 36 + requirementText.getSize().getY() + progressBar.getSize().getY()));
         addChild(requirementText, progressBar);
     }

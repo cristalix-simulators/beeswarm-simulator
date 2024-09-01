@@ -1,0 +1,197 @@
+package dev.matswuuu.beeswarm;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.JsonObject;
+import com.google.gson.stream.JsonReader;
+import com.google.gson.stream.JsonWriter;
+import lombok.SneakyThrows;
+import org.apache.commons.io.FileUtils;
+
+import java.io.*;
+import java.net.URI;
+import java.nio.file.FileSystems;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.nio.file.StandardOpenOption;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Map;
+import java.util.Properties;
+import java.util.UUID;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipOutputStream;
+
+@SuppressWarnings("all")
+public class Main {
+
+    @SneakyThrows
+    public static void main(String[] args) {
+        var path = "resources/model";
+        var in = new File(path);
+
+        // rename previous
+        var out = new File("beeswarm-resourcepack-bundler/cache/minecraft/mcpatcher/cit");
+        FileUtils.cleanDirectory(out);
+        var outPath = out.getPath();
+        out.mkdirs();
+
+        var gson = new GsonBuilder().setPrettyPrinting().create();
+
+        // create hive slots
+        FileUtils.copyFile(new File("resources/model/hiveslot/hive_slot.png"), new File(out, "hive_slot.png"));
+        for (var iconFile : new File("resources/textures/beeicon").listFiles()) {
+            var name = iconFile.getName().replace(".png", "").toLowerCase();
+            var bee = name.replace("_icon", "");
+            FileUtils.copyFile(iconFile, new File(out, iconFile.getName()));
+
+            FileUtils.copyFile(new File("resources/model/hiveslot/hive_slot.json"), new File(out, bee + "_hive_slot.json"));
+//            FileUtils.copyFile(new File("resources/model/hiveslot/gifted_hive_slot.json"), new File(out, bee + "_gifted_hive_slot.json"));
+
+            var hiveSlotFile = new File(out, bee + "_hive_slot.json");
+            JsonObject hiveSlotJson = gson.fromJson(
+                    new JsonReader(new FileReader(hiveSlotFile)), JsonObject.class);
+            hiveSlotJson.get("textures").getAsJsonObject().addProperty("1", "./" + name);
+
+            var writer = new FileWriter(hiveSlotFile);
+            writer.write(hiveSlotJson.toString());
+            writer.flush();
+            writer.close();
+
+            var basicProperties = new Properties(){{
+                setProperty("type", "item");
+                setProperty("items", "clay_ball");
+                setProperty("texture", name);
+                setProperty("model", bee + "_hive_slot.json");
+                setProperty("nbt.beeswarm", bee + "_hive_slot");
+            }};
+            writeProperties(outPath, bee + "_hive_slot", basicProperties);
+            break;
+
+//            var giftedHiveSlotFile = new File(out, bee + "_gifted_hive_slot.json");
+//            JsonObject giftedHiveSlotJson = gson.fromJson(
+//            new JsonReader(new FileReader(giftedHiveSlotFile)), JsonObject.class);
+//            giftedHiveSlotJson.get("textures").getAsJsonObject().addProperty("1", "./" + name);
+//
+//            var writer2 = new FileWriter(giftedHiveSlotFile);
+//            writer2.write(giftedHiveSlotJson.toString());
+//            writer2.flush();
+//            writer2.close();
+//
+//            var giftedProperties = new Properties();
+//            giftedProperties.setProperty("type", "item");
+//            giftedProperties.setProperty("matchItems", "clay_ball");
+//            giftedProperties.setProperty("texture", name);
+//            giftedProperties.setProperty("model", bee + "_gifted_hive_slot.json");
+//            giftedProperties.setProperty("nbt.beeswarm", bee + "-gifted-hive-slot");
+//            writeProperties(outPath, bee + "_gifted_hive_slot", giftedProperties);
+        }
+
+//        // create properties
+//        for (var file : FileUtils.listFiles(in, new String[]{"png"}, true)) {
+//            var name = file.getName().replace(".png", "").toLowerCase();
+//            if (name.contains("layer") || name.contains("hiveslot")) continue;
+//
+//            var properties = new Properties();
+//
+//            var items = "clay_ball";
+//            var filePath = file.getPath();
+//            if (filePath.contains("armor")) {
+//                if (filePath.contains("hat")) items = "chainmail_helmet";
+//                else if (filePath.contains("bag")) items = "chainmail_chestplate";
+//                else if (filePath.contains("belt")) items = "chainmail_leggings";
+//                else if (filePath.contains("boots")) items = "chainmail_boots";
+//
+//                var layer = name + "_layer";
+//                var armorProperties = new Properties();
+//                armorProperties.setProperty("type", "armor");
+//                armorProperties.setProperty("items", items);
+//                armorProperties.setProperty("texture.chainmail_layer_1", layer);
+//                armorProperties.setProperty("texture.chainmail_layer_1_overlay", layer);
+//                armorProperties.setProperty("nbt.beeswarm", name);
+//
+//                writeProperties(file.getParent(), name + "_layer", armorProperties);
+//            } else if (filePath.contains("model")) {
+//                if (new File(file.getParent(), file.getName().replace("png", "json")).exists())
+//                    properties.setProperty("model", name + ".json");
+//            } else if (filePath.contains("tool")) {
+//                items = "wooden_shovel";
+//
+//                if (new File(file.getParent(), file.getName().replace("png", "json")).exists())
+//                    properties.setProperty("model", name + ".json");
+//            } else if (filePath.contains("block")) {
+//                var blocks = new File("resourcepack/latest/minecraft/textures/blocks");
+//                blocks.mkdirs();
+//
+//                FileUtils.copyFile(file, new File(blocks, file.getName()));
+//
+//                continue;
+//            }
+//
+//            properties.setProperty("type", "item");
+//            properties.setProperty("items", items);
+//            properties.setProperty("texture", name);
+//            properties.setProperty("nbt.beeswarm", name);
+//
+//            writeProperties(file.getParent(), name, properties);
+//        }
+
+        // input
+//        for (var f : FileUtils.listFiles(in, null, true))
+//            FileUtils.copyFile(f, new File(out, f.getName()));
+
+        // zip
+        var zipOut = new File("beeswarm-resourcepack-bundler/out/resourcepack.zip");
+        var fos = new FileOutputStream(zipOut);
+        var zipOutputStream = new ZipOutputStream(fos);
+        zip(new File("beeswarm-resourcepack-bundler/cache"), "assets", zipOutputStream);
+        zipOutputStream.close();
+        fos.close();
+
+        // configs (pack.mcmeta, pack.png)
+        var uri = URI.create("jar:" + zipOut.toPath().toUri());
+        var env = Map.of("create", "true");
+        try (var fs = FileSystems.newFileSystem(uri, env)) {
+            for (var f : FileUtils.listFiles(new File("beeswarm-resourcepack-bundler/other"), null, true))
+                Files.write(fs.getPath(f.getName()), Files.readAllBytes(f.toPath()), StandardOpenOption.CREATE);
+        }
+
+        for (var file : FileUtils.listFiles(in, new String[]{"properties"}, true))
+            file.delete();
+    }
+
+    @SneakyThrows
+    private static void writeProperties(String parent, String name, Properties properties) {
+        var propertiesFile = new File(parent, name + ".properties");
+        propertiesFile.createNewFile();
+
+        var os = new FileOutputStream(propertiesFile);
+        properties.store(os, "properties");
+        os.close();
+    }
+
+    @SneakyThrows
+    private static void zip(File f, String fileName, ZipOutputStream zipOut) {
+        if (f.isDirectory()) {
+            zipOut.putNextEntry(new ZipEntry(fileName.endsWith("/") ? fileName : fileName + "/"));
+            zipOut.closeEntry();
+
+            for (var childFile : f.listFiles())
+                zip(childFile, fileName + "/" + childFile.getName(), zipOut);
+
+            return;
+        }
+
+        var fis = new FileInputStream(f);
+        var zipEntry = new ZipEntry(fileName);
+        zipOut.putNextEntry(zipEntry);
+
+        var bytes = new byte[1024];
+        int length;
+        while ((length = fis.read(bytes)) >= 0)
+            zipOut.write(bytes, 0, length);
+
+        fis.close();
+    }
+
+}

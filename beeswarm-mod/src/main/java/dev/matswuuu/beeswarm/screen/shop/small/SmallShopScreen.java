@@ -1,21 +1,64 @@
 package dev.matswuuu.beeswarm.screen.shop.small;
 
+import dev.matswuuu.beeswarm.utils.ScreenUtil;
+import dev.matswuuu.sprukkit.mod.util.CollectionUtils;
+import dev.xdark.clientapi.resource.ResourceLocation;
 import lombok.val;
+import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.element.CarvedRectangle;
 import ru.cristalix.enginex.element.GuiScreen;
+import ru.cristalix.enginex.element.Image;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 
 public class SmallShopScreen extends GuiScreen {
 
-    public SmallShopScreen() {
-        val backgroundElement = new CarvedRectangle()
-                .setColor(Palette.GREY_DARK.alpha(0.62))
-                .setSize(new V3(296, 800))
+    public SmallShopScreen(SmallShop shop) {
+        val glow = new Image("textures/others/glow.png")
+                .setColor(Palette.GREY_MIDDLE.alpha(0.28))
+                .setSize(ScreenUtil.getScreenSize())
                 .setOriginAndAlign(Relative.CENTER);
+        val shopImage = new Image("small_shop")
+                .setSize(new V3(960, 830))
+                .setOriginAndAlign(Relative.CENTER)
+                .addChild(shop.getItem(), glow);
 
-        addChild(backgroundElement);
+        val vignette = new Image("textures/misc/vignette.png")
+                .setColor(Palette.YELLOW_MIDDLE.alpha(0.28))
+                .setSize(ScreenUtil.getScreenSize())
+                .setOriginAndAlign(Relative.CENTER);
+        val backgroundCarved = new CarvedRectangle()
+                .setColor(Palette.BLACK.alpha(0.28))
+                .setSize(ScreenUtil.getScreenSize())
+                .setOriginAndAlign(Relative.CENTER)
+                .addChild(vignette);
+        val backgroundImage = new Image("background")
+                .setColor(Palette.GREY_DARK)
+                .setSize(ScreenUtil.getScreenSize())
+                .setOriginAndAlign(Relative.CENTER)
+                .addChild(backgroundCarved);
+
+        addChild(backgroundImage, shopImage);
+    }
+
+    @Override
+    public void open() {
+        super.open();
+        if (!Animation.hasAnimation(this, "open-close")) {
+            Animation.play(this, "open-close", 0.2, (element, progress) ->
+                    setAlpha(progress)
+            );
+        }
+    }
+
+    @Override
+    public void close() {
+        if (!Animation.hasAnimation(this, "open-close")) {
+            Animation.play(this, "open-close", 0.2, (element, progress) ->
+                    setAlpha(1 - progress)
+            ).onComplete(element -> super.close());
+        }
     }
 
 }

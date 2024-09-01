@@ -37,12 +37,15 @@ public class GuideManager implements Listener {
         previousNpc.getNpc().remove(player);
 
         var nextIndex = index + 1;
-        var nextNpc = guideNPCS.get(nextIndex);
-        user.setGuideIndex(nextNpc == null ? -1 : nextIndex);
-        if (nextNpc != null) {
-            nextNpc.getMarker().show(player);
-            nextNpc.getNpc().send(player);
+        if (nextIndex == guideNPCS.size()) {
+            user.setGuideIndex(-1);
+            return;
         }
+
+        user.setGuideIndex(nextIndex);
+        var nextNpc = guideNPCS.get(nextIndex);
+        nextNpc.getMarker().show(player);
+        nextNpc.getNpc().send(player);
     }
 
     public void start(Player player, int index) {

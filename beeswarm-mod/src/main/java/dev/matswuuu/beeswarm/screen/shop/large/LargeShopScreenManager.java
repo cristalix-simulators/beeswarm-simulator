@@ -1,10 +1,10 @@
 package dev.matswuuu.beeswarm.screen.shop.large;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
-import dev.matswuuu.beeswarm.event.screen.shop.BuyItemEvent;
-import dev.matswuuu.beeswarm.event.screen.shop.OpenFullItemEvent;
-import dev.matswuuu.beeswarm.hud.top.TopBarManager;
-import dev.matswuuu.beeswarm.item.ItemManager;
+import dev.matswuuu.beeswarm.event.screen.shop.large.PreOpenFullItemEvent;
+import dev.matswuuu.beeswarm.event.screen.shop.OpenItemEvent;
+import dev.matswuuu.beeswarm.screen.shop.AbstractItemElement;
+import dev.matswuuu.beeswarm.screen.shop.ShopService;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
@@ -15,34 +15,24 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 
-import java.util.HashMap;
-import java.util.Map;
-import java.util.stream.Collectors;
-
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class  LargeShopScreenManager implements Manager {
+public class LargeShopScreenManager implements Manager {
 
-    Map<String, LargeShop> shops = new HashMap<>();
-    ItemManager itemManager;
-    TopBarManager topBarManager;
+    ShopService shopService;
 
     @Override
     public void registerEvents(EventManager eventManager) {
-        eventManager.registerEventHandler(OpenFullItemEvent.class, event ->
+        eventManager.registerEventHandler(PreOpenFullItemEvent.class, event ->
                 ModTransferManager.get().send(ModTransferChannel.LARGE_SHOP_REQUEST_UPDATE_ITEM,
                         event.getShop().getName(),
                         event.getPreviewItem().getName()
                 )
         );
-        eventManager.registerEventHandler(BuyItemEvent.class, event -> {
-            val itemName = event.getItemName();
-            shops.entrySet().stream()
-                    .filter(e -> e.getValue().getPreviewItem(itemName) != null)
-                    .findFirst()
-                    .map(Map.Entry::getKey)
-                    .ifPresent(shopName -> ModTransferManager.get().send(
-                            ModTransferChannel.SHOP_BUY, shopName, itemName));
+        eventManager.registerEventHandler(OpenItemEvent.class, event -> {
+            val shop = event.getShop();
+            if (shop instanceof LargeShop)
+                openFull((LargeShop) shop, shop.getItem(event.getItemName()));
         });
     }
 
@@ -58,22 +48,19 @@ public class  LargeShopScreenManager implements Manager {
         );
         modTransferManager.registerContextChannel(
                 ModTransferChannel.LARGE_SHOP_OPEN_FULL,
-                this::openFull
-        );
-        modTransferManager.registerChannel(
-                ModTransferChannel.LARGE_SHOP_UPDATE_ITEM,
-                this::updateItem
+                this::loadFull
         );
     }
 
     private void preOpen(String shopName) {
-        if (shops.containsKey(shopName)) openPreview(shops.get(shopName));
+        if (shopService.hasShop(shopName))
+            openPreview(shopService.getShop(shopName));
         else ModTransferManager.get().send(
                 ModTransferChannel.LARGE_SHOP_REQUEST_PREVIEW, shopName);
     }
 
     private void loadPreview(LargeShop shop) {
-        shops.put(shop.getName(), shop);
+        shopService.addShop(shop);
         openPreview(shop);
     }
 
@@ -81,9 +68,9 @@ public class  LargeShopScreenManager implements Manager {
         shop.getScreen().openPreview();
     }
 
-    private void openFull(ByteBufHandlerService byteBufHandlerService,
+    private void loadFull(ByteBufHandlerService byteBufHandlerService,
                           AdvancedByteBuf data) {
-        val shop = shops.get(data.readString());
+        LargeShop shop = shopService.getShop(data.readString());
         val itemName = data.readString();
         val previewItem = shop.getPreviewItem(itemName);
 
@@ -101,31 +88,8 @@ public class  LargeShopScreenManager implements Manager {
         openFull(shop, item);
     }
 
-    private void updateItem(AdvancedByteBuf data) {
-        val shop = shops.get(data.readString());
-        val itemName = data.readString();
-        val item = shop.getPreviewItem(itemName).getFullShopItemElement();
-        item.setLimitReached(data.readBoolean());
-        item.setCanEquip(data.readBoolean());
-
-        openFull(shop, item);
-    }
-
-    private void openFull(LargeShop shop, FullShopItemElement item) {
-        val itemPrice = item.getItemPrice();
-        val userItems = itemManager.getItemMap();
-        val missingItems = itemPrice.entrySet().stream()
-                .filter(e -> {
-                    val itemName = e.getKey();
-                    return !userItems.containsKey(itemName) ||
-                            userItems.get(itemName).getAmount() < e.getValue();
-                })
-                .map(Map.Entry::getKey)
-                .collect(Collectors.toSet());
-
-        val isEnoughHoney = topBarManager.getHoney() >= item.getHoneyPrice();
-        item.setCanPurchase(missingItems.isEmpty() && isEnoughHoney, missingItems, isEnoughHoney);
-
+    private void openFull(LargeShop shop, AbstractItemElement item) {
+        shopService.updatePurchaseStatus(item);
         shop.getScreen().openFull(item);
     }
 

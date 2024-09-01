@@ -7,5 +7,3 @@ item:
           - name: glitter
             duration: 600
             percent: 1
-            cost:
-              moon-charm: 25

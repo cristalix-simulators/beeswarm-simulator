@@ -1,13 +1,11 @@
 package dev.matswuuu.beeswarm.structure.antaccessor;
 
+import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.event.user.structure.UserPressStructureEvent;
 import dev.matswuuu.beeswarm.item.ItemName;
-import dev.matswuuu.beeswarm.structure.StructureManager;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
-import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
-import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -21,23 +19,15 @@ import ru.cristalix.wada.Wada;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class UserPressAntAccessorListener implements Listener {
 
-    GameWorldService gameWorldService;
     UserRepository userRepository;
-    StructureManager structureManager;
     AntChallengeManager antChallengeManager;
-
-    @PostConstruct
-    public void init() {
-        var location = gameWorldService.getUniquePointLocation("ant-accessor");
-        structureManager.createStructure(new AntAccessor(location));
-    }
 
     @GenericEventHandler
     public void onUserPressStructure(UserPressStructureEvent<AntAccessor> event) {
         var user = event.getGamePlayer();
 
         if (!user.getItems().containsKey(ItemName.ANT_PASS)) {
-            MessageUtil.sendMessage(user, "beeswarm.antchallenge.notenoughpasses");
+            MessageUtil.sendMessage(user, I18N.BEESWARM_CHALLENGE_ANT_NOT_ENOUGH_PASSES);
             event.setCancelled(true);
             return;
         }

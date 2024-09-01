@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.entity.mob.enemy.antchallenge;
 
+import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.utils.Utils;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
@@ -31,7 +32,7 @@ public class TextInfo extends CarvedRectangle {
     long required;
     
     public TextInfo() {
-        val challengeNameText = new Text("beeswarm.structure.antaccessor.localizedname")
+        val challengeNameText = new Text(I18N.BEESWARM_STRUCTURE_ANT_ACCESSOR_LOCALIZED_NAME)
                 .setAutoSkip(300)
                 .setPos(new V3(0, 14))
                 .setOriginAndAlign(Relative.TOP);
@@ -76,13 +77,13 @@ public class TextInfo extends CarvedRectangle {
         val timeLeft = (endTime - System.currentTimeMillis()) / 1_000;
         val minutes = timeLeft / 60;
         val seconds = timeLeft % 60;
-        timeText.setValue(I18n.of("beeswarm.challenge.ant.time-left",
+        timeText.setValue(I18n.of(I18N.BEESWARM_CHALLENGE_ANT_ANT_TIME_LEFT,
                 String.format("%02d:%02d", minutes, seconds)));
     }
 
     public void start(long duration) {
-        roundText.setValue(I18n.of("beeswarm.challenge.ant.current-round", 1));
-        scoreText.setValue(I18n.of("beeswarm.challenge.ant.current-score", 0));
+        roundText.setValue(I18n.of(I18N.BEESWARM_CHALLENGE_ANT_ANT_CURRENT_ROUND, 1));
+        scoreText.setValue(I18n.of(I18N.BEESWARM_CHALLENGE_ANT_ANT_CURRENT_SCORE, 0));
         updateProgressBar(0);
 
         endTime = System.currentTimeMillis() + duration;
@@ -93,7 +94,7 @@ public class TextInfo extends CarvedRectangle {
     public void update(int score, long collected) {
         this.collected = collected;
 
-        scoreText.setValue(I18n.of("beeswarm.challenge.ant.current-score", score));
+        scoreText.setValue(I18n.of(I18N.BEESWARM_CHALLENGE_ANT_ANT_CURRENT_SCORE, score));
         updateTimeLeft();
         updateProgressBar((double) collected / required);
     }
@@ -101,7 +102,7 @@ public class TextInfo extends CarvedRectangle {
     public void startNewRound(int round, long required) {
         this.required = required;
 
-        roundText.setValue(I18n.of("beeswarm.challenge.ant.current-round", round));
+        roundText.setValue(I18n.of(I18N.BEESWARM_CHALLENGE_ANT_ANT_CURRENT_ROUND, round));
         updateProgressBar(0);
     }
 

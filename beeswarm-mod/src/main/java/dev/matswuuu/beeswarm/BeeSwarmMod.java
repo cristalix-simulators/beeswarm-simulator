@@ -12,6 +12,7 @@ import dev.matswuuu.beeswarm.bytebuf.handlers.inventory.InventoryItemReader;
 import dev.matswuuu.beeswarm.bytebuf.handlers.screen.*;
 import dev.matswuuu.beeswarm.bytebuf.handlers.entity.slot.HiveSlotReader;
 import dev.matswuuu.beeswarm.bytebuf.handlers.screen.shop.LargeShopReader;
+import dev.matswuuu.beeswarm.bytebuf.handlers.screen.shop.SmallShopReader;
 import dev.matswuuu.beeswarm.entity.EntityManager;
 import dev.matswuuu.beeswarm.entity.ServerSideEntityManager;
 import dev.matswuuu.beeswarm.entity.amulet.AmuletManager;
@@ -23,7 +24,10 @@ import dev.matswuuu.beeswarm.entity.mob.enemy.area.AreaMobManager;
 import dev.matswuuu.beeswarm.entity.mob.publicmob.firefly.FireflyManager;
 import dev.matswuuu.beeswarm.entity.token.TokenManager;
 import dev.matswuuu.beeswarm.nametag.NameTagManager;
+import dev.matswuuu.beeswarm.screen.blender.BlenderScreenManager;
+import dev.matswuuu.beeswarm.screen.shop.ShopService;
 import dev.matswuuu.beeswarm.screen.shop.large.LargeShopScreenManager;
+import dev.matswuuu.beeswarm.screen.shop.small.SmallShopScreenManager;
 import dev.matswuuu.beeswarm.settings.HideManager;
 import dev.matswuuu.beeswarm.hive.bee.BeeManager;
 import dev.matswuuu.beeswarm.hive.bee.ability.AbilityManager;
@@ -54,14 +58,14 @@ import dev.matswuuu.beeswarm.screen.stats.StatsManager;
 import dev.matswuuu.beeswarm.screen.world.WorldScreenManager;
 import dev.matswuuu.beeswarm.particle.field.FieldBoostManager;
 import dev.matswuuu.beeswarm.particle.sprinkler.SprinklerManager;
-import dev.matswuuu.beeswarm.shop.singleshop.SingleShopManager;
 import dev.matswuuu.beeswarm.world.WorldManager;
 import dev.matswuuu.beeswarm.structure.blender.BlenderManager;
 import dev.matswuuu.beeswarm.utils.notification.NotificationManager;
 import dev.matswuuu.sprukkit.mod.AbstractSprukkitMod;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.ByteBufHandlerService;
 import dev.matswuuu.sprukkit.mod.module.ManagerInjector;
-import ru.cristalix.enginex.renderer.contexts.Overlay;
+import dev.xdark.clientapi.event.chat.ChatSend;
+import ru.cristalix.enginex.Enginex;
 
 public class BeeSwarmMod extends AbstractSprukkitMod {
 
@@ -85,7 +89,9 @@ public class BeeSwarmMod extends AbstractSprukkitMod {
                 new QuestReader(),
                 new HiveSlotReader(),
                 new DonateGroupReader(),
-                new LargeShopReader()
+                new LargeShopReader(),
+                new SmallShopReader(),
+                new BlenderItemReader()
         );
     }
 
@@ -112,7 +118,6 @@ public class BeeSwarmMod extends AbstractSprukkitMod {
                 new HealthBarManager(),
                 new StatsManager(),
                 new TokenManager(),
-                new SingleShopManager(),
                 new BindManager(),
                 new BeamStormManager(),
                 new FireflyManager(),
@@ -136,7 +141,10 @@ public class BeeSwarmMod extends AbstractSprukkitMod {
         managerInjector.register(new TokenLinkManager(managerInjector.get(EntityManager.class)));
         managerInjector.register(new RogueViciousBeeManager(managerInjector.get(WorldManager.class)));
         managerInjector.register(new AntChallengeManager(managerInjector.get(BeeManager.class)));
-        managerInjector.register(new LargeShopScreenManager(managerInjector.get(ItemManager.class), managerInjector.get(TopBarManager.class)));
+        managerInjector.register(new ShopService(managerInjector.get(ItemManager.class), managerInjector.get(TopBarManager.class)));
+        managerInjector.register(new LargeShopScreenManager(managerInjector.get(ShopService.class)));
+        managerInjector.register(new SmallShopScreenManager(managerInjector.get(ShopService.class)));
+        managerInjector.register(new BlenderScreenManager(managerInjector.get(ItemManager.class)));
     }
 
     private void registerBinds() {

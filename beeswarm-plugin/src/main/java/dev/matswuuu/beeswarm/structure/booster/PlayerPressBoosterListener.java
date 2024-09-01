@@ -5,7 +5,7 @@ import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.item.craftable.usable.fieldboost.FieldBoostItem;
 import dev.matswuuu.beeswarm.item.craftable.usable.fieldboost.FieldEffectManager;
-import dev.matswuuu.beeswarm.structure.StructureManager;
+import dev.matswuuu.beeswarm.structure.StructureService;
 import dev.matswuuu.beeswarm.utils.ObjectUtils;
 import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
@@ -25,22 +25,8 @@ import java.util.List;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class PlayerPressBoosterListener implements Listener {
 
-    GameWorldService gameWorldService;
-    StructureManager structureManager;
     FieldService fieldService;
     FieldEffectManager fieldEffectManager;
-
-    @PostConstruct
-    public void init() {
-        for (var e : gameWorldService.getAllPoints("booster").entrySet()) {
-            var point = e.getKey();
-            var v3 = point.getV3();
-            var location = new Location(e.getValue().getWorld(), v3.getX(), v3.getY(), v3.getZ());
-            var color = Field.FieldColor.valueOf(point.getTag().toUpperCase());
-
-            structureManager.createStructure(new Booster(location, color));
-        }
-    }
 
     @GenericEventHandler
     public void onUserPressStructure(UserPressStructureEvent<Booster> event) {

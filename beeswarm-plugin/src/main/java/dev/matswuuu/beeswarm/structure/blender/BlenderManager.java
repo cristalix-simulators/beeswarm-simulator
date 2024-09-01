@@ -1,22 +1,25 @@
 package dev.matswuuu.beeswarm.structure.blender;
 
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.user.structure.UserPressStructureEvent;
 import dev.matswuuu.beeswarm.item.ItemService;
-import dev.matswuuu.beeswarm.item.craftable.CraftableItem;
-import dev.matswuuu.beeswarm.structure.StructureManager;
+import dev.matswuuu.beeswarm.structure.StructureService;
 import dev.matswuuu.beeswarm.user.UserRepository;
+import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.sprukkit.library.command.annotations.validation.Sender;
 import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
+import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.library.modtransfer.annotations.MessageHandler;
 import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
+import org.bukkit.entity.Player;
 import org.bukkit.event.Listener;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
-
-import java.util.List;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -24,19 +27,17 @@ import java.util.List;
 public class BlenderManager implements Listener {
 
     GameWorldService gameWorldService;
+    StructureService structureService;
+
     UserRepository userRepository;
-    StructureManager structureManager;
     ItemService itemService;
 
     @NonFinal
-    List<CraftableItem> craftableItems;
+    Blender blender;
 
     @PostConstruct
     public void init() {
-        var location = gameWorldService.getUniquePointLocation("blender");
-        structureManager.createStructure(new Blender(location));
-
-//        craftableItems = itemService.getItems(CraftableItem.class);
+        this.blender = structureService.getSingleStructure(Blender.class);
 
 //        AdvancedModTransfer.registerUserChannel("bss:request_blender", this::load);
 //        AdvancedModTransfer.registerUserChannel("bss:urequest_blender", this::update);
@@ -46,28 +47,33 @@ public class BlenderManager implements Listener {
     }
 
     @GenericEventHandler
-    public boolean onUserPressStructure(UserPressStructureEvent<Blender> event) {
+    public void onUserPressStructure(UserPressStructureEvent<Blender> event) {
         var user = event.getGamePlayer();
         var blenderItem = user.getBlenderItem();
-//        if ((blenderItem != null) && blenderItem.isEnded()) end(user);
 
-//        new AdvancedModTransfer().send("bss:open_blender", user);
+        if (blenderItem != null) {
+            if (blenderItem.isEnded()) end(user);
+            else {
+                ModTransferManager.get().send(ModTransferChannel.BLENDER_IS_CRAFT_SCREEN_LOADED, user);
+                return;
+            }
+        }
 
-        return false;
+        ModTransferManager.get().send(ModTransferChannel.BLENDER_IS_CHOICE_SCREEN_LOADED, user);
     }
 
-//    @MessageHandler("bss:request_blender")
-//    private void load(User user, AdvancedModTransfer data) {
-//        var outData = new AdvancedModTransfer();
-//
-//        for (var item : craftableItems)
-//            outData.writeString(item.getName())
-//                    .writeString(item.getLocalizedName())
-//                    .writeString(item.getDescription())
-//                    .writeMap(item.getCost());
-//
-//        outData.send("bss:load_blender", user);
-//    }
+    @MessageHandler(ModTransferChannel.BLENDER_REQUEST_CHOICE_SCREEN_LOAD)
+    public void onUserRequestBlenderChoiceScreenLoad(@Sender Player player) {
+        ModTransferManager.get().send(ModTransferChannel.BLENDER_CHOICE_SCREEN_LOAD,
+                player, blender.getItems());
+    }
+
+    @MessageHandler(ModTransferChannel.BLENDER_REQUEST_CRAFT_SCREEN_LOAD)
+    public void onUserRequestCraftScreenLoad(@Sender User user) {
+
+    }
+
+
 //
 //    private int getTotal(User user, CraftableItem item) {
 //        var userItems = user.getItems();
@@ -142,12 +148,10 @@ public class BlenderManager implements Listener {
 //        end(user);
 //    }
 //
-//    private void end(User user) {
-//        var blenderItem = user.getBlenderItem();
-//        var item = itemService.getItem(blenderItem.getItemName());
-//
-//        userRepository.changeItemAmount(user, item, blenderItem.getAmount());
-//        user.setBlenderItem(null);
-//    }
+    private void end(User user) {
+        var blenderItem = user.getBlenderItem();
+        userRepository.changeItemAmount(user, blenderItem.getItemName(), blenderItem.getAmount());
+        user.setBlenderItem(null);
+    }
 
 }

@@ -1,5 +1,7 @@
 package dev.matswuuu.beeswarm.screen.shop.large;
 
+import dev.matswuuu.beeswarm.screen.shop.AbstractItemElement;
+import dev.matswuuu.beeswarm.screen.shop.AbstractShop;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
@@ -8,14 +10,13 @@ import java.util.List;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class LargeShop {
+public class LargeShop extends AbstractShop {
 
-    String name;
     LargeShopScreen screen;
     List<PreviewShopItemElement> previewItems;
 
     public LargeShop(String name, List<PreviewShopItemElement> previewItems) {
-        this.name = name;
+        super(name);
         this.previewItems = previewItems;
         this.screen = new LargeShopScreen(this);
     }
@@ -25,6 +26,11 @@ public class LargeShop {
                 .filter(item -> item.getName().equals(itemName))
                 .findFirst()
                 .orElse(null);
+    }
+
+    @Override
+    public AbstractItemElement getItem(String itemName) {
+        return getPreviewItem(itemName).getFullShopItemElement();
     }
 
 }

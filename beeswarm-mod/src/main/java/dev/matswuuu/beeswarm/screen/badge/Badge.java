@@ -41,7 +41,7 @@ public class Badge extends Mask {
         val imageMask = new Mask()
                 .setSize(new V3(48, 48))
                 .setPos(new V3(14, 14))
-                .setOutlineColor(Palette2.BROWN.alpha(0.62))
+                .setOutlineColor(Palette2.BROWN_LIGHT.alpha(0.62))
                 .setOriginAndAlign(Relative.TOP_LEFT)
                 .addChild(image);
 
@@ -75,7 +75,7 @@ public class Badge extends Mask {
                 .setColor(Palette.GREEN);
 
         setOutline(2);
-        setOutlineColor(Palette2.BROWN.alpha(0.62));
+        setOutlineColor(Palette2.BROWN_LIGHT.alpha(0.62));
         setSize(new V3(384, 24 + 54 +
                 imageMask.getSize().getY() +
                 progressBar.getSize().getY() +

@@ -1,0 +1,34 @@
+{
+  "type": "gui_screen",
+  "childs": [
+    {
+      "type": "image",
+      "id": "background-image",
+      "texture": "background",
+      "color": "GREY_DARK",
+      "childs": [
+        {
+          "type": "carved_rectangle",
+          "id": "background-carved",
+          "color": {
+            "palette": "BLACK",
+            "alpha": 0.28
+          },
+          "childs": [
+            {
+              "type": "image",
+              "id": "vignette-image",
+              "texture": "textures/misc/vignette.png",
+              "color": {
+                "palette": "YELLOW_MIDDLE",
+                "alpha": 0.28
+              },
+              "origin": "CENTER",
+              "align": "CENTER"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

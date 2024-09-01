@@ -1,5 +1,7 @@
 package dev.matswuuu.beeswarm.structure.instantconverter;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
+import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.structure.Structure;
 import org.bukkit.Location;
 
@@ -7,15 +9,13 @@ import java.util.concurrent.TimeUnit;
 
 public class InstantConverter extends Structure {
 
-    public InstantConverter(int id, Location location) {
-        super("instant-converter-" + id,
-                "beeswarm.structure.instantconverter.localizedname",
+    @JsonCreator(mode = JsonCreator.Mode.PROPERTIES)
+    public InstantConverter(String id, Location location) {
+        super("instant-converter",
+                id,
+                I18N.BEESWARM_STRUCTURE_ANSWER_USE,
                 location,
-                15,
-                TimeUnit.MINUTES,
-                BaseAnswer.USE,
-                "beeswarm.structure.instantconverter.information",
-                "beeswarm.structure.instantconverter.dialogue"
+                TimeUnit.MINUTES.toMillis(15)
         );
     }
 

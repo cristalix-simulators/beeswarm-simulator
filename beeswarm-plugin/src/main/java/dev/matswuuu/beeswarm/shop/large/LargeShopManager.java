@@ -4,7 +4,7 @@ import com.google.gson.reflect.TypeToken;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.user.guide.PlayerStartNextGuideStageEvent;
 import dev.matswuuu.beeswarm.event.user.item.shopitem.UserEquipShopItemEvent;
-import dev.matswuuu.beeswarm.event.user.shop.single.UserBuyShopItemEvent;
+import dev.matswuuu.beeswarm.event.user.shop.UserBuyShopItemEvent;
 import dev.matswuuu.beeswarm.event.user.shop.UserPreOpenShopEvent;
 import dev.matswuuu.beeswarm.item.ItemService;
 import dev.matswuuu.beeswarm.item.shopitem.AbstractShopItem;
@@ -62,10 +62,12 @@ public class LargeShopManager implements ShopManager<LargeShop>, Listener {
     public void onUserPreOpenShop(UserPreOpenShopEvent<LargeShop> event) {
         var user = event.getGamePlayer();
         var shop = event.getShop();
-        if (ObjectUtils.countNotNull(user.getBees()) < shop.getBeesRequired()) return;
 
-        new PlayerStartNextGuideStageEvent(user.getPlayer(), 4).callEvent();
-        ModTransferManager.get().send(ModTransferChannel.LARGE_SHOP_PRE_OPEN, user, shop.getName());
+        if (ObjectUtils.countNotNull(user.getBees()) >= shop.getBeesRequired()) {
+            new PlayerStartNextGuideStageEvent(user.getPlayer(), 4).callEvent();
+            ModTransferManager.get().send(
+                    ModTransferChannel.LARGE_SHOP_PRE_OPEN, user, shop.getName());
+        }
     }
 
     @MessageHandler(ModTransferChannel.LARGE_SHOP_REQUEST_PREVIEW)
@@ -118,7 +120,7 @@ public class LargeShopManager implements ShopManager<LargeShop>, Listener {
         var userLimitedItems = user.getLimitedItemsPurchased();
         var data = shopService.getShop(shopName, LargeShop.class).getItem(itemName);
 
-        ModTransferManager.get().send(ModTransferChannel.LARGE_SHOP_UPDATE_ITEM, user,
+        ModTransferManager.get().send(ModTransferChannel.SHOP_UPDATE_ITEM, user,
                 shopName,
                 itemName,
                 userLimitedItems.getOrDefault(itemName, 0) == data.getLimit(),

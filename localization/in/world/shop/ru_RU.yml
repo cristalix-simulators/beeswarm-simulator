@@ -8,6 +8,7 @@ beeswarm:
       vending:
         open: "Открыть"
     # buy/equip button
+    button-back-text: "\uE3E3 Назад"
     button:
       # text
       equip: "Экипировать"

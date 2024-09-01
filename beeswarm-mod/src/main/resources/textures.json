@@ -35,6 +35,11 @@
     "hash": "8017de0ed715bfc7ad8e83c8953cdd709956782c"
   },
   {
+    "name": "hive_slot",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/hiveslot/hive_slot.png",
+    "hash": "ed20c2726368edc5918b5974d60cef4a4e1ccd31"
+  },
+  {
     "name": "backpack",
     "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/armor/bag/backpack/backpack.png",
     "hash": "6b891f9ca5e91b924503786eaeb7213096912d65"
@@ -1225,9 +1230,14 @@
     "hash": "20b58ba977df920a279657fef922096898cee859"
   },
   {
-    "name": "structureskin",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/other/structureskin.png",
+    "name": "structure-skin",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/other/structure-skin.png",
     "hash": "972da25478ae47d12d22d3e0967b6f00de6446f1"
+  },
+  {
+    "name": "background",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/gui/background.png",
+    "hash": "0afb2286daedac983ab71d87347e97fc8f029649"
   },
   {
     "name": "book",
@@ -1246,13 +1256,18 @@
   },
   {
     "name": "shop",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/gui/shop.png",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/gui/shop/shop.png",
     "hash": "be97c9d2a9d465d942312fdd41c1c64e06a2ba1e"
   },
   {
     "name": "shop_sign",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/gui/shop_sign.png",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/gui/shop/shop_sign.png",
     "hash": "930276dfd5072c6016de233a3db6fa9c091acacb"
+  },
+  {
+    "name": "small_shop",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/gui/shop/small_shop.png",
+    "hash": "703aecace2f6f660ed4028e5997e0cb3bf4a82e4"
   },
   {
     "name": "spinning_glow",

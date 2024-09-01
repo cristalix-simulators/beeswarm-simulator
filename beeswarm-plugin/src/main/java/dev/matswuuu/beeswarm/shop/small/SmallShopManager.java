@@ -1,0 +1,78 @@
+package dev.matswuuu.beeswarm.shop.small;
+
+import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.event.user.shop.small.UserRequestSmallShopLoadEvent;
+import dev.matswuuu.beeswarm.item.ItemService;
+import dev.matswuuu.beeswarm.item.shopitem.AbstractShopItem;
+import dev.matswuuu.beeswarm.shop.ShopService;
+import dev.matswuuu.beeswarm.shop.small.vending.AbstractVendingShop;
+import dev.matswuuu.beeswarm.shop.small.vending.VendingShopItemData;
+import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.beeswarm.utils.ItemUtil;
+import dev.matswuuu.sprukkit.library.command.annotations.validation.Sender;
+import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
+import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.library.modtransfer.annotations.MessageHandler;
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.Listener;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+
+@Component
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
+public class SmallShopManager implements Listener {
+
+    ItemService itemService;
+    ShopService shopService;
+
+    @MessageHandler(ModTransferChannel.SMALL_SHOP_REQUEST_LOAD)
+    public void onUserRequestSmallShopLoad(@Sender User user, String shopName) {
+        var shop = shopService.getShop(shopName, AbstractSmallShop.class);
+        new UserRequestSmallShopLoadEvent<>(user, shop).callEvent();
+    }
+
+    @GenericEventHandler(priority = EventPriority.MONITOR)
+    public void onUserRequestSmallShopLoad(UserRequestSmallShopLoadEvent<AbstractSmallShop<?>> event) {
+        var user = event.getGamePlayer();
+        var shop = event.getShop();
+        var itemData = (SmallShopItemData) shop.getItemData();
+        var userItems = user.getItems();
+        var userLimitedItems = user.getLimitedItemsPurchased();
+
+        var itemName = itemData.getItemName();
+        var json = itemService.getJson(itemName);
+        var localizedName = json.has("localizedName") ?
+                json.get("localizedName").getAsString() : itemName;
+
+        ModTransferManager.get().send(ModTransferChannel.SMALL_SHOP_LOAD, user,
+                shop.getName(),
+                itemName,
+                ItemUtil.getInventoryLocalizedName(localizedName),
+                event.getHoneyPrice(),
+                event.getItemPrice(),
+                userLimitedItems.getOrDefault(itemName, 0) == itemData.getLimit(),
+                itemData.getAmounts(),
+                userItems.containsKey(itemName) && userItems.get(itemName) instanceof AbstractShopItem
+        );
+    }
+
+    @MessageHandler(ModTransferChannel.SMALL_SHOP_REQUEST_UPDATE_ITEM)
+    public void onRequestUpdateItem(@Sender User user, String shopName) {
+        var userItems = user.getItems();
+        var userLimitedItems = user.getLimitedItemsPurchased();
+        var itemData = shopService.getShop(shopName, AbstractVendingShop.class).getItemData();
+        var itemName = itemData.getItemName();
+
+        ModTransferManager.get().send(ModTransferChannel.SHOP_UPDATE_ITEM, user,
+                shopName,
+                itemName,
+                userLimitedItems.getOrDefault(itemName, 0) == itemData.getLimit(),
+                userItems.containsKey(itemName) && userItems.get(itemName) instanceof AbstractShopItem
+        );
+    }
+
+}

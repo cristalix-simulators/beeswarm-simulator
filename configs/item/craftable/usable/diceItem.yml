@@ -8,24 +8,11 @@ item:
             duration: 900
             percent: 1
             fieldAmount: 1
-            cost:
-              blue-extract: 1
-              red-extract: 1
-              enzyme: 1
           - name: smooth-dice
             duration: 900
             percent: 2
             fieldAmount: 2
-            cost:
-              field-dice: 3
-              oil: 4
-              enzyme: 1
           - name: loaded-dice
             duration: 900
             percent: 3
             fieldAmount: 3
-            cost:
-              smooth-dice: 3
-              oil: 12
-              enzyme: 25
-              glue: 3

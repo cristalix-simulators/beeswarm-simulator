@@ -4,7 +4,3 @@ item:
       class: dev.matswuuu.beeswarm.item.craftable.CraftableItem
       list:
         - name: moon-charm
-          cost:
-            pineapple: 20
-            blueberry: 20
-            strawberry: 20

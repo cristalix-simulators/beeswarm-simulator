@@ -46,7 +46,7 @@ public class MoonAmuletShopManager implements Listener {
                 shopName,
                 ItemUtil.getLocalizedName(itemData.getItemName()),
                 itemData.getHoneyPrice(),
-                possibleBuffs,
+//                possibleBuffs,
                 itemData.getItemPrice()
         );
     }

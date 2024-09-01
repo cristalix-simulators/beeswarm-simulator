@@ -5,7 +5,7 @@ import dev.matswuuu.beeswarm.shop.small.AbstractSmallShop;
 import dev.matswuuu.beeswarm.user.data.User;
 import org.bukkit.event.HandlerList;
 
-public class UserPreOpenSmallShopEvent<T extends AbstractSmallShop> extends UserShopEvent<T> {
+public class UserPreOpenSmallShopEvent<T extends AbstractSmallShop<?>> extends UserShopEvent<T> {
 
     public static final HandlerList handlers = new HandlerList();
 

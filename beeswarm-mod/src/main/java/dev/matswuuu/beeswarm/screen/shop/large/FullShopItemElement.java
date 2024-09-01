@@ -1,11 +1,14 @@
 package dev.matswuuu.beeswarm.screen.shop.large;
 
 import dev.matswuuu.beeswarm.I18N;
+import dev.matswuuu.beeswarm.element.shop.ItemElement;
 import dev.matswuuu.beeswarm.event.screen.shop.BuyItemEvent;
+import dev.matswuuu.beeswarm.screen.shop.AbstractItemElement;
 import dev.matswuuu.beeswarm.utils.Utils;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
+import lombok.experimental.SuperBuilder;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.animation.EasingFunc;
@@ -24,46 +27,19 @@ import ru.cristalix.enginex.util.math.V3;
 import java.util.*;
 import java.util.function.BiConsumer;
 
-@Builder
+@SuperBuilder
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class FullShopItemElement extends CarvedRectangle {
+public class FullShopItemElement extends AbstractItemElement {
 
-    String name;
-    String localizedName;
-    long honeyPrice;
     List<String> characteristics;
-    Map<String, Long> itemPrice;
 
-    @Setter
-    @NonFinal
-    boolean limitReached;
-    @NonFinal
-    boolean canPurchase;
-    @NonFinal
-    boolean canEquip;
-
-    public FullShopItemElement(
-            String name,
-            String localizedName,
-            long honeyPrice,
-            List<String> characteristics,
-            Map<String, Long> itemPrice,
-            boolean limitReached,
-            boolean canPurchase,
-            boolean canEquip
-    ) {
-        this.name = name;
-        this.localizedName = localizedName;
-        this.honeyPrice = honeyPrice;
-        this.characteristics = characteristics;
-        this.itemPrice = itemPrice;
-        this.limitReached = limitReached;
-        this.canPurchase = canPurchase;
-        this.canEquip = canEquip;
+    public FullShopItemElement(FullShopItemElementBuilder<?, ?> builder) {
+        super(builder);
+        this.characteristics = builder.characteristics;
 
         // name (top side)
-        val backText = new Text("\uE3E3 Назад")
+        val backText = new Text(I18N.BEESWARM_SHOP_BUTTON_BACK_TEXT)
                 .setId("back-button")
                 .setPos(new V3(14, 14));
         backText.registerEvent(HoverEvent.class, event -> {
@@ -107,7 +83,7 @@ public class FullShopItemElement extends CarvedRectangle {
                 val itemLayout = new HorizontalLayout(8)
                         .setOriginAndAlign(Relative.BOTTOM_LEFT);
                 for (val e : itemPrice.entrySet())
-                    itemLayout.addChild(createItemElement(e.getKey(), e.getValue()));
+                    itemLayout.addChild(new ItemElement(e.getKey(), e.getValue()));
 
                 val itemsForPurchaseText = new Text(I18N.BEESWARM_SHOP_REQUIRED_ITEMS_FOR_PURCHASE)
                         .setScale(1.16)
@@ -200,91 +176,6 @@ public class FullShopItemElement extends CarvedRectangle {
         });
 
         return signContainer;
-    }
-
-    private CarvedRectangle createItemElement(String itemName, long amount) {
-        val amountText = new Text(String.valueOf(amount))
-                .setPos(new V3(0, 18))
-                .setOriginAndAlign(Relative.BOTTOM);
-        val image = new Image(itemName)
-                .setSize(new V3(42, 42))
-                .setOriginAndAlign(Relative.CENTER);
-
-
-
-        val carved = new CarvedRectangle()
-                .setId(itemName + "-carved")
-                .setColor(Palette.GREY_DARK.alpha(0.62))
-                .setSize(new V3(58, 58))
-                .addChild(image, amountText);
-        playItemAnimation(carved);
-        return carved;
-    }
-
-    private void playItemAnimation(CarvedRectangle element) {
-        TriConsumer<Color, Color, Double> consumer = (color1, color2, progress) -> {
-            val outlineColor = element.getOutlineColor();
-
-            if (outlineColor != null && !outlineColor.equals(Palette.GREEN_LIGHT.alpha(0.62)))
-                element.setOutlineColor(color1.progressTo(color2, progress).setAlpha(0.62));
-        };
-
-        Animation.play(element, "scale", 1.2, x -> x, (e, progress) ->
-                consumer.accept(Palette.RED_LIGHT, Palette.RED, progress)
-        ).playAfter(element, "scale", 1.2, x -> x, (e, progress) ->
-                consumer.accept(Palette.RED, Palette.RED_LIGHT, progress)
-        ).onComplete(this::playItemAnimation);
-    }
-
-    private void updateButton() {
-        String text;
-        if (canEquip) text = I18N.BEESWARM_SHOP_BUTTON_EQUIP;
-        else if (limitReached) text = I18N.BEESWARM_SHOP_BUTTON_LIMIT_REACHED;
-        else text = I18N.BEESWARM_SHOP_BUTTON_BUY;
-
-        boolean active;
-        if (limitReached && canEquip) active = true;
-        else if (limitReached) active = false;
-        else active = canPurchase;
-
-        val button = getElementById("equip-buy-button", Button.class);
-        button.setText(text)
-                .setSize(new V3(166, 38 + button.getText().getLines().length * 12 - 12))
-                .setActive(active);
-    }
-
-    public void setCanPurchase(boolean state, Set<String> missingItems,
-                               boolean isEnoughHoney) {
-        this.canPurchase = state;
-
-        for (var itemName : itemPrice.keySet()) {
-            val outlineColor = missingItems.contains(itemName) ? Palette.RED_LIGHT : Palette.GREEN_LIGHT;
-            getElementById(itemName + "-carved", AbstractCarvedRectangle.class)
-                    .setOutlineColor(outlineColor.alpha(0.62));
-        }
-
-        val text = isEnoughHoney ?
-                Utils.formatNumber(honeyPrice) + " \uE32C" :
-                "§c" + Utils.formatNumber(honeyPrice) + " §r\uE32C";
-        getElementById("price-text", Text.class).setValue(text);
-        updateButton();
-
-        String tooltipText = null;
-        if (!missingItems.isEmpty() && !isEnoughHoney)
-            tooltipText = I18N.BEESWARM_SHOP_BUTTON_CAN_NOT_BUY_NOT_ENOUGH_HONEY_AND_ITEMS;
-        else if (!missingItems.isEmpty())
-            tooltipText = I18N.BEESWARM_SHOP_BUTTON_CAN_NOT_BUY_NOT_ENOUGH_ITEMS;
-        else if (!isEnoughHoney)
-            tooltipText = I18N.BEESWARM_SHOP_BUTTON_CAN_NOT_BUY_NOT_ENOUGH_HONEY;
-
-        TooltipData tooltip = tooltipText == null ? null :
-                TooltipData.builder().linesArray(tooltipText).build();
-        getElementById("equip-buy-button").setTooltip(tooltip);
-    }
-
-    public void setCanEquip(boolean state) {
-        this.canEquip = state;
-        updateButton();
     }
 
 }
