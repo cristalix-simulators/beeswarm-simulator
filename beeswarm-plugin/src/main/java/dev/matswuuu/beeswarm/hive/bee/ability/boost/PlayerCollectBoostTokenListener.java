@@ -7,7 +7,7 @@ import org.bukkit.event.Listener;
 import org.springframework.stereotype.Component;
 
 @Component
-public class PlayerCollectBoostTokenListener implements Listener {
+public class PlayerCollectBoostTokenListener {
 
     @GenericEventHandler
     public void onPlayerCollectToken(UserCollectTokenEvent<BoostAbility> event) {

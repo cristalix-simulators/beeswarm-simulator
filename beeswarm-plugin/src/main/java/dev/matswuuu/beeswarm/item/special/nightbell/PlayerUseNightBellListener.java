@@ -7,7 +7,7 @@ import org.bukkit.event.Listener;
 import org.springframework.stereotype.Component;
 
 @Component
-public class PlayerUseNightBellListener implements Listener {
+public class PlayerUseNightBellListener {
 
     @GenericEventHandler
     public void onUserActivateUsableItem(UserActivateUsableItemEvent<NightBell> event) {

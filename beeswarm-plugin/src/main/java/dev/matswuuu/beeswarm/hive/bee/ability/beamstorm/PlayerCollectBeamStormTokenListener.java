@@ -22,7 +22,7 @@ import java.util.ArrayList;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class PlayerCollectBeamStormTokenListener implements Listener {
+public class PlayerCollectBeamStormTokenListener {
 
     SchedulerService schedulerService;
     UserService userService;

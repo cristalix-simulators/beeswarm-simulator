@@ -21,7 +21,7 @@ import java.util.*;
 //@Component
 @FieldDefaults(level = AccessLevel.PRIVATE)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class FireflyManager implements Listener {
+public class FireflyManager {
 
     final Set<UUID> fireflies = new HashSet<>();
     final UserRepository userRepository;
@@ -33,7 +33,7 @@ public class FireflyManager implements Listener {
     Map<String, Integer> itemReward;
     Field currentField;
 
-//    @EventHandler
+//    @GenericEventHandler
 //    public void onDayTimeChangeEvent(DayTimeChangeEvent event) {
 //        if (event.isDay()) {
 //            fireflies.clear();
@@ -64,7 +64,7 @@ public class FireflyManager implements Listener {
 //        outData.sendToEveryone("bss:spawn_fireflies");
 //    }
 
-//    @EventHandler
+//    @GenericEventHandler
 //    public void onUserIntersectEntityBB(UserIntersectEntityBBEvent event) {
 //        var uuid = event.getMobUuid();
 //        if (!fireflies.contains(uuid)) return;

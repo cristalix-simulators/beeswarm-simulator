@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.world.listener;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.utils.UserUtil;
 import dev.matswuuu.beeswarm.world.BeeSwarmWorldService;
+import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -16,11 +17,11 @@ import org.springframework.stereotype.Component;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class PlayerChangedWorldEventListener implements Listener {
+public class PlayerChangedWorldEventListener {
 
     BeeSwarmWorldService beeSwarmWorldService;
 
-    @EventHandler
+    @GenericEventHandler
     public void onPlayerChangedWorld(PlayerChangedWorldEvent event) {
         var player = event.getPlayer();
         var playerWorld = player.getWorld();

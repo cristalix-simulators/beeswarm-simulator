@@ -20,7 +20,7 @@ import java.util.*;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class JellyBeansManager implements Listener {
+public class JellyBeansManager {
 
     FieldService fieldService;
 
@@ -47,7 +47,8 @@ public class JellyBeansManager implements Listener {
         for (int i = 0; i < amount; i++) {
             var beanEffect = new BeanEffect(beans.get(i), user.getId());
             var loc = field.getRandomFlowerBlock().getBlock().getLocation();
-            beanEffect.create(loc);
+            beanEffect.createEntity(loc);
+            beanEffect.spawnEntity(loc);
         }
     }
 

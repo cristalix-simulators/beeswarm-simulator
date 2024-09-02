@@ -21,11 +21,11 @@ import java.util.List;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class GuideManager implements Listener {
+public class GuideManager {
 
     List<GuideNPC> guideNPCS;
 
-    @EventHandler
+    @GenericEventHandler
     public void onUserStartNextGuideStage(PlayerStartNextGuideStageEvent event) {
         var player = event.getPlayer();
         var user = UserUtil.getUser(player);
@@ -63,7 +63,7 @@ public class GuideManager implements Listener {
         start(user.getPlayer(), user.getGuideIndex());
     }
 
-    @EventHandler(priority = EventPriority.MONITOR)
+    @GenericEventHandler(priority = EventPriority.MONITOR)
     public void onPlayerJoin(PlayerJoinEvent event) {
         var player = event.getPlayer();
         start(player, UserUtil.getUser(player).getGuideIndex());

@@ -16,10 +16,13 @@ import dev.matswuuu.beeswarm.utils.UserUtil;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.scheduler.SchedulerService;
 import dev.matswuuu.sprukkit.library.util.I18n;
+import dev.matswuuu.sprukkit.library.util.PlayerUtil;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
+import net.minecraft.server.v1_12_R1.DamageSource;
+import net.minecraft.server.v1_12_R1.EntityDamageSource;
 import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -33,7 +36,7 @@ import java.util.TreeMap;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class RogueViciousBeeManager implements Listener {
+public class RogueViciousBeeManager {
 
     SchedulerService schedulerService;
     UserRepository userRepository;
@@ -50,7 +53,7 @@ public class RogueViciousBeeManager implements Listener {
     @NonFinal
     BukkitTask spikeSpawnerTask;
 
-    @EventHandler
+    @GenericEventHandler
     public void onDay(DayTimeChangeEvent event) {
         if (!event.isDay()) return;
         if (mob != null)
@@ -58,7 +61,7 @@ public class RogueViciousBeeManager implements Listener {
         clear();
     }
 
-    @EventHandler
+    @GenericEventHandler
     public void onNight(DayTimeChangeEvent event) {
         if (event.isDay()) return;
 
@@ -77,7 +80,8 @@ public class RogueViciousBeeManager implements Listener {
         if (!event.getToken().isAlive()) return;
 
         var tokenEntity = event.getToken().getEntity();
-        event.getPlayer().damage(20, tokenEntity);
+        var nmsPlayer = PlayerUtil.getEntity(event.getPlayer());
+        nmsPlayer.damageEntity(new EntityDamageSource("mob", tokenEntity), 20);
     }
 
     @GenericEventHandler
@@ -105,7 +109,7 @@ public class RogueViciousBeeManager implements Listener {
         spikeSpawnerTask = schedulerService.runTaskTimer(runnable, 0, 20);
     }
 
-    @EventHandler
+    @GenericEventHandler
     public void onEventMobDefeated(EventMobDefeatedEvent<RogueViciousBee> event) {
         var mob = event.getMob();
         I18n.broadcastTranslatableMessage("beeswarm.rogueviciousbee.defeated");

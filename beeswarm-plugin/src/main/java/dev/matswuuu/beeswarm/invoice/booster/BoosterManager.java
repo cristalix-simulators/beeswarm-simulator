@@ -11,6 +11,7 @@ import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.UserUtil;
 import dev.matswuuu.sprukkit.commons.socket.SocketHandler;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerInitializeEvent;
+import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
 import dev.matswuuu.sprukkit.library.util.I18n;
 import lombok.AccessLevel;
@@ -35,7 +36,7 @@ import java.util.stream.Collectors;
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class BoosterManager implements Listener {
+public class BoosterManager {
 
     GamePlayerService gamePlayerService;
     UserRepository userRepository;
@@ -45,7 +46,7 @@ public class BoosterManager implements Listener {
     Map<String, Booster> globalBoosters = new HashMap<>();
     Map<UUID, Booster> localBoosters = new HashMap<>();
 
-    @EventHandler
+    @GenericEventHandler
     public void onUserDonate(UserDonateEvent event) {
         var element = event.getElement();
         if (element.category() != TransactionCategory.BOOSTER) return;
@@ -126,7 +127,7 @@ public class BoosterManager implements Listener {
         }
     }
 
-    @EventHandler
+    @GenericEventHandler
     public void onGamePlayerInitialize(GamePlayerInitializeEvent<User> event) {
         var user = event.getGamePlayer();
         var player = user.getPlayer();

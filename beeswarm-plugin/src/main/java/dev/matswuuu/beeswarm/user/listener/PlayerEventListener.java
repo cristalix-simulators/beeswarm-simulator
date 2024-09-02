@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.user.listener;
 import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.utils.UserUtil;
 import dev.matswuuu.beeswarm.world.BeeSwarmWorldService;
+import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -31,7 +32,7 @@ import java.util.Set;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class PlayerEventListener implements Listener {
+public class PlayerEventListener {
 
     BeeSwarmWorldService beeSwarmWorldService;
     Set<EntityDamageEvent.DamageCause> enabledDamageCauses = EnumSet.of(
@@ -41,7 +42,7 @@ public class PlayerEventListener implements Listener {
             EntityDamageEvent.DamageCause.CUSTOM
     );
 
-    @EventHandler(priority = EventPriority.LOWEST)
+    @GenericEventHandler(priority = EventPriority.LOWEST)
     public void onPlayerJoin(PlayerJoinEvent event) {
         var player = event.getPlayer();
         player.getInventory().clear();
@@ -51,48 +52,48 @@ public class PlayerEventListener implements Listener {
         player.setHealth(100);
     }
 
-    @EventHandler
+    @GenericEventHandler
     public void onFoodLevelChange(FoodLevelChangeEvent event) {
         event.setFoodLevel(20);
     }
 
-    @EventHandler
+    @GenericEventHandler
     public void onInventoryClick(InventoryClickEvent event) {
         event.setCancelled(event.getWhoClicked().getGameMode() != GameMode.CREATIVE);
     }
 
-    @EventHandler
+    @GenericEventHandler
     public void onPlayerDropItem(PlayerDropItemEvent event) {
         event.setCancelled(event.getPlayer().getGameMode() != GameMode.CREATIVE);
     }
 
-    @EventHandler
+    @GenericEventHandler
     public void onPlayerSwapHandItemsEvent(PlayerSwapHandItemsEvent event) {
         event.setCancelled(event.getPlayer().getGameMode() != GameMode.CREATIVE);
     }
 
-    @EventHandler
+    @GenericEventHandler
     public void onBlockBreak(BlockBreakEvent event) {
         event.setCancelled(event.getPlayer().getGameMode() != GameMode.CREATIVE);
     }
 
-    @EventHandler
+    @GenericEventHandler
     public void onPlayerPressBlock(PlayerInteractEvent event) {
         event.setCancelled(event.getPlayer().getGameMode() != GameMode.CREATIVE);
     }
 
-    @EventHandler
+    @GenericEventHandler
     public void onPlayerDamageByBlock(EntityDamageByBlockEvent event) {
         event.setCancelled(event.getEntity() instanceof Player);
     }
 
-    @EventHandler
+    @GenericEventHandler
     public void onPlayerArmorStandManipulate(PlayerArmorStandManipulateEvent event) {
         event.setCancelled(event.getPlayer().getGameMode() != GameMode.CREATIVE);
     }
 
     @SuppressWarnings("deprecation")
-    @EventHandler(priority = EventPriority.LOWEST)
+    @GenericEventHandler(priority = EventPriority.LOWEST)
     public void onPlayerDamageByEntity(EntityDamageByEntityEvent event) {
         var damager = event.getDamager();
         if (!(event.getEntity() instanceof Player)) {
@@ -109,7 +110,7 @@ public class PlayerEventListener implements Listener {
         }
     }
 
-    @EventHandler
+    @GenericEventHandler
     public void onPlayerDamage(EntityDamageEvent event) {
         if (!(event.getEntity() instanceof Player player)) return;
 

@@ -20,7 +20,7 @@ import org.springframework.stereotype.Component;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class MoonAmuletShopManager implements Listener {
+public class MoonAmuletShopManager {
 
     ShopService shopService;
 

@@ -29,7 +29,7 @@ import java.util.Random;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class SproutPopListener implements Listener {
+public class SproutPopListener {
 
     UserRepository userRepository;
 
@@ -40,7 +40,7 @@ public class SproutPopListener implements Listener {
         Wada.get().getWorldTextModule().removeTextGlobal(sprout.getWorldText());
     }
 
-    @EventHandler
+    @GenericEventHandler
     public void onSproutPop(SproutPopEvent event) {
         var sprout = event.getSprout();
 

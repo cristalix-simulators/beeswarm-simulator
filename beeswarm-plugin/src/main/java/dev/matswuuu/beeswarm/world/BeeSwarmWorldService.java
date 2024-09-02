@@ -19,7 +19,7 @@ import java.util.Objects;
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class BeeSwarmWorldService implements Listener {
+public class BeeSwarmWorldService {
 
     GameWorldService gameWorldService;
     Map<String, BeeSwarmWorld> beeSwarmWorlds;

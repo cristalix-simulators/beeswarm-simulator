@@ -22,7 +22,7 @@ import java.util.Map;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class FieldEffectManager implements Listener {
+public class FieldEffectManager {
 
     FieldService fieldService;
 
@@ -44,7 +44,6 @@ public class FieldEffectManager implements Listener {
 
         for (var field : fields) {
             var container = (FieldEffectContainer) fieldBoostItem.getContainer(field.getName());
-            container.setAmount((int) (fieldBoostItem.getPercent() * 100));
             new UserEffectStartEvent<>(user, Map.of(), 0, container).callEvent();
         }
     }

@@ -26,7 +26,7 @@ import java.util.*;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class EventMobManager implements Listener {
+public class EventMobManager {
 
     Map<UUID, EventMob> mobs = new HashMap<>();
     GamePlayerService gamePlayerService;

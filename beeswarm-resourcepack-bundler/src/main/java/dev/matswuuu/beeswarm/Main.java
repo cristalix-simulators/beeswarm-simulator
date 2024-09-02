@@ -33,19 +33,18 @@ public class Main {
         var gson = new GsonBuilder().setPrettyPrinting().create();
 
         // create hive slots
-        FileUtils.copyFile(new File("resources/model/hiveslot/hive_slot.png"), new File(out, "hive_slot.png"));
-        for (var iconFile : new File("resources/textures/beeicon").listFiles()) {
+        for (var iconFile : new File("resources/textures/hiveslot").listFiles()) {
             var name = iconFile.getName().replace(".png", "").toLowerCase();
             var bee = name.replace("_icon", "");
             FileUtils.copyFile(iconFile, new File(out, iconFile.getName()));
 
             FileUtils.copyFile(new File("resources/model/hiveslot/hive_slot.json"), new File(out, bee + "_hive_slot.json"));
-//            FileUtils.copyFile(new File("resources/model/hiveslot/gifted_hive_slot.json"), new File(out, bee + "_gifted_hive_slot.json"));
+            FileUtils.copyFile(new File("resources/model/hiveslot/gifted_hive_slot.json"), new File(out, bee + "_gifted_hive_slot.json"));
 
             var hiveSlotFile = new File(out, bee + "_hive_slot.json");
             JsonObject hiveSlotJson = gson.fromJson(
                     new JsonReader(new FileReader(hiveSlotFile)), JsonObject.class);
-            hiveSlotJson.get("textures").getAsJsonObject().addProperty("1", "./" + name);
+            hiveSlotJson.get("textures").getAsJsonObject().addProperty("0", "./" + name);
 
             var writer = new FileWriter(hiveSlotFile);
             writer.write(hiveSlotJson.toString());
@@ -60,79 +59,78 @@ public class Main {
                 setProperty("nbt.beeswarm", bee + "_hive_slot");
             }};
             writeProperties(outPath, bee + "_hive_slot", basicProperties);
-            break;
 
-//            var giftedHiveSlotFile = new File(out, bee + "_gifted_hive_slot.json");
-//            JsonObject giftedHiveSlotJson = gson.fromJson(
-//            new JsonReader(new FileReader(giftedHiveSlotFile)), JsonObject.class);
-//            giftedHiveSlotJson.get("textures").getAsJsonObject().addProperty("1", "./" + name);
-//
-//            var writer2 = new FileWriter(giftedHiveSlotFile);
-//            writer2.write(giftedHiveSlotJson.toString());
-//            writer2.flush();
-//            writer2.close();
-//
-//            var giftedProperties = new Properties();
-//            giftedProperties.setProperty("type", "item");
-//            giftedProperties.setProperty("matchItems", "clay_ball");
-//            giftedProperties.setProperty("texture", name);
-//            giftedProperties.setProperty("model", bee + "_gifted_hive_slot.json");
-//            giftedProperties.setProperty("nbt.beeswarm", bee + "-gifted-hive-slot");
-//            writeProperties(outPath, bee + "_gifted_hive_slot", giftedProperties);
+            var giftedHiveSlotFile = new File(out, bee + "_gifted_hive_slot.json");
+            JsonObject giftedHiveSlotJson = gson.fromJson(
+            new JsonReader(new FileReader(giftedHiveSlotFile)), JsonObject.class);
+            giftedHiveSlotJson.get("textures").getAsJsonObject().addProperty("0", "./" + name);
+
+            var writer2 = new FileWriter(giftedHiveSlotFile);
+            writer2.write(giftedHiveSlotJson.toString());
+            writer2.flush();
+            writer2.close();
+
+            var giftedProperties = new Properties();
+            giftedProperties.setProperty("type", "item");
+            giftedProperties.setProperty("matchItems", "clay_ball");
+            giftedProperties.setProperty("texture", name);
+            giftedProperties.setProperty("model", bee + "_gifted_hive_slot.json");
+            giftedProperties.setProperty("nbt.beeswarm", bee + "-gifted-hive-slot");
+            writeProperties(outPath, bee + "_gifted_hive_slot", giftedProperties);
         }
 
 //        // create properties
-//        for (var file : FileUtils.listFiles(in, new String[]{"png"}, true)) {
-//            var name = file.getName().replace(".png", "").toLowerCase();
-//            if (name.contains("layer") || name.contains("hiveslot")) continue;
-//
-//            var properties = new Properties();
-//
-//            var items = "clay_ball";
-//            var filePath = file.getPath();
-//            if (filePath.contains("armor")) {
-//                if (filePath.contains("hat")) items = "chainmail_helmet";
-//                else if (filePath.contains("bag")) items = "chainmail_chestplate";
-//                else if (filePath.contains("belt")) items = "chainmail_leggings";
-//                else if (filePath.contains("boots")) items = "chainmail_boots";
-//
-//                var layer = name + "_layer";
-//                var armorProperties = new Properties();
-//                armorProperties.setProperty("type", "armor");
-//                armorProperties.setProperty("items", items);
-//                armorProperties.setProperty("texture.chainmail_layer_1", layer);
-//                armorProperties.setProperty("texture.chainmail_layer_1_overlay", layer);
-//                armorProperties.setProperty("nbt.beeswarm", name);
-//
-//                writeProperties(file.getParent(), name + "_layer", armorProperties);
-//            } else if (filePath.contains("model")) {
-//                if (new File(file.getParent(), file.getName().replace("png", "json")).exists())
-//                    properties.setProperty("model", name + ".json");
-//            } else if (filePath.contains("tool")) {
-//                items = "wooden_shovel";
-//
-//                if (new File(file.getParent(), file.getName().replace("png", "json")).exists())
-//                    properties.setProperty("model", name + ".json");
-//            } else if (filePath.contains("block")) {
-//                var blocks = new File("resourcepack/latest/minecraft/textures/blocks");
-//                blocks.mkdirs();
-//
-//                FileUtils.copyFile(file, new File(blocks, file.getName()));
-//
-//                continue;
-//            }
-//
-//            properties.setProperty("type", "item");
-//            properties.setProperty("items", items);
-//            properties.setProperty("texture", name);
-//            properties.setProperty("nbt.beeswarm", name);
-//
-//            writeProperties(file.getParent(), name, properties);
-//        }
+        for (var file : FileUtils.listFiles(in, new String[]{"png"}, true)) {
+            var name = file.getName().replace(".png", "").toLowerCase();
+            if (name.contains("layer") || name.contains("hiveslot")) continue;
+
+            var properties = new Properties();
+
+            var items = "clay_ball";
+            var filePath = file.getPath();
+            if (filePath.contains("armor")) {
+                if (filePath.contains("hat")) items = "chainmail_helmet";
+                else if (filePath.contains("bag")) items = "chainmail_chestplate";
+                else if (filePath.contains("belt")) items = "chainmail_leggings";
+                else if (filePath.contains("boots")) items = "chainmail_boots";
+
+                var layer = name + "_layer";
+                var armorProperties = new Properties();
+                armorProperties.setProperty("type", "armor");
+                armorProperties.setProperty("items", items);
+                armorProperties.setProperty("texture.chainmail_layer_1", layer);
+                armorProperties.setProperty("texture.chainmail_layer_1_overlay", layer);
+                armorProperties.setProperty("nbt.beeswarm", name);
+
+                writeProperties(file.getParent(), name + "_layer", armorProperties);
+            } else if (filePath.contains("model")) {
+                if (new File(file.getParent(), file.getName().replace("png", "json")).exists())
+                    properties.setProperty("model", name + ".json");
+            } else if (filePath.contains("tool")) {
+                items = "wooden_shovel";
+
+                if (new File(file.getParent(), file.getName().replace("png", "json")).exists())
+                    properties.setProperty("model", name + ".json");
+            } else if (filePath.contains("block")) {
+                var blocks = new File("resourcepack/latest/minecraft/textures/blocks");
+                blocks.mkdirs();
+
+                FileUtils.copyFile(file, new File(blocks, file.getName()));
+
+                continue;
+            }
+
+            properties.setProperty("type", "item");
+            properties.setProperty("items", items);
+            properties.setProperty("texture", name);
+            properties.setProperty("nbt.beeswarm", name);
+
+            writeProperties(file.getParent(), name, properties);
+        }
 
         // input
-//        for (var f : FileUtils.listFiles(in, null, true))
-//            FileUtils.copyFile(f, new File(out, f.getName()));
+        for (var f : FileUtils.listFiles(in, null, true))
+            FileUtils.copyFile(f, new File(out, f.getName()));
 
         // zip
         var zipOut = new File("beeswarm-resourcepack-bundler/out/resourcepack.zip");

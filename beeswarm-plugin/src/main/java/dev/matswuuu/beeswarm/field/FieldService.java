@@ -22,7 +22,7 @@ import java.util.*;
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class FieldService implements Listener {
+public class FieldService {
 
     GameWorldService gameWorldService;
     Map<String, Field> fields;

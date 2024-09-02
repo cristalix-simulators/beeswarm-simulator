@@ -8,7 +8,7 @@ import org.bukkit.event.Listener;
 import org.springframework.stereotype.Component;
 
 @Component
-public class PlayerUseBoostItemListener implements Listener {
+public class PlayerUseBoostItemListener {
 
     @GenericEventHandler
     public void onUserActivateUsableItem(UserActivateUsableItemEvent<BoostItem> event) {

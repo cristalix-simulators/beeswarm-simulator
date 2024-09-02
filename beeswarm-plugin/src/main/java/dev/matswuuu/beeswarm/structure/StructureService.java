@@ -25,7 +25,7 @@ import java.util.Map;
 @Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class StructureService implements Listener {
+public class StructureService {
 
     Wada wada;
     Map<String, Structure> structures;

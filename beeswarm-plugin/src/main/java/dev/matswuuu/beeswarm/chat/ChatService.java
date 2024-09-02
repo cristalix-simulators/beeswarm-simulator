@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.chat;
 
 import dev.matswuuu.beeswarm.BeeSwarm;
+import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
 import dev.matswuuu.sprukkit.library.util.I18n;
 import lombok.AccessLevel;
@@ -8,6 +9,7 @@ import lombok.experimental.FieldDefaults;
 import net.md_5.bungee.api.ChatColor;
 import net.md_5.bungee.api.chat.ComponentBuilder;
 import net.md_5.bungee.api.chat.TextComponent;
+import org.apache.commons.logging.LogFactory;
 import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.event.EventHandler;
@@ -122,12 +124,12 @@ public final class ChatService extends ru.cristalix.core.chat.ChatService implem
         HandlerList.unregisterAll(this);
     }
 
-    @EventHandler
+    @GenericEventHandler
     public void onPlayerJoin(PlayerJoinEvent event) {
         event.setJoinMessage(null);
     }
 
-    @EventHandler
+    @GenericEventHandler
     public void onPlayerQuit(PlayerQuitEvent event) {
         event.setQuitMessage(null);
         setChatView(event.getPlayer().getUniqueId(), null);

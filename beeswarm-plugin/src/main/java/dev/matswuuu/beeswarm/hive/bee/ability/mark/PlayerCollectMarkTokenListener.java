@@ -26,7 +26,7 @@ import java.util.UUID;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class PlayerCollectMarkTokenListener implements Listener {
+public class PlayerCollectMarkTokenListener {
 
     @Getter
     Map<UUID, Map<IQuadZone, Double>> active = new HashMap<>();

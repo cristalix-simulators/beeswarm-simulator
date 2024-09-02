@@ -9,6 +9,7 @@ import dev.matswuuu.beeswarm.item.ItemService;
 import dev.matswuuu.beeswarm.shop.single.SingleShopManager;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.world.BeeSwarmWorldService;
+import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -22,7 +23,7 @@ import java.lang.reflect.Type;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class ItemSingleShopManager implements Listener {
+public class ItemSingleShopManager {
 
     BeeSwarmWorldService beeSwarmWorldService;
     UserRepository userRepository;
@@ -36,7 +37,7 @@ public class ItemSingleShopManager implements Listener {
 //            singleShopManager.addShop(gsonManager.getGson(j, ItemSingleShop.class));
 //    }
 
-    @EventHandler
+    @GenericEventHandler
     public void onUserLoadSingleShop(UserLoadSingleShopEvent event) {
         if (!(event.getShop() instanceof ItemSingleShop shop)) return;
 
@@ -63,7 +64,7 @@ public class ItemSingleShopManager implements Listener {
 //                .send("bss:load_sshop", user);
     }
 
-    @EventHandler
+    @GenericEventHandler
     public void onUserUpdateSingleShop(UserUpdateSingleShopEvent event) {
         if (!(event.getShop() instanceof ItemSingleShop shop)) return;
 
@@ -75,7 +76,7 @@ public class ItemSingleShopManager implements Listener {
 //                .send("bss:update_sshop", user);
     }
 
-    @EventHandler
+    @GenericEventHandler
     public void onUserBuySingleItem(UserBuySingleItemEvent event) {
         if (!(event.getShop() instanceof ItemSingleShop shop)) return;
 

@@ -22,7 +22,7 @@ import java.util.Random;
 @Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class PlayerUseJellyListener implements Listener {
+public class PlayerUseJellyListener {
 
     EggManager eggManager;
 
@@ -50,7 +50,7 @@ public class PlayerUseJellyListener implements Listener {
             for (var e : chances.entrySet()) {
                 var pair = e.getValue();
 
-                if ((pair.getFirst() <= random) && (random <= pair.getSecond())) {
+                if ((pair.getKey() <= random) && (random <= pair.getValue())) {
                     var rarity = e.getKey();
                     var gifted = Math.random() <= item.getGiftedChance();
 

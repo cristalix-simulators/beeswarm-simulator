@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.sound;
 
+import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.util.PlayerUtil;
 import io.netty.channel.ChannelHandlerContext;
 import io.netty.handler.codec.MessageToMessageEncoder;
@@ -22,11 +23,11 @@ import java.util.Set;
 @Component
 @Setter
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class SoundManager implements Listener {
+public class SoundManager {
 
     Set<String> disable;
 
-    @EventHandler
+    @GenericEventHandler
     public void onPlayerJoin(PlayerJoinEvent event) {
         var rand = new Random();
         var connection = PlayerUtil.getConnection(event.getPlayer());

@@ -29,7 +29,7 @@ import java.util.*;
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class SprinklerManager implements Listener {
+public class SprinklerManager {
 
     FieldService fieldService;
     Map<String, BoundingBox> uniqueBoundingBoxes;

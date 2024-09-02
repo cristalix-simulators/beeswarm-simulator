@@ -4,6 +4,7 @@ import dev.matswuuu.beeswarm.item.shopitem.AbstractShopItem;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerCreateEvent;
+import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;
@@ -22,14 +23,14 @@ import java.util.Map;
 @Setter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class UserCreateKitStartListener implements Listener {
+public class UserCreateKitStartListener {
 
     UserRepository userRepository;
 
     @NonFinal
     Map<String, Integer> items;
 
-    @EventHandler
+    @GenericEventHandler
     public void onGamePlayerCreate(GamePlayerCreateEvent<User> event) {
         var user = event.getGamePlayer();
         var equipment = user.getEquipment();

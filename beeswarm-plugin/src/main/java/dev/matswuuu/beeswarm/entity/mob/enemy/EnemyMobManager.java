@@ -38,7 +38,7 @@ import java.util.Map;
 @Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class EnemyMobManager implements Listener {
+public class EnemyMobManager {
 
     PacketHandler packetHandler;
     EventMobManager eventMobManager;

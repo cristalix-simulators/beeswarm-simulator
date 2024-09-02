@@ -11,7 +11,7 @@ import org.bukkit.event.Listener;
 import org.springframework.stereotype.Component;
 
 @Component
-public class PlayerEquipPassiveAbilityListener implements Listener {
+public class PlayerEquipPassiveAbilityListener {
 
     @GenericEventHandler
     public void onUserEquipPassiveAbility(UserEquipPassiveAbilityEvent<?> event) {
@@ -24,7 +24,7 @@ public class PlayerEquipPassiveAbilityListener implements Listener {
         );
     }
 
-    @EventHandler
+    @GenericEventHandler
     public void onUserRemovePassiveAbility(UserRemovePassiveAbilityEvent event) {
         var user = event.getGamePlayer();
         var ability = event.getPassiveAbility();

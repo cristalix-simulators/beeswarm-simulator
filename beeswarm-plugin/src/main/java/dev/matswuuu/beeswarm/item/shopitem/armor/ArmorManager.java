@@ -10,7 +10,7 @@ import org.bukkit.event.Listener;
 import org.springframework.stereotype.Service;
 
 @Service
-public class ArmorManager implements Listener {
+public class ArmorManager {
 
     @GenericEventHandler
     public void onUserEquipShopItem(UserEquipShopItemEvent<ArmorItem> event) {

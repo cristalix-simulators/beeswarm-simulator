@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.entity.mob.enemy.area.event.rogueviciousbee;
 
+import dev.matswuuu.beeswarm.entity.token.EntityPublicToken;
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.entity.token.PublicToken;
 import lombok.AccessLevel;
@@ -14,23 +15,18 @@ import java.util.concurrent.TimeUnit;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class SmallSpike extends PublicToken {
+public class SmallSpike extends PublicToken<EntityPublicToken> {
 
     Field field;
 
     public SmallSpike(Field field, Location location) {
         super("spike", 10, TimeUnit.MINUTES);
         this.field = field;
-        create(location);
 
-        var nmsEntity = ((CraftEntity) entity).getHandle();
-        nmsEntity.getDataWatcher().register(
+        createEntity(location);
+        entity.getDataWatcher().register(
                 EntityDataParameters.SCALE_DATA, new EntityScaleData(0.35, 0.35, 0.35));
-    }
-
-    @Override
-    public void rotate() {
-
+        spawnEntity(location);
     }
 
 }

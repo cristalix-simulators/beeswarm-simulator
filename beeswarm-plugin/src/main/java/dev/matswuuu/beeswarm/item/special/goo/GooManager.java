@@ -20,7 +20,7 @@ import java.util.Random;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class GooManager implements Listener {
+public class GooManager {
 
     byte[] blockIds = new byte[]{2, 5, 10};
     FieldService fieldService;

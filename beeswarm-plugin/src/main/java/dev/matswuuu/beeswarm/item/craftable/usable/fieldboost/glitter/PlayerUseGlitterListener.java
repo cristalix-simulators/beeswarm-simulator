@@ -18,7 +18,7 @@ import java.util.List;
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class PlayerUseGlitterListener implements Listener {
+public class PlayerUseGlitterListener {
 
     FieldService fieldService;
     FieldEffectManager fieldEffectManager;

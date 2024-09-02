@@ -18,7 +18,7 @@ import org.springframework.stereotype.Component;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class InstantConverterManager implements Listener {
+public class InstantConverterManager {
 
     UserRepository userRepository;
 

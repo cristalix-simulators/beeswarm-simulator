@@ -20,7 +20,7 @@ import java.util.Map;
 @Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class SingleShopManager implements Listener {
+public class SingleShopManager {
 
     Map<String, AbstractSingleShop> shops = new HashMap<>();
     BeeSwarmWorldService beeSwarmWorldService;

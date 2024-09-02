@@ -15,7 +15,7 @@ import org.springframework.stereotype.Component;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class PlayerCollectLinkTokenListener implements Listener {
+public class PlayerCollectLinkTokenListener {
 
     TokenService tokenService;
 

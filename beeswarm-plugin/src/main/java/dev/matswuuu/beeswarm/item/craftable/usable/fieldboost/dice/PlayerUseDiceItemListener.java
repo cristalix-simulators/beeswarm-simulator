@@ -18,7 +18,7 @@ import java.util.ArrayList;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class PlayerUseDiceItemListener implements Listener {
+public class PlayerUseDiceItemListener {
 
     FieldService fieldService;
     FieldEffectManager fieldEffectManager;

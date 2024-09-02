@@ -25,7 +25,7 @@ import java.util.Map;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class WorldScreenEventListener implements Listener {
+public class WorldScreenEventListener {
 
     BeeSwarmWorldService beeSwarmWorldService;
     Map<String, BeeSwarmWorld> gameWorlds;

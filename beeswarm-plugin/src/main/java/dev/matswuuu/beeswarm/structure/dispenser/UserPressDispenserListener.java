@@ -24,7 +24,7 @@ import java.util.ArrayList;
 @Setter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class UserPressDispenserListener implements Listener {
+public class UserPressDispenserListener {
 
     UserRepository userRepository;
 

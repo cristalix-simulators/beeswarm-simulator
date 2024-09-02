@@ -17,7 +17,7 @@ import org.springframework.stereotype.Component;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class PlayerUseCertainEggListener implements Listener {
+public class PlayerUseCertainEggListener {
 
     CertainEggManager certainEggManager;
 

@@ -28,7 +28,7 @@ import java.util.*;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class AreaMobManager implements Listener {
+public class AreaMobManager {
 
     UserRepository userRepository;
     EnemyMobManager enemyMobManager;
@@ -46,7 +46,7 @@ public class AreaMobManager implements Listener {
         ModTransferManager.get().send(ModTransferChannel.MOB_AREA_CREATE, user, mob);
     }
 
-    @EventHandler
+    @GenericEventHandler
     public void onPlayerChangedWorld(PlayerChangedWorldEvent event) {
         var user = UserUtil.getUser(event.getPlayer());
         for (var mob : new ArrayList<>(user.getTargetMobs()))

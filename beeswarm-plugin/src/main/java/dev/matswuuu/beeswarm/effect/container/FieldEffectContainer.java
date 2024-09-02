@@ -25,10 +25,9 @@ public class FieldEffectContainer extends StackableEffectContainer {
                                 long start,
                                 long end,
                                 int maxAmount,
-                                int amount,
                                 Map<Stats, Double> fieldBuffs,
                                 String field) {
-        super(effectId, field + "_field", buffs, duration, start, end, maxAmount, amount);
+        super(effectId, field + "_field", buffs, duration, start, end, maxAmount);
         this.fieldBuffs = fieldBuffs;
         this.field = field;
     }

@@ -13,7 +13,7 @@ public class StackableEffectWriter implements ByteBufWriter<StackableEffectConta
     public void write(ByteBufWriteContext context, StackableEffectContainer source,
                       AdvancedByteBuf byteBuf) {
         byteBuf.writeString(source.getTexture())
-                .writeInt(source.getAmount())
+                .writeInt(1)
                 .writeLong(source.getStart())
                 .writeLong(source.getEnd());
     }

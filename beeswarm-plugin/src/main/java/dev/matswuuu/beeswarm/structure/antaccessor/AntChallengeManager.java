@@ -32,7 +32,7 @@ import java.util.*;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class AntChallengeManager implements Listener {
+public class AntChallengeManager {
 
     @Getter
     Map<UUID, PlayerAntChallengeData> active = new HashMap<>();

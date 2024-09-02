@@ -68,7 +68,7 @@ public class BrownBearManager {
         }};
         if (questsCompleted % 3 == 0) itemReward.put(ItemName.JELLYBEANS, 1L);
         var itemPair = rewards.get(questsCompleted);
-        if (itemPair != null) itemReward.put(itemPair.getFirst(), itemPair.getSecond());
+        if (itemPair != null) itemReward.put(itemPair.getKey(), itemPair.getValue());
 
         var requirements = new EnumMap<QuestRequirement, Map<String, Long>>(QuestRequirement.class){{
             put(QuestRequirement.COLLECT_ANY_POLLEN_FROM_FIELD, new HashMap<>());

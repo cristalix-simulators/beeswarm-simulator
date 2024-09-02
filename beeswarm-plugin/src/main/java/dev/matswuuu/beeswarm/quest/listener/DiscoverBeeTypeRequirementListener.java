@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.quest.listener;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.event.user.task.quest.UserStartQuestEvent;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
+import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.springframework.stereotype.Component;
@@ -11,9 +12,9 @@ import java.util.Objects;
 import java.util.stream.Collectors;
 
 @Component
-public class DiscoverBeeTypeRequirementListener implements Listener {
+public class DiscoverBeeTypeRequirementListener {
 
-    @EventHandler
+    @GenericEventHandler
     public void onUserStartQuest(UserStartQuestEvent event) {
         var quest = event.getQuest();
         if (!quest.getRequirements().containsKey(QuestRequirement.RAISE_BEE_LEVEL)) return;

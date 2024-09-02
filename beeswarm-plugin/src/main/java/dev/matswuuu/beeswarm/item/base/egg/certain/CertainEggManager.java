@@ -7,6 +7,7 @@ import dev.matswuuu.beeswarm.hive.bee.BeeType;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
+import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -21,7 +22,7 @@ import java.util.List;
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class CertainEggManager implements Listener {
+public class CertainEggManager {
 
     UserRepository userRepository;
     BeeService beeService;
@@ -44,7 +45,7 @@ public class CertainEggManager implements Listener {
         beeService.increaseBond(newBee, bee.getBond());
     }
 
-    @EventHandler
+    @GenericEventHandler
     public void onUserDonate(UserDonateEvent event) {
         var element = event.getElement();
         if (element.category() != TransactionCategory.PET) return;

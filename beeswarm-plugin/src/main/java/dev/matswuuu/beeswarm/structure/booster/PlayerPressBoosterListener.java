@@ -18,7 +18,7 @@ import java.util.List;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class PlayerPressBoosterListener implements Listener {
+public class PlayerPressBoosterListener {
 
     FieldService fieldService;
     FieldEffectManager fieldEffectManager;

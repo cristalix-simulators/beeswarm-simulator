@@ -8,7 +8,7 @@ import org.bukkit.event.Listener;
 import org.springframework.stereotype.Component;
 
 @Component
-public class UserInitializeEquipmentListener implements Listener {
+public class UserInitializeEquipmentListener {
 
     @GenericEventHandler
     public void onGamePlayerInitialize(GamePlayerInitializeEvent<User> event) {

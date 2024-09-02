@@ -22,7 +22,7 @@ import java.util.*;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class UserEffectListener implements Listener {
+public class UserEffectListener {
 
     @GenericEventHandler
     public void onGamePlayerInitialize(GamePlayerInitializeEvent<User> event) {
@@ -39,7 +39,8 @@ public class UserEffectListener implements Listener {
         var effect = event.getEffect();
 
         user.getEffects().put(effect.getEffectId(), effect);
-        ModTransferManager.get().send(ModTransferChannel.EFFECT_ADD, user, List.of(effect));
+        ModTransferManager.get().send(ModTransferChannel.EFFECT_ADD,
+                user, List.of(effect));
     }
 
     @GenericEventHandler
@@ -49,7 +50,7 @@ public class UserEffectListener implements Listener {
 
         user.getEffects().remove(effect.getEffectId());
         ModTransferManager.get().send(ModTransferChannel.EFFECT_REMOVE,
-                user, effect.getTexture(),);
+                user, effect.getTexture());
     }
 
     @GenericEventHandler

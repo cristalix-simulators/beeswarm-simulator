@@ -5,6 +5,7 @@ import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.UserUtil;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
+import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
@@ -25,7 +26,7 @@ import java.util.List;
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class SlotManager implements Listener {
+public class SlotManager {
 
     List<Location> hiveBlocks = new ArrayList<>();
     GameWorldService gameWorldService;
@@ -67,7 +68,7 @@ public class SlotManager implements Listener {
         updateSlot(user, index);
     }
 
-    @EventHandler
+    @GenericEventHandler
     public void onPlayerInteract(PlayerInteractEvent event) {
         if (event.getAction() != Action.RIGHT_CLICK_BLOCK) return;
 

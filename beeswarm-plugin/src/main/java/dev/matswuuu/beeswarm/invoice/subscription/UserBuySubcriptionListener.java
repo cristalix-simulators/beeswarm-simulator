@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.invoice.subscription;
 
 import dev.matswuuu.beeswarm.event.user.invoice.UserDonateEvent;
 import dev.matswuuu.beeswarm.event.user.passiveability.UserEquipPassiveAbilityEvent;
+import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import lombok.extern.slf4j.Slf4j;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -10,9 +11,9 @@ import ru.cristalix.core.invoice.TransactionCategory;
 
 @Component
 @Slf4j
-public class UserBuySubcriptionListener implements Listener {
+public class UserBuySubcriptionListener {
 
-    @EventHandler
+    @GenericEventHandler
     public void onUserDonate(UserDonateEvent event) {
         var element = event.getElement();
         if (element.category() != TransactionCategory.SUBSCRIPTION) return;

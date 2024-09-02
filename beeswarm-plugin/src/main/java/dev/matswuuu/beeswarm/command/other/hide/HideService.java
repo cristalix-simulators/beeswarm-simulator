@@ -4,6 +4,7 @@ import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.bootstarter.plugin.AbstractSpringPlugin;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerInitializeEvent;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerQuitEvent;
+import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -23,7 +24,7 @@ import java.util.UUID;
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class HideService implements Listener {
+public class HideService {
 
     Map<UUID, Boolean> states = new HashMap<>();
     GamePlayerService gamePlayerService;
@@ -48,13 +49,13 @@ public class HideService implements Listener {
         return hidden;
     }
 
-    @EventHandler
+    @GenericEventHandler
     public void onGamePlayerInitialize(GamePlayerInitializeEvent<User> event) {
         for (var e : states.entrySet())
             hide(Bukkit.getPlayer(e.getKey()), e.getValue());
     }
 
-    @EventHandler
+    @GenericEventHandler
     public void onUserQuit(GamePlayerQuitEvent<User> event) {
         var user = event.getGamePlayer();
         states.remove(user.getId());

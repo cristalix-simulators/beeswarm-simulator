@@ -6,7 +6,7 @@ import org.bukkit.event.Listener;
 import org.springframework.stereotype.Component;
 
 @Component
-public class PlayerEquipToolListener implements Listener {
+public class PlayerEquipToolListener {
 
     @GenericEventHandler
     public void onUserEquipShopItem(UserEquipShopItemEvent<Tool> event) {

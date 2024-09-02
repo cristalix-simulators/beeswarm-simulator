@@ -13,7 +13,7 @@ import org.springframework.stereotype.Component;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class StatsChangeListener implements Listener {
+public class StatsChangeListener {
 
     @GenericEventHandler(inheritedEvents = true, priority = EventPriority.MONITOR)
     public void onUserStatsChange(UserStatsChangeEvent event) {

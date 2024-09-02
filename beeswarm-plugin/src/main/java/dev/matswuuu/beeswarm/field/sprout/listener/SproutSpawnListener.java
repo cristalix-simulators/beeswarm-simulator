@@ -20,7 +20,7 @@ import java.util.Map;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class SproutSpawnListener implements Listener {
+public class SproutSpawnListener {
 
     GameWorldService gameWorldService;
     Map<String, BoundingBox> uniqueBoundingBoxes;

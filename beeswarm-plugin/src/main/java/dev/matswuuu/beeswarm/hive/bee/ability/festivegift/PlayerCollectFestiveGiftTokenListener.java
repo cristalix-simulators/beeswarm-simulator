@@ -24,7 +24,7 @@ import java.util.HashMap;
 @Component
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class PlayerCollectFestiveGiftTokenListener implements Listener {
+public class PlayerCollectFestiveGiftTokenListener {
 
     GamePlayerService gamePlayerService;
     ItemService itemService;

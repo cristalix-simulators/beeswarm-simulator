@@ -17,7 +17,7 @@ import ru.cristalix.wada.Wada;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class UserPressAntAccessorListener implements Listener {
+public class UserPressAntAccessorListener {
 
     UserRepository userRepository;
     AntChallengeManager antChallengeManager;

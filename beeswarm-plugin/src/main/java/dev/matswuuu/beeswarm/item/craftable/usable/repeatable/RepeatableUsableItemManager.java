@@ -5,6 +5,7 @@ import dev.matswuuu.beeswarm.item.AbstractItem;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.command.annotations.validation.Sender;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerQuitEvent;
+import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.modtransfer.annotations.MessageHandler;
 import dev.matswuuu.sprukkit.library.scheduler.SchedulerService;
 import jakarta.annotation.PostConstruct;
@@ -23,7 +24,7 @@ import java.util.UUID;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class RepeatableUsableItemManager implements Listener {
+public class RepeatableUsableItemManager {
 
     Map<UUID, AbstractItem> active = new HashMap<>();
     SchedulerService schedulerService;
@@ -40,7 +41,7 @@ public class RepeatableUsableItemManager implements Listener {
         else active.put(uuid, user.getItems().get(itemName));
     }
 
-    @EventHandler
+    @GenericEventHandler
     public void onUserQuit(GamePlayerQuitEvent<User> event) {
         active.remove(event.getGamePlayer().getId());
     }

@@ -5,7 +5,7 @@ import org.bukkit.event.Listener;
 //@Component
 //@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 //@RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class CloudManager implements Listener {
+public class CloudManager {
 
 //    UserRepository userRepository;
 //    FieldService fieldService;
@@ -17,7 +17,7 @@ public class CloudManager implements Listener {
 //        spawnCloud(user, fieldService.getField(user));
 //    }
 //
-//    @EventHandler
+//    @GenericEventHandler
 //    public void onUserIntersectsEntityBB(UserIntersectEntityBBEvent event) {
 //        var uuid = event.getMobUuid();
 //        if (!clouds.containsKey(uuid) || clouds.get(uuid)) return;

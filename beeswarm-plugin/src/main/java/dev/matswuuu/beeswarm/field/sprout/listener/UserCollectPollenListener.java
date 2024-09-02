@@ -13,7 +13,7 @@ import org.springframework.stereotype.Component;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class UserCollectPollenListener implements Listener {
+public class UserCollectPollenListener {
 
     SproutManager sproutManager;
 

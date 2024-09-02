@@ -25,7 +25,7 @@ import java.util.Map;
 @Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class InvoiceManager implements Listener {
+public class InvoiceManager {
 
     SchedulerService schedulerService;
     IInvoiceService invoiceService;

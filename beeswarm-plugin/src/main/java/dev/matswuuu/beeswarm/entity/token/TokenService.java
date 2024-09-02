@@ -26,7 +26,7 @@ import java.util.*;
 @Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class TokenService implements Listener {
+public class TokenService {
 
     @Getter
     Map<AbstractToken, UUID> active = new HashMap<>();

@@ -14,7 +14,7 @@ import org.springframework.stereotype.Component;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class CompleteTaskListener implements Listener {
+public class CompleteTaskListener {
 
     BadgeManager badgeManager;
     BearQuestManager bearQuestManager;

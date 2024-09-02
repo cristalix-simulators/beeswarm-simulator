@@ -7,7 +7,7 @@ import org.bukkit.event.Listener;
 import org.springframework.stereotype.Component;
 
 @Component
-public class PlayerUseBuffItemListener implements Listener {
+public class PlayerUseBuffItemListener {
 
     @GenericEventHandler
     public void onUserActivateUsableItem(UserActivateUsableItemEvent<BuffItem> event) {

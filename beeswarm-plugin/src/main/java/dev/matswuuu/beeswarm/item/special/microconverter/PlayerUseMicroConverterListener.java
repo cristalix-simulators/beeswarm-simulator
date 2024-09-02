@@ -13,7 +13,7 @@ import org.springframework.stereotype.Component;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class PlayerUseMicroConverterListener implements Listener {
+public class PlayerUseMicroConverterListener {
 
     InstantConverterManager instantConverterManager;
 

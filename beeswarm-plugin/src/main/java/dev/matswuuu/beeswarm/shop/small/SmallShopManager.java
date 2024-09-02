@@ -23,7 +23,7 @@ import org.springframework.stereotype.Component;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class SmallShopManager implements Listener {
+public class SmallShopManager {
 
     ItemService itemService;
     ShopService shopService;

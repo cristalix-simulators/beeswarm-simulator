@@ -15,7 +15,7 @@ import org.springframework.stereotype.Component;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class UserInitializeBeesListener implements Listener {
+public class UserInitializeBeesListener {
 
     BeeService beeService;
     SlotManager slotManager;
