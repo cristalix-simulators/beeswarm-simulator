@@ -12,6 +12,7 @@ import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -32,7 +33,7 @@ public class UserEffectListener implements Listener {
             new UserEffectStartEvent<>(user, effect).setGamePlayerInitialize(true).callEvent();
     }
 
-    @GenericEventHandler
+    @GenericEventHandler(priority = EventPriority.MONITOR)
     public void onUserEffectStart(UserEffectStartEvent<?> event) {
         var user = event.getGamePlayer();
         var effect = event.getEffect();
@@ -47,38 +48,19 @@ public class UserEffectListener implements Listener {
         var effect = event.getEffect();
 
         user.getEffects().remove(effect.getEffectId());
-        ModTransferManager.get().send(ModTransferChannel.EFFECT_REMOVE, user, effect.getTexture(),
-                effect instanceof StackableEffectContainer stackableEffect ? stackableEffect.getAmount() : 1);
-    }
-
-    private void updateStackableEffect(StackableEffectContainer effect) {
-        effect.resetTime();
-
-        var amount = effect.getAmount();
-        var maxAmount = effect.getMaxAmount();
-        if (amount < maxAmount || maxAmount == -1)
-            effect.setAmount(amount + 1);
+        ModTransferManager.get().send(ModTransferChannel.EFFECT_REMOVE,
+                user, effect.getTexture(),);
     }
 
     @GenericEventHandler
     public void onUserStackableEffectStart(UserEffectStartEvent<StackableEffectContainer> event) {
         if (event.isGamePlayerInitialize()) return;
 
-        var user = event.getGamePlayer();
-        var userEffects = user.getEffects();
+        var userEffects = event.getGamePlayer().getEffects();
         var effect = event.getEffect();
-        var effectId = effect.getEffectId();
 
-        if (userEffects.containsKey(effectId)) {
-            var texture = effect.getTexture();
-            for (var v : userEffects.get(effectId))
-                if (v.getTexture().equals(texture) && !(v instanceof FieldEffectContainer)) {
-                    updateStackableEffect((StackableEffectContainer) v);
-                    return;
-                }
-        } else {
-            updateStackableEffect(effect);
-        }
+        var effects = userEffects.getEffects(effect.getEffectId());
+        event.setCancelled(effects.size() >= effect.getMaxAmount());
     }
 
 }

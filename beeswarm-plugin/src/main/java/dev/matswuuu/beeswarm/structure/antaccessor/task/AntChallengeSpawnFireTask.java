@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.structure.antaccessor.task;
 
-import dev.matswuuu.beeswarm.mob.enemy.ant.fire.FireAnt;
+import dev.matswuuu.beeswarm.entity.mob.enemy.ant.fire.FireAnt;
 import dev.matswuuu.beeswarm.structure.antaccessor.AntChallengeManager;
 import dev.matswuuu.beeswarm.utils.BlockUtil;
 import dev.matswuuu.sprukkit.library.scheduler.Scheduler;

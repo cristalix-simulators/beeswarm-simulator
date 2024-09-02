@@ -12,15 +12,11 @@ import org.springframework.data.annotation.PersistenceCreator;
 import java.util.Map;
 
 @SuperBuilder
-@Setter
 @Getter
-@FieldDefaults(level = AccessLevel.PROTECTED)
+@FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
 public class StackableEffectContainer extends EffectContainer {
 
-    final int maxAmount;
-
-    @Builder.Default
-    int amount = 1;
+    int maxAmount;
 
     @PersistenceCreator
     public StackableEffectContainer(String effectId,
@@ -29,11 +25,9 @@ public class StackableEffectContainer extends EffectContainer {
                                     double duration,
                                     long start,
                                     long end,
-                                    int maxAmount,
-                                    int amount) {
+                                    int maxAmount) {
         super(effectId, texture, buffs, duration, start, end);
         this.maxAmount = maxAmount;
-        this.amount = amount;
     }
 
 }

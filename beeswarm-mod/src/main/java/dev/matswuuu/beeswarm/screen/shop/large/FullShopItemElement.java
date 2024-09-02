@@ -7,7 +7,6 @@ import dev.matswuuu.beeswarm.screen.shop.AbstractItemElement;
 import dev.matswuuu.beeswarm.utils.Utils;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
-import lombok.experimental.NonFinal;
 import lombok.experimental.SuperBuilder;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.animation.Animation;
@@ -16,16 +15,12 @@ import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.event.HoverEvent;
 import ru.cristalix.enginex.event.input.MouseLeftReleaseEvent;
 import ru.cristalix.enginex.event.tick.PostTickEvent;
-import ru.cristalix.enginex.renderer.TooltipData;
 import ru.cristalix.enginex.util.ButtonColor;
 import ru.cristalix.enginex.util.Relative;
-import ru.cristalix.enginex.util.TriConsumer;
-import ru.cristalix.enginex.util.color.Color;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 
 import java.util.*;
-import java.util.function.BiConsumer;
 
 @SuperBuilder
 @Getter

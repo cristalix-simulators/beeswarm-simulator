@@ -7,8 +7,6 @@ import lombok.experimental.FieldDefaults;
 import lombok.experimental.SuperBuilder;
 import lombok.extern.jackson.Jacksonized;
 
-import java.util.List;
-
 @Jacksonized
 @SuperBuilder
 @Getter

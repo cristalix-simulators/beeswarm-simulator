@@ -16,7 +16,6 @@ public class TokenReader implements ByteBufReader<Token> {
 
     @Override
     public Token read(ByteBufReadContext context, AdvancedByteBuf source) {
-        // todo: check all senders and change order of args
         val uuid = source.readUUID();
         val world = source.readString();
         val x = source.readDouble();

@@ -1,15 +1,11 @@
 package dev.matswuuu.beeswarm.bytebuf.handlers.screen.shop;
 
-import dev.matswuuu.beeswarm.screen.shop.large.LargeShop;
-import dev.matswuuu.beeswarm.screen.shop.large.PreviewShopItemElement;
 import dev.matswuuu.beeswarm.screen.shop.small.SmallShop;
 import dev.matswuuu.beeswarm.screen.shop.small.SmallShopItemElement;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.context.ByteBufReadContext;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.handler.ByteBufReader;
 import lombok.val;
-
-import java.util.ArrayList;
 
 public class SmallShopReader implements ByteBufReader<SmallShop> {
 

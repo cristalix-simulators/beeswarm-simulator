@@ -56,10 +56,14 @@ public class EffectMap {
                 .collect(Collectors.toSet());
     }
 
-    public HashSet<Map.Entry<String, EffectContainer>> entrySet(Class<? extends EffectContainer> containerClass) {
+    public Set<Map.Entry<String, EffectContainer>> entrySet(Class<? extends EffectContainer> containerClass) {
         var set = new HashSet<>(entrySet());
         set.removeIf(e -> !containerClass.isInstance(e.getValue()));
         return set;
+    }
+
+    public Set<EffectContainer> getEffects(String effectId) {
+        return effects.get(effectId);
     }
 
 }

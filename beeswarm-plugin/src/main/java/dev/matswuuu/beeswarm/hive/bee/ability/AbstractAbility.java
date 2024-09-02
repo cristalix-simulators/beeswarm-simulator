@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.hive.bee.ability;
 
-import dev.matswuuu.beeswarm.token.AbstractToken;
+import dev.matswuuu.beeswarm.entity.token.AbstractToken;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;

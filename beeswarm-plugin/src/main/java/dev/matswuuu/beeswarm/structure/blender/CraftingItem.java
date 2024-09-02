@@ -1,7 +1,5 @@
 package dev.matswuuu.beeswarm.structure.blender;
 
-import lombok.Value;
-
 import java.util.List;
 import java.util.Map;
 

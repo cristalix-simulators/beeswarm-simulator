@@ -9,7 +9,6 @@ import lombok.experimental.FieldDefaults;
 import org.bukkit.Location;
 
 import java.util.List;
-import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

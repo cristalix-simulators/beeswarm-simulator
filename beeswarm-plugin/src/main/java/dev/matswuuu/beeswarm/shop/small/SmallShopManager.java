@@ -6,7 +6,6 @@ import dev.matswuuu.beeswarm.item.ItemService;
 import dev.matswuuu.beeswarm.item.shopitem.AbstractShopItem;
 import dev.matswuuu.beeswarm.shop.ShopService;
 import dev.matswuuu.beeswarm.shop.small.vending.AbstractVendingShop;
-import dev.matswuuu.beeswarm.shop.small.vending.VendingShopItemData;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.ItemUtil;
 import dev.matswuuu.sprukkit.library.command.annotations.validation.Sender;

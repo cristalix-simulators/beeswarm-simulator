@@ -1,8 +1,8 @@
 package dev.matswuuu.beeswarm.structure.antaccessor.task;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
-import dev.matswuuu.beeswarm.mob.enemy.EnemyMobManager;
-import dev.matswuuu.beeswarm.mob.enemy.ant.lawnmower.Lawnmower;
+import dev.matswuuu.beeswarm.entity.mob.enemy.EnemyMobManager;
+import dev.matswuuu.beeswarm.entity.mob.enemy.ant.lawnmower.Lawnmower;
 import dev.matswuuu.beeswarm.structure.antaccessor.AntChallengeConfiguration;
 import dev.matswuuu.beeswarm.structure.antaccessor.AntChallengeManager;
 import dev.matswuuu.beeswarm.utils.RandomUtil;

@@ -1,0 +1,32 @@
+package dev.matswuuu.beeswarm.entity.mob.enemy;
+
+import com.google.gson.JsonObject;
+import dev.matswuuu.sprukkit.bootstarter.initializer.PropertiesReader;
+import lombok.SneakyThrows;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+import java.util.HashMap;
+import java.util.Map;
+
+@Configuration
+public class EnemyMobConfiguration {
+
+    @Bean
+    @SneakyThrows
+    public Map<String, Map.Entry<Class<?>, JsonObject>> jsonEnemyMobs(PropertiesReader propertiesReader) {
+        var array = propertiesReader.getJsonElement("mob", "enemy")
+                .getAsJsonArray();
+
+        var map = new HashMap<String, Map.Entry<Class<?>, JsonObject>>();
+        for (var j : array) {
+            var obj = j.getAsJsonObject();
+            var name = obj.get("name").getAsString();
+            var mobClass = Class.forName(obj.get("class").getAsString());
+            map.put(name, Map.entry(mobClass, obj));
+        }
+
+        return map;
+    }
+
+}

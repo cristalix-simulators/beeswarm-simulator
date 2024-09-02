@@ -3,7 +3,6 @@ package dev.matswuuu.beeswarm.item.base.jelly;
 import dev.matswuuu.beeswarm.hive.bee.Bee;
 import dev.matswuuu.beeswarm.item.AbstractItem;
 import dev.matswuuu.beeswarm.item.InventoryItem;
-import dev.matswuuu.beeswarm.utils.Pair;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
@@ -20,7 +19,7 @@ import java.util.Map;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class Jelly extends AbstractItem implements InventoryItem {
 
-    Map<Bee.Rarity, Pair<Integer, Integer>> chances = new HashMap<>();
+    Map<Bee.Rarity, Map.Entry<Integer, Integer>> chances = new HashMap<>();
     double giftedChance;
 
     Map<String, Integer> rawChances;
@@ -39,13 +38,13 @@ public class Jelly extends AbstractItem implements InventoryItem {
             var rarity = Bee.Rarity.valueOf(e.getKey());
             var value = e.getValue();
 
-            Pair<Integer, Integer> pair;
+            Map.Entry<Integer, Integer> pair;
             if (i == 0)
-                pair = new Pair<>(0, value);
+                pair = Map.entry(0, value);
             else if (i == size - 1)
-                pair = new Pair<>(entryList.get(i - 1).getValue(), 100);
+                pair = Map.entry(entryList.get(i - 1).getValue(), 100);
             else
-                pair = new Pair<>(entryList.get(i - 1).getValue(), value);
+                pair = Map.entry(entryList.get(i - 1).getValue(), value);
 
             this.chances.put(rarity, pair);
         }

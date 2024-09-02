@@ -1,8 +1,6 @@
 package dev.matswuuu.beeswarm.screen.shop.small;
 
 import dev.matswuuu.beeswarm.utils.ScreenUtil;
-import dev.matswuuu.sprukkit.mod.util.CollectionUtils;
-import dev.xdark.clientapi.resource.ResourceLocation;
 import lombok.val;
 import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.element.CarvedRectangle;

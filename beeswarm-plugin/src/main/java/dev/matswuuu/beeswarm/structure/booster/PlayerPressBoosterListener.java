@@ -1,19 +1,14 @@
 package dev.matswuuu.beeswarm.structure.booster;
 
 import dev.matswuuu.beeswarm.event.user.structure.UserPressStructureEvent;
-import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.item.craftable.usable.fieldboost.FieldBoostItem;
 import dev.matswuuu.beeswarm.item.craftable.usable.fieldboost.FieldEffectManager;
-import dev.matswuuu.beeswarm.structure.StructureService;
 import dev.matswuuu.beeswarm.utils.ObjectUtils;
-import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
-import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import org.bukkit.Location;
 import org.bukkit.event.Listener;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;

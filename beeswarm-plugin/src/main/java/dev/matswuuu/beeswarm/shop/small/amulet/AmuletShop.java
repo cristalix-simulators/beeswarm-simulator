@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.shop.small.amulet;
 
-import dev.matswuuu.beeswarm.shop.AbstractShop;
 import dev.matswuuu.beeswarm.shop.small.AbstractSmallShop;
 import lombok.AccessLevel;
 import lombok.Getter;

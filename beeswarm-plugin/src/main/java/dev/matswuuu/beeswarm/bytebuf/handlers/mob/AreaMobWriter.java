@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.bytebuf.handlers.mob;
 
-import dev.matswuuu.beeswarm.mob.enemy.area.AreaMob;
+import dev.matswuuu.beeswarm.entity.mob.enemy.area.AreaMob;
 import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.context.ByteBufWriteContext;
 import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.handler.ByteBufWriter;

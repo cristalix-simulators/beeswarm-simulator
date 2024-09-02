@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.structure.antaccessor;
 
-import dev.matswuuu.beeswarm.mob.enemy.EnemyMob;
-import dev.matswuuu.beeswarm.mob.enemy.ant.lawnmower.Lawnmower;
+import dev.matswuuu.beeswarm.entity.mob.enemy.EnemyMob;
+import dev.matswuuu.beeswarm.entity.mob.enemy.ant.lawnmower.Lawnmower;
 import lombok.AccessLevel;
 import lombok.Data;
 import lombok.experimental.Accessors;

@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.event.user.token;
 
 import dev.matswuuu.beeswarm.field.FlowerBlock;
-import dev.matswuuu.beeswarm.token.AbstractToken;
+import dev.matswuuu.beeswarm.entity.token.AbstractToken;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerEvent;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericField;

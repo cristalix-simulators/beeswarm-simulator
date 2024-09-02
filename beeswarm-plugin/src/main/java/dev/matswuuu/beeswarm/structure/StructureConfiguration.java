@@ -1,13 +1,11 @@
 package dev.matswuuu.beeswarm.structure;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import dev.matswuuu.beeswarm.shop.AbstractShop;
 import dev.matswuuu.sprukkit.bootstarter.initializer.PropertiesReader;
 import lombok.SneakyThrows;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-import java.sql.Struct;
 import java.util.HashMap;
 import java.util.Map;
 

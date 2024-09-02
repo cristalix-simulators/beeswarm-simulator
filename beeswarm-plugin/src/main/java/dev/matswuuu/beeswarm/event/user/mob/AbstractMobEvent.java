@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.event.user.mob;
 
-import dev.matswuuu.beeswarm.mob.AbstractMob;
+import dev.matswuuu.beeswarm.entity.mob.AbstractMob;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerEvent;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericField;

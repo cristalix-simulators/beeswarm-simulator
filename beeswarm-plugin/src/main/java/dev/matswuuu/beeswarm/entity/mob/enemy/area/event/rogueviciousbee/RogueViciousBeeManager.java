@@ -1,0 +1,148 @@
+package dev.matswuuu.beeswarm.entity.mob.enemy.area.event.rogueviciousbee;
+
+import dev.matswuuu.beeswarm.event.DayTimeChangeEvent;
+import dev.matswuuu.beeswarm.event.mob.EventMobDieEvent;
+import dev.matswuuu.beeswarm.event.mob.EventMobSpawnEvent;
+import dev.matswuuu.beeswarm.event.token.TokenSpawnEvent;
+import dev.matswuuu.beeswarm.event.user.mob.enemy.event.EventMobDefeatedEvent;
+import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
+import dev.matswuuu.beeswarm.field.FieldService;
+import dev.matswuuu.beeswarm.item.ItemName;
+import dev.matswuuu.beeswarm.entity.mob.enemy.area.event.EventMobManager;
+import dev.matswuuu.beeswarm.entity.token.TokenService;
+import dev.matswuuu.beeswarm.user.UserRepository;
+import dev.matswuuu.beeswarm.utils.RandomUtil;
+import dev.matswuuu.beeswarm.utils.UserUtil;
+import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
+import dev.matswuuu.sprukkit.library.scheduler.SchedulerService;
+import dev.matswuuu.sprukkit.library.util.I18n;
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
+import org.bukkit.Bukkit;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.scheduler.BukkitTask;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.stereotype.Component;
+
+import java.util.TreeMap;
+
+@Component
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
+public class RogueViciousBeeManager implements Listener {
+
+    SchedulerService schedulerService;
+    UserRepository userRepository;
+    FieldService fieldService;
+    TokenService tokenService;
+    EventMobManager eventMobManager;
+    @Qualifier("rogueViciousBeeConfiguration")
+    RogueViciousBeeConfiguration configuration;
+
+    @NonFinal
+    SmallSpike spike;
+    @NonFinal
+    RogueViciousBee mob;
+    @NonFinal
+    BukkitTask spikeSpawnerTask;
+
+    @EventHandler
+    public void onDay(DayTimeChangeEvent event) {
+        if (!event.isDay()) return;
+        if (mob != null)
+            new EventMobDieEvent<>(mob, I18n.of("beeswarm.rogueviciousbee.left")).callEvent();
+        clear();
+    }
+
+    @EventHandler
+    public void onNight(DayTimeChangeEvent event) {
+        if (event.isDay()) return;
+
+        var fields = configuration.getFields();
+        var field = fieldService.getField(RandomUtil.getRandomElement(fields));
+        var location = field.getRandomFlowerBlock().getLocation();
+
+        tokenService.removeToken(spike);
+        spike = new SmallSpike(field, location);
+        new TokenSpawnEvent<>(spike).callEvent();
+    }
+
+    @GenericEventHandler
+    public void onUserIntersectSpike(UserCollectTokenEvent<Spike> event) {
+        event.setCancelled(true);
+        if (!event.getToken().isAlive()) return;
+
+        var tokenEntity = event.getToken().getEntity();
+        event.getPlayer().damage(20, tokenEntity);
+    }
+
+    @GenericEventHandler
+    public void onUserCollectSmallSpike(UserCollectTokenEvent<SmallSpike> event) {
+        var field = event.getToken().getField();
+        var maxHealth = eventMobManager.countMobHealth(field,
+                configuration.getBasicHealth());
+        mob = RogueViciousBee.builder()
+                .name("rogueviciousbee")
+                .level(field.getBeesRequired() / 3 + 1)
+                .width(0.6F)
+                .height(2.3F)
+                .speed(0.3)
+                .maxHealth(maxHealth)
+                .field(field)
+                .spawnArea(field.getBoundingBox())
+                .build();
+        var spawnLocation = field.getBoundingBox().getMid().add(0.5, 3, 0.5);
+        var spawnMessage = I18n.of("beeswarm.rogueviciousbee.found",
+                event.getPlayer().getName(), field.getLocalizedName());
+        new EventMobSpawnEvent<>(mob, spawnLocation, spawnMessage).callEvent();
+
+        var runnable = new SpikeSpawnerTask(configuration.getSpikeAmount(), field);
+        if (spikeSpawnerTask != null) spikeSpawnerTask.cancel();
+        spikeSpawnerTask = schedulerService.runTaskTimer(runnable, 0, 20);
+    }
+
+    @EventHandler
+    public void onEventMobDefeated(EventMobDefeatedEvent<RogueViciousBee> event) {
+        var mob = event.getMob();
+        I18n.broadcastTranslatableMessage("beeswarm.rogueviciousbee.defeated");
+        clear();
+
+        var maxHealth = mob.getMaxHealth();
+        var amounts = configuration.getAmounts();
+        var giftedBonus = configuration.getGiftedBonus();
+        var percent = 100 / amounts.size();
+
+        for (var e : mob.getAttackers().entrySet()) {
+            var player = Bukkit.getPlayer(e.getKey());
+            if (!player.isOnline()) continue;
+
+            var map = new TreeMap<Integer, Integer>();
+            for (var i = 0; i < amounts.size(); i++)
+                map.put(percent * (i + 1), amounts.get(i));
+
+            var entry = map.floorEntry(e.getValue() / maxHealth);
+
+            if (entry != null) {
+                userRepository.changeItemAmount(UserUtil.getUser(player), ItemName.STINGER,
+                        entry.getValue() + (mob.isGifted() ? giftedBonus : 0));
+            }
+        }
+    }
+
+    private void clear() {
+        mob = null;
+        if (spikeSpawnerTask != null) {
+            spikeSpawnerTask.cancel();
+            spikeSpawnerTask = null;
+        }
+        if (spike != null) {
+            tokenService.removeToken(spike);
+            spike = null;
+        }
+    }
+
+}

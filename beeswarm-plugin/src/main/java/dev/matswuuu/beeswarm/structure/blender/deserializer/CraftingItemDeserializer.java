@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.structure.blender.deserializer;
 
-import com.fasterxml.jackson.core.JacksonException;
 import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.DeserializationContext;
@@ -8,7 +7,6 @@ import com.fasterxml.jackson.databind.JsonDeserializer;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import dev.matswuuu.beeswarm.item.ItemService;
-import dev.matswuuu.beeswarm.structure.blender.BlenderItem;
 import dev.matswuuu.beeswarm.structure.blender.CraftingItem;
 import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.utils.ItemUtil;

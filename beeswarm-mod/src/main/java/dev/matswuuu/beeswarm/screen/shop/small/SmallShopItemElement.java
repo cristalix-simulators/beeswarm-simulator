@@ -1,13 +1,10 @@
 package dev.matswuuu.beeswarm.screen.shop.small;
 
-import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.element.CarvedRectangleBuilder;
 import dev.matswuuu.beeswarm.event.screen.shop.BuyItemEvent;
 import dev.matswuuu.beeswarm.screen.shop.AbstractItemElement;
 import dev.matswuuu.beeswarm.utils.Palette2;
 import dev.matswuuu.beeswarm.utils.Utils;
 import lombok.AccessLevel;
-import lombok.Builder;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
@@ -22,12 +19,9 @@ import ru.cristalix.enginex.event.input.MouseLeftReleaseEvent;
 import ru.cristalix.enginex.util.ButtonColor;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Color;
-import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 
 import java.util.List;
-import java.util.Map;
-import java.util.Set;
 
 @SuperBuilder
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

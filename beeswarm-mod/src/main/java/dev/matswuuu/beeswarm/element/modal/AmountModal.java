@@ -18,7 +18,7 @@ import java.util.function.Consumer;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class AmountModal extends GuiModal {
 
-    Input input;
+    final Input input;
     long total;
     Consumer<Long> onAccept;
 

@@ -1,10 +1,7 @@
 package dev.matswuuu.beeswarm.screen.blender;
 
-import com.google.gson.JsonObject;
 import dev.matswuuu.beeswarm.element.shop.ItemElement;
-import dev.matswuuu.beeswarm.item.InventoryItem;
 import dev.matswuuu.beeswarm.utils.ElementUtil;
-import dev.matswuuu.sprukkit.mod.util.CollectionUtils;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
@@ -13,11 +10,8 @@ import lombok.val;
 import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.event.input.MouseLeftReleaseEvent;
-import ru.cristalix.enginex.util.Relative;
-import ru.cristalix.enginex.util.math.V3;
 
 import java.util.List;
-import java.util.Map;
 
 @Setter
 @Getter

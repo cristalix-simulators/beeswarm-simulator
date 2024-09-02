@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.item.special.jellybeans;
 
 import dev.matswuuu.beeswarm.effect.StackableEffect;
-import dev.matswuuu.beeswarm.token.PublicToken;
+import dev.matswuuu.beeswarm.entity.token.PublicToken;
 import dev.matswuuu.beeswarm.user.data.Stats;
 import lombok.AccessLevel;
 import lombok.Getter;

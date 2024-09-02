@@ -29,7 +29,8 @@ public class EffectsManager implements Manager {
                 ModTransferChannel.EFFECT_ADD, this::add
         );
         modTransferManager.registerChannel(
-                ModTransferChannel.EFFECT_REMOVE, this::remove
+                ModTransferChannel.EFFECT_REMOVE,
+                String.class, texture -> remove(texture, 1)
         );
     }
 
@@ -72,12 +73,6 @@ public class EffectsManager implements Manager {
             effects.remove(texture);
             layout.removeChild(effectElement);
         }
-    }
-
-    private void remove(AdvancedByteBuf data) {
-        val texture = data.readString();
-        val amount = data.readInt();
-        remove(texture, amount);
     }
 
 }

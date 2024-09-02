@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.hive.bee.ability.tokenlink;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
-import dev.matswuuu.beeswarm.token.TokenService;
+import dev.matswuuu.beeswarm.entity.token.TokenService;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
