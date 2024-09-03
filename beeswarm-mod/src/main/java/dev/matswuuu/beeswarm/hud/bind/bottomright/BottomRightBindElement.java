@@ -1,6 +1,9 @@
 package dev.matswuuu.beeswarm.hud.bind.bottomright;
 
 import dev.matswuuu.beeswarm.hud.bind.OverlayBindElement;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.lwjgl.input.Keyboard;
 import ru.cristalix.enginex.element.Text;
@@ -8,11 +11,15 @@ import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 
+@Getter
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class BottomRightBindElement extends OverlayBindElement {
+
+    Text descriptionText;
 
     public BottomRightBindElement(int index, int key, String description) {
         super(index, key, description);
-        val descriptionText = new Text(description)
+        descriptionText = new Text(description)
                 .setId("description")
                 .setPos(new V3(-8, 0))
                 .setOrigin(Relative.RIGHT)

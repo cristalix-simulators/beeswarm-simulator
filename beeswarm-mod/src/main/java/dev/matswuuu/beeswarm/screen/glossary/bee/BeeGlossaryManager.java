@@ -10,7 +10,7 @@ import lombok.experimental.FieldDefaults;
 import org.lwjgl.input.Keyboard;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class BeeGlossaryManager implements Manager, BottomRightBind {
+public class BeeGlossaryManager implements Manager {
 
     @Getter
     OverlayBindElement element =
@@ -86,9 +86,9 @@ public class BeeGlossaryManager implements Manager, BottomRightBind {
 //    }
 
 
-    @Override
-    public void onPress() {
-    }
+    //    @Override
+    //    public void onPress() {
+    //    }
 
 //    @Override
 //    public void onKeyBindingChange(int newKey) {

@@ -13,6 +13,7 @@ import dev.matswuuu.beeswarm.bytebuf.handlers.screen.*;
 import dev.matswuuu.beeswarm.bytebuf.handlers.entity.slot.HiveSlotReader;
 import dev.matswuuu.beeswarm.bytebuf.handlers.screen.shop.LargeShopReader;
 import dev.matswuuu.beeswarm.bytebuf.handlers.screen.shop.SmallShopReader;
+import dev.matswuuu.beeswarm.configuration.ConfigurationManager;
 import dev.matswuuu.beeswarm.entity.EntityManager;
 import dev.matswuuu.beeswarm.entity.ServerSideEntityManager;
 import dev.matswuuu.beeswarm.entity.amulet.AmuletManager;
@@ -23,12 +24,13 @@ import dev.matswuuu.beeswarm.entity.mob.enemy.area.event.rogueviciousbee.RogueVi
 import dev.matswuuu.beeswarm.entity.mob.enemy.area.AreaMobManager;
 import dev.matswuuu.beeswarm.entity.mob.publicmob.firefly.FireflyManager;
 import dev.matswuuu.beeswarm.entity.token.TokenManager;
+import dev.matswuuu.beeswarm.hud.hide.HideManager;
 import dev.matswuuu.beeswarm.nametag.NameTagManager;
+import dev.matswuuu.beeswarm.screen.amulet.AmuletConfirmationScreenManager;
 import dev.matswuuu.beeswarm.screen.blender.BlenderScreenManager;
 import dev.matswuuu.beeswarm.screen.shop.ShopService;
 import dev.matswuuu.beeswarm.screen.shop.large.LargeShopScreenManager;
 import dev.matswuuu.beeswarm.screen.shop.small.SmallShopScreenManager;
-import dev.matswuuu.beeswarm.settings.HideManager;
 import dev.matswuuu.beeswarm.hive.bee.BeeManager;
 import dev.matswuuu.beeswarm.hive.bee.ability.AbilityManager;
 import dev.matswuuu.beeswarm.hive.bee.ability.beamstorm.BeamStormManager;
@@ -89,13 +91,15 @@ public class BeeSwarmMod extends AbstractSprukkitMod {
                 new DonateGroupReader(),
                 new LargeShopReader(),
                 new SmallShopReader(),
-                new BlenderItemReader()
+                new BlenderItemReader(),
+                new AmuletConfirmationScreenReader()
         );
     }
 
     @Override
     protected void registerManagers(ManagerInjector managerInjector) {
         managerInjector.register(
+                new ConfigurationManager(),
                 new CancellableRenderManager(),
                 new NameTagManager(),
                 new WorldManager(),
@@ -119,10 +123,11 @@ public class BeeSwarmMod extends AbstractSprukkitMod {
                 new BindManager(),
                 new BeamStormManager(),
                 new FireflyManager(),
-                new HideManager(),
-                new HiveSlotManager()
+                new HiveSlotManager(),
+                new AmuletConfirmationScreenManager()
         );
 
+        managerInjector.register(new HideManager(managerInjector.get(ConfigurationManager.class)));
         managerInjector.register(new EntityManager(managerInjector.get(WorldManager.class)));
         managerInjector.register(new InventoryScreenManager(managerInjector.get(ItemManager.class)));
         managerInjector.register(new HiveSlotScreenManager(managerInjector.get(ItemManager.class)));

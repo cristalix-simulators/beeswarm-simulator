@@ -103,12 +103,12 @@ public class Main {
                 armorProperties.setProperty("nbt.beeswarm", name);
 
                 writeProperties(file.getParent(), name + "_layer", armorProperties);
-            } else if (filePath.contains("model")) {
-                if (new File(file.getParent(), file.getName().replace("png", "json")).exists())
-                    properties.setProperty("model", name + ".json");
             } else if (filePath.contains("tool")) {
                 items = "wooden_shovel";
 
+                if (new File(file.getParent(), file.getName().replace("png", "json")).exists())
+                    properties.setProperty("model", name + ".json");
+            } else if (filePath.contains("model")) {
                 if (new File(file.getParent(), file.getName().replace("png", "json")).exists())
                     properties.setProperty("model", name + ".json");
             } else if (filePath.contains("block")) {

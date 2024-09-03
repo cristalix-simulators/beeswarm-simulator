@@ -52,8 +52,8 @@ beeswarm:
     use2: "Вы уверены, что хотите использовать предмет?"
     autouse: "\uE3FF переключить автоматическое применение"
   hud:
-    hideplayers: "Скрыть игроков"
-    showplayers: "Показать игроков"
+    hide-players: "Скрыть игроков"
+    show-players: "Показать игроков"
     donate: "Донат меню"
     beeglossary: "Глоссарий пчeл"
     beeabilityglossary: "Глоссарий способностей пчeл"

@@ -26,39 +26,16 @@ import java.util.UUID;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class HideService {
 
-    Map<UUID, Boolean> states = new HashMap<>();
     GamePlayerService gamePlayerService;
     AbstractSpringPlugin plugin;
     ITideService tideService;
 
-    private void hide(Player player, boolean hidden) {
-        for (var user : gamePlayerService.getOnlineGamePlayers(User.class)) {
-            var p = user.getPlayer();
-            if (hidden && !tideService.isVanished(p.getUniqueId())) player.showPlayer(plugin, p);
-            else player.hidePlayer(plugin, p);
+    public void hide(Player player, boolean hidden) {
+        for (var p : gamePlayerService.getOnlinePlayers()) {
+            if (hidden && !tideService.isVanished(p.getUniqueId()))
+                player.hidePlayer(plugin, p);
+            else player.showPlayer(plugin, p);
         }
-    }
-
-    public boolean hide(Player player) {
-        var uuid = player.getUniqueId();
-        var hidden = !states.containsKey(uuid) && !states.get(uuid);
-
-        hide(player, hidden);
-        states.put(uuid, hidden);
-
-        return hidden;
-    }
-
-    @GenericEventHandler
-    public void onGamePlayerInitialize(GamePlayerInitializeEvent<User> event) {
-        for (var e : states.entrySet())
-            hide(Bukkit.getPlayer(e.getKey()), e.getValue());
-    }
-
-    @GenericEventHandler
-    public void onUserQuit(GamePlayerQuitEvent<User> event) {
-        var user = event.getGamePlayer();
-        states.remove(user.getId());
     }
 
 }
