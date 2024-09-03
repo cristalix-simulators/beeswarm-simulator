@@ -1,49 +1,49 @@
 hive:
   bee:
     abilities:
-      buzzBomb:
+      buzz-bomb:
         class: dev.matswuuu.beeswarm.hive.bee.ability.bomb.Bomb
-        name: buzzBomb
+        name: "buzz-bomb"
         localizedName: beeswarm.bee.ability.buzzbomb.localizedname
         description: beeswarm.bee.ability.buzzbomb.description
         pollenAmount: 7
         pollenBlocks: 9
         color: ANY
-      redBomb:
+      red-bomb:
         class: dev.matswuuu.beeswarm.hive.bee.ability.bomb.Bomb
-        name: redBomb
+        name: "red-bomb"
         localizedName: beeswarm.bee.ability.redbomb.localizedname
         description: beeswarm.bee.ability.redbomb.description
         pollenAmount: 10
         pollenBlocks: 9
         color: RED
-      blueBomb:
+      blue-bomb:
         class: dev.matswuuu.beeswarm.hive.bee.ability.bomb.Bomb
-        name: blueBomb
+        name: "blue-bomb"
         localizedName: beeswarm.bee.ability.bluebomb.localizedname
         description: beeswarm.bee.ability.bluebomb.description
         pollenAmount: 10
         pollenBlocks: 9
         color: BLUE
-      buzzBombPlus:
+      buzz-bomb-plus:
         class: dev.matswuuu.beeswarm.hive.bee.ability.bomb.Bomb
-        name: buzzBombPlus
+        name: "buzz-bomb-plus"
         localizedName: beeswarm.bee.ability.buzzbombplus.localizedname
         description: beeswarm.bee.ability.buzzbombplus.description
         pollenAmount: 7
         pollenBlocks: 25
         color: ANY
-      redBombPlus:
+      red-bomb-plus:
         class: dev.matswuuu.beeswarm.hive.bee.ability.bomb.Bomb
-        name: redBombPlus
+        name: "red-bomb-plus"
         localizedName: beeswarm.bee.ability.redbombplus.localizedname
         description: beeswarm.bee.ability.redbombplus.description
         pollenAmount: 10
         pollenBlocks: 25
         color: RED
-      blueBombPlus:
+      blue-bomb-plus:
         class: dev.matswuuu.beeswarm.hive.bee.ability.bomb.Bomb
-        name: blueBombPlus
+        name: "blue-bomb-plus"
         localizedName: beeswarm.bee.ability.bluebombplus.localizedname
         description: beeswarm.bee.ability.bluebombplus.description
         pollenAmount: 10

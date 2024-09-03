@@ -35,11 +35,6 @@
     "hash": "8017de0ed715bfc7ad8e83c8953cdd709956782c"
   },
   {
-    "name": "hive_slot",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/hiveslot/hive_slot.png",
-    "hash": "ed20c2726368edc5918b5974d60cef4a4e1ccd31"
-  },
-  {
     "name": "backpack",
     "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/armor/bag/backpack/backpack.png",
     "hash": "6b891f9ca5e91b924503786eaeb7213096912d65"
@@ -620,6 +615,51 @@
     "hash": "0260a9196e0a373720f7f04eb99554efe48e26d5"
   },
   {
+    "name": "flower_allium",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/blocks/flower_allium.png",
+    "hash": "1a69aec357077e7ee365e3fe002be732d04c427b"
+  },
+  {
+    "name": "flower_blue_orchid",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/blocks/flower_blue_orchid.png",
+    "hash": "1ac0f94119381396893ad4687f2a595554003cf3"
+  },
+  {
+    "name": "flower_houstonia",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/blocks/flower_houstonia.png",
+    "hash": "49a68720280c92bd667496454ff65c779199649b"
+  },
+  {
+    "name": "flower_oxeye_daisy",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/blocks/flower_oxeye_daisy.png",
+    "hash": "d8136043d144e601aa7a67a4ef4d9424cc4b500c"
+  },
+  {
+    "name": "flower_rose ",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/blocks/flower_rose .png",
+    "hash": "f4c15223a941f40abdba63aabc25aae7a48a6a5b"
+  },
+  {
+    "name": "flower_tulip_orange",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/blocks/flower_tulip_orange.png",
+    "hash": "8e4f996977eaf981f72b8d56d9cac045e5049802"
+  },
+  {
+    "name": "flower_tulip_pink",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/blocks/flower_tulip_pink.png",
+    "hash": "e15e0c8b18ce9be000f9f5475c01317b17a103c9"
+  },
+  {
+    "name": "flower_tulip_red",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/blocks/flower_tulip_red.png",
+    "hash": "de0ec83321a486ef709757b35023709b5de0b47a"
+  },
+  {
+    "name": "flower_tulip_white",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/blocks/flower_tulip_white.png",
+    "hash": "68d62ccf49393f96e338ebb84ca0096dc7213bc8"
+  },
+  {
     "name": "blue-booster",
     "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/donate/booster/blue-booster.png",
     "hash": "9602077b1c7d4e3e7bef2cae185978b29a41e13d"
@@ -645,43 +685,43 @@
     "hash": "69fcc17a839b892f5bf5a79cd7a6822662f8b22a"
   },
   {
-    "name": "babylove",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/babylove.png",
+    "name": "baby-love",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/baby-love.png",
     "hash": "53581fd47751a6999c6cc5b76dd36adcc4cd58e2"
   },
   {
-    "name": "beamstrom",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/beamstrom.png",
+    "name": "beam-strom",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/beam-strom.png",
     "hash": "932843270b99b0f5a3fc641eeff42c9989ba09a8"
   },
   {
-    "name": "bluebomb",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/bluebomb.png",
-    "hash": "dca46837e8a28b056997bbb622c75e2d1bfe4fe3"
-  },
-  {
-    "name": "bluebombplus",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/bluebombplus.png",
+    "name": "blue-bomb-plus",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/blue-bomb-plus.png",
     "hash": "ab15d6378fe1f3ea0ea604abe3e8dbabcf7a6313"
   },
   {
-    "name": "blueboost",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/blueboost.png",
+    "name": "blue-bomb",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/blue-bomb.png",
+    "hash": "dca46837e8a28b056997bbb622c75e2d1bfe4fe3"
+  },
+  {
+    "name": "blue-boost",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/blue-boost.png",
     "hash": "31c11f5d349f645f15409e9605f9146823f25ec5"
   },
   {
-    "name": "buzzbomb",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/buzzbomb.png",
-    "hash": "da42072c161265e691a2b072e175ebad93516329"
-  },
-  {
-    "name": "buzzbombplus",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/buzzbombplus.png",
+    "name": "buzz-bomb-plus",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/buzz-bomb-plus.png",
     "hash": "93ab65b8d5bb422c0ded3431365aec0b16a5bb0b"
   },
   {
-    "name": "festivegift",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/festivegift.png",
+    "name": "buzz-bomb",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/buzz-bomb.png",
+    "hash": "da42072c161265e691a2b072e175ebad93516329"
+  },
+  {
+    "name": "festive-gift",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/festive-gift.png",
     "hash": "f138559ecbcef7a12288c14ccdd73ae0a2987201"
   },
   {
@@ -695,8 +735,8 @@
     "hash": "d0be0e3b1df244cc2f7f0c0eb99d4221438bb62b"
   },
   {
-    "name": "gumdropbarrage",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/gumdropbarrage.png",
+    "name": "gumdrop-barrage",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/gumdrop-barrage.png",
     "hash": "02cf6d3837eab6db34eaf6fdebdc2b036e27e094"
   },
   {
@@ -705,8 +745,8 @@
     "hash": "e4b8e9839b8f25fe22a19a24d17321a036a5aeee"
   },
   {
-    "name": "honeymark",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/honeymark.png",
+    "name": "honey-mark",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/honey-mark.png",
     "hash": "e65f38f4d367210c054d6eb1a7a04084d073c510"
   },
   {
@@ -725,8 +765,8 @@
     "hash": "51265f3615db4ddc44738ee1630f55388d718617"
   },
   {
-    "name": "pollenmark",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/pollenmark.png",
+    "name": "pollen-mark",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/pollen-mark.png",
     "hash": "ae2e8770d6bac87bce1c1cbb69b66d27399dd6fe"
   },
   {
@@ -735,23 +775,23 @@
     "hash": "cb7900ca92990381175bc7b74e8057be98dcb30f"
   },
   {
-    "name": "redbomb",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/redbomb.png",
-    "hash": "154baa4e35da9dfb9f5210f75093fa3f8d23f444"
-  },
-  {
-    "name": "redbombplus",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/redbombplus.png",
+    "name": "red-bomb-plus",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/red-bomb-plus.png",
     "hash": "ba81526998a7bdaf0ff6e2dde21fe1d51bb0147e"
   },
   {
-    "name": "redboost",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/redboost.png",
+    "name": "red-bomb",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/red-bomb.png",
+    "hash": "154baa4e35da9dfb9f5210f75093fa3f8d23f444"
+  },
+  {
+    "name": "red-boost",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/red-boost.png",
     "hash": "5db5ca0626c114edd4776a03f9c4bb4ad45d583d"
   },
   {
-    "name": "redpulse",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/redpulse.png",
+    "name": "red-pulse",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/red-pulse.png",
     "hash": "25f29863106f007dfb758876d8a676d4b929923d"
   },
   {
@@ -760,88 +800,88 @@
     "hash": "31d22e4ecef93ba9bee68ffb7f2299e75a23a16e"
   },
   {
-    "name": "tokenlink",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/tokenlink.png",
+    "name": "token-link",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/token-link.png",
     "hash": "07a5b7f8bf951c42f6f4c3f49296924a5bd30c7d"
   },
   {
-    "name": "whieboost",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/whieboost.png",
+    "name": "white-boost",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/white-boost.png",
     "hash": "5c19fddb74953c1758752f4514ce07393272cd1d"
   },
   {
-    "name": "black_bean",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/bean/black_bean.png",
+    "name": "black-bean",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/bean/black-bean.png",
     "hash": "782908e4fc5545a8c4c6917969f86e066b8f0f99"
   },
   {
-    "name": "blue_bean",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/bean/blue_bean.png",
+    "name": "blue-bean",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/bean/blue-bean.png",
     "hash": "d1f27ee12c8cc8a5cb1d934d6b00a397922bc628"
   },
   {
-    "name": "green_bean",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/bean/green_bean.png",
+    "name": "green-bean",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/bean/green-bean.png",
     "hash": "3f213c35fd1f7ffc91b043278c2f6c2d25f96c58"
   },
   {
-    "name": "maroon_bean",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/bean/maroon_bean.png",
+    "name": "maroon-bean",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/bean/maroon-bean.png",
     "hash": "6335fbf4a9eaf993095853a5fc659f8561de0a33"
   },
   {
-    "name": "merigold_bean",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/bean/merigold_bean.png",
+    "name": "merigold-bean",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/bean/merigold-bean.png",
     "hash": "b502d6f507008cb203d8bd7fcce9e2262428f3b5"
   },
   {
-    "name": "navy_bean",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/bean/navy_bean.png",
+    "name": "navy-bean",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/bean/navy-bean.png",
     "hash": "80d04385e76b6f0e16b6be38abe53041ad0a6e1a"
   },
   {
-    "name": "periwinkle_bean",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/bean/periwinkle_bean.png",
+    "name": "periwinkle-bean",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/bean/periwinkle-bean.png",
     "hash": "1c3593e5c66db7e01f30a8bd32af9360a19ac3a4"
   },
   {
-    "name": "pink_bean",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/bean/pink_bean.png",
+    "name": "pink-bean",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/bean/pink-bean.png",
     "hash": "7467061158749ba5e91ab8122158c8ef6866a79e"
   },
   {
-    "name": "red_bean",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/bean/red_bean.png",
+    "name": "red-bean",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/bean/red-bean.png",
     "hash": "98ab9a0e3ef172d2c53a1279a2c95506ae01813c"
   },
   {
-    "name": "sharing_bonus_bean",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/bean/sharing_bonus_bean.png",
+    "name": "sharing-bonus-bean",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/bean/sharing-bonus-bean.png",
     "hash": "170c7b7278dbfe4f33f0bef4be98d5f984c2f8ea"
   },
   {
-    "name": "slate_bean",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/bean/slate_bean.png",
+    "name": "slate-bean",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/bean/slate-bean.png",
     "hash": "9bdac8a3ec18e8fb639b4821ff973497767a46f5"
   },
   {
-    "name": "spoiled_bean",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/bean/spoiled_bean.png",
+    "name": "spoiled-bean",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/bean/spoiled-bean.png",
     "hash": "a3c8b3ce4e8c8113831de1b8faa6dc967e126b89"
   },
   {
-    "name": "teal_bean",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/bean/teal_bean.png",
+    "name": "teal-bean",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/bean/teal-bean.png",
     "hash": "53b06b786e6ab267748a37a69893ae54eeaf0d0f"
   },
   {
-    "name": "white_bean",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/bean/white_bean.png",
+    "name": "white-bean",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/bean/white-bean.png",
     "hash": "71e09514727d3f81b50ef36c13577af243683efb"
   },
   {
-    "name": "yellow_bean",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/bean/yellow_bean.png",
+    "name": "yellow-bean",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/bean/yellow-bean.png",
     "hash": "e6fa1bbf077abcc6d3a5a595e5fc2b16b29080b6"
   },
   {
@@ -1273,6 +1313,196 @@
     "name": "spinning_glow",
     "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/gui/spinning_glow.png",
     "hash": "b0c913a6d8a5771a4d5180906bc12d602a95a072"
+  },
+  {
+    "name": "baby_icon",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/hiveslot/baby_icon.png",
+    "hash": "a8361dfae5aedbde2eec36eeb69f236036e1b69d"
+  },
+  {
+    "name": "basic_icon",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/hiveslot/basic_icon.png",
+    "hash": "dbd21aba23d7b064623d26baea5ccd1ef66c00c2"
+  },
+  {
+    "name": "bear_icon",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/hiveslot/bear_icon.png",
+    "hash": "51ec5c7d262f98739741d6f03951004104aea046"
+  },
+  {
+    "name": "bomber_icon",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/hiveslot/bomber_icon.png",
+    "hash": "ab996f81dc3b1f879c7692945648c57f5d8aee3d"
+  },
+  {
+    "name": "brave_icon",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/hiveslot/brave_icon.png",
+    "hash": "eb3da91c88be402bbf77226180ce98b5790ee64a"
+  },
+  {
+    "name": "bubble_icon",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/hiveslot/bubble_icon.png",
+    "hash": "f075cdae36f0e7bfe2ad389cf6664ba9db9dcb72"
+  },
+  {
+    "name": "bucko_icon",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/hiveslot/bucko_icon.png",
+    "hash": "be3aa6c7e075c94e85aeb0cdf44395b6a79b48d7"
+  },
+  {
+    "name": "bumble_icon",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/hiveslot/bumble_icon.png",
+    "hash": "2e5d8c5a0b00fd4501fbe982e7b4f0f538d724f2"
+  },
+  {
+    "name": "carpenter_icon",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/hiveslot/carpenter_icon.png",
+    "hash": "e2930afb5e2c1750c0643030773dab64b75cc9c9"
+  },
+  {
+    "name": "cobalt_icon",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/hiveslot/cobalt_icon.png",
+    "hash": "ce4eb453105fe4660b87e496688e236f704095bb"
+  },
+  {
+    "name": "commander_icon",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/hiveslot/commander_icon.png",
+    "hash": "04defcdbe51eb5db516424026dde7ad1b0d4bcde"
+  },
+  {
+    "name": "cool_icon",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/hiveslot/cool_icon.png",
+    "hash": "897cb1abaee28ea81893dd7997644c02a26cff09"
+  },
+  {
+    "name": "crimson_icon",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/hiveslot/crimson_icon.png",
+    "hash": "3799053238b55cfe38f9b9750ab9f13a79d3e92c"
+  },
+  {
+    "name": "demon_icon",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/hiveslot/demon_icon.png",
+    "hash": "145acc9a9b91bacc89955f9659962dd82992d729"
+  },
+  {
+    "name": "demo_icon",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/hiveslot/demo_icon.png",
+    "hash": "e15f89738851bd050a8f674e08618f3102c1fabb"
+  },
+  {
+    "name": "diamond_icon",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/hiveslot/diamond_icon.png",
+    "hash": "18c1eb99f9b18fbb71a7345fbc954a27961ce905"
+  },
+  {
+    "name": "exhausted_icon",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/hiveslot/exhausted_icon.png",
+    "hash": "6f4336cd0cf53e2ad23676cb42a39343d0b0def8"
+  },
+  {
+    "name": "festive_icon",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/hiveslot/festive_icon.png",
+    "hash": "fa6cc2994ca69cdd1fdc60954d807785ccdf49ce"
+  },
+  {
+    "name": "fire_icon",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/hiveslot/fire_icon.png",
+    "hash": "7c347fb9fa7376b4c738ae2a34ea7f40344088fb"
+  },
+  {
+    "name": "frosty_icon",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/hiveslot/frosty_icon.png",
+    "hash": "79c0ac9e1885ee1004b92a1856809dece5f6db42"
+  },
+  {
+    "name": "gummy_icon",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/hiveslot/gummy_icon.png",
+    "hash": "30670d969180c38a3edb66c609b7d88551f13f8b"
+  },
+  {
+    "name": "hasty_icon",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/hiveslot/hasty_icon.png",
+    "hash": "d9266750b41013b51fd2094ed6e4de9c9cf5819d"
+  },
+  {
+    "name": "honey_icon",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/hiveslot/honey_icon.png",
+    "hash": "3b31da2569b70d2661349d90e230749eaaed403a"
+  },
+  {
+    "name": "lion_icon",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/hiveslot/lion_icon.png",
+    "hash": "100a9e739235df7343ff8a2a4fb1994dc8a70524"
+  },
+  {
+    "name": "looker_icon",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/hiveslot/looker_icon.png",
+    "hash": "0590ddb1f0cf0c0cede78955579a547e9b1986d9"
+  },
+  {
+    "name": "music_icon",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/hiveslot/music_icon.png",
+    "hash": "809e9b458e396664fd9db38947d243acc130d267"
+  },
+  {
+    "name": "ninja_icon",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/hiveslot/ninja_icon.png",
+    "hash": "8b4d7418309bd852721fdd1a1557f0082ba1c247"
+  },
+  {
+    "name": "photon_icon",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/hiveslot/photon_icon.png",
+    "hash": "cc5c2d6e9009c7806343eb25ea13492bb17bb9e8"
+  },
+  {
+    "name": "puppy_icon",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/hiveslot/puppy_icon.png",
+    "hash": "a8ec4398b9d2f89ba6e8ab1f58b6ff5979475f3a"
+  },
+  {
+    "name": "rage_icon",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/hiveslot/rage_icon.png",
+    "hash": "67c77ef5af5d8d228dccb3eecb28b47f3bef70fd"
+  },
+  {
+    "name": "rascal_icon",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/hiveslot/rascal_icon.png",
+    "hash": "6ef824fc4f95ac81bc0fb26139cab1694d73e2df"
+  },
+  {
+    "name": "red_icon",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/hiveslot/red_icon.png",
+    "hash": "2629d59ffe1055ed9d5ede9c9159cbd288c4cb7a"
+  },
+  {
+    "name": "riley_icon",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/hiveslot/riley_icon.png",
+    "hash": "4104e0f25690fb3c48d1aebee6646a494912d88d"
+  },
+  {
+    "name": "shocked_icon",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/hiveslot/shocked_icon.png",
+    "hash": "4d371d412b541b12b664b5ae41e385149901f3d9"
+  },
+  {
+    "name": "shy_icon",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/hiveslot/shy_icon.png",
+    "hash": "1392e41a1ef4c2ad94e2adca23820f2104bc3d57"
+  },
+  {
+    "name": "stubborn_icon",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/hiveslot/stubborn_icon.png",
+    "hash": "1f66ea2e27a8dc44bc7f2924660485150fc264ee"
+  },
+  {
+    "name": "tabby_icon",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/hiveslot/tabby_icon.png",
+    "hash": "7cfbebaf4898f9be092bdf3617ecfc2fa3e658a7"
+  },
+  {
+    "name": "vicious_icon",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/hiveslot/vicious_icon.png",
+    "hash": "b98b55d734da4a5bcac2c370e5ca8f99a4b85125"
   },
   {
     "name": "badges",

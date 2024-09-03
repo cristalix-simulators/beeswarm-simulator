@@ -1,8 +1,10 @@
 package dev.matswuuu.beeswarm.item.special.jellybeans;
 
+import dev.matswuuu.beeswarm.event.token.TokenSpawnEvent;
 import dev.matswuuu.beeswarm.event.user.item.usable.UserActivateUsableItemEvent;
 import dev.matswuuu.beeswarm.event.user.stats.effect.UserEffectStartEvent;
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
+import dev.matswuuu.beeswarm.event.user.token.UserTokenSpawnEvent;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.utils.UserUtil;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
@@ -49,6 +51,7 @@ public class JellyBeansManager {
             var loc = field.getRandomFlowerBlock().getBlock().getLocation();
             beanEffect.createEntity(loc);
             beanEffect.spawnEntity(loc);
+            new UserTokenSpawnEvent<>(user, beanEffect).callEvent();
         }
     }
 

@@ -1,9 +1,9 @@
 hive:
   bee:
     abilities:
-      pollenMark:
+      pollen-mark:
         class: dev.matswuuu.beeswarm.hive.bee.ability.mark.Mark
-        name: pollenMark
+        name: "pollen-mark"
         localizedName: beeswarm.bee.ability.pollenmark.localizedname
         description: beeswarm.bee.ability.description.localizedname
         duration: 7

@@ -1,9 +1,9 @@
 hive:
   bee:
     abilities:
-      whiteBoost:
+      white-boost:
         class: dev.matswuuu.beeswarm.hive.bee.ability.boost.BoostAbility
-        name: whiteBoost
+        name: "white-boost"
         localizedName: beeswarm.bee.ability.whiteboost.localizedname
         description: beeswarm.bee.ability.whiteboost.description
         type: POLLEN
@@ -11,9 +11,9 @@ hive:
         maxAmount: 10
         buffs:
           WHITE_POLLEN: 0.2
-      redBoost:
+      red-boost:
         class: dev.matswuuu.beeswarm.hive.bee.ability.boost.BoostAbility
-        name: redBoost
+        name: "red-boost"
         localizedName: beeswarm.bee.ability.redboost.localizedname
         description: beeswarm.bee.ability.redboost.description
         type: POLLEN
@@ -21,9 +21,9 @@ hive:
         maxAmount: 10
         buffs:
           RED_POLLEN: 0.2
-      blueBoost:
+      blue-boost:
         class: dev.matswuuu.beeswarm.hive.bee.ability.boost.BoostAbility
-        name: blueBoost
+        name: "blue-boost"
         localizedName: beeswarm.bee.ability.blueboost.localizedname
         description: beeswarm.bee.ability.blueboost.description
         type: POLLEN
@@ -33,7 +33,7 @@ hive:
           BLUE_POLLEN: 0.2
       haste:
         class: dev.matswuuu.beeswarm.hive.bee.ability.boost.BoostAbility
-        name: haste
+        name: "haste"
         localizedName: beeswarm.bee.ability.haste.localizedname
         description: beeswarm.bee.ability.haste.description
         type: POLLEN
@@ -41,9 +41,9 @@ hive:
         maxAmount: 10
         buffs:
           MOVE_SPEED: 1
-      babyLove:
+      baby-love:
         class: dev.matswuuu.beeswarm.hive.bee.ability.boost.BoostAbility
-        name: babyLove
+        name: "baby-love"
         localizedName: beeswarm.bee.ability.babylove.localizedname
         description: beeswarm.bee.ability.babylove.description
         type: POLLEN
@@ -53,7 +53,7 @@ hive:
           POLLEN: 1
       focus:
         class: dev.matswuuu.beeswarm.hive.bee.ability.boost.BoostAbility
-        name: focus
+        name: "focus"
         localizedName: beeswarm.bee.ability.focus.localizedname
         description: beeswarm.bee.ability.focus.description
         type: OTHER
@@ -63,7 +63,7 @@ hive:
           CRITICAL_CHANCE: 0.03
       rage:
         class: dev.matswuuu.beeswarm.hive.bee.ability.boost.BoostAbility
-        name: rage
+        name: "rage"
         localizedName: beeswarm.bee.ability.rage.localizedname
         description: beeswarm.bee.ability.rage.description
         type: ATTACK
@@ -73,7 +73,7 @@ hive:
           BEE_ATTACK: 0.2
       melody:
         class: dev.matswuuu.beeswarm.hive.bee.ability.boost.BoostAbility
-        name: melody
+        name: "melody"
         localizedName: beeswarm.bee.ability.melody.localizedname
         description: beeswarm.bee.ability.melody.description
         type: ATTACK
@@ -83,7 +83,7 @@ hive:
           CRITICAL_POWER: 1
       inspire:
         class: dev.matswuuu.beeswarm.hive.bee.ability.boost.BoostAbility
-        name: inspire
+        name: "inspire"
         localizedName: beeswarm.bee.ability.inspire.localizedname
         description: beeswarm.bee.ability.inspire.description
         type: POLLEN
@@ -91,9 +91,9 @@ hive:
         maxAmount: 50
         buffs:
           POLLEN: 1
-      bearMorph:
+      bear-morph:
         class: dev.matswuuu.beeswarm.hive.bee.ability.boost.BoostAbility
-        name: bearMorph
+        name: "bear-morph"
         localizedName: beeswarm.bee.ability.bearmorph.localizedname
         description: beeswarm.bee.ability.bearmorph.description
         type: POLLEN

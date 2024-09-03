@@ -44,7 +44,7 @@ public class TokenService {
 
     public void removeToken(AbstractToken token) {
         active.remove(token);
-        if (token instanceof PublicToken<?> publicToken) publicToken.remove();
+        if (token instanceof Public publicToken) publicToken.remove();
     }
 
     @SuppressWarnings("unchecked")
@@ -72,12 +72,13 @@ public class TokenService {
         var user = event.getGamePlayer();
         var token = event.getToken();
 
-        new UserCompleteTaskEvent(user, QuestRequirement.COLLECT_ABILITY, token.getName(), 1L).callEvent();
+        new UserCompleteTaskEvent(user,
+                QuestRequirement.COLLECT_ABILITY, token.getName(), 1L).callEvent();
 
         log.debug("{} collected token {}", user.getId(), token.getName());
 
         active.remove(token);
-        if (token instanceof PublicToken<?> publicToken) publicToken.remove();
+        if (token instanceof Public publicToken) publicToken.remove();
     }
 
 }

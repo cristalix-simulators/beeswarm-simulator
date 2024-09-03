@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.screen.shop.small;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.screen.shop.OpenItemEvent;
+import dev.matswuuu.beeswarm.screen.shop.AbstractShop;
 import dev.matswuuu.beeswarm.screen.shop.ShopService;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
@@ -19,9 +20,11 @@ public class SmallShopScreenManager implements Manager {
 
     @Override
     public void registerEvents(EventManager eventManager) {
-        eventManager.registerEventHandler(OpenItemEvent.class, event ->
-                open((SmallShop) event.getShop())
-        );
+        eventManager.registerEventHandler(OpenItemEvent.class, event -> {
+            val shop = event.getShop();
+            if (shop instanceof SmallShop)
+                open((SmallShop) shop);
+        });
     }
 
     @Override

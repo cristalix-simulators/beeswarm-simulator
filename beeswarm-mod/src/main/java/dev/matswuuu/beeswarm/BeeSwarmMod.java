@@ -66,6 +66,15 @@ import dev.matswuuu.beeswarm.utils.notification.NotificationManager;
 import dev.matswuuu.sprukkit.mod.AbstractSprukkitMod;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.ByteBufHandlerService;
 import dev.matswuuu.sprukkit.mod.module.ManagerInjector;
+import dev.matswuuu.sprukkit.mod.util.CollectionUtils;
+import dev.xdark.clientapi.event.chat.ChatSend;
+import lombok.val;
+import ru.cristalix.enginex.Enginex;
+import ru.cristalix.enginex.element.CarvedRectangle;
+import ru.cristalix.enginex.element.GuiScreen;
+import ru.cristalix.enginex.util.Relative;
+import ru.cristalix.enginex.util.color.Palette;
+import ru.cristalix.enginex.util.math.V3;
 
 public class BeeSwarmMod extends AbstractSprukkitMod {
 
@@ -74,6 +83,16 @@ public class BeeSwarmMod extends AbstractSprukkitMod {
         super.asyncOnLoad();
         registerBinds();
         postRegister();
+
+        val a = new CarvedRectangle()
+                .setSize(new V3(400, 400))
+                .setColor(Palette.GREY_DARK.alpha(0.62))
+                .setOriginAndAlign(Relative.CENTER)
+                .addChild(new VerticalScalableScroll(CollectionUtils.listOf(1, 2, 3, 4, 5, 6, 7, 8, 9, 10)).setOriginAndAlign(Relative.CENTER).setSize(new V3(150, 150)));
+
+        Enginex.registerEvent(ChatSend.class, event -> {
+            new GuiScreen().addChild(a).open();
+        });
     }
 
     @Override

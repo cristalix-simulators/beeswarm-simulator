@@ -1,9 +1,9 @@
 hive:
   bee:
     abilities:
-      festiveGift:
+      festive-gift:
         class: dev.matswuuu.beeswarm.hive.bee.ability.festivegift.FestiveGift
-        name: festiveGift
+        name: "festive-gift"
         localizedName: beeswarm.bee.ability.festivegift.localizedname
         description: beeswarm.bee.ability.festivegift.description
         players: 5

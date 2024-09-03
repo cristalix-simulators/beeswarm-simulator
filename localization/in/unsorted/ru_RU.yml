@@ -68,8 +68,8 @@ beeswarm:
   board:
     player: "Игрок"
     honey:
-      title: "Топ по мeду"
-      column2: "Мeд"
+      title: "Топ по мёду"
+      column2: "Мёд"
   bond: "Опыт пчелы §a+%s"
   buff: "%a§a+%s\\%"
   buff-inactive: "%a§7+%s\\%"

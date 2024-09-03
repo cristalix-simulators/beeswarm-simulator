@@ -1,5 +1,7 @@
 package dev.matswuuu.beeswarm.entity.mob.enemy.area.event.rogueviciousbee;
 
+import dev.matswuuu.beeswarm.entity.mob.enemy.area.event.rogueviciousbee.spike.SmallSpike;
+import dev.matswuuu.beeswarm.entity.mob.enemy.area.event.rogueviciousbee.spike.Spike;
 import dev.matswuuu.beeswarm.event.DayTimeChangeEvent;
 import dev.matswuuu.beeswarm.event.mob.EventMobDieEvent;
 import dev.matswuuu.beeswarm.event.mob.EventMobSpawnEvent;
@@ -21,11 +23,8 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
-import net.minecraft.server.v1_12_R1.DamageSource;
 import net.minecraft.server.v1_12_R1.EntityDamageSource;
 import org.bukkit.Bukkit;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.Listener;
 import org.bukkit.scheduler.BukkitTask;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -70,7 +69,7 @@ public class RogueViciousBeeManager {
         var location = field.getRandomFlowerBlock().getLocation();
 
         tokenService.removeToken(spike);
-        spike = new SmallSpike(field, location);
+        spike = new SmallSpike(field, location.clone().add(0, 2, 0));
         new TokenSpawnEvent<>(spike).callEvent();
     }
 

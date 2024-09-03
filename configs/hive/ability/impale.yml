@@ -3,7 +3,7 @@ hive:
     abilities:
       impale:
         class: dev.matswuuu.beeswarm.hive.bee.ability.impale.Impale
-        name: impale
+        name: "impale"
         localizedName: beeswarm.bee.ability.impale.localizedname
         description: beeswarm.bee.ability.impale.description
         damagePercent: 0.05

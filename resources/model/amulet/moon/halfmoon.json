@@ -1,8 +1,8 @@
 {
 	"credit": "Made with Blockbench by AnolXD",
 	"textures": {
-		"0": "halfmoon",
-		"particle": "halfmoon"
+		"0": "./halfmoon",
+		"particle": "./halfmoon"
 	},
 	"elements": [
 		{

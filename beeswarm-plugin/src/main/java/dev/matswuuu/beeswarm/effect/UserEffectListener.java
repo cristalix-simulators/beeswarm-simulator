@@ -61,7 +61,7 @@ public class UserEffectListener {
         var effect = event.getEffect();
 
         var effects = userEffects.getEffects(effect.getEffectId());
-        event.setCancelled(effects.size() >= effect.getMaxAmount());
+        event.setCancelled(effects != null && effects.size() >= effect.getMaxAmount());
     }
 
 }

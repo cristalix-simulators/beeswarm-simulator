@@ -56,7 +56,7 @@ public class TokenIntersectionTask implements Runnable {
 
             if (token.getTimeCreated() < System.currentTimeMillis() - token.getExpireAfter()) {
                 active.remove(token);
-                if (token instanceof PublicToken publicToken) publicToken.remove();
+                if (token instanceof Public publicToken) publicToken.remove();
             }
         }
     }

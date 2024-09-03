@@ -13,8 +13,10 @@ import lombok.val;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.TextureManager;
 
-import javax.security.auth.login.Configuration;
-import java.io.*;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -24,25 +26,27 @@ import java.util.stream.Collectors;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class ConfigurationManager implements Manager {
 
-    private static final Path CONFIGURATION_PATH = Paths.get("configuration/beeswarm.json");
+    private static final Path CONFIGURATION_PATH = Paths.get("beeswarm");
 
     JsonObject json;
 
-    @SneakyThrows
-    @Override
-    public void initialize() {
-        val configurationFile = CONFIGURATION_PATH.toFile();
-
-        if (configurationFile.exists()) {
-            val reader = new InputStreamReader(Files.newInputStream(CONFIGURATION_PATH));
-            val content = new BufferedReader(reader)
+    public ConfigurationManager() {
+        try {
+            val inputStream = Files.newInputStream(CONFIGURATION_PATH);
+            val content = new BufferedReader(new InputStreamReader(inputStream))
                     .lines().collect(Collectors.joining("\n"));
             json = JsonParser.parseString(content).getAsJsonObject();
-        } else {
+        } catch (Exception e) {
             json = new JsonObject();
 
-            if (!configurationFile.createNewFile())
-                Enginex.sendChatMessage(I18N.BEESWARM_MOD_);
+            e.printStackTrace();
+
+            try {
+                Files.createFile(CONFIGURATION_PATH);
+            } catch (IOException e1) {
+                Enginex.sendChatMessage(I18N.BEESWARM_MOD_COULD_NOT_LOAD_CONFIGURATION_FILE);
+                throw new RuntimeException(e1);
+            }
         }
     }
 

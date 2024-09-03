@@ -29,8 +29,11 @@ public class HideManager implements Manager, BottomRightBind {
 
     @Override
     public void initialize() {
-        hidden = configurationManager.getJson().get("hidden").getAsBoolean();
+        val json = configurationManager.getJson();
+        hidden = json.has("hidden") && json.get("hidden").getAsBoolean();
         updateDescriptionText();
+
+        if (hidden) CommandUtils.sendCommand("hide", true);
     }
 
     @Override
@@ -40,12 +43,13 @@ public class HideManager implements Manager, BottomRightBind {
 
     @Override
     public void onPress() {
-        CommandUtils.sendCommand("hide", !hidden);
+        hidden = !hidden;
+        CommandUtils.sendCommand("hide", hidden);
     }
 
     private void updateDescriptionText() {
         element.getDescriptionText().setValue(hidden ?
-                I18N.BEESWARM_HUD_SHOW_PLAYERS : I18N.BESWARM_HUD_HIDE_PLAYERS);
+                I18N.BEESWARM_HUD_SHOW_PLAYERS : I18N.BEESWARM_HUD_HIDE_PLAYERS);
     }
 
     @Override

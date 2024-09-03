@@ -19,7 +19,7 @@ hive:
       giftedBonus:
         BOMB_POLLEN: 0.15
       abilities:
-        - buzzBomb
+        - buzz-bomb
     - name: brave
       localizedName: beeswarm.bee.type.brave.localizedname
       color: COLORLESS
@@ -39,7 +39,7 @@ hive:
       giftedBonus:
         CAPACITY_MULTIPLIER: 0.1
       abilities:
-        - blueBomb
+        - blue-bomb
     - name: cool
       localizedName: beeswarm.bee.type.cool.localizedname
       color: BLUE
@@ -50,7 +50,7 @@ hive:
       giftedBonus:
         BLUE_POLLEN: 0.15
       abilities:
-        - blueBoost
+        - blue-boost
     - name: hasty
       localizedName: beeswarm.bee.type.hasty.localizedname
       color: COLORLESS
@@ -83,7 +83,7 @@ hive:
       giftedBonus:
         RED_POLLEN: 0.15
       abilities:
-        - redBoost
+        - red-boost
     - name: rascal
       localizedName: beeswarm.bee.type.rascal.localizedname
       color: RED
@@ -94,8 +94,8 @@ hive:
       giftedBonus:
         BOMB_POLLEN: 0.25
       abilities:
-        - redBoost
-        - redBomb
+        - red-boost
+        - red-bomb
     - name: stubborn
       localizedName: beeswarm.bee.type.stubborn.localizedname
       color: COLORLESS
@@ -106,7 +106,7 @@ hive:
       giftedBonus:
         BOMB_POLLEN: 0.25
       abilities:
-        - pollenMark
+        - pollen-mark
     - name: bubble
       localizedName: beeswarm.bee.type.bubble.localizedname
       color: BLUE
@@ -117,7 +117,7 @@ hive:
       giftedBonus:
         BLUE_POLLEN: 0.15
       abilities:
-        - blueBomb
+        - blue-bomb
     - name: bucko
       localizedName: beeswarm.bee.type.bucko.localizedname
       color: BLUE
@@ -128,7 +128,7 @@ hive:
       giftedBonus:
         BLUE_FIELD_CAPACITY: 0.2
       abilities:
-        - blueBoost
+        - blue-boost
     - name: commander
       localizedName: beeswarm.bee.type.commander.localizedname
       color: COLORLESS
@@ -140,7 +140,7 @@ hive:
         CRITICAL_CHANCE: 0.03
       abilities:
         - focus
-        - buzzBomb
+        - buzz-bomb
     - name: demo
       localizedName: beeswarm.bee.type.demo.localizedname
       color: COLORLESS
@@ -151,7 +151,7 @@ hive:
       giftedBonus:
         BOMB_POLLEN: 0.25
       abilities:
-        - buzzBombPlus
+        - buzz-bomb-plus
     - name: exhausted
       localizedName: beeswarm.bee.type.exhausted.localizedname
       color: COLORLESS
@@ -162,8 +162,8 @@ hive:
       giftedBonus:
         WHITE_FIELD_CAPACITY: 0.2
       abilities:
-        - buzzBomb
-        - tokenLink
+        - buzz-bomb
+        - token-link
     - name: fire
       localizedName: beeswarm.bee.type.fire.localizedname
       color: RED
@@ -174,7 +174,7 @@ hive:
       giftedBonus:
         RED_POLLEN: 0.15
       abilities:
-        - redBombPlus
+        - red-bomb-plus
     - name: frosty
       localizedName: beeswarm.bee.type.frosty.localizedname
       color: BLUE
@@ -185,8 +185,8 @@ hive:
       giftedBonus:
         BOMB_POLLEN: 0.25
       abilities:
-        - blueBombPlus
-        - blueBoost
+        - blue-bomb-plus
+        - blue-boost
     - name: honey
       localizedName: beeswarm.bee.type.honey.localizedname
       color: COLORLESS
@@ -197,7 +197,7 @@ hive:
       giftedBonus:
         HONEY_PER_POLLEN: 0.05
       abilities:
-        - pollenMark
+        - pollen-mark
     - name: rage
       localizedName: beeswarm.bee.type.rage.localizedname
       color: RED
@@ -209,7 +209,7 @@ hive:
         BEE_ATTACK: 1
       abilities:
         - rage
-        - tokenLink
+        - token-link
     - name: riley
       localizedName: beeswarm.bee.type.riley.localizedname
       color: RED
@@ -220,7 +220,7 @@ hive:
       giftedBonus:
         RED_FIELD_CAPACITY: 0.2
       abilities:
-        - redBoost
+        - red-boost
     - name: shocked
       localizedName: beeswarm.bee.type.shocked.localizedname
       color: COLORLESS
@@ -232,7 +232,7 @@ hive:
         WHITE_POLLEN: 0.25
       abilities:
         - haste
-        - tokenLink
+        - token-link
     - name: baby
       localizedName: beeswarm.bee.type.baby.localizedname
       color: COLORLESS
@@ -243,7 +243,7 @@ hive:
       giftedBonus:
         LOOT_LUCK: 0.25
       abilities:
-        - babyLove
+        - baby-love
     - name: carpenter
       localizedName: beeswarm.bee.type.carpenter.localizedname
       color: COLORLESS
@@ -254,7 +254,7 @@ hive:
       giftedBonus:
         TOOL_POLLEN: 0.25
       abilities:
-        - pollenMark
+        - pollen-mark
     - name: demon
       localizedName: beeswarm.bee.type.demon.localizedname
       color: RED
@@ -265,9 +265,9 @@ hive:
       giftedBonus:
         INSTANT_BOMB_CONVERSION: 0.15
       abilities:
-        - pollenMark
-        - redBomb
-        - redBombPlus
+        - pollen-mark
+        - red-bomb
+        - red-bomb-plus
     - name: diamond
       localizedName: beeswarm.bee.type.diamond.localizedname
       color: BLUE
@@ -278,7 +278,7 @@ hive:
       giftedBonus:
         CONVERT_RATE: 0.2
       abilities:
-        - blueBoost
+        - blue-boost
     - name: lion
       localizedName: beeswarm.bee.type.lion.localizedname
       color: COLORLESS
@@ -289,7 +289,7 @@ hive:
       giftedBonus:
         BEE_COLORLESS_ATTACK: 2
       abilities:
-        - buzzBombPlus
+        - buzz-bomb-plus
     - name: music
       localizedName: beeswarm.bee.type.music.localizedname
       color: COLORLESS
@@ -302,7 +302,7 @@ hive:
       abilities:
         - melody
         - focus
-        - tokenLink
+        - token-link
     - name: ninja
       localizedName: beeswarm.bee.type.ninja.localizedname
       color: BLUE
@@ -314,7 +314,7 @@ hive:
         MOVE_SPEED: 2
       abilities:
         - haste
-        - blueBombPlus
+        - blue-bomb-plus
     - name: shy
       localizedName: beeswarm.bee.type.shy.localizedname
       color: RED
@@ -325,8 +325,8 @@ hive:
       giftedBonus:
         BEE_POLLEN: 0.25
       abilities:
-        - redBoost
-        - redBomb
+        - red-boost
+        - red-bomb
     - name: bear
       localizedName: beeswarm.bee.type.bear.localizedname
       color: COLORLESS
@@ -337,7 +337,7 @@ hive:
       giftedBonus:
         POLLEN: 0.1
       abilities:
-        - bearMorph
+        - bear-morph
     - name: cobalt
       localizedName: beeswarm.bee.type.cobalt.localizedname
       color: COLORLESS
@@ -348,7 +348,7 @@ hive:
       giftedBonus:
         INSTANT_BLUE_CONVERSION: 0.1
       abilities:
-        - blueBombPlus
+        - blue-bomb-plus
     - name: crimson
       localizedName: beeswarm.bee.type.crimson.localizedname
       color: RED
@@ -359,7 +359,7 @@ hive:
       giftedBonus:
         INSTANT_RED_CONVERSION: 0.1
       abilities:
-        - redBombPlus
+        - red-bomb-plus
     - name: festive
       localizedName: beeswarm.bee.type.festive.localizedname
       color: RED
@@ -370,9 +370,9 @@ hive:
       giftedBonus:
         RED_POLLEN: 0.15
       abilities:
-        - festiveGift
-        - redBomb
-        - redBombPlus
+        - "festive-gift"
+        - "red-bomb"
+        - "red-bomb-plus"
     - name: gummy
       localizedName: beeswarm.bee.type.gummy.localizedname
       color: COLORLESS
@@ -383,8 +383,8 @@ hive:
       giftedBonus:
         HONEY_PER_POLLEN: 0.05
       abilities:
-        - glob
-        - gumdropBarrage
+        - "glob"
+        - "gumdrop-barrage"
     - name: photon
       localizedName: beeswarm.bee.type.photon.localizedname
       color: COLORLESS
@@ -395,8 +395,8 @@ hive:
       giftedBonus:
         INSTANT_CONVERSION: 0.05
       abilities:
-        - beamStorm
-        - haste
+        - "beam-storm"
+        - "haste"
     - name: vicious
       localizedName: beeswarm.bee.type.vicious.localizedname
       color: BLUE
@@ -407,5 +407,5 @@ hive:
       giftedBonus:
         MOB_RESPAWN_TIME: 0.15
       abilities:
-        - impale
-        - blueBombPlus
+        - "impale"
+        - "blue-bomb-plus"

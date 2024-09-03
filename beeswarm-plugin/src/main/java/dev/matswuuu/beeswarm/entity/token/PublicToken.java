@@ -13,16 +13,12 @@ import java.util.concurrent.TimeUnit;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PROTECTED)
-public abstract class PublicToken<T extends EntityPublicToken> extends AbstractToken implements WorldEntity<T> {
+public abstract class PublicToken<T extends EntityPublicToken> extends AbstractToken implements WorldEntity<T>, Public {
 
     T entity;
 
     public PublicToken(String name, long expireAfter, TimeUnit unit) {
         super(name, expireAfter, unit);
-    }
-
-    public void remove() {
-        entity.die();
     }
 
     @SuppressWarnings("unchecked")
@@ -37,6 +33,11 @@ public abstract class PublicToken<T extends EntityPublicToken> extends AbstractT
     public void spawnEntity(Location spawnLocation) {
         var craftWorld = ((CraftWorld) spawnLocation.getWorld());
         craftWorld.addEntity(entity, CreatureSpawnEvent.SpawnReason.CUSTOM);
+    }
+
+    @Override
+    public void remove() {
+        entity.die();
     }
 
 }

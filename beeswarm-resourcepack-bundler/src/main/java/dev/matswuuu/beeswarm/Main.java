@@ -80,7 +80,10 @@ public class Main {
         }
 
 //        // create properties
-        for (var file : FileUtils.listFiles(in, new String[]{"png"}, true)) {
+        var files = FileUtils.listFiles(in, new String[]{"png"}, true);
+        files.addAll(FileUtils.listFiles(new File("resources/textures/effect"), new String[]{"png"}, true));
+        files.addAll(FileUtils.listFiles(new File("resources/textures/blocks"), new String[]{"png"}, true));
+        for (var file : files) {
             var name = file.getName().replace(".png", "").toLowerCase();
             if (name.contains("layer") || name.contains("hiveslot")) continue;
 
@@ -90,8 +93,8 @@ public class Main {
             var filePath = file.getPath();
             if (filePath.contains("armor")) {
                 if (filePath.contains("hat")) items = "chainmail_helmet";
-                else if (filePath.contains("bag")) items = "chainmail_chestplate";
                 else if (filePath.contains("belt")) items = "chainmail_leggings";
+                else if (filePath.contains("bag")) items = "chainmail_chestplate";
                 else if (filePath.contains("boots")) items = "chainmail_boots";
 
                 var layer = name + "_layer";
@@ -99,6 +102,7 @@ public class Main {
                 armorProperties.setProperty("type", "armor");
                 armorProperties.setProperty("items", items);
                 armorProperties.setProperty("texture.chainmail_layer_1", layer);
+                armorProperties.setProperty("texture.chainmail_layer_2", layer);
                 armorProperties.setProperty("texture.chainmail_layer_1_overlay", layer);
                 armorProperties.setProperty("nbt.beeswarm", name);
 
@@ -133,7 +137,7 @@ public class Main {
             FileUtils.copyFile(f, new File(out, f.getName()));
 
         // zip
-        var zipOut = new File("beeswarm-resourcepack-bundler/out/resourcepack.zip");
+        var zipOut = new File("beeswarm-resourcepack-bundler/out/resource-pack-0.0.1.zip");
         var fos = new FileOutputStream(zipOut);
         var zipOutputStream = new ZipOutputStream(fos);
         zip(new File("beeswarm-resourcepack-bundler/cache"), "assets", zipOutputStream);
@@ -148,7 +152,10 @@ public class Main {
                 Files.write(fs.getPath(f.getName()), Files.readAllBytes(f.toPath()), StandardOpenOption.CREATE);
         }
 
-        for (var file : FileUtils.listFiles(in, new String[]{"properties"}, true))
+        var propertiesFiles = FileUtils.listFiles(in, new String[]{"properties"}, true);
+        propertiesFiles.addAll(FileUtils.listFiles(new File("resources/textures/effect"), new String[]{"properties"}, true));
+        propertiesFiles.addAll(FileUtils.listFiles(new File("resources/textures/blocks"), new String[]{"properties"}, true));
+        for (var file : propertiesFiles)
             file.delete();
     }
 

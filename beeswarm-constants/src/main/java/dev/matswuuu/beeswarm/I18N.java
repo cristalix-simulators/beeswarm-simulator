@@ -122,8 +122,8 @@ public class I18N {
     public final String BEESWARM_HUD_BEEABILITYGLOSSARY = "beeswarm.hud.beeabilityglossary";
     public final String BEESWARM_HUD_BEEGLOSSARY = "beeswarm.hud.beeglossary";
     public final String BEESWARM_HUD_DONATE = "beeswarm.hud.donate";
-    public final String BEESWARM_HUD_SHOWPLAYERS = "beeswarm.hud.showplayers";
-    public final String BEESWARM_HUD_HIDEPLAYERS = "beeswarm.hud.hideplayers";
+    public final String BEESWARM_HUD_SHOW_PLAYERS = "beeswarm.hud.show-players";
+    public final String BEESWARM_HUD_HIDE_PLAYERS = "beeswarm.hud.hide-players";
     public final String BEESWARM_INVENTORY_AUTOUSE = "beeswarm.inventory.autouse";
     public final String BEESWARM_INVENTORY_USE2 = "beeswarm.inventory.use2";
     public final String BEESWARM_INVENTORY_USE = "beeswarm.inventory.use";
@@ -727,6 +727,7 @@ public class I18N {
     public final String BEESWARM_BIND_INVENTORY_SCREEN = "beeswarm.bind.inventory-screen";
     public final String BEESWARM_BIND_WORLD_SCREEN = "beeswarm.bind.world-screen";
     public final String BEESWARM_BIND_CATEGORY = "beeswarm.bind.category";
+    public final String BEESWARM_MOD_COULD_NOT_LOAD_CONFIGURATION_FILE = "beeswarm.mod.could-not-load-configuration-file";
     public final String BEESWARM_MOB_ENEMY_CAVEBEAR_LOCALIZEDNAME = "beeswarm.mob.enemy.cavebear.localizedname";
     public final String BEESWARM_MOB_ENEMY_KINGBEETLE_LOCALIZEDNAME = "beeswarm.mob.enemy.kingbeetle.localizedname";
     public final String BEESWARM_MOB_ENEMY_STUMPSNAIL_LOCALIZEDNAME = "beeswarm.mob.enemy.stumpsnail.localizedname";
@@ -1209,6 +1210,8 @@ public class I18N {
     public final String BEESWARM_BADGE_CADET = "beeswarm.badge.cadet";
     public final String BEESWARM_BADGE_JUNIOR = "beeswarm.badge.junior";
     public final String BEESWARM_BADGE_REWARD = "beeswarm.badge.reward";
+    public final String BEESWARM_HUD_SHOWPLAYERS = "beeswarm.hud.showplayers";
+    public final String BEESWARM_HUD_HIDEPLAYERS = "beeswarm.hud.hideplayers";
     
     public final String ITEM_LOCALIZED_NAME_PATTERN = "beeswarm.item.%s.localized-name";
     public final String ITEM_INVENTORY_LOCALIZED_NAME_PATTERN = "beeswarm.item.%s.inventory-localized-name";

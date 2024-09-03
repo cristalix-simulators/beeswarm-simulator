@@ -92,6 +92,13 @@ public class PlayerEventListener {
         event.setCancelled(event.getPlayer().getGameMode() != GameMode.CREATIVE);
     }
 
+    @GenericEventHandler
+    public void onPlayerAttemptPickupItem(PlayerAttemptPickupItemEvent event) {
+        var cancelled = event.getPlayer().getGameMode() != GameMode.CREATIVE;
+        event.setFlyAtPlayer(false);
+        event.setCancelled(cancelled);
+    }
+
     @SuppressWarnings("deprecation")
     @GenericEventHandler(priority = EventPriority.LOWEST)
     public void onPlayerDamageByEntity(EntityDamageByEntityEvent event) {

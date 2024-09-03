@@ -6,32 +6,29 @@ item:
         - name: jellybeans
           beansAmount: 6
           beans:
-            - name: red_bean
+            - name: red-bean
               buffs:
                 RED_POLLEN: 0.25
-            - name: blue_bean
+            - name: blue-bean
               buffs:
                 BLUE_POLLEN: 0.25
-            - name: white_bean
+            - name: white-bean
               buffs:
                 WHITE_POLLEN: 0.25
-            - name: green_bean
+            - name: green-bean
               buffs:
                 CRITICAL_CHANCE: 0.03
-            - name: black_bean
+            - name: black-bean
               buffs:
                 BOMB_POLLEN: 0.25
-            - name: teal_bean
+            - name: teal-bean
               buffs:
                 TOOL_POLLEN: 0.25
-            - name: brown_bean
-              buffs:
-                INSTANT_BOMB_CONVERSION: 0.25
-            - name: yellow_bean
+            - name: yellow-bean
               buffs:
                 INSTANT_CONVERSION: 0.1
           sharingBonusBean:
-            name: sharing_bonus_bean
+            name: sharing_bonus-bean
             buffs:
               CONVERT_RATE: 1
               WHITE_POLLEN: 0.1

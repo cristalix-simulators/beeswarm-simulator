@@ -20,6 +20,7 @@ public class Utils {
         put(1_000_000L, "M");
         put(1_000_000_000L, "B");
         put(1_000_000_000_000L, "T");
+        put(1_000_000_000_000_000L, "Q");
     }};
 
     public List<Location> getVolume(Location loc1, Location loc2) {
@@ -66,7 +67,6 @@ public class Utils {
             var x = randomX ? random.nextInt(radius) - r : 0;
             var y = randomY ? random.nextInt(radius) - r : 0;
             var z = randomZ ? random.nextInt(radius) - r : 0;
-
             blocks.add(block.getRelative(x, y, z));
         }
 

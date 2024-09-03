@@ -65,7 +65,7 @@ shop:
           honeyPrice: 1250000
         # belts
         - itemName: "belt-bag"
-          price: 440000
+          honeyPrice: 440000
           itemPrice:
             sunflower-seed: 50
             pineapple: 50
@@ -94,7 +94,7 @@ shop:
           honeyPrice: 250000000
         # belts
         - itemName: "mondo-belt-bag"
-          price: 12400000
+          honeyPrice: 12400000
           itemPrice:
             sunflower-seed: 150
             pineapple: 150
@@ -166,7 +166,7 @@ shop:
       items:
         # belts
         - itemName: "honey-combelt"
-          price: 75000000
+          honeyPrice: 75000000
           itemPrice:
             oil: 25
             enzyme: 50
