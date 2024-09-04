@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.nametag;
 import dev.matswuuu.beeswarm.event.world.WorldChangeEvent;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
+import dev.xdark.clientapi.entity.EntityPlayer;
 import dev.xdark.clientapi.event.render.NameTemplateRender;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
@@ -43,7 +44,8 @@ public class NameTagManager implements Manager {
                 }
 
                 if (!entity.getAlwaysRenderNameTagForRender() ||
-                        Objects.equals(entity, Enginex.getPlayer())) continue;
+                        Objects.equals(entity, Enginex.getPlayer()) ||
+                        (entity instanceof EntityPlayer && ((EntityPlayer) entity).isSpectator())) continue;
 
                 val nameTag = new NameTag(entity);
                 nameTags.put(uuid, nameTag);

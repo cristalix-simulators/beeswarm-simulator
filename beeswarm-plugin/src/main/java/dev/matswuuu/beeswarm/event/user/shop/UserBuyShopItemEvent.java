@@ -14,10 +14,10 @@ public class UserBuyShopItemEvent<T extends AbstractShop> extends UserShopEvent<
     public static final HandlerList handlers = new HandlerList();
 
     String itemName;
-    int amount;
+    long amount;
 
     public UserBuyShopItemEvent(User gamePlayer, T shop,
-                                String itemName, int amount) {
+                                String itemName, long amount) {
         super(gamePlayer, shop);
         this.itemName = itemName;
         this.amount = amount;

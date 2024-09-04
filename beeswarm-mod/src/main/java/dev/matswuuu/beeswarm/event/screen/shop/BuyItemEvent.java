@@ -6,9 +6,18 @@ import lombok.experimental.FieldDefaults;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor
 public class BuyItemEvent extends AbstractEvent {
 
     String itemName;
+    long amount;
+
+    public BuyItemEvent(String itemName, long amount) {
+        this.itemName = itemName;
+        this.amount = amount;
+    }
+
+    public BuyItemEvent(String itemName) {
+        this(itemName, 1);
+    }
 
 }

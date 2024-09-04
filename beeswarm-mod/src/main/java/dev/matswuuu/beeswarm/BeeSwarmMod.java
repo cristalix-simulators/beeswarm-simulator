@@ -55,6 +55,7 @@ import dev.matswuuu.beeswarm.screen.glossary.bee.BeeGlossaryManager;
 import dev.matswuuu.beeswarm.item.ItemManager;
 import dev.matswuuu.beeswarm.screen.inventory.InventoryScreenManager;
 import dev.matswuuu.beeswarm.screen.quest.QuestManager;
+import dev.matswuuu.beeswarm.screen.shop.small.VerticalScalableScroll;
 import dev.matswuuu.beeswarm.screen.slot.HiveSlotScreenManager;
 import dev.matswuuu.beeswarm.screen.stats.StatsManager;
 import dev.matswuuu.beeswarm.screen.world.WorldScreenManager;

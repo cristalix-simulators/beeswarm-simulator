@@ -34,7 +34,7 @@ public class ShopService implements Manager {
                     .filter(v -> v.hasItem(itemName))
                     .findFirst()
                     .ifPresent(shop -> ModTransferManager.get().send(
-                            ModTransferChannel.SHOP_BUY, shop.getName(), itemName));
+                            ModTransferChannel.SHOP_BUY, shop.getName(), itemName, event.getAmount()));
         });
     }
 

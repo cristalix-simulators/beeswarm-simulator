@@ -13,6 +13,7 @@ beeswarm:
       # text
       equip: "Экипировать"
       buy: "Купить"
+      buy-for: "Купить за %d \uE32C"
       limit-reached: "Максимум куплено"
       # tooltip
       can-not-buy:

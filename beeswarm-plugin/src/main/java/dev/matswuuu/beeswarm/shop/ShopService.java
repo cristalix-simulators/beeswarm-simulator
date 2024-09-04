@@ -41,8 +41,7 @@ public class ShopService {
 
     @MessageHandler(ModTransferChannel.SHOP_BUY)
     public void onUserBuyItem(@Sender User user, String shopName,
-                              String itemName, AdvancedByteBuf data) {
-        var amount = data.isReadable() ? data.readInt() : 1;
+                              String itemName, long amount) {
         new UserBuyShopItemEvent<>(user, getShop(shopName), itemName, amount).callEvent();
     }
 

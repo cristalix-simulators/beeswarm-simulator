@@ -36,7 +36,7 @@ public class AbstractItemElement extends CarvedRectangleBuilder {
     @NonFinal
     boolean canEquip;
 
-    private void updateButton() {
+    protected void updateButton() {
         String text;
         if (canEquip) text = I18N.BEESWARM_SHOP_BUTTON_EQUIP;
         else if (limitReached) text = I18N.BEESWARM_SHOP_BUTTON_LIMIT_REACHED;

@@ -1,42 +1,38 @@
-package dev.matswuuu.beeswarm;
+package dev.matswuuu.beeswarm.screen.shop.small;
 
-import dev.matswuuu.beeswarm.event.screen.shop.large.PreOpenFullItemEvent;
-import dev.matswuuu.beeswarm.screen.shop.large.PreviewShopItemElement;
 import dev.matswuuu.beeswarm.utils.ElementUtil;
-import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import lombok.var;
 import ru.cristalix.enginex.animation.Animation;
-import ru.cristalix.enginex.element.Container;
-import ru.cristalix.enginex.element.Text;
-import ru.cristalix.enginex.element.VerticalLayout;
-import ru.cristalix.enginex.element.VerticalScrollView;
+import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.event.input.MouseWheelEvent;
 import ru.cristalix.enginex.event.tick.PreTransformEvent;
 import ru.cristalix.enginex.util.Relative;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class VerticalScalableScroll extends Container {
 
-    final VerticalLayout mainLayout = new VerticalLayout(8);
+    final VerticalLayout mainLayout;
     final List<Text> elements;
 
     Text currentElement;
     boolean selected;
     double elementsAlpha = 1;
 
-    public VerticalScalableScroll(List<Integer> amounts) {
+    public VerticalScalableScroll(List<Long> amounts) {
         elements = amounts.stream()
                 .map(num -> new Text(String.valueOf(num)).setOriginAndAlign(Relative.CENTER))
                 .collect(Collectors.toList());
 
-        mainLayout.addChild(ElementUtil.collectionToArray(elements));
+        mainLayout = new VerticalLayout(10)
+                .setAlign(Relative.CENTER)
+                .setOrigin(Relative.LEFT)
+                .addChild(ElementUtil.collectionToArray(elements));
         mainLayout.registerEvent(PreTransformEvent.class, event -> {
             var layoutOffsetY = mainLayout.getOffset().getY();
             for (val child : mainLayout.getChilds()) {
@@ -86,6 +82,10 @@ public class VerticalScalableScroll extends Container {
 
         Animation.play(mainLayout, "scroll", 0.2, (e, progress) ->
                 mainLayout.setOffsetY(layoutOffsetY + offsetDif * progress));
+    }
+
+    public long getSelected() {
+        return Long.parseLong(currentElement.getText());
     }
 
 }
