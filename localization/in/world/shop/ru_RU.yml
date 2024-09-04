@@ -5,6 +5,7 @@ beeswarm:
       no-buffs: "§7Предмет не имеет усиливающих эффектов"
       no-items-required: "§7Предмет не требует ингредиентов для покупки"
     small:
+      input-placeholder: "Количество (макс. §c%s§r)"
       vending:
         open: "Открыть"
     # buy/equip button
@@ -13,7 +14,7 @@ beeswarm:
       # text
       equip: "Экипировать"
       buy: "Купить"
-      buy-for: "Купить за %d \uE32C"
+      buy-for: "Купить за %s \uE32C"
       limit-reached: "Максимум куплено"
       # tooltip
       can-not-buy:

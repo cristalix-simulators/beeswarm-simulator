@@ -161,10 +161,12 @@ public class I18N {
     public final String BEESWARM_SHOP_BUTTON_CAN_NOT_BUY_NOT_ENOUGH_ITEMS = "beeswarm.shop.button.can-not-buy.not-enough-items";
     public final String BEESWARM_SHOP_BUTTON_CAN_NOT_BUY_NOT_ENOUGH_HONEY = "beeswarm.shop.button.can-not-buy.not-enough-honey";
     public final String BEESWARM_SHOP_BUTTON_LIMIT_REACHED = "beeswarm.shop.button.limit-reached";
+    public final String BEESWARM_SHOP_BUTTON_BUY_FOR = "beeswarm.shop.button.buy-for";
     public final String BEESWARM_SHOP_BUTTON_BUY = "beeswarm.shop.button.buy";
     public final String BEESWARM_SHOP_BUTTON_EQUIP = "beeswarm.shop.button.equip";
     public final String BEESWARM_SHOP_BUTTON_BACK_TEXT = "beeswarm.shop.button-back-text";
     public final String BEESWARM_SHOP_SMALL_VENDING_OPEN = "beeswarm.shop.small.vending.open";
+    public final String BEESWARM_SHOP_SMALL_INPUT_PLACEHOLDER = "beeswarm.shop.small.input-placeholder";
     public final String BEESWARM_SHOP_LARGE_NO_ITEMS_REQUIRED = "beeswarm.shop.large.no-items-required";
     public final String BEESWARM_SHOP_LARGE_NO_BUFFS = "beeswarm.shop.large.no-buffs";
     public final String BEESWARM_SHOP_REQUIRED_ITEMS_FOR_PURCHASE = "beeswarm.shop.required-items-for-purchase";

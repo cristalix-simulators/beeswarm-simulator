@@ -24,6 +24,7 @@ public class SmallShopReader implements ByteBufReader<SmallShop> {
                 .itemPrice(source.readMap(String.class, Long.class))
                 .limitReached(source.readBoolean())
                 .amounts(source.readLongList())
+                .basicAmount(source.readInt())
                 .build();
         item.setCanEquip(source.readBoolean());
 

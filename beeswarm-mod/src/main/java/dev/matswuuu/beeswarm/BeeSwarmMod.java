@@ -55,14 +55,12 @@ import dev.matswuuu.beeswarm.screen.glossary.bee.BeeGlossaryManager;
 import dev.matswuuu.beeswarm.item.ItemManager;
 import dev.matswuuu.beeswarm.screen.inventory.InventoryScreenManager;
 import dev.matswuuu.beeswarm.screen.quest.QuestManager;
-import dev.matswuuu.beeswarm.screen.shop.small.VerticalScalableScroll;
 import dev.matswuuu.beeswarm.screen.slot.HiveSlotScreenManager;
 import dev.matswuuu.beeswarm.screen.stats.StatsManager;
 import dev.matswuuu.beeswarm.screen.world.WorldScreenManager;
 import dev.matswuuu.beeswarm.particle.field.FieldBoostManager;
 import dev.matswuuu.beeswarm.particle.sprinkler.SprinklerManager;
 import dev.matswuuu.beeswarm.world.WorldManager;
-import dev.matswuuu.beeswarm.structure.blender.BlenderManager;
 import dev.matswuuu.beeswarm.utils.notification.NotificationManager;
 import dev.matswuuu.sprukkit.mod.AbstractSprukkitMod;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.ByteBufHandlerService;
@@ -84,16 +82,6 @@ public class BeeSwarmMod extends AbstractSprukkitMod {
         super.asyncOnLoad();
         registerBinds();
         postRegister();
-
-        val a = new CarvedRectangle()
-                .setSize(new V3(400, 400))
-                .setColor(Palette.GREY_DARK.alpha(0.62))
-                .setOriginAndAlign(Relative.CENTER)
-                .addChild(new VerticalScalableScroll(CollectionUtils.listOf(1, 2, 3, 4, 5, 6, 7, 8, 9, 10)).setOriginAndAlign(Relative.CENTER).setSize(new V3(150, 150)));
-
-        Enginex.registerEvent(ChatSend.class, event -> {
-            new GuiScreen().addChild(a).open();
-        });
     }
 
     @Override
@@ -133,7 +121,6 @@ public class BeeSwarmMod extends AbstractSprukkitMod {
                 new PassiveAbilitiesManager(),
                 new MouseManager(),
                 new FieldBoostManager(),
-                new BlenderManager(),
                 new TopBarManager(),
                 new NotificationManager(),
                 new WorldScreenManager(),
@@ -166,7 +153,7 @@ public class BeeSwarmMod extends AbstractSprukkitMod {
         managerInjector.register(new AntChallengeManager(managerInjector.get(BeeManager.class)));
         managerInjector.register(new ShopService(managerInjector.get(ItemManager.class), managerInjector.get(TopBarManager.class)));
         managerInjector.register(new LargeShopScreenManager(managerInjector.get(ShopService.class)));
-        managerInjector.register(new SmallShopScreenManager(managerInjector.get(ShopService.class)));
+        managerInjector.register(new SmallShopScreenManager(managerInjector.get(TopBarManager.class), managerInjector.get(ShopService.class)));
         managerInjector.register(new BlenderScreenManager(managerInjector.get(ItemManager.class)));
     }
 

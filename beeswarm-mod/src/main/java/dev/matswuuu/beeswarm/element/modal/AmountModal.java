@@ -35,7 +35,7 @@ public class AmountModal extends GuiModal {
                 if (!text.isEmpty() && Long.parseLong(text) > total)
                     input.setText(total == 0 ? "" : String.valueOf(total));
             } catch (NumberFormatException e) {
-                input.setText(String.valueOf(Integer.MAX_VALUE));
+                input.setText(String.valueOf(Long.MAX_VALUE));
             }
         });
 

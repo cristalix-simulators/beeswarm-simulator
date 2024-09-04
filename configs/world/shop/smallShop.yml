@@ -8,20 +8,70 @@ shop:
         amounts:
           - 1
     - name: "treat-shop"
-      class: "dev.matswuuu.beeswarm.shop.small.vending.basicegg.BasicEggVendingShop"
+      class: "dev.matswuuu.beeswarm.shop.small.vending.VendingShop"
       itemData:
         itemName: "treat"
         honeyPrice: 100
         limit: -1
         amounts:
           - 1
-          - 10
+          - 1000
+          - 1000000
+          - 1000000000
+          - 1000000000000
+    - name: "gumdrop-shop"
+      class: "dev.matswuuu.beeswarm.shop.small.vending.VendingShop"
+      itemData:
+        itemName: "gumdrops"
+        limit: -1
+        basicAmount: 3
+        itemPrice:
+          ticket: 1
+        amounts:
+          - 3
+          - 30
+          - 300
+          - 3000
+          - 30000
+    - name: "viciousegg-shop"
+      class: "dev.matswuuu.beeswarm.shop.small.vending.VendingShop"
+      itemData:
+        itemName: "certain-egg-vicious"
+        itemPrice:
+          stinger: 250
+        amounts:
+          - 1
+    - name: "moon-am-shop"
+      class: "dev.matswuuu.beeswarm.shop.small.vending.VendingShop"
+      itemData:
+        itemName: "moon-amulet"
+        limit: -1
+        itemPrice:
+          moon-charm: 100
+        amounts:
+          - 1
+    - name: "jelly-shop"
+      class: "dev.matswuuu.beeswarm.shop.small.vending.VendingShop"
+      itemData:
+        itemName: "royal-jelly"
+        limit: -1
+        honeyPrice: 1000000
+        amounts:
+          - 1
           - 100
           - 1000
           - 10000
           - 100000
           - 1000000
-          - 10000000
+    - name: "ant-pass-shop"
+      class: "dev.matswuuu.beeswarm.shop.small.vending.VendingShop"
+      itemData:
+        itemName: "ant-pass"
+        limit: -1
+        itemPrice:
+          ticket: 10
+        amounts:
+          - 1
     - name: "hive-slot-shop"
       class: "dev.matswuuu.beeswarm.shop.small.hiveslot.HiveSlotSmallShop"
       prices:
@@ -50,108 +100,7 @@ shop:
         - 285456003884
         - 767503162196
         - 2169203229760
-#shop:
-#  single:
-#    item:
-#      - name: jelly-shop.png
-#        item: royal-jelly
-#        amounts:
-#          - 1
-#          - 10
-#          - 100
-#          - 1000
-#          - 10000
-#          - 100000
-#        honeyCost: 1000000
-#        limit: -1
-#      - name: treat-shop.png
-#        item: treat
-#        amounts:
-#          - 1
-#          - 10
-#          - 100
-#          - 1000
-#          - 10000
-#          - 100000
-#          - 1000000
-#          - 10000000
-#        honeyCost: 100
-#        limit: -1
-#      - name: gumdropshop
-#        item: gumdrops
-#        amounts:
-#          - 3
-#          - 30
-#          - 300
-#        itemCost:
-#          ticket: 1
-#        limit: -1
-#      - name: viciouseggshop
-#        item: certain-egg-vicious
-#        amounts:
-#          - 1
-#        itemCost:
-#          stinger: 250
-#        limit: 1
-#      - name: magicbeanshop
-#        item: magic-bean
-#        amounts:
-#          - 1
-#          - 10
-#        itemCost:
-#          ticket: 20
-#        limit: -1
-#      - name: stinger-shop.png
-#        item: stinger
-#        amounts:
-#          - 1
-#          - 10
-#          - 100
-#        itemCost:
-#          ticket: 10
-#        limit: -1
-#      - name: ant-pass-shop.png
-#        item: ant-pass
-#        amounts:
-#          - 1
-#        itemCost:
-#          ticket: 10
-#        limit: -1
-#    other:
-#      basic-egg-shop:
-#        name: basic-egg-shop.png
-#        item: basic-egg
-#        prices:
-#          - 1000
-#          - 2500
-#          - 4250
-#          - 6708
-#          - 10313
-#          - 15669
-#          - 23670
-#          - 35648
-#          - 53596
-#          - 80506
-#          - 120858
-#          - 181378
-#          - 272151
-#          - 408304
-#          - 612527
-#          - 918857
-#          - 1378348
-#          - 2067580
-#          - 3101426
-#          - 4652191
-#          - 6978337
-#          - 10000000
-#      hive-slot-shop:
-#        name: hive-slot-shop.png
-#        localizedName: beeswarm.singleshop.hiveslot.name
-#        prices:
 
-#      moonamuletshop:
-#        name: moonamuletshop
-#        localizedName: beeswarm.item.amulet.moon.localizedname
 #      staramulet:
 #        - name: starbronze
 #          localizedName: beeswarm.item.amulet.starbronze.localizedname

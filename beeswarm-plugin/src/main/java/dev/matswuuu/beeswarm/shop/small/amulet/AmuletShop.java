@@ -9,8 +9,6 @@ import lombok.extern.jackson.Jacksonized;
 
 @Jacksonized
 @SuperBuilder
-@Getter
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class AmuletShop extends AbstractSmallShop<AmuletShopItemData> {
 
 }

@@ -63,10 +63,6 @@ public class AbstractItemElement extends CarvedRectangleBuilder {
                     .setOutlineColor(outlineColor.alpha(0.62));
         }
 
-        val text = isEnoughHoney ?
-                Utils.formatNumber(honeyPrice) + " \uE32C" :
-                "§c" + Utils.formatNumber(honeyPrice) + " §r\uE32C";
-        getElementById("price-text", Text.class).setValue(text);
         updateButton();
 
         String tooltipText = null;

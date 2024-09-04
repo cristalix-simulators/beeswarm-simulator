@@ -24,13 +24,12 @@ public class AmuletShopManager implements ShopManager<AmuletShop> {
     public void setupShop(AmuletShop shop) {
         var shopName = shop.getName();
         var location = gameWorldService.getUniquePointLocation(shopName);
-        var tag = gameWorldService.getUniquePoint(shopName).getTag().split(" ");
 
         var zoneManager = wada.getZoneManager();
         var zone = zoneManager.zoneBuilder()
                 .location(location)
-                .color(new Color(tag[0]))
-                .size(Double.parseDouble(tag[1]))
+                .color(Color.WHITE)
+                .size(3)
                 .onCollisionStateChange((player, state) -> {
                     if (state) new UserPreOpenSmallShopEvent<>(UserUtil.getUser(player), shop).callEvent();
                 })

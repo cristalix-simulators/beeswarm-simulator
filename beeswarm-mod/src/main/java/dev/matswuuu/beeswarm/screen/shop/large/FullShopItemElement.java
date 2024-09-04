@@ -173,4 +173,15 @@ public class FullShopItemElement extends AbstractItemElement {
         return signContainer;
     }
 
+    @Override
+    public void setCanPurchase(boolean state, Set<String> missingItems,
+                               boolean isEnoughHoney) {
+        super.setCanPurchase(state, missingItems, isEnoughHoney);
+
+        val text = isEnoughHoney ?
+                Utils.formatNumber(honeyPrice) + " \uE32C" :
+                "§c" + Utils.formatNumber(honeyPrice) + " §r\uE32C";
+        getElementById("price-text", Text.class).setValue(text);
+    }
+
 }

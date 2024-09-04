@@ -5,7 +5,7 @@ import dev.matswuuu.beeswarm.event.user.shop.small.UserRequestSmallShopLoadEvent
 import dev.matswuuu.beeswarm.item.ItemService;
 import dev.matswuuu.beeswarm.item.shopitem.AbstractShopItem;
 import dev.matswuuu.beeswarm.shop.ShopService;
-import dev.matswuuu.beeswarm.shop.small.vending.AbstractVendingShop;
+import dev.matswuuu.beeswarm.shop.small.vending.VendingShop;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.ItemUtil;
 import dev.matswuuu.sprukkit.library.command.annotations.validation.Sender;
@@ -16,7 +16,6 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.event.EventPriority;
-import org.bukkit.event.Listener;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -55,6 +54,7 @@ public class SmallShopManager {
                 event.getItemPrice(),
                 userLimitedItems.getOrDefault(itemName, 0) == itemData.getLimit(),
                 itemData.getAmounts(),
+                itemData.getBasicAmount(),
                 userItems.containsKey(itemName) && userItems.get(itemName) instanceof AbstractShopItem
         );
     }
@@ -63,7 +63,7 @@ public class SmallShopManager {
     public void onRequestUpdateItem(@Sender User user, String shopName) {
         var userItems = user.getItems();
         var userLimitedItems = user.getLimitedItemsPurchased();
-        var itemData = shopService.getShop(shopName, AbstractVendingShop.class).getItemData();
+        var itemData = shopService.getShop(shopName, VendingShop.class).getItemData();
         var itemName = itemData.getItemName();
 
         ModTransferManager.get().send(ModTransferChannel.SHOP_UPDATE_ITEM, user,

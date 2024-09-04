@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.screen.shop.small;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.screen.shop.OpenItemEvent;
+import dev.matswuuu.beeswarm.hud.top.TopBarManager;
 import dev.matswuuu.beeswarm.screen.shop.AbstractShop;
 import dev.matswuuu.beeswarm.screen.shop.ShopService;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
@@ -16,6 +17,7 @@ import lombok.val;
 @RequiredArgsConstructor
 public class SmallShopScreenManager implements Manager {
 
+    TopBarManager topBarManager;
     ShopService shopService;
 
     @Override
@@ -53,7 +55,7 @@ public class SmallShopScreenManager implements Manager {
 
     private void open(SmallShop shop) {
         shopService.updatePurchaseStatus(shop.getItem());
-        shop.getScreen().open();
+        shop.getScreen().open(topBarManager.getHoney());
     }
 
 }

@@ -25,13 +25,12 @@ import ru.cristalix.wada.util.Color;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class VendingShopManager implements ShopManager<AbstractVendingShop<?>>, Listener {
+public class VendingShopManager implements ShopManager<VendingShop<?>>, Listener {
 
     GameWorldService gameWorldService;
-    ShopService shopService;
 
     @Override
-    public void setupShop(AbstractVendingShop<?> shop) {
+    public void setupShop(VendingShop<?> shop) {
         var shopName = shop.getName();
         var location = gameWorldService.getUniquePointLocation(shopName).add(0.5, 4.5, 0.5);
         var tag = gameWorldService.getUniquePoint(shopName).getTag().split(" ");
@@ -52,7 +51,7 @@ public class VendingShopManager implements ShopManager<AbstractVendingShop<?>>, 
     }
 
     @GenericEventHandler
-    public void onUserPreOpenShop(UserPreOpenShopEvent<AbstractVendingShop<?>> event) {
+    public void onUserPreOpenShop(UserPreOpenShopEvent<VendingShop<?>> event) {
         var user = event.getGamePlayer();
         var shop = event.getShop();
 
@@ -63,7 +62,7 @@ public class VendingShopManager implements ShopManager<AbstractVendingShop<?>>, 
     }
 
     @GenericEventHandler(priority = EventPriority.HIGHEST)
-    public void onUserRequestSmallShopLoad(UserRequestSmallShopLoadEvent<AbstractVendingShop<?>> event) {
+    public void onUserRequestSmallShopLoad(UserRequestSmallShopLoadEvent<VendingShop<?>> event) {
         if (event.isDataSet()) return;
 
         var itemData = event.getShop().getItemData();
