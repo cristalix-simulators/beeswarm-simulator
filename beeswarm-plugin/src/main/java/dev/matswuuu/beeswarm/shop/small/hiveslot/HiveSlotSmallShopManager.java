@@ -23,6 +23,8 @@ public class HiveSlotSmallShopManager {
 
     @GenericEventHandler
     public void onUserBuySingleItem(UserBuyShopItemEvent<HiveSlotSmallShop> event) {
+        event.setCancelled(true);
+
         var user = event.getGamePlayer();
         var bees = user.getBees();
         var amount = bees.size();

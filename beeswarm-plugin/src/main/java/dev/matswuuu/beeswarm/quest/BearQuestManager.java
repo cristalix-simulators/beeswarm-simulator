@@ -58,7 +58,7 @@ public class BearQuestManager {
                 user.getPlayer().getName(), user.getId(), quest.getName());
 
         userRepository.changeHoneyAmount(user, quest.getHoneyReward());
-        userRepository.changeItemAmount(user, quest.getItemReward());
+        userRepository.changeItemAmount(user, quest.getItemReward(), 1);
 
         user.getQuests().raiseCompletedQuestAmount(bear.getName());
 

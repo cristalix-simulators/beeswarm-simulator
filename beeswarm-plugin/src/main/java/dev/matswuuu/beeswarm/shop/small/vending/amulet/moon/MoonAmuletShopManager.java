@@ -1,9 +1,9 @@
-package dev.matswuuu.beeswarm.shop.small.amulet.moon;
+package dev.matswuuu.beeswarm.shop.small.vending.amulet.moon;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.user.shop.small.UserPreOpenSmallShopEvent;
 import dev.matswuuu.beeswarm.shop.ShopService;
-import dev.matswuuu.beeswarm.shop.small.amulet.AmuletShop;
+import dev.matswuuu.beeswarm.shop.small.vending.amulet.AmuletShop;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.ItemUtil;
 import dev.matswuuu.sprukkit.library.command.annotations.validation.Sender;
@@ -13,7 +13,6 @@ import dev.matswuuu.sprukkit.library.modtransfer.annotations.MessageHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import org.bukkit.event.Listener;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 

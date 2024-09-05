@@ -46,7 +46,7 @@ public class ItemCommand {
                           @Completer(ItemCompleter.class) @NotNullValue String itemName) {
         var targetItems = target.getItems();
         var amount = targetItems.containsKey(itemName) ? targetItems.get(itemName).getAmount() : 0;
-        userRepository.changeItemAmount(target, itemName, amount);
+        userRepository.changeItemAmount(target, itemName, -amount);
         log.info("{} cleared {}'s item {}", sender.getName(), target.getId(), itemName);
     }
 

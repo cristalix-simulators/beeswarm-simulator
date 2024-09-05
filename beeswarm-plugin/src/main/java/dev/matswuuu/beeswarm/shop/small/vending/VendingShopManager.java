@@ -50,17 +50,6 @@ public class VendingShopManager implements ShopManager<VendingShop<?>>, Listener
         structureManager.addStructure(structure);
     }
 
-    @GenericEventHandler
-    public void onUserPreOpenShop(UserPreOpenShopEvent<VendingShop<?>> event) {
-        var user = event.getGamePlayer();
-        var shop = event.getShop();
-
-        if (ObjectUtils.countNotNull(user.getBees()) >= shop.getBeesRequired()) {
-            ModTransferManager.get().send(
-                    ModTransferChannel.SMALL_SHOP_PRE_OPEN, user, shop.getName());
-        }
-    }
-
     @GenericEventHandler(priority = EventPriority.HIGHEST)
     public void onUserRequestSmallShopLoad(UserRequestSmallShopLoadEvent<VendingShop<?>> event) {
         if (event.isDataSet()) return;

@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.shop.single.item;
 
+import dev.matswuuu.beeswarm.shop.AbstractShopItemData;
 import dev.matswuuu.beeswarm.shop.single.AbstractSingleShop;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -23,4 +24,8 @@ public class ItemSingleShop extends AbstractSingleShop {
     int limit;
 
 
+    @Override
+    public AbstractShopItemData getItem(String itemName) {
+        return null;
+    }
 }

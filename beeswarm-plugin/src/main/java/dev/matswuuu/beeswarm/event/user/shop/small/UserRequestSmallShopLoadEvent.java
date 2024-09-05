@@ -8,6 +8,7 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.Accessors;
 import lombok.experimental.FieldDefaults;
+import org.bukkit.event.Cancellable;
 import org.bukkit.event.HandlerList;
 
 import java.util.Map;
@@ -16,12 +17,15 @@ import java.util.Map;
 @Setter
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class UserRequestSmallShopLoadEvent<T extends AbstractSmallShop<?>> extends UserShopEvent<T> {
+public class UserRequestSmallShopLoadEvent<T extends AbstractSmallShop<?>> extends UserShopEvent<T> implements Cancellable {
 
     public static final HandlerList handlers = new HandlerList();
 
     long honeyPrice = -1;
     Map<String, Long> itemPrice = Map.of();
+
+    @Accessors(chain = false)
+    boolean cancelled;
 
     public UserRequestSmallShopLoadEvent(User gamePlayer, T shop) {
         super(gamePlayer, shop);

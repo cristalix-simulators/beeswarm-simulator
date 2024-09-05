@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.shop.small;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.event.user.shop.UserPreOpenShopEvent;
 import dev.matswuuu.beeswarm.event.user.shop.small.UserRequestSmallShopLoadEvent;
 import dev.matswuuu.beeswarm.item.ItemService;
 import dev.matswuuu.beeswarm.item.shopitem.AbstractShopItem;
@@ -8,6 +9,7 @@ import dev.matswuuu.beeswarm.shop.ShopService;
 import dev.matswuuu.beeswarm.shop.small.vending.VendingShop;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.ItemUtil;
+import dev.matswuuu.beeswarm.utils.ObjectUtils;
 import dev.matswuuu.sprukkit.library.command.annotations.validation.Sender;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
@@ -26,6 +28,17 @@ public class SmallShopManager {
 
     ItemService itemService;
     ShopService shopService;
+
+    @GenericEventHandler
+    public void onUserPreOpenShop(UserPreOpenShopEvent<AbstractSmallShop<?>> event) {
+        var user = event.getGamePlayer();
+        var shop = event.getShop();
+
+        if (ObjectUtils.countNotNull(user.getBees()) >= shop.getBeesRequired()) {
+            ModTransferManager.get().send(
+                    ModTransferChannel.SMALL_SHOP_PRE_OPEN, user, shop.getName());
+        }
+    }
 
     @MessageHandler(ModTransferChannel.SMALL_SHOP_REQUEST_LOAD)
     public void onUserRequestSmallShopLoad(@Sender User user, String shopName) {
@@ -52,7 +65,7 @@ public class SmallShopManager {
                 ItemUtil.getInventoryLocalizedName(localizedName),
                 event.getHoneyPrice(),
                 event.getItemPrice(),
-                userLimitedItems.getOrDefault(itemName, 0) == itemData.getLimit(),
+                userLimitedItems.getOrDefault(itemName, 0L) == itemData.getLimit(),
                 itemData.getAmounts(),
                 itemData.getBasicAmount(),
                 userItems.containsKey(itemName) && userItems.get(itemName) instanceof AbstractShopItem
@@ -69,7 +82,7 @@ public class SmallShopManager {
         ModTransferManager.get().send(ModTransferChannel.SHOP_UPDATE_ITEM, user,
                 shopName,
                 itemName,
-                userLimitedItems.getOrDefault(itemName, 0) == itemData.getLimit(),
+                userLimitedItems.getOrDefault(itemName, 0L) == itemData.getLimit(),
                 userItems.containsKey(itemName) && userItems.get(itemName) instanceof AbstractShopItem
         );
     }

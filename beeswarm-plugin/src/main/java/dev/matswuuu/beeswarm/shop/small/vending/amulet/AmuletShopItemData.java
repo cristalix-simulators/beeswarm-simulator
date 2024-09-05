@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.shop.small.amulet;
+package dev.matswuuu.beeswarm.shop.small.vending.amulet;
 
 import dev.matswuuu.beeswarm.shop.small.SmallShopItemData;
 import lombok.experimental.SuperBuilder;

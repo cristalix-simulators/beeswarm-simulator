@@ -38,7 +38,7 @@ public class User implements GamePlayer {
     QuestMap quests = new QuestMap();
     Map<String, BadgeData> badges = new HashMap<>();
     Map<String, Subscription> subscriptions = new HashMap<>();
-    Map<String, Integer> limitedItemsPurchased = new HashMap<>();
+    Map<String, Long> limitedItemsPurchased = new HashMap<>();
     EffectMap effects = new EffectMap();
 
     @Transient

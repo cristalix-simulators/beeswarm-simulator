@@ -42,7 +42,7 @@ shop:
         amounts:
           - 1
     - name: "moon-am-shop"
-      class: "dev.matswuuu.beeswarm.shop.small.vending.VendingShop"
+      class: "dev.matswuuu.beeswarm.shop.small.vending.amulet.AmuletShop"
       itemData:
         itemName: "moon-amulet"
         limit: -1
@@ -62,7 +62,6 @@ shop:
           - 1000
           - 10000
           - 100000
-          - 1000000
     - name: "ant-pass-shop"
       class: "dev.matswuuu.beeswarm.shop.small.vending.VendingShop"
       itemData:

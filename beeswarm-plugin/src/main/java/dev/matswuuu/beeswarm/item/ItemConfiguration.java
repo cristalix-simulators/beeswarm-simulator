@@ -13,7 +13,7 @@ public class ItemConfiguration {
 
     @Bean
     public Map<String, Map.Entry<JsonObject, Class<?>>> itemsJson(PropertiesReader propertiesReader) {
-        JsonObject itemJsonObject = propertiesReader.getJsonElement("item");
+        var itemJsonObject = propertiesReader.getJsonObject("item");
         var jsons = new LinkedHashMap<String, Map.Entry<JsonObject, Class<?>>>();
         getInnerJsons(jsons, itemJsonObject);
         return jsons;

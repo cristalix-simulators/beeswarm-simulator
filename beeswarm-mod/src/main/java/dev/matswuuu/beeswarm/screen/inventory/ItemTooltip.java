@@ -33,12 +33,14 @@ public class ItemTooltip extends AbstractTooltip {
             characteristicsLayout.addChild(text);
         }
 
+        val hasDescription = !description.isEmpty();
         val descriptionText = new Text(description).setAutoSkip(280);
         if (hasCharacteristics) descriptionText.setPos(new V3(0, 20));
 
         val layout = new VerticalLayout(8)
                 .setPos(new V3(14, 58))
-                .addChild(characteristicsLayout, descriptionText);
+                .addChild(characteristicsLayout);
+        if (hasDescription) layout.addChild(descriptionText);
 
         panel.setShadowSize(36)
                 .setColor(Palette.GREY_DARK)
@@ -50,7 +52,9 @@ public class ItemTooltip extends AbstractTooltip {
         x = Math.max((layout.getSize().getX() + 14) * 1.16, x);
         x += 14;
         nameCarved.setSize(new V3(x, 48));
-        panel.setSize(new V3(x, 48 + 10 + layout.getSize().getY() + 18 + (hasCharacteristics ? 18 : 0)));
+        panel.setSize(new V3(x, 48 + 10 + layout.getSize().getY() +
+                (hasDescription ? 18 : 0) +
+                (hasCharacteristics ? 18 : 0) ));
     }
 
 }

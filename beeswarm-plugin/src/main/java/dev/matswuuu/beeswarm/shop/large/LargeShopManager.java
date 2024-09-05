@@ -109,7 +109,7 @@ public class LargeShopManager implements ShopManager<LargeShop>, Listener {
             itemData.getHoneyPrice(),
             ItemUtil.getCharacteristics(buffs, true),
             itemData.getItemPrice(),
-            userLimitedItems.getOrDefault(itemName, 0) == itemData.getLimit(),
+            userLimitedItems.getOrDefault(itemName, 0L) == itemData.getLimit(),
             userItems.containsKey(itemName) && userItems.get(itemName) instanceof AbstractShopItem
         );
     }
@@ -123,61 +123,9 @@ public class LargeShopManager implements ShopManager<LargeShop>, Listener {
         ModTransferManager.get().send(ModTransferChannel.SHOP_UPDATE_ITEM, user,
                 shopName,
                 itemName,
-                userLimitedItems.getOrDefault(itemName, 0) == data.getLimit(),
+                userLimitedItems.getOrDefault(itemName, 0L) == data.getLimit(),
                 userItems.containsKey(itemName) && userItems.get(itemName) instanceof AbstractShopItem
         );
-    }
-
-    @GenericEventHandler
-    public void onUserBuyItem(UserBuyShopItemEvent<LargeShop> event) {
-        var user = event.getGamePlayer();
-        var itemName = event.getItemName();
-        var userItems = user.getItems();
-
-        if (AbstractShopItem.class.isAssignableFrom(itemService.getItemClass(itemName)) &&
-                userItems.containsKey(itemName)) {
-            new UserEquipShopItemEvent<>(user, (AbstractShopItem) userItems.get(itemName)).callEvent();
-            MessageUtil.sendMessage(user, "beeswarm.shop.playerquipeditem");
-            return;
-        }
-
-        var userLimitedItems = user.getLimitedItemsPurchased();
-        var itemData = event.getShop().getItem(itemName);
-        if (userLimitedItems.containsKey(itemName) &&
-                userLimitedItems.get(itemName) == itemData.getLimit()) {
-            MessageUtil.sendMessage(user, "beeswarm.shop.limit");
-            return;
-        }
-
-        var honeyPrice = itemData.getHoneyPrice();
-        if (user.getHoney() < honeyPrice) {
-            MessageUtil.sendMessage(user, "beeswarm.shop.notenoughhoney");
-            return;
-        }
-
-        var itemPrice = itemData.getItemPrice();
-        var isEnoughItems = itemPrice.entrySet().stream()
-                .allMatch(e -> {
-                    var name = e.getKey();
-                    return userItems.containsKey(name) &&
-                            userItems.get(name).getAmount() >= e.getValue();
-                });
-        if (!isEnoughItems) {
-            MessageUtil.sendMessage(user, "beeswarm.singleshop.notenoughitems");
-            return;
-        }
-
-        userLimitedItems.merge(itemName, 1, Integer::sum);
-
-        user.setHoney(user.getHoney() - honeyPrice);
-        userRepository.changeItemAmount(user, itemPrice, -1);
-        var purchasedItem = userRepository.changeItemAmount(user, itemName, 1);
-
-        MessageUtil.sendMessage(user, "beeswarm.singleshop.success");
-        log.info("{} bought {}", user.getId(), itemName);
-
-        if (purchasedItem instanceof AbstractShopItem shopItem)
-            new UserEquipShopItemEvent<>(user, shopItem).callEvent();
     }
 
 }

@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.shop.single.amulet.moon;
 
+import dev.matswuuu.beeswarm.shop.AbstractShopItemData;
 import dev.matswuuu.beeswarm.shop.single.AbstractSingleShop;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -23,4 +24,8 @@ public class MoonAmuletSingleShop extends AbstractSingleShop {
         put("moon-charm", 100);
     }};
 
+    @Override
+    public AbstractShopItemData getItem(String itemName) {
+        return null;
+    }
 }

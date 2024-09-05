@@ -80,7 +80,7 @@ public class FullShopItemElement extends AbstractItemElement {
                 for (val e : itemPrice.entrySet())
                     itemLayout.addChild(new ItemElement(e.getKey(), e.getValue()));
 
-                val itemsForPurchaseText = new Text(I18N.BEESWARM_SHOP_REQUIRED_ITEMS_FOR_PURCHASE)
+                val itemsForPurchaseText = new Text(I18N.BEESWARM_SHOP_LARGE_REQUIRED_ITEMS_FOR_PURCHASE)
                         .setScale(1.16)
                         .setOriginAndAlign(Relative.TOP_LEFT);
                 val itemContainer = new Container()

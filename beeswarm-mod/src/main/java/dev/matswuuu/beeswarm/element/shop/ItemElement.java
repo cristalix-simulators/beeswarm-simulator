@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.element.shop;
 
 import com.google.gson.JsonObject;
 import lombok.AccessLevel;
+import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.animation.Animation;
@@ -17,6 +18,8 @@ import ru.cristalix.enginex.util.math.V3;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class ItemElement extends CarvedRectangle {
 
+    @Getter
+    String itemName;
     Text text;
     Image image;
 
@@ -25,6 +28,8 @@ public class ItemElement extends CarvedRectangle {
     }
 
     public ItemElement(String itemName, long amount) {
+        this.itemName = itemName;
+
         text = new Text(String.valueOf(amount))
                 .setPos(new V3(0, 18))
                 .setOriginAndAlign(Relative.BOTTOM);
@@ -52,6 +57,10 @@ public class ItemElement extends CarvedRectangle {
         ).playAfter(this, "scale", 1.2, x -> x, (e, progress) ->
                 consumer.accept(Palette.RED, Palette.RED_LIGHT, progress)
         ).onComplete(__ -> playItemAnimation());
+    }
+
+    public void updateAmount(long amount) {
+        text.setValue(String.valueOf(amount));
     }
 
     @Override

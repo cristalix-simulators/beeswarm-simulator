@@ -28,7 +28,7 @@ public class UserCreateKitStartListener {
     UserRepository userRepository;
 
     @NonFinal
-    Map<String, Integer> items;
+    Map<String, Long> items;
 
     @GenericEventHandler
     public void onGamePlayerCreate(GamePlayerCreateEvent<User> event) {

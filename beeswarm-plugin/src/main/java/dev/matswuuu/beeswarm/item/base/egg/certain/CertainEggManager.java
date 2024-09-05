@@ -59,7 +59,7 @@ public class CertainEggManager {
             return;
         }
 
-        limitedItemsPurchased.put(name, 1);
+        limitedItemsPurchased.put(name, 1L);
         userRepository.changeItemAmount(user, "certain-egg-" + name, 1);
     }
 

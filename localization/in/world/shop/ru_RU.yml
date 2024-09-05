@@ -4,8 +4,10 @@ beeswarm:
       # right description block
       no-buffs: "§7Предмет не имеет усиливающих эффектов"
       no-items-required: "§7Предмет не требует ингредиентов для покупки"
+      item-has-no-buffs: "Этот предмет не имеет усилений."
+      required-items-for-purchase: "§7Предметы для покупки"
     small:
-      input-placeholder: "Количество (макс. §c%s§r)"
+      required-items-for-purchase: "Предметы для покупки"
       vending:
         open: "Открыть"
     # buy/equip button
@@ -39,6 +41,10 @@ beeswarm:
     localized-name: "Медовый магазин"
   gummy-shop:
     localized-name: "Липкий магазин"
+
+
+
+
   singleshop:
     itemalreadypurchased: "§cПредмет уже куплен!"
     maxamount: "§cМаксимальное количество"

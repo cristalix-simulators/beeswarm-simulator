@@ -47,6 +47,8 @@ public class BasicEggVendingShopManager {
 
     @GenericEventHandler
     public void onUserBuyItem(UserBuyShopItemEvent<BasicEggVendingShop> event) {
+        event.setCancelled(true);
+
         var user = event.getGamePlayer();
         var price = getPrice(user);
 

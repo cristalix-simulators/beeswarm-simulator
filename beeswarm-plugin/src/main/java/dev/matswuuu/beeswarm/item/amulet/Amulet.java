@@ -1,7 +1,10 @@
 package dev.matswuuu.beeswarm.item.amulet;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import dev.matswuuu.beeswarm.item.AbstractItem;
+import dev.matswuuu.beeswarm.item.Equipable;
 import dev.matswuuu.beeswarm.item.PassiveAbility;
+import dev.matswuuu.beeswarm.item.Unique;
 import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.utils.ItemUtil;
 import lombok.AccessLevel;
@@ -13,6 +16,7 @@ import net.minecraft.server.v1_12_R1.NBTTagCompound;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
+import org.springframework.data.annotation.Transient;
 import ru.cristalix.core.item.ItemModifier;
 
 import java.util.*;
@@ -21,9 +25,11 @@ import java.util.*;
 @SuperBuilder
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class Amulet extends AbstractItem implements PassiveAbility {
+public class Amulet extends AbstractItem implements PassiveAbility, Equipable, Unique {
 
     String amuletType;
+    @Transient
+    @JsonIgnore
     ItemStack texture;
     Map<Stats, Double> buffs;
 
@@ -41,17 +47,5 @@ public class Amulet extends AbstractItem implements PassiveAbility {
                 .addFlags(ItemFlag.values())
                 .get();
     }
-
-    public static abstract class AmuletBuilder<C extends Amulet, B extends AmuletBuilder<C, B>>
-            extends AbstractItem.AbstractItemBuilder<C, B> {
-
-        public B buffs(Map<Stats, Double> buffs) {
-            this.buffs = buffs;
-            super.characteristics(ItemUtil.getCharacteristics(buffs, true));
-            return self();
-        }
-
-    }
-
 
 }

@@ -17,7 +17,5 @@ import java.util.List;
 public class SmallShopItemData extends AbstractShopItemData {
 
     List<Long> amounts;
-    @Builder.Default
-    int basicAmount = 1;
 
 }

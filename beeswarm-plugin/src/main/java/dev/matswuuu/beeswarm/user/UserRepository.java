@@ -60,17 +60,12 @@ public class UserRepository {
     }
 
     public AbstractItem changeItemAmount(User user, String itemName, long amount) {
-        return changeItemAmount(user, itemService.getItem(user, itemName), amount);
+        return changeItemAmount(user, (AbstractItem) itemService.getItem(user, itemName), amount);
     }
 
-    public void changeItemAmount(User user, Map<String, Long> items) {
+    public void changeItemAmount(User user, Map<String, Long> items, long multiplier) {
         for (var e : items.entrySet())
-            changeItemAmount(user, itemService.getItem(user, e.getKey()), e.getValue());
-    }
-
-    public void changeItemAmount(User user, Map<String, Long> items, int multiplier) {
-        for (var e : items.entrySet())
-            changeItemAmount(user, itemService.getItem(user, e.getKey()), e.getValue() * multiplier);
+            changeItemAmount(user, e.getKey(), e.getValue() * multiplier);
     }
 
     public void changeHoneyAmount(User user, double amount) {

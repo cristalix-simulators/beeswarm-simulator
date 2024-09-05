@@ -8,6 +8,7 @@ import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.user.passiveability.UserEquipPassiveAbilityEvent;
 import dev.matswuuu.beeswarm.event.user.passiveability.UserRemovePassiveAbilityEvent;
 import dev.matswuuu.beeswarm.event.user.stats.UserStatsChangeEvent;
+import dev.matswuuu.beeswarm.item.ItemService;
 import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
@@ -31,10 +32,10 @@ import java.util.concurrent.TimeUnit;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class AmuletManager {
 
+    Map<String, JsonObject> amuletsJson;
     Cache<UUID, Amulet> newAmuletsCache = CacheBuilder.newBuilder()
             .expireAfterWrite(5, TimeUnit.MINUTES)
             .build();
-    Map<String, JsonObject> amuletsJson;
 
     private Map<Stats, Double> deserializeBuffs(JsonElement json, int amount) {
         var jsonObject = json.getAsJsonObject();
@@ -63,7 +64,7 @@ public class AmuletManager {
     }
 
     private Amulet deserializeAmulet(String amuletName) {
-        var jsonObject = amuletsJson.get(amuletName);
+        var jsonObject = getJson(amuletName);
         var name = jsonObject.get("name").getAsString();
         var amuletType = jsonObject.get("type").getAsString();
 
@@ -81,6 +82,10 @@ public class AmuletManager {
                 .amuletType(amuletType)
                 .buffs(buffs)
                 .build();
+    }
+
+    public JsonObject getJson(String amuletName) {
+        return amuletsJson.get(amuletName);
     }
 
     public void createAmulet(User user, String amuletName) {
@@ -133,7 +138,7 @@ public class AmuletManager {
         var amuletType = amulet.getAmuletType();
         var previousAmulet = user.getAmulets().get(amuletType);
 
-        if (previousAmulet != null) {
+        if (previousAmulet != null && !previousAmulet.equals(amulet)) {
             var buffs = previousAmulet.getBuffs();
             new UserStatsChangeEvent(user, buffs, -1).callEvent();
             new UserRemovePassiveAbilityEvent(user, previousAmulet).callEvent();
@@ -141,14 +146,6 @@ public class AmuletManager {
 
         new UserStatsChangeEvent(user, amulet.getBuffs(), 1).callEvent();
         user.getAmulets().put(amuletType, amulet);
-
-        var texture = Utils.getTexturedItemStack(amulet.getName());
-
-//        new AdvancedModTransfer()
-//                .writeString(amuletType)
-//                .writeItem(texture)
-//                .send("bss:equip_amulet", user);
-
     }
 
 }
