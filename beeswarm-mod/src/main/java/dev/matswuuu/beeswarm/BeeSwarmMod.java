@@ -153,7 +153,11 @@ public class BeeSwarmMod extends AbstractSprukkitMod {
         managerInjector.register(new AntChallengeManager(managerInjector.get(BeeManager.class)));
         managerInjector.register(new ShopService(managerInjector.get(ItemManager.class), managerInjector.get(TopBarManager.class)));
         managerInjector.register(new LargeShopScreenManager(managerInjector.get(ShopService.class)));
-        managerInjector.register(new SmallShopScreenManager(managerInjector.get(TopBarManager.class), managerInjector.get(ShopService.class)));
+        managerInjector.register(new SmallShopScreenManager(
+                managerInjector.get(ItemManager.class),
+                managerInjector.get(TopBarManager.class),
+                managerInjector.get(ShopService.class)
+        ));
         managerInjector.register(new BlenderScreenManager(managerInjector.get(ItemManager.class)));
     }
 

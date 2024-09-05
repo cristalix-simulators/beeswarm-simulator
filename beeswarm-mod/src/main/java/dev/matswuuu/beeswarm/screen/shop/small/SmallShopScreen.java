@@ -46,14 +46,8 @@ public class SmallShopScreen extends GuiScreen {
         addChild(backgroundImage, shopImage);
     }
 
-    public void open(double honey) {
-        val honeyPrice = item.getHoneyPrice();
-
-        val amountSwitcher = item.getElementById("amount-switcher", Switcher.class);
-        val amounts = item.getAmounts();
-        for (int i = 0; i < amounts.size(); i++)
-            amountSwitcher.getElement(i).setActive(amounts.get(i) * honeyPrice <= honey);
-        item.setTotal((long) honey / honeyPrice);
+    public void open(long total) {
+        item.setTotal(total);
 
         super.open();
         if (!Animation.hasAnimation(this, "open-close")) {
