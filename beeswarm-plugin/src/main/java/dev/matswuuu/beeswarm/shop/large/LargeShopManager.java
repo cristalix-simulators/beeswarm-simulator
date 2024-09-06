@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.shop.large;
 
 import com.google.gson.reflect.TypeToken;
+import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.user.guide.PlayerStartNextGuideStageEvent;
 import dev.matswuuu.beeswarm.event.user.item.shopitem.UserEquipShopItemEvent;
@@ -41,7 +42,6 @@ public class LargeShopManager implements ShopManager<LargeShop>, Listener {
 
     GameWorldService gameWorldService;
     ItemService itemService;
-    UserRepository userRepository;
     ShopService shopService;
 
     @Override
@@ -49,7 +49,7 @@ public class LargeShopManager implements ShopManager<LargeShop>, Listener {
         var npcModule = Wada.get().getFlexibleNPCManager();
         var npc = npcModule.npcBuilder()
                 .skinFromUrl(Utils.getPngStorageUrl("entity/other/shop-skin"))
-                .name("beeswarm.npc.seller.name")
+                .name(I18N.BEESWARM_NPC_SELLER_NAME)
                 .location(gameWorldService.getUniquePointLocation(shop.getName()))
                 .onPlayerRightClick(player ->
                         new UserPreOpenShopEvent<>(UserUtil.getUser(player), shop).callEvent()

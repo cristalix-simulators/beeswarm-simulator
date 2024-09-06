@@ -1,12 +1,15 @@
 package dev.matswuuu.beeswarm.entity.amulet;
 
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.entity.EntityDieEvent;
 import dev.matswuuu.beeswarm.event.entity.EntitySpawnEvent;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.module.Manager;
+import dev.matswuuu.sprukkit.mod.util.ItemBuilder;
 import dev.xdark.clientapi.event.lifecycle.GameLoop;
+import dev.xdark.clientapi.item.Item;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
@@ -28,17 +31,23 @@ public class AmuletManager implements Manager {
 
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
-        modTransferManager.registerChannel("bss:equip_amulet", this::createAmulet);
-//        modTransferManager.registerChannel("bss:open_amulet_menu", AmuletConfirmationScreen.class, AdvancedGuiScreen::open);
+        modTransferManager.registerChannel(
+                ModTransferChannel.AMULET_EQUIP,
+                this::createAmulet
+        );
     }
 
     public void createAmulet(AdvancedByteBuf data) {
         val type = data.readString();
-        val texture = data.readItem();
+        val amuletName = data.readString();
 
         if (amulets.containsKey(type))
             new EntityDieEvent<>(amulets.remove(type)).call();
 
+        val texture = ItemBuilder.builder(Item.of(337))
+                .count(1)
+                .tagInfo("beeswarm", amuletName)
+                .get();
         val amulet = Amulet.builder()
                 .width(0.1F)
                 .height(0.1F)

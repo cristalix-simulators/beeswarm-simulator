@@ -6,6 +6,7 @@ import dev.matswuuu.beeswarm.event.user.mob.enemy.EnemyMobSpawnEvent;
 import dev.matswuuu.beeswarm.event.user.mob.enemy.UserDefeatEnemyMobEvent;
 import dev.matswuuu.beeswarm.entity.mob.enemy.EnemyMobManager;
 import dev.matswuuu.beeswarm.entity.mob.enemy.reward.ItemReward;
+import dev.matswuuu.beeswarm.leaderboard.data.LeaderboardKey;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.utils.UserUtil;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
@@ -66,7 +67,7 @@ public class AreaMobManager {
 
         var honey = mob.getHoneyReward();
         user.setHoney(user.getHoney() + honey);
-        user.setTotalHoney(user.getTotalHoney() + honey);
+        user.getLeaderboardData().merge(LeaderboardKey.TOTAL_HONEY, (long) honey, Long::sum);
 
         var rewards = new HashSet<ItemReward>();
         var itemReward = mob.getItemReward();

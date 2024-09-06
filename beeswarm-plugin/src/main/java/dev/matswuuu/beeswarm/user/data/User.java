@@ -8,6 +8,7 @@ import dev.matswuuu.beeswarm.item.AbstractItem;
 import dev.matswuuu.beeswarm.item.amulet.Amulet;
 import dev.matswuuu.beeswarm.item.shopitem.AbstractShopItem;
 import dev.matswuuu.beeswarm.entity.mob.enemy.EnemyMob;
+import dev.matswuuu.beeswarm.leaderboard.data.LeaderboardKey;
 import dev.matswuuu.beeswarm.quest.data.QuestMap;
 import dev.matswuuu.beeswarm.structure.blender.BlenderItem;
 import dev.matswuuu.sprukkit.library.game.player.GamePlayer;
@@ -39,6 +40,7 @@ public class User implements GamePlayer {
     Map<String, BadgeData> badges = new HashMap<>();
     Map<String, Subscription> subscriptions = new HashMap<>();
     Map<String, Long> limitedItemsPurchased = new HashMap<>();
+    Map<LeaderboardKey, Long> leaderboardData = new EnumMap<>(LeaderboardKey.class);
     EffectMap effects = new EffectMap();
 
     @Transient
@@ -58,9 +60,6 @@ public class User implements GamePlayer {
     BlenderItem blenderItem;
     @NonFinal
     int guideIndex;
-
-    @NonFinal
-    double totalHoney;
 
     @Transient
     @NonFinal

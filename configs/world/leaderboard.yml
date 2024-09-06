@@ -2,11 +2,11 @@ leaderboard:
   boards:
     - location: "leaderboard.alltimehoney"
       title: "beeswarm.board.honey.title"
-      sortKey: "totalHoney"
+      sortKey: "TOTAL_HONEY"
       columns:
         - name: "beeswarm.board.player"
           size: 35
           key: "player"
         - name: "beeswarm.board.honey.column2"
           size: 35
-          key: "totalHoney"
+          key: "TOTAL_HONEY"

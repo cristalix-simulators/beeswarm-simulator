@@ -57,8 +57,9 @@ public class ModTransferChannel {
     public final String DONATE_BUY = "bss:donate-buy";
 
     public final String AMULET_CONFIRMATION_SCREEN_OPEN = "bss:amulet-conf-open";
-    public final String NEW_AMULET_CONFIRM = "bss:confirm-amulet";
-    public final String NEW_AMULET_DECLINE = "bss:decline-amulet";
+    public final String NEW_AMULET_CONFIRM = "bss:amulet-confirm";
+    public final String NEW_AMULET_DECLINE = "bss:amulet-decline";
+    public final String AMULET_EQUIP = "bss:amulet-equip";
 
     public final String SHOP_BUY = "bss:shop-buy";
     public final String SHOP_UPDATE_ITEM = "bss:shop-update-item";
@@ -72,10 +73,6 @@ public class ModTransferChannel {
     public final String SMALL_SHOP_REQUEST_LOAD = "bss:sshop-req-load";
     public final String SMALL_SHOP_LOAD = "bss:sshop-load";
     public final String SMALL_SHOP_REQUEST_UPDATE_ITEM = "bss:sshop-req-upd";
-    public final String AMULET_SHOP_PRE_OPEN = "bss:ashop-pre-open";
-    public final String AMULET_SHOP_REQUEST_LOAD = "bss:ashop-req-load";
-    public final String AMULET_SHOP_LOAD = "bss:ashop-load";
-    public final String AMULET_SHOP_OPEN = "bss:ashop-open";
 
     public final String MOB_MISS = "bss:miss";
     public final String TARGET_MOB_ADD = "bss:add-target-mob";

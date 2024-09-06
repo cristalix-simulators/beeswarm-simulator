@@ -1,17 +1,33 @@
 package dev.matswuuu.beeswarm.shop.small.hiveslot;
 
 import dev.matswuuu.beeswarm.I18N;
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.user.shop.UserBuyShopItemEvent;
+import dev.matswuuu.beeswarm.event.user.shop.small.UserRequestSmallShopLoadEvent;
 import dev.matswuuu.beeswarm.hive.slot.SlotManager;
+import dev.matswuuu.beeswarm.item.shopitem.AbstractShopItem;
+import dev.matswuuu.beeswarm.shop.ShopService;
+import dev.matswuuu.beeswarm.shop.small.AbstractSmallShop;
+import dev.matswuuu.beeswarm.shop.small.SmallShopItemData;
 import dev.matswuuu.beeswarm.user.UserRepository;
+import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.beeswarm.utils.ItemUtil;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
+import dev.matswuuu.beeswarm.utils.ObjectUtils;
+import dev.matswuuu.beeswarm.utils.UserUtil;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
+import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerArmorStandManipulateEvent;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
+
+import java.util.List;
+import java.util.Map;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -19,26 +35,66 @@ import org.springframework.stereotype.Component;
 public class HiveSlotSmallShopManager {
 
     UserRepository userRepository;
+    ShopService shopService;
     SlotManager slotManager;
 
+    @GenericEventHandler(ignoreCancelled = true)
+    public void onPlayerArmorStandManipulate(PlayerArmorStandManipulateEvent event) {
+        System.out.println(event.getRightClicked().getCustomName());
+        if (!event.getRightClicked().getCustomName().equals("hive-slot-shop")) return;
+
+        var user = UserUtil.getUser(event.getPlayer());
+        var shop = shopService.getShop("hive-slot-shop");
+
+        if (ObjectUtils.countNotNull(user.getBees()) >= shop.getBeesRequired()) {
+            ModTransferManager.get().send(
+                    ModTransferChannel.SMALL_SHOP_PRE_OPEN, user, shop.getName());
+        }
+    }
+
+    private long getPrice(User user, HiveSlotSmallShop shop) {
+        var index = user.getBees().size() - 25;
+        return index == 25 ? -1 : shop.getPrices()[index];
+    }
+
     @GenericEventHandler
-    public void onUserBuySingleItem(UserBuyShopItemEvent<HiveSlotSmallShop> event) {
+    public void onUserRequestSmallShopLoad(UserRequestSmallShopLoadEvent<HiveSlotSmallShop> event) {
         event.setCancelled(true);
 
         var user = event.getGamePlayer();
-        var bees = user.getBees();
-        var amount = bees.size();
-        var index = amount - 25;
-        if (index == 25) return;
+        var shop = event.getShop();
+        var itemData = (SmallShopItemData) shop.getItemData();
+        var itemName = itemData.getItemName();
 
-        var price = event.getShop().getPrices()[index];
+        ModTransferManager.get().send(ModTransferChannel.SMALL_SHOP_LOAD, user,
+                shop.getName(),
+                itemName,
+                ItemUtil.getInventoryLocalizedName(itemName),
+                getPrice(user, shop),
+                Map.of(),
+                user.getLimitedItemsPurchased()
+                        .getOrDefault(itemName, 0L) == itemData.getLimit(),
+                List.of(1L),
+                1L,
+                false
+        );
+    }
+
+    @GenericEventHandler
+    public void onUserBuyShopItem(UserBuyShopItemEvent<HiveSlotSmallShop> event) {
+        event.setCancelled(true);
+
+        var user = event.getGamePlayer();
+        var price = getPrice(user, event.getShop());
+        if (price == -1) return;
+
         if (user.getHoney() < price) {
             MessageUtil.sendMessage(user, I18N.BEESWARM_SHOP_NOTENOUGHHONEY);
             return;
         }
 
         userRepository.changeHoneyAmount(user, -price);
-        slotManager.createNewSlot(user, amount);
+        slotManager.createNewSlot(user, user.getBees().size());
     }
 
 }

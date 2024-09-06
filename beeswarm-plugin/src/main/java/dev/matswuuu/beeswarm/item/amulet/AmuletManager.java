@@ -11,11 +11,13 @@ import dev.matswuuu.beeswarm.event.user.stats.UserStatsChangeEvent;
 import dev.matswuuu.beeswarm.item.ItemService;
 import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.beeswarm.utils.ItemUtil;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.library.command.annotations.validation.Sender;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerQuitEvent;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
+import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.library.modtransfer.annotations.MessageHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -98,15 +100,12 @@ public class AmuletManager {
             new UserEquipPassiveAbilityEvent<>(user, amulet).callEvent();
         } else {
             newAmuletsCache.put(user.getId(), amulet);
-
-            //        new AdvancedModTransfer()
-//                .writeString(previousAmulet.getName())
-//                .writeString(previousAmulet.getLocalizedName())
-//                .writeStringCollection(getBuffsArray(previousAmulet))
-//                .writeString(amulet.getName())
-//                .writeString(amulet.getLocalizedName())
-//                .writeStringCollection(getBuffsArray(amulet))
-//                .send("bss:open_amulet_menu", user);
+            ModTransferManager.get().send(ModTransferChannel.AMULET_CONFIRMATION_SCREEN_OPEN, user,
+                    previousAmulet.getName(),
+                    ItemUtil.getCharacteristics(previousAmulet.getBuffs(), true),
+                    amuletName,
+                    ItemUtil.getCharacteristics(amulet.getBuffs(), true)
+            );
         }
     }
 
@@ -146,6 +145,8 @@ public class AmuletManager {
 
         new UserStatsChangeEvent(user, amulet.getBuffs(), 1).callEvent();
         user.getAmulets().put(amuletType, amulet);
+        ModTransferManager.get().send(
+                ModTransferChannel.AMULET_EQUIP, user, amuletType, amulet.getName());
     }
 
 }

@@ -15,11 +15,11 @@ import java.util.List;
 public class Leaderboard {
 
     Board board;
-    String sortKey;
+    LeaderboardKey sortKey;
     String[] keys;
 
     public Leaderboard(Location location, String title,
-                       String sortKey, List<LeaderboardColumn> columns) {
+                       LeaderboardKey sortKey, List<LeaderboardColumn> columns) {
         location.add(0.5, 0.1, 0.5);
         location.setYaw(location.getYaw() + 180);
 

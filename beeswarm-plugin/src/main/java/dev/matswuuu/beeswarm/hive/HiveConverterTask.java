@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.hive;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.user.guide.PlayerStartNextGuideStageEvent;
 import dev.matswuuu.beeswarm.hive.bee.Bee;
+import dev.matswuuu.beeswarm.leaderboard.data.LeaderboardKey;
 import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
@@ -31,7 +32,7 @@ public class HiveConverterTask implements Runnable {
 
         var pollen = user.getPollen() - honey;
         user.setHoney(user.getHoney() + honey);
-        user.setTotalHoney(user.getTotalHoney() + honey);
+        user.getLeaderboardData().merge(LeaderboardKey.TOTAL_HONEY, (long) honey, Long::sum);
 
         if (pollen < 1) {
             new PlayerStartNextGuideStageEvent(user.getPlayer(), 3).callEvent();
