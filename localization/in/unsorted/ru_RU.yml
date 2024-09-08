@@ -2,9 +2,6 @@ beeswarm:
   screen:
     badge:
       description: "Открыть меню с достижениями"
-  command:
-    cooldown: "§cПерезарядка..."
-    notenoughbees: "§cНедостаточно пчел."
   success: "§aУспешно!"
   util:
     bold: "§l%a"
@@ -22,8 +19,6 @@ beeswarm:
     data:
       notloaded: "§cНе удалось получить Ваши данные, попробуйте зайти через несколько минут."
   shop:
-    equip: "Экипироовать"
-    buy: "Купить"
     playerquipeditem: "§aВы экипировали предмет"
     notenoughhoney: "§cНедостаточно мёда"
     limit: "§cВы уже купили максимум предметов!"

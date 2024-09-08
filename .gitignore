@@ -40,3 +40,4 @@ bin/
 
 /beeswarm-resourcepack-bundler/cache
 /beeswarm-plugin/src/main/resources/configs/database.yml
+/storage-link-helper/out.json

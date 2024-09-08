@@ -71,6 +71,28 @@ shop:
           ticket: 10
         amounts:
           - 1
+    - name: "stinger-shop"
+      class: "dev.matswuuu.beeswarm.shop.small.npc.NpcSmallShop"
+      itemData:
+        itemName: "stinger"
+        limit: -1
+        itemPrice:
+          ticket: 10
+        amounts:
+          - 1
+          - 10
+          - 100
+    - name: "magicbeanshop"
+      class: "dev.matswuuu.beeswarm.shop.small.npc.NpcSmallShop"
+      itemData:
+        itemName: "magic-bean"
+        limit: -1
+        itemPrice:
+          ticket: 20
+        amounts:
+          - 1
+          - 10
+          - 100
     - name: "hive-slot-shop"
       class: "dev.matswuuu.beeswarm.shop.small.hiveslot.HiveSlotSmallShop"
       prices:

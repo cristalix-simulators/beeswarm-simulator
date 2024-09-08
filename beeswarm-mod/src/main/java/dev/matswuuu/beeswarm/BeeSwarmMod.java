@@ -65,15 +65,8 @@ import dev.matswuuu.beeswarm.utils.notification.NotificationManager;
 import dev.matswuuu.sprukkit.mod.AbstractSprukkitMod;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.ByteBufHandlerService;
 import dev.matswuuu.sprukkit.mod.module.ManagerInjector;
-import dev.matswuuu.sprukkit.mod.util.CollectionUtils;
-import dev.xdark.clientapi.event.chat.ChatSend;
-import lombok.val;
-import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.element.CarvedRectangle;
-import ru.cristalix.enginex.element.GuiScreen;
-import ru.cristalix.enginex.util.Relative;
-import ru.cristalix.enginex.util.color.Palette;
-import ru.cristalix.enginex.util.math.V3;
+import ru.cristalix.enginex.element.AbstractScrollView;
+import ru.cristalix.enginex.element.VerticalScrollView;
 
 public class BeeSwarmMod extends AbstractSprukkitMod {
 
@@ -81,7 +74,7 @@ public class BeeSwarmMod extends AbstractSprukkitMod {
     public void asyncOnLoad() {
         super.asyncOnLoad();
         registerBinds();
-        postRegister();
+        lateInit();
     }
 
     @Override
@@ -134,10 +127,12 @@ public class BeeSwarmMod extends AbstractSprukkitMod {
                 new AmuletConfirmationScreenManager()
         );
 
+        managerInjector.register(new BlenderScreenManager());
+        managerInjector.register(new InventoryScreenManager());
+        managerInjector.register(new HiveSlotScreenManager());
+
         managerInjector.register(new HideManager(managerInjector.get(ConfigurationManager.class)));
         managerInjector.register(new EntityManager(managerInjector.get(WorldManager.class)));
-        managerInjector.register(new InventoryScreenManager(managerInjector.get(ItemManager.class)));
-        managerInjector.register(new HiveSlotScreenManager(managerInjector.get(ItemManager.class)));
         managerInjector.register(new BeeManager(managerInjector.get(HiveSlotManager.class)));
         managerInjector.register(new ServerSideEntityManager(managerInjector.get(EntityManager.class)));
         managerInjector.register(new EnemyMobManager(managerInjector.get(BeeManager.class)));
@@ -151,14 +146,9 @@ public class BeeSwarmMod extends AbstractSprukkitMod {
         managerInjector.register(new TokenLinkManager(managerInjector.get(EntityManager.class)));
         managerInjector.register(new RogueViciousBeeManager(managerInjector.get(WorldManager.class)));
         managerInjector.register(new AntChallengeManager(managerInjector.get(BeeManager.class)));
-        managerInjector.register(new ShopService(managerInjector.get(ItemManager.class), managerInjector.get(TopBarManager.class)));
+        managerInjector.register(new ShopService(managerInjector.get(TopBarManager.class)));
         managerInjector.register(new LargeShopScreenManager(managerInjector.get(ShopService.class)));
-        managerInjector.register(new SmallShopScreenManager(
-                managerInjector.get(ItemManager.class),
-                managerInjector.get(TopBarManager.class),
-                managerInjector.get(ShopService.class)
-        ));
-        managerInjector.register(new BlenderScreenManager(managerInjector.get(ItemManager.class)));
+        managerInjector.register(new SmallShopScreenManager(managerInjector.get(TopBarManager.class), managerInjector.get(ShopService.class)));
     }
 
     private void registerBinds() {
@@ -170,7 +160,7 @@ public class BeeSwarmMod extends AbstractSprukkitMod {
                 .register(managerInjector.getAll(BottomRightBind.class));
     }
 
-    private void postRegister() {
+    private void lateInit() {
         managerInjector.get(ByteBufHandlerService.class).registerHandlers(
                 new BeeSlotScreenReader(managerInjector.get(HiveSlotScreenManager.class)),
 

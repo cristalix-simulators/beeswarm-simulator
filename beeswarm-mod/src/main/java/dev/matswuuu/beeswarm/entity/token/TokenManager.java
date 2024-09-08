@@ -3,7 +3,6 @@ package dev.matswuuu.beeswarm.entity.token;
 import dev.matswuuu.beeswarm.event.entity.*;
 import dev.matswuuu.beeswarm.event.entity.collidable.EntityCollisionChangeEvent;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
-import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import lombok.val;
 

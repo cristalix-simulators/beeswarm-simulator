@@ -16,6 +16,7 @@ import java.util.UUID;
 public class Booster {
 
     UUID initiator;
+    String initiatorName;
     String name;
     boolean global;
     long duration;

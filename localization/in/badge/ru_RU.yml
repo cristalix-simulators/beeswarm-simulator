@@ -19,7 +19,7 @@ beeswarm:
     goo:
       localizedname: "Сбор липкой слизи"
     playtime:
-      localizedname: "Время в игре"
+      localizedname: "Часов в игре"
     sunflower:
       localizedname: "Пыльца с подсолнечного поля"
     dandelion:

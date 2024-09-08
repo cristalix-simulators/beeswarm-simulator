@@ -4,7 +4,7 @@ donate:
       groupType: "MEDIUM"
       elements:
         - name: honey_speed
-          texture: honey_speed_pass
+          texture: honey_speed
           description: beeswarm.invoice.honeyspeed.description
           tooltip: "beeswarm.invoice.tooltip.active-until-end"
           category: SUBSCRIPTION
@@ -13,7 +13,7 @@ donate:
           prices:
             1: 449
         - name: double_pollen
-          texture: double_pollen_pass
+          texture: double_pollen
           description: beeswarm.invoice.doublepollen.description
           tooltip: "beeswarm.invoice.tooltip.active-until-end"
           category: SUBSCRIPTION

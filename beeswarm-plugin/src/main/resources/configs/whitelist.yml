@@ -1,0 +1,6 @@
+sprukkit:
+  whitelist:
+    testServer: true
+    blackList:
+      - 56931261-d862-11e9-80c4-1cb72caa35fd # carumi
+      - 0ebeb56f-58e0-11eb-acca-1cb72caa35fd # Madara2

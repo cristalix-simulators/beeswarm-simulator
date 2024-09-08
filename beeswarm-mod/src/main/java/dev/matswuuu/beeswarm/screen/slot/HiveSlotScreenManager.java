@@ -1,11 +1,13 @@
 package dev.matswuuu.beeswarm.screen.slot;
 
+import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.item.InventoryItem;
 import dev.matswuuu.beeswarm.item.ItemManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.module.Manager;
+import dev.matswuuu.sprukkit.mod.module.ManagerInjector;
 import dev.matswuuu.sprukkit.mod.util.CollectionUtils;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -21,10 +23,9 @@ import ru.cristalix.enginex.util.math.V3;
 import java.util.List;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor
 public class HiveSlotScreenManager implements Manager {
 
-    ItemManager itemManager;
+    ItemManager itemManager = ManagerInjector.getInstance().get(ItemManager.class);
 
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
@@ -54,12 +55,12 @@ public class HiveSlotScreenManager implements Manager {
     private void openEmptyScreen(AdvancedByteBuf data) {
         var i = 0;
         List<Rectangle> descriptionElements = CollectionUtils.listOf(
-                createDescription("beeswarm.bee.color", "?", i++),
-                createDescription("beeswarm.bee.rarity", "?", i++),
-                createDescription("beeswarm.bee.damage", 0, i++),
-                createDescription("beeswarm.bee.gatheramount", 0, i++),
-                createDescription("beeswarm.bee.productionamount", 0, i++),
-                createDescription("beeswarm.bee.gifted", "?", i)
+                createDescription(I18N.BEESWARM_BEE_HIVE_COLOR, "?", i++),
+                createDescription(I18N.BEESWARM_BEE_HIVE_RARITY, "?", i++),
+                createDescription(I18N.BEESWARM_BEE_HIVE_DAMAGE, 0, i++),
+                createDescription(I18N.BEESWARM_BEE_HIVE_GATHER_AMOUNT, 0, i++),
+                createDescription(I18N.BEESWARM_BEE_HIVE_PRODUCTION_AMOUNT, 0, i++),
+                createDescription(I18N.BEESWARM_BEE_HIVE_GIFTED, "?", i)
         );
 
         new HiveSlotScreen(

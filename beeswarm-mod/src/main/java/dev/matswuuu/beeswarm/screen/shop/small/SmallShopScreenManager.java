@@ -4,11 +4,12 @@ import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.screen.shop.OpenItemEvent;
 import dev.matswuuu.beeswarm.hud.top.TopBarManager;
 import dev.matswuuu.beeswarm.item.ItemManager;
-import dev.matswuuu.beeswarm.screen.shop.AbstractShop;
 import dev.matswuuu.beeswarm.screen.shop.ShopService;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
+import dev.matswuuu.sprukkit.mod.module.ManagerInjector;
+import dev.xdark.clientapi.item.Item;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -20,7 +21,7 @@ import ru.cristalix.enginex.element.Switcher;
 @RequiredArgsConstructor
 public class SmallShopScreenManager implements Manager {
 
-    ItemManager itemManager;
+    ItemManager itemManager = ManagerInjector.getInstance().get(ItemManager.class);
     TopBarManager topBarManager;
     ShopService shopService;
 
@@ -70,7 +71,7 @@ public class SmallShopScreenManager implements Manager {
         val amounts = item.getAmounts();
         for (int i = 0; i < amounts.size(); i++) {
             val amount = amounts.get(i);
-            val isEnoughHoney = topBarManager.getHoney() > honeyPrice * amount;
+            val isEnoughHoney = topBarManager.getHoney() >= honeyPrice * amount;
             val isEnoughItems = itemPrice.entrySet().stream()
                     .allMatch(e -> {
                         val inventoryItem = itemManager.getItem(e.getKey());

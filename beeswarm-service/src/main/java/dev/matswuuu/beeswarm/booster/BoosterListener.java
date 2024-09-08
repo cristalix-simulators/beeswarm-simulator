@@ -52,6 +52,7 @@ public class BoosterListener {
     )
     public void onPlayerBuyBooster(RealmId realmId, PlayerBuyBoosterPacket packet) {
         var playerId = packet.getPlayerId();
+        var playerName = packet.getPlayerName();
         var boosterName = packet.getBoosterName();
         var global = packet.isGlobal();
         var duration = packet.getDuration();
@@ -63,6 +64,7 @@ public class BoosterListener {
         for (int i = 0; i < amount; i++) {
             var booster = Booster.builder()
                     .initiator(playerId)
+                    .initiatorName(playerName)
                     .name(boosterName)
                     .global(global)
                     .duration(duration)
@@ -82,6 +84,7 @@ public class BoosterListener {
     private BoosterStartPacket getBoosterStartPacket(Booster booster) {
         return BoosterStartPacket.builder()
                 .playerId(booster.getInitiator())
+                .playerName(booster.getInitiatorName())
                 .boosterName(booster.getName())
                 .global(booster.isGlobal())
                 .build();
@@ -90,6 +93,7 @@ public class BoosterListener {
     private BoosterEndPacket getBoosterEndPacket(Booster booster) {
         return BoosterEndPacket.builder()
                 .playerId(booster.getInitiator())
+                .playerName(booster.getInitiatorName())
                 .boosterName(booster.getName())
                 .global(booster.isGlobal())
                 .build();

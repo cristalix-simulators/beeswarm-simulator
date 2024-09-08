@@ -89,6 +89,9 @@ public class ModTransferChannel {
     public final String BLENDER_IS_CRAFT_SCREEN_LOADED = "bss:blender-cr-loaded";
     public final String BLENDER_REQUEST_CRAFT_SCREEN_LOAD = "bss:blender-req-cr";
     public final String BLENDER_CRAFT_SCREEN_LOAD = "bss:blender-load-cr";
+    public final String BLENDER_CRAFT_START = "bss:blender-start-cr";
+    public final String BLENDER_SPEED = "bss:blender-speed";
+    public final String BLENDER_END = "bss:blender-cancel";
 
     public final String ANT_CHALLENGE_ANTS_SPAWN = "bss:ant-chl-ants-spawn";
     public final String ANT_CHALLENGE_START = "bss:ant-chl-start";

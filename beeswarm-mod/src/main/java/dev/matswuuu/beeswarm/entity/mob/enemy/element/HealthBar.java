@@ -72,7 +72,7 @@ public class HealthBar extends ProgressBar {
 
         val partialTicks = Enginex.getRenderPartialTicks();
         val x = lastX + (renderEntity.getX() - lastX) * partialTicks;
-        val y = lastY + (renderEntity.getY() - lastY) * partialTicks + entityHeight + 0.2 * mob.getScale();
+        val y = lastY + (renderEntity.getY() - lastY) * partialTicks + entityHeight + 0.24 * mob.getScale();
         val z = lastZ + (renderEntity.getZ() - lastZ) * partialTicks;
 
         setPos(x, y, z);

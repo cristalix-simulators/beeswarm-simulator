@@ -1,11 +1,11 @@
 package dev.matswuuu.beeswarm.hud.passiveabilities;
 
 import dev.matswuuu.beeswarm.screen.inventory.ItemTooltip;
-import dev.xdark.clientapi.item.ItemStack;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import ru.cristalix.enginex.element.CarvedRectangle;
-import ru.cristalix.enginex.element.ItemRender;
+import ru.cristalix.enginex.element.Image;
+import ru.cristalix.enginex.event.tick.PreRenderEvent;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
@@ -17,17 +17,15 @@ import java.util.List;
 public class PassiveAbility extends CarvedRectangle {
 
     String name;
-    ItemStack texture;
-    ItemTooltip tooltip;
+    int itemId;
 
-    public PassiveAbility(String name, String localizedName,
-                          List<String> characteristics, ItemStack texture) {
+    public PassiveAbility(String name, int itemId, String localizedName,
+                          List<String> characteristics) {
         super(2);
         this.name = name;
-        this.texture = texture;
-        this.tooltip = new ItemTooltip(localizedName, characteristics, "");
+        this.itemId = itemId;
 
-        val itemRender = new ItemRender(texture, false, false)
+        val image = new Image(name)
                 .setSize(new V3(24, 24))
                 .setOriginAndAlign(Relative.CENTER)
                 .setInteractive(false);
@@ -35,7 +33,12 @@ public class PassiveAbility extends CarvedRectangle {
         setInteractive(true);
         setSize(new V3(32, 32));
         setColor(Palette.BLACK.alpha(0.62));
-        addChild(itemRender);
+        addChild(image);
+
+        val tooltip = new ItemTooltip(localizedName, characteristics, "");
+        registerEvent(PreRenderEvent.class, event -> {
+            if (isHover()) tooltip.render();
+        });
     }
 
 }

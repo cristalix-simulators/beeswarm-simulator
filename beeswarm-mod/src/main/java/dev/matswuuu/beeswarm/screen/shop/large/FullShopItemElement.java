@@ -73,25 +73,6 @@ public class FullShopItemElement extends AbstractItemElement {
                     .setOriginAndAlign(Relative.TOP_LEFT);
             descriptionContainer.addChild(characteristicsText);
             rightY += characteristicsText.getSize().getY() + 14;
-
-            if (!itemPrice.isEmpty()) {
-                val itemLayout = new HorizontalLayout(8)
-                        .setOriginAndAlign(Relative.BOTTOM_LEFT);
-                for (val e : itemPrice.entrySet())
-                    itemLayout.addChild(new ItemElement(e.getKey(), e.getValue()));
-
-                val itemsForPurchaseText = new Text(I18N.BEESWARM_SHOP_LARGE_REQUIRED_ITEMS_FOR_PURCHASE)
-                        .setScale(1.16)
-                        .setOriginAndAlign(Relative.TOP_LEFT);
-                val itemContainer = new Container()
-                        .setSize(new V3(372, 64 + itemsForPurchaseText.getSize().getY() + 10))
-                        .setPos(new V3(14, -24))
-                        .setOriginAndAlign(Relative.BOTTOM_LEFT)
-                        .addChild(itemLayout, itemsForPurchaseText);
-                descriptionContainer.addChild(itemContainer);
-
-                rightY += itemContainer.getSize().getY() + 14;
-            }
         }
 
         if (itemPrice.isEmpty()) {
@@ -101,6 +82,23 @@ public class FullShopItemElement extends AbstractItemElement {
                     .setPos(new V3(14, -14))
                     .setOriginAndAlign(Relative.BOTTOM_LEFT);
             descriptionContainer.addChild(noItemsText);
+        } else {
+            val itemLayout = new HorizontalLayout(8)
+                    .setOriginAndAlign(Relative.BOTTOM_LEFT);
+            for (val e : itemPrice.entrySet())
+                itemLayout.addChild(new ItemElement(e.getKey(), e.getValue()));
+
+            val itemsForPurchaseText = new Text(I18N.BEESWARM_SHOP_LARGE_REQUIRED_ITEMS_FOR_PURCHASE)
+                    .setScale(1.16)
+                    .setOriginAndAlign(Relative.TOP_LEFT);
+            val itemContainer = new Container()
+                    .setSize(new V3(372, 64 + itemsForPurchaseText.getSize().getY() + 10))
+                    .setPos(new V3(14, -24))
+                    .setOriginAndAlign(Relative.BOTTOM_LEFT)
+                    .addChild(itemLayout, itemsForPurchaseText);
+            descriptionContainer.addChild(itemContainer);
+
+            rightY += itemContainer.getSize().getY() + 14;
         }
 
         // item (left side)
@@ -157,7 +155,8 @@ public class FullShopItemElement extends AbstractItemElement {
                 .setPos(new V3(-14, 10))
                 .setOriginAndAlign(Relative.TOP_RIGHT)
                 .setRenderLayer(1)
-                .addChild(sign);
+                .addChild(sign)
+                .setEnabled((honeyPrice > 0 && itemPrice.isEmpty()) || (honeyPrice <= 0 && itemPrice.isEmpty()));
 
         val random = new Random();
         signContainer.registerEvent(PostTickEvent.class, event -> {

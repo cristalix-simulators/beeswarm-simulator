@@ -88,7 +88,7 @@ public class AmuletManager implements Manager {
 
             val sideOffset = new V3(xSin, 0, zCos).multiply(0.5);
             val currentX = x + sideOffset.getX();
-            val currentY = y + sideOffset.getY() + 1.5;
+            val currentY = y + sideOffset.getY() + 0.5;
             val currentZ = z + sideOffset.getZ();
 
             val entity = amulet.getEntity();

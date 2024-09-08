@@ -17,7 +17,7 @@ bear:
           item: neon-berry
           amount: 10
         - questNumber: 25
-          item: silver_egg
+          item: silver-egg
           amount: 1
         - questNumber: 30
           item: micro-converter
@@ -53,7 +53,7 @@ bear:
           item: tropical-drink
           amount: 1
         - questNumber: 90
-          item: star- jelly
+          item: star-jelly
           amount: 1
         - questNumber: 95
           item: gumdrops

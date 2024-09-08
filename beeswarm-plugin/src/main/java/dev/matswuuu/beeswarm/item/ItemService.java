@@ -1,12 +1,7 @@
 package dev.matswuuu.beeswarm.item;
 
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.JavaType;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.type.ReferenceType;
-import com.fasterxml.jackson.databind.type.SimpleType;
 import com.google.gson.JsonObject;
-import dev.matswuuu.beeswarm.item.amulet.Amulet;
 import dev.matswuuu.beeswarm.user.data.User;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -42,6 +37,11 @@ public class ItemService {
 
     @SuppressWarnings("unchecked")
     public <T extends AbstractItem> T getItem(User user, String itemName) {
+        if (user.getItems().get(itemName) == null) {
+            System.out.println(user);
+            System.out.println("ITEMNAME:" + itemName);
+        }
+
         return (T) user.getItems().getOrDefault(itemName, deserializeItem(itemName));
     }
 

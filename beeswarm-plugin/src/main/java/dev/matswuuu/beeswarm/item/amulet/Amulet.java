@@ -6,7 +6,6 @@ import dev.matswuuu.beeswarm.item.Equipable;
 import dev.matswuuu.beeswarm.item.PassiveAbility;
 import dev.matswuuu.beeswarm.item.Unique;
 import dev.matswuuu.beeswarm.user.data.Stats;
-import dev.matswuuu.beeswarm.utils.ItemUtil;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;

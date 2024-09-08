@@ -19,7 +19,6 @@ import java.util.stream.Collectors;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor
 public class ItemManager implements Manager {
 
     Map<String, InventoryItem> itemMap = new HashMap<>();

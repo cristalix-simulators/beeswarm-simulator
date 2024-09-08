@@ -38,7 +38,7 @@ bear:
           completion: beeswarm.quest.spiderslayer.completion
           honeyReward: 1000
           itemReward:
-            royal_jelly: 1
+            royal-jelly: 1
           requirements:
             KILL_MOB:
               spider: 1
@@ -76,7 +76,7 @@ bear:
           completion: beeswarm.quest.finalshowdown.completion
           honeyReward: 15000
           itemReward:
-            silver_egg: 1
+            silver-egg: 1
           requirements:
             KILL_MOB:
               rhino_beetle: 20
@@ -89,7 +89,7 @@ bear:
           completion: beeswarm.quest.werewolfhunter.completion
           honeyReward: 1000
           itemReward:
-            royal_jelly: 1
+            royal-jelly: 1
           requirements:
             KILL_MOB:
               werewolf: 1
@@ -100,7 +100,7 @@ bear:
           completion: beeswarm.quest.skirmishwithscorpions.completion
           honeyReward: 5000
           itemReward:
-            royal_jelly: 1
+            royal-jelly: 1
           requirements:
             KILL_MOB:
               scorpion: 15
@@ -111,7 +111,7 @@ bear:
           completion: beeswarm.quest.mantismassacre.completion
           honeyReward: 10000
           itemReward:
-            royal_jelly: 1
+            royal-jelly: 1
           requirements:
             KILL_MOB:
               mantis: 20
@@ -122,7 +122,7 @@ bear:
           completion: beeswarm.quest.therealfinalshowdown.completion
           honeyReward: 100000
           itemReward:
-            gold_egg: 1
+            gold-egg: 1
           requirements:
             KILL_MOB:
               rhino_beetle: 10
@@ -139,7 +139,7 @@ bear:
           honeyReward: 50000
           itemReward:
             ticket: 1
-            ant_pass: 1
+            ant-pass: 1
           requirements:
             KILL_MOB:
               regular_ant: 10
@@ -151,7 +151,7 @@ bear:
           honeyReward: 75000
           itemReward:
             ticket: 1
-            ant_pass: 1
+            ant-pass: 1
           requirements:
             KILL_MOB:
               regular_ant: 15
@@ -164,8 +164,8 @@ bear:
           honeyReward: 100000
           itemReward:
             ticket: 1
-            ant_pass: 1
-            royal_jelly: 1
+            ant-pass: 1
+            royal-jelly: 1
           requirements:
             KILL_MOB:
               fire_ant: 15
@@ -177,8 +177,8 @@ bear:
           honeyReward: 200000
           itemReward:
             ticket: 1
-            ant_pass: 1
-            royal_jelly: 1
+            ant-pass: 1
+            royal-jelly: 1
           requirements:
             KILL_MOB:
               regular_ant: 25
@@ -191,8 +191,8 @@ bear:
           honeyReward: 400000
           itemReward:
             ticket: 1
-            ant_pass: 1
-            diamond_egg: 1
+            ant-pass: 1
+            diamond-egg: 1
           requirements:
             KILL_MOB:
               giant_ant: 10
@@ -205,8 +205,8 @@ bear:
           honeyReward: 750000
           itemReward:
             ticket: 6
-            ant_pass: 1
-            royal_jelly: 3
+            ant-pass: 1
+            royal-jelly: 3
           requirements:
             KILL_MOB:
               regular_ant: 50
@@ -221,8 +221,8 @@ bear:
           honeyReward: 1000000
           itemReward:
             ticket: 7
-            ant_pass: 1
-            royal_jelly: 3
+            ant-pass: 1
+            royal-jelly: 3
           requirements:
             KILL_MOB:
               flying_ant: 30
@@ -236,8 +236,8 @@ bear:
           honeyReward: 1500000
           itemReward:
             ticket: 8
-            ant_pass: 1
-            royal_jelly: 3
+            ant-pass: 1
+            royal-jelly: 3
           requirements:
             KILL_MOB:
               regular_ant: 50
@@ -252,8 +252,8 @@ bear:
           honeyReward: 2500000
           itemReward:
             ticket: 9
-            ant_pass: 1
-            royal_jelly: 3
+            ant-pass: 1
+            royal-jelly: 3
           requirements:
             KILL_MOB:
               regular_ant: 100
@@ -269,8 +269,8 @@ bear:
           honeyReward: 5000000
           itemReward:
             ticket: 100
-            ant_pass: 1
-            royal_jelly: 3
+            ant-pass: 1
+            royal-jelly: 3
           requirements:
             KILL_MOB:
               fire_ant: 100
@@ -284,8 +284,8 @@ bear:
           honeyReward: 10000000
           itemReward:
             ticket: 11
-            ant_pass: 1
-            royal_jelly: 5
+            ant-pass: 1
+            royal-jelly: 5
           requirements:
             KILL_MOB:
               regular_ant: 250
@@ -299,8 +299,8 @@ bear:
           honeyReward: 15000000
           itemReward:
             ticket: 12
-            ant_pass: 1
-            royal_jelly: 6
+            ant-pass: 1
+            royal-jelly: 6
           requirements:
             KILL_MOB:
               regular_ant: 250
@@ -315,8 +315,8 @@ bear:
           honeyReward: 20000000
           itemReward:
             ticket: 13
-            ant_pass: 1
-            royal_jelly: 7
+            ant-pass: 1
+            royal-jelly: 7
           requirements:
             KILL_MOB:
               regular_ant: 500
@@ -331,8 +331,8 @@ bear:
           honeyReward: 25000000
           itemReward:
             ticket: 14
-            ant_pass: 1
-            royal_jelly: 8
+            ant-pass: 1
+            royal-jelly: 8
           requirements:
             KILL_MOB:
               fire_ant: 500
@@ -348,7 +348,7 @@ bear:
           honeyReward: 50000000
           itemReward:
             ticket: 25
-            star_treat: 1
+            star-treat: 1
           requirements:
             KILL_MOB:
               regular_ant: 1000

@@ -1,11 +1,6 @@
 package dev.matswuuu.beeswarm.user.mongo.converter.item.amulet;
 
-import com.mongodb.BasicDBObject;
-import com.mongodb.DBObject;
-import dev.matswuuu.beeswarm.item.AbstractItem;
 import dev.matswuuu.beeswarm.item.amulet.Amulet;
-import dev.matswuuu.beeswarm.item.shopitem.AbstractShopItem;
-import dev.matswuuu.beeswarm.utils.ItemUtil;
 import org.bson.Document;
 import org.springframework.core.convert.converter.Converter;
 import org.springframework.data.convert.WritingConverter;

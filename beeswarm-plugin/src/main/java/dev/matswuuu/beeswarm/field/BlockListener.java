@@ -1,8 +1,6 @@
 package dev.matswuuu.beeswarm.field;
 
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.Listener;
 import org.bukkit.event.block.*;
 import org.springframework.stereotype.Component;
 

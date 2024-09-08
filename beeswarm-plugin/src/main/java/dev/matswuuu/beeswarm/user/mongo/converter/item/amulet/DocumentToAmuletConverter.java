@@ -1,7 +1,5 @@
 package dev.matswuuu.beeswarm.user.mongo.converter.item.amulet;
 
-import dev.matswuuu.beeswarm.item.AbstractItem;
-import dev.matswuuu.beeswarm.item.ItemService;
 import dev.matswuuu.beeswarm.item.amulet.Amulet;
 import dev.matswuuu.beeswarm.item.amulet.AmuletManager;
 import dev.matswuuu.beeswarm.user.data.Stats;
@@ -15,7 +13,6 @@ import org.springframework.core.convert.converter.Converter;
 import org.springframework.data.convert.ReadingConverter;
 import org.springframework.stereotype.Component;
 
-import java.util.Map;
 import java.util.stream.Collectors;
 
 @ReadingConverter

@@ -55,7 +55,7 @@ bear:
           completion: beeswarm.quest.varietyfetcher.completion
           honeyReward: 1000
           itemReward:
-            silver_egg: 1
+            silver-egg: 1
           requirements:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               mushroom: 1000
@@ -145,7 +145,7 @@ bear:
           completion: beeswarm.quest.redplusblueequalsgold.completion
           honeyReward: 25000
           itemReward:
-            gold_egg: 1
+            gold-egg: 1
           requirements:
             COLLECT_RED_POLLEN:
               VALUE: 25000
@@ -187,7 +187,7 @@ bear:
           completion: beeswarm.quest.pollenfetcher3.completion
           honeyReward: 50000
           itemReward:
-            royal_jelly: 1
+            royal-jelly: 1
           requirements:
             COLLECT_ANY_POLLEN:
               VALUE: 100000
@@ -227,7 +227,7 @@ bear:
           completion: beeswarm.quest.bluemushrooms.completion
           honeyReward: 150000
           itemReward:
-            royal_jelly: 1
+            royal-jelly: 1
           requirements:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               blueflower: 100000
@@ -268,7 +268,7 @@ bear:
           completion: beeswarm.quest.pollenfetcher4.completion
           honeyReward: 250000
           itemReward:
-            royal_jelly: 1
+            royal-jelly: 1
           requirements:
             COLLECT_ANY_POLLEN:
               VALUE: 375000
@@ -309,7 +309,7 @@ bear:
           completion: beeswarm.quest.searchforthewhiteclover.completion
           honeyReward: 350000
           itemReward:
-            royal_jelly: 1
+            royal-jelly: 1
           requirements:
             COLLECT_WHITE_POLLEN:
               VALUE: 300000
@@ -322,7 +322,7 @@ bear:
           completion: beeswarm.quest.stompinggrounds.completion
           honeyReward: 400000
           itemReward:
-            royal_jelly: 1
+            royal-jelly: 1
           requirements:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               sunflower: 100000
@@ -336,7 +336,7 @@ bear:
           completion: beeswarm.quest.collectingcliffside.completion
           honeyReward: 450000
           itemReward:
-            royal_jelly: 2
+            royal-jelly: 2
           requirements:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               strawberry: 250000
@@ -349,7 +349,7 @@ bear:
           completion: beeswarm.quest.mountainmeandering.completion
           honeyReward: 500000
           itemReward:
-            royal_jelly: 3
+            royal-jelly: 3
           requirements:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               rose: 275000
@@ -364,7 +364,7 @@ bear:
           completion: beeswarm.quest.questoflegends.completion
           honeyReward: 1000000
           itemReward:
-            diamond_egg: 1
+            diamond-egg: 1
           requirements:
             COLLECT_RED_POLLEN:
               VALUE: 500000
@@ -380,8 +380,8 @@ bear:
           honeyReward: 650000
           itemReward:
             ticket: 5
-            field_dice: 1
-            royal_jelly: 1
+            field-dice: 1
+            royal-jelly: 1
           requirements:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               clover: 500000
@@ -395,7 +395,7 @@ bear:
           itemReward:
             ticket: 5
             blueberry: 30
-            royal_jelly: 1
+            royal-jelly: 1
           requirements:
             COLLECT_BLUE_POLLEN:
               VALUE: 1400000
@@ -412,7 +412,7 @@ bear:
           itemReward:
             ticket: 5
             strawberry: 30
-            royal_jelly: 1
+            royal-jelly: 1
           requirements:
             COLLECT_RED_POLLEN:
               VALUE: 1600000
@@ -429,7 +429,7 @@ bear:
           itemReward:
             ticket: 5
             pineapple: 30
-            royal_jelly: 1
+            royal-jelly: 1
           requirements:
             COLLECT_WHITE_POLLEN:
               VALUE: 1500000
@@ -446,7 +446,7 @@ bear:
           itemReward:
             ticket: 10
             gumdrops: 30
-            royal_jelly: 1
+            royal-jelly: 1
           requirements:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               stump: 1000000
@@ -459,7 +459,7 @@ bear:
           itemReward:
             ticket: 10
             gumdrops: 30
-            royal_jelly: 1
+            royal-jelly: 1
           requirements:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               stump: 1000000
@@ -471,8 +471,8 @@ bear:
           honeyReward: 850000
           itemReward:
             ticket: 5
-            field_dice: 3
-            royal_jelly: 1
+            field-dice: 3
+            royal-jelly: 1
           requirements:
             COLLECT_RED_POLLEN:
               VALUE: 1500000
@@ -489,8 +489,8 @@ bear:
           honeyReward: 875000
           itemReward:
             ticket: 5
-            magicbean: 1
-            royal_jelly: 1
+            magic-bean: 1
+            royal-jelly: 1
           requirements:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               pumpkin: 2000000
@@ -502,8 +502,8 @@ bear:
           honeyReward: 1000000
           itemReward:
             ticket: 5
-            field_dice: 3
-            royal_jelly: 1
+            field-dice: 3
+            royal-jelly: 1
           requirements:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               sunflower: 500000
@@ -521,8 +521,8 @@ bear:
           honeyReward: 1150000
           itemReward:
             ticket: 5
-            micro_converter: 5
-            royal_jelly: 1
+            micro-converter: 5
+            royal-jelly: 1
           requirements:
             COLLECT_ANY_POLLEN:
               VALUE: 6000000
@@ -534,7 +534,7 @@ bear:
           honeyReward: 1250000
           itemReward:
             ticket: 5
-            royal_jelly: 5
+            royal-jelly: 5
           requirements:
             COLLECT_WHITE_POLLEN:
               VALUE: 3000000
@@ -549,7 +549,7 @@ bear:
           itemReward:
             ticket: 5
             strawberry: 60
-            royal_jelly: 1
+            royal-jelly: 1
           requirements:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               strawberry: 6000000
@@ -561,8 +561,8 @@ bear:
           honeyReward: 2000000
           itemReward:
             ticket: 5
-            sunflower_seed: 60
-            royal_jelly: 1
+            sunflower-seed: 60
+            royal-jelly: 1
           requirements:
             COLLECT_BLUE_POLLEN:
               VALUE: 6000000
@@ -577,8 +577,8 @@ bear:
           honeyReward: 2200000
           itemReward:
             ticket: 5
-            micro_converter: 5
-            royal_jelly: 1
+            micro-converter: 5
+            royal-jelly: 1
           requirements:
             COLLECT_BLUE_POLLEN:
               VALUE: 6000000
@@ -593,8 +593,8 @@ bear:
           honeyReward: 2500000
           itemReward:
             ticket: 5
-            blue_extract: 1
-            royal_jelly: 1
+            blue-extract: 1
+            royal-jelly: 1
           requirements:
             COLLECT_BLUE_POLLEN:
               VALUE: 6000000
@@ -610,8 +610,8 @@ bear:
           itemReward:
             ticket: 5
             treat: 100
-            red_extract: 1
-            royal_jelly: 2
+            red-extract: 1
+            royal-jelly: 2
           requirements:
             COLLECT_RED_POLLEN:
               VALUE: 10000000
@@ -627,8 +627,8 @@ bear:
           itemReward:
             ticket: 5
             treat: 200
-            field_dice: 5
-            royal_jelly: 2
+            field-dice: 5
+            royal-jelly: 2
           requirements:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               mountain: 15000000
@@ -641,8 +641,8 @@ bear:
           itemReward:
             ticket: 5
             treat: 300
-            micro_converter: 5
-            royal_jelly: 2
+            micro-converter: 5
+            royal-jelly: 2
           requirements:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               blueflower: 6000000
@@ -657,7 +657,7 @@ bear:
             ticket: 5
             treat: 400
             glitter: 1
-            royal_jelly: 2
+            royal-jelly: 2
           requirements:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               pumpkin: 10000000
@@ -672,7 +672,7 @@ bear:
             ticket: 5
             treat: 500
             stinger: 15
-            royal_jelly: 2
+            royal-jelly: 2
           requirements:
             COLLECT_RED_POLLEN:
               VALUE: 15000000
@@ -691,7 +691,7 @@ bear:
           itemReward:
             ticket: 5
             treat: 1000
-            star_jelly: 1
+            star-jelly: 1
           requirements:
             COLLECT_WHITE_POLLEN:
               VALUE: 20000000

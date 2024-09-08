@@ -1,5 +1,19 @@
 shop:
   list:
+    - name: "ticket-shop"
+      class: "dev.matswuuu.beeswarm.shop.large.LargeShop"
+      items:
+        - itemName: "gold-egg"
+          limit: -1
+          itemPrice:
+            ticket: 100
+        - itemName: "star-treat"
+          limit: -1
+          itemPrice:
+            ticket: 1000
+        - itemName: "certain-egg-photon"
+          itemPrice:
+            ticket: 500
     - name: "noob-shop"
       class: "dev.matswuuu.beeswarm.shop.large.LargeShop"
       items:
@@ -178,8 +192,8 @@ shop:
             treat: 9999
             oil: 50
             enzyme: 25
-            gold_egg: 1
-    - name: "gummy-shop"
+            gold-egg: 1
+    - name: "sprinkler-shop"
       class: "dev.matswuuu.beeswarm.shop.large.LargeShop"
       items:
         # sprinklers

@@ -3,7 +3,7 @@ beeswarm:
     display-name: "%a\n§7%d §rуровень"
     miss: "§7Промах"
     enemy:
-      defeated: "\uE310 §aВы получили §6§l[награду] §aза убийситво моба!"
+      defeated: "\uE310 §aВы получили §6§l[награду] §aза убийство моба!"
       regularant:
         localizedname: "Обычный муравей"
       fireant:
@@ -14,6 +14,8 @@ beeswarm:
         localizedname: "Летучий муравей"
       giantant:
         localizedname: "Огромный муравей"
+      rhino_beetle:
+        localizedname: "Жук-носорог"
       rhinobeetle:
         localizedname: "Жук-носорог"
       ladybug:

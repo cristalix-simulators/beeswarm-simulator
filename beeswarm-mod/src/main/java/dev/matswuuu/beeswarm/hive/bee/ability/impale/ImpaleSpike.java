@@ -1,6 +1,8 @@
 package dev.matswuuu.beeswarm.hive.bee.ability.impale;
 
 import dev.matswuuu.beeswarm.entity.AbstractArmorStandEntity;
+import dev.matswuuu.beeswarm.entity.Ticking;
+import dev.matswuuu.beeswarm.event.entity.EntityDieEvent;
 import lombok.AccessLevel;
 import lombok.Builder;
 import lombok.Getter;
@@ -10,7 +12,7 @@ import lombok.experimental.SuperBuilder;
 @SuperBuilder
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public final class ImpaleSpike extends AbstractArmorStandEntity<ImpaleSpike> {
+public class ImpaleSpike extends AbstractArmorStandEntity<ImpaleSpike> implements Ticking {
 
     @Builder.Default
     long timeCreated = System.currentTimeMillis();
@@ -18,7 +20,13 @@ public final class ImpaleSpike extends AbstractArmorStandEntity<ImpaleSpike> {
     @Override
     public void create() {
         super.create();
-        setScale(1, 5, 1);
+        setScale(1, 3, 1);
+    }
+
+    @Override
+    public void tick() {
+        if (timeCreated < System.currentTimeMillis() - 2_000)
+            new EntityDieEvent<>(this).call();
     }
 
 }

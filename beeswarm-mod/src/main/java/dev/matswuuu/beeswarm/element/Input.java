@@ -3,7 +3,6 @@ package dev.matswuuu.beeswarm.element;
 import com.google.gson.JsonObject;
 import dev.matswuuu.beeswarm.event.element.InputTextValidateEvent;
 import dev.xdark.clientapi.opengl.GlStateManager;
-import dev.xdark.clientapi.render.FontRenderer;
 import lombok.*;
 import lombok.experimental.Accessors;
 import lombok.experimental.FieldDefaults;
@@ -22,10 +21,6 @@ import ru.cristalix.enginex.util.math.V3;
 
 import java.time.Instant;
 import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Set;
-import java.util.function.BiConsumer;
-import java.util.function.Function;
 
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class Input extends AbstractCarvedRectangle<Input> {
@@ -73,6 +68,7 @@ public class Input extends AbstractCarvedRectangle<Input> {
             if (code == Keyboard.KEY_BACK) {
                 deleteCharacter();
             } else if (code == Keyboard.KEY_RETURN) {
+//                Enginex.getInteractionManager().setFocusedElement(null);
                 Enginex.getHoverController().setFocusedElement(null);
             } else if (code == Keyboard.KEY_C && Keyboard.isKeyDown(Keyboard.KEY_LCONTROL)) {
                 val copyText = getSelectedText();

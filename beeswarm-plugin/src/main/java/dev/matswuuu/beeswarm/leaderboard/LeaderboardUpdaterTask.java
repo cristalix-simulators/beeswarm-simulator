@@ -1,24 +1,20 @@
 package dev.matswuuu.beeswarm.leaderboard;
 
-import com.mongodb.client.model.Sorts;
-import com.mongodb.reactivestreams.client.MongoCollection;
 import dev.matswuuu.beeswarm.leaderboard.data.Leaderboard;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.beeswarm.user.mongo.UserReactiveRepository;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.library.scheduler.Scheduler;
-import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import lombok.experimental.NonFinal;
 import lombok.extern.slf4j.Slf4j;
-import org.bson.BsonDocument;
 import org.bson.Document;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.mongodb.core.ReactiveMongoTemplate;
+import org.springframework.data.mongodb.core.query.Criteria;
+import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.stereotype.Component;
-import reactor.core.publisher.Flux;
 import ru.cristalix.core.permissions.IPermissionService;
 
 import java.util.Set;
@@ -32,8 +28,10 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class LeaderboardUpdaterTask implements Runnable {
 
-    UserReactiveRepository userReactiveRepository;
+    ReactiveMongoTemplate reactiveMongoTemplate;
     Set<Leaderboard> leaderboards;
+    String collectionName = User.class.getAnnotation(
+            org.springframework.data.mongodb.core.mapping.Document.class).value();
 
     @Override
     public void run() {
@@ -43,7 +41,13 @@ public class LeaderboardUpdaterTask implements Runnable {
             var keys = leaderboard.getKeys();
             board.clearContent();
 
-            userReactiveRepository.findAndSortByMapKey(leaderboard.getSortKey(), -1)
+            var mapKey = "leaderboardData." + leaderboard.getSortKey().name();
+            var query = new Query()
+                    .addCriteria(Criteria.where(mapKey).exists(true))
+                    .with(Sort.by(Sort.Direction.DESC, mapKey))
+                    .limit(500);
+
+            reactiveMongoTemplate.find(query, Document.class, collectionName)
                     .collectList()
                     .subscribe(documents -> {
                         var ids = documents.stream().map(d -> d.get("_id", UUID.class)).toList();
@@ -58,7 +62,8 @@ public class LeaderboardUpdaterTask implements Runnable {
                                 for (int i = 0; i < keys.length; i++) {
                                     var key = keys[i];
                                     args[i] = key.equals("player") ?
-                                            context.toDisplayName() : Utils.formatNumber(document.getDouble(key));
+                                            context.toDisplayName() :
+                                            Utils.formatNumber(document.get("leaderboardData", Document.class).getLong(key));
                                 }
 
                                 board.addContent(args);

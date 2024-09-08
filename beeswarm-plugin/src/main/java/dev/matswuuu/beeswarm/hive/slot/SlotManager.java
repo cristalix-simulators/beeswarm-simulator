@@ -13,8 +13,6 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.Location;
 import org.bukkit.Material;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -52,6 +50,8 @@ public class SlotManager {
         var bee = user.getBees().get(index);
         var location = hiveBlocks.get(index);
         var name = bee == null ? "empty" : bee.getBeeType().getName();
+        var nbt = bee != null && bee.isGifted() ?
+                name + "-gifted-hive-slot" : name + "-hive-slot";
 
         ModTransferManager.get().send(ModTransferChannel.HIVE_SLOT_CREATE, user,
                 "start",
@@ -59,7 +59,7 @@ public class SlotManager {
                 location.getY(),
                 location.getZ(),
                 location.getYaw(),
-                Utils.getTexturedItemStack(name + "_slot")
+                Utils.getTexturedItemStack(nbt)
         );
     }
 
@@ -77,19 +77,15 @@ public class SlotManager {
         var x = location.getX();
         var y = location.getY();
         var z = location.getZ();
-        var index = hiveBlocks.stream()
+        hiveBlocks.stream()
                 .filter(l -> l.getWorld().equals(world) &&
                         l.getBlockX() == x &&
                         l.getBlockY() == y &&
                         l.getBlockZ() == z)
                 .findFirst()
                 .map(hiveBlocks::indexOf)
-                .orElse(null);
+                .ifPresent(index -> slotScreenManager.openSlot(UserUtil.getUser(event.getPlayer()), index));
 
-        if (index == null) return;
-
-        var player = event.getPlayer();
-        slotScreenManager.openSlot(UserUtil.getUser(player), index);
     }
 
 }

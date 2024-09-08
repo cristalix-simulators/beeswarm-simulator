@@ -16,8 +16,7 @@ public class BlenderItemReader implements ByteBufReader<BlenderItem> {
     public BlenderItem read(ByteBufReadContext context, AdvancedByteBuf source) {
         return new BlenderItem(
                 source.readString(),
-                source.readStringList(),
-                source.readMap(String.class, int.class)
+                source.readMap(String.class, long.class)
         );
     }
 

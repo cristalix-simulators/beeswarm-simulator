@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.screen.slot;
 
+import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
@@ -39,15 +40,15 @@ public class JellyModal extends GuiModal {
                 .setSize(new V3(204, 34))
                 .setOriginAndAlign(Relative.RIGHT);
         val rarityContainer = settingsTexts(
-                "beeswarm.bee.rarity",
-                "beeswarm.bee.slot.screen.jelly.useuntil"
+                I18N.BEESWARM_BEE_HIVE_RARITY,
+                I18N.BEESWARM_BEE_SLOT_SCREEN_JELLY_USEUNTIL
         ).addChild(rarityDropDown);
 
         giftednessToggle = new Toggle()
                 .setOriginAndAlign(Relative.RIGHT);
         val giftednessContainer = settingsTexts(
-                "beeswarm.bee.giftedness",
-                "beeswarm.bee.slot.screen.jelly.useuntilgifted"
+                I18N.BEESWARM_BEE_HIVE_GIFTEDNESS,
+                I18N.BEESWARM_BEE_SLOT_SCREEN_JELLY_USEUNTILGIFTED
         ).addChild(giftednessToggle);
 
         val layout = new VerticalLayout(48)
@@ -80,7 +81,7 @@ public class JellyModal extends GuiModal {
          val nameText = new Text(name)
                  .setOriginAndAlign(Relative.TOP_LEFT);
          val descriptionText = new Text(description)
-                 .setLineHeight(16)
+                 .setLineHeight(24)
                  .setAutoSkip(310)
                  .setPos(new V3(0, 14))
                  .setColor(Palette.GREY_LIGHT)
@@ -138,7 +139,7 @@ public class JellyModal extends GuiModal {
         if (state) {
             giftednessToggle.setActive(false)
                     .setStatus(Toggle.Status.MIDDLE)
-                    .setTooltip("beeswarm.bee.slot.screen.jelly.certainly-gifted");
+                    .setTooltip(I18N.BEESWARM_BEE_SLOT_SCREEN_JELLY_CERTAINLY_GIFTED);
         } else {
             giftednessToggle.setActive(true)
                     .setStatus(Toggle.Status.OFF);

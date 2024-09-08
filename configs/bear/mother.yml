@@ -154,7 +154,7 @@ bear:
             treat: 50
             ticket: 6
             royal-jelly: 1
-            star_jelly: 1
+            star-jelly: 1
           requirements:
             RAISE_BEE_LEVEL:
               '7': 7
@@ -226,7 +226,7 @@ bear:
             treat: 2500
             ticket: 10
             royal-jelly: 5
-            star_treat: 1
+            star-treat: 1
           requirements:
             RAISE_BEE_LEVEL:
               '8': 15

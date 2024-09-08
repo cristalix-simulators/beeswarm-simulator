@@ -13,16 +13,17 @@ import org.bukkit.GameMode;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.craftbukkit.v1_12_R1.entity.CraftEntity;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
-import org.bukkit.event.Listener;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.entity.EntityDamageByBlockEvent;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.FoodLevelChangeEvent;
+import org.bukkit.event.hanging.HangingBreakByEntityEvent;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.player.*;
+import org.bukkit.potion.PotionEffect;
+import org.bukkit.potion.PotionEffectType;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -50,11 +51,24 @@ public class PlayerEventListener {
         var attribute = player.getAttribute(Attribute.GENERIC_MAX_HEALTH);
         attribute.setBaseValue(100);
         player.setHealth(100);
+
+        player.addPotionEffect(new PotionEffect(
+                PotionEffectType.REGENERATION,
+                Integer.MAX_VALUE,
+                0,
+                false,
+                false
+        ));
     }
 
     @GenericEventHandler
     public void onFoodLevelChange(FoodLevelChangeEvent event) {
         event.setFoodLevel(20);
+    }
+
+    @GenericEventHandler
+    public void onHangingBreakByEntity(HangingBreakByEntityEvent event) {
+        event.setCancelled(true);
     }
 
     @GenericEventHandler
@@ -100,50 +114,65 @@ public class PlayerEventListener {
     }
 
     @SuppressWarnings("deprecation")
-    @GenericEventHandler(priority = EventPriority.LOWEST)
+    @GenericEventHandler
     public void onPlayerDamageByEntity(EntityDamageByEntityEvent event) {
-        var damager = event.getDamager();
         if (!(event.getEntity() instanceof Player)) {
-            event.setCancelled(damager instanceof Player);
+            event.setCancelled(true);
             return;
         }
 
-        var nmsDamager = ((CraftEntity) damager).getHandle();
+        var nmsDamager = ((CraftEntity) event.getDamager()).getHandle();
         if (nmsDamager instanceof EntityMonster monster) {
             var originalDamage = monster.getAttributeInstance(GenericAttributes.ATTACK_DAMAGE).getValue();
             var modifiers = event.modifiers;
             modifiers.put(EntityDamageEvent.DamageModifier.BASE, originalDamage);
             modifiers.put(EntityDamageEvent.DamageModifier.ARMOR, 0D);
         }
+
+        if (teleportIfVoid(event)) return;
+        if (cancelIfDisabled(event)) return;
+        respawnIfDead(event);
     }
+
 
     @GenericEventHandler
     public void onPlayerDamage(EntityDamageEvent event) {
-        if (!(event.getEntity() instanceof Player player)) return;
+        if (teleportIfVoid(event)) return;
+        if (cancelIfDisabled(event)) return;
+        respawnIfDead(event);
+    }
 
-        var cause = event.getCause();
-        if (cause == EntityDamageEvent.DamageCause.VOID) {
+    private boolean teleportIfVoid(EntityDamageEvent event) {
+        var cancelled = event.getCause() == EntityDamageEvent.DamageCause.VOID;
+        if (cancelled && event.getEntity() instanceof Player player) {
             event.setCancelled(true);
             beeSwarmWorldService.teleportToSpawn(player, "start");
-            return;
+            return true;
+        } else {
+            return false;
         }
+    }
 
-        if (!enabledDamageCauses.contains(cause)) {
-            event.setCancelled(true);
-            return;
-        }
+    private boolean cancelIfDisabled(EntityDamageEvent event) {
+        var cancelled = !enabledDamageCauses.contains(event.getCause());
+        event.setCancelled(cancelled);
+        return cancelled;
+    }
+
+    private void respawnIfDead(EntityDamageEvent event) {
+        if (!(event.getEntity() instanceof Player player)) return;
 
         var damage = event.getDamage();
         damage -= damage * UserUtil.getUser(player).getStats().get(Stats.DEFENSE);
-        event.setDamage(damage);
-
-        if (player.getHealth() - event.getFinalDamage() <= 2) {
+        if (player.getHealth() - damage <= 2) {
             event.setCancelled(true);
             UserUtil.getUser(player).setPollen(0);
 
             var maxHealth = player.getAttribute(Attribute.GENERIC_MAX_HEALTH).getValue();
             player.setHealth(maxHealth);
             beeSwarmWorldService.teleportToSpawn(player, "start");
+        } else {
+            event.setDamage(damage);
         }
     }
 

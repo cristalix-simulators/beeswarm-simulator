@@ -6,7 +6,6 @@ import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.util.ItemBuilder;
 import dev.xdark.clientapi.item.Item;
 import lombok.AccessLevel;
-import lombok.Builder;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.val;
@@ -23,29 +22,39 @@ import ru.cristalix.enginex.util.math.V3;
 import java.time.Duration;
 import java.util.List;
 
-@FieldDefaults(level = AccessLevel.PRIVATE)
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class AmuletConfirmationScreen extends GuiScreen {
 
+    Container container;
+
+    @NonFinal
     double animationStep;
 
     public AmuletConfirmationScreen(String oldName, List<String> oldBuffs,
                                     String newName, List<String> newBuffs) {
+        this.container = new Container()
+                .setOriginAndAlign(Relative.CENTER)
+                .setSize(new V3(900, 684));
+        addChild(container);
+
         val keepOldButton = new Button(I18N.BEESWARM_AMULET_KEEPOLD, ButtonColor.RED)
-                .setPos(new V3(0, 60))
+                .setPos(new V3(0, -14))
                 .setOriginAndAlign(Relative.BOTTOM);
-        keepOldButton.registerEvent(MouseLeftReleaseEvent.class, event ->
-                ModTransferManager.get().send(ModTransferChannel.NEW_AMULET_CONFIRM)
-        );
+        keepOldButton.registerEvent(MouseLeftReleaseEvent.class, event -> {
+            ModTransferManager.get().send(ModTransferChannel.NEW_AMULET_DECLINE);
+            close();
+        });
         addAmulet(oldName, oldBuffs)
                 .setOriginAndAlign(Relative.LEFT)
                 .addChild(keepOldButton);
 
-        val equipNewButton = new Button(I18N.BEESWARM_AMULET_EQUIPNEW, ButtonColor.RED)
-                .setPos(new V3(0, 60))
+        val equipNewButton = new Button(I18N.BEESWARM_AMULET_EQUIPNEW, ButtonColor.GREEN)
+                .setPos(new V3(0, -14))
                 .setOriginAndAlign(Relative.BOTTOM);
-        equipNewButton.registerEvent(MouseLeftReleaseEvent.class, event ->
-                ModTransferManager.get().send(ModTransferChannel.NEW_AMULET_DECLINE)
-        );
+        equipNewButton.registerEvent(MouseLeftReleaseEvent.class, event -> {
+            ModTransferManager.get().send(ModTransferChannel.NEW_AMULET_CONFIRM);
+            close();
+        });
         addAmulet(newName, newBuffs)
                 .setOriginAndAlign(Relative.RIGHT)
                 .addChild(equipNewButton);
@@ -54,6 +63,9 @@ public class AmuletConfirmationScreen extends GuiScreen {
         registerEvent(PostTickEvent.class, event -> {
             if (System.currentTimeMillis() >= closeTime) close();
         });
+        registerEvent(PreRenderEvent.class, event ->
+                animationStep = animationStep >= Math.PI * Math.PI * 2 ? 1 : animationStep + 0.05
+        );
     }
 
     public CarvedRectangle addAmulet(String amuletName, List<String> buffs) {
@@ -64,26 +76,25 @@ public class AmuletConfirmationScreen extends GuiScreen {
 
         val itemRender = new ItemRender(item)
                 .setSize(new V3(150, 150))
-                .setOriginAndAlign(new V3(0.5, -1));
-        itemRender.registerEvent(PreRenderEvent.class, event -> {
-            animationStep = animationStep >= Math.pow(Math.PI, 2) ? 1 : animationStep + 0.05;
-            itemRender.setPosY(Math.sin(animationStep / 3) * 0.2 * 116);
-        });
+                .setOriginAndAlign(new V3(0.5, 0));
+        itemRender.registerEvent(PreRenderEvent.class, event ->
+                itemRender.setPosY(Math.sin(animationStep / 3) * 0.2 * 100 + 14)
+        );
 
         val buffsLayout = new VerticalLayout(8)
-                .setPos(new V3(0, 8));
+                .setPos(new V3(14, 178));
         for (var s : buffs) {
             val text = new Text(s).setScale(1.16);
             buffsLayout.addChild(text);
         }
 
         val backgroundElement = new CarvedRectangle()
-                .setSize(new V3(228, 342))
+                .setSize(new V3(400, 342))
                 .setColor(Palette.GREY_DARK.alpha(0.62))
                 .setOriginAndAlign(new V3(0.44, 0.5))
                 .addChild(itemRender, buffsLayout);
 
-        addChild(backgroundElement);
+        container.addChild(backgroundElement);
         return backgroundElement;
     }
 

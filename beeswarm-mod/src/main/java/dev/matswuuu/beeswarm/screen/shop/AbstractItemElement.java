@@ -2,14 +2,12 @@ package dev.matswuuu.beeswarm.screen.shop;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.element.CarvedRectangleBuilder;
-import dev.matswuuu.beeswarm.utils.Utils;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.experimental.SuperBuilder;
 import ru.cristalix.enginex.element.AbstractCarvedRectangle;
 import ru.cristalix.enginex.element.Button;
-import ru.cristalix.enginex.element.Text;
 import ru.cristalix.enginex.renderer.TooltipData;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;

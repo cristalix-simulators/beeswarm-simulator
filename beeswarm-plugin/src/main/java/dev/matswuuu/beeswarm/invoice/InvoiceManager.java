@@ -12,7 +12,6 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
-import org.bukkit.event.Listener;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import ru.cristalix.core.invoice.IInvoiceService;
@@ -66,6 +65,8 @@ public class InvoiceManager {
         // todo: remove
         I18n.sendTranslatableMessage(user, "beeswarm.success");
         new UserDonateEvent(user, element, amount).callEvent();
+
+        user.getPlayer().sendMessage("На время тестов донат выключен.");
 
 //        todo: uncomment
 //        if (uuid.equals(UUID.fromString("b05e4b16-2b9c-11ee-8a22-a620890c036c"))) {

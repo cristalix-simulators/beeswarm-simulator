@@ -1,5 +1,5 @@
 realm:
   status: "WAITING_FOR_PLAYERS"
-  readableName: "BSS"
+  readableName: "BeeSwarm"
   groupName: "bss"
   maxPlayers: 50

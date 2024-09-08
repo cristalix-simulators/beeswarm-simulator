@@ -1,20 +1,13 @@
 package dev.matswuuu.beeswarm.entity.mob.firefly;
 
-import dev.matswuuu.beeswarm.event.DayTimeChangeEvent;
-import dev.matswuuu.beeswarm.event.user.mob.UserIntersectEntityBBEvent;
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.item.ItemService;
 import dev.matswuuu.beeswarm.user.UserRepository;
-import dev.matswuuu.beeswarm.utils.Utils;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import lombok.extern.slf4j.Slf4j;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.Listener;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Component;
 
 import java.util.*;
 

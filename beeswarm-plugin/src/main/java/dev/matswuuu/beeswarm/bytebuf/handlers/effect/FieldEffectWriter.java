@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.bytebuf.handlers.effect;
 
 import dev.matswuuu.beeswarm.effect.container.FieldEffectContainer;
-import dev.matswuuu.beeswarm.effect.container.StackableEffectContainer;
 import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.context.ByteBufWriteContext;

@@ -144,11 +144,11 @@ beeswarm:
     smooth-dice:
       localized-name: "Гладкие кости"
       inventory-localized-name: "§lГЛАДКИЕ КОСТИ"
-      description: "§7Таинственный предмет, способный увеличить добываемую пыльцу на случайных полях"
+      description: "§7Таинственный предмет, способный вдвойне увеличить добываемую пыльцу на двух случайных полях"
     loaded-dice:
       localized-name: "Нечестные кости"
       inventory-localized-name: "§lНЕЧЕСТНЫЕ КОСТИ"
-      description: "§7Таинственный предмет, способный увеличить добываемую пыльцу на случайных полях"
+      description: "§7Таинственный предмет, способный втройне увеличить добываемую пыльцу на трёх случайных полях"
     glitter:
       localized-name: "Блестящий порошок"
       inventory-localized-name: "§lБЛЕСТЯЩИЙ ПОРОШОК"
@@ -180,7 +180,7 @@ beeswarm:
     night-bell:
       localized-name: "Ночной колокол"
       inventory-localized-name: "§lНОЧНОЙ КОЛОКОЛ"
-      description: "§7Магический предмет, мнгновенное призывающий ночь"
+      description: "§7Магический предмет, мнгновенно призывающий ночь"
     magic-bean:
       localized-name: "Магический боб"
       inventory-localized-name: "§lМАГИЧЕСКИЙ БОБ"
@@ -201,8 +201,8 @@ beeswarm:
       localized-name: "Мешок"
       inventory-localized-name: "§lМЕШОК"
     compressor:
-      localized-name: "Куртка с компрессором"
-      inventory-localized-name: "§lКУРТКА С КОМПРЕССОРОМ"
+      localized-name: "Заурядная куртка"
+      inventory-localized-name: "§lЗАУРЯДНАЯ КУРТКА"
     elite-barrel:
       localized-name: "Элитная куртка"
       inventory-localized-name: "§lЭЛИТНАЯ КУРТКА"
@@ -213,11 +213,11 @@ beeswarm:
       localized-name: "Фарфоровый улей"
       inventory-localized-name: "§lФАРФОРОВЫЙ УЛЕЙ"
     red-port-o-hive:
-      localized-name: "Красный прототип улья"
-      inventory-localized-name: "§lКРАСНЫЙ ПРОТОТИП УЛЬЯ"
+      localized-name: "Красный улей"
+      inventory-localized-name: "§lКРАСНЫЙ УЛЕЙ"
     blue-port-o-hive:
-      localized-name: "Синий прототип улья"
-      inventory-localized-name: "§lСИНИЙ ПРОТОТИП УЛЬЯ"
+      localized-name: "Синий улей"
+      inventory-localized-name: "§lСИНИЙ УЛЕЙ"
     belt-pocket:
       localized-name: "Пояс с карманом"
       inventory-localized-name: "§lПОЯС С КАРМАНОМ"
@@ -261,8 +261,8 @@ beeswarm:
       localized-name: "Пузырчатая маска"
       inventory-localized-name: "§lПУЗЫРЧАТАЯ МАСКА"
     demon-mask:
-      localized-name: "Маска демона"
-      inventory-localized-name: "§lМАСКА ДЕМОНА"
+      localized-name: "Шляпа демона"
+      inventory-localized-name: "§lШЛЯПА ДЕМОНА"
     diamond-mask:
       localized-name: "Алмазная маска"
       inventory-localized-name: "§lАЛМАЗНАЯ МАСКА"
@@ -270,20 +270,20 @@ beeswarm:
       localized-name: "Маска из липкой слизи"
       inventory-localized-name: "§lМАСКА ИЗ СЛИЗИ"
     basic-sprinkler:
-      localized-name: "Обычный разбрызгиватель"
-      inventory-localized-name: "§lОБЫЧНЫЙ РАЗБРЫЗГИВАТЕЛЬ"
+      localized-name: "Разбрызгиватель"
+      inventory-localized-name: "§lРАЗБРЫЗГИВАТЕЛЬ"
     silver-sprinkler:
-      localized-name: "Серебряный разбрызгиватель"
-      inventory-localized-name: "§lСЕРЕБРЯНЫЙ РАЗБРЫЗГИВАТЕЛЬ"
+      localized-name: "Разбрызгиватель"
+      inventory-localized-name: "§lРАЗБРЫЗГИВАТЕЛЬ"
     golden-sprinkler:
-      localized-name: "Золотой разбрызгиватель"
-      inventory-localized-name: "§lЗОЛОТОЙ РАЗБРЫЗГИВАТЕЛЬ"
+      localized-name: "Разбрызгиватель"
+      inventory-localized-name: "§lРАЗБРЫЗГИВАТЕЛЬ"
     diamond-sprinkler:
-      localized-name: "Алмазный разбрызгиватель"
-      inventory-localized-name: "§lАЛМАЗНЫЙ РАЗБРЫЗГИВАТЕЛЬ"
+      localized-name: "Разбрызгиватель"
+      inventory-localized-name: "§lРАЗБРЫЗГИВАТЕЛЬ"
     emerald-sprinkler:
-      localized-name: "Изумрудный разбрызгиватель"
-      inventory-localized-name: "§lИЗУМРУДНЫЙ РАЗБРЫЗГИВАТЕЛЬ"
+      localized-name: "Разбрызгиватель"
+      inventory-localized-name: "§lРАЗБРЫЗГИВАТЕЛЬ"
     scooper:
       localized-name: "Лопата"
       inventory-localized-name: "§lЛОПАТА"

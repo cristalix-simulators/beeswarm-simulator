@@ -25,7 +25,7 @@ beeswarm:
         template: "Добудьте §2%s§r мeда"
       complete-quest:
         template: "Выполните §2%s§r заданий"
-      discover-beet-ype:
+      discover-bee-type:
         template: "Откройте §2%s§r разных видов пчeл"
       collect-ability:
         template: "Соберите §2%s§r раз способность §2%a"

@@ -19,7 +19,7 @@ public class Firefly extends PublicMob<Firefly> implements Moving {
     }
 
     @Override
-    public void move() {
+    public void tick() {
 
     }
 //

@@ -16,15 +16,16 @@ import dev.matswuuu.beeswarm.world.BeeSwarmWorldService;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerQuitEvent;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.library.scheduler.SchedulerService;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.entity.Player;
-import org.bukkit.event.Listener;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Component;
 
 import java.util.*;
@@ -36,6 +37,8 @@ public class AntChallengeManager {
 
     @Getter
     Map<UUID, PlayerAntChallengeData> active = new HashMap<>();
+    @Lazy
+    SchedulerService schedulerService;
     BeeSwarmWorldService beeSwarmWorldService;
     EnemyMobManager enemyMobManager;
     @Qualifier("antChallengeConfiguration")
@@ -93,11 +96,15 @@ public class AntChallengeManager {
         for (var ant : data.getAnts())
             new EnemyMobDieEvent<>(user, ant).callEvent();
 
+        var lawnmower = data.getLawnmower();
+        lawnmower.getEntity().die();
+        ModTransferManager.get().send(ModTransferChannel.REMOVE_ENTITY, user, lawnmower.getUuid());
+
         ModTransferManager.get().send(ModTransferChannel.ANT_CHALLENGE_END, user);
 
         var score = data.getScore();
         var amulet = configuration.getRewards().floorEntry(score).getValue();
-        amuletManager.createAmulet(user, amulet);
+        schedulerService.runTaskLater(() -> amuletManager.createAmulet(user, amulet), 40);
     }
 
     private void startNewRound(User user) {

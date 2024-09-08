@@ -1,27 +1,22 @@
 package dev.matswuuu.beeswarm.screen.shop.small;
 
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.element.Input;
 import dev.matswuuu.beeswarm.element.shop.ItemElement;
-import dev.matswuuu.beeswarm.event.element.InputTextValidateEvent;
 import dev.matswuuu.beeswarm.event.screen.shop.BuyItemEvent;
 import dev.matswuuu.beeswarm.screen.shop.AbstractItemElement;
-import dev.matswuuu.beeswarm.utils.ElementUtil;
 import dev.matswuuu.beeswarm.utils.Palette2;
 import dev.matswuuu.beeswarm.utils.Utils;
-import dev.matswuuu.sprukkit.mod.util.CollectionUtils;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 import lombok.experimental.SuperBuilder;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.*;
-import ru.cristalix.enginex.event.element.InputTextUpdateEvent;
 import ru.cristalix.enginex.event.element.SwitcherUpdateEvent;
 import ru.cristalix.enginex.event.input.MouseLeftReleaseEvent;
 import ru.cristalix.enginex.util.ButtonColor;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Color;
-import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 import ru.cristalix.i18n.I18n;
 
@@ -30,18 +25,15 @@ import java.util.stream.Collectors;
 
 @SuperBuilder
 @Getter
-@FieldDefaults(level = AccessLevel.PRIVATE)
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class SmallShopItemElement extends AbstractItemElement {
 
-    final List<Long> amounts;
-    final long basicAmount;
+    List<Long> amounts;
+    long basicAmount;
 
-    @Setter
-    boolean limitReached;
-    boolean canPurchase;
-    boolean canEquip;
-
+    @NonFinal
     long total;
+    @NonFinal
     long selected;
 
     public SmallShopItemElement(SmallShopItemElementBuilder<?, ?> builder) {
@@ -97,15 +89,14 @@ public class SmallShopItemElement extends AbstractItemElement {
         val button = new Button(ButtonColor.GREEN)
                 .setId("equip-buy-button")
                 .setPos(new V3(0, -14))
-                .setOriginAndAlign(Relative.BOTTOM)
-                .setActive(canEquip || canPurchase);
+                .setOriginAndAlign(Relative.BOTTOM);
         button.registerEvent(MouseLeftReleaseEvent.class, event -> {
             new BuyItemEvent(name, selected).call();
             Enginex.getCurrentScreen().close();
         });
 
         setSizeX(nameCarved.getSize().getX());
-        setSizeY(itemContainerPosY + (itemContainer.isEnabled() ? itemContainer.getSize().getY() + 14: 0) + 14 + button.getSize().getY() + 14);
+        setSizeY(itemContainerPosY + (itemContainer.isEnabled() ? itemContainer.getSize().getY() + 28 : 0) + 14 + button.getSize().getY() + 14);
         setColor(new Color("#846F679E").alpha(0.62));
         setOutlineColor(Palette2.BROWN_DARK.alpha(0.62));
         setOriginAndAlign(new V3(0.44, 0.7));
@@ -117,9 +108,10 @@ public class SmallShopItemElement extends AbstractItemElement {
         super.updateButton();
 
         val button = getElementById("equip-buy-button", Button.class);
+        button.setSize(new V3(250, 38 + button.getText().getLines().length * 12 - 12));
+
         if (honeyPrice > 0)
-            button.setSize(new V3(220, 38))
-                    .setText(I18n.of(I18N.BEESWARM_SHOP_BUTTON_BUY_FOR, Utils.formatNumber(honeyPrice * selected)));
+            button.setText(I18n.of(I18N.BEESWARM_SHOP_BUTTON_BUY_FOR, Utils.formatNumber(honeyPrice * selected)));
         if (!itemPrice.isEmpty()) {
             val itemLayout = getElementById("item-layout", HorizontalLayout.class);
             for (val e : itemLayout.getChilds()) {

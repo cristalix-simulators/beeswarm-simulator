@@ -2,7 +2,6 @@ package dev.matswuuu.beeswarm.entity.mob.enemy.area.event.rogueviciousbee.spike;
 
 import dev.matswuuu.beeswarm.entity.WorldEntity;
 import dev.matswuuu.beeswarm.entity.token.AbstractToken;
-import dev.matswuuu.beeswarm.entity.token.EntityPublicToken;
 import dev.matswuuu.beeswarm.entity.token.Public;
 import lombok.AccessLevel;
 import lombok.Getter;

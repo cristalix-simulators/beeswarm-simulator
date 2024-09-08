@@ -31,8 +31,9 @@ public class SlotScreenManager {
         var bee = bees.get(index);
 
         if (bee == null) {
-            var texture = Utils.getTexturedItemStack("honeycomb");
-            ModTransferManager.get().send(ModTransferChannel.HIVE_SLOT_EMPTY_SCREEN_OPEN, user, index, texture);
+            var texture = Utils.getTexturedItemStack("basic-hive-slot");
+            ModTransferManager.get().send(
+                    ModTransferChannel.HIVE_SLOT_EMPTY_SCREEN_OPEN, user, index, texture);
         } else {
             var beeType = bee.getBeeType();
             var gifted = bee.isGifted();
@@ -66,9 +67,7 @@ public class SlotScreenManager {
         if (item == null) return;
 
         new PlayerStartNextGuideStageEvent(user.getPlayer(), 1).callEvent();
-
-        var amount = data.readLong();
-        new UserUseSlotItemEvent<>(user, item, -amount, index, data).callEvent();
+        new UserUseSlotItemEvent<>(user, item, -data.readLong(), index, data).callEvent();
     }
 
 }

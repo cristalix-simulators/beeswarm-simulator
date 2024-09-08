@@ -2,7 +2,6 @@ package dev.matswuuu.beeswarm.resourcepack;
 
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerInitializeEvent;
-import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerQuitEvent;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
@@ -15,6 +14,7 @@ import org.apache.commons.io.FileUtils;
 import org.bukkit.entity.Player;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
+import ru.cristalix.core.resourcepack.ResourcePackService;
 
 import java.io.File;
 import java.io.FileInputStream;

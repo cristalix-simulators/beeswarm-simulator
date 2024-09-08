@@ -69,6 +69,7 @@ public class WorldScreen extends BindGuiScreen {
         scroll.addChild(new WorldElement(unlocked, name, localizedName, description));
     }
 
+    @Override
     public void open() {
         if (Animation.hasAnimation(backgroundElement, "open-close")) return;
 

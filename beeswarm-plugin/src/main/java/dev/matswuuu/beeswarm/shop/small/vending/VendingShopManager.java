@@ -1,16 +1,12 @@
 package dev.matswuuu.beeswarm.shop.small.vending;
 
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.user.shop.UserPreOpenShopEvent;
 import dev.matswuuu.beeswarm.event.user.shop.small.UserRequestSmallShopLoadEvent;
 import dev.matswuuu.beeswarm.shop.ShopManager;
-import dev.matswuuu.beeswarm.shop.ShopService;
-import dev.matswuuu.beeswarm.utils.ObjectUtils;
 import dev.matswuuu.beeswarm.utils.UserUtil;
 import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
-import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -48,15 +44,6 @@ public class VendingShopManager implements ShopManager<VendingShop<?>>, Listener
                 )
                 .build();
         structureManager.addStructure(structure);
-    }
-
-    @GenericEventHandler(priority = EventPriority.HIGHEST)
-    public void onUserRequestSmallShopLoad(UserRequestSmallShopLoadEvent<VendingShop<?>> event) {
-        if (event.isDataSet()) return;
-
-        var itemData = event.getShop().getItemData();
-        event.setHoneyPrice(itemData.getHoneyPrice())
-                .setItemPrice(itemData.getItemPrice());
     }
 
 }

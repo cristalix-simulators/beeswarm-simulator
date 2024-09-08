@@ -12,9 +12,7 @@ public class CraftingItemWriter implements ByteBufWriter<CraftingItem> {
     @Override
     public void write(ByteBufWriteContext context, CraftingItem source,
                       AdvancedByteBuf byteBuf) {
-        byteBuf.writeString(source.name())
-                .writeStringCollection(source.characteristics())
-                .writeMap(source.price());
+        byteBuf.writeString(source.itemName()).writeMap(source.price());
     }
 
 }

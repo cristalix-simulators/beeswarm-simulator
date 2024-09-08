@@ -30,8 +30,14 @@ public class WorldTextManager {
             var v3 = point.getV3();
             var tag = point.getTag().split(" ");
 
-            var location = new Location(e.getValue().getWorld(), v3.getX(), v3.getY(), v3.getZ(),
-                    Float.parseFloat(tag[1]), Float.parseFloat(tag[2])).toCenterLocation();
+            var location = new Location(
+                    e.getValue().getWorld(),
+                    v3.getX() + Double.parseDouble(tag[1]),
+                    v3.getY() + Double.parseDouble(tag[2]),
+                    v3.getZ() + Double.parseDouble(tag[3]),
+                    Float.parseFloat(tag[4]),
+                    Float.parseFloat(tag[5])
+            );
             var worldText = WorldText.builder()
                     .text(I18N.WORLD_TEXT_PATTERN.formatted(tag[0]))
                     .location(location)

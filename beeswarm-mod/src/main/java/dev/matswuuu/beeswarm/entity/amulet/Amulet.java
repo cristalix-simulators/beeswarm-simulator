@@ -6,10 +6,4 @@ import lombok.experimental.SuperBuilder;
 @SuperBuilder
 public class Amulet extends AbstractArmorStandEntity<Amulet> {
 
-    @Override
-    public void create() {
-        super.create();
-        setScale(0.3);
-    }
-
 }

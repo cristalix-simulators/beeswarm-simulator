@@ -1,4 +1,15 @@
 beeswarm:
   util:
     yes-lower-case: "да"
+    yes-first-capital-letter: "да"
     no-lower-case: "нет"
+    no-first-capital-letter: "нет"
+    time:
+      year: "%dг"
+      month: "%dмес"
+      week: "%dнед"
+      day: "%dд"
+      hour: "%dч"
+      minute: "%dмин"
+      second: "%dсек"
+      time-left: "%s%a %a %a %a %a %a %a"

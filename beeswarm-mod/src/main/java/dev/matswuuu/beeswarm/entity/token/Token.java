@@ -57,7 +57,7 @@ public class Token extends AbstractEntity<Token, EntityItem> implements Moving, 
     }
 
     @Override
-    public void move() {
+    public void tick() {
         if (alive) {
             val current = System.currentTimeMillis();
             if (timeCreated < current - 5 * 1_000L)

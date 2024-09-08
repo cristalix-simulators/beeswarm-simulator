@@ -1,5 +1,7 @@
 beeswarm:
   command:
+    cooldown: "§cПерезарядка..."
+    notenoughbees: "§cНедостаточно пчел."
     create-ability-token:
       description: "Создает токен пчелы на месте игрока."
     create-bee:

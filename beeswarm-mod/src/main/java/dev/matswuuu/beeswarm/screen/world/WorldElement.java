@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.screen.world;
 
+import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.utils.CommandUtils;
 import lombok.val;
 import ru.cristalix.enginex.Enginex;
@@ -15,12 +16,16 @@ import ru.cristalix.enginex.util.math.V3;
 
 public class WorldElement extends Container {
 
-    public WorldElement(boolean locked, String name, String locationName, String locationDescription) {
-        val imageText = new Text(locked ? "\uE346" : "beeswarm.world.screen.teleport")
+    public WorldElement(boolean locked, String name, String locationName,
+                        String locationDescription) {
+        val imageText = new Text(locked ? "\uE346" : I18N.BEESWARM_WORLD_SCREEN_TELEPORT)
                 .setScale(1.32)
                 .setOriginAndAlign(Relative.CENTER)
                 .setEnabled(locked);
-        val image = new Image("world_test.png")
+        val image = new Image(name + "-world-preview")
+                .setCarveSize(4)
+                .setOutline(2)
+                .setOutlineColor(Palette.GREY_MIDDLE.alpha(0.62))
                 .setSize(new V3(278, 144))
                 .addChild(imageText)
                 .setInteractive(false);

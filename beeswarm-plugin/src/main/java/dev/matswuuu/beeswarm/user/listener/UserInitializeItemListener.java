@@ -9,7 +9,6 @@ import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerInitializeEvent;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import org.apache.commons.lang3.ArrayUtils;
-import org.bukkit.event.Listener;
 import org.springframework.stereotype.Component;
 
 @Component

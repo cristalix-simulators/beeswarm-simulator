@@ -1,20 +1,17 @@
 package dev.matswuuu.beeswarm.shop;
 
-import com.google.common.base.Predicates;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.user.item.shopitem.UserEquipShopItemEvent;
 import dev.matswuuu.beeswarm.event.user.shop.UserBuyShopItemEvent;
 import dev.matswuuu.beeswarm.item.ItemService;
 import dev.matswuuu.beeswarm.item.shopitem.AbstractShopItem;
-import dev.matswuuu.beeswarm.shop.large.LargeShop;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.sprukkit.library.command.annotations.validation.Sender;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.modtransfer.annotations.MessageHandler;
-import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.AdvancedByteBuf;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -71,31 +68,32 @@ public class ShopService {
         return true;
     }
 
-    public boolean validateEnoughHoney(User user, AbstractShopItemData itemData) {
-        var honeyPrice = itemData.getHoneyPrice();
-        if (user.getHoney() < honeyPrice) {
+    public boolean validateEnoughHoney(User user, AbstractShopItemData itemData,
+                                       long amount) {
+        if (user.getHoney() < itemData.getHoneyPrice() * amount) {
             MessageUtil.sendMessage(user, I18N.BEESWARM_SHOP_NOTENOUGHHONEY);
             return false;
+        } else {
+            return true;
         }
-
-        return true;
     }
 
-    public boolean validateEnoughItems(User user, AbstractShopItemData itemData) {
+    public boolean validateEnoughItems(User user, AbstractShopItemData itemData,
+                                       long amount) {
         var userItems = user.getItems();
         var itemPrice = itemData.getItemPrice();
         var isEnoughItems = itemPrice.entrySet().stream()
                 .allMatch(e -> {
                     var name = e.getKey();
                     return userItems.containsKey(name) &&
-                            userItems.get(name).getAmount() >= e.getValue();
+                            userItems.get(name).getAmount() >= e.getValue() * amount;
                 });
-        if (!isEnoughItems) {
+        if (isEnoughItems) {
+            return true;
+        } else {
             MessageUtil.sendMessage(user, I18N.BEESWARM_SINGLESHOP_NOTENOUGHITEMS);
             return false;
         }
-
-        return true;
     }
 
     @GenericEventHandler(priority = EventPriority.MONITOR)
@@ -111,14 +109,15 @@ public class ShopService {
             return;
         }
 
+        var amount = event.getAmount();
         var itemData = event.getShop().getItem(itemName);
         if (!validateLimitNotReached(user, itemData)) return;
-        if (!validateEnoughHoney(user, itemData)) return;
-        if (!validateEnoughItems(user, itemData)) return;
+        if (!validateEnoughHoney(user, itemData, amount)) return;
+        if (!validateEnoughItems(user, itemData, amount)) return;
 
-        var amount = event.getAmount();
         var basicAmount = itemData.getBasicAmount();
-        user.getLimitedItemsPurchased().merge(itemName, amount, Long::sum);
+        if (itemData.getLimit() != -1)
+            user.getLimitedItemsPurchased().merge(itemName, amount, Long::sum);
 
         user.setHoney(user.getHoney() - (double) (itemData.getHoneyPrice() * amount) / basicAmount);
         userRepository.changeItemAmount(user, itemData.getItemPrice(), -1 * amount / basicAmount);

@@ -4,6 +4,7 @@ import dev.matswuuu.beeswarm.hive.bee.Bee;
 import dev.matswuuu.beeswarm.hive.bee.BeeService;
 import dev.matswuuu.beeswarm.hive.bee.BeeType;
 import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.beeswarm.utils.RandomUtil;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -11,7 +12,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Random;
 
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -25,9 +25,7 @@ public class EggManager {
         var types = beeTypes.stream()
                 .filter(t -> t.getRarity().equals(rarity))
                 .toList();
-
-        var random = new Random();
-        return types.get(random.nextInt(types.size()));
+        return RandomUtil.getRandomElement(types);
     }
 
     private BeeType getRandomBeeType(Egg egg) {
@@ -62,7 +60,7 @@ public class EggManager {
         var beeType = getRandomBeeType(rarity);
         var newBee = beeService.createBee(user, beeType, index);
         beeService.increaseBond(newBee, bee.getBond());
-        beeService.giftBee(user, bee, gifted);
+        beeService.giftBee(user, newBee, gifted);
     }
 
 }

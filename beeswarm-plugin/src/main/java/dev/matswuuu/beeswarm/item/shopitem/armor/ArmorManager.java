@@ -6,7 +6,6 @@ import dev.matswuuu.beeswarm.event.user.passiveability.UserRemovePassiveAbilityE
 import dev.matswuuu.beeswarm.item.shopitem.AbstractShopItem;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
-import org.bukkit.event.Listener;
 import org.springframework.stereotype.Service;
 
 @Service

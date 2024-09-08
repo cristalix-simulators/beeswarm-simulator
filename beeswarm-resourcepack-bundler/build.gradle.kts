@@ -12,4 +12,5 @@ repositories {
 dependencies {
     implementation("com.google.code.gson:gson:2.11.0")
     implementation("commons-io:commons-io:2.16.1")
+    implementation("commons-codec:commons-codec:1.17.1")
 }

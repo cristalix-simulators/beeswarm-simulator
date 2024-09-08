@@ -2,12 +2,11 @@ package dev.matswuuu.beeswarm.structure.blender;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.user.structure.UserPressStructureEvent;
-import dev.matswuuu.beeswarm.item.ItemService;
+import dev.matswuuu.beeswarm.item.ItemName;
 import dev.matswuuu.beeswarm.structure.StructureService;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.command.annotations.validation.Sender;
-import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.library.modtransfer.annotations.MessageHandler;
@@ -17,7 +16,6 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import org.bukkit.entity.Player;
-import org.bukkit.event.Listener;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -26,11 +24,8 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class BlenderManager {
 
-    GameWorldService gameWorldService;
     StructureService structureService;
-
     UserRepository userRepository;
-    ItemService itemService;
 
     @NonFinal
     Blender blender;
@@ -38,12 +33,24 @@ public class BlenderManager {
     @PostConstruct
     public void init() {
         this.blender = structureService.getSingleStructure(Blender.class);
+    }
 
-//        AdvancedModTransfer.registerUserChannel("bss:request_blender", this::load);
-//        AdvancedModTransfer.registerUserChannel("bss:urequest_blender", this::update);
-//        AdvancedModTransfer.registerUserChannel("bss:blender_start", this::start);
-//        AdvancedModTransfer.registerUserChannel("bss:blender_end", this::end);
-//        AdvancedModTransfer.registerUserChannel("bss:blender_speed", this::speed);
+    private CraftingItem getCraftingItem(String itemName) {
+        return blender.getItems().stream()
+                .filter(item -> item.itemName().equals(itemName))
+                .findFirst()
+                .orElse(null);
+    }
+
+    private long getTotal(User user, CraftingItem craftingItem) {
+        var userItems = user.getItems();
+        return craftingItem.price().entrySet().stream()
+                .mapToLong(e -> {
+                    var inventoryItem = userItems.get(e.getKey());
+                    return inventoryItem == null ? 0 : inventoryItem.getAmount() / e.getValue();
+                })
+                .min()
+                .orElse(0);
     }
 
     @GenericEventHandler
@@ -51,15 +58,14 @@ public class BlenderManager {
         var user = event.getGamePlayer();
         var blenderItem = user.getBlenderItem();
 
-        if (blenderItem != null) {
-            if (blenderItem.isEnded()) end(user);
-            else {
-                ModTransferManager.get().send(ModTransferChannel.BLENDER_IS_CRAFT_SCREEN_LOADED, user);
-                return;
-            }
+        if (blenderItem == null) {
+            ModTransferManager.get().send(
+                    ModTransferChannel.BLENDER_IS_CHOICE_SCREEN_LOADED, user);
+        } else {
+            if (blenderItem.isEnded()) end(user, blenderItem.getAmount());
+            else ModTransferManager.get().send(
+                    ModTransferChannel.BLENDER_IS_CRAFT_SCREEN_LOADED, user);
         }
-
-        ModTransferManager.get().send(ModTransferChannel.BLENDER_IS_CHOICE_SCREEN_LOADED, user);
     }
 
     @MessageHandler(ModTransferChannel.BLENDER_REQUEST_CHOICE_SCREEN_LOAD)
@@ -70,88 +76,56 @@ public class BlenderManager {
 
     @MessageHandler(ModTransferChannel.BLENDER_REQUEST_CRAFT_SCREEN_LOAD)
     public void onUserRequestCraftScreenLoad(@Sender User user) {
-
+        var blenderItem = user.getBlenderItem();
+        ModTransferManager.get().send(ModTransferChannel.BLENDER_CRAFT_SCREEN_LOAD, user,
+                blenderItem.getTimeStarted(),
+                blenderItem.getItemName(),
+                blenderItem.getAmount()
+        );
     }
 
+    @MessageHandler(ModTransferChannel.BLENDER_CRAFT_START)
+    public void onUserStartCraft(@Sender User user, String itemName, long amount) {
+        var craftingItem = getCraftingItem(itemName);
+        if (getTotal(user, craftingItem) < amount) return;
 
-//
-//    private int getTotal(User user, CraftableItem item) {
-//        var userItems = user.getItems();
-//
-//        var total = 0;
-//        for (var e : item.getCost().entrySet()) {
-//            var i = itemService.getItem(e.getKey());
-//            if (!userItems.containsKey(i)) break;
-//
-//            var amount = userItems.get(i) / e.getValue();
-//            if ((total > amount) || (total == 0)) total = amount;
-//        }
-//
-//        return total;
-//    }
-//
-//    private void update(User user, AdvancedModTransfer data) {
-//        var outData = new AdvancedModTransfer();
-//
-//        var blenderItem = user.getBlenderItem();
-//        if (blenderItem == null) {
-//            for (var item : craftableItems) {
-//                var total = getTotal(user, item);
-//                outData.writeString(item.getName()).writeInt(total);
-//            }
-//            outData.send("bss:update_blender", user);
-//        } else {
-//            outData.writeString(blenderItem.getItemName())
-//                    .writeLong(blenderItem.getTimeCompleted())
-//                    .writeInt(blenderItem.getAmount())
-//                    .send("bss:open_active_blender", user);
-//        }
-//    }
-//
-//    private void start(User user, AdvancedModTransfer data) {
-//        var item = (CraftableItem) itemService.getItem(data.readString());
-//        var amount = data.readInt();
-//        var total = getTotal(user, item);
-//        if (total < amount) return;
-//
-//        for (var e : item.getCost().entrySet())
-//            userRepository.changeItemAmount(user, e.getKey(), -e.getValue() * amount);
-//
-//        user.setBlenderItem(new BlenderItem(item.getName(), amount));
-//    }
-//
-//    private void end(User user, AdvancedModTransfer data) {
-//        var blenderItem = user.getBlenderItem();
-//        if (blenderItem == null) return;
-//
-//        user.setBlenderItem(null);
-//
-//        var amount = blenderItem.getAmount();
-//        var item = (CraftableItem) itemService.getItem(blenderItem.getItemName());
-//        for (var e : item.getCost().entrySet())
-//            userRepository.changeItemAmount(user, e.getKey(), e.getValue() * amount);
-//    }
-//
-//    private void speed(User user, AdvancedModTransfer data) {
-//        var blenderItem = user.getBlenderItem();
-//        if (blenderItem == null) return;
-//
-//        var userItems = user.getItems();
-//        var amount = blenderItem.getAmount();
-//        var ticket = itemService.getItem("ticket");
-//        if (!userItems.containsKey(ticket) || userItems.get(ticket) < amount) {
-//            MessageUtil.sendMessage(user, "beeswarm.instantconverter.notenoughttickets");
-//            return;
-//        }
-//
-//        userRepository.changeItemAmount(user, ticket, -amount);
-//        end(user);
-//    }
-//
-    private void end(User user) {
+        userRepository.changeItemAmount(user, craftingItem.price(), -1 * amount);
+        user.setBlenderItem(new BlenderItem(itemName, amount));
+        ModTransferManager.get().send(ModTransferChannel.BLENDER_IS_CRAFT_SCREEN_LOADED, user);
+    }
+
+    @MessageHandler(ModTransferChannel.BLENDER_SPEED)
+    public void onUserSpeedCraft(@Sender User user) {
+        var amount = user.getBlenderItem().getAmount();
+        var userItems = user.getItems();
+
+        if (userItems.containsKey(ItemName.TICKET) &&
+                userItems.get(ItemName.TICKET).getAmount() >= amount) {
+            var done = user.getBlenderItem().getTimeCompleted() / BlenderItem.TIME_PER_ITEM;
+            end(user, amount);
+            userRepository.changeItemAmount(user, ItemName.TICKET, -(amount - done));
+        }
+    }
+
+    @MessageHandler(ModTransferChannel.BLENDER_END)
+    public void onUserCancelCraft(@Sender User user) {
+        var done = user.getBlenderItem().getTimeCompleted() / BlenderItem.TIME_PER_ITEM;
+        end(user, done);
+    }
+
+    private void end(User user, long done) {
         var blenderItem = user.getBlenderItem();
-        userRepository.changeItemAmount(user, blenderItem.getItemName(), blenderItem.getAmount());
+        var itemName = blenderItem.getItemName();
+        userRepository.changeItemAmount(user, itemName, done);
+
+        var rest = blenderItem.getAmount() - done;
+        if (rest > 0)
+            userRepository.changeItemAmount(user, getCraftingItem(itemName).price(), rest);
+
         user.setBlenderItem(null);
+
+        ModTransferManager.get().send(
+                ModTransferChannel.BLENDER_IS_CHOICE_SCREEN_LOADED, user);
     }
 
 }

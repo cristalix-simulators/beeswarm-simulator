@@ -2,7 +2,6 @@ package dev.matswuuu.beeswarm.hud.hide;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.configuration.ConfigurationManager;
-import dev.matswuuu.beeswarm.hud.bind.OverlayBindElement;
 import dev.matswuuu.beeswarm.hud.bind.bottomright.BottomRightBind;
 import dev.matswuuu.beeswarm.hud.bind.bottomright.BottomRightBindElement;
 import dev.matswuuu.beeswarm.utils.CommandUtils;

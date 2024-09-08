@@ -48,9 +48,15 @@ public class SmallShopManager {
 
     @GenericEventHandler(priority = EventPriority.MONITOR)
     public void onUserRequestSmallShopLoad(UserRequestSmallShopLoadEvent<AbstractSmallShop<?>> event) {
-        var user = event.getGamePlayer();
         var shop = event.getShop();
         var itemData = (SmallShopItemData) shop.getItemData();
+
+        if (!event.isDataSet()) {
+            event.setHoneyPrice(itemData.getHoneyPrice())
+                    .setItemPrice(itemData.getItemPrice());
+        }
+
+        var user = event.getGamePlayer();
         var userItems = user.getItems();
         var userLimitedItems = user.getLimitedItemsPurchased();
 
@@ -76,7 +82,7 @@ public class SmallShopManager {
     public void onRequestUpdateItem(@Sender User user, String shopName) {
         var userItems = user.getItems();
         var userLimitedItems = user.getLimitedItemsPurchased();
-        var itemData = shopService.getShop(shopName, VendingShop.class).getItemData();
+        var itemData = shopService.getShop(shopName, AbstractSmallShop.class).getItemData();
         var itemName = itemData.getItemName();
 
         ModTransferManager.get().send(ModTransferChannel.SHOP_UPDATE_ITEM, user,

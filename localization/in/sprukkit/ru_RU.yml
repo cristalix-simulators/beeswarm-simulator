@@ -2,13 +2,10 @@ sprukkit:
   chat:
     silenced: "§c i §rВы сейчас не можете писать в чат!"
     cooldown: "§c i §rПодождите перед отправкой следующего сообщения."
-
   util:
     successful: "§aУспешно!"
-
   mod:
     reloaded: "§ai §rМод §a§l%s §rперезагружен!"
-
   command:
     error: "§cПроизошла ошибка при выполнении команды. \n%s"
     no-permission: "§cНедостаточно прав для использования команды."
@@ -34,6 +31,5 @@ sprukkit:
         description: "Отладка пакетов."
         enabled: "Отладка включена."
         disabled: "Отладка выключена."
-
   test:
     player: "Игрок"

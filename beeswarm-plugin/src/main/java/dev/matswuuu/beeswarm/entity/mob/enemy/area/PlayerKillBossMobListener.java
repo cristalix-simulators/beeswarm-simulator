@@ -6,7 +6,6 @@ import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHand
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import org.bukkit.event.Listener;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -20,9 +19,9 @@ public class PlayerKillBossMobListener {
     @GenericEventHandler
     public void onUserDefeatEnemyMob(UserDefeatEnemyMobEvent<BossMob> event) {
         var mob = event.getMob();
-        var amulet = mob.getAmulets().get();
-        if (amulet != null)
-            amuletManager.createAmulet(event.getGamePlayer(), amulet.getName());
+        var amulets = mob.getAmulets();
+        if (amulets != null)
+            amuletManager.createAmulet(event.getGamePlayer(), amulets.get().getName());
     }
 
 }

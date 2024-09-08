@@ -32,6 +32,11 @@ public class NameTagManager implements Manager {
             nameTags.clear();
         });
 
+        Enginex.registerEvent(NameTemplateRender.class, event -> event.setCancelled(true));
+    }
+
+    @Override
+    public void initialize() {
         Enginex.getClientApi().syncExecutorService().scheduleAtFixedRate(() -> {
             var oldNameTags = new HashMap<>(nameTags);
             nameTags.clear();
@@ -55,8 +60,6 @@ public class NameTagManager implements Manager {
             for (var e : oldNameTags.entrySet())
                 if (!nameTags.containsKey(e.getKey())) WorldContext.remove(e.getValue());
         }, 0, 500, TimeUnit.MILLISECONDS);
-
-        Enginex.registerEvent(NameTemplateRender.class, event -> event.setCancelled(true));
     }
 
 }

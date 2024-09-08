@@ -16,9 +16,9 @@ public class PassiveAbilityReader implements ByteBufReader<PassiveAbility> {
     public PassiveAbility read(ByteBufReadContext context, AdvancedByteBuf source) {
         return new PassiveAbility(
                 source.readString(),
+                source.readInt(),
                 source.readString(),
-                source.readStringList(),
-                source.readItem()
+                source.readStringList()
         );
     }
     

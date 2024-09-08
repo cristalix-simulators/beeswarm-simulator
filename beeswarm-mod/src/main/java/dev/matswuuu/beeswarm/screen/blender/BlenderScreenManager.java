@@ -2,9 +2,11 @@ package dev.matswuuu.beeswarm.screen.blender;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.item.ItemManager;
+import dev.matswuuu.beeswarm.utils.ElementJsonUtil;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.module.Manager;
+import dev.matswuuu.sprukkit.mod.module.ManagerInjector;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -20,13 +22,14 @@ public class BlenderScreenManager implements Manager {
 
     static {
         Enginex.addComponent("blender-choice-screen", new BlenderChoiceScreen());
+        Enginex.addComponent("blender-selection-screen", new BlenderSelectionScreen());
+        Enginex.addComponent("blender-craft-screen", new BlenderCraftScreen());
     }
 
-    ItemManager itemManager;
-    BlenderChoiceScreen choiceScreen = (BlenderChoiceScreen)
-            Enginex.parseElementFromJson("ui/blender/blender-choice-screen.json");
-    @NonFinal
-    BlenderCraftScreen craftScreen;
+    BlenderChoiceScreen choiceScreen =
+        (BlenderChoiceScreen) Enginex.parseElementFromJson("ui/blender/blender-choice-screen.json");
+    BlenderCraftScreen craftScreen =
+            (BlenderCraftScreen) Enginex.parseElementFromJson("ui/blender/blender-craft-screen.json");
 
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
@@ -48,14 +51,9 @@ public class BlenderScreenManager implements Manager {
         );
     }
 
-    @Override
-    public void initialize() {
-        choiceScreen.initialize();
-    }
-
     private void isChoiceScreenLoaded() {
         if (choiceScreen.isLoaded())
-            choiceScreen.open();
+            choiceScreen.open(0);
         else
             ModTransferManager.get().send(ModTransferChannel.BLENDER_REQUEST_CHOICE_SCREEN_LOAD);
     }
@@ -64,16 +62,19 @@ public class BlenderScreenManager implements Manager {
         if (craftScreen.isLoaded())
             craftScreen.open();
         else
-            ModTransferManager.get().send(ModTransferChannel.BLENDER_REQUEST_CHOICE_SCREEN_LOAD);
+            ModTransferManager.get().send(ModTransferChannel.BLENDER_REQUEST_CRAFT_SCREEN_LOAD);
     }
 
     private void loadChoiceScreen(Collection<BlenderItem> items) {
         choiceScreen.setBlenderItems((List<BlenderItem>) items);
-        choiceScreen.open();
+        choiceScreen.open(0);
     }
 
     private void loadCraftScreen(AdvancedByteBuf data) {
-
+        craftScreen.setTimeStarted(data.readLong())
+                .setItemName(data.readString())
+                .setAmount(data.readLong())
+                .open();
     }
 
 }

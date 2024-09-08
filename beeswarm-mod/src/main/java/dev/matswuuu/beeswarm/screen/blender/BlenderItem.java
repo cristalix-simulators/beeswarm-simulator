@@ -9,7 +9,6 @@ import java.util.Map;
 public class BlenderItem {
 
     String itemName;
-    List<String> characteristics;
-    Map<String, Integer> itemPrice;
+    Map<String, Long> itemPrice;
 
 }

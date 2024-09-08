@@ -4,6 +4,7 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.JsonObject;
 import com.google.gson.stream.JsonReader;
 import lombok.SneakyThrows;
+import org.apache.commons.codec.digest.DigestUtils;
 import org.apache.commons.io.FileUtils;
 
 import java.io.*;
@@ -32,7 +33,32 @@ public class Main {
 
         var gson = new GsonBuilder().setPrettyPrinting().create();
 
+        // lawnmower
+        var lawnmowerDir = new File("resources/model/lawnmower");
+        for (var file : lawnmowerDir.listFiles()) {
+            FileUtils.copyFile(file, new File(out, file.getName()));
+
+            var lawnmowerProperties = new Properties(){{
+                setProperty("type", "item");
+                setProperty("items", "clay_ball");
+                setProperty("texture", "lawnmower_texture");
+                setProperty("model", "lawnmower.json");
+                setProperty("nbt.beeswarm", "lawnmower");
+            }};
+            writeProperties(outPath, "lawnmower", lawnmowerProperties);
+        }
+
         // create hive slots
+        FileUtils.copyFile(new File("resources/model/hiveslot/empty_hive_slot.json"), new File(out, "empty_hive_slot.json"));
+        FileUtils.copyFile(new File("resources/model/hiveslot/empty_hive_slot.png"), new File(out, "empty_hive_slot.png"));
+        var emptyProperties = new Properties(){{
+            setProperty("type", "item");
+            setProperty("items", "clay_ball");
+            setProperty("model", "empty_hive_slot.json");
+            setProperty("nbt.beeswarm", "empty-hive-slot");
+        }};
+        writeProperties(outPath, "empty_hive_slot", emptyProperties);
+
         for (var iconFile : new File("resources/textures/hiveslot").listFiles()) {
             var name = iconFile.getName().replace(".png", "").toLowerCase();
             var bee = name.replace("_icon", "");
@@ -56,7 +82,7 @@ public class Main {
                 setProperty("items", "clay_ball");
                 setProperty("texture", name);
                 setProperty("model", bee + "_hive_slot.json");
-                setProperty("nbt.beeswarm", bee + "_hive_slot");
+                setProperty("nbt.beeswarm", bee + "-hive-slot");
             }};
             writeProperties(outPath, bee + "_hive_slot", basicProperties);
 
@@ -85,7 +111,9 @@ public class Main {
         files.addAll(FileUtils.listFiles(new File("resources/textures/blocks"), new String[]{"png"}, true));
         for (var file : files) {
             var name = file.getName().replace(".png", "").toLowerCase();
-            if (name.contains("layer") || name.contains("hiveslot")) continue;
+            if (name.contains("layer") || name.contains("hive_slot") || name.contains("lawnmower")) continue;
+
+            FileUtils.copyFile(file, new File(out, file.getName()));
 
             var properties = new Properties();
 
@@ -116,11 +144,9 @@ public class Main {
                 if (new File(file.getParent(), file.getName().replace("png", "json")).exists())
                     properties.setProperty("model", name + ".json");
             } else if (filePath.contains("block")) {
-                var blocks = new File("resourcepack/latest/minecraft/textures/blocks");
+                var blocks = new File("beeswarm-resourcepack-bundler/cache/minecraft/textures/blocks");
                 blocks.mkdirs();
-
                 FileUtils.copyFile(file, new File(blocks, file.getName()));
-
                 continue;
             }
 
@@ -129,7 +155,7 @@ public class Main {
             properties.setProperty("texture", name);
             properties.setProperty("nbt.beeswarm", name);
 
-            writeProperties(file.getParent(), name, properties);
+            writeProperties(outPath, name, properties);
         }
 
         // input
@@ -157,6 +183,9 @@ public class Main {
         propertiesFiles.addAll(FileUtils.listFiles(new File("resources/textures/blocks"), new String[]{"properties"}, true));
         for (var file : propertiesFiles)
             file.delete();
+
+        var hash = DigestUtils.sha1Hex(new FileInputStream(zipOut));
+        System.out.println("Hash for resourcepack: " + hash);
     }
 
     @SneakyThrows

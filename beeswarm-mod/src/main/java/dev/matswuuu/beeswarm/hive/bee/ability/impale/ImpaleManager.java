@@ -1,11 +1,8 @@
 package dev.matswuuu.beeswarm.hive.bee.ability.impale;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
-import dev.matswuuu.beeswarm.event.entity.EntityDieEvent;
-import dev.matswuuu.beeswarm.event.entity.EntityMoveEvent;
 import dev.matswuuu.beeswarm.event.entity.EntitySpawnEvent;
 import dev.matswuuu.beeswarm.hive.bee.BeeManager;
-import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import dev.matswuuu.sprukkit.mod.util.ItemBuilder;
@@ -26,17 +23,6 @@ public class ImpaleManager implements Manager {
             .get();
 
     @Override
-    public void registerEvents(EventManager eventManager) {
-        eventManager.registerEventHandler(EntityMoveEvent.class, event -> {
-            val entity = event.getEntity();
-            if (!(entity instanceof ImpaleSpike)) return;
-            val  impaleSpike = (ImpaleSpike) entity;
-            if (impaleSpike.getTimeCreated() < System.currentTimeMillis() - 2_000)
-                new EntityDieEvent<>(impaleSpike).call();
-        });
-    }
-
-    @Override
     public void registerChannels(ModTransferManager modTransferManager) {
         modTransferManager.registerChannel(
                 ModTransferChannel.HIVE_BEE_TOKEN_IMPALE,
@@ -48,7 +34,7 @@ public class ImpaleManager implements Manager {
         for (val mob : beeManager.getTargetMobs()) {
             val spike = ImpaleSpike.builder()
                     .width(2)
-                    .height(5)
+                    .height(3)
                     .location(mob.getLocation())
                     .texture(stinger)
                     .build();

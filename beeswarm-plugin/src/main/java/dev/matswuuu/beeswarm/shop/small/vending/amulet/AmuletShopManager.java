@@ -12,7 +12,6 @@ import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import org.bukkit.event.EventPriority;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -61,8 +60,8 @@ public class AmuletShopManager {
 
         var itemData = event.getShop().getItem();
         if (!shopService.validateLimitNotReached(user, itemData)) return;
-        if (!shopService.validateEnoughHoney(user, itemData)) return;
-        if (!shopService.validateEnoughItems(user, itemData)) return;
+        if (!shopService.validateEnoughHoney(user, itemData, 1)) return;
+        if (!shopService.validateEnoughItems(user, itemData, 1)) return;
 
         amuletManager.createAmulet(user, event.getItemName());
     }

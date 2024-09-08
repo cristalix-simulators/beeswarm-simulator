@@ -6,8 +6,6 @@ import dev.matswuuu.beeswarm.event.user.passiveability.UserRemovePassiveAbilityE
 import dev.matswuuu.beeswarm.utils.ItemUtil;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.Listener;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -18,9 +16,9 @@ public class PlayerEquipPassiveAbilityListener {
         var ability = event.getPassiveAbility();
         ModTransferManager.get().send(ModTransferChannel.PASSIVE_ABILITY_ADD, event.getGamePlayer(),
                 ability.getName(),
+                ability.getTexture().getType().getId(),
                 ability.getLocalizedName(),
-                ItemUtil.getCharacteristics(ability.getBuffs(), true),
-                ability.getTexture()
+                ItemUtil.getCharacteristics(ability.getBuffs(), true)
         );
     }
 

@@ -1,7 +1,5 @@
 package dev.matswuuu.beeswarm.item.special.cloud;
 
-import org.bukkit.event.Listener;
-
 //@Component
 //@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 //@RequiredArgsConstructor(onConstructor_ = @Autowired)

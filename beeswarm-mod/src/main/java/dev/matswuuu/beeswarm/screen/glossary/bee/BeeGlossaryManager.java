@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.screen.glossary.bee;
 
 import dev.matswuuu.beeswarm.hud.bind.OverlayBindElement;
-import dev.matswuuu.beeswarm.hud.bind.bottomright.BottomRightBind;
 import dev.matswuuu.beeswarm.hud.bind.bottomright.BottomRightBindElement;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import lombok.AccessLevel;

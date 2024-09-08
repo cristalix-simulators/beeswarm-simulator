@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.quest.data;
 
+import dev.matswuuu.beeswarm.I18N;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
@@ -48,8 +49,9 @@ public enum QuestRequirement {
         return switch (type) {
             case FIELD, ITEM -> type.getTemplate().formatted(object);
             case MOB -> {
-                object = object.substring(0, object.length() - 2);
-                yield  type.getTemplate().formatted(object);
+                object = object.contains("%") ?
+                        object.substring(0, object.length() - 2) : object;
+                yield type.getTemplate().formatted(object);
             }
             case OTHER -> object;
         };
@@ -60,8 +62,8 @@ public enum QuestRequirement {
     @RequiredArgsConstructor
     private enum Type {
         FIELD("beeswarm.field.%s.localizedname"),
-        ITEM("beeswarm.item.%s.localized-name"),
-        MOB("beeswarm.mob.%s.ladybug.localizedname"),
+        ITEM(I18N.ITEM_LOCALIZED_NAME_PATTERN),
+        MOB("beeswarm.mob.enemy.%s.localizedname"),
         OTHER(null);
 
         String template;

@@ -1,15 +1,23 @@
 package dev.matswuuu.beeswarm.screen.blender;
 
+import com.google.gson.JsonObject;
+import dev.matswuuu.beeswarm.I18N;
+import dev.matswuuu.beeswarm.element.modal.AmountModal;
 import dev.matswuuu.beeswarm.element.shop.ItemElement;
+import dev.matswuuu.beeswarm.item.ItemManager;
 import dev.matswuuu.beeswarm.utils.ElementUtil;
+import dev.matswuuu.sprukkit.mod.module.ManagerInjector;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.event.input.MouseLeftReleaseEvent;
+import ru.cristalix.enginex.renderer.TooltipData;
+import ru.cristalix.enginex.util.color.Palette;
 
 import java.util.List;
 
@@ -17,6 +25,8 @@ import java.util.List;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class BlenderChoiceScreen extends GuiScreen {
+
+    ItemManager itemManager = ManagerInjector.getInstance().get(ItemManager.class);
 
     CarvedRectangle backgroundElement;
     List<BlenderItem> blenderItems;
@@ -26,54 +36,53 @@ public class BlenderChoiceScreen extends GuiScreen {
         val index = Math.min(Math.max(blenderItems.indexOf(currentItem) + side, 0), blenderItems.size() - 1);
         currentItem = blenderItems.get(index);
 
+        val total = currentItem.getItemPrice().entrySet().stream()
+                .mapToLong(e -> {
+                    val inventoryItem = itemManager.getItem(e.getKey());
+                    return inventoryItem == null ? 0 : inventoryItem.getAmount() / e.getValue();
+                })
+                .min()
+                .orElse(0);
+        getElementById("craft-button", Button.class)
+                .setActive(total > 0)
+                .setTooltip(total > 0 ?
+                        null : new TooltipData("beeswarm.structure.blender.not-enough-items"));
+
         getElementById("button-previous", Button.class)
+                .setEnabled(true)
                 .setActive(index > 0);
         getElementById("button-next", Button.class)
+                .setEnabled(true)
                 .setActive(index < blenderItems.size() - 1);
 
-        getElementById("item-image", Image.class).setTexture(currentItem.getItemName());
+        val itemName = currentItem.getItemName();
+        getElementById("item-image", Image.class)
+                .setTexture(itemName);
+        getElementById("item-name-text", Text.class)
+                .setValue(String.format(I18N.ITEM_INVENTORY_LOCALIZED_NAME_PATTERN, itemName));
+        getElementById("description-text", Text.class)
+                .setValue(String.format(I18N.ITEM_DESCRIPTION_PATTERN, itemName));
 
-        val characteristicsScroll = getElementById("characteristics-scroll");
-        characteristicsScroll.clearChilds();
-        for (val characteristic : currentItem.getCharacteristics()) {
-            val text = new Text(characteristic).setScale(1.16);
-            characteristicsScroll.addChild(text);
+        val itemLayout = getElementById("item-layout", HorizontalLayout.class).clearChilds();
+        for (val e : currentItem.getItemPrice().entrySet()) {
+            val ingredientName = e.getKey();
+            val ingredientAmount = e.getValue();
+            val item = itemManager.getItem(ingredientName);
+
+            val outlineColor = item == null || item.getAmount() < ingredientAmount ?
+                    Palette.RED_LIGHT : Palette.GREEN_LIGHT;
+            val itemElement = new ItemElement(ingredientName, ingredientAmount)
+                    .setOutlineColor(outlineColor.alpha(0.62));
+            itemLayout.addChild(itemElement);
         }
-
-        val itemLayout = getElementById("item-layout");
-        itemLayout.clearChilds();
-        for (val e : currentItem.getItemPrice().entrySet())
-            itemLayout.addChild(new ItemElement(e.getKey(), e.getValue()));
-    }
-
-    public void initialize() {
-        backgroundElement = getElementById("background-carved");
-        val craftButton = getElementById("craft-button", Button.class);
-
-        ElementUtil.updateButtonSize(craftButton);
-        val buttonContainer = getElementById("button-container");
-        val x = buttonContainer.getChilds().stream()
-                .mapToDouble(v -> v.getSize().getX())
-                .sum();
-        buttonContainer.setSizeX(x + 28);
-
-        craftButton.registerEvent(MouseLeftReleaseEvent.class, event -> {
-
-        });
-
-        getElementById("button-previous")
-                .registerEvent(MouseLeftReleaseEvent.class, event -> scroll(-1));
-        getElementById("button-next")
-                .registerEvent(MouseLeftReleaseEvent.class, event -> scroll(1));
     }
 
     public boolean isLoaded() {
         return blenderItems != null;
     }
 
-    @Override
-    public void open() {
-        currentItem = blenderItems.get(0);
+    public void open(int index) {
+        currentItem = blenderItems.get(index);
         scroll(0);
 
         super.open();
@@ -93,6 +102,38 @@ public class BlenderChoiceScreen extends GuiScreen {
                     backgroundElement.setScale(1 - 0.5 * progress).setAlpha(1 - progress)
             ).onComplete(e -> super.close());
         }
+    }
+
+    @Override
+    public void parseFromJson(JsonObject json) {
+        super.parseFromJson(json);
+
+        backgroundElement = getElementById("background-carved");
+        val craftButton = getElementById("craft-button", Button.class);
+
+        ElementUtil.updateButtonSize(craftButton);
+        val buttonContainer = getElementById("button-container");
+        val x = buttonContainer.getChilds().stream()
+                .mapToDouble(v -> v.getSize().getX())
+                .sum();
+        buttonContainer.setSizeX(x + 28);
+
+        craftButton.registerEvent(MouseLeftReleaseEvent.class, event -> {
+            val screen = (BlenderSelectionScreen)
+                    Enginex.parseElementFromJson("ui/blender/blender-selection-screen.json");
+            screen.getElementById("cancel-button").registerEvent(MouseLeftReleaseEvent.class, __ ->
+                    open(blenderItems.indexOf(currentItem))
+            );
+            screen.setItem(currentItem);
+
+            super.close();
+            screen.open();
+        });
+
+        getElementById("button-previous")
+                .registerEvent(MouseLeftReleaseEvent.class, event -> scroll(-1));
+        getElementById("button-next")
+                .registerEvent(MouseLeftReleaseEvent.class, event -> scroll(1));
     }
 
     @Override

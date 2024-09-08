@@ -11,10 +11,7 @@ import ru.cristalix.wada.module.marker.WorldMarker;
 import ru.cristalix.wada.module.npc.Npc;
 import ru.cristalix.wada.util.Color;
 
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
-import java.util.UUID;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -22,7 +19,6 @@ public class GuideNPC {
 
     Npc npc;
     WorldMarker marker;
-    Set<UUID> nearbyPlayers = new HashSet<>();
 
     public GuideNPC(List<String> dialogues, Location location) {
         var dialogBuilder = Wada.get().getDialogModule().dialogBuilder()
@@ -44,7 +40,7 @@ public class GuideNPC {
                 true,
                 dialogue::send
         );
-        this.marker = new WorldMarker(location.clone().add(0, 2.45, 0), "\uE432", Color.YELLOW);
+        this.marker = new WorldMarker(location.clone().add(0, 2.45, 0), "honey", Color.YELLOW);
     }
 
 }

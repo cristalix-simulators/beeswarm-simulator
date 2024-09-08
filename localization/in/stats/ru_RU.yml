@@ -31,7 +31,7 @@ beeswarm:
       defense: "Защита §c%d%s"
       beeattack: "Урон пчёл §c%d%s"
       beecolorlessattack: "Урон бесцветных пчёл §c%d%s"
-      beersattack: "Урон красных пчёл §c%d%s"
+      beeredattack: "Урон красных пчёл §c%d%s"
       beeblueattack: "Урон синих пчёл §c%d%s"
       capacitymultiplier: "Емкость §c%d%s"
       whitefieldcapacity: "Емкость на белых полях §c%d%s"

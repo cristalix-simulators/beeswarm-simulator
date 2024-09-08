@@ -79,14 +79,15 @@ public class BeeService {
     }
 
     public void giftBee(User user, Bee bee, boolean gifted) {
+        bee.setGifted(gifted);
+        slotManager.updateSlot(user, bee.getIndex());
+
         var beeType = bee.getBeeType();
         var similar = user.getBees().stream()
                 .anyMatch(b -> (b != null) && b.getBeeType().getName()
                         .equals(beeType.getName()) && b.isGifted() == gifted);
-        if (similar) return;
-
-        bee.setGifted(gifted);
-        userRepository.changeStats(user, beeType.getGiftedBonus(), gifted ? 1 : -1);
+        if (!similar)
+            userRepository.changeStats(user, beeType.getGiftedBonus(), gifted ? 1 : -1);
     }
 
     public void increaseBond(Bee bee, long b) {

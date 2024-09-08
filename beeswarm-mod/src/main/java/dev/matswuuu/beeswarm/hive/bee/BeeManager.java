@@ -5,7 +5,7 @@ import dev.matswuuu.beeswarm.utils.EntityUtil;
 import dev.matswuuu.beeswarm.entity.mob.enemy.EnemyMob;
 import dev.matswuuu.beeswarm.event.entity.EntityChangeWorldEvent;
 import dev.matswuuu.beeswarm.event.entity.EntityDieEvent;
-import dev.matswuuu.beeswarm.event.entity.EntityMoveEvent;
+import dev.matswuuu.beeswarm.event.entity.EntityTickEvent;
 import dev.matswuuu.beeswarm.event.entity.EntitySpawnEvent;
 import dev.matswuuu.beeswarm.hive.bee.ability.Ability;
 import dev.matswuuu.beeswarm.hive.slot.HiveSlotManager;
@@ -52,7 +52,7 @@ public class BeeManager implements Manager {
             val entity = event.getEntity();
             if (entity instanceof Bee) bees.remove((Bee) entity);
         });
-        eventManager.registerEventHandler(EntityMoveEvent.class, event -> {
+        eventManager.registerEventHandler(EntityTickEvent.class, event -> {
             val entity = event.getEntity();
             if (!(entity instanceof Bee)) return;
 

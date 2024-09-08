@@ -15,6 +15,7 @@ import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerInitializeEvent;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerQuitEvent;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
 import dev.matswuuu.sprukkit.library.packet.PacketHandler;
 import dev.matswuuu.sprukkit.library.util.PlayerUtil;
 import lombok.AccessLevel;
@@ -27,7 +28,7 @@ import net.minecraft.server.v1_12_R1.PacketPlayOutSpawnEntityLiving;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
-import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerChangedWorldEvent;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -41,6 +42,7 @@ import java.util.Map;
 public class EnemyMobManager {
 
     PacketHandler packetHandler;
+    GamePlayerService gamePlayerService;
     EventMobManager eventMobManager;
     ObjectMapper objectMapper;
     Map<String, Map.Entry<Class<?>, JsonObject>> jsonEnemyMobs;
@@ -78,6 +80,16 @@ public class EnemyMobManager {
                         return mob == null ? EntityType.ARMOR_STAND.typeId : mob.getEntityTypeId();
                     });
         });
+    }
+
+    // todo: try fix
+    @GenericEventHandler
+    public void onPlayerChangedWorld(PlayerChangedWorldEvent event) {
+        var player = event.getPlayer();
+        for (var user : gamePlayerService.getOnlineGamePlayers(User.class, player.getWorld())) {
+            for (var mob : user.getTargetMobs())
+                PlayerUtil.sendPacket(player, new PacketPlayOutEntityDestroy(mob.getEntity().id));
+        }
     }
 
     @GenericEventHandler

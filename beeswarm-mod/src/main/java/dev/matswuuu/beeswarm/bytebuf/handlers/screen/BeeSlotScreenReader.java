@@ -44,7 +44,7 @@ public class BeeSlotScreenReader implements ByteBufReader<HiveSlotScreen> {
         val bond = source.readLong();
         val nextBond = source.readLong();
         val giftedness = source.readBoolean() ?
-                I18N.BEESWARM_UTIL_YES_LOWER_CASE : I18N.BEESWARM_UTIL_NO_LOWER_CASE;
+                I18N.BEESWARM_UTIL_YES_FIRST_CAPITAL_LETTER : I18N.BEESWARM_UTIL_NO_FIRST_CAPITAL_LETTER;
         val giftedBonus = source.readStringList();
 
         val localizedColor = "beeswarm.bee.color." + color.toLowerCase() + ".localized-name";

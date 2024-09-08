@@ -1,8 +1,8 @@
 package dev.matswuuu.beeswarm.command.other.hide;
 
+import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.sprukkit.library.command.annotations.Command;
 import dev.matswuuu.sprukkit.library.command.annotations.CommandHandler;
-import dev.matswuuu.sprukkit.library.command.annotations.validation.DefaultValue;
 import dev.matswuuu.sprukkit.library.command.annotations.validation.Sender;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -27,7 +27,7 @@ public class HidePlayersCommand {
     public void execute(@Sender Player sender, boolean state) {
         hideService.hide(sender, state);
         sender.sendMessage(new TranslatableComponent(state ?
-                "beeswarm.playershiden" : "beeswarm.playersshown"));
+                I18N.BEESWARM_PLAYERS_HIDDEN : I18N.BEESWARM_PLAYERS_SHOWN));
     }
 
 }

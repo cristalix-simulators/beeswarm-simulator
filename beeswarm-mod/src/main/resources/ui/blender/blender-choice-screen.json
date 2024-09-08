@@ -8,17 +8,28 @@
         "palette": "GREY_DARK",
         "alpha": 0.62
       },
-      "size": [600, 358],
+      "size": [572, 372],
       "origin": "CENTER",
       "align": "CENTER",
       "childs": [
         {
-          "type": "text",
-          "text": "Блендер",
-          "pos": [0, -28],
-          "origin": "TOP_LEFT",
-          "align": "TOP_LEFT"
+          "type": "carved_rectangle",
+          "size": [572, 42],
+          "color": {
+            "palette": "GREY_MIDDLE",
+            "alpha": 0.62
+          },
+          "childs": [
+            {
+              "type": "text",
+              "id": "item-name-text",
+              "scale": [1.24, 1.24],
+              "origin": "CENTER",
+              "align": "CENTER"
+            }
+          ]
         },
+
         {
           "type": "carved_rectangle",
           "outlineColor": {
@@ -29,51 +40,34 @@
             "palette": "BLACK",
             "alpha": 0
           },
-          "size": [150, 150],
-          "pos": [14, 14],
+          "size": [122, 122],
+          "pos": [14, 56],
           "childs": [
             {
               "type": "image",
               "id": "item-image",
-              "size": [122, 122],
+              "size": [94, 94],
               "origin": "CENTER",
               "align": "CENTER"
             }
           ]
         },
+
         {
-          "type": "vertical_scroll",
-          "id": "characteristics-scroll",
-          "disableBarOnInactive": true,
-          "size": [380, 150],
-          "pos": [192, 14],
+          "type": "text",
+          "id": "description-text",
+          "autoSkip": 300,
+          "scale": [1.16, 1.16],
+          "pos": [164, 56],
           "origin": "TOP_LEFT",
-          "align": "TOP_LEFT",
-          "bar_element": {
-            "color": {
-              "palette": "GREY_DARK",
-              "alpha": 0.62
-            }
-          },
-          "handle_element": {
-            "color": {
-              "palette": "GREY",
-              "alpha": 0.62
-            }
-          },
-          "layout_element": {
-            "type": "vertical_layout",
-            "spacing": 8,
-            "pos": [0, 14],
-            "origin": "TOP_LEFT",
-            "align": "TOP_LEFT"
-          }
+          "align": "TOP_LEFT"
         },
+
         {
           "type": "container",
           "id": "item-container",
           "size": [490, 88],
-          "pos": [14, 188],
+          "pos": [14, 204],
           "origin": "TOP_LEFT",
           "align": "TOP_LEFT",
           "childs": [

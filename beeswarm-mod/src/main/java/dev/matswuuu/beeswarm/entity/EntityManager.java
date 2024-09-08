@@ -7,6 +7,7 @@ import dev.matswuuu.beeswarm.event.entity.collidable.EntityCollisionChangeEvent;
 import dev.matswuuu.beeswarm.event.world.WorldChangeEvent;
 import dev.matswuuu.beeswarm.gameloop.PeriodicalGameLoop;
 import dev.matswuuu.beeswarm.hive.bee.Bee;
+import dev.matswuuu.beeswarm.hive.bee.ability.impale.ImpaleSpike;
 import dev.matswuuu.beeswarm.world.WorldManager;
 import dev.matswuuu.beeswarm.utils.EntityUtil;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
@@ -44,14 +45,14 @@ public class EntityManager implements Manager {
         });
         eventManager.registerEventHandler(EntityVisibilityChangeEvent.class, event -> {
             val entity = event.getEntity();
-            if (entity instanceof Token || entity instanceof Bee) return;
+            if (entity instanceof Token || entity instanceof Bee || entity instanceof ImpaleSpike) return;
 
             if (event.isVisible()) entity.create();
             else entity.remove();
         });
-        eventManager.registerEventHandler(EntityMoveEvent.class, event -> {
+        eventManager.registerEventHandler(EntityTickEvent.class, event -> {
             val entity = event.getEntity();
-            if (entity instanceof Moving) ((Moving) entity).move();
+            if (entity instanceof Ticking) ((Ticking) entity).tick();
         });
         eventManager.registerEventHandler(EntitySpawnEvent.class, event ->
                 addEntity(event.getEntity()));
@@ -88,7 +89,7 @@ public class EntityManager implements Manager {
             val entityWorld = location.getWorld();
             if (entityWorld != null && !worldName.equals(entityWorld)) continue;
 
-            new EntityMoveEvent<>(entity).call();
+            new EntityTickEvent<>(entity).call();
 
             val far = location.isValid() && location.squaredDistance(EntityUtil.getPlayerV3()) > 512;
             val alive = entity.isAlive();

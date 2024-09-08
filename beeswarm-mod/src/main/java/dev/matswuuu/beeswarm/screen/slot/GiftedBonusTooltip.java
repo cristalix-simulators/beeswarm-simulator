@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.screen.slot;
 
+import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.element.AbstractTooltip;
 import lombok.val;
 import lombok.var;
@@ -16,7 +17,7 @@ import java.util.List;
 public class GiftedBonusTooltip extends AbstractTooltip {
 
     public GiftedBonusTooltip(List<String> giftedBonus) {
-        val giftedBonusText = new Text("beeswarm.bee.gifted-bonus")
+        val giftedBonusText = new Text(I18N.BEESWARM_BEE_HIVE_BOLD_GIFTED_BONUS)
                 .setScale(1.24)
                 .setPos(new V3(14, 14))
                 .setOriginAndAlign(Relative.TOP_LEFT);

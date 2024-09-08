@@ -50,7 +50,7 @@ public class BearQuestData {
 
             for (var e2 : e.getValue().entrySet()) {
                 var key = e2.getKey();
-                if (c.containsKey(key) && c.get(key) < e2.getValue()) {
+                if (!c.containsKey(key) || c.get(key) < e2.getValue()) {
                     state = QuestState.IN_PROGRESS;
                     return;
                 }

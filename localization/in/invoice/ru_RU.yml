@@ -3,6 +3,11 @@ beeswarm:
     screen:
       name: "Донат-магазин"
     confirmation: "Вы уверены, что хотите купить это?"
+    subscription:
+      honey_speed:
+        localized-name: "Двойная конвертация"
+      double_pollen:
+        localized-name: "Двойная пыльца"
   invoice:
     purchased: "Куплено"
     group:

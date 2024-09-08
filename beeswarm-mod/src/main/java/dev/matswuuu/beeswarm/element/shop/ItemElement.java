@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.element.shop;
 
 import com.google.gson.JsonObject;
+import dev.matswuuu.beeswarm.utils.ElementJsonUtil;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
@@ -24,6 +25,7 @@ public class ItemElement extends CarvedRectangle {
     Image image;
 
     static {
+//        ElementJsonUtil.addElement("item-element", new ItemElement("", 0));
         Enginex.addComponent("item-element", new ItemElement("", 0));
     }
 

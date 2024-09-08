@@ -57,8 +57,10 @@ public class BearQuestManager {
         log.debug("{}({}) ended quest {}",
                 user.getPlayer().getName(), user.getId(), quest.getName());
 
-        userRepository.changeHoneyAmount(user, quest.getHoneyReward());
-        userRepository.changeItemAmount(user, quest.getItemReward(), 1);
+        var honeyReward = quest.getHoneyReward();
+        if (honeyReward > 0) userRepository.changeHoneyAmount(user, honeyReward);
+        var itemReward = quest.getItemReward();
+        if (itemReward != null) userRepository.changeItemAmount(user, itemReward, 1);
 
         user.getQuests().raiseCompletedQuestAmount(bear.getName());
 
@@ -71,7 +73,6 @@ public class BearQuestManager {
                 .send(user.getPlayer());
 
         quest.setState(QuestState.FINISHED);
-
         new UserEndQuestEvent(user, quest).callEvent();
     }
 

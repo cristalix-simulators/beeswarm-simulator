@@ -4,7 +4,6 @@ import dev.matswuuu.beeswarm.hud.bind.OverlayBindElement;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
 import org.lwjgl.input.Keyboard;
 import ru.cristalix.enginex.element.Text;
 import ru.cristalix.enginex.util.Relative;

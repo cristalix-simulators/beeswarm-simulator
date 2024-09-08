@@ -5,9 +5,9 @@ beeswarm:
       no-buffs: "§7Предмет не имеет усиливающих эффектов"
       no-items-required: "§7Предмет не требует ингредиентов для покупки"
       item-has-no-buffs: "Этот предмет не имеет усилений."
-      required-items-for-purchase: "§7Предметы для покупки"
+      required-items-for-purchase: "§7Предметы для покупки:"
     small:
-      required-items-for-purchase: "Предметы для покупки"
+      required-items-for-purchase: "Предметы для покупки: "
       vending:
         open: "Открыть"
     # buy/equip button

@@ -9,18 +9,17 @@ import dev.matswuuu.beeswarm.event.user.invoice.UserDonateEvent;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.UserUtil;
+import dev.matswuuu.beeswarm.utils.Utils;
+import dev.matswuuu.sprukkit.commons.socket.SocketHandler;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerInitializeEvent;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
 import dev.matswuuu.sprukkit.library.util.I18n;
-import dev.matswuuu.sprukkit.socket.SocketHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.Listener;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import ru.cristalix.core.invoice.TransactionCategory;
@@ -81,12 +80,13 @@ public class BoosterManager {
                 .canThx(global);
 
         var playerId = packet.getPlayerId();
+        var initiator = packet.getPlayerName();
         if (global) {
             var booster = boosterBuilder.color(Color.LIGHT_BLUE)
                     .player(playerId)
                     .build();
             globalBoosters.put(boosterName,
-                    new Booster(playerId, boosterName, packet.getPlayerName(), booster));
+                    new Booster(playerId, initiator, packet.getPlayerName(), booster));
 
             booster.thxPlayer(playerId);
 
@@ -97,7 +97,7 @@ public class BoosterManager {
         } else {
             var booster = boosterBuilder.color(Color.LIGHT_CIAN).build();
             localBoosters.put(playerId,
-                    new Booster(playerId, boosterName, packet.getPlayerName(), booster));
+                    new Booster(playerId, initiator, packet.getPlayerName(), booster));
 
             var player = Bukkit.getPlayer(playerId);
             if (player != null) {
@@ -166,7 +166,8 @@ public class BoosterManager {
                     .map(Booster::initiatorName)
                     .collect(Collectors.joining(", "));
             I18n.sendTranslatableMessage(player, count == 1 ?
-                    "beeswarm.boost.thx-player" : "beeswarm.boost.thx-players", playerNames, honey);
+                    "beeswarm.boost.thx-player" :
+                    "beeswarm.boost.thx-players", playerNames, Utils.formatNumber(honey  + 10));
 
             var names = thxBoosters.stream().map(Booster::name).toList();
             socketClient.write(BeeSwarm.NAMESPACE,
@@ -193,7 +194,7 @@ public class BoosterManager {
                 initiator.setHoney(initiator.getHoney() + honey);
 
                 I18n.sendTranslatableMessage(initiator,
-                        "beeswarm.boost.thx1", packet.getPlayerName() , honey);
+                        "beeswarm.boost.thx1", packet.getPlayerName(), Utils.formatNumber(honey + 10));
             }
         }
     }

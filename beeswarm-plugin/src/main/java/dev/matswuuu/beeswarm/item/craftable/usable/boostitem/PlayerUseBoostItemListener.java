@@ -4,7 +4,6 @@ import dev.matswuuu.beeswarm.event.user.stats.effect.UserEffectEndEvent;
 import dev.matswuuu.beeswarm.event.user.stats.effect.UserEffectStartEvent;
 import dev.matswuuu.beeswarm.event.user.item.usable.UserActivateUsableItemEvent;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
-import org.bukkit.event.Listener;
 import org.springframework.stereotype.Component;
 
 @Component

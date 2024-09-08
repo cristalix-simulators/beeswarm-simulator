@@ -13,11 +13,11 @@ import dev.matswuuu.sprukkit.library.scheduler.SchedulerService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import org.bukkit.event.Listener;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
+import java.util.Collections;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -45,19 +45,22 @@ public class PlayerCollectBeamStormTokenListener {
     }
 
     private void summonBeamStorm(User user, Field field, long amount, boolean gifted) {
-        var objects = new ArrayList<>();
+        var args = new ArrayList<>();
+        args.add(gifted);
 
         for (int i = 0; i < amount; i++) {
             var fb = field.getRandomFlowerBlock();
             userService.collectPollen(user, fb, 10);
 
             var location = fb.getLocation();
-            objects.add(location.getBlockX());
-            objects.add(location.getBlockY());
-            objects.add(location.getBlockZ());
+            Collections.addAll(args,
+                    location.getBlockX(),
+                    location.getBlockY(),
+                    location.getBlockZ()
+            );
         }
 
-        ModTransferManager.get().send(ModTransferChannel.HIVE_BEE_TOKEN_BEAM_STORM, user, gifted, objects);
+        ModTransferManager.get().send(ModTransferChannel.HIVE_BEE_TOKEN_BEAM_STORM, user, args.toArray());
     }
 
 }
