@@ -17,21 +17,19 @@ import java.util.Set;
 
 @SuperBuilder
 @Getter
-@FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
+@FieldDefaults(level = AccessLevel.PROTECTED)
 @AllArgsConstructor
 public class AbstractItemElement extends CarvedRectangleBuilder {
 
-    String name;
-    String localizedName;
+    final String name;
+    final String localizedName;
+    final Map<String, Long> itemPrice;
+
     long honeyPrice;
-    Map<String, Long> itemPrice;
 
     @Setter
-    @NonFinal
     boolean limitReached;
-    @NonFinal
     boolean canPurchase;
-    @NonFinal
     boolean canEquip;
 
     protected void updateButton() {
@@ -78,6 +76,11 @@ public class AbstractItemElement extends CarvedRectangleBuilder {
 
     public void setCanEquip(boolean state) {
         this.canEquip = state;
+        updateButton();
+    }
+
+    public void setHoneyPrice(long honeyPrice) {
+        this.honeyPrice = honeyPrice;
         updateButton();
     }
 

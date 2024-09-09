@@ -1,11 +1,6 @@
-import org.hidetake.groovy.ssh.connection.AllowAnyHosts
-import org.hidetake.groovy.ssh.core.Remote
-import org.hidetake.groovy.ssh.core.RunHandler
-import org.hidetake.groovy.ssh.session.SessionHandler
-
 plugins {
     java
-    id("org.hidetake.ssh") version "2.10.1"
+    id("org.hidetake.ssh") version "2.11.2"
 }
 
 allprojects {
@@ -14,9 +9,15 @@ allprojects {
 }
 
 subprojects {
+    project.ext {
+        set("dev-path", "/home/matswuuu/beeswarm/dev")
+        set("test-path", "/home/matswuuu/beeswarm/test")
+    }
+
     apply {
         plugin("java")
         plugin("org.hidetake.ssh")
+        from("${project.rootDir}\\ssh.gradle")
     }
 
     repositories {
@@ -45,42 +46,5 @@ subprojects {
     dependencies {
         compileOnly("org.projectlombok:lombok:+")
         annotationProcessor("org.projectlombok:lombok:+")
-    }
-
-    afterEvaluate {
-        tasks.getByName("upload").dependsOn(tasks.build)
-    }
-
-    tasks {
-        val upload by registering {
-            dependsOn(build)
-
-            val remote = Remote(
-                mapOf<String, Any>(
-                    "host" to "mokou.dedi.c7x.dev",
-                    "knownHosts" to AllowAnyHosts.instance,
-                    "user" to System.getenv("SSH_USER"),
-                    "passphrase" to System.getenv("SSH_PASSPHRASE"),
-                    "identity" to File(System.getenv("PRIVATE_KEY"))
-                )
-            )
-
-            val closure = delegateClosureOf<SessionHandler> {
-                put(
-                    hashMapOf(
-                        "from" to
-                                if (project.ext.has("jar")) project.ext.get("jar")
-                                else "${buildDir}/libs/${jar.get().archiveFileName.get()}",
-                        "into" to project.ext.get("into")
-                    )
-                )
-            }
-
-            doLast {
-                ssh.run(delegateClosureOf<RunHandler> {
-                    session(remote, closure)
-                })
-            }
-        }
     }
 }

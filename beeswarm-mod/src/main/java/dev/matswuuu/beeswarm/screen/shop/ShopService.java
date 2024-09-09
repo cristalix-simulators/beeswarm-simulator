@@ -53,6 +53,7 @@ public class ShopService implements Manager {
         val item = shop.getItem(itemName);
         item.setLimitReached(data.readBoolean());
         item.setCanEquip(data.readBoolean());
+        if (data.isReadable()) item.setHoneyPrice(data.readLong());
 
         new OpenItemEvent<>(shop, itemName).call();
     }

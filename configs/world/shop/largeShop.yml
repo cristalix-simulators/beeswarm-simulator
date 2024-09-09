@@ -219,7 +219,7 @@ shop:
             red-extract: 250
             blue-extract: 250
         # hats
-        - itemName: "bubble-mask"
+        - itemName: "gummy-mask"
           honeyPrice: 5000000000
           itemPrice:
             glue: 250

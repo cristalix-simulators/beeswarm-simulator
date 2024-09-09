@@ -115,12 +115,12 @@ public class LargeShopManager implements ShopManager<LargeShop>, Listener {
     public void onRequestUpdateItem(@Sender User user, String shopName, String itemName) {
         var userItems = user.getItems();
         var userLimitedItems = user.getLimitedItemsPurchased();
-        var data = shopService.getShop(shopName, LargeShop.class).getItem(itemName);
+        var itemData = shopService.getShop(shopName, LargeShop.class).getItem(itemName);
 
         ModTransferManager.get().send(ModTransferChannel.SHOP_UPDATE_ITEM, user,
                 shopName,
                 itemName,
-                userLimitedItems.getOrDefault(itemName, 0L) == data.getLimit(),
+                userLimitedItems.getOrDefault(itemName, 0L) == itemData.getLimit(),
                 userItems.containsKey(itemName) && userItems.get(itemName) instanceof AbstractShopItem
         );
     }

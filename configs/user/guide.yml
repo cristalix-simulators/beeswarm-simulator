@@ -16,6 +16,7 @@ guide:
         - beeswarm.guide.guidenpc3.dialog1
         - beeswarm.guide.guidenpc3.dialog2
         - beeswarm.guide.guidenpc3.dialog3
+        - beeswarm.guide.guidenpc3.dialog4
     - location: guidenpc4
       dialogues:
         - beeswarm.guide.guidenpc4.dialog1

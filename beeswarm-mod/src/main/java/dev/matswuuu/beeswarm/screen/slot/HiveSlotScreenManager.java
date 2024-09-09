@@ -19,6 +19,7 @@ import ru.cristalix.enginex.element.Text;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
+import ru.cristalix.i18n.I18n;
 
 import java.util.List;
 
@@ -58,8 +59,8 @@ public class HiveSlotScreenManager implements Manager {
                 createDescription(I18N.BEESWARM_BEE_HIVE_COLOR, "?", i++),
                 createDescription(I18N.BEESWARM_BEE_HIVE_RARITY, "?", i++),
                 createDescription(I18N.BEESWARM_BEE_HIVE_DAMAGE, 0, i++),
-                createDescription(I18N.BEESWARM_BEE_HIVE_GATHER_AMOUNT, 0, i++),
-                createDescription(I18N.BEESWARM_BEE_HIVE_PRODUCTION_AMOUNT, 0, i++),
+                createDescription(I18n.of(I18N.BEESWARM_BEE_HIVE_GATHER_AMOUNT, 0, 0), 0, i++),
+                createDescription(I18n.of(I18N.BEESWARM_BEE_HIVE_PRODUCTION_AMOUNT, 0, 0), 0, i++),
                 createDescription(I18N.BEESWARM_BEE_HIVE_GIFTED, "?", i)
         );
 

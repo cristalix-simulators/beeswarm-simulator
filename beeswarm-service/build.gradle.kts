@@ -9,7 +9,9 @@ java {
 }
 
 project.ext {
-    set("into", "/home/matswuuu/beeswarm/service")
+    set("dev-outPath", "${get("dev-path")}/service")
+    set("test-outPath", "${get("test-path")}/service")
+    set("fileName", "${rootProject.name}-service-${version}.jar")
 }
 
 dependencies {

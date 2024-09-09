@@ -31,12 +31,14 @@ public class UserEffectListener {
             new UserEffectStartEvent<>(user, effect).setGamePlayerInitialize(true).callEvent();
     }
 
-    @GenericEventHandler(priority = EventPriority.MONITOR)
+    @GenericEventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onUserEffectStart(UserEffectStartEvent<?> event) {
         var user = event.getGamePlayer();
         var effect = event.getEffect();
 
-        user.getEffects().put(effect.getEffectId(), effect);
+        if (!event.isCancelled())
+            user.getEffects().put(effect.getEffectId(), effect);
+
         ModTransferManager.get().send(ModTransferChannel.EFFECT_ADD,
                 user, List.of(effect));
     }

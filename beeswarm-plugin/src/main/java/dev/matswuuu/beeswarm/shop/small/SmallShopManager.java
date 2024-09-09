@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.shop.small;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.user.shop.UserPreOpenShopEvent;
+import dev.matswuuu.beeswarm.event.user.shop.UserRequestShopItemUpdateEvent;
 import dev.matswuuu.beeswarm.event.user.shop.small.UserRequestSmallShopLoadEvent;
 import dev.matswuuu.beeswarm.item.ItemService;
 import dev.matswuuu.beeswarm.item.shopitem.AbstractShopItem;
@@ -80,16 +81,23 @@ public class SmallShopManager {
 
     @MessageHandler(ModTransferChannel.SMALL_SHOP_REQUEST_UPDATE_ITEM)
     public void onRequestUpdateItem(@Sender User user, String shopName) {
+        new UserRequestShopItemUpdateEvent<>(user, shopService.getShop(shopName)).callEvent();
+    }
+
+    @GenericEventHandler(priority = EventPriority.MONITOR)
+    public void onUserRequestUpdateItem(UserRequestShopItemUpdateEvent<AbstractSmallShop<?>> event) {
+        var user = event.getGamePlayer();
         var userItems = user.getItems();
-        var userLimitedItems = user.getLimitedItemsPurchased();
-        var itemData = shopService.getShop(shopName, AbstractSmallShop.class).getItemData();
+        var shop = event.getShop();
+        var itemData = shop.getItemData();
         var itemName = itemData.getItemName();
 
         ModTransferManager.get().send(ModTransferChannel.SHOP_UPDATE_ITEM, user,
-                shopName,
+                shop.getName(),
                 itemName,
-                userLimitedItems.getOrDefault(itemName, 0L) == itemData.getLimit(),
-                userItems.containsKey(itemName) && userItems.get(itemName) instanceof AbstractShopItem
+                user.getLimitedItemsPurchased().getOrDefault(itemName, 0L) == itemData.getLimit(),
+                userItems.containsKey(itemName) && userItems.get(itemName) instanceof AbstractShopItem,
+                event.isHoneyPriceSet() ? event.getHoneyPrice() : itemData.getHoneyPrice()
         );
     }
 

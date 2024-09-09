@@ -54,7 +54,7 @@ public class PlayerUseJellyListener {
                     var gifted = Math.random() <= item.getGiftedChance();
 
                     if (!gifted && requireGiftedness) continue;
-                    if (rarity != rarityRequired) continue;
+                    if (rarity.ordinal() < rarityRequired.ordinal()) continue;
 
                     eggManager.transform(rarity, user, index, bee, gifted);
                     amount -= i;

@@ -3,10 +3,12 @@ package dev.matswuuu.beeswarm.shop.small.hiveslot;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.user.shop.UserBuyShopItemEvent;
+import dev.matswuuu.beeswarm.event.user.shop.UserRequestShopItemUpdateEvent;
 import dev.matswuuu.beeswarm.event.user.shop.small.UserRequestSmallShopLoadEvent;
 import dev.matswuuu.beeswarm.hive.slot.SlotManager;
 import dev.matswuuu.beeswarm.shop.ShopService;
 import dev.matswuuu.beeswarm.shop.small.SmallShopItemData;
+import dev.matswuuu.beeswarm.shop.small.vending.basicegg.BasicEggVendingShop;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.ItemUtil;
@@ -74,6 +76,11 @@ public class HiveSlotSmallShopManager {
                 1L,
                 false
         );
+    }
+
+    @GenericEventHandler
+    public void onUserRequestShopItemUpdate(UserRequestShopItemUpdateEvent<HiveSlotSmallShop> event) {
+        event.setHoneyPrice(getPrice(event.getGamePlayer(), event.getShop()));
     }
 
     @GenericEventHandler

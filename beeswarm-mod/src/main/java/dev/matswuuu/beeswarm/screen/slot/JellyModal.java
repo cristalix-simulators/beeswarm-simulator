@@ -63,7 +63,7 @@ public class JellyModal extends GuiModal {
                 .setOriginAndAlign(Relative.BOTTOM);
 
         val backgroundElement = new CarvedRectangle()
-                .setSize(new V3(606, 262))
+                .setSize(new V3(606, 272))
                 .setColor(Palette.GREY_DARK.alpha(0.62))
                 .setOriginAndAlign(Relative.CENTER)
                 .addChild(layout, input)

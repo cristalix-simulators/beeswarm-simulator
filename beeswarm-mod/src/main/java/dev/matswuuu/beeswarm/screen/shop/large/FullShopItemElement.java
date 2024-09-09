@@ -156,7 +156,7 @@ public class FullShopItemElement extends AbstractItemElement {
                 .setOriginAndAlign(Relative.TOP_RIGHT)
                 .setRenderLayer(1)
                 .addChild(sign)
-                .setEnabled((honeyPrice > 0 && itemPrice.isEmpty()) || (honeyPrice <= 0 && itemPrice.isEmpty()));
+                .setEnabled((honeyPrice > 0) || (honeyPrice == 0 && itemPrice.isEmpty()));
 
         val random = new Random();
         signContainer.registerEvent(PostTickEvent.class, event -> {

@@ -12,8 +12,9 @@ java {
 }
 
 project.ext {
-    set("into", "/home/matswuuu/beeswarm/server/mods")
-    set("jar", "${buildDir}\\libs\\${rootProject.name}-mod-bundle-${version}.jar")
+    set("dev-outPath", "${get("dev-path")}/server/mods")
+    set("test-outPath", "${get("test-path")}/server/mods")
+    set("fileName", "${rootProject.name}-mod-bundle-${version}.jar")
 }
 
 dependencies {

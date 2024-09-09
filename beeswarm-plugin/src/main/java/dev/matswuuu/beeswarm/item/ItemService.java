@@ -37,12 +37,6 @@ public class ItemService {
 
     @SuppressWarnings("unchecked")
     public <T extends AbstractItem> T getItem(User user, String itemName) {
-        // todo: remove this debug
-        if (user.getItems().get(itemName) == null) {
-            System.out.println(user);
-            System.out.println("ITEMNAME:" + itemName);
-        }
-
         return (T) user.getItems().getOrDefault(itemName, deserializeItem(itemName));
     }
 

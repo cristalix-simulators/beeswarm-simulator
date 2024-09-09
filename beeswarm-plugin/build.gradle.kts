@@ -9,7 +9,9 @@ java {
 }
 
 project.ext {
-    set("into", "/home/matswuuu/beeswarm/server/plugins")
+    set("dev-outPath", "${get("dev-path")}/server/plugins")
+    set("test-outPath", "${get("test-path")}/server/plugins")
+    set("fileName", "${rootProject.name}-plugin-${version}.jar")
 }
 
 dependencies {

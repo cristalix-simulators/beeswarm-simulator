@@ -1030,6 +1030,7 @@ public class I18N {
     public final String BEESWARM_GUIDE_GUIDENPC2_DIALOG3 = "beeswarm.guide.guidenpc2.dialog3";
     public final String BEESWARM_GUIDE_GUIDENPC2_DIALOG2 = "beeswarm.guide.guidenpc2.dialog2";
     public final String BEESWARM_GUIDE_GUIDENPC2_DIALOG1 = "beeswarm.guide.guidenpc2.dialog1";
+    public final String BEESWARM_GUIDE_GUIDENPC1_DIALOG3 = "beeswarm.guide.guidenpc1.dialog3";
     public final String BEESWARM_GUIDE_GUIDENPC1_DIALOG2 = "beeswarm.guide.guidenpc1.dialog2";
     public final String BEESWARM_GUIDE_GUIDENPC1_DIALOG1 = "beeswarm.guide.guidenpc1.dialog1";
     public final String BEESWARM_ROGUEVICIOUSBEE_DEFEATED = "beeswarm.rogueviciousbee.defeated";

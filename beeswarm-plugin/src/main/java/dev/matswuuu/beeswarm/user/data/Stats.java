@@ -25,6 +25,8 @@ public enum Stats {
     CONVERT_RATE("beeswarm.user.stats.convertrate", 1D),
     HONEY_PER_POLLEN("beeswarm.user.stats.honeyperpollen", 1D),
 
+    CAPACITY("", 0),
+
     POLLEN("beeswarm.user.stats.pollen", 1D),
     WHITE_POLLEN("beeswarm.user.stats.whitepollen", 1D),
     RED_POLLEN("beeswarm.user.stats.redpollen", 1D),

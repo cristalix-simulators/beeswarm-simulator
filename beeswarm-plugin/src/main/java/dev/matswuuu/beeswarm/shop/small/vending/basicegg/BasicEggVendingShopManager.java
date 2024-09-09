@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.shop.small.vending.basicegg;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.event.user.shop.UserBuyShopItemEvent;
+import dev.matswuuu.beeswarm.event.user.shop.UserRequestShopItemUpdateEvent;
 import dev.matswuuu.beeswarm.event.user.shop.small.UserRequestSmallShopLoadEvent;
 import dev.matswuuu.beeswarm.item.ItemName;
 import dev.matswuuu.beeswarm.user.UserRepository;
@@ -37,11 +38,16 @@ public class BasicEggVendingShopManager {
             price = 1.5 * price + base / (i + 1);
 
         var stringPrice = Long.toString((long) price);
-        return Long.parseLong(stringPrice.substring(0, stringPrice.length() - 2));
+        return Long.parseLong(stringPrice.substring(0, 2) + "0".repeat(stringPrice.length() - 2));
     }
 
     @GenericEventHandler
     public void onUserRequestSmallShopLoad(UserRequestSmallShopLoadEvent<BasicEggVendingShop> event) {
+        event.setHoneyPrice(getPrice(event.getGamePlayer()));
+    }
+
+    @GenericEventHandler
+    public void onUserRequestShopItemUpdate(UserRequestShopItemUpdateEvent<BasicEggVendingShop> event) {
         event.setHoneyPrice(getPrice(event.getGamePlayer()));
     }
 
