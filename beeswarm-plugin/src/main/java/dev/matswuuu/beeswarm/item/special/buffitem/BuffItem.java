@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.item.special.buffitem;
 
 import dev.matswuuu.beeswarm.effect.Effect;
+import dev.matswuuu.beeswarm.effect.StackableEffect;
 import dev.matswuuu.beeswarm.item.AbstractItem;
 import dev.matswuuu.beeswarm.item.craftable.usable.UsableItem;
 import dev.matswuuu.beeswarm.user.data.Stats;
@@ -17,10 +18,11 @@ import java.util.Map;
 @SuperBuilder
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class BuffItem extends AbstractItem implements UsableItem, Effect {
+public class BuffItem extends AbstractItem implements UsableItem, StackableEffect {
 
     Map<Stats, Double> buffs;
     double duration;
+    int maxAmount = 1;
 
     @Override
     public String getEffectId() {

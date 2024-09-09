@@ -36,7 +36,8 @@ public class BasicEggVendingShopManager {
         for (int i = 0; i < currentEggIndex - 1; i++)
             price = 1.5 * price + base / (i + 1);
 
-        return (long) price;
+        var stringPrice = Long.toString((long) price);
+        return Long.parseLong(stringPrice.substring(0, stringPrice.length() - 2));
     }
 
     @GenericEventHandler

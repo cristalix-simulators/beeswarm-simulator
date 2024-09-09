@@ -16,6 +16,7 @@ import lombok.val;
 import lombok.var;
 import ru.cristalix.enginex.element.Rectangle;
 import ru.cristalix.enginex.event.tick.PreRenderEvent;
+import ru.cristalix.i18n.I18n;
 
 import java.util.List;
 
@@ -59,9 +60,11 @@ public class BeeSlotScreenReader implements ByteBufReader<HiveSlotScreen> {
                 hiveSlotScreenManager.createDescription(
                         I18N.BEESWARM_BEE_HIVE_DAMAGE, damage, i++),
                 hiveSlotScreenManager.createDescription(
-                        I18N.BEESWARM_BEE_HIVE_GATHER_AMOUNT, gather, i++),
+                        I18n.of(I18N.BEESWARM_BEE_HIVE_GATHER_AMOUNT,
+                                gather, getAmount(level, gather)), gather, i++),
                 hiveSlotScreenManager.createDescription(
-                        I18N.BEESWARM_BEE_HIVE_PRODUCTION_AMOUNT, production, i++)
+                        I18n.of(I18N.BEESWARM_BEE_HIVE_PRODUCTION_AMOUNT,
+                                production, getAmount(level, production)), production, i++)
         );
 
         var giftednessDescription = hiveSlotScreenManager.createDescription(
@@ -77,6 +80,8 @@ public class BeeSlotScreenReader implements ByteBufReader<HiveSlotScreen> {
                 localizedName, level, bond, nextBond, descriptionElements);
     }
 
-
+    private int getAmount(int level, int value) {
+        return (int) (value * (1 + 0.1 * (level - 1)));
+    }
 
 }

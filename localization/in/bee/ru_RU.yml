@@ -3,8 +3,8 @@ beeswarm:
     hive:
       color: "Цвет"
       rarity: "Редкость"
-      gather-amount: "Добыча"
-      production-amount: "Конвертация"
+      gather-amount: "Добыча %d §a->§r %d"
+      production-amount: "Конвертация %d §a->§r %d"
       damage: "Урон"
       gifted: "Одарённая"
       giftedness: "Одарённость"

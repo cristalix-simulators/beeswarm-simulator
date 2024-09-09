@@ -27,12 +27,16 @@ public class Bee {
     @Transient
     long nextToken;
 
+    private int getAmount(int value) {
+        return (int) (value * (1 + 0.1 * (level - 1)));
+    }
+
     public int getGatherAmount() {
-        return (int) (beeType.getGatherAmount() * (1 + 0.1 * (level - 1)));
+        return getAmount(beeType.getGatherAmount());
     }
 
     public int getProductionAmount() {
-        return (int) (beeType.getProductionAmount() * (1 + 0.1 * (level - 1)));
+        return getAmount(beeType.getProductionAmount());
     }
 
     @Getter
