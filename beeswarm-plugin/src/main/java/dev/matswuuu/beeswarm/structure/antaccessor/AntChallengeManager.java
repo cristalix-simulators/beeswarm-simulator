@@ -97,8 +97,11 @@ public class AntChallengeManager {
             new EnemyMobDieEvent<>(user, ant).callEvent();
 
         var lawnmower = data.getLawnmower();
-        lawnmower.getEntity().die();
-        ModTransferManager.get().send(ModTransferChannel.REMOVE_ENTITY, user, lawnmower.getUuid());
+        if (lawnmower != null) {
+            var lawnmowerEntity = lawnmower.getEntity();
+            if (lawnmowerEntity != null) lawnmowerEntity.die();
+            ModTransferManager.get().send(ModTransferChannel.REMOVE_ENTITY, user, lawnmower.getUuid());
+        }
 
         ModTransferManager.get().send(ModTransferChannel.ANT_CHALLENGE_END, user);
 

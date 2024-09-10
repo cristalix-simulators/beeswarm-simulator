@@ -10,6 +10,8 @@ import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockState;
 
+import java.util.Set;
+
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @Data
 @SuppressWarnings("deprecation")
@@ -19,6 +21,7 @@ public class FlowerBlock {
     private static final Material INFINITIVE_FLOWER = DMaterial.TORCHFLOWER;
     private static final Material NO_FLOWER = Material.AIR;
     private static final Material GOO = Material.WOOL;
+    public static final Set<Material> FLOWERS = Set.of(FLOWER, INFINITIVE_FLOWER);
 
     Location location;
     Field.FlowerColor color;

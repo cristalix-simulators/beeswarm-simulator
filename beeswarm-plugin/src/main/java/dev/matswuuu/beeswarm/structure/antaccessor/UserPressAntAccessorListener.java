@@ -33,8 +33,8 @@ public class UserPressAntAccessorListener {
 
         userRepository.changeItemAmount(user, ItemName.ANT_PASS, -1);
 
-        var countingModule = Wada.get().getCountingModule();
-        countingModule.counting(user.getPlayer(), "§e3", "§62", "§c1", "§cSTART!");
+        Wada.get().getCountingModule()
+                .counting(user.getPlayer(), "§e3", "§62", "§c1", "§cSTART!");
         antChallengeManager.start(user);
     }
 

@@ -134,7 +134,6 @@ public class PlayerEventListener {
         respawnIfDead(event);
     }
 
-
     @GenericEventHandler
     public void onPlayerDamage(EntityDamageEvent event) {
         if (teleportIfVoid(event)) return;

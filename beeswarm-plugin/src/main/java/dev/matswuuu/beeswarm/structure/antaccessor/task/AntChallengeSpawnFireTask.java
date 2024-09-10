@@ -18,8 +18,7 @@ import org.bukkit.entity.Player;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 
 @Scheduler(period = 2)
 @Component
@@ -27,7 +26,7 @@ import java.util.Map;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class AntChallengeSpawnFireTask implements Runnable {
 
-    Map<Block, Long> fireBlocks = new HashMap<>();
+    Set<FireBlock> fireBlocks = new HashSet<>();
     AntChallengeManager antChallengeManager;
 
     @Override
@@ -44,17 +43,18 @@ public class AntChallengeSpawnFireTask implements Runnable {
 
     private void updateBlocks(Player player) {
         var playerBlock = player.getLocation().getBlock();
-        var iterator = fireBlocks.entrySet().iterator();
+        var iterator = fireBlocks.iterator();
         while (iterator.hasNext()) {
-            var entry = iterator.next();
-            var block = entry.getKey();
+            var fireBlock = iterator.next();
 
-            if (block.equals(playerBlock)) {
+            var block = fireBlock.block();
+            if (block.equals(playerBlock) &&
+                    fireBlock.playerId().equals(player.getUniqueId())) {
                 player.setFireTicks(70);
                 PlayerUtil.getEntity(player).fireDamage = 5;
             }
 
-            if (entry.getValue() < System.currentTimeMillis()) {
+            if (fireBlock.timeRemove() < System.currentTimeMillis()) {
                 iterator.remove();
                 BlockUtil.sendFakeBlock(player, block, DMaterial.TORCHFLOWER, 0);
             }
@@ -63,8 +63,13 @@ public class AntChallengeSpawnFireTask implements Runnable {
 
     private void createBlocks(Player player, Entity entity) {
         var entityBlock = MCUtil.toLocation(entity).getBlock();
-        fireBlocks.put(entityBlock, System.currentTimeMillis() + 4_000);
+        fireBlocks.add(new FireBlock(player.getUniqueId(),
+                entityBlock, System.currentTimeMillis() + 4_000));
         BlockUtil.sendFakeBlock(player, entityBlock, Material.FIRE, 0);
+    }
+
+    private record FireBlock(UUID playerId, Block block, long timeRemove) {
+
     }
 
 }

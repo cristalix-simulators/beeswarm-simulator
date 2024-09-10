@@ -4,6 +4,7 @@ import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.field.FieldService;
+import dev.matswuuu.beeswarm.field.FlowerBlock;
 import dev.matswuuu.beeswarm.user.UserService;
 import dev.matswuuu.beeswarm.user.data.Equipment;
 import dev.matswuuu.beeswarm.user.data.Stats;
@@ -40,7 +41,7 @@ public class ToolManager {
         var blocks = tool.getPattern().getPattern().getBlocks(patches, user.getPlayer());
         for (var l : blocks) {
             var fb = fieldService.getFlowerBlock(l.getBlock());
-            if ((fb == null) || (fb.getBlock().getType() != Material.RED_ROSE)) continue;
+            if (fb == null || !FlowerBlock.FLOWERS.contains(fb.getBlock().getType())) continue;
 
             var multiplier = color == fb.getColor() ? 2 : 1;
 

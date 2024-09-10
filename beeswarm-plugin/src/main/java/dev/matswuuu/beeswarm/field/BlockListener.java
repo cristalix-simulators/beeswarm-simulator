@@ -1,6 +1,8 @@
 package dev.matswuuu.beeswarm.field;
 
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
+import net.diamondden.event.BlockFallsEvent;
+import org.bukkit.entity.FallingBlock;
 import org.bukkit.event.block.*;
 import org.springframework.stereotype.Component;
 
@@ -9,6 +11,11 @@ public class BlockListener {
 
     @GenericEventHandler
     public void onBlockPhysics(BlockPhysicsEvent event) {
+        event.setCancelled(true);
+    }
+
+    @GenericEventHandler
+    public void onBlockFalls(BlockFallsEvent event) {
         event.setCancelled(true);
     }
 
