@@ -24,9 +24,12 @@ public class ItemUtil {
     }
 
     public List<String> getCharacteristics(Map<Stats, Double> buffs, boolean active) {
-        var key = active ? "beeswarm.buff" : "beeswarm.buff-inactive";
         return buffs.entrySet().stream()
-                .map(e -> I18n.of(key, e.getKey().getName(), Utils.formatNumber(e.getValue() * 100)))
+                .map(e -> {
+                    var stat = e.getKey();
+                    var number = e.getValue() * (stat.isPercentage() ? 100 : 1);
+                    return I18n.of(stat.getBuffKey(active), stat.getName(), Utils.formatNumber(number));
+                })
                 .toList();
     }
 

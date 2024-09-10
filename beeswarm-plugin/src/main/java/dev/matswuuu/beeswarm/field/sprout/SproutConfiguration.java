@@ -27,8 +27,7 @@ public class SproutConfiguration {
 
     @Bean
     public Map<String, JsonObject> sproutsJson(PropertiesReader propertiesReader) {
-        JsonArray array = propertiesReader.getJsonElement("sprout", "list");
-        return array.asList().stream()
+        return propertiesReader.getJsonArray("sprout", "list").asList().stream()
                 .collect(Collectors.toMap(
                         j -> j.getAsJsonObject().get("name").getAsString(),
                         JsonElement::getAsJsonObject)

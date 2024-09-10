@@ -29,6 +29,7 @@ public class HiveConverterTask implements Runnable {
         var stats = user.getStats();
         var honey = (long) (bee.getProductionAmount() * stats.get(Stats.CONVERT_RATE)) *
                 stats.get(Stats.HONEY_PER_POLLEN) * (bee.isGifted() ? 1.5 : 1);
+        honey = Math.min(honey, user.getPollen());
 
         var pollen = user.getPollen() - honey;
         user.setHoney(user.getHoney() + honey);

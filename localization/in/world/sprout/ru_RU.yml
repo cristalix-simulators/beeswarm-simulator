@@ -1,5 +1,7 @@
 beeswarm:
   sprout:
+    can-not-spawn-on-this-field: "§cВы не можете призвать росток на этом поле!"
+
     playerspawned: "\uE310 §aИгрок %s §aпризвал росток на %a §aполе!"
     spawned: "\uE310 §aРосток появился на %s поле!"
     hasalreadyspawned: "§сНа этом поле уже есть росток!"

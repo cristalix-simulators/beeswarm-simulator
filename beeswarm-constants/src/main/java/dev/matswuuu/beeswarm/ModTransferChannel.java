@@ -42,7 +42,8 @@ public class ModTransferChannel {
     public final String FIELD_BOOST_REMOVE = "bss:field_boost_rem";
 
     public final String HIVE_CONVERT = "bss:convert";
-    public final String HIVE_SLOT_CREATE = "bss:create-slot";
+    public final String HIVE_SLOTS_LOAD = "bss:slots-load";
+    public final String HIVE_SLOT_UPDATE = "bss:create-slot";
     public final String HIVE_SLOT_SCREEN_OPEN = "bss:open_slot";
     public final String HIVE_SLOT_EMPTY_SCREEN_OPEN = "bss:open_empty_slot";
     public final String HIVE_SLOT_ITEM_USE = "bss:slot_item_use";

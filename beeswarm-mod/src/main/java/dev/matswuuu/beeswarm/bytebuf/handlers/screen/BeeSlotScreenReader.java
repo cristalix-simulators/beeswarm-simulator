@@ -81,7 +81,7 @@ public class BeeSlotScreenReader implements ByteBufReader<HiveSlotScreen> {
     }
 
     private int getAmount(int level, int value) {
-        return (int) (value * (1 + 0.1 * (level - 1)));
+        return (int) (value * (1 + 0.1 * level));
     }
 
 }

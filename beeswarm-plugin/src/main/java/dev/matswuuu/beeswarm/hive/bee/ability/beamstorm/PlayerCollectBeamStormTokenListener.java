@@ -50,7 +50,7 @@ public class PlayerCollectBeamStormTokenListener {
 
         for (int i = 0; i < amount; i++) {
             var fb = field.getRandomFlowerBlock();
-            userService.collectPollen(user, fb, 10);
+            userService.collectPollen(user, fb, gifted ? 15 : 10);
 
             var location = fb.getLocation();
             Collections.addAll(args,

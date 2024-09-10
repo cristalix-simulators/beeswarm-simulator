@@ -565,8 +565,8 @@
     "hash": "53581fd47751a6999c6cc5b76dd36adcc4cd58e2"
   },
   {
-    "name": "beam-strom",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/beam-strom.png",
+    "name": "beam-storm",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/beam-storm.png",
     "hash": "932843270b99b0f5a3fc641eeff42c9989ba09a8"
   },
   {
@@ -1490,8 +1490,8 @@
     "hash": "49621c3a427d108aa3043ca621ceb1da9894b690"
   },
   {
-    "name": "gold-sprinkler",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/model/gold-sprinkler.png",
+    "name": "golden-sprinkler",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/model/golden-sprinkler.png",
     "hash": "6e3a7517c2c2922b72934da1f02468310ceb55d5"
   },
   {

@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.command.other;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.beeswarm.utils.ItemUtil;
 import dev.matswuuu.sprukkit.library.command.annotations.Command;
 import dev.matswuuu.sprukkit.library.command.annotations.CommandHandler;
 import dev.matswuuu.sprukkit.library.command.annotations.completer.Completer;
@@ -14,6 +15,8 @@ import org.bukkit.entity.Player;
 import org.springframework.stereotype.Component;
 import ru.cristalix.core.i18n.I18n;
 
+import java.util.List;
+
 @Command(
         aliases = "stats",
         description = "beeswarm.command.stats.description"
@@ -25,11 +28,8 @@ public class GetStatsCommand {
     @CommandHandler
     public void execute(@Sender Player sender,
                         @PlayerOnline @Completer(PlayerCompleterHandler.class) User target) {
-        var builder = new StringBuilder();
-        for (var e : target.getStats().entrySet())
-            builder.append(I18n.of(e.getKey().getName(), e.getValue() * 100)).append("\n");
-
-        ModTransferManager.get().send(ModTransferChannel.STATS_SCREEN_OPEN, sender, builder.toString());
+        ModTransferManager.get().send(ModTransferChannel.STATS_SCREEN_OPEN, sender,
+                ItemUtil.getCharacteristics(target.getStats(), true));
     }
 
 }

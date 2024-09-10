@@ -71,7 +71,7 @@ public class UserStatsUpdater implements Runnable, Listener {
             var uuid = user.getId();
             var pollen = user.getPollen();
             var honey = user.getHoney();
-            var capacity = user.getCapacity();
+            var capacity = user.getStats().get(Stats.CAPACITY);
             var data = new LastData(pollen, honey, capacity);
 
             var oldData = cache.getIfPresent(uuid);
@@ -89,7 +89,7 @@ public class UserStatsUpdater implements Runnable, Listener {
         cache.invalidate(event.getPlayer().getUniqueId());
     }
 
-    private record LastData(double pollen, double honey, long capacity) {
+    private record LastData(double pollen, double honey, double capacity) {
     }
 
 }

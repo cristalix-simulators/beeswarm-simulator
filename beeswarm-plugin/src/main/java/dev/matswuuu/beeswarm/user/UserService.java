@@ -99,7 +99,8 @@ public class UserService {
 
         var pollen = (collected + flowerBlock.getValue()) * stats.get(Stats.POLLEN) * stats.get(colorPollen) * fieldBoost;
         var userPollen = user.getPollen();
-        var userCapacity = user.getCapacity();
+        var userCapacity = stats.get(Stats.CAPACITY);
+
         if (flowerBlock.getFieldColor() != Field.FieldColor.INFINITIVE && userPollen + pollen > userCapacity) {
             user.setPollen(userCapacity);
             MessageUtil.sendMessage(user, "beeswarm.field.backpackisfull");

@@ -1,9 +1,11 @@
 package dev.matswuuu.beeswarm.hive.bee;
 
+import dev.matswuuu.beeswarm.I18N2;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.hive.bee.ability.AbilityService;
 import dev.matswuuu.beeswarm.hive.slot.SlotManager;
 import dev.matswuuu.beeswarm.item.ItemName;
+import dev.matswuuu.beeswarm.item.ItemService;
 import dev.matswuuu.beeswarm.item.base.treat.Treat;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
@@ -35,8 +37,18 @@ public class BeeService {
         createEntity(user, bee);
 
         var userBees = user.getBees();
-        if (userBees.size() - 1 < index) userBees.add(bee);
-        else userBees.set(index, bee);
+        if (userBees.size() - 1 < index) {
+            userBees.add(bee);
+        } else {
+            var oldBee = userBees.get(index);
+            if (oldBee != null && oldBee.getBeeType().isDonate()) {
+                var eggName = I18N2.CERTAIN_EGG_NAME_PATTERN.formatted(oldBee.getBeeType().getName());
+                userRepository.changeItemAmount(user, eggName, 1);
+            }
+
+            userBees.set(index, bee);
+        }
+
         slotManager.updateSlot(user, index);
 
         return bee;
@@ -51,7 +63,8 @@ public class BeeService {
 
     public void createEntity(User user, Bee bee) {
         var texture = Utils.getProfileSkull("bee/" + bee.getBeeType().getName() + "_bee");
-        ModTransferManager.get().send(ModTransferChannel.HIVE_BEE_CREATE, user, bee.getIndex(), texture);
+        ModTransferManager.get().send(
+                ModTransferChannel.HIVE_BEE_CREATE, user, bee.getIndex(), texture);
     }
 
     public Bee getBee(User user, String name) {

@@ -4,6 +4,7 @@ import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.UserUtil;
 import dev.matswuuu.beeswarm.utils.Utils;
+import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerInitializeEvent;
 import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
@@ -20,6 +21,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.DoubleStream;
 
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -46,21 +48,30 @@ public class SlotManager {
         }
     }
 
+    @GenericEventHandler
+    public void onGamePlayerInitialize(GamePlayerInitializeEvent<User> event) {
+        var args = hiveBlocks.stream().flatMapToDouble(location ->
+                        DoubleStream.of(
+                                location.getX(),
+                                location.getY(),
+                                location.getZ(),
+                                location.getYaw()
+                        )
+                )
+                .boxed()
+                .toArray();
+        ModTransferManager.get().send(
+                ModTransferChannel.HIVE_SLOTS_LOAD, event.getPlayer(), args);
+    }
+
     public void updateSlot(User user, int index) {
         var bee = user.getBees().get(index);
-        var location = hiveBlocks.get(index);
         var name = bee == null ? "empty" : bee.getBeeType().getName();
         var nbt = bee != null && bee.isGifted() ?
                 name + "-gifted-hive-slot" : name + "-hive-slot";
 
-        ModTransferManager.get().send(ModTransferChannel.HIVE_SLOT_CREATE, user,
-                "start",
-                location.getX(),
-                location.getY(),
-                location.getZ(),
-                location.getYaw(),
-                Utils.getTexturedItemStack(nbt)
-        );
+        ModTransferManager.get().send(
+                ModTransferChannel.HIVE_SLOT_UPDATE, user, index, nbt);
     }
 
     public void createNewSlot(User user, int index) {

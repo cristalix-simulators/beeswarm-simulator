@@ -4,6 +4,7 @@ import dev.matswuuu.beeswarm.event.user.item.shopitem.UserEquipShopItemEvent;
 import dev.matswuuu.beeswarm.event.user.passiveability.UserEquipPassiveAbilityEvent;
 import dev.matswuuu.beeswarm.event.user.passiveability.UserRemovePassiveAbilityEvent;
 import dev.matswuuu.beeswarm.item.shopitem.AbstractShopItem;
+import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import org.springframework.stereotype.Service;
@@ -17,7 +18,7 @@ public class ArmorManager {
         var item = event.getCurrentItem();
         unequip(event.getPreviousItem(), user);
 
-        user.setCapacity(user.getCapacity() + item.getCapacity());
+        user.getStats().merge(Stats.CAPACITY, item.getBuffs().get(Stats.CAPACITY), Double::sum);
 
         var player = user.getPlayer();
         var equipment = player.getEquipment();
@@ -40,9 +41,7 @@ public class ArmorManager {
         if (!equipment.containsKey(part)) return;
 
         var armor = (ArmorItem) equipment.get(part);
-        if (armor.equals(item)) return;
-
-        user.setCapacity(user.getCapacity() - armor.getCapacity());
+        user.getStats().merge(Stats.CAPACITY, -item.getBuffs().get(Stats.CAPACITY), Double::sum);
         new UserRemovePassiveAbilityEvent(user, armor).callEvent();
     }
 

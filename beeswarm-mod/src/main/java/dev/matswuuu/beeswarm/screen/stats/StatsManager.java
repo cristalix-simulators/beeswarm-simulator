@@ -10,18 +10,21 @@ import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 
+import java.util.Collection;
+import java.util.List;
+
 public class StatsManager implements Manager {
 
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
-        modTransferManager.registerChannel(
+        modTransferManager.registerCollectionChannel(
                 ModTransferChannel.STATS_SCREEN_OPEN,
                 String.class, this::stats
         );
     }
 
-    private void stats(String stats) {
-        val text = new Text(stats).setLineHeight(22);
+    private void stats(Collection<String> stats) {
+        val text = new Text(stats.toArray(new String[0])).setLineHeight(22);
         val layout = new GridLayout(LayoutPriority.VERTICAL, 0, 1, 10)
                 .addChild(text);
 

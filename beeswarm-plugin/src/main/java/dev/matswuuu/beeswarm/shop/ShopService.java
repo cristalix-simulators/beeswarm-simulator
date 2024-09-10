@@ -104,7 +104,10 @@ public class ShopService {
 
         if (AbstractShopItem.class.isAssignableFrom(itemService.getItemClass(itemName)) &&
                 userItems.containsKey(itemName)) {
-            new UserEquipShopItemEvent<>(user, (AbstractShopItem) userItems.get(itemName)).callEvent();
+            var shopItem =  (AbstractShopItem) userItems.get(itemName);
+            var previousItem = user.getEquipment().get(shopItem.getPart());
+
+            new UserEquipShopItemEvent<>(user, shopItem, previousItem).callEvent();
             MessageUtil.sendMessage(user, "beeswarm.shop.playerquipeditem");
             return;
         }
@@ -126,8 +129,10 @@ public class ShopService {
         MessageUtil.sendMessage(user, I18N.BEESWARM_SUCCESS);
         log.info("{} bought {}:{}", user.getId(), itemName, amount);
 
-        if (purchasedItem instanceof AbstractShopItem shopItem)
-            new UserEquipShopItemEvent<>(user, shopItem).callEvent();
+        if (purchasedItem instanceof AbstractShopItem shopItem) {
+            var previousItem = user.getEquipment().get(shopItem.getPart());
+            new UserEquipShopItemEvent<>(user, shopItem, previousItem).callEvent();
+        }
     }
 
 }

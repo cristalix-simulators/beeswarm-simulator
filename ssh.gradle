@@ -47,7 +47,7 @@ def register(String name) {
                 }
             }
             doLast {
-                System.exit()
+                System.exit(0)
             }
         }
     }

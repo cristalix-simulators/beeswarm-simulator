@@ -6,20 +6,17 @@ item:
         list:
           - name: helmet
             part: HAT
-            capacity: 0
             buffs:
               POLLEN: 0.1
               DEFENSE: 0.25
           - name: ocelot-hat
             part: HAT
-            capacity: 0
             buffs:
               POLLEN: 0.15
               BEE_ABILITY_RATE: 0.05
               DEFENSE: 0.1
           - name: beekeepers-mask
             part: HAT
-            capacity: 0
             buffs:
               POLLEN: 0.2
               BEE_POLLEN: 0.2
@@ -27,7 +24,6 @@ item:
               DEFENSE: 0.25
           - name: honey-mask
             part: HAT
-            capacity: 0
             buffs:
               POLLEN: 0.25
               BEE_POLLEN: 0.25
@@ -36,7 +32,6 @@ item:
               DEFENSE: 0.3
           - name: fire-mask
             part: HAT
-            capacity: 0
             buffs:
               RED_POLLEN: 1.5
               INSTANT_RED_CONVERSION: 0.15
@@ -45,7 +40,6 @@ item:
               DEFENSE: 0.35
           - name: bubble-mask
             part: HAT
-            capacity: 0
             buffs:
               BLUE_POLLEN: 1.5
               INSTANT_BLUE_CONVERSION: 0.15
@@ -54,7 +48,6 @@ item:
               DEFENSE: 0.35
           - name: demon-mask
             part: HAT
-            capacity: 0
             buffs:
               RED_POLLEN: 0.5
               INSTANT_RED_CONVERSION: 0.15
@@ -66,7 +59,6 @@ item:
               BEE_ABILITY_RATE: 0.2
           - name: diamond-mask
             part: HAT
-            capacity: 0
             buffs:
               BLUE_POLLEN: 0.5
               INSTANT_BLUE_CONVERSION: 0.15
@@ -77,7 +69,6 @@ item:
               BEE_ABILITY_RATE: 0.2
           - name: gummy-mask
             part: HAT
-            capacity: 0
             buffs:
               GOO: 0.75
               GOO_CONVERSION: 0.1

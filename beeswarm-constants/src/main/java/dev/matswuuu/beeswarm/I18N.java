@@ -73,6 +73,7 @@ public class I18N {
     public final String BEESWARM_SPROUT_HASALREADYSPAWNED = "beeswarm.sprout.hasalreadyspawned";
     public final String BEESWARM_SPROUT_SPAWNED = "beeswarm.sprout.spawned";
     public final String BEESWARM_SPROUT_PLAYERSPAWNED = "beeswarm.sprout.playerspawned";
+    public final String BEESWARM_SPROUT_CAN_NOT_SPAWN_ON_THIS_FIELD = "beeswarm.sprout.can-not-spawn-on-this-field";
     public final String BEESWARM_SINGLESHOP_HIVESLOT_NAME = "beeswarm.singleshop.hiveslot.name";
     public final String BEESWARM_SINGLESHOP_SUCCESS = "beeswarm.singleshop.success";
     public final String BEESWARM_SINGLESHOP_STAR_NOTENOUGHGIFTEDBEES_NAME = "beeswarm.singleshop.star.notenoughgiftedbees.name";
@@ -113,6 +114,8 @@ public class I18N {
     public final String BEESWARM_NPC_BLACKBEAR_NAME = "beeswarm.npc.blackbear.name";
     public final String BEESWARM_FIELD_POLLEN = "beeswarm.field-pollen";
     public final String BEESWARM_AMULET_POSSIBLE_BUFF = "beeswarm.amulet-possible-buff";
+    public final String BEESWARM_STAT_INACTIVE = "beeswarm.stat-inactive";
+    public final String BEESWARM_STAT = "beeswarm.stat";
     public final String BEESWARM_BUFF_INACTIVE = "beeswarm.buff-inactive";
     public final String BEESWARM_BUFF = "beeswarm.buff";
     public final String BEESWARM_BOND = "beeswarm.bond";
@@ -233,8 +236,8 @@ public class I18N {
     public final String BEESWARM_USER_STATS_REDPOLLEN = "beeswarm.user.stats.redpollen";
     public final String BEESWARM_USER_STATS_WHITEPOLLEN = "beeswarm.user.stats.whitepollen";
     public final String BEESWARM_USER_STATS_POLLEN = "beeswarm.user.stats.pollen";
+    public final String BEESWARM_USER_STATS_CAPACITY = "beeswarm.user.stats.capacity";
     public final String BEESWARM_USER_STATS_HONEYPERPOLLEN = "beeswarm.user.stats.honeyperpollen";
-    public final String BEESWARM_USER_STATS_HONEYTOKENS = "beeswarm.user.stats.honeytokens";
     public final String BEESWARM_USER_STATS_CONVERTRATE = "beeswarm.user.stats.convertrate";
     public final String BEESWARM_USER_STATS_SUPERCRITICALPOWER = "beeswarm.user.stats.supercriticalpower";
     public final String BEESWARM_USER_STATS_CRITICALPOWER = "beeswarm.user.stats.criticalpower";
@@ -1023,6 +1026,7 @@ public class I18N {
     public final String BEESWARM_GUIDE_GUIDENPC4_DIALOG3 = "beeswarm.guide.guidenpc4.dialog3";
     public final String BEESWARM_GUIDE_GUIDENPC4_DIALOG2 = "beeswarm.guide.guidenpc4.dialog2";
     public final String BEESWARM_GUIDE_GUIDENPC4_DIALOG1 = "beeswarm.guide.guidenpc4.dialog1";
+    public final String BEESWARM_GUIDE_GUIDENPC3_DIALOG4 = "beeswarm.guide.guidenpc3.dialog4";
     public final String BEESWARM_GUIDE_GUIDENPC3_DIALOG3 = "beeswarm.guide.guidenpc3.dialog3";
     public final String BEESWARM_GUIDE_GUIDENPC3_DIALOG2 = "beeswarm.guide.guidenpc3.dialog2";
     public final String BEESWARM_GUIDE_GUIDENPC3_DIALOG1 = "beeswarm.guide.guidenpc3.dialog1";
@@ -1202,6 +1206,7 @@ public class I18N {
     public final String BEESWARM_BADGE_CADET = "beeswarm.badge.cadet";
     public final String BEESWARM_BADGE_JUNIOR = "beeswarm.badge.junior";
     public final String BEESWARM_BADGE_REWARD = "beeswarm.badge.reward";
+    public final String BEESWARM_USER_STATS_HONEYTOKENS = "beeswarm.user.stats.honeytokens";
     public final String QUEST_THEFAMILYFINAL_COMPLETION = "quest.thefamilyfinal.completion";
     public final String QUEST_THEFAMILYFINAL_DURING = "quest.thefamilyfinal.during";
     public final String QUEST_THEFAMILYFINAL_START = "quest.thefamilyfinal.start";

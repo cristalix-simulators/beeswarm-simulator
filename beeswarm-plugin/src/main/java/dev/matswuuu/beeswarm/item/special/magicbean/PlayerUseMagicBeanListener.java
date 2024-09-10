@@ -1,7 +1,9 @@
 package dev.matswuuu.beeswarm.item.special.magicbean;
 
+import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.event.user.field.sprout.UserSproutSpawnEvent;
 import dev.matswuuu.beeswarm.event.user.item.usable.UserActivateUsableItemEvent;
+import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.field.sprout.SproutManager;
 import dev.matswuuu.beeswarm.field.sprout.SproutName;
@@ -28,6 +30,12 @@ public class PlayerUseMagicBeanListener {
         var field = fieldService.verifyOnField(user);
         if (field == null) {
             event.setAmount(0);
+            return;
+        }
+
+        if (field.getFieldColor() == Field.FieldColor.INFINITIVE) {
+            event.setAmount(0);
+            MessageUtil.sendMessage(user, I18N.BEESWARM_SPROUT_CAN_NOT_SPAWN_ON_THIS_FIELD);
             return;
         }
 

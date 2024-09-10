@@ -45,6 +45,10 @@ public class Location extends AbstractV3<Location> {
         this(null, x, y, z, yaw, pitch);
     }
 
+    public Location(String world, V3 v3, float yaw, float pitch) {
+        this(world, v3.getX(), v3.getY(), v3.getZ(), yaw, pitch);
+    }
+
     public Location(V3 v3) {
         this(null, v3.getX(), v3.getY(), v3.getZ());
     }

@@ -8,7 +8,7 @@ import lombok.experimental.FieldDefaults;
 import lombok.experimental.SuperBuilder;
 import ru.cristalix.enginex.util.math.V3;
 
-@SuperBuilder
+@SuperBuilder(toBuilder = true)
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class HiveSlot extends AbstractArmorStandEntity<HiveSlot> {

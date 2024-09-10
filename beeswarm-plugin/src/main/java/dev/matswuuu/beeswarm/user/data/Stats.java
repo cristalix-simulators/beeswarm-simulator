@@ -1,11 +1,13 @@
 package dev.matswuuu.beeswarm.user.data;
 
+import dev.matswuuu.beeswarm.I18N;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 
 import java.util.List;
+import java.util.Map;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -25,7 +27,7 @@ public enum Stats {
     CONVERT_RATE("beeswarm.user.stats.convertrate", 1D),
     HONEY_PER_POLLEN("beeswarm.user.stats.honeyperpollen", 1D),
 
-    CAPACITY("", 0),
+    CAPACITY("beeswarm.user.stats.capacity", 0, false),
 
     POLLEN("beeswarm.user.stats.pollen", 1D),
     WHITE_POLLEN("beeswarm.user.stats.whitepollen", 1D),
@@ -59,12 +61,29 @@ public enum Stats {
     RED_FIELD_CAPACITY("beeswarm.user.stats.redfieldcapacity", 1D),
     BLUE_FIELD_CAPACITY("beeswarm.user.stats.bluefieldcapacity", 1D);
 
+    private static final Map<String, String> LOCALIZATION_KEYS = Map.of(
+
+    );
     public static final Stats[] VALUES = values();
 
     String name;
     double defaultValue;
+    boolean percentage;
+
+    Stats(String name, double defaultValue) {
+        this(name, defaultValue, true);
+    }
 
     public int getIndex() {
         return List.of(VALUES).indexOf(this);
     }
+
+    public String getBuffKey(boolean active) {
+        if (percentage) {
+            return active ? I18N.BEESWARM_BUFF : I18N.BEESWARM_BUFF_INACTIVE;
+        } else {
+            return active ? I18N.BEESWARM_STAT : I18N.BEESWARM_STAT_INACTIVE;
+        }
+    }
+
 }

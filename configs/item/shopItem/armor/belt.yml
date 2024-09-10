@@ -6,26 +6,26 @@ item:
         list:
           - name: belt-pocket
             part: BELT
-            capacity: 5000
             buffs:
+              CAPACITY: 5000
               LOOT_LUCK: 0.25
               CONVERT_RATE: 0.05
           - name: belt-bag
             part: BELT
-            capacity: 25000
             buffs:
+              CAPACITY: 25000
               LOOT_LUCK: 0.5
               CONVERT_RATE: 0.1
           - name: mondo-belt-bag
             part: BELT
-            capacity: 100000
             buffs:
+              CAPACITY: 100000
               LOOT_LUCK: 0.75
               CONVERT_RATE: 0.2
           - name: honey-combelt
             part: BELT
-            capacity: 150000
             buffs:
+              CAPACITY: 150000
               LOOT_LUCK: 1
               CAPACITY_MULTIPLIER: 0.25
               CONVERT_RATE: 0.3

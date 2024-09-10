@@ -28,7 +28,7 @@ public class Bee {
     long nextToken;
 
     private int getAmount(int value) {
-        return (int) (value * (1 + 0.1 * (level - 1)));
+        return (int) (value * (1 + 0.1 * level));
     }
 
     public int getGatherAmount() {

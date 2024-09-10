@@ -329,6 +329,7 @@ hive:
         - red-bomb
     - name: bear
       localizedName: beeswarm.bee.type.bear.localizedname
+      donate: true
       color: COLORLESS
       rarity: EVENT
       gatherAmount: 10

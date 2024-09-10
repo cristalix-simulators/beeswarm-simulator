@@ -12,7 +12,7 @@ import ru.cristalix.enginex.Enginex;
 
 import java.util.*;
 
-@SuperBuilder
+@SuperBuilder(toBuilder = true)
 @Accessors(chain = true)
 @Setter
 @Getter
@@ -56,7 +56,7 @@ public abstract class AbstractEntity<T extends AbstractEntity<T, E>, E extends E
         entity.setEntityId((int) (-Math.random() * 100_000));
         entity.setInvisible(true);
         rescale();
-        setTexture(texture);
+        if (texture != null) setTexture(texture);
         setLocation(location);
 
         world.spawnEntity(entity);

@@ -97,11 +97,6 @@ public class PlayerEventListener {
     }
 
     @GenericEventHandler
-    public void onPlayerDamageByBlock(EntityDamageByBlockEvent event) {
-        event.setCancelled(event.getEntity() instanceof Player);
-    }
-
-    @GenericEventHandler
     public void onPlayerArmorStandManipulate(PlayerArmorStandManipulateEvent event) {
         event.setCancelled(event.getPlayer().getGameMode() != GameMode.CREATIVE);
     }
@@ -129,13 +124,20 @@ public class PlayerEventListener {
             modifiers.put(EntityDamageEvent.DamageModifier.ARMOR, 0D);
         }
 
-        if (teleportIfVoid(event)) return;
-        if (cancelIfDisabled(event)) return;
-        respawnIfDead(event);
+        handleDamageEvent(event);
     }
 
     @GenericEventHandler
-    public void onPlayerDamage(EntityDamageEvent event) {
+    public void onPlayerDamageByBlock(EntityDamageByBlockEvent event) {
+        handleDamageEvent(event);
+    }
+
+    @GenericEventHandler
+    public void onEntityDamage(EntityDamageEvent event) {
+        handleDamageEvent(event);
+    }
+
+    private void handleDamageEvent(EntityDamageEvent event) {
         if (teleportIfVoid(event)) return;
         if (cancelIfDisabled(event)) return;
         respawnIfDead(event);

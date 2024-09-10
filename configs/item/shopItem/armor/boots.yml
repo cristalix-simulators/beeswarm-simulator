@@ -6,26 +6,22 @@ item:
         list:
           - name: basic-boots
             part: BOOTS
-            capacity: 0
             buffs:
               POLLEN: 0.03
               DEFENSE: 0.1
           - name: hiking-boots
             part: BOOTS
-            capacity: 0
             buffs:
               POLLEN: 0.02
               DEFENSE: 0.1
           - name: beekeepers-boots
             part: BOOTS
-            capacity: 0
             buffs:
               POLLEN: 0.05
               DEFENSE: 0.2
               BEE_POLLEN: 0.2
           - name: gummy-boots
             part: BOOTS
-            capacity: 0
             buffs:
               GOO: 0.25
               POLLEN: 0.1

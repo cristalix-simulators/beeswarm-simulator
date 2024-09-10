@@ -16,6 +16,7 @@ public class BeeType {
 
     String name;
     String localizedName;
+    boolean donate;
     Bee.Color color;
     Bee.Rarity rarity;
     int gatherAmount;
@@ -24,19 +25,19 @@ public class BeeType {
     Map<Stats, Double> giftedBonus;
     List<String> abilities;
 
-    public BeeType(String name, String localizedName, String color, String rarity,
+    public BeeType(String name, String localizedName, boolean donate, Bee.Color color, Bee.Rarity rarity,
                    int gatherAmount, int productionAmount, int damage, List<String> abilities,
-                   Map<String, Double> giftedBonus) {
+                   Map<Stats, Double> giftedBonus) {
         this.name = name;
         this.localizedName = localizedName;
-        this.color = Bee.Color.valueOf(color);
-        this.rarity = Bee.Rarity.valueOf(rarity);
+        this.donate = donate;
+        this.color = color;
+        this.rarity = rarity;
         this.gatherAmount = gatherAmount;
         this.productionAmount = productionAmount;
         this.damage = damage;
         this.abilities = abilities == null ? new ArrayList<>() : abilities;
-        this.giftedBonus = giftedBonus.entrySet().stream()
-                .collect(Collectors.toMap(e -> Stats.valueOf(e.getKey()), Map.Entry::getValue));
+        this.giftedBonus = giftedBonus;
     }
 
 }

@@ -63,9 +63,6 @@ public class User implements GamePlayer {
 
     @Transient
     @NonFinal
-    long capacity;
-    @Transient
-    @NonFinal
     boolean converting;
 
     public User(UUID id) {

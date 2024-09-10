@@ -10,10 +10,6 @@ import lombok.extern.jackson.Jacksonized;
 
 @Jacksonized
 @SuperBuilder
-@Getter
-@FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
 public class ArmorItem extends AbstractShopItem implements PassiveAbility {
-
-    long capacity;
 
 }
