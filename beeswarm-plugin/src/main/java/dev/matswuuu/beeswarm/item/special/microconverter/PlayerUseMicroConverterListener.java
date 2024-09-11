@@ -1,6 +1,8 @@
 package dev.matswuuu.beeswarm.item.special.microconverter;
 
 import dev.matswuuu.beeswarm.event.user.item.usable.UserActivateUsableItemEvent;
+import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
+import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 import dev.matswuuu.beeswarm.structure.instantconverter.InstantConverterManager;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
@@ -18,6 +20,11 @@ public class PlayerUseMicroConverterListener {
 
     @GenericEventHandler
     public void onUserActivateUsableItem(UserActivateUsableItemEvent<MicroConverter> event) {
-        if (!instantConverterManager.convert(event.getGamePlayer())) event.setAmount(0);
+        var user = event.getGamePlayer();
+        var pollen = user.getPollen();
+
+        if (instantConverterManager.convert(user))
+            new UserCompleteTaskEvent(user, QuestRequirement.MAKE_HONEY, pollen).callEvent();
+        else event.setAmount(0);
     }
 }

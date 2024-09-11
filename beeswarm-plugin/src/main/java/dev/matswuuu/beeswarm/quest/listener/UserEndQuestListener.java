@@ -11,7 +11,7 @@ public class UserEndQuestListener {
 
     @GenericEventHandler
     public void onUserEndQuest(UserEndQuestEvent event) {
-        new UserCompleteTaskEvent(event.getGamePlayer(), QuestRequirement.RAISE_BEE_LEVEL, 1L).callEvent();
+        new UserCompleteTaskEvent(event.getGamePlayer(), QuestRequirement.COMPLETE_QUEST, 1L).callEvent();
     }
 
 }

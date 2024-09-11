@@ -5,6 +5,10 @@ import lombok.experimental.UtilityClass;
 @UtilityClass
 public class I18N2 {
 
+    public final String STAT_LOCALIZED_NAME_PATTERN = "beeswarm.user.stats.%s";
+
+    public final String QUEST_TEMPLATE_PATTERN = "beeswarm.quest.requirement.%s.template";
+
     public final String CERTAIN_EGG_NAME_PATTERN = "certain-egg-%s";
 
     public final String STRUCTURE_LOCALIZED_NAME_PATTERN = "beeswarm.structure.%s.localized-name";

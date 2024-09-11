@@ -1,6 +1,8 @@
 package dev.matswuuu.beeswarm.user.data;
 
 import dev.matswuuu.beeswarm.I18N;
+import dev.matswuuu.beeswarm.I18N2;
+import dev.matswuuu.sprukkit.library.util.I18n;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -54,7 +56,7 @@ public enum Stats {
     BEE_RED_ATTACK("beeswarm.user.stats.beeredattack", 1D),
     BEE_BLUE_ATTACK("beeswarm.user.stats.beeblueattack", 1D),
 
-    CAPACITY_MULTIPLIER("beeswarm.user.stats.capacitymultiplier", 0D),
+    CAPACITY_MULTIPLIER("beeswarm.user.stats.capacitymultiplier", 1D),
     WHITE_FIELD_CAPACITY("beeswarm.user.stats.whitefieldcapacity", 1D),
     RED_FIELD_CAPACITY("beeswarm.user.stats.redfieldcapacity", 1D),
     BLUE_FIELD_CAPACITY("beeswarm.user.stats.bluefieldcapacity", 1D),
@@ -64,9 +66,6 @@ public enum Stats {
     PATCHES_COLLECT(0, false),
     POLLEN_COLLECT(0, false);
 
-    private static final Map<String, String> LOCALIZATION_KEYS = Map.of(
-
-    );
     public static final Stats[] VALUES = values();
 
     String name;
@@ -78,7 +77,7 @@ public enum Stats {
     }
 
     Stats(double defaultValue, boolean percentage) {
-        this.name = toString().replace("_", "-").toLowerCase();
+        this.name = I18N2.STAT_LOCALIZED_NAME_PATTERN.formatted(toString().replace("_", "-").toLowerCase());
         this.defaultValue = defaultValue;
         this.percentage = percentage;
     }

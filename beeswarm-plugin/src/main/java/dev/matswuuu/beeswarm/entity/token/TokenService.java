@@ -73,6 +73,8 @@ public class TokenService {
 
         new UserCompleteTaskEvent(user,
                 QuestRequirement.COLLECT_ABILITY, token.getName(), 1L).callEvent();
+        new UserCompleteTaskEvent(user,
+                QuestRequirement.COLLECT_ABILITY, QuestRequirement.EMPTY_KEY, 1L).callEvent();
 
         log.debug("{} collected token {}", user.getId(), token.getName());
 

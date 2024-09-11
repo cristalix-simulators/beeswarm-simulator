@@ -34,7 +34,7 @@ public class ItemTooltip extends AbstractTooltip {
         }
 
         val hasDescription = !description.isEmpty();
-        val descriptionText = new Text(description).setAutoSkip(280);
+        val descriptionText = new Text(description);
         if (hasCharacteristics) descriptionText.setPos(new V3(0, 20));
 
         val layout = new VerticalLayout(8)
@@ -51,6 +51,8 @@ public class ItemTooltip extends AbstractTooltip {
         var x = (nameText.getSize().getX() + 14) * 1.24;
         x = Math.max((layout.getSize().getX() + 14) * 1.16, x);
         x += 14;
+
+        descriptionText.setAutoSkip(x - 28);
         nameCarved.setSize(new V3(x, 48));
         panel.setSize(new V3(x, 48 + 10 + layout.getSize().getY() +
                 (hasDescription ? 18 : 0) +

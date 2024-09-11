@@ -27,7 +27,7 @@ public class HideService {
     ITideService tideService;
 
     public void hide(Player player, boolean hidden) {
-        this.hidden.add(player.getUniqueId());
+        if (hidden) this.hidden.add(player.getUniqueId());
 
         for (var p : gamePlayerService.getOnlinePlayers()) {
             if (hidden && !tideService.isVanished(p.getUniqueId()))

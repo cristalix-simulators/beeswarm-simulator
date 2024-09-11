@@ -71,7 +71,9 @@ public class UserStatsUpdater implements Runnable, Listener {
             var uuid = user.getId();
             var pollen = user.getPollen();
             var honey = user.getHoney();
-            var capacity = user.getStats().get(Stats.CAPACITY);
+            var userStats = user.getStats();
+            var capacity = userStats.get(Stats.CAPACITY) * userStats.get(Stats.CAPACITY_MULTIPLIER);
+
             var data = new LastData(pollen, honey, capacity);
 
             var oldData = cache.getIfPresent(uuid);

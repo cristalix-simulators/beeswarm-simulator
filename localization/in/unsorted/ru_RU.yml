@@ -1,4 +1,5 @@
 beeswarm:
+  honey: "Мёд \uE32C"
   screen:
     badge:
       description: "Открыть меню с достижениями"

@@ -31,6 +31,9 @@ public class ItemService {
 
     @SneakyThrows
     public AbstractItem deserializeItem(String itemName) {
+        if (!itemsJson.containsKey(itemName))
+            throw new IllegalArgumentException("No item configuration was found for %s".formatted(itemName));
+
         var entry = itemsJson.get(itemName);
         return (AbstractItem) objectMapper.readValue(entry.getKey().toString(), entry.getValue());
     }

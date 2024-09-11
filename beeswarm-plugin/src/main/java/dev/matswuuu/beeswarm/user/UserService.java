@@ -99,7 +99,7 @@ public class UserService {
 
         var pollen = (collected + flowerBlock.getValue()) * stats.get(Stats.POLLEN) * stats.get(colorPollen) * fieldBoost;
         var userPollen = user.getPollen();
-        var userCapacity = stats.get(Stats.CAPACITY);
+        var userCapacity = stats.get(Stats.CAPACITY) * stats.get(Stats.CAPACITY_MULTIPLIER);
 
         if (flowerBlock.getFieldColor() != Field.FieldColor.INFINITIVE && userPollen + pollen > userCapacity) {
             user.setPollen(userCapacity);

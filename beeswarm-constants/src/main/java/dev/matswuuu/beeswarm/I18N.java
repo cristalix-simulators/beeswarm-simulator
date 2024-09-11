@@ -211,6 +211,10 @@ public class I18N {
     public final String BEESWARM_UTIL_ITALIC = "beeswarm.util.italic";
     public final String BEESWARM_UTIL_BOLD = "beeswarm.util.bold";
     public final String BEESWARM_SUCCESS = "beeswarm.success";
+    public final String BEESWARM_HONEY = "beeswarm.honey";
+    public final String BEESWARM_USER_STATS_POLLEN_COLLECT = "beeswarm.user.stats.pollen-collect";
+    public final String BEESWARM_USER_STATS_PATCHES_COLLECT = "beeswarm.user.stats.patches-collect";
+    public final String BEESWARM_USER_STATS_CAPACITY = "beeswarm.user.stats.capacity";
     public final String BEESWARM_USER_STATS_BLUEFIELDCAPACITY = "beeswarm.user.stats.bluefieldcapacity";
     public final String BEESWARM_USER_STATS_REDFIELDCAPACITY = "beeswarm.user.stats.redfieldcapacity";
     public final String BEESWARM_USER_STATS_WHITEFIELDCAPACITY = "beeswarm.user.stats.whitefieldcapacity";
@@ -236,7 +240,6 @@ public class I18N {
     public final String BEESWARM_USER_STATS_REDPOLLEN = "beeswarm.user.stats.redpollen";
     public final String BEESWARM_USER_STATS_WHITEPOLLEN = "beeswarm.user.stats.whitepollen";
     public final String BEESWARM_USER_STATS_POLLEN = "beeswarm.user.stats.pollen";
-    public final String BEESWARM_USER_STATS_CAPACITY = "beeswarm.user.stats.capacity";
     public final String BEESWARM_USER_STATS_HONEYPERPOLLEN = "beeswarm.user.stats.honeyperpollen";
     public final String BEESWARM_USER_STATS_CONVERTRATE = "beeswarm.user.stats.convertrate";
     public final String BEESWARM_USER_STATS_SUPERCRITICALPOWER = "beeswarm.user.stats.supercriticalpower";
@@ -332,6 +335,9 @@ public class I18N {
     public final String BEESWARM_QUEST_REQUIREMENT_COLLECT_BLUE_POLLEN_FROM_FIELD_TEMPLATE = "beeswarm.quest.requirement.collect-blue-pollen-from-field.template";
     public final String BEESWARM_QUEST_REQUIREMENT_COLLECT_RED_POLLEN_FROM_FIELD_TEMPLATE = "beeswarm.quest.requirement.collect-red-pollen-from-field.template";
     public final String BEESWARM_QUEST_REQUIREMENT_COLLECT_ANY_POLLEN_FROM_FIELD_TEMPLATE = "beeswarm.quest.requirement.collect-any-pollen-from-field.template";
+    public final String BEESWARM_QUEST_GOT_REWARD_ITEM = "beeswarm.quest.got-reward-item";
+    public final String BEESWARM_QUEST_GOT_REWARD = "beeswarm.quest.got-reward";
+    public final String BEESWARM_QUEST_STARTED_NEW_QUEST = "beeswarm.quest.started-new-quest";
     public final String BEESWARM_QUEST_PRICKLYPEARS_LOCALIZEDNAME = "beeswarm.quest.pricklypears.localizedname";
     public final String BEESWARM_QUEST_EXTREMESTIRFRY_LOCALIZEDNAME = "beeswarm.quest.extremestirfry.localizedname";
     public final String BEESWARM_QUEST_LADYBUGPOPPERS_LOCALIZEDNAME = "beeswarm.quest.ladybugpoppers.localizedname";
@@ -1153,6 +1159,7 @@ public class I18N {
     public final String BEESWARM_BEE_SLOT_SCREEN_JELLY_CERTAINLY_GIFTED = "beeswarm.bee.slot.screen.jelly.certainly-gifted";
     public final String BEESWARM_BEE_SLOT_SCREEN_JELLY_USEUNTILGIFTED = "beeswarm.bee.slot.screen.jelly.useuntilgifted";
     public final String BEESWARM_BEE_SLOT_SCREEN_JELLY_USEUNTIL = "beeswarm.bee.slot.screen.jelly.useuntil";
+    public final String BEESWARM_BEE_SLOT_CAN_EXPAND = "beeswarm.bee.slot.can-expand";
     public final String BEESWARM_BEE_COLOR_RED_LOCALIZED_NAME = "beeswarm.bee.color.red.localized-name";
     public final String BEESWARM_BEE_COLOR_BLUE_LOCALIZED_NAME = "beeswarm.bee.color.blue.localized-name";
     public final String BEESWARM_BEE_COLOR_COLORLESS_LOCALIZED_NAME = "beeswarm.bee.color.colorless.localized-name";
@@ -1206,6 +1213,8 @@ public class I18N {
     public final String BEESWARM_BADGE_CADET = "beeswarm.badge.cadet";
     public final String BEESWARM_BADGE_JUNIOR = "beeswarm.badge.junior";
     public final String BEESWARM_BADGE_REWARD = "beeswarm.badge.reward";
+    public final String BEESWARM_QUEST_GET_REWARD_ITEM = "beeswarm.quest.get-reward-item";
+    public final String BEESWARM_QUEST_GET_REWARD = "beeswarm.quest.get-reward";
     public final String BEESWARM_USER_STATS_HONEYTOKENS = "beeswarm.user.stats.honeytokens";
     public final String QUEST_THEFAMILYFINAL_COMPLETION = "quest.thefamilyfinal.completion";
     public final String QUEST_THEFAMILYFINAL_DURING = "quest.thefamilyfinal.during";

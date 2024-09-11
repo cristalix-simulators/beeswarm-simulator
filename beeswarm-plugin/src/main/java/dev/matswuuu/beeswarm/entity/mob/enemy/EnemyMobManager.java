@@ -113,12 +113,14 @@ public class EnemyMobManager {
     public void onUserDefeatEnemyMob(UserDefeatEnemyMobEvent<?> event) {
         var user = event.getGamePlayer();
         var mob = event.getMob();
-        var mobName = mob.getName();
 
         var battlePoints = mob.getBattlePoints();
-        user.setBattlePoints(user.getBattlePoints() + battlePoints);
+        if (battlePoints > 0) {
+            user.setBattlePoints(user.getBattlePoints() + battlePoints);
+            new UserCompleteTaskEvent(user, QuestRequirement.ADD_BATTLEPOINT, battlePoints).callEvent();
+        }
 
-        new UserCompleteTaskEvent(user, QuestRequirement.ADD_BATTLEPOINT, battlePoints).callEvent();
+        var mobName = mob.getName();
         new UserCompleteTaskEvent(user, QuestRequirement.KILL_MOB, mobName, 1L).callEvent();
         log.debug("{} killed {}", user.getId(), mobName);
 

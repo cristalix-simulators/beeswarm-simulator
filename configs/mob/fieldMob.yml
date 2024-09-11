@@ -11,7 +11,7 @@ mob:
       height: 2.3
       respawnCooldown: 600
       honeyReward: 75
-      battlePointsReward: 1
+      battlePoints: 1
       spawnArea: blueflower
       itemReward:
         - min: 1
@@ -53,7 +53,7 @@ mob:
       height: 2.3
       respawnCooldown: 600
       honeyReward: 75
-      battlePointsReward: 1
+      battlePoints: 1
       spawnArea: clover
       itemReward:
         - min: 1
@@ -94,7 +94,7 @@ mob:
       height: 2.3
       respawnCooldown: 600
       honeyReward: 75
-      battlePointsReward: 1
+      battlePoints: 1
       spawnArea: bamboo
       level: 2
       itemReward:
@@ -137,7 +137,7 @@ mob:
       height: 2.3
       respawnCooldown: 600
       honeyReward: 75
-      battlePointsReward: 1
+      battlePoints: 1
       itemReward:
         - min: 1
           max: 5
@@ -179,7 +179,7 @@ mob:
       height: 2.3
       respawnCooldown: 600
       honeyReward: 75
-      battlePointsReward: 1
+      battlePoints: 1
       spawnArea: pineapple
       itemReward:
         - min: 1
@@ -221,7 +221,7 @@ mob:
       height: 2.3
       respawnCooldown: 600
       honeyReward: 75
-      battlePointsReward: 1
+      battlePoints: 1
       spawnArea: mushroom
       itemReward:
         - min: 1
@@ -263,7 +263,7 @@ mob:
       height: 2.3
       respawnCooldown: 600
       honeyReward: 75
-      battlePointsReward: 1
+      battlePoints: 1
       spawnArea: clover
       itemReward:
         - min: 1
@@ -305,7 +305,7 @@ mob:
       height: 2.3
       respawnCooldown: 600
       honeyReward: 75
-      battlePointsReward: 1
+      battlePoints: 1
       spawnArea: strawberry
       itemReward:
         - min: 1
@@ -347,7 +347,7 @@ mob:
       height: 2.3
       respawnCooldown: 600
       honeyReward: 75
-      battlePointsReward: 1
+      battlePoints: 1
       spawnArea: strawberry
       itemReward:
         - min: 1
@@ -390,7 +390,7 @@ mob:
       height: 2.8
       respawnCooldown: 600
       honeyReward: 75
-      battlePointsReward: 1
+      battlePoints: 1
       spawnArea: spider
       itemReward:
         - min: 1
@@ -448,7 +448,7 @@ mob:
       height: 2.3
       respawnCooldown: 1200
       honeyReward: 250
-      battlePointsReward: 5
+      battlePoints: 5
       spawnArea: pineapple
       itemReward:
         - min: 1
@@ -494,7 +494,7 @@ mob:
       height: 2.3
       respawnCooldown: 1200
       honeyReward: 250
-      battlePointsReward: 5
+      battlePoints: 5
       spawnArea: pinetree
       itemReward:
         - min: 1
@@ -540,7 +540,7 @@ mob:
       height: 2.3
       respawnCooldown: 1200
       honeyReward: 250
-      battlePointsReward: 5
+      battlePoints: 5
       spawnArea: pinetree
       itemReward:
         - min: 1
@@ -587,7 +587,7 @@ mob:
       height: 5
       respawnCooldown: 1200
       honeyReward: 5000
-      battlePointsReward: 25
+      battlePoints: 25
       spawnArea: cactus
       itemReward:
         - min: 1
@@ -645,7 +645,7 @@ mob:
       height: 2.3
       respawnCooldown: 1200
       honeyReward: 1000
-      battlePointsReward: 5
+      battlePoints: 5
       spawnArea: rose
       itemReward:
         - min: 1
@@ -691,7 +691,7 @@ mob:
       height: 2.3
       respawnCooldown: 1200
       honeyReward: 1000
-      battlePointsReward: 5
+      battlePoints: 5
       spawnArea: rose
       itemReward:
         - min: 1

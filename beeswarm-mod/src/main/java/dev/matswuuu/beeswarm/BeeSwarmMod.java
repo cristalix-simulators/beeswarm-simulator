@@ -10,7 +10,6 @@ import dev.matswuuu.beeswarm.bytebuf.handlers.entity.token.TokenReader;
 import dev.matswuuu.beeswarm.bytebuf.handlers.hud.PassiveAbilityReader;
 import dev.matswuuu.beeswarm.bytebuf.handlers.inventory.InventoryItemReader;
 import dev.matswuuu.beeswarm.bytebuf.handlers.screen.*;
-import dev.matswuuu.beeswarm.bytebuf.handlers.entity.slot.HiveSlotReader;
 import dev.matswuuu.beeswarm.bytebuf.handlers.screen.shop.LargeShopReader;
 import dev.matswuuu.beeswarm.bytebuf.handlers.screen.shop.SmallShopReader;
 import dev.matswuuu.beeswarm.configuration.ConfigurationManager;
@@ -88,7 +87,6 @@ public class BeeSwarmMod extends AbstractSprukkitMod {
                 new InventoryItemReader(),
                 new BadgeReader(),
                 new QuestReader(),
-                new HiveSlotReader(),
                 new DonateGroupReader(),
                 new LargeShopReader(),
                 new SmallShopReader(),

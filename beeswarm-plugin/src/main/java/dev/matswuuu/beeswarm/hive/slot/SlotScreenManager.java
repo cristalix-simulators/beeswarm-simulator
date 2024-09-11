@@ -26,9 +26,7 @@ public class SlotScreenManager {
     TreeMap<Long, Integer> bondPerLevel;
 
     public void openSlot(User user, int index) {
-        var bees = user.getBees();
-        if (bees.size() - 1 < index) return;
-        var bee = bees.get(index);
+        var bee = user.getBees().get(index);
 
         if (bee == null) {
             var texture = Utils.getTexturedItemStack("basic-hive-slot");

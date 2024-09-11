@@ -13,7 +13,7 @@ mob:
       height: 2.3
       respawnCooldown: 345600
       honeyReward: 30000000
-      battlePointsReward: 500
+      battlePoints: 500
       spawnArea: stumpsnail
       itemReward:
         - min: 5
@@ -67,7 +67,7 @@ mob:
       scale: 1.4
       respawnCooldown: 86400
       honeyReward: 5000
-      battlePointsReward: 150
+      battlePoints: 150
       spawnArea: kingbeetle
       itemReward:
         - min: 1
@@ -125,7 +125,7 @@ mob:
       scale: 1.4
       respawnCooldown: 172800
       honeyReward: 5000000
-      battlePointsReward: 200
+      battlePoints: 200
       spawnArea: cavebear
       itemReward:
         - min: 1

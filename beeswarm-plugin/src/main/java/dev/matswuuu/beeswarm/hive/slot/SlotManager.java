@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.hive.slot;
 
+import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.UserUtil;
@@ -8,6 +9,7 @@ import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerInitializeEvent;
 import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.library.util.I18n;
 import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -16,6 +18,7 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.inventory.EquipmentSlot;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -81,7 +84,8 @@ public class SlotManager {
 
     @GenericEventHandler
     public void onPlayerInteract(PlayerInteractEvent event) {
-        if (event.getAction() != Action.RIGHT_CLICK_BLOCK) return;
+        if (event.getAction() != Action.RIGHT_CLICK_BLOCK ||
+                event.getHand() != EquipmentSlot.HAND) return;
 
         var location = event.getClickedBlock().getLocation();
         var world = location.getWorld();
@@ -95,8 +99,15 @@ public class SlotManager {
                         l.getBlockZ() == z)
                 .findFirst()
                 .map(hiveBlocks::indexOf)
-                .ifPresent(index -> slotScreenManager.openSlot(UserUtil.getUser(event.getPlayer()), index));
+                .ifPresent(index -> {
+                    var user = UserUtil.getUser(event.getPlayer());
+                    var bees = user.getBees();
 
+                    if (bees.size() - 1 < index)
+                        I18n.sendTranslatableMessage(user, I18N.BEESWARM_BEE_SLOT_CAN_EXPAND);
+                    else
+                        slotScreenManager.openSlot(user, index);
+                });
     }
 
 }

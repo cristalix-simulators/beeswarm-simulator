@@ -68,8 +68,11 @@ public class QuestScreen extends BookScreen {
         if (quests.isEmpty()) quests.add(new ArrayList<>());
 
         var list = quests.get(quests.size() - 1);
-        if (list.size() == 2 ||
-                (list.size() == 1 && list.get(0).getRequirements().size() > 4)) {
+        val size = list.size();
+        if (size == 2 ||
+                size == 1 && list.get(0).getRequirements().size() > 4 ||
+                size == 1 && quest.getRequirements().size() > 4
+        ) {
             list = new ArrayList<>();
             quests.add(list);
         }

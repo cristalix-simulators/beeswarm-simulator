@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.quest.data;
 
 import dev.matswuuu.beeswarm.I18N;
+import dev.matswuuu.beeswarm.I18N2;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
@@ -40,7 +41,7 @@ public enum QuestRequirement {
     QuestRequirement(Type type) {
         this.type = type;
         var key = name().toLowerCase().replace("_", "-");
-        this.template = "beeswarm.quest.requirement." + key + ".template";
+        this.template = I18N2.QUEST_TEMPLATE_PATTERN.formatted(key);
     }
 
     public String getLocalizedName(String object) {

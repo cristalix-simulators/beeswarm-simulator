@@ -9,12 +9,14 @@ import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 import dev.matswuuu.beeswarm.quest.data.QuestState;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.library.util.I18n;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import net.md_5.bungee.api.chat.BaseComponent;
+import net.md_5.bungee.api.chat.ComponentBuilder;
 import net.md_5.bungee.api.chat.TranslatableComponent;
 import org.bukkit.entity.Player;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -38,15 +40,16 @@ public class BearQuestManager {
         log.debug("{}({}) started new quest {}",
                 player.getName(), user.getId(), questData.getName());
 
+        var localizedName = questData.getLocalizedName();
         wada.getDialogModule().dialogBuilder()
-                .title(questData.getLocalizedName())
+                .title(localizedName)
                 .focused(true)
                 .delayBeforeAnswer(0)
                 .addDialog("\uE09A", questData.getStart())
                 .build()
                 .send(player);
 
-        I18n.sendTranslatableMessage(player, I18N.BEESWARM_QUEST_STARTED_NEW_QUEST);
+        I18n.sendTranslatableMessage(player, I18N.BEESWARM_QUEST_STARTED_NEW_QUEST, localizedName);
         user.getQuests().putCurrentQuest(bear.getName(), questData);
         new UserStartQuestEvent(user, questData).callEvent();
     }
@@ -67,26 +70,30 @@ public class BearQuestManager {
         var rewardComponents = new ArrayList<BaseComponent>();
 
         var honeyReward = quest.getHoneyReward();
-        if (honeyReward > 0) userRepository.changeHoneyAmount(user, honeyReward);
-
+        if (honeyReward > 0) {
+            userRepository.changeHoneyAmount(user, honeyReward);
+            rewardComponents.add(new TranslatableComponent(
+                    I18n.of(I18N.BEESWARM_QUEST_GOT_REWARD_ITEM, I18N.BEESWARM_HONEY, Utils.formatNumber(honeyReward)))
+            );
+        }
 
         var itemReward = quest.getItemReward();
-        if (itemReward == null) {
+        if (itemReward != null) {
             for (var e : quest.getItemReward().entrySet()) {
                 var amount = e.getValue();
                 var item = userRepository.changeItemAmount(user, e.getKey(), amount);
 
                 rewardComponents.add(new TranslatableComponent(
-                        I18n.of(I18N.BEESWARM_STRUCTURE_DISPENSER_ITEM, item.getLocalizedName(), amount))
+                        I18n.of(I18N.BEESWARM_QUEST_GOT_REWARD_ITEM, item.getLocalizedName(), Utils.formatNumber(amount)))
                 );
             }
         }
 
-        I18n.sendTranslatableMessage(player, );
-
-
-        var itemReward = quest.getItemReward();
-        if (itemReward != null) userRepository.changeItemAmount(user, itemReward, 1);
+        var components = new ComponentBuilder(
+                new TranslatableComponent(I18N.BEESWARM_QUEST_GOT_REWARD))
+                .append(rewardComponents.toArray(BaseComponent[]::new))
+                .create();
+        user.getPlayer().sendMessage(components);
 
         user.getQuests().raiseCompletedQuestAmount(bear.getName());
 
