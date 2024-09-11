@@ -45,7 +45,8 @@ public class TokenIntersectionTask implements Runnable {
 
             if (user != null) {
                 var uuid = user.getId();
-                if (ownerUuid == null || ownerUuid.equals(uuid)) {
+                if (token instanceof PublicToken<?> ||
+                        (ownerUuid == null || ownerUuid.equals(uuid))) {
                     var fb = fieldService.getFlowerBlock(location.getBlock());
                     if (!intersected.contains(uuid)) {
                         intersected.add(uuid);

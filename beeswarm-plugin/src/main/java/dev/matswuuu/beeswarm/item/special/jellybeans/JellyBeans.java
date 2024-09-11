@@ -8,6 +8,7 @@ import lombok.experimental.FieldDefaults;
 import lombok.experimental.SuperBuilder;
 import lombok.extern.jackson.Jacksonized;
 
+import java.util.List;
 import java.util.Set;
 
 @Jacksonized
@@ -17,7 +18,7 @@ import java.util.Set;
 public class JellyBeans extends AbstractItem implements UsableItem {
 
     long beansAmount;
-    Set<Bean> beans;
+    List<Bean> beans;
     Bean sharingBonusBean;
 
 }

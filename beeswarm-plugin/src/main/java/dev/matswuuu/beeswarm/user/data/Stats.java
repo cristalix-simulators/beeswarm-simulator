@@ -27,8 +27,6 @@ public enum Stats {
     CONVERT_RATE("beeswarm.user.stats.convertrate", 1D),
     HONEY_PER_POLLEN("beeswarm.user.stats.honeyperpollen", 1D),
 
-    CAPACITY("beeswarm.user.stats.capacity", 0, false),
-
     POLLEN("beeswarm.user.stats.pollen", 1D),
     WHITE_POLLEN("beeswarm.user.stats.whitepollen", 1D),
     RED_POLLEN("beeswarm.user.stats.redpollen", 1D),
@@ -59,7 +57,12 @@ public enum Stats {
     CAPACITY_MULTIPLIER("beeswarm.user.stats.capacitymultiplier", 0D),
     WHITE_FIELD_CAPACITY("beeswarm.user.stats.whitefieldcapacity", 1D),
     RED_FIELD_CAPACITY("beeswarm.user.stats.redfieldcapacity", 1D),
-    BLUE_FIELD_CAPACITY("beeswarm.user.stats.bluefieldcapacity", 1D);
+    BLUE_FIELD_CAPACITY("beeswarm.user.stats.bluefieldcapacity", 1D),
+
+    CAPACITY(0, false),
+
+    PATCHES_COLLECT(0, false),
+    POLLEN_COLLECT(0, false);
 
     private static final Map<String, String> LOCALIZATION_KEYS = Map.of(
 
@@ -74,16 +77,19 @@ public enum Stats {
         this(name, defaultValue, true);
     }
 
+    Stats(double defaultValue, boolean percentage) {
+        this.name = toString().replace("_", "-").toLowerCase();
+        this.defaultValue = defaultValue;
+        this.percentage = percentage;
+    }
+
     public int getIndex() {
         return List.of(VALUES).indexOf(this);
     }
 
     public String getBuffKey(boolean active) {
-        if (percentage) {
-            return active ? I18N.BEESWARM_BUFF : I18N.BEESWARM_BUFF_INACTIVE;
-        } else {
-            return active ? I18N.BEESWARM_STAT : I18N.BEESWARM_STAT_INACTIVE;
-        }
+        if (percentage) return active ? I18N.BEESWARM_BUFF : I18N.BEESWARM_BUFF_INACTIVE;
+        else return active ? I18N.BEESWARM_STAT : I18N.BEESWARM_STAT_INACTIVE;
     }
 
 }

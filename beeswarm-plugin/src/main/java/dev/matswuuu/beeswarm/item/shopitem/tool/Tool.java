@@ -16,8 +16,6 @@ import lombok.extern.jackson.Jacksonized;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class Tool extends AbstractShopItem {
 
-    int patches;
-    int pollen;
     Pattern.PatternEnum pattern;
     long cooldown;
     @Builder.Default

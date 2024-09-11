@@ -34,8 +34,9 @@ public class ToolManager {
 
     private void dig(User user) {
         var tool = (Tool) user.getEquipment().get(Equipment.TOOL);
-        var pollen = tool.getPollen();
-        var patches = tool.getPatches();
+        var userStats = user.getStats();
+        var pollen = userStats.get(Stats.POLLEN_COLLECT);
+        var patches = userStats.get(Stats.PATCHES_COLLECT);
         var color = tool.getColor();
 
         var blocks = tool.getPattern().getPattern().getBlocks(patches, user.getPlayer());

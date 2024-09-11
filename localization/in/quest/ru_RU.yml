@@ -1,5 +1,6 @@
 beeswarm:
   quest:
+    started-new-quest: "§aВы получили новое задание '%s'"
     requirement:
       collect-any-pollen-from-field:
         template: "Соберите §2%s§r пыльцы с \"§2%a§r поле\""

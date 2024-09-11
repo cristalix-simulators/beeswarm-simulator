@@ -16,9 +16,9 @@ import java.util.List;
 @FunctionalInterface
 public interface Pattern {
 
-    List<Location> getBlocks(int patches, Player player);
+    List<Location> getBlocks(double patches, Player player);
 
-    private static List<Location> line(int patches, Player player) {
+    private static List<Location> line(double patches, Player player) {
         var yaw = (int) player.getEyeLocation().getYaw() + 45;
 
         if (yaw < 0) yaw += 360;
@@ -46,7 +46,7 @@ public interface Pattern {
         return locs;
     }
 
-    private static List<Location> surround(int patches, Player player) {
+    private static List<Location> surround(double patches, Player player) {
         var diameter = Math.sqrt(patches);
         int radius = ((int) diameter - 1) / 2;
 
@@ -68,7 +68,7 @@ public interface Pattern {
         return locs;
     }
 
-    private static List<Location> bubble(int patches, Player player) {
+    private static List<Location> bubble(double patches, Player player) {
         var loc = player.getLocation();
         var cx = loc.getBlockX();
         var cy = loc.getBlockY();

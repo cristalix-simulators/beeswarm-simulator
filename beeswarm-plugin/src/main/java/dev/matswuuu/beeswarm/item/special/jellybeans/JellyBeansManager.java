@@ -5,6 +5,7 @@ import dev.matswuuu.beeswarm.event.user.stats.effect.UserEffectStartEvent;
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.event.user.token.UserTokenSpawnEvent;
 import dev.matswuuu.beeswarm.field.FieldService;
+import dev.matswuuu.beeswarm.utils.RandomUtil;
 import dev.matswuuu.beeswarm.utils.UserUtil;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
@@ -39,13 +40,11 @@ public class JellyBeansManager {
         }
 
         var field = fieldService.getField(user);
-
         var amount = item.getBeansAmount();
-        var beans = new ArrayList<>(item.getBeans());
-        Collections.shuffle(beans);
+        var beans = item.getBeans();
 
         for (int i = 0; i < amount; i++) {
-            var beanEffect = new BeanEffect(beans.get(i), user.getId());
+            var beanEffect = new BeanEffect(RandomUtil.getRandomElement(beans), user.getId());
             var loc = field.getRandomFlowerBlock().getBlock().getLocation();
             beanEffect.createEntity(loc);
             beanEffect.spawnEntity(loc);

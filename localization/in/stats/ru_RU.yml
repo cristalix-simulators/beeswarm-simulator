@@ -37,3 +37,5 @@ beeswarm:
       whitefieldcapacity: "Емкость на белых полях §c%d%s"
       redfieldcapacity: "Емкость на красных полях §c%d%s"
       bluefieldcapacity: "Емкость на синих полях §c%d%s"
+      patches-collect: "Площадь добычи пыльцы"
+      pollen-collect: "Пыльца за цветок"
