@@ -8,6 +8,7 @@ import dev.matswuuu.beeswarm.entity.mob.enemy.area.event.EventMobManager;
 import dev.matswuuu.beeswarm.event.user.mob.enemy.EnemyMobDieEvent;
 import dev.matswuuu.beeswarm.event.user.mob.enemy.UserDefeatEnemyMobEvent;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
+import dev.matswuuu.beeswarm.leaderboard.data.LeaderboardKey;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerCreateEvent;
@@ -118,6 +119,7 @@ public class EnemyMobManager {
         if (battlePoints > 0) {
             user.setBattlePoints(user.getBattlePoints() + battlePoints);
             new UserCompleteTaskEvent(user, QuestRequirement.ADD_BATTLEPOINT, battlePoints).callEvent();
+            user.getLeaderboardData().merge(LeaderboardKey.BATTLE_POINT, (long) battlePoints, Long::sum);
         }
 
         var mobName = mob.getName();

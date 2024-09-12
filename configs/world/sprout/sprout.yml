@@ -1,5 +1,13 @@
 sprout:
-  fadeTime: 300
+  sproutChances:
+    commonsprout: 60
+    raresprout: 25
+    epicsprout: 6
+    legendarysprout: 3
+    emeraldsprout: 1
+    gummysprout: 5
+  fadeTime: "5m"
+  randomSpawnTime: "15m"
   list:
     - name: commonsprout
       min: 2000000

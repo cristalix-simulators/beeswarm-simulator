@@ -13,20 +13,6 @@ import java.util.Map;
 
 @Jacksonized
 @SuperBuilder
-@Getter
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class MagicBean extends AbstractItem implements UsableItem {
-
-    ProbabilityMap<String> sprouts;
-
-    public static abstract class MagicBeanBuilder<C extends MagicBean, B extends MagicBeanBuilder<C, B>>
-            extends AbstractItem.AbstractItemBuilder<C, B> {
-
-        public B sprouts(Map<String, Double> sprouts) {
-            this.sprouts = new ProbabilityMap<>(sprouts);
-            return self();
-        }
-
-    }
 
 }

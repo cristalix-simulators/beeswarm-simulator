@@ -38,6 +38,7 @@ donate:
         - name: royal-jelly
           texture: royal-jelly
           description: beeswarm.item.royal-jelly.localized-name
+          tooltip: "beeswarm.item.royal-jelly.description"
           category: GAME_ITEM
           invoiceDescription: ""
           humanDescription: ""
@@ -47,6 +48,7 @@ donate:
         - name: ticket
           texture: ticket
           description: beeswarm.item.ticket.localized-name
+          tooltip: "beeswarm.item.ticket.description"
           category: GAME_ITEM
           invoiceDescription: ""
           humanDescription: ""
@@ -57,6 +59,7 @@ donate:
         - name: magic-bean
           texture: magic-bean
           description: beeswarm.item.magic-bean.localized-name
+          tooltip: "beeswarm.item.magic-bean.description"
           category: GAME_ITEM
           invoiceDescription: ""
           humanDescription: ""
@@ -66,6 +69,7 @@ donate:
         - name: night-bell
           texture: night-bell
           description: beeswarm.item.night-bell.localized-name
+          tooltip: "beeswarm.item.night-bell.description"
           category: GAME_ITEM
           invoiceDescription: ""
           humanDescription: ""
@@ -140,7 +144,7 @@ donate:
       elements:
         - name: "honey"
           texture: "honey"
-          description: beeswarm.invoice.honey.description
+          description: "beeswarm.invoice.honey.description"
           category: GAME_CURRENCY
           invoiceDescription: ""
           humanDescription: ""

@@ -46,10 +46,7 @@ public class PlayerUseMagicBeanListener {
         }
 
         var magicBean = event.getItem();
-        var time = user.getPlayer().getWorld().getTime();
-        var day = (time < 12_300) || (time > 23_850);
         var sproutName = magicBean.getSprouts().get();
-        if (sproutName.equals(SproutName.COMMON_SPROUT) && !day) sproutName = SproutName.MOON_SPROUT;
         var sprout = sproutManager.createSprout(user.getId(), field, sproutName);
 
         new UserSproutSpawnEvent(user, field, sprout).callEvent();

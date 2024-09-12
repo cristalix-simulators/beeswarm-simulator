@@ -9,6 +9,7 @@ import dev.matswuuu.sprukkit.library.util.boundingbox.BoundingBox;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import org.bukkit.Bukkit;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import ru.cristalix.core.GlobalSerializers;
@@ -23,11 +24,22 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class SproutManager {
 
+    SproutConfiguration sproutConfiguration;
     Map<String, Field> fields;
     Map<String, JsonObject> sproutsJson;
     Map<String, BoundingBox> uniqueBoundingBoxes;
 
-    public Sprout createSprout(UUID summoner, Field field, String sproutName) {
+    private String getRandomSproutName() {
+        var time = Bukkit.getWorlds().getFirst().getTime();
+        var day = (time < 12_300) || (time > 23_850);
+
+        var sproutName = sproutConfiguration.getSproutProbabilityMap().get();
+        return sproutName.equals(SproutName.COMMON_SPROUT) && !day ?
+                SproutName.MOON_SPROUT : sproutName;
+    }
+
+    public Sprout createSprout(UUID summoner, Field field) {
+        var sproutName = getRandomSproutName();
         var jsonObject = sproutsJson.get(sproutName);
         var min = jsonObject.get("min").getAsLong();
         var max = jsonObject.get("max").getAsLong();

@@ -10,3 +10,54 @@ leaderboard:
         - name: "beeswarm.board.honey.column2"
           size: 35
           key: "TOTAL_HONEY"
+    - location: "leaderboard.red-pollen"
+      title: "beeswarm.board.honey.title"
+      sortKey: "RED_POLLEN"
+      columns:
+        - name: "beeswarm.board.player"
+          size: 35
+          key: "player"
+        - name: "beeswarm.board.honey.column2"
+          size: 35
+          key: "RED_POLLEN"
+    - location: "leaderboard.blue-pollen"
+      title: "beeswarm.board.honey.title"
+      sortKey: "BLUE_POLLEN"
+      columns:
+        - name: "beeswarm.board.player"
+          size: 35
+          key: "player"
+        - name: "beeswarm.board.honey.column2"
+          size: 35
+          key: "TOTAL_HONEY"
+    - location: "leaderboard.white-pollen"
+      title: "beeswarm.board.honey.title"
+      sortKey: "WHITE_POLLEN"
+      columns:
+        - name: "beeswarm.board.player"
+          size: 35
+          key: "player"
+        - name: "beeswarm.board.honey.column2"
+          size: 35
+          key: "TOTAL_HONEY"
+    - location: "leaderboard.battle-point"
+      title: "beeswarm.board.honey.title"
+      sortKey: "TOTAL_HONEY"
+      columns:
+        - name: "beeswarm.board.player"
+          size: 35
+          key: "player"
+        - name: "beeswarm.board.honey.column2"
+          size: 35
+          key: "TOTAL_HONEY"
+    - location: "leaderboard.alltimehoney"
+      title: "beeswarm.board.honey.title"
+      sortKey: "TOTAL_HONEY"
+      columns:
+        - name: "beeswarm.board.player"
+          size: 35
+          key: "player"
+        - name: "beeswarm.board.honey.column2"
+          size: 35
+          key: "TOTAL_HONEY"
+

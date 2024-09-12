@@ -4,14 +4,18 @@ import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
 import dev.matswuuu.beeswarm.event.field.sprout.SproutPopEvent;
 import dev.matswuuu.beeswarm.event.field.sprout.SproutRemoveEvent;
+import dev.matswuuu.beeswarm.field.Field;
+import dev.matswuuu.beeswarm.utils.RandomUtil;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.library.scheduler.Scheduler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
 @Scheduler(period = 20 * 2)
@@ -24,11 +28,25 @@ public class SproutUpdaterTask implements Runnable {
             .expireAfterWrite(10, TimeUnit.MINUTES)
             .build();
     SproutManager sproutManager;
-    long sproutFadeTime;
+    SproutConfiguration sproutConfiguration;
+    Map<String, Field> fields;
+
+    @NonFinal
+    long nextSpawned;
 
     @Override
     public void run() {
         var current = System.currentTimeMillis();
+
+        if (nextSpawned < System.currentTimeMillis()) {
+            var field = RandomUtil.getRandomElement(fields.values());
+            sproutManager.createSprout(null, field);
+            nextSpawned = System.currentTimeMillis() +
+                    sproutConfiguration.getRandomSpawnTime().toMillis();
+        }
+        
+        var sproutFadeTime = sproutConfiguration.getFadeTime().toMillis();
+
         for (var e : sproutManager.getSprouts().entrySet()) {
             var sprout = e.getValue();
 

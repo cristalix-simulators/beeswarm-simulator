@@ -10,6 +10,7 @@ import dev.matswuuu.beeswarm.item.amulet.AmuletManager;
 import dev.matswuuu.beeswarm.entity.mob.enemy.EnemyMobManager;
 import dev.matswuuu.beeswarm.entity.mob.enemy.ant.Ant;
 import dev.matswuuu.beeswarm.entity.mob.enemy.ant.regular.RegularAnt;
+import dev.matswuuu.beeswarm.leaderboard.data.LeaderboardKey;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.RandomUtil;
 import dev.matswuuu.beeswarm.world.BeeSwarmWorldService;
@@ -106,6 +107,9 @@ public class AntChallengeManager {
         ModTransferManager.get().send(ModTransferChannel.ANT_CHALLENGE_END, user);
 
         var score = data.getScore();
+        user.getLeaderboardData().compute(
+                LeaderboardKey.ANT_CHALLENGE_SCORE, (_, v) -> v == null ? score : v > score ? v : score);
+
         var amulet = configuration.getRewards().floorEntry(score).getValue();
         schedulerService.runTaskLater(() -> amuletManager.createAmulet(user, amulet), 40);
     }

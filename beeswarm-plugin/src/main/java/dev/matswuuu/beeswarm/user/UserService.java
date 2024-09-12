@@ -60,24 +60,28 @@ public class UserService {
         Stats instantColorPollen;
         QuestRequirement fieldRequirementColorPollen;
         QuestRequirement requirementColorPollen;
+        LeaderboardKey leaderboardPollenColorKey;
         switch (fieldBlockColor) {
             case RED -> {
                 colorPollen = Stats.RED_POLLEN;
                 instantColorPollen = Stats.INSTANT_RED_CONVERSION;
                 fieldRequirementColorPollen = QuestRequirement.COLLECT_RED_POLLEN_FROM_FIELD;
                 requirementColorPollen = QuestRequirement.COLLECT_RED_POLLEN;
+                leaderboardPollenColorKey = LeaderboardKey.RED_POLLEN;
             }
             case BLUE -> {
                 colorPollen = Stats.BLUE_POLLEN;
                 instantColorPollen = Stats.INSTANT_BLUE_CONVERSION;
                 fieldRequirementColorPollen = QuestRequirement.COLLECT_BLUE_POLLEN_FROM_FIELD;
                 requirementColorPollen = QuestRequirement.COLLECT_BLUE_POLLEN;
+                leaderboardPollenColorKey = LeaderboardKey.BLUE_POLLEN;
             }
             case WHITE -> {
                 colorPollen = Stats.WHITE_POLLEN;
                 instantColorPollen = Stats.INSTANT_WHITE_CONVERSION;
                 fieldRequirementColorPollen = QuestRequirement.COLLECT_WHITE_POLLEN_FROM_FIELD;
                 requirementColorPollen = QuestRequirement.COLLECT_WHITE_POLLEN;
+                leaderboardPollenColorKey = LeaderboardKey.WHITE_POLLEN;
             }
             default -> throw new RuntimeException();
         }
@@ -117,6 +121,9 @@ public class UserService {
         event.callEvent();
         if (event.isCancelled()) return;
 
+        var userLeaderboardData = user.getLeaderboardData();
+        userLeaderboardData.merge(leaderboardPollenColorKey, (long) pollen, Long::sum);
+
         var honey = 0D;
         if (flowerBlock.getGooRemoveTime() != 0) {
             honey += pollen * (0.4 + stats.get(Stats.GOO));
@@ -145,7 +152,7 @@ public class UserService {
 
         userRepository.changeHoneyAmount(user, honey);
         userRepository.changePollenAmount(user, pollen);
-        user.getLeaderboardData().merge(LeaderboardKey.TOTAL_HONEY, (long) honey, Long::sum);
+        userLeaderboardData.merge(LeaderboardKey.TOTAL_HONEY, (long) honey, Long::sum);
     }
 
 }
