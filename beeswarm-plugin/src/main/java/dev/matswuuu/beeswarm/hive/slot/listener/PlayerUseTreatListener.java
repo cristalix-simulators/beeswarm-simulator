@@ -32,8 +32,7 @@ public class PlayerUseTreatListener {
 
         if (previousLevel != currentLevel) {
             for (int i = 1; i <= currentLevel; i++)
-                new UserCompleteTaskEvent(user, QuestRequirement.RAISE_BEE_LEVEL,
-                        String.valueOf(i), 1L).callEvent();
+                new UserCompleteTaskEvent(user, QuestRequirement.RAISE_BEE_LEVEL, String.valueOf(i), 1L).callEvent();
         }
 
         new UserCompleteTaskEvent(user, QuestRequirement.FEED_TREAT_TO_BEE,

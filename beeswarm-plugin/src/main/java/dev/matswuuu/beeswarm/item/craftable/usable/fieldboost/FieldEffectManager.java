@@ -33,7 +33,8 @@ public class FieldEffectManager {
                 bb.getRadius(), mid.getBlockX(), mid.getBlockY(), mid.getBlockZ());
     }
 
-    public void execute(User user, Collection<Field> fields, FieldBoostItem fieldBoostItem) {
+    public void execute(User user, Collection<Field> fields,
+                        FieldBoostItem fieldBoostItem) {
         var effectName = fieldBoostItem.getEffectId();
 
         var userEffects = user.getEffects();

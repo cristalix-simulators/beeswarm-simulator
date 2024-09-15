@@ -2,7 +2,6 @@ beeswarm:
   quest:
     started-new-quest: "§aВы получили новое задание \"§6%a§a\""
     got-reward: "\uE310 §aЗа выполнение задания Вы получили: "
-    got-reward-item: "\n - %a §6%s"
     requirement:
       collect-any-pollen-from-field:
         template: "Соберите §2%s§r пыльцы с \"§2%a§r поле\""
@@ -33,7 +32,8 @@ beeswarm:
       collect-ability:
         template: "Соберите §2%s§r раз способность §2%a"
       raise-bee-level:
-        template: "Повысьте уровень пчелы до §2%s"
+        template1: "Повысьте уровень %s пчелы до §2%s"
+        template2: "Повысьте уровень %s пчел до §2%s"
       feed-treat-to-bee:
         template: "Покормите пчелу §2%s§r раз с помощью §2%a"
       kill-mob:

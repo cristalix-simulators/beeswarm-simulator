@@ -390,7 +390,7 @@ mob:
       height: 2.8
       respawnCooldown: 600
       honeyReward: 75
-      battlePoints: 1
+      battlePoints: 5
       spawnArea: spider
       itemReward:
         - min: 1

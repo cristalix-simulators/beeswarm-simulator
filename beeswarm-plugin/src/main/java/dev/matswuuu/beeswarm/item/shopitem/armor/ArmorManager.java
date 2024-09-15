@@ -5,11 +5,9 @@ import dev.matswuuu.beeswarm.event.user.passiveability.UserEquipPassiveAbilityEv
 import dev.matswuuu.beeswarm.event.user.passiveability.UserRemovePassiveAbilityEvent;
 import dev.matswuuu.beeswarm.event.user.stats.UserStatsChangeEvent;
 import dev.matswuuu.beeswarm.item.shopitem.AbstractShopItem;
-import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import org.springframework.stereotype.Component;
-import org.springframework.stereotype.Service;
 
 @Component
 public class ArmorManager {

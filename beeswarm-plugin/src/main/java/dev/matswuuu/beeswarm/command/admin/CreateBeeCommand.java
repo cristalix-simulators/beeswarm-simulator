@@ -10,7 +10,6 @@ import dev.matswuuu.sprukkit.library.command.annotations.completer.Completer;
 import dev.matswuuu.sprukkit.library.command.annotations.completer.CompleterHandler;
 import dev.matswuuu.sprukkit.library.command.annotations.completer.TabCompleter;
 import dev.matswuuu.sprukkit.library.command.annotations.validation.DefaultValue;
-import dev.matswuuu.sprukkit.library.command.annotations.validation.PlayerOnline;
 import dev.matswuuu.sprukkit.library.command.annotations.validation.Range;
 import dev.matswuuu.sprukkit.library.command.tabcompleter.impl.PlayerCompleterHandler;
 import lombok.AccessLevel;
@@ -34,7 +33,7 @@ public class CreateBeeCommand {
     EggManager eggManager;
 
     @CommandHandler
-    public void execute(@Completer(PlayerCompleterHandler.class) @PlayerOnline User target,
+    public void execute(@Completer(PlayerCompleterHandler.class) User target,
                         @Completer(BeeTypeCompleter.class) String beeType,
                         @DefaultValue @Range(min = 0) long bond
     ) {

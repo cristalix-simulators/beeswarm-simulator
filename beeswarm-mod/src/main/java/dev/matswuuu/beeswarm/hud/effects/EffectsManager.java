@@ -32,6 +32,10 @@ public class EffectsManager implements Manager {
                 ModTransferChannel.EFFECT_REMOVE,
                 String.class, texture -> remove(texture, 1)
         );
+        modTransferManager.registerChannel(
+                "socials:state",
+                this::move
+        );
     }
 
     @Override
@@ -46,14 +50,14 @@ public class EffectsManager implements Manager {
         for (var i = 0; i < texturesSize; i++) {
             val texture = data.readString();
             val amount = data.readInt();
-            val start = data.readLong();
-            val end = data.readLong();
+            val duration = data.readDouble();
+            val tooltip = data.readStringList();
 
             if (effects.containsKey(texture)) {
                 var element = effects.get(texture);
-                element.setAmount(element.getAmount() + amount).setTime(start, end);
+                element.setAmount(element.getAmount() + amount).setDuration(duration);
             } else {
-                val element = new EffectElement(texture, amount, start, end);
+                val element = new EffectElement(texture, amount, duration, tooltip);
                 element.registerEvent(PreTickEvent.class, event -> {
                     if (element.isEnded()) remove(texture, amount);
                 });
@@ -73,6 +77,13 @@ public class EffectsManager implements Manager {
             effects.remove(texture);
             layout.removeChild(effectElement);
         }
+    }
+
+    private void move(AdvancedByteBuf data) {
+        val opened = data.readBoolean();
+        val categoryOpened = data.readBoolean();
+        System.out.println(opened);
+        System.out.println(categoryOpened);
     }
 
 }

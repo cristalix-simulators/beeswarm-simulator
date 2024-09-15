@@ -2,15 +2,12 @@ package dev.matswuuu.beeswarm.shop.small.vending;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.event.user.shop.UserPreOpenShopEvent;
-import dev.matswuuu.beeswarm.event.user.shop.small.UserRequestSmallShopLoadEvent;
 import dev.matswuuu.beeswarm.shop.ShopManager;
 import dev.matswuuu.beeswarm.utils.UserUtil;
 import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
-import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.util.Vector;
 import org.springframework.beans.factory.annotation.Autowired;

@@ -172,9 +172,9 @@ public class LargeShopScreen extends GuiScreen {
     }
 
     private void closeFull(FullShopItemElement item) {
-        Animation.play(item, "appear-hide", 0.2, (__, progress) ->
-                item.setScale(1 - progress)
-        ).onComplete(__ -> getElementById("background-image").removeChild(item));
+        Animation.play(item, "appear-hide", 0.2, (__, progress) -> {
+            if (item != null) item.setScale(1 - progress);
+        }).onComplete(__ -> getElementById("background-image").removeChild(item));
         item.clearEventListeners(MouseLeftReleaseEvent.class);
 
         Animation.play(currentElement, "play", 0.2, (__, progress) -> {

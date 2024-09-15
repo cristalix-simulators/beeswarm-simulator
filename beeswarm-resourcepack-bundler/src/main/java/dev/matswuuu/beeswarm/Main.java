@@ -4,6 +4,7 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.JsonObject;
 import com.google.gson.stream.JsonReader;
 import lombok.SneakyThrows;
+import lombok.experimental.UtilityClass;
 import org.apache.commons.codec.digest.DigestUtils;
 import org.apache.commons.io.FileUtils;
 
@@ -17,8 +18,16 @@ import java.util.Properties;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
+@UtilityClass
 @SuppressWarnings("all")
 public class Main {
+
+    @SneakyThrows
+    private void itemFrame() {
+        var blocks = new File("beeswarm-resourcepack-bundler/cache/minecraft/models/block");
+        blocks.mkdirs();
+        FileUtils.copyFile(new File("resources/models/block/item_frame.json"), new File(blocks, "item_frame.json"));
+    }
 
     @SneakyThrows
     public static void main(String[] args) {
@@ -47,6 +56,8 @@ public class Main {
             }};
             writeProperties(outPath, "lawnmower", lawnmowerProperties);
         }
+
+        itemFrame();
 
         // create hive slots
         FileUtils.copyFile(new File("resources/model/hiveslot/empty_hive_slot.json"), new File(out, "empty_hive_slot.json"));
@@ -189,7 +200,7 @@ public class Main {
     }
 
     @SneakyThrows
-    private static void writeProperties(String parent, String name, Properties properties) {
+    private void writeProperties(String parent, String name, Properties properties) {
         var propertiesFile = new File(parent, name + ".properties");
         propertiesFile.createNewFile();
 
@@ -199,7 +210,7 @@ public class Main {
     }
 
     @SneakyThrows
-    private static void zip(File f, String fileName, ZipOutputStream zipOut) {
+    private void zip(File f, String fileName, ZipOutputStream zipOut) {
         if (f.isDirectory()) {
             zipOut.putNextEntry(new ZipEntry(fileName.endsWith("/") ? fileName : fileName + "/"));
             zipOut.closeEntry();

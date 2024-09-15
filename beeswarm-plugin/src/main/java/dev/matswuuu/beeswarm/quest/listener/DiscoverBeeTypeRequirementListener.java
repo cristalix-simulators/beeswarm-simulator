@@ -15,7 +15,7 @@ public class DiscoverBeeTypeRequirementListener {
     @GenericEventHandler
     public void onUserStartQuest(UserStartQuestEvent event) {
         var quest = event.getQuest();
-        if (!quest.getRequirements().containsKey(QuestRequirement.RAISE_BEE_LEVEL)) return;
+        if (!quest.getRequirements().containsKey(QuestRequirement.DISCOVER_BEE_TYPE)) return;
 
         var user = event.getGamePlayer();
         var uniqueTypesAmount = user.getBees().stream()

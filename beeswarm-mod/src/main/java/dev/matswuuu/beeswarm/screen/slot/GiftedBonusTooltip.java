@@ -33,17 +33,17 @@ public class GiftedBonusTooltip extends AbstractTooltip {
             giftedBonusLayout.addChild(text);
         }
 
-        panel.setShadowSize(36)
+        setShadowSize(36)
                 .setColor(Palette.GREY_DARK)
                 .setEnabled(false)
                 .addChild(giftedBonusCarved, giftedBonusLayout);
-        PostOverlay.add(panel);
+        PostOverlay.add(this);
 
         var x = (giftedBonusText.getSize().getX() + 14) * 1.24;
         x = Math.max((giftedBonusLayout.getSize().getX() + 14) * 1.16, x);
         x += 14;
         giftedBonusCarved.setSize(new V3(x, 48));
-        panel.setSize(new V3(x, giftedBonusCarved.getSize().getY() + 10 +
+        setSize(new V3(x, giftedBonusCarved.getSize().getY() + 10 +
                 giftedBonusLayout.getSize().getY() + 18));
     }
 

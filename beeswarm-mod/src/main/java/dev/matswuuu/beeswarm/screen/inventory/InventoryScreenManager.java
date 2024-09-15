@@ -15,7 +15,6 @@ import dev.xdark.clientapi.event.gui.ScreenDisplay;
 import dev.xdark.clientapi.gui.ingame.InventorySurvivalScreen;
 import lombok.AccessLevel;
 import lombok.Getter;
-import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.lwjgl.input.Keyboard;
 import ru.cristalix.enginex.Enginex;

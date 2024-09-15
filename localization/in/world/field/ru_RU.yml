@@ -1,5 +1,7 @@
 beeswarm:
   field:
+    found-item: " §aДобывая пыльцу на поле, Вы нашли:"
+
     sunflower:
       localizedname: "Подсолнечное"
     dandelion:

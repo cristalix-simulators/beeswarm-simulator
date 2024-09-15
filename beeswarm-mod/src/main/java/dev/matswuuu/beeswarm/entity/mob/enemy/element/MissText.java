@@ -33,7 +33,7 @@ public class MissText extends CarvedRectangle {
         val text = new Text("beeswarm.mob.miss")
                 .setShadow(true)
                 .setOriginAndAlign(Relative.LEFT)
-                .setPos(new V3(4.0, 0.0, -0.02));
+                .setPos(4, 0, -0.02);
 
         setPos(x, y, z);
         setColor(Palette.BLACK.alpha(0.0));

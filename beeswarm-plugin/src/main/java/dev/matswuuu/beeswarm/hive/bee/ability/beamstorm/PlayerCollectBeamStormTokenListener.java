@@ -5,7 +5,7 @@ import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.hive.bee.BeeService;
-import dev.matswuuu.beeswarm.user.UserService;
+import dev.matswuuu.beeswarm.user.PollenManager;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
@@ -25,7 +25,7 @@ import java.util.Collections;
 public class PlayerCollectBeamStormTokenListener {
 
     SchedulerService schedulerService;
-    UserService userService;
+    PollenManager pollenManager;
     FieldService fieldService;
     BeeService beeService;
 
@@ -50,7 +50,7 @@ public class PlayerCollectBeamStormTokenListener {
 
         for (int i = 0; i < amount; i++) {
             var fb = field.getRandomFlowerBlock();
-            userService.collectPollen(user, fb, gifted ? 15 : 10);
+            pollenManager.collectPollen(user, fb, gifted ? 15 : 10);
 
             var location = fb.getLocation();
             Collections.addAll(args,

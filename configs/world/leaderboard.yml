@@ -11,53 +11,53 @@ leaderboard:
           size: 35
           key: "TOTAL_HONEY"
     - location: "leaderboard.red-pollen"
-      title: "beeswarm.board.honey.title"
+      title: "beeswarm.board.red-pollen.title"
       sortKey: "RED_POLLEN"
       columns:
         - name: "beeswarm.board.player"
           size: 35
           key: "player"
-        - name: "beeswarm.board.honey.column2"
+        - name: "beeswarm.board.red-pollen.column2"
           size: 35
           key: "RED_POLLEN"
     - location: "leaderboard.blue-pollen"
-      title: "beeswarm.board.honey.title"
+      title: "beeswarm.board.blue-pollen.title"
       sortKey: "BLUE_POLLEN"
       columns:
         - name: "beeswarm.board.player"
           size: 35
           key: "player"
-        - name: "beeswarm.board.honey.column2"
+        - name: "beeswarm.board.blue-pollen.column2"
           size: 35
-          key: "TOTAL_HONEY"
+          key: "BLUE_POLLEN"
     - location: "leaderboard.white-pollen"
-      title: "beeswarm.board.honey.title"
+      title: "beeswarm.board.white-pollen.title"
       sortKey: "WHITE_POLLEN"
       columns:
         - name: "beeswarm.board.player"
           size: 35
           key: "player"
-        - name: "beeswarm.board.honey.column2"
+        - name: "beeswarm.board.white-pollen.column2"
           size: 35
-          key: "TOTAL_HONEY"
-    - location: "leaderboard.battle-point"
-      title: "beeswarm.board.honey.title"
-      sortKey: "TOTAL_HONEY"
+          key: "WHITE_POLLEN"
+    - location: "leaderboard.battle-points"
+      title: "beeswarm.board.battle-points.title"
+      sortKey: "BATTLE_POINTS"
       columns:
         - name: "beeswarm.board.player"
           size: 35
           key: "player"
-        - name: "beeswarm.board.honey.column2"
+        - name: "beeswarm.board.battle-points.column2"
           size: 35
-          key: "TOTAL_HONEY"
-    - location: "leaderboard.alltimehoney"
-      title: "beeswarm.board.honey.title"
-      sortKey: "TOTAL_HONEY"
+          key: "BATTLE_POINTS"
+    - location: "leaderboard.ant-score"
+      title: "beeswarm.board.ant-score.title"
+      sortKey: "ANT_CHALLENGE_SCORE"
       columns:
         - name: "beeswarm.board.player"
           size: 35
           key: "player"
-        - name: "beeswarm.board.honey.column2"
+        - name: "beeswarm.board.ant-score.column2"
           size: 35
-          key: "TOTAL_HONEY"
+          key: "ANT_CHALLENGE_SCORE"
 

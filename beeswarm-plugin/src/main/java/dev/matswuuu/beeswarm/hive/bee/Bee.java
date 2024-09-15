@@ -24,6 +24,9 @@ public class Bee {
 
     @Transient
     int level = 1;
+
+    @Transient
+    boolean giftedBonusApplied;
     @Transient
     long nextToken;
 

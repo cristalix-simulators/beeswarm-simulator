@@ -5,7 +5,7 @@ import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.hive.bee.BeeService;
-import dev.matswuuu.beeswarm.user.UserService;
+import dev.matswuuu.beeswarm.user.PollenManager;
 import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
@@ -21,7 +21,7 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class PlayerCollectBombTokenListener {
 
-    UserService userService;
+    PollenManager pollenManager;
     FieldService fieldService;
     BeeService beeService;
 
@@ -49,7 +49,7 @@ public class PlayerCollectBombTokenListener {
 
             fb.decrease();
             if ((bombColor == Field.FlowerColor.ANY) || (bombColor == fb.getColor()))
-                userService.collectPollen(user, fb, collected);
+                pollenManager.collectPollen(user, fb, collected);
         }
 
         new UserEffectStartEvent<>(user, token).callEvent();

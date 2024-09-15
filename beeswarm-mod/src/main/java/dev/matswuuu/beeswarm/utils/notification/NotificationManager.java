@@ -10,7 +10,6 @@ import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.animation.EasingFunc;
 import ru.cristalix.enginex.element.VerticalLayout;
 import ru.cristalix.enginex.renderer.contexts.Overlay;
-import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.math.V3;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -28,7 +27,7 @@ public class NotificationManager implements Manager {
 
     @Override
     public void initialize() {
-        layout.setPos(new V3(-10, 10)).setOriginAndAlign(Relative.TOP_RIGHT);
+        layout.setPos(new V3(-16, 0)).setOriginAndAlign(new V3(1, 0.8, 0));
         Overlay.add(layout);
     }
 

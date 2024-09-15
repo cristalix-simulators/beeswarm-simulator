@@ -1,19 +1,15 @@
 package dev.matswuuu.beeswarm.hive.slot;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
-import dev.matswuuu.beeswarm.event.entity.EntityDieEvent;
-import dev.matswuuu.beeswarm.event.entity.EntitySpawnEvent;
-import dev.matswuuu.beeswarm.utils.Location;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.module.Manager;
-import dev.matswuuu.sprukkit.mod.util.ItemBuilder;
-import dev.xdark.clientapi.item.Item;
+import dev.xdark.clientapi.math.AxisAlignedBB;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import lombok.var;
+import ru.cristalix.enginex.Enginex;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -38,26 +34,25 @@ public class HiveSlotManager implements Manager {
 
     private void loadHiveSlots(AdvancedByteBuf data) {
         while (data.isReadable()) {
-            val v3 = data.readV3().add(0.5, -0.65, 0.5);
-            val yaw = (float) data.readDouble();
-            val hiveSlot = HiveSlot.builder()
-                    .location(new Location("start", v3, yaw, 0))
-                    .build();
-            hiveSlots.add(hiveSlot);
+            val v3 = data.readV3().add(0.5, -0.25, 0.5);
+            hiveSlots.add(new HiveSlot(v3));
         }
     }
 
     private void updateSlot(AdvancedByteBuf data) {
-        var oldHiveSlot = hiveSlots.get(data.readInt());
-        val texture = ItemBuilder.builder(Item.of(337))
-                .tagInfo("beeswarm", data.readString())
-                .get();
+        val hiveSlot = hiveSlots.get(data.readInt());
+        val oldEntity = hiveSlot.getEntity();
+        if (oldEntity != null) Enginex.getWorld().removeEntity(oldEntity);
 
-        if (oldHiveSlot.getEntity() != null) new EntityDieEvent<>(oldHiveSlot).call();
+        val entity = Enginex.getWorld().getEntity(data.readInt());
+        if (entity == null) return;
 
-        val newHiveSlot = oldHiveSlot.toBuilder().texture(texture).build();
-        hiveSlots.set(hiveSlots.indexOf(oldHiveSlot), newHiveSlot);
-        new EntitySpawnEvent<>(newHiveSlot).call();
+        val x = entity.getX() - 0.5;
+        val y = entity.getY() - 0.5;
+        val z = entity.getZ();
+        val bb = AxisAlignedBB.of(x, y, z, x + 0.95, y + 0.95, z + 0.95);
+        entity.setEntityBoundingBox(bb);
+        hiveSlot.setEntity(entity);
     }
 
     public HiveSlot getHiveSlot(int index) {

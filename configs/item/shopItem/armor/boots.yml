@@ -7,12 +7,12 @@ item:
           - name: basic-boots
             part: BOOTS
             buffs:
-              POLLEN: 0.03
-              DEFENSE: 0.1
+              POLLEN: 0.01
+              DEFENSE: 0.05
           - name: hiking-boots
             part: BOOTS
             buffs:
-              POLLEN: 0.02
+              POLLEN: 0.03
               DEFENSE: 0.1
           - name: beekeepers-boots
             part: BOOTS

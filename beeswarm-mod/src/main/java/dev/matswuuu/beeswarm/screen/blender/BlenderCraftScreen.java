@@ -13,18 +13,14 @@ import lombok.Setter;
 import lombok.experimental.Accessors;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.event.input.MouseLeftReleaseEvent;
 import ru.cristalix.enginex.event.tick.PostTickEvent;
+import ru.cristalix.enginex.json.JsonContext;
 import ru.cristalix.i18n.I18n;
 
-import java.text.SimpleDateFormat;
 import java.time.Duration;
-import java.time.LocalDateTime;
-import java.util.Date;
-import java.util.concurrent.TimeUnit;
 
 @Accessors(chain = true)
 @Setter
@@ -81,8 +77,8 @@ public class BlenderCraftScreen extends GuiScreen {
     }
 
     @Override
-    public void parseFromJson(JsonObject json) {
-        super.parseFromJson(json);
+    public void fromJson(JsonContext jsonContext) {
+        super.fromJson(jsonContext);
         backgroundElement = getElementById("background-carved");
 
         val endButton = getElementById("end-button", Button.class);

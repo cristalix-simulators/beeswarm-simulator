@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.bytebuf.handlers.effect;
 
 import dev.matswuuu.beeswarm.effect.container.FieldEffectContainer;
 import dev.matswuuu.beeswarm.user.data.Stats;
+import dev.matswuuu.beeswarm.utils.ItemUtil;
 import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.context.ByteBufWriteContext;
 import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.handler.ByteBufWriter;
@@ -15,8 +16,8 @@ public class FieldEffectWriter implements ByteBufWriter<FieldEffectContainer> {
                       AdvancedByteBuf byteBuf) {
         byteBuf.writeString(source.getTexture())
                 .writeInt((int) (source.getFieldBuffs().get(Stats.POLLEN) * 100))
-                .writeLong(source.getStart())
-                .writeLong(source.getEnd());
+                .writeDouble(source.getDuration())
+                .writeStringCollection(ItemUtil.getCharacteristics(source.getBuffs(), true));
     }
 
 }

@@ -1,3 +1,4 @@
+
 package dev.matswuuu.beeswarm.hive.slot.listener;
 
 import dev.matswuuu.beeswarm.event.user.hive.UserUseSlotItemEvent;
@@ -12,6 +13,7 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.RandomUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -29,48 +31,32 @@ public class PlayerUseJellyListener {
     public void onPlayerUseSlotItem(UserUseSlotItemEvent<Jelly> event) {
         var user = event.getGamePlayer();
         var index = event.getIndex();
-        var bee = user.getBees().get(index);
 
-        var item = event.getItem();
+        var jelly = event.getItem();
         var amount = Math.abs(event.getAmount());
         var data = event.getData();
-        var rarityRequired = switch (data.readInt()) {
-            case 0 -> Bee.Rarity.RARE;
-            case 1 -> Bee.Rarity.EPIC;
-            case 2 -> Bee.Rarity.LEGENDARY;
-            default -> throw new IllegalStateException("Unexpected value: " + data.readInt());
-        };
-        var requireGiftedness = data.readBoolean();
+        var rarityRequired = Bee.Rarity.VALUES[data.readInt() + 1];
+        var giftedRequired = data.readBoolean();
+
+        var bee = user.getBees().get(index);
         var uniqueBees = UserUtil.countUniqueBees(user);
 
-        forAmount: for (int i = 1; i <= amount; i++) {
-            var chances = item.getChances();
-            var random = new Random().nextInt(100);
-            for (var e : chances.entrySet()) {
-                var pair = e.getValue();
+        for (int i = 1; i <= amount; i++) {
+            var rolledRarity = jelly.getRarityProbabilityMap().get();
+            var isGifted = RandomUtils.nextDouble(0, 1) < jelly.getGiftedChance();
 
-                if ((pair.getKey() <= random) && (random <= pair.getValue())) {
-                    var rarity = e.getKey();
-                    var gifted = Math.random() <= item.getGiftedChance();
-
-                    if (!gifted && requireGiftedness) continue;
-                    if (rarity.ordinal() < rarityRequired.ordinal()) continue;
-
-                    eggManager.transform(rarity, user, index, bee, gifted);
-                    amount -= i;
-                    break forAmount;
-                }
-            }
-
-            if (i == amount) {
-                var gifted = Math.random() <= item.getGiftedChance();
-                eggManager.transform(Bee.Rarity.RARE, user, index, bee, gifted);
+            if (rolledRarity.ordinal() >= rarityRequired.ordinal() && (!giftedRequired || isGifted)) {
+                amount = i;
+                eggManager.transform(rolledRarity, user, index, bee, isGifted);
             }
         }
 
+        event.setAmount(-amount);
+
         new UserCompleteTaskEvent(user, QuestRequirement.FEED_TREAT_TO_BEE,
-                item.getName(), amount).callEvent();
+                jelly.getName(), amount).callEvent();
         new UserCompleteTaskEvent(user, QuestRequirement.DISCOVER_BEE_TYPE,
                 UserUtil.countUniqueBees(user) - uniqueBees).callEvent();
     }
+
 }

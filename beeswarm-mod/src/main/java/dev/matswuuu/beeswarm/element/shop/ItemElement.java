@@ -1,10 +1,10 @@
 package dev.matswuuu.beeswarm.element.shop;
 
 import com.google.gson.JsonObject;
-import dev.matswuuu.beeswarm.utils.ElementJsonUtil;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
+import lombok.val;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.element.CarvedRectangle;
@@ -22,12 +22,6 @@ public class ItemElement extends CarvedRectangle {
     @Getter
     String itemName;
     Text text;
-    Image image;
-
-    static {
-//        ElementJsonUtil.addElement("item-element", new ItemElement("", 0));
-        Enginex.addComponent("item-element", new ItemElement("", 0));
-    }
 
     public ItemElement(String itemName, long amount) {
         this.itemName = itemName;
@@ -35,7 +29,7 @@ public class ItemElement extends CarvedRectangle {
         text = new Text(String.valueOf(amount))
                 .setPos(new V3(0, 18))
                 .setOriginAndAlign(Relative.BOTTOM);
-        image = new Image(itemName)
+        val image = new Image(itemName)
                 .setSize(new V3(42, 42))
                 .setOriginAndAlign(Relative.CENTER);
 
@@ -63,12 +57,6 @@ public class ItemElement extends CarvedRectangle {
 
     public void updateAmount(long amount) {
         text.setValue(String.valueOf(amount));
-    }
-
-    @Override
-    public void parseFromJson(JsonObject json) {
-        text.setValue(String.valueOf(json.get("amount").getAsInt()));
-        image.setTexture(json.get("itemName").getAsString());
     }
 
 }

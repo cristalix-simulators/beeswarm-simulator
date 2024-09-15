@@ -2,7 +2,6 @@ package dev.matswuuu.beeswarm.screen.blender;
 
 import lombok.Value;
 
-import java.util.List;
 import java.util.Map;
 
 @Value

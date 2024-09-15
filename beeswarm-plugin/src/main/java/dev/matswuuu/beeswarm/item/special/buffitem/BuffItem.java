@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.item.special.buffitem;
 
-import dev.matswuuu.beeswarm.effect.Effect;
 import dev.matswuuu.beeswarm.effect.StackableEffect;
 import dev.matswuuu.beeswarm.item.AbstractItem;
 import dev.matswuuu.beeswarm.item.craftable.usable.UsableItem;

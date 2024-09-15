@@ -51,8 +51,8 @@ public class AxisAlignedBBDrawer {
                 val maxZ = box.getMaxZ() + z;
 
                 Palette.RED.apply();
-                val tessellator = Enginex.getClientApi().tessellator();
-                val buffer = tessellator.getBufferBuilder();
+                val tessellator = Enginex.getTessellator();
+                val buffer = Enginex.getBufferBuilder();
 
                 buffer.begin(GL11.GL_LINE_STRIP, DefaultVertexFormats.POSITION);
                 buffer.pos(minX, minY, minZ).endVertex();

@@ -24,7 +24,7 @@ public class DonateGroup extends Container {
                 .setScale(1.24)
                 .setOriginAndAlign(Relative.TOP);
 
-        val layout = new GridLayout(LayoutPriority.HORIZONTAL, 0, groupType.getColumns(), 24)
+        val layout = new GridLayout(LayoutPriority.HORIZONTAL, 0, groupType.getColumns(), elements.size() == 2 ? 24 : 14)
                 .setPos(new V3(0, 44))
                 .addChild(
                         elements.stream()

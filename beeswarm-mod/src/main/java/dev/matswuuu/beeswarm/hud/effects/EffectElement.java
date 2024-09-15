@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.hud.effects;
 
 import dev.matswuuu.beeswarm.element.OutlinedTemporalCarved;
+import ru.cristalix.enginex.renderer.TooltipData;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
@@ -12,6 +13,8 @@ import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 
+import java.util.List;
+
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class EffectElement extends OutlinedTemporalCarved {
@@ -22,7 +25,8 @@ public class EffectElement extends OutlinedTemporalCarved {
     @NonFinal
     int amount;
 
-    public EffectElement(String texture, int amount, long start, long end) {
+    public EffectElement(String texture, int amount,
+                         double duration, List<String> tooltip) {
         super(2);
         this.secondOutlineColor = Palette.GREEN;
         this.texture = texture;
@@ -37,7 +41,8 @@ public class EffectElement extends OutlinedTemporalCarved {
                 .setOriginAndAlign(Relative.CENTER)
                 .addChild(text);
 
-        setTime(start, end);
+        setTooltip(TooltipData.builder().lines(tooltip).build());
+        setDuration(duration);
         setSize(new V3(44, 44));
         setColor(Palette.BLACK.alpha(0.62));
         addChild(image);

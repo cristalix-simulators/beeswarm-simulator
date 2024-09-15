@@ -74,7 +74,7 @@
             {
               "type": "text",
               "id": "ingredients-text",
-              "text": "Ингредиенты",
+              "text": "beeswarm.structure.blender.ingredients",
               "origin": "TOP_LEFT",
               "align": "TOP_LEFT"
             },

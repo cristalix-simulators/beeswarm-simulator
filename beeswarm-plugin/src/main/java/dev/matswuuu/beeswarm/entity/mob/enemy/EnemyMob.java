@@ -23,7 +23,7 @@ public abstract class EnemyMob extends AbstractMob<EntityEnemyMob> {
     int damage;
     int battlePoints;
     int respawnCooldown;
-    int honeyReward;
+    long honeyReward;
     int basicMaxHealth;
     @JsonDeserialize(using = ProbabilityItemMapDeserializer.class)
     ProbabilityMap<ItemReward> itemReward;

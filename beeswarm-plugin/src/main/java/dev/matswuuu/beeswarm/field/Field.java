@@ -22,6 +22,7 @@ public class Field {
     FieldColor fieldColor;
     int beesRequired;
     int value;
+    ProbabilityMap<String> itemDrop;
     ProbabilityMap<FlowerColor> colors;
 
     @NonFinal
@@ -35,17 +36,14 @@ public class Field {
     Sprout sprout;
 
     public Field(String name, String localizedName, FieldColor fieldColor, int beesRequired,
-                 int value, Map<String, Integer> colors) {
+                 int value, Map<String, Double> itemDrop, Map<FlowerColor, Double> colors) {
         this.name = name;
         this.localizedName = localizedName;
         this.fieldColor = fieldColor;
         this.beesRequired = beesRequired;
         this.value = value;
-
-        var builder = new ProbabilityMap.Builder<FlowerColor>();
-        for (var e : colors.entrySet())
-            builder.put(e.getValue(), FlowerColor.valueOf(e.getKey()));
-        this.colors = builder.build();
+        this.itemDrop = new ProbabilityMap<>(itemDrop);
+        this.colors = new ProbabilityMap<>(colors);
     }
 
     public FlowerBlock getRandomFlowerBlock() {

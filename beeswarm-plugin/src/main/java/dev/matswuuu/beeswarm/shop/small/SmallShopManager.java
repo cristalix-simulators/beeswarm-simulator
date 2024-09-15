@@ -7,7 +7,6 @@ import dev.matswuuu.beeswarm.event.user.shop.small.UserRequestSmallShopLoadEvent
 import dev.matswuuu.beeswarm.item.ItemService;
 import dev.matswuuu.beeswarm.item.shopitem.AbstractShopItem;
 import dev.matswuuu.beeswarm.shop.ShopService;
-import dev.matswuuu.beeswarm.shop.small.vending.VendingShop;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.ItemUtil;
 import dev.matswuuu.beeswarm.utils.ObjectUtils;
@@ -95,7 +94,8 @@ public class SmallShopManager {
         ModTransferManager.get().send(ModTransferChannel.SHOP_UPDATE_ITEM, user,
                 shop.getName(),
                 itemName,
-                user.getLimitedItemsPurchased().getOrDefault(itemName, 0L) == itemData.getLimit(),
+                user.getLimitedItemsPurchased()
+                        .getOrDefault(itemName, 0L) == itemData.getLimit(),
                 userItems.containsKey(itemName) && userItems.get(itemName) instanceof AbstractShopItem,
                 event.isHoneyPriceSet() ? event.getHoneyPrice() : itemData.getHoneyPrice()
         );

@@ -2,12 +2,15 @@ package dev.matswuuu.beeswarm.entity.mob.enemy;
 
 import com.google.gson.JsonObject;
 import dev.matswuuu.sprukkit.bootstarter.initializer.PropertiesReader;
+import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
 import lombok.SneakyThrows;
+import org.bukkit.Location;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 @Configuration
 public class EnemyMobConfiguration {
@@ -27,6 +30,16 @@ public class EnemyMobConfiguration {
         }
 
         return map;
+    }
+
+    @Bean
+    public Map<String, Location> enemyMobsSpawnPoints(GameWorldService gameWorldService,
+                                                      Map<String, Map.Entry<Class<?>, JsonObject>> jsonEnemyMobs) {
+        return jsonEnemyMobs.keySet().stream()
+                .collect(Collectors.toMap(
+                        mobId -> mobId,
+                        mobId -> gameWorldService.getUniquePointLocation(new String[]{"enemy-mob", mobId})
+                ));
     }
 
 }

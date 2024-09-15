@@ -3,18 +3,22 @@ package dev.matswuuu.beeswarm.item.shopitem.tool;
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
 import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.event.user.item.shopitem.UserEquipShopItemEvent;
+import dev.matswuuu.beeswarm.event.user.stats.UserStatsChangeEvent;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.field.FlowerBlock;
-import dev.matswuuu.beeswarm.user.UserService;
+import dev.matswuuu.beeswarm.user.PollenManager;
 import dev.matswuuu.beeswarm.user.data.Equipment;
 import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.sprukkit.library.command.annotations.validation.Sender;
-import dev.matswuuu.sprukkit.library.modtransfer.annotations.MessageHandler;
+import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerInitializeEvent;
+import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
+import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.library.packet.PacketHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import org.bukkit.Material;
+import net.minecraft.server.v1_12_R1.PacketPlayInArmAnimation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -29,7 +33,8 @@ public class ToolManager {
     Cache<UUID, Long> cooldownCache = new CacheBuilder<UUID, Long>()
             .expireAfterWrite(5, TimeUnit.SECONDS)
             .build();
-    UserService userService;
+    PacketHandler packetHandler;
+    PollenManager pollenManager;
     FieldService fieldService;
 
     private void dig(User user) {
@@ -47,24 +52,40 @@ public class ToolManager {
             var multiplier = color == fb.getColor() ? 2 : 1;
 
             fb.decrease();
-            userService.collectPollen(user, fb, multiplier * pollen *
+            pollenManager.collectPollen(user, fb, multiplier * pollen *
                     user.getStats().get(Stats.TOOL_POLLEN));
         }
     }
 
-    @MessageHandler(ModTransferChannel.CLICK)
-    public void click(@Sender User user) {
-        var uuid = user.getId();
-        var next = cooldownCache.asMap().compute(uuid, (_, v) -> v == null ? 0 : v);
-        var current = System.currentTimeMillis();
+    @GenericEventHandler
+    public void onUserEquipShopItem(UserEquipShopItemEvent<Tool> event) {
+        var user = event.getGamePlayer();
+        var item = event.getPreviousItem();
+        if (item != null && user.getEquipment().containsKey(item.getPart()))
+            new UserStatsChangeEvent(user, item.getBuffs(), -1).callEvent();
 
-        if (next < current) {
-            dig(user);
+        ModTransferManager.get().send(
+                ModTransferChannel.TOOL_COOLDOWN_UPDATE, user, event.getCurrentItem().getCooldown()
+        );
+    }
 
-            var tool = (Tool) user.getEquipment().get(Equipment.TOOL);
-            var cooldown = tool.getCooldown();
-            cooldownCache.put(uuid, current + cooldown);
-        }
+    @GenericEventHandler
+    public void onGamePlayerInitialize(GamePlayerInitializeEvent<User> event) {
+        var user = event.getGamePlayer();
+
+        packetHandler.onSyncPacketIn(PacketPlayInArmAnimation.class, event.getPlayer(), (_, _) -> {
+            var uuid = user.getId();
+            var next = cooldownCache.asMap().compute(uuid, (_, v) -> v == null ? 0 : v);
+            var current = System.currentTimeMillis();
+
+            if (next < current) {
+                dig(user);
+
+                var tool = (Tool) user.getEquipment().get(Equipment.TOOL);
+                var cooldown = tool.getCooldown();
+                cooldownCache.put(uuid, current + cooldown);
+            }
+        });
     }
 
 }

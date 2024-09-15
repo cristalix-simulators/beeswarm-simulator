@@ -1,37 +1,23 @@
 package dev.matswuuu.beeswarm.hive.slot;
 
-import dev.matswuuu.beeswarm.entity.AbstractArmorStandEntity;
-import dev.matswuuu.beeswarm.utils.Location;
+import ru.cristalix.enginex.util.math.V3;
+import dev.xdark.clientapi.entity.Entity;
 import lombok.AccessLevel;
 import lombok.Getter;
+import lombok.RequiredArgsConstructor;
+import lombok.Setter;
 import lombok.experimental.FieldDefaults;
-import lombok.experimental.SuperBuilder;
-import ru.cristalix.enginex.util.math.V3;
+import lombok.experimental.NonFinal;
 
-@SuperBuilder(toBuilder = true)
+@Setter
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class HiveSlot extends AbstractArmorStandEntity<HiveSlot> {
+@RequiredArgsConstructor
+public class HiveSlot {
 
     V3 mid;
 
-    @Override
-    public void create() {
-        super.create();
-        entity.setMarker(true);
-        setScale(1.28);
-    }
-
-    public static abstract class HiveSlotBuilder<C extends HiveSlot, B extends HiveSlotBuilder<C, B>>
-            extends AbstractArmorStandEntityBuilder<HiveSlot, C, B> {
-
-        @Override
-        public B location(Location location) {
-            super.location(location);
-            this.mid = location.getV3().add(0, 0.45, 0);
-            return self();
-        }
-
-    }
+    @NonFinal
+    Entity entity;
 
 }

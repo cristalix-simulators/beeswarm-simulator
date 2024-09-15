@@ -43,6 +43,7 @@ item:
           cooldown: 1
           pattern: SURROUND
           buffs:
+            PATCHES_COLLECT: 25
             POLLEN_COLLECT: 2
         - name: electromagnet
           cooldown: 0.5

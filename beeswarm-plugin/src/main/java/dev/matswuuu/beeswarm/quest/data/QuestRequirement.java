@@ -2,6 +2,8 @@ package dev.matswuuu.beeswarm.quest.data;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18N2;
+import dev.matswuuu.beeswarm.utils.Utils;
+import dev.matswuuu.sprukkit.library.util.I18n;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
@@ -44,7 +46,7 @@ public enum QuestRequirement {
         this.template = I18N2.QUEST_TEMPLATE_PATTERN.formatted(key);
     }
 
-    public String getLocalizedName(String object) {
+    private String getLocalizedName(String object) {
         if (object.equals(EMPTY_KEY)) return object;
 
         return switch (type) {
@@ -56,6 +58,13 @@ public enum QuestRequirement {
             }
             case OTHER -> object;
         };
+    }
+
+    public String applyTemplate(String key, long value) {
+        var localizedName = getLocalizedName(key);
+        var formatted = Utils.formatNumber(value);
+        var template = this == RAISE_BEE_LEVEL ? this.template + (value == 1 ? 1 : 2) : this.template;
+        return I18n.of(template, formatted, localizedName);
     }
 
     @Getter

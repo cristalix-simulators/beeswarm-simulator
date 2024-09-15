@@ -5,7 +5,7 @@ import com.google.common.cache.CacheBuilder;
 import dev.matswuuu.beeswarm.event.field.sprout.SproutPopEvent;
 import dev.matswuuu.beeswarm.event.field.sprout.SproutRemoveEvent;
 import dev.matswuuu.beeswarm.field.Field;
-import dev.matswuuu.beeswarm.utils.RandomUtil;
+import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.library.scheduler.Scheduler;
 import lombok.AccessLevel;
@@ -27,6 +27,7 @@ public class SproutUpdaterTask implements Runnable {
     Cache<Sprout, Long> collectedPollenCache = new CacheBuilder<>()
             .expireAfterWrite(10, TimeUnit.MINUTES)
             .build();
+    FieldService fieldService;
     SproutManager sproutManager;
     SproutConfiguration sproutConfiguration;
     Map<String, Field> fields;
@@ -37,21 +38,15 @@ public class SproutUpdaterTask implements Runnable {
     @Override
     public void run() {
         var current = System.currentTimeMillis();
-
-        if (nextSpawned < System.currentTimeMillis()) {
-            var field = RandomUtil.getRandomElement(fields.values());
-            sproutManager.createSprout(null, field);
-            nextSpawned = System.currentTimeMillis() +
-                    sproutConfiguration.getRandomSpawnTime().toMillis();
-        }
-        
         var sproutFadeTime = sproutConfiguration.getFadeTime().toMillis();
+        spawnRandom();
 
         for (var e : sproutManager.getSprouts().entrySet()) {
             var sprout = e.getValue();
 
             if (sprout.getTimeCreated() < current - sproutFadeTime) {
                 new SproutRemoveEvent(e.getKey(), sprout).callEvent();
+                sproutManager.removeSprout(sprout);
                 return;
             }
 
@@ -60,6 +55,7 @@ public class SproutUpdaterTask implements Runnable {
 
             if (collected >= required) {
                 new SproutPopEvent(e.getKey(), sprout).callEvent();
+                sproutManager.removeSprout(sprout);
                 return;
             }
 
@@ -68,6 +64,16 @@ public class SproutUpdaterTask implements Runnable {
                 sprout.getWorldText().setText(
                         Utils.formatNumber(collected) + "/" + Utils.formatNumber(required));
         }
+    }
+
+    private void spawnRandom() {
+        if (nextSpawned > System.currentTimeMillis()) return;
+
+        nextSpawned = System.currentTimeMillis() +
+                sproutConfiguration.getRandomSpawnTime().toMillis();
+
+        var field = fieldService.getRandomField(Field.FieldColor.ANY, Long.MAX_VALUE);
+        sproutManager.spawnSprout(null, field);
     }
 
 }

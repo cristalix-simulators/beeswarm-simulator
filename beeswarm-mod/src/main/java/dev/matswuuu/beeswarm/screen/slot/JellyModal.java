@@ -130,8 +130,8 @@ public class JellyModal extends GuiModal {
             val text = event.getText();
             val empty = text.isEmpty();
             if (text.startsWith("0")) input.setText("1");
-            if (!empty && Integer.parseInt(text) > total)
-                input.setText(String.valueOf(total));
+            if (!empty && Long.parseLong(text) > total)
+                event.setText(String.valueOf(total));
         });
     }
 

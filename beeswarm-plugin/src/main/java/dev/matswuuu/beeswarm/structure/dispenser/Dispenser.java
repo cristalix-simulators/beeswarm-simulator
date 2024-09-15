@@ -15,11 +15,11 @@ import java.util.Map;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class Dispenser extends Structure {
 
-    Map<String, Integer> items;
+    Map<String, Long> items;
 
     @JsonCreator(mode = JsonCreator.Mode.PROPERTIES)
     public Dispenser(String id, Location location,
-                     Duration cooldown, Map<String, Integer> items) {
+                     Duration cooldown, Map<String, Long> items) {
         super("dispenser",
                 id,
                 I18N.BEESWARM_STRUCTURE_ANSWER_USE,

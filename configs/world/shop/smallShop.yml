@@ -95,6 +95,11 @@ shop:
           - 100
     - name: "hive-slot-shop"
       class: "dev.matswuuu.beeswarm.shop.small.hiveslot.HiveSlotSmallShop"
+      itemData:
+        itemName: "hive-slot"
+        limit: 25
+        amounts:
+          - 1
       prices:
         - 3000000
         - 7750000

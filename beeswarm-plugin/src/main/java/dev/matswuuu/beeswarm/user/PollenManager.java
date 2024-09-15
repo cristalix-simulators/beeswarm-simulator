@@ -1,6 +1,10 @@
 package dev.matswuuu.beeswarm.user;
 
+import com.google.common.cache.Cache;
+import com.google.common.cache.CacheBuilder;
+import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.effect.container.FieldEffectContainer;
+import dev.matswuuu.beeswarm.event.user.RewardUserEvent;
 import dev.matswuuu.beeswarm.event.user.pollen.UserCollectPollenEvent;
 import dev.matswuuu.beeswarm.event.user.guide.PlayerStartNextGuideStageEvent;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
@@ -13,21 +17,27 @@ import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.beeswarm.world.BeeSwarmWorldService;
+import dev.matswuuu.sprukkit.library.util.I18n;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.RandomUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.caffeine.CaffeineCache;
 import org.springframework.stereotype.Service;
 
+import java.util.Map;
 import java.util.Objects;
 import java.util.Random;
+import java.util.UUID;
+import java.util.concurrent.TimeUnit;
 
 @Service
 @Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class UserService {
+public class PollenManager {
 
     BeeSwarmWorldService beeSwarmWorldService;
     UserRepository userRepository;
@@ -150,9 +160,27 @@ public class UserService {
         log.debug("{} collected pollen {}, honey {}", user.getId(), pollen, honey);
         new PlayerStartNextGuideStageEvent(user.getPlayer(), 2).callEvent();
 
+        giveRandomItem(user, field);
+
         userRepository.changeHoneyAmount(user, honey);
         userRepository.changePollenAmount(user, pollen);
         userLeaderboardData.merge(LeaderboardKey.TOTAL_HONEY, (long) honey, Long::sum);
+    }
+
+    private void giveRandomItem(User user, Field field) {
+        var id = "field-random-item";
+        var current = System.currentTimeMillis();
+        var userCooldownMap = user.getCooldownMap();
+        if (userCooldownMap.getOrDefault(id, 0L) > current) return;
+
+        userCooldownMap.put(id, current + TimeUnit.MINUTES.toMillis(2));
+
+        var itemName = field.getItemDrop().get();
+        if (itemName != null) {
+            new RewardUserEvent(user, I18N.BEESWARM_FIELD_FOUND_ITEM)
+                    .setItems(Map.of(itemName, 1L))
+                    .callEvent();
+        }
     }
 
 }

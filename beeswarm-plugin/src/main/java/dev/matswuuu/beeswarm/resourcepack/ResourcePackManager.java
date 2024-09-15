@@ -14,7 +14,6 @@ import org.apache.commons.io.FileUtils;
 import org.bukkit.entity.Player;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
-import ru.cristalix.core.resourcepack.ResourcePackService;
 
 import java.io.File;
 import java.io.FileInputStream;

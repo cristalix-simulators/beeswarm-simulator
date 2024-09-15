@@ -1,35 +1,26 @@
 package dev.matswuuu.beeswarm.screen.blender;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
-import dev.matswuuu.beeswarm.item.ItemManager;
-import dev.matswuuu.beeswarm.utils.ElementJsonUtil;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.module.Manager;
-import dev.matswuuu.sprukkit.mod.module.ManagerInjector;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import lombok.experimental.NonFinal;
+import lombok.val;
 import ru.cristalix.enginex.Enginex;
+import ru.cristalix.enginex.element.GuiScreen;
+import ru.cristalix.enginex.json.JsonContext;
 
 import java.util.Collection;
 import java.util.List;
 
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@FieldDefaults(level = AccessLevel.PRIVATE)
 @RequiredArgsConstructor
 public class BlenderScreenManager implements Manager {
 
-    static {
-        Enginex.addComponent("blender-choice-screen", new BlenderChoiceScreen());
-        Enginex.addComponent("blender-selection-screen", new BlenderSelectionScreen());
-        Enginex.addComponent("blender-craft-screen", new BlenderCraftScreen());
-    }
-
-    BlenderChoiceScreen choiceScreen =
-        (BlenderChoiceScreen) Enginex.parseElementFromJson("ui/blender/blender-choice-screen.json");
-    BlenderCraftScreen craftScreen =
-            (BlenderCraftScreen) Enginex.parseElementFromJson("ui/blender/blender-craft-screen.json");
+    BlenderChoiceScreen choiceScreen;
+    BlenderCraftScreen craftScreen;
 
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
@@ -49,6 +40,20 @@ public class BlenderScreenManager implements Manager {
                 ModTransferChannel.BLENDER_CRAFT_SCREEN_LOAD,
                 this::loadCraftScreen
         );
+    }
+
+    @Override
+    public void initialize() {
+        val jsonContext = Enginex.getJsonSerializer().createEmptyContext();
+        jsonContext.addComponent("blender-choice-screen", new BlenderChoiceScreen());
+        jsonContext.addComponent("blender-selection-screen", new BlenderSelectionScreen());
+        jsonContext.addComponent("blender-craft-screen", new BlenderCraftScreen());
+
+        val jsonSerializer = Enginex.getJsonSerializer();
+//        choiceScreen = (BlenderChoiceScreen)
+//                jsonSerializer.loadElementFromJsonFile("ui/blender/blender-choice-screen.json", jsonContext);
+//        craftScreen = (BlenderCraftScreen)
+//                jsonSerializer.loadElementFromJsonFile("ui/blender/blender-craft-screen.json", jsonContext);
     }
 
     private void isChoiceScreenLoaded() {

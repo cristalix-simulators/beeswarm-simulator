@@ -1,6 +1,7 @@
 beeswarm:
   structure:
     find-out-more: "Подробнее"
+    cooldown: "§cПерезарядка. Осталось: %a"
     answer:
       start: "Начать"
       use: "Использовать"
@@ -32,5 +33,4 @@ beeswarm:
     dispenser:
       localized-name: "Раздатчик"
       information: "Раздатчик - это механизм, с помощью которого можно бесплатно получить предметы."
-      got-items: "\uE310 §aВы бесплатно получили: "
-      item: "\n - §a%a §r%dшт."
+      got-items: "\uE310 §aЗа использование раздатчика Вы бесплатно получили: "

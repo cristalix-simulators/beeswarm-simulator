@@ -1,10 +1,7 @@
 package dev.matswuuu.beeswarm;
 
 import dev.matswuuu.beeswarm.bytebuf.handlers.entity.*;
-import dev.matswuuu.beeswarm.bytebuf.handlers.entity.enemy.AntReader;
-import dev.matswuuu.beeswarm.bytebuf.handlers.entity.enemy.AreaMobReader;
-import dev.matswuuu.beeswarm.bytebuf.handlers.entity.enemy.EventMobReader;
-import dev.matswuuu.beeswarm.bytebuf.handlers.entity.enemy.LawnmowerReader;
+import dev.matswuuu.beeswarm.bytebuf.handlers.entity.enemy.*;
 import dev.matswuuu.beeswarm.bytebuf.handlers.entity.token.AbilityReader;
 import dev.matswuuu.beeswarm.bytebuf.handlers.entity.token.TokenReader;
 import dev.matswuuu.beeswarm.bytebuf.handlers.hud.PassiveAbilityReader;
@@ -25,6 +22,7 @@ import dev.matswuuu.beeswarm.entity.mob.publicmob.firefly.FireflyManager;
 import dev.matswuuu.beeswarm.entity.token.TokenManager;
 import dev.matswuuu.beeswarm.hud.hide.HideManager;
 import dev.matswuuu.beeswarm.nametag.NameTagManager;
+import dev.matswuuu.beeswarm.nametag.PlayerNameTagManager;
 import dev.matswuuu.beeswarm.screen.amulet.AmuletConfirmationScreenManager;
 import dev.matswuuu.beeswarm.screen.blender.BlenderScreenManager;
 import dev.matswuuu.beeswarm.screen.shop.ShopService;
@@ -64,8 +62,8 @@ import dev.matswuuu.beeswarm.utils.notification.NotificationManager;
 import dev.matswuuu.sprukkit.mod.AbstractSprukkitMod;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.ByteBufHandlerService;
 import dev.matswuuu.sprukkit.mod.module.ManagerInjector;
-import ru.cristalix.enginex.element.AbstractScrollView;
-import ru.cristalix.enginex.element.VerticalScrollView;
+import ru.cristalix.enginex.Enginex;
+import ru.cristalix.enginex.element.AbstractElement;
 
 public class BeeSwarmMod extends AbstractSprukkitMod {
 
@@ -91,40 +89,39 @@ public class BeeSwarmMod extends AbstractSprukkitMod {
                 new LargeShopReader(),
                 new SmallShopReader(),
                 new BlenderItemReader(),
-                new AmuletConfirmationScreenReader()
+                new AmuletConfirmationScreenReader(),
+                new RespawnTextReader()
         );
     }
 
     @Override
     protected void registerManagers(ManagerInjector managerInjector) {
-        managerInjector.register(
-                new ConfigurationManager(),
-                new CancellableRenderManager(),
-                new NameTagManager(),
-                new WorldManager(),
-                new BadgeManager(),
-                new QuestManager(),
-                new DonateScreenManager(),
-                new BeeGlossaryManager(),
-                new ItemManager(),
-                new AmuletManager(),
-                new EffectsManager(),
-                new PassiveAbilitiesManager(),
-                new MouseManager(),
-                new FieldBoostManager(),
-                new TopBarManager(),
-                new NotificationManager(),
-                new WorldScreenManager(),
-                new HealthBarManager(),
-                new StatsManager(),
-                new TokenManager(),
-                new BindManager(),
-                new BeamStormManager(),
-                new FireflyManager(),
-                new HiveSlotManager(),
-                new AmuletConfirmationScreenManager()
-        );
-
+        managerInjector.register(new PlayerNameTagManager());
+        managerInjector.register(new ConfigurationManager());
+        managerInjector.register(new CancellableRenderManager());
+        managerInjector.register(new NameTagManager());
+        managerInjector.register(new WorldManager());
+        managerInjector.register(new BadgeManager());
+        managerInjector.register(new QuestManager());
+        managerInjector.register(new DonateScreenManager());
+        managerInjector.register(new BeeGlossaryManager());
+        managerInjector.register(new ItemManager());
+        managerInjector.register(new AmuletManager());
+        managerInjector.register(new EffectsManager());
+        managerInjector.register(new PassiveAbilitiesManager());
+        managerInjector.register(new MouseManager());
+        managerInjector.register(new FieldBoostManager());
+        managerInjector.register(new TopBarManager());
+        managerInjector.register(new NotificationManager());
+        managerInjector.register(new WorldScreenManager());
+        managerInjector.register(new HealthBarManager());
+        managerInjector.register(new StatsManager());
+        managerInjector.register(new TokenManager());
+        managerInjector.register(new BindManager());
+        managerInjector.register(new BeamStormManager());
+        managerInjector.register(new FireflyManager());
+        managerInjector.register(new HiveSlotManager());
+        managerInjector.register(new AmuletConfirmationScreenManager());
         managerInjector.register(new BlenderScreenManager());
         managerInjector.register(new InventoryScreenManager());
         managerInjector.register(new HiveSlotScreenManager());

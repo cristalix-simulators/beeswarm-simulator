@@ -2,8 +2,12 @@ package dev.matswuuu.beeswarm.field.sprout;
 
 import com.google.gson.JsonObject;
 import com.google.gson.reflect.TypeToken;
+import dev.matswuuu.beeswarm.event.user.field.sprout.UserSproutSpawnEvent;
 import dev.matswuuu.beeswarm.field.Field;
+import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.beeswarm.utils.BlockUtil;
 import dev.matswuuu.beeswarm.utils.Utils;
+import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
 import dev.matswuuu.sprukkit.library.util.boundingbox.AxisAlignedBB;
 import dev.matswuuu.sprukkit.library.util.boundingbox.BoundingBox;
 import lombok.AccessLevel;
@@ -24,6 +28,7 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class SproutManager {
 
+    GameWorldService gameWorldService;
     SproutConfiguration sproutConfiguration;
     Map<String, Field> fields;
     Map<String, JsonObject> sproutsJson;
@@ -33,12 +38,22 @@ public class SproutManager {
         var time = Bukkit.getWorlds().getFirst().getTime();
         var day = (time < 12_300) || (time > 23_850);
 
-        var sproutName = sproutConfiguration.getSproutProbabilityMap().get();
+        var sproutName = sproutConfiguration.getSproutChances().get();
         return sproutName.equals(SproutName.COMMON_SPROUT) && !day ?
                 SproutName.MOON_SPROUT : sproutName;
     }
 
-    public Sprout createSprout(UUID summoner, Field field) {
+    private void copyBlocks(Field field, Sprout sprout) {
+        var fieldMid = field.getBoundingBox().getMid();
+        var sproutMid = sprout.getMid();
+        var world = gameWorldService.getGameWorld(field.getWorld()).getWorld();
+        var blocks = uniqueBoundingBoxes.get(sprout.getName()).getBlocks();
+
+        var sproutBlocks = BlockUtil.copyBlocks(fieldMid, sproutMid, world, blocks);
+        sprout.getBlocks().addAll(sproutBlocks);
+    }
+
+    public void spawnSprout(User summoner, Field field) {
         var sproutName = getRandomSproutName();
         var jsonObject = sproutsJson.get(sproutName);
         var min = jsonObject.get("min").getAsLong();
@@ -58,20 +73,31 @@ public class SproutManager {
                 fieldMid, true, Color.DARKEST_GREY, 15);
         worldTextModule.addTextGlobal(worldText);
 
-        return Sprout.builder()
-                .summoner(summoner)
+        var sprout = Sprout.builder()
+                .summoner(summoner == null ? null : summoner.getId())
                 .name(sproutName)
                 .required((long) required)
                 .items(items)
                 .mid(mid)
                 .worldText(worldText)
                 .build();
+        field.setSprout(sprout);
+        copyBlocks(field, sprout);
+
+        new UserSproutSpawnEvent(summoner, field, sprout).callEvent();
     }
 
     public Map<Field, Sprout> getSprouts() {
         return fields.values().stream()
                 .filter(v -> v.getSprout() != null)
                 .collect(Collectors.toMap(v -> v, Field::getSprout));
+    }
+
+    public void removeSprout(Sprout sprout) {
+        fields.values().stream()
+                .filter(field -> sprout.equals(field.getSprout()))
+                .findFirst()
+                .ifPresent(field -> field.setSprout(null));
     }
 
 }

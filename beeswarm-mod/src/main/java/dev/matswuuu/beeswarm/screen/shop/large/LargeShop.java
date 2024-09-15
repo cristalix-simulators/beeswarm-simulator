@@ -5,6 +5,7 @@ import dev.matswuuu.beeswarm.screen.shop.AbstractShop;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
+import lombok.val;
 
 import java.util.List;
 
@@ -30,7 +31,8 @@ public class LargeShop extends AbstractShop {
 
     @Override
     public AbstractItemElement getItem(String itemName) {
-        return getPreviewItem(itemName).getFullShopItemElement();
+        val previewItem = getPreviewItem(itemName);
+        return previewItem == null ? null : previewItem.getFullShopItemElement();
     }
 
 }

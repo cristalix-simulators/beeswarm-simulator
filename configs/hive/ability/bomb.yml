@@ -6,7 +6,7 @@ hive:
         name: "buzz-bomb"
         localizedName: beeswarm.bee.ability.buzzbomb.localizedname
         description: beeswarm.bee.ability.buzzbomb.description
-        pollenAmount: 7
+        pollenAmount: 5
         pollenBlocks: 9
         color: ANY
       red-bomb:
@@ -14,7 +14,7 @@ hive:
         name: "red-bomb"
         localizedName: beeswarm.bee.ability.redbomb.localizedname
         description: beeswarm.bee.ability.redbomb.description
-        pollenAmount: 10
+        pollenAmount: 7
         pollenBlocks: 9
         color: RED
       blue-bomb:
@@ -22,7 +22,7 @@ hive:
         name: "blue-bomb"
         localizedName: beeswarm.bee.ability.bluebomb.localizedname
         description: beeswarm.bee.ability.bluebomb.description
-        pollenAmount: 10
+        pollenAmount: 7
         pollenBlocks: 9
         color: BLUE
       buzz-bomb-plus:

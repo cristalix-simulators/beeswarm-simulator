@@ -1,28 +1,20 @@
 package dev.matswuuu.beeswarm.field.sprout.listener;
 
 import dev.matswuuu.beeswarm.event.user.pollen.UserCollectPollenEvent;
-import dev.matswuuu.beeswarm.field.sprout.SproutManager;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
-import lombok.AccessLevel;
-import lombok.RequiredArgsConstructor;
-import lombok.experimental.FieldDefaults;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 @Component
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class UserCollectPollenListener {
-
-    SproutManager sproutManager;
 
     @GenericEventHandler
     public void onUserCollectPollen(UserCollectPollenEvent event) {
+        var sprout = event.getField().getSprout();
+        if (sprout == null) return;
+
         var uuid = event.getGamePlayer().getId();
         var pollen = (long) event.getPollen();
-
-        for (var sprout : sproutManager.getSprouts().values())
-            sprout.getCollected().merge(uuid, pollen, Long::sum);
+        sprout.getCollected().merge(uuid, pollen, Long::sum);
     }
 
 }

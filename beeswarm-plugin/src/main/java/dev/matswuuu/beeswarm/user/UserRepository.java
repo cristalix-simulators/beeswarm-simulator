@@ -81,20 +81,9 @@ public class UserRepository {
     }
 
     public void changeStats(User user, Map<Stats, Double> stats, double multiplier) {
-        if (user == null || stats == null) return;
-        
         var userStats = user.getStats();
         for (var e : stats.entrySet())
             userStats.merge(e.getKey(), e.getValue() * multiplier, Double::sum);
-    }
-
-    public void damage(User user, double damage) {
-        var player = user.getPlayer();
-        player.damage(damage - damage * user.getStats().get(Stats.DEFENSE));
-
-        var vector = player.getLocation().toVector().multiply(-0.01);
-        vector.setY(vector.getY() * -0.01);
-        player.setVelocity(vector);
     }
 
 }

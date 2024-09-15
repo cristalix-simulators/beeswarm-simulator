@@ -170,8 +170,8 @@
     "hash": "cbbb666e56adc59bfcb8f564ac108b0f2961cb7c"
   },
   {
-    "name": "beekeeprs-boots_layer",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/armor/boots/beekeepers-boots/beekeeprs-boots_layer.png",
+    "name": "beekeepers-boots_layer",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/model/item/armor/boots/beekeepers-boots/beekeepers-boots_layer.png",
     "hash": "6952e9afbd64fae5a71a37db923441881814be3f"
   },
   {
@@ -1493,6 +1493,11 @@
     "name": "golden-sprinkler",
     "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/model/golden-sprinkler.png",
     "hash": "6e3a7517c2c2922b72934da1f02468310ceb55d5"
+  },
+  {
+    "name": "hive-slot",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/model/hive-slot.png",
+    "hash": "81c8417b2150510c7edf53e0005e96fe164f467a"
   },
   {
     "name": "moon-amulet",

@@ -42,11 +42,11 @@ public class LineDrawer {
                 line.getColor().apply();
                 GlStateManager.disableTexture2D();
                 GlStateManager.glLineWidth(line.getWidth());
-                Tessellator tessellator = Enginex.getClientApi().tessellator();
-                BufferBuilder buffer = tessellator.getBufferBuilder();
-                buffer.begin(3, DefaultVertexFormats.POSITION);
-                buffer.pos(pos1.getX(), pos1.getY(), pos1.getZ()).endVertex();
-                buffer.pos(pos2.getX(), pos2.getY(), pos2.getZ()).endVertex();
+                val tessellator = Enginex.getTessellator();
+                val bufferBuilder = Enginex.getBufferBuilder();
+                bufferBuilder.begin(3, DefaultVertexFormats.POSITION);
+                bufferBuilder.pos(pos1.getX(), pos1.getY(), pos1.getZ()).endVertex();
+                bufferBuilder.pos(pos2.getX(), pos2.getY(), pos2.getZ()).endVertex();
                 tessellator.draw();
                 GlStateManager.enableTexture2D();
                 GlStateManager.glLineWidth(1.0F);

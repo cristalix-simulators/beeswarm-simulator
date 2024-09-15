@@ -3,10 +3,11 @@ package dev.matswuuu.beeswarm.structure;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18N2;
 import dev.matswuuu.beeswarm.event.user.structure.UserPressStructureEvent;
-import dev.matswuuu.beeswarm.utils.MessageUtil;
+import dev.matswuuu.beeswarm.utils.TimeFormatter;
 import dev.matswuuu.beeswarm.utils.UserUtil;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
+import dev.matswuuu.sprukkit.library.util.I18n;
 import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -67,8 +68,15 @@ public class StructureService {
         var id = structure.getId();
         var map = user.getCooldownMap();
 
-        if (map.containsKey(id) && map.get(id) > System.currentTimeMillis()) {
-            MessageUtil.sendMessage(user, I18N.SPRUKKIT_COMMAND_COOLDOWN);
+        var current = System.currentTimeMillis();
+        var next = map.get(id);
+        if (next != null && next > current) {
+            var timeLeft = TimeFormatter.ofMilliseconds(next - current)
+                    .with(TimeFormatter.TimeField.HOUR)
+                    .with(TimeFormatter.TimeField.MINUTE)
+                    .with(TimeFormatter.TimeField.SECOND)
+                    .get();
+            I18n.sendTranslatableMessage(player, I18N.BEESWARM_STRUCTURE_COOLDOWN, timeLeft);
             return;
         }
 

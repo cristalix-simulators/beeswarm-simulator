@@ -6,6 +6,7 @@ import dev.matswuuu.beeswarm.event.user.shop.small.UserRequestSmallShopLoadEvent
 import dev.matswuuu.beeswarm.item.amulet.AmuletManager;
 import dev.matswuuu.beeswarm.shop.ShopService;
 import dev.matswuuu.beeswarm.shop.small.SmallShopItemData;
+import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.utils.ItemUtil;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
@@ -22,6 +23,7 @@ import java.util.List;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class AmuletShopManager {
 
+    UserRepository userRepository;
     ShopService shopService;
     AmuletManager amuletManager;
 
@@ -62,6 +64,9 @@ public class AmuletShopManager {
         if (!shopService.validateLimitNotReached(user, itemData)) return;
         if (!shopService.validateEnoughHoney(user, itemData, 1)) return;
         if (!shopService.validateEnoughItems(user, itemData, 1)) return;
+
+        user.setHoney(user.getHoney() - (double) (itemData.getHoneyPrice()));
+        userRepository.changeItemAmount(user, itemData.getItemPrice(), -1);
 
         amuletManager.createAmulet(user, event.getItemName());
     }

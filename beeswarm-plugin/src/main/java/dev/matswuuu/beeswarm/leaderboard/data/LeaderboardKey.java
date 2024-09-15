@@ -6,6 +6,6 @@ public enum LeaderboardKey {
     RED_POLLEN,
     BLUE_POLLEN,
     WHITE_POLLEN,
-    BATTLE_POINT,
+    BATTLE_POINTS,
     ANT_CHALLENGE_SCORE
 }

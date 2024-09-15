@@ -4,7 +4,6 @@ import dev.matswuuu.beeswarm.structure.blender.BlenderItem;
 import org.bson.Document;
 import org.springframework.core.convert.converter.Converter;
 import org.springframework.data.convert.ReadingConverter;
-import org.springframework.data.convert.WritingConverter;
 import org.springframework.stereotype.Component;
 
 @ReadingConverter

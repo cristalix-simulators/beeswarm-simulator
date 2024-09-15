@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.bytebuf.handlers.effect;
 
 import dev.matswuuu.beeswarm.effect.container.StackableEffectContainer;
+import dev.matswuuu.beeswarm.utils.ItemUtil;
 import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.context.ByteBufWriteContext;
 import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.handler.ByteBufWriter;
@@ -14,8 +15,8 @@ public class StackableEffectWriter implements ByteBufWriter<StackableEffectConta
                       AdvancedByteBuf byteBuf) {
         byteBuf.writeString(source.getTexture())
                 .writeInt(1)
-                .writeLong(source.getStart())
-                .writeLong(source.getEnd());
+                .writeDouble(source.getDuration())
+                .writeStringCollection(ItemUtil.getCharacteristics(source.getBuffs(), true));
     }
 
 }

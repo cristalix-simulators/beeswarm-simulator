@@ -326,3 +326,7 @@ beeswarm:
     petal-wand:
       localized-name: "Цветочная палочка"
       inventory-localized-name: "§lЦВЕТОЧНАЯ ПАЛОЧКА"
+
+    hive-slot:
+      localized-name: "Слот улья"
+      inventory-localized-name: "§lСЛОТ УЛЬЯ"

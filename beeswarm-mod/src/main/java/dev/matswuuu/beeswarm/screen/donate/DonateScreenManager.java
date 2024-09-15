@@ -55,7 +55,7 @@ public class DonateScreenManager implements Manager, BottomRightBind {
     private void open(AdvancedByteBuf data) {
         val balance = data.readInt();
 
-        val map = data.readMap(String.class, Boolean.class);
+        val map = data.readMap(String.class, boolean.class);
         for (val e : map.entrySet())
             elements.get(e.getKey()).setBought(e.getValue());
 

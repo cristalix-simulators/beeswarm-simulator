@@ -5,6 +5,9 @@ field:
       fieldColor: WHITE
       beesRequired: 0
       value: 0
+      itemDrop:
+        treat: 50
+        sunflower-seed: 50
       colors:
         WHITE: 68
         RED: 17
@@ -14,6 +17,10 @@ field:
       fieldColor: WHITE
       beesRequired: 0
       value: 0
+      itemDrop:
+        treat: 60
+        sunflower-seed: 20
+        pineapple: 20
       colors:
         WHITE: 85
         RED: 1
@@ -23,6 +30,9 @@ field:
       fieldColor: RED
       beesRequired: 0
       value: 0
+      itemDrop:
+        treat: 70
+        strawberry: 30
       colors:
         WHITE: 31
         RED: 69
@@ -32,6 +42,9 @@ field:
       fieldColor: BLUE
       beesRequired: 0
       value: 0
+      itemDrop:
+        treat: 70
+        blueberry: 30
       colors:
         WHITE: 27
         RED: 0
@@ -41,6 +54,10 @@ field:
       fieldColor: WHITE
       beesRequired: 0
       value: 0
+      itemDrop:
+        treat: 70
+        strawberry: 15
+        blueberry: 15
       colors:
         WHITE: 32
         RED: 35
@@ -50,6 +67,9 @@ field:
       fieldColor: RED
       beesRequired: 5
       value: 1
+      itemDrop:
+        treat: 50
+        strawberry: 50
       colors:
         WHITE: 31
         RED: 69
@@ -59,6 +79,11 @@ field:
       fieldColor: WHITE
       beesRequired: 5
       value: 1
+      itemDrop:
+        treat: 49
+        pineapple: 25
+        sunflower-seed: 25
+        ticket: 1
       colors:
         WHITE: 100
         RED: 0
@@ -68,6 +93,9 @@ field:
       fieldColor: BLUE
       beesRequired: 5
       value: 1
+      itemDrop:
+        treat: 60
+        blueberry: 40
       colors:
         WHITE: 25
         RED: 0
@@ -77,6 +105,9 @@ field:
       fieldColor: WHITE
       beesRequired: 10
       value: 2
+      itemDrop:
+        treat: 50
+        pineapple: 50
       colors:
         WHITE: 89
         RED: 6
@@ -86,6 +117,12 @@ field:
       fieldColor: BLUE
       beesRequired: 10
       value: 2
+      itemDrop:
+        treat: 36
+        sunflower-seed: 14
+        pineapple: 14
+        strawberry: 14
+        blueberry: 14
       colors:
         WHITE: 19
         RED: 6
@@ -95,6 +132,10 @@ field:
       fieldColor: WHITE
       beesRequired: 15
       value: 2
+      itemDrop:
+        treat: 60
+        sunflower-seed: 20
+        blueberry: 20
       colors:
         WHITE: 7
         RED: 43
@@ -104,6 +145,10 @@ field:
       fieldColor: WHITE
       beesRequired: 15
       value: 2
+      itemDrop:
+        treat: 60
+        sunflower-seed: 20
+        strawberry: 20
       colors:
         WHITE: 57
         RED: 22
@@ -113,6 +158,10 @@ field:
       fieldColor: BLUE
       beesRequired: 15
       value: 2
+      itemDrop:
+        treat: 60
+        pineapple: 20
+        blueberry: 20
       colors:
         WHITE: 16
         RED: 0
@@ -122,6 +171,10 @@ field:
       fieldColor: RED
       beesRequired: 15
       value: 2
+      itemDrop:
+        treat: 60
+        pineapple: 20
+        strawberry: 20
       colors:
         WHITE: 18
         RED: 82
@@ -131,6 +184,9 @@ field:
       fieldColor: INFINITIVE
       beesRequired: 20
       value: 1
+      itemDrop:
+        treat: 99
+        ant-pass: 1
       colors:
         WHITE: 2
         RED: 35
@@ -140,6 +196,11 @@ field:
       fieldColor: WHITE
       beesRequired: 25
       value: 2
+      itemDrop:
+        treat: 47
+        neon-berry: 3
+        strawberry: 25
+        blueberry: 25
       colors:
         WHITE: 0
         RED: 49

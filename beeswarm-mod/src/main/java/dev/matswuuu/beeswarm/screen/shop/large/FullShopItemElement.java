@@ -67,7 +67,7 @@ public class FullShopItemElement extends AbstractItemElement {
                     .setOriginAndAlign(Relative.TOP_LEFT);
             descriptionContainer.addChild(noBuffsText);
         } else {
-            val characteristicsText = new Text(characteristics.toArray(new String[0]))
+            val characteristicsText = new Text(characteristics)
                     .setAutoSkip(372)
                     .setPos(new V3(14, nameCarvedY + 14))
                     .setOriginAndAlign(Relative.TOP_LEFT);

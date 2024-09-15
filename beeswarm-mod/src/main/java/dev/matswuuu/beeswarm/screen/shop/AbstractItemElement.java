@@ -4,7 +4,6 @@ import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.element.CarvedRectangleBuilder;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
-import lombok.experimental.NonFinal;
 import lombok.experimental.SuperBuilder;
 import ru.cristalix.enginex.element.AbstractCarvedRectangle;
 import ru.cristalix.enginex.element.Button;

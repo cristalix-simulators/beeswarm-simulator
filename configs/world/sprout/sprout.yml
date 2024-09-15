@@ -6,8 +6,8 @@ sprout:
     legendarysprout: 3
     emeraldsprout: 1
     gummysprout: 5
-  fadeTime: "5m"
-  randomSpawnTime: "15m"
+  fadeTime: "pt5m"
+  randomSpawnTime: "pt15m"
   list:
     - name: commonsprout
       min: 2000000

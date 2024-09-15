@@ -1,5 +1,10 @@
 package dev.matswuuu.beeswarm.element;
 
+import dev.xdark.clientapi.render.DefaultVertexFormats;
+import org.lwjgl.opengl.GL11;
+import ru.cristalix.enginex.Enginex;
+import ru.cristalix.enginex.gl.GLUtils;
+import ru.cristalix.enginex.util.math.V3;
 import dev.xdark.clientapi.opengl.GlStateManager;
 import lombok.*;
 import lombok.experimental.Accessors;
@@ -19,7 +24,7 @@ public class OutlinedTemporalCarved extends CarvedRectangle {
 
     double start;
     double end;
-    double progress;
+    double progress = 1;
     Color secondOutlineColor = Palette.WHITE;
 
     public OutlinedTemporalCarved(double carveSize, double outline) {
@@ -35,19 +40,24 @@ public class OutlinedTemporalCarved extends CarvedRectangle {
     }
 
     public boolean isEnded() {
-        return progress >= 1;
+        return progress == 0;
     }
 
     public void setTime(long start, long end) {
         this.start = start;
         this.end = end;
-        this.progress = 0;
+        this.progress = 1;
+    }
+
+    public void setDuration(double duration) {
+        val current = System.currentTimeMillis();
+        setTime(current, (long) (current + duration));
     }
 
     @Override
     public void render(double partialTicks, double mouseX, double mouseY) {
         super.render(partialTicks, mouseX, mouseY);
-        if (progress == 1) return;
+        if (progress == 0) return;
 
         val size2 = size.subtract(4, 4, 4);
 

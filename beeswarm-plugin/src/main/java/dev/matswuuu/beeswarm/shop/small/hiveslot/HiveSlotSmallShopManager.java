@@ -8,7 +8,6 @@ import dev.matswuuu.beeswarm.event.user.shop.small.UserRequestSmallShopLoadEvent
 import dev.matswuuu.beeswarm.hive.slot.SlotManager;
 import dev.matswuuu.beeswarm.shop.ShopService;
 import dev.matswuuu.beeswarm.shop.small.SmallShopItemData;
-import dev.matswuuu.beeswarm.shop.small.vending.basicegg.BasicEggVendingShop;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.ItemUtil;
@@ -20,7 +19,9 @@ import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import org.bukkit.event.player.PlayerArmorStandManipulateEvent;
+import org.bukkit.craftbukkit.v1_12_R1.inventory.CraftItemStack;
+import org.bukkit.entity.ArmorStand;
+import org.bukkit.event.player.PlayerInteractAtEntityEvent;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -36,10 +37,15 @@ public class HiveSlotSmallShopManager {
     ShopService shopService;
     SlotManager slotManager;
 
-    @GenericEventHandler(ignoreCancelled = true)
-    public void onPlayerArmorStandManipulate(PlayerArmorStandManipulateEvent event) {
-        System.out.println(event.getRightClicked().getCustomName());
-        if (!event.getRightClicked().getCustomName().equals("hive-slot-shop")) return;
+    @GenericEventHandler
+    public void onPlayerArmorStandManipulate(PlayerInteractAtEntityEvent event) {
+        if (!(event.getRightClicked() instanceof ArmorStand armorStand)) return;
+
+        var nmsItem = CraftItemStack.asNMSCopy(armorStand.getEquipment().getHelmet());
+        var nbtTagCompound = nmsItem.getTag();
+        if (nbtTagCompound == null ||
+                !nbtTagCompound.hasKey("beeswarm") ||
+                !nbtTagCompound.getString("beeswarm").equals("empty-hive-slot")) return;
 
         var user = UserUtil.getUser(event.getPlayer());
         var shop = shopService.getShop("hive-slot-shop");
@@ -91,6 +97,7 @@ public class HiveSlotSmallShopManager {
         var price = getPrice(user, event.getShop());
         if (price == -1) return;
 
+        user.getLimitedItemsPurchased().merge(event.getItemName(), 1L, Long::sum);
         if (user.getHoney() < price) {
             MessageUtil.sendMessage(user, I18N.BEESWARM_SHOP_NOTENOUGHHONEY);
             return;

@@ -7,6 +7,7 @@ import dev.matswuuu.beeswarm.world.BeeSwarmWorld;
 import dev.matswuuu.beeswarm.world.BeeSwarmWorldService;
 import dev.matswuuu.sprukkit.library.command.annotations.validation.Sender;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerInitializeEvent;
+import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerQuitEvent;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.library.modtransfer.annotations.MessageHandler;
@@ -36,6 +37,11 @@ public class WorldScreenEventListener {
         ModTransferManager.get().send(ModTransferChannel.CHANGE_WORLD, player, "start");
         loadWorlds(player);
         beeSwarmWorldService.teleportToSpawn(player, "start");
+    }
+
+    @GenericEventHandler(priority = EventPriority.LOWEST)
+    public void onGamePlayerQuit(GamePlayerQuitEvent<User> event) {
+        beeSwarmWorldService.teleportToSpawn(event.getPlayer(), "start");
     }
 
     private void loadWorlds(Player player) {

@@ -1,5 +1,7 @@
 package dev.matswuuu.beeswarm.hive;
 
+import com.google.common.cache.Cache;
+import com.google.common.cache.CacheBuilder;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.user.guide.PlayerStartNextGuideStageEvent;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
@@ -17,15 +19,19 @@ import lombok.experimental.FieldDefaults;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-import java.util.Random;
+import java.util.UUID;
+import java.util.concurrent.TimeUnit;
 
-@Scheduler(period = 20 * 5)
+@Scheduler(period = 12)
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class HiveConverterTask implements Runnable {
 
     GamePlayerService gamePlayerService;
+    Cache<UUID, Integer> attempts = CacheBuilder.newBuilder()
+            .expireAfterWrite(10, TimeUnit.SECONDS)
+            .build();
 
     private void convert(User user, Bee bee) {
         var stats = user.getStats();
@@ -52,13 +58,16 @@ public class HiveConverterTask implements Runnable {
 
     @Override
     public void run() {
-        var random = new Random();
         for (var user : gamePlayerService.getOnlineGamePlayers(User.class)) {
             if (!user.isConverting()) continue;
 
+            var uuid = user.getId();
             var hasSubscription = user.getSubscriptions().containsKey("honey_speed");
+
+            var attempt = attempts.asMap().getOrDefault(uuid, 0);
             for (var b : user.getBees())
-                if ((b != null) && (hasSubscription || random.nextInt() < 75)) convert(user, b);
+                if (b != null && (attempt == 1 || hasSubscription)) convert(user, b);
+            attempts.put(uuid, attempt == 1 ? 0 : attempt + 1);
         }
     }
 

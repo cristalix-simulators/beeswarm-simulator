@@ -26,8 +26,9 @@ public class UserInitializeBeesListener {
         for (int i = 0; i < bees.size(); i++) {
             var bee = bees.get(i);
             slotManager.updateSlot(user, i);
+
             if (bee != null) {
-                beeService.giftBee(user, bee, bee.isGifted());
+                beeService.giftBee(user, bee, bee.isGifted(), false);
                 beeService.createEntity(user, bee);
             }
         }

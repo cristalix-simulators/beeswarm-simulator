@@ -11,7 +11,6 @@ import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 
 import java.util.Collection;
-import java.util.List;
 
 public class StatsManager implements Manager {
 
@@ -24,7 +23,7 @@ public class StatsManager implements Manager {
     }
 
     private void stats(Collection<String> stats) {
-        val text = new Text(stats.toArray(new String[0])).setLineHeight(22);
+        val text = new Text(stats).setLineHeight(22);
         val layout = new GridLayout(LayoutPriority.VERTICAL, 0, 1, 10)
                 .addChild(text);
 

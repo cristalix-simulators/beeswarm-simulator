@@ -42,8 +42,8 @@ public class SpikeCircle extends AbstractElement<SpikeCircle> {
         GlStateManager.disableCull();
         GlStateManager.depthMask(false);
 
-        val tessellator = Enginex.getClientApi().tessellator();
-        val bufferBuilder = tessellator.getBufferBuilder();
+        val tessellator = Enginex.getTessellator();
+        val bufferBuilder = Enginex.getBufferBuilder();
 
         Palette.RED.apply();
         bufferBuilder.begin(GL11.GL_TRIANGLE_FAN, DefaultVertexFormats.POSITION);

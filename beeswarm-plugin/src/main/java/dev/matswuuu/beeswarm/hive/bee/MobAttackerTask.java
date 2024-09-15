@@ -5,7 +5,7 @@ import dev.matswuuu.beeswarm.event.user.mob.UserAttackEnemyMobEvent;
 import dev.matswuuu.beeswarm.event.user.mob.enemy.event.EventMobDefeatedEvent;
 import dev.matswuuu.beeswarm.event.user.mob.enemy.UserDefeatEnemyMobEvent;
 import dev.matswuuu.beeswarm.entity.mob.enemy.area.event.EventMob;
-import dev.matswuuu.beeswarm.user.UserService;
+import dev.matswuuu.beeswarm.user.PollenManager;
 import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
@@ -27,10 +27,12 @@ import java.util.Comparator;
 public class MobAttackerTask implements Runnable {
 
     GamePlayerService gamePlayerService;
-    UserService userService;
+    PollenManager pollenManager;
 
     @Override
     public void run() {
+        var current = System.currentTimeMillis();
+
         for (var user : gamePlayerService.getOnlineGamePlayers(User.class)) {
             var targetMobs = user.getTargetMobs();
             if (targetMobs.isEmpty()) continue;
@@ -43,6 +45,8 @@ public class MobAttackerTask implements Runnable {
             }));
 
             var target = targetMobs.getFirst();
+            if (target.getTimeCreated() > current - 3_000) continue;
+
             var stats = user.getStats();
 
             var total = 0D;
@@ -60,7 +64,7 @@ public class MobAttackerTask implements Runnable {
                 total += (beeType.getDamage() * stats.get(additionalDamage) *
                         stats.get(Stats.BEE_ATTACK)) * (bee.isGifted() ? 1.5 : 1);
             }
-            var totalDamage = (int) userService.multiplyCritical(user, total);
+            var totalDamage = (int) pollenManager.multiplyCritical(user, total);
 
             if (totalDamage == 0 && !userBess.isEmpty())
                 ModTransferManager.get().send(ModTransferChannel.MOB_MISS, user, target.getEntity().id);

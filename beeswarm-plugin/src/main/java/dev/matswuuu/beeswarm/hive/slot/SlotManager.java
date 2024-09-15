@@ -10,23 +10,34 @@ import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.library.util.I18n;
+import dev.matswuuu.sprukkit.library.util.PlayerUtil;
+import dev.matswuuu.sprukkit.library.util.WorldUtil;
 import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
+import net.minecraft.server.v1_12_R1.*;
+import org.apache.commons.lang.math.RandomUtils;
 import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.World;
+import org.bukkit.craftbukkit.v1_12_R1.inventory.CraftItemStack;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.block.Action;
+import org.bukkit.event.block.BlockBreakEvent;
+import org.bukkit.event.player.PlayerChangedWorldEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
+import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.stream.DoubleStream;
 
-@Service
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class SlotManager {
@@ -35,10 +46,13 @@ public class SlotManager {
     GameWorldService gameWorldService;
     SlotScreenManager slotScreenManager;
 
+    @NonFinal
+    World world;
+
     @PostConstruct
     public void init() {
         var startWorld = gameWorldService.getGameWorld("start");
-        var world = startWorld.getWorld();
+        world = startWorld.getWorld();
         var slotsPoints = gameWorldService.getPoints(startWorld, "hiveslot");
 
         for (var point : slotsPoints) {
@@ -49,17 +63,41 @@ public class SlotManager {
 
             hiveBlocks.add(location);
         }
+
+        hiveBlocks.sort(Comparator.comparingDouble(Location::getY));
+    }
+
+    @GenericEventHandler
+    public void onBreakBlock(BlockBreakEvent event) {
+        var block = event.getBlock();
+        var world = block.getWorld();
+        var x = block.getX();
+        var y = block.getY();
+        var z = block.getZ();
+
+        var isHiveBlock = hiveBlocks.stream()
+                .anyMatch(location -> location.getWorld().equals(world) &&
+                        location.getX() == x &&
+                        location.getY() == y &&
+                        location.getZ() == z
+                );
+        event.setCancelled(isHiveBlock);
+    }
+
+    @GenericEventHandler
+    public void onPlayerChangeWorld(PlayerChangedWorldEvent event) {
+        var player = event.getPlayer();
+        if (!player.getWorld().equals(world)) return;
+
+        var user = UserUtil.getUser(player);
+        for (int i = 0; i < user.getBees().size(); i++)
+            updateSlot(user, i);
     }
 
     @GenericEventHandler
     public void onGamePlayerInitialize(GamePlayerInitializeEvent<User> event) {
         var args = hiveBlocks.stream().flatMapToDouble(location ->
-                        DoubleStream.of(
-                                location.getX(),
-                                location.getY(),
-                                location.getZ(),
-                                location.getYaw()
-                        )
+                        DoubleStream.of(location.getX(), location.getY(), location.getZ())
                 )
                 .boxed()
                 .toArray();
@@ -68,13 +106,25 @@ public class SlotManager {
     }
 
     public void updateSlot(User user, int index) {
+        var location = hiveBlocks.get(index);
+
+        var entity = new EntityItemFrame(WorldUtil.getNMSWorld(world));
+        entity.id = -RandomUtils.nextInt(100_000);
+        entity.setLocation(location.getX(), location.getY(), location.getZ(),
+                location.getYaw() + 180, 0);
+
         var bee = user.getBees().get(index);
         var name = bee == null ? "empty" : bee.getBeeType().getName();
         var nbt = bee != null && bee.isGifted() ?
                 name + "-gifted-hive-slot" : name + "-hive-slot";
+        var texture = Utils.getTexturedItemStack(nbt);
+        entity.setItem(CraftItemStack.asNMSCopy(texture));
 
-        ModTransferManager.get().send(
-                ModTransferChannel.HIVE_SLOT_UPDATE, user, index, nbt);
+        PlayerUtil.sendPacket(user,
+                new PacketPlayOutSpawnEntity(entity, 71),
+                new PacketPlayOutEntityMetadata(entity.id, entity.getDataWatcher(), true)
+        );
+        ModTransferManager.get().send(ModTransferChannel.HIVE_SLOT_UPDATE, user, index, entity.id);
     }
 
     public void createNewSlot(User user, int index) {
@@ -82,7 +132,7 @@ public class SlotManager {
         updateSlot(user, index);
     }
 
-    @GenericEventHandler
+    @GenericEventHandler(priority = EventPriority.LOWEST)
     public void onPlayerInteract(PlayerInteractEvent event) {
         if (event.getAction() != Action.RIGHT_CLICK_BLOCK ||
                 event.getHand() != EquipmentSlot.HAND) return;

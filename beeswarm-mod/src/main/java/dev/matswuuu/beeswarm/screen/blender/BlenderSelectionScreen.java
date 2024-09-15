@@ -14,10 +14,10 @@ import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.val;
-import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.event.input.MouseLeftReleaseEvent;
+import ru.cristalix.enginex.json.JsonContext;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.i18n.I18n;
 
@@ -107,8 +107,8 @@ public class BlenderSelectionScreen extends GuiScreen {
     }
 
     @Override
-    public void parseFromJson(JsonObject json) {
-        super.parseFromJson(json);
+    public void fromJson(JsonContext jsonContext) {
+        super.fromJson(jsonContext);
         backgroundElement = getElementById("background-carved");
         updateSize();
     }

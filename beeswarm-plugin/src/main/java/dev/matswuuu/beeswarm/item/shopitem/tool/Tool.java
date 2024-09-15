@@ -28,6 +28,11 @@ public class Tool extends AbstractShopItem {
             super.part(Equipment.TOOL);
         }
 
+        public ToolBuilder<C, B> cooldown(double cooldown) {
+            this.cooldown = (long) (cooldown * 1_000);
+            return self();
+        }
+
     }
 
 }

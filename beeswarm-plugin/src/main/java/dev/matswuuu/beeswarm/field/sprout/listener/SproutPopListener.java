@@ -1,35 +1,23 @@
 package dev.matswuuu.beeswarm.field.sprout.listener;
 
+import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.event.field.sprout.SproutPopEvent;
 import dev.matswuuu.beeswarm.event.field.sprout.SproutRemoveEvent;
+import dev.matswuuu.beeswarm.event.user.RewardUserEvent;
 import dev.matswuuu.beeswarm.field.Field;
-import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.utils.UserUtil;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
-import lombok.AccessLevel;
-import lombok.RequiredArgsConstructor;
-import lombok.experimental.FieldDefaults;
-import net.md_5.bungee.api.chat.BaseComponent;
-import net.md_5.bungee.api.chat.HoverEvent;
-import net.md_5.bungee.api.chat.TranslatableComponent;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.event.EventPriority;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
-import ru.cristalix.core.i18n.I18n;
 import ru.cristalix.wada.Wada;
 
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Random;
 
 @Component
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class SproutPopListener {
-
-    UserRepository userRepository;
 
     @GenericEventHandler(inheritedEvents = true, priority = EventPriority.MONITOR)
     public void onSproutRemove(SproutRemoveEvent event) {
@@ -50,6 +38,7 @@ public class SproutPopListener {
         var required = sprout.getRequired();
         var summoner = sprout.getSummoner();
         var random = new Random();
+
         for (var e : sprout.getCollected().entrySet()) {
             var uuid = e.getKey();
             var player = Bukkit.getPlayer(uuid);
@@ -59,31 +48,19 @@ public class SproutPopListener {
             var rewardPercent = pollen / (double) required;
             if (summoner == uuid) rewardPercent += 0.1;
 
-            var receivedRewards = new HashMap<String, Integer>();
+            var receivedRewards = new HashMap<String, Long>();
             for (var reward : rewards) {
                 var min = reward.min();
                 var max = reward.max();
-                var amount = min >= max ? max : random.nextInt(min, max);
-                amount = (int) (amount * rewardPercent);
+                var amount = min >= max ? max : random.nextLong(min, max);
+                amount = (int) (amount * rewardPercent) + 1;
 
                 if (amount >= 1) receivedRewards.put(reward.itemName(), amount);
             }
 
-            var user = UserUtil.getUser(player);
-            var components = new ArrayList<BaseComponent>();
-            for (var e1 : receivedRewards.entrySet()) {
-                var amount = e1.getValue();
-                var item = userRepository.changeItemAmount(user, e1.getKey(), amount);
-
-                components.add(new TranslatableComponent(
-                        I18n.of(item.getLocalizedName(), I18n.of("beeswarm.util.amount", amount))));
-            }
-
-            var component = new TranslatableComponent("beeswarm.sprout.pop");
-            component.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,
-                    components.toArray(BaseComponent[]::new)));
-
-            player.sendMessage(component);
+            new RewardUserEvent(UserUtil.getUser(player), I18N.BEESWARM_SPROUT_GOT_REWARD)
+                    .setItems(receivedRewards)
+                    .callEvent();
         }
     }
 

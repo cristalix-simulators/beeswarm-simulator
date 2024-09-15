@@ -2,7 +2,7 @@
 	"credit": "Made with Blockbench by AnolXD",
 	"texture_size": [128, 128],
 	"textures": {
-		"0": "./empty_hive_slot"
+		"0": "./basic_icon"
 	},
 	"elements": [
 		{
@@ -142,7 +142,9 @@
 			"scale": [1.55, 1.55, 1.55]
 		},
 		"fixed": {
-			"scale": [0.5, 0.5, 0.5]
+			"rotation": [-180, 0, 180],
+			"translation": [0, 0, -12.25],
+			"scale": [1.76, 1.75, 1.75]
 		}
 	},
 	"groups": [

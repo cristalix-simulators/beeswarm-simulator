@@ -10,6 +10,7 @@ import dev.matswuuu.beeswarm.event.entity.EntitySpawnEvent;
 import dev.matswuuu.beeswarm.hive.bee.ability.Ability;
 import dev.matswuuu.beeswarm.hive.slot.HiveSlotManager;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
+import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import lombok.*;
@@ -239,9 +240,7 @@ public class BeeManager implements Manager {
             return;
         }
 
-        val slot = hiveSlotManager.getHiveSlot(index);
-        val slotLocation = slot.getMid();
-
+        val slotLocation = hiveSlotManager.getHiveSlot(index).getMid();
         if (beeLocation.squaredDistance(slotLocation) <= 0.01) {
             val entity = bee.getEntity();
             val yaw = entity.getPrevRotationYaw();

@@ -2,10 +2,12 @@ package dev.matswuuu.beeswarm.particle.field;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.world.WorldChangeEvent;
+import dev.matswuuu.beeswarm.world.WorldManager;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.module.Manager;
+import dev.matswuuu.sprukkit.mod.module.ManagerInjector;
 import gg.cristalix.particle.system.Curve;
 import gg.cristalix.particle.system.ParticleData;
 import gg.cristalix.particle.system.ParticleSystem;
@@ -25,6 +27,8 @@ import java.util.Map;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class FieldBoostManager implements Manager {
+
+    WorldManager worldManager = ManagerInjector.getInstance().get(WorldManager.class);
 
     Map<String, Map<String, FieldParticle>> active = new HashMap<>();
     ParticleData particle = ParticleData.builder()
@@ -86,7 +90,8 @@ public class FieldBoostManager implements Manager {
         val z = data.readInt();
         val count = (int) (radius * Math.PI * Math.PI);
 
-        val particleSystem = new ParticleSystem();
+        val particleSystem = new ParticleSystem()
+                .setEnabled(worldManager.getWorldName().equals(world));
         particleSystem.spawnParticleRepeat(particle, zone, new V3(x, y, z), count, 20);
         WorldContext.add(particleSystem);
 

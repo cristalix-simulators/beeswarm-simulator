@@ -2,22 +2,21 @@ package dev.matswuuu.beeswarm.entity.mob.enemy;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.gson.JsonObject;
+import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.entity.mob.AbstractMob;
-import dev.matswuuu.beeswarm.entity.mob.enemy.area.event.EventMobManager;
+import dev.matswuuu.beeswarm.entity.mob.enemy.reward.ItemReward;
+import dev.matswuuu.beeswarm.event.user.RewardUserEvent;
 import dev.matswuuu.beeswarm.event.user.mob.enemy.EnemyMobDieEvent;
 import dev.matswuuu.beeswarm.event.user.mob.enemy.UserDefeatEnemyMobEvent;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
-import dev.matswuuu.beeswarm.leaderboard.data.LeaderboardKey;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerCreateEvent;
-import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerInitializeEvent;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerQuitEvent;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
-import dev.matswuuu.sprukkit.library.packet.PacketHandler;
 import dev.matswuuu.sprukkit.library.util.PlayerUtil;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -25,16 +24,13 @@ import lombok.SneakyThrows;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import net.minecraft.server.v1_12_R1.PacketPlayOutEntityDestroy;
-import net.minecraft.server.v1_12_R1.PacketPlayOutSpawnEntityLiving;
 import org.bukkit.Bukkit;
-import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 import org.bukkit.event.player.PlayerChangedWorldEvent;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-import java.util.ArrayList;
-import java.util.Map;
+import java.util.*;
 
 @Component
 @Slf4j
@@ -42,9 +38,7 @@ import java.util.Map;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class EnemyMobManager {
 
-    PacketHandler packetHandler;
     GamePlayerService gamePlayerService;
-    EventMobManager eventMobManager;
     ObjectMapper objectMapper;
     Map<String, Map.Entry<Class<?>, JsonObject>> jsonEnemyMobs;
 
@@ -62,25 +56,6 @@ public class EnemyMobManager {
         var userMobs = event.getGamePlayer().getMobs();
         for (var v : jsonEnemyMobs.values())
             userMobs.add((EnemyMob) objectMapper.readValue(v.getValue().toString(), v.getKey()));
-    }
-
-    @GenericEventHandler
-    public void onGamePlayerInitialize(GamePlayerInitializeEvent<User> event) {
-        var user = event.getGamePlayer();
-        var player = event.getPlayer();
-        packetHandler.onPacketOut(PacketPlayOutSpawnEntityLiving.class, player, (_, packet) -> {
-            if (packet.c != -1) return;
-
-            // set entity type id so the client could recognize it
-            packet.c = user.getMobs().stream()
-                    .filter(mob -> mob.getUuid().equals(packet.b))
-                    .map(EnemyMob::getEntityTypeId)
-                    .findFirst()
-                    .orElseGet(() -> {
-                        var mob = eventMobManager.getMob(packet.b);
-                        return mob == null ? EntityType.ARMOR_STAND.typeId : mob.getEntityTypeId();
-                    });
-        });
     }
 
     // todo: try fix
@@ -115,19 +90,36 @@ public class EnemyMobManager {
         var user = event.getGamePlayer();
         var mob = event.getMob();
 
-        var battlePoints = mob.getBattlePoints();
-        if (battlePoints > 0) {
-            user.setBattlePoints(user.getBattlePoints() + battlePoints);
-            new UserCompleteTaskEvent(user, QuestRequirement.ADD_BATTLEPOINT, battlePoints).callEvent();
-            user.getLeaderboardData().merge(LeaderboardKey.BATTLE_POINT, (long) battlePoints, Long::sum);
+        var rewards = new HashSet<ItemReward>();
+        var itemReward = mob.getItemReward();
+        var size = itemReward.size();
+        for (int i = 0; i < size / 3; i++)
+            rewards.add(itemReward.get());
+
+        var items = new HashMap<String, Long>();
+        var random = new Random();
+        for (var i : rewards) {
+            var min = i.getMin();
+            var max = i.getMax();
+            var amount = min >= max ? max : random.nextLong(min, max);
+            items.put(i.getItemName(), amount);
         }
+
+        new RewardUserEvent(user, I18N.BEESWARM_MOB_GOT_REWARD)
+                .setHoney(mob.getHoneyReward())
+                .setItems(items)
+                .setBattlePoints(mob.getBattlePoints())
+                .callEvent();
 
         var mobName = mob.getName();
         new UserCompleteTaskEvent(user, QuestRequirement.KILL_MOB, mobName, 1L).callEvent();
         log.debug("{} killed {}", user.getId(), mobName);
 
         mob.getEntity().die();
-        ModTransferManager.get().send(ModTransferChannel.REMOVE_ENTITY, user, mob.getUuid());
+        ModTransferManager.get()
+                .send(ModTransferChannel.REMOVE_ENTITY, user, mob.getUuid())
+                .send(ModTransferChannel.MOB_RESPAWN_TEXT_UPDATE, user,
+                        mob.getOriginalName(), mob.getTimeCreated());
     }
 
 }

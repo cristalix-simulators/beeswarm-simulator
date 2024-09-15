@@ -48,7 +48,7 @@ public class ProbabilityMap<T> {
     }
 
     // increase chance to get rarer object based on amount of smth (e.g. items)
-    public T get(int amount) {
+    public T get(long amount) {
         var probabilityMapBuilder = new Builder<T>();
         for (var e : objects.entrySet())
             probabilityMapBuilder.put((double) amount / (100 / e.getKey()), e.getValue());

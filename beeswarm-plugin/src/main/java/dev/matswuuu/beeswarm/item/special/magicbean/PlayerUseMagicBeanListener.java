@@ -1,12 +1,10 @@
 package dev.matswuuu.beeswarm.item.special.magicbean;
 
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.event.user.field.sprout.UserSproutSpawnEvent;
 import dev.matswuuu.beeswarm.event.user.item.usable.UserActivateUsableItemEvent;
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.field.sprout.SproutManager;
-import dev.matswuuu.beeswarm.field.sprout.SproutName;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
@@ -45,11 +43,7 @@ public class PlayerUseMagicBeanListener {
             return;
         }
 
-        var magicBean = event.getItem();
-        var sproutName = magicBean.getSprouts().get();
-        var sprout = sproutManager.createSprout(user.getId(), field, sproutName);
-
-        new UserSproutSpawnEvent(user, field, sprout).callEvent();
+        sproutManager.spawnSprout(user, field);
     }
 
 }

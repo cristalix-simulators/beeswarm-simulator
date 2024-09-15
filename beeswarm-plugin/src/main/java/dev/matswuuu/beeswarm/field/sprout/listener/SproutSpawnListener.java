@@ -1,54 +1,25 @@
 package dev.matswuuu.beeswarm.field.sprout.listener;
 
+import dev.matswuuu.beeswarm.I18N2;
 import dev.matswuuu.beeswarm.event.user.field.sprout.UserSproutSpawnEvent;
-import dev.matswuuu.beeswarm.field.Field;
-import dev.matswuuu.beeswarm.field.sprout.Sprout;
-import dev.matswuuu.beeswarm.utils.BlockUtil;
-import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.util.I18n;
-import dev.matswuuu.sprukkit.library.util.boundingbox.BoundingBox;
-import lombok.AccessLevel;
-import lombok.RequiredArgsConstructor;
-import lombok.experimental.FieldDefaults;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-import java.util.Map;
-
 @Component
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class SproutSpawnListener {
-
-    GameWorldService gameWorldService;
-    Map<String, BoundingBox> uniqueBoundingBoxes;
 
     @GenericEventHandler
     public void onSproutSpawn(UserSproutSpawnEvent event) {
         var summoner = event.getGamePlayer();
-        var field = event.getField();
+        var fieldName = event.getField().getLocalizedName();
+        var sproutName = I18N2.SPROUT_LOCALIZED_NAME_PATTERN.formatted(event.getSprout().getName());
 
-        var fieldName = field.getLocalizedName();
         if (summoner == null)
-            I18n.broadcastTranslatableMessage("beeswarm.sprout.spawned", fieldName);
+            I18n.broadcastTranslatableMessage("beeswarm.sprout.spawned", sproutName, fieldName);
         else
             I18n.broadcastTranslatableMessage("beeswarm.sprout.playerspawned",
-                    summoner.getPlayer().getName(), fieldName);
-
-        var sprout = event.getSprout();
-        field.setSprout(sprout);
-        copyBlocks(field, sprout);
-    }
-
-    private void copyBlocks(Field field, Sprout sprout) {
-        var fieldMid = field.getBoundingBox().getMid();
-        var sproutMid = sprout.getMid();
-        var world = gameWorldService.getGameWorld(field.getWorld()).getWorld();
-        var blocks = uniqueBoundingBoxes.get(sprout.getName()).getBlocks();
-
-        var sproutBlocks = BlockUtil.copyBlocks(fieldMid, sproutMid, world, blocks);
-        sprout.getBlocks().addAll(sproutBlocks);
+                    summoner.getPlayer().getName(), sproutName, fieldName);
     }
 
 }

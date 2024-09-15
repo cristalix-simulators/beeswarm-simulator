@@ -13,9 +13,6 @@ import dev.matswuuu.sprukkit.library.game.cooldown.annotation.Cooldown;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import org.bukkit.entity.Player;
 import org.springframework.stereotype.Component;
-import ru.cristalix.core.i18n.I18n;
-
-import java.util.List;
 
 @Command(
         aliases = "stats",

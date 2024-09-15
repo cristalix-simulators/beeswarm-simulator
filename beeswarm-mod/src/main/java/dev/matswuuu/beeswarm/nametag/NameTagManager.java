@@ -42,6 +42,8 @@ public class NameTagManager implements Manager {
             nameTags.clear();
 
             for (val entity : Enginex.getWorld().getLoadedEntityList()) {
+                if (entity instanceof  EntityPlayer) continue;
+
                 val uuid = entity.getUniqueID();
                 if (oldNameTags.containsKey(uuid)) {
                     nameTags.put(uuid, oldNameTags.get(uuid));
@@ -49,8 +51,7 @@ public class NameTagManager implements Manager {
                 }
 
                 if (!entity.getAlwaysRenderNameTagForRender() ||
-                        Objects.equals(entity, Enginex.getPlayer()) ||
-                        (entity instanceof EntityPlayer && ((EntityPlayer) entity).isSpectator())) continue;
+                        Objects.equals(entity, Enginex.getPlayer())) continue;
 
                 val nameTag = new NameTag(entity);
                 nameTags.put(uuid, nameTag);

@@ -9,11 +9,12 @@ import dev.matswuuu.sprukkit.library.scheduler.Scheduler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import org.bukkit.Location;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-import java.util.Random;
+import java.util.Map;
 
 @Scheduler(period = 20)
 @Component
@@ -22,15 +23,14 @@ import java.util.Random;
 public class AreaMobSpawnTask extends BukkitRunnable {
 
     GamePlayerService gamePlayerService;
+    Map<String, Location> enemyMobsSpawnPoints;
 
     @Override
     public void run() {
-        var random = new Random();
         var current = System.currentTimeMillis();
 
         for (var user : gamePlayerService.getOnlineGamePlayers(User.class)) {
             var player = user.getPlayer();
-            var playerLocation = player.getLocation();
             var respawnTime = user.getStats().get(Stats.MOB_RESPAWN_TIME) - 1;
 
             for (var mob : user.getMobs()) {
@@ -46,8 +46,7 @@ public class AreaMobSpawnTask extends BukkitRunnable {
                     areaMob.setAlive(true);
                     areaMob.setTimeCreated((long) (current - current * respawnTime));
 
-                    var spawnLocation = playerLocation.clone().add(
-                            random.nextInt(8) - 4, 0, random.nextInt(8) - 4);
+                    var spawnLocation = enemyMobsSpawnPoints.get(areaMob.getOriginalName());
                     new EnemyMobSpawnEvent<>(user, areaMob, spawnLocation).callEvent();
                 }
             }

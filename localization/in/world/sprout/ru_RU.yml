@@ -1,22 +1,22 @@
 beeswarm:
   sprout:
     can-not-spawn-on-this-field: "§cВы не можете призвать росток на этом поле!"
+    got-reward: "\uE310 §aВы получили вознаграждение за уничтожение ростка: "
 
-    playerspawned: "\uE310 §aИгрок %s §aпризвал росток на %a §aполе!"
-    spawned: "\uE310 §aРосток появился на %s поле!"
+    playerspawned: "\uE310 §aИгрок §6§l%s §aпризвал §6§l%a §aна §6§l%a поле!"
+    spawned: "\uE310 §a%a появился на %a поле!"
     hasalreadyspawned: "§сНа этом поле уже есть росток!"
-    pop: "\uE310 §aВы получили §6§l[награду] §aза уничтожение ростка!"
     commonsprout:
-      localizedname: "Обычный росток"
+      localized-name: "Обычный росток"
     raresprout:
-      localizedname: "Редкий росток"
+      localized-name: "Редкий росток"
     epicsprout:
-      localizedname: "Эпический росток"
+      localized-name: "Эпический росток"
     legendarysprout:
-      localizedname: "Легендарный росток"
+      localized-name: "Легендарный росток"
     emeraldsprout:
-      localizedname: "Изумрудный росток"
+      localized-name: "Изумрудный росток"
     gummysprout:
-      localizedname: "Мармеладный росток"
+      localized-name: "Мармеладный росток"
     moonsprout:
-      localizedname: "Лунный росток"
+      localized-name: "Лунный росток"

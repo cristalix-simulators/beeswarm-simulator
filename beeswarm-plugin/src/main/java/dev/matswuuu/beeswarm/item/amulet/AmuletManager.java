@@ -4,6 +4,7 @@ import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.user.passiveability.UserEquipPassiveAbilityEvent;
 import dev.matswuuu.beeswarm.event.user.passiveability.UserRemovePassiveAbilityEvent;
@@ -11,12 +12,12 @@ import dev.matswuuu.beeswarm.event.user.stats.UserStatsChangeEvent;
 import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.ItemUtil;
-import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.sprukkit.library.command.annotations.validation.Sender;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerQuitEvent;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.library.modtransfer.annotations.MessageHandler;
+import dev.matswuuu.sprukkit.library.util.I18n;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -94,7 +95,7 @@ public class AmuletManager {
         var previousAmulet = user.getAmulets().get(amuletType);
 
         if (previousAmulet == null) {
-            MessageUtil.sendMessage(user, "beeswarm.amulet.playerquipedamulet");
+            I18n.sendTranslatableMessage(user, I18N.BEESWARM_AMULET_EQUIP_AMULET, amulet.getLocalizedName());
             new UserEquipPassiveAbilityEvent<>(user, amulet).callEvent();
         } else {
             newAmuletsCache.put(user.getId(), amulet);
@@ -113,7 +114,7 @@ public class AmuletManager {
         var amulet = newAmuletsCache.getIfPresent(uuid);
         if (amulet == null) return;
 
-        MessageUtil.sendMessage(user, "beeswarm.amulet.playerquipedamulet");
+        I18n.sendTranslatableMessage(user, I18N.BEESWARM_AMULET_EQUIP_AMULET, amulet.getLocalizedName());
         new UserEquipPassiveAbilityEvent<>(user, amulet).callEvent();
         newAmuletsCache.invalidate(uuid);
     }

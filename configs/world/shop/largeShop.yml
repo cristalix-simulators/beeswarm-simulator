@@ -226,6 +226,9 @@ shop:
             enzyme: 100
             oil: 100
             glitter: 100
+        - itemName: "certain-egg-gummy"
+          itemPrice:
+            gumdrops: 2500
 
 
 #      - name: ticket-shop

@@ -2,7 +2,6 @@ package dev.matswuuu.beeswarm.screen.blender;
 
 import com.google.gson.JsonObject;
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.element.modal.AmountModal;
 import dev.matswuuu.beeswarm.element.shop.ItemElement;
 import dev.matswuuu.beeswarm.item.ItemManager;
 import dev.matswuuu.beeswarm.utils.ElementUtil;
@@ -16,6 +15,7 @@ import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.event.input.MouseLeftReleaseEvent;
+import ru.cristalix.enginex.json.JsonContext;
 import ru.cristalix.enginex.renderer.TooltipData;
 import ru.cristalix.enginex.util.color.Palette;
 
@@ -105,9 +105,9 @@ public class BlenderChoiceScreen extends GuiScreen {
     }
 
     @Override
-    public void parseFromJson(JsonObject json) {
-        super.parseFromJson(json);
-
+    public void fromJson(JsonContext context) {
+        super.fromJson(context);
+AbstractButton
         backgroundElement = getElementById("background-carved");
         val craftButton = getElementById("craft-button", Button.class);
 
@@ -119,8 +119,12 @@ public class BlenderChoiceScreen extends GuiScreen {
         buttonContainer.setSizeX(x + 28);
 
         craftButton.registerEvent(MouseLeftReleaseEvent.class, event -> {
+            val jsonSerializer = Enginex.getJsonSerializer();
+            val jsonContext = jsonSerializer.createEmptyContext();
+            jsonContext.addComponent("blender-selection-screen", new BlenderSelectionScreen());
             val screen = (BlenderSelectionScreen)
-                    Enginex.parseElementFromJson("ui/blender/blender-selection-screen.json");
+                    jsonSerializer.loadElementFromJsonFile("ui/blender/blender-selection-screen.json", jsonContext);
+
             screen.getElementById("cancel-button").registerEvent(MouseLeftReleaseEvent.class, __ ->
                     open(blenderItems.indexOf(currentItem))
             );

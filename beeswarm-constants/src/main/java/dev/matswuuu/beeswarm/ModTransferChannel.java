@@ -5,8 +5,7 @@ import lombok.experimental.UtilityClass;
 @UtilityClass
 public class ModTransferChannel {
 
-    // todo: replace with smth
-    public final String CLICK = "bss:click";
+    public final String TOOL_COOLDOWN_UPDATE = "bss:tool-cooldown";
 
     public final String SEND_NOTIFICATION = "bss:notify";
 
@@ -43,7 +42,7 @@ public class ModTransferChannel {
 
     public final String HIVE_CONVERT = "bss:convert";
     public final String HIVE_SLOTS_LOAD = "bss:slots-load";
-    public final String HIVE_SLOT_UPDATE = "bss:create-slot";
+    public final String HIVE_SLOT_UPDATE = "bss:update-slot";
     public final String HIVE_SLOT_SCREEN_OPEN = "bss:open_slot";
     public final String HIVE_SLOT_EMPTY_SCREEN_OPEN = "bss:open_empty_slot";
     public final String HIVE_SLOT_ITEM_USE = "bss:slot_item_use";
@@ -76,6 +75,8 @@ public class ModTransferChannel {
     public final String SMALL_SHOP_REQUEST_UPDATE_ITEM = "bss:sshop-req-upd";
 
     public final String MOB_MISS = "bss:miss";
+    public final String MOB_RESPAWN_TEXTS_LOAD = "bss:respawn-texts-load";
+    public final String MOB_RESPAWN_TEXT_UPDATE = "bss:respawn-text-upd";
     public final String TARGET_MOB_ADD = "bss:add-target-mob";
     public final String TARGET_MOB_REMOVE = "bss:remove-target-mob";
     public final String MOB_AREA_CREATE = "bss:create-area-mob";

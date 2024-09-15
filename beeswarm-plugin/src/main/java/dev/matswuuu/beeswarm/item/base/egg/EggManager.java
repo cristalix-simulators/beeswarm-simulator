@@ -60,7 +60,7 @@ public class EggManager {
         var beeType = getRandomBeeType(rarity);
         var newBee = beeService.createBee(user, beeType, index);
         beeService.increaseBond(newBee, bee.getBond());
-        beeService.giftBee(user, newBee, gifted);
+        beeService.giftBee(user, newBee, gifted, true);
     }
 
 }
