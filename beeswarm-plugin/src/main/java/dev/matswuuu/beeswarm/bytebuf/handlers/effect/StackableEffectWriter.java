@@ -14,6 +14,7 @@ public class StackableEffectWriter implements ByteBufWriter<StackableEffectConta
     public void write(ByteBufWriteContext context, StackableEffectContainer source,
                       AdvancedByteBuf byteBuf) {
         byteBuf.writeString(source.getTexture())
+                .writeString(source.getLocalizedName())
                 .writeInt(1)
                 .writeDouble(source.getDuration())
                 .writeStringCollection(ItemUtil.getCharacteristics(source.getBuffs(), true));

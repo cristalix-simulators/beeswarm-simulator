@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.hive.bee;
 
+import dev.matswuuu.beeswarm.I18N2;
 import dev.matswuuu.beeswarm.hive.bee.ability.AbstractAbility;
 import dev.matswuuu.beeswarm.item.ItemName;
 import lombok.AccessLevel;
@@ -24,9 +25,6 @@ public class Bee {
 
     @Transient
     int level = 1;
-
-    @Transient
-    boolean giftedBonusApplied;
     @Transient
     long nextToken;
 
@@ -56,7 +54,7 @@ public class Bee {
         String name;
 
         Rarity() {
-            this.name = "beeswarm.bee.rarity." + name().toLowerCase() + ".localized-name";
+            this.name = I18N2.BEE_RARITY_LOCALIZED_NAME_PATTERN.formatted(toString().toLowerCase());
         }
     }
 
@@ -73,7 +71,7 @@ public class Bee {
         List<String> favoriteTreats;
 
         Color(String... favoriteTreats) {
-            this.name = "beeswarm.bee.color." + name().toLowerCase() + ".localized-name";
+            this.name = I18N2.BEE_COLOR_LOCALIZED_NAME_PATTERN.formatted(toString().toLowerCase());
             this.favoriteTreats = List.of(favoriteTreats);
         }
     }

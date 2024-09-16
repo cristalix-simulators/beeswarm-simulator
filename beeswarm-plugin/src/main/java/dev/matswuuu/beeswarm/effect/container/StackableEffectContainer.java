@@ -19,12 +19,13 @@ public class StackableEffectContainer extends EffectContainer {
     @PersistenceCreator
     public StackableEffectContainer(String effectId,
                                     String texture,
+                                    String localizedName,
                                     Map<Stats, Double> buffs,
                                     double duration,
                                     long start,
                                     long end,
                                     int maxAmount) {
-        super(effectId, texture, buffs, duration, start, end);
+        super(effectId, texture, localizedName, buffs, duration, start, end);
         this.maxAmount = maxAmount;
     }
 

@@ -90,25 +90,23 @@ public class BeeService {
         increaseBond(bee, bond * amount);
     }
 
-    public void giftBee(User user, Bee bee, boolean gifted, boolean wasGifted) {
+    public void giftBee(User user, Bee bee, boolean gifted) {
         bee.setGifted(gifted);
         slotManager.updateSlot(user, bee.getIndex());
 
-        var beeType = bee.getBeeType();
-        var unique = user.getBees().stream()
-                .noneMatch(b -> b != null &&
-                        !b.equals(bee) &&
-                        b.isGiftedBonusApplied() &&
-                        b.getBeeType().getName().equals(beeType.getName()) &&
-                        b.isGifted() == gifted
-                );
+        var bees = user.getBees();
+        if (gifted && bees.isGiftedBonusApplied(bee)) return;
 
-        if (unique) {
-            bee.setGiftedBonusApplied(true);
-            if (gifted)
-                userRepository.changeStats(user, beeType.getGiftedBonus(), 1);
-            else if (wasGifted)
-                userRepository.changeStats(user, beeType.getGiftedBonus(), -1);
+        if (gifted) {
+            bees.applyGiftedBonus(bee);
+            userRepository.changeStats(user, bee.getBeeType().getGiftedBonus(), 1);
+        } else if (bee.isGifted()) {
+            var similar = bees.stream().noneMatch(b ->
+                    !b.equals(bee) &&
+                            b.getBeeType().equals(bee.getBeeType()) &&
+                            b.isGifted());
+            if (!similar)
+                userRepository.changeStats(user, bee.getBeeType().getGiftedBonus(), -1);
         }
     }
 

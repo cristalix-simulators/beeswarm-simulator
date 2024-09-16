@@ -22,6 +22,7 @@ public interface FieldEffect extends StackableEffect {
                 .duration(getDuration())
                 .maxAmount(getMaxAmount())
                 .field(field)
+                .shouldBeSaved(shouldBeSaved())
                 .build();
         container.resetTime();
         return container;

@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.user.data;
 import dev.matswuuu.beeswarm.badge.data.BadgeData;
 import dev.matswuuu.beeswarm.effect.EffectMap;
 import dev.matswuuu.beeswarm.hive.bee.Bee;
+import dev.matswuuu.beeswarm.hive.bee.BeeList;
 import dev.matswuuu.beeswarm.invoice.subscription.Subscription;
 import dev.matswuuu.beeswarm.item.AbstractItem;
 import dev.matswuuu.beeswarm.item.amulet.Amulet;
@@ -32,7 +33,7 @@ public class User implements GamePlayer {
 
     Map<Equipment, AbstractShopItem> equipment = new EnumMap<>(Equipment.class);
     Map<String, AbstractItem> items = new HashMap<>();
-    List<Bee> bees = new ArrayList<>();
+    BeeList bees = new BeeList();
     Map<String, Amulet> amulets = new HashMap<>();
     Map<String, Long> cooldownMap = new HashMap<>();
     Set<EnemyMob> mobs = new HashSet<>();

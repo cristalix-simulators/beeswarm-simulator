@@ -8,6 +8,7 @@ import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import lombok.var;
+import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.element.GridLayout;
 import ru.cristalix.enginex.event.tick.PreTickEvent;
 import ru.cristalix.enginex.renderer.contexts.Overlay;
@@ -49,6 +50,7 @@ public class EffectsManager implements Manager {
         val texturesSize = data.readInt();
         for (var i = 0; i < texturesSize; i++) {
             val texture = data.readString();
+            val localizedName = data.readString();
             val amount = data.readInt();
             val duration = data.readDouble();
             val tooltip = data.readStringList();
@@ -57,7 +59,7 @@ public class EffectsManager implements Manager {
                 var element = effects.get(texture);
                 element.setAmount(element.getAmount() + amount).setDuration(duration);
             } else {
-                val element = new EffectElement(texture, amount, duration, tooltip);
+                val element = new EffectElement(texture, localizedName, amount, duration, tooltip);
                 element.registerEvent(PreTickEvent.class, event -> {
                     if (element.isEnded()) remove(texture, amount);
                 });
@@ -82,6 +84,17 @@ public class EffectsManager implements Manager {
     private void move(AdvancedByteBuf data) {
         val opened = data.readBoolean();
         val categoryOpened = data.readBoolean();
+
+        val defaultPos = new V3(-16, 16);
+        val openedPos = new V3(-16, 70);
+        val categoryOpenedPos = new V3(-150, 70);
+
+        if (opened && Animation.hasAnimation(layout, "open")) {
+            Animation.play(layout, "open", 0.2, (e, progress) -> {
+               layout.setPos(openedPos.multiply(progress).add(defaultPos));
+            });
+        }
+
         System.out.println(opened);
         System.out.println(categoryOpened);
     }

@@ -20,6 +20,7 @@ public class FieldEffectContainer extends StackableEffectContainer {
     @PersistenceCreator
     public FieldEffectContainer(String effectId,
                                 String texture, // do not remove "texture" for correct deserialization
+                                String localizedName,
                                 Map<Stats, Double> buffs,
                                 double duration,
                                 long start,
@@ -27,7 +28,7 @@ public class FieldEffectContainer extends StackableEffectContainer {
                                 int maxAmount,
                                 Map<Stats, Double> fieldBuffs,
                                 String field) {
-        super(effectId, field + "_field", buffs, duration, start, end, maxAmount);
+        super(effectId, field + "_field", localizedName, buffs, duration, start, end, maxAmount);
         this.fieldBuffs = fieldBuffs;
         this.field = field;
     }

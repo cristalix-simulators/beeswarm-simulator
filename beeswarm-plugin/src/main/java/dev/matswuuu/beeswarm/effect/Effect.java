@@ -15,12 +15,17 @@ public interface Effect {
 
     double getDuration();
 
+    default boolean shouldBeSaved() {
+        return false;
+    }
+
     default EffectContainer getContainer() {
         var container = EffectContainer.builder()
                 .effectId(getEffectId())
                 .texture(getTexture())
                 .buffs(getBuffs())
                 .duration(getDuration())
+                .shouldBeSaved(shouldBeSaved())
                 .build();
         container.resetTime();
         return container;

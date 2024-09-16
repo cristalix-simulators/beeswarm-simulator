@@ -15,10 +15,12 @@ import java.util.Map;
 public class EffectContainer {
 
     String effectId;
+    String localizedName;
     String texture;
     @Builder.Default
     Map<Stats, Double> buffs = Map.of();
     double duration;
+    boolean shouldBeSaved;
 
     @NonFinal
     long start;
@@ -28,14 +30,17 @@ public class EffectContainer {
     @PersistenceCreator
     public EffectContainer(String effectId,
                            String texture,
+                           String localizedName,
                            Map<Stats, Double> buffs,
                            double duration,
                            long start,
                            long end) {
         this.effectId = effectId;
         this.texture = texture;
+        this.localizedName = localizedName;
         this.buffs = buffs; // lombok builder moment
         this.duration = duration;
+        this.shouldBeSaved = true;
         this.start = start;
         this.end = end;
     }
