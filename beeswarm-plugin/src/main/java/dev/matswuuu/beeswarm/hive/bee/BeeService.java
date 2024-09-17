@@ -93,6 +93,19 @@ public class BeeService {
     public void giftBee(User user, Bee oldBee, Bee newBee, boolean gifted) {
         var bees = user.getBees();
 
+        if (oldBee.isGifted()) { // если была одаренной
+            var beeType = oldBee.getBeeType();
+            var isAnyGifted = bees.stream().anyMatch(b ->
+                    b != null &&
+                            !b.equals(oldBee) &&
+                            b.getBeeType().getName().equals(beeType.getName()) &&
+                            b.isGifted());
+            if (!isAnyGifted) {
+                bees.removeGiftedBonus(oldBee);
+                userRepository.changeStats(user, beeType.getGiftedBonus(), -1);
+            }
+        }
+
         if (gifted && bees.isGiftedBonusApplied(newBee)) {
             newBee.setGifted(true);
             slotManager.updateSlot(user, newBee.getIndex());
@@ -102,18 +115,6 @@ public class BeeService {
         if (gifted) {
             bees.addGiftedBonus(newBee);
             userRepository.changeStats(user, newBee.getBeeType().getGiftedBonus(), 1);
-        } else if (oldBee.isGifted()) { // если была одаренной
-            var beeType = oldBee.getBeeType();
-            var isAnyGifted = bees.stream().anyMatch(b ->
-                    b != null &&
-                            !b.equals(oldBee) &&
-                            b.getBeeType().getName().equals(beeType.getName()) &&
-                            b.isGifted());
-            System.out.println(isAnyGifted);
-            if (!isAnyGifted) {
-                bees.removeGiftedBonus(oldBee);
-                userRepository.changeStats(user, beeType.getGiftedBonus(), -1);
-            }
         }
 
         newBee.setGifted(gifted);
