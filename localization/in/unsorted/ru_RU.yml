@@ -83,6 +83,8 @@ beeswarm:
       title: "Топ по испытанию муравьёв"
       column2: "Максимальный счёт"
   bond: "Опыт пчелы §a+%s"
+
+  buff-duration: "%a§a%a"
   buff: "%a§a+%s\\%"
   buff-inactive: "%a§7+%s\\%"
   stat: "%a§a+%s"

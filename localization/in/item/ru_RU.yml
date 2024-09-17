@@ -327,6 +327,8 @@ beeswarm:
       localized-name: "Цветочная палочка"
       inventory-localized-name: "§lЦВЕТОЧНАЯ ПАЛОЧКА"
 
+    jellybean:
+      localized-name: "Желейный боб"
     hive-slot:
       localized-name: "Слот улья"
       inventory-localized-name: "§lСЛОТ УЛЬЯ"

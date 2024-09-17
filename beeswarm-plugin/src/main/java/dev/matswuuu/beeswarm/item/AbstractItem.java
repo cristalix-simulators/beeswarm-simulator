@@ -37,6 +37,10 @@ public abstract class AbstractItem {
 
     public static abstract class AbstractItemBuilder<C extends AbstractItem, B extends AbstractItemBuilder<C, B>> {
 
+        public List<String> getCharacteristics() {
+            return characteristics;
+        }
+
         public B name(String name) {
             this.name = name;
             this.localizedName = ItemUtil.getLocalizedName(name);

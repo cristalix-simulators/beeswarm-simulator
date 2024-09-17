@@ -53,14 +53,17 @@ public class EggManager {
     public void transform(Egg egg, User user, int index, Bee bee) {
         var beeType = getRandomBeeType(egg);
         var newBee = beeService.createBee(user, beeType, index);
+        newBee.setGifted(bee.isGifted());
         beeService.increaseBond(newBee, bee.getBond());
+        beeService.giftBee(user, bee, newBee, false);
     }
 
     public void transform(Bee.Rarity rarity, User user, int index, Bee bee, boolean gifted) {
         var beeType = getRandomBeeType(rarity);
         var newBee = beeService.createBee(user, beeType, index);
+        newBee.setGifted(bee.isGifted());
         beeService.increaseBond(newBee, bee.getBond());
-        beeService.giftBee(user, newBee, gifted, true);
+        beeService.giftBee(user, bee, newBee, gifted);
     }
 
 }

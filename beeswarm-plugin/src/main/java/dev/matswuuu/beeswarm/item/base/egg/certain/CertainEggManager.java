@@ -40,7 +40,9 @@ public class CertainEggManager {
 
     public void transform(CertainEgg egg, User user, int index, Bee bee) {
         var newBee = beeService.createBee(user, getBeeType(egg), index);
+        newBee.setGifted(bee.isGifted());
         beeService.increaseBond(newBee, bee.getBond());
+        beeService.giftBee(user, bee, newBee, false);
     }
 
     @GenericEventHandler

@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.element;
 
 import dev.xdark.clientapi.render.DefaultVertexFormats;
+import lombok.experimental.SuperBuilder;
 import org.lwjgl.opengl.GL11;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.gl.GLUtils;
@@ -16,42 +17,26 @@ import ru.cristalix.enginex.util.color.Color;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.MathUtil;
 
+@SuperBuilder
 @Accessors(chain = true)
 @Setter
 @Getter
 @FieldDefaults(level = AccessLevel.PROTECTED)
-public class OutlinedTemporalCarved extends CarvedRectangle {
+public class OutlinedTemporalCarved extends TemporalCarved {
 
-    double start;
-    double end;
-    double progress = 1;
     Color secondOutlineColor = Palette.WHITE;
 
     public OutlinedTemporalCarved(double carveSize, double outline) {
-        super(carveSize, outline);
+        setCarveSize(carveSize);
+        setOutline(outline);
     }
 
     public OutlinedTemporalCarved(double carveSize) {
-        this(carveSize, 2);
+        this(4, 2);
     }
 
     public OutlinedTemporalCarved() {
         this(4);
-    }
-
-    public boolean isEnded() {
-        return progress == 0;
-    }
-
-    public void setTime(long start, long end) {
-        this.start = start;
-        this.end = end;
-        this.progress = 1;
-    }
-
-    public void setDuration(double duration) {
-        val current = System.currentTimeMillis();
-        setTime(current, (long) (current + duration));
     }
 
     @Override
@@ -80,12 +65,6 @@ public class OutlinedTemporalCarved extends CarvedRectangle {
         CarvedRectangleRender.draw(size, secondOutlineColor, carveSize, carveCorners, 0, null);
         GlStateManager.disableStencil();
         GlStateManager.stencilMask(0);
-
-        val current = System.currentTimeMillis();
-        val dif1 = end - start;
-        val dif2 = end - (double) current;
-        val needProgress = Math.min(Math.max(dif2 / dif1, 0), 1);
-        progress = MathUtil.lerp(progress, needProgress, 0.45 * partialTicks);
     }
 
 }

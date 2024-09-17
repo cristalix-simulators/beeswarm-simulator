@@ -12,8 +12,12 @@ public class BeeList extends ArrayList<Bee> {
     @Transient
     Set<String> appliedGiftedBonus  = new HashSet<>();
 
-    public void applyGiftedBonus(Bee bee) {
+    public void addGiftedBonus(Bee bee) {
         appliedGiftedBonus.add(bee.getBeeType().getName());
+    }
+
+    public void removeGiftedBonus(Bee bee) {
+        appliedGiftedBonus.remove(bee.getBeeType().getName());
     }
 
     public boolean isGiftedBonusApplied(Bee bee) {

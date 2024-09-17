@@ -77,37 +77,47 @@ public class BeeService {
         var beeType = bee.getBeeType();
         var favoriteTreats = beeType.getColor().getFavoriteTreats();
 
-        if (treat.getName().equals(ItemName.STAR_TREAT)) giftBee(user, bee, true, false);
+        if (treat.getName().equals(ItemName.STAR_TREAT)) giftBee(user, bee, bee, true);
         log.debug("{}({}) fed bee {} with {}:{}",
                 user.getPlayer().getName(), user.getId(), beeType.getName(),
                 treat.getName(), amount);
 
         var isFavorite = favoriteTreats.contains(treat.getName());
         if (isFavorite && amount / 8_000D >= Math.random()) // 0.0125% (100 / 0.0125)
-            giftBee(user, bee, true, false);
+            giftBee(user, bee, bee, true);
 
         var bond = isFavorite ? 50L : treat.getBond();
         increaseBond(bee, bond * amount);
     }
 
-    public void giftBee(User user, Bee bee, boolean gifted) {
-        bee.setGifted(gifted);
-        slotManager.updateSlot(user, bee.getIndex());
-
+    public void giftBee(User user, Bee oldBee, Bee newBee, boolean gifted) {
         var bees = user.getBees();
-        if (gifted && bees.isGiftedBonusApplied(bee)) return;
+
+        if (gifted && bees.isGiftedBonusApplied(newBee)) {
+            newBee.setGifted(true);
+            slotManager.updateSlot(user, newBee.getIndex());
+            return;
+        }
 
         if (gifted) {
-            bees.applyGiftedBonus(bee);
-            userRepository.changeStats(user, bee.getBeeType().getGiftedBonus(), 1);
-        } else if (bee.isGifted()) {
-            var similar = bees.stream().noneMatch(b ->
-                    !b.equals(bee) &&
-                            b.getBeeType().equals(bee.getBeeType()) &&
+            bees.addGiftedBonus(newBee);
+            userRepository.changeStats(user, newBee.getBeeType().getGiftedBonus(), 1);
+        } else if (oldBee.isGifted()) { // если была одаренной
+            var beeType = oldBee.getBeeType();
+            var isAnyGifted = bees.stream().anyMatch(b ->
+                    b != null &&
+                            !b.equals(oldBee) &&
+                            b.getBeeType().getName().equals(beeType.getName()) &&
                             b.isGifted());
-            if (!similar)
-                userRepository.changeStats(user, bee.getBeeType().getGiftedBonus(), -1);
+            System.out.println(isAnyGifted);
+            if (!isAnyGifted) {
+                bees.removeGiftedBonus(oldBee);
+                userRepository.changeStats(user, beeType.getGiftedBonus(), -1);
+            }
         }
+
+        newBee.setGifted(gifted);
+        slotManager.updateSlot(user, newBee.getIndex());
     }
 
     public void increaseBond(Bee bee, long b) {

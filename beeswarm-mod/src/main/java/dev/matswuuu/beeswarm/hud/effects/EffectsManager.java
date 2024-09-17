@@ -6,8 +6,10 @@ import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 import lombok.val;
 import lombok.var;
+import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.element.GridLayout;
 import ru.cristalix.enginex.event.tick.PreTickEvent;
@@ -24,6 +26,9 @@ public class EffectsManager implements Manager {
     Map<String, EffectElement> effects = new HashMap<>();
     GridLayout layout = new GridLayout(LayoutPriority.HORIZONTAL, 0, 6, 4);
 
+    @NonFinal
+    boolean wasCategoryOpened;
+
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
         modTransferManager.registerChannel(
@@ -35,7 +40,7 @@ public class EffectsManager implements Manager {
         );
         modTransferManager.registerChannel(
                 "socials:state",
-                this::move
+                this::moveLayout
         );
     }
 
@@ -52,14 +57,23 @@ public class EffectsManager implements Manager {
             val texture = data.readString();
             val localizedName = data.readString();
             val amount = data.readInt();
+            var startTime = data.readLong();
+            startTime = startTime < 3 ? System.currentTimeMillis() : startTime;
             val duration = data.readDouble();
-            val tooltip = data.readStringList();
+            val characteristics = data.readStringList();
 
             if (effects.containsKey(texture)) {
                 var element = effects.get(texture);
                 element.setAmount(element.getAmount() + amount).setDuration(duration);
             } else {
-                val element = new EffectElement(texture, localizedName, amount, duration, tooltip);
+                val element = EffectElement.builder()
+                        .texture(texture)
+                        .localizedName(localizedName)
+                        .amount(amount)
+                        .startTime(startTime)
+                        .duration(duration)
+                        .characteristics(characteristics)
+                        .build();
                 element.registerEvent(PreTickEvent.class, event -> {
                     if (element.isEnded()) remove(texture, amount);
                 });
@@ -81,22 +95,39 @@ public class EffectsManager implements Manager {
         }
     }
 
-    private void move(AdvancedByteBuf data) {
-        val opened = data.readBoolean();
-        val categoryOpened = data.readBoolean();
-
+    private void moveLayout(AdvancedByteBuf data) {
+        val layoutPos = layout.getPos();
         val defaultPos = new V3(-16, 16);
-        val openedPos = new V3(-16, 70);
-        val categoryOpenedPos = new V3(-150, 70);
 
-        if (opened && Animation.hasAnimation(layout, "open")) {
-            Animation.play(layout, "open", 0.2, (e, progress) -> {
-               layout.setPos(openedPos.multiply(progress).add(defaultPos));
-            });
+        val opened = data.readBoolean();
+        val openedPos = new V3(-16, 78);
+
+        if (layoutPos.equals(defaultPos) && opened) {
+            Animation.play(layout, "open", 0.2, (e, progress) ->
+                    layout.setPos(openedPos.multiply(progress).add(0, 16, 0).setX(-16)));
+        } else if (!opened) {
+            Animation.play(layout, "open", 0.2, (e, progress) ->
+                    layout.setPos(openedPos.multiply(1 - progress).add(0, 16, 0).setX(-16)));
         }
 
-        System.out.println(opened);
-        System.out.println(categoryOpened);
+        val categoryOpened = data.readBoolean();
+        val categoryOpenedPos = new V3(-386, 78);
+
+        if (!layoutPos.equals(categoryOpenedPos) && categoryOpened) {
+            layout.setPos(openedPos);
+            Animation.play(layout, "open", 0.2, (e, progress) ->
+                    layout.setPos(categoryOpenedPos.multiply(progress).add(openedPos).add(-16, 16, 0).setY(94)));
+        } else if (!categoryOpened && wasCategoryOpened) {
+            if (opened) {
+                Animation.play(layout, "open", 0.2, (e, progress) ->
+                        layout.setPos(categoryOpenedPos.multiply(1 - progress).add(openedPos).add(0, 16, 0)));
+            } else {
+                Animation.play(layout, "open", 0.2, (e, progress) ->
+                        layout.setPos(categoryOpenedPos.multiply(1 - progress).add(-16, 16, 0)));
+            }
+        }
+
+        this.wasCategoryOpened = categoryOpened;
     }
 
 }

@@ -11,18 +11,21 @@ public interface Effect {
 
     String getTexture();
 
+    String getLocalizedName();
+
     Map<Stats, Double> getBuffs();
 
     double getDuration();
 
     default boolean shouldBeSaved() {
-        return false;
+        return true;
     }
 
     default EffectContainer getContainer() {
         var container = EffectContainer.builder()
                 .effectId(getEffectId())
                 .texture(getTexture())
+                .localizedName(getLocalizedName())
                 .buffs(getBuffs())
                 .duration(getDuration())
                 .shouldBeSaved(shouldBeSaved())

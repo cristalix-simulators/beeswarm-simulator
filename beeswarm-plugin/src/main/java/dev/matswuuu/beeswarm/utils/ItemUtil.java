@@ -7,6 +7,7 @@ import lombok.experimental.UtilityClass;
 
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 @UtilityClass
 public class ItemUtil {
@@ -30,7 +31,7 @@ public class ItemUtil {
                     var number = e.getValue() * (stat.isPercentage() ? 100 : 1);
                     return I18n.of(stat.getBuffKey(active), stat.getName(), Utils.formatNumber(number));
                 })
-                .toList();
+                .collect(Collectors.toList());
     }
 
 }

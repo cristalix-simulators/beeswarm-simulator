@@ -6,6 +6,7 @@ import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.experimental.SuperBuilder;
 import org.springframework.data.annotation.PersistenceCreator;
+import org.springframework.data.annotation.Transient;
 
 import java.util.Map;
 
@@ -20,6 +21,7 @@ public class EffectContainer {
     @Builder.Default
     Map<Stats, Double> buffs = Map.of();
     double duration;
+    @Transient
     boolean shouldBeSaved;
 
     @NonFinal

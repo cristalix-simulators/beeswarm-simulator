@@ -118,6 +118,7 @@ public class I18N {
     public final String BEESWARM_STAT = "beeswarm.stat";
     public final String BEESWARM_BUFF_INACTIVE = "beeswarm.buff-inactive";
     public final String BEESWARM_BUFF = "beeswarm.buff";
+    public final String BEESWARM_BUFF_DURATION = "beeswarm.buff-duration";
     public final String BEESWARM_BOND = "beeswarm.bond";
     public final String BEESWARM_BOARD_ANT_SCORE_COLUMN2 = "beeswarm.board.ant-score.column2";
     public final String BEESWARM_BOARD_ANT_SCORE_TITLE = "beeswarm.board.ant-score.title";
@@ -229,6 +230,7 @@ public class I18N {
     public final String BEESWARM_UTIL_BOLD = "beeswarm.util.bold";
     public final String BEESWARM_SUCCESS = "beeswarm.success";
     public final String BEESWARM_HONEY = "beeswarm.honey";
+    public final String BEESWARM_USER_STATS_DURATION = "beeswarm.user.stats.duration";
     public final String BEESWARM_USER_STATS_POLLEN_COLLECT = "beeswarm.user.stats.pollen-collect";
     public final String BEESWARM_USER_STATS_PATCHES_COLLECT = "beeswarm.user.stats.patches-collect";
     public final String BEESWARM_USER_STATS_CAPACITY = "beeswarm.user.stats.capacity";
@@ -793,6 +795,7 @@ public class I18N {
     public final String BEESWARM_MOB_DISPLAY_NAME = "beeswarm.mob.display-name";
     public final String BEESWARM_ITEM_HIVE_SLOT_INVENTORY_LOCALIZED_NAME = "beeswarm.item.hive-slot.inventory-localized-name";
     public final String BEESWARM_ITEM_HIVE_SLOT_LOCALIZED_NAME = "beeswarm.item.hive-slot.localized-name";
+    public final String BEESWARM_ITEM_JELLYBEAN_LOCALIZED_NAME = "beeswarm.item.jellybean.localized-name";
     public final String BEESWARM_ITEM_PETAL_WAND_INVENTORY_LOCALIZED_NAME = "beeswarm.item.petal-wand.inventory-localized-name";
     public final String BEESWARM_ITEM_PETAL_WAND_LOCALIZED_NAME = "beeswarm.item.petal-wand.localized-name";
     public final String BEESWARM_ITEM_PORCELAIN_DIPPER_INVENTORY_LOCALIZED_NAME = "beeswarm.item.porcelain-dipper.inventory-localized-name";
@@ -1233,6 +1236,7 @@ public class I18N {
     public final String BEESWARM_BADGE_CADET = "beeswarm.badge.cadet";
     public final String BEESWARM_BADGE_JUNIOR = "beeswarm.badge.junior";
     public final String BEESWARM_BADGE_REWARD = "beeswarm.badge.reward";
+    public final String BEESWARM_ITEM_JELLYBEAN_INVENTORY_LOCALIZED_NAME = "beeswarm.item.jellybean.inventory-localized-name";
     public final String BEESWARM_QUEST_REQUIREMENT_RAISE_BEE_LEVEL_TEMPLATE = "beeswarm.quest.requirement.raise-bee-level.template";
     public final String BEESWARM_STRUCTURE_DISPENSER_ITEM = "beeswarm.structure.dispenser.item";
     public final String BEESWARM_SPROUT_GOT_REWARD_ITEM = "beeswarm.sprout.got-reward-item";

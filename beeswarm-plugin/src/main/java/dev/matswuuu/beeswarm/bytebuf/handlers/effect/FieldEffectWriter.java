@@ -17,6 +17,7 @@ public class FieldEffectWriter implements ByteBufWriter<FieldEffectContainer> {
         byteBuf.writeString(source.getTexture())
                 .writeString(source.getLocalizedName())
                 .writeInt((int) (source.getFieldBuffs().get(Stats.POLLEN) * 100))
+                .writeLong(source.getStart())
                 .writeDouble(source.getDuration())
                 .writeStringCollection(ItemUtil.getCharacteristics(source.getBuffs(), true));
     }

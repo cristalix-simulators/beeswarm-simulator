@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.hud.passiveabilities;
 
+import dev.matswuuu.beeswarm.element.AbstractTooltip;
 import dev.matswuuu.beeswarm.screen.inventory.ItemTooltip;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -35,7 +36,8 @@ public class PassiveAbility extends CarvedRectangle {
         setColor(Palette.BLACK.alpha(0.62));
         addChild(image);
 
-        val tooltip = new ItemTooltip(localizedName, characteristics, "");
+        val tooltip = new ItemTooltip(localizedName, characteristics, "")
+                .setRenderState(AbstractTooltip.RenderState.OVERLAY);
         registerEvent(PreRenderEvent.class, event -> {
             if (isHover()) tooltip.render();
         });

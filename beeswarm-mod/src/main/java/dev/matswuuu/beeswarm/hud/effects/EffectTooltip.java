@@ -4,6 +4,7 @@ import dev.matswuuu.beeswarm.element.AbstractTooltip;
 import dev.matswuuu.beeswarm.utils.TimeFormatter;
 import lombok.val;
 import lombok.var;
+import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.CarvedRectangle;
 import ru.cristalix.enginex.element.Text;
 import ru.cristalix.enginex.element.VerticalLayout;
@@ -18,8 +19,11 @@ import java.util.List;
 public class EffectTooltip extends AbstractTooltip {
 
     public EffectTooltip(String localizedName, List<String> characteristics,
-                         double duration) {
-        val nameText = new Text(localizedName)
+                         long startTime, double duration) {
+        val formattedLocalizedName = Enginex.getClientApi().languageManager()
+                .getCurrentLocale().formatMessage(localizedName).toUpperCase();
+
+        val nameText = new Text("§l" + formattedLocalizedName)
                 .setScale(1.24)
                 .setPos(new V3(14, 14))
                 .setOriginAndAlign(Relative.TOP_LEFT);
@@ -38,14 +42,15 @@ public class EffectTooltip extends AbstractTooltip {
         }
 
         val timeLeftText = new Text().setAutoSkip(290);
-        val startTime = System.currentTimeMillis();
         timeLeftText.registerEvent(PreTickEvent.class, event -> {
-            val timeLeft = duration - System.currentTimeMillis() - startTime;
+            val timeLeft = startTime + duration - System.currentTimeMillis();
+            if (timeLeft <= 0) PostOverlay.get().removeChild(this);
+
             val stringTimeLeft = TimeFormatter.ofMilliseconds((long) timeLeft)
                     .with(TimeFormatter.TimeField.HOUR)
                     .with(TimeFormatter.TimeField.MINUTE)
                     .with(TimeFormatter.TimeField.SECOND)
-                    .get();
+                    .get("\uE0C4 §7");
             timeLeftText.setValue(stringTimeLeft);
         });
 
@@ -55,10 +60,11 @@ public class EffectTooltip extends AbstractTooltip {
                 .setPos(new V3(14, 58))
                 .addChild(characteristicsLayout, timeLeftText);
 
-        setShadowSize(36)
-                .setColor(Palette.GREY_DARK)
-                .setEnabled(false)
-                .addChild(nameCarved, layout);
+        setRenderState(RenderState.OVERLAY);
+        setShadowSize(36);
+        setColor(Palette.GREY_DARK);
+        setEnabled(false);
+        addChild(nameCarved, layout);
         PostOverlay.add(this);
 
         var x = (nameText.getSize().getX() + 14) * 1.24;

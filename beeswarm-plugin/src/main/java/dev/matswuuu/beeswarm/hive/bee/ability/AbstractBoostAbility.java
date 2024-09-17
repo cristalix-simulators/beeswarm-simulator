@@ -14,6 +14,7 @@ public abstract class AbstractBoostAbility extends AbstractAbility implements St
 
     Map<Stats, Double> buffs;
     int maxAmount;
+    boolean shouldBeSaved = false;
 
     protected AbstractBoostAbility(String name, String localizedName, String description,
                                    AbilityType type, double duration, int maxAmount, Map<Stats, Double> buffs) {

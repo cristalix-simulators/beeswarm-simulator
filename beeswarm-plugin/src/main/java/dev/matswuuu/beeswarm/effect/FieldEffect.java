@@ -18,6 +18,7 @@ public interface FieldEffect extends StackableEffect {
     default EffectContainer getContainer(String field) {
         var container = FieldEffectContainer.builder()
                 .effectId(getEffectId())
+                .localizedName(getLocalizedName())
                 .fieldBuffs(getBuffs())
                 .duration(getDuration())
                 .maxAmount(getMaxAmount())

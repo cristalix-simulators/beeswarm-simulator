@@ -39,3 +39,5 @@ beeswarm:
       capacity: "Ёмкость §c%d%s"
       patches-collect: "Площадь добычи пыльцы §c%d%s"
       pollen-collect: "Пыльца за цветок §c%d%s"
+
+      duration: "Длительность §c%d%s"

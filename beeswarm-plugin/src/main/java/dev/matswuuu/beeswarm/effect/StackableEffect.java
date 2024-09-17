@@ -12,6 +12,7 @@ public interface StackableEffect extends Effect {
         var container = StackableEffectContainer.builder()
                 .effectId(getEffectId())
                 .texture(getTexture())
+                .localizedName(getLocalizedName())
                 .buffs(getBuffs())
                 .duration(getDuration())
                 .maxAmount(getMaxAmount())

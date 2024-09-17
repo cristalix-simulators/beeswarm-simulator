@@ -1,6 +1,8 @@
 package dev.matswuuu.beeswarm.item.special.jellybeans;
 
+import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.effect.StackableEffect;
+import dev.matswuuu.beeswarm.entity.token.EntityPublicToken;
 import dev.matswuuu.beeswarm.entity.token.PublicToken;
 import dev.matswuuu.beeswarm.user.data.Stats;
 import lombok.AccessLevel;
@@ -13,7 +15,11 @@ import java.util.concurrent.TimeUnit;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class BeanEffect extends PublicToken implements StackableEffect {
+public class BeanEffect extends PublicToken<EntityPublicToken> implements StackableEffect {
+
+    String localizedName = I18N.BEESWARM_ITEM_JELLYBEAN_INVENTORY_LOCALIZED_NAME;
+    double duration = 30;
+    int maxAmount = 3;
 
     Map<Stats, Double> buffs;
     UUID ownerUuid;
@@ -32,16 +38,6 @@ public class BeanEffect extends PublicToken implements StackableEffect {
     @Override
     public String getTexture() {
         return name;
-    }
-
-    @Override
-    public double getDuration() {
-        return 30;
-    }
-
-    @Override
-    public int getMaxAmount() {
-        return 3;
     }
 
 }
