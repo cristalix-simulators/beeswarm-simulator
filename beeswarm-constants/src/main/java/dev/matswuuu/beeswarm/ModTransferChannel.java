@@ -37,6 +37,7 @@ public class ModTransferChannel {
 
     public final String EFFECT_ADD = "bss:add-effect";
     public final String EFFECT_REMOVE = "bss:remove-effect";
+    public final String FIELD_EFFECT_UPDATE = "bss:update-effect";
     public final String FIELD_BOOST_ADD = "bss:field_boost_add";
     public final String FIELD_BOOST_REMOVE = "bss:field_boost_rem";
 
@@ -50,7 +51,7 @@ public class ModTransferChannel {
     public final String HIVE_BEE_TOKEN_SPAWN = "bss:spawn_bee_token";
     public final String HIVE_BEE_TOKEN_TOKEN_LINK = "bss:token_link";
     public final String HIVE_BEE_TOKEN_IMPALE = "bss:impale";
-    public final String HIVE_BEE_TOKEN_BEAM_STORM = "bss:beamstorm";
+    public final String HIVE_BEE_TOKEN_BEAM_STORM = "bss:beam-storm";
 
     public final String DONATE_SCREEN_LOAD = "bss:load-donate-screen";
     public final String DONATE_SCREEN_OPEN = "bss:open-donate-screen";

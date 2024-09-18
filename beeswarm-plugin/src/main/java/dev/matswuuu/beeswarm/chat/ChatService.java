@@ -1,11 +1,11 @@
 package dev.matswuuu.beeswarm.chat;
 
-import dev.matswuuu.beeswarm.BeeSwarm;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
 import dev.matswuuu.sprukkit.library.util.I18n;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 import net.md_5.bungee.api.ChatColor;
 import net.md_5.bungee.api.chat.ComponentBuilder;
 import net.md_5.bungee.api.chat.TextComponent;
@@ -18,6 +18,7 @@ import org.bukkit.event.player.AsyncPlayerChatEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import ru.cristalix.core.CoreApi;
 import ru.cristalix.core.IPlatform;
@@ -38,12 +39,14 @@ public final class ChatService extends ru.cristalix.core.chat.ChatService implem
 
     ISocketClient socketClient = ISocketClient.get();
     GamePlayerService gamePlayerService;
+    String socketNamespace;
     int realmId;
 
     @Autowired
-    public ChatService(GamePlayerService gamePlayerService) {
+    public ChatService(GamePlayerService gamePlayerService, String socketNamespace) {
         super(IPlatform.get(), IPermissionService.get());
         this.gamePlayerService = gamePlayerService;
+        this.socketNamespace = socketNamespace;
         this.realmId = IRealmService.get().getCurrentRealmInfo().getRealmId().getId();
 
         CoreApi.get().unregisterService(IChatService.class);
@@ -63,9 +66,9 @@ public final class ChatService extends ru.cristalix.core.chat.ChatService implem
             event.setCancelled(true);
 
             if (!player.hasPermission(IChatService.SILENCE_BYPASS) && chatView.isSilenced()) {
-                I18n.sendTranslatableMessage(player, "sprukkit.chat.silenced");
+                I18n.sendTranslatableMessage(player, "sprukkit.yml.chat.silenced");
             } else if (!player.hasPermission(IChatService.COOLDOWN_BYPASS) && chatView.isOnCooldown(uuid)) {
-                I18n.sendTranslatableMessage(player, "sprukkit.chat.cooldown");
+                I18n.sendTranslatableMessage(player, "sprukkit.yml.chat.cooldown");
             } else {
                 var packet = new PlayerSendChatMessagePacket(
                         player.getUniqueId(),
@@ -73,14 +76,14 @@ public final class ChatService extends ru.cristalix.core.chat.ChatService implem
                         realmId,
                         event.getMessage()
                 );
-                socketClient.write(BeeSwarm.NAMESPACE, packet);
+                socketClient.write(socketNamespace, packet);
             }
         }, EventPriority.LOWEST, true);
 
         socketClient.registerCapability(
                 Capability.builder()
                         .className(PlayerSendChatMessagePacket.class.getName())
-                        .namespace(BeeSwarm.NAMESPACE)
+                        .namespace(socketNamespace)
                         .notification(true)
                         .build()
         );

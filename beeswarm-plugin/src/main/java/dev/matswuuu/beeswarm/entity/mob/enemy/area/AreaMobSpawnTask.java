@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.entity.mob.enemy.area;
 
+import dev.matswuuu.beeswarm.entity.mob.enemy.EnemyMob;
 import dev.matswuuu.beeswarm.event.user.mob.enemy.EnemyMobDieEvent;
 import dev.matswuuu.beeswarm.event.user.mob.enemy.EnemyMobSpawnEvent;
 import dev.matswuuu.beeswarm.user.data.Stats;
@@ -31,7 +32,7 @@ public class AreaMobSpawnTask extends BukkitRunnable {
 
         for (var user : gamePlayerService.getOnlineGamePlayers(User.class)) {
             var player = user.getPlayer();
-            var respawnTime = user.getStats().get(Stats.MOB_RESPAWN_TIME) - 1;
+            var respawnTime = user.getStats().get(Stats.MOB_RESPAWN_TIME);
 
             for (var mob : user.getMobs()) {
                 if (!(mob instanceof AreaMob areaMob)) continue;
@@ -41,16 +42,21 @@ public class AreaMobSpawnTask extends BukkitRunnable {
 
                 if (alive && !isOnArea) {
                     new EnemyMobDieEvent<>(user, areaMob).callEvent();
-                } else if (!alive && isOnArea &&
-                        (areaMob.getTimeCreated() < current - areaMob.getRespawnCooldown())) {
+                } else if (!alive && isOnArea && timePassed(mob, respawnTime)) {
                     areaMob.setAlive(true);
-                    areaMob.setTimeCreated((long) (current - current * respawnTime));
+                    areaMob.setTimeCreated(current);
 
                     var spawnLocation = enemyMobsSpawnPoints.get(areaMob.getOriginalName());
                     new EnemyMobSpawnEvent<>(user, areaMob, spawnLocation).callEvent();
                 }
             }
         }
+    }
+
+    private boolean timePassed(EnemyMob mob, double respawnTime) {
+        var respawnCooldown = mob.getRespawnCooldown();
+        return mob.getTimeCreated() < System.currentTimeMillis() -
+                respawnCooldown - respawnCooldown * respawnTime;
     }
 
 }

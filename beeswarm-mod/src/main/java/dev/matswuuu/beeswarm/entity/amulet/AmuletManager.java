@@ -86,13 +86,13 @@ public class AmuletManager implements Manager {
             val xSin = -Math.sin(radians);
             val zCos = Math.cos(radians);
 
-            val sideOffset = new V3(xSin, 0, zCos).multiply(0.5);
+            val sideOffset = new V3(xSin, 0, zCos);
             val currentX = x + sideOffset.getX();
-            val currentY = y + sideOffset.getY() + 0.5;
+            val currentY = y + 1;
             val currentZ = z + sideOffset.getZ();
 
             val entity = amulet.getEntity();
-            entity.teleport(currentX, currentY, currentZ);
+            entity.teleport(currentX - xSin * 0.5, currentY, currentZ - zCos * 0.5);
             entity.setYaw(yaw);
 
             i++;

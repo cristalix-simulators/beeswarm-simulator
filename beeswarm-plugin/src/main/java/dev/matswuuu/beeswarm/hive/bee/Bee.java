@@ -16,7 +16,6 @@ import java.util.*;
 public class Bee {
 
     final BeeType beeType;
-    final int index;
     @Transient
     final Collection<AbstractAbility> abilities;
 

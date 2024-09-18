@@ -24,15 +24,11 @@ public class DocumentToBeeConverter implements Converter<Document, Bee> {
 
     @Override
     public Bee convert(@NotNull Document source) {
-        var beeTypeName = source.getString("beeType");
-        var index = source.getInteger("index");
-        var bond = source.getLong("bond");
-        var gifted = source.getBoolean("gifted");
+        var beeType = eggManager.getBeeType(source.getString("beeType"));
 
-        var beeType = eggManager.getBeeType(beeTypeName);
-        var bee = beeService.createBee(beeType, index);
-        beeService.increaseBond(bee, bond);
-        bee.setGifted(gifted);
+        var bee = beeService.createBee(beeType);
+        beeService.increaseBond(bee, source.getLong("bond"));
+        bee.setGifted(source.getBoolean("gifted"));
 
         return bee;
     }

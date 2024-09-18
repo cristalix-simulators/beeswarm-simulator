@@ -8,18 +8,26 @@ import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.context.ByteBufWriteCon
 import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.handler.ByteBufWriter;
 import org.springframework.stereotype.Component;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+
 @Component
 public class FieldEffectWriter implements ByteBufWriter<FieldEffectContainer> {
 
     @Override
     public void write(ByteBufWriteContext context, FieldEffectContainer source,
                       AdvancedByteBuf byteBuf) {
+        var totalBuffs = new HashMap<Stats, Double>(){{
+            putAll(source.getBuffs());
+            putAll(source.getFieldBuffs());
+        }};
+
         byteBuf.writeString(source.getTexture())
                 .writeString(source.getLocalizedName())
-                .writeInt((int) (source.getFieldBuffs().get(Stats.POLLEN) * 100))
                 .writeLong(source.getStart())
                 .writeDouble(source.getDuration())
-                .writeStringCollection(ItemUtil.getCharacteristics(source.getBuffs(), true));
+                .writeStringCollection(ItemUtil.getCharacteristics(totalBuffs, true));
     }
 
 }

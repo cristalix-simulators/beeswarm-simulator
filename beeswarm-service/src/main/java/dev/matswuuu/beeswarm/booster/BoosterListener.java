@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.booster;
 
-import dev.matswuuu.beeswarm.BeeSwarm;
 import dev.matswuuu.beeswarm.event.RealmStartEvent;
 import dev.matswuuu.beeswarm.util.RealmUtil;
 import dev.matswuuu.sprukkit.commons.socket.SocketHandler;
@@ -27,6 +26,7 @@ public class BoosterListener {
     Map<String, List<Booster>> globalQueue = new HashMap<>();
     Map<String, Map<UUID, List<Booster>>> localQueue = new HashMap<>();
     ISocketClient socketClient;
+    String socketNamespace;
 
     @EventListener(RealmStartEvent.class)
     public void onRealmStart(RealmStartEvent event) {
@@ -47,7 +47,6 @@ public class BoosterListener {
 
     @SocketHandler(
             value = PlayerBuyBoosterPacket.class,
-            namespace = BeeSwarm.NAMESPACE,
             notification = true
     )
     public void onPlayerBuyBooster(RealmId realmId, PlayerBuyBoosterPacket packet) {
@@ -101,16 +100,15 @@ public class BoosterListener {
 
     private void startBooster(Booster booster) {
         booster.start();
-        socketClient.write(BeeSwarm.NAMESPACE, getBoosterStartPacket(booster));
+        socketClient.write(socketNamespace, getBoosterStartPacket(booster));
     }
 
     private void endBooster(Booster booster) {
-        socketClient.write(BeeSwarm.NAMESPACE, getBoosterEndPacket(booster));
+        socketClient.write(socketNamespace, getBoosterEndPacket(booster));
     }
 
     @SocketHandler(
             value = PlayerThxForBooster.class,
-            namespace = BeeSwarm.NAMESPACE,
             notification = true
     )
     public void onPlayerThxForBooster(RealmId realmId, PlayerThxForBooster packet) {

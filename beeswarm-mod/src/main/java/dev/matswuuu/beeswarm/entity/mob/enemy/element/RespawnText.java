@@ -24,8 +24,9 @@ public class RespawnText extends CarvedRectangle {
 
     String mobId;
     String world;
-    int respawnCooldown;
 
+    @NonFinal
+    int respawnCooldown;
     @NonFinal
     long timeCreated;
 
@@ -40,6 +41,7 @@ public class RespawnText extends CarvedRectangle {
         setColor(Palette.BLACK.alpha(0.62));
         setPos(0, 110, 0);
         setWorldRenderDistance(16);
+        setScale(1.8);
 
         val text = new Text()
                 .setScale(0.16)
@@ -75,7 +77,6 @@ public class RespawnText extends CarvedRectangle {
 
             val textSize = text.getSize();
             setSize(new V3(textSize.getX() + 8, textSize.getY() + 8, 0).multiply(0.16));
-
             setRenderSize(new V3(size.getX(), size.getY(), size.getX()));
         });
     }

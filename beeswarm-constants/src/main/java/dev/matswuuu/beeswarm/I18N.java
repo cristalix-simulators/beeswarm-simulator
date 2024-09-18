@@ -230,6 +230,7 @@ public class I18N {
     public final String BEESWARM_UTIL_BOLD = "beeswarm.util.bold";
     public final String BEESWARM_SUCCESS = "beeswarm.success";
     public final String BEESWARM_HONEY = "beeswarm.honey";
+    public final String BEESWARM_USER_STATS_FIELD_POLLEN = "beeswarm.user.stats.field-pollen";
     public final String BEESWARM_USER_STATS_DURATION = "beeswarm.user.stats.duration";
     public final String BEESWARM_USER_STATS_POLLEN_COLLECT = "beeswarm.user.stats.pollen-collect";
     public final String BEESWARM_USER_STATS_PATCHES_COLLECT = "beeswarm.user.stats.patches-collect";
@@ -1236,6 +1237,7 @@ public class I18N {
     public final String BEESWARM_BADGE_CADET = "beeswarm.badge.cadet";
     public final String BEESWARM_BADGE_JUNIOR = "beeswarm.badge.junior";
     public final String BEESWARM_BADGE_REWARD = "beeswarm.badge.reward";
+    public final String BEESWARM_BUFF_MOB_RESPAWN_TIME = "beeswarm.buff-mob-respawn-time";
     public final String BEESWARM_ITEM_JELLYBEAN_INVENTORY_LOCALIZED_NAME = "beeswarm.item.jellybean.inventory-localized-name";
     public final String BEESWARM_QUEST_REQUIREMENT_RAISE_BEE_LEVEL_TEMPLATE = "beeswarm.quest.requirement.raise-bee-level.template";
     public final String BEESWARM_STRUCTURE_DISPENSER_ITEM = "beeswarm.structure.dispenser.item";

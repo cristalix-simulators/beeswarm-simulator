@@ -12,6 +12,7 @@ import lombok.experimental.FieldDefaults;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+import java.time.Duration;
 import java.util.List;
 
 @Component
@@ -26,16 +27,10 @@ public class PlayerPressBoosterListener {
     public void onUserPressStructure(UserPressStructureEvent<Booster> event) {
         var user = event.getGamePlayer();
         var structure = event.getStructure();
-        var boosterColor = structure.getColor();
         var beesAmount = ObjectUtils.countNotNull(user.getBees());
 
-        var field = fieldService.getRandomField(boosterColor, beesAmount);
-        var boost = FieldBoostItem.builder()
-                .effectId("booster-" + boosterColor)
-                .duration(60 * 15)
-                .percent(1)
-                .build();
-        fieldEffectManager.execute(user, List.of(field), boost);
+        var field = fieldService.getRandomField(structure.getColor(), beesAmount);
+        fieldEffectManager.execute(user, List.of(field), structure);
     }
 
 }

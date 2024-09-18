@@ -43,7 +43,7 @@ public class UserEffectListener {
                 user, List.of(effect));
     }
 
-    @GenericEventHandler
+    @GenericEventHandler(priority = EventPriority.MONITOR)
     public void onUserEffectEnd(UserEffectEndEvent<?> event) {
         var user = event.getGamePlayer();
         var effect = event.getEffect();
@@ -60,8 +60,9 @@ public class UserEffectListener {
         var userEffects = event.getGamePlayer().getEffects();
         var effect = event.getEffect();
 
-        var effects = userEffects.getEffects(effect.getEffectId());
-        event.setCancelled(effects != null && effects.size() >= effect.getMaxAmount());
+        var effects = userEffects.get(effect.getEffectId());
+        var maxAmount = effect.getMaxAmount();
+        event.setCancelled(effects != null && maxAmount != -1 && effects.size() >= maxAmount);
     }
 
 }

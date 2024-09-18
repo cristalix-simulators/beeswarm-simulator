@@ -61,7 +61,7 @@ public class EggManager {
     public void transform(Bee.Rarity rarity, User user, int index, Bee bee, boolean gifted) {
         var beeType = getRandomBeeType(rarity);
         var newBee = beeService.createBee(user, beeType, index);
-        newBee.setGifted(bee.isGifted());
+        newBee.setGifted(gifted);
         beeService.increaseBond(newBee, bee.getBond());
         beeService.giftBee(user, bee, newBee, gifted);
     }

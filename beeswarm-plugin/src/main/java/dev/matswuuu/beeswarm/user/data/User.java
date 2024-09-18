@@ -23,7 +23,7 @@ import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.util.*;
 
-@Document("BSS_players")
+@Document
 @FieldDefaults(level = AccessLevel.PRIVATE)
 @Data
 public class User implements GamePlayer {

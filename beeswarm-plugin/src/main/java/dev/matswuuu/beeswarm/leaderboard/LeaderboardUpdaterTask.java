@@ -28,10 +28,9 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class LeaderboardUpdaterTask implements Runnable {
 
+    String collectionName;
     ReactiveMongoTemplate reactiveMongoTemplate;
     Set<Leaderboard> leaderboards;
-    String collectionName = User.class.getAnnotation(
-            org.springframework.data.mongodb.core.mapping.Document.class).value();
 
     @Override
     public void run() {

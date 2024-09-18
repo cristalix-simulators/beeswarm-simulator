@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.entity.mob.enemy.listener;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerInitializeEvent;
 import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
@@ -10,6 +11,7 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.Location;
+import org.bukkit.event.EventPriority;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -25,9 +27,10 @@ public class PlayerInitializeRespawnTextsListener {
     GameWorldService gameWorldService;
     Map<String, Location> enemyMobsSpawnPoints;
 
-    @GenericEventHandler
+    @GenericEventHandler(priority = EventPriority.MONITOR)
     public void onGamePlayerInitialize(GamePlayerInitializeEvent<User> event) {
         var user = event.getGamePlayer();
+        var respawnTime = user.getStats().get(Stats.MOB_RESPAWN_TIME);
 
         var args = new ArrayList<>();
         for (var mob : user.getMobs()) {
@@ -35,10 +38,11 @@ public class PlayerInitializeRespawnTextsListener {
             var spawnLocation = enemyMobsSpawnPoints.get(mobId);
             var gameWorld = gameWorldService.getGameWorld(spawnLocation.getWorld());
 
+            var respawnCooldown = mob.getRespawnCooldown();
             Collections.addAll(args,
                     mobId,
                     gameWorld.getName(),
-                    mob.getRespawnCooldown(),
+                    (int) (respawnCooldown - respawnCooldown * respawnTime),
                     mob.getTimeCreated(),
                     spawnLocation.getX(),
                     spawnLocation.getY() + 2,

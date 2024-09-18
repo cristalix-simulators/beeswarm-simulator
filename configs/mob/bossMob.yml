@@ -45,19 +45,19 @@ mob:
           probability: 15
           itemName: gumdrops
       amulets:
-        - name: shell-bronze-amulet
+        - name: "bronze-shell-amulet"
           probability: 70
-        - name: silver-bronze-amulet
+        - name: "silver-shell-amulet"
           probability: 20
-        - name: gold-bronze-amulet
+        - name: "gold-shell-amulet"
           probability: 10
-        - name: diamond-bronze-amulet
+        - name: "diamond-shell-amulet"
           probability: 5
-        - name: emerald-bronze-amulet
+        - name: "emerald-shell-amulet"
           probability: 1
     - class: dev.matswuuu.beeswarm.entity.mob.enemy.area.BossMob
-      name: kingbeetle
-      localizedName: beeswarm.mob.enemy.kingbeetle.localizedname
+      name: "kingbeetle"
+      localizedName: "beeswarm.mob.enemy.kingbeetle.localizedname"
       level: 7
       maxHealth: 600
       damage: 40
@@ -68,7 +68,7 @@ mob:
       respawnCooldown: 86400
       honeyReward: 5000
       battlePoints: 150
-      spawnArea: kingbeetle
+      spawnArea: "kingbeetle"
       itemReward:
         - min: 1
           max: 3
@@ -111,7 +111,7 @@ mob:
           probability: 30
           itemName: red-extract
       amulets:
-        - name: king-beetle-amulet
+        - name: "king-beetle-amulet"
           probability: 10
     - class: dev.matswuuu.beeswarm.entity.mob.enemy.area.BossMob
       name: cavebear

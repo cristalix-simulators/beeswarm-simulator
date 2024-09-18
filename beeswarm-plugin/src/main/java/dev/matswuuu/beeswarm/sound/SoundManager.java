@@ -9,6 +9,7 @@ import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import net.minecraft.server.v1_12_R1.Packet;
 import net.minecraft.server.v1_12_R1.PacketPlayOutNamedSoundEffect;
+import org.apache.commons.lang3.RandomUtils;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
@@ -27,10 +28,9 @@ public class SoundManager {
 
     @GenericEventHandler
     public void onPlayerJoin(PlayerJoinEvent event) {
-        var rand = new Random();
         var connection = PlayerUtil.getConnection(event.getPlayer());
         var pipeline = connection.networkManager.channel.pipeline();
-        pipeline.addAfter("encoder", "entity_" + rand.nextInt(1_000_000), new MessageToMessageEncoder<Packet<?>>() {
+        pipeline.addAfter("encoder", "entity_" + RandomUtils.nextInt(0, 1_000_000), new MessageToMessageEncoder<Packet<?>>() {
 
             @Override
             public void encode(ChannelHandlerContext channelHandlerContext, Packet<?> packet, List<Object> list) {

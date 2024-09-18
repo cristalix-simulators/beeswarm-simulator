@@ -15,7 +15,6 @@ public class EffectWriter implements ByteBufWriter<EffectContainer> {
                       AdvancedByteBuf byteBuf) {
         byteBuf.writeString(source.getTexture())
                 .writeString(source.getLocalizedName())
-                .writeInt(1)
                 .writeLong(source.getStart())
                 .writeDouble(source.getDuration())
                 .writeStringCollection(ItemUtil.getCharacteristics(source.getBuffs(), true));

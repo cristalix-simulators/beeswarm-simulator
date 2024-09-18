@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.invoice.booster;
 
-import dev.matswuuu.beeswarm.BeeSwarm;
 import dev.matswuuu.beeswarm.booster.BoosterEndPacket;
 import dev.matswuuu.beeswarm.booster.BoosterStartPacket;
 import dev.matswuuu.beeswarm.booster.PlayerBuyBoosterPacket;
@@ -40,6 +39,7 @@ public class BoosterManager {
     GamePlayerService gamePlayerService;
     UserRepository userRepository;
     Map<String, BoosterData> boosters;
+    String socketNamespace;
 
     ISocketClient socketClient = ISocketClient.get();
     Map<String, Booster> globalBoosters = new HashMap<>();
@@ -60,12 +60,11 @@ public class BoosterManager {
                 .global(boosterData.isGlobal())
                 .duration(Duration.ofHours(boosterData.getHours()).toMillis())
                 .build();
-        socketClient.write(BeeSwarm.NAMESPACE, packet);
+        socketClient.write(socketNamespace, packet);
     }
 
     @SocketHandler(
             value = BoosterStartPacket.class,
-            namespace = BeeSwarm.NAMESPACE,
             notification = true
     )
     public void onBoosterStart(BoosterStartPacket packet) {
@@ -80,13 +79,12 @@ public class BoosterManager {
                 .canThx(global);
 
         var playerId = packet.getPlayerId();
-        var initiator = packet.getPlayerName();
         if (global) {
             var booster = boosterBuilder.color(Color.LIGHT_BLUE)
                     .player(playerId)
                     .build();
             globalBoosters.put(boosterName,
-                    new Booster(playerId, initiator, packet.getPlayerName(), booster));
+                    new Booster(playerId, packet.getPlayerName(), packet.getBoosterName(), booster));
 
             booster.thxPlayer(playerId);
 
@@ -97,7 +95,7 @@ public class BoosterManager {
         } else {
             var booster = boosterBuilder.color(Color.LIGHT_CIAN).build();
             localBoosters.put(playerId,
-                    new Booster(playerId, initiator, packet.getPlayerName(), booster));
+                    new Booster(playerId, packet.getPlayerName(), packet.getBoosterName(), booster));
 
             var player = Bukkit.getPlayer(playerId);
             if (player != null) {
@@ -109,7 +107,6 @@ public class BoosterManager {
 
     @SocketHandler(
             value = BoosterEndPacket.class,
-            namespace = BeeSwarm.NAMESPACE,
             notification = true
     )
     public void onBoosterEnd(BoosterEndPacket packet) {
@@ -170,14 +167,13 @@ public class BoosterManager {
                     "beeswarm.boost.thx-players", playerNames, Utils.formatNumber(honey  + 10));
 
             var names = thxBoosters.stream().map(Booster::name).toList();
-            socketClient.write(BeeSwarm.NAMESPACE,
+            socketClient.write(socketNamespace,
                     new PlayerThxForBooster(playerId, player.getName(), names));
         }
     }
 
     @SocketHandler(
             value = PlayerThxForBooster.class,
-            namespace = BeeSwarm.NAMESPACE,
             notification = true
     )
     public void onPlayerThxForBooster(PlayerThxForBooster packet) {

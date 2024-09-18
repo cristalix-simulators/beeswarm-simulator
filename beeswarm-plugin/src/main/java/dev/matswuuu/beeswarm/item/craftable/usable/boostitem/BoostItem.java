@@ -40,7 +40,6 @@ public class BoostItem extends AbstractItem implements UsableItem, Effect {
         return name;
     }
 
-
     public static abstract class BoostItemBuilder<C extends BoostItem, B extends BoostItemBuilder<C, B>>
             extends AbstractItem.AbstractItemBuilder<C, B> {
 

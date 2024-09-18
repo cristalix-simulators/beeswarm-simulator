@@ -1,15 +1,8 @@
 package dev.matswuuu.beeswarm.hud.effects;
 
-import dev.matswuuu.beeswarm.element.CarvedRectangleBuilder;
-import dev.matswuuu.beeswarm.element.OutlinedTemporalCarved;
 import dev.matswuuu.beeswarm.element.TemporalCarved;
-import lombok.Builder;
 import lombok.experimental.SuperBuilder;
-import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.element.CarvedRectangle;
-import ru.cristalix.enginex.event.HoverEvent;
 import ru.cristalix.enginex.event.tick.PreRenderEvent;
-import ru.cristalix.enginex.renderer.TooltipData;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
@@ -29,11 +22,15 @@ import java.util.List;
 public class EffectElement extends TemporalCarved {
 
     String texture;
-    String localizedName;
     double duration;
-    List<String> characteristics;
 
     Text text;
+    EffectTooltip tooltip;
+
+    @NonFinal
+    List<String> localizedNames;
+    @NonFinal
+    List<String> characteristics;
 
     @NonFinal
     long startTime;
@@ -42,10 +39,11 @@ public class EffectElement extends TemporalCarved {
 
     public EffectElement(EffectElementBuilder<?, ?> builder) {
         this.texture = builder.texture;
-        this.localizedName = builder.localizedName;
+        this.localizedNames = builder.localizedNames;
         this.duration = builder.duration;
         this.characteristics = builder.characteristics;
         this.startTime = builder.startTime;
+        this.amount = builder.amount;
 
         text = new Text()
                 .setPos(new V3(8, 8))
@@ -66,7 +64,10 @@ public class EffectElement extends TemporalCarved {
         addChild(image);
         setInteractive(true);
 
-        val tooltip = new EffectTooltip(localizedName, characteristics, startTime, duration);
+        tooltip = new EffectTooltip(duration)
+                .setStartTime(startTime)
+                .setLocalizedNames(localizedNames)
+                .setCharacteristics(characteristics);
         registerEvent(PreRenderEvent.class, event -> {
             setOutlineColor(Palette.RED.progressTo(Palette.GREEN, progress).setAlpha(1));
             if (isHover) tooltip.render();
@@ -75,7 +76,25 @@ public class EffectElement extends TemporalCarved {
 
     public EffectElement setAmount(int amount) {
         this.amount = amount;
-        if (amount > 1) text.setValue(String.valueOf(amount));
+        text.setValue(amount > 1 ? String.valueOf(amount) : "");
+        return this;
+    }
+
+    public EffectElement setLocalizedNames(List<String> localizedNames) {
+        this.localizedNames = localizedNames;
+        tooltip.setLocalizedNames(localizedNames);
+        return this;
+    }
+
+    public EffectElement setCharacteristics(List<String> characteristics) {
+        this.characteristics = characteristics;
+        tooltip.setCharacteristics(characteristics);
+        return this;
+    }
+
+    public EffectElement setStartTime(long startTime) {
+        this.startTime = startTime;
+        tooltip.setStartTime(startTime);
         return this;
     }
 

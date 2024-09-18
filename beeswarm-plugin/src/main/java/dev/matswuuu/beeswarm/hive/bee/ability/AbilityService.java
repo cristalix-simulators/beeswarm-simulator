@@ -54,7 +54,7 @@ public class AbilityService {
                 ability.getId(),
                 gameWorldService.getGameWorld(user.getPlayer().getWorld()).getName(),
                 ability.getItemTexture(),
-                bee.getIndex(),
+                user.getBees().indexOf(bee),
                 location.getX(),
                 location.getY(),
                 location.getZ()

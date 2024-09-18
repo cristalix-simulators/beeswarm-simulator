@@ -4,6 +4,7 @@ import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.user.guide.PlayerStartNextGuideStageEvent;
 import dev.matswuuu.beeswarm.event.user.hive.UserUseSlotItemEvent;
 import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.beeswarm.utils.ItemUtil;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.library.command.annotations.validation.Sender;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
@@ -35,10 +36,6 @@ public class SlotScreenManager {
         } else {
             var beeType = bee.getBeeType();
             var gifted = bee.isGifted();
-            var key = gifted ? "beeswarm.buff" : "beeswarm.buff-inactive";
-            var giftedBonus = beeType.getGiftedBonus().entrySet().stream()
-                    .map(e -> I18n.of(key, e.getKey().getName(), Utils.formatNumber(e.getValue() * 100)))
-                    .toList();
 
             ModTransferManager.get().send(ModTransferChannel.HIVE_SLOT_SCREEN_OPEN, user,
                     index,
@@ -53,7 +50,7 @@ public class SlotScreenManager {
                     bee.getBond(),
                     bondPerLevel.higherKey(bee.getBond()),
                     gifted,
-                    giftedBonus
+                    ItemUtil.getCharacteristics(beeType.getGiftedBonus(), gifted)
             );
         }
     }

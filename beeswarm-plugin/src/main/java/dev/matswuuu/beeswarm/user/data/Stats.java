@@ -13,7 +13,7 @@ import java.util.List;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @AllArgsConstructor
 public enum Stats {
-    MOB_RESPAWN_TIME("beeswarm.user.stats.mobrespawntime", 1D), // vicious bee
+    MOB_RESPAWN_TIME("beeswarm.user.stats.mobrespawntime", 0D), // vicious bee
     LOOT_LUCK("beeswarm.user.stats.lootluck", 0D),
 
     BOND_TREATS("beeswarm.user.stats.bondtreats", 1D),

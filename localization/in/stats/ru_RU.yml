@@ -1,7 +1,7 @@
 beeswarm:
   user:
     stats:
-      mobrespawntime: "Время возрождения мобов §c%d%s"
+      mobrespawntime: "Скорость возрождения мобов §c%d%s"
       lootluck: "Удача §c%d%s"
       bondtreats: "Опыта за лакомство §c%d%s"
       beeabilityrate: "Скорость производства токенов §c%d%s"
@@ -41,3 +41,4 @@ beeswarm:
       pollen-collect: "Пыльца за цветок §c%d%s"
 
       duration: "Длительность §c%d%s"
+      field-pollen: "Пыльца на поле §c%d%s"

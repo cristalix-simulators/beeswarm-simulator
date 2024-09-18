@@ -89,6 +89,7 @@ public class EnemyMobManager implements Manager {
     private void updateRespawnText(AdvancedByteBuf data) {
         val respawnText = respawnTexts.get(data.readString());
         respawnText.setTimeCreated(data.readLong());
+        respawnText.setRespawnCooldown(data.readInt());
         WorldContext.add(respawnText);
     }
 

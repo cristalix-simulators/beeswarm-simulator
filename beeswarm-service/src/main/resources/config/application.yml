@@ -1,0 +1,6 @@
+spring:
+  application:
+    name: "beeswarm-service"
+logging:
+  level:
+    root: "debug"

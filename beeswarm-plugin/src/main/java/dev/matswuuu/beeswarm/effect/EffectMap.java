@@ -26,16 +26,16 @@ public class EffectMap {
         return effects.containsKey(key);
     }
 
-    public Set<EffectContainer> get(String key) {
-        return effects.get(key);
+    public void put(String effectId, EffectContainer value) {
+        effects.compute(effectId, (_, v) -> v == null ? new HashSet<>() : v).add(value);
     }
 
-    public void put(String key, EffectContainer value) {
-        effects.compute(key, (_, v) -> v == null ? new HashSet<>() : v).add(value);
+    public Set<EffectContainer> get(String effectId) {
+        return effects.get(effectId);
     }
 
-    public void remove(String key) {
-        effects.remove(key);
+    public void remove(String effectId) {
+        effects.remove(effectId);
     }
 
     @NotNull
@@ -60,10 +60,6 @@ public class EffectMap {
         var set = new HashSet<>(entrySet());
         set.removeIf(e -> !containerClass.isInstance(e.getValue()));
         return set;
-    }
-
-    public Set<EffectContainer> getEffects(String effectId) {
-        return effects.get(effectId);
     }
 
 }

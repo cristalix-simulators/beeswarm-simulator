@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.entity.mob.enemy;
 
+import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.sprukkit.library.util.I18n;
 import dev.matswuuu.sprukkit.library.util.PlayerUtil;
 import dev.matswuuu.sprukkit.library.util.WorldUtil;
@@ -21,7 +22,7 @@ public class EntityEnemyMob extends EntityMonster {
         setLocation(spawnLocation.getX(), spawnLocation.getY(), spawnLocation.getZ(), 0, 0);
 
         setCustomNameVisible(true);
-        setCustomName(I18n.of("beeswarm.mob.display-name", enemyMob.getLocalizedName(), enemyMob.getLevel()));
+        setCustomName(I18n.of(I18N.BEESWARM_MOB_DISPLAY_NAME, enemyMob.getLocalizedName(), enemyMob.getLevel()));
         getAttributeInstance(GenericAttributes.maxHealth).setValue(enemyMob.getMaxHealth());
         setHealth(enemyMob.getHealth());
 

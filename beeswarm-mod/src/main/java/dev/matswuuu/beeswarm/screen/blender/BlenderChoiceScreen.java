@@ -107,7 +107,7 @@ public class BlenderChoiceScreen extends GuiScreen {
     @Override
     public void fromJson(JsonContext context) {
         super.fromJson(context);
-AbstractButton
+
         backgroundElement = getElementById("background-carved");
         val craftButton = getElementById("craft-button", Button.class);
 

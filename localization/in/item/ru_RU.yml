@@ -76,7 +76,7 @@ beeswarm:
     pineapple:
       localized-name: "Ананас"
       inventory-localized-name: "§lАНАНАС"
-      description: "§Экзотическое лакомство, которое любят все пчелы, но некоторые обожают особенно сильно"
+      description: "§7Экзотическое лакомство, которое любят все пчелы, но некоторые обожают особенно сильно"
     blueberry:
       localized-name: "Черника"
       inventory-localized-name: "§lЧЕРНИКА"
@@ -88,7 +88,7 @@ beeswarm:
     neon-berry:
       localized-name: "Неоновая ягода"
       inventory-localized-name: "§lНЕОНОВАЯ ЯГОДА"
-      description: "§7Яяркий, светящийся плод, который с удовольствием едят пчелы"
+      description: "§7Яркий, светящийся плод, который с удовольствием едят пчелы"
     treat:
       localized-name: "Печенье"
       inventory-localized-name: "§lПЕЧЕНЬЕ"

@@ -50,10 +50,10 @@ public class BlenderScreenManager implements Manager {
         jsonContext.addComponent("blender-craft-screen", new BlenderCraftScreen());
 
         val jsonSerializer = Enginex.getJsonSerializer();
-//        choiceScreen = (BlenderChoiceScreen)
-//                jsonSerializer.loadElementFromJsonFile("ui/blender/blender-choice-screen.json", jsonContext);
-//        craftScreen = (BlenderCraftScreen)
-//                jsonSerializer.loadElementFromJsonFile("ui/blender/blender-craft-screen.json", jsonContext);
+        choiceScreen = (BlenderChoiceScreen)
+                jsonSerializer.loadElementFromJsonFile("ui/blender/blender-choice-screen.json", jsonContext);
+        craftScreen = (BlenderCraftScreen)
+                jsonSerializer.loadElementFromJsonFile("ui/blender/blender-craft-screen.json", jsonContext);
     }
 
     private void isChoiceScreenLoaded() {
