@@ -22,7 +22,7 @@ public abstract class UserEffectEvent<T extends EffectContainer> extends UserSta
     @GenericField
     T effect;
 
-    public UserEffectEvent(User user, Map<Stats, Double> buffs, int multiplier, T effect) {
+    public UserEffectEvent(User user, Map<Stats, Float> buffs, int multiplier, T effect) {
         super(user, buffs, multiplier);
         this.effect = effect;
     }

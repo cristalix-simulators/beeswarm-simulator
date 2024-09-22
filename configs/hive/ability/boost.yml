@@ -4,8 +4,6 @@ hive:
       white-boost:
         class: dev.matswuuu.beeswarm.hive.bee.ability.boost.BoostAbility
         name: "white-boost"
-        localizedName: beeswarm.bee.ability.whiteboost.localizedname
-        description: beeswarm.bee.ability.whiteboost.description
         type: POLLEN
         duration: 15
         maxAmount: 10
@@ -14,8 +12,6 @@ hive:
       red-boost:
         class: dev.matswuuu.beeswarm.hive.bee.ability.boost.BoostAbility
         name: "red-boost"
-        localizedName: beeswarm.bee.ability.redboost.localizedname
-        description: beeswarm.bee.ability.redboost.description
         type: POLLEN
         duration: 15
         maxAmount: 10
@@ -24,8 +20,6 @@ hive:
       blue-boost:
         class: dev.matswuuu.beeswarm.hive.bee.ability.boost.BoostAbility
         name: "blue-boost"
-        localizedName: beeswarm.bee.ability.blueboost.localizedname
-        description: beeswarm.bee.ability.blueboost.description
         type: POLLEN
         duration: 15
         maxAmount: 10
@@ -34,8 +28,6 @@ hive:
       haste:
         class: dev.matswuuu.beeswarm.hive.bee.ability.boost.BoostAbility
         name: "haste"
-        localizedName: beeswarm.bee.ability.haste.localizedname
-        description: beeswarm.bee.ability.haste.description
         type: POLLEN
         duration: 20
         maxAmount: 10
@@ -44,18 +36,15 @@ hive:
       baby-love:
         class: dev.matswuuu.beeswarm.hive.bee.ability.boost.BoostAbility
         name: "baby-love"
-        localizedName: beeswarm.bee.ability.babylove.localizedname
-        description: beeswarm.bee.ability.babylove.description
         type: POLLEN
         duration: 30
         maxAmount: 1
         buffs:
           POLLEN: 1
+          LOOT_LUCK: 0.25
       focus:
         class: dev.matswuuu.beeswarm.hive.bee.ability.boost.BoostAbility
         name: "focus"
-        localizedName: beeswarm.bee.ability.focus.localizedname
-        description: beeswarm.bee.ability.focus.description
         type: OTHER
         duration: 20
         maxAmount: 10
@@ -64,8 +53,6 @@ hive:
       rage:
         class: dev.matswuuu.beeswarm.hive.bee.ability.boost.BoostAbility
         name: "rage"
-        localizedName: beeswarm.bee.ability.rage.localizedname
-        description: beeswarm.bee.ability.rage.description
         type: ATTACK
         duration: 45
         maxAmount: 3
@@ -74,8 +61,6 @@ hive:
       melody:
         class: dev.matswuuu.beeswarm.hive.bee.ability.boost.BoostAbility
         name: "melody"
-        localizedName: beeswarm.bee.ability.melody.localizedname
-        description: beeswarm.bee.ability.melody.description
         type: ATTACK
         duration: 30
         maxAmount: 1
@@ -84,22 +69,8 @@ hive:
       inspire:
         class: dev.matswuuu.beeswarm.hive.bee.ability.boost.BoostAbility
         name: "inspire"
-        localizedName: beeswarm.bee.ability.inspire.localizedname
-        description: beeswarm.bee.ability.inspire.description
         type: POLLEN
         duration: 5
         maxAmount: 50
         buffs:
           POLLEN: 1
-      bear-morph:
-        class: dev.matswuuu.beeswarm.hive.bee.ability.boost.BoostAbility
-        name: "bear-morph"
-        localizedName: beeswarm.bee.ability.bearmorph.localizedname
-        description: beeswarm.bee.ability.bearmorph.description
-        type: POLLEN
-        duration: 30
-        maxAmount: 1
-        buffs:
-          POLLEN: 1
-          BEE_POLLEN: 1
-          TOOL_POLLEN: 1

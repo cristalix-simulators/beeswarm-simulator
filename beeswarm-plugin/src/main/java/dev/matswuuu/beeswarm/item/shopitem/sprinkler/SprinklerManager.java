@@ -41,7 +41,8 @@ public class SprinklerManager {
             return;
         }
 
-        var playerMid = user.getPlayer().getLocation();
+        var player = user.getPlayer();
+        var playerMid = player.getLocation();
 
         var field = fieldService.getField(user);
         if (field != null && field.getFieldColor() == Field.FieldColor.INFINITIVE) {
@@ -69,6 +70,7 @@ public class SprinklerManager {
             removeBlocks(user, first);
         }
 
+        player.teleport(playerMid.clone().add(0, 3, 0));
         ModTransferManager.get().send(ModTransferChannel.PLACE_SPRINKLER, user,
             field.getWorld(),
             playerMid.getBlockX(),

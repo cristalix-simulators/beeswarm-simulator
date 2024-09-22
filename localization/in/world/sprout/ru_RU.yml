@@ -3,9 +3,10 @@ beeswarm:
     can-not-spawn-on-this-field: "§cВы не можете призвать росток на этом поле!"
     got-reward: "\uE310 §aВы получили вознаграждение за уничтожение ростка: "
 
-    playerspawned: "\uE310 §aИгрок §6§l%s §aпризвал §6§l%a §aна §6§l%a поле!"
-    spawned: "\uE310 §a%a появился на %a поле!"
-    hasalreadyspawned: "§сНа этом поле уже есть росток!"
+    playerspawned: "\uE310 §aИгрок §6§l%s §aпризвал §6§l%a §aна §6§l%a §aполе!"
+    spawned: "\uE310 §6§l%a §aпоявился на §6§l%a §aполе!"
+
+    hasalreadyspawned: "§cНа этом поле уже есть росток!"
     commonsprout:
       localized-name: "Обычный росток"
     raresprout:

@@ -1,12 +1,15 @@
 package dev.matswuuu.beeswarm.hive.bee.ability;
 
+import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.entity.token.AbstractToken;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.SuperBuilder;
 
 import java.util.concurrent.TimeUnit;
 
+@SuperBuilder
 @Getter
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
 public abstract class AbstractAbility extends AbstractToken {
@@ -16,19 +19,26 @@ public abstract class AbstractAbility extends AbstractToken {
     AbilityType type;
     double duration;
 
-    public AbstractAbility(String name, String localizedName, String description,
-                           AbilityType type, double duration) {
-        super(name, 15, TimeUnit.SECONDS);
-        this.localizedName = localizedName;
-        this.description = description;
-        this.type = type;
-        this.duration = duration;
-    }
-
     public enum AbilityType {
         ATTACK,
         POLLEN,
         OTHER
+    }
+
+    public static abstract class AbstractAbilityBuilder<C extends AbstractAbility, B extends AbstractAbilityBuilder<C, B>>
+            extends AbstractToken.AbstractTokenBuilder<C, B> {
+
+        public AbstractAbilityBuilder() {
+            expireAfter(TimeUnit.SECONDS.toMillis(15));
+        }
+
+        public B name(String name) {
+            super.name(name);
+            this.localizedName = I18NPattern.BEE_ABILITY_LOCALIZED_NAME_PATTERN.formatted(name);
+            this.description = I18NPattern.BEE_ABILITY_DESCRIPTION_PATTERN.formatted(name);
+            return self();
+        }
+
     }
 
 }

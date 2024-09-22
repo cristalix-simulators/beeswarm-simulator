@@ -2,13 +2,24 @@ package dev.matswuuu.beeswarm.world;
 
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.ObjectUtils;
+import dev.matswuuu.sprukkit.bootstarter.event.PluginInitializedEvent;
 import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
+import dev.matswuuu.sprukkit.library.game.world.data.GameWorld;
+import dev.matswuuu.sprukkit.library.util.WorldUtil;
+import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import net.minecraft.server.v1_12_R1.DemoWorldServer;
+import net.minecraft.server.v1_12_R1.MinecraftServer;
+import net.minecraft.server.v1_12_R1.SecondaryWorldServer;
+import net.minecraft.server.v1_12_R1.WorldServer;
+import org.bukkit.Bukkit;
 import org.bukkit.World;
+import org.bukkit.craftbukkit.v1_12_R1.CraftWorld;
 import org.bukkit.entity.Player;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -22,6 +33,11 @@ public class BeeSwarmWorldService {
 
     GameWorldService gameWorldService;
     Map<String, BeeSwarmWorld> beeSwarmWorlds;
+
+    @EventListener(PluginInitializedEvent.class)
+    public void initialize() {
+        net.minecraft.server.v1_12_R1.World.DISABLE_BLOCK_PHYSICS = true;
+    }
 
     public BeeSwarmWorld getBeeSwarmWorld(String name) {
         return beeSwarmWorlds.get(name);

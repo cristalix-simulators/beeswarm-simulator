@@ -52,7 +52,7 @@ public class InvoiceManager {
             }
 
             ModTransferManager.get().send(ModTransferChannel.DONATE_SCREEN_OPEN, user,
-                    balanceData.getTotalCrystals(), map);
+                    balanceData.getCrystals() + balanceData.getCoins(), map);
         });
     }
 

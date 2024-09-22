@@ -35,3 +35,6 @@ beeswarm:
         localizedname: "Королевский жук-носорог"
       cavebear:
         localizedname: "Пещерный медведь"
+
+      rogue-vicious-bee:
+        localized-name: "Злобная пчела"

@@ -4,17 +4,25 @@ import dev.matswuuu.beeswarm.hive.bee.ability.AbstractAbility;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.SuperBuilder;
+import lombok.extern.jackson.Jacksonized;
 
+@Jacksonized
+@SuperBuilder
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class Glob extends AbstractAbility {
 
     int radius;
 
-    public Glob(String name, String localizedName, String description,
-                int radius) {
-        super(name, localizedName, description, AbilityType.POLLEN, 0);
-        this.radius = radius;
+    public static abstract class GlobBuilder<C extends Glob, B extends GlobBuilder<C, B>>
+            extends AbstractAbility.AbstractAbilityBuilder<C, B> {
+
+        public GlobBuilder() {
+            type(AbilityType.POLLEN);
+            duration(0);
+        }
+
     }
 
 }

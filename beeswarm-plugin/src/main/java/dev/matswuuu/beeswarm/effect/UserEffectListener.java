@@ -1,11 +1,16 @@
 package dev.matswuuu.beeswarm.effect;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.effect.container.EffectContainer;
+import dev.matswuuu.beeswarm.effect.container.FieldEffectContainer;
 import dev.matswuuu.beeswarm.effect.container.StackableEffectContainer;
 import dev.matswuuu.beeswarm.event.user.stats.effect.UserEffectEndEvent;
 import dev.matswuuu.beeswarm.event.user.stats.effect.UserEffectStartEvent;
+import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.beeswarm.utils.ItemUtil;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerInitializeEvent;
+import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerQuitEvent;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
@@ -16,6 +21,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -31,37 +37,87 @@ public class UserEffectListener {
             new UserEffectStartEvent<>(user, effect).setGamePlayerInitialize(true).callEvent();
     }
 
-    @GenericEventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
-    public void onUserEffectStart(UserEffectStartEvent<?> event) {
-        var user = event.getGamePlayer();
-        var effect = event.getEffect();
+    private Collection<EffectContainer> getSameContainers(User user, String texture) {
+        return user.getEffects().values().stream()
+                .filter(container -> container.getTexture().equals(texture))
+                .toList();
+    }
 
-        if (!event.isCancelled())
-            user.getEffects().put(effect.getEffectId(), effect);
+    private Collection<String> getLocalizedNames(Collection<EffectContainer> containerList) {
+        return containerList.stream()
+                .map(EffectContainer::getLocalizedName)
+                .collect(Collectors.toSet());
+    }
 
-        ModTransferManager.get().send(ModTransferChannel.EFFECT_ADD,
-                user, List.of(effect));
+    private Map<Stats, Float> getBuffs(Collection<EffectContainer> containerList) {
+        var buffs = new HashMap<Stats, Float>();
+
+        for (var container : containerList) {
+            for (var e : container.getBuffs().entrySet())
+                buffs.merge(e.getKey(), e.getValue(), Float::sum);
+
+            if (container instanceof FieldEffectContainer fieldContainer)
+                for (var e : fieldContainer.getBuffs().entrySet())
+                    buffs.merge(e.getKey(), e.getValue(), Float::sum);
+        }
+
+        return buffs;
+    }
+
+    public Optional<EffectContainer> getImminentContainer(Collection<EffectContainer> containerList) {
+        var current = System.currentTimeMillis();
+        return containerList.stream()
+                .min(Comparator.comparing(c -> c.getStart() + c.getDuration() - current));
     }
 
     @GenericEventHandler(priority = EventPriority.MONITOR)
+    public void onUserEffectStart(UserEffectStartEvent<?> event) {
+        var user = event.getGamePlayer();
+        var container = event.getEffect();
+        user.getEffects().put(container.getEffectId(), container);
+
+        var texture = container.getTexture();
+        var sameContainers = getSameContainers(user, texture);
+
+        getImminentContainer(sameContainers).ifPresent(imminent ->
+                ModTransferManager.get().send(ModTransferChannel.EFFECT_ADD, user,
+                        texture,
+                        imminent.getStart(),
+                        imminent.getDuration(),
+                        getLocalizedNames(sameContainers),
+                        ItemUtil.getCharacteristics(getBuffs(sameContainers), true)
+                )
+        );
+    }
+
+    @GenericEventHandler(priority = EventPriority.HIGHEST)
     public void onUserEffectEnd(UserEffectEndEvent<?> event) {
         var user = event.getGamePlayer();
-        var effect = event.getEffect();
+        var container = event.getEffect();
 
-        user.getEffects().remove(effect.getEffectId());
-        ModTransferManager.get().send(ModTransferChannel.EFFECT_REMOVE,
-                user, effect.getTexture());
+        var texture = container.getTexture();
+        var sameContainers = getSameContainers(user, texture);
+
+        getImminentContainer(sameContainers).ifPresent(imminent ->
+                ModTransferManager.get().send(ModTransferChannel.EFFECT_REMOVE, user,
+                        texture,
+                        imminent.getStart(),
+                        imminent.getDuration(),
+                        getLocalizedNames(sameContainers),
+                        ItemUtil.getCharacteristics(getBuffs(sameContainers), true)
+                )
+        );
+        user.getEffects().remove(container);
     }
 
     @GenericEventHandler
     public void onUserStackableEffectStart(UserEffectStartEvent<StackableEffectContainer> event) {
         if (event.isGamePlayerInitialize()) return;
 
-        var userEffects = event.getGamePlayer().getEffects();
         var effect = event.getEffect();
-
-        var effects = userEffects.get(effect.getEffectId());
+        var effects = event.getGamePlayer().getEffects().get(effect.getEffectId());
         var maxAmount = effect.getMaxAmount();
+
         event.setCancelled(effects != null && maxAmount != -1 && effects.size() >= maxAmount);
     }
 

@@ -1,11 +1,11 @@
 package dev.matswuuu.beeswarm.hive.bee.ability;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.gson.JsonObject;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.user.token.UserTokenSpawnEvent;
 import dev.matswuuu.beeswarm.hive.bee.Bee;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.beeswarm.utils.JsonUtil;
 import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
@@ -25,12 +25,13 @@ import java.util.Random;
 public class AbilityService {
 
     GameWorldService gameWorldService;
+    ObjectMapper objectMapper;
     Map<String, Map.Entry<Class<?>, JsonObject>> jsonAbilities;
 
     @SneakyThrows
     public AbstractAbility createAbility(String name) {
         var entry = jsonAbilities.get(name);
-        return (AbstractAbility) JsonUtil.fromJson(entry.getKey(), entry.getValue());
+        return (AbstractAbility) objectMapper.readValue(entry.getValue().toString(), entry.getKey());
     }
 
     public void createToken(Bee bee, User user,

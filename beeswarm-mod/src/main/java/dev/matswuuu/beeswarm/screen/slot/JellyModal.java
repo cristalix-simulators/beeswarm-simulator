@@ -10,6 +10,7 @@ import lombok.experimental.NonFinal;
 import lombok.val;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.*;
+import ru.cristalix.enginex.event.element.ButtonActionEvent;
 import ru.cristalix.enginex.event.element.InputTextUpdateEvent;
 import ru.cristalix.enginex.event.input.MouseLeftReleaseEvent;
 import ru.cristalix.enginex.util.ButtonColor;
@@ -38,14 +39,14 @@ public class JellyModal extends GuiModal {
                 "beeswarm.bee.rarity.legendary.localized-name"
         )
                 .setSize(new V3(204, 34))
-                .setOriginAndAlign(Relative.RIGHT);
+                .setOriginAndAlign(Relative.TOP_RIGHT);
         val rarityContainer = settingsTexts(
                 I18N.BEESWARM_BEE_HIVE_RARITY,
                 I18N.BEESWARM_BEE_SLOT_SCREEN_JELLY_USEUNTIL
         ).addChild(rarityDropDown);
 
         giftednessToggle = new Toggle()
-                .setOriginAndAlign(Relative.RIGHT);
+                .setOriginAndAlign(Relative.TOP_RIGHT);
         val giftednessContainer = settingsTexts(
                 I18N.BEESWARM_BEE_HIVE_GIFTEDNESS,
                 I18N.BEESWARM_BEE_SLOT_SCREEN_JELLY_USEUNTILGIFTED
@@ -95,7 +96,7 @@ public class JellyModal extends GuiModal {
         val confirmButton = new Button("beeswarm.util.confirm", ButtonColor.GREEN)
                 .setOriginAndAlign(Relative.LEFT)
                 .setSize(new V3(188, 38));
-        confirmButton.registerEvent(MouseLeftReleaseEvent.class, event -> {
+        confirmButton.registerEvent(ButtonActionEvent.class, event -> {
             val inputText = input.getText();
             if (inputText.isEmpty()) return;
 
@@ -112,7 +113,7 @@ public class JellyModal extends GuiModal {
         val cancelButton = new Button("beeswarm.util.deny", ButtonColor.RED)
                 .setOriginAndAlign(Relative.RIGHT)
                 .setSize(new V3(188, 38));
-        cancelButton.registerEvent(MouseLeftReleaseEvent.class, event -> close());
+        cancelButton.registerEvent(ButtonActionEvent.class, event -> close());
 
         return new HorizontalLayout(28)
                 .setSize(new V3(404, 38))
@@ -129,7 +130,7 @@ public class JellyModal extends GuiModal {
         input.registerEvent(InputTextUpdateEvent.class, event -> {
             val text = event.getText();
             val empty = text.isEmpty();
-            if (text.startsWith("0")) input.setText("1");
+            if (text.startsWith("0")) event.setText("1");
             if (!empty && Long.parseLong(text) > total)
                 event.setText(String.valueOf(total));
         });

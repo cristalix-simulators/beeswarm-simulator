@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.hive.bee;
 
-import dev.matswuuu.beeswarm.I18N2;
+import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.hive.bee.ability.AbstractAbility;
 import dev.matswuuu.beeswarm.item.ItemName;
 import lombok.AccessLevel;
@@ -53,7 +53,7 @@ public class Bee {
         String name;
 
         Rarity() {
-            this.name = I18N2.BEE_RARITY_LOCALIZED_NAME_PATTERN.formatted(toString().toLowerCase());
+            this.name = I18NPattern.BEE_RARITY_LOCALIZED_NAME_PATTERN.formatted(toString().toLowerCase());
         }
     }
 
@@ -70,7 +70,7 @@ public class Bee {
         List<String> favoriteTreats;
 
         Color(String... favoriteTreats) {
-            this.name = I18N2.BEE_COLOR_LOCALIZED_NAME_PATTERN.formatted(toString().toLowerCase());
+            this.name = I18NPattern.BEE_COLOR_LOCALIZED_NAME_PATTERN.formatted(toString().toLowerCase());
             this.favoriteTreats = List.of(favoriteTreats);
         }
     }

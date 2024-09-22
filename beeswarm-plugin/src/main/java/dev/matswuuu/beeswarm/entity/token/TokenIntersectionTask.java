@@ -36,7 +36,7 @@ public class TokenIntersectionTask implements Runnable {
                     .filter(u -> {
                         var p = u.getPlayer();
                         var canCollect = p.getWorld().equals(location.getWorld()) &&
-                                p.getLocation().distanceSquared(location) <= 3;
+                                p.getLocation().distanceSquared(location) <= 4;
                         if (!canCollect) intersected.remove(u.getId());
                         return canCollect;
                     })

@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.screen.blender;
 
-import com.google.gson.JsonObject;
-import dev.matswuuu.beeswarm.I18N;
+import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.element.modal.AmountModal;
 import dev.matswuuu.beeswarm.element.shop.ItemElement;
@@ -52,9 +51,9 @@ public class BlenderSelectionScreen extends GuiScreen {
         getElementById("item-image", Image.class)
                 .setTexture(itemName);
         getElementById("item-name-text", Text.class)
-                .setValue(String.format(I18N.ITEM_INVENTORY_LOCALIZED_NAME_PATTERN, itemName));
+                .setValue(String.format(I18NPattern.ITEM_INVENTORY_LOCALIZED_NAME_PATTERN, itemName));
         getElementById("description-text", Text.class)
-                .setValue(String.format(I18N.ITEM_DESCRIPTION_PATTERN, itemName));
+                .setValue(String.format(I18NPattern.ITEM_DESCRIPTION_PATTERN, itemName));
         getElementById("craft-button").registerEvent(MouseLeftReleaseEvent.class, event -> {
             close();
             ModTransferManager.get().send(ModTransferChannel.BLENDER_CRAFT_START, itemName, amount);

@@ -22,7 +22,7 @@ public class UserEffectEndEvent<T extends EffectContainer> extends UserEffectEve
 
     boolean cancelled;
 
-    public UserEffectEndEvent(User user, Map<Stats, Double> buffs, int multiplier, T effect) {
+    public UserEffectEndEvent(User user, Map<Stats, Float> buffs, int multiplier, T effect) {
         super(user, buffs, multiplier, effect);
     }
 

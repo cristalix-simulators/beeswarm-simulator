@@ -40,7 +40,7 @@ public class TopBarManager implements Manager {
                 .setValue("\uE32B " + Utils.formatNumber(honey));
 
         pollen = data.readDouble();
-        val capacity = data.readDouble();
+        val capacity = data.readFloat();
         topBar.getPollenBar()
                 .setProgress(pollen / capacity)
                 .setText("\uE3C7 " + Utils.formatNumber(pollen) + "/" + Utils.formatNumber(capacity));

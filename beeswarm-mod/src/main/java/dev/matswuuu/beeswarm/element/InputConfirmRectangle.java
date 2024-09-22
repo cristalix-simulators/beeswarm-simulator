@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.element;
 import dev.matswuuu.beeswarm.utils.Utils;
 import lombok.val;
 import ru.cristalix.enginex.element.*;
+import ru.cristalix.enginex.event.element.ButtonActionEvent;
 import ru.cristalix.enginex.event.element.InputTextUpdateEvent;
 import ru.cristalix.enginex.event.input.MouseLeftClickEvent;
 import ru.cristalix.enginex.util.*;
@@ -33,14 +34,14 @@ public class InputConfirmRectangle extends AbstractCarvedRectangle<InputConfirmR
         input.registerEvent(InputTextUpdateEvent.class, event -> {
             val text = event.getText();
             val empty = text.isEmpty();
-            if (text.startsWith("0")) input.setText("1");
+            if (text.startsWith("0")) event.setText("1");
             if (!empty && Integer.parseInt(text) > total)
-                input.setText(String.valueOf(total));
+                event.setText(String.valueOf(total));
 
             confirmButton.setActive(!empty);
         });
 
-        confirmButton.registerEvent(MouseLeftClickEvent.class, event -> {
+        confirmButton.registerEvent(ButtonActionEvent.class, event -> {
             val amount = Integer.parseInt(input.getText());
 //            fireEvent(new InputConfirmEvent(this, amount));
         });

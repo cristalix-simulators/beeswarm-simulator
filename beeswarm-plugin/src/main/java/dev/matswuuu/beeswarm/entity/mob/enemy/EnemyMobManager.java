@@ -39,17 +39,8 @@ import java.util.*;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class EnemyMobManager {
 
-    GamePlayerService gamePlayerService;
     ObjectMapper objectMapper;
     Map<String, Map.Entry<Class<?>, JsonObject>> jsonEnemyMobs;
-
-    public void removeEntity(Player player, AbstractMob<?> mob) {
-        var entityId = mob.getEntity().id;
-        for (var p : Bukkit.getOnlinePlayers()) {
-            if (!p.equals(player))
-                PlayerUtil.sendPacket(p, new PacketPlayOutEntityDestroy(entityId));
-        }
-    }
 
     @SneakyThrows
     @GenericEventHandler
@@ -57,16 +48,6 @@ public class EnemyMobManager {
         var userMobs = event.getGamePlayer().getMobs();
         for (var v : jsonEnemyMobs.values())
             userMobs.add((EnemyMob) objectMapper.readValue(v.getValue().toString(), v.getKey()));
-    }
-
-    // todo: try fix
-    @GenericEventHandler
-    public void onPlayerChangedWorld(PlayerChangedWorldEvent event) {
-        var player = event.getPlayer();
-        for (var user : gamePlayerService.getOnlineGamePlayers(User.class, player.getWorld())) {
-            for (var mob : user.getTargetMobs())
-                PlayerUtil.sendPacket(player, new PacketPlayOutEntityDestroy(mob.getEntity().id));
-        }
     }
 
     @GenericEventHandler
@@ -93,9 +74,11 @@ public class EnemyMobManager {
 
         var rewards = new HashSet<ItemReward>();
         var itemReward = mob.getItemReward();
-        var size = itemReward.size();
-        for (int i = 0; i < size / 3; i++)
-            rewards.add(itemReward.get());
+        if (itemReward != null) {
+            var size = itemReward.size();
+            for (int i = 0; i < size / 3; i++)
+                rewards.add(itemReward.get());
+        }
 
         var items = new HashMap<String, Long>();
         var random = new Random();
@@ -106,23 +89,27 @@ public class EnemyMobManager {
             items.put(i.getItemName(), amount);
         }
 
-        new RewardUserEvent(user, I18N.BEESWARM_MOB_GOT_REWARD)
-                .setHoney(mob.getHoneyReward())
-                .setItems(items)
-                .setBattlePoints(mob.getBattlePoints())
-                .callEvent();
+        var honeyReward = mob.getHoneyReward();
+        var battlePoints = mob.getBattlePoints();
+        if (honeyReward > 0 || !items.isEmpty() || battlePoints > 0)
+            new RewardUserEvent(user, I18N.BEESWARM_MOB_GOT_REWARD)
+                    .setHoney(honeyReward)
+                    .setItems(items)
+                    .setBattlePoints(battlePoints)
+                    .callEvent();
 
         var mobName = mob.getName();
         new UserCompleteTaskEvent(user, QuestRequirement.KILL_MOB, mobName, 1L).callEvent();
         log.debug("{} killed {}", user.getId(), mobName);
 
         mob.getEntity().die();
-        ModTransferManager.get()
-                .send(ModTransferChannel.REMOVE_ENTITY, user, mob.getUuid())
-                .send(ModTransferChannel.MOB_RESPAWN_TEXT_UPDATE, user,
-                        mob.getOriginalName(),
-                        mob.getTimeCreated(),
-                        (int) (mob.getRespawnCooldown() * user.getStats().get(Stats.MOB_RESPAWN_TIME)));
+        ModTransferManager.get().send(ModTransferChannel.REMOVE_ENTITY, user, mob.getUuid());
+        if (user.getMobs().contains(mob)) {
+            ModTransferManager.get().send(ModTransferChannel.MOB_RESPAWN_TEXT_UPDATE, user,
+                    mob.getOriginalName(),
+                    mob.getTimeCreated(),
+                    (int) (mob.getRespawnCooldown() * user.getStats().get(Stats.MOB_RESPAWN_TIME)));
+        }
     }
 
 }

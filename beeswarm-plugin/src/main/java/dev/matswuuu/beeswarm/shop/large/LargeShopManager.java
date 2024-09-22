@@ -93,9 +93,9 @@ public class LargeShopManager implements ShopManager<LargeShop>, Listener {
     @SneakyThrows
     public void onRequestFull(@Sender User user, String shopName, String itemName) {
         var json = itemService.getJson(itemName);
-        Map<Stats, Double> buffs = json.has("buffs") ?
+        Map<Stats, Float> buffs = json.has("buffs") ?
                 GlobalSerializers.fromJson(json.get("buffs"),
-                        new TypeToken<Map<Stats, Double>>(){}.getType()) : Map.of();
+                        new TypeToken<Map<Stats, Float>>(){}.getType()) : Map.of();
         var itemData = shopService.getShop(shopName, LargeShop.class).getItem(itemName);
         var userItems = user.getItems();
         var userLimitedItems = user.getLimitedItemsPurchased();

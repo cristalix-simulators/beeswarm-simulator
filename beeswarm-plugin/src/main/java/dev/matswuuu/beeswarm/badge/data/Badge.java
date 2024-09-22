@@ -19,6 +19,6 @@ public class Badge {
     String requirementValue;
     List<Double> requirementValues;
     Stats buff;
-    List<Double> buffValues;
+    List<Float> buffValues;
 
 }

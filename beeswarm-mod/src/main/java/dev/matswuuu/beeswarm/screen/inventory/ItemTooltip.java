@@ -26,7 +26,6 @@ public class ItemTooltip extends AbstractTooltip {
 
         val hasCharacteristics = !characteristics.isEmpty();
         val characteristicsLayout = new VerticalLayout(8)
-                .setPos(new V3(0, 8))
                 .setEnabled(hasCharacteristics);
         for (var s : characteristics) {
             val text = new Text(s).setScale(1.16);
@@ -35,7 +34,7 @@ public class ItemTooltip extends AbstractTooltip {
 
         val hasDescription = !description.isEmpty();
         val descriptionText = new Text(description).setAutoSkip(290);
-        if (hasCharacteristics) descriptionText.setPos(new V3(0, 20));
+        if (hasCharacteristics) descriptionText.setPos(new V3(0, 8));
 
         val layout = new VerticalLayout(8)
                 .setPos(new V3(14, 58))
@@ -55,8 +54,8 @@ public class ItemTooltip extends AbstractTooltip {
         descriptionText.setAutoSkip(x - 28);
         nameCarved.setSize(new V3(x, 48));
         setSize(new V3(x, 48 + 10 + layout.getSize().getY() +
-                (hasDescription ? 18 : 0) +
-                (hasCharacteristics ? 18 : 0) ));
+                (hasDescription ? 8 : 0) +
+                (hasCharacteristics ? 14 : 0) ));
     }
 
 }

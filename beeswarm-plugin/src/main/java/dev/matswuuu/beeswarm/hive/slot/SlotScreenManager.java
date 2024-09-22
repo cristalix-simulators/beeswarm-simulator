@@ -10,7 +10,6 @@ import dev.matswuuu.sprukkit.library.command.annotations.validation.Sender;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.library.modtransfer.annotations.MessageHandler;
 import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.AdvancedByteBuf;
-import dev.matswuuu.sprukkit.library.util.I18n;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -61,8 +60,9 @@ public class SlotScreenManager {
         var item = user.getItems().get(data.readString());
         if (item == null) return;
 
+        var amount = Math.min(item.getAmount(), data.readLong());
         new PlayerStartNextGuideStageEvent(user.getPlayer(), 1).callEvent();
-        new UserUseSlotItemEvent<>(user, item, -data.readLong(), index, data).callEvent();
+        new UserUseSlotItemEvent<>(user, item, -amount, index, data).callEvent();
     }
 
 }

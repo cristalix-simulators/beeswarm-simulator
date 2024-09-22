@@ -1,26 +1,25 @@
 package dev.matswuuu.beeswarm.hive.bee.ability.boost;
 
 import dev.matswuuu.beeswarm.hive.bee.ability.AbstractBoostAbility;
-import dev.matswuuu.beeswarm.user.data.Stats;
-import dev.matswuuu.sprukkit.library.util.I18n;
+import lombok.experimental.SuperBuilder;
+import lombok.extern.jackson.Jacksonized;
 
-import java.util.Map;
-
+@Jacksonized
+@SuperBuilder
 public class BoostAbility extends AbstractBoostAbility {
 
-    public BoostAbility(String name, String localizedName, String description,
-                        AbilityType type, double duration, int maxAmount, Map<Stats, Double> buffs) {
-        super(name,
-                localizedName,
-                I18n.of(
-                        description,
-                        maxAmount,
-                        (int) (buffs.values().toArray(Number[]::new)[0].doubleValue() * 100) + "%",
-                        duration),
-                type,
-                duration,
-                maxAmount,
-                buffs);
+    public static abstract class BoostAbilityBuilder<C extends BoostAbility, B extends BoostAbilityBuilder<C, B>>
+            extends AbstractBoostAbility.AbstractBoostAbilityBuilder<C, B> {
+
+//        public B name(String name) {
+//            super.name(name);
+//
+//            var description = I18n.of(I18NPattern.BEE_ABILITY_DESCRIPTION_PATTERN.formatted(name),
+//                    getMaxAmount(), get);
+//            super.description(description)
+//            return self();
+//        }
+
     }
 
 }

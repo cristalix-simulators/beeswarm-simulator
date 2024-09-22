@@ -1,13 +1,10 @@
 package dev.matswuuu.beeswarm.element;
 
-import dev.xdark.clientapi.event.render.ItemTooltipRender;
-import dev.xdark.clientapi.event.render.TooltipRender;
 import dev.xdark.clientapi.opengl.GlStateManager;
 import lombok.*;
 import lombok.experimental.Accessors;
 import lombok.experimental.FieldDefaults;
 import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.element.AbstractElement;
 import ru.cristalix.enginex.element.CarvedRectangle;
 import ru.cristalix.enginex.event.tick.PostRenderEvent;
 import ru.cristalix.enginex.event.tick.PreRenderEvent;

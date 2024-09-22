@@ -22,7 +22,7 @@ public class Booster extends Structure implements FieldEffect {
 
     String localizedName = I18N.BEESWARM_STRUCTURE_BOOSTER_LOCALIZED_NAME;
     double duration = Duration.ofMinutes(15).toSeconds();
-    Map<Stats, Double> buffs = Map.of(Stats.POLLEN, 1D);
+    Map<Stats, Float> buffs = Map.of(Stats.POLLEN, 1F);
     Field.FieldColor color;
     String effectId;
 

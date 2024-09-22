@@ -32,7 +32,6 @@ public class AreaMobManager {
         var entity = mob.createEntity(event.getLocation());
 
         entity.setTarget(player);
-        enemyMobManager.removeEntity(player, mob);
         user.getTargetMobs().add(mob);
         ModTransferManager.get().send(ModTransferChannel.MOB_AREA_CREATE, user, mob);
     }

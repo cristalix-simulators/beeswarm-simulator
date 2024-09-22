@@ -4,9 +4,13 @@ import dev.matswuuu.beeswarm.hive.bee.ability.AbstractAbility;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.SuperBuilder;
+import lombok.extern.jackson.Jacksonized;
 
 import java.util.Map;
 
+@Jacksonized
+@SuperBuilder
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class FestiveGift extends AbstractAbility {
@@ -14,11 +18,14 @@ public class FestiveGift extends AbstractAbility {
     int players;
     Map<String, Integer> items;
 
-    public FestiveGift(String name, String localizedName, String description,
-                       int players, Map<String, Integer> items) {
-        super(name, localizedName, description, AbilityType.POLLEN, 0);
-        this.players = players;
-        this.items = items;
+    public static abstract class FestiveGiftBuilder<C extends FestiveGift, B extends FestiveGiftBuilder<C, B>>
+            extends AbstractAbility.AbstractAbilityBuilder<C, B> {
+
+        public FestiveGiftBuilder() {
+            type(AbilityType.POLLEN);
+            duration(0);
+        }
+
     }
 
 }

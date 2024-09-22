@@ -5,6 +5,7 @@ import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.beeswarm.utils.RandomUtil;
 import dev.matswuuu.beeswarm.utils.probability.ProbabilityMap;
 import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
+import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
 import dev.matswuuu.sprukkit.library.util.boundingbox.CylinderBB;
 import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
@@ -24,6 +25,7 @@ import java.util.*;
 public class FieldService {
 
     GameWorldService gameWorldService;
+    GamePlayerService gamePlayerService;
     Map<String, Field> fields;
 
     @PostConstruct
@@ -120,6 +122,12 @@ public class FieldService {
         if (field == null)
             MessageUtil.sendMessage(user, "beeswarm.field.notification");
         return field;
+    }
+
+    public List<User> getUsersOnField(Field field) {
+        return gamePlayerService.getOnlineGamePlayers(User.class).stream()
+                .filter(user -> field.equals(getField(user)))
+                .toList();
     }
 
 }

@@ -39,7 +39,7 @@ public class SpikeSpawnerTask implements Runnable {
 
             for (int i = 0; i < spikeAmount; i++) {
                 var location = field.getRandomFlowerBlock().getLocation();
-                var spike = new Spike(location);
+                var spike = Spike.builder().location(location).build();
                 new TokenSpawnEvent<>(spike).callEvent();
 
                 args.add(spike.getEntityId());

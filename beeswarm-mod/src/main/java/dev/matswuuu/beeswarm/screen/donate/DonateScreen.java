@@ -10,6 +10,7 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.element.*;
+import ru.cristalix.enginex.event.element.ButtonActionEvent;
 import ru.cristalix.enginex.event.input.MouseLeftReleaseEvent;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Palette;
@@ -29,16 +30,16 @@ public class DonateScreen extends BindGuiScreen {
 
         val donateShopText = new Text("beeswarm.donate.screen.name")
                 .setScale(1.16)
-                .setPos(new V3(12, 12))
+                .setPos(new V3(0, -32))
                 .setOriginAndAlign(Relative.TOP_LEFT);
         balanceText = new Text()
                 .setScale(1.16)
-                .setPos(new V3(-12, 12))
+                .setPos(new V3(0, -32))
                 .setOriginAndAlign(Relative.TOP_RIGHT);
 
         scroll = new VerticalScrollView<VerticalLayout>()
                 .setSize(new V3(760, 754))
-                .setPos(new V3(0, 38))
+                .setPos(new V3(0, 14))
                 .setOriginAndAlign(Relative.TOP);
         scroll.getLayout()
                 .setSpacing(22);
@@ -62,7 +63,7 @@ public class DonateScreen extends BindGuiScreen {
         scroll.addChild(group);
 
         for (val element : group.getElements()) {
-            element.getBuyButton().registerEvent(MouseLeftReleaseEvent.class, event ->
+            element.getBuyButton().registerEvent(ButtonActionEvent.class, event ->
                     confirmationModal.open("beeswarm.donate.confirmation", () -> {
                         close();
                         ModTransferManager.get().send(ModTransferChannel.DONATE_BUY,

@@ -5,6 +5,7 @@ import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import ru.cristalix.enginex.element.*;
+import ru.cristalix.enginex.event.element.ButtonActionEvent;
 import ru.cristalix.enginex.event.input.MouseLeftReleaseEvent;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Palette;
@@ -40,7 +41,7 @@ public class LargeDonateElement extends AbstractDonateElement {
 
             val button = new Button("x" + Utils.formatNumber(amount))
                     .setSize(new V3(62, 34));
-            button.registerEvent(MouseLeftReleaseEvent.class, event -> {
+            button.registerEvent(ButtonActionEvent.class, event -> {
                 this.amount = amount;
                 this.price = price;
                 buyButton.setText(price + " \uE03B");

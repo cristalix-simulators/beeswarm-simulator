@@ -13,6 +13,6 @@ public interface PassiveAbility {
 
     ItemStack getTexture();
 
-    Map<Stats, Double> getBuffs();
+    Map<Stats, Float> getBuffs();
 
 }

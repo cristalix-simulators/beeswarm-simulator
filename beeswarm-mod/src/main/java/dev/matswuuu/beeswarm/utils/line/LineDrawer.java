@@ -2,9 +2,7 @@ package dev.matswuuu.beeswarm.utils.line;
 
 import dev.xdark.clientapi.event.render.RenderPass;
 import dev.xdark.clientapi.opengl.GlStateManager;
-import dev.xdark.clientapi.render.BufferBuilder;
 import dev.xdark.clientapi.render.DefaultVertexFormats;
-import dev.xdark.clientapi.render.Tessellator;
 import lombok.experimental.UtilityClass;
 import lombok.val;
 import ru.cristalix.enginex.Enginex;

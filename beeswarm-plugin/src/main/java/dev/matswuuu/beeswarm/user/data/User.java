@@ -2,7 +2,6 @@ package dev.matswuuu.beeswarm.user.data;
 
 import dev.matswuuu.beeswarm.badge.data.BadgeData;
 import dev.matswuuu.beeswarm.effect.EffectMap;
-import dev.matswuuu.beeswarm.hive.bee.Bee;
 import dev.matswuuu.beeswarm.hive.bee.BeeList;
 import dev.matswuuu.beeswarm.invoice.subscription.Subscription;
 import dev.matswuuu.beeswarm.item.AbstractItem;
@@ -45,7 +44,7 @@ public class User implements GamePlayer {
     EffectMap effects = new EffectMap();
 
     @Transient
-    Map<Stats, Double> stats = new EnumMap<>(Stats.class);
+    Map<Stats, Float> stats = new EnumMap<>(Stats.class);
     @Transient
     List<EnemyMob> targetMobs = new ArrayList<>();
 

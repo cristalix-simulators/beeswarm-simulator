@@ -6,4 +6,10 @@ import lombok.experimental.SuperBuilder;
 @SuperBuilder
 public class EventMob extends EnemyMob {
 
+    @Override
+    public void remove() {
+        super.remove();
+        originalEntity.setInvisible(false);
+    }
+
 }

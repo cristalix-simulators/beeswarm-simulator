@@ -3,21 +3,24 @@ plugins {
     id("org.hidetake.ssh") version "2.11.2"
 }
 
+apply {
+    from("${project.rootDir}\\configsSsh.gradle")
+}
+
 allprojects {
     group = "dev.matswuuu.beeswarm"
     version = "0.0.1"
-}
-
-subprojects {
     project.ext {
         set("dev-path", "/home/matswuuu/beeswarm/dev")
         set("test-path", "/home/matswuuu/beeswarm/test")
     }
+}
 
+subprojects {
     apply {
         plugin("java")
         plugin("org.hidetake.ssh")
-        from("${project.rootDir}\\ssh.gradle")
+        from("${project.rootDir}\\subProjectsSsh.gradle")
     }
 
     repositories {

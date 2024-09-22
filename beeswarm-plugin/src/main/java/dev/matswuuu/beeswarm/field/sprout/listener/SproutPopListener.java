@@ -7,6 +7,7 @@ import dev.matswuuu.beeswarm.event.user.RewardUserEvent;
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.utils.UserUtil;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
+import org.apache.commons.lang3.RandomUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.event.EventPriority;
@@ -14,7 +15,6 @@ import org.springframework.stereotype.Component;
 import ru.cristalix.wada.Wada;
 
 import java.util.HashMap;
-import java.util.Random;
 
 @Component
 public class SproutPopListener {
@@ -37,7 +37,6 @@ public class SproutPopListener {
 
         var required = sprout.getRequired();
         var summoner = sprout.getSummoner();
-        var random = new Random();
 
         for (var e : sprout.getCollected().entrySet()) {
             var uuid = e.getKey();
@@ -46,16 +45,16 @@ public class SproutPopListener {
 
             var pollen = e.getValue();
             var rewardPercent = pollen / (double) required;
-            if (summoner == uuid) rewardPercent += 0.1;
+            if (uuid.equals(summoner)) rewardPercent += 0.1;
 
             var receivedRewards = new HashMap<String, Long>();
             for (var reward : rewards) {
                 var min = reward.min();
                 var max = reward.max();
-                var amount = min >= max ? max : random.nextLong(min, max);
+                var amount = min >= max ? max : RandomUtils.nextLong(min, max);
                 amount = (int) (amount * rewardPercent) + 1;
 
-                if (amount >= 1) receivedRewards.put(reward.itemName(), amount);
+                receivedRewards.put(reward.itemName(), amount);
             }
 
             new RewardUserEvent(UserUtil.getUser(player), I18N.BEESWARM_SPROUT_GOT_REWARD)

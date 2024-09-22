@@ -7,17 +7,8 @@ mob:
         - "cactus"
         - "rose"
         - "mountain"
-      amounts:
-        - 1
-        - 2
-        - 3
-        - 4
-        - 5
-        - 6
-        - 7
-        - 8
-        - 9
-        - 10
+      rewardMin: 1
+      rewardMax: 10
       giftedBonus: 5
       basicHealth: 2000
-      spikeAmount: 25
+      spikeAmount: 70

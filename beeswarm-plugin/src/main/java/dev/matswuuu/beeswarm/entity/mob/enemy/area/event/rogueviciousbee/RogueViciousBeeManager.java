@@ -1,11 +1,14 @@
 package dev.matswuuu.beeswarm.entity.mob.enemy.area.event.rogueviciousbee;
 
+import dev.matswuuu.beeswarm.I18N;
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.entity.mob.enemy.area.event.rogueviciousbee.spike.SmallSpike;
 import dev.matswuuu.beeswarm.entity.mob.enemy.area.event.rogueviciousbee.spike.Spike;
 import dev.matswuuu.beeswarm.event.DayTimeChangeEvent;
 import dev.matswuuu.beeswarm.event.mob.EventMobDieEvent;
 import dev.matswuuu.beeswarm.event.mob.EventMobSpawnEvent;
 import dev.matswuuu.beeswarm.event.token.TokenSpawnEvent;
+import dev.matswuuu.beeswarm.event.user.RewardUserEvent;
 import dev.matswuuu.beeswarm.event.user.mob.enemy.event.EventMobDefeatedEvent;
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.field.FieldService;
@@ -16,6 +19,7 @@ import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.utils.RandomUtil;
 import dev.matswuuu.beeswarm.utils.UserUtil;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
+import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.library.scheduler.SchedulerService;
 import dev.matswuuu.sprukkit.library.util.I18n;
 import dev.matswuuu.sprukkit.library.util.PlayerUtil;
@@ -24,13 +28,14 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import net.minecraft.server.v1_12_R1.EntityDamageSource;
+import org.apache.commons.lang3.RandomUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.scheduler.BukkitTask;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 
-import java.util.TreeMap;
+import java.util.Map;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -38,7 +43,6 @@ import java.util.TreeMap;
 public class RogueViciousBeeManager {
 
     SchedulerService schedulerService;
-    UserRepository userRepository;
     FieldService fieldService;
     TokenService tokenService;
     EventMobManager eventMobManager;
@@ -69,8 +73,13 @@ public class RogueViciousBeeManager {
         var location = field.getRandomFlowerBlock().getLocation();
 
         tokenService.removeToken(spike);
-        spike = new SmallSpike(field, location.clone().add(0, 2, 0));
+        spike = SmallSpike.builder()
+                .field(field)
+                .location(location.clone().add(0, 1.8, 0))
+                .build();
         new TokenSpawnEvent<>(spike).callEvent();
+
+        Bukkit.broadcastMessage("rogue vicious bee. field: " + field.getName() + " location: " + location);
     }
 
     @GenericEventHandler
@@ -86,10 +95,12 @@ public class RogueViciousBeeManager {
     @GenericEventHandler
     public void onUserCollectSmallSpike(UserCollectTokenEvent<SmallSpike> event) {
         var field = event.getToken().getField();
-        var maxHealth = eventMobManager.countMobHealth(field,
-                configuration.getBasicHealth());
+        var maxHealth = eventMobManager.countMobHealth(field, configuration.getBasicHealth());
+        var player = event.getPlayer();
+
         mob = RogueViciousBee.builder()
                 .name("rogueviciousbee")
+                .localizedName(I18N.BEESWARM_MOB_ENEMY_ROGUE_VICIOUS_BEE_LOCALIZED_NAME)
                 .level(field.getBeesRequired() / 3 + 1)
                 .width(0.6F)
                 .height(2.3F)
@@ -97,11 +108,18 @@ public class RogueViciousBeeManager {
                 .maxHealth(maxHealth)
                 .field(field)
                 .spawnArea(field.getBoundingBox())
+                .found(player.getUniqueId())
                 .build();
-        var spawnLocation = field.getBoundingBox().getMid().add(0.5, 3, 0.5);
+
+        var spawnLocation = field.getBoundingBox().getMid().clone().add(0.5, 3, 0.5);
         var spawnMessage = I18n.of("beeswarm.rogueviciousbee.found",
-                event.getPlayer().getName(), field.getLocalizedName());
+                player.getName(), field.getLocalizedName());
         new EventMobSpawnEvent<>(mob, spawnLocation, spawnMessage).callEvent();
+
+        for (var user : fieldService.getUsersOnField(field)) {
+            user.getTargetMobs().add(mob);
+            ModTransferManager.get().send(ModTransferChannel.TARGET_MOB_ADD, user, mob.getUuid());
+        }
 
         var runnable = new SpikeSpawnerTask(configuration.getSpikeAmount(), field);
         if (spikeSpawnerTask != null) spikeSpawnerTask.cancel();
@@ -115,24 +133,26 @@ public class RogueViciousBeeManager {
         clear();
 
         var maxHealth = mob.getMaxHealth();
-        var amounts = configuration.getAmounts();
+        var found = mob.getFound();
+        var rewardMin = configuration.getRewardMin();
+        var rewardMax = configuration.getRewardMax();
         var giftedBonus = configuration.getGiftedBonus();
-        var percent = 100 / amounts.size();
 
         for (var e : mob.getAttackers().entrySet()) {
             var player = Bukkit.getPlayer(e.getKey());
-            if (!player.isOnline()) continue;
+            if (player == null || !player.isOnline()) continue;
 
-            var map = new TreeMap<Integer, Integer>();
-            for (var i = 0; i < amounts.size(); i++)
-                map.put(percent * (i + 1), amounts.get(i));
+            var damage = e.getValue();
+            var rewardPercent = (double) damage / maxHealth;
+            if (player.getUniqueId().equals(found)) rewardPercent += 0.1;
 
-            var entry = map.floorEntry(e.getValue() / maxHealth);
+            var amount = rewardMin >= rewardMax ?
+                    rewardMax : RandomUtils.nextLong(rewardMin, rewardMax);
+            amount = (int) (amount * rewardPercent) + 1;
 
-            if (entry != null) {
-                userRepository.changeItemAmount(UserUtil.getUser(player), ItemName.STINGER,
-                        entry.getValue() + (mob.isGifted() ? giftedBonus : 0));
-            }
+            new RewardUserEvent(UserUtil.getUser(player), I18N.BEESWARM_ROGUEVICIOUSBEE_REWARD)
+                    .setItems(Map.of(ItemName.STINGER, amount + (mob.isGifted() ? giftedBonus : 0L)))
+                    .callEvent();
         }
     }
 

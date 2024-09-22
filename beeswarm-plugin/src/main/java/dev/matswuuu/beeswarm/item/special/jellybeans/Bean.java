@@ -14,11 +14,11 @@ import java.util.Map;
 public class Bean {
 
     String name;
-    Map<Stats, Double> buffs;
+    Map<Stats, Float> buffs;
 
     @JsonCreator
     public Bean(@JsonProperty("name") String name,
-                @JsonProperty("buffs") Map<Stats, Double> buffs) {
+                @JsonProperty("buffs") Map<Stats, Float> buffs) {
         this.name = name;
         this.buffs = buffs;
     }

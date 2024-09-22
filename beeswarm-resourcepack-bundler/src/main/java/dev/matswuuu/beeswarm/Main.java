@@ -166,6 +166,9 @@ public class Main {
             properties.setProperty("texture", name);
             properties.setProperty("nbt.beeswarm", name);
 
+            var mcMeta = new File(file.getParent(), name + ".png.mcmeta");
+            if (mcMeta.exists()) FileUtils.copyFile(mcMeta, new File(outPath, mcMeta.getName()));
+
             writeProperties(outPath, name, properties);
         }
 

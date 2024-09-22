@@ -21,6 +21,7 @@ import dev.matswuuu.sprukkit.library.util.I18n;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -38,14 +39,14 @@ public class AmuletManager {
             .expireAfterWrite(5, TimeUnit.MINUTES)
             .build();
 
-    private Map<Stats, Double> deserializeBuffs(JsonElement json, int amount) {
+    private Map<Stats, Float> deserializeBuffs(JsonElement json, int amount) {
         var jsonObject = json.getAsJsonObject();
         var originalList =  new ArrayList<>(jsonObject.entrySet().stream().toList());
         Collections.shuffle(originalList);
 
         amount = amount == 0 ? originalList.size() / 2 : amount;
         var random = new Random();
-        var map = new EnumMap<Stats, Double>(Stats.class);
+        var map = new EnumMap<Stats, Float>(Stats.class);
 
         int i = 0;
         while (i < amount) {
@@ -55,8 +56,8 @@ public class AmuletManager {
             var min = obj.get("min").getAsDouble();
             var max = obj.get("max").getAsDouble();
 
-            var value = min >= max ? max : Math.round(random.nextDouble(min, max) * 100.0) / 100.0;
-            map.put(stats, value);
+            var value = min >= max ? max : Math.round(random.nextDouble(min, max) * 100F) / 100F;
+            map.put(stats, (float) value);
 
             i++;
         }
@@ -69,7 +70,7 @@ public class AmuletManager {
         var name = jsonObject.get("name").getAsString();
         var amuletType = jsonObject.get("type").getAsString();
 
-        var buffs = new EnumMap<Stats, Double>(Stats.class);
+        var buffs = new EnumMap<Stats, Float>(Stats.class);
         if (jsonObject.has("guaranteedBuffs")) {
             buffs.putAll(deserializeBuffs(jsonObject.get("guaranteedBuffs"), 0));
             buffs.putAll(deserializeBuffs(jsonObject.get("possibleBuffs"), 0));
@@ -98,7 +99,8 @@ public class AmuletManager {
             I18n.sendTranslatableMessage(user, I18N.BEESWARM_AMULET_EQUIP_AMULET, amulet.getLocalizedName());
             new UserEquipPassiveAbilityEvent<>(user, amulet).callEvent();
         } else {
-            newAmuletsCache.put(user.getId(), amulet);
+            var uuid = user.getId();
+            newAmuletsCache.put(uuid, amulet);
             ModTransferManager.get().send(ModTransferChannel.AMULET_CONFIRMATION_SCREEN_OPEN, user,
                     previousAmulet.getName(),
                     ItemUtil.getCharacteristics(previousAmulet.getBuffs(), true),

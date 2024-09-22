@@ -42,7 +42,13 @@ public class JellyBeansManager {
         var beans = item.getBeans();
 
         for (int i = 0; i < amount; i++) {
-            var beanEffect = new BeanEffect(RandomUtil.getRandomElement(beans), user.getId());
+            var bean = RandomUtil.getRandomElement(beans);
+            var beanEffect = BeanEffect.builder()
+                    .name(bean.getName())
+                    .buffs(bean.getBuffs())
+                    .ownerUuid(user.getId())
+                    .build();
+
             var loc = field.getRandomFlowerBlock().getBlock().getLocation();
             beanEffect.createEntity(loc);
             beanEffect.spawnEntity(loc);
@@ -60,7 +66,12 @@ public class JellyBeansManager {
         var ownerPlayer = Bukkit.getPlayer(ownerUuid);
         if (ownerPlayer.isOnline() && !ownerPlayer.equals(player)) {
             var ownerUser = UserUtil.getUser(ownerUuid);
-            new UserEffectStartEvent<>(ownerUser, new BeanEffect(bonusBean, null)).callEvent();
+
+            var beanEffect = BeanEffect.builder()
+                    .name(bonusBean.getName())
+                    .buffs(bonusBean.getBuffs())
+                    .build();
+            new UserEffectStartEvent<>(ownerUser, beanEffect).callEvent();
         }
 
         new UserEffectStartEvent<>(user, token).callEvent();

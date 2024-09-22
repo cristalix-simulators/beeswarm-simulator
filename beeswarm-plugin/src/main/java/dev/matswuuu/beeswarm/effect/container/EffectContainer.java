@@ -19,7 +19,7 @@ public class EffectContainer {
     String localizedName;
     String texture;
     @Builder.Default
-    Map<Stats, Double> buffs = Map.of();
+    Map<Stats, Float> buffs = Map.of();
     double duration;
     @Transient
     boolean shouldBeSaved;
@@ -33,7 +33,7 @@ public class EffectContainer {
     public EffectContainer(String effectId,
                            String texture,
                            String localizedName,
-                           Map<Stats, Double> buffs,
+                           Map<Stats, Float> buffs,
                            double duration,
                            long start,
                            long end) {

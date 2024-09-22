@@ -1,5 +1,11 @@
 beeswarm:
   item:
+    king-beetle-amulet:
+      localized-name: "Королевский амулет"
+      inventory-localized-name: "§lКОРОЛЕВСКИЙ АМУЛЕТ"
+    moon-amulet:
+      localized-name: "Лунный амулет"
+      inventory-localized-name: "§lЛУННЫЙ АМУЛЕТ"
     bronze-ant-amulet:
       localized-name: "Муравьиный бронзовый амулет"
       inventory-localized-name: "§lМУРАВЬИНЫЙ БРОНЗОВЫЙ АМУЛЕТ"
@@ -15,9 +21,6 @@ beeswarm:
     emerald-ant-amulet:
       localized-name: "Муравьиный изумрудный амулет"
       inventory-localized-name: "§lМУРАВЬИНЫЙ ИЗУМРУДНЫЙ АМУЛЕТ"
-    moon-amulet:
-      localized-name: "Лунный амулет"
-      inventory-localized-name: "§lЛУННЫЙ АМУЛЕТ"
     bronze-star-amulet:
       localized-name: "Бронзовый зведный амулет"
       inventory-localized-name: "§lБРОНЗОВЫЙ ЗВЕДНЫЙ АМУЛЕТ"
@@ -33,6 +36,22 @@ beeswarm:
     emerald-star-amulet:
       localized-name: "Изумрудный зведный амулет"
       inventory-localized-name: "§lИЗУМРУДНЫЙ ЗВЕДНЫЙ АМУЛЕТ"
+    bronze-shell-amulet:
+      localized-name: "Бронзовый ракушковый амулет"
+      inventory-localized-name: "§lИЗУМРУДНЫЙ РАКУШКОВЫЙ АМУЛЕТ"
+    silver-shell-amulet:
+      localized-name: "Серебряный ракушковый амулет"
+      inventory-localized-name: "§lИЗУМРУДНЫЙ РАКУШКОВЫЙ АМУЛЕТ"
+    gold-shell-amulet:
+      localized-name: "Золотой ракушковый амулет"
+      inventory-localized-name: "§lИЗУМРУДНЫЙ РАКУШКОВЫЙ АМУЛЕТ"
+    diamond-shell-amulet:
+      localized-name: "Алмазный ракушковый амулет"
+      inventory-localized-name: "§lИЗУМРУДНЫЙ РАКУШКОВЫЙ АМУЛЕТ"
+    emerald-shell-amulet:
+      localized-name: "Изумрудный ракушковый амулет"
+      inventory-localized-name: "§lИЗУМРУДНЫЙ РАКУШКОВЫЙ АМУЛЕТ"
+
     basic-egg:
       localized-name: "Базовое яйцо"
       inventory-localized-name: "§lБАЗОВОЕ ЯЙЦО"

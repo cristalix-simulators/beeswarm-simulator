@@ -4,21 +4,17 @@ import dev.matswuuu.beeswarm.entity.WorldEntity;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.SuperBuilder;
 import org.bukkit.Location;
 import org.bukkit.craftbukkit.v1_12_R1.CraftWorld;
 import org.bukkit.event.entity.CreatureSpawnEvent;
 
-import java.util.concurrent.TimeUnit;
-
+@SuperBuilder
 @Getter
 @FieldDefaults(level = AccessLevel.PROTECTED)
 public abstract class PublicToken<T extends EntityPublicToken> extends AbstractToken implements WorldEntity<T>, Public {
 
     T entity;
-
-    public PublicToken(String name, long expireAfter, TimeUnit unit) {
-        super(name, expireAfter, unit);
-    }
 
     @SuppressWarnings("unchecked")
     @Override

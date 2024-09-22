@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.screen.blender;
 
-import com.google.gson.JsonObject;
 import dev.matswuuu.beeswarm.I18N;
+import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.item.ItemManager;
 import dev.matswuuu.beeswarm.utils.ElementUtil;
@@ -15,6 +15,7 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.element.*;
+import ru.cristalix.enginex.event.element.ButtonActionEvent;
 import ru.cristalix.enginex.event.input.MouseLeftReleaseEvent;
 import ru.cristalix.enginex.event.tick.PostTickEvent;
 import ru.cristalix.enginex.json.JsonContext;
@@ -40,9 +41,9 @@ public class BlenderCraftScreen extends GuiScreen {
         getElementById("item-image", Image.class)
                 .setTexture(itemName);
         getElementById("item-name-text", Text.class)
-                .setValue(String.format(I18N.ITEM_INVENTORY_LOCALIZED_NAME_PATTERN, itemName));
+                .setValue(String.format(I18NPattern.ITEM_INVENTORY_LOCALIZED_NAME_PATTERN, itemName));
         getElementById("description-text", Text.class)
-                .setValue(String.format(I18N.ITEM_DESCRIPTION_PATTERN, itemName));
+                .setValue(String.format(I18NPattern.ITEM_DESCRIPTION_PATTERN, itemName));
 
         val current = System.currentTimeMillis();
         val timeCompleted = current - timeStarted;
@@ -83,14 +84,14 @@ public class BlenderCraftScreen extends GuiScreen {
 
         val endButton = getElementById("end-button", Button.class);
         val endButtonX = ElementUtil.updateButtonSize(endButton).getX();
-        endButton.registerEvent(MouseLeftReleaseEvent.class, event -> {
+        endButton.registerEvent(ButtonActionEvent.class, event -> {
             close();
             timeStarted = 0;
             ModTransferManager.get().send(ModTransferChannel.BLENDER_END);
         });
         val speedButton = getElementById("speed-button", Button.class);
         val speedButtonX = ElementUtil.updateButtonSize(speedButton).getX();
-        speedButton.registerEvent(MouseLeftReleaseEvent.class, event -> {
+        speedButton.registerEvent(ButtonActionEvent.class, event -> {
             close();
             timeStarted = 0;
             ModTransferManager.get().send(ModTransferChannel.BLENDER_SPEED);

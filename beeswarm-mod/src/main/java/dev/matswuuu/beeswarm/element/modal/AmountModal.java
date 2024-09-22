@@ -5,6 +5,7 @@ import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import ru.cristalix.enginex.element.*;
+import ru.cristalix.enginex.event.element.ButtonActionEvent;
 import ru.cristalix.enginex.event.element.InputTextUpdateEvent;
 import ru.cristalix.enginex.event.input.MouseLeftReleaseEvent;
 import ru.cristalix.enginex.util.ButtonColor;
@@ -30,12 +31,12 @@ public class AmountModal extends GuiModal {
                 .setOriginAndAlign(Relative.TOP);
         input.registerEvent(InputTextUpdateEvent.class, event -> {
             val text = event.getText();
-            if (text.startsWith("0")) input.setText("1");
+            if (text.startsWith("0")) event.setText("1");
             try {
                 if (!text.isEmpty() && Long.parseLong(text) > total)
-                    input.setText(total == 0 ? "" : String.valueOf(total));
+                    event.setText(total == 0 ? "" : String.valueOf(total));
             } catch (NumberFormatException e) {
-                input.setText(String.valueOf(Long.MAX_VALUE));
+                event.setText(String.valueOf(Long.MAX_VALUE));
             }
         });
 
@@ -43,7 +44,7 @@ public class AmountModal extends GuiModal {
                 .setSize(new V3(200, 34))
                 .setPos(new V3(0, -14))
                 .setOriginAndAlign(Relative.BOTTOM);
-        confirmButton.registerEvent(MouseLeftReleaseEvent.class, event -> {
+        confirmButton.registerEvent(ButtonActionEvent.class, event -> {
             if (input.getText().isEmpty()) return;
             onAccept.accept(Long.parseLong(input.getText()));
             close();

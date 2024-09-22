@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.hive.bee;
 
-import dev.matswuuu.beeswarm.I18N2;
+import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.hive.bee.ability.AbilityService;
 import dev.matswuuu.beeswarm.hive.slot.SlotManager;
@@ -39,8 +39,8 @@ public class BeeService {
             userBees.add(bee);
         } else {
             var oldBee = userBees.get(index);
-            if (oldBee != null && oldBee.getBeeType().isDonate()) {
-                var eggName = I18N2.CERTAIN_EGG_NAME_PATTERN.formatted(oldBee.getBeeType().getName());
+            if (oldBee != null && oldBee.getBeeType().getRarity() == Bee.Rarity.EVENT) {
+                var eggName = I18NPattern.CERTAIN_EGG_NAME_PATTERN.formatted(oldBee.getBeeType().getName());
                 userRepository.changeItemAmount(user, eggName, 1);
             }
 

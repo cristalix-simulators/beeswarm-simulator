@@ -4,7 +4,5 @@ hive:
       gumdrop-barrage:
         class: dev.matswuuu.beeswarm.hive.bee.ability.goo.GumdropBarrage
         name: "gumdrop-barrage"
-        localizedName: beeswarm.bee.ability.gumdropbarrage.localizedname
-        description: beeswarm.bee.ability.gumdropbarrage.description
         radius: 13
         amount: 13

@@ -14,19 +14,19 @@ import java.util.Map;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class FieldEffectContainer extends StackableEffectContainer {
 
-    Map<Stats, Double> fieldBuffs;
+    Map<Stats, Float> fieldBuffs;
     String field;
 
     @PersistenceCreator
     public FieldEffectContainer(String effectId,
                                 String texture, // do not remove "texture" for correct deserialization
                                 String localizedName,
-                                Map<Stats, Double> buffs,
+                                Map<Stats, Float> buffs,
                                 double duration,
                                 long start,
                                 long end,
                                 int maxAmount,
-                                Map<Stats, Double> fieldBuffs,
+                                Map<Stats, Float> fieldBuffs,
                                 String field) {
         super(effectId, field + "_field", localizedName, buffs, duration, start, end, maxAmount);
         this.fieldBuffs = fieldBuffs;

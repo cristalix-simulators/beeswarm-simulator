@@ -8,6 +8,7 @@ import lombok.experimental.NonFinal;
 import lombok.val;
 import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.element.*;
+import ru.cristalix.enginex.util.LayoutPriority;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
@@ -18,7 +19,7 @@ import ru.cristalix.i18n.I18n;
 public class WorldScreen extends BindGuiScreen {
 
     Text totalLocationsText;
-    VerticalScrollView<GridLayout> scroll;
+    GridLayout layout;
     Container backgroundElement;
 
     @NonFinal
@@ -39,24 +40,14 @@ public class WorldScreen extends BindGuiScreen {
                 .setScale(1.16)
                 .setOriginAndAlign(Relative.TOP_RIGHT);
 
-        scroll = new VerticalScrollView<>(GridLayout.class)
-                .setDisableBarOnInactive(true)
-                .setSize(new V3(876, 726))
+        layout = new GridLayout(LayoutPriority.HORIZONTAL, -1, 3, 24)
                 .setPos(new V3(0, 78))
                 .setOriginAndAlign(Relative.TOP);
-        scroll.getLayout()
-                .setColumns(3)
-                .setSpacing(20);
-        scroll.getHandle()
-                .setColor(Palette.GREY.alpha(0.62));
-        scroll.getBar()
-                .setColor(Palette.GREY_DARK.alpha(0.62))
-                .setPos(new V3(22, 1));
 
         backgroundElement = new Container()
                 .setSize(new V3(876, 804))
                 .setOriginAndAlign(Relative.CENTER)
-                .addChild(locationText, descriptionText, totalLocationsText, scroll);
+                .addChild(locationText, descriptionText, totalLocationsText, layout);
 
         addChild(backgroundElement);
     }
@@ -66,14 +57,13 @@ public class WorldScreen extends BindGuiScreen {
     }
 
     public void addWorld(boolean unlocked, String name, String localizedName, String description) {
-        scroll.addChild(new WorldElement(unlocked, name, localizedName, description));
+        layout.addChild(new WorldElement(unlocked, name, localizedName, description));
     }
 
     @Override
     public void open() {
         if (Animation.hasAnimation(backgroundElement, "open-close")) return;
-
-        scroll.clearChilds();
+        layout.clearChilds();
 
         super.open();
         if (!Animation.hasAnimation(backgroundElement, "open-close")) {

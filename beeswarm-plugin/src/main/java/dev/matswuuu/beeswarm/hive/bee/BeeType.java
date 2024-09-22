@@ -15,21 +15,19 @@ public class BeeType {
 
     String name;
     String localizedName;
-    boolean donate;
     Bee.Color color;
     Bee.Rarity rarity;
     int gatherAmount;
     int productionAmount;
     int damage;
-    Map<Stats, Double> giftedBonus;
+    Map<Stats, Float> giftedBonus;
     List<String> abilities;
 
-    public BeeType(String name, String localizedName, boolean donate, Bee.Color color, Bee.Rarity rarity,
+    public BeeType(String name, String localizedName, Bee.Color color, Bee.Rarity rarity,
                    int gatherAmount, int productionAmount, int damage, List<String> abilities,
-                   Map<Stats, Double> giftedBonus) {
+                   Map<Stats, Float> giftedBonus) {
         this.name = name;
         this.localizedName = localizedName;
-        this.donate = donate;
         this.color = color;
         this.rarity = rarity;
         this.gatherAmount = gatherAmount;

@@ -3,8 +3,8 @@ sprout:
     commonsprout: 60
     raresprout: 25
     epicsprout: 6
-    legendarysprout: 3
-    emeraldsprout: 1
+    legendarysprout: 0.1
+    emeraldsprout: 0.01
     gummysprout: 5
   fadeTime: "pt5m"
   randomSpawnTime: "pt15m"

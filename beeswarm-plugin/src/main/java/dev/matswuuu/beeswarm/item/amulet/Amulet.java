@@ -30,7 +30,7 @@ public class Amulet extends AbstractItem implements PassiveAbility, Equipable, U
     @Transient
     @JsonIgnore
     ItemStack texture;
-    Map<Stats, Double> buffs;
+    Map<Stats, Float> buffs;
 
     public Amulet(AmuletBuilder<?, ?> builder) {
         super(builder);

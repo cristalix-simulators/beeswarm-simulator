@@ -4,12 +4,10 @@ hive:
       festive-gift:
         class: dev.matswuuu.beeswarm.hive.bee.ability.festivegift.FestiveGift
         name: "festive-gift"
-        localizedName: beeswarm.bee.ability.festivegift.localizedname
-        description: beeswarm.bee.ability.festivegift.description
         players: 5
         items:
           blueberry: 3
           strawberry: 3
           pineapple: 3
-          sunflower_seed: 3
+          sunflower-seed: 3
           treat: 5

@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.entity.amulet;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.entity.EntityDieEvent;
 import dev.matswuuu.beeswarm.event.entity.EntitySpawnEvent;
+import dev.matswuuu.beeswarm.utils.EntityUtil;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
@@ -15,7 +16,6 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import lombok.var;
 import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.util.math.V3;
 
 import java.util.*;
 
@@ -80,22 +80,20 @@ public class AmuletManager implements Manager {
         val size = amulets.size();
         var i = 0;
         for (val amulet : amulets.values()) {
-            val amuletYaw = (yaw + 245 - (25 * size) + 35 * i) % 360;
+            val amuletYaw = (yaw + 205 - (25 * size) + 50 * i++) % 360;
+            val playerLocation = EntityUtil.getPlayerLocation().setYaw(amuletYaw);
 
-            val radians = Math.toRadians(amuletYaw);
-            val xSin = -Math.sin(radians);
-            val zCos = Math.cos(radians);
+            val animationStep = amulet.getAnimationStep();
+            amulet.setAnimationStep(animationStep >= Math.PI * Math.PI * 2 ? 1 : animationStep + 0.01);
 
-            val sideOffset = new V3(xSin, 0, zCos);
+            val sideOffset = playerLocation.getDirection().multiply(0.5);
             val currentX = x + sideOffset.getX();
-            val currentY = y + 1;
+            val currentY = y + 1.1 + Math.sin(amulet.getAnimationStep() / 3) * 0.2;
             val currentZ = z + sideOffset.getZ();
 
             val entity = amulet.getEntity();
-            entity.teleport(currentX - xSin * 0.5, currentY, currentZ - zCos * 0.5);
+            entity.teleport(currentX, currentY, currentZ);
             entity.setYaw(yaw);
-
-            i++;
         }
     }
 

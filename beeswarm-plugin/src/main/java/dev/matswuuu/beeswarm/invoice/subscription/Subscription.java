@@ -25,7 +25,7 @@ public class Subscription implements PassiveAbility {
     }
 
     @Override
-    public Map<Stats, Double> getBuffs() {
+    public Map<Stats, Float> getBuffs() {
         return Map.of();
     }
 

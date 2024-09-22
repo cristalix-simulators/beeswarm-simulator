@@ -35,7 +35,7 @@ public class TopBar extends Container {
                 .setOriginAndAlign(Relative.CENTER);
         val honeyRectangle = new CarvedRectangle(2, 2)
                 .setColor(Palette.BLACK.alpha(0.62))
-                .setSize(new V3(150, 32))
+                .setSize(new V3(150, 24))
                 .setOriginAndAlign(Relative.LEFT)
                 .addChild(honeyText);
 
@@ -43,11 +43,11 @@ public class TopBar extends Container {
                 .setCarveSize(2)
                 .setOutline(2)
                 .setColor(Palette.BLACK.alpha(0.62))
-                .setSize(new V3(150, 32))
+                .setSize(new V3(150, 24))
                 .setOriginAndAlign(Relative.RIGHT);
         pollenBar.getText().setShadow(true);
 
-        setSize(new V3(360, 30));
+        setSize(new V3(332, 24));
         setPos(new V3(0, 16));
         setOriginAndAlign(Relative.TOP);
         addChild(honeyRectangle, pollenBar);

@@ -17,7 +17,8 @@ import java.util.List;
 public class RogueViciousBeeConfiguration {
 
     List<String> fields;
-    List<Integer> amounts;
+    int rewardMin;
+    int rewardMax;
     int giftedBonus;
     int basicHealth;
     int spikeAmount;

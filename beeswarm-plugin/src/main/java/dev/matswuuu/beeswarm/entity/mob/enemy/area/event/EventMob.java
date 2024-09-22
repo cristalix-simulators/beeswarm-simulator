@@ -21,6 +21,7 @@ public abstract class EventMob extends AreaMob {
     Map<UUID, Integer> attackers = new HashMap<>();
     boolean gifted = 5 <= new Random().nextInt(100);
     Field field;
+    UUID found;
 
     @Override
     public EntityEnemyMob createEntity(Location spawnLocation) {

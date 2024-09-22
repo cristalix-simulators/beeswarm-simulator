@@ -44,7 +44,7 @@ public class PlayerCollectMarkTokenListener {
                 .color(Color.WHITE)
                 .size(4.5)
                 .onCollisionStateChange((_, state) ->
-                        userRepository.changeStats(user, Stats.POLLEN, state ? 0.5 : -0.5))
+                        userRepository.changeStats(user, Stats.POLLEN, state ? 0.5F : -0.5F))
                 .build();
         wada.getZoneManager().addZone(zone);
 

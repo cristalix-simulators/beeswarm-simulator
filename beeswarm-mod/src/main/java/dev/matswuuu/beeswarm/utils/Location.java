@@ -1,10 +1,7 @@
 package dev.matswuuu.beeswarm.utils;
 
-import lombok.AccessLevel;
-import lombok.Getter;
-import lombok.ToString;
+import lombok.*;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
 import ru.cristalix.enginex.util.math.AbstractV3;
 import ru.cristalix.enginex.util.math.V3;
 
@@ -90,16 +87,15 @@ public class Location extends AbstractV3<Location> {
     }
 
     public V3 getDirection() {
-        val vector = new V3();
-        val rotX = (double) yaw;
-        val rotY = (double) pitch;
-        vector.setY(-Math.sin(Math.toRadians(rotY)));
+        val radians1 = Math.toRadians(pitch);
+        val radians2 = Math.toRadians(yaw);
+        val xz = Math.cos(radians1);
 
-        val xz = Math.cos(Math.toRadians(rotY));
-        vector.setX(-xz * Math.sin(Math.toRadians(rotX)));
-        vector.setZ(xz * Math.cos(Math.toRadians(rotX)));
+        val x = -xz * Math.sin(radians2);
+        val y = -Math.sin(radians1);
+        val z = xz * Math.cos(radians2);
 
-        return vector;
+        return new V3(x, y, z);
     }
 
     public Location setDirection(V3 vector) {

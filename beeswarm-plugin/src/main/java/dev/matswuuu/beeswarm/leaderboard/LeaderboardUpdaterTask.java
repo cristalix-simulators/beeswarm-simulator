@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.leaderboard;
 
 import dev.matswuuu.beeswarm.leaderboard.data.Leaderboard;
-import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.library.scheduler.Scheduler;
 import lombok.AccessLevel;

@@ -19,7 +19,7 @@ public class StatsChangeListener {
         var userStats = event.getGamePlayer().getStats();
         var multiplier = event.getMultiplier();
         for (var e : event.getStats().entrySet())
-            userStats.merge(e.getKey(), e.getValue() * multiplier, Double::sum);
+            userStats.merge(e.getKey(), (float) (e.getValue() * multiplier), Float::sum);
     }
 
 }

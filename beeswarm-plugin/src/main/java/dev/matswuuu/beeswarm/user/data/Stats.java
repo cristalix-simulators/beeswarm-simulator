@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.user.data;
 
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.I18N2;
+import dev.matswuuu.beeswarm.I18NPattern;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -13,51 +13,51 @@ import java.util.List;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @AllArgsConstructor
 public enum Stats {
-    MOB_RESPAWN_TIME("beeswarm.user.stats.mobrespawntime", 0D), // vicious bee
-    LOOT_LUCK("beeswarm.user.stats.lootluck", 0D),
+    MOB_RESPAWN_TIME("beeswarm.user.stats.mobrespawntime", 0), // vicious bee
+    LOOT_LUCK("beeswarm.user.stats.lootluck", 0),
 
-    BOND_TREATS("beeswarm.user.stats.bondtreats", 1D),
-    BEE_ABILITY_RATE("beeswarm.user.stats.beeabilityrate", 0D),
+    BOND_TREATS("beeswarm.user.stats.bondtreats", 1),
+    BEE_ABILITY_RATE("beeswarm.user.stats.beeabilityrate", 0),
 
-    CRITICAL_CHANCE("beeswarm.user.stats.criticalchance", 0D),
-    CRITICAL_POWER("beeswarm.user.stats.criticalpower", 0D),
-    SUPER_CRITICAL_CHANCE("beeswarm.user.stats.supercriticalchance", 0D),
-    SUPER_CRITICAL_POWER("beeswarm.user.stats.criticalpower", 0D),
+    CRITICAL_CHANCE("beeswarm.user.stats.criticalchance", 0),
+    CRITICAL_POWER("beeswarm.user.stats.criticalpower", 0),
+    SUPER_CRITICAL_CHANCE("beeswarm.user.stats.supercriticalchance", 0),
+    SUPER_CRITICAL_POWER("beeswarm.user.stats.criticalpower", 0),
 
-    CONVERT_RATE("beeswarm.user.stats.convertrate", 1D),
-    HONEY_PER_POLLEN("beeswarm.user.stats.honeyperpollen", 1D),
+    CONVERT_RATE("beeswarm.user.stats.convertrate", 1),
+    HONEY_PER_POLLEN("beeswarm.user.stats.honeyperpollen", 1),
 
-    POLLEN("beeswarm.user.stats.pollen", 1D),
-    WHITE_POLLEN("beeswarm.user.stats.whitepollen", 1D),
-    RED_POLLEN("beeswarm.user.stats.redpollen", 1D),
-    BLUE_POLLEN("beeswarm.user.stats.bluepollen", 1D),
+    POLLEN("beeswarm.user.stats.pollen", 1),
+    WHITE_POLLEN("beeswarm.user.stats.whitepollen", 1),
+    RED_POLLEN("beeswarm.user.stats.redpollen", 1),
+    BLUE_POLLEN("beeswarm.user.stats.bluepollen", 1),
 
-    BOMB_POLLEN("beeswarm.user.stats.bombpollen", 1D),
-    BEE_POLLEN("beeswarm.user.stats.beepollen", 1D),
-    TOOL_POLLEN("beeswarm.user.stats.toolpollen", 1D),
+    BOMB_POLLEN("beeswarm.user.stats.bombpollen", 1),
+    BEE_POLLEN("beeswarm.user.stats.beepollen", 1),
+    TOOL_POLLEN("beeswarm.user.stats.toolpollen", 1),
 
-    INSTANT_CONVERSION("beeswarm.user.stats.instantconversion", 0D),
-    INSTANT_WHITE_CONVERSION("beeswarm.user.stats.instantwhiteconversion", 0D),
-    INSTANT_RED_CONVERSION("beeswarm.user.stats.instantredconversion", 0D),
-    INSTANT_BLUE_CONVERSION("beeswarm.user.stats.instantblueconversion", 0D),
-    INSTANT_BOMB_CONVERSION("beeswarm.user.stats.instantbombconversion", 0D),
+    INSTANT_CONVERSION("beeswarm.user.stats.instantconversion", 0),
+    INSTANT_WHITE_CONVERSION("beeswarm.user.stats.instantwhiteconversion", 0),
+    INSTANT_RED_CONVERSION("beeswarm.user.stats.instantredconversion", 0),
+    INSTANT_BLUE_CONVERSION("beeswarm.user.stats.instantblueconversion", 0),
+    INSTANT_BOMB_CONVERSION("beeswarm.user.stats.instantbombconversion", 0),
 
-    GOO("beeswarm.user.stats.goo", 1D),
-    GOO_CONVERSION("beeswarm.user.stats.gooconversion", 0D),
+    GOO("beeswarm.user.stats.goo", 1),
+    GOO_CONVERSION("beeswarm.user.stats.gooconversion", 0),
 
-    MOVE_SPEED("beeswarm.user.stats.movespeed", 0D),
-    JUMP_POWER("beeswarm.user.stats.jumppower", 0D),
-    DEFENSE("beeswarm.user.stats.defense", 0D),
+    MOVE_SPEED("beeswarm.user.stats.movespeed", 0),
+    JUMP_POWER("beeswarm.user.stats.jumppower", 0),
+    DEFENSE("beeswarm.user.stats.defense", 0),
 
-    BEE_ATTACK("beeswarm.user.stats.beeattack", 1D),
-    BEE_COLORLESS_ATTACK("beeswarm.user.stats.beecolorlessattack", 1D),
-    BEE_RED_ATTACK("beeswarm.user.stats.beeredattack", 1D),
-    BEE_BLUE_ATTACK("beeswarm.user.stats.beeblueattack", 1D),
+    BEE_ATTACK("beeswarm.user.stats.beeattack", 1),
+    BEE_COLORLESS_ATTACK("beeswarm.user.stats.beecolorlessattack", 1),
+    BEE_RED_ATTACK("beeswarm.user.stats.beeredattack", 1),
+    BEE_BLUE_ATTACK("beeswarm.user.stats.beeblueattack", 1),
 
-    CAPACITY_MULTIPLIER("beeswarm.user.stats.capacitymultiplier", 1D),
-    WHITE_FIELD_CAPACITY("beeswarm.user.stats.whitefieldcapacity", 1D),
-    RED_FIELD_CAPACITY("beeswarm.user.stats.redfieldcapacity", 1D),
-    BLUE_FIELD_CAPACITY("beeswarm.user.stats.bluefieldcapacity", 1D),
+    CAPACITY_MULTIPLIER("beeswarm.user.stats.capacitymultiplier", 1),
+    WHITE_FIELD_CAPACITY("beeswarm.user.stats.whitefieldcapacity", 1),
+    RED_FIELD_CAPACITY("beeswarm.user.stats.redfieldcapacity", 1),
+    BLUE_FIELD_CAPACITY("beeswarm.user.stats.bluefieldcapacity", 1),
 
     CAPACITY(0, false),
 
@@ -67,15 +67,15 @@ public enum Stats {
     public static final Stats[] VALUES = values();
 
     String name;
-    double defaultValue;
+    float defaultValue;
     boolean percentage;
 
-    Stats(String name, double defaultValue) {
+    Stats(String name, float defaultValue) {
         this(name, defaultValue, true);
     }
 
-    Stats(double defaultValue, boolean percentage) {
-        this.name = I18N2.STAT_LOCALIZED_NAME_PATTERN.formatted(toString().replace("_", "-").toLowerCase());
+    Stats(float defaultValue, boolean percentage) {
+        this.name = I18NPattern.STAT_LOCALIZED_NAME_PATTERN.formatted(toString().replace("_", "-").toLowerCase());
         this.defaultValue = defaultValue;
         this.percentage = percentage;
     }

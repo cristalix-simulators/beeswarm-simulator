@@ -116,7 +116,8 @@ public class HiveSlotScreen extends GuiScreen {
                 .setColor(Palette.GREY.alpha(0.62));
         itemScroll.getBar()
                 .setColor(Palette.GREY_DARK.alpha(0.62))
-                .setPos(new V3(0, 1));
+                .setSize(new V3(430, 4))
+                .setPos(new V3(-12, 1));
 
         val itemCarved = new CarvedRectangle()
                 .setSize(new V3(430, 92))
@@ -127,13 +128,13 @@ public class HiveSlotScreen extends GuiScreen {
 
         var itemBackgroundElement = new CarvedRectangle()
                 .setColor(Palette.GREY_DARK.alpha(0.62))
-                .setSize(new V3(430, layout.getSize().getY() + 24))
+                .setSize(new V3(430, layout.getSize().getY() + 28))
                 .setOriginAndAlign(Relative.RIGHT)
                 .addChild(layout, itemCarved);
 
         backgroundElement = new Container()
-                .setSize(new V3(beeContainer.getSize().getX() + 80 +
-                        itemBackgroundElement.getSize().getX(), 600))
+                .setSizeX(beeContainer.getSize().getX() + 80 + itemBackgroundElement.getSize().getX())
+                .setSizeY(600)
                 .setOriginAndAlign(Relative.CENTER)
                 .addChild(beeContainer, itemBackgroundElement);
 

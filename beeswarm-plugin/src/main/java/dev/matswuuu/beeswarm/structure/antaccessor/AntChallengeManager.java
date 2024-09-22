@@ -110,7 +110,7 @@ public class AntChallengeManager {
         user.getLeaderboardData().compute(
                 LeaderboardKey.ANT_CHALLENGE_SCORE, (_, v) -> v == null ? score : v > score ? v : score);
 
-        var amulet = configuration.getRewards().floorEntry(score).getValue();
+        var amulet = configuration.getRewards().floorEntry(score + 1).getValue();
         schedulerService.runTaskLater(() -> amuletManager.createAmulet(user, amulet), 40);
     }
 
@@ -122,16 +122,17 @@ public class AntChallengeManager {
                 ModTransferChannel.ANT_CHALLENGE_NEW_ROUND, user, round, data.getRequired());
 
         var antField = configuration.getAntField();
-        var ants = spawnAnts(user.getPlayer(), antField.getArea(), round);
+        var ants = spawnAnts(user, antField.getArea(), round);
 
         data.getAnts().addAll(ants);
-        user.getTargetMobs().addAll(ants);
         ModTransferManager.get().send(
                 ModTransferChannel.ANT_CHALLENGE_ANTS_SPAWN, user, ants);
     }
 
     @SneakyThrows
-    private Set<Ant> spawnAnts(Player player, List<FlowerBlock> area, int round) {
+    private Set<Ant> spawnAnts(User user, List<FlowerBlock> area, int round) {
+        var targetMobs = user.getTargetMobs();
+        var player = user.getPlayer();
         var createdAnts = new HashSet<Ant>();
 
         var mid = configuration.getAntField().getBoundingBox().getMid();
@@ -150,10 +151,10 @@ public class AntChallengeManager {
                     if (ant instanceof RegularAnt regularAnt)
                         regularAnt.setMidLocation(mid);
 
+                    targetMobs.add(ant);
+
                     var entity = ant.createEntity(RandomUtil.getRandomElement(area).getLocation());
                     entity.setTarget(player);
-                    enemyMobManager.removeEntity(player, ant);
-
                     createdAnts.add(ant);
                 }
             }

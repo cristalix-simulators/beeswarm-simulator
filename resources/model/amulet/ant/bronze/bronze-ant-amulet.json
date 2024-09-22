@@ -125,9 +125,6 @@
 			"translation": [1, 1, 2.5],
 			"scale": [1.32227, 1.32227, 1.32227]
 		},
-		"head": {
-			"translation": [0, 13, 5.25]
-		},
 		"fixed": {
 			"rotation": [90, 44.5, -180],
 			"translation": [-1, 1.75, 0.5],

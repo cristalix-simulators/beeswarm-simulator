@@ -25,7 +25,7 @@ public abstract class AbstractShopItem extends AbstractItem implements Equipable
 
     @JsonIgnore
     ItemStack texture;
-    Map<Stats, Double> buffs;
+    Map<Stats, Float> buffs;
     Equipment part;
 
     protected AbstractShopItem(AbstractShopItemBuilder<?, ?> builder) {

@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.utils.notification;
+package dev.matswuuu.beeswarm.hud.notification;
 
 import lombok.AccessLevel;
 import lombok.Getter;

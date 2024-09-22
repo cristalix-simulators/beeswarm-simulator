@@ -13,6 +13,7 @@ import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.animation.EasingFunc;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.event.HoverEvent;
+import ru.cristalix.enginex.event.element.ButtonActionEvent;
 import ru.cristalix.enginex.event.input.MouseLeftReleaseEvent;
 import ru.cristalix.enginex.event.tick.PostTickEvent;
 import ru.cristalix.enginex.util.ButtonColor;
@@ -113,7 +114,7 @@ public class FullShopItemElement extends AbstractItemElement {
                 .setOriginAndAlign(Relative.BOTTOM)
                 .setActive(canEquip || canPurchase);
         button.getText().setAutoSkip(138);
-        button.registerEvent(MouseLeftReleaseEvent.class, event -> {
+        button.registerEvent(ButtonActionEvent.class, event -> {
             new BuyItemEvent(name).call();
             Enginex.getCurrentScreen().close();
         });

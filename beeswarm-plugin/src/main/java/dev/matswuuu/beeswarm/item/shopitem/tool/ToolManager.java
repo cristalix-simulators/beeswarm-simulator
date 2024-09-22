@@ -11,10 +11,14 @@ import dev.matswuuu.beeswarm.user.PollenManager;
 import dev.matswuuu.beeswarm.user.data.Equipment;
 import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.beeswarm.utils.UserUtil;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerInitializeEvent;
+import dev.matswuuu.sprukkit.library.event.packet.AsyncGamePlayerReceivePacketEvent;
+import dev.matswuuu.sprukkit.library.event.packet.AsyncGamePlayerSendPacketEvent;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.library.packet.PacketHandler;
+import dev.matswuuu.sprukkit.library.scheduler.SchedulerService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -33,7 +37,7 @@ public class ToolManager {
     Cache<UUID, Long> cooldownCache = new CacheBuilder<UUID, Long>()
             .expireAfterWrite(5, TimeUnit.SECONDS)
             .build();
-    PacketHandler packetHandler;
+    SchedulerService schedulerService;
     PollenManager pollenManager;
     FieldService fieldService;
 
@@ -70,10 +74,10 @@ public class ToolManager {
     }
 
     @GenericEventHandler
-    public void onGamePlayerInitialize(GamePlayerInitializeEvent<User> event) {
-        var user = event.getGamePlayer();
+    public void onAsyncGamePlayerReceivePacket(AsyncGamePlayerReceivePacketEvent<PacketPlayInArmAnimation> event) {
+        var user = UserUtil.getUser(event.getPlayer());
 
-        packetHandler.onSyncPacketIn(PacketPlayInArmAnimation.class, event.getPlayer(), (_, _) -> {
+        schedulerService.runTask(() -> {
             var uuid = user.getId();
             var next = cooldownCache.asMap().compute(uuid, (_, v) -> v == null ? 0 : v);
             var current = System.currentTimeMillis();

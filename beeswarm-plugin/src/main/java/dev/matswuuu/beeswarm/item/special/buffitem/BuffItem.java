@@ -24,7 +24,7 @@ import java.util.concurrent.TimeUnit;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class BuffItem extends AbstractItem implements UsableItem, StackableEffect {
 
-    Map<Stats, Double> buffs;
+    Map<Stats, Float> buffs;
     double duration;
     int maxAmount = 1;
 
@@ -41,7 +41,7 @@ public class BuffItem extends AbstractItem implements UsableItem, StackableEffec
     public static abstract class BuffItemBuilder<C extends BuffItem, B extends BuffItemBuilder<C, B>>
             extends AbstractItem.AbstractItemBuilder<C, B> {
 
-        public B buffs(Map<Stats, Double> buffs) {
+        public B buffs(Map<Stats, Float> buffs) {
             this.buffs = buffs;
 
             var characteristics = getCharacteristics();

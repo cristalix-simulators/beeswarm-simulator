@@ -20,7 +20,7 @@ public class StackableEffectContainer extends EffectContainer {
     public StackableEffectContainer(String effectId,
                                     String texture,
                                     String localizedName,
-                                    Map<Stats, Double> buffs,
+                                    Map<Stats, Float> buffs,
                                     double duration,
                                     long start,
                                     long end,

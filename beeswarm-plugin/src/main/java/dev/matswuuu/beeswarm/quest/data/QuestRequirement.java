@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.quest.data;
 
-import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.I18N2;
+import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.library.util.I18n;
 import lombok.AccessLevel;
@@ -43,7 +42,7 @@ public enum QuestRequirement {
     QuestRequirement(Type type) {
         this.type = type;
         var key = name().toLowerCase().replace("_", "-");
-        this.template = I18N2.QUEST_TEMPLATE_PATTERN.formatted(key);
+        this.template = I18NPattern.QUEST_TEMPLATE_PATTERN.formatted(key);
     }
 
     private String getLocalizedName(String object) {
@@ -72,7 +71,7 @@ public enum QuestRequirement {
     @RequiredArgsConstructor
     private enum Type {
         FIELD("beeswarm.field.%s.localizedname"),
-        ITEM(I18N.ITEM_LOCALIZED_NAME_PATTERN),
+        ITEM(I18NPattern.ITEM_LOCALIZED_NAME_PATTERN),
         MOB("beeswarm.mob.enemy.%s.localizedname"),
         OTHER(null);
 

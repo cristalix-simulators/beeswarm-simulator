@@ -76,14 +76,14 @@ public class UserRepository {
         user.setPollen(user.getPollen() + amount);
     }
 
-    public void changeStats(User user, Stats stat, double percent) {
-        user.getStats().merge(stat, percent, Double::sum);
+    public void changeStats(User user, Stats stat, float percent) {
+        user.getStats().merge(stat, percent, Float::sum);
     }
 
-    public void changeStats(User user, Map<Stats, Double> stats, double multiplier) {
+    public void changeStats(User user, Map<Stats, Float> stats, double multiplier) {
         var userStats = user.getStats();
         for (var e : stats.entrySet())
-            userStats.merge(e.getKey(), e.getValue() * multiplier, Double::sum);
+            userStats.merge(e.getKey(), (float) (e.getValue() * multiplier), Float::sum);
     }
 
 }

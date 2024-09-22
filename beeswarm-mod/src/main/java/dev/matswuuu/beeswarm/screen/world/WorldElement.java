@@ -4,48 +4,55 @@ import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.utils.CommandUtils;
 import lombok.val;
 import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.element.CarvedRectangle;
-import ru.cristalix.enginex.element.Container;
-import ru.cristalix.enginex.element.Image;
-import ru.cristalix.enginex.element.Text;
+import ru.cristalix.enginex.animation.Animation;
+import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.event.HoverEvent;
+import ru.cristalix.enginex.event.element.ButtonActionEvent;
 import ru.cristalix.enginex.event.input.MouseLeftReleaseEvent;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 
-public class WorldElement extends Container {
+public class WorldElement extends CarvedRectangle {
 
     public WorldElement(boolean locked, String name, String locationName,
                         String locationDescription) {
         val imageText = new Text(locked ? "\uE346" : I18N.BEESWARM_WORLD_SCREEN_TELEPORT)
-                .setScale(1.32)
+                .setScale(1.64)
                 .setOriginAndAlign(Relative.CENTER)
-                .setEnabled(locked);
+                .setEnabled(locked)
+                .setInteractive(false);
+        val imageCarved = new CarvedRectangle()
+                .setColor(Palette.BLACK.alpha(0.1))
+                .setSize(new V3(278, 144))
+                .addChild(imageText);
         val image = new Image(name + "-world-preview")
                 .setCarveSize(4)
                 .setOutline(2)
                 .setOutlineColor(Palette.GREY_MIDDLE.alpha(0.62))
                 .setSize(new V3(278, 144))
-                .addChild(imageText)
-                .setInteractive(false);
-        val imageCarved = new CarvedRectangle()
-                .setSize(new V3(278, 144))
-                .setColor(Palette.GREY_DARK.alpha(0.62))
-                .setOutlineColor(Palette.GREY_MIDDLE.alpha(0.62))
-                .setOriginAndAlign(Relative.TOP)
-                .addChild(image, imageText);
+                .setOrigin(Relative.CENTER)
+                .setAlign(new V3(0.5, 0.3))
+                .addChild(imageCarved);
 
-        imageCarved.registerEvent(HoverEvent.class, event -> {
-            if (!locked) {
-                val state = event.isHover();
-                imageText.setEnabled(state);
-                imageCarved.smoothChangeColor((state ?
-                        Palette.GREY_MIDDLE : Palette.GREY_DARK).alpha(0.62), 0.15);
+        image.registerEvent(HoverEvent.class, event -> {
+            Animation.stop(image, "scale");
+            if (event.isHover()) {
+                imageCarved.smoothChangeColor(Palette.BLACK.alpha(0.62), 0.15);
+                Animation.play(image, "scale", 0.15, (e, progress) -> e.setScale(1 + 0.04 * progress));
+                Animation.play(imageText, "text", 0.2, (e, progress) -> {
+                    if (!locked) e.setEnabled(true).setAlpha(progress);
+                });
+            } else {
+                imageCarved.smoothChangeColor(Palette.BLACK.alpha(0.1), 0.15);
+                Animation.play(image, "scale", 0.15, (e, progress) -> e.setScale(1 + 0.04 * (1 - progress)));
+                Animation.play(imageText, "text", 0.2, (e, progress) -> {
+                    if (!locked) imageText.setAlpha(1 - progress);
+                }).onComplete(e -> imageText.setEnabled(locked));
             }
         });
         if (!locked) {
-            imageCarved.registerEvent(MouseLeftReleaseEvent.class, event -> {
+            image.registerEvent(MouseLeftReleaseEvent.class, event -> {
                 Enginex.getCurrentScreen().close();
                 CommandUtils.sendCommand("world", name);
             });
@@ -63,9 +70,11 @@ public class WorldElement extends Container {
                 .setPos(new V3(-2, 184))
                 .setOriginAndAlign(Relative.TOP_RIGHT);
 
+        setColor(Palette.WHITE.alpha(0));
         setSize(new V3(278, 208));
         setPos(new V3(0, 1));
-        addChild(imageCarved, locationNameText, descriptionText, smallLockText);
+        setOriginAndAlign(Relative.TOP);
+        addChild(image, locationNameText, descriptionText, smallLockText);
     }
 
 }

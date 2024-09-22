@@ -13,7 +13,7 @@ public interface Effect {
 
     String getLocalizedName();
 
-    Map<Stats, Double> getBuffs();
+    Map<Stats, Float> getBuffs();
 
     double getDuration();
 

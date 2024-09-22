@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm;
 
+import com.mojang.authlib.properties.Property;
 import dev.matswuuu.beeswarm.bytebuf.handlers.entity.*;
 import dev.matswuuu.beeswarm.bytebuf.handlers.entity.enemy.*;
 import dev.matswuuu.beeswarm.bytebuf.handlers.entity.token.AbilityReader;
@@ -20,6 +21,7 @@ import dev.matswuuu.beeswarm.entity.mob.enemy.area.event.rogueviciousbee.RogueVi
 import dev.matswuuu.beeswarm.entity.mob.enemy.area.AreaMobManager;
 import dev.matswuuu.beeswarm.entity.mob.publicmob.firefly.FireflyManager;
 import dev.matswuuu.beeswarm.entity.token.TokenManager;
+import dev.matswuuu.beeswarm.hive.bee.ability.bearmorph.BearMorphManager;
 import dev.matswuuu.beeswarm.hud.hide.HideManager;
 import dev.matswuuu.beeswarm.nametag.NameTagManager;
 import dev.matswuuu.beeswarm.nametag.PlayerNameTagManager;
@@ -58,10 +60,16 @@ import dev.matswuuu.beeswarm.screen.world.WorldScreenManager;
 import dev.matswuuu.beeswarm.particle.field.FieldBoostManager;
 import dev.matswuuu.beeswarm.particle.sprinkler.SprinklerManager;
 import dev.matswuuu.beeswarm.world.WorldManager;
-import dev.matswuuu.beeswarm.utils.notification.NotificationManager;
+import dev.matswuuu.beeswarm.hud.notification.NotificationManager;
 import dev.matswuuu.sprukkit.mod.AbstractSprukkitMod;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.ByteBufHandlerService;
 import dev.matswuuu.sprukkit.mod.module.ManagerInjector;
+import dev.xdark.clientapi.chat.Chat;
+import dev.xdark.clientapi.event.chat.ChatSend;
+import dev.xdark.clientapi.network.NetworkPlayerInfo;
+import dev.xdark.clientapi.resource.ResourceLocation;
+import lombok.val;
+import ru.cristalix.enginex.Enginex;
 
 public class BeeSwarmMod extends AbstractSprukkitMod {
 
@@ -117,6 +125,7 @@ public class BeeSwarmMod extends AbstractSprukkitMod {
         managerInjector.register(new TokenManager());
         managerInjector.register(new BindManager());
         managerInjector.register(new BeamStormManager());
+        managerInjector.register(new BearMorphManager());
         managerInjector.register(new FireflyManager());
         managerInjector.register(new HiveSlotManager());
         managerInjector.register(new AmuletConfirmationScreenManager());

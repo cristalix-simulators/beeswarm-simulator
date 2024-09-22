@@ -8,27 +8,23 @@ import dev.matswuuu.beeswarm.user.data.Stats;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.SuperBuilder;
 
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
+@SuperBuilder
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class BeanEffect extends PublicToken<EntityPublicToken> implements StackableEffect {
 
-    String localizedName = I18N.BEESWARM_ITEM_JELLYBEAN_INVENTORY_LOCALIZED_NAME;
+    String localizedName = I18N.BEESWARM_ITEM_JELLYBEAN_LOCALIZED_NAME;
     double duration = 30;
     int maxAmount = 3;
 
-    Map<Stats, Double> buffs;
+    Map<Stats, Float> buffs;
     UUID ownerUuid;
-
-    public BeanEffect(Bean bean, UUID ownerUuid) {
-        super(bean.getName(), 5, TimeUnit.SECONDS);
-        this.buffs = bean.getBuffs();
-        this.ownerUuid = ownerUuid;
-    }
 
     @Override
     public String getEffectId() {
@@ -38,6 +34,15 @@ public class BeanEffect extends PublicToken<EntityPublicToken> implements Stacka
     @Override
     public String getTexture() {
         return name;
+    }
+
+    public static abstract class BeanEffectBuilder<C extends BeanEffect, B extends BeanEffectBuilder<C, B>>
+            extends PublicToken.PublicTokenBuilder<EntityPublicToken, C, B> {
+
+        public BeanEffectBuilder() {
+            expireAfter(TimeUnit.SECONDS.toMillis(5));
+        }
+
     }
 
 }

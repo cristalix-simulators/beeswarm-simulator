@@ -21,18 +21,19 @@ public class DonateGroup extends Container {
         this.elements = elements;
 
         val groupNameText = new Text(groupName)
-                .setScale(1.24)
+                .setScale(1.16)
+                .setPos(new V3(0, 14))
                 .setOriginAndAlign(Relative.TOP);
 
-        val layout = new GridLayout(LayoutPriority.HORIZONTAL, 0, groupType.getColumns(), elements.size() == 2 ? 24 : 14)
+        val rows = elements.size() == 1 ? 1 : groupType.getColumns();
+        val layout = new GridLayout(LayoutPriority.HORIZONTAL, -1, rows, 14)
                 .setPos(new V3(0, 44))
-                .addChild(
-                        elements.stream()
-                                .map(AbstractDonateElement::getBackgroundElement)
-                                .toArray(AbstractElement[]::new)
-                );
+                .setOriginAndAlign(Relative.TOP)
+                .addChild(elements.stream()
+                        .map(AbstractDonateElement::getBackgroundElement)
+                        .toArray(AbstractElement[]::new));
 
-        setSize(new V3(760, 44 + layout.getSize().getY()));
+        setSize(new V3(760, 28 + layout.getSize().getY()));
         addChild(groupNameText, layout);
     }
 

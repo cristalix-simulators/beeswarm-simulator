@@ -13,9 +13,12 @@ import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHand
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
 import dev.matswuuu.sprukkit.library.util.I18n;
+import dev.matswuuu.sprukkit.library.util.PlayerUtil;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import net.minecraft.server.v1_12_R1.PacketPlayOutSpawnEntity;
+import net.minecraft.server.v1_12_R1.PacketPlayOutSpawnEntityLiving;
 import org.bukkit.event.player.PlayerChangedWorldEvent;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -31,7 +34,7 @@ public class EventMobManager {
     GamePlayerService gamePlayerService;
 
     @GenericEventHandler
-    public void spawnMob(EventMobSpawnEvent<?> event) {
+    public void onEventMobSpawn(EventMobSpawnEvent<?> event) {
         var mob = event.getMob();
         mobs.put(mob.getUuid(), mob);
 
@@ -52,7 +55,11 @@ public class EventMobManager {
         var player = event.getPlayer();
         mobs.values().stream()
                 .filter(mob -> mob.getLocation().getWorld().equals(player.getWorld()))
-                .forEach(mob -> ModTransferManager.get().send(ModTransferChannel.MOB_EVENT_CREATE, player, mob));
+                .forEach(mob -> {
+                    System.out.println(mob);
+//                    mob.getEntity().
+                    ModTransferManager.get().send(ModTransferChannel.MOB_EVENT_CREATE, player, mob);
+                });
     }
 
     @GenericEventHandler

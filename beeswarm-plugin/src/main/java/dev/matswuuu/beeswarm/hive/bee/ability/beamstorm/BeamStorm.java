@@ -4,17 +4,25 @@ import dev.matswuuu.beeswarm.hive.bee.ability.AbstractAbility;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.SuperBuilder;
+import lombok.extern.jackson.Jacksonized;
 
+@Jacksonized
+@SuperBuilder
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class BeamStorm extends AbstractAbility {
 
     int baseAmount;
 
-    public BeamStorm(String name, String localizedName, String description,
-                     int baseAmount) {
-        super(name, localizedName, description, AbilityType.POLLEN, 0);
-        this.baseAmount = baseAmount;
+    public static abstract class BeamStormBuilder<C extends BeamStorm, B extends BeamStormBuilder<C, B>>
+            extends AbstractAbility.AbstractAbilityBuilder<C, B> {
+
+        public BeamStormBuilder() {
+            type(AbilityType.POLLEN);
+            duration(0);
+        }
+
     }
 
 }

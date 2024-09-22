@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.utils.notification;
+package dev.matswuuu.beeswarm.hud.notification;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
@@ -27,7 +27,7 @@ public class NotificationManager implements Manager {
 
     @Override
     public void initialize() {
-        layout.setPos(new V3(-16, 0)).setOriginAndAlign(new V3(1, 0.8, 0));
+        layout.setPos(new V3(-16, 0)).setOriginAndAlign(new V3(1, 0.76, 0));
         Overlay.add(layout);
     }
 

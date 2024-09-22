@@ -67,7 +67,6 @@ public class AmuletShopManager {
 
         user.setHoney(user.getHoney() - (double) (itemData.getHoneyPrice()));
         userRepository.changeItemAmount(user, itemData.getItemPrice(), -1);
-
         amuletManager.createAmulet(user, event.getItemName());
     }
 

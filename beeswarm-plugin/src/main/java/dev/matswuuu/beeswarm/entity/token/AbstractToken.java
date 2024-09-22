@@ -1,42 +1,51 @@
 package dev.matswuuu.beeswarm.entity.token;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import dev.matswuuu.beeswarm.utils.Utils;
 import lombok.AccessLevel;
+import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
-import lombok.extern.slf4j.Slf4j;
+import lombok.experimental.SuperBuilder;
 import org.bukkit.Location;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
-import java.util.concurrent.TimeUnit;
 
-@Slf4j
+@SuperBuilder
 @Setter
 @Getter
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
 public abstract class AbstractToken {
 
+    @Builder.Default
     UUID id = UUID.randomUUID();
     long expireAfter;
     String name;
+    @JsonIgnore
     ItemStack itemTexture;
 
+    @Builder.Default
     Set<UUID> intersected = new HashSet<>();
 
+    @Builder.Default
     @NonFinal
     long timeCreated = System.currentTimeMillis();
     @NonFinal
     Location location;
 
-    protected AbstractToken(String name, long expireAfter, TimeUnit unit) {
-        this.name = name;
-        this.itemTexture = Utils.getTexturedItemStack(name);
-        this.expireAfter = unit.toMillis(expireAfter);
+    public static abstract class AbstractTokenBuilder<C extends AbstractToken, B extends AbstractTokenBuilder<C, B>> {
+
+        public B name(String name) {
+            this.name = name;
+            this.itemTexture = Utils.getTexturedItemStack(name);
+            return self();
+        }
+
     }
 
 }

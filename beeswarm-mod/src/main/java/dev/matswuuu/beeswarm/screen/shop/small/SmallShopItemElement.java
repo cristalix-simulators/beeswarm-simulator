@@ -12,6 +12,7 @@ import lombok.experimental.NonFinal;
 import lombok.experimental.SuperBuilder;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.*;
+import ru.cristalix.enginex.event.element.ButtonActionEvent;
 import ru.cristalix.enginex.event.element.SwitcherUpdateEvent;
 import ru.cristalix.enginex.event.input.MouseLeftReleaseEvent;
 import ru.cristalix.enginex.util.ButtonColor;
@@ -90,7 +91,7 @@ public class SmallShopItemElement extends AbstractItemElement {
                 .setId("equip-buy-button")
                 .setPos(new V3(0, -14))
                 .setOriginAndAlign(Relative.BOTTOM);
-        button.registerEvent(MouseLeftReleaseEvent.class, event -> {
+        button.registerEvent(ButtonActionEvent.class, event -> {
             new BuyItemEvent(name, selected).call();
             Enginex.getCurrentScreen().close();
         });

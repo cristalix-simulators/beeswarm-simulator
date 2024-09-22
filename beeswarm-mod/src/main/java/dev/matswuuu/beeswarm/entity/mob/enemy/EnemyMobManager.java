@@ -39,9 +39,8 @@ public class EnemyMobManager implements Manager {
         });
         eventManager.registerEventHandler(WorldChangeEvent.class, event -> {
             val to = event.getTo();
-            for (val respawnText : respawnTexts.values()) {
+            for (val respawnText : respawnTexts.values())
                 updateRespawnText(to, respawnText);
-            }
         });
     }
 

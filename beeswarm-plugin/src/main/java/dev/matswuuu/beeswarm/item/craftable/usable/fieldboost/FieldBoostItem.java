@@ -5,7 +5,6 @@ import dev.matswuuu.beeswarm.effect.FieldEffect;
 import dev.matswuuu.beeswarm.item.AbstractItem;
 import dev.matswuuu.beeswarm.item.craftable.usable.UsableItem;
 import dev.matswuuu.beeswarm.user.data.Stats;
-import dev.matswuuu.beeswarm.utils.ItemUtil;
 import dev.matswuuu.beeswarm.utils.TimeFormatter;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.library.util.I18n;
@@ -16,7 +15,6 @@ import lombok.experimental.SuperBuilder;
 import lombok.extern.jackson.Jacksonized;
 
 import java.util.ArrayList;
-import java.util.List;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
@@ -27,14 +25,14 @@ import java.util.concurrent.TimeUnit;
 public class FieldBoostItem extends AbstractItem implements UsableItem, FieldEffect {
 
     String effectId;
-    Map<Stats, Double> buffs;
+    Map<Stats, Float> buffs;
     double duration;
     double percent;
 
     public static abstract class FieldBoostItemBuilder<C extends FieldBoostItem, B extends FieldBoostItemBuilder<C, B>>
             extends AbstractItem.AbstractItemBuilder<C, B> {
 
-        public B percent(double percent) {
+        public B percent(float percent) {
             this.percent = percent;
             this.buffs = Map.of(Stats.POLLEN, percent);
 

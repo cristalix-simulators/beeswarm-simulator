@@ -11,6 +11,7 @@ import lombok.experimental.NonFinal;
 import lombok.val;
 import lombok.var;
 import ru.cristalix.enginex.element.*;
+import ru.cristalix.enginex.event.element.ButtonActionEvent;
 import ru.cristalix.enginex.event.input.MouseLeftReleaseEvent;
 import ru.cristalix.enginex.event.tick.PostTickEvent;
 import ru.cristalix.enginex.event.tick.PreRenderEvent;
@@ -40,7 +41,7 @@ public class AmuletConfirmationScreen extends GuiScreen {
         val keepOldButton = new Button(I18N.BEESWARM_AMULET_KEEPOLD, ButtonColor.RED)
                 .setPos(new V3(0, -14))
                 .setOriginAndAlign(Relative.BOTTOM);
-        keepOldButton.registerEvent(MouseLeftReleaseEvent.class, event -> {
+        keepOldButton.registerEvent(ButtonActionEvent.class, event -> {
             ModTransferManager.get().send(ModTransferChannel.NEW_AMULET_DECLINE);
             close();
         });
@@ -51,7 +52,7 @@ public class AmuletConfirmationScreen extends GuiScreen {
         val equipNewButton = new Button(I18N.BEESWARM_AMULET_EQUIPNEW, ButtonColor.GREEN)
                 .setPos(new V3(0, -14))
                 .setOriginAndAlign(Relative.BOTTOM);
-        equipNewButton.registerEvent(MouseLeftReleaseEvent.class, event -> {
+        equipNewButton.registerEvent(ButtonActionEvent.class, event -> {
             ModTransferManager.get().send(ModTransferChannel.NEW_AMULET_CONFIRM);
             close();
         });

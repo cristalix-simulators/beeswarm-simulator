@@ -4,7 +4,6 @@ import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.module.Manager;
-import dev.matswuuu.sprukkit.mod.util.CollectionUtils;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
@@ -12,8 +11,8 @@ import lombok.val;
 import lombok.var;
 import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.element.GridLayout;
-import ru.cristalix.enginex.event.tick.PreTickEvent;
 import ru.cristalix.enginex.renderer.contexts.Overlay;
+import ru.cristalix.enginex.renderer.contexts.PostOverlay;
 import ru.cristalix.enginex.util.LayoutPriority;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.math.V3;
@@ -32,15 +31,12 @@ public class EffectsManager implements Manager {
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
         modTransferManager.registerChannel(
-                ModTransferChannel.EFFECT_ADD, this::add
+                ModTransferChannel.EFFECT_ADD,
+                this::add
         );
         modTransferManager.registerChannel(
                 ModTransferChannel.EFFECT_REMOVE,
-                String.class, this::remove
-        );
-        modTransferManager.registerChannel(
-                ModTransferChannel.FIELD_EFFECT_UPDATE,
-                this::update
+                this::remove
         );
         modTransferManager.registerChannel(
                 "socials:state",
@@ -56,55 +52,50 @@ public class EffectsManager implements Manager {
     }
 
     private void add(AdvancedByteBuf data) {
-        val texturesSize = data.readInt();
-        for (var i = 0; i < texturesSize; i++) {
-            val texture = data.readString();
-            val localizedName = data.readString();
-            var startTime = data.readLong();
-            startTime = startTime < 3 ? System.currentTimeMillis() : startTime;
-            val duration = data.readDouble();
-            val characteristics = data.readStringList();
+        val texture = data.readString();
+        var startTime = data.readLong();
+        val current = System.currentTimeMillis();
+        startTime = current - startTime < 3_000 ? current : startTime;
+        val duration = data.readDouble();
+        val localizedNames = data.readStringList();
+        val characteristics = data.readStringList();
 
-            if (effects.containsKey(texture)) {
-                var element = effects.get(texture);
-                element.setAmount(element.getAmount() + 1).setDuration(duration);
-            } else {
-                val element = EffectElement.builder()
-                        .texture(texture)
-                        .localizedNames(CollectionUtils.listOf(localizedName))
-                        .amount(1)
-                        .startTime(startTime)
-                        .duration(duration)
-                        .characteristics(characteristics)
-                        .build();
-                element.registerEvent(PreTickEvent.class, event -> {
-                    if (element.isEnded()) remove(texture);
-                });
+        if (effects.containsKey(texture)) {
+            var element = effects.get(texture);
+            element.setAmount(element.getAmount() + 1)
+                    .setLocalizedNames(localizedNames)
+                    .setCharacteristics(characteristics)
+                    .setDuration(duration);
+        } else {
+            val element = EffectElement.builder()
+                    .texture(texture)
+                    .startTime(startTime)
+                    .duration(duration)
+                    .build()
+                    .setLocalizedNames(localizedNames)
+                    .setCharacteristics(characteristics);
 
-                effects.put(texture, element);
-                layout.addChild(element);
-            }
+            effects.put(texture, element);
+            layout.addChild(element);
         }
     }
 
-    private void remove(String texture) {
+    private void remove(AdvancedByteBuf data) {
+        val texture = data.readString();
         val effectElement = effects.get(texture);
         if (effectElement == null) return;
+
+        effectElement.setStartTime(data.readLong())
+                .setDuration(data.readDouble())
+                .setLocalizedNames(data.readStringList())
+                .setCharacteristics(data.readStringList());
 
         effectElement.setAmount(effectElement.getAmount() - 1);
         if (effectElement.getAmount() <= 0) {
             effects.remove(texture);
+            PostOverlay.remove(effectElement.getTooltip());
             layout.removeChild(effectElement);
         }
-    }
-
-    private void update(AdvancedByteBuf data) {
-        val texture = data.readString();
-        val effectElement = effects.get(texture);
-        if (effectElement != null)
-            effectElement.setLocalizedNames(data.readStringList())
-                    .setCharacteristics(data.readStringList())
-                    .setStartTime(data.readLong());
     }
 
     private void moveLayout(AdvancedByteBuf data) {

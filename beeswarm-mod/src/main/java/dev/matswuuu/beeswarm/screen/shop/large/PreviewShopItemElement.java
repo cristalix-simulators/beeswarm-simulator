@@ -30,7 +30,7 @@ public class PreviewShopItemElement extends CarvedRectangle {
                 .setOriginAndAlign(Relative.CENTER);
         val nameCarved = new CarvedRectangle()
                 .setSize(new V3(324, 42))
-                .setColor(Palette.GREY_MIDDLE.alpha(0.62))
+                .setColor(Palette.GREY_MIDDLE.alpha(0.28))
                 .addChild(nameText);
 
         val image = new Image(name)
@@ -39,8 +39,8 @@ public class PreviewShopItemElement extends CarvedRectangle {
                 .setOriginAndAlign(Relative.TOP);
 
         setSize(new V3(324, image.getSize().getY() + image.getPos().getY() + 36));
-        setColor(Palette.GREY_DARK.alpha(0.62));
-        setOutlineColor(Palette.GREY.alpha(0.62));
+        setColor(Palette.GREY_DARK.alpha(0.28));
+        setOutlineColor(Palette.GREY.alpha(0.28));
         setOrigin(Relative.CENTER);
         addChild(nameCarved, image);
     }

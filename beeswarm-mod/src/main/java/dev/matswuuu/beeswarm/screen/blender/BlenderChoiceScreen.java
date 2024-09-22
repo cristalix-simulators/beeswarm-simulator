@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.screen.blender;
 
-import com.google.gson.JsonObject;
-import dev.matswuuu.beeswarm.I18N;
+import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.element.shop.ItemElement;
 import dev.matswuuu.beeswarm.item.ItemManager;
 import dev.matswuuu.beeswarm.utils.ElementUtil;
@@ -14,6 +13,7 @@ import lombok.val;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.element.*;
+import ru.cristalix.enginex.event.element.ButtonActionEvent;
 import ru.cristalix.enginex.event.input.MouseLeftReleaseEvent;
 import ru.cristalix.enginex.json.JsonContext;
 import ru.cristalix.enginex.renderer.TooltipData;
@@ -59,9 +59,9 @@ public class BlenderChoiceScreen extends GuiScreen {
         getElementById("item-image", Image.class)
                 .setTexture(itemName);
         getElementById("item-name-text", Text.class)
-                .setValue(String.format(I18N.ITEM_INVENTORY_LOCALIZED_NAME_PATTERN, itemName));
+                .setValue(String.format(I18NPattern.ITEM_INVENTORY_LOCALIZED_NAME_PATTERN, itemName));
         getElementById("description-text", Text.class)
-                .setValue(String.format(I18N.ITEM_DESCRIPTION_PATTERN, itemName));
+                .setValue(String.format(I18NPattern.ITEM_DESCRIPTION_PATTERN, itemName));
 
         val itemLayout = getElementById("item-layout", HorizontalLayout.class).clearChilds();
         for (val e : currentItem.getItemPrice().entrySet()) {
@@ -118,7 +118,7 @@ public class BlenderChoiceScreen extends GuiScreen {
                 .sum();
         buttonContainer.setSizeX(x + 28);
 
-        craftButton.registerEvent(MouseLeftReleaseEvent.class, event -> {
+        craftButton.registerEvent(ButtonActionEvent.class, event -> {
             val jsonSerializer = Enginex.getJsonSerializer();
             val jsonContext = jsonSerializer.createEmptyContext();
             jsonContext.addComponent("blender-selection-screen", new BlenderSelectionScreen());

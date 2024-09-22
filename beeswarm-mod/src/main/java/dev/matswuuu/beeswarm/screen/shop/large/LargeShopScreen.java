@@ -67,7 +67,7 @@ public class LargeShopScreen extends GuiScreen {
             element.registerEvent(HoverEvent.class, event -> {
                 if (!currentElement.equals(element)) return;
                 element.smoothChangeColor(
-                        (event.isHover() ? Palette.GREY_MIDDLE : Palette.GREY_DARK).alpha(0.62), 0.15);
+                        (event.isHover() ? Palette.GREY_MIDDLE : Palette.GREY_DARK).alpha(0.28), 0.15);
             });
             element.registerEvent(MouseLeftClickEvent.class, event -> {
                 if (element.equals(currentElement)) setSelected(true);

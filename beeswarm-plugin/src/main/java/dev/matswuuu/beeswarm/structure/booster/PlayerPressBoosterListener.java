@@ -2,7 +2,6 @@ package dev.matswuuu.beeswarm.structure.booster;
 
 import dev.matswuuu.beeswarm.event.user.structure.UserPressStructureEvent;
 import dev.matswuuu.beeswarm.field.FieldService;
-import dev.matswuuu.beeswarm.item.craftable.usable.fieldboost.FieldBoostItem;
 import dev.matswuuu.beeswarm.item.craftable.usable.fieldboost.FieldEffectManager;
 import dev.matswuuu.beeswarm.utils.ObjectUtils;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
@@ -12,7 +11,6 @@ import lombok.experimental.FieldDefaults;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-import java.time.Duration;
 import java.util.List;
 
 @Component

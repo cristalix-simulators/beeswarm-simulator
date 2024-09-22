@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.structure;
 
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.I18N2;
+import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.event.user.structure.UserPressStructureEvent;
 import dev.matswuuu.beeswarm.utils.TimeFormatter;
 import dev.matswuuu.beeswarm.utils.UserUtil;
@@ -34,8 +34,8 @@ public class StructureService {
     public void createStructures() {
         for (var structure : structures.values()) {
             var name = structure.getName();
-            var localizedName = I18N2.STRUCTURE_LOCALIZED_NAME_PATTERN.formatted(name);
-            var information = I18N2.STRUCTURE_INFORMATION_PATTERN.formatted(name);
+            var localizedName = I18NPattern.STRUCTURE_LOCALIZED_NAME_PATTERN.formatted(name);
+            var information = I18NPattern.STRUCTURE_INFORMATION_PATTERN.formatted(name);
 
             var dialogueModule = wada.getDialogModule();
             var informationDialogue = dialogueModule.dialogBuilder()

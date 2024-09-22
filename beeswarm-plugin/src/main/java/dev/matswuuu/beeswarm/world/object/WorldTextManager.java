@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.world.object;
 
-import dev.matswuuu.beeswarm.I18N;
+import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
 import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
@@ -39,7 +39,7 @@ public class WorldTextManager {
                     Float.parseFloat(tag[5])
             );
             var worldText = WorldText.builder()
-                    .text(I18N.WORLD_TEXT_PATTERN.formatted(tag[0]))
+                    .text(I18NPattern.WORLD_TEXT_PATTERN.formatted(tag[0]))
                     .location(location)
                     .scale(2)
                     .lookAtPlayerX(false)

@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.utils;
 
-import dev.matswuuu.beeswarm.I18N;
+import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.sprukkit.library.util.I18n;
 import lombok.experimental.UtilityClass;
@@ -13,18 +13,18 @@ import java.util.stream.Collectors;
 public class ItemUtil {
 
     public String getLocalizedName(String itemName) {
-        return I18N.ITEM_LOCALIZED_NAME_PATTERN.formatted(itemName);
+        return I18NPattern.ITEM_LOCALIZED_NAME_PATTERN.formatted(itemName);
     }
 
     public String getInventoryLocalizedName(String itemName) {
-        return I18N.ITEM_INVENTORY_LOCALIZED_NAME_PATTERN.formatted(itemName);
+        return I18NPattern.ITEM_INVENTORY_LOCALIZED_NAME_PATTERN.formatted(itemName);
     }
 
     public String getDescription(String itemName) {
-        return I18N.ITEM_DESCRIPTION_PATTERN.formatted(itemName);
+        return I18NPattern.ITEM_DESCRIPTION_PATTERN.formatted(itemName);
     }
 
-    public List<String> getCharacteristics(Map<Stats, Double> buffs, boolean active) {
+    public List<String> getCharacteristics(Map<Stats, Float> buffs, boolean active) {
         return buffs.entrySet().stream()
                 .map(e -> {
                     var stat = e.getKey();

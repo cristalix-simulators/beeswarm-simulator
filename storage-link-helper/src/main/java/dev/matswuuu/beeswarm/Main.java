@@ -25,6 +25,13 @@ public class Main {
         var gson = new GsonBuilder().setPrettyPrinting().create();
         var outJson = new JsonArray();
 
+        /* ========================================================
+
+                            ANIMATED TEXTURES:
+                             - bear-morph
+
+         ======================================================== */
+
         var exclude = Set.of(
                 "resources/textures/blocks",
                 "resources/textures/hiveslot",

@@ -26,7 +26,6 @@ public class LawnmowerMovementTask implements Runnable {
     @Qualifier("antChallengeConfiguration")
     AntChallengeConfiguration configuration;
     AntChallengeManager antChallengeManager;
-    EnemyMobManager enemyMobManager;
 
     @Override
     public void run() {
@@ -80,7 +79,6 @@ public class LawnmowerMovementTask implements Runnable {
             } else {
                 if (lawnmower.getEntity() == null && lawnmower.getSpawnTime() <= current) {
                     var entity = lawnmower.createEntity(lawnmower.getSpawnLocation());
-                    enemyMobManager.removeEntity(player, lawnmower);
 
                     ModTransferManager.get().send(ModTransferChannel.ANT_CHALLENGE_LAWNMOWER_SPAWN, player,
                             lawnmower.getUuid(),

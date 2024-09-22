@@ -27,8 +27,9 @@ import java.util.stream.Collectors;
 public class EffectTooltip extends AbstractTooltip {
 
     long startTime;
+    double duration;
 
-    public EffectTooltip(double duration) {
+    public EffectTooltip() {
         val nameText = new Text()
                 .setId("name-text")
                 .setScale(1.24)
@@ -50,8 +51,8 @@ public class EffectTooltip extends AbstractTooltip {
         timeLeftText.registerEvent(PreTickEvent.class, event -> {
             if (startTime == 0) return;
 
-            val timeLeft = startTime + duration - System.currentTimeMillis();
-            if (timeLeft <= 0) PostOverlay.get().removeChild(this);
+            var timeLeft = startTime + duration - System.currentTimeMillis();
+            timeLeft = timeLeft <= 1_000 ? 1_000 : timeLeft;
 
             val stringTimeLeft = TimeFormatter.ofMilliseconds((long) timeLeft)
                     .with(TimeFormatter.TimeField.HOUR)

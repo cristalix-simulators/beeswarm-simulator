@@ -45,7 +45,7 @@ public class InventoryScreen extends BindGuiScreen {
 
         itemScroll = new VerticalScrollView<>(GridLayout.class)
                 .setSize(new V3(618, 356))
-                .setPos(new V3(12, 42))
+                .setPos(new V3(14, 14))
                 .setOriginAndAlign(Relative.TOP_LEFT);
         itemScroll.getLayout()
                 .setColumns(5)
@@ -61,11 +61,11 @@ public class InventoryScreen extends BindGuiScreen {
                 .setOriginAndAlign(Relative.CENTER);
 
         val label = new Text("beeswarm.inventory.name")
-                .setPos(new V3(14, 14))
+                .setPos(new V3(0, -32))
                 .setOriginAndAlign(Relative.TOP_LEFT);
 
         backgroundElement = new CarvedRectangle()
-                .setSize(new V3(646, 412))
+                .setSize(new V3(646, 384))
                 .setColor(Palette.GREY_DARK.alpha(0.62))
                 .setOriginAndAlign(Relative.CENTER)
                 .addChild(useItemLabel, repeatItemLabel, itemScroll, emptyText, label);

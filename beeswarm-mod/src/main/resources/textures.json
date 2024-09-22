@@ -570,6 +570,13 @@
     "hash": "932843270b99b0f5a3fc641eeff42c9989ba09a8"
   },
   {
+    "name": "bear-morph",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/bear-morph.png",
+    "hash": "192b5754dd7db79dc6e8c9c6c1ac2ea8bee285fc",
+    "frames": 6,
+    "seconds": 2
+  },
+  {
     "name": "blue-bomb-plus",
     "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/blue-bomb-plus.png",
     "hash": "ab15d6378fe1f3ea0ea604abe3e8dbabcf7a6313"
@@ -1127,7 +1134,7 @@
   {
     "name": "stumpsnail",
     "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/enemy/stumpsnail.png",
-    "hash": "35b1401dd1ada5f4ead187656d6533c522a449d1"
+    "hash": "71b01bac5d56b1541e40b4d131e30532f8937e2e"
   },
   {
     "name": "werewolf-texture",
@@ -1142,7 +1149,7 @@
   {
     "name": "shop-skin",
     "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/other/shop-skin.png",
-    "hash": "20b58ba977df920a279657fef922096898cee859"
+    "hash": "17f1bd8d06891a4ea7f74971915bfad1b61b7e74"
   },
   {
     "name": "structure-skin",
@@ -1192,7 +1199,7 @@
   {
     "name": "shop",
     "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/gui/shop/shop.png",
-    "hash": "be97c9d2a9d465d942312fdd41c1c64e06a2ba1e"
+    "hash": "7bf63355416377ce09a9696feb6d0ff579f1cab9"
   },
   {
     "name": "shop_sign",
@@ -1227,7 +1234,7 @@
   {
     "name": "sprinkler",
     "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/hotbar/sprinkler.png",
-    "hash": "ae92ec0efc91a367e19e25106d0a219c063710ec"
+    "hash": "5dbdcade240528579739124c28d2279105741458"
   },
   {
     "name": "worlds",
@@ -1460,6 +1467,11 @@
     "hash": "c14ab64473e3a8c2509046867fa560154ad3dd84"
   },
   {
+    "name": "bronze-shell-amulet",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/model/bronze-shell-amulet.png",
+    "hash": "3a2da94a33478cb8d9697397886f61d8ca9b19a8"
+  },
+  {
     "name": "clippers",
     "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/model/clippers.png",
     "hash": "d78560c0abd7bc1bc114bd2bdf347c4e0b8e6f31"
@@ -1468,6 +1480,11 @@
     "name": "diamond-ant-amulet",
     "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/model/diamond-ant-amulet.png",
     "hash": "bc950e4eeabd4eceb1cb047cab77185a806ef534"
+  },
+  {
+    "name": "diamond-shell-amulet",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/model/diamond-shell-amulet.png",
+    "hash": "1ce91a90d6367d852bd7d1cdc7fcac6e4fcf88f5"
   },
   {
     "name": "diamond-sprinkler",
@@ -1480,6 +1497,11 @@
     "hash": "d4ad8c3f5c3d32218b57948eab55360d3e6005f3"
   },
   {
+    "name": "emerald-shell-amulet",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/model/emerald-shell-amulet.png",
+    "hash": "1470865ff0578817c5fc7866c7a0a065ba599dec"
+  },
+  {
     "name": "emerald-sprinkler",
     "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/model/emerald-sprinkler.png",
     "hash": "ceed23a887fe9bfbd3c4b695e247f7cb68c2d766"
@@ -1488,6 +1510,11 @@
     "name": "gold-ant-amulet",
     "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/model/gold-ant-amulet.png",
     "hash": "49621c3a427d108aa3043ca621ceb1da9894b690"
+  },
+  {
+    "name": "gold-shell-amulet",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/model/gold-shell-amulet.png",
+    "hash": "ce76d786b8b7f34ae922994b1db991c3d9a34688"
   },
   {
     "name": "golden-sprinkler",
@@ -1500,6 +1527,11 @@
     "hash": "81c8417b2150510c7edf53e0005e96fe164f467a"
   },
   {
+    "name": "king-beetle-amulet",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/model/king-beetle-amulet.png",
+    "hash": "662d7f9cabe1249e163b6ac2b5608844f8b72d9a"
+  },
+  {
     "name": "moon-amulet",
     "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/model/moon-amulet.png",
     "hash": "e711ad00653d8c5173fd1d6c246044deb71ff745"
@@ -1507,7 +1539,7 @@
   {
     "name": "rake",
     "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/model/rake.png",
-    "hash": "05c575b2b96ef5a5305193a7f4690fe57c080b3f"
+    "hash": "adae395240eca622518b399bf001555686572c97"
   },
   {
     "name": "scissors",
@@ -1518,6 +1550,11 @@
     "name": "silver-ant-amulet",
     "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/model/silver-ant-amulet.png",
     "hash": "c39eea0d743ae18210c01db49cd5accb040682ca"
+  },
+  {
+    "name": "silver-shell-amulet",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/model/silver-shell-amulet.png",
+    "hash": "59d459f41b3ffc424a882739a5eebae6fe344336"
   },
   {
     "name": "silver-sprinkler",

@@ -20,7 +20,7 @@ public class HideManager implements Manager, BottomRightBind {
 
     @Getter
     BottomRightBindElement element =
-            new BottomRightBindElement(0, Keyboard.KEY_H, "beeswarm.hud.hide");
+            new BottomRightBindElement(0, Keyboard.KEY_H, I18N.BEESWARM_HUD_HIDE_PLAYERS);
     ConfigurationManager configurationManager;
 
     @NonFinal

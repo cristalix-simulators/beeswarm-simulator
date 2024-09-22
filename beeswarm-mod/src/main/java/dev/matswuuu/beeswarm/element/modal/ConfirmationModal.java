@@ -5,6 +5,7 @@ import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.val;
 import ru.cristalix.enginex.element.*;
+import ru.cristalix.enginex.event.element.ButtonActionEvent;
 import ru.cristalix.enginex.event.input.MouseLeftReleaseEvent;
 import ru.cristalix.enginex.util.ButtonColor;
 import ru.cristalix.enginex.util.Relative;
@@ -24,7 +25,7 @@ public class ConfirmationModal extends GuiModal {
                 .setOriginAndAlign(Relative.BOTTOM_LEFT)
                 .setSize(new V3(188, 38))
                 .setPos(new V3(12, -12));
-        confirmButton.registerEvent(MouseLeftReleaseEvent.class, event -> {
+        confirmButton.registerEvent(ButtonActionEvent.class, event -> {
             onAccept.run();
             close();
         });
@@ -33,7 +34,7 @@ public class ConfirmationModal extends GuiModal {
                 .setOriginAndAlign(Relative.BOTTOM_RIGHT)
                 .setSize(new V3(188, 38))
                 .setPos(new V3(-12, -12));
-        cancelButton.registerEvent(MouseLeftReleaseEvent.class, event -> close());
+        cancelButton.registerEvent(ButtonActionEvent.class, event -> close());
 
         textElement = new Text()
                 .setLineHeight(24)

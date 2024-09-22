@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.screen.donate.element;
 
+import ru.cristalix.enginex.element.Button;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;

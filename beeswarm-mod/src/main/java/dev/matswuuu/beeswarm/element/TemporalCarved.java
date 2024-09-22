@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.element;
 
-import dev.xdark.clientapi.opengl.GlStateManager;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
@@ -8,8 +7,6 @@ import lombok.experimental.Accessors;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.SuperBuilder;
 import lombok.val;
-import ru.cristalix.enginex.renderer.CarvedRectangleRender;
-import ru.cristalix.enginex.renderer.SimpleDrawer;
 import ru.cristalix.enginex.util.color.Color;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.MathUtil;
@@ -19,7 +16,7 @@ import ru.cristalix.enginex.util.math.MathUtil;
 @Setter
 @Getter
 @FieldDefaults(level = AccessLevel.PROTECTED)
-public class TemporalCarved extends CarvedRectangleBuilder {
+public class TemporalCarved<T extends TemporalCarved<T>> extends CarvedRectangleBuilder {
 
     double start;
     double end;
@@ -49,9 +46,11 @@ public class TemporalCarved extends CarvedRectangleBuilder {
         this.progress = 1;
     }
 
-    public void setDuration(double duration) {
+    @SuppressWarnings("unchecked")
+    public T setDuration(double duration) {
         val current = System.currentTimeMillis();
         setTime(current, (long) (current + duration));
+        return (T) this;
     }
 
     @Override
