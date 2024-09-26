@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.entity.mob.enemy.area.event.rogueviciousbee;
+package dev.matswuuu.beeswarm.entity.mob.enemy.event.rogueviciousbee;
 
 import dev.xdark.clientapi.entity.Entity;
 import dev.xdark.clientapi.opengl.GlStateManager;

@@ -4,4 +4,5 @@ hive:
       glob:
         class: dev.matswuuu.beeswarm.hive.bee.ability.goo.Glob
         name: "glob"
+        sound: "gumdrop"
         radius: 3

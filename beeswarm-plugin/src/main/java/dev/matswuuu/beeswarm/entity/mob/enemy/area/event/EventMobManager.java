@@ -9,6 +9,7 @@ import dev.matswuuu.beeswarm.event.user.mob.enemy.event.EventMobDefeatedEvent;
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.hive.bee.Bee;
 import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.sprukkit.library.event.packet.AsyncGamePlayerSendPacketEvent;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
@@ -17,6 +18,7 @@ import dev.matswuuu.sprukkit.library.util.PlayerUtil;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import net.minecraft.server.v1_12_R1.PacketPlayOutEntityMetadata;
 import net.minecraft.server.v1_12_R1.PacketPlayOutSpawnEntity;
 import net.minecraft.server.v1_12_R1.PacketPlayOutSpawnEntityLiving;
 import org.bukkit.event.player.PlayerChangedWorldEvent;
@@ -40,10 +42,10 @@ public class EventMobManager {
 
         var spawnLocation = event.getSpawnLocation();
         mob.createEntity(spawnLocation);
-        I18n.broadcastI18NMessage(event.getSpawnMessage());
 
-        for (var p : gamePlayerService.getOnlinePlayers(spawnLocation.getWorld()))
-            ModTransferManager.get().send(ModTransferChannel.MOB_EVENT_CREATE, p, mob);
+        I18n.broadcastI18NMessage(event.getSpawnMessage());
+        ModTransferManager.get().sendAll(
+                ModTransferChannel.MOB_EVENT_CREATE, spawnLocation.getWorld(), mob);
     }
 
     public EventMob getMob(UUID uuid) {
@@ -55,11 +57,7 @@ public class EventMobManager {
         var player = event.getPlayer();
         mobs.values().stream()
                 .filter(mob -> mob.getLocation().getWorld().equals(player.getWorld()))
-                .forEach(mob -> {
-                    System.out.println(mob);
-//                    mob.getEntity().
-                    ModTransferManager.get().send(ModTransferChannel.MOB_EVENT_CREATE, player, mob);
-                });
+                .forEach(mob -> ModTransferManager.get().send(ModTransferChannel.MOB_EVENT_CREATE, player, mob));
     }
 
     @GenericEventHandler
@@ -82,11 +80,10 @@ public class EventMobManager {
 
     private void removeMob(EventMob mob) {
         mob.getEntity().die();
+
         var uuid = mob.getUuid();
         mobs.remove(uuid);
-
-        for (var player : gamePlayerService.getOnlinePlayers())
-            ModTransferManager.get().send(ModTransferChannel.REMOVE_ENTITY, player, uuid);
+        ModTransferManager.get().sendAll(ModTransferChannel.REMOVE_ENTITY, uuid);
     }
 
     @GenericEventHandler

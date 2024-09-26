@@ -14,6 +14,7 @@ import java.util.concurrent.TimeUnit;
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
 public abstract class AbstractAbility extends AbstractToken {
 
+    String sound;
     String localizedName;
     String description;
     AbilityType type;

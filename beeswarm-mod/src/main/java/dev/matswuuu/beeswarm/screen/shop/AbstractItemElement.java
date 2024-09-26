@@ -44,7 +44,7 @@ public class AbstractItemElement extends CarvedRectangleBuilder {
 
         val button = getElementById("equip-buy-button", Button.class);
         button.setText(text)
-                .setSize(new V3(166, 38 + button.getText().getLines().length * 12 - 12))
+                .setSize(new V3(166, 38 + button.getTextElement().getLines().length * 12 - 12))
                 .setActive(active);
     }
 

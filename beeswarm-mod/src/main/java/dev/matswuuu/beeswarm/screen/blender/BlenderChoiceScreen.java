@@ -123,7 +123,7 @@ public class BlenderChoiceScreen extends GuiScreen {
             val jsonContext = jsonSerializer.createEmptyContext();
             jsonContext.addComponent("blender-selection-screen", new BlenderSelectionScreen());
             val screen = (BlenderSelectionScreen)
-                    jsonSerializer.loadElementFromJsonFile("ui/blender/blender-selection-screen.json", jsonContext);
+                    jsonSerializer.fromJson("ui/blender/blender-selection-screen.json", jsonContext);
 
             screen.getElementById("cancel-button").registerEvent(MouseLeftReleaseEvent.class, __ ->
                     open(blenderItems.indexOf(currentItem))

@@ -335,6 +335,66 @@
     "hash": "0bd43e85952d08629fb79d46a00bb8b358cf751c"
   },
   {
+    "name": "collect-pollen.ogg",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/sound/collect-pollen.ogg",
+    "hash": "0c46153bc780acd2ff6fe8432555a9a1fb3e4d6d"
+  },
+  {
+    "name": "beam-storm.ogg",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/sound/effect/ability/beam-storm.ogg",
+    "hash": "cd230de8e7c5446105e4148e45cdb5b46b4a8d16"
+  },
+  {
+    "name": "bear-morph.ogg",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/sound/effect/ability/bear-morph.ogg",
+    "hash": "7b6000a6fb2c437f79547c944f244f04c7c3087d"
+  },
+  {
+    "name": "bomb.ogg",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/sound/effect/ability/bomb.ogg",
+    "hash": "657354ed960bf81cada02993c9b51457ab7c1168"
+  },
+  {
+    "name": "focus.ogg",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/sound/effect/ability/focus.ogg",
+    "hash": "0801073a8dc160f5b172dbbcadaaf2265026dee8"
+  },
+  {
+    "name": "gumdrop-barrage.ogg",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/sound/effect/ability/gumdrop-barrage.ogg",
+    "hash": "8992e25d2d9594b066e71612ba0d74a3cfd19080"
+  },
+  {
+    "name": "haste.ogg",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/sound/effect/ability/haste.ogg",
+    "hash": "e0008d4dd1e7a8df8885f69ae5d8df12bb304cb3"
+  },
+  {
+    "name": "impale.ogg",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/sound/effect/ability/impale.ogg",
+    "hash": "ee850ea6d56d103021e38811c633f16fb9d457d9"
+  },
+  {
+    "name": "mark.ogg",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/sound/effect/ability/mark.ogg",
+    "hash": "a0ad3a2c493d654844006bdd9f2ac77293219652"
+  },
+  {
+    "name": "melody.ogg",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/sound/effect/ability/melody.ogg",
+    "hash": "e19bfe57648d97fa0971b17ee0cd2cce4f49e4e1"
+  },
+  {
+    "name": "token-link.ogg",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/sound/effect/ability/token-link.ogg",
+    "hash": "30f7862367b03ebeab7f3db15f0aec94a4f610a4"
+  },
+  {
+    "name": "gumdrop.ogg",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/sound/gumdrop.ogg",
+    "hash": "e69be5fc7ae3c479b4fe23871581935325ec1ca8"
+  },
+  {
     "name": "bee-buzz.ogg",
     "url": "https://storage.c7x.dev/matswuuu/beeswarm/sound/screen/bee-buzz.ogg",
     "hash": "34df5c10e17acd5ea5ceea5705cdc051b3e8ac42"

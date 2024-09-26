@@ -27,9 +27,9 @@ beeswarm:
       case:
         prepositional: "Клубничном"
     spider:
-      localizedname: "Пауковое"
+      localizedname: "Паучье"
       case:
-        prepositional: "Пауковом"
+        prepositional: "Паучьем"
     bamboo:
       localizedname: "Бамбуковое"
       case:

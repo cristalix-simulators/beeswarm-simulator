@@ -15,7 +15,6 @@ import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.item.ItemName;
 import dev.matswuuu.beeswarm.entity.mob.enemy.area.event.EventMobManager;
 import dev.matswuuu.beeswarm.entity.token.TokenService;
-import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.utils.RandomUtil;
 import dev.matswuuu.beeswarm.utils.UserUtil;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
@@ -56,12 +55,24 @@ public class RogueViciousBeeManager {
     @NonFinal
     BukkitTask spikeSpawnerTask;
 
+    private void reset() {
+        mob = null;
+        if (spikeSpawnerTask != null) {
+            spikeSpawnerTask.cancel();
+            spikeSpawnerTask = null;
+        }
+        if (spike != null) {
+            tokenService.removeToken(spike);
+            spike = null;
+        }
+    }
+
     @GenericEventHandler
     public void onDay(DayTimeChangeEvent event) {
         if (!event.isDay()) return;
         if (mob != null)
             new EventMobDieEvent<>(mob, I18n.of("beeswarm.rogueviciousbee.left")).callEvent();
-        clear();
+        reset();
     }
 
     @GenericEventHandler
@@ -78,8 +89,6 @@ public class RogueViciousBeeManager {
                 .location(location.clone().add(0, 1.8, 0))
                 .build();
         new TokenSpawnEvent<>(spike).callEvent();
-
-        Bukkit.broadcastMessage("rogue vicious bee. field: " + field.getName() + " location: " + location);
     }
 
     @GenericEventHandler
@@ -130,7 +139,7 @@ public class RogueViciousBeeManager {
     public void onEventMobDefeated(EventMobDefeatedEvent<RogueViciousBee> event) {
         var mob = event.getMob();
         I18n.broadcastTranslatableMessage("beeswarm.rogueviciousbee.defeated");
-        clear();
+        reset();
 
         var maxHealth = mob.getMaxHealth();
         var found = mob.getFound();
@@ -153,18 +162,6 @@ public class RogueViciousBeeManager {
             new RewardUserEvent(UserUtil.getUser(player), I18N.BEESWARM_ROGUEVICIOUSBEE_REWARD)
                     .setItems(Map.of(ItemName.STINGER, amount + (mob.isGifted() ? giftedBonus : 0L)))
                     .callEvent();
-        }
-    }
-
-    private void clear() {
-        mob = null;
-        if (spikeSpawnerTask != null) {
-            spikeSpawnerTask.cancel();
-            spikeSpawnerTask = null;
-        }
-        if (spike != null) {
-            tokenService.removeToken(spike);
-            spike = null;
         }
     }
 

@@ -22,18 +22,17 @@ public class DonateGroup extends Container {
 
         val groupNameText = new Text(groupName)
                 .setScale(1.16)
-                .setPos(new V3(0, 14))
                 .setOriginAndAlign(Relative.TOP);
 
         val rows = elements.size() == 1 ? 1 : groupType.getColumns();
         val layout = new GridLayout(LayoutPriority.HORIZONTAL, -1, rows, 14)
-                .setPos(new V3(0, 44))
+                .setPos(new V3(0, 32))
                 .setOriginAndAlign(Relative.TOP)
                 .addChild(elements.stream()
                         .map(AbstractDonateElement::getBackgroundElement)
                         .toArray(AbstractElement[]::new));
 
-        setSize(new V3(760, 28 + layout.getSize().getY()));
+        setSize(new V3(760, 32 + layout.getSize().getY()));
         addChild(groupNameText, layout);
     }
 

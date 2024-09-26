@@ -2,10 +2,10 @@ package dev.matswuuu.beeswarm.bytebuf.handlers.entity.enemy;
 
 import dev.matswuuu.beeswarm.entity.mob.enemy.antchallenge.Lawnmower;
 import dev.matswuuu.beeswarm.world.WorldManager;
-import dev.matswuuu.beeswarm.utils.EntityUtil;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.context.ByteBufReadContext;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.handler.ByteBufReader;
+import dev.matswuuu.sprukkit.mod.util.EntityUtil;
 import dev.xdark.clientapi.entity.EntityLivingBase;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;

@@ -4,6 +4,7 @@ hive:
       buzz-bomb:
         class: dev.matswuuu.beeswarm.hive.bee.ability.bomb.Bomb
         name: "buzz-bomb"
+        sound: "bomb"
         maxAmount: 10
         buffs:
           BOMB_POLLEN: 0.15
@@ -13,6 +14,7 @@ hive:
       red-bomb:
         class: dev.matswuuu.beeswarm.hive.bee.ability.bomb.Bomb
         name: "red-bomb"
+        sound: "bomb"
         maxAmount: 10
         buffs:
           BOMB_POLLEN: 0.15
@@ -22,6 +24,7 @@ hive:
       blue-bomb:
         class: dev.matswuuu.beeswarm.hive.bee.ability.bomb.Bomb
         name: "blue-bomb"
+        sound: "bomb"
         maxAmount: 10
         buffs:
           BOMB_POLLEN: 0.15
@@ -31,6 +34,7 @@ hive:
       buzz-bomb-plus:
         class: dev.matswuuu.beeswarm.hive.bee.ability.bomb.Bomb
         name: "buzz-bomb-plus"
+        sound: "bomb"
         maxAmount: 10
         buffs:
           BOMB_POLLEN: 0.20
@@ -40,6 +44,7 @@ hive:
       red-bomb-plus:
         class: dev.matswuuu.beeswarm.hive.bee.ability.bomb.Bomb
         name: "red-bomb-plus"
+        sound: "bomb"
         maxAmount: 10
         buffs:
           BOMB_POLLEN: 0.20
@@ -49,6 +54,7 @@ hive:
       blue-bomb-plus:
         class: dev.matswuuu.beeswarm.hive.bee.ability.bomb.Bomb
         name: "blue-bomb-plus"
+        sound: "bomb"
         maxAmount: 10
         buffs:
           BOMB_POLLEN: 0.20

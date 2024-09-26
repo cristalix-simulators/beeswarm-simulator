@@ -45,7 +45,7 @@ public class TopBar extends Container {
                 .setColor(Palette.BLACK.alpha(0.62))
                 .setSize(new V3(150, 24))
                 .setOriginAndAlign(Relative.RIGHT);
-        pollenBar.getText().setShadow(true);
+        pollenBar.getTextElement().setShadow(true);
 
         setSize(new V3(332, 24));
         setPos(new V3(0, 16));

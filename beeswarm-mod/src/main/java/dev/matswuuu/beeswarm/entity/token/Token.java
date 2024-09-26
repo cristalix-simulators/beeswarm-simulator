@@ -2,9 +2,9 @@ package dev.matswuuu.beeswarm.entity.token;
 
 import dev.matswuuu.beeswarm.entity.AbstractEntity;
 import dev.matswuuu.beeswarm.entity.Collidable;
-import dev.matswuuu.beeswarm.utils.Location;
 import dev.matswuuu.beeswarm.entity.Moving;
 import dev.matswuuu.beeswarm.event.entity.EntityDieEvent;
+import dev.matswuuu.sprukkit.mod.util.Location;
 import dev.xdark.clientapi.entity.EntityItem;
 import dev.xdark.clientapi.entity.EntityProvider;
 import dev.xdark.clientapi.item.ItemStack;

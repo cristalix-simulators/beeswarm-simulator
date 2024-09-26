@@ -25,7 +25,7 @@ public class ElementUtil {
     }
 
     public V3 updateButtonSize(Button button) {
-        val text = button.getText();
+        val text = button.getTextElement();
         button.setSize(new V3(32 + text.getSize().getX(), 38 + (text.getLines().length - 1) * 12));
         return button.getSize();
     }

@@ -31,5 +31,7 @@ sprukkit:
         description: "Отладка пакетов."
         enabled: "Отладка включена."
         disabled: "Отладка выключена."
+    sound:
+      no-sound: "§cЗвук '%s' не найден или не загружен."
   test:
     player: "Игрок"

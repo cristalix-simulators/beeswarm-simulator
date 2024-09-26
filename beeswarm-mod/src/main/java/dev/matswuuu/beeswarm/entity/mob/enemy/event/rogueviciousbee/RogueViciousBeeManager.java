@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.entity.mob.enemy.area.event.rogueviciousbee;
+package dev.matswuuu.beeswarm.entity.mob.enemy.event.rogueviciousbee;
 
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;

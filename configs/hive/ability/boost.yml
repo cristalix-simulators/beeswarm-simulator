@@ -28,6 +28,7 @@ hive:
       haste:
         class: dev.matswuuu.beeswarm.hive.bee.ability.boost.BoostAbility
         name: "haste"
+        sound: "haste"
         type: POLLEN
         duration: 20
         maxAmount: 10
@@ -45,6 +46,7 @@ hive:
       focus:
         class: dev.matswuuu.beeswarm.hive.bee.ability.boost.BoostAbility
         name: "focus"
+        sound: "focus"
         type: OTHER
         duration: 20
         maxAmount: 10
@@ -61,6 +63,7 @@ hive:
       melody:
         class: dev.matswuuu.beeswarm.hive.bee.ability.boost.BoostAbility
         name: "melody"
+        sound: "melody"
         type: ATTACK
         duration: 30
         maxAmount: 1

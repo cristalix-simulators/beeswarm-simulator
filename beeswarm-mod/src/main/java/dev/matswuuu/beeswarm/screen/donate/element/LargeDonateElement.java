@@ -6,6 +6,7 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.event.element.ButtonActionEvent;
+import ru.cristalix.enginex.event.input.MouseLeftClickEvent;
 import ru.cristalix.enginex.event.input.MouseLeftReleaseEvent;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Palette;
@@ -55,7 +56,7 @@ public class LargeDonateElement extends AbstractDonateElement {
         }
 
         val firstButton = amountsVertical.getChilds().get(0);
-        firstButton.fireEvent(new MouseLeftReleaseEvent(firstButton));
+        firstButton.fireEvent(new MouseLeftClickEvent(firstButton));
 
         backgroundElement.setSize(new V3(364, 120))
                 .setColor(Palette.GREY_DARK.alpha(0.62))

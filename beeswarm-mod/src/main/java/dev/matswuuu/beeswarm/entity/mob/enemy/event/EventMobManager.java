@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.entity.mob.enemy.area.event;
+package dev.matswuuu.beeswarm.entity.mob.enemy.event;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.entity.EntityManager;
@@ -14,6 +14,7 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import ru.cristalix.enginex.Enginex;
 
 import java.util.UUID;
 
@@ -49,12 +50,12 @@ public class EventMobManager implements Manager {
     }
 
     private void addTarget(UUID uuid) {
-        val mob = (EnemyMob) entityManager.getEntity(uuid);
+        EnemyMob mob = entityManager.getEntity(uuid);
         if (mob != null) beeManager.getTargetMobs().add(mob);
     }
 
     private void removeTarget(UUID uuid) {
-        val mob = (EnemyMob) entityManager.getEntity(uuid);
+        EnemyMob mob = entityManager.getEntity(uuid);
         if (mob != null) beeManager.getTargetMobs().remove(mob);
     }
 

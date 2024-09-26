@@ -27,7 +27,6 @@ public class BeeGatherTask implements Runnable {
 
     @Override
     public void run() {
-        var random = new Random();
         for (var user : gamePlayerService.getOnlineGamePlayers(User.class)) {
             var field = fieldService.getField(user);
             if (field == null || !user.getTargetMobs().isEmpty()) continue;

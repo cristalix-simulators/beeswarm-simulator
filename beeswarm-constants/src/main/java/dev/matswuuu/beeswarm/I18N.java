@@ -6,6 +6,7 @@ import lombok.experimental.UtilityClass;
 public class I18N {
 
     public final String SPRUKKIT_TEST_PLAYER = "sprukkit.test.player";
+    public final String SPRUKKIT_COMMAND_SOUND_NO_SOUND = "sprukkit.command.sound.no-sound";
     public final String SPRUKKIT_COMMAND_DEFAULT_DEBUG_DISABLED = "sprukkit.command.default.debug.disabled";
     public final String SPRUKKIT_COMMAND_DEFAULT_DEBUG_ENABLED = "sprukkit.command.default.debug.enabled";
     public final String SPRUKKIT_COMMAND_DEFAULT_DEBUG_DESCRIPTION = "sprukkit.command.default.debug.description";
@@ -1094,6 +1095,7 @@ public class I18N {
     public final String BEESWARM_GUIDE_GUIDENPC2_DIALOG3 = "beeswarm.guide.guidenpc2.dialog3";
     public final String BEESWARM_GUIDE_GUIDENPC2_DIALOG2 = "beeswarm.guide.guidenpc2.dialog2";
     public final String BEESWARM_GUIDE_GUIDENPC2_DIALOG1 = "beeswarm.guide.guidenpc2.dialog1";
+    public final String BEESWARM_GUIDE_GUIDENPC1_DIALOG4 = "beeswarm.guide.guidenpc1.dialog4";
     public final String BEESWARM_GUIDE_GUIDENPC1_DIALOG3 = "beeswarm.guide.guidenpc1.dialog3";
     public final String BEESWARM_GUIDE_GUIDENPC1_DIALOG2 = "beeswarm.guide.guidenpc1.dialog2";
     public final String BEESWARM_GUIDE_GUIDENPC1_DIALOG1 = "beeswarm.guide.guidenpc1.dialog1";

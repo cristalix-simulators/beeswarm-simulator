@@ -21,7 +21,7 @@ import java.util.Set;
 @Component
 @Setter
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class SoundManager {
+public class PacketSoundManager {
 
     Set<String> disable;
 

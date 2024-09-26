@@ -9,10 +9,10 @@ import dev.matswuuu.beeswarm.gameloop.PeriodicalGameLoop;
 import dev.matswuuu.beeswarm.hive.bee.Bee;
 import dev.matswuuu.beeswarm.hive.bee.ability.impale.ImpaleSpike;
 import dev.matswuuu.beeswarm.world.WorldManager;
-import dev.matswuuu.beeswarm.utils.EntityUtil;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
+import dev.matswuuu.sprukkit.mod.util.EntityUtil;
 import dev.xdark.clientapi.event.render.EntityRender;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -100,7 +100,10 @@ public class EntityManager implements Manager {
 
             if (entity instanceof Collidable) {
                 val collidableEntity = (Collidable) entity;
-                val intersectsPlayer = EntityUtil.intersectsPlayer(entity);
+                val intersectsPlayer = EntityUtil.intersectsEntity(
+                        Enginex.getPlayer().getEntityBoundingBox(),
+                        entity.getEntity().getEntityBoundingBox()
+                );
                 val intersected = collidableEntity.isIntersected();
 
                 if (!intersected && intersectsPlayer) {

@@ -38,11 +38,11 @@ public class DonateScreen extends BindGuiScreen {
                 .setOriginAndAlign(Relative.TOP_RIGHT);
 
         scroll = new VerticalScrollView<VerticalLayout>()
-                .setSize(new V3(760, 754))
+                .setSize(new V3(760, 780))
                 .setPos(new V3(0, 14))
                 .setOriginAndAlign(Relative.TOP);
         scroll.getLayout()
-                .setSpacing(22);
+                .setSpacing(18);
         scroll.getHandle()
                 .setColor(Palette.GREY.alpha(0.62));
         scroll.getBar()

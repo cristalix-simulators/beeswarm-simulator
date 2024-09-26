@@ -19,7 +19,7 @@ public class HealthBarManager implements Manager {
                 .setPos(new V3(0, -60))
                 .setSize(new V3(292, 24))
                 .setOriginAndAlign(Relative.BOTTOM);
-        healthBar.getText().setShadow(true);
+        healthBar.getTextElement().setShadow(true);
 
         healthBar.registerEvent(PreTickEvent.class, event -> {
             val player = Enginex.getPlayer();
@@ -28,7 +28,7 @@ public class HealthBarManager implements Manager {
             val progress = health / maxHealth;
 
             healthBar.setProgress(progress);
-            healthBar.getText().setValue("\uE19A " + health + "/" + (int) maxHealth);
+            healthBar.getTextElement().setValue("\uE19A " + health + "/" + (int) maxHealth);
         });
 
         Overlay.add(healthBar);

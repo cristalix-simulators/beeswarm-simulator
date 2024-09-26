@@ -8,6 +8,7 @@ import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
+import org.bukkit.World;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -18,6 +19,7 @@ public class SpikeSpawnerTask implements Runnable {
     List<Spike> spikes = new ArrayList<>();
     int spikeAmount;
     Field field;
+    World world;
 
     @NonFinal
     int tick;
@@ -25,6 +27,7 @@ public class SpikeSpawnerTask implements Runnable {
     public SpikeSpawnerTask(int spikeAmount, Field field) {
         this.spikeAmount = spikeAmount;
         this.field = field;
+        this.world = field.getRandomFlowerBlock().getLocation().getWorld();
     }
 
     @Override
@@ -47,7 +50,7 @@ public class SpikeSpawnerTask implements Runnable {
             }
 
             ModTransferManager.get().sendAll(
-                    ModTransferChannel.SPAWN_ROGUE_VICIOUS_BEE_CIRCLES, args.toArray());
+                    ModTransferChannel.SPAWN_ROGUE_VICIOUS_BEE_CIRCLES, world, args.toArray());
 
             tick = 0;
             return;

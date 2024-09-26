@@ -1,10 +1,10 @@
 package dev.matswuuu.beeswarm.bytebuf.handlers.entity.token;
 
-import dev.matswuuu.beeswarm.utils.Location;
 import dev.matswuuu.beeswarm.entity.token.Token;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.context.ByteBufReadContext;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.handler.ByteBufReader;
+import dev.matswuuu.sprukkit.mod.util.Location;
 import lombok.val;
 
 public class TokenReader implements ByteBufReader<Token> {

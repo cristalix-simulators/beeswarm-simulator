@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.particle.sprinkler;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
-import dev.matswuuu.beeswarm.utils.EntityUtil;
 import dev.matswuuu.beeswarm.hud.bind.OverlayBindElement;
 import dev.matswuuu.beeswarm.hud.bind.hotbar.HotBarBind;
 import dev.matswuuu.beeswarm.hud.bind.hotbar.HotBarBindElement;
@@ -11,6 +10,7 @@ import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.module.Manager;
+import dev.matswuuu.sprukkit.mod.util.EntityUtil;
 import gg.cristalix.particle.system.Curve;
 import gg.cristalix.particle.system.ParticleData;
 import gg.cristalix.particle.system.ParticleSystem;

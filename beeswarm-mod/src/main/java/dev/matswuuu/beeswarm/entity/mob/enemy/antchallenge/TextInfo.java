@@ -50,7 +50,7 @@ public class TextInfo extends CarvedRectangle {
         progressBar.getBar()
                 .setSizeY(8)
                 .setColor(Palette.GREEN);
-        progressBar.getText()
+        progressBar.getTextElement()
                 .setPos(new V3(0, 18));
 
         val challengeNameTextSize = challengeNameText.getSize();

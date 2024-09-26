@@ -25,7 +25,7 @@ public abstract class EventMob extends AreaMob {
 
     @Override
     public EntityEnemyMob createEntity(Location spawnLocation) {
-        entity = new EntityEventMob(this, spawnLocation, field.getBoundingBox());
+        entity = new EntityEventMob(this, spawnLocation);
         spawnEntity(spawnLocation);
         return entity;
     }

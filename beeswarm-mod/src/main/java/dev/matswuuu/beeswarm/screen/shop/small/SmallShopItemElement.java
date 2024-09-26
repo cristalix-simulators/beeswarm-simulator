@@ -109,7 +109,7 @@ public class SmallShopItemElement extends AbstractItemElement {
         super.updateButton();
 
         val button = getElementById("equip-buy-button", Button.class);
-        button.setSize(new V3(250, 38 + button.getText().getLines().length * 12 - 12));
+        button.setSize(new V3(250, 38 + button.getTextElement().getLines().length * 12 - 12));
 
         if (honeyPrice > 0)
             button.setText(I18n.of(I18N.BEESWARM_SHOP_BUTTON_BUY_FOR, Utils.formatNumber(honeyPrice * selected)));

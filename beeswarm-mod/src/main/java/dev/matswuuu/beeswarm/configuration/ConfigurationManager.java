@@ -40,7 +40,7 @@ public class ConfigurationManager implements Manager {
             e.printStackTrace();
 
             try {
-                if (Files.exists(CONFIGURATION_PATH)) Files.delete(CONFIGURATION_PATH);
+                Files.deleteIfExists(CONFIGURATION_PATH);
             } catch (IOException e1) {
                 Enginex.sendChatMessage(I18N.BEESWARM_MOD_COULD_NOT_LOAD_CONFIGURATION_FILE);
                 e1.printStackTrace();

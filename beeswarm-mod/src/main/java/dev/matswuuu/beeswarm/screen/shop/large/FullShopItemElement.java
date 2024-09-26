@@ -113,7 +113,7 @@ public class FullShopItemElement extends AbstractItemElement {
                 .setPos(new V3(0, -14))
                 .setOriginAndAlign(Relative.BOTTOM)
                 .setActive(canEquip || canPurchase);
-        button.getText().setAutoSkip(138);
+        button.getTextElement().setAutoSkip(138);
         button.registerEvent(ButtonActionEvent.class, event -> {
             new BuyItemEvent(name).call();
             Enginex.getCurrentScreen().close();

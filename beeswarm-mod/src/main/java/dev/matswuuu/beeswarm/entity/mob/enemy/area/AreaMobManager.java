@@ -26,18 +26,14 @@ public class AreaMobManager implements Manager {
             if (mob instanceof AreaMob)
                 beeManager.getTargetMobs().add((AreaMob) mob);
         });
-        eventManager.registerEventHandler(EntityDieEvent.class, event -> {
-            val mob = event.getEntity();
-            if (mob instanceof EnemyMob)
-                beeManager.getTargetMobs().remove(mob);
-        });
     }
 
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
         modTransferManager.registerChannel(
                 ModTransferChannel.MOB_AREA_CREATE,
-                AreaMob.class, mob -> new EntitySpawnEvent<>(mob).call());
+                AreaMob.class, mob -> new EntitySpawnEvent<>(mob).call()
+        );
     }
 
 }

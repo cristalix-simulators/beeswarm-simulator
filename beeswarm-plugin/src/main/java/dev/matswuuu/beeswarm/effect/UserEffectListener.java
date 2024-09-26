@@ -57,7 +57,7 @@ public class UserEffectListener {
                 buffs.merge(e.getKey(), e.getValue(), Float::sum);
 
             if (container instanceof FieldEffectContainer fieldContainer)
-                for (var e : fieldContainer.getBuffs().entrySet())
+                for (var e : fieldContainer.getFieldBuffs().entrySet())
                     buffs.merge(e.getKey(), e.getValue(), Float::sum);
         }
 

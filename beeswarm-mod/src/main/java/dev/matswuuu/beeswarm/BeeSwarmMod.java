@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm;
 
-import com.mojang.authlib.properties.Property;
 import dev.matswuuu.beeswarm.bytebuf.handlers.entity.*;
 import dev.matswuuu.beeswarm.bytebuf.handlers.entity.enemy.*;
 import dev.matswuuu.beeswarm.bytebuf.handlers.entity.token.AbilityReader;
@@ -16,8 +15,8 @@ import dev.matswuuu.beeswarm.entity.ServerSideEntityManager;
 import dev.matswuuu.beeswarm.entity.amulet.AmuletManager;
 import dev.matswuuu.beeswarm.entity.mob.enemy.EnemyMobManager;
 import dev.matswuuu.beeswarm.entity.mob.enemy.antchallenge.AntChallengeManager;
-import dev.matswuuu.beeswarm.entity.mob.enemy.area.event.EventMobManager;
-import dev.matswuuu.beeswarm.entity.mob.enemy.area.event.rogueviciousbee.RogueViciousBeeManager;
+import dev.matswuuu.beeswarm.entity.mob.enemy.event.EventMobManager;
+import dev.matswuuu.beeswarm.entity.mob.enemy.event.rogueviciousbee.RogueViciousBeeManager;
 import dev.matswuuu.beeswarm.entity.mob.enemy.area.AreaMobManager;
 import dev.matswuuu.beeswarm.entity.mob.publicmob.firefly.FireflyManager;
 import dev.matswuuu.beeswarm.entity.token.TokenManager;
@@ -62,13 +61,12 @@ import dev.matswuuu.beeswarm.particle.sprinkler.SprinklerManager;
 import dev.matswuuu.beeswarm.world.WorldManager;
 import dev.matswuuu.beeswarm.hud.notification.NotificationManager;
 import dev.matswuuu.sprukkit.mod.AbstractSprukkitMod;
+import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.ByteBufHandlerService;
 import dev.matswuuu.sprukkit.mod.module.ManagerInjector;
-import dev.xdark.clientapi.chat.Chat;
-import dev.xdark.clientapi.event.chat.ChatSend;
-import dev.xdark.clientapi.network.NetworkPlayerInfo;
-import dev.xdark.clientapi.resource.ResourceLocation;
-import lombok.val;
+import dev.matswuuu.sprukkit.mod.resource.ResourceLoader;
+import dev.matswuuu.sprukkit.mod.resource.sound.SoundManager;
+import dev.matswuuu.sprukkit.mod.resource.texture.TextureManager;
 import ru.cristalix.enginex.Enginex;
 
 public class BeeSwarmMod extends AbstractSprukkitMod {
@@ -78,10 +76,12 @@ public class BeeSwarmMod extends AbstractSprukkitMod {
         super.asyncOnLoad();
         registerBinds();
         lateInit();
+
+        managerInjector.get(ResourceLoader.class).loadFromResources();
     }
 
     @Override
-    protected void registerByteBufHandlers(ByteBufHandlerService byteBufHandlerService) {
+    public void registerByteBufHandlers(ByteBufHandlerService byteBufHandlerService) {
         byteBufHandlerService.registerHandlers(
                 new AbilityReader(),
                 new BeeReader(),
@@ -102,6 +102,10 @@ public class BeeSwarmMod extends AbstractSprukkitMod {
 
     @Override
     protected void registerManagers(ManagerInjector managerInjector) {
+        managerInjector.register(new ResourceLoader());
+        managerInjector.register(new TextureManager());
+        managerInjector.register(new SoundManager());
+
         managerInjector.register(new PlayerNameTagManager());
         managerInjector.register(new ConfigurationManager());
         managerInjector.register(new CancellableRenderManager());

@@ -28,7 +28,7 @@ public class HealthBar extends ProgressBar {
         setSize(30, 3, 0);
         setColor(Palette.WORLD_GREY);
         getBar().setPosZ(-0.01);
-        getText().setScale(0.16).setPosZ(-0.016);
+        getTextElement().setScale(0.16).setPosZ(-0.016);
 
         registerEvent(PreTransformEvent.class, event -> {
             updateBarPos();
@@ -51,7 +51,7 @@ public class HealthBar extends ProgressBar {
             setProgress((double) health / maxHealth);
             val formattedHealth = Utils.formatNumber(health) + "/" + Utils.formatNumber(maxHealth);
 
-            getText().setValue(formattedHealth);
+            getTextElement().setValue(formattedHealth);
             getBar().setColor(
                     Palette.RED.progressTo(Palette.GREEN, getRenderProgress()).setAlpha(1));
 

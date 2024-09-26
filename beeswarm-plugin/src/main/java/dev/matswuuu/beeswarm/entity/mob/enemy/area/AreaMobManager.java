@@ -37,13 +37,6 @@ public class AreaMobManager {
     }
 
     @GenericEventHandler
-    public void onPlayerChangedWorld(PlayerChangedWorldEvent event) {
-        var user = UserUtil.getUser(event.getPlayer());
-        for (var mob : new ArrayList<>(user.getTargetMobs()))
-            if (mob instanceof AreaMob) new EnemyMobDieEvent<>(user, mob).callEvent();
-    }
-
-    @GenericEventHandler
     public void onEnemyMobDie(EnemyMobDieEvent<AreaMob> event) {
         event.getMob().restore();
     }
