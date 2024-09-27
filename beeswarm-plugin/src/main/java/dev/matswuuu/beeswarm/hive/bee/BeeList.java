@@ -1,6 +1,8 @@
 package dev.matswuuu.beeswarm.hive.bee;
 
+import dev.matswuuu.beeswarm.hive.bee.ability.AbstractAbility;
 import lombok.AccessLevel;
+import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import org.springframework.data.annotation.Transient;
 
@@ -11,6 +13,8 @@ public class BeeList extends ArrayList<Bee> {
 
     @Transient
     Set<String> appliedGiftedBonus  = new HashSet<>();
+    @Transient
+    Map<UUID, AbstractAbility> abilities = new HashMap<>();
 
     public void addGiftedBonus(Bee bee) {
         appliedGiftedBonus.add(bee.getBeeType().getName());
@@ -22,6 +26,18 @@ public class BeeList extends ArrayList<Bee> {
 
     public boolean isGiftedBonusApplied(Bee bee) {
         return appliedGiftedBonus.contains(bee.getBeeType().getName());
+    }
+
+    public void addAbility(AbstractAbility ability) {
+        abilities.put(ability.getId(), ability);
+    }
+
+    public void removeAbility(AbstractAbility ability) {
+        abilities.remove(ability.getId());
+    }
+
+    public AbstractAbility getAbility(UUID tokenUuid) {
+        return abilities.get(tokenUuid);
     }
 
 }

@@ -48,6 +48,7 @@ public class ModTransferChannel {
     public final String HIVE_SLOT_ITEM_USE = "bss:slot_item_use";
     public final String HIVE_BEE_CREATE = "bss:create_bee";
     public final String HIVE_BEE_TOKEN_SPAWN = "bss:spawn_bee_token";
+    public final String HIVE_BEE_TOKEN_AVAILABLE_FOR_COLLECTION = "bss:token-available";
     public final String HIVE_BEE_TOKEN_TOKEN_LINK = "bss:token_link";
     public final String HIVE_BEE_TOKEN_IMPALE = "bss:impale";
     public final String HIVE_BEE_TOKEN_BEAM_STORM = "bss:beam-storm";

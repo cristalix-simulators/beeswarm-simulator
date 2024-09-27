@@ -38,6 +38,10 @@ public abstract class AbstractToken {
     @NonFinal
     Location location;
 
+    public boolean canCollect() {
+        return true;
+    }
+
     public static abstract class AbstractTokenBuilder<C extends AbstractToken, B extends AbstractTokenBuilder<C, B>> {
 
         public B name(String name) {

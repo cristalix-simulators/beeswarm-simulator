@@ -4,12 +4,15 @@ import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.entity.token.AbstractToken;
 import lombok.AccessLevel;
 import lombok.Getter;
+import lombok.Setter;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 import lombok.experimental.SuperBuilder;
 
 import java.util.concurrent.TimeUnit;
 
 @SuperBuilder
+@Setter
 @Getter
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
 public abstract class AbstractAbility extends AbstractToken {
@@ -19,6 +22,9 @@ public abstract class AbstractAbility extends AbstractToken {
     String description;
     AbilityType type;
     double duration;
+
+    @NonFinal
+    boolean canCollect;
 
     public enum AbilityType {
         ATTACK,

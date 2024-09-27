@@ -64,6 +64,8 @@ public class BeeManager implements Manager {
                 if (bee.moveTo(token.getLocation().getV3())) {
                     tokens.remove(bee);
                     token.setTimeCreated(System.currentTimeMillis());
+                    ModTransferManager.get().send(
+                            ModTransferChannel.HIVE_BEE_TOKEN_AVAILABLE_FOR_COLLECTION, token.getUuid());
                     new EntitySpawnEvent<>(token).call();
                 }
             } else if (!targetMobs.isEmpty()) attackMob(bee);

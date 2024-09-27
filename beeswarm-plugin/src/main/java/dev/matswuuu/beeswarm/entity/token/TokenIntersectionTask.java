@@ -28,6 +28,8 @@ public class TokenIntersectionTask implements Runnable {
         var active = tokenService.getActive();
         for (var e : new HashMap<>(active).entrySet()) {
             var token = e.getKey();
+            if (!token.canCollect()) continue;
+
             var location = token.getLocation();
             var ownerUuid = e.getValue();
 
