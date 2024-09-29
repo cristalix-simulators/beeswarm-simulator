@@ -23,7 +23,7 @@ public class Bomb extends AbstractBoostAbility {
 
         public BombBuilder() {
             type(AbilityType.POLLEN);
-            duration(5);
+            duration(8);
         }
 
     }

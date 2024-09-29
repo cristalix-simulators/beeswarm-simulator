@@ -73,7 +73,7 @@ hive:
         class: dev.matswuuu.beeswarm.hive.bee.ability.boost.BoostAbility
         name: "inspire"
         type: POLLEN
-        duration: 5
+        duration: 6
         maxAmount: 50
         buffs:
           POLLEN: 1

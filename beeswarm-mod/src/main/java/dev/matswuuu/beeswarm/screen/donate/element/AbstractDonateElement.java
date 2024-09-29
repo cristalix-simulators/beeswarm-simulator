@@ -5,10 +5,7 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
-import ru.cristalix.enginex.element.Button;
-import ru.cristalix.enginex.element.CarvedRectangle;
-import ru.cristalix.enginex.element.Image;
-import ru.cristalix.enginex.element.Text;
+import ru.cristalix.enginex.element.*;
 
 @Setter
 @Getter
@@ -18,7 +15,7 @@ public class AbstractDonateElement {
     CarvedRectangle backgroundElement = new CarvedRectangle();
     Image image;
     Text descriptionText;
-    Button buyButton;
+    AbstractButton<?> buyButton;
     String name;
     String description;
 
@@ -36,7 +33,7 @@ public class AbstractDonateElement {
         this.price = price;
         this.image = new Image(texture);
         this.descriptionText = new Text(description);
-        this.buyButton = new Button(price + " \uE03B");
+        this.buyButton = new MaterialButton(price + " \uE03B");
 
         if (!tooltip.isEmpty()) backgroundElement.setTooltip(tooltip);
         backgroundElement.addChild(image, descriptionText, buyButton);

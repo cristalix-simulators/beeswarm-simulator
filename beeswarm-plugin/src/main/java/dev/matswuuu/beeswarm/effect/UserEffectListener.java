@@ -10,7 +10,6 @@ import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.ItemUtil;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerInitializeEvent;
-import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerQuitEvent;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
@@ -37,7 +36,7 @@ public class UserEffectListener {
             new UserEffectStartEvent<>(user, effect).setGamePlayerInitialize(true).callEvent();
     }
 
-    private Collection<EffectContainer> getSameContainers(User user, String texture) {
+    private Collection<EffectContainer> getSimilarContainers(User user, String texture) {
         return user.getEffects().values().stream()
                 .filter(container -> container.getTexture().equals(texture))
                 .toList();
@@ -74,18 +73,19 @@ public class UserEffectListener {
     public void onUserEffectStart(UserEffectStartEvent<?> event) {
         var user = event.getGamePlayer();
         var container = event.getEffect();
+
         user.getEffects().put(container.getEffectId(), container);
 
         var texture = container.getTexture();
-        var sameContainers = getSameContainers(user, texture);
+        var similarContainers = getSimilarContainers(user, texture);
 
-        getImminentContainer(sameContainers).ifPresent(imminent ->
+        getImminentContainer(similarContainers).ifPresent(imminent ->
                 ModTransferManager.get().send(ModTransferChannel.EFFECT_ADD, user,
                         texture,
                         imminent.getStart(),
                         imminent.getDuration(),
-                        getLocalizedNames(sameContainers),
-                        ItemUtil.getCharacteristics(getBuffs(sameContainers), true)
+                        getLocalizedNames(similarContainers),
+                        ItemUtil.getCharacteristics(getBuffs(similarContainers), true)
                 )
         );
     }
@@ -96,15 +96,15 @@ public class UserEffectListener {
         var container = event.getEffect();
 
         var texture = container.getTexture();
-        var sameContainers = getSameContainers(user, texture);
+        var similarContainers = getSimilarContainers(user, texture);
 
-        getImminentContainer(sameContainers).ifPresent(imminent ->
+        getImminentContainer(similarContainers).ifPresent(imminent ->
                 ModTransferManager.get().send(ModTransferChannel.EFFECT_REMOVE, user,
                         texture,
                         imminent.getStart(),
                         imminent.getDuration(),
-                        getLocalizedNames(sameContainers),
-                        ItemUtil.getCharacteristics(getBuffs(sameContainers), true)
+                        getLocalizedNames(similarContainers),
+                        ItemUtil.getCharacteristics(getBuffs(similarContainers), true)
                 )
         );
         user.getEffects().remove(container);
@@ -114,11 +114,27 @@ public class UserEffectListener {
     public void onUserStackableEffectStart(UserEffectStartEvent<StackableEffectContainer> event) {
         if (event.isGamePlayerInitialize()) return;
 
-        var effect = event.getEffect();
-        var effects = event.getGamePlayer().getEffects().get(effect.getEffectId());
-        var maxAmount = effect.getMaxAmount();
+        var user = event.getGamePlayer();
+        var container = event.getEffect();
+        var effects = user.getEffects().get(container.getEffectId());
+        var maxAmount = container.getMaxAmount();
 
-        event.setCancelled(effects != null && maxAmount != -1 && effects.size() >= maxAmount);
+        event.setCancelled(effects != null && maxAmount != -1 && effects.size() > maxAmount);
+
+        if (container.isRestoringDuration()) {
+            var texture = container.getTexture();
+            var similarContainers = getSimilarContainers(user, texture);
+            for (var similarContainer : similarContainers)
+                similarContainer.resetTime();
+
+            getImminentContainer(similarContainers).ifPresent(imminent ->
+                    ModTransferManager.get().send(ModTransferChannel.EFFECT_UPDATE, user,
+                            texture,
+                            imminent.getStart(),
+                            imminent.getDuration()
+                    )
+            );
+        }
     }
 
 }

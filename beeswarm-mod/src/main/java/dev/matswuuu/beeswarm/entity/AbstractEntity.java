@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.entity;
 import dev.matswuuu.sprukkit.mod.util.EntityUtil;
 import dev.matswuuu.sprukkit.mod.util.Location;
 import dev.xdark.clientapi.entity.Entity;
+import dev.xdark.clientapi.entity.EntityItem;
 import dev.xdark.clientapi.item.ItemStack;
 import lombok.*;
 import lombok.experimental.Accessors;

@@ -67,11 +67,12 @@ public class InventoryItemElement extends CarvedRectangle {
         });
 
         if (item.isUsable()) {
-            registerEvent(MouseLeftClickEvent.class, event ->
-                    confirmationModal.open("beeswarm.inventory.use2", () ->
-                            ModTransferManager.get().send(ModTransferChannel.ACTIVATE_USABLE_ITEM, name)
-                    )
-            );
+            registerEvent(MouseLeftClickEvent.class, event -> {
+                confirmationModal.setCooldownId(name + "-confirmation-modal");
+                confirmationModal.open("beeswarm.inventory.use2", () ->
+                                ModTransferManager.get().send(ModTransferChannel.ACTIVATE_USABLE_ITEM, name)
+                );
+            });
             registerEvent(HoverEvent.class, event -> {
                 Animation.stop(useItemLabel, "use-label");
 

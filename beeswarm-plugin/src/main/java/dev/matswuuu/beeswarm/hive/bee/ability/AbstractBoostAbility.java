@@ -32,6 +32,11 @@ public abstract class AbstractBoostAbility extends AbstractAbility implements St
     }
 
     @Override
+    public boolean isRestoringDuration() {
+        return true;
+    }
+
+    @Override
     public boolean shouldBeSaved() {
         return false;
     }

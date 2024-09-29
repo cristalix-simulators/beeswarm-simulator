@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.hive.bee.ability.tokenlink;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.entity.EntityManager;
+import dev.matswuuu.beeswarm.event.entity.EntityDieEvent;
 import dev.matswuuu.beeswarm.event.entity.collidable.EntityCollisionChangeEvent;
 import dev.matswuuu.beeswarm.hive.bee.ability.Ability;
 import dev.matswuuu.beeswarm.utils.line.Line;
@@ -36,7 +37,7 @@ public final class TokenLinkManager implements Manager {
             val line = new Line(v3, entity.getLocation().add(0, 1, 0).getV3(), 3,
                     Palette.WHITE, 500, TimeUnit.MILLISECONDS);
             LineDrawer.add(line);
-            new EntityCollisionChangeEvent<>(entity, true).call();
+            new EntityDieEvent<>(entity).call();
         }
     }
 

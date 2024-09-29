@@ -1,6 +1,8 @@
 package dev.matswuuu.beeswarm.element.modal;
 
+import dev.matswuuu.beeswarm.utils.CooldownUtil;
 import lombok.AccessLevel;
+import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.val;
@@ -12,25 +14,32 @@ import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+import java.util.concurrent.TimeUnit;
+
+@FieldDefaults(level = AccessLevel.PRIVATE)
 public class ConfirmationModal extends GuiModal {
 
-    Text textElement;
+    final Text textElement;
 
-    @NonFinal
     Runnable onAccept;
+    @Setter
+    String cooldownId = "confirmation-modal";
 
     public ConfirmationModal() {
-        val confirmButton = new Button("beeswarm.util.confirm", ButtonColor.GREEN)
+        val confirmButton = new MaterialButton("beeswarm.util.confirm", ButtonColor.GREEN)
                 .setOriginAndAlign(Relative.BOTTOM_LEFT)
                 .setSize(new V3(188, 38))
                 .setPos(new V3(12, -12));
         confirmButton.registerEvent(ButtonActionEvent.class, event -> {
-            onAccept.run();
             close();
+
+            if (!CooldownUtil.isOnCooldown(cooldownId)) {
+                CooldownUtil.setOnCooldown(cooldownId, 1, TimeUnit.SECONDS);
+                onAccept.run();
+            }
         });
 
-        val cancelButton = new Button("beeswarm.util.deny", ButtonColor.RED)
+        val cancelButton = new MaterialButton("beeswarm.util.deny", ButtonColor.RED)
                 .setOriginAndAlign(Relative.BOTTOM_RIGHT)
                 .setSize(new V3(188, 38))
                 .setPos(new V3(-12, -12));

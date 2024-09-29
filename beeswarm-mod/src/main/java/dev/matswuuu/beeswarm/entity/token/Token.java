@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.entity.token;
 import dev.matswuuu.beeswarm.entity.AbstractEntity;
 import dev.matswuuu.beeswarm.entity.Collidable;
 import dev.matswuuu.beeswarm.entity.Moving;
+import dev.matswuuu.beeswarm.entity.Ticking;
 import dev.matswuuu.beeswarm.event.entity.EntityDieEvent;
 import dev.matswuuu.sprukkit.mod.util.Location;
 import dev.xdark.clientapi.entity.EntityItem;
@@ -11,11 +12,12 @@ import dev.xdark.clientapi.item.ItemStack;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.SuperBuilder;
+import ru.cristalix.enginex.Enginex;
 
 @SuperBuilder
 @Getter
 @FieldDefaults(level = AccessLevel.PROTECTED)
-public class Token extends AbstractEntity<Token, EntityItem> implements Moving, Collidable {
+public class Token extends AbstractEntity<Token, EntityItem> implements Ticking, Collidable {
 
     final Location originalLocation;
     final double speed;
@@ -58,11 +60,8 @@ public class Token extends AbstractEntity<Token, EntityItem> implements Moving, 
 
     @Override
     public void tick() {
-        if (alive) {
-            val current = System.currentTimeMillis();
-            if (timeCreated < current - 5 * 1_000L)
-                new EntityDieEvent<>(this).call();
-        }
+        if (alive && timeCreated < System.currentTimeMillis() - 5.5 * 1_000L)
+            new EntityDieEvent<>(this).call();
     }
 
 }

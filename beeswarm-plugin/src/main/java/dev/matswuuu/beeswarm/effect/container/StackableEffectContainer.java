@@ -22,10 +22,11 @@ public class StackableEffectContainer extends EffectContainer {
                                     String localizedName,
                                     Map<Stats, Float> buffs,
                                     double duration,
+                                    boolean isRestoringDuration,
                                     long start,
                                     long end,
                                     int maxAmount) {
-        super(effectId, texture, localizedName, buffs, duration, start, end);
+        super(effectId, texture, localizedName, buffs, duration, isRestoringDuration, start, end);
         this.maxAmount = maxAmount;
     }
 

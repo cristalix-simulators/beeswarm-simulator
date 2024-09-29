@@ -16,9 +16,11 @@ import dev.matswuuu.sprukkit.library.event.packet.AsyncGamePlayerSendPacketEvent
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
+import dev.matswuuu.sprukkit.library.scheduler.Scheduler;
 import dev.matswuuu.sprukkit.library.scheduler.SchedulerService;
 import dev.matswuuu.sprukkit.library.util.PlayerUtil;
 import lombok.AccessLevel;
+import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
@@ -37,23 +39,34 @@ import ru.cristalix.core.util.UtilLegacy;
 import ru.cristalix.core.util.UtilPlayer;
 import ru.cristalix.wada.util.PlayerProfileUtil;
 
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
+import java.util.*;
 
 @Component
+@SuppressWarnings("deprecation")
 public class PlayerCollectBearMorphTokenListener {
 
     @GenericEventHandler
     public void onPlayerCollectToken(UserCollectTokenEvent<BearMorphAbility> event) {
         var user = event.getGamePlayer();
         var container = (MorphingBearEffectContainer) event.getToken().getContainer();
+        var effectStartEvent = new UserEffectStartEvent<>(user, container);
+        effectStartEvent.callEvent();
 
-        ModTransferManager.get().send(ModTransferChannel.HIVE_BEE_TOKEN_BEAR_MORPH, user,
-                container.getBear().skin(),
-                (int) (container.getDuration() / 1_000L)
-        );
-        new UserEffectStartEvent<>(user, container).callEvent();
+        if (!effectStartEvent.isCancelled()) {
+            var player = event.getPlayer();
+            var profile = PlayerUtil.setSkin(player,
+                    Utils.getPngStorageUrl("entity/bear/" + container.getBear().skin()));
+            PlayerUtil.getEntity(player).setProfile(profile.getGameProfile());
+            player.updateProfile();
+        }
+    }
+
+    @GenericEventHandler
+    public void onUserEffectEnd(UserEffectEndEvent<MorphingBearEffectContainer> event) {
+        var player = event.getPlayer();
+        var profile = PlayerUtil.setOriginalSkin(player);
+        PlayerUtil.getEntity(player).setProfile(profile.getGameProfile());
+        player.updateProfile();
     }
 
 }

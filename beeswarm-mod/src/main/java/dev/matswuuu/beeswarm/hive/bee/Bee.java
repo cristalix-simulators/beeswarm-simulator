@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.hive.bee;
 
 import dev.matswuuu.beeswarm.entity.AbstractArmorStandEntity;
+import dev.matswuuu.beeswarm.utils.RandomUtils;
 import dev.matswuuu.sprukkit.mod.util.EntityUtil;
 import dev.xdark.clientapi.math.AxisAlignedBB;
 import lombok.*;

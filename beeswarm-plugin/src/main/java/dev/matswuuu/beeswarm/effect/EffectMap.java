@@ -49,7 +49,7 @@ public class EffectMap {
     }
 
     public Set<EffectContainer> get(String effectId) {
-        return effects.get(effectId);
+        return dirtyEffects.get(effectId);
     }
 
     public void remove(EffectContainer container) {

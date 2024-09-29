@@ -55,6 +55,7 @@ public class BearMorphAbility extends AbstractAbility implements StackableEffect
                 .bear(RandomUtil.getRandomElement(bears))
                 .duration(getDuration())
                 .shouldBeSaved(shouldBeSaved())
+                .maxAmount(1)
                 .build();
         container.resetTime();
         return container;

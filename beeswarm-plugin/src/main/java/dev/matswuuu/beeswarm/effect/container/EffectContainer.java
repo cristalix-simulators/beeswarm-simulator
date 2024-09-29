@@ -21,6 +21,7 @@ public class EffectContainer {
     @Builder.Default
     Map<Stats, Float> buffs = Map.of();
     double duration;
+    boolean isRestoringDuration;
     @Transient
     boolean shouldBeSaved;
 
@@ -35,6 +36,7 @@ public class EffectContainer {
                            String localizedName,
                            Map<Stats, Float> buffs,
                            double duration,
+                           boolean isRestoringDuration,
                            long start,
                            long end) {
         this.effectId = effectId;
@@ -42,15 +44,15 @@ public class EffectContainer {
         this.localizedName = localizedName;
         this.buffs = buffs; // lombok builder moment
         this.duration = duration;
+        this.isRestoringDuration = isRestoringDuration;
         this.shouldBeSaved = true;
         this.start = start;
         this.end = end;
     }
 
     public void resetTime() {
-        var current = System.currentTimeMillis();
-        start = current;
-        end = (long) (current + duration);
+        start = System.currentTimeMillis();
+        end = (long) (start + duration);
     }
 
     public boolean isEnded() {

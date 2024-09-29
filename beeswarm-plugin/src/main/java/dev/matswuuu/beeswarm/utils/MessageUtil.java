@@ -20,7 +20,7 @@ public class MessageUtil {
         var current = System.currentTimeMillis();
         if (cooldown.containsKey(uuid) && (current < cooldown.get(uuid))) return;
 
-        cooldown.put(uuid, current + 500);
+        cooldown.put(uuid, current + 3_000);
         ModTransferManager.get().send(ModTransferChannel.SEND_NOTIFICATION, user, I18n.of(message, args));
     }
 

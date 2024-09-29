@@ -39,6 +39,10 @@ public class EffectsManager implements Manager {
                 this::remove
         );
         modTransferManager.registerChannel(
+                ModTransferChannel.EFFECT_UPDATE,
+                this::update
+        );
+        modTransferManager.registerChannel(
                 "socials:state",
                 this::moveLayout
         );
@@ -55,7 +59,7 @@ public class EffectsManager implements Manager {
         val texture = data.readString();
         var startTime = data.readLong();
         val current = System.currentTimeMillis();
-        startTime = current - startTime < 3_000 ? current : startTime;
+        startTime = current - startTime < 6_000 ? current : startTime;
         val duration = data.readDouble();
         val localizedNames = data.readStringList();
         val characteristics = data.readStringList();
@@ -96,6 +100,14 @@ public class EffectsManager implements Manager {
             PostOverlay.remove(effectElement.getTooltip());
             layout.removeChild(effectElement);
         }
+    }
+
+    private void update(AdvancedByteBuf data) {
+        val texture = data.readString();
+        val effectElement = effects.get(texture);
+        if (effectElement == null) return;
+        effectElement.setStartTime(data.readLong())
+                .setDuration(data.readDouble());
     }
 
     private void moveLayout(AdvancedByteBuf data) {

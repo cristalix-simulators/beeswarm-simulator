@@ -40,7 +40,8 @@ public class AbilityService {
 
     @MessageHandler(ModTransferChannel.HIVE_BEE_TOKEN_AVAILABLE_FOR_COLLECTION)
     public void onTokenAvailableForCollection(@Sender User user, UUID tokenUuid) {
-        user.getBees().getAbility(tokenUuid).setCanCollect(true);
+        var ability = user.getBees().getAbility(tokenUuid);
+        if (ability != null) ability.setCanCollect(true);
     }
 
     @GenericEventHandler
@@ -48,7 +49,9 @@ public class AbilityService {
         var user = event.getGamePlayer();
         var ability = event.getToken();
         user.getBees().removeAbility(ability);
-        soundManager.playSound(user, ability.getSound());
+
+        var sound = ability.getSound();
+        if (sound != null) soundManager.playSound(user.getPlayer(), sound);
     }
 
     @SneakyThrows

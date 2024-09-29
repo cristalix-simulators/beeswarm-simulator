@@ -15,10 +15,12 @@ import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
 import dev.matswuuu.beeswarm.world.BeeSwarmWorldService;
+import dev.matswuuu.sprukkit.library.game.sound.SoundManager;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.RandomUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -34,6 +36,7 @@ import java.util.concurrent.TimeUnit;
 public class PollenManager {
 
     BeeSwarmWorldService beeSwarmWorldService;
+    SoundManager soundManager;
     UserRepository userRepository;
     FieldService fieldService;
 
@@ -90,12 +93,13 @@ public class PollenManager {
             default -> throw new RuntimeException();
         }
 
+        var player = user.getPlayer();
         var amount = user.getBees().stream()
                 .filter(Objects::nonNull)
                 .count();
         if (amount < field.getBeesRequired()) {
             log.warn("{}({}) collected pollen from unreachable field",
-                    user.getPlayer().getName(), user.getId());
+                    player.getName(), user.getId());
             beeSwarmWorldService.teleportToSpawn(user, "start");
             return;
         }
@@ -152,7 +156,7 @@ public class PollenManager {
         if (honey > 0) new UserCompleteTaskEvent(user, QuestRequirement.MAKE_HONEY, honey).callEvent();
 
         log.debug("{} collected pollen {}, honey {}", user.getId(), pollen, honey);
-        new PlayerStartNextGuideStageEvent(user.getPlayer(), 2).callEvent();
+        new PlayerStartNextGuideStageEvent(player, 2).callEvent();
 
         giveRandomItem(user, field);
 

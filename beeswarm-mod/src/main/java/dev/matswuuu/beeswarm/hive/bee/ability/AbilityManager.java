@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.hive.bee.ability;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.entity.EntityDieEvent;
+import dev.matswuuu.beeswarm.hive.bee.Bee;
 import dev.matswuuu.beeswarm.hive.bee.BeeManager;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
@@ -10,35 +11,47 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import ru.cristalix.enginex.Enginex;
+
+import java.util.HashMap;
+import java.util.Map;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public final class AbilityManager implements Manager {
 
+    Map<Bee, Ability> tokens = new HashMap<>();
     BeeManager beeManager;
 
     @Override
     public void registerEvents(EventManager eventManager) {
         eventManager.registerEventHandler(EntityDieEvent.class, event -> {
             val entity = event.getEntity();
-            if (entity instanceof Ability) {
-                val ability = (Ability) entity;
-                val bee = beeManager.getBee(ability.getBeeIndex());
-                beeManager.getTokens().remove(bee);
-            }
+            if (!(entity instanceof Ability)) return;
+
+            val ability = (Ability) entity;
+            val bee = beeManager.getBee(ability.getBeeIndex());
+            beeManager.getTokens().remove(bee);
         });
     }
 
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
         modTransferManager.registerChannel(
-                ModTransferChannel.HIVE_BEE_TOKEN_SPAWN, Ability.class, this::createToken
+                ModTransferChannel.HIVE_BEE_TOKEN_SPAWN,
+                Ability.class, this::createToken
         );
     }
 
     private void createToken(Ability ability) {
         val bee = beeManager.getBee(ability.getBeeIndex());
         beeManager.getTokens().put(bee, ability);
+        val previousToken = tokens.put(bee, ability);
+
+        if (previousToken != null) {
+            val entity = previousToken.getEntity();
+            if (entity != null) Enginex.getWorld().removeEntity(entity);
+        }
     }
 
 }

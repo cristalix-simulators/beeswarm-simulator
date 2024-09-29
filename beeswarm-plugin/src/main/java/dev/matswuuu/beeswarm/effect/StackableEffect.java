@@ -15,8 +15,9 @@ public interface StackableEffect extends Effect {
                 .localizedName(getLocalizedName())
                 .buffs(getBuffs())
                 .duration(getDuration())
-                .maxAmount(getMaxAmount())
+                .isRestoringDuration(isRestoringDuration())
                 .shouldBeSaved(shouldBeSaved())
+                .maxAmount(getMaxAmount())
                 .build();
         container.resetTime();
         return container;

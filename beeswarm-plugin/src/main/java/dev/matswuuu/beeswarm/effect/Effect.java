@@ -17,6 +17,10 @@ public interface Effect {
 
     double getDuration();
 
+    default boolean isRestoringDuration() {
+        return false;
+    }
+
     default boolean shouldBeSaved() {
         return true;
     }
@@ -28,6 +32,7 @@ public interface Effect {
                 .localizedName(getLocalizedName())
                 .buffs(getBuffs())
                 .duration(getDuration())
+                .isRestoringDuration(isRestoringDuration())
                 .shouldBeSaved(shouldBeSaved())
                 .build();
         container.resetTime();

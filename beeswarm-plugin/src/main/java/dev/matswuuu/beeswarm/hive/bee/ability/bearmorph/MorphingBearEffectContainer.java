@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.hive.bee.ability.bearmorph;
 
 import dev.matswuuu.beeswarm.effect.container.EffectContainer;
+import dev.matswuuu.beeswarm.effect.container.StackableEffectContainer;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
@@ -10,7 +11,7 @@ import org.springframework.data.annotation.PersistenceCreator;
 @SuperBuilder
 @Getter
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
-public class MorphingBearEffectContainer extends EffectContainer {
+public class MorphingBearEffectContainer extends StackableEffectContainer {
 
     BearMorphAbility.MorphingBear bear;
 
@@ -21,13 +22,14 @@ public class MorphingBearEffectContainer extends EffectContainer {
                                        double duration,
                                        long start,
                                        long end,
+                                       int maxAmount,
                                        BearMorphAbility.MorphingBear bear) {
-        super(effectId, texture, localizedName, bear.buffs(), duration, start, end);
+        super(effectId, texture, localizedName, bear.buffs(), duration, false, start, end, maxAmount);
         this.bear = bear;
     }
 
     public static abstract class MorphingBearEffectContainerBuilder<C extends MorphingBearEffectContainer, B extends MorphingBearEffectContainerBuilder<C, B>>
-            extends EffectContainerBuilder<C, B> {
+            extends StackableEffectContainerBuilder<C, B> {
 
         public B bear(BearMorphAbility.MorphingBear bear) {
             this.bear = bear;

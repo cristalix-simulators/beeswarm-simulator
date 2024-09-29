@@ -26,7 +26,7 @@ import java.util.concurrent.TimeUnit;
 @RequiredArgsConstructor
 public class BeeManager implements Manager {
 
-    private static final List<Integer> POLLEN_ID = Arrays.asList(38, 3154);
+    public static final List<Integer> POLLEN_ID = Arrays.asList(38, 3154);
 
     List<Bee> bees = new ArrayList<>(Collections.nCopies(50, null));
     List<EnemyMob> targetMobs = new ArrayList<>();
@@ -50,7 +50,7 @@ public class BeeManager implements Manager {
         });
         eventManager.registerEventHandler(EntityDieEvent.class, event -> {
             val entity = event.getEntity();
-            if (entity instanceof Bee) bees.remove((Bee) entity);
+            if (entity instanceof Bee) bees.set(bees.indexOf((Bee) entity), null);
         });
         eventManager.registerEventHandler(EntityTickEvent.class, event -> {
             val entity = event.getEntity();
@@ -88,8 +88,9 @@ public class BeeManager implements Manager {
 
     @Override
     public void initialize() {
-        for (int x = -5; x < 5; x++)
-            for (int z = -5; z < 5; z++)
+        val radius = (int) Math.sqrt(bees.size() / 2D);
+        for (int x = -radius; x < radius; x++)
+            for (int z = -radius; z < radius; z++)
                 possiblePositions.add(new V3(x, 0, z));
 
         val syncExecutorService = Enginex.getClientApi().syncExecutorService();
@@ -121,13 +122,10 @@ public class BeeManager implements Manager {
         val positions = new ArrayList<>(possiblePositions);
         Collections.shuffle(positions);
 
-        val iterator = new ArrayList<>(bees).listIterator();
-        while (iterator.hasNext()) {
-            val bee = iterator.next();
-            if (bee == null) continue;
-
-            if (bee.getLocation().squaredDistance(EntityUtil.getPlayerV3()) < 64)
-                bee.setPosition(positions.get(iterator.nextIndex()));
+        for (int i = 0; i < bees.size(); i++) {
+            val bee = bees.get(i);
+            if (bee != null && bee.getLocation().squaredDistance(EntityUtil.getPlayerV3()) < 64)
+                bee.setPosition(positions.get(i));
         }
     }
 
@@ -176,7 +174,7 @@ public class BeeManager implements Manager {
             blockId = getBlockId(px, py, pz);
         }
 
-        val radius = 5;
+        val radius = 7;
         val blocks = new ArrayList<V3>();
         for (var x = px - radius; x <= px + radius; x++)
             for (var z = pz - radius; z <= pz + radius; z++)

@@ -45,7 +45,9 @@ public class EntityManager implements Manager {
         });
         eventManager.registerEventHandler(EntityVisibilityChangeEvent.class, event -> {
             val entity = event.getEntity();
-            if (entity instanceof Token || entity instanceof Bee || entity instanceof ImpaleSpike) return;
+            if (entity instanceof Token ||
+                    entity instanceof Bee ||
+                    entity instanceof ImpaleSpike) return;
 
             if (event.isVisible()) entity.create();
             else entity.remove();
@@ -74,7 +76,8 @@ public class EntityManager implements Manager {
     public void registerChannels(ModTransferManager modTransferManager) {
         modTransferManager.registerChannel(
                 ModTransferChannel.REMOVE_ENTITY,
-                UUID.class, this::removeEntity);
+                UUID.class, this::removeEntity
+        );
     }
 
     private void removeEntity(UUID uuid) {

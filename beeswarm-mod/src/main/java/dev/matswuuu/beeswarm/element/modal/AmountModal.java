@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.element.modal;
 
+import dev.matswuuu.beeswarm.utils.CooldownUtil;
 import dev.matswuuu.beeswarm.utils.Utils;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
@@ -14,6 +15,7 @@ import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 import ru.cristalix.i18n.I18n;
 
+import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
 
 @FieldDefaults(level = AccessLevel.PRIVATE)
@@ -40,14 +42,19 @@ public class AmountModal extends GuiModal {
             }
         });
 
-        val confirmButton = new Button("beeswarm.util.confirm", ButtonColor.GREEN)
+        val confirmButton = new MaterialButton("beeswarm.util.confirm", ButtonColor.GREEN)
                 .setSize(new V3(200, 34))
                 .setPos(new V3(0, -14))
                 .setOriginAndAlign(Relative.BOTTOM);
         confirmButton.registerEvent(ButtonActionEvent.class, event -> {
             if (input.getText().isEmpty()) return;
-            onAccept.accept(Long.parseLong(input.getText()));
             close();
+
+            val cooldownId = "amount-modal";
+            if (!CooldownUtil.isOnCooldown(cooldownId)) {
+                CooldownUtil.setOnCooldown(cooldownId, 1, TimeUnit.SECONDS);
+                onAccept.accept(Long.parseLong(input.getText()));
+            }
         });
 
         val backgroundElement = new CarvedRectangle()

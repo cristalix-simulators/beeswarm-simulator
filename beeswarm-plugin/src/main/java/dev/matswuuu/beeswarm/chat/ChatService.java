@@ -21,6 +21,7 @@ import org.springframework.stereotype.Component;
 import ru.cristalix.core.CoreApi;
 import ru.cristalix.core.IPlatform;
 import ru.cristalix.core.IServerPlatform;
+import ru.cristalix.core.chat.BukkitChatService;
 import ru.cristalix.core.chat.ChatContext;
 import ru.cristalix.core.chat.IChatService;
 import ru.cristalix.core.network.Capability;
@@ -64,10 +65,11 @@ public final class ChatService extends ru.cristalix.core.chat.ChatService implem
             event.setCancelled(true);
 
             if (!player.hasPermission(IChatService.SILENCE_BYPASS) && chatView.isSilenced()) {
-                I18n.sendTranslatableMessage(player, "sprukkit.yml.chat.silenced");
+                I18n.sendTranslatableMessage(player, "sprukkit.chat.silenced");
             } else if (!player.hasPermission(IChatService.COOLDOWN_BYPASS) && chatView.isOnCooldown(uuid)) {
-                I18n.sendTranslatableMessage(player, "sprukkit.yml.chat.cooldown");
+                I18n.sendTranslatableMessage(player, "sprukkit.chat.cooldown");
             } else {
+                chatView.setOnCooldown(uuid);
                 var packet = new PlayerSendChatMessagePacket(
                         player.getUniqueId(),
                         player.getName(),

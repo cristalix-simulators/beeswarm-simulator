@@ -17,7 +17,7 @@ import java.util.List;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class LargeDonateElement extends AbstractDonateElement {
 
-    Button selected;
+    AbstractButton<?> selected;
 
     public LargeDonateElement(String name, String texture, String description,
                               String tooltip, List<Integer> prices, List<Integer> amounts) {
@@ -41,6 +41,7 @@ public class LargeDonateElement extends AbstractDonateElement {
             val price = prices.get(i);
 
             val button = new Button("x" + Utils.formatNumber(amount))
+                    .setPlaySound(i != 0) // чтобы при первом открытии не было звука
                     .setSize(new V3(62, 34));
             button.registerEvent(ButtonActionEvent.class, event -> {
                 this.amount = amount;
@@ -49,7 +50,7 @@ public class LargeDonateElement extends AbstractDonateElement {
 
                 if (selected != null) selected.setActive(true);
                 selected = button;
-                button.setActive(false);
+                button.setActive(false).setPlaySound(true);
             });
 
             amountsVertical.addChild(button);

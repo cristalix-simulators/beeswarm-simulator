@@ -20,7 +20,6 @@ import dev.matswuuu.beeswarm.entity.mob.enemy.event.rogueviciousbee.RogueVicious
 import dev.matswuuu.beeswarm.entity.mob.enemy.area.AreaMobManager;
 import dev.matswuuu.beeswarm.entity.mob.publicmob.firefly.FireflyManager;
 import dev.matswuuu.beeswarm.entity.token.TokenManager;
-import dev.matswuuu.beeswarm.hive.bee.ability.bearmorph.BearMorphManager;
 import dev.matswuuu.beeswarm.hud.hide.HideManager;
 import dev.matswuuu.beeswarm.nametag.NameTagManager;
 import dev.matswuuu.beeswarm.nametag.PlayerNameTagManager;
@@ -67,6 +66,7 @@ import dev.matswuuu.sprukkit.mod.module.ManagerInjector;
 import dev.matswuuu.sprukkit.mod.resource.ResourceLoader;
 import dev.matswuuu.sprukkit.mod.resource.sound.SoundManager;
 import dev.matswuuu.sprukkit.mod.resource.texture.TextureManager;
+import dev.xdark.clientapi.event.chat.ChatSend;
 import ru.cristalix.enginex.Enginex;
 
 public class BeeSwarmMod extends AbstractSprukkitMod {
@@ -76,6 +76,7 @@ public class BeeSwarmMod extends AbstractSprukkitMod {
         super.asyncOnLoad();
         registerBinds();
         lateInit();
+
 
         managerInjector.get(ResourceLoader.class).loadFromResources();
     }
@@ -129,7 +130,6 @@ public class BeeSwarmMod extends AbstractSprukkitMod {
         managerInjector.register(new TokenManager());
         managerInjector.register(new BindManager());
         managerInjector.register(new BeamStormManager());
-        managerInjector.register(new BearMorphManager());
         managerInjector.register(new FireflyManager());
         managerInjector.register(new HiveSlotManager());
         managerInjector.register(new AmuletConfirmationScreenManager());

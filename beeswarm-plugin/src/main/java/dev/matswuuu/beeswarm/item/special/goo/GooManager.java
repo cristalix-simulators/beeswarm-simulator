@@ -5,6 +5,7 @@ import dev.matswuuu.beeswarm.event.user.item.usable.UserActivateUsableItemEvent;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.Utils;
+import dev.matswuuu.sprukkit.library.game.sound.SoundManager;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -22,6 +23,7 @@ import java.util.Random;
 public class GooManager {
 
     byte[] blockIds = new byte[]{2, 5, 10};
+    SoundManager soundManager;
     FieldService fieldService;
 
     @GenericEventHandler
@@ -36,8 +38,10 @@ public class GooManager {
 
     public boolean gumdrop(User user, int radius, int amount) {
         if (fieldService.verifyOnField(user) == null) return false;
-
         var player = user.getPlayer();
+
+        soundManager.playSound(player, "gumdrop");
+
         var loc = player.getLocation();
         var blocks = Utils.getRelativeBlocks(loc.getBlock(), radius, amount, true, false, true);
         for (var b : blocks) {

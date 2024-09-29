@@ -15,6 +15,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.Bukkit;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 import ru.cristalix.core.GlobalSerializers;
 import ru.cristalix.wada.Wada;
@@ -31,6 +32,7 @@ public class SproutManager {
     GameWorldService gameWorldService;
     SproutConfiguration sproutConfiguration;
     Map<String, Field> fields;
+    @Qualifier("sproutsJson")
     Map<String, JsonObject> sproutsJson;
     Map<String, BoundingBox> uniqueBoundingBoxes;
 

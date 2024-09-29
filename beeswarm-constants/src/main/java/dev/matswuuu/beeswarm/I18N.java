@@ -6,7 +6,14 @@ import lombok.experimental.UtilityClass;
 public class I18N {
 
     public final String SPRUKKIT_TEST_PLAYER = "sprukkit.test.player";
-    public final String SPRUKKIT_COMMAND_SOUND_NO_SOUND = "sprukkit.command.sound.no-sound";
+    public final String SPRUKKIT_COMMAND_DEFAULT_SOUND_NO_SOUND = "sprukkit.command.default.sound.no-sound";
+    public final String SPRUKKIT_COMMAND_DEFAULT_WHITELIST_BLACK_PLAYER_WAS_REMOVED = "sprukkit.command.default.whitelist.black.player-was-removed";
+    public final String SPRUKKIT_COMMAND_DEFAULT_WHITELIST_BLACK_PLAYER_WAS_ADDED = "sprukkit.command.default.whitelist.black.player-was-added";
+    public final String SPRUKKIT_COMMAND_DEFAULT_WHITELIST_BLACK_DESCRIPTION = "sprukkit.command.default.whitelist.black.description";
+    public final String SPRUKKIT_COMMAND_DEFAULT_WHITELIST_WHITE_PLAYER_WAS_REMOVED = "sprukkit.command.default.whitelist.white.player-was-removed";
+    public final String SPRUKKIT_COMMAND_DEFAULT_WHITELIST_WHITE_PLAYER_WAS_ADDED = "sprukkit.command.default.whitelist.white.player-was-added";
+    public final String SPRUKKIT_COMMAND_DEFAULT_WHITELIST_WHITE_DESCRIPTION = "sprukkit.command.default.whitelist.white.description";
+    public final String SPRUKKIT_COMMAND_DEFAULT_WHITELIST_PLAYERS_DESCRIPTION = "sprukkit.command.default.whitelist.players.description";
     public final String SPRUKKIT_COMMAND_DEFAULT_DEBUG_DISABLED = "sprukkit.command.default.debug.disabled";
     public final String SPRUKKIT_COMMAND_DEFAULT_DEBUG_ENABLED = "sprukkit.command.default.debug.enabled";
     public final String SPRUKKIT_COMMAND_DEFAULT_DEBUG_DESCRIPTION = "sprukkit.command.default.debug.description";
@@ -27,6 +34,11 @@ public class I18N {
     public final String SPRUKKIT_COMMAND_HELP_MESSAGE = "sprukkit.command.help-message";
     public final String SPRUKKIT_COMMAND_NO_PERMISSION = "sprukkit.command.no-permission";
     public final String SPRUKKIT_COMMAND_ERROR = "sprukkit.command.error";
+    public final String SPRUKKIT_WHITELIST_BLACKLISTED_PLAYERS = "sprukkit.whitelist.blacklisted-players";
+    public final String SPRUKKIT_WHITELIST_WHITELISTED_PLAYERS = "sprukkit.whitelist.whitelisted-players";
+    public final String SPRUKKIT_WHITELIST_CAN_NOT_INTERACT_WITH_SELF = "sprukkit.whitelist.can-not-interact-with-self";
+    public final String SPRUKKIT_WHITELIST_PLAYER_NOT_FOUND = "sprukkit.whitelist.player-not-found";
+    public final String SPRUKKIT_WHITELIST_TEST_WARNING = "sprukkit.whitelist.test-warning";
     public final String SPRUKKIT_MOD_RELOADED = "sprukkit.mod.reloaded";
     public final String SPRUKKIT_UTIL_SUCCESSFUL = "sprukkit.util.successful";
     public final String SPRUKKIT_CHAT_COOLDOWN = "sprukkit.chat.cooldown";

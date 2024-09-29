@@ -23,12 +23,13 @@ public class FieldEffectContainer extends StackableEffectContainer {
                                 String localizedName,
                                 Map<Stats, Float> buffs,
                                 double duration,
+                                boolean isRestoringDuration,
                                 long start,
                                 long end,
                                 int maxAmount,
                                 Map<Stats, Float> fieldBuffs,
                                 String field) {
-        super(effectId, field + "_field", localizedName, buffs, duration, start, end, maxAmount);
+        super(effectId, field + "_field", localizedName, buffs, duration, isRestoringDuration, start, end, maxAmount);
         this.fieldBuffs = fieldBuffs;
         this.field = field;
     }
