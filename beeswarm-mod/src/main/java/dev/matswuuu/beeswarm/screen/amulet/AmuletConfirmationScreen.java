@@ -4,14 +4,17 @@ import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.util.ItemBuilder;
+import dev.xdark.clientapi.gui.Screen;
 import dev.xdark.clientapi.item.Item;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.val;
 import lombok.var;
+import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.event.element.ButtonActionEvent;
+import ru.cristalix.enginex.event.element.GuiScreenCloseEvent;
 import ru.cristalix.enginex.event.input.MouseLeftReleaseEvent;
 import ru.cristalix.enginex.event.tick.PostTickEvent;
 import ru.cristalix.enginex.event.tick.PreRenderEvent;
@@ -23,12 +26,12 @@ import ru.cristalix.enginex.util.math.V3;
 import java.time.Duration;
 import java.util.List;
 
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@FieldDefaults(level = AccessLevel.PRIVATE)
 public class AmuletConfirmationScreen extends GuiScreen {
 
-    Container container;
+    final Container container;
 
-    @NonFinal
+    boolean closed;
     double animationStep;
 
     public AmuletConfirmationScreen(String oldName, List<String> oldBuffs,
@@ -43,6 +46,7 @@ public class AmuletConfirmationScreen extends GuiScreen {
                 .setOriginAndAlign(Relative.BOTTOM);
         keepOldButton.registerEvent(ButtonActionEvent.class, event -> {
             ModTransferManager.get().send(ModTransferChannel.NEW_AMULET_DECLINE);
+            closed = true;
             close();
         });
         addAmulet(oldName, oldBuffs)
@@ -54,19 +58,26 @@ public class AmuletConfirmationScreen extends GuiScreen {
                 .setOriginAndAlign(Relative.BOTTOM);
         equipNewButton.registerEvent(ButtonActionEvent.class, event -> {
             ModTransferManager.get().send(ModTransferChannel.NEW_AMULET_CONFIRM);
+            closed = true;
             close();
         });
         addAmulet(newName, newBuffs)
                 .setOriginAndAlign(Relative.RIGHT)
                 .addChild(equipNewButton);
 
-        val closeTime = System.currentTimeMillis() + Duration.ofMinutes(5).toMillis();
-        registerEvent(PostTickEvent.class, event -> {
-            if (System.currentTimeMillis() >= closeTime) close();
+        registerEvent(GuiScreenCloseEvent.class, event -> {
+            if (!closed) open();
         });
         registerEvent(PreRenderEvent.class, event ->
                 animationStep = animationStep >= Math.PI * Math.PI * 2 ? 1 : animationStep + 0.05
         );
+        val closeTime = System.currentTimeMillis() + Duration.ofMinutes(5).toMillis();
+        registerEvent(PostTickEvent.class, event -> {
+            if (System.currentTimeMillis() >= closeTime) {
+                closed = true;
+                close();
+            }
+        });
     }
 
     public CarvedRectangle addAmulet(String amuletName, List<String> buffs) {
@@ -97,6 +108,12 @@ public class AmuletConfirmationScreen extends GuiScreen {
 
         container.addChild(backgroundElement);
         return backgroundElement;
+    }
+
+    @Override
+    public void keyTyped(Screen screen, char c, int code) {
+        val focusedElement = Enginex.getHoverController().getFocusedElement();
+        if (focusedElement != null) focusedElement.keyPress(code);
     }
 
 }

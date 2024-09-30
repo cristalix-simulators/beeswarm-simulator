@@ -39,9 +39,7 @@ public class AntChallengeManager {
     @Getter
     Map<UUID, PlayerAntChallengeData> active = new HashMap<>();
     @Lazy
-    SchedulerService schedulerService;
     BeeSwarmWorldService beeSwarmWorldService;
-    EnemyMobManager enemyMobManager;
     @Qualifier("antChallengeConfiguration")
     AntChallengeConfiguration configuration;
     ObjectMapper objectMapper;
@@ -111,7 +109,7 @@ public class AntChallengeManager {
                 LeaderboardKey.ANT_CHALLENGE_SCORE, (_, v) -> v == null ? score : v > score ? v : score);
 
         var amulet = configuration.getRewards().floorEntry(score + 1).getValue();
-        schedulerService.runTaskLater(() -> amuletManager.createAmulet(user, amulet), 40);
+        amuletManager.createAmulet(user, amulet);
     }
 
     private void startNewRound(User user) {

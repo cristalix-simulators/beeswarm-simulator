@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.item.amulet;
 
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
+import com.google.common.cache.LoadingCache;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import dev.matswuuu.beeswarm.I18N;
@@ -26,6 +27,7 @@ import org.bukkit.entity.Player;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
+import ru.cristalix.core.permissions.IPermissionService;
 
 import java.util.*;
 import java.util.concurrent.TimeUnit;
@@ -94,8 +96,7 @@ public class AmuletManager {
 
     public void createAmulet(User user, String amuletName) {
         var amulet = deserializeAmulet(amuletName);
-        var amuletType = amulet.getAmuletType();
-        var previousAmulet = user.getAmulets().get(amuletType);
+        var previousAmulet = user.getAmulets().get(amulet.getAmuletType());
 
         if (previousAmulet == null) {
             I18n.sendTranslatableMessage(user, I18N.BEESWARM_AMULET_EQUIP_AMULET, amulet.getLocalizedName());

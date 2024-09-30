@@ -17,7 +17,8 @@ public class AmuletConfirmationScreenManager implements Manager {
     }
 
     private void open(AmuletConfirmationScreen screen) {
-        if (Enginex.getCurrentScreen() == null) screen.open();
+        if (!(Enginex.getCurrentScreen() instanceof AmuletConfirmationScreen))
+            screen.open();
     }
 
 }
