@@ -1,0 +1,196 @@
+{
+  "e-version": "4.3.4",
+  "s-version": 1,
+  "content": {
+    "type": "component:glossary-bee-element",
+    "size": [ 384.0, 252.0 ],
+    "color": "ffffff00",
+    "childs": [
+      {
+        "type": "vertical_layout",
+        "pos": [ 14.0, 78.0 ],
+        "size": [ 356.0, 174.0 ],
+        "color": "ffffff00",
+        "childs": [
+          {
+            "type": "mask",
+            "offset": [ 0.0, 160.0 ],
+            "origin": [ 0.0, 1.0 ],
+            "size": [ 356.0, 160.0 ],
+            "color": "ffffff00",
+            "childs": [
+              {
+                "type": "vertical_layout",
+                "id": "characteristics-layout",
+                "size": [ 356.0, 160.0 ],
+                "color": "ffffff00",
+                "childs": [
+                  {
+                    "type": "rectangle",
+                    "offset": [ 178.0, 16.0 ],
+                    "origin": [ 0.5, 0.5 ],
+                    "size": [ 356.0, 32.0 ],
+                    "color": "4f44429e",
+                    "childs": [
+                      {
+                        "type": "text",
+                        "pos": [ 10.0, 0.0 ],
+                        "origin": [ 0.0, 0.5 ],
+                        "align": [ 0.0, 0.5 ],
+                        "size": [ 48.0, 16.0 ],
+                        "value": "beeswarm.bee.hive.color"
+                      }, {
+                        "type": "text",
+                        "id": "color-text",
+                        "pos": [ -10.0, 0.0 ],
+                        "origin": [ 1.0, 0.5 ],
+                        "align": [ 1.0, 0.5 ],
+                        "size": [ 8.0, 16.0 ],
+                        "value": " "
+                      }
+                    ]
+                  }, {
+                    "type": "rectangle",
+                    "offset": [ 178.0, 48.0 ],
+                    "origin": [ 0.5, 0.5 ],
+                    "size": [ 356.0, 32.0 ],
+                    "color": "2e29279e",
+                    "childs": [
+                      {
+                        "type": "text",
+                        "pos": [ 10.0, 0.0 ],
+                        "origin": [ 0.0, 0.5 ],
+                        "align": [ 0.0, 0.5 ],
+                        "size": [ 94.0, 16.0 ],
+                        "value": "beeswarm.bee.hive.rarity"
+                      }, {
+                        "type": "text",
+                        "id": "rarity-text",
+                        "pos": [ -10.0, 0.0 ],
+                        "origin": [ 1.0, 0.5 ],
+                        "align": [ 1.0, 0.5 ],
+                        "size": [ 8.0, 16.0 ],
+                        "value": " "
+                      }
+                    ]
+                  }, {
+                    "type": "rectangle",
+                    "offset": [ 178.0, 80.0 ],
+                    "origin": [ 0.5, 0.5 ],
+                    "size": [ 356.0, 32.0 ],
+                    "color": "4f44429e",
+                    "childs": [
+                      {
+                        "type": "text",
+                        "pos": [ 10.0, 0.0 ],
+                        "origin": [ 0.0, 0.5 ],
+                        "align": [ 0.0, 0.5 ],
+                        "size": [ 48.0, 16.0 ],
+                        "value": "beeswarm.bee.hive.damage"
+                      }, {
+                        "type": "text",
+                        "id": "damage-text",
+                        "pos": [ -10.0, 0.0 ],
+                        "origin": [ 1.0, 0.5 ],
+                        "align": [ 1.0, 0.5 ],
+                        "size": [ 8.0, 16.0 ],
+                        "value": " "
+                      }
+                    ]
+                  }, {
+                    "type": "rectangle",
+                    "offset": [ 178.0, 112.0 ],
+                    "origin": [ 0.5, 0.5 ],
+                    "size": [ 356.0, 32.0 ],
+                    "color": "2e29279e",
+                    "childs": [
+                      {
+                        "type": "text",
+                        "pos": [ 10.0, 0.0 ],
+                        "origin": [ 0.0, 0.5 ],
+                        "align": [ 0.0, 0.5 ],
+                        "size": [ 90.0, 16.0 ],
+                        "value": "beeswarm.bee.hive.max-gather-amount"
+                      }, {
+                        "type": "text",
+                        "id": "gather-amount-text",
+                        "pos": [ -10.0, 0.0 ],
+                        "origin": [ 1.0, 0.5 ],
+                        "align": [ 1.0, 0.5 ],
+                        "size": [ 8.0, 16.0 ],
+                        "value": " "
+                      }
+                    ]
+                  }, {
+                    "type": "rectangle",
+                    "offset": [ 178.0, 144.0 ],
+                    "origin": [ 0.5, 0.5 ],
+                    "size": [ 356.0, 32.0 ],
+                    "color": "4f44429e",
+                    "childs": [
+                      {
+                        "type": "text",
+                        "pos": [ 10.0, 0.0 ],
+                        "origin": [ 0.0, 0.5 ],
+                        "align": [ 0.0, 0.5 ],
+                        "size": [ 148.0, 16.0 ],
+                        "value": "beeswarm.bee.hive.max-production-amount"
+                      }, {
+                        "type": "text",
+                        "id": "production-amount-text",
+                        "pos": [ -10.0, 0.0 ],
+                        "origin": [ 1.0, 0.5 ],
+                        "align": [ 1.0, 0.5 ],
+                        "size": [ 8.0, 16.0 ],
+                        "value": " "
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "outlineColor": "4f44429e"
+          }, {
+            "type": "vertical_layout",
+            "id": "abilities-layout",
+            "offset": [ 0.0, 174.0 ],
+            "color": "ffffff00"
+          }
+        ],
+        "spacing": 14.0
+      }, {
+        "type": "carved_rectangle",
+        "id": "name-carved",
+        "size": [ 384.0, 64.0 ],
+        "color": "4f44429e",
+        "childs": [
+          {
+            "type": "mask",
+            "size": [ 64.0, 64.0 ],
+            "color": "ffffff00",
+            "childs": [
+              {
+                "type": "image",
+                "id": "bee-icon-image",
+                "origin": [ 0.5, 0.5 ],
+                "align": [ 0.5, 0.5 ],
+                "size": [ 48.0, 48.0 ],
+                "texture": "minecraft:textures/blocks/stone.png"
+              }
+            ],
+            "outlineColor": "4f44429e"
+          }, {
+            "type": "text",
+            "id": "bee-name-text",
+            "pos": [ 76.0, 28.0 ],
+            "size": [ 8.0, 16.0 ],
+            "scale": [ 1.24, 1.16, 1.16 ],
+            "value": " "
+          }
+        ],
+        "outlineColor": "4f44429e"
+      }
+    ],
+    "outlineColor": "4f44429e"
+  }
+}

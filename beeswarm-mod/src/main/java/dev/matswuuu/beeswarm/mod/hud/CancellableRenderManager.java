@@ -1,0 +1,35 @@
+package dev.matswuuu.beeswarm.mod.hud;
+
+import dev.matswuuu.sprukkit.mod.event.EventManager;
+import dev.matswuuu.sprukkit.mod.module.Manager;
+import dev.xdark.clientapi.event.lifecycle.GameTickPost;
+import dev.xdark.clientapi.event.render.*;
+import lombok.AccessLevel;
+import lombok.experimental.FieldDefaults;
+import lombok.val;
+import ru.cristalix.enginex.Enginex;
+import ru.cristalix.enginex.renderer.contexts.Overlay;
+
+@FieldDefaults(level = AccessLevel.PRIVATE)
+public class CancellableRenderManager implements Manager {
+
+    boolean survival;
+
+    @Override
+    public void registerEvents(EventManager eventManager) {
+        Enginex.registerEvent(GameTickPost.class, event -> {
+            survival = !Enginex.getPlayer().isCreative();
+            for (val element : Overlay.get().getChilds())
+                element.setEnabled(survival);
+        });
+
+        Enginex.registerEvent(ItemNameRender.class, event -> event.setCancelled(survival));
+        Enginex.registerEvent(HealthRender.class, event -> event.setCancelled(survival));
+        Enginex.registerEvent(AirBarRender.class, event -> event.setCancelled(survival));
+        Enginex.registerEvent(HungerRender.class, event -> event.setCancelled(survival));
+        Enginex.registerEvent(ExpBarRender.class, event -> event.setCancelled(survival));
+        Enginex.registerEvent(HotbarRender.class, event -> event.setCancelled(survival));
+        Enginex.registerEvent(ArmorRender.class, event -> event.setCancelled(survival));
+    }
+
+}

@@ -156,7 +156,7 @@ public class BoosterManager {
 
         if (count > 0) {
             var user = UserUtil.getUser(player);
-            var honey = (long) user.getHoney() * (0.01 * count);
+            var honey = (long) user.getHoney() * (0.01 * count) + 10;
             user.setHoney(user.getHoney() + honey);
 
             var playerNames = thxBoosters.stream()
@@ -164,7 +164,7 @@ public class BoosterManager {
                     .collect(Collectors.joining(", "));
             I18n.sendTranslatableMessage(player, count == 1 ?
                     "beeswarm.boost.thx-player" :
-                    "beeswarm.boost.thx-players", playerNames, Utils.formatNumber(honey  + 10));
+                    "beeswarm.boost.thx-players", playerNames, Utils.formatNumber(honey));
 
             var names = thxBoosters.stream().map(Booster::name).toList();
             socketClient.write(socketNamespace,
@@ -186,11 +186,11 @@ public class BoosterManager {
 
             var initiator = UserUtil.getUser(booster.initiator());
             if (initiator != null) {
-                var honey = initiator.getHoney() * 0.01;
+                var honey = initiator.getHoney() * 0.01 + 10;
                 initiator.setHoney(initiator.getHoney() + honey);
 
                 I18n.sendTranslatableMessage(initiator,
-                        "beeswarm.boost.thx1", packet.getPlayerName(), Utils.formatNumber(honey + 10));
+                        "beeswarm.boost.thx1", packet.getPlayerName(), Utils.formatNumber(honey));
             }
         }
     }

@@ -1,0 +1,61 @@
+package dev.matswuuu.beeswarm.mod.screen.inventory;
+
+import dev.matswuuu.beeswarm.mod.element.AbstractTooltip;
+import lombok.val;
+import lombok.var;
+import ru.cristalix.enginex.element.*;
+import ru.cristalix.enginex.renderer.contexts.PostOverlay;
+import ru.cristalix.enginex.util.Relative;
+import ru.cristalix.enginex.util.color.Palette;
+import ru.cristalix.enginex.util.math.V3;
+
+import java.util.List;
+
+public class ItemTooltip extends AbstractTooltip {
+
+    public ItemTooltip(String localizedName, List<String> characteristics,
+                       String description) {
+        val nameText = new Text(localizedName)
+                .setScale(1.24)
+                .setPos(new V3(14, 14))
+                .setOriginAndAlign(Relative.TOP_LEFT);
+        val nameCarved = new CarvedRectangle()
+                .setColor(Palette.GREY_MIDDLE)
+                .setOriginAndAlign(Relative.TOP)
+                .addChild(nameText);
+
+        val hasCharacteristics = !characteristics.isEmpty();
+        val characteristicsLayout = new VerticalLayout(8)
+                .setEnabled(hasCharacteristics);
+        for (var s : characteristics) {
+            val text = new Text(s).setScale(1.16);
+            characteristicsLayout.addChild(text);
+        }
+
+        val hasDescription = !description.isEmpty();
+        val descriptionText = new Text(description).setAutoSkip(290);
+        if (hasCharacteristics) descriptionText.setPos(new V3(0, 8));
+
+        val layout = new VerticalLayout(8)
+                .setPos(new V3(14, 58))
+                .addChild(characteristicsLayout);
+        if (hasDescription) layout.addChild(descriptionText);
+
+        setShadowSize(36)
+                .setColor(Palette.GREY_DARK)
+                .setEnabled(false)
+                .addChild(nameCarved, layout);
+        PostOverlay.add(this);
+
+        var x = (nameText.getSize().getX() + 14) * 1.24;
+        x = Math.max((layout.getSize().getX() + 14) * 1.16, x);
+        x += 14;
+
+        descriptionText.setAutoSkip(x - 28);
+        nameCarved.setSize(new V3(x, 48));
+        setSize(new V3(x, 48 + 10 + layout.getSize().getY() +
+                (hasDescription ? 8 : 0) +
+                (hasCharacteristics ? 14 : 0) ));
+    }
+
+}

@@ -27,7 +27,7 @@ dependencies {
 tasks {
     bundle {
         modName = "BeeSwarm"
-        mainClass = "dev.matswuuu.beeswarm.BeeSwarmMod"
+        mainClass = "dev.matswuuu.beeswarm.mod.BeeSwarmMod"
         author = "matswuuu"
         asyncModLoad = true
         modVersion = version.toString()

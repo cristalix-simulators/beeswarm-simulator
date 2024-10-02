@@ -1,0 +1,57 @@
+{
+  "e-version": "4.3.4",
+  "s-version": 1,
+  "content": {
+    "type": "gui_screen",
+    "childs": [
+      {
+        "type": "image",
+        "origin": [ 0.5, 0.5 ],
+        "align": [ 0.5, 0.5 ],
+        "size": [ 1058.0, 560.0 ],
+        "childs": [
+          {
+            "type": "grid_layout",
+            "id": "bees-layout",
+            "pos": [ 84.0, 32.0 ],
+            "color": "ffffff00",
+            "priority": "VERTICAL",
+            "rows": 2,
+            "columns": 2,
+            "verticalSpacing": 32.0,
+            "horizontalSpacing": 124.0
+          }, {
+            "type": "container",
+            "id": "left-button-container",
+            "align": [ 0.08, 0.786 ],
+            "size": [ 50.0, 50.0 ],
+            "childs": [
+              {
+                "type": "image",
+                "origin": [ 0.5, 0.5 ],
+                "align": [ 0.5, 0.5 ],
+                "size": [ 46.0, 34.0 ],
+                "texture": "minecraft:textures/blocks/stone.png"
+              }
+            ]
+          }, {
+            "type": "container",
+            "id": "right-button-container",
+            "align": [ 0.884, 0.786 ],
+            "size": [ 50.0, 50.0 ],
+            "childs": [
+              {
+                "type": "image",
+                "origin": [ 0.5, 0.5 ],
+                "align": [ 0.5, 0.5 ],
+                "size": [ 46.0, 34.0 ],
+                "texture": "minecraft:textures/blocks/stone.png"
+              }
+            ]
+          }
+        ],
+        "texture": "minecraft:textures/blocks/dirt.png"
+      }
+    ]
+  }
+}

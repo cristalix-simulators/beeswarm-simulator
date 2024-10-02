@@ -1246,6 +1246,8 @@ public class I18N {
     public final String BEESWARM_BEE_HIVE_GIFTEDNESS = "beeswarm.bee.hive.giftedness";
     public final String BEESWARM_BEE_HIVE_GIFTED = "beeswarm.bee.hive.gifted";
     public final String BEESWARM_BEE_HIVE_DAMAGE = "beeswarm.bee.hive.damage";
+    public final String BEESWARM_BEE_HIVE_MAX_PRODUCTION_AMOUNT = "beeswarm.bee.hive.max-production-amount";
+    public final String BEESWARM_BEE_HIVE_MAX_GATHER_AMOUNT = "beeswarm.bee.hive.max-gather-amount";
     public final String BEESWARM_BEE_HIVE_PRODUCTION_AMOUNT = "beeswarm.bee.hive.production-amount";
     public final String BEESWARM_BEE_HIVE_GATHER_AMOUNT = "beeswarm.bee.hive.gather-amount";
     public final String BEESWARM_BEE_HIVE_RARITY = "beeswarm.bee.hive.rarity";

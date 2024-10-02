@@ -5,6 +5,8 @@ beeswarm:
       rarity: "Редкость"
       gather-amount: "Добыча %d §a->§r %d"
       production-amount: "Конвертация %d §a->§r %d"
+      max-gather-amount: "Добыча %d %d"
+      max-production-amount: "Конвертация %d %d"
       damage: "Урон"
       gifted: "Одарённая"
       giftedness: "Одарённость"
@@ -42,77 +44,77 @@ beeswarm:
           certainly-gifted: " Вы используете звездное желе.\nПчела определенно станет одаренной."
     type:
       basic:
-        localizedname: "Обычная пчела"
+        localized-name: "Обычная пчела"
       bomber:
-        localizedname: "§7Бомбовая пчела"
+        localized-name: "§7Бомбовая пчела"
       brave:
-        localizedname: "§7Храбрая пчела"
+        localized-name: "§7Храбрая пчела"
       bumble:
-        localizedname: "§7Спотыкающиеся пчела"
+        localized-name: "§7Спотыкающиеся пчела"
       cool:
-        localizedname: "§7Крутая пчела"
+        localized-name: "§7Крутая пчела"
       hasty:
-        localizedname: "§7Скоростная пчела"
+        localized-name: "§7Скоростная пчела"
       looker:
-        localizedname: "§7Пчела-наблюдатель"
+        localized-name: "§7Пчела-наблюдатель"
       red:
-        localizedname: "§7Красная пчела"
+        localized-name: "§7Красная пчела"
       rascal:
-        localizedname: "§7Пчела-мошенник"
+        localized-name: "§7Пчела-мошенник"
       stubborn:
-        localizedname: "§7Упрямая пчела"
+        localized-name: "§7Упрямая пчела"
       bubble:
-        localizedname: "§6Пузырчатая пчела"
+        localized-name: "§6Пузырчатая пчела"
       bucko:
-        localizedname: "§6Хвастливая пчела"
+        localized-name: "§6Хвастливая пчела"
       commander:
-        localizedname: "§6Командующая пчела"
+        localized-name: "§6Командующая пчела"
       demo:
-        localizedname: "§6Демонстрационная пчела"
+        localized-name: "§6Демонстрационная пчела"
       exhausted:
-        localizedname: "§6Утомленная пчела"
+        localized-name: "§6Утомленная пчела"
       fire:
-        localizedname: "§6Огненная пчела"
+        localized-name: "§6Огненная пчела"
       frosty:
-        localizedname: "§6Морозная пчела"
+        localized-name: "§6Морозная пчела"
       honey:
-        localizedname: "§6Медовая пчела"
+        localized-name: "§6Медовая пчела"
       rage:
-        localizedname: "§6Яростная пчела"
+        localized-name: "§6Яростная пчела"
       riley:
-        localizedname: "§6Райли-пчела"
+        localized-name: "§6Райли-пчела"
       shocked:
-        localizedname: "§6Шокированная пчела"
+        localized-name: "§6Шокированная пчела"
       baby:
-        localizedname: "§bМаленькая пчела"
+        localized-name: "§bМаленькая пчела"
       carpenter:
-        localizedname: "§bПчела-плотник"
+        localized-name: "§bПчела-плотник"
       demon:
-        localizedname: "§bДемоническая пчела"
+        localized-name: "§bДемоническая пчела"
       diamond:
-        localizedname: "§bАлмазная пчела"
+        localized-name: "§bАлмазная пчела"
       lion:
-        localizedname: "§bЛьвиная пчела"
+        localized-name: "§bЛьвиная пчела"
       music:
-        localizedname: "§bМузыкальная пчела"
+        localized-name: "§bМузыкальная пчела"
       ninja:
-        localizedname: "§bНиндзя-пчела"
+        localized-name: "§bНиндзя-пчела"
       shy:
-        localizedname: "§bЗастенчивая пчела"
+        localized-name: "§bЗастенчивая пчела"
       bear:
-        localizedname: "§aМедвежья пчела"
+        localized-name: "§aМедвежья пчела"
       cobalt:
-        localizedname: "§aКобальтовая пчела"
+        localized-name: "§aКобальтовая пчела"
       crimson:
-        localizedname: "§aМалиновая пчела"
+        localized-name: "§aМалиновая пчела"
       festive:
-        localizedname: "§aКарнавальная пчела"
+        localized-name: "§aКарнавальная пчела"
       gummy:
-        localizedname: "§aЛипкая пчела"
+        localized-name: "§aЛипкая пчела"
       photon:
-        localizedname: "§aФотоновая пчела"
+        localized-name: "§aФотоновая пчела"
       vicious:
-        localizedname: "§aШипастая пчела"
+        localized-name: "§aШипастая пчела"
 
     ability:
       buzz-bomb:
