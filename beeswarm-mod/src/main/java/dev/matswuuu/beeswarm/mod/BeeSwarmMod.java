@@ -51,7 +51,7 @@ import dev.matswuuu.beeswarm.mod.hud.top.TopBarManager;
 import dev.matswuuu.beeswarm.mod.input.mouse.MouseManager;
 import dev.matswuuu.beeswarm.mod.screen.badge.BadgeManager;
 import dev.matswuuu.beeswarm.mod.screen.donate.DonateScreenManager;
-import dev.matswuuu.beeswarm.mod.screen.glossary.bee.BeeGlossaryManager;
+import dev.matswuuu.beeswarm.mod.screen.glossary.bee.GlossaryBeeManager;
 import dev.matswuuu.beeswarm.mod.item.ItemManager;
 import dev.matswuuu.beeswarm.mod.screen.inventory.InventoryScreenManager;
 import dev.matswuuu.beeswarm.mod.screen.quest.QuestManager;
@@ -68,10 +68,6 @@ import dev.matswuuu.sprukkit.mod.module.ManagerInjector;
 import dev.matswuuu.sprukkit.mod.resource.ResourceLoader;
 import dev.matswuuu.sprukkit.mod.resource.sound.SoundManager;
 import dev.matswuuu.sprukkit.mod.resource.texture.TextureManager;
-import lombok.val;
-import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.element.AbstractElement;
-import ru.cristalix.enginex.renderer.contexts.Overlay;
 
 public class BeeSwarmMod extends AbstractSprukkitMod {
 
@@ -118,7 +114,7 @@ public class BeeSwarmMod extends AbstractSprukkitMod {
         managerInjector.register(new BadgeManager());
         managerInjector.register(new QuestManager());
         managerInjector.register(new DonateScreenManager());
-        managerInjector.register(new BeeGlossaryManager());
+        managerInjector.register(new GlossaryBeeManager());
         managerInjector.register(new ItemManager());
         managerInjector.register(new AmuletManager());
         managerInjector.register(new EffectsManager());
@@ -178,8 +174,8 @@ public class BeeSwarmMod extends AbstractSprukkitMod {
                 new AntReader(managerInjector.get(WorldManager.class)),
                 new LawnmowerReader(managerInjector.get(WorldManager.class)),
 
-                new BeeElementReader(managerInjector.get(BeeGlossaryManager.class)),
-                new BeeAbilityElementReader(managerInjector.get(BeeGlossaryManager.class))
+                new BeeElementReader(managerInjector.get(GlossaryBeeManager.class)),
+                new BeeAbilityElementReader(managerInjector.get(GlossaryBeeManager.class))
         );
     }
 

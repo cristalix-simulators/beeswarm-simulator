@@ -52,7 +52,7 @@ beeswarm:
     hide-players: "Скрыть игроков"
     show-players: "Показать игроков"
     donate: "Донат меню"
-    beeglossary: "Глоссарий пчeл"
+    glossary-bee: "Глоссарий пчeл"
     beeabilityglossary: "Глоссарий способностей пчeл"
   players:
     shown: "§ai§r Игроки показаны"

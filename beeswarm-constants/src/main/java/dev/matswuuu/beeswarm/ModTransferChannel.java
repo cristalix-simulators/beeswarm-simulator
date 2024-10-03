@@ -58,6 +58,8 @@ public class ModTransferChannel {
     public final String DONATE_SCREEN_OPEN = "bss:open-donate-screen";
     public final String DONATE_BUY = "bss:donate-buy";
 
+    public final String GLOSSARY_BEE_LOAD = "bss:g-bee-load";
+
     public final String AMULET_CONFIRMATION_SCREEN_OPEN = "bss:amulet-conf-open";
     public final String NEW_AMULET_CONFIRM = "bss:amulet-confirm";
     public final String NEW_AMULET_DECLINE = "bss:amulet-decline";

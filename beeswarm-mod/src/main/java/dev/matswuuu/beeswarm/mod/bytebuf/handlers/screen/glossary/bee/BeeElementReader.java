@@ -4,7 +4,7 @@ import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.mod.screen.glossary.bee.GlossaryBeeAbilityElement;
 import dev.matswuuu.beeswarm.mod.screen.glossary.bee.GlossaryBeeElement;
 import dev.matswuuu.beeswarm.mod.screen.glossary.bee.GlossaryBeeGiftedBonusElement;
-import dev.matswuuu.beeswarm.mod.screen.glossary.bee.BeeGlossaryManager;
+import dev.matswuuu.beeswarm.mod.screen.glossary.bee.GlossaryBeeManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.context.ByteBufReadContext;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.handler.ByteBufReader;
@@ -21,8 +21,8 @@ public class BeeElementReader implements ByteBufReader<GlossaryBeeElement> {
 
     JsonContext jsonContext;
 
-    public BeeElementReader(BeeGlossaryManager beeGlossaryManager) {
-        jsonContext = beeGlossaryManager.getContext();
+    public BeeElementReader(GlossaryBeeManager glossaryBeeManager) {
+        jsonContext = glossaryBeeManager.getContext();
     }
 
     @Override

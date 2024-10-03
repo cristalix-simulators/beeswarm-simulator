@@ -1,7 +1,8 @@
 package dev.matswuuu.beeswarm.mod.bytebuf.handlers.screen.glossary.bee;
 
+import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.mod.screen.glossary.bee.GlossaryBeeAbilityElement;
-import dev.matswuuu.beeswarm.mod.screen.glossary.bee.BeeGlossaryManager;
+import dev.matswuuu.beeswarm.mod.screen.glossary.bee.GlossaryBeeManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.context.ByteBufReadContext;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.handler.ByteBufReader;
@@ -17,8 +18,8 @@ public class BeeAbilityElementReader implements ByteBufReader<GlossaryBeeAbility
 
     JsonContext jsonContext;
 
-    public BeeAbilityElementReader(BeeGlossaryManager beeGlossaryManager) {
-        jsonContext = beeGlossaryManager.getContext();
+    public BeeAbilityElementReader(GlossaryBeeManager glossaryBeeManager) {
+        jsonContext = glossaryBeeManager.getContext();
     }
 
     @Override
@@ -28,12 +29,13 @@ public class BeeAbilityElementReader implements ByteBufReader<GlossaryBeeAbility
 
     @Override
     public GlossaryBeeAbilityElement read(ByteBufReadContext context, AdvancedByteBuf data) {
+        val name = data.readString();
         val abilityElement = (GlossaryBeeAbilityElement) Enginex.getJsonSerializer()
                 .fromJson("ui/glossary/bee/glossary-bee-element-ability.json", jsonContext);
         abilityElement.getElementById("ability-name-text", Text.class)
-                .setValue(data.readString());
-        abilityElement.getElementById("ability-name-text", Text.class)
-                .setValue(data.readString());
+                .setValue(String.format(I18NPattern.BEE_ABILITY_LOCALIZED_NAME_PATTERN, name));
+        abilityElement.getElementById("description-text", Text.class)
+                .setValue(String.format(I18NPattern.BEE_ABILITY_DESCRIPTION_PATTERN, name));
         abilityElement.setGifted(data.readBoolean());
 
         return abilityElement;
