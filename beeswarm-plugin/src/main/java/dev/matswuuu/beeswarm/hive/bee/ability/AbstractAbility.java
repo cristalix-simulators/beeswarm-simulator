@@ -19,7 +19,6 @@ public abstract class AbstractAbility extends AbstractToken {
 
     String sound;
     String localizedName;
-    String description;
     AbilityType type;
     double duration;
 
@@ -42,7 +41,6 @@ public abstract class AbstractAbility extends AbstractToken {
         public B name(String name) {
             super.name(name);
             this.localizedName = I18NPattern.BEE_ABILITY_LOCALIZED_NAME_PATTERN.formatted(name);
-            this.description = I18NPattern.BEE_ABILITY_DESCRIPTION_PATTERN.formatted(name);
             return self();
         }
 

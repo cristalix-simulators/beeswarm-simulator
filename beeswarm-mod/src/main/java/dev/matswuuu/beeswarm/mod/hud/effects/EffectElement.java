@@ -23,7 +23,7 @@ public class EffectElement extends TemporalCarved<EffectElement> {
 
     final String texture;
     final Text text;
-    final EffectTooltip tooltip;
+    final EffectTooltip effectTooltip;
 
     double duration;
     List<String> localizedNames;
@@ -59,12 +59,12 @@ public class EffectElement extends TemporalCarved<EffectElement> {
         addChild(image);
         setInteractive(true);
 
-        tooltip = new EffectTooltip()
+        effectTooltip = new EffectTooltip()
                 .setStartTime(startTime)
                 .setDuration(duration);
         registerEvent(PreRenderEvent.class, event -> {
             setOutlineColor(Palette.RED.progressTo(Palette.GREEN, progress).setAlpha(1));
-            if (isHover) tooltip.render();
+            if (isHover) effectTooltip.render();
         });
     }
 
@@ -76,20 +76,20 @@ public class EffectElement extends TemporalCarved<EffectElement> {
 
     public EffectElement setLocalizedNames(List<String> localizedNames) {
         this.localizedNames = localizedNames;
-        tooltip.setLocalizedNames(localizedNames);
+        effectTooltip.setLocalizedNames(localizedNames);
         return this;
     }
 
     public EffectElement setCharacteristics(List<String> characteristics) {
         this.characteristics = characteristics;
-        tooltip.setCharacteristics(characteristics);
+        effectTooltip.setCharacteristics(characteristics);
         return this;
     }
 
     public EffectElement setDuration(double duration) {
         this.duration = duration;
         setTime(startTime, (long) (startTime + duration));
-        tooltip.setStartTime(startTime).setDuration(duration);
+        effectTooltip.setStartTime(startTime).setDuration(duration);
         return this;
     }
 

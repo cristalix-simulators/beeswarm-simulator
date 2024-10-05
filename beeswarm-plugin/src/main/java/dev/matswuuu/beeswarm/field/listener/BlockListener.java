@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.field;
+package dev.matswuuu.beeswarm.field.listener;
 
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import net.diamondden.event.BlockFallsEvent;

@@ -48,8 +48,7 @@ public class SlotScreenManager {
                     bee.getLevel(),
                     bee.getBond(),
                     bondPerLevel.higherKey(bee.getBond()),
-                    gifted,
-                    ItemUtil.getCharacteristics(beeType.getGiftedBonus(), gifted)
+                    gifted
             );
         }
     }

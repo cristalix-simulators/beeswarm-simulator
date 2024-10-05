@@ -7,7 +7,7 @@ beeswarm:
       beeabilityrate: "Скорость производства токенов §c%d%s"
       criticalchance: "Критический шанс §c%d%s"
       supercriticalchance: "Супер-критический шанс §c%d%s"
-      criticalpower: "Супер-критическая сила §c%d%s"
+      criticalpower: "Критическая сила §c%d%s"
       supercriticalpower: "Супер-критическая сила §c%d%s"
       convertrate: "Конвертация §c%d%s"
       honeyperpollen: "Мёда за единицу пыльцы §c%d%s"

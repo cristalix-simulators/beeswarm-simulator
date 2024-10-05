@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.hive.bee.ability;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.gson.JsonObject;
 import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.attribute.JsonManager;
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.event.user.token.UserTokenSpawnEvent;
 import dev.matswuuu.beeswarm.hive.bee.Bee;
@@ -31,12 +32,22 @@ import java.util.UUID;
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class AbilityService {
+public class AbilityService implements JsonManager {
 
     GameWorldService gameWorldService;
     SoundManager soundManager;
     ObjectMapper objectMapper;
     Map<String, Map.Entry<Class<?>, JsonObject>> jsonAbilities;
+
+    @Override
+    public JsonObject getJson(String key) {
+        return jsonAbilities.get(key).getValue();
+    }
+
+    @Override
+    public Class<?> getJsonClass(String key) {
+        return jsonAbilities.get(key).getKey();
+    }
 
     @MessageHandler(ModTransferChannel.HIVE_BEE_TOKEN_AVAILABLE_FOR_COLLECTION)
     public void onTokenAvailableForCollection(@Sender User user, UUID tokenUuid) {

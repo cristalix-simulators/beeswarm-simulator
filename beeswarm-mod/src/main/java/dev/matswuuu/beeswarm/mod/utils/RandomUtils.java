@@ -3,6 +3,9 @@ package dev.matswuuu.beeswarm.mod.utils;
 import lombok.experimental.UtilityClass;
 import lombok.val;
 
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
 import java.util.Random;
 
 @UtilityClass
@@ -58,6 +61,14 @@ public class RandomUtils {
 
     public float nextFloat() {
         return nextFloat(0F, Float.MAX_VALUE);
+    }
+
+    public <T> T getRandomElement(List<T> list) {
+        return list.get(RANDOM.nextInt(list.size()));
+    }
+
+    public <T> T getRandomElement(T[] array) {
+        return array[RANDOM.nextInt(array.length)];
     }
 
 }

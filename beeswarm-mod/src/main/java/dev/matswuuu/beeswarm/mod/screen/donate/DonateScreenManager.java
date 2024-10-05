@@ -24,7 +24,7 @@ public class DonateScreenManager implements Manager, BottomRightBind {
 
     @Getter
     OverlayBindElement element =
-            new BottomRightBindElement(2, Keyboard.KEY_I, "beeswarm.hud.donate");
+            new BottomRightBindElement(0, Keyboard.KEY_I, "beeswarm.hud.donate");
 
     Map<String, AbstractDonateElement> elements = new HashMap<>();
     DonateScreen donateScreen = new DonateScreen(getKey());

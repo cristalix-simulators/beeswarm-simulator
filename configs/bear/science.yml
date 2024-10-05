@@ -1,7 +1,7 @@
 bear:
   basicBears:
     - name: sciencebear
-      localizedName: beeswarm.npc.science.name
+      localizedName: beeswarm.npc.sciencebear.name
       quests:
         - name: preliminaryResearch
           localizedName: beeswarm.quest.preliminaryresearch.localizedname

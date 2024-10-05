@@ -5,6 +5,11 @@ beeswarm:
       description: "Открыть меню с достижениями"
   success: "§aУспешно!"
   util:
+    keys: "%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a"
+    hyphen: " - %a"
+    join: "%a§r \n"
+    join-by-comma: "%a§r, \n"
+
     bold: "§l%a"
     italic: "§o%a"
     underline: "§n%a"

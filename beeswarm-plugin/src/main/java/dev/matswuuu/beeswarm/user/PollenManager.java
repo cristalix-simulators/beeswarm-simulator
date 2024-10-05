@@ -114,7 +114,7 @@ public class PollenManager {
         var userCapacity = stats.get(Stats.CAPACITY) * stats.get(Stats.CAPACITY_MULTIPLIER);
 
         if (flowerBlock.getFieldColor() != Field.FieldColor.INFINITIVE && userPollen + pollen > userCapacity) {
-            user.setPollen(userCapacity);
+            user.setPollen(Math.max(userPollen, userCapacity));
             MessageUtil.sendMessage(user, "beeswarm.field.backpackisfull");
             return;
         }

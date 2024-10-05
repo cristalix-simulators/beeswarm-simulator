@@ -1,6 +1,14 @@
 package dev.matswuuu.beeswarm.hive.bee.ability.beamstorm;
 
+import com.google.gson.JsonObject;
+import dev.matswuuu.beeswarm.I18NPattern;
+import dev.matswuuu.beeswarm.attribute.description.Describable;
+import dev.matswuuu.beeswarm.attribute.description.Described;
 import dev.matswuuu.beeswarm.hive.bee.ability.AbstractAbility;
+import dev.matswuuu.beeswarm.hive.bee.ability.bomb.Bomb;
+import dev.matswuuu.beeswarm.utils.I18nUtil;
+import dev.matswuuu.beeswarm.utils.ItemUtil;
+import dev.matswuuu.sprukkit.library.util.I18n;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
@@ -15,12 +23,16 @@ public class BeamStorm extends AbstractAbility {
 
     int baseAmount;
 
-    public static abstract class BeamStormBuilder<C extends BeamStorm, B extends BeamStormBuilder<C, B>>
-            extends AbstractAbility.AbstractAbilityBuilder<C, B> {
+    @Described(clazz = BeamStorm.class)
+    public static class Describing implements Describable {
 
-        public BeamStormBuilder() {
-            type(AbilityType.POLLEN);
-            duration(0);
+        @Override
+        public String getI18nDescription(JsonObject jsonObject) {
+            var descriptionKey = I18NPattern.BEE_ABILITY_DESCRIPTION_PATTERN.formatted(
+                    jsonObject.get("name").getAsString());
+            var baseAmount = jsonObject.get("baseAmount").getAsInt();
+
+            return I18n.of(descriptionKey, baseAmount);
         }
 
     }

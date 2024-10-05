@@ -1,7 +1,6 @@
 hive:
   beeTypes:
     - name: basic
-      localizedName: beeswarm.bee.type.basic.localizedname
       color: COLORLESS
       rarity: COMMON
       gatherAmount: 2
@@ -10,7 +9,6 @@ hive:
       giftedBonus:
         POLLEN: 0.2
     - name: bomber
-      localizedName: beeswarm.bee.type.bomber.localizedname
       color: COLORLESS
       rarity: RARE
       gatherAmount: 2
@@ -21,7 +19,6 @@ hive:
       abilities:
         - buzz-bomb
     - name: brave
-      localizedName: beeswarm.bee.type.brave.localizedname
       color: COLORLESS
       rarity: RARE
       gatherAmount: 2
@@ -30,7 +27,6 @@ hive:
       giftedBonus:
         BEE_ATTACK: 1
     - name: bumble
-      localizedName: beeswarm.bee.type.bumble.localizedname
       color: BLUE
       rarity: RARE
       gatherAmount: 4
@@ -41,7 +37,6 @@ hive:
       abilities:
         - blue-bomb
     - name: cool
-      localizedName: beeswarm.bee.type.cool.localizedname
       color: BLUE
       rarity: RARE
       gatherAmount: 3
@@ -52,7 +47,6 @@ hive:
       abilities:
         - blue-boost
     - name: hasty
-      localizedName: beeswarm.bee.type.hasty.localizedname
       color: COLORLESS
       rarity: RARE
       gatherAmount: 3
@@ -63,7 +57,6 @@ hive:
       abilities:
         - haste
     - name: looker
-      localizedName: beeswarm.bee.type.looker.localizedname
       color: COLORLESS
       rarity: RARE
       gatherAmount: 3
@@ -74,7 +67,6 @@ hive:
       abilities:
         - focus
     - name: red
-      localizedName: beeswarm.bee.type.red.localizedname
       color: RED
       rarity: RARE
       gatherAmount: 3
@@ -85,7 +77,6 @@ hive:
       abilities:
         - red-boost
     - name: rascal
-      localizedName: beeswarm.bee.type.rascal.localizedname
       color: RED
       rarity: RARE
       gatherAmount: 2
@@ -97,7 +88,6 @@ hive:
         - red-boost
         - red-bomb
     - name: stubborn
-      localizedName: beeswarm.bee.type.stubborn.localizedname
       color: COLORLESS
       rarity: RARE
       gatherAmount: 2
@@ -108,7 +98,6 @@ hive:
       abilities:
         - pollen-mark
     - name: bubble
-      localizedName: beeswarm.bee.type.bubble.localizedname
       color: BLUE
       rarity: EPIC
       gatherAmount: 2
@@ -119,7 +108,6 @@ hive:
       abilities:
         - blue-bomb
     - name: bucko
-      localizedName: beeswarm.bee.type.bucko.localizedname
       color: BLUE
       rarity: EPIC
       gatherAmount: 4
@@ -130,7 +118,6 @@ hive:
       abilities:
         - blue-boost
     - name: commander
-      localizedName: beeswarm.bee.type.commander.localizedname
       color: COLORLESS
       rarity: EPIC
       gatherAmount: 4
@@ -142,7 +129,6 @@ hive:
         - focus
         - buzz-bomb
     - name: demo
-      localizedName: beeswarm.bee.type.demo.localizedname
       color: COLORLESS
       rarity: EPIC
       gatherAmount: 2
@@ -153,7 +139,6 @@ hive:
       abilities:
         - buzz-bomb-plus
     - name: exhausted
-      localizedName: beeswarm.bee.type.exhausted.localizedname
       color: COLORLESS
       rarity: EPIC
       gatherAmount: 2
@@ -165,7 +150,6 @@ hive:
         - buzz-bomb
         - token-link
     - name: fire
-      localizedName: beeswarm.bee.type.fire.localizedname
       color: RED
       rarity: EPIC
       gatherAmount: 2
@@ -176,7 +160,6 @@ hive:
       abilities:
         - red-bomb-plus
     - name: frosty
-      localizedName: beeswarm.bee.type.frosty.localizedname
       color: BLUE
       rarity: EPIC
       gatherAmount: 2
@@ -188,7 +171,6 @@ hive:
         - blue-bomb-plus
         - blue-boost
     - name: honey
-      localizedName: beeswarm.bee.type.honey.localizedname
       color: COLORLESS
       rarity: EPIC
       gatherAmount: 2
@@ -199,7 +181,6 @@ hive:
       abilities:
         - pollen-mark
     - name: rage
-      localizedName: beeswarm.bee.type.rage.localizedname
       color: RED
       rarity: EPIC
       gatherAmount: 2
@@ -211,7 +192,6 @@ hive:
         - rage
         - token-link
     - name: riley
-      localizedName: beeswarm.bee.type.riley.localizedname
       color: RED
       rarity: EPIC
       gatherAmount: 2
@@ -222,7 +202,6 @@ hive:
       abilities:
         - red-boost
     - name: shocked
-      localizedName: beeswarm.bee.type.shocked.localizedname
       color: COLORLESS
       rarity: EPIC
       gatherAmount: 2
@@ -234,7 +213,6 @@ hive:
         - haste
         - token-link
     - name: baby
-      localizedName: beeswarm.bee.type.baby.localizedname
       color: COLORLESS
       rarity: LEGENDARY
       gatherAmount: 2
@@ -245,7 +223,6 @@ hive:
       abilities:
         - baby-love
     - name: carpenter
-      localizedName: beeswarm.bee.type.carpenter.localizedname
       color: COLORLESS
       rarity: LEGENDARY
       gatherAmount: 3
@@ -256,7 +233,6 @@ hive:
       abilities:
         - pollen-mark
     - name: demon
-      localizedName: beeswarm.bee.type.demon.localizedname
       color: RED
       rarity: LEGENDARY
       gatherAmount: 9
@@ -265,11 +241,9 @@ hive:
       giftedBonus:
         INSTANT_BOMB_CONVERSION: 0.15
       abilities:
-        - pollen-mark
         - red-bomb
         - red-bomb-plus
     - name: diamond
-      localizedName: beeswarm.bee.type.diamond.localizedname
       color: BLUE
       rarity: LEGENDARY
       gatherAmount: 2
@@ -280,7 +254,6 @@ hive:
       abilities:
         - blue-boost
     - name: lion
-      localizedName: beeswarm.bee.type.lion.localizedname
       color: COLORLESS
       rarity: LEGENDARY
       gatherAmount: 5
@@ -291,7 +264,6 @@ hive:
       abilities:
         - buzz-bomb-plus
     - name: music
-      localizedName: beeswarm.bee.type.music.localizedname
       color: COLORLESS
       rarity: LEGENDARY
       gatherAmount: 4
@@ -304,7 +276,6 @@ hive:
         - focus
         - token-link
     - name: ninja
-      localizedName: beeswarm.bee.type.ninja.localizedname
       color: BLUE
       rarity: LEGENDARY
       gatherAmount: 5
@@ -316,7 +287,6 @@ hive:
         - haste
         - blue-bomb-plus
     - name: shy
-      localizedName: beeswarm.bee.type.shy.localizedname
       color: RED
       rarity: LEGENDARY
       gatherAmount: 5
@@ -328,7 +298,6 @@ hive:
         - red-boost
         - red-bomb
     - name: bear
-      localizedName: beeswarm.bee.type.bear.localizedname
       color: COLORLESS
       rarity: EVENT
       gatherAmount: 10
@@ -338,43 +307,39 @@ hive:
         POLLEN: 0.1
       abilities:
         - bear-morph
-    - name: cobalt
-      localizedName: beeswarm.bee.type.cobalt.localizedname
-      color: COLORLESS
-      rarity: EVENT
-      gatherAmount: 3
-      productionAmount: 50
-      damage: 6
-      giftedBonus:
-        INSTANT_BLUE_CONVERSION: 0.1
-      abilities:
-        - blue-bomb-plus
-    - name: crimson
-      localizedName: beeswarm.bee.type.crimson.localizedname
-      color: RED
-      rarity: EVENT
-      gatherAmount: 3
-      productionAmount: 50
-      damage: 6
-      giftedBonus:
-        INSTANT_RED_CONVERSION: 0.1
-      abilities:
-        - red-bomb-plus
-    - name: festive
-      localizedName: beeswarm.bee.type.festive.localizedname
-      color: RED
-      rarity: EVENT
-      gatherAmount: 10
-      productionAmount: 150
-      damage: 1
-      giftedBonus:
-        RED_POLLEN: 0.15
-      abilities:
-        - "festive-gift"
-        - "red-bomb"
-        - "red-bomb-plus"
+#    - name: cobalt
+#      color: COLORLESS
+#      rarity: EVENT
+#      gatherAmount: 3
+#      productionAmount: 50
+#      damage: 6
+#      giftedBonus:
+#        INSTANT_BLUE_CONVERSION: 0.1
+#      abilities:
+#        - blue-bomb-plus
+#    - name: crimson
+#      color: RED
+#      rarity: EVENT
+#      gatherAmount: 3
+#      productionAmount: 50
+#      damage: 6
+#      giftedBonus:
+#        INSTANT_RED_CONVERSION: 0.1
+#      abilities:
+#        - red-bomb-plus
+#    - name: festive
+#      color: RED
+#      rarity: EVENT
+#      gatherAmount: 10
+#      productionAmount: 150
+#      damage: 1
+#      giftedBonus:
+#        RED_POLLEN: 0.15
+#      abilities:
+#        - "festive-gift"
+#        - "red-bomb"
+#        - "red-bomb-plus"
     - name: gummy
-      localizedName: beeswarm.bee.type.gummy.localizedname
       color: COLORLESS
       rarity: EVENT
       gatherAmount: 2
@@ -386,7 +351,6 @@ hive:
         - "glob"
         - "gumdrop-barrage"
     - name: photon
-      localizedName: beeswarm.bee.type.photon.localizedname
       color: COLORLESS
       rarity: EVENT
       gatherAmount: 10
@@ -398,7 +362,6 @@ hive:
         - "beam-storm"
         - "haste"
     - name: vicious
-      localizedName: beeswarm.bee.type.vicious.localizedname
       color: BLUE
       rarity: EVENT
       gatherAmount: 2

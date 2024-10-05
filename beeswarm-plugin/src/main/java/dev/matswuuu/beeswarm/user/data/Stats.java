@@ -55,9 +55,9 @@ public enum Stats {
     BEE_BLUE_ATTACK("beeswarm.user.stats.beeblueattack", 1),
 
     CAPACITY_MULTIPLIER("beeswarm.user.stats.capacitymultiplier", 1),
-    WHITE_FIELD_CAPACITY("beeswarm.user.stats.whitefieldcapacity", 1),
-    RED_FIELD_CAPACITY("beeswarm.user.stats.redfieldcapacity", 1),
-    BLUE_FIELD_CAPACITY("beeswarm.user.stats.bluefieldcapacity", 1),
+    WHITE_FIELD_CAPACITY("beeswarm.user.stats.whitefieldcapacity", 0),
+    RED_FIELD_CAPACITY("beeswarm.user.stats.redfieldcapacity", 0),
+    BLUE_FIELD_CAPACITY("beeswarm.user.stats.bluefieldcapacity", 0),
 
     CAPACITY(0, false),
 

@@ -16,6 +16,7 @@ import dev.matswuuu.beeswarm.mod.configuration.ConfigurationManager;
 import dev.matswuuu.beeswarm.mod.entity.EntityManager;
 import dev.matswuuu.beeswarm.mod.entity.ServerSideEntityManager;
 import dev.matswuuu.beeswarm.mod.entity.amulet.AmuletManager;
+import dev.matswuuu.beeswarm.mod.entity.gumdrop.GumdropManager;
 import dev.matswuuu.beeswarm.mod.entity.mob.enemy.EnemyMobManager;
 import dev.matswuuu.beeswarm.mod.entity.mob.enemy.antchallenge.AntChallengeManager;
 import dev.matswuuu.beeswarm.mod.entity.mob.enemy.event.EventMobManager;
@@ -68,6 +69,14 @@ import dev.matswuuu.sprukkit.mod.module.ManagerInjector;
 import dev.matswuuu.sprukkit.mod.resource.ResourceLoader;
 import dev.matswuuu.sprukkit.mod.resource.sound.SoundManager;
 import dev.matswuuu.sprukkit.mod.resource.texture.TextureManager;
+import dev.xdark.clientapi.entity.EntityArmorStand;
+import dev.xdark.clientapi.entity.EntityProvider;
+import dev.xdark.clientapi.inventory.EntityEquipmentSlot;
+import dev.xdark.clientapi.item.Item;
+import dev.xdark.clientapi.item.ItemStack;
+import lombok.val;
+import ru.cristalix.enginex.Enginex;
+import ru.cristalix.enginex.element.AbstractElement;
 
 public class BeeSwarmMod extends AbstractSprukkitMod {
 
@@ -135,6 +144,7 @@ public class BeeSwarmMod extends AbstractSprukkitMod {
         managerInjector.register(new BlenderScreenManager());
         managerInjector.register(new InventoryScreenManager());
         managerInjector.register(new HiveSlotScreenManager());
+        managerInjector.register(new GumdropManager());
 
         managerInjector.register(new HideManager(managerInjector.get(ConfigurationManager.class)));
         managerInjector.register(new EntityManager(managerInjector.get(WorldManager.class)));
@@ -172,10 +182,7 @@ public class BeeSwarmMod extends AbstractSprukkitMod {
                 new AreaMobReader(managerInjector.get(WorldManager.class)),
                 new EventMobReader(managerInjector.get(WorldManager.class)),
                 new AntReader(managerInjector.get(WorldManager.class)),
-                new LawnmowerReader(managerInjector.get(WorldManager.class)),
-
-                new BeeElementReader(managerInjector.get(GlossaryBeeManager.class)),
-                new BeeAbilityElementReader(managerInjector.get(GlossaryBeeManager.class))
+                new LawnmowerReader(managerInjector.get(WorldManager.class))
         );
     }
 

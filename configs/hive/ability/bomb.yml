@@ -2,7 +2,7 @@ hive:
   bee:
     abilities:
       buzz-bomb:
-        class: dev.matswuuu.beeswarm.hive.bee.ability.bomb.Bomb
+        class: "dev.matswuuu.beeswarm.hive.bee.ability.bomb.Bomb"
         name: "buzz-bomb"
         sound: "bomb"
         maxAmount: 10
@@ -12,7 +12,7 @@ hive:
         pollenBlocks: 9
         color: ANY
       red-bomb:
-        class: dev.matswuuu.beeswarm.hive.bee.ability.bomb.Bomb
+        class: "dev.matswuuu.beeswarm.hive.bee.ability.bomb.Bomb"
         name: "red-bomb"
         sound: "bomb"
         maxAmount: 10
@@ -22,7 +22,7 @@ hive:
         pollenBlocks: 9
         color: RED
       blue-bomb:
-        class: dev.matswuuu.beeswarm.hive.bee.ability.bomb.Bomb
+        class: "dev.matswuuu.beeswarm.hive.bee.ability.bomb.Bomb"
         name: "blue-bomb"
         sound: "bomb"
         maxAmount: 10
@@ -32,7 +32,7 @@ hive:
         pollenBlocks: 9
         color: BLUE
       buzz-bomb-plus:
-        class: dev.matswuuu.beeswarm.hive.bee.ability.bomb.Bomb
+        class: "dev.matswuuu.beeswarm.hive.bee.ability.bomb.Bomb"
         name: "buzz-bomb-plus"
         sound: "bomb"
         maxAmount: 10
@@ -42,7 +42,7 @@ hive:
         pollenBlocks: 25
         color: ANY
       red-bomb-plus:
-        class: dev.matswuuu.beeswarm.hive.bee.ability.bomb.Bomb
+        class: "dev.matswuuu.beeswarm.hive.bee.ability.bomb.Bomb"
         name: "red-bomb-plus"
         sound: "bomb"
         maxAmount: 10
@@ -52,7 +52,7 @@ hive:
         pollenBlocks: 25
         color: RED
       blue-bomb-plus:
-        class: dev.matswuuu.beeswarm.hive.bee.ability.bomb.Bomb
+        class: "dev.matswuuu.beeswarm.hive.bee.ability.bomb.Bomb"
         name: "blue-bomb-plus"
         sound: "bomb"
         maxAmount: 10

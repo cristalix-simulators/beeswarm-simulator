@@ -31,7 +31,6 @@ public class PlayerCollectMarkTokenListener {
     Map<UUID, Map<IQuadZone, Double>> active = new HashMap<>();
     UserRepository userRepository;
     BeeService beeService;
-    Wada wada;
 
     @GenericEventHandler
     public void onPlayerCollectToken(UserCollectTokenEvent<Mark> event) {
@@ -44,9 +43,9 @@ public class PlayerCollectMarkTokenListener {
                 .color(Color.WHITE)
                 .size(4.5)
                 .onCollisionStateChange((_, state) ->
-                        userRepository.changeStats(user, Stats.POLLEN, state ? 0.5F : -0.5F))
+                        userRepository.changeStats(user, token.getBuffs(), state ? 1 : -1))
                 .build();
-        wada.getZoneManager().addZone(zone);
+        Wada.get().getZoneManager().addZone(zone);
 
         var duration = token.getDuration() + beeService.getAverage(user) * 0.1;
         var uuid = user.getId();
@@ -63,7 +62,7 @@ public class PlayerCollectMarkTokenListener {
         var uuid = user.getId();
         if (!active.containsKey(uuid)) return;
 
-        var zoneManager = wada.getZoneManager();
+        var zoneManager = Wada.get().getZoneManager();
         for (var k : active.get(uuid).keySet())
             zoneManager.removeZone(k);
 

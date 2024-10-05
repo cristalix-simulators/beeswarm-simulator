@@ -2,17 +2,21 @@ package dev.matswuuu.beeswarm.item;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.gson.JsonObject;
+import dev.matswuuu.beeswarm.item.base.NullItem;
+import dev.matswuuu.beeswarm.item.base.other.OtherItem;
 import dev.matswuuu.beeswarm.user.data.User;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
 import lombok.experimental.FieldDefaults;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.Map;
 
 @Service
+@Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class ItemService {
@@ -32,7 +36,7 @@ public class ItemService {
     @SneakyThrows
     public AbstractItem deserializeItem(String itemName) {
         if (!itemsJson.containsKey(itemName))
-            throw new IllegalArgumentException("No item configuration was found for %s".formatted(itemName));
+            return NullItem.builder().name(itemName).build();
 
         var entry = itemsJson.get(itemName);
         return (AbstractItem) objectMapper.readValue(entry.getKey().toString(), entry.getValue());

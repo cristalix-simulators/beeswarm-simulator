@@ -1,8 +1,8 @@
 package dev.matswuuu.beeswarm.mod.bytebuf.handlers.screen;
 
 import dev.matswuuu.beeswarm.I18N;
+import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.mod.screen.slot.BeeRarity;
-import dev.matswuuu.beeswarm.mod.screen.slot.GiftedBonusTooltip;
 import dev.matswuuu.beeswarm.mod.screen.slot.HiveSlotScreenManager;
 import dev.matswuuu.beeswarm.mod.screen.slot.HiveSlotScreen;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
@@ -46,10 +46,9 @@ public class BeeSlotScreenReader implements ByteBufReader<HiveSlotScreen> {
         val nextBond = source.readLong();
         val giftedness = source.readBoolean() ?
                 I18N.BEESWARM_UTIL_YES_FIRST_CAPITAL_LETTER : I18N.BEESWARM_UTIL_NO_FIRST_CAPITAL_LETTER;
-        val giftedBonus = source.readStringList();
 
-        val localizedColor = "beeswarm.bee.color." + color.toLowerCase() + ".localized-name";
-        val localizedRarity = "beeswarm.bee.rarity." + rarity.toLowerCase() + ".localized-name";
+        val localizedColor = String.format(I18NPattern.BEE_COLOR_LOCALIZED_NAME_PATTERN, color.toLowerCase());
+        val localizedRarity = String.format(I18NPattern.BEE_RARITY_LOCALIZED_NAME_PATTERN, rarity.toLowerCase());
 
         var i = 0;
         List<Rectangle> descriptionElements = CollectionUtils.listOf(
@@ -69,10 +68,6 @@ public class BeeSlotScreenReader implements ByteBufReader<HiveSlotScreen> {
 
         var giftednessDescription = hiveSlotScreenManager.createDescription(
                 I18N.BEESWARM_BEE_HIVE_GIFTED, giftedness, i).setInteractive(true);
-        val tooltip = new GiftedBonusTooltip(giftedBonus);
-        giftednessDescription.registerEvent(PreRenderEvent.class, event -> {
-            if (giftednessDescription.isHover()) tooltip.render();
-        });
 
         descriptionElements.add(giftednessDescription);
 

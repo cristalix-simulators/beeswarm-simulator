@@ -3,16 +3,15 @@
   "s-version": 1,
   "content": {
     "type": "component:glossary-bee-gifted-bonus-element",
-    "pos": [ 802, 442 ],
-    "origin": [ 0.0, 1.0 ],
-    "size": [ 356.0, 186.0 ],
-    "color": "4b4b4bff",
+    "size": [ 372.0, 186.0 ],
+    "color": "4f44429e",
     "childs": [
       {
         "type": "carved_rectangle",
         "id": "name-carved",
-        "size": [ 356.0, 32.0 ],
-        "color": "22ae49ff",
+        "carveCorners": [true, true, false, false],
+        "size": [ 372.0, 32.0 ],
+        "color": "YELLOW",
         "childs": [
           {
             "type": "text",
@@ -25,21 +24,14 @@
         "type": "mask",
         "id": "information-mask",
         "pos": [ 0, 32 ],
-        "size": [ 356.0, 156.0 ],
+        "size": [ 372.0, 156.0 ],
         "childs": [
           {
             "type": "vertical_layout",
+            "id": "buffs-layout",
             "spacing": 8.0,
             "pos": [ 14.0, 10.0 ],
-            "size": [ 240.0, 40.0 ],
-            "childs": [
-              {
-                "type": "text",
-                "id": "characteristics-text",
-                "offset": [ 0.0, 24.0 ],
-                "size": [ 130.0, 16.0 ]
-              }
-            ]
+            "size": [ 240.0, 40.0 ]
           }
         ]
       }

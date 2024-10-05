@@ -1,13 +1,13 @@
 beeswarm:
   npc:
     blackbear:
-      name: "Чeрный медведь"
+      name: "Чёрный медведь"
     motherbear:
       name: "Мама-медведица"
     pandabear:
       name: "Панда-медведь"
-    science:
-      name: "Медведь-учeный"
+    sciencebear:
+      name: "Медведь-учёный"
     brownbear:
       name: "Коричневый медведь"
     polarbear:

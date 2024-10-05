@@ -97,7 +97,7 @@ public class EffectsManager implements Manager {
         effectElement.setAmount(effectElement.getAmount() - 1);
         if (effectElement.getAmount() <= 0) {
             effects.remove(texture);
-            PostOverlay.remove(effectElement.getTooltip());
+            PostOverlay.remove(effectElement.getEffectTooltip());
             layout.removeChild(effectElement);
         }
     }

@@ -26,6 +26,18 @@ public class BadgeScreen extends BookScreen {
         backgroundElement.addChild(layout);
     }
 
+    public void addBadge(Badge badge) {
+        if (badges.isEmpty()) badges.add(new ArrayList<>());
+
+        var list = badges.get(badges.size() - 1);
+        if (list.size() == 4) {
+            list = new ArrayList<>();
+            badges.add(list);
+        }
+
+        list.add(badge);
+    }
+
     @Override
     protected void move(int index) {
         this.index = index;
@@ -41,18 +53,6 @@ public class BadgeScreen extends BookScreen {
     public void clearElements() {
         badges.clear();
         layout.clearChilds();
-    }
-
-    public void addBadge(Badge badge) {
-        if (badges.isEmpty()) badges.add(new ArrayList<>());
-
-        var list = badges.get(badges.size() - 1);
-        if (list.size() == 4) {
-            list = new ArrayList<>();
-            badges.add(list);
-        }
-
-        list.add(badge);
     }
 
 }

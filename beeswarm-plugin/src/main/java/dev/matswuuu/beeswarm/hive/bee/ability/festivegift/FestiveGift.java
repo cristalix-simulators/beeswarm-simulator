@@ -18,14 +18,4 @@ public class FestiveGift extends AbstractAbility {
     int players;
     Map<String, Integer> items;
 
-    public static abstract class FestiveGiftBuilder<C extends FestiveGift, B extends FestiveGiftBuilder<C, B>>
-            extends AbstractAbility.AbstractAbilityBuilder<C, B> {
-
-        public FestiveGiftBuilder() {
-            type(AbilityType.POLLEN);
-            duration(0);
-        }
-
-    }
-
 }

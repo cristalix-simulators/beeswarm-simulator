@@ -1,11 +1,13 @@
 package dev.matswuuu.beeswarm.field;
 
 import dev.matswuuu.beeswarm.field.sprout.Sprout;
+import dev.matswuuu.beeswarm.leaderboard.data.Leaderboard;
 import dev.matswuuu.beeswarm.utils.RandomUtil;
 import dev.matswuuu.beeswarm.utils.probability.ProbabilityMap;
 import dev.matswuuu.sprukkit.library.util.boundingbox.CylinderBB;
 import lombok.AccessLevel;
 import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
@@ -50,12 +52,17 @@ public class Field {
         return RandomUtil.getRandomElement(area);
     }
 
+    @Getter
+    @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+    @RequiredArgsConstructor
     public enum FieldColor {
-        RED,
-        BLUE,
-        WHITE,
-        INFINITIVE,
-        ANY;
+        RED(true),
+        BLUE(true),
+        WHITE(true),
+        INFINITIVE(false),
+        ANY(false);
+
+        boolean hasMultiplierCapacityStat;
 
         public static final FieldColor[] VALUES = FieldColor.values();
     }

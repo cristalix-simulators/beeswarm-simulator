@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.mod.bytebuf.handlers.screen.glossary.bee;
 
 import dev.matswuuu.beeswarm.I18NPattern;
-import dev.matswuuu.beeswarm.mod.screen.glossary.bee.GlossaryBeeAbilityElement;
+import dev.matswuuu.beeswarm.mod.screen.glossary.bee.GlossaryBeeAbilityPanel;
 import dev.matswuuu.beeswarm.mod.screen.glossary.bee.GlossaryBeeManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.context.ByteBufReadContext;
@@ -13,32 +13,16 @@ import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.Text;
 import ru.cristalix.enginex.json.JsonContext;
 
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class BeeAbilityElementReader implements ByteBufReader<GlossaryBeeAbilityElement> {
-
-    JsonContext jsonContext;
-
-    public BeeAbilityElementReader(GlossaryBeeManager glossaryBeeManager) {
-        jsonContext = glossaryBeeManager.getContext();
-    }
+public class BeeAbilityElementReader implements ByteBufReader<GlossaryBeeAbilityPanel.Element> {
 
     @Override
     public Class<?> getType() {
-        return GlossaryBeeAbilityElement.class;
+        return GlossaryBeeAbilityPanel.Element.class;
     }
 
     @Override
-    public GlossaryBeeAbilityElement read(ByteBufReadContext context, AdvancedByteBuf data) {
-        val name = data.readString();
-        val abilityElement = (GlossaryBeeAbilityElement) Enginex.getJsonSerializer()
-                .fromJson("ui/glossary/bee/glossary-bee-element-ability.json", jsonContext);
-        abilityElement.getElementById("ability-name-text", Text.class)
-                .setValue(String.format(I18NPattern.BEE_ABILITY_LOCALIZED_NAME_PATTERN, name));
-        abilityElement.getElementById("description-text", Text.class)
-                .setValue(String.format(I18NPattern.BEE_ABILITY_DESCRIPTION_PATTERN, name));
-        abilityElement.setGifted(data.readBoolean());
-
-        return abilityElement;
+    public GlossaryBeeAbilityPanel.Element read(ByteBufReadContext context, AdvancedByteBuf data) {
+        return new GlossaryBeeAbilityPanel.Element(data.readString(), data.readString(), data.readBoolean());
     }
 
 }

@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.hive.bee;
 
+import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.user.data.Stats;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -23,11 +24,11 @@ public class BeeType {
     Map<Stats, Float> giftedBonus;
     List<String> abilities;
 
-    public BeeType(String name, String localizedName, Bee.Color color, Bee.Rarity rarity,
-                   int gatherAmount, int productionAmount, int damage, List<String> abilities,
+    public BeeType(String name, Bee.Color color, Bee.Rarity rarity, int gatherAmount,
+                   int productionAmount, int damage, List<String> abilities,
                    Map<Stats, Float> giftedBonus) {
         this.name = name;
-        this.localizedName = localizedName;
+        this.localizedName = I18NPattern.BEE_LOCALIZED_NAME_PATTERN.formatted(name);
         this.color = color;
         this.rarity = rarity;
         this.gatherAmount = gatherAmount;

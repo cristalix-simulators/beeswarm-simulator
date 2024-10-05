@@ -1,6 +1,11 @@
 package dev.matswuuu.beeswarm.hive.bee.ability.goo;
 
+import com.google.gson.JsonObject;
+import dev.matswuuu.beeswarm.I18NPattern;
+import dev.matswuuu.beeswarm.attribute.description.Describable;
+import dev.matswuuu.beeswarm.attribute.description.Described;
 import dev.matswuuu.beeswarm.hive.bee.ability.AbstractAbility;
+import dev.matswuuu.sprukkit.library.util.I18n;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
@@ -16,12 +21,17 @@ public class GumdropBarrage extends AbstractAbility {
     int radius;
     int amount;
 
-    public static abstract class GumdropBarrageBuilder<C extends GumdropBarrage, B extends GumdropBarrageBuilder<C, B>>
-            extends AbstractAbility.AbstractAbilityBuilder<C, B> {
+    @Described(clazz = GumdropBarrage.class)
+    public static class Describing implements Describable {
 
-        public GumdropBarrageBuilder() {
-            type(AbilityType.POLLEN);
-            duration(0);
+        @Override
+        public String getI18nDescription(JsonObject jsonObject) {
+            var descriptionKey = I18NPattern.BEE_ABILITY_DESCRIPTION_PATTERN.formatted(
+                    jsonObject.get("name").getAsString());
+            var amount = jsonObject.get("amount").getAsInt();
+            var radius = jsonObject.get("radius").getAsInt();
+
+            return I18n.of(descriptionKey, amount, radius);
         }
 
     }

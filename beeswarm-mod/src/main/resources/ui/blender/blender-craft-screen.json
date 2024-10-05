@@ -104,7 +104,9 @@
               "buttonColor": "RED",
               "origin": "LEFT",
               "align": "LEFT",
-              "tooltip": "beeswarm.structure.blender.end2"
+              "tooltip": {
+                "text": "beeswarm.structure.blender.end2"
+              }
             },
             {
               "type": "button",

@@ -41,18 +41,4 @@ public abstract class AbstractBoostAbility extends AbstractAbility implements St
         return false;
     }
 
-//    public static abstract class AbstractBoostAbilityBuilder<C extends AbstractBoostAbility, B extends AbstractBoostAbilityBuilder<C, B>>
-//            extends AbstractAbility.AbstractAbilityBuilder<C, B> {
-
-//        public B name(String name) {
-//            super.name(name);
-//
-//            var description = I18n.of(I18NPattern.BEE_ABILITY_DESCRIPTION_PATTERN.formatted(name),
-//                    );
-//            super.description(description)
-//            return self();
-//        }
-
-//    }
-
 }
