@@ -1,0 +1,6 @@
+item:
+  craftable:
+    craftable:
+      class: dev.matswuuu.beeswarm.item.craftable.CraftableItem
+      list:
+        - name: moon-charm

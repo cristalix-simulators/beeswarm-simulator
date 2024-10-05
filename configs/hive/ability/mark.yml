@@ -1,0 +1,10 @@
+hive:
+  bee:
+    abilities:
+      pollen-mark:
+        class: dev.matswuuu.beeswarm.hive.bee.ability.mark.Mark
+        name: "pollen-mark"
+        mark: "pollen-mark"
+        duration: 7
+        buffs:
+          POLLEN: 0.5

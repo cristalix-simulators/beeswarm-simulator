@@ -1,0 +1,47 @@
+package dev.matswuuu.beeswarm.bytebuf.handlers.screen;
+
+import dev.matswuuu.beeswarm.quest.data.BearQuestData;
+import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.AdvancedByteBuf;
+import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.context.ByteBufWriteContext;
+import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.handler.ByteBufWriter;
+import org.springframework.stereotype.Component;
+
+import java.util.Map;
+
+@Component
+public class QuestWriter implements ByteBufWriter<BearQuestData> {
+
+    @Override
+    public void write(ByteBufWriteContext context, BearQuestData source,
+                      AdvancedByteBuf byteBuf) {
+        byteBuf.writeString(source.getLocalizedName());
+
+        var requirements = source.getRequirements();
+        var completedRequirements = source.getCompletedRequirements();
+        var size = requirements.values().stream()
+                .mapToInt(Map::size)
+                .sum();
+        byteBuf.writeInt(size);
+
+        for (var e : requirements.entrySet()) {
+            for (var e2 : e.getValue().entrySet()) {
+                var requirement = e.getKey();
+                var key = e2.getKey();
+                var value = e2.getValue();
+
+                byteBuf.writeString(requirement + key)
+                        .writeLong(value)
+                        .writeString(requirement.applyTemplate(key, value));
+
+                var completed = 0L;
+                if (completedRequirements.containsKey(requirement) &&
+                        completedRequirements.get(requirement).containsKey(key)) {
+                    completed = completedRequirements.get(requirement).get(key);
+                }
+
+                byteBuf.writeLong(completed);
+            }
+        }
+    }
+
+}

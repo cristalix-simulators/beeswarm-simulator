@@ -1,0 +1,10 @@
+beeswarm:
+  world-text:
+    noob-shop:
+     text: "Начальный магазин"
+    pro-shop:
+      text: "Продвинутый магазин"
+    top-shop:
+      text: "Лучший магазин"
+    ticket-shop:
+      text: "Билетная лавка"

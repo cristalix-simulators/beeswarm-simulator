@@ -1,0 +1,79 @@
+hive:
+  bee:
+    abilities:
+      white-boost:
+        class: dev.matswuuu.beeswarm.hive.bee.ability.boost.BoostAbility
+        name: "white-boost"
+        type: POLLEN
+        duration: 15
+        maxAmount: 10
+        buffs:
+          WHITE_POLLEN: 0.2
+      red-boost:
+        class: dev.matswuuu.beeswarm.hive.bee.ability.boost.BoostAbility
+        name: "red-boost"
+        type: POLLEN
+        duration: 15
+        maxAmount: 10
+        buffs:
+          RED_POLLEN: 0.2
+      blue-boost:
+        class: dev.matswuuu.beeswarm.hive.bee.ability.boost.BoostAbility
+        name: "blue-boost"
+        type: POLLEN
+        duration: 15
+        maxAmount: 10
+        buffs:
+          BLUE_POLLEN: 0.2
+      haste:
+        class: dev.matswuuu.beeswarm.hive.bee.ability.boost.BoostAbility
+        name: "haste"
+        sound: "haste"
+        type: POLLEN
+        duration: 20
+        maxAmount: 10
+        buffs:
+          MOVE_SPEED: 1
+      baby-love:
+        class: dev.matswuuu.beeswarm.hive.bee.ability.boost.BoostAbility
+        name: "baby-love"
+        type: POLLEN
+        duration: 30
+        maxAmount: 1
+        buffs:
+          POLLEN: 1
+          LOOT_LUCK: 0.25
+      focus:
+        class: dev.matswuuu.beeswarm.hive.bee.ability.boost.BoostAbility
+        name: "focus"
+        sound: "focus"
+        type: OTHER
+        duration: 20
+        maxAmount: 10
+        buffs:
+          CRITICAL_CHANCE: 0.03
+      rage:
+        class: dev.matswuuu.beeswarm.hive.bee.ability.boost.BoostAbility
+        name: "rage"
+        type: ATTACK
+        duration: 45
+        maxAmount: 3
+        buffs:
+          BEE_ATTACK: 0.2
+      melody:
+        class: dev.matswuuu.beeswarm.hive.bee.ability.boost.BoostAbility
+        name: "melody"
+        sound: "melody"
+        type: ATTACK
+        duration: 30
+        maxAmount: 1
+        buffs:
+          CRITICAL_POWER: 1
+      inspire:
+        class: dev.matswuuu.beeswarm.hive.bee.ability.boost.BoostAbility
+        name: "inspire"
+        type: POLLEN
+        duration: 6
+        maxAmount: 50
+        buffs:
+          POLLEN: 1

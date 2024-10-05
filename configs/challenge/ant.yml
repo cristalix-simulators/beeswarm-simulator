@@ -1,0 +1,27 @@
+challenge:
+  ant:
+    duration: "5m"
+    lawnmowerRound: 6
+    requirementPerRound: 2000
+    waves:
+      1:
+        regular-ant: 2
+      2:
+        regular-ant: 3
+        flying-ant: 1
+      3:
+        regular-ant: 1
+        fire-ant: 2
+        army-ant: 2
+      5:
+        regular-ant: 3
+        giant-ant: 1
+      40:
+        regular-ant: 3
+        giant-ant: 2
+    rewards:
+      0: "bronze-ant-amulet"
+      25: "silver-ant-amulet"
+      50: "gold-ant-amulet"
+      100: "diamond-ant-amulet"
+      150: "emerald-ant-amulet"

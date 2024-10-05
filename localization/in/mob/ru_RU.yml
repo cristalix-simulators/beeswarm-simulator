@@ -1,0 +1,40 @@
+beeswarm:
+  mob:
+    display-name: "%a\n§7%d §rуровень"
+    miss: "§7Промах"
+    got-reward: "\uE310 §aЗа убийство моба Вы получили: "
+    enemy:
+      defeated: "\uE310 §aВы получили §6§l[награду] §aза убийство моба!"
+      regularant:
+        localizedname: "Обычный муравей"
+      fireant:
+        localizedname: "Огненный муравей"
+      armyant:
+        localizedname: "Армейский муравей"
+      flyingant:
+        localizedname: "Летучий муравей"
+      giantant:
+        localizedname: "Огромный муравей"
+      rhino_beetle:
+        localizedname: "Жук-носорог"
+      rhinobeetle:
+        localizedname: "Жук-носорог"
+      ladybug:
+        localizedname: "Божья коровка"
+      spider:
+        localizedname: "Паук"
+      mantis:
+        localizedname: "Богомол"
+      werewolf:
+        localizedname: "Оборотень"
+      scorpion:
+        localizedname: "Скорпион"
+      stumpsnail:
+        localizedname: "Пеньковая улитка"
+      kingbeetle:
+        localizedname: "Королевский жук-носорог"
+      cavebear:
+        localizedname: "Пещерный медведь"
+
+      rogue-vicious-bee:
+        localized-name: "Злобная пчела"

@@ -1,0 +1,9 @@
+hive:
+  bee:
+    abilities:
+      gumdrop-barrage:
+        class: dev.matswuuu.beeswarm.hive.bee.ability.goo.GumdropBarrage
+        name: "gumdrop-barrage"
+        sound: "gumdrop-barrage"
+        radius: 13
+        amount: 13

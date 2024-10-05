@@ -1,0 +1,155 @@
+shop:
+  list:
+    - name: "basic-egg-shop"
+      class: "dev.matswuuu.beeswarm.shop.small.vending.basicegg.BasicEggVendingShop"
+      itemData:
+        itemName: "basic-egg"
+        limit: -1
+        amounts:
+          - 1
+    - name: "treat-shop"
+      class: "dev.matswuuu.beeswarm.shop.small.vending.VendingShop"
+      itemData:
+        itemName: "treat"
+        honeyPrice: 100
+        limit: -1
+        amounts:
+          - 1
+          - 1000
+          - 1000000
+          - 1000000000
+          - 1000000000000
+    - name: "gumdrop-shop"
+      class: "dev.matswuuu.beeswarm.shop.small.vending.VendingShop"
+      itemData:
+        itemName: "gumdrops"
+        limit: -1
+        basicAmount: 3
+        itemPrice:
+          ticket: 1
+        amounts:
+          - 3
+          - 30
+          - 300
+          - 3000
+          - 30000
+    - name: "viciousegg-shop"
+      class: "dev.matswuuu.beeswarm.shop.small.vending.VendingShop"
+      itemData:
+        itemName: "certain-egg-vicious"
+        itemPrice:
+          stinger: 250
+        amounts:
+          - 1
+    - name: "moon-am-shop"
+      class: "dev.matswuuu.beeswarm.shop.small.vending.amulet.AmuletShop"
+      itemData:
+        itemName: "moon-amulet"
+        limit: -1
+        itemPrice:
+          moon-charm: 100
+        amounts:
+          - 1
+    - name: "jelly-shop"
+      class: "dev.matswuuu.beeswarm.shop.small.vending.VendingShop"
+      itemData:
+        itemName: "royal-jelly"
+        limit: -1
+        honeyPrice: 1000000
+        amounts:
+          - 1
+          - 100
+          - 1000
+          - 10000
+          - 100000
+    - name: "ant-pass-shop"
+      class: "dev.matswuuu.beeswarm.shop.small.vending.VendingShop"
+      itemData:
+        itemName: "ant-pass"
+        limit: -1
+        itemPrice:
+          ticket: 10
+        amounts:
+          - 1
+    - name: "stinger-shop"
+      class: "dev.matswuuu.beeswarm.shop.small.npc.NpcSmallShop"
+      itemData:
+        itemName: "stinger"
+        limit: -1
+        itemPrice:
+          ticket: 10
+        amounts:
+          - 1
+          - 10
+          - 100
+    - name: "magicbeanshop"
+      class: "dev.matswuuu.beeswarm.shop.small.npc.NpcSmallShop"
+      itemData:
+        itemName: "magic-bean"
+        limit: -1
+        itemPrice:
+          ticket: 20
+        amounts:
+          - 1
+          - 10
+          - 100
+    - name: "hive-slot-shop"
+      class: "dev.matswuuu.beeswarm.shop.small.hiveslot.HiveSlotSmallShop"
+      itemData:
+        itemName: "hive-slot"
+        limit: 25
+        amounts:
+          - 1
+      prices:
+        - 3000000
+        - 7750000
+        - 14562500
+        - 24057292
+        - 37085938
+        - 54774609
+        - 78597363
+        - 110474899
+        - 152902986
+        - 209117953
+        - 283309237
+        - 380891931
+        - 508855908
+        - 676212647
+        - 894566712
+        - 1327768458
+        - 2375844017
+        - 4554611273
+        - 9296140310
+        - 20132877003
+        - 46154052716
+        - 111775127496
+        - 285456003884
+        - 767503162196
+        - 2169203229760
+
+#      staramulet:
+#        - name: starbronze
+#          localizedName: beeswarm.item.amulet.starbronze.localizedname
+#          amulet: star_bronze
+#          honeyCost: 25000000
+#          giftedRequired: 5
+#        - name: starsilver
+#          localizedName: beeswarm.item.amulet.starsilver.localizedname
+#          amulet: star_silver
+#          honeyCost: 50000000
+#          giftedRequired: 10
+#        - name: stargold
+#          localizedName: beeswarm.item.amulet.stargold.localizedname
+#          amulet: star_gold
+#          honeyCost: 250000000
+#          giftedRequired: 20
+#        - name: stardiamond
+#          localizedName: beeswarm.item.amulet.stardiamond.localizedname
+#          amulet: star_diamond
+#          honeyCost: 1000000000
+#          giftedRequired: 30
+#        - name: staremerald
+#          localizedName: beeswarm.item.amulet.staremerald.localizedname
+#          amulet: star_emerald
+#          honeyCost: 10000000000
+#          giftedRequired: 40

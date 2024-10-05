@@ -1,0 +1,353 @@
+beeswarm:
+  item:
+    king-beetle-amulet:
+      localized-name: "Королевский амулет"
+      inventory-localized-name: "§lКОРОЛЕВСКИЙ АМУЛЕТ"
+    moon-amulet:
+      localized-name: "Лунный амулет"
+      inventory-localized-name: "§lЛУННЫЙ АМУЛЕТ"
+    bronze-ant-amulet:
+      localized-name: "Муравьиный бронзовый амулет"
+      inventory-localized-name: "§lМУРАВЬИНЫЙ БРОНЗОВЫЙ АМУЛЕТ"
+    silver-ant-amulet:
+      localized-name: "Муравьиный серебряный амулет"
+      inventory-localized-name: "§lМУРАВЬИНЫЙ СЕРЕБРЯНЫЙ АМУЛЕТ"
+    gold-ant-amulet:
+      localized-name: "Муравьиный золотой амулет"
+      inventory-localized-name: "§lМУРАВЬИНЫЙ ЗОЛОТОЙ АМУЛЕТ"
+    diamond-ant-amulet:
+      localized-name: "Муравьиный алмазный амулет"
+      inventory-localized-name: "§lМУРАВЬИНЫЙ АЛМАЗНЫЙ АМУЛЕТ"
+    emerald-ant-amulet:
+      localized-name: "Муравьиный изумрудный амулет"
+      inventory-localized-name: "§lМУРАВЬИНЫЙ ИЗУМРУДНЫЙ АМУЛЕТ"
+    bronze-star-amulet:
+      localized-name: "Бронзовый зведный амулет"
+      inventory-localized-name: "§lБРОНЗОВЫЙ ЗВЕДНЫЙ АМУЛЕТ"
+    silver-star-amulet:
+      localized-name: "Серебряный зведный амулет"
+      inventory-localized-name: "§lСЕРЕБРЯНЫЙ ЗВЕДНЫЙ АМУЛЕТ"
+    gold-star-amulet:
+      localized-name: "Золотой зведный амулет"
+      inventory-localized-name: "§lЗОЛОТОЙ ЗВЕДНЫЙ АМУЛЕТ"
+    diamond-star-amulet:
+      localized-name: "Алмазный зведный амулет"
+      inventory-localized-name: "§lАЛМАЗНЫЙ ЗВЕДНЫЙ АМУЛЕТ"
+    emerald-star-amulet:
+      localized-name: "Изумрудный зведный амулет"
+      inventory-localized-name: "§lИЗУМРУДНЫЙ ЗВЕДНЫЙ АМУЛЕТ"
+    bronze-shell-amulet:
+      localized-name: "Бронзовый ракушковый амулет"
+      inventory-localized-name: "§lИЗУМРУДНЫЙ РАКУШКОВЫЙ АМУЛЕТ"
+    silver-shell-amulet:
+      localized-name: "Серебряный ракушковый амулет"
+      inventory-localized-name: "§lИЗУМРУДНЫЙ РАКУШКОВЫЙ АМУЛЕТ"
+    gold-shell-amulet:
+      localized-name: "Золотой ракушковый амулет"
+      inventory-localized-name: "§lИЗУМРУДНЫЙ РАКУШКОВЫЙ АМУЛЕТ"
+    diamond-shell-amulet:
+      localized-name: "Алмазный ракушковый амулет"
+      inventory-localized-name: "§lИЗУМРУДНЫЙ РАКУШКОВЫЙ АМУЛЕТ"
+    emerald-shell-amulet:
+      localized-name: "Изумрудный ракушковый амулет"
+      inventory-localized-name: "§lИЗУМРУДНЫЙ РАКУШКОВЫЙ АМУЛЕТ"
+
+    basic-egg:
+      localized-name: "Базовое яйцо"
+      inventory-localized-name: "§lБАЗОВОЕ ЯЙЦО"
+      description: "§7Яйцо, из которого вылупляется только обычная пчела"
+    silver-egg:
+      localized-name: "Серебряное яйцо"
+      inventory-localized-name: "§lСЕРЕБРЯНОЕ ЯЙЦО"
+      description: "§7Яйцо, из которого вылупляются только редкие пчелы"
+    gold-egg:
+      localized-name: "Золотое яйцо"
+      inventory-localized-name: "§lЗОЛОТОЕ ЯЙЦО"
+      description: "§7Яйцо, из которого вылупляются только эпические пчелы"
+    diamond-egg:
+      localized-name: "Алмазное яйцо"
+      inventory-localized-name: "§lАЛМАЗНОЕ ЯЙЦО"
+      description: "§7Яйцо, из которого вылупляются только легендарные пчелы"
+    certain-egg:
+      localized-name: "Определенное яйцо"
+      inventory-localized-name: "§lОПРЕДЕЛЕННОЕ ЯЙЦО"
+      description: "§7Яйцо, из которого всегда вылупляется §a%a§r"
+    ticket:
+      localized-name: "Билет"
+      inventory-localized-name: "§lБИЛЕТ"
+      description: "§7Ценная местная валюта, за которую можно купить различные вещи"
+    ant-pass:
+      localized-name: "Муравьиный пропуск"
+      inventory-localized-name: "§lМУРАВЬИНЫЙ ПРОПУСК"
+      description: "§7Используется в качестве оплаты за участие в испытании муравьёв"
+    translator:
+      localized-name: "Переводчик"
+      inventory-localized-name: "§lПЕРЕВОДЧИК"
+      description: "§7Устройство, используемое для расшифровки языков, которые Вы не понимаете"
+    sunflower-seed:
+      localized-name: "Семя подсолнуха"
+      inventory-localized-name: "§lСЕМЯ ПОДСОЛНУХА"
+      description: "§7Растение, которое любят все пчелы, но некоторые обожают особенно сильно"
+    strawberry:
+      localized-name: "Клубника"
+      inventory-localized-name: "§lКЛУБНИКА"
+      description: "§7Растение, которое любят все пчелы, но красные обожают особенно сильно"
+    pineapple:
+      localized-name: "Ананас"
+      inventory-localized-name: "§lАНАНАС"
+      description: "§7Экзотическое лакомство, которое любят все пчелы, но некоторые обожают особенно сильно"
+    blueberry:
+      localized-name: "Черника"
+      inventory-localized-name: "§lЧЕРНИКА"
+      description: "§7Растение, которое любят все пчелы, но синие обожают особенно сильно"
+    coconut:
+      localized-name: "Кокос"
+      inventory-localized-name: "§lКОКОС"
+      description: "§7Тропический плод с твёрдой скорлупой, который неинтересен пчёлам"
+    neon-berry:
+      localized-name: "Неоновая ягода"
+      inventory-localized-name: "§lНЕОНОВАЯ ЯГОДА"
+      description: "§7Яркий, светящийся плод, который с удовольствием едят пчелы"
+    treat:
+      localized-name: "Печенье"
+      inventory-localized-name: "§lПЕЧЕНЬЕ"
+      description: "§7Обыкновенное, но вкусное угощение, которое любят все пчелы"
+    star-treat:
+      localized-name: "Звездное печенье"
+      inventory-localized-name: "§lЗВЕЗДНОЕ ПЕЧЕНЬЕ"
+      description: "§7Редкое волшебное космическое угощение, способное сделать пчелу одаренной"
+    royal-jelly:
+      localized-name: "Королевское желе"
+      inventory-localized-name: "§lКОРОЛЕВСКОЕ ЖЕЛЕ"
+      description: "§7Магический эликсир, меняющий тип пчелы"
+    star-jelly:
+      localized-name: "Звездное желе"
+      inventory-localized-name: "§lЗВЕЗДНОЕ ЖЕЛЕ"
+      description: "§7Магическое вещество, меняющие тип пчелы и превращающее ее в одаренную"
+    blue-extract:
+      localized-name: "Синий экстракт"
+      inventory-localized-name: "§lСИНИЙ ЭКСТРАКТ"
+      description: "§7Концентрированное вещество из черники, связанное с синей пыльцой"
+    red-extract:
+      localized-name: "Красный экстракт"
+      inventory-localized-name: "§lКРАСНЫЙ ЭКСТРАКТ"
+      description: "§7Концентрированное вещество из клубники, связанное с красной пыльцой"
+    enzyme:
+      localized-name: "Фермент"
+      inventory-localized-name: "§lФЕРМЕНТ"
+      description: "§7Концентрированный экстракт в твердом виде, влияющий на конвертацию пыльцы"
+    oil:
+      localized-name: "Масло"
+      inventory-localized-name: "§lМАСЛО"
+      description: "§7Натуральное склизкое масло, способное увеличить скорость передвижения"
+    glue:
+      localized-name: "Клей"
+      inventory-localized-name: "§lКЛЕЙ"
+      description: "§7Магический клей, созданный из липкой слизи, повышающий добываемую пыльцу"
+    tropical-drink:
+      localized-name: "Тропический коктейль"
+      inventory-localized-name: "§lТРОПИЧЕСКИЙ КОКТЕЛЬ"
+      description: "§7Экзотический напиток, созданный из кокоса и вещей, повышающих добываемую пыльцу"
+    purple-potion:
+      localized-name: "Фиолетовый яд"
+      inventory-localized-name: "§lФИОЛЕТОВЫЙ ЯД"
+      description: "§7Безобидная волшебная жидкость, способная увеличить добываемую пыльцу. Прерывает некоторые эффекты"
+    super-smoothie:
+      localized-name: "Супер-смузи"
+      inventory-localized-name: "§lСУПЕР-СМУЗИ"
+      description: "§7Уникальная смесь, обеспечивающая удивительные эффекты и волшебные свойства. Прерывает некоторые эффекты"
+    field-dice:
+      localized-name: "Игральная кость"
+      inventory-localized-name: "§lИГРАЛЬНАЯ КОСТЬ"
+      description: "§7Таинственный предмет, способный увеличить добываемую пыльцу на случайном поле"
+    smooth-dice:
+      localized-name: "Гладкие кости"
+      inventory-localized-name: "§lГЛАДКИЕ КОСТИ"
+      description: "§7Таинственный предмет, способный вдвойне увеличить добываемую пыльцу на двух случайных полях"
+    loaded-dice:
+      localized-name: "Нечестные кости"
+      inventory-localized-name: "§lНЕЧЕСТНЫЕ КОСТИ"
+      description: "§7Таинственный предмет, способный втройне увеличить добываемую пыльцу на трёх случайных полях"
+    glitter:
+      localized-name: "Блестящий порошок"
+      inventory-localized-name: "§lБЛЕСТЯЩИЙ ПОРОШОК"
+      description: "§7Волшебная смесь космическх предметов, увеличивающия добываемую пыльцу на текущем поле"
+    moon-charm:
+      localized-name: "Полумесяц"
+      inventory-localized-name: "§lПОЛУМЕСЯЦ"
+      description: "§7Космический объект, являющийся важным ингредиентом и лакомством для пчел"
+    stinger:
+      localized-name: "Шип"
+      inventory-localized-name: "§lШИП"
+      description: "§7Колючка злобной шипастой пчелы, способное увеличить урон пчел"
+    cloud-vial:
+      localized-name: "Флакон с облаком"
+      inventory-localized-name: "§lФЛАКОН С ОБЛАКОМ"
+      description: "§cNot implemented in the game yet"
+    gumdrops:
+      localized-name: "Липкая слизь"
+      inventory-localized-name: "§lЛИПКАЯ СЛИЗЬ"
+      description: "§7При использовании на поле покрывает его часть липкой слизью, повышающей конвертируемую пыльцу в мед"
+    jellybeans:
+      localized-name: "Желейные бобы"
+      inventory-localized-name: "§lЖЕЛЕЙНЫЕ БОБЫ"
+      description: "§7Древние волшебные бобы, распространяющиеся на поле, активирующие различные усиления"
+    micro-converter:
+      localized-name: "Микро-конвертер"
+      inventory-localized-name: "§lМИКРО-КОНВЕРТЕР"
+      description: "§7Инновационный механизм, мнгновенно конвертирующий пыльцу в мед"
+    night-bell:
+      localized-name: "Ночной колокол"
+      inventory-localized-name: "§lНОЧНОЙ КОЛОКОЛ"
+      description: "§7Магический предмет, мнгновенно призывающий ночь"
+    magic-bean:
+      localized-name: "Магический боб"
+      inventory-localized-name: "§lМАГИЧЕСКИЙ БОБ"
+      description: "§7Семя волшебного боба, которое прорастает на текущем поле при использовании"
+    pouch:
+      localized-name: "Порванный мешочек"
+      inventory-localized-name: "§lПОРВАННЫЙ МЕШОЧЕК"
+    jar:
+      localized-name: "Мешочек"
+      inventory-localized-name: "§lМЕШОЧЕК"
+    backpack:
+      localized-name: "Рюкзак"
+      inventory-localized-name: "§lРЮКЗАК"
+    canister:
+      localized-name: "Куртка"
+      inventory-localized-name: "§lКУРТКА"
+    mega-jug:
+      localized-name: "Мешок"
+      inventory-localized-name: "§lМЕШОК"
+    compressor:
+      localized-name: "Заурядная куртка"
+      inventory-localized-name: "§lЗАУРЯДНАЯ КУРТКА"
+    elite-barrel:
+      localized-name: "Элитная куртка"
+      inventory-localized-name: "§lЭЛИТНАЯ КУРТКА"
+    port-o-hive:
+      localized-name: "Прототип улья"
+      inventory-localized-name: "§lПРОТОТИП УЛЬЯ"
+    porcelain-port-o-hive:
+      localized-name: "Фарфоровый улей"
+      inventory-localized-name: "§lФАРФОРОВЫЙ УЛЕЙ"
+    red-port-o-hive:
+      localized-name: "Красный улей"
+      inventory-localized-name: "§lКРАСНЫЙ УЛЕЙ"
+    blue-port-o-hive:
+      localized-name: "Синий улей"
+      inventory-localized-name: "§lСИНИЙ УЛЕЙ"
+    belt-pocket:
+      localized-name: "Пояс с карманом"
+      inventory-localized-name: "§lПОЯС С КАРМАНОМ"
+    belt-bag:
+      localized-name: "Пояс с сумкочкой"
+      inventory-localized-name: "§lПОЯС С СУМКОЧКОЙ"
+    mondo-belt-bag:
+      localized-name: "Пояс с сумкой"
+      inventory-localized-name: "§lПОЯС С СУМКОЙ"
+    honey-combelt:
+      localized-name: "Пояс из сот"
+      inventory-localized-name: "§lПОЯС ИЗ СОТ"
+    basic-boots:
+      localized-name: "Обычные ботинки"
+      inventory-localized-name: "§lОБЫЧНЫЕ БОТИНКИ"
+    hiking-boots:
+      localized-name: "Горные ботинки"
+      inventory-localized-name: "§lГОРНЫЕ БОТИНКИ"
+    beekeepers-boots:
+      localized-name: "Ботинки пчеловода"
+      inventory-localized-name: "§lБОТИНКИ ПЧЕЛОВОДА"
+    gummy-boots:
+      localized-name: "Ботинки из слизи"
+      inventory-localized-name: "§lБОТИНКИ ИЗ СЛИЗИ"
+    helmet:
+      localized-name: "Шлем"
+      inventory-localized-name: "§lШЛЕМ"
+    ocelot-hat:
+      localized-name: "Кепка с оцелотом"
+      inventory-localized-name: "§lКЕПКА С ОЦЕЛОТОМ"
+    beekeepers-mask:
+      localized-name: "Маска пчеловода"
+      inventory-localized-name: "§lМАСКА ПЧЕЛОВОДА"
+    honey-mask:
+      localized-name: "Медовая маска"
+      inventory-localized-name: "§lМЕДОВАЯ МАСКА"
+    fire-mask:
+      localized-name: "Огненная маска"
+      inventory-localized-name: "§lОГНЕННАЯ МАСКА"
+    bubble-mask:
+      localized-name: "Пузырчатая маска"
+      inventory-localized-name: "§lПУЗЫРЧАТАЯ МАСКА"
+    demon-mask:
+      localized-name: "Шляпа демона"
+      inventory-localized-name: "§lШЛЯПА ДЕМОНА"
+    diamond-mask:
+      localized-name: "Алмазная маска"
+      inventory-localized-name: "§lАЛМАЗНАЯ МАСКА"
+    gummy-mask:
+      localized-name: "Маска из липкой слизи"
+      inventory-localized-name: "§lМАСКА ИЗ СЛИЗИ"
+    basic-sprinkler:
+      localized-name: "Разбрызгиватель"
+      inventory-localized-name: "§lРАЗБРЫЗГИВАТЕЛЬ"
+    silver-sprinkler:
+      localized-name: "Разбрызгиватель"
+      inventory-localized-name: "§lРАЗБРЫЗГИВАТЕЛЬ"
+    golden-sprinkler:
+      localized-name: "Разбрызгиватель"
+      inventory-localized-name: "§lРАЗБРЫЗГИВАТЕЛЬ"
+    diamond-sprinkler:
+      localized-name: "Разбрызгиватель"
+      inventory-localized-name: "§lРАЗБРЫЗГИВАТЕЛЬ"
+    emerald-sprinkler:
+      localized-name: "Разбрызгиватель"
+      inventory-localized-name: "§lРАЗБРЫЗГИВАТЕЛЬ"
+    scooper:
+      localized-name: "Лопата"
+      inventory-localized-name: "§lЛОПАТА"
+    rake:
+      localized-name: "Вилы"
+      inventory-localized-name: "§lВИЛЫ"
+    clippers:
+      localized-name: "Маленькие ножницы"
+      inventory-localized-name: "§lМАЛЕНЬКИЕ НОЖНИЦЫ"
+    magnet:
+      localized-name: "Магнит на палке"
+      inventory-localized-name: "§lМАГНИТ НА ПАЛКЕ"
+    vacuum:
+      localized-name: "Мачете"
+      inventory-localized-name: "§lМАЧЕТЕ"
+    super-scooper:
+      localized-name: "Супер-лопата"
+      inventory-localized-name: "§lСУПЕР-ЛОПАТА"
+    pulsar:
+      localized-name: "Пульсар"
+      inventory-localized-name: "§lПУЛЬСАР"
+    electromagnet:
+      localized-name: "Электромагнит"
+      inventory-localized-name: "§lЭЛЕКТРОМАГНИТ"
+    scissors:
+      localized-name: "Ножницы"
+      inventory-localized-name: "§lНОЖНИЦЫ"
+    honey-dipper:
+      localized-name: "Медовый ковш"
+      inventory-localized-name: "§lМЕДОВЫЙ КОВШ"
+    bubble-wand:
+      localized-name: "Пузырчатая палочка"
+      inventory-localized-name: "§lПУЗЫРЧАТАЯ ПАЛОЧКА"
+    scythe:
+      localized-name: "Огненная коса"
+      inventory-localized-name: "§lОГНЕННАЯ КОСА"
+    porcelain-dipper:
+      localized-name: "Фарфоровый ковш"
+      inventory-localized-name: "§lФАРФОРОВЫЙ КОВШ"
+    petal-wand:
+      localized-name: "Цветочная палочка"
+      inventory-localized-name: "§lЦВЕТОЧНАЯ ПАЛОЧКА"
+
+    jellybean:
+      localized-name: "Желейный боб"
+    hive-slot:
+      localized-name: "Слот улья"
+      inventory-localized-name: "§lСЛОТ УЛЬЯ"

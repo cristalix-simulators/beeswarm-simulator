@@ -1,0 +1,8 @@
+beeswarm:
+  bind:
+    category: "Меню BeeSwarm"
+    world-screen: "Меню локаций"
+    inventory-screen: "Игровой инвентарь"
+    quests-screen: "Меню заданий"
+    badges-screen: "Меню достижений"
+    place-sprinkler: "Установить разбрызгиватель"

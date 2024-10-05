@@ -1,0 +1,15 @@
+sprukkit:
+  permission:
+    staffMap:
+      LOCAL_STAFF:
+        - "sprukkit.command.util.play-sound"
+      MIDDLE_DEVELOPER:
+        - "*"
+    operators:
+      - b05e4b16-2b9c-11ee-8a22-a620890c036c # matswuuu
+#      - d2566b68-44f0-11ef-9da2-1cb72cb014ae # matswuuu_stone
+    localStaff:
+      - d518ed30-005a-11e9-8374-1cb72caa35fd # CuperFan
+      - 6949a97e-1341-11ea-8b8a-1cb72caa35fd # Floras_
+#      - 2c0e4c96-9dab-11e9-80c4-1cb72caa35fd # 13_69
+      - d8a0acbe-27fe-11eb-acca-1cb72caa35fd # War_

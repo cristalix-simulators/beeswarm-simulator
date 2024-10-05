@@ -1,0 +1,374 @@
+hive:
+  beeTypes:
+    - name: basic
+      color: COLORLESS
+      rarity: COMMON
+      gatherAmount: 2
+      productionAmount: 20
+      damage: 1
+      giftedBonus:
+        POLLEN: 0.2
+    - name: bomber
+      color: COLORLESS
+      rarity: RARE
+      gatherAmount: 2
+      productionAmount: 30
+      damage: 2
+      giftedBonus:
+        BOMB_POLLEN: 0.15
+      abilities:
+        - buzz-bomb
+    - name: brave
+      color: COLORLESS
+      rarity: RARE
+      gatherAmount: 2
+      productionAmount: 50
+      damage: 5
+      giftedBonus:
+        BEE_ATTACK: 1
+    - name: bumble
+      color: BLUE
+      rarity: RARE
+      gatherAmount: 4
+      productionAmount: 25
+      damage: 1
+      giftedBonus:
+        CAPACITY_MULTIPLIER: 0.1
+      abilities:
+        - blue-bomb
+    - name: cool
+      color: BLUE
+      rarity: RARE
+      gatherAmount: 3
+      productionAmount: 30
+      damage: 2
+      giftedBonus:
+        BLUE_POLLEN: 0.15
+      abilities:
+        - blue-boost
+    - name: hasty
+      color: COLORLESS
+      rarity: RARE
+      gatherAmount: 3
+      productionAmount: 25
+      damage: 1
+      giftedBonus:
+        MOVE_SPEED: 1.5
+      abilities:
+        - haste
+    - name: looker
+      color: COLORLESS
+      rarity: RARE
+      gatherAmount: 3
+      productionAmount: 40
+      damage: 1
+      giftedBonus:
+        CRITICAL_POWER: 0.25
+      abilities:
+        - focus
+    - name: red
+      color: RED
+      rarity: RARE
+      gatherAmount: 3
+      productionAmount: 25
+      damage: 1
+      giftedBonus:
+        RED_POLLEN: 0.15
+      abilities:
+        - red-boost
+    - name: rascal
+      color: RED
+      rarity: RARE
+      gatherAmount: 2
+      productionAmount: 20
+      damage: 3
+      giftedBonus:
+        BOMB_POLLEN: 0.25
+      abilities:
+        - red-boost
+        - red-bomb
+    - name: stubborn
+      color: COLORLESS
+      rarity: RARE
+      gatherAmount: 2
+      productionAmount: 25
+      damage: 2
+      giftedBonus:
+        BOMB_POLLEN: 0.25
+      abilities:
+        - pollen-mark
+    - name: bubble
+      color: BLUE
+      rarity: EPIC
+      gatherAmount: 2
+      productionAmount: 40
+      damage: 3
+      giftedBonus:
+        BLUE_POLLEN: 0.15
+      abilities:
+        - blue-bomb
+    - name: bucko
+      color: BLUE
+      rarity: EPIC
+      gatherAmount: 4
+      productionAmount: 25
+      damage: 5
+      giftedBonus:
+        BLUE_FIELD_CAPACITY: 0.2
+      abilities:
+        - blue-boost
+    - name: commander
+      color: COLORLESS
+      rarity: EPIC
+      gatherAmount: 4
+      productionAmount: 20
+      damage: 4
+      giftedBonus:
+        CRITICAL_CHANCE: 0.03
+      abilities:
+        - focus
+        - buzz-bomb
+    - name: demo
+      color: COLORLESS
+      rarity: EPIC
+      gatherAmount: 2
+      productionAmount: 50
+      damage: 3
+      giftedBonus:
+        BOMB_POLLEN: 0.25
+      abilities:
+        - buzz-bomb-plus
+    - name: exhausted
+      color: COLORLESS
+      rarity: EPIC
+      gatherAmount: 2
+      productionAmount: 60
+      damage: 1
+      giftedBonus:
+        WHITE_FIELD_CAPACITY: 0.2
+      abilities:
+        - buzz-bomb
+        - token-link
+    - name: fire
+      color: RED
+      rarity: EPIC
+      gatherAmount: 2
+      productionAmount: 20
+      damage: 4
+      giftedBonus:
+        RED_POLLEN: 0.15
+      abilities:
+        - red-bomb-plus
+    - name: frosty
+      color: BLUE
+      rarity: EPIC
+      gatherAmount: 2
+      productionAmount: 20
+      damage: 1
+      giftedBonus:
+        BOMB_POLLEN: 0.25
+      abilities:
+        - blue-bomb-plus
+        - blue-boost
+    - name: honey
+      color: COLORLESS
+      rarity: EPIC
+      gatherAmount: 2
+      productionAmount: 180
+      damage: 1
+      giftedBonus:
+        HONEY_PER_POLLEN: 0.05
+      abilities:
+        - pollen-mark
+    - name: rage
+      color: RED
+      rarity: EPIC
+      gatherAmount: 2
+      productionAmount: 20
+      damage: 4
+      giftedBonus:
+        BEE_ATTACK: 1
+      abilities:
+        - rage
+        - token-link
+    - name: riley
+      color: RED
+      rarity: EPIC
+      gatherAmount: 2
+      productionAmount: 35
+      damage: 5
+      giftedBonus:
+        RED_FIELD_CAPACITY: 0.2
+      abilities:
+        - red-boost
+    - name: shocked
+      color: COLORLESS
+      rarity: EPIC
+      gatherAmount: 2
+      productionAmount: 40
+      damage: 2
+      giftedBonus:
+        WHITE_POLLEN: 0.25
+      abilities:
+        - haste
+        - token-link
+    - name: baby
+      color: COLORLESS
+      rarity: LEGENDARY
+      gatherAmount: 2
+      productionAmount: 16
+      damage: 0
+      giftedBonus:
+        LOOT_LUCK: 0.25
+      abilities:
+        - baby-love
+    - name: carpenter
+      color: COLORLESS
+      rarity: LEGENDARY
+      gatherAmount: 3
+      productionAmount: 30
+      damage: 5
+      giftedBonus:
+        TOOL_POLLEN: 0.25
+      abilities:
+        - pollen-mark
+    - name: demon
+      color: RED
+      rarity: LEGENDARY
+      gatherAmount: 9
+      productionAmount: 15
+      damage: 8
+      giftedBonus:
+        INSTANT_BOMB_CONVERSION: 0.15
+      abilities:
+        - red-bomb
+        - red-bomb-plus
+    - name: diamond
+      color: BLUE
+      rarity: LEGENDARY
+      gatherAmount: 2
+      productionAmount: 250
+      damage: 1
+      giftedBonus:
+        CONVERT_RATE: 0.2
+      abilities:
+        - blue-boost
+    - name: lion
+      color: COLORLESS
+      rarity: LEGENDARY
+      gatherAmount: 5
+      productionAmount: 80
+      damage: 9
+      giftedBonus:
+        BEE_COLORLESS_ATTACK: 2
+      abilities:
+        - buzz-bomb-plus
+    - name: music
+      color: COLORLESS
+      rarity: LEGENDARY
+      gatherAmount: 4
+      productionAmount: 60
+      damage: 1
+      giftedBonus:
+        BEE_POLLEN: 0.25
+      abilities:
+        - melody
+        - focus
+        - token-link
+    - name: ninja
+      color: BLUE
+      rarity: LEGENDARY
+      gatherAmount: 5
+      productionAmount: 40
+      damage: 4
+      giftedBonus:
+        MOVE_SPEED: 2
+      abilities:
+        - haste
+        - blue-bomb-plus
+    - name: shy
+      color: RED
+      rarity: LEGENDARY
+      gatherAmount: 5
+      productionAmount: 60
+      damage: 2
+      giftedBonus:
+        BEE_POLLEN: 0.25
+      abilities:
+        - red-boost
+        - red-bomb
+    - name: bear
+      color: COLORLESS
+      rarity: EVENT
+      gatherAmount: 10
+      productionAmount: 100
+      damage: 5
+      giftedBonus:
+        POLLEN: 0.1
+      abilities:
+        - bear-morph
+#    - name: cobalt
+#      color: COLORLESS
+#      rarity: EVENT
+#      gatherAmount: 3
+#      productionAmount: 50
+#      damage: 6
+#      giftedBonus:
+#        INSTANT_BLUE_CONVERSION: 0.1
+#      abilities:
+#        - blue-bomb-plus
+#    - name: crimson
+#      color: RED
+#      rarity: EVENT
+#      gatherAmount: 3
+#      productionAmount: 50
+#      damage: 6
+#      giftedBonus:
+#        INSTANT_RED_CONVERSION: 0.1
+#      abilities:
+#        - red-bomb-plus
+#    - name: festive
+#      color: RED
+#      rarity: EVENT
+#      gatherAmount: 10
+#      productionAmount: 150
+#      damage: 1
+#      giftedBonus:
+#        RED_POLLEN: 0.15
+#      abilities:
+#        - "festive-gift"
+#        - "red-bomb"
+#        - "red-bomb-plus"
+    - name: gummy
+      color: COLORLESS
+      rarity: EVENT
+      gatherAmount: 2
+      productionAmount: 200
+      damage: 3
+      giftedBonus:
+        HONEY_PER_POLLEN: 0.05
+      abilities:
+        - "glob"
+        - "gumdrop-barrage"
+    - name: photon
+      color: COLORLESS
+      rarity: EVENT
+      gatherAmount: 10
+      productionAmount: 120
+      damage: 3
+      giftedBonus:
+        INSTANT_CONVERSION: 0.05
+      abilities:
+        - "beam-storm"
+        - "haste"
+    - name: vicious
+      color: BLUE
+      rarity: EVENT
+      gatherAmount: 2
+      productionAmount: 20
+      damage: 8
+      giftedBonus:
+        MOB_RESPAWN_TIME: 0.15
+      abilities:
+        - "impale"
+        - "blue-bomb-plus"

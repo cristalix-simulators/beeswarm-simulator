@@ -1,0 +1,235 @@
+sprout:
+  sproutChances:
+    commonsprout: 60
+    raresprout: 25
+    epicsprout: 6
+    legendarysprout: 0.1
+    emeraldsprout: 0.01
+    gummysprout: 5
+  fadeTime: "pt5m"
+  randomSpawnTime: "pt15m"
+  list:
+    - name: commonsprout
+      min: 2000000
+      max: 10000000
+      items:
+        - itemName: ticket
+          color: ANY
+          min: 1
+          max: 2
+        - itemName: royal-jelly
+          color: ANY
+          min: 1
+          max: 3
+        - itemName: sunflower-seed
+          color: WHITE
+          min: 5
+          max: 10
+        - itemName: strawberry
+          color: RED
+          min: 5
+          max: 10
+        - itemName: pineapple
+          color: WHITE
+          min: 5
+          max: 10
+        - itemName: blueberry
+          color: BLUE
+          min: 5
+          max: 10
+    - name: raresprout
+      min: 4000000
+      max: 15000000
+      items:
+        - itemName: ticket
+          color: ANY
+          min: 1
+          max: 3
+        - itemName: royal-jelly
+          color: ANY
+          min: 2
+          max: 5
+        - itemName: sunflower-seed
+          color: WHITE
+          min: 7
+          max: 15
+        - itemName: strawberry
+          color: RED
+          min: 7
+          max: 15
+        - itemName: pineapple
+          color: WHITE
+          min: 7
+          max: 15
+        - itemName: blueberry
+          color: BLUE
+          min: 7
+          max: 15
+        - itemName: neon-berry
+          color: ANY
+          min: 1
+          max: 3
+    - name: epicsprout
+      min: 10000000
+      max: 20000000
+      items:
+        - itemName: ticket
+          color: ANY
+          min: 1
+          max: 5
+        - itemName: royal-jelly
+          color: ANY
+          min: 1
+          max: 5
+        - itemName: sunflower-seed
+          color: WHITE
+          min: 10
+          max: 25
+        - itemName: strawberry
+          color: RED
+          min: 10
+          max: 25
+        - itemName: pineapple
+          color: WHITE
+          min: 10
+          max: 25
+        - itemName: blueberry
+          color: BLUE
+          min: 10
+          max: 25
+        - itemName: star-jelly
+          color: ANY
+          min: 1
+          max: 1
+        - itemName: red-extract
+          color: RED
+          min: 1
+          max: 1
+        - itemName: blue-extract
+          color: BLUE
+          min: 1
+          max: 1
+    - name: legendarysprout
+      min: 20000000
+      max: 40000000
+      items:
+        - itemName: ticket
+          color: ANY
+          min: 1
+          max: 6
+        - itemName: royal-jelly
+          color: ANY
+          min: 1
+          max: 8
+        - itemName: sunflower-seed
+          color: WHIT
+          min: 12
+          max: 30
+        - itemName: strawberry
+          color: RED
+          min: 12
+          max: 30
+        - itemName: pineapple
+          color: WHITE
+          min: 12
+          max: 30
+        - itemName: blueberry
+          color: BLUE
+          min: 12
+          max: 30
+        - itemName: red-extract
+          color: RED
+          min: 1
+          max: 1
+        - itemName: blue-extract
+          color: BLUE
+          min: 1
+          max: 1
+        - itemName: enzyme
+          color: ANY
+          min: 1
+          max: 1
+        - itemName: glue
+          color: ANY
+          min: 1
+          max: 1
+    - name: emeraldsprout
+      min: 30000000
+      max: 40000000
+      items:
+        - itemName: ticket
+          color: ANY
+          min: 1
+          max: 8
+        - itemName: royal-jelly
+          color: ANY
+          min: 1
+          max: 10
+        - itemName: sunflower-seed
+          color: WHITE
+          min: 12
+          max: 35
+        - itemName: strawberry
+          color: RE
+          min: 12
+          max: 35
+        - itemName: pineapple
+          color: WHITE
+          min: 12
+          max: 35
+        - itemName: blueberry
+          color: BLUE
+          min: 12
+          max: 35
+        - itemName: red-extract
+          color: RED
+          min: 1
+          max: 2
+        - itemName: blue-extract
+          color: BLUE
+          min: 1
+          max: 2
+        - itemName: enzyme
+          color: ANY
+          min: 1
+          max: 2
+        - itemName: glue
+          color: ANY
+          min: 1
+          max: 2
+    - name: gummysprout
+      min: 4000000
+      max: 15000000
+      items:
+        - itemName: royal-jelly
+          color: ANY
+          min: 1
+          max: 5
+        - itemName: gumdrops
+          color: ANY
+          min: 1
+          max: 20
+        - itemName: glue
+          color: ANY
+          min: 1
+          max: 3
+    - name: moonsprout
+      min: 2500000
+      max: 10000000
+      items:
+        - itemName: ticket
+          color: ANY
+          min: 1
+          max: 3
+        - itemName: royal-jelly
+          color: ANY
+          min: 1
+          max: 5
+        - itemName: glitter
+          color: ANY
+          min: 1
+          max: 2
+        - itemName: moon-charm
+          color: ANY
+          min: 1
+          max: 8

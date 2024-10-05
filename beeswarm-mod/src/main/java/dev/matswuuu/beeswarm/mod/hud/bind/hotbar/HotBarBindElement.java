@@ -1,0 +1,34 @@
+package dev.matswuuu.beeswarm.mod.hud.bind.hotbar;
+
+import dev.matswuuu.beeswarm.mod.hud.bind.OverlayBindElement;
+import lombok.val;
+import org.lwjgl.input.Keyboard;
+import ru.cristalix.enginex.element.Image;
+import ru.cristalix.enginex.util.Relative;
+import ru.cristalix.enginex.util.color.Palette;
+import ru.cristalix.enginex.util.math.V3;
+
+public class HotBarBindElement extends OverlayBindElement {
+
+    public HotBarBindElement(int index, int key, String description, String imagePath) {
+        super(index, key, description);
+        setSize(new V3(52, 52));
+        setColor(Palette.BLACK.alpha(0.62));
+
+        val image = new Image(imagePath)
+                .setSize(new V3(30, 30))
+                .setOriginAndAlign(Relative.CENTER);
+
+        keyText.setSize(new V3(16, 16))
+                .setPos(new V3(-4, -4))
+                .setOriginAndAlign(Relative.BOTTOM_RIGHT);
+
+        addChild(image);
+    }
+
+    @Override
+    public void setKey(int key) {
+        keyText.setValue(Keyboard.getKeyName(key));
+    }
+
+}

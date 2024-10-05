@@ -1,0 +1,30 @@
+item:
+  shopItem:
+    armor:
+      bag:
+        class: dev.matswuuu.beeswarm.item.shopitem.armor.ArmorItem
+        list:
+          - name: basic-boots
+            part: BOOTS
+            buffs:
+              POLLEN: 0.01
+              DEFENSE: 0.05
+          - name: hiking-boots
+            part: BOOTS
+            buffs:
+              POLLEN: 0.03
+              DEFENSE: 0.1
+          - name: beekeepers-boots
+            part: BOOTS
+            buffs:
+              POLLEN: 0.05
+              DEFENSE: 0.2
+              BEE_POLLEN: 0.2
+          - name: gummy-boots
+            part: BOOTS
+            buffs:
+              GOO: 0.25
+              POLLEN: 0.1
+              CONVERT_RATE: 2
+              BEE_ATTACK: 0.1
+              DEFENSE: 0.3

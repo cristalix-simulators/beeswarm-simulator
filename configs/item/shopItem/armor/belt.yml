@@ -1,0 +1,32 @@
+item:
+  shopItem:
+    armor:
+      bag:
+        class: dev.matswuuu.beeswarm.item.shopitem.armor.ArmorItem
+        list:
+          - name: belt-pocket
+            part: BELT
+            buffs:
+              CAPACITY: 5000
+              LOOT_LUCK: 0.25
+              CONVERT_RATE: 0.05
+          - name: belt-bag
+            part: BELT
+            buffs:
+              CAPACITY: 25000
+              LOOT_LUCK: 0.5
+              CONVERT_RATE: 0.1
+          - name: mondo-belt-bag
+            part: BELT
+            buffs:
+              CAPACITY: 100000
+              LOOT_LUCK: 0.75
+              CONVERT_RATE: 0.2
+          - name: honey-combelt
+            part: BELT
+            buffs:
+              CAPACITY: 150000
+              LOOT_LUCK: 1
+              CAPACITY_MULTIPLIER: 0.25
+              CONVERT_RATE: 0.3
+              BOMB_POLLEN: 0.1

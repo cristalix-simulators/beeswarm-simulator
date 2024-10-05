@@ -1,0 +1,17 @@
+item:
+  base:
+    jelly:
+      class: "dev.matswuuu.beeswarm.item.base.jelly.Jelly"
+      list:
+        - name: "royal-jelly"
+          giftedChance: 0.004
+          chances:
+            RARE: 70
+            EPIC: 27
+            LEGENDARY: 3
+        - name: "star-jelly"
+          giftedChance: 1
+          chances:
+            RARE: 60
+            EPIC: 35
+            LEGENDARY: 5

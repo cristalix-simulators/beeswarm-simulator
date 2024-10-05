@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: beeswarm
+sprukkit:
+  resources:
+    storage: "https://storage.c7x.dev/matswuuu/beeswarm/textures/"
+  sound:
+    command: true

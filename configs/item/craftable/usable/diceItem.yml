@@ -1,0 +1,18 @@
+item:
+  craftable:
+    usable:
+      dice:
+        class: dev.matswuuu.beeswarm.item.craftable.usable.fieldboost.dice.DiceItem
+        list:
+          - name: field-dice
+            duration: 900
+            percent: 1
+            fieldAmount: 1
+          - name: smooth-dice
+            duration: 900
+            percent: 2
+            fieldAmount: 2
+          - name: loaded-dice
+            duration: 900
+            percent: 3
+            fieldAmount: 3

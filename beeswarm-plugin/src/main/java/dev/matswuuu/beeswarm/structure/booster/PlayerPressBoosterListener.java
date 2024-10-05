@@ -1,0 +1,34 @@
+package dev.matswuuu.beeswarm.structure.booster;
+
+import dev.matswuuu.beeswarm.event.user.structure.UserPressStructureEvent;
+import dev.matswuuu.beeswarm.field.FieldService;
+import dev.matswuuu.beeswarm.item.craftable.usable.fieldboost.FieldEffectManager;
+import dev.matswuuu.beeswarm.utils.ObjectUtils;
+import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+
+import java.util.List;
+
+@Component
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
+public class PlayerPressBoosterListener {
+
+    FieldService fieldService;
+    FieldEffectManager fieldEffectManager;
+
+    @GenericEventHandler
+    public void onUserPressStructure(UserPressStructureEvent<Booster> event) {
+        var user = event.getGamePlayer();
+        var structure = event.getStructure();
+        var beesAmount = ObjectUtils.countNotNull(user.getBees());
+
+        var field = fieldService.getRandomField(structure.getColor(), beesAmount);
+        fieldEffectManager.execute(user, List.of(field), structure);
+    }
+
+}

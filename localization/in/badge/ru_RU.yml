@@ -1,0 +1,57 @@
+beeswarm:
+  badge:
+    reward: "§8%a§2+%d\\%"
+    junior: "\uE1AE §8Новичок"
+    cadet: "\uE1AF §8Кадет"
+    hotshot: "\uE1B0 §8Освоившийся"
+    ace: "\uE1B1 §8Опытный"
+    master: "\uE1B4 §8Мастер"
+    grandmaster: "\uE1B6 §8Грандмастер"
+  badges:
+    makehoney:
+      localizedname: "Добыча мeда"
+    questcomplete:
+      localizedname: "Выполнение заданий"
+    battlepoints:
+      localizedname: "Боевые очки"
+    ability:
+      localizedname: "Сбор способностей пчел"
+    goo:
+      localizedname: "Сбор липкой слизи"
+    playtime:
+      localizedname: "Часов в игре"
+    sunflower:
+      localizedname: "Пыльца с подсолнечного поля"
+    dandelion:
+      localizedname: "Пыльца с поля одуванчиков"
+    mushroom:
+      localizedname: "Пыльца с грибного поля"
+    blueflower:
+      localizedname: "Пыльца с поля синих цветов"
+    clover:
+      localizedname: "Пыльца с клеверного поля"
+    spider:
+      localizedname: "Пыльца с поля паука"
+    strawberry:
+      localizedname: "Пыльца с клубничного поля"
+    bamboo:
+      localizedname: "Пыльца с бамбукового поля"
+    pineapple:
+      localizedname: "Пыльца с ананасового поля"
+    stump:
+      localizedname: "Пыльца с пенькового поля"
+    pumpkin:
+      localizedname: "Пыльца с тыквенного поля"
+    cactus:
+      localizedname: "Пыльца с кактусового поля"
+    rose:
+      localizedname: "Пыльца с поля роз"
+    pinetree:
+      localizedname: "Пыльца с елового поля"
+    coconut:
+      localizedname: "Пыльца с кокосового поля"
+    pepper:
+      localizedname: "Пыльца с поля перцев"
+  screen:
+    receivereward: "§aПолучить награду!"
+    badges: "Достижения"

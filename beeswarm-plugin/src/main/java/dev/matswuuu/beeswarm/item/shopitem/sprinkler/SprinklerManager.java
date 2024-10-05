@@ -1,0 +1,130 @@
+package dev.matswuuu.beeswarm.item.shopitem.sprinkler;
+
+import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.event.user.item.shopitem.UserEquipShopItemEvent;
+import dev.matswuuu.beeswarm.field.Field;
+import dev.matswuuu.beeswarm.field.FieldService;
+import dev.matswuuu.beeswarm.field.FlowerBlock;
+import dev.matswuuu.beeswarm.user.data.Equipment;
+import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.beeswarm.utils.BlockUtil;
+import dev.matswuuu.beeswarm.utils.MessageUtil;
+import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerQuitEvent;
+import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
+import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.library.util.boundingbox.AxisAlignedBB;
+import dev.matswuuu.sprukkit.library.util.boundingbox.BoundingBox;
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
+import org.bukkit.Location;
+import org.bukkit.Material;
+import org.bukkit.block.Block;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.*;
+
+@Service
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
+public class SprinklerManager {
+
+    FieldService fieldService;
+    Map<String, BoundingBox> uniqueBoundingBoxes;
+
+    public void place(User user) {
+        var sprinkler = (Sprinkler) user.getEquipment().get(Equipment.SPRINKLER);
+
+        if (sprinkler == null) {
+            MessageUtil.sendMessage(user, "beeswarm.sprinkler.nosprinkler");
+            return;
+        }
+
+        var player = user.getPlayer();
+        var playerMid = player.getLocation();
+
+        var field = fieldService.getField(user);
+        if (field != null && field.getFieldColor() == Field.FieldColor.INFINITIVE) {
+            MessageUtil.sendMessage(user, "beeswarm.field.notification1");
+            return;
+        }
+
+        var flowerBlock = fieldService.getFlowerBlock(playerMid);
+        if (field == null || flowerBlock == null) {
+            MessageUtil.sendMessage(user, "beeswarm.field.notification");
+            return;
+        }
+
+        var map = sprinkler.getBlocks();
+        if (checkDistance(sprinkler, playerMid)) {
+            MessageUtil.sendMessage(user, "beeswarm.sprinkler.tooclose");
+            return;
+        }
+
+        map.put(flowerBlock, copyBlocks(playerMid, sprinkler));
+
+        if (map.size() > sprinkler.getCount()) {
+            var first = map.firstEntry();
+            map.remove(first.getKey());
+            removeBlocks(user, first);
+        }
+
+        player.teleport(playerMid.clone().add(0, 3, 0));
+        ModTransferManager.get().send(ModTransferChannel.PLACE_SPRINKLER, user,
+            field.getWorld(),
+            playerMid.getBlockX(),
+            playerMid.getBlockY(),
+            playerMid.getBlockZ(),
+            sprinkler.getRate(),
+            sprinkler.getRadius()
+        );
+    }
+
+    private boolean checkDistance(Sprinkler sprinkler, Location sprinklerLocation) {
+        for (var flowerBlock : sprinkler.getBlocks().keySet()) {
+            var loc1 = flowerBlock.getLocation();
+            if (loc1.getWorld().equals(sprinklerLocation.getWorld()) &&
+                    loc1.distanceSquared(sprinklerLocation) < 49)
+                return true;
+        }
+
+        return false;
+    }
+
+    private Collection<Block> copyBlocks(Location sprinkelrLocation, Sprinkler sprinkler) {
+        var boundingBox = (AxisAlignedBB) uniqueBoundingBoxes.get(
+                sprinkler.getName().replace("-sprinkler", "-spr"));
+        return BlockUtil.copyBlocks(sprinkelrLocation.clone().add(0, 1, 0),
+                boundingBox.getCenter(), sprinkelrLocation.getWorld(), boundingBox.getBlocks());
+    }
+
+    private void removeBlocks(User user, Map.Entry<FlowerBlock, Collection<Block>> entry) {
+        for (var block : entry.getValue())
+            block.setType(Material.AIR);
+
+        var location = entry.getKey().getLocation();
+        var field = fieldService.getField(location);
+        ModTransferManager.get().send(ModTransferChannel.DESTROY_SPRINKLER, user,
+                field.getWorld(), location.getBlockX(), location.getBlockY(), location.getBlockZ());
+    }
+
+    private void removeAll(User user, Sprinkler sprinkler) {
+        for (var e : sprinkler.getBlocks().entrySet())
+            removeBlocks(user, e);
+    }
+
+    @GenericEventHandler
+    public void onUserEquipShopItem(UserEquipShopItemEvent<Sprinkler> event) {
+        var previous = event.getPreviousItem();
+        if (previous != null) removeAll(event.getGamePlayer(), previous);
+    }
+
+    @GenericEventHandler
+    public void onGamePlayerQuit(GamePlayerQuitEvent<User> event) {
+        var user = event.getGamePlayer();
+        var sprinkler = user.getEquipment().get(Equipment.SPRINKLER);
+        if (sprinkler != null) removeAll(user, (Sprinkler) sprinkler);
+    }
+
+}

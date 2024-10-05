@@ -1,0 +1,52 @@
+{
+  "e-version": "4.3.4",
+  "s-version": 1,
+  "content": {
+    "type": "component:glossary-bee-ability-panel",
+    "origin": [ 0.5, 0.5 ],
+    "align": [ 0.5, 0.5 ],
+    "size": [ 372.0, 146.0 ],
+    "color": "4f444200",
+    "childs": [
+      {
+        "type": "carved_rectangle",
+        "size": [ 372.0, 32.0 ],
+        "color": "4f44429e",
+        "childs": [
+          {
+            "type": "text",
+            "pos": [ 14.0, 8.0 ],
+            "size": [ 154.0, 16.0 ],
+            "value": "beeswarm.bee.hive.abilities"
+          }
+        ]
+      },
+      {
+        "type": "mask",
+        "pos": [ 0.0, 32.0 ],
+        "size": [ 372.0, 116.0 ],
+        "childs": [
+          {
+            "type": "vertical_layout",
+            "id": "abilities-layout",
+            "pos": [ 14.0, 14.0 ],
+            "size": [ 328.0, 48.0 ],
+            "spacing": 8.0
+          },
+          {
+            "type": "text",
+            "id": "no-abilities-text",
+            "color": "#514C46DB",
+            "scale": [1.24, 1.24],
+            "value": "beeswarm.bee.hive.no-abilities",
+            "origin": "CENTER",
+            "align": "CENTER",
+            "autoSkip": 200,
+            "enabled": false
+          }
+        ]
+      }
+    ],
+    "outlineColor": "4f44429e"
+  }
+}

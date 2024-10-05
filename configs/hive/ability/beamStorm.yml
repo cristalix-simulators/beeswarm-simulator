@@ -1,0 +1,8 @@
+hive:
+  bee:
+    abilities:
+      beam-storm:
+        class: dev.matswuuu.beeswarm.hive.bee.ability.beamstorm.BeamStorm
+        name: "beam-storm"
+        sound: "beam-storm"
+        baseAmount: 15

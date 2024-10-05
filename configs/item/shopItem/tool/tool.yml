@@ -1,0 +1,101 @@
+item:
+  shopItem:
+    tool:
+      class: dev.matswuuu.beeswarm.item.shopitem.tool.Tool
+      list:
+        - name: scooper
+          cooldown: 0.8
+          pattern: LINE
+          buffs:
+            PATCHES_COLLECT: 2
+            POLLEN_COLLECT: 2
+        - name: rake
+          cooldown: 0.7
+          pattern: LINE
+          buffs:
+            PATCHES_COLLECT: 3
+            POLLEN_COLLECT: 2
+        - name: clippers
+          cooldown: 0.6
+          pattern: LINE
+          buffs:
+            PATCHES_COLLECT: 1
+            POLLEN_COLLECT: 9
+        - name: magnet
+          cooldown: 0.8
+          pattern: SURROUND
+          buffs:
+            PATCHES_COLLECT: 9
+            POLLEN_COLLECT: 2
+        - name: vacuum
+          cooldown: 0.8
+          pattern: SURROUND
+          buffs:
+            PATCHES_COLLECT: 13
+            POLLEN_COLLECT: 2
+        - name: super-scooper
+          cooldown: 0.5
+          pattern: LINE
+          buffs:
+            PATCHES_COLLECT: 5
+            POLLEN_COLLECT: 4
+        - name: pulsar
+          cooldown: 1
+          pattern: SURROUND
+          buffs:
+            PATCHES_COLLECT: 25
+            POLLEN_COLLECT: 2
+        - name: electromagnet
+          cooldown: 0.5
+          pattern: SURROUND
+          buffs:
+            PATCHES_COLLECT: 9
+            POLLEN_COLLECT: 4
+        - name: scissors
+          cooldown: 0.5
+          pattern: LINE
+          buffs:
+            PATCHES_COLLECT: 1
+            POLLEN_COLLECT: 60
+        - name: honey-dipper
+          cooldown: 0.9
+          pattern: SURROUND
+          buffs:
+            PATCHES_COLLECT: 49
+            POLLEN_COLLECT: 2
+        - name: bubble-wand
+          cooldown: 0.8
+          pattern: BUBBLE
+          color: BLUE
+          buffs:
+            PATCHES_COLLECT: 16
+            POLLEN_COLLECT: 6
+        - name: scythe
+          cooldown: 0.47
+          pattern: LINE
+          color: RED
+          buffs:
+            PATCHES_COLLECT: 8
+            POLLEN_COLLECT: 7
+        - name: porcelain-dipper
+          cooldown: 0.7
+          pattern: SURROUND
+          color: WHITE
+          buffs:
+            PATCHES_COLLECT: 49
+            POLLEN_COLLECT: 3
+
+  # not done yet
+#        - name: petal-wand
+#          price: 1500000000
+#          shop: petal-shop.png
+#          PATCHES_COLLECT: 49
+#          POLLEN_COLLECT: 6
+#          cooldown: 0.7
+#          pattern: SURROUND
+#          color: WHITE
+#          shopCost:
+#            star-jelly: 10
+#            glitter: 25
+#            enzyme: 75
+#            spiritpetal: 1

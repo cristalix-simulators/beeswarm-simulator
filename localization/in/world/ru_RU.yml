@@ -1,0 +1,25 @@
+beeswarm:
+  world:
+    start:
+      localizedname: "Начальная локация"
+    gate5:
+      localizedname: "Логово паука"
+    gate10:
+      localizedname: "Старый пень"
+    gate15:
+      localizedname: "Пещера оборотня"
+    gate20:
+      localizedname: "Муравейник"
+    gate25:
+      localizedname: "Великая гора"
+    gate30:
+      localizedname: "Зал славы"
+    gate35:
+      localizedname: "Пляж"
+    screen:
+      locations: "Локации"
+      description: "Открывайте новые локации с получением пчел"
+      total-locations: "%d из %d"
+      teleport: "Перейти"
+      accessible-for-all: "Доступно"
+      accessible-from: "Доступно от %d пчел"

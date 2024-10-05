@@ -1,0 +1,8 @@
+item:
+  base:
+    other:
+      class: dev.matswuuu.beeswarm.item.base.other.OtherItem
+      list:
+        - name: ticket
+        - name: ant-pass
+        - name: translator

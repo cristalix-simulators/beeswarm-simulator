@@ -1,0 +1,196 @@
+beeswarm:
+  bee:
+    hive:
+      color: "Цвет"
+      rarity: "Редкость"
+      gather-amount: "Добыча %d §a->§r %d"
+      production-amount: "Конвертация %d §a->§r %d"
+      max-gather-amount: "Добыча %d %d"
+      max-production-amount: "Конвертация %d %d"
+      damage: "Урон"
+      gifted: "Одарённая"
+      giftedness: "Одарённость"
+      gifted-bonus: "Одарённый бонус"
+      bold-gifted-bonus: "§lОДАРЕННЫЙ БОНУС"
+      abilities: "§lСПОСОБНОСТИ"
+      no-abilities: "У этой пчелы нет способностей"
+    gifted-bonus:
+      description: "§8Одарeнные бонусы одинаковых пчeл не складываются."
+      template: "\n%a%d%"
+    level: "Уровень §7%d"
+    rarity:
+      common:
+        localized-name: "Обычная"
+      rare:
+        localized-name: "Редкая"
+      epic:
+        localized-name: "Эпическая"
+      legendary:
+        localized-name: "Легендарная"
+      event:
+        localized-name: "Ивентовая"
+    color:
+      colorless:
+        localized-name: "Бесцветный"
+      blue:
+        localized-name: "Синий"
+      red:
+        localized-name: "Красный"
+    slot:
+      can-expand: " §aВы можете расширить свой улей, купив дополнительные пчелиные места на локации \"§r§lВеликая гора§a\""
+      screen:
+        jelly:
+          useuntil: "Использовать желе, пока не вылупится пчела определенной редкости"
+          useuntilgifted: "Использовать желе, пока не вылупится одарeнная пчела"
+          certainly-gifted: " Вы используете звездное желе.\nПчела определенно станет одаренной."
+    type:
+      basic:
+        localized-name: "Обычная пчела"
+      bomber:
+        localized-name: "§7Бомбовая пчела"
+      brave:
+        localized-name: "§7Храбрая пчела"
+      bumble:
+        localized-name: "§7Спотыкающиеся пчела"
+      cool:
+        localized-name: "§7Крутая пчела"
+      hasty:
+        localized-name: "§7Скоростная пчела"
+      looker:
+        localized-name: "§7Пчела-наблюдатель"
+      red:
+        localized-name: "§7Красная пчела"
+      rascal:
+        localized-name: "§7Пчела-мошенник"
+      stubborn:
+        localized-name: "§7Упрямая пчела"
+      bubble:
+        localized-name: "§6Пузырчатая пчела"
+      bucko:
+        localized-name: "§6Хвастливая пчела"
+      commander:
+        localized-name: "§6Командующая пчела"
+      demo:
+        localized-name: "§6Демонстрационная пчела"
+      exhausted:
+        localized-name: "§6Утомленная пчела"
+      fire:
+        localized-name: "§6Огненная пчела"
+      frosty:
+        localized-name: "§6Морозная пчела"
+      honey:
+        localized-name: "§6Медовая пчела"
+      rage:
+        localized-name: "§6Яростная пчела"
+      riley:
+        localized-name: "§6Райли-пчела"
+      shocked:
+        localized-name: "§6Шокированная пчела"
+      baby:
+        localized-name: "§bМаленькая пчела"
+      carpenter:
+        localized-name: "§bПчела-плотник"
+      demon:
+        localized-name: "§bДемоническая пчела"
+      diamond:
+        localized-name: "§bАлмазная пчела"
+      lion:
+        localized-name: "§bЛьвиная пчела"
+      music:
+        localized-name: "§bМузыкальная пчела"
+      ninja:
+        localized-name: "§bНиндзя-пчела"
+      shy:
+        localized-name: "§bЗастенчивая пчела"
+      bear:
+        localized-name: "§aМедвежья пчела"
+      cobalt:
+        localized-name: "§aКобальтовая пчела"
+      crimson:
+        localized-name: "§aМалиновая пчела"
+      festive:
+        localized-name: "§aКарнавальная пчела"
+      gummy:
+        localized-name: "§aЛипкая пчела"
+      photon:
+        localized-name: "§aФотоновая пчела"
+      vicious:
+        localized-name: "§aШипастая пчела"
+
+    ability:
+      buzz-bomb:
+        localized-name: "Шумная бомба"
+        description: "Шумная бомба собирает по §a%d§r пыльцы всех видов в радиусе §a%d§r. Максимум §a%d§r эффектов. За каждый собранный токен Вы получаете: \n%a"
+      red-bomb:
+        localized-name: "Красная бомба"
+        description: "Красная бомба собирает по §a%d§r красной пыльцы в радиусе §a%d§r. Максимум §a%d§r эффектов. За каждый собранный токен Вы получаете: \n%a"
+      blue-bomb:
+        localized-name: "Синяя бомба"
+        description: "Синяя бомба собирает по §a%d§r синей пыльцы в радиусе §a%d§r. Максимум §a%d§r эффектов. За каждый собранный токен Вы получаете: \n%a"
+      buzz-bomb-plus:
+        localized-name: "Улучшенная шумная бомба"
+        description: "Улучшенная шумная бомба собирает по §a%d§r пыльцы всех видов в радиусе §a%d§r. Максимум §a%d§r эффектов. За каждый собранный токен Вы получаете: \n%a"
+      red-bomb-plus:
+        localized-name: "Улучшенная красная бомба"
+        description: "Улучшенная красная бомба собирает по §a%d§r синей пыльцы в радиусе §a%d§r. Максимум §a%d§r эффектов. За каждый собранный токен Вы получаете: \n%a"
+      blue-bomb-plus:
+        localized-name: "Улучшенная синяя бомба"
+        description: "Улучшенная синяя бомба собирает по §a%d§r синей пыльцы в радиусе §a%d§r. Максимум §a%d§r эффектов. За каждый собранный токен Вы получаете: \n%a"
+      red-sync-bomb:
+        localized-name: "Синхронная красная бомба"
+      blue-sync-bomb:
+        localized-name: "Синхронная синяя бомба"
+      white-boost:
+        localized-name: "Белый буст"
+        description: "За каждый собранный токен Вы получаете эффект белого буста (максимум §a%d§r), который дает: \n%a"
+      red-boost:
+        localized-name: "Красный буст"
+        description: "За каждый собранный токен Вы получаете эффект красного буста (максимум §a%d§r), который дает: \n%a"
+      blue-boost:
+        localized-name: "Синий буст"
+        description: "За каждый собранный токен Вы получаете эффект синего буста (максимум §a%d§r), который дает: \n%a"
+      haste:
+        localized-name: "Скорость"
+        description: "За каждый собранный токен Вы получаете эффект скорости (максимум §a%d§r), который дает: \n%a"
+      baby-love:
+        localized-name: "Маленькая любовь"
+        description: "За каждый собранный токен Вы получаете эффект маленькой любви (максимум §a%d§r), который дает: \n%a"
+      focus:
+        localized-name: "Фокус"
+        description: "За каждый собранный токен Вы получаете эффект фокуса (максимум §a%d§r), который дает: \n%a"
+      rage:
+        localized-name: "Ярость"
+        description: "За каждый собранный токен Вы получаете эффект ярости (максимум §a%d§r), который дает: \n%a"
+      melody:
+        localized-name: "Мелодия"
+        description: "За каждый собранный токен Вы получаете эффект мелодии (максимум §a%d§r), который дает: \n%a"
+      inspire:
+        localized-name: "Вдохновение"
+        description: "За каждый собранный токен Вы получаете эффект вдохновения (максимум §a%d§r), который дает: \n%a"
+      bear-morph:
+        localized-name: "Медвежье воплощение"
+        bear-effects: "§a%a \n%a\n"
+        description: "За каждый собранный токен Вы получаете эффект медвежьего воплощения (максимум §a%d§r), который превращает Вас в случайного медведя, в зависимости от которого Вы получаете разные эффекты. \n%a"
+      pollen-mark:
+        localized-name: "Пыльцевая зона"
+        description: "Создает пыльцевую зону на поле, которая существует §a%d§r секунд. Заходя в нее, Вы получаете: \n%a"
+      token-link:
+        localized-name: "Связыватель"
+        description: "При использовании подбирает все активные токены на любом расстоянии."
+      glob:
+        localized-name: "Шарик липкой слизи"
+        description: "Покрывает цветы в радиусе §a%d§r липкой слизью. Слизь дает §a40\\%§r к дополнительному мёду при сборе."
+      gumdrop-barrage:
+        localized-name: "Град липкой слизи"
+        description: "Призывает град липкой слизи из §a%d§r липких шариков, которые при падении покрывают поле липкой слизью в радиусе §a%d§r. Слизь дает §a40\\%§r к дополнительному мёду при сборе."
+      beam-storm:
+        localized-name: "Лучевой шторм"
+        description: "Призывает шторм из §a%d§r + средний уровень Ваших пчел лучей. Каждый луч собирает пыльцу и удваивает еe. Если пчела одарённая, то лучи становятся белыми и дают больше пыльцы."
+      impale:
+        localized-name: "Острый шип"
+        description: "Призывает шип, который вонзается во врага, нанося §a%d\\%§r от его здоровья. Максимальный урон - §a%d§r."
+      festive-gift:
+        localized-name: "Карнавальный подарок"
+        description: "Даeт небольшой бонус в виде угощений 5 случайным игрокам."
+        gift: "§aВы получили небольшой подарок от §6§l%s §aв виде §6§l[награда]."
+        gift2: "§aВы получили небольшой подарок в виде §6§l[награда]."

@@ -1,0 +1,95 @@
+{
+    "e-version": "4.3.4",
+    "s-version": 1,
+    "content": {
+        "type": "component:glossary-bee-element",
+        "size": [950.0, 510.0],
+        "childs": [
+            {
+                "type": "mask",
+                "size": [400, 400],
+                "origin": [0.9, 0.3],
+                "align": [0.9, 0.3],
+                "outlineColor": "4f44429e",
+                "childs": [
+                    {
+                        "type": "vertical_layout",
+                        "pos": [14, 14],
+                        "size": [382, 382],
+                        "spacing": 14,
+                        "childs": [
+                            {
+                                "type": "mask",
+                                "id": "name-carved",
+                                "size": [384.0, 64.0],
+                                "childs": [
+                                    {
+                                        "type": "mask",
+                                        "size": [64.0, 64.0],
+                                        "childs": [
+                                            {
+                                                "type": "image",
+                                                "id": "bee-icon-image",
+                                                "origin": [0.5, 0.5],
+                                                "align": [0.5, 0.5],
+                                                "size": [48.0, 48.0]
+                                            }
+                                        ],
+                                        "outlineColor": "4f44429e"
+                                    }, {
+                                        "type": "text",
+                                        "id": "bee-name-text",
+                                        "color": "#514C46DB",
+                                        "pos": [76.0, 24.0],
+                                        "size": [8.0, 16.0],
+                                        "scale": [1.24, 1.24, 1.24],
+                                        "autoSkip": 200
+                                    }
+                                ]
+                            }, {
+                                "type": "container",
+                                "size": [372, 150],
+                                "pos": [0, -10],
+                                "childs": [
+                                    {
+                                        "type": "item_render",
+                                        "id": "bee-item-render",
+                                        "size": [150, 150],
+                                        "origin": "TOP",
+                                        "align":  "TOP"
+                                    }
+                                ]
+                            }, {
+                                "type": "vertical_layout",
+                                "id": "characteristics-layout",
+                                "size": [372.0, 160.0],
+                                "origin": [0.0, 1.0],
+                                "spacing": 10
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "container",
+                "size": [400, 400],
+                "origin": [0, 0.3],
+                "align": [0, 0.3],
+                "childs": [
+                    {
+                        "type": "vertical_layout",
+                        "size": [372, 372],
+                        "pos": [14, 0],
+                        "childs": [
+                            {
+                                "type": "vertical_layout",
+                                "id": "abilities-layout",
+                                "spacing": 14
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+}

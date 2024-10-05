@@ -1,0 +1,93 @@
+package dev.matswuuu.beeswarm.entity.mob.firefly;
+
+import dev.matswuuu.beeswarm.field.Field;
+import dev.matswuuu.beeswarm.field.FieldService;
+import dev.matswuuu.beeswarm.item.ItemService;
+import dev.matswuuu.beeswarm.user.UserRepository;
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
+import org.springframework.beans.factory.annotation.Autowired;
+
+import java.util.*;
+
+//@Component
+@FieldDefaults(level = AccessLevel.PRIVATE)
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
+public class FireflyManager {
+
+    final Set<UUID> fireflies = new HashSet<>();
+    final UserRepository userRepository;
+    final ItemService itemService;
+    final FieldService fieldService;
+
+    int amount;
+    String[] fields;
+    Map<String, Integer> itemReward;
+    Field currentField;
+
+//    @GenericEventHandler
+//    public void onDayTimeChangeEvent(DayTimeChangeEvent event) {
+//        if (event.isDay()) {
+//            fireflies.clear();
+//            new AdvancedModTransfer().sendToEveryone("bss:remove_fireflies");
+//
+//            return;
+//        }
+//
+//        var random = new Random();
+//        currentField = fieldService.getField(
+//                fields[random.nextInt(fields.length)]);
+//
+//        var outData = new AdvancedModTransfer()
+//                .writeString(currentField.getWorld())
+//                .writeItem(Utils.getProfileSkull("bee/firefly"));
+//
+//        for (int i = 0; i < amount; i++) {
+//            var uuid = UUID.randomUUID();
+//            fireflies.add(uuid);
+//
+//            var block = currentField.getRandomFlowerBlock().getBlock();
+//            outData.writeUUID(uuid)
+//                    .writeInt(block.getX())
+//                    .writeInt(block.getY())
+//                    .writeInt(block.getZ());
+//        }
+//
+//        outData.sendToEveryone("bss:spawn_fireflies");
+//    }
+
+//    @GenericEventHandler
+//    public void onUserIntersectEntityBB(UserIntersectEntityBBEvent event) {
+//        var uuid = event.getMobUuid();
+//        if (!fireflies.contains(uuid)) return;
+//
+//        var user = event.getGamePlayer();
+//        var random = new Random();
+//        var itemEntry = new ArrayList<>(itemReward.entrySet())
+//                .get(random.nextInt(itemReward.size()));
+//        var item = itemEntry.getKey();
+//        var amount = itemEntry.getValue();
+//        userRepository.changeItemAmount(user, item, amount);
+//
+//        log.info("{}({}) collected firefly {}:{}",
+//                user.getPlayer().getName(), user.getId(), item, amount);
+//
+//        var mid = currentField.getBoundingBox().getMid().getBlock();
+//        var radius = (int) Math.sqrt(currentField.getArea().size());
+//        var blocks = Utils.getRelativeBlocks(mid, radius, 1, true, true, true);
+//
+//        var outData = new AdvancedModTransfer().writeUUID(uuid);
+//        for (var b : blocks)
+//            outData.writeInt(b.getX())
+//                    .writeInt(b.getY())
+//                    .writeInt(b.getZ());
+//
+//        var block = currentField.getRandomFlowerBlock().getBlock();
+//        outData.writeInt(block.getX())
+//                .writeInt(block.getY())
+//                .writeInt(block.getZ())
+//                .send("bss:move_firefly", user);
+//    }
+
+}

@@ -1,0 +1,35 @@
+package dev.matswuuu.beeswarm;
+
+import lombok.experimental.UtilityClass;
+
+@UtilityClass
+public class I18NPattern {
+
+    public final String ITEM_LOCALIZED_NAME_PATTERN = "beeswarm.item.%s.localized-name";
+    public final String ITEM_INVENTORY_LOCALIZED_NAME_PATTERN = "beeswarm.item.%s.inventory-localized-name";
+    public final String ITEM_DESCRIPTION_PATTERN = "beeswarm.item.%s.description";
+
+    public final String BEE_ICON_TEXTURE_PATTERN = "%s_icon";
+    public final String BEE_ITEM_TEXTURE_PATTERN = "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/bee/%s_bee.png";
+    public final String BEE_LOCALIZED_NAME_PATTERN = "beeswarm.bee.type.%s.localized-name";
+    public final String BEE_RARITY_LOCALIZED_NAME_PATTERN = "beeswarm.bee.rarity.%s.localized-name";
+    public final String BEE_COLOR_LOCALIZED_NAME_PATTERN = "beeswarm.bee.color.%s.localized-name";
+    public final String BEE_ABILITY_LOCALIZED_NAME_PATTERN = "beeswarm.bee.ability.%s.localized-name";
+    public final String BEE_ABILITY_DESCRIPTION_PATTERN = "beeswarm.bee.ability.%s.description";
+
+    public final String PREPOSITIONAL_FIELD_LOCALIZED_NAME_PATTERN = "beeswarm.field.%s.case.prepositional";
+
+    public final String WORLD_TEXT_PATTERN = "beeswarm.world-text.%s.text";
+
+    public final String STAT_LOCALIZED_NAME_PATTERN = "beeswarm.user.stats.%s";
+
+    public final String SPROUT_LOCALIZED_NAME_PATTERN = "beeswarm.sprout.%s.localized-name";
+
+    public final String QUEST_TEMPLATE_PATTERN = "beeswarm.quest.requirement.%s.template";
+
+    public final String CERTAIN_EGG_NAME_PATTERN = "certain-egg-%s";
+
+    public final String STRUCTURE_LOCALIZED_NAME_PATTERN = "beeswarm.structure.%s.localized-name";
+    public final String STRUCTURE_INFORMATION_PATTERN = "beeswarm.structure.%s.information";
+
+}

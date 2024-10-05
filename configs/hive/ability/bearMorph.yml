@@ -1,0 +1,34 @@
+hive:
+  bee:
+    abilities:
+      bear-morph:
+        class: "dev.matswuuu.beeswarm.hive.bee.ability.bearmorph.BearMorphAbility"
+        name: "bear-morph"
+        sound: "bear-morph"
+        type: "POLLEN"
+        duration: 30
+        bears:
+          - skin: "blackbear"
+            buffs:
+              POLLEN: 1
+              BEE_POLLEN: 1
+              TOOL_POLLEN: 1
+          - skin: "brownbear"
+            buffs:
+              POLLEN: 1
+              BOMB_POLLEN: 1
+              TOOL_POLLEN: 1
+          - skin: "pandabear"
+            buffs:
+              MOVE_SPEED: 1
+              DEFENSE: 0.5
+              BEE_ATTACK: 1
+          - skin: "polarbear"
+            buffs:
+              CRITICAL_CHANCE: 0.1
+              CRITICAL_POWER: 1
+          - skin: "sciencebear"
+            buffs:
+              INSTANT_CONVERSION: 0.1
+              INSTANT_BOMB_CONVERSION: 0.1
+              POLLEN: 1.5
