@@ -138,6 +138,7 @@ public class JellyModal extends GuiModal {
     private void setCertainlyGifted(boolean state) {
         if (state) {
             giftednessToggle.setActive(false)
+                    .setEnableMiddleStatus(true)
                     .setStatus(Toggle.Status.MIDDLE)
                     .setTooltip(I18N.BEESWARM_BEE_SLOT_SCREEN_JELLY_CERTAINLY_GIFTED);
         } else {

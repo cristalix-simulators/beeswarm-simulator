@@ -3,20 +3,22 @@ donate:
     - name: "beeswarm.invoice.group.subscription"
       groupType: "MEDIUM"
       elements:
-        - name: honey_speed
-          texture: honey_speed
-          description: beeswarm.invoice.honeyspeed.description
+        - name: "honey_speed"
+          texture: "honey_speed"
+          localizedName: "beeswarm.item.honey_speed.localized-name"
+          description: "beeswarm.invoice.honeyspeed.description"
           tooltip: "beeswarm.invoice.tooltip.active-until-end"
-          category: SUBSCRIPTION
+          category: "SUBSCRIPTION"
           invoiceDescription: ""
           humanDescription: ""
           prices:
             1: 449
-        - name: double_pollen
-          texture: double_pollen
-          description: beeswarm.invoice.doublepollen.description
+        - name: "double_pollen"
+          texture: "double_pollen"
+          localizedName: "beeswarm.item.double_pollen.localized-name"
+          description: "beeswarm.invoice.doublepollen.description"
           tooltip: "beeswarm.invoice.tooltip.active-until-end"
-          category: SUBSCRIPTION
+          category: "SUBSCRIPTION"
           invoiceDescription: ""
           humanDescription: ""
           prices:
@@ -24,9 +26,11 @@ donate:
     - name: "beeswarm.invoice.group.bee"
       groupType: "MEDIUM"
       elements:
-        - name: bear
-          texture: certain-egg-bear
-          description: beeswarm.invoice.bear.description
+        - name: "bear"
+          texture: "certain-egg-bear"
+          localizedName: "beeswarm.invoice.bear.localized-name"
+          description: "beeswarm.invoice.bear.localized-name"
+          tooltip: "beeswarm.invoice.bear.tooltip"
           category: PET
           invoiceDescription: ""
           humanDescription: ""
@@ -35,9 +39,10 @@ donate:
     - name: "beeswarm.invoice.group.item"
       groupType: "LARGE"
       elements:
-        - name: royal-jelly
-          texture: royal-jelly
-          description: beeswarm.item.royal-jelly.localized-name
+        - name: "royal-jelly"
+          texture: "royal-jelly"
+          localizedName: "beeswarm.item.royal-jelly.localized-name"
+          description: "beeswarm.item.royal-jelly.localized-name"
           tooltip: "beeswarm.item.royal-jelly.description"
           category: GAME_ITEM
           invoiceDescription: ""
@@ -45,9 +50,10 @@ donate:
           prices:
             1: 29
             10: 259
-        - name: ticket
-          texture: ticket
-          description: beeswarm.item.ticket.localized-name
+        - name: "ticket"
+          texture: "ticket"
+          localizedName: "beeswarm.item.ticket.localized-name"
+          description: "beeswarm.item.ticket.localized-name"
           tooltip: "beeswarm.item.ticket.description"
           category: GAME_ITEM
           invoiceDescription: ""
@@ -56,9 +62,10 @@ donate:
             1: 10
             100: 389
             500: 1689
-        - name: magic-bean
-          texture: magic-bean
-          description: beeswarm.item.magic-bean.localized-name
+        - name: "magic-bean"
+          texture: "magic-bean"
+          localizedName: "beeswarm.item.magic-bean.localized-name"
+          description: "beeswarm.item.magic-bean.localized-name"
           tooltip: "beeswarm.item.magic-bean.description"
           category: GAME_ITEM
           invoiceDescription: ""
@@ -66,9 +73,10 @@ donate:
           prices:
             1: 29
             10: 189
-        - name: night-bell
-          texture: night-bell
-          description: beeswarm.item.night-bell.localized-name
+        - name: "night-bell"
+          texture: "night-bell"
+          localizedName: "beeswarm.item.night-bell.localized-name"
+          description: "beeswarm.item.night-bell.localized-name"
           tooltip: "beeswarm.item.night-bell.description"
           category: GAME_ITEM
           invoiceDescription: ""
@@ -79,60 +87,66 @@ donate:
     - name: "beeswarm.invoice.group.booster"
       groupType: "LARGE"
       elements:
-        - name: white-global-boost
-          texture: white-booster
-          description: beeswarm.invoice.booster.whiteglobalboost
-          category: BOOSTER
+        - name: "white-global-boost"
+          texture: "white-booster"
+          localizedName: "beeswarm.invoice.booster.whiteglobalboost"
+          description: "beeswarm.invoice.booster.whiteglobalboost"
+          category: "BOOSTER"
           invoiceDescription: ""
           humanDescription: ""
           prices:
             1: 199
             3: 549
             5: 939
-        - name: white-local-boost
-          texture: white-booster
-          description: beeswarm.invoice.booster.whitelocalboost
-          category: BOOSTER
+        - name: "white-local-boost"
+          texture: "white-booster"
+          localizedName: "beeswarm.invoice.booster.whitelocalboost"
+          description: "beeswarm.invoice.booster.whitelocalboost"
+          category: "BOOSTER"
           invoiceDescription: ""
           humanDescription: ""
           prices:
             1: 149
             3: 419
             5: 709
-        - name: red-global-boost
-          texture: red-booster
-          description: beeswarm.invoice.booster.redglobalboost
-          category: BOOSTER
+        - name: "red-global-boost"
+          texture: "red-booster"
+          localizedName: "beeswarm.invoice.booster.redglobalboost"
+          description: "beeswarm.invoice.booster.redglobalboost"
+          category: "BOOSTER"
           invoiceDescription: ""
           humanDescription: ""
           prices:
             1: 199
             3: 549
             5: 939
-        - name: red-local-boost
-          texture: red-booster
-          description: beeswarm.invoice.booster.redlocalboost
-          category: BOOSTER
+        - name: "red-local-boost"
+          texture: "red-booster"
+          localizedName: "beeswarm.invoice.booster.redlocalboost"
+          description: "beeswarm.invoice.booster.redlocalboost"
+          category: "BOOSTER"
           invoiceDescription: ""
           humanDescription: ""
           prices:
             1: 149
             3: 419
             5: 709
-        - name: blue-global-boost
-          texture: blue-booster
-          description: beeswarm.invoice.booster.blueglobalboost
-          category: BOOSTER
+        - name: "blue-global-boost"
+          texture: "blue-booster"
+          localizedName: "beeswarm.invoice.booster.blueglobalboost"
+          description: "beeswarm.invoice.booster.blueglobalboost"
+          category: "BOOSTER"
           invoiceDescription: ""
           humanDescription: ""
           prices:
             1: 199
             3: 549
             5: 939
-        - name: blue-local-boost
-          texture: blue-booster
-          description: beeswarm.invoice.booster.bluelocalboost
-          category: BOOSTER
+        - name: "blue-local-boost"
+          texture: "blue-booster"
+          localizedName: "beeswarm.invoice.booster.bluelocalboost"
+          description: "beeswarm.invoice.booster.bluelocalboost"
+          category: "BOOSTER"
           invoiceDescription: ""
           humanDescription: ""
           prices:
@@ -144,8 +158,9 @@ donate:
       elements:
         - name: "honey"
           texture: "honey"
+          localizedName: "beeswarm.invoice.honey.localized-name"
           description: "beeswarm.invoice.honey.description"
-          category: GAME_CURRENCY
+          category: "GAME_CURRENCY"
           invoiceDescription: ""
           humanDescription: ""
           prices:

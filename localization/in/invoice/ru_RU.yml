@@ -2,7 +2,7 @@ beeswarm:
   donate:
     screen:
       name: "Донат-магазин"
-    confirmation: "Вы уверены, что хотите купить это?"
+    confirmation: "Вы уверены, что хотите купить \"§a%a §rx§a%s§r\"?"
     subscription:
       honey_speed:
         localized-name: "Двойная конвертация"
@@ -24,7 +24,8 @@ beeswarm:
       redlocalboost: "Локальный буст красной пыльцы на 1 час"
       bluelocalboost: "Локальный буст синей пыльцы на 1 час"
     bear:
-      description: "Яйцо медвежьей пчелы"
+      localized-name: "Яйцо медвежьей пчелы"
+      tooltip: "Яйцо трудолюбивая пчелы, которая способная превратить Вас в случайного медведя. Подробнее о характеристиках и способностях в глоссарии."
     honeyspeed:
       localizedName: "Двойная конвертация"
       description: "Ускоряет конвертацию в 2 раза"
@@ -32,6 +33,7 @@ beeswarm:
       localizedName: "Двойная пыльца"
       description: "Удваивает всю собираемую пыльцу"
     honey:
+      localized-name: "Мёд"
       description: "Игровая валюта %s"
     tooltip:
       active-until-end: "§cДействует до конца сезона"

@@ -5,10 +5,14 @@ import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.user.guide.PlayerStartNextGuideStageEvent;
 import dev.matswuuu.beeswarm.event.user.shop.UserPreOpenShopEvent;
+import dev.matswuuu.beeswarm.item.AbstractItem;
 import dev.matswuuu.beeswarm.item.ItemService;
 import dev.matswuuu.beeswarm.item.shopitem.AbstractShopItem;
+import dev.matswuuu.beeswarm.item.shopitem.sprinkler.Sprinkler;
+import dev.matswuuu.beeswarm.item.shopitem.tool.Tool;
 import dev.matswuuu.beeswarm.shop.ShopManager;
 import dev.matswuuu.beeswarm.shop.ShopService;
+import dev.matswuuu.beeswarm.user.data.Equipment;
 import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.*;
@@ -27,6 +31,7 @@ import org.bukkit.event.Listener;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import ru.cristalix.core.GlobalSerializers;
+import ru.cristalix.core.display.messages.Mod;
 import ru.cristalix.wada.Wada;
 
 import java.util.*;
@@ -75,18 +80,38 @@ public class LargeShopManager implements ShopManager<LargeShop>, Listener {
         for (var item : shopService.getShop(shopName, LargeShop.class).getItems()) {
             var itemName = item.getItemName();
             var json = itemService.getJson(itemName);
+            var itemClass = itemService.getItemClass(itemName);
+
+            Equipment part;
+            if (itemClass == Tool.class) part = Equipment.TOOL;
+            else if (itemClass == Sprinkler.class) part = Equipment.SPRINKLER;
+            else part = Equipment.valueOf(json.get("part").getAsString());
 
             var localizedName = json.has("localizedName") ?
                     json.get("localizedName").getAsString() : itemName;
 
             Collections.addAll(args,
                     itemName,
-                    ItemUtil.getInventoryLocalizedName(localizedName)
+                    ItemUtil.getInventoryLocalizedName(localizedName),
+                    part.toString().toLowerCase()
             );
         }
 
         ModTransferManager.get().send(
                 ModTransferChannel.LARGE_SHOP_OPEN_PREVIEW, player, args.toArray());
+    }
+
+    @MessageHandler(ModTransferChannel.LARGE_SHOP_REQUEST_UPDATE)
+    public void onRequestUpdate(@Sender User user, String shopName) {
+        var equipment = user.getEquipment();
+        var shop = shopService.getShop(shopName, LargeShop.class);
+        var equippedItems = equipment.values().stream()
+                .map(AbstractItem::getName)
+                .filter(name -> shop.getItem(name) != null)
+                .toList();
+
+        ModTransferManager.get().send(
+                ModTransferChannel.LARGE_SHOP_UPDATE, user, shopName, equippedItems);
     }
 
     @MessageHandler(ModTransferChannel.LARGE_SHOP_REQUEST_FULL)
@@ -99,6 +124,8 @@ public class LargeShopManager implements ShopManager<LargeShop>, Listener {
         var itemData = shopService.getShop(shopName, LargeShop.class).getItem(itemName);
         var userItems = user.getItems();
         var userLimitedItems = user.getLimitedItemsPurchased();
+        var alreadyEquipped = user.getEquipment().values().stream()
+                        .anyMatch(item -> item.getName().equals(itemName));
 
         ModTransferManager.get().send(ModTransferChannel.LARGE_SHOP_OPEN_FULL, user,
             shopName,
@@ -107,6 +134,7 @@ public class LargeShopManager implements ShopManager<LargeShop>, Listener {
             ItemUtil.getCharacteristics(buffs, true),
             itemData.getItemPrice(),
             userLimitedItems.getOrDefault(itemName, 0L) == itemData.getLimit(),
+            alreadyEquipped,
             userItems.containsKey(itemName) && userItems.get(itemName) instanceof AbstractShopItem
         );
     }

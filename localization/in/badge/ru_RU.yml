@@ -52,6 +52,3 @@ beeswarm:
       localizedname: "Пыльца с кокосового поля"
     pepper:
       localizedname: "Пыльца с поля перцев"
-  screen:
-    receivereward: "§aПолучить награду!"
-    badges: "Достижения"

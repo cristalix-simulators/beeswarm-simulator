@@ -24,6 +24,7 @@ import dev.matswuuu.beeswarm.mod.entity.mob.enemy.event.rogueviciousbee.RogueVic
 import dev.matswuuu.beeswarm.mod.entity.mob.enemy.area.AreaMobManager;
 import dev.matswuuu.beeswarm.mod.entity.mob.publicmob.firefly.FireflyManager;
 import dev.matswuuu.beeswarm.mod.entity.token.TokenManager;
+import dev.matswuuu.beeswarm.mod.hud.cursor.CursorMessageManager;
 import dev.matswuuu.beeswarm.mod.hud.hide.HideManager;
 import dev.matswuuu.beeswarm.mod.nametag.NameTagManager;
 import dev.matswuuu.beeswarm.mod.nametag.PlayerNameTagManager;
@@ -71,12 +72,17 @@ import dev.matswuuu.sprukkit.mod.resource.sound.SoundManager;
 import dev.matswuuu.sprukkit.mod.resource.texture.TextureManager;
 import dev.xdark.clientapi.entity.EntityArmorStand;
 import dev.xdark.clientapi.entity.EntityProvider;
+import dev.xdark.clientapi.event.chat.ChatSend;
 import dev.xdark.clientapi.inventory.EntityEquipmentSlot;
 import dev.xdark.clientapi.item.Item;
 import dev.xdark.clientapi.item.ItemStack;
+import dev.xdark.clientapi.resource.ResourceLocation;
 import lombok.val;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.AbstractElement;
+import ru.cristalix.enginex.element.AbstractLayout;
+import ru.cristalix.enginex.element.Image;
+import ru.cristalix.enginex.renderer.contexts.WorldPostContext;
 
 public class BeeSwarmMod extends AbstractSprukkitMod {
 
@@ -87,6 +93,14 @@ public class BeeSwarmMod extends AbstractSprukkitMod {
         lateInit();
 
         managerInjector.get(ResourceLoader.class).loadFromResources();
+
+        Enginex.registerEvent(ChatSend.class, e -> {
+//            new CursorMessageManager().send("123");
+//            new CursorMessageManager().send("123");
+//            new CursorMessageManager().send("123");
+//            new CursorMessageManager().send("123");
+//            new CursorMessageManager().send("123");
+        });
     }
 
     @Override
@@ -145,6 +159,7 @@ public class BeeSwarmMod extends AbstractSprukkitMod {
         managerInjector.register(new InventoryScreenManager());
         managerInjector.register(new HiveSlotScreenManager());
         managerInjector.register(new GumdropManager());
+        managerInjector.register(new CursorMessageManager());
 
         managerInjector.register(new HideManager(managerInjector.get(ConfigurationManager.class)));
         managerInjector.register(new EntityManager(managerInjector.get(WorldManager.class)));

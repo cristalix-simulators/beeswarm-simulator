@@ -23,4 +23,15 @@ public class CooldownUtil {
         return cooldownMap.getOrDefault(id, 0L) > System.currentTimeMillis();
     }
 
+    public void execute(String id, Runnable runnable, long cooldown, TimeUnit timeUnit) {
+        if (CooldownUtil.isOnCooldown(id)) return;
+
+        runnable.run();
+        setOnCooldown(id, cooldown, timeUnit);
+    }
+
+    public void execute(String id, Runnable runnable, long cooldown) {
+        execute(id, runnable, cooldown, TimeUnit.MILLISECONDS);
+    }
+
 }

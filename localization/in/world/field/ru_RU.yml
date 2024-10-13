@@ -1,5 +1,8 @@
 beeswarm:
   field:
+    notification: "§cВы должны находиться на поле!"
+    notification1: "§cВы не можете применить это здесь!"
+    backpackisfull: "§cРюкзак полный!"
     found-item: " §aДобывая пыльцу на поле, Вы нашли:"
 
     sunflower:

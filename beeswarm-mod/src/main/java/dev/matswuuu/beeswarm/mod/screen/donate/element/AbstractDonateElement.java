@@ -5,7 +5,9 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
+import lombok.val;
 import ru.cristalix.enginex.element.*;
+import ru.cristalix.enginex.renderer.TooltipData;
 
 @Setter
 @Getter
@@ -17,6 +19,7 @@ public class AbstractDonateElement {
     Text descriptionText;
     AbstractButton<?> buyButton;
     String name;
+    String localizedName;
     String description;
 
     @NonFinal
@@ -26,16 +29,27 @@ public class AbstractDonateElement {
     @NonFinal
     int price;
 
-    public AbstractDonateElement(String name, String texture, String description,
-                                 String tooltip, int price) {
+    public AbstractDonateElement(String name,
+                                 String texture,
+                                 String localizedName,
+                                 String description,
+                                 String tooltip,
+                                 int price) {
         this.name = name;
+        this.localizedName = localizedName;
         this.description = description;
         this.price = price;
         this.image = new Image(texture);
         this.descriptionText = new Text(description);
         this.buyButton = new MaterialButton(price + " \uE03B");
 
-        if (!tooltip.isEmpty()) backgroundElement.setTooltip(tooltip);
+        if (!tooltip.isEmpty()) {
+            val tooltipData = TooltipData.builder()
+                    .linesArray(tooltip)
+                    .autoSkip(400)
+                    .build();
+            backgroundElement.setTooltip(tooltipData);
+        }
         backgroundElement.addChild(image, descriptionText, buyButton);
     }
 

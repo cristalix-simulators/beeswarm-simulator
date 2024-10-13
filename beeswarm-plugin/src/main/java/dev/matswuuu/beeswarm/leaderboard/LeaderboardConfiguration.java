@@ -11,7 +11,7 @@ import org.springframework.context.annotation.DependsOn;
 
 import java.util.Set;
 
-@DependsOn("stringToLocationConverter")
+@DependsOn({"stringToLocationConverter", "wada"})
 @ConfigurationProperties("leaderboard")
 @Configuration
 @Setter

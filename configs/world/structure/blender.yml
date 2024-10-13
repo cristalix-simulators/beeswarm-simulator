@@ -61,10 +61,15 @@ structure:
           magic-bean: 1
       - itemName: "moon-charm"
         price:
-          pineapple: 20
-          blueberry: 20
-          strawberry: 20
+          pineapple: 5
+          gumdrops: 5
+          royal-jelly: 1
       - itemName: "star-jelly"
         price:
           royal-jelly: 100
           glitter: 3
+      - itemName: "gumdrops"
+        price:
+          pineapple: 3
+          blueberry: 3
+          strawberry: 3

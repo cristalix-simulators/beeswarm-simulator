@@ -9,6 +9,7 @@ import dev.matswuuu.sprukkit.mod.module.ManagerInjector;
 import dev.matswuuu.sprukkit.mod.resource.sound.SoundManager;
 import dev.xdark.clientapi.event.input.MousePress;
 import dev.xdark.clientapi.event.lifecycle.GameTickPost;
+import dev.xdark.clientapi.event.lifecycle.GameTickPre;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
@@ -21,7 +22,7 @@ public class MouseManager implements Manager {
     final SoundManager soundManager = ManagerInjector.getInstance().get(SoundManager.class);
 
     long cooldown;
-    long next;
+    boolean wasOnFlower;
 
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
@@ -31,29 +32,29 @@ public class MouseManager implements Manager {
         );
     }
 
+    private void playSound() {
+        CooldownUtil.execute("collect-pollen-sound", () -> {
+            if (wasOnFlower) soundManager.playSound("collect-pollen");
+        }, 600);
+    }
+
     @Override
     public void initialize() {
-        Enginex.registerEvent(MousePress.class, event -> {
+        Enginex.registerEvent(MousePress.class, event -> playSound());
+        Enginex.registerEvent(GameTickPre.class, event -> {
             val player = Enginex.getPlayer();
             val block = Enginex.getWorld().getBlockState(player.getX(), player.getY(), player.getZ());
-
-            val cooldownId = "collect-pollen-sound";
-            if (BeeManager.POLLEN_ID.contains(block.getId()) &&
-                    !CooldownUtil.isOnCooldown(cooldownId)) {
-                CooldownUtil.setOnCooldown(cooldownId, 600);
-                soundManager.playSound("collect-pollen");
-            }
+            wasOnFlower = BeeManager.POLLEN_ID.contains(block.getId());
         });
         Enginex.registerEvent(GameTickPost.class, event -> {
             if (!Mouse.isButtonDown(0) ||
                     Enginex.getScreen() != null ||
                     Enginex.getCurrentScreen() != null) return;
 
-            val current = System.currentTimeMillis();
-            if (next > current) return;
-
-            Enginex.getMinecraft().leftClickMouse();
-            next = current + cooldown;
+            CooldownUtil.execute("collect-pollen-mouse", () -> {
+                playSound();
+                Enginex.getMinecraft().leftClickMouse();
+            }, cooldown);
         });
     }
 

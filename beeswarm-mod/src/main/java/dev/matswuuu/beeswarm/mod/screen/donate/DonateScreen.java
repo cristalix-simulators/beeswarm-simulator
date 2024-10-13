@@ -1,8 +1,11 @@
 package dev.matswuuu.beeswarm.mod.screen.donate;
 
+import dev.matswuuu.beeswarm.I18N;
+import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.mod.element.modal.ConfirmationModal;
 import dev.matswuuu.beeswarm.mod.element.screen.BindGuiScreen;
+import dev.matswuuu.beeswarm.mod.utils.Utils;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -14,6 +17,7 @@ import ru.cristalix.enginex.event.element.ButtonActionEvent;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
+import ru.cristalix.i18n.I18n;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -62,13 +66,15 @@ public class DonateScreen extends BindGuiScreen {
         scroll.addChild(group);
 
         for (val element : group.getElements()) {
-            element.getBuyButton().registerEvent(ButtonActionEvent.class, event ->
-                    confirmationModal.open("beeswarm.donate.confirmation", () -> {
-                        close();
-                        ModTransferManager.get().send(ModTransferChannel.DONATE_BUY,
-                                element.getName(), element.getAmount());
-                    })
-            );
+            element.getBuyButton().registerEvent(ButtonActionEvent.class, event -> {
+                val localizedName = I18n.of("beeswarm.donate.confirmation",
+                        element.getLocalizedName(), Utils.formatNumber(element.getAmount()));
+                confirmationModal.open(localizedName, () -> {
+                    close();
+                    ModTransferManager.get().send(ModTransferChannel.DONATE_BUY,
+                            element.getName(), element.getAmount());
+                });
+            });
         }
     }
 

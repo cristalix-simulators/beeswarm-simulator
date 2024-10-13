@@ -18,9 +18,14 @@ public class LargeDonateElement extends AbstractDonateElement {
 
     AbstractButton<?> selected;
 
-    public LargeDonateElement(String name, String texture, String description,
-                              String tooltip, List<Integer> prices, List<Integer> amounts) {
-        super(name, texture, description, tooltip, prices.get(0));
+    public LargeDonateElement(String name,
+                              String texture,
+                              String localizedName,
+                              String description,
+                              String tooltip,
+                              List<Integer> prices,
+                              List<Integer> amounts) {
+        super(name, texture, localizedName, description, tooltip, prices.get(0));
 
         descriptionText.setAutoSkip(275)
                 .setPos(new V3(68, 12))

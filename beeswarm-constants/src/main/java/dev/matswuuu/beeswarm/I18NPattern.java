@@ -8,6 +8,7 @@ public class I18NPattern {
     public final String ITEM_LOCALIZED_NAME_PATTERN = "beeswarm.item.%s.localized-name";
     public final String ITEM_INVENTORY_LOCALIZED_NAME_PATTERN = "beeswarm.item.%s.inventory-localized-name";
     public final String ITEM_DESCRIPTION_PATTERN = "beeswarm.item.%s.description";
+    public final String ITEM_TYPE_DESCRIPTION_PATTERN = "beeswarm.item.type.%s";
 
     public final String BEE_ICON_TEXTURE_PATTERN = "%s_icon";
     public final String BEE_ITEM_TEXTURE_PATTERN = "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/bee/%s_bee.png";

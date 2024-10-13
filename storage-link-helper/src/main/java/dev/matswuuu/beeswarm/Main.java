@@ -44,9 +44,10 @@ public class Main {
                 "resources/model/item/tool/scissors/scissors.json",
                 "resources/model/item/tool/vacuum/vacuum.png"
         );
-        exclude = exclude.stream()
-                .map(path -> path.replace("/", "\\"))
-                .collect(Collectors.toSet());
+//      FOR WINDOWS:
+//        exclude = exclude.stream()
+//                .map(path -> path.replace("/", "\\"))
+//                .collect(Collectors.toSet());
 
         for (var file : files) {
             var obj = new JsonObject();
@@ -54,7 +55,7 @@ public class Main {
             if (isExcluded) continue;
 
             var path = file.getPath();
-            path = path.replace("resources\\", "").replace("\\", "/");
+            path = path.replace("resources/", "").replace("\\", "/");
 
             obj.addProperty("name", file.getName().replace(".png", ""));
             obj.addProperty("url", storagePath + path);

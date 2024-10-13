@@ -3,16 +3,28 @@ package dev.matswuuu.beeswarm.guide;
 import dev.matswuuu.beeswarm.event.user.guide.PlayerStartNextGuideStageEvent;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.UserUtil;
+import dev.matswuuu.sprukkit.library.command.annotations.Command;
+import dev.matswuuu.sprukkit.library.command.annotations.CommandHandler;
+import dev.matswuuu.sprukkit.library.command.annotations.validation.Sender;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerInitializeEvent;
+import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
+import dev.matswuuu.sprukkit.library.scheduler.SchedulerService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import org.bukkit.Location;
 import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
+import ru.cristalix.core.permissions.StaffGroups;
+import ru.cristalix.core.permissions.StaffRoles;
+import ru.cristalix.wada.Wada;
+import ru.cristalix.wada.module.marker.WorldMarker;
+import ru.cristalix.wada.util.Color;
 
 import java.util.List;
 
@@ -54,17 +66,9 @@ public class GuideManager {
         npc.getNpc().send(player);
     }
 
-    // 2 метода фиксят отправку маркера
-    @GenericEventHandler
-    public void onGamePlayerInitialize(GamePlayerInitializeEvent<User> event) {
-        var user = event.getGamePlayer();
-        start(user.getPlayer(), user.getGuideIndex());
-    }
-
     @GenericEventHandler(priority = EventPriority.MONITOR)
-    public void onPlayerJoin(PlayerJoinEvent event) {
-        var player = event.getPlayer();
-        start(player, UserUtil.getUser(player).getGuideIndex());
+    public void onGamePlayerInitialize(GamePlayerInitializeEvent<User> event) {
+        start(event.getPlayer(), event.getGamePlayer().getGuideIndex());
     }
 
 }
