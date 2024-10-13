@@ -1,0 +1,8 @@
+beeswarm:
+  buff-duration: "%a§a%a"
+  buff: "%a§a+%s\\%"
+  buff-inactive: "%a§7+%s\\%"
+  stat: "%a§a+%s"
+  stat-inactive: "%a§7+%s"
+  amulet-possible-buff: "%a§7+%s - %s\\%"
+  field-pollen: "Pollen on the field %a+%s\\%"

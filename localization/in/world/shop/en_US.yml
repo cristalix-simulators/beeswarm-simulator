@@ -1,0 +1,60 @@
+beeswarm:
+  shop:
+    playerquipeditem: "§aYou equipped the item"
+    notenoughhoney: "§cNot enough honey"
+    limit: "§cYou have already bought the maximum number of items!"
+
+    item-already-equipped: "Equipped"
+
+    large:
+      # right description block
+      no-buffs: "§7The item has no enhancing effects"
+      no-items-required: "§7The item requires no ingredients for purchase"
+      item-has-no-buffs: "This item has no enhancements."
+      required-items-for-purchase: "§7Items for purchase:"
+    small:
+      required-items-for-purchase: "Items for purchase: "
+      vending:
+        open: "Open"
+    # buy/equip button
+    button-back-text: "\uE3E3 Back"
+    button:
+      # text
+      equip: "Equip"
+      buy: "Buy"
+      buy-for: "Buy for %s \uE32C"
+      limit-reached: "Maximum bought"
+      # tooltip
+      can-not-buy:
+        not-enough-honey: "\uE310 Not enough honey to buy"
+        not-enough-items: "\uE310 Not enough items to buy"
+        not-enough-honey-and-items: "\uE310 Not enough honey and items to buy"
+  noob-shop:
+    localized-name: "Beginner Shop"
+  pro-shop:
+    localized-name: "Advanced Shop"
+  top-shop:
+    localized-name: "Best Shop"
+  ticket-shop:
+    localized-name: "Ticket Shop"
+  red-shop:
+    localized-name: "Red Shop"
+  blue-shop:
+    localized-name: "Blue Shop"
+  sprinkler-shop:
+    localized-name: "Sprinkler Shop"
+  badge-shop:
+    localized-name: "Honey Shop"
+  gummy-shop:
+    localized-name: "Sticky Shop"
+
+  singleshop:
+    itemalreadypurchased: "§cItem already purchased!"
+    maxamount: "§cMaximum amount"
+    notenoughitems: "§cNot enough items!"
+    star:
+      notenoughgiftedbees: "§cYou do not have enough gifted bees!"
+      notenoughgiftedbees.name: "Not enough gifted bees %d/%d"
+    success: "§aYou have purchased the item!"
+    hiveslot:
+      name: "§6Hive Slot"

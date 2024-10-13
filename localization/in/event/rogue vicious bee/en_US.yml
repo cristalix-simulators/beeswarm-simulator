@@ -1,0 +1,7 @@
+beeswarm:
+  rogueviciousbee:
+    localizedname: "Vicious Bee"
+    found: "\uE310 §cA Vicious Bee §rattacks player §c%s §ron the §c%a field"
+    left: "\uE310 §aThe Vicious Bee has flown away..."
+    defeated: "\uE310 §aThe Vicious Bee has been defeated!"
+    reward: "\uE310 §aFor helping to defeat the Vicious Bee, you received:"

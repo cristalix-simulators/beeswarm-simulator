@@ -1,0 +1,25 @@
+beeswarm:
+  guide:
+    guidenpc1:
+      dialog1: "Greetings, young beekeeper! Welcome to this wonderful world of bees."
+      dialog2: "I am the Head Beekeeper, and I'll tell you everything and show you around. First, let me mention that you can change your key bindings in the settings menu."
+      dialog3: "Now, it's time to meet the hive – the bees' main home."
+      dialog4: "§5§oTo proceed to the next stage, go to the hive."
+    guidenpc2:
+      dialog1: "This is your starting hive with 25 bee slots. Bees in the hive convert pollen into honey."
+      dialog2: "To hatch your first bee, you'll need an egg and an empty bee slot. First, right-click §7(RMB)§r\uE3FF on an empty cell, then left-click §7(LMB)§r\uE3FE on the egg."
+      dialog3: "After that, you can see bee level, damage, gather amount, and other characteristics. To increase the level of the bee, you can use various treats. The rest of the characteristics depend on it."
+      dialog4: "§5§oTo proceed to the next stage, hatch your first bee."
+    guidenpc3:
+      dialog1: "Pollen is collected from flower fields. Choose any field you like, stand on the flowers, and press §7(LMB)§r\uE3FE. Bees also gather pollen."
+      dialog2: "But be careful! Some fields have hostile monsters."
+      dialog3: "Only bees can defeat them. A bee will miss if its level is lower than the monster's level."
+      dialog4: "§5§oTo proceed to the next stage, collect some pollen."
+    guidenpc4:
+      dialog1: "Great! You've gathered your first pollen. I mentioned earlier that you can convert pollen into honey in the hive."
+      dialog2: "To do this, stand in the designated area. Your bees will automatically start converting all the pollen into honey."
+      dialog3: "§5§oTo proceed to the next stage, convert the pollen into honey."
+    guidenpc5:
+      dialog1: "This is the shop. Here you can buy various gear: backpacks, boots, pollen-gathering tools, and much more!"
+      dialog2: "Most items require honey, but some also need other resources, like sunflower seeds."
+      dialog3: "§5§oTo finish, open the shop."

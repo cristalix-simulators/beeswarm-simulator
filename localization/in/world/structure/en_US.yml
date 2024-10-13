@@ -1,0 +1,37 @@
+beeswarm:
+  structure:
+    find-out-more: "Find out more"
+    cooldown: "§cCooldown. Time left: %a"
+    answer:
+      start: "Start"
+      use: "Use"
+      use-for: "Use for %a %d pcs."
+      open: "Open"
+    ant-accessor:
+      localized-name: "Ant challenge"
+      information: "To participate in the challenge, an ant pass is required. The entire challenge lasts 5 minutes. The goal is to kill as many ants as possible. Ants spawn in each round. There is a bar on the right that shows the required amount of pollen to start a new round. Starting from the 6th round, a lawn mower appears, moving from one point to another. Colliding with it will deal damage."
+    blender:
+      localized-name: "Blender"
+      information: "The blender is a mechanism used to create more complex items. Each item requires 5 minutes to create. Crafting time counts down while you are in the game. You can stop the crafting at any time, receiving back all the ingredients and completed items. You can speed up the process with tickets."
+      craft: "Craft"
+      craft-n: "Craft %s pcs."
+      not-enough-items: "\uE310 Not enough items for crafting"
+      ingredients: "Ingredients"
+      cancel: "Cancel"
+      end: "Stop"
+      end2: "You will receive back the used ingredients"
+      speed: "Speed up"
+      speed2: "Complete crafting for §6%d §rtickets"
+      not-enough-ticket-to-speed: "\uE310 Not enough tickets to speed up"
+    booster:
+      localized-name: "Pollen booster"
+      information: "The booster is a mechanism that enhances a random field of a specific color for 15 minutes. The cooldown lasts for 1 hour."
+    instant-converter:
+      localized-name: "Instant\nconverter"
+      information: "The instant converter is a mechanism used to convert pollen into honey, similar to a hive, but instantly and without using bees. It requires 1 ticket to use."
+      not-enough-tickets: "§cNot enough tickets!"
+      not-enough-pollen: "§cNo pollen!"
+    dispenser:
+      localized-name: "Dispenser"
+      information: "The dispenser is a mechanism that allows you to receive items for free."
+      got-items: "\uE310 §aYou received for free by using the dispenser: "
