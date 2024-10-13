@@ -1,6 +1,6 @@
 beeswarm:
   bind:
-    category: "Меню BeeSwarm"
+    category: "Настройки BeeSwarm"
     world-screen: "Меню локаций"
     inventory-screen: "Игровой инвентарь"
     quests-screen: "Меню заданий"

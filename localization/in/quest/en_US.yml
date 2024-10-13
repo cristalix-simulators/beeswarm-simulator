@@ -1,0 +1,47 @@
+beeswarm:
+  quest:
+    started-new-quest: "§aYou have received a new quest \"§6%a§a\""
+    got-reward: "\uE310 §aFor completing the quest, you received: "
+    requirement:
+      collect-any-pollen-from-field:
+        template: "Collect §2%s§r pollen from the \"§2%a§r field\""
+      collect-red-pollen-from-field:
+        template: "Collect §2%s§r red pollen from the \"§2%a§r field\""
+      collect-blue-pollen-from-field:
+        template: "Collect §2%s§r blue pollen from the \"§2%a§r field\""
+      collect-white-pollen-from-field:
+        template: "Collect §2%s§r white pollen from the \"§2%a§r field\""
+      collect-goo-from-field:
+        template: "Collect §2%s§r goo from the \"§2%a§r field\""
+      collect-any-pollen:
+        template: "Collect §2%s§r pollen"
+      collect-red-pollen:
+        template: "Collect §2%s§r red pollen"
+      collect-blue-pollen:
+        template: "Collect §2%s§r blue pollen"
+      collect-white-pollen:
+        template: "Collect §2%s§r white pollen"
+      collect-goo:
+        template: "Collect §2%s§r goo"
+      make-honey:
+        template: "Gather §2%s§r honey"
+      complete-quest:
+        template: "Complete §2%s§r quests"
+      discover-bee-type:
+        template: "Discover §2%s§r different types of bees"
+      collect-ability:
+        template: "Collect §2%s§r times ability §2%a"
+      raise-bee-level:
+        template1: "Raise the level of %s bee to §2%s"
+        template2: "Raise the level of %s bees to §2%s"
+      feed-treat-to-bee:
+        template: "Feed the bee §2%s§r times using §2%a"
+      kill-mob:
+        template: "Kill §2%s§r times mob §2%a"
+      add-battlepoint:
+        template: "Earn §2%s§r battle points"
+      playtime:
+        template: "Spend §2%s§r hours in-game"
+    screen:
+      done: "Completed"
+      no-active: "There are no active quests here yet"

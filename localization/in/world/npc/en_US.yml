@@ -1,0 +1,18 @@
+beeswarm:
+  npc:
+    blackbear:
+      name: "Black bear"
+    motherbear:
+      name: "Mama bear"
+    pandabear:
+      name: "Panda bear"
+    sciencebear:
+      name: "Scientist bear"
+    brownbear:
+      name: "Brown bear"
+    polarbear:
+      name: "Polar bear"
+    seller:
+      name: "Seller"
+    guide:
+      name: "Beekeeper"

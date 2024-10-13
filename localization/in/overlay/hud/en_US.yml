@@ -1,0 +1,6 @@
+beeswarm:
+  hud:
+    hide-players: "Hide players"
+    show-players: "Show players"
+    donate: "Donation store"
+    glossary-bee: "Bee glossary"

@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.mod.element.shop;
 
+import dev.matswuuu.beeswarm.I18NPattern;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
@@ -36,6 +37,7 @@ public class ItemElement extends CarvedRectangle {
         setSize(new V3(58, 58));
         setOutlineColor(Palette.GREEN_LIGHT.alpha(0.62));
         addChild(text, image);
+        setTooltip(String.format(I18NPattern.ITEM_LOCALIZED_NAME_PATTERN, itemName));
 
         playItemAnimation();
     }

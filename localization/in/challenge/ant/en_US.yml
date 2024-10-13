@@ -1,0 +1,8 @@
+beeswarm:
+  challenge:
+    ant:
+      not-enough-passes: "§cYou need a pass to start!"
+      ant:
+        current-round: "\uE0D2 Round §7%d"
+        current-score: "\uE175 Score §7%d"
+        time-left: "\uE0C4 Time remaining §7%s"

@@ -1,0 +1,54 @@
+sprukkit:
+  chat:
+    silenced: "§c i §rYou cannot write in the chat right now!"
+    cooldown: "§c i §rPlease wait before sending the next message."
+  util:
+    successful: "§aSuccessfully!"
+  mod:
+    reloaded: "§ai §rMod §a§l%s §rreloaded!"
+  whitelist:
+    test-warning: " §cExit if you are not a tester!\n"
+    player-not-found: " Player '§9%s§r' not found!"
+    can-not-interact-with-self: " §cYou cannot interact with yourself!"
+    whitelisted-players: "§a §rWhitelisted players: %s"
+    blacklisted-players: "§c §rBlacklisted players: %s"
+  command:
+    error: "§cAn error occurred while executing the command. \n%s"
+    no-permission: "§cInsufficient permissions to use the command."
+    help-message: "§e§l§m================================\n§6Help for available commands:\n\n%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a\n§e§l§m================================"
+    help-message-description: "%a - %a\n"
+    parameter: ""
+    command-usage: "%s%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a"
+    required-parameter: " <§c%a§r>"
+    additional-parameter: " {§c%a§r}"
+    no-description: "§5§oNo description."
+    can-not-use: "§cYou cannot use this command!"
+    not-enough-args: "§cNot enough arguments!"
+    cooldown: "§cCooldown. Please wait."
+    validator:
+      null: "§cInvalid value: null."
+      out-of-length: "§cValue is too short or too long."
+      out-of-range: "§cValue out of range."
+      player-offline: "§cPlayer not found or offline!"
+    default:
+      help:
+        description: "Help for all available commands."
+      debug:
+        description: "Debugging packets."
+        enabled: "Debugging enabled."
+        disabled: "Debugging disabled."
+      whitelist:
+        players:
+          description: "List of players in the whitelist and blacklist."
+        white:
+          description: "Add/remove a player from the whitelist."
+          player-was-added: "§a §rPlayer '§9%s§r' added to the whitelist."
+          player-was-removed: "§c §rPlayer '§9%s§r' removed from the whitelist."
+        black:
+          description: "Add/remove a player from the blacklist."
+          player-was-added: "§a §rPlayer '§9%s§r' added to the blacklist."
+          player-was-removed: "§c §rPlayer '§9%s§r' removed from the blacklist."
+      sound:
+        no-sound: "§cSound '%s' not found or not loaded."
+  test:
+    player: "Player"
