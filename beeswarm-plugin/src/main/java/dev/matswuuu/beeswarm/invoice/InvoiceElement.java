@@ -7,6 +7,7 @@ import java.util.TreeMap;
 
 public record InvoiceElement(String name,
                              String texture,
+                             String localizedName,
                              String description,
                              String tooltip,
                              TransactionCategory category,

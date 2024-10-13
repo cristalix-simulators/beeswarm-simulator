@@ -21,6 +21,7 @@ public class InvoiceGroupWriter implements ByteBufWriter<InvoiceGroup> {
         for (var element : elements) {
             byteBuf.writeString(element.name())
                     .writeString(element.texture())
+                    .writeString(element.localizedName())
                     .writeString(element.description());
 
             var tooltip = element.tooltip();

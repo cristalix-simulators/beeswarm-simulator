@@ -6,9 +6,13 @@ import ru.cristalix.enginex.util.math.V3;
 
 public class SmallDonateElement extends AbstractDonateElement {
 
-    public SmallDonateElement(String name, String texture, String description,
-                              String tooltip, int price) {
-        super(name, texture, description, tooltip, price);
+    public SmallDonateElement(String name,
+                              String texture,
+                              String localizedName,
+                              String description,
+                              String tooltip,
+                              int price) {
+        super(name, texture, localizedName, description, tooltip, price);
 
         image.setSize(new V3(32, 32))
                 .setPos(new V3(12, 12))

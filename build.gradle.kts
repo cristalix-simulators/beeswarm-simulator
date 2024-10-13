@@ -4,7 +4,7 @@ plugins {
 }
 
 apply {
-    from("${project.rootDir}\\configsSsh.gradle")
+    from("${project.rootDir}/configsSsh.gradle")
 }
 
 allprojects {
@@ -20,7 +20,7 @@ subprojects {
     apply {
         plugin("java")
         plugin("org.hidetake.ssh")
-        from("${project.rootDir}\\subProjectsSsh.gradle")
+        from("${project.rootDir}/subProjectsSsh.gradle")
     }
 
     repositories {
@@ -29,8 +29,8 @@ subprojects {
         maven {
             url = uri("https://repo.c7x.dev/repository/maven-public/")
             credentials {
-                username = System.getenv("CRI_REPO_USER")
-                password = System.getenv("CRI_REPO_PASSWORD")
+                username = project.findProperty("CRI_REPO_USER").toString()
+                password = project.findProperty("CRI_REPO_PASSWORD").toString()
             }
         }
         maven {
@@ -38,7 +38,7 @@ subprojects {
             name = "GitLab"
             credentials {
                 username = "Deploy-Token"
-                password = System.getenv("SPRUKKIT_GITLAB_DEPLOY_TOKEN")
+                password = project.findProperty("SPRUKKIT_GITLAB_DEPLOY_TOKEN").toString()
             }
             authentication {
                 create("basic", BasicAuthentication::class)

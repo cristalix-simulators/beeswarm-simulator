@@ -5,6 +5,24 @@ beeswarm:
     no-lower-case: "нет"
     no-first-capital-letter: "нет"
 
+    keys: "%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a"
+    hyphen: " - %a"
+    join: "%a§r \n"
+    join-by-comma: "%a§r, \n"
+
+    bold: "§l%a"
+    italic: "§o%a"
+    underline: "§n%a"
+    amount: " §c%d\n"
+    amount2: "%a §c%d\n"
+    error: "§cОшибка"
+    back: "Назад"
+    confirm: "Подтвердить"
+    deny: "Отменить"
+    amountscreen: "Количество §c(%s)"
+    yes: "Да"
+    no: "Нет"
+
     reward:
       honey: "\n - Мёд §6%s §r\uE32C"
       item: "\n - %a §6%s шт."

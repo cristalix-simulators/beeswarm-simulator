@@ -1,98 +1,27 @@
 beeswarm:
   honey: "Мёд \uE32C"
-  screen:
-    badge:
-      description: "Открыть меню с достижениями"
   success: "§aУспешно!"
-  util:
-    keys: "%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a"
-    hyphen: " - %a"
-    join: "%a§r \n"
-    join-by-comma: "%a§r, \n"
-
-    bold: "§l%a"
-    italic: "§o%a"
-    underline: "§n%a"
-    amount: " §c%d\n"
-    amount2: "%a §c%d\n"
-    error: "§cОшибка"
-    back: "Назад"
-    confirm: "Подтвердить"
-    deny: "Отменить"
-    amountscreen: "Количество §c(%s)"
-    yes: "Да"
-    no: "Нет"
-    data:
-      notloaded: "§cНе удалось получить Ваши данные, попробуйте зайти через несколько минут."
-  shop:
-    playerquipeditem: "§aВы экипировали предмет"
-    notenoughhoney: "§cНедостаточно мёда"
-    limit: "§cВы уже купили максимум предметов!"
-    item-has-no-buffs: "Этот предмет не имеет усилений."
-    required-items-for-purchase: "§7Предметы для покупки"
-  field:
-    notification: "§cВы должны находиться на поле!"
-    notification1: "§cВы не можете применить это здесь!"
-    backpackisfull: "§cРюкзак полный!"
   sprinkler:
     nosprinkler: "§cУ Вас нет разбрызгивателя"
     tooclose: "§cСлишком близко!"
-  boostitem:
-    parallelusage: "§cВы не можете применить данные предметы одновременно!"
   amulet:
-    equip-amulet: "§aВы экипировали новый амулет: \"%a\"!"
+    equip-amulet: "§aВы экипировали новый амулет: \"§6§l%a§a\"!"
     playerquipedamulet: "§aВы экипировали новый амулет!"
     keepold: "Оставить старый"
     equipnew: "Экипировать новый"
-  hive:
-    stopconvert: "§cКонвертация прекращена."
   inventory:
     name: "Инвентарь"
     empty: "Инвентарь пуст"
-    notificationtoggle: "Скрыть уведомления"
     use: "\uE3FE использовать предмет"
     use2: "Вы уверены, что хотите использовать предмет?"
     autouse: "\uE3FF переключить автоматическое применение"
-  hud:
-    hide-players: "Скрыть игроков"
-    show-players: "Показать игроков"
-    donate: "Донат меню"
-    glossary-bee: "Глоссарий пчeл"
-    beeabilityglossary: "Глоссарий способностей пчeл"
   players:
     shown: "§ai§r Игроки показаны"
     hidden: "§ci§r Игроки скрыты"
   boost:
     local: "Локальный"
-    thx-player: "§aВы поблагодарили игрока %s и получили §6§l%s §aмeда!"
-    thx-players: "§aВы поблагодарили игроков %s и получили §6§l%s §aмeда!"
-    thx1: "§aВас поблагодарил игрок %s, и Вы получили §6§l%s §aмeда!"
-  board:
-    player: "Игрок"
-    honey:
-      title: "Топ по мёду"
-      column2: "Мёд"
-    red-pollen:
-      title: "Топ по красной пыльце"
-      column2: "Пыльца"
-    blue-pollen:
-      title: "Топ по синей пыльце"
-      column2: "Пыльца"
-    white-pollen:
-      title: "Топ по белой пыльце"
-      column2: "Пыльца"
-    battle-points:
-      title: "Топ по боевым очкам"
-      column2: "Очки"
-    ant-score:
-      title: "Топ по испытанию муравьёв"
-      column2: "Максимальный счёт"
-  bond: "Опыт пчелы §a+%s"
+    thx-player: "§aВы поблагодарили игрока %s и получили §6§l%s §aмёда!"
+    thx-players: "§aВы поблагодарили игроков %s и получили §6§l%s §aмёда!"
+    thx1: "§aВас поблагодарил игрок %s, и Вы получили §6§l%s §aмёда!"
 
-  buff-duration: "%a§a%a"
-  buff: "%a§a+%s\\%"
-  buff-inactive: "%a§7+%s\\%"
-  stat: "%a§a+%s"
-  stat-inactive: "%a§7+%s"
-  amulet-possible-buff: "%a§7+%s - %s\\%"
-  field-pollen: "Пыльца на поле %a+%s\\%"
+  bond: "Опыт пчелы §a+%s"

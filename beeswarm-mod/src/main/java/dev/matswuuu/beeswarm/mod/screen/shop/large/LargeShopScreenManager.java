@@ -43,6 +43,10 @@ public class LargeShopScreenManager implements Manager {
                 String.class, this::preOpen
         );
         modTransferManager.registerChannel(
+                ModTransferChannel.LARGE_SHOP_UPDATE,
+                this::update
+        );
+        modTransferManager.registerChannel(
                 ModTransferChannel.LARGE_SHOP_OPEN_PREVIEW,
                 LargeShop.class, this::loadPreview
         );
@@ -53,10 +57,24 @@ public class LargeShopScreenManager implements Manager {
     }
 
     private void preOpen(String shopName) {
-        if (shopService.hasShop(shopName))
-            openPreview(shopService.getShop(shopName));
-        else ModTransferManager.get().send(
-                ModTransferChannel.LARGE_SHOP_REQUEST_PREVIEW, shopName);
+        val channel = shopService.hasShop(shopName) ?
+                ModTransferChannel.LARGE_SHOP_REQUEST_UPDATE :
+                ModTransferChannel.LARGE_SHOP_REQUEST_PREVIEW;
+        ModTransferManager.get().send(channel, shopName);
+    }
+
+    private void update(AdvancedByteBuf data) {
+        val shopName = data.readString();
+        val shop = (LargeShop) shopService.getShop(shopName);
+        val equippedItems = data.readStringSet();
+
+        for (val previewItem : shop.getPreviewItems()) {
+            val fullItem = previewItem.getFullShopItemElement();
+            if (fullItem != null)
+                fullItem.setAlreadyEquipped(equippedItems.contains(fullItem.getName()));
+        }
+
+        openPreview(shop);
     }
 
     private void loadPreview(LargeShop shop) {
@@ -81,6 +99,7 @@ public class LargeShopScreenManager implements Manager {
                 .characteristics(data.readStringList())
                 .itemPrice(data.readMap(String.class, Long.class))
                 .limitReached(data.readBoolean())
+                .alreadyEquipped(data.readBoolean())
                 .build();
         item.setCanEquip(data.readBoolean());
         previewItem.setFullShopItemElement(item);

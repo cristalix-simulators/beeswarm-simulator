@@ -30,15 +30,19 @@ public class AbstractItemElement extends CarvedRectangleBuilder {
     boolean limitReached;
     boolean canPurchase;
     boolean canEquip;
+    @Setter
+    boolean alreadyEquipped;
 
     protected void updateButton() {
         String text;
-        if (canEquip) text = I18N.BEESWARM_SHOP_BUTTON_EQUIP;
+        if (alreadyEquipped) text = I18N.BEESWARM_SHOP_ITEM_ALREADY_EQUIPPED;
+        else if (canEquip) text = I18N.BEESWARM_SHOP_BUTTON_EQUIP;
         else if (limitReached) text = I18N.BEESWARM_SHOP_BUTTON_LIMIT_REACHED;
         else text = I18N.BEESWARM_SHOP_BUTTON_BUY;
 
         boolean active;
-        if (limitReached && canEquip) active = true;
+        if (alreadyEquipped) active = false;
+        else if (limitReached && canEquip) active = true;
         else if (limitReached) active = false;
         else active = canPurchase;
 

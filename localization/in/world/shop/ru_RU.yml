@@ -1,5 +1,11 @@
 beeswarm:
   shop:
+    playerquipeditem: "§aВы экипировали предмет"
+    notenoughhoney: "§cНедостаточно мёда"
+    limit: "§cВы уже купили максимум предметов!"
+
+    item-already-equipped: "Экипировано"
+
     large:
       # right description block
       no-buffs: "§7Предмет не имеет усиливающих эффектов"

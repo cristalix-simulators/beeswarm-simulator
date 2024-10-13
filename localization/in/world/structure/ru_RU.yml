@@ -5,6 +5,7 @@ beeswarm:
     answer:
       start: "Начать"
       use: "Использовать"
+      use-for: "Использовать за %a %dшт."
       open: "Открыть"
     ant-accessor:
       localized-name: "Испытание муравьев"

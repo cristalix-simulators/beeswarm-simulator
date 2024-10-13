@@ -175,7 +175,7 @@ public class LargeShopScreen extends GuiScreen {
         Animation.play(item, "appear-hide", 0.2, (__, progress) -> {
             if (item != null) item.setScale(1 - progress);
         }).onComplete(__ -> getElementById("background-image").removeChild(item));
-        item.clearEventListeners(MouseLeftReleaseEvent.class);
+        if (item != null) item.clearEventListeners(MouseLeftReleaseEvent.class);
 
         Animation.play(currentElement, "play", 0.2, (__, progress) -> {
             currentElement.setAlpha(progress);

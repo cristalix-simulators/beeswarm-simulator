@@ -8,6 +8,7 @@ public class ModTransferChannel {
     public final String TOOL_COOLDOWN_UPDATE = "bss:tool-cooldown";
 
     public final String SEND_NOTIFICATION = "bss:notify";
+    public final String SEND_CURSOR_MESSAGE = "bss:cursor";
 
     public final String OVERLAY_TOP_BAR_UPDATE = "bss:update_overlay";
 
@@ -69,11 +70,13 @@ public class ModTransferChannel {
     public final String SHOP_BUY = "bss:shop-buy";
     public final String SHOP_UPDATE_ITEM = "bss:shop-update-item";
     public final String LARGE_SHOP_PRE_OPEN = "bss:lshop-pre-open";
+    public final String LARGE_SHOP_REQUEST_UPDATE = "bss:lshop-req-upd";
+    public final String LARGE_SHOP_UPDATE = "bss:lshop-upd";
     public final String LARGE_SHOP_REQUEST_PREVIEW = "bss:lshop-req-prev";
     public final String LARGE_SHOP_OPEN_PREVIEW = "bss:lshop-open-prev";
     public final String LARGE_SHOP_REQUEST_FULL = "bss:lshop-req-full";
     public final String LARGE_SHOP_OPEN_FULL = "bss:lshop-open-full";
-    public final String LARGE_SHOP_REQUEST_UPDATE_ITEM = "bss:lshop-req-upd";
+    public final String LARGE_SHOP_REQUEST_UPDATE_ITEM = "bss:lshop-req-upd-i";
     public final String SMALL_SHOP_PRE_OPEN = "bss:sshop-pre-open";
     public final String SMALL_SHOP_REQUEST_LOAD = "bss:sshop-req-load";
     public final String SMALL_SHOP_LOAD = "bss:sshop-load";

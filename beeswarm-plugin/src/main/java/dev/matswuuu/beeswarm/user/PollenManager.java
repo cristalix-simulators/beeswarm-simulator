@@ -1,6 +1,10 @@
 package dev.matswuuu.beeswarm.user;
 
+import com.google.common.base.Ticker;
+import com.google.common.cache.Cache;
+import com.google.common.cache.CacheBuilder;
 import dev.matswuuu.beeswarm.I18N;
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.effect.container.FieldEffectContainer;
 import dev.matswuuu.beeswarm.event.user.RewardUserEvent;
 import dev.matswuuu.beeswarm.event.user.pollen.UserCollectPollenEvent;
@@ -14,19 +18,20 @@ import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.MessageUtil;
+import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.beeswarm.world.BeeSwarmWorldService;
-import dev.matswuuu.sprukkit.library.game.sound.SoundManager;
+import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.commons.lang3.RandomUtils;
+import org.bukkit.Bukkit;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.scheduling.annotation.Async;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
-import java.util.Map;
-import java.util.Objects;
-import java.util.Random;
+import java.util.*;
 import java.util.concurrent.TimeUnit;
 
 @Service
@@ -35,8 +40,11 @@ import java.util.concurrent.TimeUnit;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class PollenManager {
 
+    Cache<UUID, CursorCacheData> cursorCache = CacheBuilder.newBuilder()
+            .expireAfterWrite(3, TimeUnit.SECONDS)
+            .build();
+
     BeeSwarmWorldService beeSwarmWorldService;
-    SoundManager soundManager;
     UserRepository userRepository;
     FieldService fieldService;
 
@@ -153,6 +161,13 @@ public class PollenManager {
 
         honey *= stats.get(Stats.HONEY_PER_POLLEN);
 
+        var uuid = user.getId();
+        var data = cursorCache.getIfPresent(uuid);
+        if (data == null) data = new CursorCacheData();
+        data.pollen += pollen;
+        data.honey += honey;
+        cursorCache.put(uuid, data);
+
         if (honey > 0) new UserCompleteTaskEvent(user, QuestRequirement.MAKE_HONEY, honey).callEvent();
 
         log.debug("{} collected pollen {}, honey {}", user.getId(), pollen, honey);
@@ -179,6 +194,31 @@ public class PollenManager {
                     .setItems(Map.of(itemName, 1L))
                     .callEvent();
         }
+    }
+
+    @Async
+    @Scheduled(fixedRate = 1, timeUnit = TimeUnit.SECONDS)
+    public void send() {
+        for (var e : cursorCache.asMap().entrySet()) {
+            var player = Bukkit.getPlayer(e.getKey());
+            if (player == null) continue;
+
+            var data = e.getValue();
+            var messages = new HashSet<>();
+            if (data.pollen > 0) messages.add("\uE3C7 §b" + Utils.formatNumber(data.pollen));
+            if (data.honey > 0) messages.add("\uE32B §b" + Utils.formatNumber(data.honey));
+            ModTransferManager.get().send(ModTransferChannel.SEND_CURSOR_MESSAGE, player, messages);
+        }
+
+        cursorCache.invalidateAll();
+    }
+
+    @FieldDefaults(level = AccessLevel.PRIVATE)
+    private static class CursorCacheData {
+
+        double pollen;
+        double honey;
+
     }
 
 }

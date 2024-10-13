@@ -1,5 +1,5 @@
 apply {
-    from("${project.rootDir}\\remotes.gradle")
+    from("${project.rootDir}/remotes.gradle")
 }
 
 def registerSsh(String name) {

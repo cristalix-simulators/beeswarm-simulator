@@ -22,7 +22,11 @@ public class LargeShopReader implements ByteBufReader<LargeShop> {
         val items = new ArrayList<PreviewShopItemElement>();
 
         while (source.isReadable())
-            items.add(new PreviewShopItemElement(source.readString(), source.readString()));
+            items.add(new PreviewShopItemElement(
+                    source.readString(),
+                    source.readString(),
+                    source.readString()
+            ));
 
         return new LargeShop(shopName, items);
     }

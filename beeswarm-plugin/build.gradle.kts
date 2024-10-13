@@ -21,9 +21,9 @@ dependencies {
     implementation("dev.matswuuu.sprukkit:sprukkit:+")
     compileOnly("dev.matswuuu.sprukkit:sprukkit-boot-starter:+")
 
-    implementation("ru.cristalix:wada:3.4.1")
+    implementation("ru.cristalix:wada:3.4.5")
     compileOnly("net.diamondden:diamondpaper:+")
-    compileOnly("ru.cristalix.core:bukkit-api:+")
+    compileOnly("ru.cristalix.core:bukkit-api:1.4.7")
 
     implementation("org.jetbrains:annotations:24.0.0")
 }
