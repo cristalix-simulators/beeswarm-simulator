@@ -2,23 +2,17 @@ package dev.matswuuu.beeswarm.entity.mob.enemy.listener;
 
 import dev.matswuuu.beeswarm.entity.mob.enemy.EnemyMob;
 import dev.matswuuu.beeswarm.entity.mob.enemy.area.event.EventMobManager;
-import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.UserUtil;
-import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerInitializeEvent;
-import dev.matswuuu.sprukkit.library.event.packet.AsyncGamePlayerReceivePacketEvent;
 import dev.matswuuu.sprukkit.library.event.packet.AsyncGamePlayerSendPacketEvent;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
-import dev.matswuuu.sprukkit.library.packet.PacketHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import net.minecraft.server.v1_12_R1.PacketPlayOutSpawnEntityLiving;
-import org.bukkit.entity.EntityType;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
-import java.util.List;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

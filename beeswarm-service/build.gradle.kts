@@ -35,6 +35,9 @@ tasks {
         from(configurations.getByName("runtimeClasspath").map {
             if (it.isDirectory) it else zipTree(it)
         })
+        manifest {
+            attributes["Class-Path"] = "./libs/sprukkit-service-0.0.1-plain.jar"
+        }
 
         duplicatesStrategy = DuplicatesStrategy.EXCLUDE
         archiveFileName = "${rootProject.name}-service-${version}.jar"

@@ -25,7 +25,6 @@ import java.util.List;
         description = "beeswarm.command.world.description"
 )
 @Component
-@Data
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class WorldCommand {

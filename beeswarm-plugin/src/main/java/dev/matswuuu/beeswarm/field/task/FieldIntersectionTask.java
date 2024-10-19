@@ -5,7 +5,6 @@ import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerQuitEvent;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
-import dev.matswuuu.sprukkit.library.mongodb.GamePlayerDataListener;
 import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
 import dev.matswuuu.sprukkit.library.scheduler.Scheduler;
 import lombok.AccessLevel;

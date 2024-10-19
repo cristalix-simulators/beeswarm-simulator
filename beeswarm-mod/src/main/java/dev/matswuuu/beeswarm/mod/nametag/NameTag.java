@@ -40,7 +40,7 @@ public class NameTag extends CarvedRectangle {
             if (name.isEmpty()) name = entity.getDisplayNameForRendering();
             text.setValue(name);
 
-            var textSize = text.getSize();
+            val textSize = text.getSize();
             setSize(new V3(textSize.getX() + 20, textSize.getY() + 20));
             setRenderSize(new V3(size.getX(), size.getY(), size.getX()));
             setEnabled(!name.isEmpty());

@@ -4,7 +4,6 @@ import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.user.guide.PlayerStartNextGuideStageEvent;
 import dev.matswuuu.beeswarm.event.user.hive.UserUseSlotItemEvent;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.beeswarm.utils.ItemUtil;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.library.command.annotations.validation.Sender;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;

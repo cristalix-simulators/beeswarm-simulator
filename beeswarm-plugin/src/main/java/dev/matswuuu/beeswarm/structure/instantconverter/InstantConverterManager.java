@@ -6,7 +6,7 @@ import dev.matswuuu.beeswarm.item.ItemName;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.beeswarm.utils.MessageUtil;
+import dev.matswuuu.beeswarm.message.MessageUtil;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;

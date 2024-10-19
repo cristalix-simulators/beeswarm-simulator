@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.structure.antaccessor;
 import com.google.gson.JsonObject;
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.FieldService;
-import dev.matswuuu.sprukkit.bootstarter.initializer.PropertiesReader;
+import dev.matswuuu.sprukkit.commons.PropertiesReader;
 import dev.matswuuu.sprukkit.library.util.boundingbox.CylinderBB;
 import lombok.AccessLevel;
 import lombok.Data;

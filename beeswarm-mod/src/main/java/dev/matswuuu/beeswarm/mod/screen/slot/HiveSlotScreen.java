@@ -126,7 +126,7 @@ public class HiveSlotScreen extends GuiScreen {
                 .setOriginAndAlign(Relative.BOTTOM)
                 .addChild(emptyText, itemScroll);
 
-        var itemBackgroundElement = new CarvedRectangle()
+        val itemBackgroundElement = new CarvedRectangle()
                 .setColor(Palette.GREY_DARK.alpha(0.62))
                 .setSize(new V3(430, layout.getSize().getY() + 28))
                 .setOriginAndAlign(Relative.RIGHT)

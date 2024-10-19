@@ -15,7 +15,6 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import lombok.var;
 import ru.cristalix.enginex.element.Rectangle;
-import ru.cristalix.enginex.event.tick.PreRenderEvent;
 import ru.cristalix.i18n.I18n;
 
 import java.util.List;

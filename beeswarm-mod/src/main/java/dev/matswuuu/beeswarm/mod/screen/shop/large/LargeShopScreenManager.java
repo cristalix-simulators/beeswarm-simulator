@@ -1,6 +1,8 @@
 package dev.matswuuu.beeswarm.mod.screen.shop.large;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.mod.bytebuf.handlers.entity.token.TokenReader;
+import dev.matswuuu.beeswarm.mod.bytebuf.handlers.screen.shop.LargeShopReader;
 import dev.matswuuu.beeswarm.mod.event.screen.shop.large.PreOpenFullItemEvent;
 import dev.matswuuu.beeswarm.mod.event.screen.shop.OpenItemEvent;
 import dev.matswuuu.beeswarm.mod.screen.shop.AbstractItemElement;
@@ -54,6 +56,11 @@ public class LargeShopScreenManager implements Manager {
                 ModTransferChannel.LARGE_SHOP_OPEN_FULL,
                 this::loadFull
         );
+    }
+
+    @Override
+    public void registerByteBufHandlers(ByteBufHandlerService byteBufHandlerService) {
+        byteBufHandlerService.registerHandlers(new LargeShopReader());
     }
 
     private void preOpen(String shopName) {

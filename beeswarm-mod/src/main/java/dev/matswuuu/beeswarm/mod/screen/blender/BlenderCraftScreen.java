@@ -7,7 +7,7 @@ import dev.matswuuu.beeswarm.mod.item.ItemManager;
 import dev.matswuuu.beeswarm.mod.utils.ElementUtil;
 import dev.matswuuu.beeswarm.mod.utils.TimeFormatter;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
-import dev.matswuuu.sprukkit.mod.module.ManagerInjector;
+import dev.matswuuu.sprukkit.mod.module.BeanInjector;
 import lombok.AccessLevel;
 import lombok.Setter;
 import lombok.experimental.Accessors;
@@ -29,7 +29,7 @@ public class BlenderCraftScreen extends GuiScreen {
 
     private static final long TIME_PER_ITEM = Duration.ofMinutes(5).toMillis();
 
-    final ItemManager itemManager = ManagerInjector.getInstance().get(ItemManager.class);
+    final ItemManager itemManager = BeanInjector.getInstance().get(ItemManager.class);
 
     CarvedRectangle backgroundElement;
     long timeStarted;

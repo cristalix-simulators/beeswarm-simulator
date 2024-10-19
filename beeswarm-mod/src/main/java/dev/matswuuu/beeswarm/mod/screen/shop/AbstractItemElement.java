@@ -56,7 +56,7 @@ public class AbstractItemElement extends CarvedRectangleBuilder {
                                boolean isEnoughHoney) {
         this.canPurchase = state;
 
-        for (var itemName : itemPrice.keySet()) {
+        for (val itemName : itemPrice.keySet()) {
             val outlineColor = missingItems.contains(itemName) ? Palette.RED_LIGHT : Palette.GREEN_LIGHT;
             getElementById(itemName + "-carved", AbstractCarvedRectangle.class)
                     .setOutlineColor(outlineColor.alpha(0.62));

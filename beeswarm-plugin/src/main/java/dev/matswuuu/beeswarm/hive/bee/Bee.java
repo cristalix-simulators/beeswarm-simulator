@@ -3,16 +3,16 @@ package dev.matswuuu.beeswarm.hive.bee;
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.hive.bee.ability.AbstractAbility;
 import dev.matswuuu.beeswarm.item.ItemName;
-import lombok.AccessLevel;
-import lombok.Data;
-import lombok.Getter;
+import lombok.*;
 import lombok.experimental.FieldDefaults;
 import org.springframework.data.annotation.Transient;
 
 import java.util.*;
 
+@Setter
+@Getter
 @FieldDefaults(level = AccessLevel.PRIVATE)
-@Data
+@RequiredArgsConstructor
 public class Bee {
 
     final BeeType beeType;

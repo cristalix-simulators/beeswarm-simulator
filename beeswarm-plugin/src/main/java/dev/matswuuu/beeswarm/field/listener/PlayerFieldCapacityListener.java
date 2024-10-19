@@ -2,14 +2,8 @@ package dev.matswuuu.beeswarm.field.listener;
 
 import dev.matswuuu.beeswarm.event.user.field.UserIntersectFieldEvent;
 import dev.matswuuu.beeswarm.event.user.stats.UserStatsChangeEvent;
-import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.user.data.Stats;
-import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
-import lombok.AccessLevel;
-import lombok.RequiredArgsConstructor;
-import lombok.experimental.FieldDefaults;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.util.Map;

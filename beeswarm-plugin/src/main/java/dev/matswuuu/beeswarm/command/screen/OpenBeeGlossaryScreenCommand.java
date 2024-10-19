@@ -8,7 +8,6 @@ import dev.matswuuu.sprukkit.library.command.annotations.validation.Sender;
 import dev.matswuuu.sprukkit.library.game.cooldown.annotation.Cooldown;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
-import lombok.Data;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.entity.Player;

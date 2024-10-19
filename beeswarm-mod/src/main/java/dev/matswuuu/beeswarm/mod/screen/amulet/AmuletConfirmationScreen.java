@@ -8,16 +8,12 @@ import dev.xdark.clientapi.gui.Screen;
 import dev.xdark.clientapi.item.Item;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
-import lombok.experimental.NonFinal;
 import lombok.val;
 import lombok.var;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.*;
-import ru.cristalix.enginex.event.element.ButtonActionEvent;
 import ru.cristalix.enginex.event.element.GuiScreenCloseEvent;
 import ru.cristalix.enginex.event.input.MouseClickEvent;
-import ru.cristalix.enginex.event.input.MouseLeftClickEvent;
-import ru.cristalix.enginex.event.input.MouseLeftReleaseEvent;
 import ru.cristalix.enginex.event.tick.PostTickEvent;
 import ru.cristalix.enginex.event.tick.PreRenderEvent;
 import ru.cristalix.enginex.util.ButtonColor;
@@ -96,7 +92,7 @@ public class AmuletConfirmationScreen extends GuiScreen {
 
         val buffsLayout = new VerticalLayout(8)
                 .setPos(new V3(14, 178));
-        for (var s : buffs) {
+        for (val s : buffs) {
             val text = new Text(s).setScale(1.16);
             buffsLayout.addChild(text);
         }

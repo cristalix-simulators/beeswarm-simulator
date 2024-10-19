@@ -5,7 +5,7 @@ import dev.matswuuu.beeswarm.mod.hive.bee.BeeManager;
 import dev.matswuuu.beeswarm.mod.utils.CooldownUtil;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
-import dev.matswuuu.sprukkit.mod.module.ManagerInjector;
+import dev.matswuuu.sprukkit.mod.module.BeanInjector;
 import dev.matswuuu.sprukkit.mod.resource.sound.SoundManager;
 import dev.xdark.clientapi.event.input.MousePress;
 import dev.xdark.clientapi.event.lifecycle.GameTickPost;
@@ -19,7 +19,7 @@ import ru.cristalix.enginex.Enginex;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class MouseManager implements Manager {
 
-    final SoundManager soundManager = ManagerInjector.getInstance().get(SoundManager.class);
+    final SoundManager soundManager = BeanInjector.getInstance().get(SoundManager.class);
 
     long cooldown;
     boolean wasOnFlower;

@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.item.amulet;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import dev.matswuuu.sprukkit.bootstarter.initializer.PropertiesReader;
+import dev.matswuuu.sprukkit.commons.PropertiesReader;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 

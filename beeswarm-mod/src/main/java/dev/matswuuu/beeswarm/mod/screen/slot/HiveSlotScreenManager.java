@@ -7,7 +7,7 @@ import dev.matswuuu.beeswarm.mod.item.ItemManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.module.Manager;
-import dev.matswuuu.sprukkit.mod.module.ManagerInjector;
+import dev.matswuuu.sprukkit.mod.module.BeanInjector;
 import dev.matswuuu.sprukkit.mod.util.CollectionUtils;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
@@ -25,7 +25,7 @@ import java.util.List;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class HiveSlotScreenManager implements Manager {
 
-    ItemManager itemManager = ManagerInjector.getInstance().get(ItemManager.class);
+    ItemManager itemManager = BeanInjector.getInstance().get(ItemManager.class);
 
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {

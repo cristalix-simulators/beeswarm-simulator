@@ -66,7 +66,7 @@ public class EntityManager implements Manager {
             if (entity == null) return;
 
             if (entity instanceof BedrockModelEntity) {
-                var bedrockModelEntity = (BedrockModelEntity) entity;
+                val bedrockModelEntity = (BedrockModelEntity) entity;
                 event.setCancelled(bedrockModelEntity.getBedrockModel() != null);
             }
         });

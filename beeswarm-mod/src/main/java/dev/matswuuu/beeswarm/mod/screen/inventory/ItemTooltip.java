@@ -27,7 +27,7 @@ public class ItemTooltip extends AbstractTooltip {
         val hasCharacteristics = !characteristics.isEmpty();
         val characteristicsLayout = new VerticalLayout(8)
                 .setEnabled(hasCharacteristics);
-        for (var s : characteristics) {
+        for (val s : characteristics) {
             val text = new Text(s).setScale(1.16);
             characteristicsLayout.addChild(text);
         }

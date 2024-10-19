@@ -2,7 +2,6 @@ package dev.matswuuu.beeswarm.mod.entity.gumdrop;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.mod.event.entity.EntitySpawnEvent;
-import dev.matswuuu.beeswarm.mod.hive.bee.Bee;
 import dev.matswuuu.beeswarm.mod.utils.RandomUtils;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;

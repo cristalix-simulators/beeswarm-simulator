@@ -4,6 +4,8 @@ hive:
       buzz-bomb:
         class: "dev.matswuuu.beeswarm.hive.bee.ability.bomb.Bomb"
         name: "buzz-bomb"
+        type: "POLLEN"
+        duration: 7
         sound: "bomb"
         maxAmount: 10
         buffs:
@@ -14,6 +16,8 @@ hive:
       red-bomb:
         class: "dev.matswuuu.beeswarm.hive.bee.ability.bomb.Bomb"
         name: "red-bomb"
+        type: "POLLEN"
+        duration: 7
         sound: "bomb"
         maxAmount: 10
         buffs:
@@ -24,6 +28,8 @@ hive:
       blue-bomb:
         class: "dev.matswuuu.beeswarm.hive.bee.ability.bomb.Bomb"
         name: "blue-bomb"
+        type: "POLLEN"
+        duration: 7
         sound: "bomb"
         maxAmount: 10
         buffs:
@@ -34,6 +40,8 @@ hive:
       buzz-bomb-plus:
         class: "dev.matswuuu.beeswarm.hive.bee.ability.bomb.Bomb"
         name: "buzz-bomb-plus"
+        type: "POLLEN"
+        duration: 7
         sound: "bomb"
         maxAmount: 10
         buffs:
@@ -44,6 +52,8 @@ hive:
       red-bomb-plus:
         class: "dev.matswuuu.beeswarm.hive.bee.ability.bomb.Bomb"
         name: "red-bomb-plus"
+        type: "POLLEN"
+        duration: 7
         sound: "bomb"
         maxAmount: 10
         buffs:
@@ -54,6 +64,8 @@ hive:
       blue-bomb-plus:
         class: "dev.matswuuu.beeswarm.hive.bee.ability.bomb.Bomb"
         name: "blue-bomb-plus"
+        type: "POLLEN"
+        duration: 7
         sound: "bomb"
         maxAmount: 10
         buffs:

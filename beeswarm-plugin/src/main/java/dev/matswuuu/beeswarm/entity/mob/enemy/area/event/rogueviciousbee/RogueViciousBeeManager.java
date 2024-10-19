@@ -26,6 +26,7 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
+import lombok.extern.slf4j.Slf4j;
 import net.minecraft.server.v1_12_R1.EntityDamageSource;
 import org.apache.commons.lang3.RandomUtils;
 import org.bukkit.Bukkit;
@@ -37,6 +38,7 @@ import org.springframework.stereotype.Component;
 import java.util.Map;
 
 @Component
+@Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class RogueViciousBeeManager {
@@ -89,6 +91,8 @@ public class RogueViciousBeeManager {
                 .location(location.clone().add(0, 1.8, 0))
                 .build();
         new TokenSpawnEvent<>(spike).callEvent();
+
+        log.info("Spike spawned on field: {}:{}", field.getName(), location);
     }
 
     @GenericEventHandler

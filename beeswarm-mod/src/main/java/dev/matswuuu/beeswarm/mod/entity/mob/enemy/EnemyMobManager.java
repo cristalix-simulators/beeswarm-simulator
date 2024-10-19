@@ -1,6 +1,8 @@
 package dev.matswuuu.beeswarm.mod.entity.mob.enemy;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.mod.bytebuf.handlers.entity.enemy.RespawnTextReader;
+import dev.matswuuu.beeswarm.mod.bytebuf.handlers.entity.token.TokenReader;
 import dev.matswuuu.beeswarm.mod.entity.mob.enemy.element.MissText;
 import dev.matswuuu.beeswarm.mod.entity.mob.enemy.element.RespawnText;
 import dev.matswuuu.beeswarm.mod.event.entity.EntityDieEvent;
@@ -10,8 +12,9 @@ import dev.matswuuu.beeswarm.mod.world.WorldManager;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
+import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.ByteBufHandlerService;
 import dev.matswuuu.sprukkit.mod.module.Manager;
-import dev.matswuuu.sprukkit.mod.module.ManagerInjector;
+import dev.matswuuu.sprukkit.mod.module.BeanInjector;
 import ru.cristalix.enginex.renderer.contexts.WorldContext;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -27,7 +30,7 @@ import java.util.Map;
 public class EnemyMobManager implements Manager {
 
     Map<String, RespawnText> respawnTexts = new HashMap<>();
-    WorldManager worldManager = ManagerInjector.getInstance().get(WorldManager.class);
+    WorldManager worldManager = BeanInjector.getInstance().get(WorldManager.class);
     BeeManager beeManager;
 
     @Override
@@ -58,6 +61,11 @@ public class EnemyMobManager implements Manager {
                 ModTransferChannel.MOB_RESPAWN_TEXT_UPDATE,
                 this::updateRespawnText
         );
+    }
+
+    @Override
+    public void registerByteBufHandlers(ByteBufHandlerService byteBufHandlerService) {
+        byteBufHandlerService.registerHandlers(new RespawnTextReader());
     }
 
     private void miss(int entityId) {

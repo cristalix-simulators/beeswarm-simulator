@@ -47,7 +47,6 @@ public class PlayerNameTagManager implements Manager {
             for (String var17 : lines)
                 var13 = Math.max(fontRenderer.getStringWidth(var17), var13);
 
-
             val j = var13 / 2;
             val height = (lines.length - 1) * 10;
 //            GlStateManager.color(0.0F, 0.0F, 0.0F, 0.25F);

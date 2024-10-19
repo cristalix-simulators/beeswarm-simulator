@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.item;
 
 import com.google.gson.JsonObject;
-import dev.matswuuu.sprukkit.bootstarter.initializer.PropertiesReader;
+import dev.matswuuu.sprukkit.commons.PropertiesReader;
 import lombok.SneakyThrows;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

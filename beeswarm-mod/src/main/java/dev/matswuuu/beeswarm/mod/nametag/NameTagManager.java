@@ -38,7 +38,7 @@ public class NameTagManager implements Manager {
     @Override
     public void initialize() {
         Enginex.getClientApi().syncExecutorService().scheduleAtFixedRate(() -> {
-            var oldNameTags = new HashMap<>(nameTags);
+            val oldNameTags = new HashMap<>(nameTags);
             nameTags.clear();
 
             for (val entity : Enginex.getWorld().getLoadedEntityList()) {
@@ -58,7 +58,7 @@ public class NameTagManager implements Manager {
                 WorldContext.add(nameTag);
             }
 
-            for (var e : oldNameTags.entrySet())
+            for (val e : oldNameTags.entrySet())
                 if (!nameTags.containsKey(e.getKey())) WorldContext.remove(e.getValue());
         }, 0, 500, TimeUnit.MILLISECONDS);
     }

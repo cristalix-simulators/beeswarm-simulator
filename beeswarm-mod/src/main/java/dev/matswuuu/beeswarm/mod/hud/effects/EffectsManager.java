@@ -65,7 +65,7 @@ public class EffectsManager implements Manager {
         val characteristics = data.readStringList();
 
         if (effects.containsKey(texture)) {
-            var element = effects.get(texture);
+            val element = effects.get(texture);
             element.setAmount(element.getAmount() + 1)
                     .setLocalizedNames(localizedNames)
                     .setCharacteristics(characteristics)

@@ -8,8 +8,6 @@ import dev.matswuuu.beeswarm.mod.bytebuf.handlers.entity.token.AbilityReader;
 import dev.matswuuu.beeswarm.mod.bytebuf.handlers.entity.token.TokenReader;
 import dev.matswuuu.beeswarm.mod.bytebuf.handlers.hud.PassiveAbilityReader;
 import dev.matswuuu.beeswarm.mod.bytebuf.handlers.inventory.InventoryItemReader;
-import dev.matswuuu.beeswarm.mod.bytebuf.handlers.screen.glossary.bee.BeeAbilityElementReader;
-import dev.matswuuu.beeswarm.mod.bytebuf.handlers.screen.glossary.bee.BeeElementReader;
 import dev.matswuuu.beeswarm.mod.bytebuf.handlers.screen.shop.LargeShopReader;
 import dev.matswuuu.beeswarm.mod.bytebuf.handlers.screen.shop.SmallShopReader;
 import dev.matswuuu.beeswarm.mod.configuration.ConfigurationManager;
@@ -66,23 +64,10 @@ import dev.matswuuu.beeswarm.mod.world.WorldManager;
 import dev.matswuuu.beeswarm.mod.hud.notification.NotificationManager;
 import dev.matswuuu.sprukkit.mod.AbstractSprukkitMod;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.ByteBufHandlerService;
-import dev.matswuuu.sprukkit.mod.module.ManagerInjector;
+import dev.matswuuu.sprukkit.mod.module.BeanInjector;
 import dev.matswuuu.sprukkit.mod.resource.ResourceLoader;
 import dev.matswuuu.sprukkit.mod.resource.sound.SoundManager;
 import dev.matswuuu.sprukkit.mod.resource.texture.TextureManager;
-import dev.xdark.clientapi.entity.EntityArmorStand;
-import dev.xdark.clientapi.entity.EntityProvider;
-import dev.xdark.clientapi.event.chat.ChatSend;
-import dev.xdark.clientapi.inventory.EntityEquipmentSlot;
-import dev.xdark.clientapi.item.Item;
-import dev.xdark.clientapi.item.ItemStack;
-import dev.xdark.clientapi.resource.ResourceLocation;
-import lombok.val;
-import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.element.AbstractElement;
-import ru.cristalix.enginex.element.AbstractLayout;
-import ru.cristalix.enginex.element.Image;
-import ru.cristalix.enginex.renderer.contexts.WorldPostContext;
 
 public class BeeSwarmMod extends AbstractSprukkitMod {
 
@@ -92,112 +77,84 @@ public class BeeSwarmMod extends AbstractSprukkitMod {
         registerBinds();
         lateInit();
 
-        managerInjector.get(ResourceLoader.class).loadFromResources();
-
-        Enginex.registerEvent(ChatSend.class, e -> {
-//            new CursorMessageManager().send("123");
-//            new CursorMessageManager().send("123");
-//            new CursorMessageManager().send("123");
-//            new CursorMessageManager().send("123");
-//            new CursorMessageManager().send("123");
-        });
+        beanInjector.get(ResourceLoader.class).loadFromResources();
     }
 
     @Override
-    public void registerByteBufHandlers(ByteBufHandlerService byteBufHandlerService) {
-        byteBufHandlerService.registerHandlers(
-                new AbilityReader(),
-                new BeeReader(),
-                new FireflyReader(),
-                new TokenReader(),
-                new PassiveAbilityReader(),
-                new InventoryItemReader(),
-                new BadgeReader(),
-                new QuestReader(),
-                new DonateGroupReader(),
-                new LargeShopReader(),
-                new SmallShopReader(),
-                new BlenderItemReader(),
-                new AmuletConfirmationScreenReader(),
-                new RespawnTextReader()
-        );
-    }
+    protected void registerBeans(BeanInjector beanInjector) {
+        beanInjector.register(new ResourceLoader());
+        beanInjector.register(new TextureManager());
+        beanInjector.register(new SoundManager());
 
-    @Override
-    protected void registerManagers(ManagerInjector managerInjector) {
-        managerInjector.register(new ResourceLoader());
-        managerInjector.register(new TextureManager());
-        managerInjector.register(new SoundManager());
+        beanInjector.register(new PlayerNameTagManager());
+        beanInjector.register(new ConfigurationManager());
+        beanInjector.register(new CancellableRenderManager());
+        beanInjector.register(new NameTagManager());
+        beanInjector.register(new WorldManager());
+        beanInjector.register(new BadgeManager());
+        beanInjector.register(new QuestManager());
+        beanInjector.register(new DonateScreenManager());
+        beanInjector.register(new GlossaryBeeManager());
+        beanInjector.register(new ItemManager());
+        beanInjector.register(new AmuletManager());
+        beanInjector.register(new EffectsManager());
+        beanInjector.register(new PassiveAbilitiesManager());
+        beanInjector.register(new MouseManager());
+        beanInjector.register(new FieldBoostManager());
+        beanInjector.register(new TopBarManager());
+        beanInjector.register(new NotificationManager());
+        beanInjector.register(new WorldScreenManager());
+        beanInjector.register(new HealthBarManager());
+        beanInjector.register(new StatsManager());
+        beanInjector.register(new TokenManager());
+        beanInjector.register(new BindManager());
+        beanInjector.register(new BeamStormManager());
+        beanInjector.register(new FireflyManager());
+        beanInjector.register(new HiveSlotManager());
+        beanInjector.register(new AmuletConfirmationScreenManager());
+        beanInjector.register(new BlenderScreenManager());
+        beanInjector.register(new InventoryScreenManager());
+        beanInjector.register(new HiveSlotScreenManager());
+        beanInjector.register(new GumdropManager());
+        beanInjector.register(new CursorMessageManager());
 
-        managerInjector.register(new PlayerNameTagManager());
-        managerInjector.register(new ConfigurationManager());
-        managerInjector.register(new CancellableRenderManager());
-        managerInjector.register(new NameTagManager());
-        managerInjector.register(new WorldManager());
-        managerInjector.register(new BadgeManager());
-        managerInjector.register(new QuestManager());
-        managerInjector.register(new DonateScreenManager());
-        managerInjector.register(new GlossaryBeeManager());
-        managerInjector.register(new ItemManager());
-        managerInjector.register(new AmuletManager());
-        managerInjector.register(new EffectsManager());
-        managerInjector.register(new PassiveAbilitiesManager());
-        managerInjector.register(new MouseManager());
-        managerInjector.register(new FieldBoostManager());
-        managerInjector.register(new TopBarManager());
-        managerInjector.register(new NotificationManager());
-        managerInjector.register(new WorldScreenManager());
-        managerInjector.register(new HealthBarManager());
-        managerInjector.register(new StatsManager());
-        managerInjector.register(new TokenManager());
-        managerInjector.register(new BindManager());
-        managerInjector.register(new BeamStormManager());
-        managerInjector.register(new FireflyManager());
-        managerInjector.register(new HiveSlotManager());
-        managerInjector.register(new AmuletConfirmationScreenManager());
-        managerInjector.register(new BlenderScreenManager());
-        managerInjector.register(new InventoryScreenManager());
-        managerInjector.register(new HiveSlotScreenManager());
-        managerInjector.register(new GumdropManager());
-        managerInjector.register(new CursorMessageManager());
-
-        managerInjector.register(new HideManager(managerInjector.get(ConfigurationManager.class)));
-        managerInjector.register(new EntityManager(managerInjector.get(WorldManager.class)));
-        managerInjector.register(new BeeManager(managerInjector.get(HiveSlotManager.class)));
-        managerInjector.register(new ServerSideEntityManager(managerInjector.get(EntityManager.class)));
-        managerInjector.register(new EnemyMobManager(managerInjector.get(BeeManager.class)));
-        managerInjector.register(new AreaMobManager(managerInjector.get(BeeManager.class)));
-        managerInjector.register(new EventMobManager(managerInjector.get(EntityManager.class), managerInjector.get(BeeManager.class)));
-        managerInjector.register(new BottomRightManager(managerInjector.get(BindManager.class)));
-        managerInjector.register(new HotBarManager(managerInjector.get(BindManager.class)));
-        managerInjector.register(new SprinklerManager(managerInjector.get(WorldManager.class)));
-        managerInjector.register(new AbilityManager(managerInjector.get(BeeManager.class)));
-        managerInjector.register(new ImpaleManager(managerInjector.get(BeeManager.class)));
-        managerInjector.register(new TokenLinkManager(managerInjector.get(EntityManager.class)));
-        managerInjector.register(new RogueViciousBeeManager(managerInjector.get(WorldManager.class)));
-        managerInjector.register(new AntChallengeManager(managerInjector.get(BeeManager.class)));
-        managerInjector.register(new ShopService(managerInjector.get(TopBarManager.class)));
-        managerInjector.register(new LargeShopScreenManager(managerInjector.get(ShopService.class)));
-        managerInjector.register(new SmallShopScreenManager(managerInjector.get(TopBarManager.class), managerInjector.get(ShopService.class)));
+        beanInjector.register(new HideManager(beanInjector.get(ConfigurationManager.class)));
+        beanInjector.register(new EntityManager(beanInjector.get(WorldManager.class)));
+        beanInjector.register(new BeeManager(beanInjector.get(HiveSlotManager.class)));
+        beanInjector.register(new ServerSideEntityManager(beanInjector.get(EntityManager.class)));
+        beanInjector.register(new EnemyMobManager(beanInjector.get(BeeManager.class)));
+        beanInjector.register(new AreaMobManager(beanInjector.get(BeeManager.class)));
+        beanInjector.register(new EventMobManager(beanInjector.get(EntityManager.class), beanInjector.get(BeeManager.class)));
+        beanInjector.register(new BottomRightManager(beanInjector.get(BindManager.class)));
+        beanInjector.register(new HotBarManager(beanInjector.get(BindManager.class)));
+        beanInjector.register(new SprinklerManager(beanInjector.get(WorldManager.class)));
+        beanInjector.register(new AbilityManager(beanInjector.get(BeeManager.class)));
+        beanInjector.register(new ImpaleManager(beanInjector.get(BeeManager.class)));
+        beanInjector.register(new TokenLinkManager(beanInjector.get(EntityManager.class)));
+        beanInjector.register(new RogueViciousBeeManager(beanInjector.get(WorldManager.class)));
+        beanInjector.register(new AntChallengeManager(beanInjector.get(BeeManager.class)));
+        beanInjector.register(new ShopService(beanInjector.get(TopBarManager.class)));
+        beanInjector.register(new LargeShopScreenManager(beanInjector.get(ShopService.class)));
+        beanInjector.register(new SmallShopScreenManager(beanInjector.get(TopBarManager.class), beanInjector.get(ShopService.class)));
     }
 
     private void registerBinds() {
-        managerInjector.get(BindManager.class)
-                .register(managerInjector.getAll(Bind.class));
-        managerInjector.get(HotBarManager.class)
-                .register(managerInjector.getAll(HotBarBind.class));
-        managerInjector.get(BottomRightManager.class)
-                .register(managerInjector.getAll(BottomRightBind.class));
+        beanInjector.get(BindManager.class)
+                .register(beanInjector.getAll(Bind.class));
+        beanInjector.get(HotBarManager.class)
+                .register(beanInjector.getAll(HotBarBind.class));
+        beanInjector.get(BottomRightManager.class)
+                .register(beanInjector.getAll(BottomRightBind.class));
     }
 
     private void lateInit() {
-        managerInjector.get(ByteBufHandlerService.class).registerHandlers(
-                new BeeSlotScreenReader(managerInjector.get(HiveSlotScreenManager.class)),
+        beanInjector.get(ByteBufHandlerService.class).registerHandlers(
+                new BeeSlotScreenReader(beanInjector.get(HiveSlotScreenManager.class)),
 
-                new AreaMobReader(managerInjector.get(WorldManager.class)),
-                new EventMobReader(managerInjector.get(WorldManager.class)),
-                new AntReader(managerInjector.get(WorldManager.class)),
-                new LawnmowerReader(managerInjector.get(WorldManager.class))
+                new AreaMobReader(beanInjector.get(WorldManager.class)),
+                new EventMobReader(beanInjector.get(WorldManager.class)),
+                new AntReader(beanInjector.get(WorldManager.class)),
+                new LawnmowerReader(beanInjector.get(WorldManager.class))
         );
     }
 

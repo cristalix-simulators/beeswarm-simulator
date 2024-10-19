@@ -1,14 +1,17 @@
 package dev.matswuuu.beeswarm.mod.screen.shop.small;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.mod.bytebuf.handlers.entity.token.TokenReader;
+import dev.matswuuu.beeswarm.mod.bytebuf.handlers.screen.shop.SmallShopReader;
 import dev.matswuuu.beeswarm.mod.event.screen.shop.OpenItemEvent;
 import dev.matswuuu.beeswarm.mod.hud.top.TopBarManager;
 import dev.matswuuu.beeswarm.mod.item.ItemManager;
 import dev.matswuuu.beeswarm.mod.screen.shop.ShopService;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.ByteBufHandlerService;
 import dev.matswuuu.sprukkit.mod.module.Manager;
-import dev.matswuuu.sprukkit.mod.module.ManagerInjector;
+import dev.matswuuu.sprukkit.mod.module.BeanInjector;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -20,7 +23,7 @@ import ru.cristalix.enginex.element.Switcher;
 @RequiredArgsConstructor
 public class SmallShopScreenManager implements Manager {
 
-    ItemManager itemManager = ManagerInjector.getInstance().get(ItemManager.class);
+    ItemManager itemManager = BeanInjector.getInstance().get(ItemManager.class);
     TopBarManager topBarManager;
     ShopService shopService;
 
@@ -43,6 +46,11 @@ public class SmallShopScreenManager implements Manager {
                 ModTransferChannel.SMALL_SHOP_LOAD,
                 SmallShop.class, this::load
         );
+    }
+
+    @Override
+    public void registerByteBufHandlers(ByteBufHandlerService byteBufHandlerService) {
+        byteBufHandlerService.registerHandlers(new SmallShopReader());
     }
 
     private void preOpen(String shopName) {

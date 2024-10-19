@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.hive;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.ModTransferChannel;
-import dev.matswuuu.beeswarm.utils.MessageUtil;
+import dev.matswuuu.beeswarm.message.MessageUtil;
 import dev.matswuuu.beeswarm.utils.UserUtil;
 import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;

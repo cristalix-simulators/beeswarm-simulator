@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.mod.bytebuf.handlers.screen.glossary.bee;
 
-import com.mojang.authlib.GameProfile;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.mod.screen.glossary.bee.GlossaryBeeAbilityPanel;
@@ -11,14 +10,6 @@ import dev.matswuuu.beeswarm.mod.utils.SkullUtil;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.context.ByteBufReadContext;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.handler.ByteBufReader;
-import dev.matswuuu.sprukkit.mod.module.ManagerInjector;
-import dev.matswuuu.sprukkit.mod.resource.texture.TextureManager;
-import dev.matswuuu.sprukkit.mod.util.CollectionUtils;
-import dev.xdark.clientapi.item.Item;
-import dev.xdark.clientapi.item.ItemStack;
-import dev.xdark.clientapi.item.Items;
-import dev.xdark.clientapi.nbt.*;
-import dev.xdark.clientapi.resource.ResourceLocation;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
@@ -28,8 +19,6 @@ import ru.cristalix.enginex.element.Image;
 import ru.cristalix.enginex.element.ItemRender;
 import ru.cristalix.enginex.element.Text;
 import ru.cristalix.enginex.json.JsonContext;
-
-import java.util.UUID;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class BeeElementReader implements ByteBufReader<GlossaryBeeElement> {

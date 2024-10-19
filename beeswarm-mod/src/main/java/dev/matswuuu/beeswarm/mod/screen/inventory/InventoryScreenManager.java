@@ -10,7 +10,7 @@ import dev.matswuuu.beeswarm.mod.item.InventoryItem;
 import dev.matswuuu.beeswarm.mod.item.ItemManager;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
-import dev.matswuuu.sprukkit.mod.module.ManagerInjector;
+import dev.matswuuu.sprukkit.mod.module.BeanInjector;
 import dev.xdark.clientapi.event.gui.ScreenDisplay;
 import dev.xdark.clientapi.gui.ingame.InventorySurvivalScreen;
 import lombok.AccessLevel;
@@ -29,7 +29,7 @@ public class InventoryScreenManager implements Manager, HotBarBind {
             new HotBarBindElement(0, Keyboard.KEY_E, "beeswarm.bind.inventory-screen", "inventory");
 
     InventoryScreen inventoryScreen = new InventoryScreen(getKey());
-    ItemManager itemManager = ManagerInjector.getInstance().get(ItemManager.class);
+    ItemManager itemManager = BeanInjector.getInstance().get(ItemManager.class);
 
     @Override
     public void registerEvents(EventManager eventManager) {

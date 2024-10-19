@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.mod.screen.shop.large;
 
-import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
 import lombok.*;
 import lombok.experimental.FieldDefaults;

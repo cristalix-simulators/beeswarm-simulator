@@ -23,7 +23,7 @@ public abstract class OverlayBindElement extends CarvedRectangle {
 
         this.keyBinding = KeyBinding.Builder.builder()
                 .keyCode(key)
-                .category("beeswarm.bind.category")
+                .category("Настройки BeeSwarm")
                 .description(description)
                 .build();
         this.keyText = new Text().setRenderLayer(Long.MAX_VALUE);

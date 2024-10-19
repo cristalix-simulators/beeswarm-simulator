@@ -1,39 +1,39 @@
 beeswarm:
   donate:
     screen:
-      name: "Donation store"
-    confirmation: "Are you sure you want to purchase \"§a%a §rx§a%s§r\"?"
+      name: "Донат-магазин"
+    confirmation: "Вы уверены, что хотите купить \"§a%a §rx§a%s§r\"?"
     subscription:
       honey_speed:
-        localized-name: "Double Conversion"
+        localized-name: "Двойная конвертация"
       double_pollen:
-        localized-name: "Double Pollen"
+        localized-name: "Двойная пыльца"
   invoice:
-    purchased: "Purchased"
+    purchased: "Куплено"
     group:
-      booster: "Boosters"
-      item: "Items"
-      honey: "Honey"
-      subscription: "Subscriptions"
-      bee: "Bees"
+      booster: "Бустеры"
+      item: "Предметы"
+      honey: "Мeд"
+      subscription: "Подписки"
+      bee: "Пчелы"
     booster:
-      whiteglobalboost: "Global white pollen boost for 1 hour"
-      redglobalboost: "Global red pollen boost for 1 hour"
-      blueglobalboost: "Global blue pollen boost for 1 hour"
-      whitelocalboost: "Local white pollen boost for 1 hour"
-      redlocalboost: "Local red pollen boost for 1 hour"
-      bluelocalboost: "Local blue pollen boost for 1 hour"
+      whiteglobalboost: "Глобальный буст белой пыльцы на 1 час"
+      redglobalboost: "Глобальный буст красной пыльцы на 1 час"
+      blueglobalboost: "Глобальный буст синей пыльцы на 1 час"
+      whitelocalboost: "Локальный буст белой пыльцы на 1 час"
+      redlocalboost: "Локальный буст красной пыльцы на 1 час"
+      bluelocalboost: "Локальный буст синей пыльцы на 1 час"
     bear:
-      localized-name: "Bear bee egg"
-      tooltip: "An egg of a hard-working bee that can transform you into a random bear. See the glossary for more about its characteristics and abilities."
+      localized-name: "Яйцо медвежьей пчелы"
+      tooltip: "Яйцо трудолюбивая пчелы, которая способная превратить Вас в случайного медведя. Подробнее о характеристиках и способностях в глоссарии."
     honeyspeed:
-      localizedName: "Double conversion"
-      description: "Doubles the conversion speed"
+      localizedName: "Двойная конвертация"
+      description: "Ускоряет конвертацию в 2 раза"
     doublepollen:
-      localizedName: "Double pollen"
-      description: "Doubles all collected pollen"
+      localizedName: "Двойная пыльца"
+      description: "Удваивает всю собираемую пыльцу"
     honey:
-      localized-name: "Honey"
-      description: "Game currency %s"
+      localized-name: "Мёд"
+      description: "Игровая валюта %s"
     tooltip:
-      active-until-end: "§cActive until the end of the season"
+      active-until-end: "§cДействует до конца сезона"

@@ -113,7 +113,7 @@ public class EffectTooltip extends AbstractTooltip {
     public EffectTooltip setCharacteristics(List<String> characteristics) {
         val characteristicsLayout = getElementById("characteristics-layout");
         characteristicsLayout.clearChilds();
-        for (var s : characteristics) {
+        for (val s : characteristics) {
             val text = new Text(s).setScale(1.16);
             characteristicsLayout.addChild(text);
         }

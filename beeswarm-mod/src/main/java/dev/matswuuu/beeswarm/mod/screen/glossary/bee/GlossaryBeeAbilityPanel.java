@@ -9,7 +9,6 @@ import lombok.val;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.renderer.TooltipData;
 import ru.cristalix.enginex.util.Relative;
-import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 
 @FieldDefaults(level = AccessLevel.PRIVATE)

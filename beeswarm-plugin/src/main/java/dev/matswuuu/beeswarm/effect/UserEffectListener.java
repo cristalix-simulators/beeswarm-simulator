@@ -95,6 +95,8 @@ public class UserEffectListener {
         var user = event.getGamePlayer();
         var container = event.getEffect();
 
+        user.getEffects().remove(container);
+
         var texture = container.getTexture();
         var similarContainers = getSimilarContainers(user, texture);
 
@@ -107,7 +109,6 @@ public class UserEffectListener {
                         ItemUtil.getCharacteristics(getBuffs(similarContainers), true)
                 )
         );
-        user.getEffects().remove(container);
     }
 
     @GenericEventHandler

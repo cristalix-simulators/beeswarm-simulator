@@ -1,8 +1,11 @@
 package dev.matswuuu.beeswarm.mod.hud.passiveabilities;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.mod.bytebuf.handlers.entity.token.TokenReader;
+import dev.matswuuu.beeswarm.mod.bytebuf.handlers.hud.PassiveAbilityReader;
 import dev.matswuuu.beeswarm.mod.utils.ElementUtil;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.ByteBufHandlerService;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
@@ -34,6 +37,11 @@ public class PassiveAbilitiesManager implements Manager {
                 ModTransferChannel.PASSIVE_ABILITY_REMOVE,
                 String.class, this::remove
         );
+    }
+
+    @Override
+    public void registerByteBufHandlers(ByteBufHandlerService byteBufHandlerService) {
+        byteBufHandlerService.registerHandlers(new PassiveAbilityReader());
     }
 
     @Override

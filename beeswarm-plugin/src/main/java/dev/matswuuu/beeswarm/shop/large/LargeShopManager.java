@@ -31,7 +31,6 @@ import org.bukkit.event.Listener;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import ru.cristalix.core.GlobalSerializers;
-import ru.cristalix.core.display.messages.Mod;
 import ru.cristalix.wada.Wada;
 
 import java.util.*;

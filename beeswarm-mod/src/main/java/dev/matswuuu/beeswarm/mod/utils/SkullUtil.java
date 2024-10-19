@@ -6,15 +6,10 @@ import dev.xdark.clientapi.item.ItemStack;
 import dev.xdark.clientapi.nbt.NBTTagCompound;
 import dev.xdark.clientapi.nbt.NBTTagList;
 import dev.xdark.clientapi.nbt.NBTTagString;
-import lombok.SneakyThrows;
 import lombok.experimental.UtilityClass;
 import lombok.val;
 import org.apache.commons.codec.digest.DigestUtils;
 
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
-import java.util.Formatter;
 import java.util.UUID;
 
 @UtilityClass

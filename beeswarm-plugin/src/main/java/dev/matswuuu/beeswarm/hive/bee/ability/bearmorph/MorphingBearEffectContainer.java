@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.hive.bee.ability.bearmorph;
 
-import dev.matswuuu.beeswarm.effect.container.EffectContainer;
 import dev.matswuuu.beeswarm.effect.container.StackableEffectContainer;
 import lombok.AccessLevel;
 import lombok.Getter;

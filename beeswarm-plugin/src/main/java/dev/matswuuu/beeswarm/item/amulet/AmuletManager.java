@@ -2,7 +2,6 @@ package dev.matswuuu.beeswarm.item.amulet;
 
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
-import com.google.common.cache.LoadingCache;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import dev.matswuuu.beeswarm.I18N;
@@ -22,12 +21,10 @@ import dev.matswuuu.sprukkit.library.util.I18n;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
-import ru.cristalix.core.permissions.IPermissionService;
 
 import java.util.*;
 import java.util.concurrent.TimeUnit;

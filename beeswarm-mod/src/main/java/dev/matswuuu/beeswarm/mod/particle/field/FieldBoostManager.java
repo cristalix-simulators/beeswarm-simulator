@@ -7,7 +7,7 @@ import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.module.Manager;
-import dev.matswuuu.sprukkit.mod.module.ManagerInjector;
+import dev.matswuuu.sprukkit.mod.module.BeanInjector;
 import gg.cristalix.particle.system.Curve;
 import gg.cristalix.particle.system.ParticleData;
 import gg.cristalix.particle.system.ParticleSystem;
@@ -28,7 +28,7 @@ import java.util.Map;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class FieldBoostManager implements Manager {
 
-    WorldManager worldManager = ManagerInjector.getInstance().get(WorldManager.class);
+    WorldManager worldManager = BeanInjector.getInstance().get(WorldManager.class);
 
     Map<String, Map<String, FieldParticle>> active = new HashMap<>();
     ParticleData particle = ParticleData.builder()

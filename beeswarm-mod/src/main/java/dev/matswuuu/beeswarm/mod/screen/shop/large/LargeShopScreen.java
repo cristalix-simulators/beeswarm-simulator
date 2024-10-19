@@ -76,7 +76,7 @@ public class LargeShopScreen extends GuiScreen {
         }
 
         mainLayout.registerEvent(PreTransformEvent.class, event -> {
-            var layoutOffsetX = mainLayout.getOffset().getX();
+            val layoutOffsetX = mainLayout.getOffset().getX();
             for (val child : mainLayout.getChilds()) {
                 if (Animation.hasAnimation(child, "play") ||
                         (selected && child == currentElement)) continue;
@@ -161,7 +161,7 @@ public class LargeShopScreen extends GuiScreen {
         getElementById("background-image").addChild(item);
         Animation.play(item, "appear-hide", 0.2, (__, progress) -> item.setScale(progress));
 
-        var back = item.getElementById("back-button", Text.class);
+        val back = item.getElementById("back-button", Text.class);
         back.registerEvent(MouseLeftReleaseEvent.class, __ -> setSelected(false));
 
         Animation.play(currentElement, "play", 0.2, (__, progress) -> {

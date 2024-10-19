@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.mod.screen.glossary.bee;
 
 import lombok.AccessLevel;
-import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import ru.cristalix.enginex.element.Mask;

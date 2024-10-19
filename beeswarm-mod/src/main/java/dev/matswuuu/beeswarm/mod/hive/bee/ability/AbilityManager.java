@@ -1,11 +1,13 @@
 package dev.matswuuu.beeswarm.mod.hive.bee.ability;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.mod.bytebuf.handlers.entity.token.AbilityReader;
 import dev.matswuuu.beeswarm.mod.event.entity.EntityDieEvent;
 import dev.matswuuu.beeswarm.mod.hive.bee.Bee;
 import dev.matswuuu.beeswarm.mod.hive.bee.BeeManager;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.ByteBufHandlerService;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -41,6 +43,11 @@ public final class AbilityManager implements Manager {
                 ModTransferChannel.HIVE_BEE_TOKEN_SPAWN,
                 Ability.class, this::createToken
         );
+    }
+
+    @Override
+    public void registerByteBufHandlers(ByteBufHandlerService byteBufHandlerService) {
+        byteBufHandlerService.registerHandlers(new AbilityReader());
     }
 
     private void createToken(Ability ability) {

@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.field;
 
 import dev.matswuuu.beeswarm.field.sprout.Sprout;
-import dev.matswuuu.beeswarm.leaderboard.data.Leaderboard;
 import dev.matswuuu.beeswarm.utils.RandomUtil;
 import dev.matswuuu.beeswarm.utils.probability.ProbabilityMap;
 import dev.matswuuu.sprukkit.library.util.boundingbox.CylinderBB;

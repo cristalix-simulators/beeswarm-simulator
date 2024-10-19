@@ -1,6 +1,8 @@
 package dev.matswuuu.beeswarm.mod.item;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.mod.bytebuf.handlers.entity.token.TokenReader;
+import dev.matswuuu.beeswarm.mod.bytebuf.handlers.inventory.InventoryItemReader;
 import dev.matswuuu.beeswarm.mod.event.item.AddItemEvent;
 import dev.matswuuu.beeswarm.mod.event.item.RemoveItemEvent;
 import dev.matswuuu.beeswarm.mod.event.item.UpdateItemEvent;
@@ -40,6 +42,11 @@ public class ItemManager implements Manager {
                 ModTransferChannel.ITEM_UPDATE,
                 this::updateItem
         );
+    }
+
+    @Override
+    public void registerByteBufHandlers(ByteBufHandlerService byteBufHandlerService) {
+        byteBufHandlerService.registerHandlers(new InventoryItemReader());
     }
 
     private void addItem(InventoryItem item) {

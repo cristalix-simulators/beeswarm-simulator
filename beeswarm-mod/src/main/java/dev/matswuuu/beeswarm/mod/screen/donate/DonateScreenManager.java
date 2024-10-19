@@ -1,6 +1,8 @@
 package dev.matswuuu.beeswarm.mod.screen.donate;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.mod.bytebuf.handlers.entity.token.TokenReader;
+import dev.matswuuu.beeswarm.mod.bytebuf.handlers.screen.DonateGroupReader;
 import dev.matswuuu.beeswarm.mod.hud.bind.OverlayBindElement;
 import dev.matswuuu.beeswarm.mod.hud.bind.bottomright.BottomRightBind;
 import dev.matswuuu.beeswarm.mod.hud.bind.bottomright.BottomRightBindElement;
@@ -8,6 +10,7 @@ import dev.matswuuu.beeswarm.mod.screen.donate.element.AbstractDonateElement;
 import dev.matswuuu.beeswarm.mod.utils.CommandUtils;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
+import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.ByteBufHandlerService;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -39,6 +42,11 @@ public class DonateScreenManager implements Manager, BottomRightBind {
                 ModTransferChannel.DONATE_SCREEN_OPEN,
                 this::open
         );
+    }
+
+    @Override
+    public void registerByteBufHandlers(ByteBufHandlerService byteBufHandlerService) {
+        byteBufHandlerService.registerHandlers(new DonateGroupReader());
     }
 
     private void load(Collection<DonateGroup> groups) {

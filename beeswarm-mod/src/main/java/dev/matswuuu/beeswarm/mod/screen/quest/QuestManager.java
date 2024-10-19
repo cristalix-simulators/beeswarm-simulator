@@ -1,11 +1,14 @@
 package dev.matswuuu.beeswarm.mod.screen.quest;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.mod.bytebuf.handlers.entity.token.TokenReader;
+import dev.matswuuu.beeswarm.mod.bytebuf.handlers.screen.QuestReader;
 import dev.matswuuu.beeswarm.mod.hud.bind.OverlayBindElement;
 import dev.matswuuu.beeswarm.mod.hud.bind.hotbar.HotBarBind;
 import dev.matswuuu.beeswarm.mod.hud.bind.hotbar.HotBarBindElement;
 import dev.matswuuu.beeswarm.mod.utils.CommandUtils;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.ByteBufHandlerService;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -27,6 +30,11 @@ public class QuestManager implements Manager, HotBarBind {
                 ModTransferChannel.QUEST_SCREEN_OPEN,
                 Quest.class, this::openScreen
         );
+    }
+
+    @Override
+    public void registerByteBufHandlers(ByteBufHandlerService byteBufHandlerService) {
+        byteBufHandlerService.registerHandlers(new QuestReader());
     }
 
     private void openScreen(Collection<Quest> quests) {

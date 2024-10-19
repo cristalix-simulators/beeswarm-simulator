@@ -39,7 +39,8 @@ public class BeeService {
             userBees.add(bee);
         } else {
             var oldBee = userBees.get(index);
-            if (oldBee != null && oldBee.getBeeType().getRarity() == Bee.Rarity.EVENT) {
+            if (oldBee != null &&
+                    oldBee.getBeeType().getRarity() == Bee.Rarity.EVENT) {
                 var eggName = I18NPattern.CERTAIN_EGG_NAME_PATTERN.formatted(oldBee.getBeeType().getName());
                 userRepository.changeItemAmount(user, eggName, 1);
             }
@@ -61,9 +62,10 @@ public class BeeService {
     }
 
     public void createEntity(User user, Bee bee) {
+        var index = user.getBees().indexOf(bee);
         var texture = Utils.getProfileSkull("bee/" + bee.getBeeType().getName() + "_bee");
         ModTransferManager.get().send(
-                ModTransferChannel.HIVE_BEE_CREATE, user, user.getBees().indexOf(bee), texture);
+                ModTransferChannel.HIVE_BEE_CREATE, user, index, texture);
     }
 
     public Bee getBee(User user, String name) {

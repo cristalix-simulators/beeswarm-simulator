@@ -1,6 +1,8 @@
 package dev.matswuuu.beeswarm.mod.hive.bee;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.mod.bytebuf.handlers.entity.BeeReader;
+import dev.matswuuu.beeswarm.mod.bytebuf.handlers.entity.token.AbilityReader;
 import dev.matswuuu.beeswarm.mod.entity.mob.enemy.EnemyMob;
 import dev.matswuuu.beeswarm.mod.event.entity.EntityChangeWorldEvent;
 import dev.matswuuu.beeswarm.mod.event.entity.EntityDieEvent;
@@ -10,6 +12,7 @@ import dev.matswuuu.beeswarm.mod.hive.bee.ability.Ability;
 import dev.matswuuu.beeswarm.mod.hive.slot.HiveSlotManager;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.ByteBufHandlerService;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import dev.matswuuu.sprukkit.mod.util.EntityUtil;
 import lombok.*;
@@ -84,6 +87,11 @@ public class BeeManager implements Manager {
                 ModTransferChannel.HIVE_CONVERT,
                 boolean.class, this::setConverting
         );
+    }
+
+    @Override
+    public void registerByteBufHandlers(ByteBufHandlerService byteBufHandlerService) {
+        byteBufHandlerService.registerHandlers(new BeeReader());
     }
 
     @Override

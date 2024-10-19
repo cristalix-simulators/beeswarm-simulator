@@ -1,10 +1,6 @@
 package dev.matswuuu.beeswarm.user;
 
-import com.google.common.base.Ticker;
-import com.google.common.cache.Cache;
-import com.google.common.cache.CacheBuilder;
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.effect.container.FieldEffectContainer;
 import dev.matswuuu.beeswarm.event.user.RewardUserEvent;
 import dev.matswuuu.beeswarm.event.user.pollen.UserCollectPollenEvent;
@@ -17,18 +13,13 @@ import dev.matswuuu.beeswarm.leaderboard.data.LeaderboardKey;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.beeswarm.utils.MessageUtil;
-import dev.matswuuu.beeswarm.utils.Utils;
+import dev.matswuuu.beeswarm.message.MessageUtil;
 import dev.matswuuu.beeswarm.world.BeeSwarmWorldService;
-import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
-import org.bukkit.Bukkit;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.scheduling.annotation.Async;
-import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
@@ -39,10 +30,6 @@ import java.util.concurrent.TimeUnit;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class PollenManager {
-
-    Cache<UUID, CursorCacheData> cursorCache = CacheBuilder.newBuilder()
-            .expireAfterWrite(3, TimeUnit.SECONDS)
-            .build();
 
     BeeSwarmWorldService beeSwarmWorldService;
     UserRepository userRepository;
@@ -60,9 +47,9 @@ public class PollenManager {
         return base;
     }
 
-    public void collectPollen(User user, FlowerBlock flowerBlock, double collected) {
+    public double[] collectPollen(User user, FlowerBlock flowerBlock, double collected) {
         var field = fieldService.getField(flowerBlock);
-        if (field == null) return;
+        if (field == null) return new double[]{0, 0};
 
         var hasSubscription = user.getSubscriptions().containsKey("double_pollen");
         if (hasSubscription) collected *= 2;
@@ -109,7 +96,7 @@ public class PollenManager {
             log.warn("{}({}) collected pollen from unreachable field",
                     player.getName(), user.getId());
             beeSwarmWorldService.teleportToSpawn(user, "start");
-            return;
+            return new double[]{0, 0};
         }
 
         var fieldBoost = 1 + user.getEffects().entrySet(FieldEffectContainer.class).stream()
@@ -124,7 +111,7 @@ public class PollenManager {
         if (flowerBlock.getFieldColor() != Field.FieldColor.INFINITIVE && userPollen + pollen > userCapacity) {
             user.setPollen(Math.max(userPollen, userCapacity));
             MessageUtil.sendMessage(user, "beeswarm.field.backpackisfull");
-            return;
+            return new double[]{0, 0};
         }
 
         var fieldName = field.getName();
@@ -135,7 +122,7 @@ public class PollenManager {
 
         var event = new UserCollectPollenEvent(user, flowerBlock, field, pollen);
         event.callEvent();
-        if (event.isCancelled()) return;
+        if (event.isCancelled()) return new double[]{0, 0};
 
         var userLeaderboardData = user.getLeaderboardData();
         userLeaderboardData.merge(leaderboardPollenColorKey, (long) pollen, Long::sum);
@@ -161,13 +148,6 @@ public class PollenManager {
 
         honey *= stats.get(Stats.HONEY_PER_POLLEN);
 
-        var uuid = user.getId();
-        var data = cursorCache.getIfPresent(uuid);
-        if (data == null) data = new CursorCacheData();
-        data.pollen += pollen;
-        data.honey += honey;
-        cursorCache.put(uuid, data);
-
         if (honey > 0) new UserCompleteTaskEvent(user, QuestRequirement.MAKE_HONEY, honey).callEvent();
 
         log.debug("{} collected pollen {}, honey {}", user.getId(), pollen, honey);
@@ -178,6 +158,7 @@ public class PollenManager {
         userRepository.changeHoneyAmount(user, honey);
         userRepository.changePollenAmount(user, pollen);
         userLeaderboardData.merge(LeaderboardKey.TOTAL_HONEY, (long) honey, Long::sum);
+        return new double[]{pollen, honey};
     }
 
     private void giveRandomItem(User user, Field field) {
@@ -194,31 +175,6 @@ public class PollenManager {
                     .setItems(Map.of(itemName, 1L))
                     .callEvent();
         }
-    }
-
-    @Async
-    @Scheduled(fixedRate = 1, timeUnit = TimeUnit.SECONDS)
-    public void send() {
-        for (var e : cursorCache.asMap().entrySet()) {
-            var player = Bukkit.getPlayer(e.getKey());
-            if (player == null) continue;
-
-            var data = e.getValue();
-            var messages = new HashSet<>();
-            if (data.pollen > 0) messages.add("\uE3C7 §b" + Utils.formatNumber(data.pollen));
-            if (data.honey > 0) messages.add("\uE32B §b" + Utils.formatNumber(data.honey));
-            ModTransferManager.get().send(ModTransferChannel.SEND_CURSOR_MESSAGE, player, messages);
-        }
-
-        cursorCache.invalidateAll();
-    }
-
-    @FieldDefaults(level = AccessLevel.PRIVATE)
-    private static class CursorCacheData {
-
-        double pollen;
-        double honey;
-
     }
 
 }

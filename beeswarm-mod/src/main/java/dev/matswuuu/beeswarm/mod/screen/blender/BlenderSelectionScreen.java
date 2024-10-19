@@ -8,7 +8,7 @@ import dev.matswuuu.beeswarm.mod.item.ItemManager;
 import dev.matswuuu.beeswarm.mod.utils.ElementUtil;
 import dev.matswuuu.beeswarm.mod.utils.Utils;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
-import dev.matswuuu.sprukkit.mod.module.ManagerInjector;
+import dev.matswuuu.sprukkit.mod.module.BeanInjector;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
@@ -23,7 +23,7 @@ import ru.cristalix.i18n.I18n;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class BlenderSelectionScreen extends GuiScreen {
 
-    ItemManager itemManager = ManagerInjector.getInstance().get(ItemManager.class);
+    ItemManager itemManager = BeanInjector.getInstance().get(ItemManager.class);
     AmountModal amountModal = new AmountModal();
 
     @NonFinal

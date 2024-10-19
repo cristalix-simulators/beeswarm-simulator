@@ -3,7 +3,6 @@ package dev.matswuuu.beeswarm.item;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.gson.JsonObject;
 import dev.matswuuu.beeswarm.item.base.NullItem;
-import dev.matswuuu.beeswarm.item.base.other.OtherItem;
 import dev.matswuuu.beeswarm.user.data.User;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;

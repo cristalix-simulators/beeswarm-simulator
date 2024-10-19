@@ -35,6 +35,7 @@ tasks {
 
     compileJava {
         options.encoding = "UTF-8"
+        options.compilerArgs.add("-Xlint:-options")
     }
 
     build {
@@ -42,6 +43,8 @@ tasks {
     }
 
     jar {
+        dependsOn(":beeswarm-constants:jar")
+
         from(configurations.getByName("runtimeClasspath").map {
             if (it.isDirectory) it else zipTree(it)
         })

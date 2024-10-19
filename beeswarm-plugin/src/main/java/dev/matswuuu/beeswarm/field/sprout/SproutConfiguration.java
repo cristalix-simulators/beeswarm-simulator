@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.field.sprout;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import dev.matswuuu.beeswarm.utils.probability.ProbabilityMap;
-import dev.matswuuu.sprukkit.bootstarter.initializer.PropertiesReader;
+import dev.matswuuu.sprukkit.commons.PropertiesReader;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import org.springframework.beans.factory.annotation.Autowired;

@@ -4,7 +4,7 @@ import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.mod.element.shop.ItemElement;
 import dev.matswuuu.beeswarm.mod.item.ItemManager;
 import dev.matswuuu.beeswarm.mod.utils.ElementUtil;
-import dev.matswuuu.sprukkit.mod.module.ManagerInjector;
+import dev.matswuuu.sprukkit.mod.module.BeanInjector;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
@@ -26,7 +26,7 @@ import java.util.List;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class BlenderChoiceScreen extends GuiScreen {
 
-    ItemManager itemManager = ManagerInjector.getInstance().get(ItemManager.class);
+    ItemManager itemManager = BeanInjector.getInstance().get(ItemManager.class);
 
     CarvedRectangle backgroundElement;
     List<BlenderItem> blenderItems;

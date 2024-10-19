@@ -4,9 +4,7 @@ import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.hive.bee.Bee;
 import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.beeswarm.utils.BlockUtil;
 import dev.matswuuu.beeswarm.utils.RandomUtil;
-import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
 import dev.matswuuu.sprukkit.library.scheduler.Scheduler;
 import dev.matswuuu.sprukkit.library.util.BlockUtils;
@@ -14,15 +12,8 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.apache.commons.lang3.RandomUtils;
-import org.bukkit.event.player.PlayerJoinEvent;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
-import ru.cristalix.core.permissions.CustomProfile;
-import ru.cristalix.core.permissions.IPermissionService;
-import ru.cristalix.core.permissions.StaffGroups;
-import ru.cristalix.core.tab.ITabService;
-
-import java.util.Random;
 
 @Scheduler(period = 20)
 @Component

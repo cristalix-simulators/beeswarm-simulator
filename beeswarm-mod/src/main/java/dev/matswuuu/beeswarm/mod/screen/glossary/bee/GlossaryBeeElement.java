@@ -1,15 +1,11 @@
 package dev.matswuuu.beeswarm.mod.screen.glossary.bee;
 
 import dev.matswuuu.beeswarm.mod.utils.Palette2;
-import lombok.AccessLevel;
-import lombok.experimental.FieldDefaults;
 import lombok.val;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.util.Relative;
-import ru.cristalix.enginex.util.color.Color;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
-import sun.security.krb5.internal.PAData;
 
 public class GlossaryBeeElement extends Mask {
 

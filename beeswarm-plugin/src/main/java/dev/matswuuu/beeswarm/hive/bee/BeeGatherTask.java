@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.hive.bee;
 
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.field.FlowerBlock;
+import dev.matswuuu.beeswarm.message.CursorMessageManager;
 import dev.matswuuu.beeswarm.user.PollenManager;
 import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.user.data.User;
@@ -13,8 +14,6 @@ import lombok.experimental.FieldDefaults;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-import java.util.Random;
-
 @Scheduler(period = 50)
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -24,6 +23,7 @@ public class BeeGatherTask implements Runnable {
     GamePlayerService gamePlayerService;
     PollenManager pollenManager;
     FieldService fieldService;
+    CursorMessageManager cursorMessageManager;
 
     @Override
     public void run() {
@@ -39,7 +39,8 @@ public class BeeGatherTask implements Runnable {
     private void gather(User user, Bee bee, FlowerBlock fb) {
         var pollen = bee.getGatherAmount() * user.getStats().get(Stats.BEE_POLLEN) *
                 (bee.isGifted() ? 1.5 : 1);
-        pollenManager.collectPollen(user, fb, pollen);
+        var pollenAndHoney = pollenManager.collectPollen(user, fb, pollen);
+        cursorMessageManager.send(user, pollenAndHoney[0], pollenAndHoney[1]);
     }
 
 }

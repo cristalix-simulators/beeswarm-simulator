@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.shop;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import dev.matswuuu.sprukkit.bootstarter.initializer.PropertiesReader;
+import dev.matswuuu.sprukkit.commons.PropertiesReader;
 import lombok.SneakyThrows;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

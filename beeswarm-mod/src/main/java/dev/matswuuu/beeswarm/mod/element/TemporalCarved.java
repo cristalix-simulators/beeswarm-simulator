@@ -1,12 +1,9 @@
 package dev.matswuuu.beeswarm.mod.element;
 
-import lombok.AccessLevel;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.*;
 import lombok.experimental.Accessors;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.SuperBuilder;
-import lombok.val;
 import ru.cristalix.enginex.util.color.Color;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.MathUtil;
@@ -20,6 +17,7 @@ public class TemporalCarved<T extends TemporalCarved<T>> extends CarvedRectangle
 
     double start;
     double end;
+    @Builder.Default
     double progress = 1;
     Color secondOutlineColor = Palette.WHITE;
 

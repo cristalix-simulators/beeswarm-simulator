@@ -1,23 +1,15 @@
 package dev.matswuuu.beeswarm.mod.screen.glossary.bee;
 
 import dev.matswuuu.beeswarm.mod.element.screen.BookScreen;
-import dev.matswuuu.beeswarm.mod.screen.badge.Badge;
-import dev.matswuuu.beeswarm.mod.utils.ElementUtil;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import lombok.var;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.animation.Animation;
-import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.event.element.GuiScreenCloseEvent;
-import ru.cristalix.enginex.util.LayoutPriority;
-import ru.cristalix.enginex.util.Relative;
-import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.List;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

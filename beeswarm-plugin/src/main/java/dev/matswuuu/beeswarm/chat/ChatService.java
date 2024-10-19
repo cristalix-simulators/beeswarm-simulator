@@ -21,7 +21,6 @@ import org.springframework.stereotype.Component;
 import ru.cristalix.core.CoreApi;
 import ru.cristalix.core.IPlatform;
 import ru.cristalix.core.IServerPlatform;
-import ru.cristalix.core.chat.BukkitChatService;
 import ru.cristalix.core.chat.ChatContext;
 import ru.cristalix.core.chat.IChatService;
 import ru.cristalix.core.network.Capability;

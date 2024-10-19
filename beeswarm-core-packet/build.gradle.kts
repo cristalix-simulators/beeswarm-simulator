@@ -1,17 +1,18 @@
 java {
-    sourceCompatibility = JavaVersion.VERSION_21
+//    sourceCompatibility = JavaVersion.VERSION_21
     targetCompatibility = JavaVersion.VERSION_21
 }
 
 dependencies {
     compileOnly("dev.matswuuu.sprukkit:sprukkit-service:0.0.1")
-    implementation("org.jetbrains:annotations:24.0.0")
+    compileOnly("org.jetbrains:annotations:24.0.0")
 }
 
 tasks {
     compileJava {
         options.encoding = "UTF-8"
         options.compilerArgs.add("--enable-preview")
+        options.compilerArgs.add("-Xlint:-options")
     }
 
     jar {

@@ -18,10 +18,6 @@ import org.bukkit.block.BlockFace;
 import org.bukkit.util.Vector;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
-import ru.cristalix.wada.util.ModTransfer;
-
-import java.util.Random;
-import java.util.stream.DoubleStream;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

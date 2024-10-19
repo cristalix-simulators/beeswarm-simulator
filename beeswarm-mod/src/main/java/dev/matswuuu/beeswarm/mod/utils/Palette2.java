@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.mod.utils;
 
 import lombok.experimental.UtilityClass;
-import org.checkerframework.checker.units.qual.C;
 import ru.cristalix.enginex.util.color.Color;
 
 @UtilityClass

@@ -5,14 +5,15 @@ import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.hive.bee.BeeService;
+import dev.matswuuu.beeswarm.message.CursorMessageManager;
 import dev.matswuuu.beeswarm.user.PollenManager;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
-import dev.matswuuu.sprukkit.library.scheduler.SchedulerService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import org.apache.commons.lang3.RandomUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -24,10 +25,10 @@ import java.util.Collections;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class PlayerCollectBeamStormTokenListener {
 
-    SchedulerService schedulerService;
     PollenManager pollenManager;
     FieldService fieldService;
     BeeService beeService;
+    CursorMessageManager cursorMessageManager;
 
     @GenericEventHandler
     public void onPlayerCollectToken(UserCollectTokenEvent<BeamStorm> event) {
@@ -39,18 +40,21 @@ public class PlayerCollectBeamStormTokenListener {
         var amount = token.getBaseAmount() + beeService.getAverage(user);
         var gifted = beeService.getBee(user, "photon").isGifted();
 
-        summonBeamStorm(user, field, amount, gifted);
-        schedulerService.scheduleSyncDelayedTask(() ->
-                summonBeamStorm(user, field, amount, gifted), 15);
+        for (int i = 0; i < RandomUtils.nextInt(1, 3); i++)
+            summonBeamStorm(user, field, amount, gifted);
     }
 
     private void summonBeamStorm(User user, Field field, long amount, boolean gifted) {
         var args = new ArrayList<>();
         args.add(gifted);
 
+        var collectedPollen = 0D;
+        var collectedHoney = 0D;
         for (int i = 0; i < amount; i++) {
             var fb = field.getRandomFlowerBlock();
-            pollenManager.collectPollen(user, fb, gifted ? 15 : 10);
+            var pollenAndHoney = pollenManager.collectPollen(user, fb, gifted ? 15 : 10);
+            collectedPollen += pollenAndHoney[0];
+            collectedHoney += pollenAndHoney[1];
 
             var location = fb.getLocation();
             Collections.addAll(args,
@@ -60,7 +64,9 @@ public class PlayerCollectBeamStormTokenListener {
             );
         }
 
-        ModTransferManager.get().send(ModTransferChannel.HIVE_BEE_TOKEN_BEAM_STORM, user, args.toArray());
+        ModTransferManager.get().send(
+                ModTransferChannel.HIVE_BEE_TOKEN_BEAM_STORM, user, args.toArray());
+        cursorMessageManager.send(user, collectedPollen, collectedHoney);
     }
 
 }

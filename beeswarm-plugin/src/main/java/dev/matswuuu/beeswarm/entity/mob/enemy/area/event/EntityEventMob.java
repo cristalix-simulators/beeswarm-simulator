@@ -1,9 +1,7 @@
 package dev.matswuuu.beeswarm.entity.mob.enemy.area.event;
 
-import dev.matswuuu.beeswarm.entity.mob.enemy.EnemyMob;
 import dev.matswuuu.beeswarm.entity.mob.enemy.EntityEnemyMob;
 import dev.matswuuu.beeswarm.entity.mob.enemy.PathfinderGoalRandomMovement;
-import dev.matswuuu.sprukkit.library.util.boundingbox.BoundingBox;
 import dev.matswuuu.sprukkit.library.util.boundingbox.CylinderBB;
 import lombok.AccessLevel;
 import lombok.Getter;
