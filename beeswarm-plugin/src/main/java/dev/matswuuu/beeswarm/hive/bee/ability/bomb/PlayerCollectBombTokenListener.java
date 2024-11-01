@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.hive.bee.ability.bomb;
 
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.user.stats.effect.UserEffectStartEvent;
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.field.Field;
@@ -10,6 +11,7 @@ import dev.matswuuu.beeswarm.user.PollenManager;
 import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
+import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -63,6 +65,10 @@ public class PlayerCollectBombTokenListener {
         cursorMessageManager.send(user, collectedPollen, collectedHoney);
 
         new UserEffectStartEvent<>(user, token).callEvent();
+
+        var location = token.getLocation();
+        ModTransferManager.get().send(ModTransferChannel.HIVE_BEE_ABILITY_ACTIVATE, user,
+                token.getName(), location.getX(), location.getY(), location.getZ());
     }
 
 }

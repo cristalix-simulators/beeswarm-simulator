@@ -5,7 +5,8 @@ import com.google.common.cache.CacheBuilder;
 import com.google.common.cache.RemovalListener;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.mod.event.world.WorldChangeEvent;
-import dev.matswuuu.beeswarm.mod.world.WorldManager;
+import dev.matswuuu.beeswarm.mod.service.world.WorldService;
+import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
@@ -31,7 +32,8 @@ public class RogueViciousBeeManager implements Manager {
                     WorldContext.remove(notification.getValue())
             )
             .build();
-    WorldManager worldManager;
+    @AutowiredBean
+    WorldService worldService;
 
     @NonFinal
     String world;
@@ -61,7 +63,7 @@ public class RogueViciousBeeManager implements Manager {
             if (entity == null) continue;
 
             val circle = new SpikeCircle(entity);
-            if (worldManager.getWorldName().equals(world)) WorldContext.add(circle);
+            if (worldService.getWorldName().equals(world)) WorldContext.add(circle);
             circles.put(entity.getUniqueID(), circle);
         }
     }

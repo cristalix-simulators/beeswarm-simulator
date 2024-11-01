@@ -1,10 +1,13 @@
 package dev.matswuuu.beeswarm.mod.element.screen;
 
+import dev.matswuuu.beeswarm.mod.utils.ScreenAnimationUtil;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.val;
 import ru.cristalix.enginex.animation.Animation;
+import ru.cristalix.enginex.animation.AnimationClip;
+import ru.cristalix.enginex.animation.EasingFunc;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.event.HoverEvent;
 import ru.cristalix.enginex.event.input.MouseLeftReleaseEvent;
@@ -14,11 +17,10 @@ import ru.cristalix.enginex.util.sound.Sound;
 import ru.cristalix.enginex.util.sound.SoundPlayer;
 
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
-public abstract class BookScreen extends BindGuiScreen {
+public abstract class BookScreen extends BindGuiScreen<Image> {
 
     Image leftButton;
     Image rightButton;
-    Image backgroundElement;
 
     @NonFinal
     int index;
@@ -54,24 +56,20 @@ public abstract class BookScreen extends BindGuiScreen {
                 .setAlign(new V3(0.884, 0.786))
                 .addChild(rightButton);
 
-        backgroundElement = new Image("book")
+        mainElement = new Image("book")
                 .setSize(new V3(1058, 560))
                 .setOriginAndAlign(Relative.CENTER)
                 .addChild(leftButtonContainer, rightButtonContainer);
 
-        addChild(backgroundElement);
+        addChild(mainElement);
     }
 
     @SuppressWarnings({"rawtypes", "unchecked"})
     private void scale(boolean hover, AbstractElement element) {
-        Animation.stop(element, "scale");
-
-        if (hover)
-            Animation.play(element, "scale", 0.15, (e, progress) ->
-                    element.setScale(1 + 0.04 * progress));
-        else
-            Animation.play(element, "scale", 0.15, (e, progress) ->
-                    element.setScale(1 + 0.04 * (1 - progress)));
+        Animation.play(element, "scale", 0.15, (e, progress) -> {
+            if (!hover) progress = 1 - progress;
+            e.setScale(1 + 0.04 * progress);
+        });
     }
 
     abstract protected void move(int index);
@@ -82,23 +80,26 @@ public abstract class BookScreen extends BindGuiScreen {
     public void open() {
         move(0);
 
-        super.open();
-        if (!Animation.hasAnimation(backgroundElement, "open-close")) {
-            Animation.play(backgroundElement, "open-close", 0.15, (element, progress) ->
-                    backgroundElement.setScale(0.5 + 0.5 * progress).setAlpha(progress));
-        }
+        val clip = new AnimationClip<>(
+                mainElement,
+                ScreenAnimationUtil.OPEN_CLOSE_ID,
+                0.2,
+                EasingFunc.EASE_IN_CUBIC,
+                (e, progress) -> e.setOriginAndAlign(new V3(0.5, 0.5 + 0.5 * (1 - progress))).setScale(progress)
+        );
+        ScreenAnimationUtil.openAnimated(this, mainElement, clip);
     }
 
     @Override
     public void close() {
-        if (!Animation.hasAnimation(backgroundElement, "open-close")) {
-            val modal = getTopOpenedModal();
-            if (modal != null) modal.close();
-
-            Animation.play(backgroundElement, "open-close", 0.15, (element, progress) ->
-                    backgroundElement.setScale(1 - 0.5 * progress).setAlpha(1 - progress)
-            ).onComplete(e -> super.close());
-        }
+        val clip = new AnimationClip<>(
+                mainElement,
+                ScreenAnimationUtil.OPEN_CLOSE_ID,
+                0.2,
+                EasingFunc.EASE_OUT_CUBIC,
+                (e, progress) -> e.setOriginAndAlign(new V3(0.5, 0.5 + 0.5 * progress)).setScale(1 - progress)
+        );
+        ScreenAnimationUtil.closeAnimated(this, mainElement, clip);
     }
 
 }

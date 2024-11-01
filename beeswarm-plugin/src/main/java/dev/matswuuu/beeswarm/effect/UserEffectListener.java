@@ -18,6 +18,7 @@ import lombok.experimental.FieldDefaults;
 import org.bukkit.event.EventPriority;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
+import ru.cristalix.core.display.messages.Mod;
 
 import java.util.*;
 import java.util.stream.Collectors;
@@ -69,25 +70,27 @@ public class UserEffectListener {
                 .min(Comparator.comparing(c -> c.getStart() + c.getDuration() - current));
     }
 
+    private void updateEffect(User user, EffectContainer container, String channel) {
+        var texture = container.getTexture();
+        var similarContainers = getSimilarContainers(user, texture);
+
+        var imminent = getImminentContainer(similarContainers).orElse(container);
+        ModTransferManager.get().send(channel, user,
+                texture,
+                imminent.getStart(),
+                imminent.getDuration(),
+                getLocalizedNames(similarContainers),
+                ItemUtil.getCharacteristics(getBuffs(similarContainers), true)
+        );
+    }
+
     @GenericEventHandler(priority = EventPriority.MONITOR)
     public void onUserEffectStart(UserEffectStartEvent<?> event) {
         var user = event.getGamePlayer();
         var container = event.getEffect();
 
         user.getEffects().put(container.getEffectId(), container);
-
-        var texture = container.getTexture();
-        var similarContainers = getSimilarContainers(user, texture);
-
-        getImminentContainer(similarContainers).ifPresent(imminent ->
-                ModTransferManager.get().send(ModTransferChannel.EFFECT_ADD, user,
-                        texture,
-                        imminent.getStart(),
-                        imminent.getDuration(),
-                        getLocalizedNames(similarContainers),
-                        ItemUtil.getCharacteristics(getBuffs(similarContainers), true)
-                )
-        );
+        updateEffect(user, container, ModTransferChannel.EFFECT_ADD);
     }
 
     @GenericEventHandler(priority = EventPriority.HIGHEST)
@@ -96,19 +99,7 @@ public class UserEffectListener {
         var container = event.getEffect();
 
         user.getEffects().remove(container);
-
-        var texture = container.getTexture();
-        var similarContainers = getSimilarContainers(user, texture);
-
-        getImminentContainer(similarContainers).ifPresent(imminent ->
-                ModTransferManager.get().send(ModTransferChannel.EFFECT_REMOVE, user,
-                        texture,
-                        imminent.getStart(),
-                        imminent.getDuration(),
-                        getLocalizedNames(similarContainers),
-                        ItemUtil.getCharacteristics(getBuffs(similarContainers), true)
-                )
-        );
+        updateEffect(user, container, ModTransferChannel.EFFECT_REMOVE);
     }
 
     @GenericEventHandler
@@ -120,7 +111,7 @@ public class UserEffectListener {
         var effects = user.getEffects().get(container.getEffectId());
         var maxAmount = container.getMaxAmount();
 
-        event.setCancelled(effects != null && maxAmount != -1 && effects.size() > maxAmount);
+        event.setCancelled(effects != null && maxAmount != -1 && effects.size() >= maxAmount);
 
         if (container.isRestoringDuration()) {
             var texture = container.getTexture();

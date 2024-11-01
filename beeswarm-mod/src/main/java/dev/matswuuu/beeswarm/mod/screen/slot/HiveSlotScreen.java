@@ -3,25 +3,21 @@ package dev.matswuuu.beeswarm.mod.screen.slot;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.mod.element.modal.AmountModal;
 import dev.matswuuu.beeswarm.mod.element.modal.ConfirmationModal;
-import dev.matswuuu.beeswarm.mod.item.InventoryItem;
+import dev.matswuuu.beeswarm.mod.data.item.InventoryItem;
+import dev.matswuuu.beeswarm.mod.element.screen.AnimatedGuiScreen;
 import dev.matswuuu.beeswarm.mod.utils.ElementUtil;
-import dev.matswuuu.beeswarm.mod.utils.Utils;
+import dev.matswuuu.beeswarm.mod.utils.NumberFormatter;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.xdark.clientapi.item.ItemStack;
-import gg.cristalix.particle.system.Curve;
-import gg.cristalix.particle.system.ParticleData;
 import gg.cristalix.particle.system.ParticleSpawnTask;
 import gg.cristalix.particle.system.ParticleSystem;
-import gg.cristalix.particle.system.values.RandomDoubleValue;
-import gg.cristalix.particle.system.values.RandomIntValue;
+import gg.cristalix.particle.system.parser.ParticleParser;
 import gg.cristalix.particle.system.values.RandomPatternColorValue;
-import gg.cristalix.particle.system.values.StableDoubleValue;
-import gg.cristalix.particle.system.zone.CircleParticleZone;
+import gg.cristalix.particle.system.zone.SphereParticleZone;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.val;
-import lombok.var;
 import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.event.HoverEvent;
@@ -35,13 +31,12 @@ import ru.cristalix.i18n.I18n;
 import java.util.List;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class HiveSlotScreen extends GuiScreen {
+public class HiveSlotScreen extends AnimatedGuiScreen<Container> {
 
     int index;
     Text emptyText;
     HorizontalScrollView<HorizontalLayout> itemScroll;
     ParticleSpawnTask particleSpawnTask;
-    Container backgroundElement;
     ConfirmationModal confirmationModal = new ConfirmationModal();
     AmountModal amountModal = new AmountModal();
     JellyModal jellyModal;
@@ -54,23 +49,13 @@ public class HiveSlotScreen extends GuiScreen {
         this.index = index;
         this.jellyModal = new JellyModal(index);
 
-        val particleData = ParticleData.builder()
-                .size(new StableDoubleValue(5))
+        val particleData = ParticleParser.parseFromResources("/particle/screen/hive-slot.json").toBuilder()
                 .color(new RandomPatternColorValue(beeRarity.getColors()))
-                .velocityX(new RandomDoubleValue(-5, 5))
-                .velocityY(new RandomDoubleValue(-5, 5))
-                .velocityZ(new RandomDoubleValue(-5, 5))
-                .sizeCurve(Curve.builder()
-                        .addPoint(0, 0.3)
-                        .addPoint(0.2, 1)
-                        .addPoint(1, 0)
-                        .build())
-                .lifeTicks(new RandomIntValue(35, 45))
                 .build();
         val particleSystem = new ParticleSystem()
                 .setOriginAndAlign(Relative.CENTER);
         particleSpawnTask = particleSystem.spawnParticleRepeat(
-                particleData, new CircleParticleZone(5), new V3(), beeRarity.getParticles(), 20);
+                particleData, SphereParticleZone.createXY(5), new V3(), beeRarity.getParticles(), 20);
         val beeItemRender = new ItemRender(item)
                 .setSize(new V3(250, 250))
                 .setOriginAndAlign(Relative.CENTER);
@@ -132,13 +117,13 @@ public class HiveSlotScreen extends GuiScreen {
                 .setOriginAndAlign(Relative.RIGHT)
                 .addChild(layout, itemCarved);
 
-        backgroundElement = new Container()
+        mainElement = new Container()
                 .setSizeX(beeContainer.getSize().getX() + 80 + itemBackgroundElement.getSize().getX())
                 .setSizeY(600)
                 .setOriginAndAlign(Relative.CENTER)
                 .addChild(beeContainer, itemBackgroundElement);
 
-        addChild(backgroundElement);
+        addChild(mainElement);
         addModal(confirmationModal);
         addModal(amountModal);
         addModal(jellyModal);
@@ -152,7 +137,7 @@ public class HiveSlotScreen extends GuiScreen {
         val levelText = new Text(I18n.of("beeswarm.bee.level", level))
                 .setPos(new V3(0, 36))
                 .setOriginAndAlign(Relative.TOP_LEFT);
-        val bondText = new Text(Utils.formatNumber(bond) + "/" + Utils.formatNumber(nextBond))
+        val bondText = new Text(NumberFormatter.formatNumber(bond) + "/" + NumberFormatter.formatNumber(nextBond))
                 .setPos(new V3(0, 36))
                 .setOriginAndAlign(Relative.TOP_RIGHT);
         val progressBar = new ProgressBar((double) bond / nextBond)
@@ -185,7 +170,7 @@ public class HiveSlotScreen extends GuiScreen {
 
         val tooltip = item.getTooltip();
         carved.registerEvent(PreRenderEvent.class, event -> {
-            if (carved.isHover() && !Animation.hasAnimation(backgroundElement, "open-close"))
+            if (carved.isHover() && !Animation.hasAnimation(mainElement, "open-close"))
                 tooltip.render();
         });
 
@@ -240,23 +225,6 @@ public class HiveSlotScreen extends GuiScreen {
             itemScroll.addChild(createItemRect(i, index));
 
         super.open();
-        if (!Animation.hasAnimation(backgroundElement, "open-close")) {
-            Animation.play(backgroundElement, "open-close", 0.15, (element, progress) ->
-                    backgroundElement.setScale(progress));
-        }
-    }
-
-    @Override
-    public void close() {
-        if (!Animation.hasAnimation(backgroundElement, "open-close")) {
-            val modal = getTopOpenedModal();
-            if (modal != null) modal.close();
-
-            Animation.play(backgroundElement, "open-close", 0.15, (element, progress) -> {
-                particleSpawnTask.cancel();
-                backgroundElement.setScale(1 - progress);
-            }).onComplete(e -> super.close());
-        }
     }
 
 }

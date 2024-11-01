@@ -3,13 +3,13 @@ package dev.matswuuu.beeswarm.mod.screen.shop;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.mod.event.screen.shop.BuyItemEvent;
 import dev.matswuuu.beeswarm.mod.event.screen.shop.OpenItemEvent;
-import dev.matswuuu.beeswarm.mod.hud.top.TopBarManager;
-import dev.matswuuu.beeswarm.mod.item.ItemManager;
+import dev.matswuuu.beeswarm.mod.service.hud.top.TopBarService;
+import dev.matswuuu.beeswarm.mod.service.item.ItemService;
+import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.module.Manager;
-import dev.matswuuu.sprukkit.mod.module.BeanInjector;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -24,8 +24,10 @@ import java.util.stream.Collectors;
 public class ShopService implements Manager {
 
     Map<String, AbstractShop> shops = new HashMap<>();
-    ItemManager itemManager = BeanInjector.getInstance().get(ItemManager.class);
-    TopBarManager topBarManager;
+    @AutowiredBean
+    ItemService itemService;
+    @AutowiredBean
+    TopBarService topBarService;
 
     @Override
     public void registerEvents(EventManager eventManager) {
@@ -73,7 +75,7 @@ public class ShopService implements Manager {
 
     public void updatePurchaseStatus(AbstractItemElement item) {
         val itemPrice = item.getItemPrice();
-        val userItems = itemManager.getItemMap();
+        val userItems = itemService.getItemMap();
         val missingItems = itemPrice.entrySet().stream()
                 .filter(e -> {
                     val itemName = e.getKey();
@@ -83,7 +85,7 @@ public class ShopService implements Manager {
                 .map(Map.Entry::getKey)
                 .collect(Collectors.toSet());
 
-        val isEnoughHoney = topBarManager.getHoney() >= item.getHoneyPrice();
+        val isEnoughHoney = topBarService.getHoney() >= item.getHoneyPrice();
         item.setCanPurchase(missingItems.isEmpty() && isEnoughHoney, missingItems, isEnoughHoney);
     }
 

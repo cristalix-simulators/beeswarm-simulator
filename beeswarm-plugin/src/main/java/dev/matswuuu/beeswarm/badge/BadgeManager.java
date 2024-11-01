@@ -67,7 +67,7 @@ public class BadgeManager {
     private void reward(User user, BadgeData badgeData) {
         var userBadges = user.getBadges();
 
-        log.debug("{} got reward for {}:{}",
+        log.info("{} got reward for {}:{}",
                 user.getId(), badgeData.getName(), badgeData.getType());
 
         var name = badgeData.getName();

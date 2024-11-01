@@ -1,8 +1,7 @@
 package dev.matswuuu.beeswarm.mod.screen.blender;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
-import dev.matswuuu.beeswarm.mod.bytebuf.handlers.entity.token.TokenReader;
-import dev.matswuuu.beeswarm.mod.bytebuf.handlers.screen.BlenderItemReader;
+import dev.matswuuu.beeswarm.mod.bytebuf.readers.screen.BlenderItemReader;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.ByteBufHandlerService;
@@ -41,11 +40,6 @@ public class BlenderScreenManager implements Manager {
                 ModTransferChannel.BLENDER_CRAFT_SCREEN_LOAD,
                 this::loadCraftScreen
         );
-    }
-
-    @Override
-    public void registerByteBufHandlers(ByteBufHandlerService byteBufHandlerService) {
-        byteBufHandlerService.registerHandlers(new BlenderItemReader());
     }
 
     @Override

@@ -229,23 +229,3 @@ shop:
         - itemName: "certain-egg-gummy"
           itemPrice:
             gumdrops: 2500
-
-
-#      - name: ticket-shop
-#        items:
-#      #    - name: certain-egg-festive
-#      #      shopCost:
-#      #        ticket: 500
-#      #      limit: 1
-#          - name: certain-egg-photon
-#            shopCost:
-#              ticket: 500
-#            limit: 1
-#      #    - name: certain-egg-crimson
-#      #      shopCost:
-#      #        ticket: 250
-#      #      limit: 1
-#      #    - name: certain-egg-cobalt
-#      #      shopCost:
-#      #        ticket: 250
-#      #      limit: 1

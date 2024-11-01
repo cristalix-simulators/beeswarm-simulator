@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.mod.screen.badge;
 
 import dev.matswuuu.beeswarm.mod.utils.Palette2;
-import dev.matswuuu.beeswarm.mod.utils.Utils;
+import dev.matswuuu.beeswarm.mod.utils.NumberFormatter;
 import lombok.*;
 import lombok.experimental.Accessors;
 import lombok.experimental.FieldDefaults;
@@ -92,7 +92,7 @@ public class Badge extends Mask {
 
     private void update() {
         completionText.setEnabled(required > 0)
-                .setValue(Utils.formatNumber(completed) + "/" + Utils.formatNumber(required));
+                .setValue(NumberFormatter.formatNumber(completed) + "/" + NumberFormatter.formatNumber(required));
         progressBar.setProgress(required > 0 ? completed / required : 1);
     }
 

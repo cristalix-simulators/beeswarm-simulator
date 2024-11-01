@@ -3,6 +3,8 @@ package dev.matswuuu.beeswarm.mod.input.bind;
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
+import dev.matswuuu.sprukkit.mod.event.mod.ModInitializedEvent;
+import dev.matswuuu.sprukkit.mod.module.BeanInjector;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import dev.xdark.clientapi.event.input.KeyPress;
 import lombok.AccessLevel;
@@ -21,30 +23,44 @@ public class BindManager implements Manager {
             .expireAfterWrite(500, TimeUnit.MILLISECONDS)
             .build();
 
+    private void registerAllBinds() {
+        val beanInjector = BeanInjector.getInstance();
+        beanInjector.get(BindManager.class)
+                .register(beanInjector.getAll(Bind.class));
+    }
+
+    private void pressBind(int key) {
+        if (!binds.containsKey(key)) return;
+
+        if (cooldownCache.getIfPresent(key) == null) {
+            cooldownCache.put(key, System.currentTimeMillis());
+            binds.get(key).onPress();
+        }
+    }
+
+    private void updateBinds() {
+        val oldBinds = new HashSet<>(binds.values());
+        binds.clear();
+
+        for (val bind : oldBinds) {
+            val settingsManager = Enginex.getClientApi().settingsManager();
+            val key = settingsManager.getBindingByName(bind.getDescription()).getKeyCode();
+
+            bind.onKeyBindingChange(key == 0 ? bind.getKeyBinding().getKeyCodeDefault() : key);
+            binds.put(key, bind);
+        }
+    }
+
     @Override
     public void registerEvents(EventManager eventManager) {
-        Enginex.getClientApi().syncExecutorService().scheduleAtFixedRate(() -> {
-            val oldBinds = new HashSet<>(binds.values());
-            binds.clear();
+        eventManager.registerEventHandler(ModInitializedEvent.class, event -> registerAllBinds());
 
-            for (val bind : oldBinds) {
-                val settingsManager = Enginex.getClientApi().settingsManager();
-                val key = settingsManager.getBindingByName(bind.getDescription()).getKeyCode();
+        Enginex.registerEvent(KeyPress.class, event -> pressBind(event.getKey()));
+    }
 
-                bind.onKeyBindingChange(key == 0 ? bind.getKeyBinding().getKeyCodeDefault() : key);
-                binds.put(key, bind);
-            }
-        }, 0, 3, TimeUnit.SECONDS);
-
-        Enginex.registerEvent(KeyPress.class, event -> {
-            val key = event.getKey();
-            if (!binds.containsKey(key)) return;
-
-            if (cooldownCache.getIfPresent(key) == null) {
-                cooldownCache.put(key, System.currentTimeMillis());
-                binds.get(key).onPress();
-            }
-        });
+    @Override
+    public void initialize() {
+        Enginex.getClientApi().syncExecutorService().scheduleAtFixedRate(this::updateBinds, 0, 3, TimeUnit.SECONDS);
     }
 
     @Override

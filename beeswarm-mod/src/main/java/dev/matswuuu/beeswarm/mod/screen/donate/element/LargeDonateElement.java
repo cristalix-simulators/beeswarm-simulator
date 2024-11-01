@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.mod.screen.donate.element;
 
-import dev.matswuuu.beeswarm.mod.utils.Utils;
+import dev.matswuuu.beeswarm.mod.utils.NumberFormatter;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
@@ -44,7 +44,7 @@ public class LargeDonateElement extends AbstractDonateElement {
             val amount = amounts.get(i);
             val price = prices.get(i);
 
-            val button = new Button("x" + Utils.formatNumber(amount))
+            val button = new Button("x" + NumberFormatter.formatNumber(amount))
                     .setPlaySound(i != 0) // чтобы при первом открытии не было звука
                     .setSize(new V3(62, 34));
             button.registerEvent(ButtonActionEvent.class, event -> {

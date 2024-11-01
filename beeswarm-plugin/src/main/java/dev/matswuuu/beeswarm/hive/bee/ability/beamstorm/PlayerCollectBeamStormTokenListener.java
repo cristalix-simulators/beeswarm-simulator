@@ -46,6 +46,7 @@ public class PlayerCollectBeamStormTokenListener {
 
     private void summonBeamStorm(User user, Field field, long amount, boolean gifted) {
         var args = new ArrayList<>();
+        args.add("beam-storm");
         args.add(gifted);
 
         var collectedPollen = 0D;
@@ -65,7 +66,7 @@ public class PlayerCollectBeamStormTokenListener {
         }
 
         ModTransferManager.get().send(
-                ModTransferChannel.HIVE_BEE_TOKEN_BEAM_STORM, user, args.toArray());
+                ModTransferChannel.HIVE_BEE_ABILITY_ACTIVATE, user, args.toArray());
         cursorMessageManager.send(user, collectedPollen, collectedHoney);
     }
 

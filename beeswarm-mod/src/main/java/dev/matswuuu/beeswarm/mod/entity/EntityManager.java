@@ -1,14 +1,15 @@
 package dev.matswuuu.beeswarm.mod.entity;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
-import dev.matswuuu.beeswarm.mod.entity.token.Token;
+import dev.matswuuu.beeswarm.mod.data.entity.token.Token;
 import dev.matswuuu.beeswarm.mod.event.entity.*;
 import dev.matswuuu.beeswarm.mod.event.entity.collidable.EntityCollisionChangeEvent;
 import dev.matswuuu.beeswarm.mod.event.world.WorldChangeEvent;
 import dev.matswuuu.beeswarm.mod.gameloop.PeriodicalGameLoop;
-import dev.matswuuu.beeswarm.mod.hive.bee.Bee;
-import dev.matswuuu.beeswarm.mod.hive.bee.ability.impale.ImpaleSpike;
-import dev.matswuuu.beeswarm.mod.world.WorldManager;
+import dev.matswuuu.beeswarm.mod.data.entity.bee.Bee;
+import dev.matswuuu.beeswarm.mod.data.entity.bee.ability.impale.ImpaleSpike;
+import dev.matswuuu.beeswarm.mod.service.world.WorldService;
+import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
@@ -27,7 +28,8 @@ public class EntityManager implements Manager {
 
     @Getter
     Map<UUID, AbstractEntity<?, ?>> entityMap = new HashMap<>();
-    WorldManager worldManager;
+    @AutowiredBean
+    WorldService worldService;
 
     @Override
     public void registerEvents(EventManager eventManager) {
@@ -86,7 +88,7 @@ public class EntityManager implements Manager {
     }
 
     private void tick() {
-        val worldName = worldManager.getWorldName();
+        val worldName = worldService.getWorldName();
         for (val entity : new HashSet<>(entityMap.values())) {
             val location = entity.getLocation();
             val entityWorld = location.getWorld();
@@ -125,7 +127,7 @@ public class EntityManager implements Manager {
         entity.create();
 
         val entityWorld = entity.getLocation().getWorld();
-        if (entityWorld != null && !worldManager.getWorldName().equals(entityWorld))
+        if (entityWorld != null && !worldService.getWorldName().equals(entityWorld))
             entity.remove();
     }
 

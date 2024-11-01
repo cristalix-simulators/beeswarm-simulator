@@ -47,8 +47,9 @@ public final class ChatService extends ru.cristalix.core.chat.ChatService implem
         this.socketNamespace = socketNamespace;
         this.realmId = IRealmService.get().getCurrentRealmInfo().getRealmId().getId();
 
-        CoreApi.get().unregisterService(IChatService.class);
-        CoreApi.get().registerService(IChatService.class, this);
+        var coreApi = CoreApi.get();
+        coreApi.unregisterService(IChatService.class);
+        coreApi.registerService(IChatService.class, this);
     }
 
     @Override
@@ -75,6 +76,7 @@ public final class ChatService extends ru.cristalix.core.chat.ChatService implem
                         realmId,
                         event.getMessage()
                 );
+
                 socketClient.write(socketNamespace, packet);
             }
         }, EventPriority.LOWEST, true);

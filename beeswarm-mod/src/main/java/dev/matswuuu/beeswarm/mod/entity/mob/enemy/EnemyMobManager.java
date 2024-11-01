@@ -1,20 +1,18 @@
 package dev.matswuuu.beeswarm.mod.entity.mob.enemy;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
-import dev.matswuuu.beeswarm.mod.bytebuf.handlers.entity.enemy.RespawnTextReader;
-import dev.matswuuu.beeswarm.mod.bytebuf.handlers.entity.token.TokenReader;
-import dev.matswuuu.beeswarm.mod.entity.mob.enemy.element.MissText;
-import dev.matswuuu.beeswarm.mod.entity.mob.enemy.element.RespawnText;
+import dev.matswuuu.beeswarm.mod.data.entity.enemy.EnemyMob;
+import dev.matswuuu.beeswarm.mod.element.entity.enemy.MissText;
+import dev.matswuuu.beeswarm.mod.element.entity.enemy.RespawnText;
 import dev.matswuuu.beeswarm.mod.event.entity.EntityDieEvent;
 import dev.matswuuu.beeswarm.mod.event.world.WorldChangeEvent;
 import dev.matswuuu.beeswarm.mod.hive.bee.BeeManager;
-import dev.matswuuu.beeswarm.mod.world.WorldManager;
+import dev.matswuuu.beeswarm.mod.service.world.WorldService;
+import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
-import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.ByteBufHandlerService;
 import dev.matswuuu.sprukkit.mod.module.Manager;
-import dev.matswuuu.sprukkit.mod.module.BeanInjector;
 import ru.cristalix.enginex.renderer.contexts.WorldContext;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -30,7 +28,9 @@ import java.util.Map;
 public class EnemyMobManager implements Manager {
 
     Map<String, RespawnText> respawnTexts = new HashMap<>();
-    WorldManager worldManager = BeanInjector.getInstance().get(WorldManager.class);
+    @AutowiredBean
+    WorldService worldService;
+    @AutowiredBean
     BeeManager beeManager;
 
     @Override
@@ -63,11 +63,6 @@ public class EnemyMobManager implements Manager {
         );
     }
 
-    @Override
-    public void registerByteBufHandlers(ByteBufHandlerService byteBufHandlerService) {
-        byteBufHandlerService.registerHandlers(new RespawnTextReader());
-    }
-
     private void miss(int entityId) {
         val entity = Enginex.getWorld().getEntity(entityId);
         if (entity == null) return;
@@ -89,7 +84,7 @@ public class EnemyMobManager implements Manager {
     private void loadRespawnTexts(Collection<RespawnText> respawnTexts) {
         for (val respawnText : respawnTexts) {
             this.respawnTexts.put(respawnText.getMobId(), respawnText);
-            updateRespawnText(worldManager.getWorldName(), respawnText);
+            updateRespawnText(worldService.getWorldName(), respawnText);
         }
     }
 

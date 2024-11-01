@@ -2,14 +2,15 @@ package dev.matswuuu.beeswarm.mod.screen.slot;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.ModTransferChannel;
-import dev.matswuuu.beeswarm.mod.item.InventoryItem;
-import dev.matswuuu.beeswarm.mod.item.ItemManager;
+import dev.matswuuu.beeswarm.mod.data.item.InventoryItem;
+import dev.matswuuu.beeswarm.mod.service.item.ItemService;
+import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.module.Manager;
-import dev.matswuuu.sprukkit.mod.module.BeanInjector;
 import dev.matswuuu.sprukkit.mod.util.CollectionUtils;
 import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import lombok.var;
@@ -23,9 +24,11 @@ import ru.cristalix.i18n.I18n;
 import java.util.List;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor
 public class HiveSlotScreenManager implements Manager {
 
-    ItemManager itemManager = BeanInjector.getInstance().get(ItemManager.class);
+    @AutowiredBean
+    ItemService itemService;
 
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
@@ -72,11 +75,11 @@ public class HiveSlotScreenManager implements Manager {
                 0,
                 0,
                 descriptionElements
-        ).open(itemManager.getItems(InventoryItem.Type.EGG));
+        ).open(itemService.getItems(InventoryItem.Type.EGG));
     }
 
     private void openBeeScreen(HiveSlotScreen screen) {
-        val items = itemManager.getItems(InventoryItem.Type.EGG,
+        val items = itemService.getItems(InventoryItem.Type.EGG,
                 InventoryItem.Type.JELLY, InventoryItem.Type.TREAT);
         screen.open(items);
     }

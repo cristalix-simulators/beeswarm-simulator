@@ -35,13 +35,12 @@ public class StructureService {
         for (var structure : structures.values()) {
             var name = structure.getName();
             var localizedName = I18NPattern.STRUCTURE_LOCALIZED_NAME_PATTERN.formatted(name);
-            var information = I18NPattern.STRUCTURE_INFORMATION_PATTERN.formatted(name);
 
             var dialogueModule = wada.getDialogModule();
             var informationDialogue = dialogueModule.dialogBuilder()
                     .title(localizedName)
                     .focused(true)
-                    .addDialog(information)
+                    .addDialog(I18NPattern.STRUCTURE_INFORMATION_PATTERN.formatted(name))
                     .build();
 
             var dialogue = dialogueModule.dialogBuilder()
@@ -54,7 +53,7 @@ public class StructureService {
 
             var npcModule = wada.getFlexibleNPCManager();
             var npc = npcModule.npcBuilder()
-                    .name(localizedName)
+                    .name(I18NPattern.STRUCTURE_NPC_NAME_PATTERN.formatted(name))
                     .location(structure.getLocation())
                     .skinFromUrl(Utils.getPngStorageUrl("entity/other/structure-skin"))
                     .onPlayerRightClick(dialogue::send)
@@ -70,7 +69,7 @@ public class StructureService {
 
         var current = System.currentTimeMillis();
         var next = map.get(id);
-        if (next != null && next > current) {
+        if (next != null && next - current > 1_000) {
             var timeLeft = TimeFormatter.ofMilliseconds(next - current)
                     .with(TimeFormatter.TimeField.HOUR)
                     .with(TimeFormatter.TimeField.MINUTE)
@@ -80,7 +79,7 @@ public class StructureService {
             return;
         }
 
-        log.debug("{} user pressed structure {}", user.getId(), structure.getId());
+        log.info("{} user pressed structure {}", user.getId(), structure.getId());
         new UserPressStructureEvent<>(user, structure).callEvent();
     }
 

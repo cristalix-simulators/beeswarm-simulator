@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.gson.JsonObject;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.entity.mob.AbstractMob;
 import dev.matswuuu.beeswarm.entity.mob.enemy.reward.ItemReward;
 import dev.matswuuu.beeswarm.event.user.RewardUserEvent;
 import dev.matswuuu.beeswarm.event.user.mob.enemy.EnemyMobDieEvent;
@@ -13,6 +14,7 @@ import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerCreateEvent;
+import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerInitializeEvent;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerQuitEvent;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
@@ -39,8 +41,24 @@ public class EnemyMobManager {
     @GenericEventHandler
     public void onGamePlayerCreate(GamePlayerCreateEvent<User> event) {
         var userMobs = event.getGamePlayer().getMobs();
-        for (var v : jsonEnemyMobs.values())
-            userMobs.add((EnemyMob) objectMapper.readValue(v.getValue().toString(), v.getKey()));
+        for (var e : jsonEnemyMobs.values())
+            userMobs.add((EnemyMob) objectMapper.readValue(e.getValue().toString(), e.getKey()));
+    }
+
+    @SneakyThrows
+    @GenericEventHandler
+    public void onGamePlayerInitialize(GamePlayerInitializeEvent<User> event) {
+        var userMobs = event.getGamePlayer().getMobs();
+        var userMobsNames = userMobs.stream()
+                .map(AbstractMob::getOriginalName)
+                .toList();
+        var entries = jsonEnemyMobs.values().stream()
+                .filter(e -> !userMobsNames.contains(
+                        e.getValue().get("name").getAsString()))
+                .toList();
+
+        for (var e : entries)
+            userMobs.add((EnemyMob) objectMapper.readValue(e.getValue().toString(), e.getKey()));
     }
 
     @GenericEventHandler
@@ -93,7 +111,7 @@ public class EnemyMobManager {
 
         var mobName = mob.getName();
         new UserCompleteTaskEvent(user, QuestRequirement.KILL_MOB, mobName, 1L).callEvent();
-        log.debug("{} killed {}", user.getId(), mobName);
+        log.info("{} killed {}", user.getId(), mobName);
 
         mob.getEntity().die();
         ModTransferManager.get().send(ModTransferChannel.REMOVE_ENTITY, user, mob.getUuid());

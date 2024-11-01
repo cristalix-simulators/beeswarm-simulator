@@ -31,19 +31,19 @@ public class GlossaryBeeScreen extends BookScreen {
 
     @Override
     public void move(int index) {
-        backgroundElement.removeChild(bees.get(this.index));
+        mainElement.removeChild(bees.get(this.index));
 
         this.index = index;
         leftButton.setEnabled(index != 0);
         rightButton.setEnabled(index != bees.size() - 1);
 
         val bee = bees.get(index).setPos(new V3(84, 0));
-        backgroundElement.addChild(bee);
+        mainElement.addChild(bee);
     }
 
     @Override
     public void clearElements() {
-        backgroundElement.removeChild(bees.get(index));
+        mainElement.removeChild(bees.get(index));
         bees.clear();
     }
 
@@ -52,26 +52,26 @@ public class GlossaryBeeScreen extends BookScreen {
         move(0);
 
         super.open();
-        if (!Animation.hasAnimation(backgroundElement, "open-close")) {
-            Animation.play(backgroundElement, "open-close", 0.15, (element, progress) ->
-                    backgroundElement.setScale(0.5 + 0.5 * progress));
-        }
+//        if (!Animation.hasAnimation(mainElement, "open-close")) {
+//            Animation.play(mainElement, "open-close", 0.15, (element, progress) ->
+//                    mainElement.setScale(0.5 + 0.5 * progress));
+//        }
     }
 
-    @Override
-    public void close() {
-        if (!Animation.hasAnimation(backgroundElement, "open-close")) {
-            val modal = getTopOpenedModal();
-            if (modal != null) modal.close();
-
-            Animation.play(backgroundElement, "open-close", 0.15, (element, progress) ->
-                    backgroundElement.setScale(1 - 0.5 * progress)
-            ).onComplete(e -> {
-                Enginex.getMinecraft().displayScreen(null);
-                fireEvent(new GuiScreenCloseEvent(this));
-                Enginex.setCurrentScreen(null);
-            });
-        }
-    }
+//    @Override
+//    public void close() {
+//        if (!Animation.hasAnimation(backgroundElement, "open-close")) {
+//            val modal = getTopOpenedModal();
+//            if (modal != null) modal.close();
+//
+//            Animation.play(backgroundElement, "open-close", 0.15, (element, progress) ->
+//                    backgroundElement.setScale(1 - 0.5 * progress)
+//            ).onComplete(e -> {
+//                Enginex.getMinecraft().displayScreen(null);
+//                fireEvent(new GuiScreenCloseEvent(this));
+//                Enginex.setCurrentScreen(null);
+//            });
+//        }
+//    }
 
 }

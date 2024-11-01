@@ -113,7 +113,7 @@ public class BoosterListener {
     )
     public void onPlayerThxForBooster(RealmId realmId, PlayerThxForBooster packet) {
         var playerId = packet.getPlayerId();
-        log.debug("Player {} thx for booster from {}",
+        log.info("Player {} thx for booster from {}",
                 playerId, RealmUtil.getRealmName(realmId));
 
         for (var booster : packet.getBoosters()) {

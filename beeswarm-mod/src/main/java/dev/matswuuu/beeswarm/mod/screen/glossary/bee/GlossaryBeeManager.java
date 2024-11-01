@@ -1,14 +1,11 @@
 package dev.matswuuu.beeswarm.mod.screen.glossary.bee;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
-import dev.matswuuu.beeswarm.mod.bytebuf.handlers.screen.glossary.bee.BeeAbilityElementReader;
-import dev.matswuuu.beeswarm.mod.bytebuf.handlers.screen.glossary.bee.BeeElementReader;
-import dev.matswuuu.beeswarm.mod.hud.bind.OverlayBindElement;
-import dev.matswuuu.beeswarm.mod.hud.bind.bottomright.BottomRightBind;
-import dev.matswuuu.beeswarm.mod.hud.bind.bottomright.BottomRightBindElement;
+import dev.matswuuu.beeswarm.mod.element.hud.bind.OverlayBindElement;
+import dev.matswuuu.beeswarm.mod.input.bind.overlay.bottomright.BottomRightBind;
+import dev.matswuuu.beeswarm.mod.element.hud.bind.BottomRightBindElement;
 import dev.matswuuu.beeswarm.mod.utils.CommandUtils;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
-import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.ByteBufHandlerService;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -36,14 +33,6 @@ public class GlossaryBeeManager implements Manager, BottomRightBind {
         modTransferManager.registerCollectionChannel(
                 ModTransferChannel.GLOSSARY_BEE_LOAD,
                 GlossaryBeeElement.class, this::load
-        );
-    }
-
-    @Override
-    public void registerByteBufHandlers(ByteBufHandlerService byteBufHandlerService) {
-        byteBufHandlerService.registerHandlers(
-                new BeeElementReader(this),
-                new BeeAbilityElementReader()
         );
     }
 

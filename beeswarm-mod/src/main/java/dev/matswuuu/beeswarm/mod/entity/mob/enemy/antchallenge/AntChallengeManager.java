@@ -1,9 +1,14 @@
 package dev.matswuuu.beeswarm.mod.entity.mob.enemy.antchallenge;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.mod.data.entity.enemy.ant.Ant;
+import dev.matswuuu.beeswarm.mod.data.entity.enemy.ant.Lawnmower;
+import dev.matswuuu.beeswarm.mod.element.entity.enemy.ant.LawnmowerPath;
+import dev.matswuuu.beeswarm.mod.element.entity.enemy.ant.TextInfo;
 import dev.matswuuu.beeswarm.mod.event.entity.EntityDieEvent;
 import dev.matswuuu.beeswarm.mod.event.entity.EntitySpawnEvent;
 import dev.matswuuu.beeswarm.mod.hive.bee.BeeManager;
+import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
@@ -25,6 +30,7 @@ import java.util.Collection;
 public class AntChallengeManager implements Manager {
 
     TextInfo info = new TextInfo();
+    @AutowiredBean
     BeeManager beeManager;
 
     @Override

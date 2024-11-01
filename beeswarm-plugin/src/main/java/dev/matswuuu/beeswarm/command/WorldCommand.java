@@ -35,7 +35,7 @@ public class WorldCommand {
     @CommandHandler
     public void execute(@Sender User sender,
                         @Completer(WorldCompleter.class) String worldName) {
-        if (!beeSwarmWorldService.teleportToSpawn(sender, worldName))
+        if (!beeSwarmWorldService.teleportToSpawn(sender, worldName.toLowerCase()))
             I18n.sendTranslatableMessage(sender, "beeswarm.command.notenoughbees");
     }
 

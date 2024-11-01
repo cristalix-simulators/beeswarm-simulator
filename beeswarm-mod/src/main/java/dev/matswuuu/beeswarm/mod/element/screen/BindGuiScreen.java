@@ -6,13 +6,14 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
+import ru.cristalix.enginex.element.AbstractElement;
 import ru.cristalix.enginex.element.GuiScreen;
 
 @Setter
 @Getter
 @FieldDefaults(level = AccessLevel.PROTECTED)
 @AllArgsConstructor
-public class BindGuiScreen extends GuiScreen {
+public class BindGuiScreen<T extends AbstractElement<T>> extends AnimatedGuiScreen<T> {
 
     int key;
 

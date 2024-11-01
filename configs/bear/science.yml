@@ -186,8 +186,8 @@ bear:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               clover: 240000
             COLLECT_ABILITY:
-              redBoost: 100
-              blueBoost: 100
+              red-boost: 100
+              blue-boost: 100
         - name: costsOfComputation
           localizedName: beeswarm.quest.costsofcomputation.localizedname
           start: beeswarm.quest.costsofcomputation.start
@@ -269,4 +269,4 @@ bear:
               ladybug: 16
               scorpion: 10
             COLLECT_ABILITY:
-              redBoost: 313
+              red-boost: 313

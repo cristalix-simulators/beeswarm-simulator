@@ -27,16 +27,20 @@ public class Bee {
     @Transient
     long nextToken;
 
-    private int getAmount(int value) {
-        return (int) (value * (1 + 0.1 * level));
+    private int getAmount(int value, double percent) {
+        return (int) (value * (1 + percent * level));
     }
 
     public int getGatherAmount() {
-        return getAmount(beeType.getGatherAmount());
+        return getAmount(beeType.getGatherAmount(), 0.1);
     }
 
     public int getProductionAmount() {
-        return getAmount(beeType.getProductionAmount());
+        return getAmount(beeType.getProductionAmount(), 0.1);
+    }
+
+    public int getDamage() {
+        return getAmount(beeType.getDamage(), 0.05);
     }
 
     @Getter

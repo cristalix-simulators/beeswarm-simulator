@@ -3,17 +3,17 @@ package dev.matswuuu.beeswarm.mod.screen.blender;
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.mod.element.modal.AmountModal;
+import dev.matswuuu.beeswarm.mod.element.screen.AnimatedGuiScreen;
 import dev.matswuuu.beeswarm.mod.element.shop.ItemElement;
-import dev.matswuuu.beeswarm.mod.item.ItemManager;
+import dev.matswuuu.beeswarm.mod.service.item.ItemService;
 import dev.matswuuu.beeswarm.mod.utils.ElementUtil;
-import dev.matswuuu.beeswarm.mod.utils.Utils;
+import dev.matswuuu.beeswarm.mod.utils.NumberFormatter;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.module.BeanInjector;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.val;
-import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.event.input.MouseLeftReleaseEvent;
 import ru.cristalix.enginex.json.JsonContext;
@@ -21,13 +21,10 @@ import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.i18n.I18n;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class BlenderSelectionScreen extends GuiScreen {
+public class BlenderSelectionScreen extends AnimatedGuiScreen<CarvedRectangle> {
 
-    ItemManager itemManager = BeanInjector.getInstance().get(ItemManager.class);
+    ItemService itemService = BeanInjector.getInstance().get(ItemService.class);
     AmountModal amountModal = new AmountModal();
-
-    @NonFinal
-    CarvedRectangle backgroundElement;
 
     @NonFinal
     long amount = 1;
@@ -63,7 +60,7 @@ public class BlenderSelectionScreen extends GuiScreen {
         for (val e : itemPrice.entrySet()) {
             val ingredientName = e.getKey();
             val ingredientAmount = e.getValue();
-            val item = itemManager.getItem(ingredientName);
+            val item = itemService.getItem(ingredientName);
 
             val outlineColor = item == null || item.getAmount() < ingredientAmount ?
                     Palette.RED_LIGHT : Palette.GREEN_LIGHT;
@@ -74,7 +71,7 @@ public class BlenderSelectionScreen extends GuiScreen {
 
         val total = itemPrice.entrySet().stream()
                 .mapToLong(e -> {
-                    val inventoryItem = itemManager.getItem(e.getKey());
+                    val inventoryItem = itemService.getItem(e.getKey());
                     return inventoryItem == null ? 0 : inventoryItem.getAmount() / e.getValue();
                 })
                 .min()
@@ -88,27 +85,15 @@ public class BlenderSelectionScreen extends GuiScreen {
             }
 
             getElementById("craft-button", Button.class)
-                    .setText(I18n.of("beeswarm.structure.blender.craft-n", Utils.formatNumber(amount)));
+                    .setText(I18n.of("beeswarm.structure.blender.craft-n", NumberFormatter.formatNumber(amount)));
             updateSize();
         });
     }
 
     @Override
-    public void close() {
-        if (!Animation.hasAnimation(backgroundElement, "open-close")) {
-            val modal = getTopOpenedModal();
-            if (modal != null) modal.close();
-
-            Animation.play(backgroundElement, "open-close", 0.15, (element, progress) ->
-                    backgroundElement.setScale(1 - 0.5 * progress).setAlpha(1 - progress)
-            ).onComplete(e -> super.close());
-        }
-    }
-
-    @Override
     public void fromJson(JsonContext jsonContext) {
         super.fromJson(jsonContext);
-        backgroundElement = getElementById("background-carved");
+        mainElement = getElementById("background-carved");
         updateSize();
     }
 

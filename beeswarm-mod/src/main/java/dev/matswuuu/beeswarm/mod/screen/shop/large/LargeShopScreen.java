@@ -1,8 +1,11 @@
 package dev.matswuuu.beeswarm.mod.screen.shop.large;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.mod.element.screen.AnimatedGuiScreen;
 import dev.matswuuu.beeswarm.mod.event.screen.shop.large.PreOpenFullItemEvent;
 import dev.matswuuu.beeswarm.mod.screen.shop.AbstractItemElement;
+import dev.matswuuu.beeswarm.mod.screen.shop.ShopScreen;
+import dev.matswuuu.beeswarm.mod.utils.ScreenAnimationUtil;
 import dev.matswuuu.beeswarm.mod.utils.ScreenUtil;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.util.CollectionUtils;
@@ -28,7 +31,7 @@ import ru.cristalix.enginex.util.color.Palette;
 import java.util.Set;
 
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class LargeShopScreen extends GuiScreen {
+public class LargeShopScreen extends ShopScreen {
 
     private static final Set<Integer> OPEN_KEYS = CollectionUtils.setOf(
         Keyboard.KEY_SPACE,
@@ -52,6 +55,7 @@ public class LargeShopScreen extends GuiScreen {
 
     PreviewShopItemElement currentElement;
     boolean selected;
+    boolean fullOpened;
     double elementsAlpha = 1;
 
     public LargeShopScreen(LargeShop shop) {
@@ -92,14 +96,14 @@ public class LargeShopScreen extends GuiScreen {
 
         scroll(elements.get(0));
 
-        val backgroundImage = new Image("shop")
+        mainElement = new Image("shop")
                 .setId("background-image")
                 .setSize(ScreenUtil.getScreenSize())
                 .setOriginAndAlign(Relative.CENTER)
                 .addChild(mainLayout);
 
         setHoverLayer(2);
-        addChild(backgroundImage);
+        addChild(mainElement);
     }
 
     @Override
@@ -120,8 +124,12 @@ public class LargeShopScreen extends GuiScreen {
                 Animation.hasAnimation(this, "open-close")
         ) return;
 
+        mainLayout.rescale();
+
         selected = select;
-        if (selected) {
+        if (selected && !fullOpened) {
+            fullOpened = true;
+
             if (currentElement.isFullLoaded())
                 new PreOpenFullItemEvent(shop, currentElement).call();
             else ModTransferManager.get().send(
@@ -129,18 +137,19 @@ public class LargeShopScreen extends GuiScreen {
         } else {
             closeFull(currentElement.getFullShopItemElement());
         }
-
-        mainLayout.rescale();
     }
 
     private void scroll(int side) {
         val elements = shop.getPreviewItems();
-        val selectedIndex = Math.min(Math.max(elements.indexOf(currentElement) + side, 0), elements.size() - 1);
+        val selectedIndex = Math.min(Math.max(
+                elements.indexOf(currentElement) + side, 0), elements.size() - 1);
         scroll(elements.get(selectedIndex));
     }
 
     public void scroll(PreviewShopItemElement element) {
+        if (fullOpened) return;
         this.currentElement = element;
+
         val layoutOffsetX = mainLayout.getOffset().getX();
         val needOffsetX = -element.getOffset().getX();
         val offsetDif = needOffsetX - layoutOffsetX;
@@ -151,10 +160,8 @@ public class LargeShopScreen extends GuiScreen {
 
     public void openPreview() {
         setSelected(false);
+        elementsAlpha = 1;
         super.open();
-        if (!Animation.hasAnimation(this, "open-close")) {
-            Animation.play(this, "open-close", 0.2, (element, progress) -> setAlpha(progress));
-        }
     }
 
     public void openFull(AbstractItemElement item) {
@@ -172,24 +179,17 @@ public class LargeShopScreen extends GuiScreen {
     }
 
     private void closeFull(FullShopItemElement item) {
-        Animation.play(item, "appear-hide", 0.2, (__, progress) -> {
-            if (item != null) item.setScale(1 - progress);
-        }).onComplete(__ -> getElementById("background-image").removeChild(item));
         if (item != null) item.clearEventListeners(MouseLeftReleaseEvent.class);
 
         Animation.play(currentElement, "play", 0.2, (__, progress) -> {
+            if (item != null) item.setScale(1 - progress);
+
             currentElement.setAlpha(progress);
             elementsAlpha = progress;
+        }).onStop(__ -> {
+            fullOpened = false;
+            getElementById("background-image").removeChild(item);
         });
-    }
-
-    @Override
-    public void close() {
-        if (!Animation.hasAnimation(this, "open-close")) {
-            Animation.play(this, "open-close", 0.2, (element, progress) ->
-                    setAlpha(1 - progress)
-            ).onComplete(element -> super.close());
-        }
     }
 
 }

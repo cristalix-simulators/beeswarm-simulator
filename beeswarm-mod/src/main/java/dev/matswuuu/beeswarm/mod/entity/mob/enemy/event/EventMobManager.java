@@ -1,12 +1,14 @@
 package dev.matswuuu.beeswarm.mod.entity.mob.enemy.event;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.mod.data.entity.enemy.event.EventMob;
 import dev.matswuuu.beeswarm.mod.entity.EntityManager;
-import dev.matswuuu.beeswarm.mod.entity.mob.enemy.EnemyMob;
+import dev.matswuuu.beeswarm.mod.data.entity.enemy.EnemyMob;
 import dev.matswuuu.beeswarm.mod.event.entity.EntityChangeWorldEvent;
 import dev.matswuuu.beeswarm.mod.event.entity.EntityDieEvent;
 import dev.matswuuu.beeswarm.mod.event.entity.EntitySpawnEvent;
 import dev.matswuuu.beeswarm.mod.hive.bee.BeeManager;
+import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
@@ -21,7 +23,9 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class EventMobManager implements Manager {
 
+    @AutowiredBean
     EntityManager entityManager;
+    @AutowiredBean
     BeeManager beeManager;
 
     @Override

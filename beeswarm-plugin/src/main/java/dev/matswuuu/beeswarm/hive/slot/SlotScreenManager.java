@@ -40,7 +40,7 @@ public class SlotScreenManager {
                     beeType.getRarity().name(),
                     Utils.getProfileSkull("bee/" + beeType.getName() + "_bee"),
                     beeType.getLocalizedName(),
-                    beeType.getDamage(),
+                    bee.getDamage(),
                     beeType.getColor().name(),
                     bee.getGatherAmount(),
                     bee.getProductionAmount(),

@@ -3,7 +3,8 @@ package dev.matswuuu.beeswarm.mod.screen.blender;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.ModTransferChannel;
-import dev.matswuuu.beeswarm.mod.item.ItemManager;
+import dev.matswuuu.beeswarm.mod.element.screen.AnimatedGuiScreen;
+import dev.matswuuu.beeswarm.mod.service.item.ItemService;
 import dev.matswuuu.beeswarm.mod.utils.ElementUtil;
 import dev.matswuuu.beeswarm.mod.utils.TimeFormatter;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
@@ -25,13 +26,12 @@ import java.time.Duration;
 @Accessors(chain = true)
 @Setter
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class BlenderCraftScreen extends GuiScreen {
+public class BlenderCraftScreen extends AnimatedGuiScreen<CarvedRectangle> {
 
     private static final long TIME_PER_ITEM = Duration.ofMinutes(5).toMillis();
 
-    final ItemManager itemManager = BeanInjector.getInstance().get(ItemManager.class);
+    final ItemService itemService = BeanInjector.getInstance().get(ItemService.class);
 
-    CarvedRectangle backgroundElement;
     long timeStarted;
     String itemName;
     long amount;
@@ -58,28 +58,12 @@ public class BlenderCraftScreen extends GuiScreen {
     public void open() {
         update();
         super.open();
-        if (!Animation.hasAnimation(backgroundElement, "open-close")) {
-            Animation.play(backgroundElement, "open-close", 0.15, (element, progress) ->
-                    backgroundElement.setScale(0.5 + 0.5 * progress).setAlpha(progress));
-        }
-    }
-
-    @Override
-    public void close() {
-        if (!Animation.hasAnimation(backgroundElement, "open-close")) {
-            val modal = getTopOpenedModal();
-            if (modal != null) modal.close();
-
-            Animation.play(backgroundElement, "open-close", 0.15, (element, progress) ->
-                    backgroundElement.setScale(1 - 0.5 * progress).setAlpha(1 - progress)
-            ).onComplete(e -> super.close());
-        }
     }
 
     @Override
     public void fromJson(JsonContext jsonContext) {
         super.fromJson(jsonContext);
-        backgroundElement = getElementById("background-carved");
+        mainElement = getElementById("background-carved");
 
         val endButton = getElementById("end-button", Button.class);
         val endButtonX = ElementUtil.updateButtonSize(endButton).getX();
@@ -120,7 +104,7 @@ public class BlenderCraftScreen extends GuiScreen {
 
             val done = timeCompleted / TIME_PER_ITEM;
             val left = amount - done;
-            val ticket = itemManager.getItem("ticket");
+            val ticket = itemService.getItem("ticket");
             val active = ticket != null && ticket.getAmount() >= left;
 
             speedButton.setActive(active)

@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.launcher;
 import dev.matswuuu.beeswarm.launcher.configuration.Configuration;
 import dev.matswuuu.beeswarm.launcher.util.CommandUtil;
 import lombok.AccessLevel;
+import lombok.Getter;
 import lombok.Setter;
 import lombok.SneakyThrows;
 import lombok.experimental.FieldDefaults;
@@ -24,10 +25,10 @@ import java.util.stream.Collectors;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class RealmService {
 
+    @Getter
     final Map<String, Set<Integer>> runningRealms = new HashMap<>();
 
     ScheduledExecutorService scheduledExecutor;
-
     @Setter
     Configuration configuration;
 
@@ -46,11 +47,10 @@ public class RealmService {
         var realmType = (String) variables.get("REALM_TYPE");
         var realmId = (int) variables.get("REALM_ID");
 
-        runningRealms.computeIfAbsent(realmType, _ -> new HashSet<>()).add(realmId);
         if (runningRealms.getOrDefault(realmType, Set.of()).contains(realmId) &&
                 !stopIfRunning) return;
 
-        killWindow(realmType, realmId, false);
+//        killWindow(realmType, realmId, false);
 
         var workingDirectory = configuration.directory();
         workingDirectory = "%s/%s".formatted(workingDirectory, variables.get("LOCAL_DIRECTORY"));
@@ -80,13 +80,16 @@ public class RealmService {
                 "bash",
                 "%s/tmux.sh".formatted(configuration.directory()),
                 "-d", configuration.getRunJarScriptFile(),
-                "-s", tempFile.getAbsolutePath()
+                "-s", tempFile.getAbsolutePath(),
+                "-p", "%s/logs".formatted(configuration.directory())
         );
+        processBuilder.inheritIO();
         processBuilder.directory(new File(workingDirectory))
                 .environment().putAll(stringVariables);
 
         log.info("Starting {}", processName);
         processBuilder.start();
+        runningRealms.computeIfAbsent(realmType, _ -> new HashSet<>()).add(realmId);
 
         Thread.sleep(3_000);
     }
@@ -113,6 +116,7 @@ public class RealmService {
                             boolean ignoreDeathlessness) {
         if (!ignoreDeathlessness &&
                 configuration.deathlessRealms().contains(realmId)) return;
+        if (!runningRealms.containsKey(realmType)) return;
 
         runningRealms.get(realmType).remove(realmId);
         var windowName = getWindowName(realmType, realmId);

@@ -3,8 +3,10 @@ package dev.matswuuu.beeswarm.mod.screen.shop.large;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.mod.element.shop.ItemElement;
 import dev.matswuuu.beeswarm.mod.event.screen.shop.BuyItemEvent;
+import dev.matswuuu.beeswarm.mod.screen.settings.SettingsService;
 import dev.matswuuu.beeswarm.mod.screen.shop.AbstractItemElement;
-import dev.matswuuu.beeswarm.mod.utils.Utils;
+import dev.matswuuu.beeswarm.mod.utils.NumberFormatter;
+import dev.matswuuu.sprukkit.mod.module.BeanInjector;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.SuperBuilder;
@@ -66,6 +68,7 @@ public class FullShopItemElement extends AbstractItemElement {
                     .setPos(new V3(14, nameCarvedY + 14))
                     .setOriginAndAlign(Relative.TOP_LEFT);
             descriptionContainer.addChild(noBuffsText);
+            rightY += noBuffsText.getSize().getY() + 14;
         } else {
             val characteristicsText = new Text(characteristics)
                     .setAutoSkip(372)
@@ -82,6 +85,7 @@ public class FullShopItemElement extends AbstractItemElement {
                     .setPos(new V3(14, -14))
                     .setOriginAndAlign(Relative.BOTTOM_LEFT);
             descriptionContainer.addChild(noItemsText);
+            rightY += noItemsText.getSize().getY() + 14;
         } else {
             val itemLayout = new HorizontalLayout(8)
                     .setOriginAndAlign(Relative.BOTTOM_LEFT);
@@ -142,7 +146,7 @@ public class FullShopItemElement extends AbstractItemElement {
     }
 
     private Container signElement() {
-        val priceText = new Text(Utils.formatNumber(honeyPrice) + " \uE32C")
+        val priceText = new Text(NumberFormatter.formatNumber(honeyPrice) + " \uE32C")
                 .setId("price-text")
                 .setScale(1.64)
                 .setOriginAndAlign(new V3(0.5, 0.74));
@@ -161,6 +165,9 @@ public class FullShopItemElement extends AbstractItemElement {
         val random = new Random();
         signContainer.registerEvent(PostTickEvent.class, event -> {
             if (!Animation.hasAnimation(signContainer, "move")) {
+                val settingsService = BeanInjector.getInstance().get(SettingsService.class);
+                if (!settingsService.getBoolean("enable-shop-sign-movement")) return;
+
                 Animation.play(signContainer, "move", random.nextDouble(3, 4.4), EasingFunc.EASE_IN_OUT_CUBIC, (e, progress) ->
                         signContainer.setRotationZ(-progress * 44 + 14)
                 ).playAfter(signContainer, "move", random.nextDouble(3, 4.4), EasingFunc.EASE_IN_OUT_CUBIC, (e, progress) ->
@@ -178,8 +185,8 @@ public class FullShopItemElement extends AbstractItemElement {
         super.setCanPurchase(state, missingItems, isEnoughHoney);
 
         val text = isEnoughHoney ?
-                Utils.formatNumber(honeyPrice) + " \uE32C" :
-                "§c" + Utils.formatNumber(honeyPrice) + " §r\uE32C";
+                NumberFormatter.formatNumber(honeyPrice) + " \uE32C" :
+                "§c" + NumberFormatter.formatNumber(honeyPrice) + " §r\uE32C";
         getElementById("price-text", Text.class).setValue(text);
     }
 

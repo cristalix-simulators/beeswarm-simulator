@@ -28,7 +28,8 @@ public class PlayerCollectImpaleTokenListener {
             target.setHealth((int) (health - Math.min(health * damagePercent, maxDamage)));
         }
 
-        ModTransferManager.get().send(ModTransferChannel.HIVE_BEE_TOKEN_IMPALE, user);
+        ModTransferManager.get().send(
+                ModTransferChannel.HIVE_BEE_ABILITY_ACTIVATE, user, token.getName());
     }
 
 }

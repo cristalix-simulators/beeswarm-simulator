@@ -36,7 +36,7 @@ public class QuestScreen extends BookScreen {
                 .setAlign(new V3(0.26, 0.44))
                 .setOrigin(Relative.CENTER);
 
-        backgroundElement.setSize(new V3(1248, 660))
+        mainElement.setSize(new V3(1248, 660))
                 .addChild(layout, noQuestsText);
 
         for (val quest : quests)

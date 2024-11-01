@@ -2,8 +2,8 @@ package dev.matswuuu.beeswarm.mod.screen.inventory;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.mod.element.modal.ConfirmationModal;
-import dev.matswuuu.beeswarm.mod.item.InventoryItem;
-import dev.matswuuu.beeswarm.mod.utils.Utils;
+import dev.matswuuu.beeswarm.mod.data.item.InventoryItem;
+import dev.matswuuu.beeswarm.mod.utils.NumberFormatter;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -26,7 +26,7 @@ public class InventoryItemElement extends CarvedRectangle {
 
     public InventoryItemElement(ConfirmationModal confirmationModal, InventoryItem item,
                                 Text useItemLabel, Text repeatItemLabel) {
-        amountText = new Text(Utils.formatNumber(item.getAmount()))
+        amountText = new Text(NumberFormatter.formatNumber(item.getAmount()))
                 .setOriginAndAlign(Relative.CENTER);
 
         val textRectangle = new CarvedRectangle(4, 0)

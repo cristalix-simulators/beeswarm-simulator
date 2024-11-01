@@ -1,0 +1,19 @@
+[
+  {
+    "gumdrops-particles": [0, 10, 35, 80],
+    "sprinkler-particles": [0, 50, 100, 200],
+    "field-boost-particles": [0, 5, 20, 40],
+    "enable-bomb-particle": true
+  },
+  {
+    "enable-shop-sign-movement": true,
+    "enable-open-and-close-screen-animations": true
+  },
+  {
+    "hide-players": false,
+    "hide-amulets": false,
+    "hide-bees": false,
+    "enable-advices": true,
+    "enable-cursor-message": true
+  }
+]

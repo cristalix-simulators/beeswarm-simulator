@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.mod.screen.amulet;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.mod.element.screen.AnimatedGuiScreen;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.util.ItemBuilder;
 import dev.xdark.clientapi.gui.Screen;
@@ -25,19 +26,17 @@ import java.time.Duration;
 import java.util.List;
 
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class AmuletConfirmationScreen extends GuiScreen {
-
-    final Container container;
+public class AmuletConfirmationScreen extends AnimatedGuiScreen<Container> {
 
     boolean closed;
     double animationStep;
 
     public AmuletConfirmationScreen(String oldName, List<String> oldBuffs,
                                     String newName, List<String> newBuffs) {
-        this.container = new Container()
+        mainElement = new Container()
                 .setOriginAndAlign(Relative.CENTER)
                 .setSize(new V3(900, 684));
-        addChild(container);
+        addChild(mainElement);
 
         val keepOldButton = new Button(I18N.BEESWARM_AMULET_KEEPOLD, ButtonColor.RED)
                 .setPos(new V3(0, -14))
@@ -103,7 +102,7 @@ public class AmuletConfirmationScreen extends GuiScreen {
                 .setOriginAndAlign(new V3(0.44, 0.5))
                 .addChild(itemRender, buffsLayout);
 
-        container.addChild(backgroundElement);
+        mainElement.addChild(backgroundElement);
         return backgroundElement;
     }
 

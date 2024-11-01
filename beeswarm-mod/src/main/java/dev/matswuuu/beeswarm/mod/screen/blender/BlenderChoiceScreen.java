@@ -1,8 +1,9 @@
 package dev.matswuuu.beeswarm.mod.screen.blender;
 
 import dev.matswuuu.beeswarm.I18NPattern;
+import dev.matswuuu.beeswarm.mod.element.screen.AnimatedGuiScreen;
 import dev.matswuuu.beeswarm.mod.element.shop.ItemElement;
-import dev.matswuuu.beeswarm.mod.item.ItemManager;
+import dev.matswuuu.beeswarm.mod.service.item.ItemService;
 import dev.matswuuu.beeswarm.mod.utils.ElementUtil;
 import dev.matswuuu.sprukkit.mod.module.BeanInjector;
 import lombok.AccessLevel;
@@ -24,11 +25,10 @@ import java.util.List;
 @Setter
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class BlenderChoiceScreen extends GuiScreen {
+public class BlenderChoiceScreen extends AnimatedGuiScreen<CarvedRectangle> {
 
-    ItemManager itemManager = BeanInjector.getInstance().get(ItemManager.class);
+    ItemService itemService = BeanInjector.getInstance().get(ItemService.class);
 
-    CarvedRectangle backgroundElement;
     List<BlenderItem> blenderItems;
     BlenderItem currentItem;
 
@@ -38,7 +38,7 @@ public class BlenderChoiceScreen extends GuiScreen {
 
         val total = currentItem.getItemPrice().entrySet().stream()
                 .mapToLong(e -> {
-                    val inventoryItem = itemManager.getItem(e.getKey());
+                    val inventoryItem = itemService.getItem(e.getKey());
                     return inventoryItem == null ? 0 : inventoryItem.getAmount() / e.getValue();
                 })
                 .min()
@@ -67,7 +67,7 @@ public class BlenderChoiceScreen extends GuiScreen {
         for (val e : currentItem.getItemPrice().entrySet()) {
             val ingredientName = e.getKey();
             val ingredientAmount = e.getValue();
-            val item = itemManager.getItem(ingredientName);
+            val item = itemService.getItem(ingredientName);
 
             val outlineColor = item == null || item.getAmount() < ingredientAmount ?
                     Palette.RED_LIGHT : Palette.GREEN_LIGHT;
@@ -84,31 +84,14 @@ public class BlenderChoiceScreen extends GuiScreen {
     public void open(int index) {
         currentItem = blenderItems.get(index);
         scroll(0);
-
         super.open();
-        if (!Animation.hasAnimation(backgroundElement, "open-close")) {
-            Animation.play(backgroundElement, "open-close", 0.15, (element, progress) ->
-                    backgroundElement.setScale(0.5 + 0.5 * progress).setAlpha(progress));
-        }
-    }
-
-    @Override
-    public void close() {
-        if (!Animation.hasAnimation(backgroundElement, "open-close")) {
-            val modal = getTopOpenedModal();
-            if (modal != null) modal.close();
-
-            Animation.play(backgroundElement, "open-close", 0.15, (element, progress) ->
-                    backgroundElement.setScale(1 - 0.5 * progress).setAlpha(1 - progress)
-            ).onComplete(e -> super.close());
-        }
     }
 
     @Override
     public void fromJson(JsonContext context) {
         super.fromJson(context);
 
-        backgroundElement = getElementById("background-carved");
+        mainElement = getElementById("background-carved");
         val craftButton = getElementById("craft-button", Button.class);
 
         ElementUtil.updateButtonSize(craftButton);

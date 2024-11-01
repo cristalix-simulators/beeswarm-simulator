@@ -60,6 +60,8 @@ public class CommandService {
 
             realmService.killWindow(args[0], Integer.parseInt(args[1]), true);
         });
+        registerCommand("running", (_) ->
+                log.info("Running realms: {}", realmService.getRunningRealms()));
 
         var scanner = new Scanner(System.in);
 

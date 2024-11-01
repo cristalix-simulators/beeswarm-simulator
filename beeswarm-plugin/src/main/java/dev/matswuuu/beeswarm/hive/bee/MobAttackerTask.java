@@ -54,14 +54,13 @@ public class MobAttackerTask implements Runnable {
             for (var bee : userBess) {
                 if (bee == null || bee.getLevel() < target.getLevel()) continue;
 
-                var beeType = bee.getBeeType();
-                var additionalDamage = switch (beeType.getColor()) {
+                var additionalDamage = switch (bee.getBeeType().getColor()) {
                     case COLORLESS -> Stats.BEE_COLORLESS_ATTACK;
                     case BLUE -> Stats.BEE_BLUE_ATTACK;
                     case RED -> Stats.BEE_RED_ATTACK;
                 };
 
-                total += (beeType.getDamage() * stats.get(additionalDamage) *
+                total += (bee.getDamage() * stats.get(additionalDamage) *
                         stats.get(Stats.BEE_ATTACK)) * (bee.isGifted() ? 1.5 : 1);
             }
             var totalDamage = (int) pollenManager.multiplyCritical(user, total);

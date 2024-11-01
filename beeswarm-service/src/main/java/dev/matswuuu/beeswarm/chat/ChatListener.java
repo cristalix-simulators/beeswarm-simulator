@@ -16,17 +16,14 @@ import ru.cristalix.core.network.ISocketClient;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class ChatListener {
 
-    IAccountService accountService = IAccountService.get();
+    ISocketClient socketClient;
     String socketNamespace;
 
     @SocketHandler(PlayerSendChatMessagePacket.class)
     public void onPlayerSendChatMessage(PlayerSendChatMessagePacket packet) {
-        accountService.getNameByUuid(packet.getPlayerId()).thenAccept(name ->
-                log.info("Received message from realm with id {}, player {}({}): '{}'",
-                        packet.getRealmId(), name, packet.getPlayerId(), packet.getMessage())
-        );
-
-        ISocketClient.get().write(socketNamespace, packet);
+        log.info("Received message from realm with id {}, player {}: '{}'",
+                packet.getRealmId(), packet.getPlayerId(), packet.getMessage());
+        socketClient.write(socketNamespace, packet);
     }
 
 }

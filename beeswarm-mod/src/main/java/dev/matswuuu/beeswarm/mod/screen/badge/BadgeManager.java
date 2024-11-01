@@ -1,15 +1,12 @@
 package dev.matswuuu.beeswarm.mod.screen.badge;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
-import dev.matswuuu.beeswarm.mod.bytebuf.handlers.entity.token.TokenReader;
-import dev.matswuuu.beeswarm.mod.bytebuf.handlers.screen.BadgeReader;
-import dev.matswuuu.beeswarm.mod.hud.bind.OverlayBindElement;
-import dev.matswuuu.beeswarm.mod.hud.bind.hotbar.HotBarBind;
-import dev.matswuuu.beeswarm.mod.hud.bind.hotbar.HotBarBindElement;
+import dev.matswuuu.beeswarm.mod.element.hud.bind.OverlayBindElement;
+import dev.matswuuu.beeswarm.mod.input.bind.overlay.hotbar.HotBarBind;
+import dev.matswuuu.beeswarm.mod.element.hud.bind.HotBarBindElement;
 import dev.matswuuu.beeswarm.mod.utils.CommandUtils;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
-import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.ByteBufHandlerService;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -40,11 +37,6 @@ public class BadgeManager implements Manager, HotBarBind {
                 ModTransferChannel.BADGES_UPDATE,
                 this::updateBadges
         );
-    }
-
-    @Override
-    public void registerByteBufHandlers(ByteBufHandlerService byteBufHandlerService) {
-        byteBufHandlerService.registerHandlers(new BadgeReader());
     }
 
     private void addBadges(Collection<Badge> badgeCollection) {

@@ -14,6 +14,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.bukkit.entity.Player;
 import org.springframework.stereotype.Component;
 import ru.cristalix.wada.Wada;
+import ru.cristalix.wada.module.booster.Booster;
 
 import java.util.Map;
 
@@ -23,7 +24,7 @@ public class BearQuestManager {
 
     public void startQuest(User user, AbstractBear bear, BearQuestData questData) {
         var player = user.getPlayer();
-        log.debug("{}({}) started new quest {}",
+        log.info("{}({}) started new quest {}",
                 player.getName(), user.getId(), questData.getName());
 
         var localizedName = questData.getLocalizedName();
@@ -51,7 +52,7 @@ public class BearQuestManager {
 
 
     public void endQuest(User user, AbstractBear bear, BearQuestData quest) {
-        log.debug("{}({}) ended quest {}",
+        log.info("{}({}) ended quest {}",
                 user.getPlayer().getName(), user.getId(), quest.getName());
 
         user.getQuests().raiseCompletedQuestAmount(bear.getName());

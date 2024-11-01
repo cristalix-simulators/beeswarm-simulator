@@ -2,8 +2,8 @@ package dev.matswuuu.beeswarm.mod.screen.inventory;
 
 import dev.matswuuu.beeswarm.mod.element.modal.ConfirmationModal;
 import dev.matswuuu.beeswarm.mod.element.screen.BindGuiScreen;
-import dev.matswuuu.beeswarm.mod.item.InventoryItem;
-import dev.matswuuu.beeswarm.mod.utils.Utils;
+import dev.matswuuu.beeswarm.mod.data.item.InventoryItem;
+import dev.matswuuu.beeswarm.mod.utils.NumberFormatter;
 import dev.xdark.clientapi.gui.Screen;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
@@ -21,14 +21,13 @@ import java.util.List;
 import java.util.Map;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class InventoryScreen extends BindGuiScreen {
+public class InventoryScreen extends BindGuiScreen<CarvedRectangle> {
 
     Map<String, InventoryItemElement> itemElements = new HashMap<>();
     Text useItemLabel;
     Text repeatItemLabel;
     Text emptyText;
     VerticalScrollView<GridLayout> itemScroll;
-    CarvedRectangle backgroundElement;
     ConfirmationModal confirmationModal = new ConfirmationModal();
 
     public InventoryScreen(int key) {
@@ -64,13 +63,13 @@ public class InventoryScreen extends BindGuiScreen {
                 .setPos(new V3(0, -32))
                 .setOriginAndAlign(Relative.TOP_LEFT);
 
-        backgroundElement = new CarvedRectangle()
+        mainElement = new CarvedRectangle()
                 .setSize(new V3(646, 384))
                 .setColor(Palette.GREY_DARK.alpha(0.62))
                 .setOriginAndAlign(Relative.CENTER)
                 .addChild(useItemLabel, repeatItemLabel, itemScroll, emptyText, label);
 
-        addChild(backgroundElement);
+        addChild(mainElement);
         addModal(confirmationModal);
     }
 
@@ -81,22 +80,6 @@ public class InventoryScreen extends BindGuiScreen {
             itemScroll.addChild(itemElements.get(item.getName()));
 
         super.open();
-        if (!Animation.hasAnimation(backgroundElement, "open-close")) {
-            Animation.play(backgroundElement, "open-close", 0.15, (element, progress) ->
-                    backgroundElement.setScale(0.5 + 0.5 * progress).setAlpha(progress));
-        }
-    }
-
-    @Override
-    public void close() {
-        if (!Animation.hasAnimation(backgroundElement, "open-close")) {
-            val modal = getTopOpenedModal();
-            if (modal != null) modal.close();
-
-            Animation.play(backgroundElement, "open-close", 0.15, (element, progress) ->
-                    backgroundElement.setScale(1 - 0.5 * progress).setAlpha(1 - progress)
-            ).onComplete(e -> super.close());
-        }
     }
 
     @Override
@@ -120,7 +103,7 @@ public class InventoryScreen extends BindGuiScreen {
 
         val tooltip = item.getTooltip();
         element.registerEvent(PreRenderEvent.class, event -> {
-            if (element.isHover() && !Animation.hasAnimation(backgroundElement, "open-close"))
+            if (element.isHover() && !Animation.hasAnimation(mainElement, "open-close"))
                 tooltip.render();
         });
 
@@ -133,7 +116,7 @@ public class InventoryScreen extends BindGuiScreen {
 
     public void updateItem(InventoryItem item) {
         itemElements.get(item.getName()).getAmountText()
-                .setValue(Utils.formatNumber(item.getAmount()));
+                .setValue(NumberFormatter.formatNumber(item.getAmount()));
     }
 
 }

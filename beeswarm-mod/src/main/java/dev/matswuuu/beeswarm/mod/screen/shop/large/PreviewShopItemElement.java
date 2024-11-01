@@ -37,20 +37,23 @@ public class PreviewShopItemElement extends CarvedRectangle {
                 .setColor(Palette.GREY_MIDDLE.alpha(0.28))
                 .addChild(nameText);
 
-        val typeTooltip = TooltipData.builder()
-                .autoSkip(400)
-                .linesArray(String.format(I18NPattern.ITEM_TYPE_DESCRIPTION_PATTERN, type))
-                .build();
-        val typeImage = new Image(type)
-                .setSize(new V3(32, 32))
-                .setOriginAndAlign(Relative.CENTER);
-        val typeMask = new Mask()
-                .setSize(new V3(48, 48))
-                .setOutlineColor(Palette.GREY_MIDDLE.alpha(0.28))
-                .setPos(new V3( 14, 56))
-                .setOriginAndAlign(Relative.TOP_LEFT)
-                .addChild(typeImage)
-                .setTooltip(typeTooltip);
+        if (!type.isEmpty()) {
+            val typeTooltip = TooltipData.builder()
+                    .autoSkip(400)
+                    .linesArray(String.format(I18NPattern.ITEM_TYPE_DESCRIPTION_PATTERN, type))
+                    .build();
+            val typeImage = new Image(type)
+                    .setSize(new V3(32, 32))
+                    .setOriginAndAlign(Relative.CENTER);
+            val typeMask = new Mask()
+                    .setSize(new V3(48, 48))
+                    .setOutlineColor(Palette.GREY_MIDDLE.alpha(0.28))
+                    .setPos(new V3(14, 56))
+                    .setOriginAndAlign(Relative.TOP_LEFT)
+                    .addChild(typeImage)
+                    .setTooltip(typeTooltip);
+            addChild(typeMask);
+        }
 
         val image = new Image(name)
                 .setSize(new V3(204, 204))
@@ -61,7 +64,7 @@ public class PreviewShopItemElement extends CarvedRectangle {
         setColor(Palette.GREY_DARK.alpha(0.28));
         setOutlineColor(Palette.GREY.alpha(0.28));
         setOrigin(Relative.CENTER);
-        addChild(nameCarved, typeMask, image);
+        addChild(nameCarved, image);
     }
 
     public boolean isFullLoaded() {

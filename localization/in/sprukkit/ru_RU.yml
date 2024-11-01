@@ -6,6 +6,8 @@ sprukkit:
     successful: "§aУспешно!"
   mod:
     reloaded: "§ai §rМод §a§l%s §rперезагружен!"
+    loading-screen:
+      resources: "Загрузка ресурсов"
   whitelist:
     test-warning: " §cВыйдите, если Вы не являетесь тестером!\n"
     player-not-found: " Игрок '§9%s§r' не найден!"

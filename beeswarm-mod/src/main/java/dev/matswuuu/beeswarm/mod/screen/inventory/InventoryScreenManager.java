@@ -3,18 +3,19 @@ package dev.matswuuu.beeswarm.mod.screen.inventory;
 import dev.matswuuu.beeswarm.mod.event.item.AddItemEvent;
 import dev.matswuuu.beeswarm.mod.event.item.UpdateItemEvent;
 import dev.matswuuu.beeswarm.mod.event.item.RemoveItemEvent;
-import dev.matswuuu.beeswarm.mod.hud.bind.OverlayBindElement;
-import dev.matswuuu.beeswarm.mod.hud.bind.hotbar.HotBarBind;
-import dev.matswuuu.beeswarm.mod.hud.bind.hotbar.HotBarBindElement;
-import dev.matswuuu.beeswarm.mod.item.InventoryItem;
-import dev.matswuuu.beeswarm.mod.item.ItemManager;
+import dev.matswuuu.beeswarm.mod.element.hud.bind.OverlayBindElement;
+import dev.matswuuu.beeswarm.mod.input.bind.overlay.hotbar.HotBarBind;
+import dev.matswuuu.beeswarm.mod.element.hud.bind.HotBarBindElement;
+import dev.matswuuu.beeswarm.mod.data.item.InventoryItem;
+import dev.matswuuu.beeswarm.mod.service.item.ItemService;
+import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
-import dev.matswuuu.sprukkit.mod.module.BeanInjector;
 import dev.xdark.clientapi.event.gui.ScreenDisplay;
 import dev.xdark.clientapi.gui.ingame.InventorySurvivalScreen;
 import lombok.AccessLevel;
 import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.lwjgl.input.Keyboard;
 import ru.cristalix.enginex.Enginex;
@@ -22,6 +23,7 @@ import ru.cristalix.enginex.Enginex;
 import java.util.List;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor
 public class InventoryScreenManager implements Manager, HotBarBind {
 
     @Getter
@@ -29,7 +31,8 @@ public class InventoryScreenManager implements Manager, HotBarBind {
             new HotBarBindElement(0, Keyboard.KEY_E, "beeswarm.bind.inventory-screen", "inventory");
 
     InventoryScreen inventoryScreen = new InventoryScreen(getKey());
-    ItemManager itemManager = BeanInjector.getInstance().get(ItemManager.class);
+    @AutowiredBean
+    ItemService itemService;
 
     @Override
     public void registerEvents(EventManager eventManager) {
@@ -49,7 +52,7 @@ public class InventoryScreenManager implements Manager, HotBarBind {
     }
 
     private List<InventoryItem> getSortedItems() {
-        return itemManager.getItems(InventoryItem.Type.values());
+        return itemService.getItems(InventoryItem.Type.values());
     }
 
     private void addItem(AddItemEvent event) {

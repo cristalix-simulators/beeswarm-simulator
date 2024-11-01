@@ -1,5 +1,6 @@
 plugins {
-    id("gg.cristalix.bundler") version "6.0.4"
+    id("gg.cristalix.bundler") version "6.0.6"
+    id("sprukkit-mod-reflector") version "0.0.2"
 }
 
 apply {
@@ -21,7 +22,7 @@ dependencies {
     implementation(project(":beeswarm-constants"))
     implementation("dev.matswuuu.sprukkit:sprukkit-mod:0.0.2")
 
-    implementation("ru.cristalix:enginex:4.3.4")
+    implementation("ru.cristalix:enginex:4.3.5")
 }
 
 tasks {
@@ -33,9 +34,25 @@ tasks {
         modVersion = version.toString()
     }
 
+    generateDependentClasses {
+        reflector {
+            beanClasses = setOf(
+                "Bean",
+                "BeanPostProcessor",
+                "Manager",
+                "EventListener",
+                "MessageListener",
+                "ByteBufReader",
+                "ByteBufWriter",
+
+                "OverlayBindManager"
+            )
+        }
+    }
+
     compileJava {
+        dependsOn("generateDependentClasses")
         options.encoding = "UTF-8"
-        options.compilerArgs.add("-Xlint:-options")
     }
 
     build {
@@ -45,10 +62,9 @@ tasks {
     jar {
         dependsOn(":beeswarm-constants:jar")
 
+        duplicatesStrategy = DuplicatesStrategy.EXCLUDE
         from(configurations.getByName("runtimeClasspath").map {
             if (it.isDirectory) it else zipTree(it)
         })
-
-        duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     }
 }

@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.mod.entity;
 
+import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import dev.xdark.clientapi.event.render.RenderTickPost;
@@ -13,6 +14,7 @@ import ru.cristalix.enginex.Enginex;
 @RequiredArgsConstructor
 public class ServerSideEntityManager implements Manager {
 
+    @AutowiredBean
     EntityManager entityManager;
 
     @Override

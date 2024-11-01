@@ -26,6 +26,8 @@ while IFS='=' read -r key value; do
     fi
 done < "$file"
 
+cd "${WORKING_DIRECTORY}" || echo "Could not cd to ${WORKING_DIRECTORY}"
+
 /usr/java21/jdk-21/bin/java --enable-preview \
     -XX:+UseG1GC \
     -XX:+ParallelRefProcEnabled \
@@ -59,11 +61,12 @@ done < "$file"
     --add-opens java.base/jdk.internal.access=ALL-UNNAMED \
     --add-opens java.base/jdk.internal.misc=ALL-UNNAMED \
     --add-opens java.base/java.time=ALL-UNNAMED \
+    --add-opens java.management/sun.management=ALL-UNNAMED \
     --add-opens java.base/java.lang=ALL-UNNAMED \
     --add-opens java.base/java.lang.reflect=ALL-UNNAMED \
     --add-opens java.base/java.io=ALL-UNNAMED \
     --add-exports java.base/sun.nio.ch=ALL-UNNAMED \
     --add-exports jdk.unsupported/sun.misc=ALL-UNNAMED \
     -Xms"${MEMORY}" -Xmx"${MEMORY}" \
-    -cp "${WORKING_DIRECTORY}${JAR}" "${MAIN_CLASS}" \
+    -cp "${JAR}" "${MAIN_CLASS}" \
     --port "${port}"

@@ -39,8 +39,8 @@ public class CursorMessageManager {
             for (var data : e.getValue()) {
                 var pollen = data.getKey();
                 var honey = data.getValue();
-                if (pollen >= 1) messages.add("§6+ §r\uE3C7 §6" + Utils.formatNumber(pollen));
-                if (honey >= 1) messages.add("§6+ §r\uE32B §6" + Utils.formatNumber(honey));
+                if (pollen >= 1) messages.add("§6+ §r\uE3C7 §6%s".formatted(Utils.formatNumber(pollen)));
+                if (honey >= 1) messages.add("§6+ §r\uE32B §6%s".formatted(Utils.formatNumber(honey)));
             }
 
             ModTransferManager.get().send(

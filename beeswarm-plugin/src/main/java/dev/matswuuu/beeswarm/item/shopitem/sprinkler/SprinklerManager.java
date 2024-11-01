@@ -73,11 +73,10 @@ public class SprinklerManager {
         player.teleport(playerMid.clone().add(0, 3, 0));
         ModTransferManager.get().send(ModTransferChannel.PLACE_SPRINKLER, user,
             field.getWorld(),
-            playerMid.getBlockX(),
-            playerMid.getBlockY(),
-            playerMid.getBlockZ(),
-            sprinkler.getRate(),
-            sprinkler.getRadius()
+            (double) playerMid.getBlockX() - 0.5,
+            (double) playerMid.getBlockY(),
+            (double) playerMid.getBlockZ() - 0.5,
+            sprinkler.getRate()
         );
     }
 

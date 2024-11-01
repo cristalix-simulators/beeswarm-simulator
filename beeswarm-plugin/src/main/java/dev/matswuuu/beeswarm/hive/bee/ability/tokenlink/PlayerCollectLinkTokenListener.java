@@ -27,7 +27,8 @@ public class PlayerCollectLinkTokenListener {
         tokenService.collectAll(user.getPlayer());
 
         var location = fb.getLocation();
-        ModTransferManager.get().send(ModTransferChannel.HIVE_BEE_TOKEN_TOKEN_LINK, user,
+        ModTransferManager.get().send(ModTransferChannel.ACTIVATE_USABLE_ITEM, user,
+                event.getToken().getName(),
                 location.getX(),
                 location.getY() + 1,
                 location.getZ()

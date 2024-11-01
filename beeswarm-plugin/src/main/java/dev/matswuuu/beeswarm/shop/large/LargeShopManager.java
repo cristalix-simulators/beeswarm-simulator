@@ -81,10 +81,10 @@ public class LargeShopManager implements ShopManager<LargeShop>, Listener {
             var json = itemService.getJson(itemName);
             var itemClass = itemService.getItemClass(itemName);
 
-            Equipment part;
+            Equipment part = null;
             if (itemClass == Tool.class) part = Equipment.TOOL;
             else if (itemClass == Sprinkler.class) part = Equipment.SPRINKLER;
-            else part = Equipment.valueOf(json.get("part").getAsString());
+            else if (json.has("part")) part = Equipment.valueOf(json.get("part").getAsString());
 
             var localizedName = json.has("localizedName") ?
                     json.get("localizedName").getAsString() : itemName;
@@ -92,7 +92,7 @@ public class LargeShopManager implements ShopManager<LargeShop>, Listener {
             Collections.addAll(args,
                     itemName,
                     ItemUtil.getInventoryLocalizedName(localizedName),
-                    part.toString().toLowerCase()
+                    part == null ? "" : part.toString().toLowerCase()
             );
         }
 

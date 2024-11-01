@@ -1,8 +1,7 @@
 package dev.matswuuu.beeswarm.mod.screen.amulet;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
-import dev.matswuuu.beeswarm.mod.bytebuf.handlers.entity.token.TokenReader;
-import dev.matswuuu.beeswarm.mod.bytebuf.handlers.screen.AmuletConfirmationScreenReader;
+import dev.matswuuu.beeswarm.mod.bytebuf.readers.screen.AmuletConfirmationScreenReader;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.ByteBufHandlerService;
 import dev.matswuuu.sprukkit.mod.module.Manager;
@@ -18,11 +17,6 @@ public class AmuletConfirmationScreenManager implements Manager {
                 ModTransferChannel.AMULET_CONFIRMATION_SCREEN_OPEN,
                 AmuletConfirmationScreen.class, this::open
         );
-    }
-
-    @Override
-    public void registerByteBufHandlers(ByteBufHandlerService byteBufHandlerService) {
-        byteBufHandlerService.registerHandlers(new AmuletConfirmationScreenReader());
     }
 
     private void open(AmuletConfirmationScreen screen) {

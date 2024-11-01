@@ -1,8 +1,10 @@
 package dev.matswuuu.beeswarm.mod.entity.mob.enemy.area;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.mod.data.entity.enemy.area.AreaMob;
 import dev.matswuuu.beeswarm.mod.event.entity.EntitySpawnEvent;
 import dev.matswuuu.beeswarm.mod.hive.bee.BeeManager;
+import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
@@ -15,6 +17,7 @@ import lombok.val;
 @RequiredArgsConstructor
 public class AreaMobManager implements Manager {
 
+    @AutowiredBean
     BeeManager beeManager;
 
     @Override

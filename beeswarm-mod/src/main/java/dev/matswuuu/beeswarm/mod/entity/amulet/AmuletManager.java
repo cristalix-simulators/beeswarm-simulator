@@ -1,8 +1,10 @@
 package dev.matswuuu.beeswarm.mod.entity.amulet;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.mod.data.entity.amulet.Amulet;
 import dev.matswuuu.beeswarm.mod.event.entity.EntityDieEvent;
 import dev.matswuuu.beeswarm.mod.event.entity.EntitySpawnEvent;
+import dev.matswuuu.beeswarm.mod.event.settings.option.SettingsOptionValueChangedEvent;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
@@ -13,6 +15,7 @@ import dev.xdark.clientapi.event.lifecycle.GameLoop;
 import dev.xdark.clientapi.item.Item;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 import lombok.val;
 import lombok.var;
 import ru.cristalix.enginex.Enginex;
@@ -24,8 +27,19 @@ public class AmuletManager implements Manager {
 
     Map<String, Amulet> amulets = new HashMap<>();
 
+    @NonFinal
+    boolean hide;
+
     @Override
     public void registerEvents(EventManager eventManager) {
+        eventManager.registerEventHandler(SettingsOptionValueChangedEvent.class, event -> {
+            val option = event.getOption();
+            if (!option.getKey().equals("hide-amulets")) return;
+
+            hide = option.getValue().getAsBoolean();
+            if (hide) amulets.values().forEach(a -> a.getEntity().teleport(0, 0, 0));
+        });
+
         Enginex.registerEvent(GameLoop.class, event -> move());
     }
 
@@ -59,6 +73,8 @@ public class AmuletManager implements Manager {
     }
 
     private void move() {
+        if (hide) return;
+
         val player = Enginex.getPlayer();
         val prevX = player.getPrevX();
         val prevY = player.getPrevY();

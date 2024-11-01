@@ -1,0 +1,42 @@
+{
+  "type": "gui_screen",
+  "childs": [
+    {
+      "type": "carved_rectangle",
+      "color": {
+        "palette": "GREY_DARK",
+        "alpha": 0.62
+      },
+      "size": [580, 380],
+      "origin": "CENTER",
+      "align": "CENTER",
+      "childs": [
+        {
+          "type": "vertical_scroll",
+          "color": {
+            "palette": "GREY_DARK",
+            "alpha": 0.62
+          },
+          "size": [552, 352],
+          "pos": [14, 14],
+          "origin": "TOP_LEFT",
+          "align": "TOP_LEFT",
+          "bar_element": {
+            "pos": [0, 0]
+          },
+          "childs": [
+            {
+              "type": "grid_layout",
+              "id": "texts-layout",
+              "priority": "VERTICAL",
+              "rows": -1,
+              "columns": 1,
+              "horizontalSpacing": 8,
+              "verticalSpacing": 8
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

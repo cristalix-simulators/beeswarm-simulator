@@ -1,0 +1,79 @@
+package dev.matswuuu.beeswarm.mod.utils;
+
+import dev.matswuuu.beeswarm.mod.screen.settings.SettingsService;
+import dev.matswuuu.sprukkit.mod.module.BeanInjector;
+import lombok.experimental.UtilityClass;
+import lombok.val;
+import ru.cristalix.enginex.Enginex;
+import ru.cristalix.enginex.animation.Animation;
+import ru.cristalix.enginex.animation.AnimationClip;
+import ru.cristalix.enginex.animation.EasingFunc;
+import ru.cristalix.enginex.element.AbstractElement;
+import ru.cristalix.enginex.element.GuiScreen;
+import ru.cristalix.enginex.event.element.GuiScreenCloseEvent;
+
+@UtilityClass
+@SuppressWarnings({"rawtypes", "unchecked"})
+public class ScreenAnimationUtil {
+
+    public final String OPEN_CLOSE_ID = "open-close";
+
+    public boolean isAnimationEnabled() {
+        return BeanInjector.getInstance().get(SettingsService.class)
+                .getBoolean("enable-open-and-close-screen-animations");
+    }
+
+    public void openAnimated(GuiScreen screen, AbstractElement element,
+                             AnimationClip clip) {
+        if (Animation.hasAnimation(element, OPEN_CLOSE_ID)) return;
+
+        open(screen);
+        if (isAnimationEnabled()) Animation.play(clip);
+    }
+
+    public void closeAnimated(GuiScreen screen, AbstractElement element,
+                              AnimationClip clip) {
+        if (Animation.hasAnimation(element, OPEN_CLOSE_ID)) return;
+
+        val modal = screen.getTopOpenedModal();
+        if (modal != null) modal.close();
+
+        if (isAnimationEnabled()) {
+            Animation.play(clip).onStop(e -> {
+                element.setScale(1).setAlpha(1);
+                close(screen);
+            });
+        } else {
+            close(screen);
+        }
+    }
+
+    public void open(GuiScreen guiScreen) {
+        val screen = guiScreen.getScreen();
+        guiScreen.resize(screen, Enginex.getMinecraft(), 1, 1);
+        Enginex.getMinecraft().displayScreen(screen);
+        Enginex.setCurrentScreen(guiScreen);
+    }
+
+    public void close(GuiScreen guiScreen) {
+        Enginex.getMinecraft().displayScreen(null);
+        guiScreen.fireEvent(new GuiScreenCloseEvent(guiScreen));
+        Enginex.setCurrentScreen(null);
+    }
+
+
+
+    public <T extends AbstractElement<T>> void SCALE_ALPHA_OPEN_SCREEN(GuiScreen screen, T element) {
+        val clip = new AnimationClip<>(element, OPEN_CLOSE_ID, 0.15, EasingFunc.EASE_IN_CUBIC,
+                (e, progress) -> e.setScale(0.5 + 0.5 * progress).setAlpha(progress));
+        openAnimated(screen, element, clip);
+    }
+
+    public <T extends AbstractElement<T>> void SCALE_ALPHA_CLOSE_SCREEN(GuiScreen screen, T element) {
+        val clip = new AnimationClip<>(element, OPEN_CLOSE_ID, 0.15, EasingFunc.EASE_OUT_CUBIC,
+                (e, progress) -> e.setScale(1 - 0.5 * progress).setAlpha(1 - progress)
+        );
+        closeAnimated(screen, element, clip);
+    }
+
+}

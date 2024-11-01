@@ -24,14 +24,15 @@ public class NameTagManager implements Manager {
 
     Map<UUID, CarvedRectangle> nameTags = new HashMap<>();
 
+    private void onWorldChange(WorldChangeEvent event) {
+        for (val nameTag : nameTags.values())
+            WorldContext.remove(nameTag);
+        nameTags.clear();
+    }
+
     @Override
     public void registerEvents(EventManager eventManager) {
-        eventManager.registerEventHandler(WorldChangeEvent.class, event -> {
-            for (val nameTag : nameTags.values())
-                WorldContext.remove(nameTag);
-            nameTags.clear();
-        });
-
+        eventManager.registerEventHandler(WorldChangeEvent.class, this::onWorldChange);
         Enginex.registerEvent(NameTemplateRender.class, event -> event.setCancelled(true));
     }
 

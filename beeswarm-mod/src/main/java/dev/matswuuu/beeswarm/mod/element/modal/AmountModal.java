@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.mod.element.modal;
 
 import dev.matswuuu.beeswarm.mod.utils.CooldownUtil;
-import dev.matswuuu.beeswarm.mod.utils.Utils;
+import dev.matswuuu.beeswarm.mod.utils.NumberFormatter;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
@@ -74,7 +74,7 @@ public class AmountModal extends GuiModal {
         this.total = total;
         this.onAccept = onAccept;
 
-        input.setPlaceHolder(I18n.of("beeswarm.util.amountscreen", Utils.formatNumber(total)))
+        input.setPlaceHolder(I18n.of("beeswarm.util.amountscreen", NumberFormatter.formatNumber(total)))
                 .setText("");
 
         super.open();

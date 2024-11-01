@@ -1227,11 +1227,6 @@
     "hash": "dd01483576d626753426942e5ab497f35c475a09"
   },
   {
-    "name": "background",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/gui/background.png",
-    "hash": "0afb2286daedac983ab71d87347e97fc8f029649"
-  },
-  {
     "name": "book",
     "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/gui/book.png",
     "hash": "dd4cb94a7394f3e87d0f3aecf66d39d39f890476"
@@ -1257,11 +1252,6 @@
     "hash": "481093d896643a8f9bea90f9f27cc1ccef8719b3"
   },
   {
-    "name": "spinning_glow",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/gui/spinning_glow.png",
-    "hash": "b0c913a6d8a5771a4d5180906bc12d602a95a072"
-  },
-  {
     "name": "book_left",
     "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/gui/book_left.png",
     "hash": "dd3c4558b11ffc4fe57ab088a303314f770361cc"
@@ -1269,7 +1259,12 @@
   {
     "name": "small_shop",
     "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/gui/shop/small_shop.png",
-    "hash": "703aecace2f6f660ed4028e5997e0cb3bf4a82e4"
+    "hash": "e10c71157766153565aea5b541a97f08cfa70750"
+  },
+  {
+    "name": "beeswarm-without-background",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/beeswarm-without-background.png",
+    "hash": "95eccc8f5389e3c23ecc93bdd52416b1993a675b"
   },
   {
     "name": "shop",
@@ -1285,6 +1280,11 @@
     "name": "book_right",
     "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/gui/book_right.png",
     "hash": "e9e4885d2d2182fb934566fb316167808d5ab325"
+  },
+  {
+    "name": "game",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/game.png",
+    "hash": "02df321db52a5abc2d3f40ee5fccafac28f03346"
   },
   {
     "name": "ocelot-hat_layer",

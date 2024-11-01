@@ -1,7 +1,5 @@
 plugins {
     java
-//    `java-library`
-
     id("org.hidetake.ssh") version "2.11.2"
 }
 

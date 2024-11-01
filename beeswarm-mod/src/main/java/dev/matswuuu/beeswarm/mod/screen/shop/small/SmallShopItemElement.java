@@ -4,8 +4,8 @@ import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.mod.element.shop.ItemElement;
 import dev.matswuuu.beeswarm.mod.event.screen.shop.BuyItemEvent;
 import dev.matswuuu.beeswarm.mod.screen.shop.AbstractItemElement;
-import dev.matswuuu.beeswarm.mod.utils.Palette2;
-import dev.matswuuu.beeswarm.mod.utils.Utils;
+import dev.matswuuu.beeswarm.mod.utils.ElementUtil;
+import dev.matswuuu.beeswarm.mod.utils.NumberFormatter;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
@@ -42,26 +42,30 @@ public class SmallShopItemElement extends AbstractItemElement {
         this.basicAmount = builder.basicAmount;
 
         val nameText = new Text(localizedName)
-                .setScale(1.24)
+                .setScale(1.16)
                 .setOriginAndAlign(Relative.CENTER);
-        val nameCarved = new CarvedRectangle()
-                .setSize(new V3(350, 42))
-                .setColor(Palette2.BROWN.alpha(0.62))
+        val nameMask = new Mask()
+                .setSize(new V3(340, 42))
+                .setPos(new V3(0, 10))
+                .setOutlineColor(new Color("#FFA900"))
+                .setOriginAndAlign(Relative.TOP)
                 .addChild(nameText);
 
-        val itemImagePosY = nameCarved.getSize().getY() + 14;
+        val itemImagePosY = nameMask.getSize().getY() + 14;
         val itemImage = new Image(name)
-                .setSize(new V3(220, 220))
+                .setSize(new V3(160, 160))
                 .setPosY(itemImagePosY)
                 .setOriginAndAlign(Relative.TOP);
 
         val formattedAmounts = amounts.stream()
-                .map(Utils::formatNumber)
+                .map(NumberFormatter::formatNumber)
                 .collect(Collectors.toList());
         val amountContainerPosY = itemImagePosY + itemImage.getSize().getY();
         val amountSwitcher = new Switcher(formattedAmounts)
                 .setId("amount-switcher")
-                .setColor(Palette2.BROWN)
+                .setColor(new Color("#7E2D00"))
+                .setSelectedColor(new Color("#D69100"))
+                .setOutlineColor(new Color("#D29316"))
                 .setPosY(amountContainerPosY + 14)
                 .setOriginAndAlign(Relative.TOP)
                 .setEnabled(amounts.size() > 1);
@@ -81,37 +85,39 @@ public class SmallShopItemElement extends AbstractItemElement {
         val itemContainerPosY = amountContainerPosY + (amountSwitcher.isEnabled() ? amountSwitcher.getSize().getY() + 14 : 0);
         val itemContainer = new Container()
                 .setSize(new V3(350, 64 + itemsForPurchaseText.getSize().getY() + 10))
-                .setPos(new V3(28, itemContainerPosY + 14))
+                .setPos(new V3(24, itemContainerPosY + 14))
                 .setOriginAndAlign(Relative.TOP_LEFT)
                 .addChild(itemLayout, itemsForPurchaseText)
                 .setEnabled(!itemPrice.isEmpty());
 
         val button = new Button(ButtonColor.GREEN)
                 .setId("equip-buy-button")
-                .setPos(new V3(0, -14))
+                .setPos(new V3(0, -24))
                 .setOriginAndAlign(Relative.BOTTOM);
         button.registerEvent(ButtonActionEvent.class, event -> {
             new BuyItemEvent(name, selected).call();
             Enginex.getCurrentScreen().close();
         });
 
-        setSizeX(nameCarved.getSize().getX());
-        setSizeY(itemContainerPosY + (itemContainer.isEnabled() ? itemContainer.getSize().getY() + 28 : 0) + 14 + button.getSize().getY() + 14);
-        setColor(new Color("#846F679E").alpha(0.62));
-        setOutlineColor(Palette2.BROWN_DARK.alpha(0.62));
-        setOriginAndAlign(new V3(0.44, 0.7));
-        addChild(nameCarved, itemImage, amountSwitcher, itemContainer, button);
+        setSizeX(340);
+        setSizeY(itemContainerPosY + (itemContainer.isEnabled() ? itemContainer.getSize().getY() + 28 : 0) + 14 + button.getSize().getY() + 24);
+        setColor(new Color("#3A170F"));
+        setOutline(10);
+        setCarveSize(10);
+        setOutlineColor(new Color("#FFA900"));
+        setOriginAndAlign(Relative.CENTER);
+        addChild(nameMask, itemImage, amountSwitcher, itemContainer, button);
     }
 
     @Override
     protected void updateButton() {
         super.updateButton();
-
         val button = getElementById("equip-buy-button", Button.class);
-        button.setSize(new V3(250, 38 + button.getTextElement().getLines().length * 12 - 12));
 
-        if (honeyPrice > 0)
-            button.setText(I18n.of(I18N.BEESWARM_SHOP_BUTTON_BUY_FOR, Utils.formatNumber(honeyPrice * selected)));
+        if (honeyPrice > 0) {
+            button.setText(I18n.of(I18N.BEESWARM_SHOP_BUTTON_BUY_FOR, NumberFormatter.formatNumber(honeyPrice * selected)));
+            ElementUtil.updateButtonSize(button);
+        }
         if (!itemPrice.isEmpty()) {
             val itemLayout = getElementById("item-layout", HorizontalLayout.class);
             for (val e : itemLayout.getChilds()) {

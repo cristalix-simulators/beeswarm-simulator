@@ -1,17 +1,14 @@
 package dev.matswuuu.beeswarm.mod.screen.shop.small;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
-import dev.matswuuu.beeswarm.mod.bytebuf.handlers.entity.token.TokenReader;
-import dev.matswuuu.beeswarm.mod.bytebuf.handlers.screen.shop.SmallShopReader;
 import dev.matswuuu.beeswarm.mod.event.screen.shop.OpenItemEvent;
-import dev.matswuuu.beeswarm.mod.hud.top.TopBarManager;
-import dev.matswuuu.beeswarm.mod.item.ItemManager;
+import dev.matswuuu.beeswarm.mod.service.hud.top.TopBarService;
+import dev.matswuuu.beeswarm.mod.service.item.ItemService;
 import dev.matswuuu.beeswarm.mod.screen.shop.ShopService;
+import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
-import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.ByteBufHandlerService;
 import dev.matswuuu.sprukkit.mod.module.Manager;
-import dev.matswuuu.sprukkit.mod.module.BeanInjector;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -23,8 +20,11 @@ import ru.cristalix.enginex.element.Switcher;
 @RequiredArgsConstructor
 public class SmallShopScreenManager implements Manager {
 
-    ItemManager itemManager = BeanInjector.getInstance().get(ItemManager.class);
-    TopBarManager topBarManager;
+    @AutowiredBean
+    ItemService itemService;
+    @AutowiredBean
+    TopBarService topBarService;
+    @AutowiredBean
     ShopService shopService;
 
     @Override
@@ -46,11 +46,6 @@ public class SmallShopScreenManager implements Manager {
                 ModTransferChannel.SMALL_SHOP_LOAD,
                 SmallShop.class, this::load
         );
-    }
-
-    @Override
-    public void registerByteBufHandlers(ByteBufHandlerService byteBufHandlerService) {
-        byteBufHandlerService.registerHandlers(new SmallShopReader());
     }
 
     private void preOpen(String shopName) {
@@ -78,21 +73,21 @@ public class SmallShopScreenManager implements Manager {
         val amounts = item.getAmounts();
         for (int i = 0; i < amounts.size(); i++) {
             val amount = amounts.get(i);
-            val isEnoughHoney = topBarManager.getHoney() >= honeyPrice * amount;
+            val isEnoughHoney = topBarService.getHoney() >= honeyPrice * amount;
             val isEnoughItems = itemPrice.entrySet().stream()
                     .allMatch(e -> {
-                        val inventoryItem = itemManager.getItem(e.getKey());
+                        val inventoryItem = itemService.getItem(e.getKey());
                         return inventoryItem != null && inventoryItem.getAmount() >= e.getValue() * amount;
                     });
 
             amountSwitcher.getElement(i).setActive(isEnoughHoney && isEnoughItems);
         }
 
-        var total = honeyPrice <= 0 ? 1 : (long) topBarManager.getHoney() / honeyPrice;
+        var total = honeyPrice <= 0 ? 1 : (long) topBarService.getHoney() / honeyPrice;
         if (!itemPrice.isEmpty()) {
             total = itemPrice.entrySet().stream()
                     .mapToLong(e -> {
-                        val inventoryItem = itemManager.getItem(e.getKey());
+                        val inventoryItem = itemService.getItem(e.getKey());
                         return inventoryItem == null ? 0 : inventoryItem.getAmount() / e.getValue();
                     })
                     .min()

@@ -116,7 +116,13 @@ public class PlayerEventListener {
             return;
         }
 
-        var nmsDamager = ((CraftEntity) event.getDamager()).getHandle();
+        var damager = event.getDamager();
+        if (damager instanceof Player) {
+            event.setCancelled(true);
+            return;
+        }
+
+        var nmsDamager = ((CraftEntity) damager).getHandle();
         if (nmsDamager instanceof EntityMonster monster) {
             var originalDamage = monster.getAttributeInstance(GenericAttributes.ATTACK_DAMAGE).getValue();
             var modifiers = event.modifiers;

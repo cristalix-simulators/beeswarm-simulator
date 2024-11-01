@@ -53,7 +53,7 @@ item:
               INSTANT_RED_CONVERSION: 0.15
               POLLEN: 0.25
               CAPACITY_MULTIPLIER: 0.5
-#              RED_FIELD_CAPACITY: 0.5
+              RED_FIELD_CAPACITY: 0.5
               BEE_ATTACK: 0.25
               DEFENSE: 0.35
               BEE_ABILITY_RATE: 0.2
@@ -64,7 +64,7 @@ item:
               INSTANT_BLUE_CONVERSION: 0.15
               POLLEN: 0.25
               CAPACITY_MULTIPLIER: 2
-#              BLUE_FIELD_CAPACITY: 0.5
+              BLUE_FIELD_CAPACITY: 0.5
               DEFENSE: 0.35
               BEE_ABILITY_RATE: 0.2
           - name: gummy-mask
@@ -75,6 +75,6 @@ item:
               WHITE_POLLEN: 0.25
               POLLEN: 0.25
               CAPACITY_MULTIPLIER: 0.5
-#              WHITE_FIELD_CAPACITY: 0.5
+              WHITE_FIELD_CAPACITY: 0.5
               DEFENSE: 0.3
               BEE_ABILITY_RATE: 0.2

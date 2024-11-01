@@ -1,6 +1,5 @@
 beeswarm:
   hud:
-    hide-players: "Скрыть игроков"
-    show-players: "Показать игроков"
+    settings: "Настройки"
     donate: "Донат меню"
-    glossary-bee: "Глоссарий пчeл"
+    glossary-bee: "Глоссарий пчёл"

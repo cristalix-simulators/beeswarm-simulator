@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.mod.screen.quest;
 
 import dev.matswuuu.beeswarm.mod.utils.Palette2;
-import dev.matswuuu.beeswarm.mod.utils.Utils;
+import dev.matswuuu.beeswarm.mod.utils.NumberFormatter;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
@@ -55,7 +55,7 @@ public class QuestRequirement extends Mask {
     }
 
     public void setCompleted(long completed) {
-        completionText.setValue(Utils.formatNumber(completed) + "/" + Utils.formatNumber(required));
+        completionText.setValue(NumberFormatter.formatNumber(completed) + "/" + NumberFormatter.formatNumber(required));
         progressBar.setProgress((double) completed / required);
     }
 

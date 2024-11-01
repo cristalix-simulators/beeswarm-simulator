@@ -1,26 +1,60 @@
 package dev.matswuuu.beeswarm.mod.entity.gumdrop;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.mod.data.entity.item.Gumdrop;
+import dev.matswuuu.beeswarm.mod.event.entity.EntityDieEvent;
 import dev.matswuuu.beeswarm.mod.event.entity.EntitySpawnEvent;
+import dev.matswuuu.beeswarm.mod.event.settings.option.SettingsOptionValueChangedEvent;
 import dev.matswuuu.beeswarm.mod.utils.RandomUtils;
+import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import dev.matswuuu.sprukkit.mod.util.Location;
 import dev.xdark.clientapi.item.Item;
 import dev.xdark.clientapi.item.ItemStack;
+import gg.cristalix.particle.system.ParticleData;
+import gg.cristalix.particle.system.ParticleSystem;
+import gg.cristalix.particle.system.parser.ParticleParser;
+import gg.cristalix.particle.system.zone.PointParticleZone;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import ru.cristalix.enginex.renderer.contexts.WorldContext;
 import ru.cristalix.enginex.util.math.V3;
 
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
 
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@FieldDefaults(level = AccessLevel.PRIVATE)
 public class GumdropManager implements Manager {
 
-    List<Integer> ids = Arrays.asList(2, 5, 10);
+    final List<Integer> ids = Arrays.asList(2, 5, 10);
+
+    ParticleData particleData;
+    ParticleSystem particleSystem;
+
+    int particles;
+
+    @Override
+    public void registerEvents(EventManager eventManager) {
+        eventManager.registerEventHandler(SettingsOptionValueChangedEvent.class, event -> {
+            val option = event.getOption();
+            if (option.getKey().equals("gumdrops-particles"))
+                particles = option.getValue().getAsInt();
+        });
+
+        eventManager.registerEventHandler(EntityDieEvent.class, event -> {
+            val entity = event.getEntity();
+            if (entity instanceof Gumdrop) {
+                val v3 = entity.getLocation().getV3().add(0.5, 0, 0.5);
+                val scale = ((Gumdrop) entity).getScale();
+                val zone = new PointParticleZone(new V3(1, 1, 1));
+
+                particleSystem.spawnParticles(particleData, zone, v3, (int) (scale * particles));
+            }
+        });
+    }
 
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
@@ -30,15 +64,24 @@ public class GumdropManager implements Manager {
         );
     }
 
+    @Override
+    public void initialize() {
+         particleData = ParticleParser.parseFromResources("/particle/gumdrop.json");
+         particleSystem = new ParticleSystem();
+         WorldContext.add(particleSystem);
+    }
+
     private void spawn(Collection<V3> v3s) {
         for (val v3 : v3s) {
+            val scale = RandomUtils.nextInt(1, 4);
             val gumdrop = Gumdrop.builder()
                     .width(3)
                     .height(3)
                     .texture(ItemStack.of(Item.of(252), 1, RandomUtils.getRandomElement(ids)))
                     .location(new Location(v3))
-                    .scale(RandomUtils.nextInt(1, 4))
+                    .scale(scale)
                     .build();
+
             new EntitySpawnEvent<>(gumdrop).call();
         }
     }

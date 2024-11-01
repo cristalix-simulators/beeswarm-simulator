@@ -1,10 +1,10 @@
 package dev.matswuuu.beeswarm.mod.hive.bee.ability.beamstorm;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.mod.event.bee.ability.BeeAbilityActivateEvent;
 import dev.matswuuu.beeswarm.mod.utils.RandomUtils;
 import dev.matswuuu.beeswarm.mod.utils.line.Line;
 import dev.matswuuu.beeswarm.mod.utils.line.LineDrawer;
-import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import lombok.AccessLevel;
@@ -24,10 +24,13 @@ public class BeamStormManager implements Manager {
     NavigableMap<Long, BeamStorm> scheduledStorms = new TreeMap<>();
 
     @Override
-    public void registerChannels(ModTransferManager modTransferManager) {
-        modTransferManager.registerChannel(
-                ModTransferChannel.HIVE_BEE_TOKEN_BEAM_STORM,
-                this::summonBeamStorm
+    public void registerEvents(EventManager eventManager) {
+        eventManager.registerEventHandler(
+                BeeAbilityActivateEvent.class,
+                event -> {
+                    if (event.getAbility().equals("beam-storm"))
+                        summonBeamStorm(event.getData());
+                }
         );
     }
 

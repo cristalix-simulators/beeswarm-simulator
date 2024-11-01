@@ -19,8 +19,6 @@ import ru.cristalix.enginex.Enginex;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class MouseManager implements Manager {
 
-    final SoundManager soundManager = BeanInjector.getInstance().get(SoundManager.class);
-
     long cooldown;
     boolean wasOnFlower;
 
@@ -33,6 +31,9 @@ public class MouseManager implements Manager {
     }
 
     private void playSound() {
+        // todo: change to code generation
+        val soundManager = BeanInjector.getInstance().get(SoundManager.class);
+
         CooldownUtil.execute("collect-pollen-sound", () -> {
             if (wasOnFlower) soundManager.playSound("collect-pollen");
         }, 600);

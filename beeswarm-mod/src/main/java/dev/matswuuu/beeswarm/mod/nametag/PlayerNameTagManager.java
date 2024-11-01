@@ -2,16 +2,27 @@ package dev.matswuuu.beeswarm.mod.nametag;
 
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
+import dev.xdark.clientapi.entity.Entity;
+import dev.xdark.clientapi.entity.EntityArmorStand;
+import dev.xdark.clientapi.entity.EntityLivingBase;
 import dev.xdark.clientapi.entity.EntityPlayer;
 import dev.xdark.clientapi.event.render.NameTemplateRender;
 import dev.xdark.clientapi.opengl.GlStateManager;
 import dev.xdark.clientapi.render.DefaultVertexFormats;
 import dev.xdark.clientapi.render.FontRenderer;
+import lombok.AccessLevel;
+import lombok.experimental.FieldDefaults;
 import lombok.val;
 import lombok.var;
+import org.lwjgl.opengl.GL11;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.util.color.Palette;
 
+import java.util.*;
+
+import static ru.cristalix.enginex.Enginex.registerEvent;
+
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class PlayerNameTagManager implements Manager {
 
     @Override
@@ -49,8 +60,8 @@ public class PlayerNameTagManager implements Manager {
 
             val j = var13 / 2;
             val height = (lines.length - 1) * 10;
-//            GlStateManager.color(0.0F, 0.0F, 0.0F, 0.25F);
             Palette.BLACK.alpha(0.62).apply();
+
             val var10000 = -j - 4;
             val var10001 = -3 - height;
             val var30 = j + 4;
@@ -104,7 +115,6 @@ public class PlayerNameTagManager implements Manager {
             val textHalfSize = fontRenderer.getStringWidth(line) / 2;
             fontRenderer.drawString(line, (float) (-textHalfSize), (float) (-yOffset), color, false);
         }
-
     }
 
 }

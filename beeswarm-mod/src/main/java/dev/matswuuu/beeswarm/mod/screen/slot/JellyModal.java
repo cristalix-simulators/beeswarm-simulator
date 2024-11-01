@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.mod.screen.slot;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.ModTransferChannel;
-import dev.matswuuu.beeswarm.mod.utils.Utils;
+import dev.matswuuu.beeswarm.mod.utils.NumberFormatter;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
@@ -122,7 +122,7 @@ public class JellyModal extends GuiModal {
     }
 
     private void updateTotal(long total) {
-        input.setPlaceHolder(I18n.of("beeswarm.util.amountscreen", Utils.formatNumber(total)))
+        input.setPlaceHolder(I18n.of("beeswarm.util.amountscreen", NumberFormatter.formatNumber(total)))
                 .setText("");
 
         input.clearEventListeners(InputTextUpdateEvent.class);

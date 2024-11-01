@@ -16,9 +16,9 @@ project.ext {
 
 dependencies {
     implementation(project(":beeswarm-core-packet"))
-    compileOnly("dev.matswuuu.sprukkit:sprukkit-service:0.0.1")
+    compileOnly("dev.matswuuu.sprukkit:sprukkit-service:0.0.2")
 
-    implementation("org.jetbrains:annotations:24.0.0")
+    compileOnly("org.jetbrains:annotations:24.0.0")
 }
 
 tasks {
@@ -32,10 +32,13 @@ tasks {
     }
 
     jar {
+        dependsOn(":beeswarm-core-packet:jar")
+
         from(configurations.getByName("runtimeClasspath").map {
             if (it.isDirectory) it else zipTree(it)
         })
         manifest {
+            attributes["Manifest-Version"] = "1.0"
             attributes["Class-Path"] = "./libs/sprukkit-service-0.0.1-plain.jar"
         }
 

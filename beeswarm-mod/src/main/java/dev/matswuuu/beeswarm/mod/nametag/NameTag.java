@@ -18,7 +18,9 @@ import ru.cristalix.enginex.util.math.V3;
 public class NameTag extends CarvedRectangle {
 
     public NameTag(Entity entity) {
-        val text = new Text().setOriginAndAlign(Relative.CENTER).setPosZ(-0.016);
+        val text = new Text()
+                .setOriginAndAlign(Relative.CENTER)
+                .setPosZ(-0.016);
 
         updatePos(entity);
         registerEvent(PreTransformEvent.class, event -> {

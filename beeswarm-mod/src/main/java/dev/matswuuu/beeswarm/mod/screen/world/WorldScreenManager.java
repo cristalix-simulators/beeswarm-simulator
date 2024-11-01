@@ -1,9 +1,9 @@
 package dev.matswuuu.beeswarm.mod.screen.world;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
-import dev.matswuuu.beeswarm.mod.hud.bind.OverlayBindElement;
-import dev.matswuuu.beeswarm.mod.hud.bind.hotbar.HotBarBind;
-import dev.matswuuu.beeswarm.mod.hud.bind.hotbar.HotBarBindElement;
+import dev.matswuuu.beeswarm.mod.element.hud.bind.OverlayBindElement;
+import dev.matswuuu.beeswarm.mod.input.bind.overlay.hotbar.HotBarBind;
+import dev.matswuuu.beeswarm.mod.element.hud.bind.HotBarBindElement;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.module.Manager;

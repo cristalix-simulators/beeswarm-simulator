@@ -1,19 +1,20 @@
 package dev.matswuuu.beeswarm.mod.hive.bee;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
-import dev.matswuuu.beeswarm.mod.bytebuf.handlers.entity.BeeReader;
-import dev.matswuuu.beeswarm.mod.bytebuf.handlers.entity.token.AbilityReader;
-import dev.matswuuu.beeswarm.mod.entity.mob.enemy.EnemyMob;
+import dev.matswuuu.beeswarm.mod.data.entity.bee.Bee;
+import dev.matswuuu.beeswarm.mod.data.entity.enemy.EnemyMob;
 import dev.matswuuu.beeswarm.mod.event.entity.EntityChangeWorldEvent;
 import dev.matswuuu.beeswarm.mod.event.entity.EntityDieEvent;
 import dev.matswuuu.beeswarm.mod.event.entity.EntityTickEvent;
 import dev.matswuuu.beeswarm.mod.event.entity.EntitySpawnEvent;
-import dev.matswuuu.beeswarm.mod.hive.bee.ability.Ability;
-import dev.matswuuu.beeswarm.mod.hive.slot.HiveSlotManager;
+import dev.matswuuu.beeswarm.mod.data.entity.bee.ability.Ability;
+import dev.matswuuu.beeswarm.mod.hive.slot.HiveSlotService;
+import dev.matswuuu.beeswarm.mod.screen.settings.SettingsService;
+import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
-import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.ByteBufHandlerService;
 import dev.matswuuu.sprukkit.mod.module.Manager;
+import dev.matswuuu.sprukkit.mod.util.BlockUtils;
 import dev.matswuuu.sprukkit.mod.util.EntityUtil;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -34,7 +35,11 @@ public class BeeManager implements Manager {
     List<Bee> bees = new ArrayList<>(Collections.nCopies(50, null));
     List<EnemyMob> targetMobs = new ArrayList<>();
     Map<Bee, Ability> tokens = new HashMap<>();
-    HiveSlotManager hiveSlotManager;
+
+    @AutowiredBean
+    HiveSlotService hiveSlotService;
+    @AutowiredBean
+    SettingsService settingsService;
 
     List<V3> possiblePositions = new ArrayList<>();
     @NonFinal
@@ -58,6 +63,11 @@ public class BeeManager implements Manager {
         eventManager.registerEventHandler(EntityTickEvent.class, event -> {
             val entity = event.getEntity();
             if (!(entity instanceof Bee)) return;
+
+            if (settingsService.getBoolean("hide-bees")) {
+                entity.getEntity().teleport(0, 0, 0);
+                return;
+            }
 
             val bee = (Bee) entity;
             val token = tokens.get(bee);
@@ -90,11 +100,6 @@ public class BeeManager implements Manager {
     }
 
     @Override
-    public void registerByteBufHandlers(ByteBufHandlerService byteBufHandlerService) {
-        byteBufHandlerService.registerHandlers(new BeeReader());
-    }
-
-    @Override
     public void initialize() {
         val radius = (int) Math.sqrt(bees.size() / 2D);
         for (int x = -radius; x < radius; x++)
@@ -117,9 +122,8 @@ public class BeeManager implements Manager {
 
     private void setConverting(boolean state) {
         converting = state;
-        for (val bee : bees) {
+        for (val bee : bees)
             if (bee != null) bee.setGatheringBlock(null);
-        }
     }
 
     public Bee getBee(int index) {
@@ -176,24 +180,20 @@ public class BeeManager implements Manager {
         var py = player.getY();
         val pz = player.getZ();
 
-        var blockId = getBlockId(px, py, pz);
+        var blockId = BlockUtils.getBlockId(px, py, pz);
         while ((blockId == 0) && (py > 0) && (player.getY() - py < 10)) {
             py--;
-            blockId = getBlockId(px, py, pz);
+            blockId = BlockUtils.getBlockId(px, py, pz);
         }
 
         val radius = 7;
         val blocks = new ArrayList<V3>();
         for (var x = px - radius; x <= px + radius; x++)
             for (var z = pz - radius; z <= pz + radius; z++)
-                if (POLLEN_ID.contains(getBlockId(x, py, z))) blocks.add(new V3(x, py, z));
+                if (POLLEN_ID.contains(BlockUtils.getBlockId(x, py, z))) blocks.add(new V3(x, py, z));
 
         Collections.shuffle(blocks);
         return blocks;
-    }
-
-    private int getBlockId(double x, double y, double z) {
-        return Enginex.getWorld().getBlockState(x, y, z).getBlock().getId();
     }
 
     private void attackMob(Bee bee) {
@@ -242,12 +242,14 @@ public class BeeManager implements Manager {
 
         if (bee.isMovingToPlayer()) {
             bee.moveTo(playerLocation);
-            if (beeLocation.squaredDistance(playerLocation) < 0.01)
+            if (beeLocation.squaredDistance(playerLocation) < 0.01) {
+                ModTransferManager.get().send(ModTransferChannel.HIVE_BEE_CONVERTED_HONEY, index);
                 bee.setMovingToPlayer(false);
+            }
             return;
         }
 
-        val slotLocation = hiveSlotManager.getHiveSlot(index).getMid();
+        val slotLocation = hiveSlotService.getHiveSlot(index).getMid();
         if (beeLocation.squaredDistance(slotLocation) <= 0.01) {
             val entity = bee.getEntity();
             val yaw = entity.getPrevRotationYaw();

@@ -1,6 +1,5 @@
 beeswarm:
   hud:
-    hide-players: "Hide players"
-    show-players: "Show players"
+    settings: "Settings"
     donate: "Donation store"
     glossary-bee: "Bee glossary"
