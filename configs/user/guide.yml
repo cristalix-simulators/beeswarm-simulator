@@ -1,30 +1,34 @@
 guide:
   npcs:
-    - location: guidenpc1
-      dialogues:
-        - beeswarm.guide.guidenpc1.dialog1
-        - beeswarm.guide.guidenpc1.dialog2
-        - beeswarm.guide.guidenpc1.dialog3
-        - beeswarm.guide.guidenpc1.dialog4
-    - location: guidenpc2
-      dialogues:
-        - beeswarm.guide.guidenpc2.dialog1
-        - beeswarm.guide.guidenpc2.dialog2
-        - beeswarm.guide.guidenpc2.dialog3
-        - beeswarm.guide.guidenpc2.dialog4
-    - location: guidenpc3
-      dialogues:
-        - beeswarm.guide.guidenpc3.dialog1
-        - beeswarm.guide.guidenpc3.dialog2
-        - beeswarm.guide.guidenpc3.dialog3
-        - beeswarm.guide.guidenpc3.dialog4
-    - location: guidenpc4
-      dialogues:
-        - beeswarm.guide.guidenpc4.dialog1
-        - beeswarm.guide.guidenpc4.dialog2
-        - beeswarm.guide.guidenpc4.dialog3
-    - location: guidenpc5
-      dialogues:
-        - beeswarm.guide.guidenpc5.dialog1
-        - beeswarm.guide.guidenpc5.dialog2
-        - beeswarm.guide.guidenpc5.dialog3
+    - name: "npc0"
+      dialogue:
+        - 4
+    - name: "npc1"
+      dialogue:
+        - 5
+        - 6
+    - name: "npc2"
+      dialogue:
+        - 4
+        - 5
+        - 5
+    - name: "npc3"
+      dialogue:
+        - 3
+        - 4
+    - name: "npc4"
+      dialogue:
+        - 3
+        - 3
+    - name: "npc5"
+      dialogue:
+        - 4
+        - 4
+    - name: "npc6"
+      dialogue:
+        - 7
+        - 6
+        - 4
+    - name: "npc7"
+      dialogue:
+        - 4

@@ -3,7 +3,6 @@ package dev.matswuuu.beeswarm.shop.large;
 import com.google.gson.reflect.TypeToken;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.ModTransferChannel;
-import dev.matswuuu.beeswarm.event.user.guide.PlayerStartNextGuideStageEvent;
 import dev.matswuuu.beeswarm.event.user.shop.UserPreOpenShopEvent;
 import dev.matswuuu.beeswarm.item.AbstractItem;
 import dev.matswuuu.beeswarm.item.ItemService;
@@ -65,7 +64,6 @@ public class LargeShopManager implements ShopManager<LargeShop>, Listener {
         var shop = event.getShop();
 
         if (ObjectUtils.countNotNull(user.getBees()) >= shop.getBeesRequired()) {
-            new PlayerStartNextGuideStageEvent(user.getPlayer(), 4).callEvent();
             ModTransferManager.get().send(
                     ModTransferChannel.LARGE_SHOP_PRE_OPEN, user, shop.getName());
         }

@@ -58,13 +58,20 @@ public class BeeSlotScreenReader implements ByteBufReader<HiveSlotScreen> {
                 hiveSlotScreenManager.createDescription(
                         I18N.BEESWARM_BEE_HIVE_RARITY, localizedRarity, i++),
                 hiveSlotScreenManager.createDescription(
-                        I18N.BEESWARM_BEE_HIVE_DAMAGE, damage, i++),
+                        I18n.of(I18N.BEESWARM_BEE_HIVE_DAMAGE,
+                                getPreviousAmount(level, damage, 0.05),
+                                getAmount(level, damage, 0.05)
+                        ), getPreviousAmount(level, damage, 0.05), i++),
                 hiveSlotScreenManager.createDescription(
                         I18n.of(I18N.BEESWARM_BEE_HIVE_GATHER_AMOUNT,
-                                gather, getAmount(level, gather)), gather, i++),
+                                getPreviousAmount(level, gather, 0.1),
+                                getAmount(level, gather, 0.1)
+                        ), getPreviousAmount(level, gather, 0.1), i++),
                 hiveSlotScreenManager.createDescription(
                         I18n.of(I18N.BEESWARM_BEE_HIVE_PRODUCTION_AMOUNT,
-                                production, getAmount(level, production)), production, i++)
+                                getPreviousAmount(level, production, 0.1),
+                                getAmount(level, production, 0.1)
+                        ), getPreviousAmount(level, production, 0.1), i++)
         );
 
         var giftednessDescription = hiveSlotScreenManager.createDescription(
@@ -76,8 +83,12 @@ public class BeeSlotScreenReader implements ByteBufReader<HiveSlotScreen> {
                 localizedName, level, bond, nextBond, descriptionElements);
     }
 
-    private int getAmount(int level, int value) {
-        return (int) (value * (1 + 0.1 * level));
+    private int getPreviousAmount(int level, int value, double percent) {
+        return getAmount(Math.max(level - 1, 0), value, percent);
+    }
+
+    private int getAmount(int level, int value, double percent) {
+        return (int) (value * (1 + percent * level));
     }
 
 }

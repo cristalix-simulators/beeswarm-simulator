@@ -34,10 +34,11 @@ public class PassiveAbility extends CarvedRectangle {
         setInteractive(true);
         setSize(new V3(32, 32));
         setColor(Palette.BLACK.alpha(0.62));
+        setOutlineColor(Palette.GREY.alpha(0.28));
         addChild(image);
 
         val tooltip = new ItemTooltip(localizedName, characteristics, "")
-                .setRenderState(AbstractTooltip.RenderState.OVERLAY);
+                .setRenderState(AbstractTooltip.RenderState.ALWAYS);
         registerEvent(PreRenderEvent.class, event -> {
             if (isHover()) tooltip.render();
         });

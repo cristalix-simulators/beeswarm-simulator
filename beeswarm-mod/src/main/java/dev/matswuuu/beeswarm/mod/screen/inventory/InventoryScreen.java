@@ -43,7 +43,7 @@ public class InventoryScreen extends BindGuiScreen<CarvedRectangle> {
                 .setEnabled(false);
 
         itemScroll = new VerticalScrollView<>(GridLayout.class)
-                .setSize(new V3(618, 356))
+                .setSize(new V3(606, 356))
                 .setPos(new V3(14, 14))
                 .setOriginAndAlign(Relative.TOP_LEFT);
         itemScroll.getLayout()
@@ -53,7 +53,7 @@ public class InventoryScreen extends BindGuiScreen<CarvedRectangle> {
                 .setColor(Palette.GREY.alpha(0.62));
         itemScroll.getBar()
                 .setColor(Palette.GREY_DARK.alpha(0.62))
-                .setPos(new V3(0, 1));
+                .setPos(new V3(10, 1));
 
         emptyText = new Text("beeswarm.inventory.empty")
                 .setScale(1.48)
@@ -64,7 +64,7 @@ public class InventoryScreen extends BindGuiScreen<CarvedRectangle> {
                 .setOriginAndAlign(Relative.TOP_LEFT);
 
         mainElement = new CarvedRectangle()
-                .setSize(new V3(646, 384))
+                .setSize(new V3(648, 384))
                 .setColor(Palette.GREY_DARK.alpha(0.62))
                 .setOriginAndAlign(Relative.CENTER)
                 .addChild(useItemLabel, repeatItemLabel, itemScroll, emptyText, label);

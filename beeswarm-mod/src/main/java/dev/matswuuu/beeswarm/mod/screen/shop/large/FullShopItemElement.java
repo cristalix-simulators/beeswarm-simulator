@@ -19,6 +19,7 @@ import ru.cristalix.enginex.event.element.ButtonActionEvent;
 import ru.cristalix.enginex.event.tick.PostTickEvent;
 import ru.cristalix.enginex.util.ButtonColor;
 import ru.cristalix.enginex.util.Relative;
+import ru.cristalix.enginex.util.color.Color;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 
@@ -38,20 +39,25 @@ public class FullShopItemElement extends AbstractItemElement {
         // name (top side)
         val backText = new Text(I18N.BEESWARM_SHOP_BUTTON_BACK_TEXT)
                 .setId("back-button")
-                .setPos(new V3(14, 14));
-        backText.registerEvent(HoverEvent.class, event -> {
-            Animation.stop(backText, "scale");
-            Animation.play(backText, "scale", 0.15, (e, progress) ->
-                    e.setScale(1 + 0.02 * (event.isHover() ? progress : 1 - progress))
-            );
-        });
+                .setPos(new V3(24, 14));
+
+        backText.registerEvent(HoverEvent.class, event ->
+                Animation.play(backText, "scale", 0.07, (e, progress) -> {
+                    val isHover = event.isHover();
+                    val changeToColor = isHover ? Palette.ORANGE : Palette.WHITE;
+                    e.setColor(e.getColor().progressTo(changeToColor, progress));
+                })
+        );
 
         val nameText = new Text(localizedName)
-                .setScale(1.24)
+                .setScale(1.16)
                 .setOriginAndAlign(Relative.CENTER);
         val nameCarved = new CarvedRectangle()
-                .setSize(new V3(594, 42))
-                .setColor(Palette.GREY_MIDDLE.alpha(0.62))
+                .setPosY(10)
+                .setSize(new V3(614, 42))
+                .setOutlineColor(new Color("#FFA900"))
+                .setColor(Palette.WHITE.alpha(0))
+                .setOriginAndAlign(Relative.TOP)
                 .addChild(backText, nameText, signElement());
         val nameCarvedY = nameCarved.getSize().getY();
 
@@ -72,7 +78,7 @@ public class FullShopItemElement extends AbstractItemElement {
         } else {
             val characteristicsText = new Text(characteristics)
                     .setAutoSkip(372)
-                    .setPos(new V3(14, nameCarvedY + 14))
+                    .setPos(new V3(14, nameCarvedY + 24))
                     .setOriginAndAlign(Relative.TOP_LEFT);
             descriptionContainer.addChild(characteristicsText);
             rightY += characteristicsText.getSize().getY() + 14;
@@ -82,7 +88,7 @@ public class FullShopItemElement extends AbstractItemElement {
             val noItemsText = new Text(I18N.BEESWARM_SHOP_LARGE_NO_ITEMS_REQUIRED)
                     .setAutoSkip(250)
                     .setScale(1.24)
-                    .setPos(new V3(14, -14))
+                    .setPos(new V3(14, -24))
                     .setOriginAndAlign(Relative.BOTTOM_LEFT);
             descriptionContainer.addChild(noItemsText);
             rightY += noItemsText.getSize().getY() + 14;
@@ -97,12 +103,12 @@ public class FullShopItemElement extends AbstractItemElement {
                     .setOriginAndAlign(Relative.TOP_LEFT);
             val itemContainer = new Container()
                     .setSize(new V3(372, 64 + itemsForPurchaseText.getSize().getY() + 10))
-                    .setPos(new V3(14, -24))
+                    .setPos(new V3(14, -34))
                     .setOriginAndAlign(Relative.BOTTOM_LEFT)
                     .addChild(itemLayout, itemsForPurchaseText);
             descriptionContainer.addChild(itemContainer);
 
-            rightY += itemContainer.getSize().getY() + 14;
+            rightY += itemContainer.getSize().getY() + 14 + 18;
         }
 
         // item (left side)
@@ -124,23 +130,25 @@ public class FullShopItemElement extends AbstractItemElement {
 
         val outlinedMask = new Mask()
                 .setCarveCorners(true, true, false, true)
-                .setSize(new V3(194, 0))
-                .setPos(new V3(-2, 0))
-                .setOutlineColor(Palette.GREY.alpha(0.28))
+                .setSizeX(202)
+                .setOutlineColor(new Color("#FFA900"))
                 .addChild(button, itemImage);
         val mask = new Mask(true)
-                .setPos(new V3(2, 0))
-                .setSize(new V3(192, 46))
+                .setPos(new V3(8, -8))
+                .setSize(new V3(212, 58))
                 .addChild(outlinedMask);
         val leftY = itemImage.getSize().getY() + 22 +
                 button.getSize().getY() + 14;
 
-        val y = nameCarvedY + 22 + Math.max(leftY, rightY);
+        val y = nameCarvedY + 22 + Math.max(leftY, rightY) + 20;
         outlinedMask.setSizeY(y);
         descriptionContainer.setSizeY(y);
 
-        setSize(new V3(594, y));
-        setColor(Palette.GREY_DARK.alpha(0.62));
+        setOutline(10);
+        setCarveSize(10);
+        setColor(new Color("#3A170F"));
+        setOutlineColor(new Color("#FFA900"));
+        setSize(new V3(614, y));
         setOriginAndAlign(Relative.CENTER);
         addChild(nameCarved, mask, descriptionContainer);
     }
@@ -156,7 +164,7 @@ public class FullShopItemElement extends AbstractItemElement {
                 .setOriginAndAlign(Relative.TOP)
                 .addChild(priceText);
         val signContainer = new Container()
-                .setPos(new V3(-14, 10))
+                .setPos(new V3(-24, 10))
                 .setOriginAndAlign(Relative.TOP_RIGHT)
                 .setRenderLayer(1)
                 .addChild(sign)
@@ -180,9 +188,9 @@ public class FullShopItemElement extends AbstractItemElement {
     }
 
     @Override
-    public void setCanPurchase(boolean state, Set<String> missingItems,
+    public void setCanPurchase(Set<String> missingItems,
                                boolean isEnoughHoney) {
-        super.setCanPurchase(state, missingItems, isEnoughHoney);
+        super.setCanPurchase(missingItems, isEnoughHoney);
 
         val text = isEnoughHoney ?
                 NumberFormatter.formatNumber(honeyPrice) + " \uE32C" :

@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.user.data;
 
 import dev.matswuuu.beeswarm.badge.data.BadgeData;
 import dev.matswuuu.beeswarm.effect.EffectMap;
+import dev.matswuuu.beeswarm.guide.GuideState;
 import dev.matswuuu.beeswarm.hive.bee.BeeList;
 import dev.matswuuu.beeswarm.invoice.subscription.Subscription;
 import dev.matswuuu.beeswarm.item.AbstractItem;
@@ -43,26 +44,18 @@ public class User implements GamePlayer {
     Map<LeaderboardKey, Long> leaderboardData = new EnumMap<>(LeaderboardKey.class);
     EffectMap effects = new EffectMap();
 
+    double pollen;
+    double honey;
+    int battlePoints;
+    long secondsPlayed;
+    BlenderItem blenderItem;
+    GuideState guideState = new GuideState();
+
     @Transient
     Map<Stats, Float> stats = new EnumMap<>(Stats.class);
     @Transient
     List<EnemyMob> targetMobs = new ArrayList<>();
-
-    @NonFinal
-    double pollen;
-    @NonFinal
-    double honey;
-    @NonFinal
-    int battlePoints;
-    @NonFinal
-    long secondsPlayed;
-    @NonFinal
-    BlenderItem blenderItem;
-    @NonFinal
-    int guideIndex;
-
     @Transient
-    @NonFinal
     boolean converting;
 
     public User(UUID id) {

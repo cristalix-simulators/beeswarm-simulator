@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.mod.service.hud.top;
+package dev.matswuuu.beeswarm.mod.service.hud.bar;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.mod.element.hud.top.TopBar;
@@ -38,13 +38,18 @@ public class TopBarService implements Manager {
     private void update(AdvancedByteBuf data) {
         honey = data.readDouble();
         topBar.getHoneyText()
-                .setValue("\uE32B " + NumberFormatter.formatNumber(honey));
+                .setValue(String.format("\uE32B %s",
+                        NumberFormatter.formatNumber(honey)
+                ));
 
         pollen = data.readDouble();
         val capacity = data.readFloat();
         topBar.getPollenBar()
                 .setProgress(pollen / capacity)
-                .setText("\uE3C7 " + NumberFormatter.formatNumber(pollen) + "/" + NumberFormatter.formatNumber(capacity));
+                .setText(String.format("\uE3C7 %s/%s",
+                        NumberFormatter.formatNumber(pollen),
+                        NumberFormatter.formatNumber(capacity)
+                ));
     }
 
 }

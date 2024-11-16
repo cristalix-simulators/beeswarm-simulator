@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.mod.element.entity.enemy;
 
+import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.mod.utils.TimeFormatter;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.CarvedRectangle;
@@ -16,6 +17,7 @@ import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.val;
+import ru.cristalix.i18n.I18n;
 
 @Setter
 @Getter
@@ -45,7 +47,7 @@ public class RespawnText extends CarvedRectangle {
 
         val text = new Text()
                 .setScale(0.16)
-                .setPos(4, 0, -0.02)
+                .setPos(0, 0, -0.02)
                 .setOriginAndAlign(Relative.CENTER);
         addChild(text);
 
@@ -56,7 +58,7 @@ public class RespawnText extends CarvedRectangle {
                     renderViewEntity.getPrevRotationYaw()
             );
 
-            if (Enginex.getGameSettings().getThirdPersonView() == 2)
+            if (Enginex.getGameSettings().isPlayerInThirdPersonView())
                 rotation.add(0, 180, 0).multiply(-1, 1, 1);
 
             setRotation(new V3(rotation));

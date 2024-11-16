@@ -64,9 +64,9 @@ public class AmountModal extends GuiModal {
 
         addChild(backgroundElement);
         setCloseOnEsc(true);
-        setOpenAnimation(0.25, (element, progress) ->
+        setOpenAnimation(0.15, (element, progress) ->
                 backgroundElement.setScale(0.5 + 0.5 * progress));
-        setCloseAnimation(0.25, (element, progress) ->
+        setCloseAnimation(0.15, (element, progress) ->
                 backgroundElement.setScale(1 - 0.5 * progress));
     }
 

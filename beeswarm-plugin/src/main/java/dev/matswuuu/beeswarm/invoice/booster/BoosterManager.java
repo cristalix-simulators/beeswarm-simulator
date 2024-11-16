@@ -1,5 +1,7 @@
 package dev.matswuuu.beeswarm.invoice.booster;
 
+import com.google.common.collect.HashMultimap;
+import com.google.common.collect.Multimap;
 import dev.matswuuu.beeswarm.booster.BoosterEndPacket;
 import dev.matswuuu.beeswarm.booster.BoosterStartPacket;
 import dev.matswuuu.beeswarm.booster.PlayerBuyBoosterPacket;
@@ -43,7 +45,7 @@ public class BoosterManager {
 
     ISocketClient socketClient = ISocketClient.get();
     Map<String, Booster> globalBoosters = new HashMap<>();
-    Map<UUID, Booster> localBoosters = new HashMap<>();
+    Multimap<UUID, Booster> localBoosters = HashMultimap.create();
 
     @GenericEventHandler
     public void onUserDonate(UserDonateEvent event) {
@@ -119,7 +121,7 @@ public class BoosterManager {
                 userRepository.changeStats(user, boosterData.getBuff(), -1);
         } else {
             var playerId = packet.getPlayerId();
-            localBoosters.remove(playerId);
+            localBoosters.removeAll(playerId);
             userRepository.changeStats(UserUtil.getUser(playerId), boosterData.getBuff(), -1);
         }
     }
@@ -138,11 +140,11 @@ public class BoosterManager {
 
         var playerId = player.getUniqueId();
         if (localBoosters.containsKey(playerId)) {
-            var booster = localBoosters.get(player.getUniqueId());
-            booster.send(player);
-
-            var boosterData = boosters.get(booster.name());
-            userRepository.changeStats(user, boosterData.getBuff(), 1);
+            for (var booster : localBoosters.get(player.getUniqueId())) {
+                booster.send(player);
+                var boosterData = boosters.get(booster.name());
+                userRepository.changeStats(user, boosterData.getBuff(), 1);
+            }
         }
     }
 

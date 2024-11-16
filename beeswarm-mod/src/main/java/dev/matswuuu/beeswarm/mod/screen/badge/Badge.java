@@ -66,12 +66,12 @@ public class Badge extends Mask {
 
         progressBar = new ProgressBar()
                 .setCarveSize(2)
-                .setSize(new V3(362, 6))
+                .setSize(new V3(362, 10))
                 .setPos(new V3(0, -36))
                 .setOriginAndAlign(Relative.BOTTOM)
                 .addChild(completionText, rankText);
         progressBar.getBar()
-                .setSizeY(8)
+                .setSizeY(12)
                 .setColor(Palette.GREEN);
 
         setOutline(2);

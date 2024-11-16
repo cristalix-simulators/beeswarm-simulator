@@ -49,7 +49,7 @@ public class PlayerInitializeRespawnTextsListener {
                     spawnLocation.getZ()
             );
         }
-        args.addFirst(args.size() / 7);
+        args.addFirst(args.size() / 8);
 
         ModTransferManager.get().send(ModTransferChannel.MOB_RESPAWN_TEXTS_LOAD, user, args.toArray());
     }

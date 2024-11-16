@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.bytebuf.handlers.screen;
+package dev.matswuuu.beeswarm.bytebuf.writers.screen;
 
 import dev.matswuuu.beeswarm.invoice.InvoiceGroup;
 import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.AdvancedByteBuf;

@@ -32,7 +32,7 @@ public class NameTag extends CarvedRectangle {
                     renderViewEntity.getPrevRotationYaw()
             );
 
-            if (Enginex.getGameSettings().getThirdPersonView() == 2)
+            if (Enginex.getGameSettings().isPlayerInThirdPersonView())
                 rotation.add(0, 180, 0).multiply(-1, 1, 1);
 
             setRotation(new V3(rotation));
@@ -50,7 +50,7 @@ public class NameTag extends CarvedRectangle {
 
         setOutline(0);
         setScale(0.16);
-        setColor(Palette.BLACK.alpha(0.62));
+        setColor(Palette.BLACK.alpha(0.25));
         addChild(text);
         setOrigin(0.5, 0.5, 0.5);
         setWorldRenderDistance(entity instanceof EntityPlayer ? 24 : 48);

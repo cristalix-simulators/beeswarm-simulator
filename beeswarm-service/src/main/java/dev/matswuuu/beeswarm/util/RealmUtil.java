@@ -7,7 +7,7 @@ import ru.cristalix.core.realm.RealmId;
 public class RealmUtil {
 
     public static String getRealmName(RealmId realmId) {
-        return realmId.getRealmName() + ":" + realmId.getId();
+        return "%s:%s".formatted(realmId.getRealmName(), realmId.getId());
     }
 
 }

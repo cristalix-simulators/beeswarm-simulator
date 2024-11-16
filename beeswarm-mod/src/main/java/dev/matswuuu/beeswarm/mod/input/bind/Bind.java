@@ -4,11 +4,15 @@ import dev.xdark.clientapi.settings.KeyBinding;
 
 public interface Bind {
 
-    String getDescription();
+    String CATEGORY = "Настройки BeeSwarm";
 
     KeyBinding getKeyBinding();
 
     void onPress();
+
+    default String getDescription() {
+        return getKeyBinding().getDescription();
+    }
 
     default int getKey() {
         return getKeyBinding().getKeyCode();

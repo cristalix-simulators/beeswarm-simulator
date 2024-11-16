@@ -32,7 +32,7 @@ public class DonateGroup extends Container {
                         .map(AbstractDonateElement::getBackgroundElement)
                         .toArray(AbstractElement[]::new));
 
-        setSize(new V3(760, 32 + layout.getSize().getY()));
+        setSize(new V3(742, 32 + layout.getSize().getY()));
         addChild(groupNameText, layout);
     }
 

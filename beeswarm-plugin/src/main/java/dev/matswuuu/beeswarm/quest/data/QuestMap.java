@@ -4,9 +4,7 @@ import lombok.AccessLevel;
 import lombok.Data;
 import lombok.experimental.FieldDefaults;
 
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-import java.util.Map;
+import java.util.*;
 
 @Data
 @FieldDefaults(level = AccessLevel.PRIVATE)
@@ -32,9 +30,20 @@ public class QuestMap {
         completedQuests.compute(bearName, (_, v) -> v == null ? 1 : v + 1);
     }
 
-    public void completeQuests(QuestRequirement requirement, Map<String, Long> map) {
-        for (var quest : currentQuests.values())
+    /**
+     * @return Список квестов, которые завершились
+     */
+    public List<BearQuestData> completeQuests(QuestRequirement requirement, Map<String, Long> map) {
+        var completedQuests = new ArrayList<BearQuestData>();
+        for (var quest : currentQuests.values()) {
+            var previousState = quest.getState();
             quest.complete(requirement, map);
+            var currentState = quest.getState();
+
+            if (previousState != currentState && currentState == QuestState.COMPLETED)
+                completedQuests.add(quest);
+        }
+        return completedQuests;
     }
 
 }

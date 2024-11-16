@@ -45,9 +45,12 @@ public class BearQuestManager {
 
     public void completeQuests(User user, QuestRequirement requirement,
                                Map<String, Long> map) {
-        user.getQuests().completeQuests(requirement, map);
-        log.debug("user {}({}) completed quests with requirement {} and map {}",
-                user.getPlayer().getName(), user.getId(), requirement, map);
+        var completedQuests = user.getQuests().completeQuests(requirement, map);
+
+        for (var quest : completedQuests) {
+            I18n.sendTranslatableMessage(
+                    user, I18N.BEESWARM_QUEST_COMPLETED_QUEST, quest.getLocalizedName());
+        }
     }
 
 

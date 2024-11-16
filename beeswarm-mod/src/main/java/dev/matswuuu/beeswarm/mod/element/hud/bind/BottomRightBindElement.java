@@ -19,6 +19,7 @@ public class BottomRightBindElement extends OverlayBindElement {
         super(index, key, description);
         descriptionText = new Text(description)
                 .setId("description")
+                .setShadow(true)
                 .setPos(new V3(-8, 0))
                 .setOrigin(Relative.RIGHT)
                 .setAlign(Relative.LEFT);
@@ -27,8 +28,8 @@ public class BottomRightBindElement extends OverlayBindElement {
                 .setColor(Palette.YELLOW)
                 .setOriginAndAlign(Relative.CENTER);
 
-        setOutlineColor(Palette.GREY_DARK);
         setColor(Palette.BLACK.alpha(0.62));
+        setOutlineColor(Palette.GREY.alpha(0.28));
         setSize(new V3(44, 26));
         addChild(descriptionText);
     }

@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.bytebuf.handlers.screen;
+package dev.matswuuu.beeswarm.bytebuf.writers.screen;
 
 import dev.matswuuu.beeswarm.badge.BadgeManager;
 import dev.matswuuu.beeswarm.badge.data.BadgeData;

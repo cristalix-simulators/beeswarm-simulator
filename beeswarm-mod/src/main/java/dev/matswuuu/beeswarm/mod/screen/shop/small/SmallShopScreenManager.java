@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.mod.screen.shop.small;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.mod.event.screen.shop.OpenItemEvent;
-import dev.matswuuu.beeswarm.mod.service.hud.top.TopBarService;
+import dev.matswuuu.beeswarm.mod.service.hud.bar.TopBarService;
 import dev.matswuuu.beeswarm.mod.service.item.ItemService;
 import dev.matswuuu.beeswarm.mod.screen.shop.ShopService;
 import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
@@ -77,7 +77,7 @@ public class SmallShopScreenManager implements Manager {
             val isEnoughItems = itemPrice.entrySet().stream()
                     .allMatch(e -> {
                         val inventoryItem = itemService.getItem(e.getKey());
-                        return inventoryItem != null && inventoryItem.getAmount() >= e.getValue() * amount;
+                        return inventoryItem != null && inventoryItem.getAmount() >= e.getValue() * amount / item.getBasicAmount();
                     });
 
             amountSwitcher.getElement(i).setActive(isEnoughHoney && isEnoughItems);

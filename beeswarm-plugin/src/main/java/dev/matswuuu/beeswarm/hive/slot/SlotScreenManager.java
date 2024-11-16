@@ -1,8 +1,8 @@
 package dev.matswuuu.beeswarm.hive.slot;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
-import dev.matswuuu.beeswarm.event.user.guide.PlayerStartNextGuideStageEvent;
 import dev.matswuuu.beeswarm.event.user.hive.UserUseSlotItemEvent;
+import dev.matswuuu.beeswarm.guide.GuideService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.library.command.annotations.validation.Sender;
@@ -22,6 +22,7 @@ import java.util.TreeMap;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class SlotScreenManager {
 
+    GuideService guideService;
     TreeMap<Long, Integer> bondPerLevel;
 
     public void openSlot(User user, int index) {
@@ -40,10 +41,10 @@ public class SlotScreenManager {
                     beeType.getRarity().name(),
                     Utils.getProfileSkull("bee/" + beeType.getName() + "_bee"),
                     beeType.getLocalizedName(),
-                    bee.getDamage(),
+                    beeType.getDamage(),
                     beeType.getColor().name(),
-                    bee.getGatherAmount(),
-                    bee.getProductionAmount(),
+                    beeType.getGatherAmount(),
+                    beeType.getProductionAmount(),
                     bee.getLevel(),
                     bee.getBond(),
                     bondPerLevel.higherKey(bee.getBond()),
@@ -59,7 +60,9 @@ public class SlotScreenManager {
         if (item == null) return;
 
         var amount = Math.min(item.getAmount(), data.readLong());
-        new PlayerStartNextGuideStageEvent(user.getPlayer(), 1).callEvent();
+
+        if (user.getGuideState().getCurrentNpc() == 1)
+            guideService.start(user, 2);
         new UserUseSlotItemEvent<>(user, item, -amount, index, data).callEvent();
     }
 

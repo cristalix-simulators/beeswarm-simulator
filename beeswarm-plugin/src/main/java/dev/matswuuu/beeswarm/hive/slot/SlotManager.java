@@ -120,11 +120,13 @@ public class SlotManager {
         var texture = Utils.getTexturedItemStack(nbt);
         entity.setItem(CraftItemStack.asNMSCopy(texture));
 
-        PlayerUtil.sendPacket(user,
-                new PacketPlayOutSpawnEntity(entity, 71),
-                new PacketPlayOutEntityMetadata(entity.id, entity.getDataWatcher(), true)
-        );
-        ModTransferManager.get().send(ModTransferChannel.HIVE_SLOT_UPDATE, user, index, entity.id);
+        if (location.getWorld().equals(user.getPlayer().getWorld())) {
+            PlayerUtil.sendPacket(user,
+                    new PacketPlayOutSpawnEntity(entity, 71),
+                    new PacketPlayOutEntityMetadata(entity.id, entity.getDataWatcher(), true)
+            );
+            ModTransferManager.get().send(ModTransferChannel.HIVE_SLOT_UPDATE, user, index, entity.id);
+        }
     }
 
     public void createNewSlot(User user, int index) {

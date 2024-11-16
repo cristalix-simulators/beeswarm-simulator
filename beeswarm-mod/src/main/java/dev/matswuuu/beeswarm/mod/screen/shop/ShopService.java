@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.mod.screen.shop;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.mod.event.screen.shop.BuyItemEvent;
 import dev.matswuuu.beeswarm.mod.event.screen.shop.OpenItemEvent;
-import dev.matswuuu.beeswarm.mod.service.hud.top.TopBarService;
+import dev.matswuuu.beeswarm.mod.service.hud.bar.TopBarService;
 import dev.matswuuu.beeswarm.mod.service.item.ItemService;
 import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
@@ -86,7 +86,7 @@ public class ShopService implements Manager {
                 .collect(Collectors.toSet());
 
         val isEnoughHoney = topBarService.getHoney() >= item.getHoneyPrice();
-        item.setCanPurchase(missingItems.isEmpty() && isEnoughHoney, missingItems, isEnoughHoney);
+        item.setCanPurchase(missingItems, isEnoughHoney);
     }
 
 }

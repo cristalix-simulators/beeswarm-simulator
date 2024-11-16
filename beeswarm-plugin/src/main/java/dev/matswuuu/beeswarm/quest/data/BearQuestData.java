@@ -35,7 +35,8 @@ public class BearQuestData {
     }
 
     public void complete(QuestRequirement requirement, Map<String, Long> map) {
-        if (state != QuestState.IN_PROGRESS || !requirements.containsKey(requirement)) return;
+        if (state != QuestState.IN_PROGRESS ||
+                !requirements.containsKey(requirement)) return;
 
         completedRequirements.putIfAbsent(requirement, new HashMap<>());
         var completed = completedRequirements.get(requirement);

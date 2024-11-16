@@ -144,11 +144,11 @@ public class HiveSlotScreen extends AnimatedGuiScreen<Container> {
                 .setOutline(0)
                 .setCarveSize(2)
                 .setColor(Palette.GREY_DARK)
-                .setSize(new V3(406, 6))
+                .setSize(new V3(406, 10))
                 .setPos(new V3(0, 64))
                 .setOriginAndAlign(Relative.TOP_LEFT);
         progressBar.getBar()
-                .setSizeY(8)
+                .setSizeY(12)
                 .setColor(Palette.GREEN);
 
         return new Container()

@@ -33,20 +33,20 @@ beeswarm:
       localized-name: "Муравьиный изумрудный амулет"
       inventory-localized-name: "§lМУРАВЬИНЫЙ ИЗУМРУДНЫЙ АМУЛЕТ"
     bronze-star-amulet:
-      localized-name: "Бронзовый зведный амулет"
-      inventory-localized-name: "§lБРОНЗОВЫЙ ЗВЕДНЫЙ АМУЛЕТ"
+      localized-name: "Бронзовый звездный амулет"
+      inventory-localized-name: "§lБРОНЗОВЫЙ ЗВЕЗДНЫЙ АМУЛЕТ"
     silver-star-amulet:
-      localized-name: "Серебряный зведный амулет"
-      inventory-localized-name: "§lСЕРЕБРЯНЫЙ ЗВЕДНЫЙ АМУЛЕТ"
+      localized-name: "Серебряный звездный амулет"
+      inventory-localized-name: "§lСЕРЕБРЯНЫЙ ЗВЕЗДНЫЙ АМУЛЕТ"
     gold-star-amulet:
-      localized-name: "Золотой зведный амулет"
-      inventory-localized-name: "§lЗОЛОТОЙ ЗВЕДНЫЙ АМУЛЕТ"
+      localized-name: "Золотой звездный амулет"
+      inventory-localized-name: "§lЗОЛОТОЙ ЗВЕЗДНЫЙ АМУЛЕТ"
     diamond-star-amulet:
-      localized-name: "Алмазный зведный амулет"
-      inventory-localized-name: "§lАЛМАЗНЫЙ ЗВЕДНЫЙ АМУЛЕТ"
+      localized-name: "Алмазный звездный амулет"
+      inventory-localized-name: "§lАЛМАЗНЫЙ ЗВЕЗДНЫЙ АМУЛЕТ"
     emerald-star-amulet:
-      localized-name: "Изумрудный зведный амулет"
-      inventory-localized-name: "§lИЗУМРУДНЫЙ ЗВЕДНЫЙ АМУЛЕТ"
+      localized-name: "Изумрудный звездный амулет"
+      inventory-localized-name: "§lИЗУМРУДНЫЙ ЗВЕЗДНЫЙ АМУЛЕТ"
     bronze-shell-amulet:
       localized-name: "Бронзовый ракушковый амулет"
       inventory-localized-name: "§lИЗУМРУДНЫЙ РАКУШКОВЫЙ АМУЛЕТ"
@@ -98,7 +98,7 @@ beeswarm:
     sunflower-seed:
       localized-name: "Семя подсолнуха"
       inventory-localized-name: "§lСЕМЯ ПОДСОЛНУХА"
-      description: "§7Растение, которое любят все пчелы, но некоторые обожают особенно сильно"
+      description: "§7Растение, которое любят все пчелы, но бесцветные обожают особенно сильно"
     strawberry:
       localized-name: "Клубника"
       inventory-localized-name: "§lКЛУБНИКА"
@@ -106,7 +106,7 @@ beeswarm:
     pineapple:
       localized-name: "Ананас"
       inventory-localized-name: "§lАНАНАС"
-      description: "§7Экзотическое лакомство, которое любят все пчелы, но некоторые обожают особенно сильно"
+      description: "§7Экзотическое лакомство, которое любят все пчелы, но бесцветные обожают особенно сильно"
     blueberry:
       localized-name: "Черника"
       inventory-localized-name: "§lЧЕРНИКА"
@@ -182,7 +182,7 @@ beeswarm:
     glitter:
       localized-name: "Блестящий порошок"
       inventory-localized-name: "§lБЛЕСТЯЩИЙ ПОРОШОК"
-      description: "§7Волшебная смесь космическх предметов, увеличивающия добываемую пыльцу на текущем поле"
+      description: "§7Волшебная смесь космических предметов, увеличивающая добываемую пыльцу на текущем поле"
     moon-charm:
       localized-name: "Полумесяц"
       inventory-localized-name: "§lПОЛУМЕСЯЦ"
@@ -206,11 +206,11 @@ beeswarm:
     micro-converter:
       localized-name: "Микро-конвертер"
       inventory-localized-name: "§lМИКРО-КОНВЕРТЕР"
-      description: "§7Инновационный механизм, мнгновенно конвертирующий пыльцу в мед"
+      description: "§7Инновационный механизм, мгновенно конвертирующий пыльцу в мед"
     night-bell:
       localized-name: "Ночной колокол"
       inventory-localized-name: "§lНОЧНОЙ КОЛОКОЛ"
-      description: "§7Магический предмет, мнгновенно призывающий ночь"
+      description: "§7Магический предмет, мгновенно призывающий ночь"
     magic-bean:
       localized-name: "Магический боб"
       inventory-localized-name: "§lМАГИЧЕСКИЙ БОБ"
@@ -252,8 +252,8 @@ beeswarm:
       localized-name: "Пояс с карманом"
       inventory-localized-name: "§lПОЯС С КАРМАНОМ"
     belt-bag:
-      localized-name: "Пояс с сумкочкой"
-      inventory-localized-name: "§lПОЯС С СУМКОЧКОЙ"
+      localized-name: "Пояс с сумочкой"
+      inventory-localized-name: "§lПОЯС С СУМОЧКОЙ"
     mondo-belt-bag:
       localized-name: "Пояс с сумкой"
       inventory-localized-name: "§lПОЯС С СУМКОЙ"

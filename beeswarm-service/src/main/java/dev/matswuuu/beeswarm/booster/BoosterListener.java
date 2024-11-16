@@ -128,11 +128,11 @@ public class BoosterListener {
     @Scheduled(fixedRate = 5, timeUnit = TimeUnit.SECONDS)
     public void tick() {
         for (var boosters : globalQueue.values()) {
-            if (!boosters.isEmpty()) {
-                var first = boosters.getFirst();
-                if (!first.isStarted()) startBooster(first);
-                else if (first.isEnded()) endBooster(boosters.removeFirst());
-            }
+            if (boosters.isEmpty()) continue;
+
+            var first = boosters.getFirst();
+            if (!first.isStarted()) startBooster(first);
+            else if (first.isEnded()) endBooster(boosters.removeFirst());
         }
 
         for (var e : Map.copyOf(localQueue).entrySet()) {

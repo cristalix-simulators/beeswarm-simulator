@@ -81,12 +81,11 @@ public class ShopService {
     public boolean validateEnoughItems(User user, AbstractShopItemData itemData,
                                        long amount) {
         var userItems = user.getItems();
-        var itemPrice = itemData.getItemPrice();
-        var isEnoughItems = itemPrice.entrySet().stream()
+        var isEnoughItems = itemData.getItemPrice().entrySet().stream()
                 .allMatch(e -> {
                     var name = e.getKey();
                     return userItems.containsKey(name) &&
-                            userItems.get(name).getAmount() >= e.getValue() * amount;
+                            userItems.get(name).getAmount() >= e.getValue() * amount / itemData.getBasicAmount();
                 });
         if (isEnoughItems) {
             return true;

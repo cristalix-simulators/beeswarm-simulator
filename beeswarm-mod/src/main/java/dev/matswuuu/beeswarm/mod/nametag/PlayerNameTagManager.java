@@ -40,7 +40,7 @@ public class PlayerNameTagManager implements Manager {
             GlStateManager.glNormal3f(0.0F, 1.0F, 0.0F);
             GlStateManager.rotate(-renderPlayer.getRotationYaw(), 0.0F, 1.0F, 0.0F);
 
-            val isThirdPerson = Enginex.getGameSettings().getThirdPersonView() == 2;
+            val isThirdPerson = Enginex.getGameSettings().isPlayerInThirdPersonView();
             if (isThirdPerson)
                 GlStateManager.rotate(180.0F, 0.0F, 1.0F, 0.0F);
 
@@ -60,7 +60,7 @@ public class PlayerNameTagManager implements Manager {
 
             val j = var13 / 2;
             val height = (lines.length - 1) * 10;
-            Palette.BLACK.alpha(0.62).apply();
+            Palette.BLACK.alpha(0.25).apply();
 
             val var10000 = -j - 4;
             val var10001 = -3 - height;

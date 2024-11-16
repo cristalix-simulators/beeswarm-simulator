@@ -31,7 +31,7 @@ public class SettingsService implements Manager, BottomRightBind {
 
     @Getter
     BottomRightBindElement element =
-            new BottomRightBindElement(2, Keyboard.KEY_Y, I18N.BEESWARM_HUD_SETTINGS);
+            new BottomRightBindElement(0, Keyboard.KEY_Y, I18N.BEESWARM_HUD_SETTINGS);
     List<SettingsOption<?>> options = new ArrayList<>();
 
     @NonFinal

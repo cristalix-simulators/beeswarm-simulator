@@ -29,7 +29,6 @@ import java.util.stream.Collectors;
 public class SmallShopItemElement extends AbstractItemElement {
 
     List<Long> amounts;
-    long basicAmount;
 
     @NonFinal
     long total;
@@ -39,7 +38,6 @@ public class SmallShopItemElement extends AbstractItemElement {
     public SmallShopItemElement(SmallShopItemElementBuilder<?, ?> builder) {
         super(builder);
         this.amounts = builder.amounts;
-        this.basicAmount = builder.basicAmount;
 
         val nameText = new Text(localizedName)
                 .setScale(1.16)
@@ -101,9 +99,9 @@ public class SmallShopItemElement extends AbstractItemElement {
 
         setSizeX(340);
         setSizeY(itemContainerPosY + (itemContainer.isEnabled() ? itemContainer.getSize().getY() + 28 : 0) + 14 + button.getSize().getY() + 24);
-        setColor(new Color("#3A170F"));
         setOutline(10);
         setCarveSize(10);
+        setColor(new Color("#3A170F"));
         setOutlineColor(new Color("#FFA900"));
         setOriginAndAlign(Relative.CENTER);
         addChild(nameMask, itemImage, amountSwitcher, itemContainer, button);
@@ -114,10 +112,11 @@ public class SmallShopItemElement extends AbstractItemElement {
         super.updateButton();
         val button = getElementById("equip-buy-button", Button.class);
 
-        if (honeyPrice > 0) {
+        if (honeyPrice > 0)
             button.setText(I18n.of(I18N.BEESWARM_SHOP_BUTTON_BUY_FOR, NumberFormatter.formatNumber(honeyPrice * selected)));
-            ElementUtil.updateButtonSize(button);
-        }
+
+        ElementUtil.updateButtonSize(button);
+
         if (!itemPrice.isEmpty()) {
             val itemLayout = getElementById("item-layout", HorizontalLayout.class);
             for (val e : itemLayout.getChilds()) {

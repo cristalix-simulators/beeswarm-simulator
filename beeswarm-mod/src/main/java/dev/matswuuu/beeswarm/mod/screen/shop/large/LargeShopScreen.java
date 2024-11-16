@@ -26,6 +26,7 @@ import ru.cristalix.enginex.event.input.MouseLeftReleaseEvent;
 import ru.cristalix.enginex.event.input.MouseWheelEvent;
 import ru.cristalix.enginex.event.tick.PreTransformEvent;
 import ru.cristalix.enginex.util.Relative;
+import ru.cristalix.enginex.util.color.Color;
 import ru.cristalix.enginex.util.color.Palette;
 
 import java.util.Set;
@@ -71,10 +72,10 @@ public class LargeShopScreen extends ShopScreen {
             element.registerEvent(HoverEvent.class, event -> {
                 if (!currentElement.equals(element)) return;
                 element.smoothChangeColor(
-                        (event.isHover() ? Palette.GREY_MIDDLE : Palette.GREY_DARK).alpha(0.28), 0.15);
+                        (event.isHover() ? new Color("#451d13") : new Color("#3A170F")), 0.15);
             });
             element.registerEvent(MouseLeftClickEvent.class, event -> {
-                if (element.equals(currentElement)) setSelected(true);
+                if (element.equals(currentElement)) setSelected(true, 0.2);
                 else if (element.getAlpha() > 0.05) scroll(element);
             });
         }
@@ -96,7 +97,7 @@ public class LargeShopScreen extends ShopScreen {
 
         scroll(elements.get(0));
 
-        mainElement = new Image("shop")
+        mainElement = new Image("small_shop")
                 .setId("background-image")
                 .setSize(ScreenUtil.getScreenSize())
                 .setOriginAndAlign(Relative.CENTER)
@@ -109,14 +110,14 @@ public class LargeShopScreen extends ShopScreen {
     @Override
     public void keyTyped(Screen screen, char c, int code) {
         if (code == Keyboard.KEY_ESCAPE && !selected) close();
-        else if (code == Keyboard.KEY_ESCAPE) setSelected(false);
-        else if (OPEN_KEYS.contains(code)) setSelected(true);
+        else if (code == Keyboard.KEY_ESCAPE) setSelected(false, 0.2);
+        else if (OPEN_KEYS.contains(code)) setSelected(true, 0.2);
         else if (RIGHT_KEYS.contains(code) && !selected) scroll(1);
         else if (LEFT_KEYS.contains(code) && !selected) scroll(-1);
         else super.keyTyped(screen, c, code);
     }
 
-    private void setSelected(boolean select) {
+    private void setSelected(boolean select, double duration) {
         if (selected == select ||
                 Animation.hasAnimation(currentElement, "play") ||
                 Animation.hasAnimation(mainLayout, "play") ||
@@ -135,7 +136,7 @@ public class LargeShopScreen extends ShopScreen {
             else ModTransferManager.get().send(
                     ModTransferChannel.LARGE_SHOP_REQUEST_FULL, shop.getName(), currentElement.getName());
         } else {
-            closeFull(currentElement.getFullShopItemElement());
+            closeFull(currentElement.getFullShopItemElement(), duration);
         }
     }
 
@@ -159,7 +160,7 @@ public class LargeShopScreen extends ShopScreen {
     }
 
     public void openPreview() {
-        setSelected(false);
+        setSelected(false, 0);
         elementsAlpha = 1;
         super.open();
     }
@@ -169,19 +170,21 @@ public class LargeShopScreen extends ShopScreen {
         Animation.play(item, "appear-hide", 0.2, (__, progress) -> item.setScale(progress));
 
         val back = item.getElementById("back-button", Text.class);
-        back.registerEvent(MouseLeftReleaseEvent.class, __ -> setSelected(false));
+        back.registerEvent(MouseLeftReleaseEvent.class, __ -> setSelected(false, 0.2));
 
         Animation.play(currentElement, "play", 0.2, (__, progress) -> {
             progress = 1 - progress;
             currentElement.setAlpha(progress);
             elementsAlpha = progress;
-        });
+        }).onStop(__ -> mainLayout.getChilds().forEach(e -> e.setEnabled(false)));
     }
 
-    private void closeFull(FullShopItemElement item) {
+    private void closeFull(FullShopItemElement item, double duration) {
         if (item != null) item.clearEventListeners(MouseLeftReleaseEvent.class);
 
-        Animation.play(currentElement, "play", 0.2, (__, progress) -> {
+        mainLayout.getChilds().forEach(e -> e.setEnabled(true));
+
+        Animation.play(currentElement, "play", duration, (__, progress) -> {
             if (item != null) item.setScale(1 - progress);
 
             currentElement.setAlpha(progress);

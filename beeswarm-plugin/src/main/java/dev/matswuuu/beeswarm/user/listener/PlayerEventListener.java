@@ -48,6 +48,8 @@ public class PlayerEventListener {
         var player = event.getPlayer();
         player.getInventory().clear();
 
+        player.setGameMode(GameMode.ADVENTURE);
+
         var attribute = player.getAttribute(Attribute.GENERIC_MAX_HEALTH);
         attribute.setBaseValue(100);
         player.setHealth(100);

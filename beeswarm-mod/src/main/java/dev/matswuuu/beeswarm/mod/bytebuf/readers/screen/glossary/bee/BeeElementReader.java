@@ -65,7 +65,7 @@ public class BeeElementReader implements ByteBufReader<GlossaryBeeElement> {
                 I18N.BEESWARM_BEE_HIVE_RARITY, data.readString())
         );
         characteristicsLayout.addChild(new GlossaryBeeElement.DescriptionElement(
-                I18N.BEESWARM_BEE_HIVE_DAMAGE, data.readInt())
+                I18N.BEESWARM_BEE_HIVE_MAX_DAMAGE, data.readInt())
         );
         characteristicsLayout.addChild(new GlossaryBeeElement.DescriptionElement(
                 I18N.BEESWARM_BEE_HIVE_MAX_GATHER_AMOUNT, data.readInt())

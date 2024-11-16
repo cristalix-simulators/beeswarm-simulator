@@ -36,20 +36,18 @@ public class DonateScreen extends BindGuiScreen<CarvedRectangle> {
                 .setPos(new V3(0, -32))
                 .setOriginAndAlign(Relative.TOP_RIGHT);
 
-        scroll = new VerticalScrollView<VerticalLayout>()
-                .setSize(new V3(760, 780))
-                .setPos(new V3(0, 14))
-                .setOriginAndAlign(Relative.TOP);
+        scroll = new VerticalScrollView<>(VerticalLayout.class)
+                .setSize(new V3(742, 780))
+                .setPos(new V3(14, 14));
         scroll.getLayout()
                 .setSpacing(18);
         scroll.getHandle()
                 .setColor(Palette.GREY.alpha(0.62));
         scroll.getBar()
-                .setPos(new V3(0, 0))
                 .setColor(Palette.GREY_DARK.alpha(0.62));
 
         mainElement = new CarvedRectangle()
-                .setSize(new V3(802, 808))
+                .setSize(new V3(784, 808))
                 .setColor(Palette.GREY_DARK.alpha(0.62))
                 .setOriginAndAlign(Relative.CENTER)
                 .addChild(donateShopText, balanceText, scroll);

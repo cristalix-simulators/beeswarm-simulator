@@ -17,10 +17,12 @@ public class CancellableRenderManager implements Manager {
 
     @Override
     public void registerEvents(EventManager eventManager) {
-        Enginex.registerEvent(GameTickPost.class, event -> {
+        Enginex.registerEvent(RenderTickPre.class, event -> {
             survival = !Enginex.getPlayer().isCreative();
+            val debugHidden = Enginex.getGameSettings().isDebugInfoHidden();
+
             for (val element : Overlay.get().getChilds())
-                element.setEnabled(survival);
+                element.setEnabled(survival && debugHidden);
         });
 
         Enginex.registerEvent(ItemNameRender.class, event -> event.setCancelled(survival));

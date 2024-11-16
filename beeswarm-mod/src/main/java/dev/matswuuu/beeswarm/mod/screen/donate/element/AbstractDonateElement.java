@@ -41,7 +41,7 @@ public class AbstractDonateElement {
         this.price = price;
         this.image = new Image(texture);
         this.descriptionText = new Text(description);
-        this.buyButton = new MaterialButton(price + " \uE03B");
+        this.buyButton = new Button(price + " \uE03B");
 
         if (!tooltip.isEmpty()) {
             val tooltipData = TooltipData.builder()

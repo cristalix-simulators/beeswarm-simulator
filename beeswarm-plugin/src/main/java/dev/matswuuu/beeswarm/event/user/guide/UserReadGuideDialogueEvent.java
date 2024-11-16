@@ -1,5 +1,7 @@
 package dev.matswuuu.beeswarm.event.user.guide;
 
+import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerEvent;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
@@ -9,15 +11,18 @@ import org.bukkit.event.player.PlayerEvent;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class PlayerStartNextGuideStageEvent extends PlayerEvent {
+public class UserReadGuideDialogueEvent extends GamePlayerEvent<User> {
 
     public static final HandlerList handlers = new HandlerList();
 
-    int index;
+    int npcIndex;
+    int branchIndex;
 
-    public PlayerStartNextGuideStageEvent(Player who, int index) {
-        super(who);
-        this.index = index;
+    public UserReadGuideDialogueEvent(User user, int npcIndex,
+                                      int branchIndex) {
+        super(user);
+        this.npcIndex = npcIndex;
+        this.branchIndex = branchIndex;
     }
 
     public static HandlerList getHandlerList() {

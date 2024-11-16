@@ -1,9 +1,9 @@
 beeswarm:
   util:
     yes-lower-case: "да"
-    yes-first-capital-letter: "да"
+    yes-first-capital-letter: "Да"
     no-lower-case: "нет"
-    no-first-capital-letter: "нет"
+    no-first-capital-letter: "Нет"
 
     keys: "%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a%a"
     hyphen: " - %a"

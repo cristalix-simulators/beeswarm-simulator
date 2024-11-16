@@ -4,6 +4,7 @@ import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.event.user.shop.UserBuyShopItemEvent;
 import dev.matswuuu.beeswarm.event.user.shop.UserRequestShopItemUpdateEvent;
 import dev.matswuuu.beeswarm.event.user.shop.small.UserRequestSmallShopLoadEvent;
+import dev.matswuuu.beeswarm.guide.GuideService;
 import dev.matswuuu.beeswarm.item.ItemName;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
@@ -22,6 +23,7 @@ import org.springframework.stereotype.Component;
 public class BasicEggVendingShopManager {
 
     UserRepository userRepository;
+    GuideService guideService;
 
     private long getPrice(User user) {
         var basicEgg = user.getItems().get(ItemName.BASIC_EGG);
@@ -62,6 +64,9 @@ public class BasicEggVendingShopManager {
             MessageUtil.sendMessage(user, I18N.BEESWARM_SHOP_NOTENOUGHHONEY);
             return;
         }
+
+        if (user.getGuideState().getCurrentNpc() == 5)
+            guideService.start(user, 6);
 
         userRepository.changeHoneyAmount(user, -price);
         userRepository.changeItemAmount(user, ItemName.BASIC_EGG, 1);

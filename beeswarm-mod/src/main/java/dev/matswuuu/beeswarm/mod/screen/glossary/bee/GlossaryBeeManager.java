@@ -23,7 +23,7 @@ public class GlossaryBeeManager implements Manager, BottomRightBind {
 
     @Getter
     OverlayBindElement element =
-            new BottomRightBindElement(1, Keyboard.KEY_G, "beeswarm.hud.glossary-bee");
+            new BottomRightBindElement(2, Keyboard.KEY_G, "beeswarm.hud.glossary-bee");
 
     JsonContext context = Enginex.getJsonSerializer().createEmptyContext();
     GlossaryBeeScreen glossaryScreen = new GlossaryBeeScreen(getKey());

@@ -36,7 +36,8 @@ public class TopBar extends Container {
                 .setOriginAndAlign(Relative.CENTER);
         val honeyRectangle = new CarvedRectangle(2, 2)
                 .setColor(Palette.BLACK.alpha(0.62))
-                .setSize(new V3(150, 24))
+                .setOutlineColor(Palette.GREY.alpha(0.28))
+                .setSize(new V3(142, 24))
                 .setOriginAndAlign(Relative.LEFT)
                 .addChild(honeyText)
                 .setTooltip(I18N.BEESWARM_OVERLAY_HONEY);
@@ -45,20 +46,20 @@ public class TopBar extends Container {
                 .setCarveSize(2)
                 .setOutline(2)
                 .setColor(Palette.BLACK.alpha(0.62))
-                .setSize(new V3(150, 24))
+                .setOutlineColor(Palette.GREY.alpha(0.28))
+                .setSize(new V3(142, 24))
                 .setOriginAndAlign(Relative.RIGHT)
                 .setTooltip(I18N.BEESWARM_OVERLAY_POLLEN);
         pollenBar.getTextElement().setShadow(true);
 
-        setSize(new V3(332, 24));
+        setSize(new V3(292, 24));
         setPos(new V3(0, 16));
         setOriginAndAlign(Relative.TOP);
         addChild(honeyRectangle, pollenBar);
 
         val defaultY = pos.getY();
         registerEvent(PreTickEvent.class, event -> {
-            val settingsManager = Enginex.getClientApi().settingsManager();
-            val key = settingsManager.getBindingByName("key.playerlist").getKeyCode();
+            val key = Enginex.getGameSettings().getPlayerListShortcutKey();
             val state = Keyboard.isKeyDown(key);
 
             if (state == previousState) return;

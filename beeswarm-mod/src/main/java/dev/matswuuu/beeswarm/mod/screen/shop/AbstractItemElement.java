@@ -25,6 +25,8 @@ public class AbstractItemElement extends CarvedRectangleBuilder {
     final Map<String, Long> itemPrice;
 
     long honeyPrice;
+    @Builder.Default
+    long basicAmount = 1;
 
     @Setter
     boolean limitReached;
@@ -52,9 +54,9 @@ public class AbstractItemElement extends CarvedRectangleBuilder {
                 .setActive(active);
     }
 
-    public void setCanPurchase(boolean state, Set<String> missingItems,
+    public void setCanPurchase(Set<String> missingItems,
                                boolean isEnoughHoney) {
-        this.canPurchase = state;
+        this.canPurchase = missingItems.isEmpty() && isEnoughHoney;
 
         for (val itemName : itemPrice.keySet()) {
             val outlineColor = missingItems.contains(itemName) ? Palette.RED_LIGHT : Palette.GREEN_LIGHT;

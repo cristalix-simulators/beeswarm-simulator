@@ -3,8 +3,8 @@ package dev.matswuuu.beeswarm.hive;
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
 import dev.matswuuu.beeswarm.ModTransferChannel;
-import dev.matswuuu.beeswarm.event.user.guide.PlayerStartNextGuideStageEvent;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
+import dev.matswuuu.beeswarm.guide.GuideService;
 import dev.matswuuu.beeswarm.hive.bee.Bee;
 import dev.matswuuu.beeswarm.leaderboard.data.LeaderboardKey;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
@@ -26,7 +26,10 @@ import java.util.concurrent.TimeUnit;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class BeeConvertListener {
+
+    GuideService guideService;
 
     Cache<UUID, Map<Integer, Long>> cooldowns = CacheBuilder.newBuilder()
             .expireAfterWrite(1, TimeUnit.MINUTES)
@@ -44,9 +47,10 @@ public class BeeConvertListener {
 
         new UserCompleteTaskEvent(user, QuestRequirement.MAKE_HONEY, honey).callEvent();
 
-        if (pollen < 1) {
-            new PlayerStartNextGuideStageEvent(user.getPlayer(), 3).callEvent();
+        if (user.getGuideState().getCurrentNpc() == 3)
+            guideService.start(user, 4);
 
+        if (pollen < 1) {
             user.setConverting(false);
             ModTransferManager.get().send(ModTransferChannel.HIVE_CONVERT, user, false);
             user.setPollen(0);

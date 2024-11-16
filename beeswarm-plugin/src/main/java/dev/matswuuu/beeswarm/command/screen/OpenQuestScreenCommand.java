@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.command.screen;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.quest.data.QuestState;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.command.annotations.Command;
 import dev.matswuuu.sprukkit.library.command.annotations.CommandHandler;
@@ -19,8 +20,11 @@ public class OpenQuestScreenCommand {
     @Cooldown(value = 3, id = "quests-screen")
     @CommandHandler
     public void execute(@Sender User sender) {
-        ModTransferManager.get().send(ModTransferChannel.QUEST_SCREEN_OPEN, sender,
-                sender.getQuests().getCurrentQuests().values());
+        var quests = sender.getQuests().getCurrentQuests().values().stream()
+                .filter(quest -> quest.getState() != QuestState.FINISHED)
+                .toList();
+        ModTransferManager.get().send(
+                ModTransferChannel.QUEST_SCREEN_OPEN, sender, quests);
     }
 
 }

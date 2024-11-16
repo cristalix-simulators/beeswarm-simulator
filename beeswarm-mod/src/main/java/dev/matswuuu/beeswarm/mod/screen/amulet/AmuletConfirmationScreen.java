@@ -35,35 +35,36 @@ public class AmuletConfirmationScreen extends AnimatedGuiScreen<Container> {
                                     String newName, List<String> newBuffs) {
         mainElement = new Container()
                 .setOriginAndAlign(Relative.CENTER)
-                .setSize(new V3(900, 684));
+                .setSize(new V3(664, 684));
         addChild(mainElement);
 
         val keepOldButton = new Button(I18N.BEESWARM_AMULET_KEEPOLD, ButtonColor.RED)
-                .setPos(new V3(0, -14))
+                .setPos(new V3(0, 52))
                 .setOriginAndAlign(Relative.BOTTOM);
         keepOldButton.registerEvent(MouseClickEvent.class, event -> {
             ModTransferManager.get().send(ModTransferChannel.NEW_AMULET_DECLINE);
             closed = true;
             close();
         });
-        addAmulet(oldName, oldBuffs)
+        val oldAmulet = addAmulet(oldName, oldBuffs)
                 .setOriginAndAlign(Relative.LEFT)
                 .addChild(keepOldButton);
 
         val equipNewButton = new Button(I18N.BEESWARM_AMULET_EQUIPNEW, ButtonColor.GREEN)
-                .setPos(new V3(0, -14))
+                .setPos(new V3(0, 52))
                 .setOriginAndAlign(Relative.BOTTOM);
         equipNewButton.registerEvent(MouseClickEvent.class, event -> {
             ModTransferManager.get().send(ModTransferChannel.NEW_AMULET_CONFIRM);
             closed = true;
             close();
         });
-        addAmulet(newName, newBuffs)
+        val newAmulet = addAmulet(newName, newBuffs)
                 .setOriginAndAlign(Relative.RIGHT)
                 .addChild(equipNewButton);
+        val amuletCarvedY = Math.max(oldAmulet.getSize().getY(), newAmulet.getSize().getY());
+        oldAmulet.setSizeY(amuletCarvedY);
+        newAmulet.setSizeY(amuletCarvedY);
 
-        registerEvent(GuiScreenCloseEvent.class, event -> {
-        });
         registerEvent(PreRenderEvent.class, event ->
                 animationStep = animationStep >= Math.PI * Math.PI * 2 ? 1 : animationStep + 0.05
         );
@@ -89,15 +90,19 @@ public class AmuletConfirmationScreen extends AnimatedGuiScreen<Container> {
                 itemRender.setPosY(Math.sin(animationStep / 3) * 0.2 * 100 + 14)
         );
 
-        val buffsLayout = new VerticalLayout(8)
+        val buffsLayout = new VerticalLayout(14)
                 .setPos(new V3(14, 178));
         for (val s : buffs) {
-            val text = new Text(s).setScale(1.16);
+            val text = new Text(s)
+                    .setLineHeight(16)
+                    .setAutoSkip(200)
+                    .setScale(1.16);
             buffsLayout.addChild(text);
         }
 
         val backgroundElement = new CarvedRectangle()
-                .setSize(new V3(400, 342))
+                .setSize(new V3(300, 14 + itemRender.getSize().getY() + 14
+                        + buffsLayout.getSize().getY() + 24))
                 .setColor(Palette.GREY_DARK.alpha(0.62))
                 .setOriginAndAlign(new V3(0.44, 0.5))
                 .addChild(itemRender, buffsLayout);

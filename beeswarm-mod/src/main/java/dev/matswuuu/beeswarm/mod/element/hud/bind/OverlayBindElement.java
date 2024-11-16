@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.mod.element.hud.bind;
 
+import dev.matswuuu.beeswarm.mod.input.bind.Bind;
 import dev.xdark.clientapi.settings.KeyBinding;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -23,7 +24,7 @@ public abstract class OverlayBindElement extends CarvedRectangle {
 
         this.keyBinding = KeyBinding.Builder.builder()
                 .keyCode(key)
-                .category("Настройки BeeSwarm")
+                .category(Bind.CATEGORY)
                 .description(description)
                 .build();
         this.keyText = new Text().setRenderLayer(Long.MAX_VALUE);

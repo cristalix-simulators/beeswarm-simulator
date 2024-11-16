@@ -23,6 +23,7 @@ public class Notification extends CarvedRectangle {
         val textSize = text.getSize();
         setSize(new V3(textSize.getX() + 25, textSize.getY() + 15));
         setColor(Palette.BLACK.alpha(0.62));
+        setOutlineColor(Palette.GREY.alpha(0.28));
         addChild(text);
     }
 

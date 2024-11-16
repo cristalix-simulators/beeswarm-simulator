@@ -10,6 +10,7 @@ import lombok.val;
 import lombok.var;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.CarvedRectangle;
+import ru.cristalix.enginex.element.MaterialButton;
 import ru.cristalix.enginex.element.Text;
 import ru.cristalix.enginex.element.VerticalLayout;
 import ru.cristalix.enginex.event.tick.PreTickEvent;
@@ -67,7 +68,7 @@ public class EffectTooltip extends AbstractTooltip {
                 .setPos(new V3(14, 58))
                 .addChild(characteristicsLayout, timeLeftText);
 
-        setRenderState(RenderState.OVERLAY);
+        setRenderState(RenderState.ALWAYS);
         setShadowSize(36);
         setColor(Palette.GREY_DARK);
         setEnabled(false);

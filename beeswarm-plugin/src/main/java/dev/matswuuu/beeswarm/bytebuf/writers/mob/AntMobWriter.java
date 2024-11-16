@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.bytebuf.handlers.mob;
+package dev.matswuuu.beeswarm.bytebuf.writers.mob;
 
 import dev.matswuuu.beeswarm.entity.mob.enemy.ant.Ant;
 import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.AdvancedByteBuf;

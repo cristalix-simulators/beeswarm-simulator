@@ -12,9 +12,6 @@ public class HotBarBindElement extends OverlayBindElement {
     public HotBarBindElement(int index, int key,
                              String description, String imagePath) {
         super(index, key, description);
-        setSize(new V3(52, 52));
-        setColor(Palette.BLACK.alpha(0.62));
-        setTooltip(description);
 
         val image = new Image(imagePath)
                 .setSize(new V3(30, 30))
@@ -24,6 +21,10 @@ public class HotBarBindElement extends OverlayBindElement {
                 .setPos(new V3(-4, -4))
                 .setOriginAndAlign(Relative.BOTTOM_RIGHT);
 
+        setSize(new V3(52, 52));
+        setColor(Palette.BLACK.alpha(0.62));
+        setOutlineColor(Palette.GREY.alpha(0.28));
+        setTooltip(description);
         addChild(image);
     }
 

@@ -40,12 +40,12 @@ public class QuestRequirement extends Mask {
 
         progressBar = new ProgressBar()
                 .setCarveSize(2)
-                .setSize(new V3(422, 6))
+                .setSize(new V3(422, 10))
                 .setPos(new V3(0, -36))
                 .setOriginAndAlign(Relative.BOTTOM)
                 .addChild(completionText);
         progressBar.getBar()
-                .setSizeY(8)
+                .setSizeY(12)
                 .setColor(Palette.GREEN);
 
         setOutline(2);

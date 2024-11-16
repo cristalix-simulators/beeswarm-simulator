@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.mod.element.hud.bind.container;
 
 import dev.matswuuu.beeswarm.mod.element.hud.bind.OverlayBindElement;
+import dev.matswuuu.beeswarm.mod.element.hud.healthbar.HealthBar;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
@@ -28,28 +29,7 @@ public class HotBarContainer extends Container implements OverlayBindContainer {
         setSize(new V3(292, 80));
         setPosY(-4);
         setOriginAndAlign(Relative.BOTTOM);
-        addChild(layout, createHealthBar());
-    }
-
-    private ProgressBar createHealthBar() {
-        val healthBar = new ProgressBar(0, 0, Palette.RED)
-                .setCarveSize(2)
-                .setSize(new V3(292, 24))
-                .setOriginAndAlign(Relative.TOP);
-        healthBar.getTextElement().setShadow(true);
-
-        healthBar.registerEvent(PreTickEvent.class, event -> {
-            val player = Enginex.getPlayer();
-            val health = player.getHealth();
-            val maxHealth = player.getMaxHealth();
-            val progress = health / maxHealth;
-
-            healthBar.setProgress(progress);
-            healthBar.getTextElement().setValue(
-                    String.format("\uE19A %s/%s", (int) health, (int) maxHealth));
-        });
-
-        return healthBar;
+        addChild(layout, new HealthBar());
     }
 
     @Override

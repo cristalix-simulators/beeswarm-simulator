@@ -15,7 +15,11 @@ public class RespawnTextReader implements ByteBufReader<RespawnText> {
 
     @Override
     public RespawnText read(ByteBufReadContext context, AdvancedByteBuf source) {
-        val respawnText = new RespawnText(source.readString(), source.readString(), source.readInt());
+        val respawnText = new RespawnText(
+                source.readString(),
+                source.readString(),
+                source.readInt()
+        );
         respawnText.setTimeCreated(source.readLong());
         respawnText.setPos(source.readV3());
         return respawnText;
