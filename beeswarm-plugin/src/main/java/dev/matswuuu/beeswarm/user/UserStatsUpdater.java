@@ -83,6 +83,19 @@ public class UserStatsUpdater implements Runnable, Listener {
                         honey, pollen, capacity
                 );
             }
+
+
+
+
+
+
+
+
+
+            var stats = user.getStats();
+            for (var e : stats.entrySet()) {
+                if (e.getValue() < 0) System.out.println(e);
+            }
         }
     }
 

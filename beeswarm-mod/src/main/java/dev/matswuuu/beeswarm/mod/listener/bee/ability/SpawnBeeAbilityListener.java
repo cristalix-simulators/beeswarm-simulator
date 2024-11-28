@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.mod.listener.bee.ability;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.mod.data.entity.bee.ability.Ability;
-import dev.matswuuu.beeswarm.mod.hive.bee.BeeManager;
+import dev.matswuuu.beeswarm.mod.service.bee.BeeService;
 import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
 import dev.matswuuu.sprukkit.mod.modtransfer.MessageListener;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.ByteBufHandlerService;
@@ -14,10 +14,10 @@ import ru.cristalix.enginex.Enginex;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class BeeAbilitySpawnListener implements MessageListener<Ability> {
+public class SpawnBeeAbilityListener implements MessageListener<Ability> {
 
     @AutowiredBean
-    BeeManager beeManager;
+    BeeService beeService;
 
     @Override
     public Class<Ability> getObjectType() {
@@ -31,8 +31,8 @@ public class BeeAbilitySpawnListener implements MessageListener<Ability> {
 
     @Override
     public void onReceived(ByteBufHandlerService context, Ability object) {
-        val bee = beeManager.getBee(object.getBeeIndex());
-        val previousToken = beeManager.getTokens().put(bee, object);
+        val bee = beeService.getBee(object.getBeeIndex());
+        val previousToken = beeService.getTokens().put(bee, object);
 
         if (previousToken != null) {
             val entity = previousToken.getEntity();

@@ -19,6 +19,7 @@ import ru.cristalix.core.invoice.IInvoiceService;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
 @Component
 @Slf4j
@@ -62,28 +63,22 @@ public class InvoiceManager {
         var element = invoiceElements.get(name);
         var invoice = element.getInvoice(amount);
 
-        // todo: remove
-        I18n.sendTranslatableMessage(user, "beeswarm.success");
-        new UserDonateEvent(user, element, amount).callEvent();
+        if (uuid.equals(UUID.fromString("b05e4b16-2b9c-11ee-8a22-a620890c036c"))) {
+            new UserDonateEvent(user, element, amount).callEvent();
+            return;
+        }
 
-        user.getPlayer().sendMessage("На время тестов донат выключен.");
-
-//        todo: uncomment
-//        if (uuid.equals(UUID.fromString("b05e4b16-2b9c-11ee-8a22-a620890c036c"))) {
-//            new UserDonateEvent(user, element, amount).callEvent();
-//            return;
-//        }
-//        invoiceService.bill(uuid, invoice).thenAccept(result -> schedulerService.runTask(() -> {
+        invoiceService.bill(uuid, invoice).thenAccept(result -> schedulerService.runTask(() -> {
 //            System.out.println(result.getError());
 //            System.out.println(result.getErrorMessage());
 //            System.out.println(result.getTransactionResult().getCrystalsLeft());
-//
-//        log.info("{}({}) bought {}:{}",
-//                user.getPlayer().getName(), user.getId(), name, amount);
-//
-//        I18n.sendTranslatableMessage(user, "beeswarm.success");
-//            new UserDonateEvent(user, element, amount).callEvent();
-//        }));
+
+            log.info("{}({}) bought {}:{}",
+                    user.getPlayer().getName(), user.getId(), name, amount);
+
+            I18n.sendTranslatableMessage(user, "beeswarm.success");
+                new UserDonateEvent(user, element, amount).callEvent();
+        }));
     }
 
 }

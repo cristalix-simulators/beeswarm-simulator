@@ -22,7 +22,7 @@ public class SproutPopListener {
     @GenericEventHandler(inheritedEvents = true, priority = EventPriority.MONITOR)
     public void onSproutRemove(SproutRemoveEvent event) {
         var sprout = event.getSprout();
-        sprout.getBlocks().forEach(b -> b.setType(Material.AIR));
+        sprout.getConstruction().getBlocks().forEach(b -> b.setType(Material.AIR));
         Wada.get().getWorldTextModule().removeTextGlobal(sprout.getWorldText());
     }
 

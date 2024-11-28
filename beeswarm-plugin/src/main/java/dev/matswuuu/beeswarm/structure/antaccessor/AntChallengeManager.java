@@ -16,6 +16,7 @@ import dev.matswuuu.beeswarm.world.BeeSwarmWorldService;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerQuitEvent;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.library.scheduler.SchedulerService;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
@@ -41,6 +42,8 @@ public class AntChallengeManager {
     AntChallengeConfiguration configuration;
     ObjectMapper objectMapper;
     AmuletManager amuletManager;
+//    @Lazy
+//    SchedulerService schedulerService;
 
     @GenericEventHandler
     public void onUserCollectPollen(UserCollectPollenEvent event) {
@@ -87,7 +90,7 @@ public class AntChallengeManager {
         var data = active.remove(user.getId());
         if (data == null) return;
 
-        beeSwarmWorldService.teleportToSpawn(user, "start");
+        beeSwarmWorldService.teleportToSpawn(user, "gate_20");
 
         for (var ant : data.getAnts())
             new EnemyMobDieEvent<>(user, ant).callEvent();

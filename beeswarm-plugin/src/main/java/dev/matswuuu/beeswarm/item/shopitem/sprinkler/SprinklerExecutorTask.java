@@ -32,8 +32,8 @@ public class SprinklerExecutorTask implements Runnable {
             if (sprinkler == null || tick % sprinkler.getRate() != 0) continue;
 
             var radius = sprinkler.getRadius();
-            for (var e : sprinkler.getBlocks().entrySet()) {
-                var mid = e.getKey().getLocation().getBlock();
+            for (var construction : sprinkler.getConstructions()) {
+                var mid = construction.getFlowerBlock().getLocation().getBlock();
                 var loc1 = mid.getRelative(radius, 0, radius).getLocation();
                 var loc2 = mid.getRelative(-radius, 0, -radius).getLocation();
 

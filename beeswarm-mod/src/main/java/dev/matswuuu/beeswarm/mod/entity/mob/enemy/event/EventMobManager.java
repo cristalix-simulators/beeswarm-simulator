@@ -7,7 +7,7 @@ import dev.matswuuu.beeswarm.mod.data.entity.enemy.EnemyMob;
 import dev.matswuuu.beeswarm.mod.event.entity.EntityChangeWorldEvent;
 import dev.matswuuu.beeswarm.mod.event.entity.EntityDieEvent;
 import dev.matswuuu.beeswarm.mod.event.entity.EntitySpawnEvent;
-import dev.matswuuu.beeswarm.mod.hive.bee.BeeManager;
+import dev.matswuuu.beeswarm.mod.service.bee.BeeService;
 import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
@@ -26,7 +26,7 @@ public class EventMobManager implements Manager {
     @AutowiredBean
     EntityManager entityManager;
     @AutowiredBean
-    BeeManager beeManager;
+    BeeService beeService;
 
     @Override
     public void registerEvents(EventManager eventManager) {
@@ -54,12 +54,12 @@ public class EventMobManager implements Manager {
 
     private void addTarget(UUID uuid) {
         EnemyMob mob = entityManager.getEntity(uuid);
-        if (mob != null) beeManager.getTargetMobs().add(mob);
+        if (mob != null) beeService.getTargetMobs().add(mob);
     }
 
     private void removeTarget(UUID uuid) {
         EnemyMob mob = entityManager.getEntity(uuid);
-        if (mob != null) beeManager.getTargetMobs().remove(mob);
+        if (mob != null) beeService.getTargetMobs().remove(mob);
     }
 
 }

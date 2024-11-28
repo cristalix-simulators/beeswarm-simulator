@@ -6,6 +6,7 @@ java {
 project.ext {
     set("dev-outPath", "${get("dev-path")}")
     set("test-outPath", "${get("test-path")}")
+    set("prod-outPath", "${get("prod-path")}")
     set("fileName", "${rootProject.name}-launcher-${version}.jar")
 }
 

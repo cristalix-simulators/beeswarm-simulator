@@ -6,7 +6,7 @@ import dev.matswuuu.beeswarm.mod.element.entity.enemy.MissText;
 import dev.matswuuu.beeswarm.mod.element.entity.enemy.RespawnText;
 import dev.matswuuu.beeswarm.mod.event.entity.EntityDieEvent;
 import dev.matswuuu.beeswarm.mod.event.world.WorldChangeEvent;
-import dev.matswuuu.beeswarm.mod.hive.bee.BeeManager;
+import dev.matswuuu.beeswarm.mod.service.bee.BeeService;
 import dev.matswuuu.beeswarm.mod.service.world.WorldService;
 import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
@@ -31,14 +31,14 @@ public class EnemyMobManager implements Manager {
     @AutowiredBean
     WorldService worldService;
     @AutowiredBean
-    BeeManager beeManager;
+    BeeService beeService;
 
     @Override
     public void registerEvents(EventManager eventManager) {
         eventManager.registerEventHandler(EntityDieEvent.class, event -> {
             val mob = event.getEntity();
             if (mob instanceof EnemyMob)
-                beeManager.getTargetMobs().remove(mob);
+                beeService.getTargetMobs().remove(mob);
         });
         eventManager.registerEventHandler(WorldChangeEvent.class, event -> {
             val to = event.getTo();

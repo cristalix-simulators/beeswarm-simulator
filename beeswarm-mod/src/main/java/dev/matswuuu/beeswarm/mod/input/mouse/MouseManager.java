@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.mod.input.mouse;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
-import dev.matswuuu.beeswarm.mod.hive.bee.BeeManager;
+import dev.matswuuu.beeswarm.mod.service.bee.BeeService;
 import dev.matswuuu.beeswarm.mod.utils.CooldownUtil;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
@@ -45,7 +45,7 @@ public class MouseManager implements Manager {
         Enginex.registerEvent(GameTickPre.class, event -> {
             val player = Enginex.getPlayer();
             val block = Enginex.getWorld().getBlockState(player.getX(), player.getY(), player.getZ());
-            wasOnFlower = BeeManager.POLLEN_ID.contains(block.getId());
+            wasOnFlower = BeeService.POLLEN_ID.contains(block.getId());
         });
         Enginex.registerEvent(GameTickPost.class, event -> {
             if (!Mouse.isButtonDown(0) ||

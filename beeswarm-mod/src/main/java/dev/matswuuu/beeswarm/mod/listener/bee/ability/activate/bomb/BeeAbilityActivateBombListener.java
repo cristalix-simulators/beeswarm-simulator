@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.mod.listener.bee.ability.activate;
+package dev.matswuuu.beeswarm.mod.listener.bee.ability.activate.bomb;
 
 import dev.matswuuu.beeswarm.mod.event.bee.ability.BeeAbilityActivateEvent;
 import dev.matswuuu.beeswarm.mod.screen.settings.SettingsService;

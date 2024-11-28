@@ -1,14 +1,19 @@
 package dev.matswuuu.beeswarm.mod.nametag;
 
+import dev.matswuuu.beeswarm.mod.data.entity.enemy.EnemyMob;
+import dev.matswuuu.beeswarm.mod.element.entity.enemy.NameTag;
+import dev.matswuuu.beeswarm.mod.entity.EntityManager;
+import dev.matswuuu.beeswarm.mod.entity.mob.enemy.EnemyMobManager;
 import dev.matswuuu.beeswarm.mod.event.world.WorldChangeEvent;
+import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import dev.xdark.clientapi.entity.EntityPlayer;
 import dev.xdark.clientapi.event.render.NameTemplateRender;
 import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import lombok.var;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.CarvedRectangle;
 import ru.cristalix.enginex.renderer.contexts.WorldContext;
@@ -20,9 +25,13 @@ import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor
 public class NameTagManager implements Manager {
 
     Map<UUID, CarvedRectangle> nameTags = new HashMap<>();
+
+    @AutowiredBean
+    EntityManager entityManager;
 
     private void onWorldChange(WorldChangeEvent event) {
         for (val nameTag : nameTags.values())
@@ -42,19 +51,14 @@ public class NameTagManager implements Manager {
             val oldNameTags = new HashMap<>(nameTags);
             nameTags.clear();
 
-            for (val entity : Enginex.getWorld().getLoadedEntityList()) {
-                if (entity instanceof  EntityPlayer) continue;
-
-                val uuid = entity.getUniqueID();
+            for (val entity : entityManager.getEntities(EnemyMob.class)) {
+                val uuid = entity.getUuid();
                 if (oldNameTags.containsKey(uuid)) {
                     nameTags.put(uuid, oldNameTags.get(uuid));
                     continue;
                 }
 
-                if (!entity.getAlwaysRenderNameTagForRender() ||
-                        Objects.equals(entity, Enginex.getPlayer())) continue;
-
-                val nameTag = new NameTag(entity);
+                val nameTag = new NameTag(entity.getRenderEntity());
                 nameTags.put(uuid, nameTag);
                 WorldContext.add(nameTag);
             }

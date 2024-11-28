@@ -36,7 +36,7 @@ public class Booster extends Structure implements FieldEffect {
                 TimeUnit.HOURS.toMillis(1)
         );
         this.color = color;
-        this.effectId = "structure-booster-" + color;
+        this.effectId = "structure-booster-%s".formatted(color);
     }
 
 }

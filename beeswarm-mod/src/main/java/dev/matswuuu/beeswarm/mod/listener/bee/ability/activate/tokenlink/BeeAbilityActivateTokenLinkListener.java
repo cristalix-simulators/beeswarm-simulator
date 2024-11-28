@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.mod.listener.bee.ability.activate;
+package dev.matswuuu.beeswarm.mod.listener.bee.ability.activate.tokenlink;
 
 import dev.matswuuu.beeswarm.mod.entity.EntityManager;
 import dev.matswuuu.beeswarm.mod.event.bee.ability.BeeAbilityActivateEvent;
@@ -38,6 +38,7 @@ public class BeeAbilityActivateTokenLinkListener implements EventListener<BeeAbi
             val line = new Line(startPoint, entity.getLocation().add(0, 1, 0).getV3(), 3,
                     Palette.WHITE, 500, TimeUnit.MILLISECONDS);
             LineDrawer.add(line);
+            System.out.println(entity);
             new EntityDieEvent<>(entity).call();
         }
     }

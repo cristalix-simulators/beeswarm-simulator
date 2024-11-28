@@ -91,7 +91,7 @@ public class RealmService {
         processBuilder.start();
         runningRealms.computeIfAbsent(realmType, _ -> new HashSet<>()).add(realmId);
 
-        Thread.sleep(3_000);
+        Thread.sleep(15_000);
     }
 
     private void startSessions(boolean stopIfRunning) {

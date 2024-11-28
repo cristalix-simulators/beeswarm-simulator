@@ -7,7 +7,7 @@ import dev.matswuuu.beeswarm.mod.element.entity.enemy.ant.LawnmowerPath;
 import dev.matswuuu.beeswarm.mod.element.entity.enemy.ant.TextInfo;
 import dev.matswuuu.beeswarm.mod.event.entity.EntityDieEvent;
 import dev.matswuuu.beeswarm.mod.event.entity.EntitySpawnEvent;
-import dev.matswuuu.beeswarm.mod.hive.bee.BeeManager;
+import dev.matswuuu.beeswarm.mod.service.bee.BeeService;
 import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
@@ -31,19 +31,19 @@ public class AntChallengeManager implements Manager {
 
     TextInfo info = new TextInfo();
     @AutowiredBean
-    BeeManager beeManager;
+    BeeService beeService;
 
     @Override
     public void registerEvents(EventManager eventManager) {
         eventManager.registerEventHandler(EntitySpawnEvent.class, event -> {
             val mob = event.getEntity();
             if (mob instanceof Ant)
-                beeManager.getTargetMobs().add((Ant) mob);
+                beeService.getTargetMobs().add((Ant) mob);
         });
         eventManager.registerEventHandler(EntityDieEvent.class, event -> {
             val mob = event.getEntity();
             if (mob instanceof Ant)
-                beeManager.getTargetMobs().remove(mob);
+                beeService.getTargetMobs().remove(mob);
         });
 
         Enginex.registerEvent(BlockRightClick.class, event -> {

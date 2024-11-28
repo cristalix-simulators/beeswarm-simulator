@@ -11,6 +11,7 @@ java {
 project.ext {
     set("dev-outPath", "${get("dev-path")}/service")
     set("test-outPath", "${get("test-path")}/service")
+    set("prod-outPath", "${get("prod-path")}/service")
     set("fileName", "${rootProject.name}-service-${version}.jar")
 }
 

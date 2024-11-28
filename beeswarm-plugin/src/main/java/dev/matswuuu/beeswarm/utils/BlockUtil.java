@@ -9,9 +9,11 @@ import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
+import org.bukkit.util.Vector;
 
 import java.util.Collection;
 import java.util.HashSet;
+import java.util.List;
 import java.util.stream.Collectors;
 
 @UtilityClass
@@ -45,6 +47,12 @@ public class BlockUtil {
         }
 
         return copiedBlocks.values();
+    }
+
+    public List<Vector> blocksToVectors(Collection<Block> blocks) {
+        return blocks.stream()
+                .map(b -> new Vector(b.getX(), b.getY(), b.getZ()))
+                .toList();
     }
 
     public void sendFakeBlock(Player player, Block block,

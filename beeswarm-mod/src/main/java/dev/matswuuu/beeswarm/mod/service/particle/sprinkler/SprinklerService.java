@@ -58,11 +58,11 @@ public class SprinklerService implements Manager, HotBarBind {
     public void registerChannels(ModTransferManager modTransferManager) {
         modTransferManager.registerChannel(
                 ModTransferChannel.PLACE_SPRINKLER,
-                this::add
+                this::placeSprinkler
         );
         modTransferManager.registerChannel(
                 ModTransferChannel.DESTROY_SPRINKLER,
-                this::remove
+                this::destroySprinkler
         );
     }
 
@@ -85,14 +85,15 @@ public class SprinklerService implements Manager, HotBarBind {
                         .velocityZ(velocity)
                         .lifeTicks(sprinkler.getLifeTicks())
                         .build();
-                particleSystem.spawnParticles(data, new PointParticleZone(1, 1, 1), sprinkler.getPos(), particles);
+                val pos = sprinkler.getPos().clone().subtract(0.5, 0, 0.5);
 
+                particleSystem.spawnParticles(data, new PointParticleZone(1, 1, 1), pos, particles);
                 sprinkler.updateTime();
             }
         }, 0, 1, TimeUnit.SECONDS);
     }
 
-    private void add(AdvancedByteBuf data) {
+    private void placeSprinkler(AdvancedByteBuf data) {
         val world = data.readString();
         val pos = data.readV3();
         val rate = data.readInt();
@@ -106,18 +107,18 @@ public class SprinklerService implements Manager, HotBarBind {
         sprinklers.add(sprinklerData);
     }
 
-    private void remove(AdvancedByteBuf data) {
+    private void destroySprinkler(AdvancedByteBuf data) {
         val world = data.readString();
         val x = data.readInt();
-        val y = data.readInt();
+        val y = (double) data.readInt();
         val z = data.readInt();
 
         sprinklers.removeIf(v -> {
             val pos = v.getPos();
             return v.getWorld().equals(world) &&
-                    (int) pos.getX() == x &&
-                    (int) pos.getY() == y &&
-                    (int) pos.getZ() == z;
+                    pos.getX() == x &&
+                    pos.getY() == y &&
+                    pos.getZ() == z;
         });
     }
 

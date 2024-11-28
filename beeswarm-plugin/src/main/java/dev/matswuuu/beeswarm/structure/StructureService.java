@@ -54,7 +54,7 @@ public class StructureService {
             var npcModule = wada.getFlexibleNPCManager();
             var npc = npcModule.npcBuilder()
                     .name(I18NPattern.STRUCTURE_NPC_NAME_PATTERN.formatted(name))
-                    .location(structure.getLocation())
+                    .location(structure.getLocation().clone().add(0.5, 0, 0.5))
                     .skinFromUrl(Utils.getPngStorageUrl("entity/other/structure-skin"))
                     .onPlayerRightClick(dialogue::send)
                     .build();

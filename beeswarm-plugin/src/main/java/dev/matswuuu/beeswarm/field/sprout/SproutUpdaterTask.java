@@ -30,7 +30,6 @@ public class SproutUpdaterTask implements Runnable {
     FieldService fieldService;
     SproutManager sproutManager;
     SproutConfiguration sproutConfiguration;
-    Map<String, Field> fields;
 
     @NonFinal
     long nextSpawned;
@@ -61,8 +60,8 @@ public class SproutUpdaterTask implements Runnable {
 
             var collectedPollen = collectedPollenCache.getIfPresent(sprout);
             if (collectedPollen == null || collectedPollen != collected)
-                sprout.getWorldText().setText(
-                        Utils.formatNumber(collected) + "/" + Utils.formatNumber(required));
+                sprout.getWorldText().setText("%s/%s".formatted(
+                        Utils.formatNumber(collected), Utils.formatNumber(required)));
         }
     }
 

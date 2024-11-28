@@ -39,14 +39,20 @@ public class PlayerUseJellyListener {
         var bee = user.getBees().get(index);
         var uniqueBees = UserUtil.countUniqueBees(user);
 
-        for (int i = 1; i <= amount; i++) {
-            var rolledRarity = jelly.getRarityProbabilityMap().get();
-            var isGifted = RandomUtils.nextDouble(0, 1) < jelly.getGiftedChance();
+        jellyRoll: {
+            for (int i = 1; i <= amount; i++) {
+                var rolledRarity = jelly.getRarityProbabilityMap().get();
+                var isGifted = RandomUtils.nextDouble(0, 1) < jelly.getGiftedChance();
 
-            if (rolledRarity.ordinal() >= rarityRequired.ordinal() && (!giftedRequired || isGifted)) {
-                amount = i;
-                eggManager.transform(rolledRarity, user, index, bee, isGifted);
+                if (rolledRarity.ordinal() >= rarityRequired.ordinal() && (!giftedRequired || isGifted)) {
+                    amount = i;
+                    eggManager.transform(rolledRarity, user, index, bee, isGifted);
+                    break jellyRoll;
+                }
             }
+
+            var rolledRarity = jelly.getRarityProbabilityMap().get();
+            eggManager.transform(rolledRarity, user, index, bee, false);
         }
 
         event.setAmount(-amount);

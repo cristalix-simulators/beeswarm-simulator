@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.mod.nametag;
+package dev.matswuuu.beeswarm.mod.element.entity.enemy;
 
 import dev.xdark.clientapi.entity.Entity;
 import dev.xdark.clientapi.entity.EntityArmorStand;
