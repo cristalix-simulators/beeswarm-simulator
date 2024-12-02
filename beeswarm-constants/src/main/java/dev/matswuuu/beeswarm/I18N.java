@@ -588,6 +588,8 @@ public class I18N {
     public final String BEESWARM_DONATE_SUBSCRIPTION_HONEY_SPEED_LOCALIZED_NAME = "beeswarm.donate.subscription.honey_speed.localized-name";
     public final String BEESWARM_DONATE_CONFIRMATION = "beeswarm.donate.confirmation";
     public final String BEESWARM_DONATE_SCREEN_NAME = "beeswarm.donate.screen.name";
+    public final String BEESWARM_QUEUE_SUBTITLE = "beeswarm.queue.subtitle";
+    public final String BEESWARM_QUEUE_TITLE = "beeswarm.queue.title";
     public final String BEESWARM_USER_STATS_FIELD_POLLEN = "beeswarm.user.stats.field-pollen";
     public final String BEESWARM_USER_STATS_DURATION = "beeswarm.user.stats.duration";
     public final String BEESWARM_USER_STATS_POLLEN_COLLECT = "beeswarm.user.stats.pollen-collect";

@@ -40,7 +40,7 @@ tasks {
         })
         manifest {
             attributes["Manifest-Version"] = "1.0"
-            attributes["Class-Path"] = "./libs/sprukkit-service-0.0.1-plain.jar"
+            attributes["Class-Path"] = "./libs/sprukkit-service-0.0.2-plain.jar"
         }
 
         duplicatesStrategy = DuplicatesStrategy.EXCLUDE

@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.realm;
 
 import dev.matswuuu.beeswarm.event.RealmStartEvent;
+import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -22,8 +23,13 @@ import java.util.concurrent.TimeUnit;
 public class RealmListener {
 
     Set<Integer> knownRealms = new HashSet<>();
-    ApplicationEventPublisher applicationEventPublisher;
+    ApplicationEventPublisher eventPublisher;
     IRealmService realmService;
+
+    @PostConstruct
+    public void init() {
+        realmService.update();
+    }
 
     // check for new realms
     @Scheduled(fixedRate = 1, timeUnit = TimeUnit.MINUTES)
@@ -32,7 +38,7 @@ public class RealmListener {
             var id = realmInfo.getRealmId().getId();
             if (!knownRealms.contains(id)) {
                 knownRealms.add(id);
-                applicationEventPublisher.publishEvent(new RealmStartEvent(realmInfo));
+                eventPublisher.publishEvent(new RealmStartEvent(realmInfo));
             }
         }
     }

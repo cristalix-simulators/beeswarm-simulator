@@ -58,7 +58,7 @@ public class CommandService {
                 return;
             }
 
-            realmService.killWindow(args[0], Integer.parseInt(args[1]), true);
+            realmService.killWindow(args[0], Integer.parseInt(args[1]));
         });
         registerCommand("running", (_) ->
                 log.info("Running realms: {}", realmService.getRunningRealms()));

@@ -15,6 +15,6 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 )
 @ConfigurationPropertiesScan("dev.matswuuu")
 @EnableScheduling
-public class Service {
+public class ServiceApplication {
 
 }

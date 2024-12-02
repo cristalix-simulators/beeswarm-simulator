@@ -1,13 +1,13 @@
 package dev.matswuuu.beeswarm.launcher;
 
 import dev.matswuuu.beeswarm.launcher.configuration.Configuration;
+import dev.matswuuu.beeswarm.launcher.configuration.SubRealm;
 import dev.matswuuu.beeswarm.launcher.util.CommandUtil;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.SneakyThrows;
 import lombok.experimental.FieldDefaults;
-import lombok.experimental.NonFinal;
 import lombok.extern.slf4j.Slf4j;
 
 import java.io.File;
@@ -37,20 +37,20 @@ public class RealmService {
     }
 
     /**
-     * @param variables Системные переменные для данного реалма
+     * @param subRealm Суб реалм с системными переменными
      * @param stopIfRunning true - остановит реалм, если он запущен
      *                      и не находится в {@link Configuration#deathlessRealms}
      */
     @SneakyThrows
-    private void run(Map<String, Object> variables,
+    private void run(SubRealm subRealm,
                      boolean stopIfRunning) {
+        var variables = subRealm.variables();
         var realmType = (String) variables.get("REALM_TYPE");
         var realmId = (int) variables.get("REALM_ID");
 
-        if (runningRealms.getOrDefault(realmType, Set.of()).contains(realmId) &&
-                !stopIfRunning) return;
+        if (runningRealms.getOrDefault(realmType, Set.of()).contains(realmId) && !stopIfRunning) return;
 
-//        killWindow(realmType, realmId, false);
+        killWindow(realmType, realmId);
 
         var workingDirectory = configuration.directory();
         workingDirectory = "%s/%s".formatted(workingDirectory, variables.get("LOCAL_DIRECTORY"));
@@ -96,26 +96,26 @@ public class RealmService {
 
     private void startSessions(boolean stopIfRunning) {
         // Создаем для каждого типа реалма новую сессию
+        System.out.println(configuration.getRealmTypes());
+
         for (var realmType : configuration.getRealmTypes()) {
             killAllWindows(realmType);
             CommandUtil.execute("tmux", "new-session", "-d", "-s", realmType);
         }
 
         // Запускаем каждый реалм
-        for (var realm : configuration.getRealms())
-            run(realm, stopIfRunning);
+        for (var subRealm : configuration.getAllSubRealms())
+            run(subRealm, stopIfRunning);
     }
 
     private void killAllWindows(String realmType) {
         runningRealms.remove(realmType);
         for (var realmId : runningRealms.getOrDefault(realmType, Set.of()))
-            killWindow(realmType, realmId, false);
+            killWindow(realmType, realmId);
     }
 
-    public void killWindow(String realmType, int realmId,
-                            boolean ignoreDeathlessness) {
-        if (!ignoreDeathlessness &&
-                configuration.deathlessRealms().contains(realmId)) return;
+    public void killWindow(String realmType, int realmId) {
+        if (configuration.deathlessRealms().contains(realmId)) return;
         if (!runningRealms.containsKey(realmType)) return;
 
         runningRealms.get(realmType).remove(realmId);

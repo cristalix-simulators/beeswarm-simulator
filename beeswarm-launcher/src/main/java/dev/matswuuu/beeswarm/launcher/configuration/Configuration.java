@@ -22,8 +22,9 @@ public record Configuration(String directory,
      * @return Все REALM_TYPE, указанные в конфиге
      */
     public Set<String> getRealmTypes() {
-        return getRealms().stream()
-                .map(r -> (String) r.get("REALM_TYPE"))
+        return environment.stream()
+                .flatMap(realm -> realm.subRealms().stream())
+                .map(subRealm -> (String) subRealm.variables().get("REALM_TYPE"))
                 .collect(Collectors.toSet());
     }
 
@@ -31,14 +32,10 @@ public record Configuration(String directory,
      * @return Список переменных для сервера и сервиса.
      * Первым будет сервис, если он указан в конфиге
      */
-    public List<Map<String, Object>> getRealms() {
-        var serviceVariables = environment.getOrDefault("service", List.of());
-        var serverVariables = environment.getOrDefault("server", List.of());
-
-        return new ArrayList<>(){{
-            addAll(serviceVariables);
-            addAll(serverVariables);
-        }};
+    public List<SubRealm> getAllSubRealms() {
+        return environment.stream()
+                .flatMap(realm -> realm.subRealms().stream())
+                .toList();
     }
 
 }

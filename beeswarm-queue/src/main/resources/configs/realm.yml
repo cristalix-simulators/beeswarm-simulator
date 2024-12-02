@@ -1,0 +1,8 @@
+sprukkit:
+  realm:
+    status: "WAITING_FOR_PLAYERS"
+    readableName: "BeeSwarm лобби"
+    groupName: "BSSQ"
+    maxPlayers: 500
+    lobbyServer: true
+    realmKind: "SERVER"

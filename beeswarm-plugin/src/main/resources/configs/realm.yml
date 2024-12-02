@@ -1,5 +1,9 @@
-realm:
-  status: "WAITING_FOR_PLAYERS"
-  readableName: "BeeSwarm"
-  groupName: "bss"
-  maxPlayers: 75
+sprukkit:
+  realm:
+    status: "WAITING_FOR_PLAYERS"
+    readableName: "BeeSwarm"
+    groupName: "BSS"
+    maxPlayers: 75
+    lobbyFallback:
+      type: "BSSQ"
+      id: "3111"

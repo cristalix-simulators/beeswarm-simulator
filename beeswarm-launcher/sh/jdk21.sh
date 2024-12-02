@@ -22,7 +22,11 @@ done
 chmod +r "$file"
 while IFS='=' read -r key value; do
     if [[ ! $key =~ ^# && -n $key ]]; then
-        export "$key=$value"
+		if [ "$key" = "true" ] || [ "$key" = "false" ]; then
+			export "$key='$value'"
+		else
+			export "$key=$value"
+		fi
     fi
 done < "$file"
 
@@ -70,3 +74,5 @@ cd "${WORKING_DIRECTORY}" || echo "Could not cd to ${WORKING_DIRECTORY}"
     -Xms"${MEMORY}" -Xmx"${MEMORY}" \
     -cp "${JAR}" "${MAIN_CLASS}" \
     --port "${port}"
+
+    bash
