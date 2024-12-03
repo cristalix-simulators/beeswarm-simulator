@@ -1,11 +1,7 @@
-java {
-//    sourceCompatibility = JavaVersion.VERSION_21
-    targetCompatibility = JavaVersion.VERSION_21
-}
-
 dependencies {
-    compileOnly("dev.matswuuu.sprukkit:sprukkit-service:0.0.1")
-    compileOnly("org.jetbrains:annotations:24.0.0")
+    compileOnly(libs.lombok)
+    annotationProcessor(libs.lombok)
+    compileOnly(libs.sprukkit.service)
 }
 
 tasks {

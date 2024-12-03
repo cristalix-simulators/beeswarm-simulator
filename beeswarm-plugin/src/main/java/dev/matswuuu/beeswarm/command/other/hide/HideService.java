@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.command.other.hide;
 
-import dev.matswuuu.sprukkit.bootstarter.plugin.AbstractSpringPlugin;
+import dev.matswuuu.sprukkit.library.AbstractSpringPlugin;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
 import lombok.AccessLevel;

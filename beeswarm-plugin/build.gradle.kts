@@ -1,18 +1,12 @@
 import dev.matswuuu.sprukkit.management.extension.ManagementExtension
 
 plugins {
-    id("org.springframework.boot") version "3.3.3"
-    id("io.spring.dependency-management") version "1.1.6"
-
-    id("dev.matswuuu.sprukkit.sprukkit-management") version "0.0.4"
+    alias(libs.plugins.spring.boot)
+    alias(libs.plugins.spring.dependency.management)
 }
 
 sprukkitManagement {
     type = ManagementExtension.Type.PLUGIN
-}
-
-java {
-    targetCompatibility = JavaVersion.VERSION_21
 }
 
 project.ext {
@@ -25,9 +19,15 @@ project.ext {
 dependencies {
     implementation(project(":beeswarm-constants"))
     implementation(project(":beeswarm-core-packet"))
+    implementation(libs.sprukkit)
+    implementation(libs.wada)
 
-    implementation("dev.matswuuu.sprukkit:sprukkit:0.0.4")
-    implementation("ru.cristalix:wada:3.4.11")
+
+    implementation("commons-logging:commons-logging:1.2")
+    implementation("org.apache.logging.log4j:log4j-core:2.24.2")
+    implementation("org.apache.logging.log4j:log4j-1.2-api:2.11.0")
+
+    annotationProcessor(libs.lombok)
 }
 
 tasks {

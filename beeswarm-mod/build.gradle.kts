@@ -1,15 +1,24 @@
+import dev.matswuuu.sprukkit.management.extension.ManagementExtension
+
 plugins {
-    id("gg.cristalix.bundler") version "6.0.6"
-    id("sprukkit-mod-reflector") version "0.0.2"
+    alias(libs.plugins.cristalix.bundler)
+//    id("sprukkit-mod-reflector") version "0.0.2"
+}
+
+sprukkitManagement {
+    type = ManagementExtension.Type.MOD
+}
+
+bundle {
+    modName = "BeeSwarm"
+    mainClass = "dev.matswuuu.beeswarm.mod.BeeSwarmMod"
+    author = "matswuuu"
+    asyncModLoad = true
+    modVersion = version.toString()
 }
 
 apply {
     plugin("gg.cristalix.bundler")
-}
-
-java {
-    sourceCompatibility = JavaVersion.VERSION_1_8
-    targetCompatibility = JavaVersion.VERSION_1_8
 }
 
 project.ext {
@@ -21,35 +30,25 @@ project.ext {
 
 dependencies {
     implementation(project(":beeswarm-constants"))
-    implementation("dev.matswuuu.sprukkit:sprukkit-mod:0.0.2")
-
-    implementation("ru.cristalix:enginex:4.6.1")
+//    implementation(libs.sprukkit.mod)
 }
 
 tasks {
-    bundle {
-        modName = "BeeSwarm"
-        mainClass = "dev.matswuuu.beeswarm.mod.BeeSwarmMod"
-        author = "matswuuu"
-        asyncModLoad = true
-        modVersion = version.toString()
-    }
-
-    generateDependentClasses {
-        reflector {
-            beanClasses = setOf(
-                "Bean",
-                "BeanPostProcessor",
-                "Manager",
-                "EventListener",
-                "MessageListener",
-                "ByteBufReader",
-                "ByteBufWriter",
-
-                "OverlayBindManager"
-            )
-        }
-    }
+//    generateDependentClasses {
+//        reflector {
+//            beanClasses = setOf(
+//                "Bean",
+//                "BeanPostProcessor",
+//                "Manager",
+//                "EventListener",
+//                "MessageListener",
+//                "ByteBufReader",
+//                "ByteBufWriter",
+//
+//                "OverlayBindManager"
+//            )
+//        }
+//    }
 
     compileJava {
         dependsOn("generateDependentClasses")

@@ -75,8 +75,8 @@ public class BoosterManager {
         var global = boosterData.isGlobal();
 
         var boosterBuilder = Wada.get().getBoosterDispatcher().boosterBuilder()
-                .emoji(boosterData.getEmoji())
-                .boost("+100%")
+                .iconEmoji(boosterData.getEmoji())
+                .textBoost("+100%")
                 .time(TimeUnit.HOURS.toSeconds(boosterData.getHours()))
                 .canThx(global);
 

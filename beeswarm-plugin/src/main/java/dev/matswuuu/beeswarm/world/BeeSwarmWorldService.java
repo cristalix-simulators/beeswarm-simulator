@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.world;
 
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.ObjectUtils;
-import dev.matswuuu.sprukkit.bootstarter.event.PluginInitializedEvent;
+import dev.matswuuu.sprukkit.library.configuration.PluginInitializedEvent;
 import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;

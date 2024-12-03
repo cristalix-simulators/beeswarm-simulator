@@ -1,11 +1,12 @@
+import dev.matswuuu.sprukkit.management.extension.ManagementExtension
+
 plugins {
-    id("org.springframework.boot") version "3.3.0"
-    id("io.spring.dependency-management") version "1.1.5"
+    alias(libs.plugins.spring.boot)
+    alias(libs.plugins.spring.dependency.management)
 }
 
-java {
-    sourceCompatibility = JavaVersion.VERSION_21
-    targetCompatibility = JavaVersion.VERSION_21
+sprukkitManagement {
+    type = ManagementExtension.Type.SERVICE
 }
 
 project.ext {
@@ -17,9 +18,7 @@ project.ext {
 
 dependencies {
     implementation(project(":beeswarm-core-packet"))
-    compileOnly("dev.matswuuu.sprukkit:sprukkit-service:0.0.2")
-
-    compileOnly("org.jetbrains:annotations:24.0.0")
+    implementation(libs.sprukkit.service)
 }
 
 tasks {

@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.configuration;
 
-import dev.matswuuu.sprukkit.bootstarter.plugin.AbstractSpringPlugin;
+import dev.matswuuu.sprukkit.library.AbstractSpringPlugin;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import ru.cristalix.wada.Wada;

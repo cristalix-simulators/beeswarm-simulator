@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm;
 
-import dev.matswuuu.sprukkit.bootstarter.SprukkitApplication;
-import dev.matswuuu.sprukkit.bootstarter.plugin.AbstractSpringPlugin;
+import dev.matswuuu.sprukkit.library.AbstractSpringPlugin;
+import dev.matswuuu.sprukkit.library.annotation.SprukkitApplication;
 
 @SprukkitApplication(BeeSwarmApplication.class)
 public class BeeSwarmPlugin extends AbstractSpringPlugin {

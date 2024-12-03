@@ -18,9 +18,11 @@ rootProject.name = "beeswarm"
 include("beeswarm-plugin")
 include("beeswarm-mod")
 include("beeswarm-service")
+include("beeswarm-queue")
+
 include("beeswarm-core-packet")
 include("beeswarm-constants")
+
 include("beeswarm-resourcepack-bundler")
 include("storage-link-helper")
 include("beeswarm-launcher")
-include("beeswarm-queue")

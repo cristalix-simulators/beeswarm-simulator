@@ -1,10 +1,12 @@
+import dev.matswuuu.sprukkit.management.extension.ManagementExtension
+
 plugins {
-    id("org.springframework.boot") version "3.3.3"
-    id("io.spring.dependency-management") version "1.1.6"
+    alias(libs.plugins.spring.boot)
+    alias(libs.plugins.spring.dependency.management)
 }
 
-java {
-    targetCompatibility = JavaVersion.VERSION_21
+sprukkitManagement {
+    type = ManagementExtension.Type.PLUGIN
 }
 
 project.ext {
@@ -17,14 +19,7 @@ project.ext {
 dependencies {
     implementation(project(":beeswarm-constants"))
     implementation(project(":beeswarm-core-packet"))
-
-    implementation("dev.matswuuu.sprukkit:sprukkit:0.0.2")
-    compileOnly("dev.matswuuu.sprukkit:sprukkit-boot-starter:0.0.2")
-
-    compileOnly("net.diamondden:diamondpaper:1.0.13")
-    compileOnly("ru.cristalix.core:bukkit-api:1.4.14")
-
-    compileOnly("org.jetbrains:annotations:24.0.0")
+    implementation(libs.sprukkit)
 }
 
 tasks {
