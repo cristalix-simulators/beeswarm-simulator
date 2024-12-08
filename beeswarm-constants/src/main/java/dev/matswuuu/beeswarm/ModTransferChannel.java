@@ -110,4 +110,6 @@ public class ModTransferChannel {
     public final String ANT_CHALLENGE_LAWNMOWER_PATH = "bss:ant-chl-lawn-path";
     public final String ANT_CHALLENGE_LAWNMOWER_SPAWN = "bss:ant-chl-lawn-spawn";
 
+    public final String HIDE_AREAS_LOAD = "bss:hide-areas";
+
 }

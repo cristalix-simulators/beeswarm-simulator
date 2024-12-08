@@ -69,15 +69,17 @@ public class InvoiceManager {
         }
 
         invoiceService.bill(uuid, invoice).thenAccept(result -> schedulerService.runTask(() -> {
-//            System.out.println(result.getError());
-//            System.out.println(result.getErrorMessage());
-//            System.out.println(result.getTransactionResult().getCrystalsLeft());
+            System.out.println(result.getError());
+            System.out.println(result.getErrorMessage());
+            System.out.println(result.getTransactionResult());
 
             log.info("{}({}) bought {}:{}",
                     user.getPlayer().getName(), user.getId(), name, amount);
 
-            I18n.sendTranslatableMessage(user, "beeswarm.success");
+            if (result.getError() == null && result.getErrorMessage() == null) {
+                I18n.sendTranslatableMessage(user, "beeswarm.success");
                 new UserDonateEvent(user, element, amount).callEvent();
+            }
         }));
     }
 

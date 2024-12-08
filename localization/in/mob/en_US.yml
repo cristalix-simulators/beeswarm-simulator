@@ -5,15 +5,15 @@ beeswarm:
     got-reward: "\uE310 §aYou received: for killing the mob"
     enemy:
       defeated: "\uE310 §aYou received §6§l[reward] §afor killing the mob!"
-      regularant:
+      regular-ant:
         localizedname: "Regular ant"
-      fireant:
+      fire-ant:
         localizedname: "Fire ant"
-      armyant:
+      army-ant:
         localizedname: "Army ant"
-      flyingant:
+      flying-ant:
         localizedname: "Flying ant"
-      giantant:
+      giant-ant:
         localizedname: "Giant ant"
       rhino_beetle:
         localizedname: "Rhino beetle"

@@ -3,6 +3,8 @@ package dev.matswuuu.beeswarm.structure.instantconverter;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.event.user.structure.UserPressStructureEvent;
 import dev.matswuuu.beeswarm.item.ItemName;
+import dev.matswuuu.beeswarm.leaderboard.data.LeaderboardKey;
+import dev.matswuuu.beeswarm.user.PollenManager;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.user.data.User;
@@ -44,8 +46,10 @@ public class InstantConverterManager {
             return false;
         }
 
-        user.setHoney(user.getHoney() +
-                pollen * user.getStats().get(Stats.HONEY_PER_POLLEN));
+        var honey = pollen * user.getStats().get(Stats.HONEY_PER_POLLEN);
+        var userLeaderboardData = user.getLeaderboardData();
+        userLeaderboardData.merge(LeaderboardKey.TOTAL_HONEY, (long) honey, Long::sum);
+        user.setHoney(user.getHoney() + honey);
         user.setPollen(0);
 
         return true;

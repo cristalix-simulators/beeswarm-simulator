@@ -1,6 +1,5 @@
-package dev.matswuuu.beeswarm.command.admin;
+package dev.matswuuu.beeswarm.command.completer;
 
-import com.destroystokyo.paper.console.TerminalConsoleCommandSender;
 import com.google.gson.JsonObject;
 import dev.matswuuu.sprukkit.library.command.annotations.completer.CompleterHandler;
 import dev.matswuuu.sprukkit.library.command.annotations.completer.TabCompleter;

@@ -10,7 +10,7 @@ apply {
 
 allprojects {
     group = "dev.matswuuu.beeswarm"
-    version = "0.0.2"
+    version = "0.0.3"
     project.ext {
         set("dev-path", "/home/matswuuu/beeswarm/dev")
         set("test-path", "/home/matswuuu/beeswarm/test")
@@ -19,13 +19,14 @@ allprojects {
 
     apply {
         plugin("java")
+        plugin("dev.matswuuu.sprukkit.sprukkit-management")
+
     }
 }
 
 subprojects {
     apply {
         plugin("java")
-        plugin("dev.matswuuu.sprukkit.sprukkit-management")
         plugin("org.hidetake.ssh")
         from("${project.rootDir}/subProjectsSsh.gradle")
     }

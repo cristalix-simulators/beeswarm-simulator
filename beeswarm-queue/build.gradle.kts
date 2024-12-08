@@ -20,6 +20,28 @@ dependencies {
     implementation(project(":beeswarm-constants"))
     implementation(project(":beeswarm-core-packet"))
     implementation(libs.sprukkit)
+
+
+    implementation("org.springframework.boot:spring-boot-starter")
+    implementation("org.springframework.boot:spring-boot-starter-validation")
+    implementation("org.springframework.boot:spring-boot-starter-aop")
+    implementation("org.springframework.boot:spring-boot-starter-cache")
+    implementation("org.springframework.boot:spring-boot-starter-data-mongodb-reactive")
+
+    implementation("org.reflections:reflections:0.10.2")
+    implementation("commons-io:commons-io:2.16.1")
+    implementation("org.apache.commons:commons-lang3:3.16.0")
+
+    implementation("com.fasterxml.jackson.core:jackson-databind:2.18.1")
+    implementation("com.fasterxml.jackson.dataformat:jackson-dataformat-properties:2.18.1")
+    implementation("com.fasterxml.jackson.module:jackson-module-parameter-names:2.18.1")
+    implementation("com.fasterxml.jackson.module:jackson-modules-java8:2.18.1")
+    implementation("com.fasterxml.jackson.module:jackson-module-paranamer:2.18.1")
+    implementation("com.fasterxml.jackson.datatype:jackson-datatype-jdk8:2.18.1")
+    implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.18.1")
+
+    annotationProcessor(libs.lombok)
+
 }
 
 tasks {
@@ -42,7 +64,6 @@ tasks {
         })
         manifest {
             attributes["Manifest-Version"] = "1.0"
-            attributes["Class-Path"] = "./libs/sprukkit-boot-starter-0.0.2-plain.jar"
         }
 
         duplicatesStrategy = DuplicatesStrategy.EXCLUDE

@@ -16,6 +16,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.TimeUnit;
 
 @Scheduler(period = 20 * 2)
@@ -40,13 +41,14 @@ public class SproutUpdaterTask implements Runnable {
         var sproutFadeTime = sproutConfiguration.getFadeTime().toMillis();
         spawnRandom();
 
-        for (var e : sproutManager.getSprouts().entrySet()) {
+        var entries = sproutManager.getSprouts().entrySet();
+        for (var e : Set.copyOf(entries)) {
             var sprout = e.getValue();
 
             if (sprout.getTimeCreated() < current - sproutFadeTime) {
                 new SproutRemoveEvent(e.getKey(), sprout).callEvent();
                 sproutManager.removeSprout(sprout);
-                return;
+                continue;
             }
 
             long collected = sprout.getCollected().values().stream().reduce(0L, Long::sum);
@@ -55,7 +57,7 @@ public class SproutUpdaterTask implements Runnable {
             if (collected >= required) {
                 new SproutPopEvent(e.getKey(), sprout).callEvent();
                 sproutManager.removeSprout(sprout);
-                return;
+                continue;
             }
 
             var collectedPollen = collectedPollenCache.getIfPresent(sprout);

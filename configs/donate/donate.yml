@@ -9,20 +9,20 @@ donate:
           description: "beeswarm.invoice.honeyspeed.description"
           tooltip: "beeswarm.invoice.tooltip.active-until-end"
           category: "SUBSCRIPTION"
-          invoiceDescription: ""
-          humanDescription: ""
+          invoiceDescription: "honey_speed"
+          humanDescription: "Ускорение переработки меда"
           prices:
-            1: 449
+            1: 559
         - name: "double_pollen"
           texture: "double_pollen"
           localizedName: "beeswarm.item.double_pollen.localized-name"
           description: "beeswarm.invoice.doublepollen.description"
           tooltip: "beeswarm.invoice.tooltip.active-until-end"
           category: "SUBSCRIPTION"
-          invoiceDescription: ""
-          humanDescription: ""
+          invoiceDescription: "double_pollen"
+          humanDescription: "Двойная пыльца с пчел"
           prices:
-            1: 649
+            1: 679
     - name: "beeswarm.invoice.group.bee"
       groupType: "MEDIUM"
       elements:
@@ -32,10 +32,10 @@ donate:
           description: "beeswarm.invoice.bear.localized-name"
           tooltip: "beeswarm.invoice.bear.tooltip"
           category: PET
-          invoiceDescription: ""
-          humanDescription: ""
+          invoiceDescription: "bear-egg"
+          humanDescription: "Яйцо медвежьей пчелы"
           prices:
-            1: 899
+            1: 999
     - name: "beeswarm.invoice.group.item"
       groupType: "LARGE"
       elements:
@@ -45,19 +45,19 @@ donate:
           description: "beeswarm.item.royal-jelly.localized-name"
           tooltip: "beeswarm.item.royal-jelly.description"
           category: GAME_ITEM
-          invoiceDescription: ""
-          humanDescription: ""
+          invoiceDescription: "royal-jelly"
+          humanDescription: "Королевское желе"
           prices:
-            1: 29
-            10: 259
+            1: 34
+            10: 310
         - name: "ticket"
           texture: "ticket"
           localizedName: "beeswarm.item.ticket.localized-name"
           description: "beeswarm.item.ticket.localized-name"
           tooltip: "beeswarm.item.ticket.description"
           category: GAME_ITEM
-          invoiceDescription: ""
-          humanDescription: ""
+          invoiceDescription: "ticket"
+          humanDescription: "Билет"
           prices:
             1: 10
             100: 389
@@ -68,19 +68,19 @@ donate:
           description: "beeswarm.item.magic-bean.localized-name"
           tooltip: "beeswarm.item.magic-bean.description"
           category: GAME_ITEM
-          invoiceDescription: ""
-          humanDescription: ""
+          invoiceDescription: "magic-bean"
+          humanDescription: "Магический росток"
           prices:
-            1: 29
-            10: 189
+            1: 35
+            10: 226
         - name: "night-bell"
           texture: "night-bell"
           localizedName: "beeswarm.item.night-bell.localized-name"
           description: "beeswarm.item.night-bell.localized-name"
           tooltip: "beeswarm.item.night-bell.description"
           category: GAME_ITEM
-          invoiceDescription: ""
-          humanDescription: ""
+          invoiceDescription: "night-bell"
+          humanDescription: "Ночной колокол"
           prices:
             1: 59
             3: 159
@@ -92,8 +92,8 @@ donate:
           localizedName: "beeswarm.invoice.booster.whiteglobalboost"
           description: "beeswarm.invoice.booster.whiteglobalboost"
           category: "BOOSTER"
-          invoiceDescription: ""
-          humanDescription: ""
+          invoiceDescription: "white-global-boost"
+          humanDescription: "Глобальный бустер белой пыльцы"
           prices:
             1: 199
             3: 549
@@ -103,8 +103,8 @@ donate:
           localizedName: "beeswarm.invoice.booster.whitelocalboost"
           description: "beeswarm.invoice.booster.whitelocalboost"
           category: "BOOSTER"
-          invoiceDescription: ""
-          humanDescription: ""
+          invoiceDescription: "white-local-booster"
+          humanDescription: "Локальный бустер белой пыльцы"
           prices:
             1: 149
             3: 419
@@ -114,8 +114,8 @@ donate:
           localizedName: "beeswarm.invoice.booster.redglobalboost"
           description: "beeswarm.invoice.booster.redglobalboost"
           category: "BOOSTER"
-          invoiceDescription: ""
-          humanDescription: ""
+          invoiceDescription: "red-global-boost"
+          humanDescription: "Глобальный бустер красной пыльцы"
           prices:
             1: 199
             3: 549
@@ -125,8 +125,8 @@ donate:
           localizedName: "beeswarm.invoice.booster.redlocalboost"
           description: "beeswarm.invoice.booster.redlocalboost"
           category: "BOOSTER"
-          invoiceDescription: ""
-          humanDescription: ""
+          invoiceDescription: "red-local-boost"
+          humanDescription: "Локальный бустер красной пыльцы"
           prices:
             1: 149
             3: 419
@@ -136,8 +136,8 @@ donate:
           localizedName: "beeswarm.invoice.booster.blueglobalboost"
           description: "beeswarm.invoice.booster.blueglobalboost"
           category: "BOOSTER"
-          invoiceDescription: ""
-          humanDescription: ""
+          invoiceDescription: "blue-global-boost"
+          humanDescription: "Глобальный бустер синей пыльцы"
           prices:
             1: 199
             3: 549
@@ -147,8 +147,8 @@ donate:
           localizedName: "beeswarm.invoice.booster.bluelocalboost"
           description: "beeswarm.invoice.booster.bluelocalboost"
           category: "BOOSTER"
-          invoiceDescription: ""
-          humanDescription: ""
+          invoiceDescription: "blue-local-boost"
+          humanDescription: "Локальный бустер синей пыльцы"
           prices:
             1: 149
             3: 419
@@ -161,8 +161,8 @@ donate:
           localizedName: "beeswarm.invoice.honey.localized-name"
           description: "beeswarm.invoice.honey.description"
           category: "GAME_CURRENCY"
-          invoiceDescription: ""
-          humanDescription: ""
+          invoiceDescription: "honey"
+          humanDescription: "Мёд"
           prices:
             5000: 169
             25000: 299

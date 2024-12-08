@@ -65,13 +65,13 @@ public class BearQuestManager {
                 .focused(true)
                 .delayBeforeAnswer(0)
                 .addDialog("\uE09A", quest.getCompletion())
-                .onAnswer(_ ->
-                        new RewardUserEvent(user, I18N.BEESWARM_QUEST_GOT_REWARD)
-                                .setHoney(quest.getHoneyReward())
-                                .setItems(quest.getItemReward())
-                                .callEvent())
                 .build()
                 .send(user.getPlayer());
+
+        new RewardUserEvent(user, I18N.BEESWARM_QUEST_GOT_REWARD)
+                .setHoney(quest.getHoneyReward())
+                .setItems(quest.getItemReward())
+                .callEvent();
 
         quest.setState(QuestState.FINISHED);
         new UserEndQuestEvent(user, quest).callEvent();

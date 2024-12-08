@@ -39,6 +39,9 @@ public class BeeGatherTask implements Runnable {
     private void gather(User user, Bee bee, FlowerBlock fb) {
         var pollen = bee.getGatherAmount() * user.getStats().get(Stats.BEE_POLLEN) *
                 (bee.isGifted() ? 1.5 : 1);
+
+        var hasSubscription = user.getSubscriptions().containsKey("double_pollen");
+        if (hasSubscription) pollen *= 2;
         var pollenAndHoney = pollenManager.collectPollen(user, fb, pollen);
         cursorMessageManager.send(user, pollenAndHoney[0], pollenAndHoney[1]);
     }

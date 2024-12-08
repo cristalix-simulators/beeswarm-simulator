@@ -6,3 +6,5 @@ sprukkit:
     maxPlayers: 500
     lobbyServer: true
     realmKind: "SERVER"
+  scoreboard:
+    displayName: "BeeSwarm"

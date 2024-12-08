@@ -31,7 +31,7 @@ beeswarm:
       description: "Doubles the conversion speed"
     doublepollen:
       localizedName: "Double pollen"
-      description: "Doubles all collected pollen"
+      description: "Doubles all collected pollen from bees"
     honey:
       localized-name: "Honey"
       description: "Game currency %s"

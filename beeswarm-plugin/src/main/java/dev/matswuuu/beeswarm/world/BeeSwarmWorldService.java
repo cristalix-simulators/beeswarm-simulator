@@ -19,8 +19,10 @@ import java.util.Objects;
 
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RequiredArgsConstructor
 public class BeeSwarmWorldService {
+
+    private static final String PERMISSION = "beeswarm.world.tp";
 
     GameWorldService gameWorldService;
     Map<String, BeeSwarmWorld> beeSwarmWorlds;
@@ -44,12 +46,12 @@ public class BeeSwarmWorldService {
     public boolean teleportToSpawn(User user, BeeSwarmWorld beeSwarmWorld) {
         if (beeSwarmWorld == null) return false;
 
-        var amount = user.getBees().stream()
-                .filter(Objects::nonNull)
-                .count();
+        var player = user.getPlayer();
+        var amount = ObjectUtils.countNotNull(user.getBees());
 
-        if (amount >= beeSwarmWorld.getBeesRequired()) {
-            gameWorldService.teleportToSpawn(user.getPlayer(), beeSwarmWorld.getName());
+        if (player.hasPermission(PERMISSION) ||
+                amount >= beeSwarmWorld.getBeesRequired()) {
+            gameWorldService.teleportToSpawn(player, beeSwarmWorld.getName());
             return true;
         }
 

@@ -38,7 +38,6 @@ public class BeeAbilityActivateTokenLinkListener implements EventListener<BeeAbi
             val line = new Line(startPoint, entity.getLocation().add(0, 1, 0).getV3(), 3,
                     Palette.WHITE, 500, TimeUnit.MILLISECONDS);
             LineDrawer.add(line);
-            System.out.println(entity);
             new EntityDieEvent<>(entity).call();
         }
     }

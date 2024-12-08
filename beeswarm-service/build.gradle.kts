@@ -19,6 +19,28 @@ project.ext {
 dependencies {
     implementation(project(":beeswarm-core-packet"))
     implementation(libs.sprukkit.service)
+
+
+    implementation("org.springframework.boot:spring-boot-starter")
+    implementation("org.springframework.boot:spring-boot-starter-validation")
+    implementation("org.springframework.boot:spring-boot-starter-cache")
+
+    implementation("org.reflections:reflections:0.10.2")
+    implementation("commons-io:commons-io:2.16.1")
+    implementation("org.apache.commons:commons-lang3:3.16.0")
+    implementation("io.netty:netty-all:4.1.115.Final")
+    implementation("com.google.guava:guava:33.3.1-jre")
+    implementation("it.unimi.dsi:fastutil:8.5.15")
+
+    implementation("com.fasterxml.jackson.core:jackson-databind:2.18.1")
+    implementation("com.fasterxml.jackson.dataformat:jackson-dataformat-properties:2.18.1")
+    implementation("com.fasterxml.jackson.module:jackson-module-parameter-names:2.18.1")
+    implementation("com.fasterxml.jackson.module:jackson-modules-java8:2.18.1")
+    implementation("com.fasterxml.jackson.module:jackson-module-paranamer:2.18.1")
+    implementation("com.fasterxml.jackson.datatype:jackson-datatype-jdk8:2.18.1")
+    implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.18.1")
+
+    annotationProcessor(libs.lombok)
 }
 
 tasks {
@@ -39,7 +61,7 @@ tasks {
         })
         manifest {
             attributes["Manifest-Version"] = "1.0"
-            attributes["Class-Path"] = "./libs/sprukkit-service-0.0.2-plain.jar"
+            attributes["Class-Path"] = "./libs/microservice.jar"
         }
 
         duplicatesStrategy = DuplicatesStrategy.EXCLUDE

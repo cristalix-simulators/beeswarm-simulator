@@ -36,7 +36,6 @@ public class HiveSlotScreen extends AnimatedGuiScreen<Container> {
     int index;
     Text emptyText;
     HorizontalScrollView<HorizontalLayout> itemScroll;
-    ParticleSpawnTask particleSpawnTask;
     ConfirmationModal confirmationModal = new ConfirmationModal();
     AmountModal amountModal = new AmountModal();
     JellyModal jellyModal;
@@ -54,7 +53,7 @@ public class HiveSlotScreen extends AnimatedGuiScreen<Container> {
                 .build();
         val particleSystem = new ParticleSystem()
                 .setOriginAndAlign(Relative.CENTER);
-        particleSpawnTask = particleSystem.spawnParticleRepeat(
+        particleSystem.spawnParticleRepeat(
                 particleData, SphereParticleZone.createXY(5), new V3(), beeRarity.getParticles(), 20);
         val beeItemRender = new ItemRender(item)
                 .setSize(new V3(250, 250))

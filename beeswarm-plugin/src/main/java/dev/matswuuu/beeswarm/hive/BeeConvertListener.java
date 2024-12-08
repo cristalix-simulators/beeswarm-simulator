@@ -74,10 +74,10 @@ public class BeeConvertListener {
         } else {
             var next = map.getOrDefault(beeIndex, 0L);
 
-            if (hasSubscription) next =- 3_000L;
+            if (hasSubscription) next =- 2_000L;
             if (next < current) {
                 convert(user, bee);
-                map.put(beeIndex, current + 6_000);
+                map.put(beeIndex, current + 3_000);
             }
         }
 

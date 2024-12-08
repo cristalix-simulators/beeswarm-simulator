@@ -12,7 +12,7 @@ import java.util.Map;
 @SuperBuilder
 @Getter
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
-public abstract class AbstractBoostAbility extends AbstractAbility implements StackableEffect {
+public abstract class   AbstractBoostAbility extends AbstractAbility implements StackableEffect {
 
     Map<Stats, Float> buffs;
     int maxAmount;

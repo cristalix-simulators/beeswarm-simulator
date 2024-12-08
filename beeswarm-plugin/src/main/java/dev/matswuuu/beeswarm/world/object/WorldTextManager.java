@@ -17,15 +17,27 @@ import ru.cristalix.wada.module.worldtext.WorldText;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class WorldTextManager {
 
+    private static final String POINT_NAME = "world-text";
+
     GameWorldService gameWorldService;
     Wada wada;
+
+    private WorldText createWorldText(String key, Location location) {
+        return WorldText.builder()
+                .text(I18NPattern.WORLD_TEXT_PATTERN.formatted(key))
+                .location(location)
+                .scale(2)
+                .lookAtPlayerX(false)
+                .lookAtPlayerY(false)
+                .build();
+    }
 
     @PostConstruct
     public void createBanners() {
         var worldTextModule = wada.getWorldTextModule();
-        var points = gameWorldService.getAllPoints("world-text");
+        var points = gameWorldService.getAllPoints(POINT_NAME).entrySet();
 
-        for (var e : points.entrySet()) {
+        for (var e : points) {
             var point = e.getKey();
             var v3 = point.getV3();
             var tag = point.getTag().split(" ");
@@ -38,13 +50,7 @@ public class WorldTextManager {
                     Float.parseFloat(tag[4]),
                     Float.parseFloat(tag[5])
             );
-            var worldText = WorldText.builder()
-                    .text(I18NPattern.WORLD_TEXT_PATTERN.formatted(tag[0]))
-                    .location(location)
-                    .scale(2)
-                    .lookAtPlayerX(false)
-                    .lookAtPlayerY(false)
-                    .build();
+            var worldText = createWorldText(tag[0], location);
 
             worldTextModule.addTextGlobal(worldText);
         }

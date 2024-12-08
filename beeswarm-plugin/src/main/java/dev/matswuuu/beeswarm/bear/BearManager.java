@@ -30,6 +30,7 @@ import java.util.function.Consumer;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class BearManager {
 
+    Collection<AbstractBear> bears = new HashSet<>();
     GameWorldService gameWorldService;
     BearQuestManager questService;
     Wada wada;
@@ -44,6 +45,8 @@ public class BearManager {
     }
 
     public void addBear(AbstractBear bear, Consumer<Player> onClick) {
+        bears.add(bear);
+
         var name = bear.getName();
         var npcModule = wada.getFlexibleNPCManager();
         var npc = npcModule.npcBuilder()
@@ -53,6 +56,13 @@ public class BearManager {
                 .build();
         npcModule.addNpc(npc);
         npc.setOnPlayerRightClick(onClick);
+    }
+
+    public AbstractBear getBearByQuest(String questName) {
+        return bears.stream()
+                .filter(bear -> bear.getQuestNames().contains(questName))
+                .findFirst()
+                .orElse(null);
     }
 
     public BearQuestData getQuest(Bear bear, int index) {

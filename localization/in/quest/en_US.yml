@@ -2,6 +2,7 @@ beeswarm:
   quest:
     started-new-quest: "§aYou have received a new quest \"§6%a§a\""
     got-reward: "\uE310 §aFor completing the quest, you received: "
+    name: "%a - %a"
     requirement:
       collect-any-pollen-from-field:
         template: "Collect §2%s§r pollen from the \"§2%a§r field\""

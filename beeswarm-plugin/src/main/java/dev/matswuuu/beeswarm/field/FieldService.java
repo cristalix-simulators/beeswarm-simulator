@@ -7,15 +7,20 @@ import dev.matswuuu.beeswarm.utils.probability.ProbabilityMap;
 import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
 import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
 import dev.matswuuu.sprukkit.library.util.boundingbox.CylinderBB;
+import it.unimi.dsi.fastutil.longs.LongSet;
 import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import org.apache.logging.log4j.core.Logger;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import ru.cristalix.wada.Wada;
 
 import java.util.*;
 
@@ -25,8 +30,9 @@ import java.util.*;
 public class FieldService {
 
     GameWorldService gameWorldService;
-    GamePlayerService gamePlayerService;
     Map<String, Field> fields;
+
+    Map<UUID, Map<Long, FlowerBlock>> flowerBlockMap = new HashMap<>();
 
     @PostConstruct
     public void init() {
@@ -68,11 +74,21 @@ public class FieldService {
     }
 
     public FlowerBlock getFlowerBlock(Block block) {
-        for (var f : fields.values())
-            for (var fb : f.getArea())
-                if (fb.getBlock().equals(block)) return fb;
+        var blockKey = block.getBlockKey();
+        var worldId = block.getWorld().getUID();
+        var m = flowerBlockMap.computeIfAbsent(worldId, _ -> new HashMap<>());
+        var flowerBlock = m.get(blockKey);
 
-        return null;
+        if (flowerBlock == null) {
+            for (var f : fields.values())
+                for (var fb : f.getArea())
+                    if (fb.getBlock().equals(block)) {
+                        m.put(blockKey, fb);
+                        return fb;
+                    }
+        }
+
+        return flowerBlock;
     }
 
     public FlowerBlock getFlowerBlock(Location location) {
@@ -122,12 +138,6 @@ public class FieldService {
         if (field == null)
             MessageUtil.sendMessage(user, "beeswarm.field.notification");
         return field;
-    }
-
-    public List<User> getUsersOnField(Field field) {
-        return gamePlayerService.getOnlineGamePlayers(User.class).stream()
-                .filter(user -> field.equals(getField(user)))
-                .toList();
     }
 
 }

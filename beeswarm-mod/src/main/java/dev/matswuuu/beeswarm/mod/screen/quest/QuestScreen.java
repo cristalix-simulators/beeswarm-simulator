@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.mod.screen.quest;
 
+import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.mod.element.screen.BookScreen;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
@@ -29,7 +30,7 @@ public class QuestScreen extends BookScreen {
                 .setPos(new V3(94, 32))
                 .setOriginAndAlign(Relative.TOP_LEFT);
 
-        noQuestsText = new Text("beeswarm.quest.screen.no-active")
+        noQuestsText = new Text(I18N.BEESWARM_QUEST_SCREEN_NO_ACTIVE)
                 .setAutoSkip(100)
                 .setScale(2)
                 .setColor(Palette.GREY_DARK.alpha(0.86))

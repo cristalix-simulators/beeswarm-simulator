@@ -35,7 +35,7 @@ public abstract class AbstractAbility extends AbstractToken {
             extends AbstractToken.AbstractTokenBuilder<C, B> {
 
         public AbstractAbilityBuilder() {
-            expireAfter(TimeUnit.SECONDS.toMillis(15));
+            expireAfter(TimeUnit.SECONDS.toMillis(25));
         }
 
         public B name(String name) {

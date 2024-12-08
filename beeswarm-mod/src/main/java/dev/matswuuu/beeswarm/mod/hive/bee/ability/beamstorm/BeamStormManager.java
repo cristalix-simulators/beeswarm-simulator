@@ -12,6 +12,8 @@ import lombok.Value;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import ru.cristalix.enginex.Enginex;
+import ru.cristalix.enginex.timer.data.CancellableTask;
+import ru.cristalix.enginex.timer.data.ScheduledTask;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 
@@ -36,7 +38,7 @@ public class BeamStormManager implements Manager {
 
     @Override
     public void initialize() {
-        Enginex.getClientApi().syncExecutorService().scheduleAtFixedRate(() -> {
+        Enginex.getTimerManager().every(1, scheduledTask -> {
             val current = System.currentTimeMillis();
             val iterator = scheduledStorms.entrySet().iterator();
 
@@ -47,7 +49,7 @@ public class BeamStormManager implements Manager {
                     summonBeamStorm(e.getValue());
                 }
             }
-        }, 0, 5, TimeUnit.SECONDS);
+        });
     }
 
     private void summonBeamStorm(AdvancedByteBuf data) {

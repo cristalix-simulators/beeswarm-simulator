@@ -3,6 +3,7 @@ beeswarm:
     started-new-quest: "§aВы получили новое задание \"§6%a§a\""
     completed-quest: "§aВы завершили задание \"§6%a§a\""
     got-reward: "\uE310 §aЗа выполнение задания Вы получили: "
+    name: "%a - %a"
     requirement:
       collect-any-pollen-from-field:
         template: "Соберите §2%s§r пыльцы с \"§2%a§r поле\""

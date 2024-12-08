@@ -5,6 +5,8 @@ import dev.matswuuu.beeswarm.mod.element.screen.AnimatedGuiScreen;
 import dev.matswuuu.beeswarm.mod.element.shop.ItemElement;
 import dev.matswuuu.beeswarm.mod.service.item.ItemService;
 import dev.matswuuu.beeswarm.mod.utils.ElementUtil;
+import dev.matswuuu.beeswarm.mod.utils.ScreenAnimationUtil;
+import dev.matswuuu.beeswarm.mod.utils.ScreenUtil;
 import dev.matswuuu.sprukkit.mod.module.BeanInjector;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -113,7 +115,7 @@ public class BlenderChoiceScreen extends AnimatedGuiScreen<CarvedRectangle> {
             );
             screen.setItem(currentItem);
 
-            super.close();
+            ScreenAnimationUtil.close(this);
             screen.open();
         });
 

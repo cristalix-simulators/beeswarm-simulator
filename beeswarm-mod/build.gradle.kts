@@ -2,22 +2,20 @@ import dev.matswuuu.sprukkit.management.extension.ManagementExtension
 
 plugins {
     alias(libs.plugins.cristalix.bundler)
-//    id("sprukkit-mod-reflector") version "0.0.2"
+    id("sprukkit-mod-reflector") version "0.0.2"
+}
+
+java {
+    targetCompatibility = JavaVersion.VERSION_1_8
+    sourceCompatibility = JavaVersion.VERSION_1_8
 }
 
 sprukkitManagement {
     type = ManagementExtension.Type.MOD
 }
 
-bundle {
-    modName = "BeeSwarm"
-    mainClass = "dev.matswuuu.beeswarm.mod.BeeSwarmMod"
-    author = "matswuuu"
-    asyncModLoad = true
-    modVersion = version.toString()
-}
-
 apply {
+    plugin("dev.matswuuu.sprukkit.sprukkit-management")
     plugin("gg.cristalix.bundler")
 }
 
@@ -30,25 +28,34 @@ project.ext {
 
 dependencies {
     implementation(project(":beeswarm-constants"))
-//    implementation(libs.sprukkit.mod)
+    implementation(libs.sprukkit.mod)
+    annotationProcessor(libs.lombok)
 }
 
 tasks {
-//    generateDependentClasses {
-//        reflector {
-//            beanClasses = setOf(
-//                "Bean",
-//                "BeanPostProcessor",
-//                "Manager",
-//                "EventListener",
-//                "MessageListener",
-//                "ByteBufReader",
-//                "ByteBufWriter",
-//
-//                "OverlayBindManager"
-//            )
-//        }
-//    }
+    bundle {
+        modName = "BeeSwarm"
+        mainClass = "dev.matswuuu.beeswarm.mod.BeeSwarmMod"
+        author = "matswuuu"
+        asyncModLoad = true
+        modVersion = version.toString()
+    }
+
+    generateDependentClasses {
+        reflector {
+            beanClasses = setOf(
+                "Bean",
+                "BeanPostProcessor",
+                "Manager",
+                "EventListener",
+                "MessageListener",
+                "ByteBufReader",
+                "ByteBufWriter",
+
+                "OverlayBindManager"
+            )
+        }
+    }
 
     compileJava {
         dependsOn("generateDependentClasses")

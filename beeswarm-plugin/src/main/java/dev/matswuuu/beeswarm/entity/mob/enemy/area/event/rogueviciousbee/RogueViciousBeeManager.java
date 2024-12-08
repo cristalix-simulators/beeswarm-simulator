@@ -71,28 +71,28 @@ public class RogueViciousBeeManager {
 
     @GenericEventHandler
     public void onDay(DayTimeChangeEvent event) {
-        if (!event.isDay()) return;
-        if (mob != null)
-            new EventMobDieEvent<>(mob, I18n.of("beeswarm.rogueviciousbee.left")).callEvent();
-        reset();
+//        if (!event.isDay()) return;
+//        if (mob != null)
+//            new EventMobDieEvent<>(mob, I18n.of("beeswarm.rogueviciousbee.left")).callEvent();
+//        reset();
     }
 
     @GenericEventHandler
     public void onNight(DayTimeChangeEvent event) {
-        if (event.isDay()) return;
-
-        var fields = configuration.getFields();
-        var field = fieldService.getField(RandomUtil.getRandomElement(fields));
-        var location = field.getRandomFlowerBlock().getLocation();
-
-        tokenService.removeToken(spike);
-        spike = SmallSpike.builder()
-                .field(field)
-                .location(location.clone().add(0, 1.8, 0))
-                .build();
-        new TokenSpawnEvent<>(spike).callEvent();
-
-        log.info("Spike spawned on field: {}:{}", field.getName(), location);
+//        if (event.isDay()) return;
+//
+//        var fields = configuration.getFields();
+//        var field = fieldService.getField(RandomUtil.getRandomElement(fields));
+//        var location = field.getRandomFlowerBlock().getLocation();
+//
+//        tokenService.removeToken(spike);
+//        spike = SmallSpike.builder()
+//                .field(field)
+//                .location(location.clone().add(0, 1.8, 0))
+//                .build();
+//        new TokenSpawnEvent<>(spike).callEvent();
+//
+//        log.info("Spike spawned on field: {}:{}", field.getName(), location);
     }
 
     @GenericEventHandler
@@ -107,36 +107,36 @@ public class RogueViciousBeeManager {
 
     @GenericEventHandler
     public void onUserCollectSmallSpike(UserCollectTokenEvent<SmallSpike> event) {
-        var field = event.getToken().getField();
-        var maxHealth = eventMobManager.countMobHealth(field, configuration.getBasicHealth());
-        var player = event.getPlayer();
-
-        mob = RogueViciousBee.builder()
-                .name("rogueviciousbee")
-                .localizedName(I18N.BEESWARM_MOB_ENEMY_ROGUE_VICIOUS_BEE_LOCALIZED_NAME)
-                .level(field.getBeesRequired() / 3 + 1)
-                .width(0.6F)
-                .height(2.3F)
-                .speed(0.3)
-                .maxHealth(maxHealth)
-                .field(field)
-                .spawnArea(field.getBoundingBox())
-                .found(player.getUniqueId())
-                .build();
-
-        var spawnLocation = field.getBoundingBox().getMid().clone().add(0.5, 3, 0.5);
-        var spawnMessage = I18n.of("beeswarm.rogueviciousbee.found",
-                player.getName(), field.getLocalizedName());
-        new EventMobSpawnEvent<>(mob, spawnLocation, spawnMessage).callEvent();
-
-        for (var user : fieldService.getUsersOnField(field)) {
-            user.getTargetMobs().add(mob);
-            ModTransferManager.get().send(ModTransferChannel.TARGET_MOB_ADD, user, mob.getUuid());
-        }
-
-        var runnable = new SpikeSpawnerTask(configuration.getSpikeAmount(), field);
-        if (spikeSpawnerTask != null) spikeSpawnerTask.cancel();
-        spikeSpawnerTask = schedulerService.runTaskTimer(runnable, 0, 20);
+//        var field = event.getToken().getField();
+//        var maxHealth = eventMobManager.countMobHealth(field, configuration.getBasicHealth());
+//        var player = event.getPlayer();
+//
+//        mob = RogueViciousBee.builder()
+//                .name("rogueviciousbee")
+//                .localizedName(I18N.BEESWARM_MOB_ENEMY_ROGUE_VICIOUS_BEE_LOCALIZED_NAME)
+//                .level(field.getBeesRequired() / 3 + 1)
+//                .width(0.6F)
+//                .height(2.3F)
+//                .speed(0.3)
+//                .maxHealth(maxHealth)
+//                .field(field)
+//                .spawnArea(field.getBoundingBox())
+//                .found(player.getUniqueId())
+//                .build();
+//
+//        var spawnLocation = field.getBoundingBox().getMid().clone().add(0.5, 3, 0.5);
+//        var spawnMessage = I18n.of("beeswarm.rogueviciousbee.found",
+//                player.getName(), field.getLocalizedName());
+//        new EventMobSpawnEvent<>(mob, spawnLocation, spawnMessage).callEvent();
+//
+//        for (var user : fieldService.getUsersOnField(field)) {
+//            user.getTargetMobs().add(mob);
+//            ModTransferManager.get().send(ModTransferChannel.TARGET_MOB_ADD, user, mob.getUuid());
+//        }
+//
+//        var runnable = new SpikeSpawnerTask(configuration.getSpikeAmount(), field);
+//        if (spikeSpawnerTask != null) spikeSpawnerTask.cancel();
+//        spikeSpawnerTask = schedulerService.runTaskTimer(runnable, 0, 20);
     }
 
     @GenericEventHandler

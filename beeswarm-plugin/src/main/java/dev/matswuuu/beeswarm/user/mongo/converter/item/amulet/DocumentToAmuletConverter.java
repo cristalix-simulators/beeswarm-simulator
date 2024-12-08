@@ -19,8 +19,8 @@ public class DocumentToAmuletConverter implements Converter<Document, Amulet> {
         var buffs = source.get("buffs", Document.class).entrySet().stream()
                 .collect(Collectors.toMap(
                         e -> Stats.valueOf(e.getKey()),
-                        e -> ((Double) e.getValue()).floatValue()
-                        ));
+                        e -> ((Number) e.getValue()).floatValue()
+                ));
 
         return Amulet.builder()
                 .name(source.getString("name"))

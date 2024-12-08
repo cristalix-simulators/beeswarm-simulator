@@ -19,6 +19,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.autoconfigure.gson.GsonAutoConfiguration;
 import org.springframework.stereotype.Component;
 
 import java.util.UUID;
@@ -82,19 +83,6 @@ public class UserStatsUpdater implements Runnable, Listener {
                 ModTransferManager.get().send(ModTransferChannel.OVERLAY_TOP_BAR_UPDATE, user,
                         honey, pollen, capacity
                 );
-            }
-
-
-
-
-
-
-
-
-
-            var stats = user.getStats();
-            for (var e : stats.entrySet()) {
-                if (e.getValue() < 0) System.out.println(e);
             }
         }
     }

@@ -22,10 +22,25 @@ dependencies {
     implementation(libs.sprukkit)
     implementation(libs.wada)
 
+//    implementation("org.springframework.boot:spring-boot-starter")
+    implementation("org.springframework:spring-aspects")
+    implementation("org.aspectj:aspectjweaver:1.9.22.1")
+    implementation("org.aspectj:aspectjrt:1.9.22.1")
 
-    implementation("commons-logging:commons-logging:1.2")
-    implementation("org.apache.logging.log4j:log4j-core:2.24.2")
-    implementation("org.apache.logging.log4j:log4j-1.2-api:2.11.0")
+
+    implementation("org.springframework.boot:spring-boot-starter")
+    implementation("org.springframework.boot:spring-boot-starter-logging")
+    implementation("org.springframework.boot:spring-boot-starter-validation")
+    implementation("org.springframework.boot:spring-boot-starter-aop")
+    implementation("org.springframework.boot:spring-boot-starter-cache")
+    implementation("org.springframework.boot:spring-boot-starter-data-mongodb-reactive")
+//    implementation("org.springframework.boot:spring-boot-starter-logging") {
+//        exclude(group = "ch.qos.logback", module = "logback-classic")
+//    }
+
+    implementation("org.reflections:reflections:0.10.2")
+    implementation("commons-io:commons-io:2.16.1")
+    implementation("org.apache.commons:commons-lang3:3.16.0")
 
     annotationProcessor(libs.lombok)
 }
@@ -45,17 +60,12 @@ tasks {
         dependsOn(":beeswarm-constants:jar")
         dependsOn(":beeswarm-core-packet:jar")
 
-        configurations.compileOnly.get()
-
-
         from(
-            configurations.getByName("runtimeClasspath")
+            configurations.runtimeClasspath.get()
                 .map { if (it.isDirectory) it else zipTree(it) }
         )
         manifest {
             attributes["Manifest-Version"] = "1.0"
-            attributes["Class-Path"] = configurations.compileClasspath.get().files
-                    .joinToString("") { "./libs/${it.name} " }
         }
 
         duplicatesStrategy = DuplicatesStrategy.EXCLUDE

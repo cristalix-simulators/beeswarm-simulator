@@ -4,8 +4,11 @@ spring = "3.4.0"
 spring-dependency-management = "1.1.6"
 sprukkit = "0.0.4"
 wada = "3.4.15"
-cristalix-bundler = "6.0.4"
+cristalix-bundler = "6.0.6"
 ssh = "2.11.2"
+
+jackson = "2.18.1"
+
 
 [plugins]
 ssh = { id = "org.hidetake.ssh", version.ref = "ssh" }
@@ -22,3 +25,12 @@ sprukkit-service = { group = "dev.matswuuu.sprukkit", name = "sprukkit-service",
 sprukkit-mod = { group = "dev.matswuuu.sprukkit", name = "sprukkit-mod", version.ref = "sprukkit" }
 
 wada = { group = "ru.cristalix", name = "wada", version.ref = "wada" }
+
+
+jackson-databind = { group = "com.fasterxml.jackson.core", name = "jackson-databind", version.ref = "jackson" }
+jackson-module-parameter-names = { group = "com.fasterxml.jackson.module", name = "jackson-module-parameter-names", version.ref = "jackson" }
+jackson-modules-java8 = { group = "com.fasterxml.jackson.module", name = "jackson-modules-java8", version.ref = "jackson" }
+jackson-module-paranamer = { group = "com.fasterxml.jackson.module", name = "jackson-module-paranamer", version.ref = "jackson" }
+jackson-datatype-jdk8 = { group = "com.fasterxml.jackson.datatype", name = "jackson-datatype-jdk8", version.ref = "jackson" }
+jackson-datatype-jsr310 = { group = "com.fasterxml.jackson.datatype", name = "jackson-datatype-jsr310", version.ref = "jackson" }
+jackson-dataformat-properties = { group = "com.fasterxml.jackson.dataformat", name = "jackson-dataformat-properties", version.ref = "jackson" }

@@ -158,7 +158,7 @@ public class BeeService implements Manager {
         val sideOffset = new V3(-Math.sin(radians), 0, Math.cos(radians))
                 .multiply(Math.random() * (0.7) + 0.3);
         val currentX = x + sideOffset.getX();
-        val currentY = y + sideOffset.getY() + Math.random();
+        val currentY = y + sideOffset.getY() + Math.random() + 1;
         val currentZ = z + sideOffset.getZ();
 
         bee.moveTo(new V3(currentX, currentY, currentZ), mobEntity.getEntityBoundingBox());

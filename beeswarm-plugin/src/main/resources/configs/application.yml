@@ -5,4 +5,5 @@ sprukkit:
   sound:
     command: true
 logging:
-  config: NONE
+  level:
+    root: INFO

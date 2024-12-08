@@ -1,14 +1,17 @@
 
 package dev.matswuuu.beeswarm.hive.slot.listener;
 
+import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.event.user.hive.UserUseSlotItemEvent;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.hive.bee.Bee;
+import dev.matswuuu.beeswarm.hive.bee.BeeType;
 import dev.matswuuu.beeswarm.item.base.egg.EggManager;
 import dev.matswuuu.beeswarm.item.base.jelly.Jelly;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 import dev.matswuuu.beeswarm.utils.UserUtil;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
+import dev.matswuuu.sprukkit.library.util.I18n;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -37,6 +40,12 @@ public class PlayerUseJellyListener {
         var giftedRequired = data.readBoolean();
 
         var bee = user.getBees().get(index);
+        if (bee.getBeeType().getRarity() == Bee.Rarity.EVENT) {
+            event.setAmount(0);
+            I18n.sendTranslatableMessage(user, I18N.BEESWARM_HIVE_CAN_NOT_USE_ON_EVENT_TYPE);
+            return;
+        }
+
         var uniqueBees = UserUtil.countUniqueBees(user);
 
         jellyRoll: {
@@ -52,7 +61,8 @@ public class PlayerUseJellyListener {
             }
 
             var rolledRarity = jelly.getRarityProbabilityMap().get();
-            eggManager.transform(rolledRarity, user, index, bee, false);
+            var isGifted = RandomUtils.nextDouble(0, 1) < jelly.getGiftedChance();
+            eggManager.transform(rolledRarity, user, index, bee, isGifted);
         }
 
         event.setAmount(-amount);

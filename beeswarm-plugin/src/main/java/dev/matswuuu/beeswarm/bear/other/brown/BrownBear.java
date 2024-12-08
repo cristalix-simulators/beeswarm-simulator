@@ -5,6 +5,7 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -24,6 +25,11 @@ public class BrownBear extends AbstractBear {
                 .collect(Collectors.toMap(BrownBearQuestReward::getQuestNumber,
                         v -> Map.entry(v.getItem(), v.getAmount())));
         this.patterns = patterns;
+    }
+
+    @Override
+    public List<String> getQuestNames() {
+        return List.of("brownQuest");
     }
 
 }

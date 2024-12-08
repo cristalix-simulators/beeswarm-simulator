@@ -5,15 +5,15 @@ beeswarm:
     got-reward: "\uE310 §aЗа убийство моба Вы получили: "
     enemy:
       defeated: "\uE310 §aВы получили §6§l[награду] §aза убийство моба!"
-      regularant:
+      regular-ant:
         localizedname: "Обычный муравей"
-      fireant:
+      fire-ant:
         localizedname: "Огненный муравей"
-      armyant:
+      army-ant:
         localizedname: "Армейский муравей"
-      flyingant:
+      flying-ant:
         localizedname: "Летучий муравей"
-      giantant:
+      giant-ant:
         localizedname: "Огромный муравей"
       rhino_beetle:
         localizedname: "Жук-носорог"

@@ -1,17 +1,23 @@
 package dev.matswuuu.beeswarm.queue.listener.player;
 
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
-import org.bukkit.GameMode;
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.springframework.stereotype.Component;
-import ru.cristalix.core.BukkitCorePlugin;
+
+import java.util.List;
+import java.util.UUID;
 
 @Component
-public class PlayerJoinGameModeListener {
+public class PlayerJoinStatsListener {
 
     @GenericEventHandler
     public void onPlayerJoin(PlayerJoinEvent event) {
-        event.getPlayer().setGameMode(GameMode.SPECTATOR);
+        var player = event.getPlayer();
+        player.setCollidable(false);
+        player.setFlySpeed(0);
     }
 
 }

@@ -31,7 +31,7 @@ beeswarm:
       description: "Ускоряет конвертацию в 2 раза"
     doublepollen:
       localizedName: "Двойная пыльца"
-      description: "Удваивает всю собираемую пыльцу"
+      description: "Удваивает всю собираемую пыльцу пчелами"
     honey:
       localized-name: "Мёд"
       description: "Игровая валюта %s"

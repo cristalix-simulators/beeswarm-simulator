@@ -51,9 +51,6 @@ public class PollenManager {
         var field = fieldService.getField(flowerBlock);
         if (field == null) return new double[]{0, 0};
 
-        var hasSubscription = user.getSubscriptions().containsKey("double_pollen");
-        if (hasSubscription) collected *= 2;
-
         collected = multiplyCritical(user, collected);
         var fieldBlockColor = flowerBlock.getColor();
         var stats = user.getStats();

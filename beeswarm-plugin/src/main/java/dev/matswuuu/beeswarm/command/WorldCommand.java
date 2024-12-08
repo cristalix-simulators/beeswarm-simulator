@@ -1,5 +1,7 @@
 package dev.matswuuu.beeswarm.command;
 
+import dev.matswuuu.beeswarm.I18N;
+import dev.matswuuu.beeswarm.command.completer.WorldCompleter;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.world.BeeSwarmWorld;
 import dev.matswuuu.beeswarm.world.BeeSwarmWorldService;
@@ -22,7 +24,7 @@ import java.util.List;
 
 @Command(
         aliases = {"world", "spawn"},
-        description = "beeswarm.command.world.description"
+        description = I18N.BEESWARM_COMMAND_WORLD_DESCRIPTION
 )
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -36,24 +38,7 @@ public class WorldCommand {
     public void execute(@Sender User sender,
                         @Completer(WorldCompleter.class) String worldName) {
         if (!beeSwarmWorldService.teleportToSpawn(sender, worldName.toLowerCase()))
-            I18n.sendTranslatableMessage(sender, "beeswarm.command.notenoughbees");
-    }
-
-    @TabCompleter
-    @Component
-    @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-    @RequiredArgsConstructor(onConstructor_ = @Autowired)
-    public static class WorldCompleter {
-
-        BeeSwarmWorldService beeSwarmWorldService;
-
-        @CompleterHandler
-        public List<String> complete(@Sender User user) {
-            return beeSwarmWorldService.getAccessibleWorlds(user).stream()
-                    .map(BeeSwarmWorld::getName)
-                    .toList();
-        }
-
+            I18n.sendTranslatableMessage(sender, I18N.BEESWARM_COMMAND_NOTENOUGHBEES);
     }
 
 }

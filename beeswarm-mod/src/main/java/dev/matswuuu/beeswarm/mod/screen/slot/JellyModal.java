@@ -104,7 +104,8 @@ public class JellyModal extends GuiModal {
                     itemName,
                     Long.parseLong(inputText),
                     rarityDropDown.getSelected().getIndex(),
-                    giftednessToggle.getStatus() == Toggle.Status.ON
+                    giftednessToggle.getStatus() == Toggle.Status.ON ||
+                            giftednessToggle.getStatus() == Toggle.Status.MIDDLE
             );
             Enginex.getCurrentScreen().close();
         });

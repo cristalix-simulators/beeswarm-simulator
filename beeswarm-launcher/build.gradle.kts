@@ -15,6 +15,9 @@ dependencies {
 
     implementation("org.slf4j:slf4j-simple:2.1.0-alpha1")
     implementation("org.slf4j:log4j-over-slf4j:2.1.0-alpha1")
+
+    compileOnly(libs.lombok)
+    annotationProcessor(libs.lombok)
 }
 
 tasks {

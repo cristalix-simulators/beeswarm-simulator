@@ -28,12 +28,13 @@ public class Quest extends Mask {
                 .collect(Collectors.toMap(QuestRequirement::getKey, v -> v));
 
         val nameText = new Text(localizedName)
+                .setAutoSkip(300)
                 .setScale(1.24)
                 .setColor(Palette.GREY_DARK.alpha(0.86))
                 .setOriginAndAlign(Relative.TOP);
 
         val requirementsLayout = new GridLayout(LayoutPriority.VERTICAL, 4, 2, 8, 140)
-                .setPos(new V3(14, 36))
+                .setPos(new V3(14, nameText.getLines().length * 12 + 22))
                 .setOriginAndAlign(Relative.TOP_LEFT)
                 .addChild(ElementUtil.collectionToArray(requirements));
 

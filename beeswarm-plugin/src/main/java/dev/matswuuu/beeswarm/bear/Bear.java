@@ -17,4 +17,11 @@ public class Bear extends AbstractBear {
         this.quests = quests;
     }
 
+    @Override
+    public List<String> getQuestNames() {
+        return quests.stream()
+                .map(BearQuest::getName)
+                .toList();
+    }
+
 }

@@ -7,48 +7,48 @@ beeswarm:
     ace: "\uE1B1 §8Ace"
     master: "\uE1B4 §8Master"
     grandmaster: "\uE1B6 §8Grandmaster"
-badges:
-  makehoney:
-    localizedname: "Honey Harvesting"
-  questcomplete:
-    localizedname: "Quest Completion"
-  battlepoints:
-    localizedname: "Battle Points"
-  ability:
-    localizedname: "Bee Ability Collection"
-  goo:
-    localizedname: "Sticky Goo Collection"
-  playtime:
-    localizedname: "Hours Played"
-  sunflower:
-    localizedname: "Sunflower Field Pollen"
-  dandelion:
-    localizedname: "Dandelion Field Pollen"
-  mushroom:
-    localizedname: "Mushroom Field Pollen"
-  blueflower:
-    localizedname: "Blue Flower Field Pollen"
-  clover:
-    localizedname: "Clover Field Pollen"
-  spider:
-    localizedname: "Spider Field Pollen"
-  strawberry:
-    localizedname: "Strawberry Field Pollen"
-  bamboo:
-    localizedname: "Bamboo Field Pollen"
-  pineapple:
-    localizedname: "Pineapple Field Pollen"
-  stump:
-    localizedname: "Stump Field Pollen"
-  pumpkin:
-    localizedname: "Pumpkin Field Pollen"
-  cactus:
-    localizedname: "Cactus Field Pollen"
-  rose:
-    localizedname: "Rose Field Pollen"
-  pinetree:
-    localizedname: "Pine Tree Field Pollen"
-  coconut:
-    localizedname: "Coconut Field Pollen"
-  pepper:
-    localizedname: "Pepper Field Pollen"
+  badges:
+    makehoney:
+      localizedname: "Honey Harvesting"
+    questcomplete:
+      localizedname: "Quest Completion"
+    battlepoints:
+      localizedname: "Battle Points"
+    ability:
+      localizedname: "Bee Ability Collection"
+    goo:
+      localizedname: "Sticky Goo Collection"
+    playtime:
+      localizedname: "Hours Played"
+    sunflower:
+      localizedname: "Sunflower Field Pollen"
+    dandelion:
+      localizedname: "Dandelion Field Pollen"
+    mushroom:
+      localizedname: "Mushroom Field Pollen"
+    blueflower:
+      localizedname: "Blue Flower Field Pollen"
+    clover:
+      localizedname: "Clover Field Pollen"
+    spider:
+      localizedname: "Spider Field Pollen"
+    strawberry:
+      localizedname: "Strawberry Field Pollen"
+    bamboo:
+      localizedname: "Bamboo Field Pollen"
+    pineapple:
+      localizedname: "Pineapple Field Pollen"
+    stump:
+      localizedname: "Stump Field Pollen"
+    pumpkin:
+      localizedname: "Pumpkin Field Pollen"
+    cactus:
+      localizedname: "Cactus Field Pollen"
+    rose:
+      localizedname: "Rose Field Pollen"
+    pinetree:
+      localizedname: "Pine Tree Field Pollen"
+    coconut:
+      localizedname: "Coconut Field Pollen"
+    pepper:
+      localizedname: "Pepper Field Pollen"

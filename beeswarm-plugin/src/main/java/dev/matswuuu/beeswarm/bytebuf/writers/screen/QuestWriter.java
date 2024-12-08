@@ -1,20 +1,32 @@
 package dev.matswuuu.beeswarm.bytebuf.writers.screen;
 
+import dev.matswuuu.beeswarm.I18N;
+import dev.matswuuu.beeswarm.bear.BearManager;
 import dev.matswuuu.beeswarm.quest.data.BearQuestData;
 import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.context.ByteBufWriteContext;
 import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.handler.ByteBufWriter;
+import dev.matswuuu.sprukkit.library.util.I18n;
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Component;
 
 import java.util.Map;
 
 @Component
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor
 public class QuestWriter implements ByteBufWriter<BearQuestData> {
+
+    BearManager bearManager;
 
     @Override
     public void write(ByteBufWriteContext context, BearQuestData source,
                       AdvancedByteBuf byteBuf) {
-        byteBuf.writeString(source.getLocalizedName());
+        var bearName = bearManager.getBearByQuest(source.getName()).getLocalizedName();
+        var localizedName = I18n.of(I18N.BEESWARM_QUEST_NAME, source.getLocalizedName(), bearName);
+        byteBuf.writeString(localizedName);
 
         var requirements = source.getRequirements();
         var completedRequirements = source.getCompletedRequirements();

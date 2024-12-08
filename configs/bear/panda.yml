@@ -142,7 +142,7 @@ bear:
             ant-pass: 1
           requirements:
             KILL_MOB:
-              regular_ant: 10
+              regular-ant: 10
         - name: wingedWackAttack
           localizedName: beeswarm.quest.wingedwackattack.localizedname
           start: beeswarm.quest.wingedwackattack.start
@@ -154,8 +154,8 @@ bear:
             ant-pass: 1
           requirements:
             KILL_MOB:
-              regular_ant: 15
-              flying_ant: 10
+              regular-ant: 15
+              flying-ant: 10
         - name: fireFighter
           localizedName: beeswarm.quest.firefighter.localizedname
           start: beeswarm.quest.firefighter.start
@@ -168,7 +168,7 @@ bear:
             royal-jelly: 1
           requirements:
             KILL_MOB:
-              fire_ant: 15
+              fire-ant: 15
         - name: armyAntAssault
           localizedName: beeswarm.quest.armyantassault.localizedname
           start: beeswarm.quest.armyantassault.start
@@ -181,8 +181,8 @@ bear:
             royal-jelly: 1
           requirements:
             KILL_MOB:
-              regular_ant: 25
-              army_ant: 15
+              regular-ant: 25
+              army-ant: 15
         - name: colossalCombat
           localizedName: beeswarm.quest.colossalcombat.localizedname
           start: beeswarm.quest.colossalcombat.start
@@ -195,8 +195,8 @@ bear:
             diamond-egg: 1
           requirements:
             KILL_MOB:
-              giant_ant: 10
-              army_ant: 10
+              giant-ant: 10
+              army-ant: 10
         - name: eagerExterminator
           localizedName: beeswarm.quest.eagerexterminator.localizedname
           start: beeswarm.quest.eagerexterminator.start
@@ -209,7 +209,7 @@ bear:
             royal-jelly: 3
           requirements:
             KILL_MOB:
-              regular_ant: 50
+              regular-ant: 50
               ladybug: 15
               spider: 5
               werewolf: 1
@@ -225,7 +225,7 @@ bear:
             royal-jelly: 3
           requirements:
             KILL_MOB:
-              flying_ant: 30
+              flying-ant: 30
               mantis: 15
               werewolf: 3
         - name: colossalCombat2
@@ -240,8 +240,8 @@ bear:
             royal-jelly: 3
           requirements:
             KILL_MOB:
-              regular_ant: 50
-              giant_ant: 20
+              regular-ant: 50
+              giant-ant: 20
               scorpion: 20
               rhino_beetle: 40
         - name: outrageousOnslaught
@@ -256,8 +256,8 @@ bear:
             royal-jelly: 3
           requirements:
             KILL_MOB:
-              regular_ant: 100
-              army_ant: 50
+              regular-ant: 100
+              army-ant: 50
               ladybug: 30
               mantis: 20
               werewolf: 5
@@ -273,8 +273,8 @@ bear:
             royal-jelly: 3
           requirements:
             KILL_MOB:
-              fire_ant: 100
-              giant_ant: 30
+              fire-ant: 100
+              giant-ant: 30
               kingbeetle: 2
         - name: ultimateAntAnnihilation1
           localizedName: beeswarm.quest.ultimateantannihilation1.localizedname
@@ -288,7 +288,7 @@ bear:
             royal-jelly: 5
           requirements:
             KILL_MOB:
-              regular_ant: 250
+              regular-ant: 250
               spider: 10
               werewolf: 5
         - name: ultimateAntAnnihilation2
@@ -303,8 +303,8 @@ bear:
             royal-jelly: 6
           requirements:
             KILL_MOB:
-              regular_ant: 250
-              flying_ant: 150
+              regular-ant: 250
+              flying-ant: 150
               scorpion: 50
               kingbeetle: 1
         - name: ultimateAntAnnihilation3
@@ -319,8 +319,8 @@ bear:
             royal-jelly: 7
           requirements:
             KILL_MOB:
-              regular_ant: 500
-              army_ant: 150
+              regular-ant: 500
+              army-ant: 150
               mantis: 75
               kingbeetle: 1
         - name: ultimateAntAnnihilation4
@@ -335,8 +335,8 @@ bear:
             royal-jelly: 8
           requirements:
             KILL_MOB:
-              fire_ant: 500
-              flying_ant: 250
+              fire-ant: 500
+              flying-ant: 250
               ladybug: 250
               rhino_beetle: 250
               kingbeetle: 1
@@ -351,8 +351,8 @@ bear:
             star-treat: 1
           requirements:
             KILL_MOB:
-              regular_ant: 1000
-              army_ant: 500
-              giant_ant: 100
+              regular-ant: 1000
+              army-ant: 500
+              giant-ant: 100
               kingbeetle: 5
               cavebear: 1

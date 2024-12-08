@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.booster;
 
-import dev.matswuuu.beeswarm.event.RealmStartEvent;
 import dev.matswuuu.beeswarm.util.RealmUtil;
 import dev.matswuuu.sprukkit.commons.socket.SocketHandler;
 import lombok.AccessLevel;
@@ -8,6 +7,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.context.event.EventListener;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
@@ -20,7 +20,7 @@ import java.util.concurrent.TimeUnit;
 @Component
 @Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RequiredArgsConstructor
 public class BoosterListener {
 
     Map<String, List<Booster>> globalQueue = new HashMap<>();
@@ -28,22 +28,22 @@ public class BoosterListener {
     ISocketClient socketClient;
     String socketNamespace;
 
-    @EventListener(RealmStartEvent.class)
-    public void onRealmStart(RealmStartEvent event) {
-        var realmId = event.getRealmId();
-
-        for (var boosters : globalQueue.values()) {
-            if (!boosters.isEmpty() && boosters.getFirst().isStarted())
-                socketClient.forward(realmId, getBoosterStartPacket(boosters.getFirst()));
-        }
-
-        for (var map : localQueue.values()) {
-            for (var boosters : map.values()) {
-                if (!boosters.isEmpty() && boosters.getFirst().isStarted())
-                    socketClient.forward(realmId, getBoosterStartPacket(boosters.getFirst()));
-            }
-        }
-    }
+//    @EventListener(RealmStartEvent.class)
+//    public void onRealmStart(RealmStartEvent event) {
+//        var realmId = event.getRealmId();
+//
+//        for (var boosters : globalQueue.values()) {
+//            if (!boosters.isEmpty() && boosters.getFirst().isStarted())
+//                socketClient.forward(realmId, getBoosterStartPacket(boosters.getFirst()));
+//        }
+//
+//        for (var map : localQueue.values()) {
+//            for (var boosters : map.values()) {
+//                if (!boosters.isEmpty() && boosters.getFirst().isStarted())
+//                    socketClient.forward(realmId, getBoosterStartPacket(boosters.getFirst()));
+//            }
+//        }
+//    }
 
     @SocketHandler(
             value = PlayerBuyBoosterPacket.class,

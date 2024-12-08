@@ -59,7 +59,7 @@ public class AbilityCreateTask implements Runnable {
 
     private void setCooldown(User user, Bee bee) {
         var rate = user.getStats().get(Stats.BEE_ABILITY_RATE);
-        var randomTime = RandomUtils.nextInt(30, 45);
+        var randomTime = RandomUtils.nextInt(40, 60);
         var cooldown = (long) (randomTime - randomTime * rate);
         bee.setNextToken(System.currentTimeMillis() + cooldown * 1_000);
     }

@@ -48,9 +48,9 @@ public class RealmService {
         var realmType = (String) variables.get("REALM_TYPE");
         var realmId = (int) variables.get("REALM_ID");
 
-        if (runningRealms.getOrDefault(realmType, Set.of()).contains(realmId) && !stopIfRunning) return;
+//        if (runningRealms.getOrDefault(realmType, Set.of()).contains(realmId) && !stopIfRunning) return;
 
-        killWindow(realmType, realmId);
+//        killWindow(realmType, realmId);
 
         var workingDirectory = configuration.directory();
         workingDirectory = "%s/%s".formatted(workingDirectory, variables.get("LOCAL_DIRECTORY"));

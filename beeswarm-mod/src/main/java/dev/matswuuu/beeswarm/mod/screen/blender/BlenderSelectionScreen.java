@@ -30,6 +30,7 @@ public class BlenderSelectionScreen extends AnimatedGuiScreen<CarvedRectangle> {
     long amount = 1;
 
     public BlenderSelectionScreen() {
+        amountModal.setCloseOnEsc(false);
         addModal(amountModal);
     }
 

@@ -22,7 +22,14 @@ public class DocumentToAbstractItemConverter implements Converter<Document, Abst
     @Override
     public AbstractItem convert(Document source) {
         var name = source.getString("name");
-        var amount = source.get("amount", 1L);
+
+        long amount;
+        try {
+            amount = source.get("amount", 1L);
+        } catch (Exception e) {
+            amount = source.getInteger("amount");
+        }
+
         return itemService.deserializeItem(name).setAmount(amount);
     }
 

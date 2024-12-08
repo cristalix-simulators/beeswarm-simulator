@@ -7,7 +7,7 @@ settings:
   disable-knockback: false
   unsupported-settings:
     allow-piston-duplication: false
-  enable-world-save: true
+  enable-world-save: false
   min-chunk-load-threads: 2
   suggest-player-names-when-null-tab-completions: true
   sleep-between-chunk-saves: false

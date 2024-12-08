@@ -450,19 +450,6 @@ bear:
           requirements:
             COLLECT_ANY_POLLEN_FROM_FIELD:
               stump: 1000000
-        - name: soloOnTheStump
-          localizedName: beeswarm.quest.soloonthestump.localizedname
-          start: beeswarm.quest.soloonthestump.start
-          during: beeswarm.quest.soloonthestump.during
-          completion: beeswarm.quest.soloonthestump.completion
-          honeyReward: 825000
-          itemReward:
-            ticket: 10
-            gumdrops: 30
-            royal-jelly: 1
-          requirements:
-            COLLECT_ANY_POLLEN_FROM_FIELD:
-              stump: 1000000
         - name: colorfulCraving
           localizedName: beeswarm.quest.colorfulcraving.localizedname
           start: beeswarm.quest.colorfulcraving.start

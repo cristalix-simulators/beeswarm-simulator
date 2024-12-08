@@ -98,7 +98,7 @@ public class BrownBearManager {
         }
 
         return new BearQuestData(
-                "brownQuest",
+                bear.getQuestNames().getFirst(),
                 "beeswarm.quest.brown.localizedname",
                 "beeswarm.quest.brown.start",
                 "beeswarm.quest.brown.during",

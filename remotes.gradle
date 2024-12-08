@@ -14,7 +14,7 @@ remotes {
         knownHosts = allowAnyHosts
     }
     prod {
-        host = "f3.dedi.c7x.dev"
+        host = "new2b2t.dedi.c7x.dev"
         user = project.findProperty("SSH_USER")
         identity = file(project.findProperty("PRIVATE_KEY"))
         passphrase = project.findProperty("SSH_PASSPHRASE")
