@@ -42,7 +42,7 @@ public class SproutPopListener {
         }
 
         map = map.entrySet().stream()
-                .sorted(Map.Entry.comparingByValue())
+                .sorted(Map.Entry.comparingByValue(Comparator.reverseOrder()))
                 .limit((long) Math.ceil(map.size() * 0.4))
                 .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
 
@@ -60,7 +60,6 @@ public class SproutPopListener {
                 .filter(i -> i.color() == field.getFieldColor() || i.color() == Field.FieldColor.ANY)
                 .toList();
 
-        var required = sprout.  getRequired();
         var rewardedPlayers = getRewardedPlayers(sprout).entrySet();
         for (var e : rewardedPlayers) {
             var player = Bukkit.getPlayer(e.getKey());

@@ -61,30 +61,4 @@ public class InvoiceManager {
         return invoiceElements.get(name);
     }
 
-    @MessageHandler(ModTransferChannel.DONATE_BUY)
-    public void buy(@Sender User user, String name, int amount) {
-        var uuid = user.getId();
-        var element = invoiceElements.get(name);
-        var invoice = element.getInvoice(amount);
-
-        if (uuid.equals(UUID.fromString("b05e4b16-2b9c-11ee-8a22-a620890c036c"))) {
-            new UserDonateEvent(user, element, amount).callEvent();
-            return;
-        }
-
-        invoiceService.bill(uuid, invoice).thenAccept(result -> schedulerService.runTask(() -> {
-            System.out.println(result.getError());
-            System.out.println(result.getErrorMessage());
-            System.out.println(result.getTransactionResult());
-
-            log.info("{}({}) bought {}:{}",
-                    user.getPlayer().getName(), user.getId(), name, amount);
-
-            if (result.getError() == null && result.getErrorMessage() == null) {
-                I18n.sendTranslatableMessage(user, "beeswarm.success");
-                new UserDonateEvent(user, element, amount).callEvent();
-            }
-        }));
-    }
-
 }

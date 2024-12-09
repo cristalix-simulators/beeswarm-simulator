@@ -1,7 +1,7 @@
 dependencies {
     compileOnly(libs.lombok)
     annotationProcessor(libs.lombok)
-    compileOnly(libs.sprukkit.service)
+    compileOnly(libs.cristalix.common)
 }
 
 tasks {

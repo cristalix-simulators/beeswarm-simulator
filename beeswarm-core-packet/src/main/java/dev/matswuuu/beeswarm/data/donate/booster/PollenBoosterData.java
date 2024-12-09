@@ -1,16 +1,18 @@
-package dev.matswuuu.beeswarm.booster;
+package dev.matswuuu.beeswarm.data.donate.booster;
 
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.SuperBuilder;
 
+import java.util.UUID;
+
 @SuperBuilder
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class PlayerBuyBoosterPacket extends BoosterPacket {
+public class PollenBoosterData extends BoosterData {
 
-    int amount;
-    long duration;
+    String buff;
+    float percent;
 
 }
