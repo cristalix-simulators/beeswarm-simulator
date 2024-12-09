@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.badge.listener;
+package dev.matswuuu.beeswarm.listener.badge;
 
 import dev.matswuuu.beeswarm.badge.data.Badge;
 import dev.matswuuu.beeswarm.badge.data.BadgeData;
@@ -17,7 +17,7 @@ import java.util.List;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class UserCreateBadgesListener {
+public class GamePlayerCreateBadgeListener {
 
     List<Badge> badges;
 

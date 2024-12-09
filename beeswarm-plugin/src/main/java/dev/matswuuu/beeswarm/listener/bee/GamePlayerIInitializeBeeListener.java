@@ -1,8 +1,7 @@
-package dev.matswuuu.beeswarm.badge.listener;
+package dev.matswuuu.beeswarm.listener.bee;
 
-import dev.matswuuu.beeswarm.badge.BadgeManager;
-import dev.matswuuu.beeswarm.badge.data.BadgeType;
-import dev.matswuuu.beeswarm.user.UserRepository;
+import dev.matswuuu.beeswarm.hive.bee.BeeService;
+import dev.matswuuu.beeswarm.hive.slot.SlotManager;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerInitializeEvent;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
@@ -15,20 +14,22 @@ import org.springframework.stereotype.Component;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class UserInitializeBadgesListener {
+public class GamePlayerIInitializeBeeListener {
 
-    UserRepository userRepository;
-    BadgeManager badgeManager;
+    BeeService beeService;
+    SlotManager slotManager;
 
     @GenericEventHandler
     public void onGamePlayerInitialize(GamePlayerInitializeEvent<User> event) {
         var user = event.getGamePlayer();
-        for (var badgeData : user.getBadges().values()) {
-            var type = badgeData.getType();
-            if (type != BadgeType.JUNIOR) {
-                var badge = badgeManager.getBadge(badgeData.getName());
-                userRepository.changeStats(user,
-                        badge.getBuff(), badge.getBuffValues().get(type.ordinal() - 1));
+        var bees = user.getBees();
+        for (int i = 0; i < bees.size(); i++) {
+            var bee = bees.get(i);
+            slotManager.updateSlot(user, i);
+
+            if (bee != null) {
+                beeService.giftBee(user, null, bee, bee.isGifted());
+                beeService.createEntity(user, bee);
             }
         }
     }

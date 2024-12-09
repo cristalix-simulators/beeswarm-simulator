@@ -19,7 +19,7 @@ import ru.cristalix.wada.util.Color;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RequiredArgsConstructor
 public class HiveManager {
 
     GameWorldService gameWorldService;

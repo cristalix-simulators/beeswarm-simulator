@@ -53,17 +53,4 @@ public class SlotScreenManager {
         }
     }
 
-    @MessageHandler(ModTransferChannel.HIVE_SLOT_ITEM_USE)
-    public void useItem(@Sender User user, AdvancedByteBuf data) {
-        var index = data.readInt();
-        var item = user.getItems().get(data.readString());
-        if (item == null) return;
-
-        var amount = Math.min(item.getAmount(), data.readLong());
-
-        if (user.getGuideState().getCurrentNpc() == 1)
-            guideService.start(user, 2);
-        new UserUseSlotItemEvent<>(user, item, -amount, index, data).callEvent();
-    }
-
 }

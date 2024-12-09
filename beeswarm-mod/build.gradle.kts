@@ -28,7 +28,7 @@ project.ext {
 
 dependencies {
     implementation(project(":beeswarm-constants"))
-    implementation(libs.sprukkit.mod)
+//    implementation(libs.sprukkit.mod)
     annotationProcessor(libs.lombok)
 }
 

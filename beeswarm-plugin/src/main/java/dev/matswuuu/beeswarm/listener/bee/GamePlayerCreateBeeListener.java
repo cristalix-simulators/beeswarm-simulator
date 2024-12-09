@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.hive.listener;
+package dev.matswuuu.beeswarm.listener.bee;
 
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerCreateEvent;
@@ -8,7 +8,7 @@ import org.springframework.stereotype.Component;
 import java.util.Collections;
 
 @Component
-public class UserCreateBeesListener {
+public class GamePlayerCreateBeeListener {
 
     @GenericEventHandler
     public void onGamePlayerCreate(GamePlayerCreateEvent<User> event) {

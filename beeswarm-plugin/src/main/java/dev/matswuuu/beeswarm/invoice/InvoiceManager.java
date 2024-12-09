@@ -57,6 +57,10 @@ public class InvoiceManager {
         });
     }
 
+    public InvoiceElement getInvoiceElement(String name) {
+        return invoiceElements.get(name);
+    }
+
     @MessageHandler(ModTransferChannel.DONATE_BUY)
     public void buy(@Sender User user, String name, int amount) {
         var uuid = user.getId();

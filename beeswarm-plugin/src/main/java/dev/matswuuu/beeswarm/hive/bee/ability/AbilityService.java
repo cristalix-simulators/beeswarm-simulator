@@ -46,12 +46,6 @@ public class AbilityService implements JsonManager {
         return jsonAbilities.get(key).getKey();
     }
 
-    @MessageHandler(ModTransferChannel.HIVE_BEE_TOKEN_AVAILABLE_FOR_COLLECTION)
-    public void onTokenAvailableForCollection(@Sender User user, UUID tokenUuid) {
-        var ability = user.getBees().getAbility(tokenUuid);
-        if (ability != null) ability.setCanCollect(true);
-    }
-
     @GenericEventHandler
     public void onUserCollectToken(UserCollectTokenEvent<AbstractAbility> event) {
         var user = event.getGamePlayer();

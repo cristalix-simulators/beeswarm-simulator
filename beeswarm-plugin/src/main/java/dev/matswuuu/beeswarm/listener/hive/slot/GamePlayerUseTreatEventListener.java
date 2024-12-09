@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.hive.slot.listener;
+package dev.matswuuu.beeswarm.listener.hive.slot;
 
 import dev.matswuuu.beeswarm.event.user.hive.UserUseSlotItemEvent;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
@@ -15,7 +15,7 @@ import org.springframework.stereotype.Component;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class PlayerUseTreatListener {
+public class GamePlayerUseTreatEventListener {
 
     BeeService beeService;
 
