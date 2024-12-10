@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: "beeswarm-service"
+  profiles:
+    active: "test"
+logging:
+  level:
+    root: "info"

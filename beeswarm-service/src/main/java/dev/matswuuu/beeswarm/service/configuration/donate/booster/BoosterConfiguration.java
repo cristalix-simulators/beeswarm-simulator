@@ -2,34 +2,37 @@ package dev.matswuuu.beeswarm.service.configuration.donate.booster;
 
 import com.google.gson.JsonObject;
 import dev.matswuuu.beeswarm.data.donate.booster.BoosterData;
+import dev.matswuuu.beeswarm.service.util.properties.ClassProperties;
+import dev.matswuuu.sprukkit.commons.PropertiesReader;
+import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
+import lombok.Setter;
 import lombok.SneakyThrows;
 import lombok.experimental.FieldDefaults;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Configuration;
 
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 
-@ConfigurationProperties("beeswarm.donate.boosters")
 @Configuration
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class BoosterConfiguration {
 
-    Map<String, Map.Entry<Class<?>, JsonObject>> boosters = new HashMap<>();
+    Map<String, ClassProperties> boosters = new HashMap<>() ;
 
-    public Map.Entry<Class<?>, JsonObject> getBooster(String boosterName) {
-        return boosters.get(boosterName);
+    @Autowired
+    public void load(PropertiesReader propertiesReader) {
+        var array = propertiesReader.getJsonArray("beeswarm.donate.boosters");
+        for (var json : array) {
+            var obj = json.getAsJsonObject();
+            var boosterName = obj.get("boosterName").getAsString();
+            boosters.put(boosterName, new ClassProperties(obj));
+        }
     }
 
-    @SneakyThrows
-    public void setBoosters(Collection<JsonObject> jsons) {
-        for (var json : jsons) {
-            var boosterClass = Class.forName(json.get("class").getAsString());
-            var boosterName = json.get("boosterName").getAsString();
-            boosters.put(boosterName, Map.entry(boosterClass, json));
-        }
+    public ClassProperties getBooster(String boosterName) {
+        return boosters.get(boosterName);
     }
 
 }

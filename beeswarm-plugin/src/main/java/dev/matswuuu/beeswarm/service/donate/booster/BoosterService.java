@@ -3,12 +3,17 @@ package dev.matswuuu.beeswarm.service.donate.booster;
 import dev.matswuuu.beeswarm.data.donate.booster.BoosterData;
 import dev.matswuuu.beeswarm.data.donate.booster.BoosterType;
 import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.sprukkit.library.annotation.message.ByteBufConstructor;
 import dev.matswuuu.sprukkit.library.game.player.GamePlayer;
+import dev.matswuuu.sprukkit.library.message.listener.PacketListener;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.springframework.core.ResolvableType;
+import org.springframework.util.Assert;
 import ru.cristalix.wada.module.booster.Booster;
 
+import java.lang.reflect.Constructor;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.Map;
 import java.util.UUID;
@@ -16,8 +21,14 @@ import java.util.UUID;
 public interface BoosterService<T extends BoosterData> {
 
     default boolean isGeneric(Object boosterData) {
-        var generic = ResolvableType.forInstance(this).getGeneric(0);
-        return boosterData.getClass().isAssignableFrom(generic.toClass());
+        var interfaces = ResolvableType.forType(this.getClass()).getInterfaces();
+        var generic = Arrays.stream(interfaces)
+                .filter(v -> BoosterService.class.isAssignableFrom(v.toClass()))
+                .findFirst()
+                .orElseThrow()
+                .getGeneric(0)
+                .toClass();
+        return boosterData.getClass() == generic;
     }
 
     Collection<UUID> getPlayers(BoosterData boosterData);

@@ -77,7 +77,6 @@ public class ConfirmationModal extends GuiModal {
         val clientApi = Enginex.getClientApi();
         text = clientApi.languageManager().getCurrentLocale().formatMessage(text);
         text = String.join("\n", clientApi.fontRenderer().listFormattedStringToWidth(text, 150));
-        System.out.println(text);
         textElement.setValue(text);
 
         confirmButton.setSize(new V3(textElement.getSize().getX() / 2 - 5, 38));

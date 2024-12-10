@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.user.listener.donate;
 
-import dev.matswuuu.beeswarm.event.user.invoice.UserDonateEvent;
+import dev.matswuuu.beeswarm.event.user.invoice.GamePlayerDonateEvent;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import org.springframework.stereotype.Component;
 import ru.cristalix.core.invoice.TransactionCategory;
@@ -9,7 +9,7 @@ import ru.cristalix.core.invoice.TransactionCategory;
 public class UserBuyCurrencyListener {
 
     @GenericEventHandler
-    public void onUserDonate(UserDonateEvent event) {
+    public void onUserDonate(GamePlayerDonateEvent event) {
         var element = event.getElement();
         if (element.category() != TransactionCategory.GAME_CURRENCY) return;
 

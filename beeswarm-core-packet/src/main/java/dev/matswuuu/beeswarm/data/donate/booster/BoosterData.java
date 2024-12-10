@@ -1,9 +1,6 @@
 package dev.matswuuu.beeswarm.data.donate.booster;
 
-import lombok.AccessLevel;
-import lombok.Getter;
-import lombok.RequiredArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.experimental.SuperBuilder;
@@ -28,7 +25,8 @@ public abstract class BoosterData {
 
     @NonFinal
     long startTime;
+    @Builder.Default
     @NonFinal
-    long endTime;
+    long endTime = -1;
 
 }

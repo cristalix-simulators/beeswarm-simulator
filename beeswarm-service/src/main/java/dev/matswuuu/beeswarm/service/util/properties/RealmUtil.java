@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.util;
+package dev.matswuuu.beeswarm.service.util.properties;
 
 import lombok.experimental.UtilityClass;
 import ru.cristalix.core.realm.RealmId;

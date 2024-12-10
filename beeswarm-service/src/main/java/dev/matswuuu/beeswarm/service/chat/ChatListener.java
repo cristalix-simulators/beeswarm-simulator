@@ -1,5 +1,6 @@
-package dev.matswuuu.beeswarm.chat;
+package dev.matswuuu.beeswarm.service.chat;
 
+import dev.matswuuu.beeswarm.chat.PlayerSendChatMessagePacket;
 import dev.matswuuu.sprukkit.commons.socket.SocketHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
