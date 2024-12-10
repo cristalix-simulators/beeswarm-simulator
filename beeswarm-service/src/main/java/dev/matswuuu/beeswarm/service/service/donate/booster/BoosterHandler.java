@@ -31,12 +31,9 @@ public class BoosterHandler {
         if (runningBoosters.containsKey(key)) return;
 
         var current = System.currentTimeMillis();
-//        boosterData.setStartTime(current);
-//        boosterData.setEndTime(
-//                current + TimeUnit.SECONDS.toMillis(boosterData.getSecondsDuration()));
-
         boosterData.setStartTime(current);
-        boosterData.setEndTime(current + 10_000);
+        boosterData.setEndTime(
+                current + TimeUnit.SECONDS.toMillis(boosterData.getSecondsDuration()));
 
         queue.remove(boosterData);
         runningBoosters.put(key, boosterData);

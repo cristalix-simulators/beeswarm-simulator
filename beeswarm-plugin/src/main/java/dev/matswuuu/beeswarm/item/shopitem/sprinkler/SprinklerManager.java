@@ -77,7 +77,8 @@ public class SprinklerManager {
             new ConstructionRemovedEvent(constructions.removeFirst(),
                     ConstructionRemovedEvent.RemoveCause.CUSTOM).callEvent();
 
-        player.teleport(playerMid.clone().add(0, 3, 0));
+//        player.teleport(playerMid.clone().add(0, 3, 0));
+        player.setVelocity(Vector.getRandom().setY(0));
         ModTransferManager.get().send(ModTransferChannel.PLACE_SPRINKLER, user,
             field.getWorld(),
             (double) playerMid.getBlockX(),
