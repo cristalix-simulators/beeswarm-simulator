@@ -9,6 +9,7 @@ import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.command.annotations.Command;
 import dev.matswuuu.sprukkit.library.command.annotations.CommandHandler;
 import dev.matswuuu.sprukkit.library.event.packet.PacketReceivedEvent;
+import dev.matswuuu.sprukkit.library.message.Packet;
 import dev.matswuuu.sprukkit.library.message.listener.PacketListener;
 import dev.matswuuu.sprukkit.library.scheduler.SchedulerService;
 import dev.matswuuu.sprukkit.library.util.I18n;
@@ -31,7 +32,7 @@ import java.util.UUID;
 @Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class GamePlayerDonateBuyPacketListener implements ApplicationListener<PacketReceivedEvent<?>> {
+public class GamePlayerDonateBuyPacketListener implements PacketListener<GamePlayerDonateBuyPacket> {
 
     private static final String BYPASS = "beeswarm.staff.donate-bypass";
 
@@ -51,49 +52,43 @@ public class GamePlayerDonateBuyPacketListener implements ApplicationListener<Pa
     String socketNamespace;
     ISocketClient socketClient;
 
-//    @Override
-//    public String getChannel() {
-//        return ModTransferChannel.DONATE_BUY;
-//    }
-//
-//    @Override
-//    public void onPacketReceived(GamePlayerDonateBuyPacket packet) {
-//        User user = packet.getGamePlayer();
-//        var player = user.getPlayer();
-//        var playerId = user.getId();
-//        var keyName = packet.getKeyName();
-//        var amount = packet.getAmount();
-//        var element = invoiceManager.getInvoiceElement(keyName);
-//
-//        if (player.hasPermission(BYPASS)) {
-//            new UserDonateEvent(user, element, amount).callEvent();
-//            return;
-//        }
-//
-//        var invoice = element.getInvoice(amount);
-//        invoiceService.bill(playerId, invoice).thenAccept(result -> schedulerService.runTask(() -> {
-//            if (result.getError() == null && result.getErrorMessage() == null) {
-//                log.info("{}({}) bought {}:{}", player.getName(), playerId, keyName, amount);
-//                I18n.sendTranslatableMessage(user, "beeswarm.success");
-//
-//                var socketPacket = GamePlayerBuyDonatePacket.builder()
-//                        .playerId(playerId)
-//                        .donateKey(keyName)
-//                        .amount(amount)
-//                        .build();
-//                socketClient.write(socketNamespace, socketPacket);
-//
-//                new UserDonateEvent(user, element, amount).callEvent();
-//            } else {
-//                log.info("Error during buying donate: {}, {}", result.getError(), result.getErrorMessage());
-//            }
-//        }));
-//    }
+    @Override
+    public String getChannel() {
+        return ModTransferChannel.DONATE_BUY;
+    }
 
     @Override
-    public void onApplicationEvent(PacketReceivedEvent<?> event) {
-        System.out.println("DDDD " + event);
+    public void onPacketReceived(GamePlayerDonateBuyPacket packet) {
+        User user = packet.getGamePlayer();
+        var player = user.getPlayer();
+        var playerId = user.getId();
+        var keyName = packet.getKeyName();
+        var amount = packet.getAmount();
+        var element = invoiceManager.getInvoiceElement(keyName);
 
+        if (player.hasPermission(BYPASS)) {
+            new UserDonateEvent(user, element, amount).callEvent();
+            return;
+        }
+
+        var invoice = element.getInvoice(amount);
+        invoiceService.bill(playerId, invoice).thenAccept(result -> schedulerService.runTask(() -> {
+            if (result.getError() == null && result.getErrorMessage() == null) {
+                log.info("{}({}) bought {}:{}", player.getName(), playerId, keyName, amount);
+                I18n.sendTranslatableMessage(user, "beeswarm.success");
+
+                var socketPacket = GamePlayerBuyDonatePacket.builder()
+                        .playerId(playerId)
+                        .donateKey(keyName)
+                        .amount(amount)
+                        .build();
+                socketClient.write(socketNamespace, socketPacket);
+
+                new UserDonateEvent(user, element, amount).callEvent();
+            } else {
+                log.info("Error during buying donate: {}, {}", result.getError(), result.getErrorMessage());
+            }
+        }));
     }
 
 }
