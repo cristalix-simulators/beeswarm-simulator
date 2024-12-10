@@ -4,7 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import dev.matswuuu.beeswarm.data.donate.booster.BoosterData;
 import dev.matswuuu.beeswarm.service.configuration.donate.booster.BoosterConfiguration;
 import dev.matswuuu.beeswarm.service.event.GamePlayerBuyDonateEvent;
-import dev.matswuuu.beeswarm.service.service.donate.booster.BoosterService;
+import dev.matswuuu.beeswarm.service.service.donate.booster.BoosterHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
@@ -21,7 +21,7 @@ public class GamePlayerBuyDonateBoosterEventListener implements ApplicationListe
 
     ObjectMapper objectMapper;
     BoosterConfiguration boosterConfiguration;
-    BoosterService boosterService;
+    BoosterHandler boosterHandler;
 
     @SneakyThrows
     @Override
@@ -29,10 +29,13 @@ public class GamePlayerBuyDonateBoosterEventListener implements ApplicationListe
         if (event.getCategory() != TransactionCategory.BOOSTER) return;
 
         var boosterName = event.getDonateKey();
-        var entry = boosterConfiguration.getBooster(boosterName);
-        var booster = (BoosterData) objectMapper.readValue(entry.getValue().toString(), entry.getKey());
-        booster.setOwnerId(event.getPlayerId());
-        boosterService.addBooster(booster);
+        for (int i = 0; i < event.getAmount(); i++) {
+            var properties = boosterConfiguration.getBooster(boosterName);
+            var booster = (BoosterData) objectMapper.readValue(
+                    properties.getJson().toString(), properties.getClazz());
+            booster.setOwnerId(event.getPlayerId());
+            boosterHandler.addBooster(booster);
+        }
     }
 
 }

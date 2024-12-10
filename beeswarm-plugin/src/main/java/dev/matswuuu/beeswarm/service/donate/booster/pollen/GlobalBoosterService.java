@@ -51,6 +51,7 @@ public class GlobalBoosterService implements BoosterService<PollenBoosterData> {
                 .startMillis(boosterData.getStartTime())
                 .endMillis(boosterData.getEndTime())
                 .color(Color.LIGHT_BLUE)
+                .player(boosterData.getOwnerId())
                 .canThx(true)
                 .build();
     }

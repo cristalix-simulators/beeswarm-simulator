@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.invoice.subscription;
 
-import dev.matswuuu.beeswarm.event.user.invoice.UserDonateEvent;
+import dev.matswuuu.beeswarm.event.user.invoice.GamePlayerDonateEvent;
 import dev.matswuuu.beeswarm.event.user.passiveability.UserEquipPassiveAbilityEvent;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import lombok.extern.slf4j.Slf4j;
@@ -12,7 +12,7 @@ import ru.cristalix.core.invoice.TransactionCategory;
 public class UserBuySubscriptionListener {
 
     @GenericEventHandler
-    public void onUserDonate(UserDonateEvent event) {
+    public void onUserDonate(GamePlayerDonateEvent event) {
         var element = event.getElement();
         if (element.category() != TransactionCategory.SUBSCRIPTION) return;
 

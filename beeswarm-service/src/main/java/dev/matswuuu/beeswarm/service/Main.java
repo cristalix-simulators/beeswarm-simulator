@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm;
+package dev.matswuuu.beeswarm.service;
 
 import dev.matswuuu.sprukkit.service.ServiceInitializer;
 

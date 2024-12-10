@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.item.base.egg.certain;
 
-import dev.matswuuu.beeswarm.event.user.invoice.UserDonateEvent;
+import dev.matswuuu.beeswarm.event.user.invoice.GamePlayerDonateEvent;
 import dev.matswuuu.beeswarm.hive.bee.Bee;
 import dev.matswuuu.beeswarm.hive.bee.BeeService;
 import dev.matswuuu.beeswarm.hive.bee.BeeType;
@@ -46,7 +46,7 @@ public class CertainEggManager {
     }
 
     @GenericEventHandler
-    public void onUserDonate(UserDonateEvent event) {
+    public void onUserDonate(GamePlayerDonateEvent event) {
         var element = event.getElement();
         if (element.category() != TransactionCategory.PET) return;
 

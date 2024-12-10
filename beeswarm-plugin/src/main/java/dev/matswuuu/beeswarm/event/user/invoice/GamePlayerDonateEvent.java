@@ -10,14 +10,14 @@ import org.bukkit.event.HandlerList;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class UserDonateEvent extends GamePlayerEvent<User> {
+public class GamePlayerDonateEvent extends GamePlayerEvent<User> {
 
     public static final HandlerList handlers = new HandlerList();
 
     InvoiceElement element;
     int amount;
 
-    public UserDonateEvent(User gamePlayer, InvoiceElement element, int amount) {
+    public GamePlayerDonateEvent(User gamePlayer, InvoiceElement element, int amount) {
         super(gamePlayer);
         this.element = element;
         this.amount = amount;

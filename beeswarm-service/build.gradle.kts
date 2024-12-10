@@ -24,6 +24,7 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-starter")
     implementation("org.springframework.boot:spring-boot-starter-validation")
     implementation("org.springframework.boot:spring-boot-starter-cache")
+    implementation("org.springframework.boot:spring-boot-configuration-processor")
 
     implementation("org.reflections:reflections:0.10.2")
     implementation("commons-io:commons-io:2.16.1")

@@ -19,9 +19,10 @@ public class BoosterStartSocketListener {
             value = BoosterStartPacket.class,
             notification = true
     )
-    public void onPacketReceived(BoosterStartPacket<?> packet) {
+    public void onPacketReceived(BoosterStartPacket packet) {
+        var key = packet.getKey();
         var boosterData = packet.getBoosterData();
-        boosterServiceHandler.startBooster(boosterData);
+        boosterServiceHandler.startBooster(key, boosterData);
     }
 
 }

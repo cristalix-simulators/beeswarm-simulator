@@ -2,6 +2,7 @@ dependencies {
     compileOnly(libs.lombok)
     annotationProcessor(libs.lombok)
     compileOnly(libs.cristalix.common)
+    compileOnly("com.fasterxml.jackson.core:jackson-databind:2.18.2")
 }
 
 tasks {
