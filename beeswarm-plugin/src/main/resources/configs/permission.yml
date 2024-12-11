@@ -1,6 +1,12 @@
 sprukkit:
   permission:
     staffMap:
+      MODERATOR:
+        - "sprukkit.command.moderation.vanish"
+        - "sprukkit.command.moderation.spy"
+        - "sprukkit.command.moderation.tide"
+        - "beeswarm.command.moderation.get.pollen"
+        - "beeswarm.command.moderation.get.honey"
       LOCAL_STAFF:
         - "sprukkit.command.util.play-sound"
         - "beeswarm.world.tp"

@@ -2,11 +2,13 @@ package dev.matswuuu.beeswarm.hive;
 
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
+import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.guide.GuideService;
 import dev.matswuuu.beeswarm.hive.bee.Bee;
 import dev.matswuuu.beeswarm.leaderboard.data.LeaderboardKey;
+import dev.matswuuu.beeswarm.message.MessageUtil;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.user.data.User;
@@ -16,7 +18,6 @@ import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
 import lombok.experimental.FieldDefaults;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
 
 import java.util.HashMap;
@@ -27,7 +28,7 @@ import java.util.concurrent.TimeUnit;
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class BeeConvertService {
+public class PollenConversionService {
 
     GuideService guideService;
 
@@ -37,25 +38,20 @@ public class BeeConvertService {
 
     public void convert(User user, Bee bee) {
         var stats = user.getStats();
-        var honey = (long) (bee.getProductionAmount() * stats.get(Stats.CONVERT_RATE)) *
-                stats.get(Stats.HONEY_PER_POLLEN) * (bee.isGifted() ? 1.5 : 1);
-        honey = Math.min(honey, user.getPollen());
+        var pollen = (long) (bee.getProductionAmount() * stats.get(Stats.CONVERT_RATE)) *
+                (bee.isGifted() ? 1.5 : 1);
+        pollen = Math.min(pollen, user.getPollen());
+        instantConvert(user, pollen);
 
-        var pollen = user.getPollen() - honey;
-        user.setHoney(user.getHoney() + honey);
-        user.getLeaderboardData().merge(LeaderboardKey.TOTAL_HONEY, (long) honey, Long::sum);
-
-        new UserCompleteTaskEvent(user, QuestRequirement.MAKE_HONEY, honey).callEvent();
+        new UserCompleteTaskEvent(user, QuestRequirement.MAKE_HONEY, pollen).callEvent();
 
         if (user.getGuideState().getCurrentNpc() == 3)
             guideService.start(user, 4);
 
-        if (pollen < 1) {
+        if (user.getPollen() < 1) {
             user.setConverting(false);
             ModTransferManager.get().send(ModTransferChannel.HIVE_CONVERT, user, false);
             user.setPollen(0);
-        } else {
-            user.setPollen(pollen);
         }
     }
 
@@ -68,6 +64,26 @@ public class BeeConvertService {
         var map = getBeesCooldown(uuid);
         map.put(beeIndex, next);
         cooldownMap.put(uuid, map);
+    }
+
+    public boolean instantConvert(User user, double pollen, boolean bypass) {
+        if (!bypass && pollen == 0) {
+            MessageUtil.sendMessage(user, I18N.BEESWARM_STRUCTURE_INSTANT_CONVERTER_NOT_ENOUGH_POLLEN);
+            return false;
+        }
+
+        new UserCompleteTaskEvent(user, QuestRequirement.MAKE_HONEY, pollen).callEvent();
+
+        var honey = pollen * user.getStats().get(Stats.HONEY_PER_POLLEN);
+        var userLeaderboardData = user.getLeaderboardData();
+        userLeaderboardData.merge(LeaderboardKey.TOTAL_HONEY, (long) honey, Long::sum);
+        user.setHoney(user.getHoney() + honey);
+        user.setPollen(user.getPollen() - pollen);
+        return true;
+    }
+
+    public boolean instantConvert(User user, double pollen) {
+        return instantConvert(user, pollen, false);
     }
 
 }
