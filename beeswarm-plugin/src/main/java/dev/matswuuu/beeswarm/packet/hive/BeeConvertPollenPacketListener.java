@@ -33,9 +33,6 @@ public class BeeConvertPollenPacketListener implements PacketListener<BeeConvert
         var next = map.getOrDefault(beeIndex, 0L);
         var current = System.currentTimeMillis();
 
-        var hasSubscription = user.getSubscriptions().containsKey("honey_speed");
-        if (hasSubscription) next =- 2_000L;
-
         if (next < current) {
             pollenConversionService.convert(user, bee);
             pollenConversionService.addBeeCooldown(playerId, beeIndex, current + 3_000);

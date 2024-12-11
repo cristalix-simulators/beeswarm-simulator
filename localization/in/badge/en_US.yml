@@ -21,34 +21,36 @@ beeswarm:
     playtime:
       localizedname: "Hours Played"
     sunflower:
-      localizedname: "Sunflower Field Pollen"
+      localizedname: "Sunflower Field pollen"
     dandelion:
-      localizedname: "Dandelion Field Pollen"
+      localizedname: "Dandelion Field pollen"
     mushroom:
-      localizedname: "Mushroom Field Pollen"
+      localizedname: "Mushroom Field pollen"
     blueflower:
-      localizedname: "Blue Flower Field Pollen"
+      localizedname: "Blue Flower Field pollen"
     clover:
-      localizedname: "Clover Field Pollen"
+      localizedname: "Clover Field pollen"
     spider:
-      localizedname: "Spider Field Pollen"
+      localizedname: "Spider Field pollen"
     strawberry:
-      localizedname: "Strawberry Field Pollen"
+      localizedname: "Strawberry Field pollen"
     bamboo:
-      localizedname: "Bamboo Field Pollen"
+      localizedname: "Bamboo Field pollen"
     pineapple:
-      localizedname: "Pineapple Field Pollen"
+      localizedname: "Pineapple Field pollen"
     stump:
-      localizedname: "Stump Field Pollen"
+      localizedname: "Stump Field pollen"
     pumpkin:
-      localizedname: "Pumpkin Field Pollen"
+      localizedname: "Pumpkin Field pollen"
     cactus:
-      localizedname: "Cactus Field Pollen"
+      localizedname: "Cactus Field pollen"
     rose:
-      localizedname: "Rose Field Pollen"
+      localizedname: "Rose Field pollen"
     pinetree:
-      localizedname: "Pine Tree Field Pollen"
+      localizedname: "Pine Tree Field pollen"
+    mountain:
+      localizedname: "Mountain pollen"
     coconut:
-      localizedname: "Coconut Field Pollen"
+      localizedname: "Coconut Field pollen"
     pepper:
-      localizedname: "Pepper Field Pollen"
+      localizedname: "Pepper Field pollen"

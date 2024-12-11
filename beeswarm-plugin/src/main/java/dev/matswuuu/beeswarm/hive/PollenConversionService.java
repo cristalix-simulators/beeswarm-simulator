@@ -38,8 +38,13 @@ public class PollenConversionService {
 
     public void convert(User user, Bee bee) {
         var stats = user.getStats();
-        var pollen = (long) (bee.getProductionAmount() * stats.get(Stats.CONVERT_RATE)) *
-                (bee.isGifted() ? 1.5 : 1);
+        var hasSubscription = user.getSubscriptions().containsKey("honey_speed");
+
+        var pollen = (long) (bee.getProductionAmount() *
+                stats.get(Stats.CONVERT_RATE)) *
+                (bee.isGifted() ? 1.5 : 1) *
+                (hasSubscription ? 2 : 1);
+
         pollen = Math.min(pollen, user.getPollen());
         instantConvert(user, pollen);
 
@@ -72,13 +77,15 @@ public class PollenConversionService {
             return false;
         }
 
-        new UserCompleteTaskEvent(user, QuestRequirement.MAKE_HONEY, pollen).callEvent();
-
         var honey = pollen * user.getStats().get(Stats.HONEY_PER_POLLEN);
+
+        new UserCompleteTaskEvent(user, QuestRequirement.MAKE_HONEY, honey).callEvent();
         var userLeaderboardData = user.getLeaderboardData();
         userLeaderboardData.merge(LeaderboardKey.TOTAL_HONEY, (long) honey, Long::sum);
+
         user.setHoney(user.getHoney() + honey);
-        user.setPollen(user.getPollen() - pollen);
+        user.setPollen(Math.max(user.getPollen() - pollen, 0));
+
         return true;
     }
 

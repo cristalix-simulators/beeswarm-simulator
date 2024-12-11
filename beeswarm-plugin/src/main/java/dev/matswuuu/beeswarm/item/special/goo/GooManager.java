@@ -5,6 +5,7 @@ import dev.matswuuu.beeswarm.event.user.item.usable.RepeatableUsableItemActivate
 import dev.matswuuu.beeswarm.event.user.item.usable.UserActivateUsableItemEvent;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.beeswarm.utils.RandomUtil;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.library.game.sound.SoundManager;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
@@ -53,8 +54,13 @@ public class GooManager {
         ModTransferManager.get().send(ModTransferChannel.ITEM_GUMDROP_SPAWN, user, vectors);
 
         for (var b : blocks) {
-            setGoo(b, b.getRelative(BlockFace.NORTH), b.getRelative(BlockFace.SOUTH),
-                    b.getRelative(BlockFace.EAST), b.getRelative(BlockFace.WEST));
+            setGoo(
+                    b,
+                    b.getRelative(BlockFace.NORTH),
+                    b.getRelative(BlockFace.SOUTH),
+                    b.getRelative(BlockFace.EAST),
+                    b.getRelative(BlockFace.WEST)
+            );
         }
 
         return true;
@@ -62,9 +68,11 @@ public class GooManager {
 
     public void setGoo(Block... blocks) {
         for (var b : blocks) {
-            var id = blockIds[RandomUtils.nextInt(0, blockIds.length)];
             var fb = fieldService.getFlowerBlock(b);
-            if (fb != null) fb.setGoo(id);
+            if (fb != null) {
+                var id = blockIds[RandomUtils.nextInt(0, blockIds.length)];
+                fb.setGoo(id);
+            }
         }
     }
 

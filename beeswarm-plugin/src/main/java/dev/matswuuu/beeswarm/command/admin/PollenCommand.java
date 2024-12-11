@@ -47,7 +47,7 @@ public class PollenCommand {
     )
     public void get(@Sender CommandSender sender,
                     @Completer(PlayerCompleterHandler.class) @PlayerOnline User target) {
-        sender.sendMessage(">>> %s pollen: %s".formatted(sender.getName(), target.getHoney()));
+        sender.sendMessage(">>> %s pollen: %s".formatted(sender.getName(), target.getPollen()));
     }
 
 }

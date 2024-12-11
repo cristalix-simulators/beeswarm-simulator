@@ -66,6 +66,8 @@ public class SprinklerManager {
             return;
         }
 
+        player.teleport(playerMid.clone().add(playerMid.getDirection().setY(0).multiply(5)));
+
         var blocks = copyBlocks(flowerBlock, sprinkler);
         var construction =  new SprinklerConstruction(
                     flowerBlock.getBlock().getWorld(), blocks, user.getId(), flowerBlock);
@@ -73,11 +75,11 @@ public class SprinklerManager {
 
         constructions.add(construction);
 
-        if (constructions.size() > sprinkler.getCount())
+        if (constructions.size() > sprinkler.getCount()) {
             new ConstructionRemovedEvent(constructions.removeFirst(),
                     ConstructionRemovedEvent.RemoveCause.CUSTOM).callEvent();
+        }
 
-        player.setVelocity(Vector.getRandom().setY(0).multiply(3));
         ModTransferManager.get().send(ModTransferChannel.PLACE_SPRINKLER, user,
             field.getWorld(),
             (double) playerMid.getBlockX(),

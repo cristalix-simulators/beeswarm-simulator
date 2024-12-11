@@ -40,7 +40,8 @@ public class PlayerCollectBeamStormTokenListener {
         var amount = token.getBaseAmount() + beeService.getAverage(user);
         var gifted = beeService.getBee(user, "photon").isGifted();
 
-        for (int i = 0; i < RandomUtils.nextInt(1, 3); i++)
+        var times = RandomUtils.nextInt(3, 6);
+        for (int i = 0; i < times; i++)
             summonBeamStorm(user, field, amount, gifted);
     }
 
@@ -53,7 +54,7 @@ public class PlayerCollectBeamStormTokenListener {
         var collectedHoney = 0D;
         for (int i = 0; i < amount; i++) {
             var fb = field.getRandomFlowerBlock();
-            var pollenAndHoney = pollenManager.collectPollen(user, fb, gifted ? 15 : 10);
+            var pollenAndHoney = pollenManager.collectPollen(user, fb, gifted ? 25 : 15);
             collectedPollen += pollenAndHoney[0];
             collectedHoney += pollenAndHoney[1];
 

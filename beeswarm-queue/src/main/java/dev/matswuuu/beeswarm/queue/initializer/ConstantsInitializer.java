@@ -18,10 +18,10 @@ public class ConstantsInitializer {
 //        ItemNbtDataFixer.DISABLE_LACH_CRASH_FIX = true;
 //        EntityHuman.DISABLE_ATTACK_CRIT = true;
 //        EntityHuman.DISABLE_ATTACK_SWEEP = true;
-//        PaperConfig.savePlayerData = false;
 //
 //        AsyncCatcher.enabled = true;
 //        AdvancementDataWorld.REGISTRY.a();
+//        PaperConfig.savePlayerData = false;
 //        Bukkit.getServer().clearRecipes();
     }
 

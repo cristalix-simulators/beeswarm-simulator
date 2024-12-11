@@ -28,12 +28,9 @@ public class Gumdrop extends AbstractArmorStandEntity<Gumdrop> {
         val distanceY = location.getY() - playerY;
 
         val element = new Container();
-        Animation.play(element, "fall", RandomUtils.nextDouble(0.7, 1.8), EasingFunc.EASE_IN_CUBIC, (__, progress) -> {
-            val x = location.getX();
-            val y = playerY + distanceY * (1 - progress);
-            val z = location.getZ();
-            setLocation(new Location(x, y, z));
-        }).onStop(__ -> new EntityDieEvent<>(this).call());
+        Animation.play(element, "fall", RandomUtils.nextDouble(0.7, 1.8), EasingFunc.EASE_IN_CUBIC, (__, progress) ->
+                setLocation(location.setY(playerY + distanceY * (1 - progress) - 2))
+        ).onStop(__ -> new EntityDieEvent<>(this).call());
     }
 
 }

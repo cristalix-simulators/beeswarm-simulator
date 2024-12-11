@@ -678,7 +678,7 @@ bear:
           itemReward:
             ticket: 5
             treat: 1000
-            star-jelly: 1
+            star-jelly: 3
           requirements:
             COLLECT_WHITE_POLLEN:
               VALUE: 20000000

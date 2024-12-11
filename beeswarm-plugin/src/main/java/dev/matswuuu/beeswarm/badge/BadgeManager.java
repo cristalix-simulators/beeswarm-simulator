@@ -22,7 +22,7 @@ import java.util.Map;
 @Component
 @Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RequiredArgsConstructor
 public class BadgeManager {
 
     UserRepository userRepository;
@@ -75,14 +75,16 @@ public class BadgeManager {
         userBadges.replace(name, nextBadge);
 
         var type = badgeData.getType();
-        var ordinal = type.ordinal();
         var badge = getBadge(name);
         var buff = badge.getBuff();
         var buffValues = badge.getBuffValues();
 
-        if (ordinal > 0) new UserStatsChangeEvent(user, buff, -buffValues.get(ordinal - 1), - 1).callEvent();
+        var ordinal = type.ordinal();
+        if (ordinal > 0) {
+            userRepository.changeStats(user, buff, -buffValues.get(ordinal - 1));
+        }
 
-        new UserStatsChangeEvent(user, buff, buffValues.get(ordinal), 1).callEvent();
+        userRepository.changeStats(user, buff, buffValues.get(ordinal));
         userRepository.changeItemAmount(user, ItemName.TICKET, type.getTickets());
     }
 

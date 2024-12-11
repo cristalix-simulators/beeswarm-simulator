@@ -1,7 +1,7 @@
 verbose: false
 config-version: 13
 settings:
-  enable-player-collisions: false
+  enable-player-collisions: true
   player-auto-save-rate: -1
   max-player-auto-save-per-tick: -1
   disable-knockback: false

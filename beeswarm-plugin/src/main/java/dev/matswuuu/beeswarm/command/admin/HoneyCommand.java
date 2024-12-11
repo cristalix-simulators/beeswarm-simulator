@@ -35,7 +35,7 @@ public class HoneyCommand {
     @SubCommand(
             parent = HoneyCommand.class,
             value = @Command(
-                    aliases = "set",
+                    aliases = "add",
                     permissions = "beeswarm.admin"
             )
     )

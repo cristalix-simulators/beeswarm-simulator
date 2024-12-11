@@ -48,6 +48,8 @@ beeswarm:
       localizedname: "Пыльца с поля роз"
     pinetree:
       localizedname: "Пыльца с елового поля"
+    mountain:
+      localizedname: "Пыльца с горного поля"
     coconut:
       localizedname: "Пыльца с кокосового поля"
     pepper:

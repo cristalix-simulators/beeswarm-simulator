@@ -360,3 +360,21 @@ badge:
         - 0.15
         - 0.2
         - 0.25
+    - name: mountain
+      localizedName: beeswarm.badges.mountain.localizedname
+      imagePath: "mountain_field"
+      requirement: COLLECT_ANY_POLLEN_FROM_FIELD
+      requirementValue: mountain
+      requirementValues:
+        - 2500000
+        - 25000000
+        - 250000000
+        - 2500000000
+        - 50000000000
+      buff: BEE_POLLEN
+      buffValues:
+        - 0.02
+        - 0.04
+        - 0.06
+        - 0.08
+        - 0.1

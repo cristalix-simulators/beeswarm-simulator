@@ -16,11 +16,7 @@ import org.springframework.stereotype.Component;
 
 @Component
 @Slf4j
-public class    WorldInitializer {
-
-    private void createWorld() {
-
-    }
+public class WorldInitializer {
 
     @PostConstruct
     public void init() {

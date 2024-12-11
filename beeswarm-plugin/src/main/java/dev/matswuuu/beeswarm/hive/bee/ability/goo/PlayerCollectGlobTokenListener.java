@@ -12,30 +12,32 @@ import org.bukkit.block.Block;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+import java.util.stream.Collectors;
+
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RequiredArgsConstructor
 public class PlayerCollectGlobTokenListener {
 
     GooManager gooManager;
 
     @GenericEventHandler
     public void onPlayerCollectToken(UserCollectTokenEvent<Glob> event) {
-        var user = event.getGamePlayer();
-        var player = user.getPlayer();
-        var radius = event.getToken().getRadius();
-        var loc = player.getLocation().clone().subtract(0, 1, 0);
+        var token = event.getToken();
+        var radius = token.getRadius();
+        var loc = token.getLocation();
         var pos1 = loc.clone().add(radius, 0, radius);
         var pos2 = loc.clone().add(-radius, 0, -radius);
 
-        var blocks = Utils.getVolume(pos1, pos2);
+        var blocks = Utils.getVolume(pos1, pos2).stream()
+                .map(Location::getBlock)
+                .collect(Collectors.toList());
         blocks.removeFirst();
         blocks.remove(radius * 2 - 1);
         blocks.removeLast();
         blocks.remove(blocks.size() - radius * 2);
 
-        gooManager.setGoo(blocks.stream()
-                .map(Location::getBlock).toArray(Block[]::new));
+        gooManager.setGoo(blocks.toArray(Block[]::new));
     }
 
 }

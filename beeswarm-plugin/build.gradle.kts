@@ -27,7 +27,6 @@ dependencies {
     implementation("org.aspectj:aspectjweaver:1.9.22.1")
     implementation("org.aspectj:aspectjrt:1.9.22.1")
 
-
     implementation("org.springframework.boot:spring-boot-starter")
     implementation("org.springframework.boot:spring-boot-starter-logging")
     implementation("org.springframework.boot:spring-boot-starter-validation")

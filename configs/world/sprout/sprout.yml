@@ -97,10 +97,6 @@ sprout:
           color: BLUE
           min: 10
           max: 25
-        - itemName: star-jelly
-          color: ANY
-          min: 1
-          max: 1
         - itemName: red-extract
           color: RED
           min: 1
