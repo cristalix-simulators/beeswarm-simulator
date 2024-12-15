@@ -69,7 +69,7 @@ public class HoneyCommand {
     )
     public void get(@Sender CommandSender sender,
                     @Completer(PlayerCompleterHandler.class) @PlayerOnline User target) {
-        sender.sendMessage(">>> %s honey: %s".formatted(sender.getName(), target.getHoney()));
+        sender.sendMessage(">>> %s honey: %s".formatted(target.getPlayer().getName(), target.getHoney()));
     }
 
 }

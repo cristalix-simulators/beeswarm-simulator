@@ -25,7 +25,7 @@ public class GamePlayerCreateBadgeListener {
     public void onGamePlayerCreate(GamePlayerCreateEvent<User> event) {
         var map = event.getGamePlayer().getBadges();
         for (var badge : badges) {
-            var name = badge.getName();
+            var name = badge.name();
             map.put(name, new BadgeData(name, BadgeType.JUNIOR));
         }
     }

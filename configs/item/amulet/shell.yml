@@ -1,6 +1,6 @@
 amulet:
   - name: bronze-shell-amulet
-    type: shell
+    type: SHELL
     buffsAmount: 2
     buffs:
       GOO:

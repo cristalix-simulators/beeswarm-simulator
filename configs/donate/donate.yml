@@ -48,8 +48,9 @@ donate:
           invoiceDescription: "royal-jelly"
           humanDescription: "Королевское желе"
           prices:
-            1: 34
-            10: 310
+            1: 14
+            10: 109
+            100: 1069
         - name: "ticket"
           texture: "ticket"
           localizedName: "beeswarm.item.ticket.localized-name"
@@ -73,6 +74,7 @@ donate:
           prices:
             1: 35
             10: 226
+            100: 2069
         - name: "night-bell"
           texture: "night-bell"
           localizedName: "beeswarm.item.night-bell.localized-name"
@@ -84,6 +86,31 @@ donate:
           prices:
             1: 59
             3: 159
+            5: 249
+        - name: "micro-converter"
+          texture: "micro-converter"
+          localizedName: "beeswarm.item.micro-converter.localized-name"
+          description: "beeswarm.item.micro-converter.localized-name"
+          tooltip: "beeswarm.item.micro-converter.description"
+          category: GAME_ITEM
+          invoiceDescription: "micro-converter"
+          humanDescription: "Микро-конвертер"
+          prices:
+            1: 13
+            10: 119
+            100: 999
+        - name: "loaded-dice"
+          texture: "loaded-dice"
+          localizedName: "beeswarm.item.loaded-dice.localized-name"
+          description: "beeswarm.item.loaded-dice.localized-name"
+          tooltip: "beeswarm.item.loaded-dice.description"
+          category: GAME_ITEM
+          invoiceDescription: "loaded-dice"
+          humanDescription: "Нечестные кости"
+          prices:
+            1: 59
+            5: 279
+            10: 549
     - name: "beeswarm.invoice.group.booster"
       groupType: "LARGE"
       elements:
@@ -149,6 +176,50 @@ donate:
           category: "BOOSTER"
           invoiceDescription: "blue-local-boost"
           humanDescription: "Локальный бустер синей пыльцы"
+          prices:
+            1: 149
+            3: 419
+            5: 709
+        - name: "luck-global-boost"
+          texture: "luck-booster"
+          localizedName: "beeswarm.invoice.booster.luck-global-boost"
+          description: "beeswarm.invoice.booster.luck-global-boost"
+          category: "BOOSTER"
+          invoiceDescription: "luck-global-boost"
+          humanDescription: "Глобальный бустер удачи"
+          prices:
+            1: 159
+            3: 439
+            5: 749
+        - name: "luck-local-boost"
+          texture: "luck-booster"
+          localizedName: "beeswarm.invoice.booster.luck-local-boost"
+          description: "beeswarm.invoice.booster.luck-local-boost"
+          category: "BOOSTER"
+          invoiceDescription: "luck-local-boost"
+          humanDescription: "Локальный бустер удачи"
+          prices:
+            1: 119
+            3: 335
+            5: 569
+        - name: "instant-conversion-global-boost"
+          texture: "instant-conversion-booster"
+          localizedName: "beeswarm.invoice.booster.instant-conversion-global-boost"
+          description: "beeswarm.invoice.booster.instant-conversion-global-boost"
+          category: "BOOSTER"
+          invoiceDescription: "instant-conversion-global-boost"
+          humanDescription: "Глобальный бустер моментальной конвертации"
+          prices:
+            1: 199
+            3: 549
+            5: 939
+        - name: "instant-conversion-local-boost"
+          texture: "instant-conversion-booster"
+          localizedName: "beeswarm.invoice.booster.instant-conversion-local-boost"
+          description: "beeswarm.invoice.booster.instant-conversion-local-boost"
+          category: "BOOSTER"
+          invoiceDescription: "instant-conversion-local-boost"
+          humanDescription: "Локальный бустер моментальной конвертации"
           prices:
             1: 149
             3: 419

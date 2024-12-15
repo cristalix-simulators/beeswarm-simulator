@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.item.shopitem.sprinkler;
 
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.user.data.Equipment;
+import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
@@ -29,9 +30,10 @@ public class SprinklerExecutorTask implements Runnable {
     public void run() {
         for (var user : gamePlayerService.getOnlineGamePlayers(User.class)) {
             var sprinkler = (Sprinkler) user.getEquipment().get(Equipment.SPRINKLER);
-            if (sprinkler == null || tick % sprinkler.getRate() != 0) continue;
+            var userStats = user.getStats();
+            if (sprinkler == null || tick % userStats.get(Stats.SPRINKLER_RATE) != 0) continue;
 
-            var radius = sprinkler.getRadius();
+            var radius = userStats.get(Stats.SPRINKLER_RADIUS).intValue();
             for (var construction : sprinkler.getConstructions()) {
                 var mid = construction.getFlowerBlock().getLocation().getBlock();
                 var loc1 = mid.getRelative(radius, 0, radius).getLocation();

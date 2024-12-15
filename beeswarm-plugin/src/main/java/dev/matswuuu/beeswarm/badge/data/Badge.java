@@ -8,17 +8,13 @@ import lombok.experimental.FieldDefaults;
 
 import java.util.List;
 
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@Data
-public class Badge {
-
-    String name;
-    String localizedName;
-    String imagePath;
-    QuestRequirement requirement;
-    String requirementValue;
-    List<Double> requirementValues;
-    Stats buff;
-    List<Float> buffValues;
+public record Badge(String name,
+                    String localizedName,
+                    String imagePath,
+                    QuestRequirement requirement,
+                    String requirementValue,
+                    List<Double> requirementValues,
+                    Stats buff,
+                    List<Float> buffValues) {
 
 }

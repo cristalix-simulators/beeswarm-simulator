@@ -1,8 +1,8 @@
-package dev.matswuuu.beeswarm.service.donate.booster.pollen;
+package dev.matswuuu.beeswarm.service.donate.booster.stat;
 
 import dev.matswuuu.beeswarm.data.donate.booster.BoosterData;
 import dev.matswuuu.beeswarm.data.donate.booster.BoosterType;
-import dev.matswuuu.beeswarm.data.donate.booster.PollenBoosterData;
+import dev.matswuuu.beeswarm.data.donate.booster.StatBoosterData;
 import dev.matswuuu.beeswarm.service.donate.booster.BoosterService;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.Stats;
@@ -24,13 +24,13 @@ import java.util.UUID;
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class GlobalBoosterService implements BoosterService<PollenBoosterData> {
+public class GlobalBoosterService implements BoosterService<StatBoosterData> {
 
     Wada wada;
     GamePlayerService gamePlayerService;
     UserRepository userRepository;
 
-    private void changeStats(UUID playerId, PollenBoosterData boosterData,
+    private void changeStats(UUID playerId, StatBoosterData boosterData,
                              int multiplier) {
         var user = UserUtil.getUser(playerId);
         var buff = Stats.valueOf(boosterData.getBuff());
@@ -44,7 +44,7 @@ public class GlobalBoosterService implements BoosterService<PollenBoosterData> {
     }
 
     @Override
-    public Booster buildBooster(PollenBoosterData boosterData) {
+    public Booster buildBooster(StatBoosterData boosterData) {
         return wada.getBoosterDispatcher().boosterBuilder()
                 .iconEmoji(boosterData.getIconEmoji())
                 .textBoost((int) (boosterData.getPercent() * 100) + "%")
@@ -58,16 +58,17 @@ public class GlobalBoosterService implements BoosterService<PollenBoosterData> {
 
     @Override
     public boolean canApplyBooster(UUID playerId, BoosterData boosterData) {
-        return boosterData.getBoosterType() == BoosterType.GLOBAL;
+        return boosterData.getBoosterType() == BoosterType.GLOBAL &&
+                boosterData instanceof StatBoosterData;
     }
 
     @Override
-    public void applyBooster(UUID playerId, PollenBoosterData boosterData) {
+    public void applyBooster(UUID playerId, StatBoosterData boosterData) {
         changeStats(playerId, boosterData, 1);
     }
 
     @Override
-    public void removeBooster(UUID playerId, PollenBoosterData boosterData) {
+    public void removeBooster(UUID playerId, StatBoosterData boosterData) {
         changeStats(playerId, boosterData, -1);
     }
 

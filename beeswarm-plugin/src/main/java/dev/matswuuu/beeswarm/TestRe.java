@@ -10,8 +10,10 @@ import lombok.experimental.FieldDefaults;
 import net.md_5.bungee.api.chat.*;
 import net.minecraft.server.v1_12_R1.Chunk;
 import net.minecraft.server.v1_12_R1.WorldNBTStorage;
+import net.minecraft.server.v1_12_R1.WorldServer;
 import org.bukkit.Bukkit;
 import org.bukkit.World;
+import org.bukkit.craftbukkit.v1_12_R1.CraftWorld;
 import org.bukkit.entity.Player;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.springframework.scheduling.annotation.Scheduled;
@@ -32,6 +34,8 @@ public class TestRe {
     @PostConstruct
     public void a() {
         PaperConfig.enableWorldSave = false;
+        Bukkit.getWorlds().forEach(world -> ((CraftWorld) world).getHandle().fullSavingDisabled = true);
+
         var info = realmService.getCurrentRealmInfo();
         info.setGroupName("BeeSwarm");
         info.setReadableName("BeeSwarm #%s".formatted(info.getRealmId().getId()));
@@ -39,6 +43,7 @@ public class TestRe {
         info.setMaxPlayers(100);
         info.setExtraSlots(15);
         info.setLobbyFallback(RealmId.of("BSSQ", 1));
+        info.setSaveRealm(RealmId.of("BSSQ", 1));
     }
 
     private BaseComponent createLinkComponent(String text, String url) {

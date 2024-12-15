@@ -2,12 +2,15 @@ package dev.matswuuu.beeswarm.message;
 
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
+import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
+import net.minecraft.server.v1_12_R1.ChunkProviderServer;
+import net.minecraft.server.v1_12_R1.WorldServer;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
@@ -38,16 +41,20 @@ public class CursorMessageManager {
             var messages = new HashSet<>();
             for (var data : e.getValue()) {
                 var pollen = data.getKey();
+                if (pollen >= 1)
+                    messages.add(I18NPattern.CURSOR_HONEY_PATTERN.formatted(Utils.formatNumber(pollen)));
+
                 var honey = data.getValue();
-                if (pollen >= 1) messages.add("§6+ §r\uE3C7 §6%s".formatted(Utils.formatNumber(pollen)));
-                if (honey >= 1) messages.add("§6+ §r\uE32B §6%s".formatted(Utils.formatNumber(honey)));
+                if (honey >= 1)
+                    messages.add(I18NPattern.CURSOR_POLLEN_PATTERN.formatted(Utils.formatNumber(honey)));
             }
 
             ModTransferManager.get().send(
-                    ModTransferChannel.SEND_CURSOR_MESSAGE, e.getKey(), messages);
+                        ModTransferChannel.SEND_CURSOR_MESSAGE, e.getKey(), messages);
         }
 
         cursorCache.invalidateAll();
+        ChunkProviderServer
     }
 
 }

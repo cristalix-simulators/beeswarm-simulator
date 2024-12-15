@@ -3,7 +3,6 @@ package dev.matswuuu.beeswarm.badge;
 import dev.matswuuu.beeswarm.badge.data.Badge;
 import dev.matswuuu.beeswarm.badge.data.BadgeData;
 import dev.matswuuu.beeswarm.badge.data.BadgeType;
-import dev.matswuuu.beeswarm.event.user.stats.UserStatsChangeEvent;
 import dev.matswuuu.beeswarm.item.ItemName;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 import dev.matswuuu.beeswarm.quest.data.QuestState;
@@ -13,7 +12,6 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -30,7 +28,7 @@ public class BadgeManager {
 
     public Badge getBadge(String name) {
         return badges.stream()
-                .filter(v -> v.getName().equals(name))
+                .filter(v -> v.name().equals(name))
                 .findFirst()
                 .orElse(null);
     }
@@ -42,7 +40,7 @@ public class BadgeManager {
     private boolean updateBadgeState(BadgeData badgeData) {
         var badge = getBadge(badgeData.getName());
         var index = badgeData.getType().ordinal();
-        var required = badge.getRequirementValues().get(index);
+        var required = badge.requirementValues().get(index);
 
         if (badgeData.getCompleted() >= required) {
             badgeData.setState(QuestState.COMPLETED);
@@ -76,8 +74,8 @@ public class BadgeManager {
 
         var type = badgeData.getType();
         var badge = getBadge(name);
-        var buff = badge.getBuff();
-        var buffValues = badge.getBuffValues();
+        var buff = badge.buff();
+        var buffValues = badge.buffValues();
 
         var ordinal = type.ordinal();
         if (ordinal > 0) {
@@ -91,11 +89,11 @@ public class BadgeManager {
     public void completeBadges(User user, QuestRequirement requirement, Map<String, Long> map) {
         for (var badgeData : user.getBadges().values()) {
             var badge = getBadge(badgeData);
-            if (badge.getRequirement() != requirement ||
+            if (badge.requirement() != requirement ||
                     badgeData.getState() == QuestState.FINISHED) continue;
 
             for (var e : map.entrySet()) {
-                if (e.getKey().equals(badge.getRequirementValue())) {
+                if (e.getKey().equals(badge.requirementValue())) {
                     badgeData.setCompleted(badgeData.getCompleted() + e.getValue());
                     if (updateBadgeState(badgeData)) reward(user, badgeData);
                 }

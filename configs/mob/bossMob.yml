@@ -46,7 +46,7 @@ mob:
           itemName: gumdrops
       amulets:
         - name: "bronze-shell-amulet"
-          probability: 70
+          probability: 64
         - name: "silver-shell-amulet"
           probability: 20
         - name: "gold-shell-amulet"

@@ -10,7 +10,7 @@ import lombok.extern.jackson.Jacksonized;
 @SuperBuilder
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class PollenBoosterData extends BoosterData {
+public class StatBoosterData extends BoosterData {
 
     String buff;
     float percent;

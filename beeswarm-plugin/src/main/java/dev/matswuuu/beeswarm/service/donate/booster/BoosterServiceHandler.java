@@ -1,22 +1,14 @@
 package dev.matswuuu.beeswarm.service.donate.booster;
 
-import com.google.common.collect.HashMultimap;
-import com.google.common.collect.Multimap;
 import dev.matswuuu.beeswarm.data.donate.booster.BoosterData;
-import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
-import it.unimi.dsi.fastutil.Hash;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import org.bukkit.entity.Player;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.core.ResolvableType;
 import org.springframework.stereotype.Service;
-import ru.cristalix.wada.Wada;
-import ru.cristalix.wada.module.booster.Booster;
 
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.UUID;
+import java.util.*;
 
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

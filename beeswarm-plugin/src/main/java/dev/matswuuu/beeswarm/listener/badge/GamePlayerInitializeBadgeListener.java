@@ -28,7 +28,7 @@ public class GamePlayerInitializeBadgeListener {
             if (type != BadgeType.JUNIOR) {
                 var badge = badgeManager.getBadge(badgeData.getName());
                 userRepository.changeStats(user,
-                        badge.getBuff(), badge.getBuffValues().get(type.ordinal() - 1));
+                        badge.buff(), badge.buffValues().get(type.ordinal() - 1));
             }
         }
     }

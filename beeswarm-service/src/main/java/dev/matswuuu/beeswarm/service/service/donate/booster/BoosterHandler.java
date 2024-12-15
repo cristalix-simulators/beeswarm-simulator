@@ -1,8 +1,7 @@
 package dev.matswuuu.beeswarm.service.service.donate.booster;
 
 import dev.matswuuu.beeswarm.data.donate.booster.BoosterData;
-import dev.matswuuu.beeswarm.data.donate.booster.BoosterType;
-import dev.matswuuu.beeswarm.data.donate.booster.PollenBoosterData;
+import dev.matswuuu.beeswarm.data.donate.booster.StatBoosterData;
 import dev.matswuuu.beeswarm.socket.packet.donate.booster.BoosterEndPacket;
 import dev.matswuuu.beeswarm.socket.packet.donate.booster.BoosterStartPacket;
 import lombok.AccessLevel;
@@ -38,7 +37,7 @@ public class BoosterHandler {
         queue.remove(boosterData);
         runningBoosters.put(key, boosterData);
         // todo: remove costyl
-        socketClient.write(socketNamespace, new BoosterStartPacket(key, (PollenBoosterData) boosterData));
+        socketClient.write(socketNamespace, new BoosterStartPacket(key, (StatBoosterData) boosterData));
     }
 
     private void endBooster(String key, BoosterData boosterData) {

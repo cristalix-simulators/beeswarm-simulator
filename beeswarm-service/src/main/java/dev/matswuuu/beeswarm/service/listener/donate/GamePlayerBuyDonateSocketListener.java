@@ -26,11 +26,7 @@ public class GamePlayerBuyDonateSocketListener {
     )
     public void onPlayerBuyBooster(RealmId realmId, GamePlayerBuyDonatePacket packet) {
         log.info("Player {} bought {}, {} from {}",
-                packet.getPlayerId(),
-                packet.getDonateKey(),
-                packet.getAmount(),
-                RealmUtil.getRealmName(realmId)
-        );
+                packet.getPlayerId(), packet.getDonateKey(), packet.getAmount(), realmId);
         publisher.publishEvent(GamePlayerBuyDonateEvent.fromPacket(packet));
     }
 

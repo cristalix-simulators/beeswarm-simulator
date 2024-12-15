@@ -49,7 +49,7 @@ item:
           - name: demon-mask
             part: HAT
             buffs:
-              RED_POLLEN: 0.5
+              RED_POLLEN: 1.5
               INSTANT_RED_CONVERSION: 0.15
               POLLEN: 0.25
               CAPACITY_MULTIPLIER: 0.5
@@ -60,7 +60,7 @@ item:
           - name: diamond-mask
             part: HAT
             buffs:
-              BLUE_POLLEN: 0.5
+              BLUE_POLLEN: 1.5
               INSTANT_BLUE_CONVERSION: 0.15
               POLLEN: 0.25
               CAPACITY_MULTIPLIER: 2

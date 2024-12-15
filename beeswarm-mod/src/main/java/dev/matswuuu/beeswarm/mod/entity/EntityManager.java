@@ -107,7 +107,7 @@ public class EntityManager implements Manager {
                 new EntityTickEvent<>(entity).call();
 
                 val far = location.isValid() && location.squaredDistance(EntityUtil.getPlayerV3()) > 512;
-                val alive = entity.isAlive();
+                    val alive = entity.isAlive();
 
                 if (alive && far)
                     new EntityVisibilityChangeEvent<>(entity, false).call();

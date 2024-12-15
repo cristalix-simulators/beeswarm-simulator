@@ -22,9 +22,9 @@ public class BadgeWriter implements ByteBufWriter<BadgeData> {
     public void write(ByteBufWriteContext context, BadgeData source,
                       AdvancedByteBuf byteBuf) {
         var badge = badgeManager.getBadge(source);
-        byteBuf.writeString(badge.getImagePath())
-                .writeString(badge.getLocalizedName())
-                .writeString(badge.getBuff().getName());
+        byteBuf.writeString(badge.imagePath())
+                .writeString(badge.localizedName())
+                .writeString(badge.buff().getName());
     }
 
 }

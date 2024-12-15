@@ -1,30 +1,35 @@
 item:
   shopItem:
     sprinkler:
-      class: dev.matswuuu.beeswarm.item.shopitem.sprinkler.Sprinkler
+      class: "dev.matswuuu.beeswarm.item.shopitem.sprinkler.Sprinkler"
       list:
-        - name: basic-sprinkler
-          count: 1
-          radius: 4
-          rate: 5
-          badge: CADET
-        - name: silver-sprinkler
-          count: 2
-          radius: 6
-          rate: 4
-          badge: HOTSHOT
-        - name: golden-sprinkler
-          count: 3
-          radius: 8
-          rate: 4
-          badge: ACE
-        - name: diamond-sprinkler
-          count: 4
-          radius: 10
-          rate: 3
-          badge: MASTER
-        - name: emerald-sprinkler
-          count: 1
-          radius: 14
-          rate: 1
-          badge: GRANDMASTER
+        - name: "basic-sprinkler"
+          badge: "CADET"
+          buffs:
+            SPRINKLER_COUNT: 1
+            SPRINKLER_RADIUS: 4
+            SPRINKLER_RATE: 5
+        - name: "silver-sprinkler"
+          badge: "HOTSHOT"
+          buffs:
+            SPRINKLER_COUNT: 2
+            SPRINKLER_RADIUS: 6
+            SPRINKLER_RATE: 4
+        - name: "golden-sprinkler"
+          badge: "ACE"
+          buffs:
+            SPRINKLER_COUNT: 3
+            SPRINKLER_RADIUS: 8
+            SPRINKLER_RATE: 4
+        - name: "diamond-sprinkler"
+          badge: "MASTER"
+          buffs:
+            SPRINKLER_COUNT: 4
+            SPRINKLER_RADIUS: 10
+            SPRINKLER_RATE: 3
+        - name: "emerald-sprinkler"
+          badge: "GRANDMASTER"
+          buffs:
+            SPRINKLER_COUNT: 1
+            SPRINKLER_RADIUS: 14
+            SPRINKLER_RATE: 1

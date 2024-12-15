@@ -39,6 +39,9 @@ beeswarm:
       capacity: "Ёмкость §c%d%s"
       patches-collect: "Площадь добычи пыльцы §c%d%s"
       pollen-collect: "Пыльца за цветок §c%d%s"
+      sprinkler-count: "Количество §c%d%s"
+      sprinkler-radius: "Радиус §c%d%s"
+      sprinkler-rate: "Частота §c%d%s"
 
       duration: "Длительность §c%d%s"
       field-pollen: "Пыльца на поле §c%d%s"

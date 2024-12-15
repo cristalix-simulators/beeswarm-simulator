@@ -41,11 +41,11 @@ public class BadgeMenuManager {
             var ordinal = getNextOrdinal(type);
 
             args.addAll(List.of(
-                    badge.getLocalizedName(),
+                    badge.localizedName(),
                     (int) ((ordinal == -1 ?
-                            badge.getBuffValues().getLast() : badge.getBuffValues().get(ordinal)) * 100),
+                            badge.buffValues().getLast() : badge.buffValues().get(ordinal)) * 100),
                     badgeData.getCompleted(),
-                    ordinal == -1 ? -1 : badge.getRequirementValues().get(ordinal),
+                    ordinal == -1 ? -1 : badge.requirementValues().get(ordinal),
                     type.getRank()
             ));
         }

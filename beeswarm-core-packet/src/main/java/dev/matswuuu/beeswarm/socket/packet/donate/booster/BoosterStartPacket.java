@@ -1,11 +1,9 @@
 package dev.matswuuu.beeswarm.socket.packet.donate.booster;
 
 import dev.matswuuu.beeswarm.CorePackageBuilderEnabler;
-import dev.matswuuu.beeswarm.data.donate.booster.BoosterData;
-import dev.matswuuu.beeswarm.data.donate.booster.PollenBoosterData;
+import dev.matswuuu.beeswarm.data.donate.booster.StatBoosterData;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
-import lombok.experimental.SuperBuilder;
 
 @Setter
 @Getter
@@ -15,6 +13,6 @@ import lombok.experimental.SuperBuilder;
 public class BoosterStartPacket extends CorePackageBuilderEnabler {
 
     String key;
-    PollenBoosterData boosterData;
+    StatBoosterData boosterData;
 
 }

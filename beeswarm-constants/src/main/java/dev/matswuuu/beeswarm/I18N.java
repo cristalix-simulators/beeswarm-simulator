@@ -626,6 +626,7 @@ public class I18N {
     public final String BEESWARM_USER_STATS_MOBRESPAWNTIME = "beeswarm.user.stats.mobrespawntime";
     public final String BEESWARM_BADGES_PEPPER_LOCALIZEDNAME = "beeswarm.badges.pepper.localizedname";
     public final String BEESWARM_BADGES_COCONUT_LOCALIZEDNAME = "beeswarm.badges.coconut.localizedname";
+    public final String BEESWARM_BADGES_MOUNTAIN_LOCALIZEDNAME = "beeswarm.badges.mountain.localizedname";
     public final String BEESWARM_BADGES_PINETREE_LOCALIZEDNAME = "beeswarm.badges.pinetree.localizedname";
     public final String BEESWARM_BADGES_ROSE_LOCALIZEDNAME = "beeswarm.badges.rose.localizedname";
     public final String BEESWARM_BADGES_CACTUS_LOCALIZEDNAME = "beeswarm.badges.cactus.localizedname";
@@ -1369,8 +1370,16 @@ public class I18N {
     public final String BEESWARM_BIND_UNGRAB_CURSOR = "beeswarm.bind.ungrab-cursor";
     public final String SPRUKKIT_MOD_LOADING_SCREEN_RESOURCES = "sprukkit.mod.loading-screen.resources";
     public final String BEESWARM_QUEST_COMPLETED_QUEST = "beeswarm.quest.completed-quest";
+    public final String BEESWARM_INVOICE_BOOSTER_INSTANT_CONVERSION_LOCAL_BOOST = "beeswarm.invoice.booster.instant-conversion-local-boost";
+    public final String BEESWARM_INVOICE_BOOSTER_INSTANT_CONVERSION_GLOBAL_BOOST = "beeswarm.invoice.booster.instant-conversion-global-boost";
+    public final String BEESWARM_INVOICE_BOOSTER_LUCK_LOCAL_BOOST = "beeswarm.invoice.booster.luck-local-boost";
+    public final String BEESWARM_INVOICE_BOOSTER_LUCK_GLOBAL_BOOST = "beeswarm.invoice.booster.luck-global-boost";
+    public final String BEESWARM_USER_STATS_SPRINKLER_RATE = "beeswarm.user.stats.sprinkler-rate";
+    public final String BEESWARM_USER_STATS_SPRINKLER_RADIUS = "beeswarm.user.stats.sprinkler-radius";
+    public final String BEESWARM_USER_STATS_SPRINKLER_COUNT = "beeswarm.user.stats.sprinkler-count";
     public final String BEESWARM_BEE_ABILITY_FESTIVE_GIFT_GIFT2 = "beeswarm.bee.ability.festive-gift.gift2";
     public final String BEESWARM_BEE_ABILITY_FESTIVE_GIFT_GIFT = "beeswarm.bee.ability.festive-gift.gift";
     public final String BEESWARM_BEE_ABILITY_FESTIVE_GIFT_DESCRIPTION = "beeswarm.bee.ability.festive-gift.description";
     public final String BEESWARM_BEE_ABILITY_FESTIVE_GIFT_LOCALIZED_NAME = "beeswarm.bee.ability.festive-gift.localized-name";
+    public final String BEESWARM_GUIDE_NPC2_DIALOGUE_1_3 = "beeswarm.guide.npc2.dialogue.1.3";
 }

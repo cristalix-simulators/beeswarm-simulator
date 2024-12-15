@@ -15,6 +15,8 @@ import dev.matswuuu.beeswarm.structure.blender.BlenderItem;
 import dev.matswuuu.sprukkit.library.game.player.GamePlayer;
 import lombok.AccessLevel;
 import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import org.springframework.data.annotation.Id;
@@ -25,11 +27,9 @@ import java.util.*;
 
 @Document
 @FieldDefaults(level = AccessLevel.PRIVATE)
-@Data
-public class User implements GamePlayer {
-
-    @Id
-    final UUID id;
+@Setter
+@Getter
+public class User extends GamePlayer {
 
     Map<Equipment, AbstractShopItem> equipment = new EnumMap<>(Equipment.class);
     Map<String, AbstractItem> items = new HashMap<>();
@@ -59,8 +59,7 @@ public class User implements GamePlayer {
     boolean converting;
 
     public User(UUID id) {
-        this.id = id;
-
+        super(id);
         for (var value : Stats.VALUES)
             stats.put(value, value.getDefaultValue());
     }

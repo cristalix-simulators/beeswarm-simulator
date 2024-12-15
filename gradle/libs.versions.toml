@@ -3,7 +3,7 @@ lombok = "1.18.36"
 spring = "3.4.0"
 spring-dependency-management = "1.1.6"
 sprukkit = "0.0.4"
-wada = "3.4.15"
+wada = "3.5.3"
 cristalix-commons = "1.4.9"
 cristalix-bundler = "6.0.6"
 ssh = "2.11.2"
@@ -20,7 +20,7 @@ lombok = { group = "org.projectlombok", name = "lombok", version.ref = "lombok"}
 
 sprukkit = { group = "dev.matswuuu.sprukkit", name = "sprukkit", version = "0.0.6" }
 sprukkit-service = { group = "dev.matswuuu.sprukkit", name = "sprukkit-service", version.ref = "sprukkit" }
-sprukkit-mod = { group = "dev.matswuuu.sprukkit", name = "sprukkit-mod", version.ref = "sprukkit" }
+sprukkit-mod = { group = "dev.matswuuu.sprukkit", name = "sprukkit-mod", version = "0.0.6" }
 
 wada = { group = "ru.cristalix", name = "wada", version.ref = "wada" }
 cristalix-common = { group = "ru.cristalix.core", name = "common", version.ref = "cristalix-commons" }

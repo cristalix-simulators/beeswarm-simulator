@@ -1,45 +1,77 @@
 beeswarm:
   donate:
     boosters:
-      - class: "dev.matswuuu.beeswarm.data.donate.booster.PollenBoosterData"
+      - class: "dev.matswuuu.beeswarm.data.donate.booster.StatBoosterData"
         boosterName: "white-global-boost"
         buff: "WHITE_POLLEN"
         iconEmoji: "\uE3C7"
         secondsDuration: 3600
         boosterType: "GLOBAL"
         percent: 1
-      - class: "dev.matswuuu.beeswarm.data.donate.booster.PollenBoosterData"
+      - class: "dev.matswuuu.beeswarm.data.donate.booster.StatBoosterData"
         boosterName: "white-local-boost"
         buff: "WHITE_POLLEN"
         iconEmoji: "\uE3C7"
         secondsDuration: 3600
         boosterType: "LOCAL"
         percent: 1
-      - class: "dev.matswuuu.beeswarm.data.donate.booster.PollenBoosterData"
+
+      - class: "dev.matswuuu.beeswarm.data.donate.booster.StatBoosterData"
         boosterName: "red-global-boost"
         buff: "RED_POLLEN"
         iconEmoji: "\uE3C9"
         secondsDuration: 3600
         boosterType: "GLOBAL"
         percent: 1
-      - class: "dev.matswuuu.beeswarm.data.donate.booster.PollenBoosterData"
+      - class: "dev.matswuuu.beeswarm.data.donate.booster.StatBoosterData"
         boosterName: "red-local-boost"
         buff: "RED_POLLEN"
         iconEmoji: "\uE3C9"
         secondsDuration: 3600
         boosterType: "LOCAL"
         percent: 1
-      - class: "dev.matswuuu.beeswarm.data.donate.booster.PollenBoosterData"
+
+      - class: "dev.matswuuu.beeswarm.data.donate.booster.StatBoosterData"
         boosterName: "blue-global-boost"
         buff: "BLUE_POLLEN"
         iconEmoji: "\uE1B8"
         secondsDuration: 3600
         boosterType: "GLOBAL"
         percent: 1
-      - class: "dev.matswuuu.beeswarm.data.donate.booster.PollenBoosterData"
+      - class: "dev.matswuuu.beeswarm.data.donate.booster.StatBoosterData"
         boosterName: "blue-local-boost"
         buff: "BLUE_POLLEN"
         iconEmoji: "\uE1B8"
         secondsDuration: 3600
         boosterType: "LOCAL"
         percent: 1
+
+      - class: "dev.matswuuu.beeswarm.data.donate.booster.StatBoosterData"
+        boosterName: "luck-global-boost"
+        buff: "LOOT_LUCK"
+        iconEmoji: "\uE1A6"
+        secondsDuration: 3600
+        boosterType: "GLOBAL"
+        percent: 0.8
+      - class: "dev.matswuuu.beeswarm.data.donate.booster.StatBoosterData"
+        boosterName: "luck-local-boost"
+        buff: "LOOT_LUCK"
+        iconEmoji: "\uE1A6"
+        secondsDuration: 3600
+        boosterType: "LOCAL"
+        percent: 0.8
+
+      - class: "dev.matswuuu.beeswarm.data.donate.booster.StatBoosterData"
+        boosterName: "instant-conversion-global-boost"
+        buff: "INSTANT_CONVERSION"
+        iconEmoji: "\uE0CE"
+        secondsDuration: 3600
+        boosterType: "GLOBAL"
+        percent: 0.05
+      - class: "dev.matswuuu.beeswarm.data.donate.booster.StatBoosterData"
+        boosterName: "instant-conversion-local-boost"
+        buff: "INSTANT_CONVERSION"
+        iconEmoji: "\uE0CE"
+        secondsDuration: 3600
+        boosterType: "LOCAL"
+        percent: 0.05

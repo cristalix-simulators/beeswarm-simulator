@@ -32,7 +32,7 @@ public class StatsManager implements Manager {
     }
 
     private void stats(Collection<String> stats) {
-        if (screen == null) screen = Enginex.getJsonSerializer().fromJson(STATS_SCREEN_PATH);
+        if (screen == null) screen = (GuiScreen) Enginex.getJsonSerializer().fromJson(STATS_SCREEN_PATH);
 
         val texts = stats.stream().map(Text::new).toArray(AbstractElement<?>[]::new);
         screen.getElementById("texts-layout")

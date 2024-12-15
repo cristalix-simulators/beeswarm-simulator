@@ -9,6 +9,7 @@ import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.field.FlowerBlock;
 import dev.matswuuu.beeswarm.user.data.Equipment;
+import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.BlockUtil;
 import dev.matswuuu.beeswarm.message.MessageUtil;
@@ -74,8 +75,10 @@ public class SprinklerManager {
         new ConstructionCreatedEvent(construction).callEvent();
 
         constructions.add(construction);
+// todo: send updated sprinkler stats to client
 
-        if (constructions.size() > sprinkler.getCount()) {
+        var userStats = user.getStats();
+        if (constructions.size() > userStats.get(Stats.SPRINKLER_COUNT)) {
             new ConstructionRemovedEvent(constructions.removeFirst(),
                     ConstructionRemovedEvent.RemoveCause.CUSTOM).callEvent();
         }
@@ -85,7 +88,7 @@ public class SprinklerManager {
             (double) playerMid.getBlockX(),
             (double) playerMid.getBlockY(),
             (double) playerMid.getBlockZ(),
-            sprinkler.getRate()
+            userStats.get(Stats.SPRINKLER_RATE).intValue()
         );
     }
 

@@ -13,23 +13,9 @@ import org.springframework.util.Assert;
 import ru.cristalix.wada.module.booster.Booster;
 
 import java.lang.reflect.Constructor;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Map;
-import java.util.UUID;
+import java.util.*;
 
 public interface BoosterService<T extends BoosterData> {
-
-    default boolean isGeneric(Object boosterData) {
-        var interfaces = ResolvableType.forType(this.getClass()).getInterfaces();
-        var generic = Arrays.stream(interfaces)
-                .filter(v -> BoosterService.class.isAssignableFrom(v.toClass()))
-                .findFirst()
-                .orElseThrow()
-                .getGeneric(0)
-                .toClass();
-        return boosterData.getClass() == generic;
-    }
 
     Collection<UUID> getPlayers(BoosterData boosterData);
 
@@ -46,7 +32,7 @@ public interface BoosterService<T extends BoosterData> {
 
     @SuppressWarnings("unchecked")
     default void applyBooster(UUID playerId, Object boosterData) {
-        if (isGeneric(boosterData) && canApplyBooster(playerId, (BoosterData) boosterData)) {
+        if (canApplyBooster(playerId, (BoosterData) boosterData)) {
             var player = Bukkit.getPlayer(playerId);
             if (player != null && player.isOnline()) {
                 applyBooster(playerId, (T) boosterData);
@@ -64,7 +50,7 @@ public interface BoosterService<T extends BoosterData> {
 
     @SuppressWarnings("unchecked")
     default void removeBooster(UUID playerId, Object boosterData) {
-        if (isGeneric(boosterData) && canApplyBooster(playerId, (BoosterData) boosterData))
+        if (canApplyBooster(playerId, (BoosterData) boosterData))
             removeBooster(playerId, (T) boosterData);
     }
 

@@ -9,6 +9,7 @@ import lombok.experimental.FieldDefaults;
 import lombok.experimental.SuperBuilder;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.animation.Animation;
+import ru.cristalix.enginex.animation.AnimationClip;
 import ru.cristalix.enginex.animation.EasingFunc;
 import ru.cristalix.enginex.element.Container;
 
@@ -24,13 +25,14 @@ public class Gumdrop extends AbstractArmorStandEntity<Gumdrop> {
         super.create();
         setScale(scale);
 
-        val playerY = Enginex.getPlayer().getY();
+        val playerY = Enginex.getPlayer().getY() - 2;
         val distanceY = location.getY() - playerY;
 
         val element = new Container();
-        Animation.play(element, "fall", RandomUtils.nextDouble(0.7, 1.8), EasingFunc.EASE_IN_CUBIC, (__, progress) ->
-                setLocation(location.setY(playerY + distanceY * (1 - progress) - 2))
-        ).onStop(__ -> new EntityDieEvent<>(this).call());
+        Animation.play(element, "fall", RandomUtils.nextDouble(0.7, 1.8), EasingFunc.EASE_IN_CUBIC, (__, progress) -> {
+//            if (location.getY() == playerY) Animation.stop(element, "fall");
+            setLocation(location.setY(playerY + distanceY * (1 - progress)));
+        }).onStop(__ -> new EntityDieEvent<>(this).call());
     }
 
 }

@@ -15,10 +15,10 @@ shop:
         limit: -1
         amounts:
           - 1
-          - 1000
+          - 100
+          - 10000
           - 1000000
-          - 1000000000
-          - 1000000000000
+          - 100000000
     - name: "gumdrop-shop"
       class: "dev.matswuuu.beeswarm.shop.small.vending.VendingShop"
       itemData:
@@ -55,7 +55,7 @@ shop:
       itemData:
         itemName: "royal-jelly"
         limit: -1
-        honeyPrice: 1000000
+        honeyPrice: 100000
         amounts:
           - 1
           - 100
@@ -76,7 +76,7 @@ shop:
         itemName: "stinger"
         limit: -1
         itemPrice:
-          ticket: 10
+          ticket: 1 # 10
         amounts:
           - 1
           - 10

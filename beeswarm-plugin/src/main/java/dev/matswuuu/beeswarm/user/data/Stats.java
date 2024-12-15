@@ -21,7 +21,7 @@ public enum Stats {
 
     CRITICAL_CHANCE("beeswarm.user.stats.criticalchance", 0),
     CRITICAL_POWER("beeswarm.user.stats.criticalpower", 0),
-    SUPER_CRITICAL_CHANCE("beeswarm.user.stats.supercriticalchance", 0),
+    SUPER_CRITICAL_CHANCE("beeswarm.user.stats.supercriticalchance", 0.01F),
     SUPER_CRITICAL_POWER("beeswarm.user.stats.criticalpower", 0),
 
     CONVERT_RATE("beeswarm.user.stats.convertrate", 1),
@@ -62,7 +62,11 @@ public enum Stats {
     CAPACITY(0, false),
 
     PATCHES_COLLECT(0, false),
-    POLLEN_COLLECT(0, false);
+    POLLEN_COLLECT(0, false),
+
+    SPRINKLER_COUNT(0, false),
+    SPRINKLER_RADIUS(0, false),
+    SPRINKLER_RATE(0, false);
 
     public static final Stats[] VALUES = values();
 

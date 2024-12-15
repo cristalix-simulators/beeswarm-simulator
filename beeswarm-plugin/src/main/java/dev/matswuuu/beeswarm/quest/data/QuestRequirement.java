@@ -23,7 +23,7 @@ public enum QuestRequirement {
     COLLECT_GOO(Type.FIELD),
 
     DISCOVER_BEE_TYPE(Type.OTHER),
-    COLLECT_ABILITY(Type.OTHER),
+    COLLECT_ABILITY(Type.ABILITY),
     MAKE_HONEY(Type.OTHER),
     ADD_BATTLEPOINT(Type.OTHER),
     COMPLETE_QUEST(Type.OTHER),
@@ -49,7 +49,7 @@ public enum QuestRequirement {
         if (object.equals(EMPTY_KEY)) return object;
 
         return switch (type) {
-            case FIELD, ITEM -> type.getTemplate().formatted(object);
+            case FIELD, ITEM, ABILITY -> type.getTemplate().formatted(object);
             case MOB -> {
                 object = object.contains("%") ?
                         object.substring(0, object.length() - 2) : object;
@@ -73,6 +73,7 @@ public enum QuestRequirement {
         FIELD("beeswarm.field.%s.localizedname"),
         ITEM(I18NPattern.ITEM_LOCALIZED_NAME_PATTERN),
         MOB("beeswarm.mob.enemy.%s.localizedname"),
+        ABILITY(I18NPattern.BEE_ABILITY_LOCALIZED_NAME_PATTERN),
         OTHER(null);
 
         String template;
