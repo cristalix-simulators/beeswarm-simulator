@@ -20,7 +20,7 @@ lombok = { group = "org.projectlombok", name = "lombok", version.ref = "lombok"}
 
 sprukkit = { group = "dev.matswuuu.sprukkit", name = "sprukkit", version = "0.0.6" }
 sprukkit-service = { group = "dev.matswuuu.sprukkit", name = "sprukkit-service", version.ref = "sprukkit" }
-sprukkit-mod = { group = "dev.matswuuu.sprukkit", name = "sprukkit-mod", version = "0.0.6" }
+sprukkit-mod = { group = "dev.matswuuu.sprukkit", name = "sprukkit-mod", version = "0.0.4" }
 
 wada = { group = "ru.cristalix", name = "wada", version.ref = "wada" }
 cristalix-common = { group = "ru.cristalix.core", name = "common", version.ref = "cristalix-commons" }

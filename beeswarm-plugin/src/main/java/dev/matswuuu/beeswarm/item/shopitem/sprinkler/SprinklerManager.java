@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.item.shopitem.sprinkler;
 
+import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.data.world.construction.sprinkler.SprinklerConstruction;
 import dev.matswuuu.beeswarm.event.construction.ConstructionCreatedEvent;
@@ -42,7 +43,7 @@ public class SprinklerManager {
         var sprinkler = (Sprinkler) user.getEquipment().get(Equipment.SPRINKLER);
 
         if (sprinkler == null) {
-            MessageUtil.sendMessage(user, "beeswarm.sprinkler.nosprinkler");
+            MessageUtil.sendMessage(user, I18N.BEESWARM_FIELD_SPRINKLER_NO_SPRINKLER);
             return;
         }
 
@@ -50,20 +51,22 @@ public class SprinklerManager {
         var playerMid = player.getLocation();
 
         var field = fieldService.getField(user);
-        if (field != null && field.getFieldColor() == Field.FieldColor.INFINITIVE) {
-            MessageUtil.sendMessage(user, "beeswarm.field.notification1");
+        var flowerBlock = fieldService.getFlowerBlock(playerMid);
+
+        if (field == null || flowerBlock == null) {
+            MessageUtil.sendMessage(user, I18N.BEESWARM_FIELD_NOTIFICATION_MUST_BE_ON_THE_FIELD);
             return;
         }
 
-        var flowerBlock = fieldService.getFlowerBlock(playerMid);
-        if (field == null || flowerBlock == null) {
-            MessageUtil.sendMessage(user, "beeswarm.field.notification");
+        if (field.getFieldColor() == Field.FieldColor.INFINITIVE) {
+            MessageUtil.sendMessage(user, I18N.BEESWARM_FIELD_NOTIFICATION_CAN_NOT_USE_HERE);
             return;
         }
+
 
         var constructions = sprinkler.getConstructions();
         if (checkDistance(sprinkler, playerMid)) {
-            MessageUtil.sendMessage(user, "beeswarm.sprinkler.tooclose");
+            MessageUtil.sendMessage(user, I18N.BEESWARM_FIELD_SPRINKLER_TOO_CLOSE);
             return;
         }
 

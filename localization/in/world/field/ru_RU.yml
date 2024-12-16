@@ -1,7 +1,13 @@
 beeswarm:
   field:
-    notification: "§cВы должны находиться на поле!"
-    notification1: "§cВы не можете применить это здесь!"
+    notification:
+      must-be-on-field: "§cВы должны находиться на поле!"
+      can-not-use-here: "§cВы не можете применить это здесь!"
+
+    sprinkler:
+      no-sprinkler: "§cУ Вас нет разбрызгивателя"
+      too-close: "§cРазбрызгиватели слишком близко!"
+
     backpackisfull: "§cРюкзак полный!"
     found-item: " §aДобывая пыльцу на поле, Вы нашли:"
 

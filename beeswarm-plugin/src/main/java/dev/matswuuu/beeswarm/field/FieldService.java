@@ -4,6 +4,7 @@ import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.message.MessageUtil;
 import dev.matswuuu.beeswarm.utils.RandomUtil;
 import dev.matswuuu.beeswarm.utils.probability.ProbabilityMap;
+import dev.matswuuu.sprukkit.library.game.player.GamePlayer;
 import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
 import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
 import dev.matswuuu.sprukkit.library.util.boundingbox.CylinderBB;
@@ -29,10 +30,15 @@ import java.util.*;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class FieldService {
 
+    private static final String KEY = "%s-%s";
+
+    Map<String, FlowerBlock> flowerBlockMap = new HashMap<>();
     GameWorldService gameWorldService;
     Map<String, Field> fields;
 
-    Map<UUID, Map<Long, FlowerBlock>> flowerBlockMap = new HashMap<>();
+    private String getKey(Location location) {
+        return KEY.formatted(location.getWorld().getUID(), location.toBlockKey());
+    }
 
     @PostConstruct
     public void init() {
@@ -57,10 +63,19 @@ public class FieldService {
                         .build();
 
             CylinderBB bb = gameWorldService.getUniqueBoundingBox(field.getName());
-            var area = bb.getLocations().stream()
-                    .map(l -> new FlowerBlock(l, field.getColors().get(),
-                            colorMap.get(), field.getFieldColor()))
-                    .toList();
+
+            var area = new ArrayList<FlowerBlock>();
+            for (var location : bb.getLocations()) {
+                var flowerBlock = new FlowerBlock(
+                        location,
+                        field.getColors().get(),
+                        colorMap.get(),
+                        field.getFieldColor()
+                );
+
+                flowerBlockMap.put(getKey(location), flowerBlock);
+                area.add(flowerBlock);
+            }
 
             bb.addHeight(5);
             field.setWorld(gameWorldService.getGameWorld(bb.getWorld()).getName());
@@ -73,52 +88,32 @@ public class FieldService {
         return fields.get(fieldName);
     }
 
-    public FlowerBlock getFlowerBlock(Block block) {
-        var blockKey = block.getBlockKey();
-        var worldId = block.getWorld().getUID();
-        var m = flowerBlockMap.computeIfAbsent(worldId, _ -> new HashMap<>());
-        var flowerBlock = m.get(blockKey);
-
-        if (flowerBlock == null) {
-            for (var f : fields.values())
-                for (var fb : f.getArea())
-                    if (fb.getBlock().equals(block)) {
-                        m.put(blockKey, fb);
-                        return fb;
-                    }
-        }
-
-        return flowerBlock;
-    }
-
     public FlowerBlock getFlowerBlock(Location location) {
-        return getFlowerBlock(location.getBlock());
+        return flowerBlockMap.get(getKey(location));
     }
 
-    public Field getField(Block block) {
-        for (var f : fields.values())
-            if (f.getBoundingBox().contains(block)) return f;
-
-        return null;
+    public Field getField(FlowerBlock flowerBlock) {
+        if (flowerBlock == null) return null;
+        return fields.values().stream()
+                .filter(field -> field.getArea().contains(flowerBlock))
+                .findFirst()
+                .orElse(null);
     }
 
     public Field getField(Location location) {
         return getField(location.getBlock());
     }
 
-    public Field getField(FlowerBlock fb) {
-        for (var f : fields.values())
-            if (f.getArea().contains(fb)) return f;
-
-        return null;
+    public Field getField(Block block) {
+        return getField(block.getLocation());
     }
 
     public Field getField(Player player) {
-        return getField(player.getLocation().getBlock());
+        return getField(player.getLocation());
     }
 
-    public Field getField(User user) {
-        return getField(user.getPlayer());
+    public Field getField(GamePlayer gamePlayer) {
+        return getField(gamePlayer.getPlayer());
     }
 
     public Field getRandomField(Field.FieldColor fieldColor, long beesRequired, Field... except) {

@@ -26,6 +26,10 @@ project.ext {
     set("fileName", "${rootProject.name}-mod-bundle-${version}.jar")
 }
 
+repositories {
+    mavenLocal()
+}
+
 dependencies {
     implementation(project(":beeswarm-constants"))
     implementation(libs.sprukkit.mod)
