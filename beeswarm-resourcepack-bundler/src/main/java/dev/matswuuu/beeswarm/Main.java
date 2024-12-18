@@ -120,6 +120,7 @@ public class Main {
         var files = FileUtils.listFiles(in, new String[]{"png"}, true);
         files.addAll(FileUtils.listFiles(new File("resources/textures/effect"), new String[]{"png"}, true));
         files.addAll(FileUtils.listFiles(new File("resources/textures/blocks"), new String[]{"png"}, true));
+        files.addAll(FileUtils.listFiles(new File("resources/model/item/sprinkler"), new String[]{"json"}, true));
         for (var file : files) {
             var name = file.getName().replace(".png", "").toLowerCase();
             if (name.contains("layer") || name.contains("hive_slot") || name.contains("lawnmower")) continue;

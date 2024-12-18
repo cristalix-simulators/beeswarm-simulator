@@ -1,11 +1,11 @@
-package dev.matswuuu.beeswarm.mod.service.particle.sprinkler;
+package dev.matswuuu.beeswarm.mod.service.entity.item;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.mod.data.particle.SprinklerParticleData;
-import dev.matswuuu.beeswarm.mod.event.settings.option.SettingsOptionValueChangedEvent;
-import dev.matswuuu.beeswarm.mod.element.hud.bind.OverlayBindElement;
-import dev.matswuuu.beeswarm.mod.input.bind.overlay.hotbar.HotBarBind;
 import dev.matswuuu.beeswarm.mod.element.hud.bind.HotBarBindElement;
+import dev.matswuuu.beeswarm.mod.element.hud.bind.OverlayBindElement;
+import dev.matswuuu.beeswarm.mod.event.settings.option.SettingsOptionValueChangedEvent;
+import dev.matswuuu.beeswarm.mod.input.bind.overlay.hotbar.HotBarBind;
 import dev.matswuuu.beeswarm.mod.service.world.WorldService;
 import dev.matswuuu.beeswarm.mod.utils.CommandUtils;
 import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
@@ -18,22 +18,19 @@ import gg.cristalix.particle.system.parser.ParticleParser;
 import gg.cristalix.particle.system.values.number.DoubleValue;
 import gg.cristalix.particle.system.values.number.IntValue;
 import gg.cristalix.particle.system.zone.PointParticleZone;
-import lombok.AccessLevel;
 import lombok.Getter;
-import lombok.RequiredArgsConstructor;
-import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.val;
 import org.lwjgl.input.Keyboard;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.renderer.contexts.WorldContext;
 
-import java.util.*;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.concurrent.TimeUnit;
 
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor
 public class SprinklerService implements Manager, HotBarBind {
+
 
     @Getter
     OverlayBindElement element =
@@ -126,5 +123,4 @@ public class SprinklerService implements Manager, HotBarBind {
     public void onPress() {
         CommandUtils.sendCommand("placesprinkler");
     }
-
 }

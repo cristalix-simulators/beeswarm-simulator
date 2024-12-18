@@ -6,8 +6,8 @@ field:
       beesRequired: 0
       value: 0
       itemDrop:
-        treat: 50
-        sunflower-seed: 50
+        treat: 20
+        sunflower-seed: 80
       colors:
         WHITE: 68
         RED: 17

@@ -14,7 +14,7 @@ amulet:
         max: 0.05
       WHITE_POLLEN:
         min: 0.01
-        max: 0.05
+        max: 0.02
   - name: silver-ant-amulet
     type: ANT
     guaranteedBuffs:
@@ -38,8 +38,8 @@ amulet:
         min: 0.05
         max: 0.09
       MOVE_SPEED:
-        min: 1
-        max: 1
+        min: 0.01
+        max: 0.04
   - name: gold-ant-amulet
     type: ANT
     guaranteedBuffs:
@@ -63,8 +63,8 @@ amulet:
         min: 0.14
         max: 0.21
       MOVE_SPEED:
-        min: 1
-        max: 2
+        min: 0.02
+        max: 0.05
   - name: diamond-ant-amulet
     type: ANT
     guaranteedBuffs:
@@ -88,8 +88,8 @@ amulet:
         min: 0.27
         max: 0.5
       MOVE_SPEED:
-        min: 2
-        max: 3
+        min: 0.03
+        max: 0.7
       BEE_ATTACK:
         min: 0.15
         max: 0.25
@@ -116,8 +116,8 @@ amulet:
         min: 0.35
         max: 0.5
       MOVE_SPEED:
-        min: 2
-        max: 3
+        min: 0.05
+        max: 0.1
       BEE_ATTACK:
         min: 0.2
         max: 0.35

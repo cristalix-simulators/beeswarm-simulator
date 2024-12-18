@@ -45,7 +45,7 @@ public enum Stats {
     GOO("beeswarm.user.stats.goo", 1),
     GOO_CONVERSION("beeswarm.user.stats.gooconversion", 0),
 
-    MOVE_SPEED("beeswarm.user.stats.movespeed", 0),
+    MOVE_SPEED("beeswarm.user.stats.movespeed", 0.15F),
     JUMP_POWER("beeswarm.user.stats.jumppower", 0),
     DEFENSE("beeswarm.user.stats.defense", 0),
 

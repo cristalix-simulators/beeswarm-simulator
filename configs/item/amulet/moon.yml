@@ -1,6 +1,6 @@
 amulet:
-  - name: moon-amulet
-    type: MOON
+  - name: "moon-amulet"
+    type: "MOON"
     guaranteedBuffs:
       CONVERT_RATE:
         min: 0.1

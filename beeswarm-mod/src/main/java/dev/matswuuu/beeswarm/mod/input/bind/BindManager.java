@@ -73,8 +73,10 @@ public class BindManager implements Manager {
         for (val bind : binds) {
             val key = bind.getKey();
             this.binds.put(key, bind);
-            if (settingsManager.getBindingByName(bind.getDescription()) == null)
-                settingsManager.registerBinding(bind.getKeyBinding());
+            Enginex.getMinecraft().execute(() -> {
+                if (settingsManager.getBindingByName(bind.getDescription()) == null)
+                    settingsManager.registerBinding(bind.getKeyBinding());
+            });
         }
     }
 

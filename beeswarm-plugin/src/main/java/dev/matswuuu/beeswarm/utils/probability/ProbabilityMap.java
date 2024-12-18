@@ -19,23 +19,32 @@ public class ProbabilityMap<T> {
 
     private ProbabilityMap(Iterable<Map.Entry<Double, T>> entries) {
         for (var e : entries) {
-            objects.put(sum, e.getValue());
-            sum += e.getKey();
+            var probability = e.getKey();
+            if (probability > 0) {
+                objects.put(sum, e.getValue());
+                sum += probability;
+            }
         }
     }
 
     @SuppressWarnings("unchecked")
     public ProbabilityMap(Collection<? extends Probable> entries) {
         for (var e : entries) {
-            objects.put(sum, (T) e);
-            sum += e.getProbability();
+            var probability = e.getProbability();
+            if (probability > 0) {
+                sum += e.getProbability();
+                objects.put(sum, (T) e);
+            }
         }
     }
 
     public ProbabilityMap(Map<T, Double> map) {
         for (var e : map.entrySet()) {
-            objects.put(sum, e.getKey());
-            sum += e.getValue();
+            var probability = e.getValue();
+            if (probability > 0) {
+                objects.put(sum, e.getKey());
+                sum += probability;
+            }
         }
     }
 

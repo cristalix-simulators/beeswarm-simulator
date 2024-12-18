@@ -103,11 +103,11 @@ badge:
         - 720
       buff: MOVE_SPEED
       buffValues:
-        - 0.1
+        - 0.03
+        - 0.08
+        - 0.13
         - 0.2
         - 0.3
-        - 0.4
-        - 0.5
     - name: sunflower
       localizedName: beeswarm.badges.sunflower.localizedname
       imagePath: "sunflower_field"

@@ -21,10 +21,8 @@ public class ListSettingsOption extends SettingsOption<DropDownList> {
         });
 
         val elements = optionElement.getDropDownElements();
-        for (int i = 0; i < elements.size(); i++) {
-            val stringValue = stringValues[i];
-            elements.get(i).setId("value-" + stringValue);
-        }
+        for (int i = 0; i < elements.size(); i++)
+            elements.get(i).setId("value-" + stringValues[i]);
     }
 
     @Override

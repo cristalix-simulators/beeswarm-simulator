@@ -40,7 +40,7 @@ public class SprinklerExecutorTask implements Runnable {
                 var loc2 = mid.getRelative(-radius, 0, -radius).getLocation();
 
                 for (var l : Utils.getVolume(loc1, loc2)) {
-                    var fb = fieldService.getFlowerBlock(l.getBlock());
+                    var fb = fieldService.getFlowerBlock(l);
                     if (fb != null) fb.increase();
                 }
             }

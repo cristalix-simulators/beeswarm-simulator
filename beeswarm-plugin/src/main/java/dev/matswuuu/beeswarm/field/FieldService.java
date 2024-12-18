@@ -6,65 +6,49 @@ import dev.matswuuu.beeswarm.utils.RandomUtil;
 import dev.matswuuu.beeswarm.utils.probability.ProbabilityMap;
 import dev.matswuuu.sprukkit.library.game.player.GamePlayer;
 import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
-import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
 import dev.matswuuu.sprukkit.library.util.boundingbox.CylinderBB;
-import it.unimi.dsi.fastutil.longs.LongSet;
+import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
+import it.unimi.dsi.fastutil.longs.Long2ObjectMaps;
+import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
+import it.unimi.dsi.fastutil.longs.LongSets;
 import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import org.apache.logging.log4j.core.Logger;
-import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import ru.cristalix.wada.Wada;
 
 import java.util.*;
 
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RequiredArgsConstructor
 public class FieldService {
 
-    private static final String KEY = "%s-%s";
-
-    Map<String, FlowerBlock> flowerBlockMap = new HashMap<>();
+    Long2ObjectMap<FlowerBlock> flowerBlockMap = new Long2ObjectOpenHashMap<>();
     GameWorldService gameWorldService;
     Map<String, Field> fields;
 
-    private String getKey(Location location) {
-        return KEY.formatted(location.getWorld().getUID(), location.toBlockKey());
+    private long getKey(Location location) {
+        var hash = location.getWorld().getUID().hashCode();
+        return hash + location.toBlockKey();
     }
 
     @PostConstruct
     public void init() {
         for (var field : Set.copyOf(fields.values())) {
-            var value = field.getValue();
-            ProbabilityMap<Integer> colorMap;
-            if (value == 0)
-                colorMap = new ProbabilityMap.Builder<Integer>()
-                        .put(1, 1)
-                        .put(99, 0)
-                        .build();
-            else if (value == 1)
-                colorMap = new ProbabilityMap.Builder<Integer>()
-                        .put(75, 1)
-                        .put(25, 0)
-                        .build();
-            else
-                colorMap = new ProbabilityMap.Builder<Integer>()
-                        .put(60, value)
-                        .put(25, value - 1)
-                        .put(15, value - 2)
-                        .build();
+            var map = new HashMap<Integer, Double>();
+            for (int i = 0; i < field.getValue() + 1; i++) {
+                map.put(i, i + 1.45);
+            }
+            var colorMap = new ProbabilityMap<>(map);
 
             CylinderBB bb = gameWorldService.getUniqueBoundingBox(field.getName());
-
             var area = new ArrayList<FlowerBlock>();
+
             for (var location : bb.getLocations()) {
                 var flowerBlock = new FlowerBlock(
                         location,
@@ -92,6 +76,10 @@ public class FieldService {
         return flowerBlockMap.get(getKey(location));
     }
 
+    public FlowerBlock getFlowerBlock(Block block) {
+        return getFlowerBlock(block.getLocation());
+    }
+
     public Field getField(FlowerBlock flowerBlock) {
         if (flowerBlock == null) return null;
         return fields.values().stream()
@@ -101,7 +89,7 @@ public class FieldService {
     }
 
     public Field getField(Location location) {
-        return getField(location.getBlock());
+        return getField(getFlowerBlock(location));
     }
 
     public Field getField(Block block) {
@@ -118,14 +106,18 @@ public class FieldService {
 
     public Field getRandomField(Field.FieldColor fieldColor, long beesRequired, Field... except) {
         var exceptList = List.of(except);
-        var fieldList = fields.values().stream()
-                .filter(f -> (fieldColor == Field.FieldColor.ANY || f.getFieldColor() == fieldColor) &&
-                                f.getFieldColor() != Field.FieldColor.INFINITIVE &&
-                                f.getBeesRequired() <= beesRequired &&
-                        !exceptList.contains(f))
-                .toList();
 
-        return RandomUtil.getRandomElement(fieldList);
+        var list = new ArrayList<Field>();
+        for (var field : fields.values()) {
+            if (exceptList.contains(field)) continue;
+            if (field.getFieldColor() == Field.FieldColor.INFINITIVE) continue;
+            if (field.getBeesRequired() > beesRequired) continue;
+            if ((fieldColor != Field.FieldColor.ANY && field.getFieldColor() != fieldColor)) continue;
+
+            list.add(field);
+        }
+
+        return RandomUtil.getRandomElement(list);
     }
 
     public Field verifyOnField(User user) {

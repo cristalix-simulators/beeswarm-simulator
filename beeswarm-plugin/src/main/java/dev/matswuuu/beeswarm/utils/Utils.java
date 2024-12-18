@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.utils;
 
 import lombok.experimental.UtilityClass;
+import net.minecraft.server.v1_12_R1.NBTBase;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.SkullType;
@@ -73,15 +74,21 @@ public class Utils {
         return blocks;
     }
 
-    public ItemStack getTexturedItemStack(String key) {
+    public ItemStack getTexturedItemStack(String key, Map<String, NBTBase> nbt) {
         var itemStack = new ItemStack(Material.CLAY_BALL);
         var nmsItem = CraftItemStack.asNMSCopy(itemStack);
 
         var tag = nmsItem.getOrCreateTag();
         tag.setString("beeswarm", key.toLowerCase());
+        for (var e : nbt.entrySet())
+            tag.set(e.getKey(), e.getValue());
         nmsItem.setTag(tag);
 
         return CraftItemStack.asBukkitCopy(nmsItem);
+    }
+
+    public ItemStack getTexturedItemStack(String key) {
+        return getTexturedItemStack(key, Map.of());
     }
 
     @SuppressWarnings("deprecation")

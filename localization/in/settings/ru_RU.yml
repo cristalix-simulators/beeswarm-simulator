@@ -1,6 +1,6 @@
 beeswarm:
   mod-settings:
-    label: "Настройки "
+    label: "Настройки"
     category:
       particles: "Частицы"
       animations: "Анимации"
@@ -31,3 +31,9 @@ beeswarm:
         description: "Внутриигровые советы"
       enable-cursor-message:
         description: "Уведомления о пыльце и мёде"
+      sprinkler:
+        description: "Разбрызгиватели"
+        options:
+          no: "Ничьи"
+          self: "Свои"
+          everyone: "Всех"

@@ -13,6 +13,11 @@
     "hide-players": true,
     "hide-amulets": false,
     "hide-bees": false,
-    "enable-cursor-message": true
+    "enable-cursor-message": true,
+    "sprinkler": {
+      "beeswarm.mod-settings.options.sprinkler.options.no": "NO",
+      "beeswarm.mod-settings.options.sprinkler.options.self": "SELF",
+      "beeswarm.mod-settings.options.sprinkler.options.everyone": "EVERYONE"
+    }
   }
 ]

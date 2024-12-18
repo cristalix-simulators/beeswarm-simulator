@@ -53,18 +53,20 @@ public class UserStatsUpdater implements Runnable, Listener {
         var player = user.getPlayer();
         if (player == null) return;
 
-        user.setSecondsPlayed(user.getSecondsPlayed() + 1);
-        var ticksPlayed = player.getStatistic(Statistic.PLAY_ONE_TICK);
-        if (ticksPlayed / 20 / 60 / 60 >= 1) {
+        var seconds = player.getStatistic(Statistic.PLAY_ONE_TICK) / 20D;
+        if (seconds >= 1) {
             player.setStatistic(Statistic.PLAY_ONE_TICK, 0);
-            new UserCompleteTaskEvent(user, QuestRequirement.PLAYTIME, 1L).callEvent();
+            var hours = 1 / 60 / 60;
+            new UserCompleteTaskEvent(user, QuestRequirement.PLAYTIME, hours).callEvent();
         }
     }
 
     @Override
     public void run() {
         for (var user : gamePlayerService.getOnlineGamePlayers(User.class)) {
-            addPotion(user, Stats.MOVE_SPEED, PotionEffectType.SPEED);
+            var userStats = user.getStats();
+
+            user.getPlayer().setWalkSpeed(Math.min(1, userStats.get(Stats.MOVE_SPEED)));
             addPotion(user, Stats.JUMP_POWER, PotionEffectType.JUMP);
 
             updatePlayTime(user);
@@ -72,7 +74,6 @@ public class UserStatsUpdater implements Runnable, Listener {
             var uuid = user.getId();
             var pollen = user.getPollen();
             var honey = user.getHoney();
-            var userStats = user.getStats();
             var capacity = userStats.get(Stats.CAPACITY) * userStats.get(Stats.CAPACITY_MULTIPLIER);
 
             var data = new LastData(pollen, honey, capacity);

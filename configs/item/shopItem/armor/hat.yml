@@ -25,6 +25,8 @@ item:
           - name: honey-mask
             part: HAT
             buffs:
+              WHITE_POLLEN: 0.75
+              INSTANT_CONVERSION: 0.05
               POLLEN: 0.25
               BEE_POLLEN: 0.25
               CAPACITY_MULTIPLIER: 0.25

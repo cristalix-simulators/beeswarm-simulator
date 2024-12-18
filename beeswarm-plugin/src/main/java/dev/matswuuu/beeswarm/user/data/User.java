@@ -46,8 +46,8 @@ public class User extends GamePlayer {
 
     double pollen;
     double honey;
+    // todo: move later to leaderboard data
     int battlePoints;
-    long secondsPlayed;
     BlenderItem blenderItem;
     GuideState guideState = new GuideState();
 

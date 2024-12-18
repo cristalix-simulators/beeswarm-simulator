@@ -3,7 +3,6 @@ package dev.matswuuu.beeswarm.service.service.donate.booster;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.gson.JsonObject;
 import dev.matswuuu.beeswarm.data.donate.booster.BoosterData;
-import dev.matswuuu.beeswarm.service.configuration.donate.booster.BoosterConfiguration;
 import dev.matswuuu.sprukkit.commons.PropertiesReader;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -23,8 +22,6 @@ public class BoosterDispatcher {
 
     Map<String, JsonObject> boosters = new HashMap<>();
     Map<String, Class<?>> classMap = new HashMap<>();
-
-    BoosterConfiguration boosterConfiguration;
     ObjectMapper objectMapper;
 
     @SneakyThrows

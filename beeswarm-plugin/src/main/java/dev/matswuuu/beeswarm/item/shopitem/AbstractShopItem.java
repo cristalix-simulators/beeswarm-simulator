@@ -11,10 +11,13 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.SuperBuilder;
+import net.minecraft.server.v1_12_R1.NBTBase;
+import net.minecraft.server.v1_12_R1.NBTTagByte;
 import net.minecraft.server.v1_12_R1.NBTTagCompound;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
+import ru.cristalix.core.nbt.NbtBase;
 
 import java.util.Map;
 
@@ -34,9 +37,6 @@ public abstract class AbstractShopItem extends AbstractItem implements Equipable
         this.buffs = builder.buffs == null ? Map.of() : builder.buffs;
         this.characteristics = ItemUtil.getCharacteristics(buffs, true);
 
-        var nbt = new NBTTagCompound();
-        nbt.setString("beeswarm", name);
-
         var material = switch (part) {
             case HAT -> Material.CHAINMAIL_HELMET;
             case BAG -> Material.CHAINMAIL_CHESTPLATE;
@@ -45,7 +45,9 @@ public abstract class AbstractShopItem extends AbstractItem implements Equipable
             case TOOL -> Material.WOOD_SPADE;
             case SPRINKLER -> Material.STONE;
         };
-        this.texture = Utils.getTexturedItemStack(name);
+
+        var nbt = Map.of("Unbreakable", NBTTagByte.createTag((byte) 1));
+        this.texture = Utils.getTexturedItemStack(name, nbt);
         texture.setType(material);
         texture.addItemFlags(ItemFlag.values());
     }

@@ -45,7 +45,7 @@ public class ToolManager {
         var collectedPollen = 0D;
         var collectedHoney = 0D;
         for (var l : blocks) {
-            var fb = fieldService.getFlowerBlock(l.getBlock());
+            var fb = fieldService.getFlowerBlock(l);
             if (fb == null || !FlowerBlock.FLOWERS.contains(fb.getBlock().getType())) continue;
 
             var multiplier = color == fb.getColor() ? 2 : 1;
