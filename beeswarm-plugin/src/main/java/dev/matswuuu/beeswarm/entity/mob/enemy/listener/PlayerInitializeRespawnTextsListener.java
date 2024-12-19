@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.entity.mob.enemy.listener;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
-import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerInitializeEvent;
 import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
@@ -30,7 +29,7 @@ public class PlayerInitializeRespawnTextsListener {
     @GenericEventHandler(priority = EventPriority.MONITOR)
     public void onGamePlayerInitialize(GamePlayerInitializeEvent<User> event) {
         var user = event.getGamePlayer();
-        var respawnTime = user.getStats().get(Stats.MOB_RESPAWN_TIME);
+        var respawnTime = user.getStatMap().get(Stats.MOB_RESPAWN_TIME);
 
         var args = new ArrayList<>();
         for (var mob : user.getMobs()) {

@@ -4,20 +4,16 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import dev.matswuuu.beeswarm.item.AbstractItem;
 import dev.matswuuu.beeswarm.item.Equipable;
 import dev.matswuuu.beeswarm.user.data.Equipment;
-import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.utils.ItemUtil;
 import dev.matswuuu.beeswarm.utils.Utils;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.SuperBuilder;
-import net.minecraft.server.v1_12_R1.NBTBase;
 import net.minecraft.server.v1_12_R1.NBTTagByte;
-import net.minecraft.server.v1_12_R1.NBTTagCompound;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
-import ru.cristalix.core.nbt.NbtBase;
 
 import java.util.Map;
 
@@ -28,7 +24,7 @@ public abstract class AbstractShopItem extends AbstractItem implements Equipable
 
     @JsonIgnore
     ItemStack texture;
-    Map<Stats, Float> buffs;
+    Map<String, Float> buffs;
     Equipment part;
 
     protected AbstractShopItem(AbstractShopItemBuilder<?, ?> builder) {

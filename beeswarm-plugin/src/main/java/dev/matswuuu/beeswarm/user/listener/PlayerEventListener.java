@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.user.listener;
 
-import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.utils.UserUtil;
 import dev.matswuuu.beeswarm.world.BeeSwarmWorldService;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
@@ -172,7 +171,7 @@ public class PlayerEventListener {
         if (!(event.getEntity() instanceof Player player)) return;
 
         var damage = event.getDamage();
-        damage -= damage * UserUtil.getUser(player).getStats().get(Stats.DEFENSE);
+        damage -= damage * UserUtil.getUser(player).getStatMap().get(Stats.DEFENSE);
         if (player.getHealth() - damage <= 2) {
             event.setCancelled(true);
             UserUtil.getUser(player).setPollen(0);

@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.invoice.subscription;
 
 import dev.matswuuu.beeswarm.item.PassiveAbility;
-import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.utils.Utils;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -25,7 +24,7 @@ public class Subscription implements PassiveAbility {
     }
 
     @Override
-    public Map<Stats, Float> getBuffs() {
+    public Map<String, Float> getBuffs() {
         return Map.of();
     }
 

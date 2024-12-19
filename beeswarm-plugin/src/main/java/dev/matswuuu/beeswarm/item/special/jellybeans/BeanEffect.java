@@ -4,7 +4,6 @@ import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.effect.StackableEffect;
 import dev.matswuuu.beeswarm.entity.token.EntityPublicToken;
 import dev.matswuuu.beeswarm.entity.token.PublicToken;
-import dev.matswuuu.beeswarm.user.data.Stats;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
@@ -23,7 +22,7 @@ public class BeanEffect extends PublicToken<EntityPublicToken> implements Stacka
     double duration = 30;
     int maxAmount = 3;
 
-    Map<Stats, Float> buffs;
+    Map<String, Float> buffs;
     UUID ownerUuid;
 
     @Override

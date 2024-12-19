@@ -8,7 +8,6 @@ import dev.matswuuu.beeswarm.field.FlowerBlock;
 import dev.matswuuu.beeswarm.message.CursorMessageManager;
 import dev.matswuuu.beeswarm.user.PollenManager;
 import dev.matswuuu.beeswarm.user.data.Equipment;
-import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.CooldownUtil;
 import dev.matswuuu.beeswarm.utils.UserUtil;
@@ -35,7 +34,7 @@ public class ToolManager {
 
     private void dig(User user) {
         var tool = (Tool) user.getEquipment().get(Equipment.TOOL);
-        var userStats = user.getStats();
+        var userStats = user.getStatMap();
         var pollen = userStats.get(Stats.POLLEN_COLLECT);
         var patches = userStats.get(Stats.PATCHES_COLLECT);
         var color = tool.getColor();
@@ -52,7 +51,7 @@ public class ToolManager {
 
             fb.decrease();
             var pollenAndHoney = pollenManager.collectPollen(user, fb, multiplier * pollen *
-                    user.getStats().get(Stats.TOOL_POLLEN));
+                    user.getStatMap().get(Stats.TOOL_POLLEN));
             collectedPollen += pollenAndHoney[0];
             collectedHoney += pollenAndHoney[1];
         }

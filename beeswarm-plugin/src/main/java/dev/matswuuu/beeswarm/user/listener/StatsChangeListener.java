@@ -16,7 +16,7 @@ public class StatsChangeListener {
 
     @GenericEventHandler(inheritedEvents = true, priority = EventPriority.MONITOR)
     public void onUserStatsChange(UserStatsChangeEvent event) {
-        var userStats = event.getGamePlayer().getStats();
+        var userStats = event.getGamePlayer().getStatMap();
         var multiplier = event.getMultiplier();
         for (var e : event.getStats().entrySet())
             userStats.merge(e.getKey(), (float) (e.getValue() * multiplier), Float::sum);

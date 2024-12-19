@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.item.shopitem.sprinkler;
 
-import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.data.world.construction.sprinkler.SprinklerConstruction;
 import dev.matswuuu.beeswarm.event.construction.ConstructionCreatedEvent;
@@ -10,7 +9,6 @@ import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.field.FlowerBlock;
 import dev.matswuuu.beeswarm.user.data.Equipment;
-import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.BlockUtil;
 import dev.matswuuu.beeswarm.message.MessageUtil;
@@ -25,7 +23,6 @@ import lombok.experimental.FieldDefaults;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
-import org.bukkit.util.Vector;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -78,7 +75,7 @@ public class SprinklerManager {
         constructions.add(construction);
 // todo: send updated sprinkler stats to client
 
-        var userStats = user.getStats();
+        var userStats = user.getStatMap();
         if (constructions.size() > userStats.get(Stats.SPRINKLER_COUNT)) {
             new ConstructionRemovedEvent(constructions.removeFirst(),
                     ConstructionRemovedEvent.RemoveCause.CUSTOM).callEvent();

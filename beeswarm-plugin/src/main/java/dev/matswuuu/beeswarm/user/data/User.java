@@ -14,12 +14,9 @@ import dev.matswuuu.beeswarm.quest.data.QuestMap;
 import dev.matswuuu.beeswarm.structure.blender.BlenderItem;
 import dev.matswuuu.sprukkit.library.game.player.GamePlayer;
 import lombok.AccessLevel;
-import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
-import lombok.experimental.NonFinal;
-import org.springframework.data.annotation.Id;
 import org.springframework.data.annotation.Transient;
 import org.springframework.data.mongodb.core.mapping.Document;
 
@@ -29,7 +26,7 @@ import java.util.*;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 @Setter
 @Getter
-public class User extends GamePlayer {
+public class User implements GamePlayer {
 
     Map<Equipment, AbstractShopItem> equipment = new EnumMap<>(Equipment.class);
     Map<String, AbstractItem> items = new HashMap<>();
@@ -52,16 +49,14 @@ public class User extends GamePlayer {
     GuideState guideState = new GuideState();
 
     @Transient
-    Map<Stats, Float> stats = new EnumMap<>(Stats.class);
+    StatMap statMap = new StatMap();
     @Transient
     List<EnemyMob> targetMobs = new ArrayList<>();
     @Transient
     boolean converting;
 
     public User(UUID id) {
-        super(id);
-        for (var value : Stats.VALUES)
-            stats.put(value, value.getDefaultValue());
+//        super(id);
     }
 
 }

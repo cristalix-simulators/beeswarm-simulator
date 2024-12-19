@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.user.mongo.converter.item.amulet;
 
 import dev.matswuuu.beeswarm.item.amulet.Amulet;
-import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.utils.ItemUtil;
 import org.bson.Document;
 import org.springframework.core.convert.converter.Converter;

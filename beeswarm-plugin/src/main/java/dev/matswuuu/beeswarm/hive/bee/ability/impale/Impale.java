@@ -21,19 +21,4 @@ public class Impale extends AbstractAbility {
     double damagePercent;
     long maxDamage;
 
-    @Described(clazz = Impale.class)
-    public static class Describing implements Describable {
-
-        @Override
-        public String getI18nDescription(JsonObject jsonObject) {
-            var descriptionKey = I18NPattern.BEE_ABILITY_DESCRIPTION_PATTERN.formatted(
-                    jsonObject.get("name").getAsString());
-            var damagePercent = (int) (jsonObject.get("damagePercent").getAsDouble() * 100);
-            var maxDamage = jsonObject.get("maxDamage").getAsInt();
-
-            return I18n.of(descriptionKey, damagePercent, maxDamage);
-        }
-
-    }
-
 }

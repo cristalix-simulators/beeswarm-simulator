@@ -6,7 +6,6 @@ import dev.matswuuu.beeswarm.item.InventoryItem;
 import dev.matswuuu.beeswarm.item.ItemService;
 import dev.matswuuu.beeswarm.item.craftable.usable.UsableItem;
 import dev.matswuuu.beeswarm.item.craftable.usable.repeatable.RepeatableUsableItem;
-import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
@@ -76,14 +75,14 @@ public class UserRepository {
         user.setPollen(user.getPollen() + amount);
     }
 
-    public void changeStats(User user, Stats stat, float percent) {
-        user.getStats().merge(stat, percent, Float::sum);
-    }
-
-    public void changeStats(User user, Map<Stats, Float> stats, double multiplier) {
-        var userStats = user.getStats();
-        for (var e : stats.entrySet())
-            userStats.merge(e.getKey(), (float) (e.getValue() * multiplier), Float::sum);
-    }
+//    public void changeStats(User user, Stats stat, float percent) {
+//        user.getStatMap().merge(stat, percent, Float::sum);
+//    }
+//
+//    public void changeStats(User user, Map<Stats, Float> stats, double multiplier) {
+//        var userStats = user.getStatMap();
+//        for (var e : stats.entrySet())
+//            userStats.merge(e.getKey(), (float) (e.getValue() * multiplier), Float::sum);
+//    }
 
 }

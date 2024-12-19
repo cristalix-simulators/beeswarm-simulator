@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.hive.bee.ability;
 
 import dev.matswuuu.beeswarm.effect.StackableEffect;
-import dev.matswuuu.beeswarm.user.data.Stats;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
@@ -12,9 +11,9 @@ import java.util.Map;
 @SuperBuilder
 @Getter
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
-public abstract class   AbstractBoostAbility extends AbstractAbility implements StackableEffect {
+public abstract class AbstractBoostAbility extends AbstractAbility implements StackableEffect {
 
-    Map<Stats, Float> buffs;
+    Map<String, Float> buffs;
     int maxAmount;
 
     @Override

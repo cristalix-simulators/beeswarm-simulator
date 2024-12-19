@@ -9,7 +9,6 @@ import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.user.passiveability.UserEquipPassiveAbilityEvent;
 import dev.matswuuu.beeswarm.event.user.passiveability.UserRemovePassiveAbilityEvent;
 import dev.matswuuu.beeswarm.event.user.stats.UserStatsChangeEvent;
-import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.ItemUtil;
 import dev.matswuuu.sprukkit.library.command.annotations.validation.Sender;
@@ -40,25 +39,24 @@ public class AmuletManager {
             .expireAfterWrite(5, TimeUnit.MINUTES)
             .build();
 
-    private Map<Stats, Float> deserializeBuffs(JsonElement json, int amount) {
+    private Map<String, Float> deserializeBuffs(JsonElement json, int amount) {
         var jsonObject = json.getAsJsonObject();
         var originalList =  new ArrayList<>(jsonObject.entrySet().stream().toList());
         Collections.shuffle(originalList);
 
         amount = amount == 0 ? originalList.size() / 2 : amount;
         var random = new Random();
-        var map = new EnumMap<Stats, Float>(Stats.class);
+        var map = new HashMap<String, Float>();
 
         int i = 0;
         while (i < amount) {
             var e = originalList.get(i);
-            var stats = Stats.valueOf(e.getKey());
             var obj = e.getValue().getAsJsonObject();
             var min = obj.get("min").getAsDouble();
             var max = obj.get("max").getAsDouble();
 
             var value = min >= max ? max : Math.round(random.nextDouble(min, max) * 100F) / 100F;
-            map.put(stats, (float) value);
+            map.put(e.getKey(), (float) value);
 
             i++;
         }

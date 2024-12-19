@@ -4,7 +4,6 @@ import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.effect.FieldEffect;
 import dev.matswuuu.beeswarm.item.AbstractItem;
 import dev.matswuuu.beeswarm.item.craftable.usable.UsableItem;
-import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.utils.TimeFormatter;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.library.util.I18n;
@@ -25,7 +24,7 @@ import java.util.concurrent.TimeUnit;
 public class FieldBoostItem extends AbstractItem implements UsableItem, FieldEffect {
 
     String effectId;
-    Map<Stats, Float> buffs;
+    Map<String, Float> buffs;
     double duration;
     double percent;
 
@@ -34,7 +33,7 @@ public class FieldBoostItem extends AbstractItem implements UsableItem, FieldEff
 
         public B percent(float percent) {
             this.percent = percent;
-            this.buffs = Map.of(Stats.POLLEN, percent);
+            this.buffs = Map.of(POLLEN, percent);
 
             var characteristics = getCharacteristics();
             characteristics = characteristics == null ? new ArrayList<>() : characteristics;

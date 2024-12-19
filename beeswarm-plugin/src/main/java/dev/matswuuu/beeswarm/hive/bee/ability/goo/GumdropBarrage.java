@@ -21,19 +21,4 @@ public class GumdropBarrage extends AbstractAbility {
     int radius;
     int amount;
 
-    @Described(clazz = GumdropBarrage.class)
-    public static class Describing implements Describable {
-
-        @Override
-        public String getI18nDescription(JsonObject jsonObject) {
-            var descriptionKey = I18NPattern.BEE_ABILITY_DESCRIPTION_PATTERN.formatted(
-                    jsonObject.get("name").getAsString());
-            var amount = jsonObject.get("amount").getAsInt();
-            var radius = jsonObject.get("radius").getAsInt();
-
-            return I18n.of(descriptionKey, amount, radius);
-        }
-
-    }
-
 }

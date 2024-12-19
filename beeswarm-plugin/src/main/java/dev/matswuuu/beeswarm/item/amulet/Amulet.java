@@ -5,7 +5,6 @@ import dev.matswuuu.beeswarm.item.AbstractItem;
 import dev.matswuuu.beeswarm.item.Equipable;
 import dev.matswuuu.beeswarm.item.PassiveAbility;
 import dev.matswuuu.beeswarm.item.Unique;
-import dev.matswuuu.beeswarm.user.data.Stats;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
@@ -30,7 +29,7 @@ public class Amulet extends AbstractItem implements PassiveAbility, Equipable, U
     @Transient
     @JsonIgnore
     ItemStack texture;
-    Map<Stats, Float> buffs;
+    Map<String, Float> buffs;
 
     public Amulet(AmuletBuilder<?, ?> builder) {
         super(builder);

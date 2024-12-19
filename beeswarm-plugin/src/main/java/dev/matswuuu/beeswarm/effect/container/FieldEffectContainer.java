@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.effect.container;
 
-import dev.matswuuu.beeswarm.user.data.Stats;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
@@ -14,14 +13,14 @@ import java.util.Map;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class FieldEffectContainer extends StackableEffectContainer {
 
-    Map<Stats, Float> fieldBuffs;
+    Map<String, Float> fieldBuffs;
     String field;
 
     @PersistenceCreator
     public FieldEffectContainer(String effectId,
                                 String texture, // do not remove "texture" for correct deserialization
                                 String localizedName,
-                                Map<Stats, Float> buffs,
+                                Map<String, Float> buffs,
                                 double duration,
                                 boolean isRestoringDuration,
                                 long start,

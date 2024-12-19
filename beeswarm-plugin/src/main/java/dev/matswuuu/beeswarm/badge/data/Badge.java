@@ -1,10 +1,7 @@
 package dev.matswuuu.beeswarm.badge.data;
 
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
-import dev.matswuuu.beeswarm.user.data.Stats;
-import lombok.AccessLevel;
-import lombok.Data;
-import lombok.experimental.FieldDefaults;
+import dev.matswuuu.beeswarm.user.data.Stat;
 
 import java.util.List;
 
@@ -14,7 +11,7 @@ public record Badge(String name,
                     QuestRequirement requirement,
                     String requirementValue,
                     List<Double> requirementValues,
-                    Stats buff,
+                    String buff,
                     List<Float> buffValues) {
 
 }

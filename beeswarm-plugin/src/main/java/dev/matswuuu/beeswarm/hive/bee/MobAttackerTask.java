@@ -6,7 +6,6 @@ import dev.matswuuu.beeswarm.event.user.mob.enemy.event.EventMobDefeatedEvent;
 import dev.matswuuu.beeswarm.event.user.mob.enemy.UserDefeatEnemyMobEvent;
 import dev.matswuuu.beeswarm.entity.mob.enemy.area.event.EventMob;
 import dev.matswuuu.beeswarm.user.PollenManager;
-import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
@@ -47,7 +46,7 @@ public class MobAttackerTask implements Runnable {
             var target = targetMobs.getFirst();
             if (target.getTimeCreated() > current - 3_000) continue;
 
-            var stats = user.getStats();
+            var stats = user.getStatMap();
 
             var total = 0D;
             var userBess = user.getBees();

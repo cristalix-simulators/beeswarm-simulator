@@ -3,7 +3,6 @@ package dev.matswuuu.beeswarm.entity.mob.enemy.area;
 import dev.matswuuu.beeswarm.entity.mob.enemy.EnemyMob;
 import dev.matswuuu.beeswarm.event.user.mob.enemy.EnemyMobDieEvent;
 import dev.matswuuu.beeswarm.event.user.mob.enemy.EnemyMobSpawnEvent;
-import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
 import dev.matswuuu.sprukkit.library.scheduler.Scheduler;
@@ -32,7 +31,7 @@ public class AreaMobSpawnTask extends BukkitRunnable {
 
         for (var user : gamePlayerService.getOnlineGamePlayers(User.class)) {
             var player = user.getPlayer();
-            var respawnTime = user.getStats().get(Stats.MOB_RESPAWN_TIME);
+            var respawnTime = user.getStatMap().get(Stats.MOB_RESPAWN_TIME);
 
             for (var mob : user.getMobs()) {
                 if (!(mob instanceof AreaMob areaMob)) continue;

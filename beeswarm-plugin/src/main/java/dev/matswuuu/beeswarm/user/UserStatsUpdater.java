@@ -5,7 +5,6 @@ import com.google.common.cache.CacheBuilder;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
-import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerQuitEvent;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
@@ -19,7 +18,6 @@ import org.bukkit.event.Listener;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.autoconfigure.gson.GsonAutoConfiguration;
 import org.springframework.stereotype.Component;
 
 import java.util.UUID;
@@ -28,26 +26,13 @@ import java.util.concurrent.TimeUnit;
 @Scheduler(period = 30)
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RequiredArgsConstructor
 public class UserStatsUpdater implements Runnable, Listener {
 
     Cache<UUID, LastData> cache = new CacheBuilder<>()
             .expireAfterWrite(1, TimeUnit.MINUTES)
             .build();
     GamePlayerService gamePlayerService;
-
-    private void addPotion(User user, Stats buff, PotionEffectType type) {
-        var player = user.getPlayer();
-        if (player == null) return;
-
-        player.removePotionEffect(type);
-
-        var value = user.getStats().get(buff).intValue();
-        if (value == 0) return;
-        value = Math.max(value / 3, 1);
-
-        player.addPotionEffect(new PotionEffect(type, 1_000_000, value, false, false));
-    }
 
     private void updatePlayTime(User user) {
         var player = user.getPlayer();
@@ -64,17 +49,16 @@ public class UserStatsUpdater implements Runnable, Listener {
     @Override
     public void run() {
         for (var user : gamePlayerService.getOnlineGamePlayers(User.class)) {
-            var userStats = user.getStats();
+            var userStats = user.getStatMap();
 
-            user.getPlayer().setWalkSpeed(Math.min(1, userStats.get(Stats.MOVE_SPEED)));
-            addPotion(user, Stats.JUMP_POWER, PotionEffectType.JUMP);
+            user.getPlayer().setWalkSpeed(Math.min(1, userStats.get(MOVE_SPEED)));
 
             updatePlayTime(user);
 
             var uuid = user.getId();
             var pollen = user.getPollen();
             var honey = user.getHoney();
-            var capacity = userStats.get(Stats.CAPACITY) * userStats.get(Stats.CAPACITY_MULTIPLIER);
+            var capacity = userStats.get(CAPACITY) * userStats.get(CAPACITY_MULTIPLIER);
 
             var data = new LastData(pollen, honey, capacity);
 

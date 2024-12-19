@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.effect.container;
 
-import dev.matswuuu.beeswarm.user.data.Stats;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
@@ -20,7 +19,7 @@ public class StackableEffectContainer extends EffectContainer {
     public StackableEffectContainer(String effectId,
                                     String texture,
                                     String localizedName,
-                                    Map<Stats, Float> buffs,
+                                    Map<String, Float> buffs,
                                     double duration,
                                     boolean isRestoringDuration,
                                     long start,

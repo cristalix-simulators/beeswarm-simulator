@@ -10,7 +10,6 @@ import dev.matswuuu.beeswarm.hive.bee.Bee;
 import dev.matswuuu.beeswarm.leaderboard.data.LeaderboardKey;
 import dev.matswuuu.beeswarm.message.MessageUtil;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
-import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
@@ -37,7 +36,7 @@ public class PollenConversionService {
             .build();
 
     public void convert(User user, Bee bee) {
-        var stats = user.getStats();
+        var stats = user.getStatMap();
         var hasSubscription = user.getSubscriptions().containsKey("honey_speed");
 
         var pollen = (long) (bee.getProductionAmount() *
@@ -77,7 +76,7 @@ public class PollenConversionService {
             return false;
         }
 
-        var honey = pollen * user.getStats().get(Stats.HONEY_PER_POLLEN);
+        var honey = pollen * user.getStatMap().get(Stats.HONEY_PER_POLLEN);
 
         new UserCompleteTaskEvent(user, QuestRequirement.MAKE_HONEY, honey).callEvent();
         var userLeaderboardData = user.getLeaderboardData();

@@ -4,7 +4,6 @@ import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.effect.Effect;
 import dev.matswuuu.beeswarm.item.AbstractItem;
 import dev.matswuuu.beeswarm.item.craftable.usable.UsableItem;
-import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.utils.ItemUtil;
 import dev.matswuuu.beeswarm.utils.TimeFormatter;
 import dev.matswuuu.sprukkit.library.util.I18n;
@@ -25,7 +24,7 @@ import java.util.concurrent.TimeUnit;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class BoostItem extends AbstractItem implements UsableItem, Effect {
 
-    Map<Stats, Float> buffs;
+    Map<String, Float> buffs;
     double duration;
     Set<String> unusable;
 
@@ -42,7 +41,7 @@ public class BoostItem extends AbstractItem implements UsableItem, Effect {
     public static abstract class BoostItemBuilder<C extends BoostItem, B extends BoostItemBuilder<C, B>>
             extends AbstractItem.AbstractItemBuilder<C, B> {
 
-        public B buffs(Map<Stats, Float> buffs) {
+        public B buffs(Map<String, Float> buffs) {
             this.buffs = buffs;
 
             var characteristics = getCharacteristics();

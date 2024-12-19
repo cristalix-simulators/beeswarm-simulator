@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.effect.container;
 
-import dev.matswuuu.beeswarm.user.data.Stats;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
@@ -19,7 +18,7 @@ public class EffectContainer {
     String localizedName;
     String texture;
     @Builder.Default
-    Map<Stats, Float> buffs = Map.of();
+    Map<String, Float> buffs = Map.of();
     double duration;
     boolean isRestoringDuration;
     @Transient
@@ -34,7 +33,7 @@ public class EffectContainer {
     public EffectContainer(String effectId,
                            String texture,
                            String localizedName,
-                           Map<Stats, Float> buffs,
+                           Map<String, Float> buffs,
                            double duration,
                            boolean isRestoringDuration,
                            long start,

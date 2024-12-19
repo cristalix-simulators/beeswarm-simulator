@@ -20,18 +20,4 @@ public class BeamStorm extends AbstractAbility {
 
     int baseAmount;
 
-    @Described(clazz = BeamStorm.class)
-    public static class Describing implements Describable {
-
-        @Override
-        public String getI18nDescription(JsonObject jsonObject) {
-            var descriptionKey = I18NPattern.BEE_ABILITY_DESCRIPTION_PATTERN.formatted(
-                    jsonObject.get("name").getAsString());
-            var baseAmount = jsonObject.get("baseAmount").getAsInt();
-
-            return I18n.of(descriptionKey, baseAmount);
-        }
-
-    }
-
 }

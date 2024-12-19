@@ -8,6 +8,7 @@ import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 import dev.matswuuu.beeswarm.quest.data.QuestState;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.beeswarm.utils.StatUtil;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -79,10 +80,10 @@ public class BadgeManager {
 
         var ordinal = type.ordinal();
         if (ordinal > 0) {
-            userRepository.changeStats(user, buff, -buffValues.get(ordinal - 1));
+            StatUtil.merge(user, buff, -buffValues.get(ordinal - 1));
         }
 
-        userRepository.changeStats(user, buff, buffValues.get(ordinal));
+        StatUtil.merge(user, buff, buffValues.get(ordinal));
         userRepository.changeItemAmount(user, ItemName.TICKET, type.getTickets());
     }
 

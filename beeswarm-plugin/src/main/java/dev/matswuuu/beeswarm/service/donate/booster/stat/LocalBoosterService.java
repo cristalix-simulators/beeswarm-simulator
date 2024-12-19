@@ -5,7 +5,6 @@ import dev.matswuuu.beeswarm.data.donate.booster.BoosterType;
 import dev.matswuuu.beeswarm.data.donate.booster.StatBoosterData;
 import dev.matswuuu.beeswarm.service.donate.booster.BoosterService;
 import dev.matswuuu.beeswarm.user.UserRepository;
-import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.utils.UserUtil;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;

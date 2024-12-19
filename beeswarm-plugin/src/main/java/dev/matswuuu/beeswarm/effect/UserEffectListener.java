@@ -6,7 +6,6 @@ import dev.matswuuu.beeswarm.effect.container.FieldEffectContainer;
 import dev.matswuuu.beeswarm.effect.container.StackableEffectContainer;
 import dev.matswuuu.beeswarm.event.user.stats.effect.UserEffectEndEvent;
 import dev.matswuuu.beeswarm.event.user.stats.effect.UserEffectStartEvent;
-import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.ItemUtil;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerInitializeEvent;
@@ -18,7 +17,6 @@ import lombok.experimental.FieldDefaults;
 import org.bukkit.event.EventPriority;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
-import ru.cristalix.core.display.messages.Mod;
 
 import java.util.*;
 import java.util.stream.Collectors;
@@ -49,8 +47,8 @@ public class UserEffectListener {
                 .collect(Collectors.toSet());
     }
 
-    private Map<Stats, Float> getBuffs(Collection<EffectContainer> containerList) {
-        var buffs = new HashMap<Stats, Float>();
+    private Map<String, Float> getBuffs(Collection<EffectContainer> containerList) {
+        var buffs = new HashMap<String, Float>();
 
         for (var container : containerList) {
             for (var e : container.getBuffs().entrySet())

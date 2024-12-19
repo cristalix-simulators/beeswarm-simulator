@@ -8,10 +8,8 @@ import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.field.FlowerBlock;
-import dev.matswuuu.beeswarm.guide.GuideService;
 import dev.matswuuu.beeswarm.leaderboard.data.LeaderboardKey;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
-import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.message.MessageUtil;
 import dev.matswuuu.beeswarm.world.BeeSwarmWorldService;
@@ -37,7 +35,7 @@ public class PollenManager {
 
     public double multiplyCritical(User user, double base) {
         var random = new Random();
-        var stats = user.getStats();
+        var stats = user.getStatMap();
 
         if (random.nextInt(100) <= stats.get(Stats.CRITICAL_CHANCE))
             base *= stats.get(Stats.CRITICAL_POWER);
@@ -53,7 +51,7 @@ public class PollenManager {
 
         collected = multiplyCritical(user, collected);
         var fieldBlockColor = flowerBlock.getColor();
-        var stats = user.getStats();
+        var stats = user.getStatMap();
 
         Stats colorPollen;
         Stats instantColorPollen;

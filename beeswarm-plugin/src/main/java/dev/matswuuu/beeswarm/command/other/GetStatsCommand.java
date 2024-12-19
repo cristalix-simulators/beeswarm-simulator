@@ -27,7 +27,7 @@ public class GetStatsCommand {
                         @DefaultValue Player target) {
         var userTarget = target == null ? sender : UserUtil.getUser(target);
         ModTransferManager.get().send(ModTransferChannel.STATS_SCREEN_OPEN, sender,
-                ItemUtil.getCharacteristics(userTarget.getStats(), true));
+                ItemUtil.getCharacteristics(userTarget.getStatMap(), true));
     }
 
 }

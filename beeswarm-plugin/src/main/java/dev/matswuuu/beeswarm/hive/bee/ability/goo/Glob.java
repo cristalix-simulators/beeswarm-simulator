@@ -20,18 +20,4 @@ public class Glob extends AbstractAbility {
 
     int radius;
 
-    @Described(clazz = Glob.class)
-    public static class Describing implements Describable {
-
-        @Override
-        public String getI18nDescription(JsonObject jsonObject) {
-            var descriptionKey = I18NPattern.BEE_ABILITY_DESCRIPTION_PATTERN.formatted(
-                    jsonObject.get("name").getAsString());
-            var radius = jsonObject.get("radius").getAsInt();
-
-            return I18n.of(descriptionKey, radius);
-        }
-
-    }
-
 }

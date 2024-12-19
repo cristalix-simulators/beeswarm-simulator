@@ -3,7 +3,6 @@ package dev.matswuuu.beeswarm.event.user.stats.effect;
 import dev.matswuuu.beeswarm.effect.Effect;
 import dev.matswuuu.beeswarm.effect.container.EffectContainer;
 import dev.matswuuu.beeswarm.event.user.stats.UserStatsChangeEvent;
-import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericField;
 import lombok.AccessLevel;
@@ -22,7 +21,7 @@ public abstract class UserEffectEvent<T extends EffectContainer> extends UserSta
     @GenericField
     T effect;
 
-    public UserEffectEvent(User user, Map<Stats, Float> buffs, int multiplier, T effect) {
+    public UserEffectEvent(User user, Map<String, Float> buffs, int multiplier, T effect) {
         super(user, buffs, multiplier);
         this.effect = effect;
     }

@@ -11,7 +11,6 @@ import dev.matswuuu.beeswarm.event.user.mob.enemy.EnemyMobDieEvent;
 import dev.matswuuu.beeswarm.event.user.mob.enemy.UserDefeatEnemyMobEvent;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
-import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerCreateEvent;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerInitializeEvent;
@@ -119,7 +118,7 @@ public class EnemyMobManager {
             ModTransferManager.get().send(ModTransferChannel.MOB_RESPAWN_TEXT_UPDATE, user,
                     mob.getOriginalName(),
                     mob.getTimeCreated(),
-                    (int) (mob.getRespawnCooldown() * user.getStats().get(Stats.MOB_RESPAWN_TIME)));
+                    (int) (mob.getRespawnCooldown() * user.getStatMap().get(Stats.MOB_RESPAWN_TIME)));
         }
     }
 

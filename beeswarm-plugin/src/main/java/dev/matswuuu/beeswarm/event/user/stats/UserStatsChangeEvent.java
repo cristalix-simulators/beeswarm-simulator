@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.event.user.stats;
 
-import dev.matswuuu.beeswarm.user.data.Stats;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerEvent;
 import lombok.AccessLevel;
@@ -16,16 +15,16 @@ public class UserStatsChangeEvent extends GamePlayerEvent<User> {
 
     public static final HandlerList handlers = new HandlerList();
 
-    Map<Stats, Float> stats;
+    Map<String, Float> stats;
     int multiplier;
 
-    public UserStatsChangeEvent(User user, Map<Stats, Float> stats, int multiplier) {
+    public UserStatsChangeEvent(User user, Map<String, Float> stats, int multiplier) {
         super(user);
         this.stats = stats;
         this.multiplier = multiplier;
     }
 
-    public UserStatsChangeEvent(User user, Stats stat, float value, int multiplier) {
+    public UserStatsChangeEvent(User user, String stat, float value, int multiplier) {
         super(user);
         this.stats = Map.of(stat, value);
         this.multiplier = multiplier;

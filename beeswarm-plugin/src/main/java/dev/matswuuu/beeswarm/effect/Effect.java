@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.effect;
 
 import dev.matswuuu.beeswarm.effect.container.EffectContainer;
-import dev.matswuuu.beeswarm.user.data.Stats;
 
 import java.util.Map;
 
@@ -13,7 +12,7 @@ public interface Effect {
 
     String getLocalizedName();
 
-    Map<Stats, Float> getBuffs();
+    Map<String, Float> getBuffs();
 
     double getDuration();
 
