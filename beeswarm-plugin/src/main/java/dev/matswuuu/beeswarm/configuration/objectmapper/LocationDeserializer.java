@@ -15,7 +15,7 @@ import java.io.IOException;
 
 @JsonComponent
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RequiredArgsConstructor
 public class LocationDeserializer extends JsonDeserializer<Location> {
 
     GameWorldService gameWorldService;

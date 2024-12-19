@@ -27,7 +27,7 @@ import java.util.function.Consumer;
 @ConfigurationProperties("bear")
 @Setter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RequiredArgsConstructor
 public class BearManager {
 
     Collection<AbstractBear> bears = new HashSet<>();

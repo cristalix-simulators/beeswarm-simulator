@@ -24,7 +24,7 @@ import java.util.stream.Collectors;
 @Component
 @Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RequiredArgsConstructor
 public class LeaderboardUpdaterTask implements Runnable {
 
     String collectionName;

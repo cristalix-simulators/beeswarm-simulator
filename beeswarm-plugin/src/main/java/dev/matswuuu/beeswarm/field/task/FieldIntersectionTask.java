@@ -19,7 +19,7 @@ import java.util.*;
 @Scheduler(period = 1)
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RequiredArgsConstructor
 public class FieldIntersectionTask implements Runnable, Listener {
 
     Map<Field, Set<UUID>> intersected = new HashMap<>();

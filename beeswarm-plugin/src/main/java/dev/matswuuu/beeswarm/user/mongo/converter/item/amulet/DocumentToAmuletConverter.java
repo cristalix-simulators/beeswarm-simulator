@@ -1,12 +1,17 @@
 package dev.matswuuu.beeswarm.user.mongo.converter.item.amulet;
 
 import dev.matswuuu.beeswarm.item.amulet.Amulet;
+import dev.matswuuu.beeswarm.service.stat.StatService;
 import dev.matswuuu.beeswarm.utils.ItemUtil;
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
 import org.bson.Document;
 import org.springframework.core.convert.converter.Converter;
 import org.springframework.data.convert.ReadingConverter;
 import org.springframework.stereotype.Component;
 
+import java.util.Map;
 import java.util.stream.Collectors;
 
 @ReadingConverter
@@ -17,13 +22,12 @@ public class DocumentToAmuletConverter implements Converter<Document, Amulet> {
     public Amulet convert(Document source) {
         var buffs = source.get("buffs", Document.class).entrySet().stream()
                 .collect(Collectors.toMap(
-                        e -> Stats.valueOf(e.getKey()),
+                        Map.Entry::getKey,
                         e -> ((Number) e.getValue()).floatValue()
                 ));
 
         return Amulet.builder()
                 .name(source.getString("name"))
-                .characteristics(ItemUtil.getCharacteristics(buffs, true))
                 .amuletType(source.getString("amuletType"))
                 .buffs(buffs)
                 .build();

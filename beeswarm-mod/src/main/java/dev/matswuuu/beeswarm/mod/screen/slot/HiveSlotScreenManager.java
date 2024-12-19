@@ -60,7 +60,7 @@ public class HiveSlotScreenManager implements Manager {
         List<Rectangle> descriptionElements = CollectionUtils.listOf(
                 createDescription(I18N.BEESWARM_BEE_HIVE_COLOR, "?", i++),
                 createDescription(I18N.BEESWARM_BEE_HIVE_RARITY, "?", i++),
-                createDescription(I18N.BEESWARM_BEE_HIVE_DAMAGE, 0, i++),
+                createDescription(I18n.of(I18N.BEESWARM_BEE_HIVE_DAMAGE, 0, 0), 0, i++),
                 createDescription(I18n.of(I18N.BEESWARM_BEE_HIVE_GATHER_AMOUNT, 0, 0), 0, i++),
                 createDescription(I18n.of(I18N.BEESWARM_BEE_HIVE_PRODUCTION_AMOUNT, 0, 0), 0, i++),
                 createDescription(I18N.BEESWARM_BEE_HIVE_GIFTED, "?", i)

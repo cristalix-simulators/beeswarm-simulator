@@ -14,7 +14,7 @@ import ru.cristalix.wada.module.worldtext.WorldText;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RequiredArgsConstructor
 public class WorldTextManager {
 
     private static final String POINT_NAME = "world-text";

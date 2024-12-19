@@ -41,4 +41,6 @@ public class I18NPattern {
     public final String CURSOR_HONEY_PATTERN = "§6+ §r\uE32B §6%s";
     public final String CURSOR_POLLEN_PATTERN = "§6+ §r\uE3C7 §6%s";
 
+    public final String BOOST_DESCRIPTION_PATTERN = "beeswarm.donate.invoice.booster.%s";
+
 }

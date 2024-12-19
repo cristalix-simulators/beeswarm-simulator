@@ -2,7 +2,9 @@ package dev.matswuuu.beeswarm.item;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.gson.JsonObject;
+import dev.matswuuu.beeswarm.hive.bee.ability.AbilityService;
 import dev.matswuuu.beeswarm.item.base.NullItem;
+import dev.matswuuu.beeswarm.service.json.JsonManager;
 import dev.matswuuu.beeswarm.user.data.User;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -17,14 +19,22 @@ import java.util.Map;
 @Service
 @Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
-public class ItemService {
+@RequiredArgsConstructor
+public class ItemService implements JsonManager {
 
     ObjectMapper objectMapper;
     Map<String, Map.Entry<JsonObject, Class<?>>> itemsJson;
 
-    public JsonObject getJson(String itemName) {
-        return itemsJson.get(itemName).getKey();
+    @Override
+    public JsonObject getJson(String key) {
+        return itemsJson.containsKey(key) ?
+                itemsJson.get(key).getKey() : null;
+    }
+
+    @Override
+    public Class<?> getJsonClass(String key) {
+        return itemsJson.containsKey(key) ?
+                itemsJson.get(key).getValue() : null;
     }
 
     @SuppressWarnings("unchecked")

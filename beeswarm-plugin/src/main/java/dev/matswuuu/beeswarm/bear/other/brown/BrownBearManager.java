@@ -31,7 +31,7 @@ import java.util.Random;
 @ConfigurationProperties("bear.brown")
 @Setter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RequiredArgsConstructor
 public class BrownBearManager {
 
     FieldService fieldService;

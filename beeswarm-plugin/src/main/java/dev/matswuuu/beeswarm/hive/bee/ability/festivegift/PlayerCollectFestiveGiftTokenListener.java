@@ -21,7 +21,7 @@ import java.util.Collections;
 import java.util.HashMap;
 
 @Component
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class PlayerCollectFestiveGiftTokenListener {
 

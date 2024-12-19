@@ -9,6 +9,7 @@ import dev.matswuuu.beeswarm.item.ItemName;
 import dev.matswuuu.beeswarm.item.base.treat.Treat;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.beeswarm.utils.StatUtil;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
@@ -24,7 +25,7 @@ import java.util.TreeMap;
 @Service
 @Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RequiredArgsConstructor
 public class BeeService {
 
     UserRepository userRepository;
@@ -105,7 +106,7 @@ public class BeeService {
                             b.isGifted());
             if (!isAnyGifted) {
                 userBees.removeGiftedBonus(oldBee);
-                userRepository.changeStats(user, beeType.getGiftedBonus(), -1);
+                StatUtil.merge(user, beeType.getGiftedBonus(), -1);
             }
         }
 
@@ -118,7 +119,7 @@ public class BeeService {
 
         if (gifted) {
             userBees.addGiftedBonus(newBee);
-            userRepository.changeStats(user, newBee.getBeeType().getGiftedBonus(), 1);
+            StatUtil.merge(user, newBee.getBeeType().getGiftedBonus(), 1);
         }
 
         newBee.setGifted(gifted);

@@ -17,7 +17,7 @@ import java.io.IOException;
 
 @JsonComponent
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RequiredArgsConstructor
 public class BoundingBoxDeserializer extends JsonDeserializer<BoundingBox> {
 
     GameWorldService gameWorldService;

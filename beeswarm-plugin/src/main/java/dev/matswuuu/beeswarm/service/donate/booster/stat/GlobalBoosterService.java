@@ -1,12 +1,15 @@
 package dev.matswuuu.beeswarm.service.donate.booster.stat;
 
+import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.data.donate.booster.BoosterData;
 import dev.matswuuu.beeswarm.data.donate.booster.BoosterType;
 import dev.matswuuu.beeswarm.data.donate.booster.StatBoosterData;
 import dev.matswuuu.beeswarm.service.donate.booster.BoosterService;
 import dev.matswuuu.beeswarm.user.UserRepository;
+import dev.matswuuu.beeswarm.utils.StatUtil;
 import dev.matswuuu.beeswarm.utils.UserUtil;
 import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
+import dev.matswuuu.sprukkit.library.util.I18n;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -27,14 +30,12 @@ public class GlobalBoosterService implements BoosterService<StatBoosterData> {
 
     Wada wada;
     GamePlayerService gamePlayerService;
-    UserRepository userRepository;
 
     private void changeStats(UUID playerId, StatBoosterData boosterData,
                              int multiplier) {
         var user = UserUtil.getUser(playerId);
-        var buff = Stats.valueOf(boosterData.getBuff());
         var percent = boosterData.getPercent();
-        userRepository.changeStats(user, buff, percent * multiplier);
+        StatUtil.merge(user, boosterData.getBuff(), percent * multiplier);
     }
 
     @Override
@@ -45,6 +46,7 @@ public class GlobalBoosterService implements BoosterService<StatBoosterData> {
     @Override
     public Booster buildBooster(StatBoosterData boosterData) {
         return wada.getBoosterDispatcher().boosterBuilder()
+                .dependDescription(I18n.of(I18NPattern.BOOST_DESCRIPTION_PATTERN, boosterData.getBoosterName()))
                 .iconEmoji(boosterData.getIconEmoji())
                 .textBoost((int) (boosterData.getPercent() * 100) + "%")
                 .startMillis(boosterData.getStartTime())

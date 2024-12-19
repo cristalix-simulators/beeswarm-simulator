@@ -22,7 +22,7 @@ import java.util.concurrent.TimeUnit;
 @Scheduler(period = 20 * 2)
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RequiredArgsConstructor
 public class SproutUpdaterTask implements Runnable {
 
     Cache<Sprout, Long> collectedPollenCache = new CacheBuilder<>()

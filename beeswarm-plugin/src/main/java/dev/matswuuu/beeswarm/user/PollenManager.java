@@ -10,6 +10,7 @@ import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.field.FlowerBlock;
 import dev.matswuuu.beeswarm.leaderboard.data.LeaderboardKey;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
+import dev.matswuuu.beeswarm.user.data.StatName;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.message.MessageUtil;
 import dev.matswuuu.beeswarm.world.BeeSwarmWorldService;
@@ -26,7 +27,7 @@ import java.util.concurrent.TimeUnit;
 @Service
 @Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RequiredArgsConstructor
 public class PollenManager {
 
     BeeSwarmWorldService beeSwarmWorldService;
@@ -37,10 +38,10 @@ public class PollenManager {
         var random = new Random();
         var stats = user.getStatMap();
 
-        if (random.nextInt(100) <= stats.get(Stats.CRITICAL_CHANCE))
-            base *= stats.get(Stats.CRITICAL_POWER);
-        if (random.nextInt(100) <= stats.get(Stats.SUPER_CRITICAL_CHANCE))
-            base += base * stats.get(Stats.SUPER_CRITICAL_POWER);
+        if (random.nextInt(100) <= stats.getValue(StatName.CRITICAL_CHANCE))
+            base *= stats.getValue(StatName.CRITICAL_POWER);
+        if (random.nextInt(100) <= stats.getValue(StatName.SUPER_CRITICAL_CHANCE))
+            base += base * stats.getValue(StatName.SUPER_CRITICAL_POWER);
 
         return base;
     }
@@ -51,31 +52,31 @@ public class PollenManager {
 
         collected = multiplyCritical(user, collected);
         var fieldBlockColor = flowerBlock.getColor();
-        var stats = user.getStatMap();
+        var statMap = user.getStatMap();
 
-        Stats colorPollen;
-        Stats instantColorPollen;
+        String colorPollen;
+        String instantColorPollen;
         QuestRequirement fieldRequirementColorPollen;
         QuestRequirement requirementColorPollen;
         LeaderboardKey leaderboardPollenColorKey;
         switch (fieldBlockColor) {
             case RED -> {
-                colorPollen = Stats.RED_POLLEN;
-                instantColorPollen = Stats.INSTANT_RED_CONVERSION;
+                colorPollen = StatName.RED_POLLEN;
+                instantColorPollen = StatName.INSTANT_RED_CONVERSION;
                 fieldRequirementColorPollen = QuestRequirement.COLLECT_RED_POLLEN_FROM_FIELD;
                 requirementColorPollen = QuestRequirement.COLLECT_RED_POLLEN;
                 leaderboardPollenColorKey = LeaderboardKey.RED_POLLEN;
             }
             case BLUE -> {
-                colorPollen = Stats.BLUE_POLLEN;
-                instantColorPollen = Stats.INSTANT_BLUE_CONVERSION;
+                colorPollen = StatName.BLUE_POLLEN;
+                instantColorPollen = StatName.INSTANT_BLUE_CONVERSION;
                 fieldRequirementColorPollen = QuestRequirement.COLLECT_BLUE_POLLEN_FROM_FIELD;
                 requirementColorPollen = QuestRequirement.COLLECT_BLUE_POLLEN;
                 leaderboardPollenColorKey = LeaderboardKey.BLUE_POLLEN;
             }
             case WHITE -> {
-                colorPollen = Stats.WHITE_POLLEN;
-                instantColorPollen = Stats.INSTANT_WHITE_CONVERSION;
+                colorPollen = StatName.WHITE_POLLEN;
+                instantColorPollen = StatName.INSTANT_WHITE_CONVERSION;
                 fieldRequirementColorPollen = QuestRequirement.COLLECT_WHITE_POLLEN_FROM_FIELD;
                 requirementColorPollen = QuestRequirement.COLLECT_WHITE_POLLEN;
                 leaderboardPollenColorKey = LeaderboardKey.WHITE_POLLEN;
@@ -96,12 +97,15 @@ public class PollenManager {
 
         var fieldBoost = 1 + user.getEffects().entrySet(FieldEffectContainer.class).stream()
                 .filter(c -> ((FieldEffectContainer) c.getValue()).getField().equals(field.getName()))
-                .mapToDouble(c -> ((FieldEffectContainer) c.getValue()).getFieldBuffs().get(Stats.POLLEN))
+                .mapToDouble(c -> ((FieldEffectContainer) c.getValue()).getFieldBuffs().get(StatName.POLLEN))
                 .sum();
 
-        var pollen = (collected + flowerBlock.getValue()) * stats.get(Stats.POLLEN) * stats.get(colorPollen) * fieldBoost;
+        var pollen = (collected + flowerBlock.getValue()) *
+                statMap.getValue(StatName.POLLEN) *
+                statMap.getValue(colorPollen) *
+                fieldBoost;
         var userPollen = user.getPollen();
-        var userCapacity = stats.get(Stats.CAPACITY) * stats.get(Stats.CAPACITY_MULTIPLIER);
+        var userCapacity = statMap.getValue(StatName.CAPACITY) * statMap.getValue(StatName.CAPACITY_MULTIPLIER);
 
         if (flowerBlock.getFieldColor() != Field.FieldColor.INFINITIVE && userPollen + pollen > userCapacity) {
             user.setPollen(Math.max(userPollen, userCapacity));
@@ -124,24 +128,24 @@ public class PollenManager {
 
         var honey = 0D;
         if (flowerBlock.getGooRemoveTime() != 0) {
-            honey += pollen * (0.4 + stats.get(Stats.GOO));
+            honey += pollen * (0.4 + statMap.getValue(StatName.GOO));
             new UserCompleteTaskEvent(user, QuestRequirement.COLLECT_GOO_FROM_FIELD, field.getName(), pollen).callEvent();
             new UserCompleteTaskEvent(user, QuestRequirement.COLLECT_GOO, pollen).callEvent();
         }
 
-        var instantHoney = pollen * stats.get(Stats.INSTANT_CONVERSION);
+        var instantHoney = pollen * statMap.getValue(StatName.INSTANT_CONVERSION);
         honey += instantHoney;
         pollen -= instantHoney;
 
-        instantHoney = pollen * stats.get(instantColorPollen);
+        instantHoney = pollen * statMap.getValue(instantColorPollen);
         honey += instantHoney;
         pollen -= instantHoney;
 
-        instantHoney = pollen * stats.get(Stats.GOO_CONVERSION);
+        instantHoney = pollen * statMap.getValue(StatName.GOO_CONVERSION);
         honey += instantHoney;
         pollen -= instantHoney;
 
-        honey *= stats.get(Stats.HONEY_PER_POLLEN);
+        honey *= statMap.getValue(StatName.HONEY_PER_POLLEN);
 
         if (honey > 0) new UserCompleteTaskEvent(user, QuestRequirement.MAKE_HONEY, honey).callEvent();
 

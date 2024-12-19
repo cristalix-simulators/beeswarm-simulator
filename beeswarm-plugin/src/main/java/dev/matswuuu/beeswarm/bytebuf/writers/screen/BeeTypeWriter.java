@@ -1,8 +1,8 @@
 package dev.matswuuu.beeswarm.bytebuf.writers.screen;
 
-import dev.matswuuu.beeswarm.attribute.description.DescriptionService;
 import dev.matswuuu.beeswarm.hive.bee.BeeType;
-import dev.matswuuu.beeswarm.utils.ItemUtil;
+import dev.matswuuu.beeswarm.service.description.DescriptionServiceDispatcher;
+import dev.matswuuu.beeswarm.service.stat.StatService;
 import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.context.ByteBufWriteContext;
 import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.handler.ByteBufWriter;
@@ -18,7 +18,8 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor(onConstructor_ = {@Lazy, @Autowired})
 public class BeeTypeWriter implements ByteBufWriter<BeeType> {
 
-    DescriptionService descriptionService;
+    DescriptionServiceDispatcher descriptionServiceDispatcher;
+    StatService statService;
 
     @Override
     public void write(ByteBufWriteContext context, BeeType source,
@@ -30,13 +31,13 @@ public class BeeTypeWriter implements ByteBufWriter<BeeType> {
                 .writeInt(source.getDamage())
                 .writeInt(source.getGatherAmount())
                 .writeInt(source.getProductionAmount())
-                .writeStringCollection(ItemUtil.getCharacteristics(source.getGiftedBonus(), true));
+                .writeStringCollection(statService.getCharacteristics(source.getGiftedBonus(), true));
 
         var abilities = source.getAbilities();
         byteBuf.writeInt(abilities.size());
         for (var ability : abilities)
             byteBuf.writeString(ability)
-                    .writeString(descriptionService.getI18nDescription(ability))
+                    .writeString(descriptionServiceDispatcher.getDescription(ability))
                     .writeBoolean(false);
     }
 

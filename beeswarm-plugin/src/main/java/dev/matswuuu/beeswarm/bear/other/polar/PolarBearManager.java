@@ -23,7 +23,7 @@ import java.util.Random;
 @ConfigurationProperties("bear.polar")
 @Setter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RequiredArgsConstructor
 public class PolarBearManager {
 
     BearQuestManager bearQuestManager;

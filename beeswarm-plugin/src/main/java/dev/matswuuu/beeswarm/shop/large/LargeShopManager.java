@@ -9,6 +9,7 @@ import dev.matswuuu.beeswarm.item.ItemService;
 import dev.matswuuu.beeswarm.item.shopitem.AbstractShopItem;
 import dev.matswuuu.beeswarm.item.shopitem.sprinkler.Sprinkler;
 import dev.matswuuu.beeswarm.item.shopitem.tool.Tool;
+import dev.matswuuu.beeswarm.service.stat.StatService;
 import dev.matswuuu.beeswarm.shop.ShopManager;
 import dev.matswuuu.beeswarm.shop.ShopService;
 import dev.matswuuu.beeswarm.user.data.Equipment;
@@ -36,12 +37,13 @@ import java.util.*;
 @Component
 @Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RequiredArgsConstructor
 public class LargeShopManager implements ShopManager<LargeShop>, Listener {
 
     GameWorldService gameWorldService;
     ItemService itemService;
     ShopService shopService;
+    StatService statService;
 
     @Override
     public void setupShop(LargeShop shop) {
@@ -114,9 +116,9 @@ public class LargeShopManager implements ShopManager<LargeShop>, Listener {
     @SneakyThrows
     public void onRequestFull(@Sender User user, String shopName, String itemName) {
         var json = itemService.getJson(itemName);
-        Map<Stats, Float> buffs = json.has("buffs") ?
+        Map<String, Float> buffs = json.has("buffs") ?
                 GlobalSerializers.fromJson(json.get("buffs"),
-                        new TypeToken<Map<Stats, Float>>(){}.getType()) : Map.of();
+                        new TypeToken<Map<String, Float>>(){}.getType()) : Map.of();
         var itemData = shopService.getShop(shopName, LargeShop.class).getItem(itemName);
         var userItems = user.getItems();
         var userLimitedItems = user.getLimitedItemsPurchased();
@@ -127,7 +129,7 @@ public class LargeShopManager implements ShopManager<LargeShop>, Listener {
             shopName,
             itemName,
             itemData.getHoneyPrice(),
-            ItemUtil.getCharacteristics(buffs, true),
+            statService.getCharacteristics(buffs, true),
             itemData.getItemPrice(),
             userLimitedItems.getOrDefault(itemName, 0L) == itemData.getLimit(),
             alreadyEquipped,

@@ -6,6 +6,7 @@ import dev.matswuuu.beeswarm.event.user.mob.enemy.event.EventMobDefeatedEvent;
 import dev.matswuuu.beeswarm.event.user.mob.enemy.UserDefeatEnemyMobEvent;
 import dev.matswuuu.beeswarm.entity.mob.enemy.area.event.EventMob;
 import dev.matswuuu.beeswarm.user.PollenManager;
+import dev.matswuuu.beeswarm.user.data.StatName;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
@@ -22,7 +23,7 @@ import java.util.Comparator;
 @Scheduler(period = 20)
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RequiredArgsConstructor
 public class MobAttackerTask implements Runnable {
 
     GamePlayerService gamePlayerService;
@@ -46,7 +47,7 @@ public class MobAttackerTask implements Runnable {
             var target = targetMobs.getFirst();
             if (target.getTimeCreated() > current - 3_000) continue;
 
-            var stats = user.getStatMap();
+            var statMap = user.getStatMap();
 
             var total = 0D;
             var userBess = user.getBees();
@@ -54,13 +55,13 @@ public class MobAttackerTask implements Runnable {
                 if (bee == null || bee.getLevel() < target.getLevel()) continue;
 
                 var additionalDamage = switch (bee.getBeeType().getColor()) {
-                    case COLORLESS -> Stats.BEE_COLORLESS_ATTACK;
-                    case BLUE -> Stats.BEE_BLUE_ATTACK;
-                    case RED -> Stats.BEE_RED_ATTACK;
+                    case COLORLESS -> StatName.BEE_COLORLESS_ATTACK;
+                    case BLUE -> StatName.BEE_BLUE_ATTACK;
+                    case RED -> StatName.BEE_RED_ATTACK;
                 };
 
-                total += (bee.getDamage() * stats.get(additionalDamage) *
-                        stats.get(Stats.BEE_ATTACK)) * (bee.isGifted() ? 1.5 : 1);
+                total += (bee.getDamage() * statMap.getValue(additionalDamage) *
+                        statMap.getValue(StatName.BEE_ATTACK)) * (bee.isGifted() ? 1.5 : 1);
             }
             var totalDamage = (int) pollenManager.multiplyCritical(user, total);
 

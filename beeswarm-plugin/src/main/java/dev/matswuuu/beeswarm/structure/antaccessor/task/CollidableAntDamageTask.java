@@ -14,7 +14,7 @@ import org.springframework.stereotype.Component;
 @Scheduler(period = 1)
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RequiredArgsConstructor
 public class CollidableAntDamageTask implements Runnable {
 
     AntChallengeManager antChallengeManager;

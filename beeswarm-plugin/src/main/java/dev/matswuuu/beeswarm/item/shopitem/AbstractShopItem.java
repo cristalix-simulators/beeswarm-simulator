@@ -31,7 +31,7 @@ public abstract class AbstractShopItem extends AbstractItem implements Equipable
         super(builder);
         this.part = builder.part;
         this.buffs = builder.buffs == null ? Map.of() : builder.buffs;
-        this.characteristics = ItemUtil.getCharacteristics(buffs, true);
+//        this.characteristics = ItemUtil.getCharacteristics(buffs, true);
 
         var material = switch (part) {
             case HAT -> Material.CHAINMAIL_HELMET;

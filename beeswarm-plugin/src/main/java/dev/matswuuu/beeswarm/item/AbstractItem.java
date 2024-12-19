@@ -22,7 +22,6 @@ public abstract class AbstractItem {
     String localizedName;
     String inventoryLocalizedName;
     String description;
-    List<String> characteristics;
 
     long amount;
 
@@ -31,15 +30,9 @@ public abstract class AbstractItem {
         this.localizedName = builder.localizedName;
         this.inventoryLocalizedName = builder.inventoryLocalizedName;
         this.description = builder.description;
-        this.characteristics = builder.characteristics == null ?
-                List.of() : builder.characteristics;
     }
 
     public static abstract class AbstractItemBuilder<C extends AbstractItem, B extends AbstractItemBuilder<C, B>> {
-
-        public List<String> getCharacteristics() {
-            return characteristics;
-        }
 
         public B name(String name) {
             this.name = name;

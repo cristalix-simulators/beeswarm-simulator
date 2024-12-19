@@ -13,7 +13,7 @@ import java.util.Map;
 @Scheduler(period = 20)
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RequiredArgsConstructor
 public class FieldGooRemoverTask implements Runnable {
 
     Map<String, Field> fields;

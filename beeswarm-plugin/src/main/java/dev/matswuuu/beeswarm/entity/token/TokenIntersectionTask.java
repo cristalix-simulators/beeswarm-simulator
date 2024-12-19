@@ -16,7 +16,7 @@ import java.util.HashMap;
 @Scheduler
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RequiredArgsConstructor
 public class TokenIntersectionTask implements Runnable {
 
     GamePlayerService gamePlayerService;

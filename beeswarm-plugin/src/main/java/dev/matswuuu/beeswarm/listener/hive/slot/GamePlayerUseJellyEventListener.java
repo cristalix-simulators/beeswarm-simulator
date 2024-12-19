@@ -22,7 +22,7 @@ import org.springframework.stereotype.Component;
 @Component
 @Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RequiredArgsConstructor
 public class GamePlayerUseJellyEventListener {
 
     EggManager eggManager;

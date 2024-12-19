@@ -20,15 +20,4 @@ public class Treat extends AbstractItem implements InventoryItem {
 
     int bond;
 
-    public static abstract class TreatBuilder<C extends Treat, B extends TreatBuilder<C, B>>
-            extends AbstractItem.AbstractItemBuilder<C, B> {
-
-        public B bond(int bond) {
-            this.bond = bond;
-            super.characteristics(List.of(I18n.of("beeswarm.bond", Utils.formatNumber(bond))));
-            return self();
-        }
-
-    }
-
 }

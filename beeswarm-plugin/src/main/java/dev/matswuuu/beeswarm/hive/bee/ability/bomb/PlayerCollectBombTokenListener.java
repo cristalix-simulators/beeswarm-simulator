@@ -8,6 +8,7 @@ import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.hive.bee.BeeService;
 import dev.matswuuu.beeswarm.message.CursorMessageManager;
 import dev.matswuuu.beeswarm.user.PollenManager;
+import dev.matswuuu.beeswarm.user.data.StatName;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
@@ -20,7 +21,7 @@ import org.springframework.stereotype.Component;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RequiredArgsConstructor
 public class PlayerCollectBombTokenListener {
 
     PollenManager pollenManager;
@@ -44,7 +45,7 @@ public class PlayerCollectBombTokenListener {
         var loc1 = new Location(world, x + radius, y, z + radius);
         var loc2 = new Location(world, x - radius, y, z - radius);
 
-        var collected = user.getStatMap().get(Stats.BOMB_POLLEN) *
+        var collected = user.getStatMap().getValue(StatName.BOMB_POLLEN) *
                 (token.getPollenAmount() * beeService.getAverage(user));
 
         var collectedPollen = 0D;

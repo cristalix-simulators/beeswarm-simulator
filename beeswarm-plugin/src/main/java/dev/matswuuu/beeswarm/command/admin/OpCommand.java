@@ -27,7 +27,7 @@ import java.util.List;
 @Component
 @Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RequiredArgsConstructor
 public class OpCommand {
 
     SchedulerService schedulerService;

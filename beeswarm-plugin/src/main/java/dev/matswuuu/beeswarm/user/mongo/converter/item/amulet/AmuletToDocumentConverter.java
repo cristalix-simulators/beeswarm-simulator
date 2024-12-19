@@ -18,7 +18,7 @@ public class AmuletToDocumentConverter implements Converter<Amulet, Document> {
 
         var buffsDocument = new Document();
         for (var entry : source.getBuffs().entrySet())
-            buffsDocument.put(entry.getKey().name(), entry.getValue().doubleValue());
+            buffsDocument.put(entry.getKey(), entry.getValue().doubleValue());
         document.put("buffs", buffsDocument);
 
         return document;

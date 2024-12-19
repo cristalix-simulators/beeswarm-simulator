@@ -5,8 +5,13 @@ import dev.matswuuu.beeswarm.event.user.passiveability.UserEquipPassiveAbilityEv
 import dev.matswuuu.beeswarm.event.user.passiveability.UserRemovePassiveAbilityEvent;
 import dev.matswuuu.beeswarm.event.user.stats.UserStatsChangeEvent;
 import dev.matswuuu.beeswarm.item.shopitem.AbstractShopItem;
+import dev.matswuuu.beeswarm.service.stat.StatService;
 import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.beeswarm.utils.StatUtil;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -38,7 +43,7 @@ public class ArmorManager {
         var part = item.getPart();
         if (!equipment.containsKey(part)) return;
 
-        new UserStatsChangeEvent(user, item.getBuffs(), -1).callEvent();
+        StatUtil.merge(user, item.getBuffs(), -1);
         var armor = (ArmorItem) equipment.get(part);
         new UserRemovePassiveAbilityEvent(user, armor).callEvent();
     }

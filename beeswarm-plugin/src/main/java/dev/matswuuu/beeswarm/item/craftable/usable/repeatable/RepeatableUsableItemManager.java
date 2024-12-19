@@ -21,7 +21,7 @@ import java.util.UUID;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RequiredArgsConstructor
 public class RepeatableUsableItemManager {
 
     Map<UUID, AbstractItem> active = new HashMap<>();

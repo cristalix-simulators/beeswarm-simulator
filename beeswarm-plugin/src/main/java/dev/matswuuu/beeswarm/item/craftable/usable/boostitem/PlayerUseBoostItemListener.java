@@ -1,9 +1,9 @@
 package dev.matswuuu.beeswarm.item.craftable.usable.boostitem;
 
 import dev.matswuuu.beeswarm.I18N;
+import dev.matswuuu.beeswarm.event.user.item.usable.UserActivateUsableItemEvent;
 import dev.matswuuu.beeswarm.event.user.stats.effect.UserEffectEndEvent;
 import dev.matswuuu.beeswarm.event.user.stats.effect.UserEffectStartEvent;
-import dev.matswuuu.beeswarm.event.user.item.usable.UserActivateUsableItemEvent;
 import dev.matswuuu.beeswarm.utils.ItemUtil;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.util.I18n;

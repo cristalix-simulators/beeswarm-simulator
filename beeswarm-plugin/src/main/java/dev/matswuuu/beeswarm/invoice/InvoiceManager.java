@@ -19,7 +19,7 @@ import java.util.Map;
 @Component
 @Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RequiredArgsConstructor
 public class InvoiceManager {
 
     SchedulerService schedulerService;

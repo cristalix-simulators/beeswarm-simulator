@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.item.shopitem;
 
 import dev.matswuuu.beeswarm.event.user.item.shopitem.UserEquipShopItemEvent;
 import dev.matswuuu.beeswarm.user.UserRepository;
+import dev.matswuuu.beeswarm.utils.StatUtil;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -11,7 +12,7 @@ import org.springframework.stereotype.Component;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RequiredArgsConstructor
 public class UserEquipShopItemListener {
 
     UserRepository userRepository;
@@ -25,8 +26,7 @@ public class UserEquipShopItemListener {
         user.getEquipment().put(part, item);
 
         var equippedItem = user.getEquipment().get(part);
-        if (!equippedItem.equals(item))
-            userRepository.changeStats(user, item.getBuffs(), -1);
+        if (!equippedItem.equals(item)) StatUtil.merge(user, item.getBuffs(), -1);
     }
 
 }

@@ -12,7 +12,7 @@ import ru.cristalix.core.invoice.TransactionCategory;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RequiredArgsConstructor
 public class UserBuyItemListener {
 
     UserRepository userRepository;

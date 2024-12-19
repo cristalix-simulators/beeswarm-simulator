@@ -9,11 +9,12 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Component;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RequiredArgsConstructor(onConstructor_ = @Lazy)
 public class BadgeWriter implements ByteBufWriter<BadgeData> {
 
     BadgeManager badgeManager;
@@ -24,7 +25,7 @@ public class BadgeWriter implements ByteBufWriter<BadgeData> {
         var badge = badgeManager.getBadge(source);
         byteBuf.writeString(badge.imagePath())
                 .writeString(badge.localizedName())
-                .writeString(badge.buff().getName());
+                .writeString(badge.buff());
     }
 
 }

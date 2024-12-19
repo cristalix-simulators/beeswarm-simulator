@@ -14,7 +14,7 @@ import org.springframework.stereotype.Component;
 @Scheduler(period = 20)
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RequiredArgsConstructor
 public class EffectTimer extends BukkitRunnable {
 
     GamePlayerService gamePlayerService;

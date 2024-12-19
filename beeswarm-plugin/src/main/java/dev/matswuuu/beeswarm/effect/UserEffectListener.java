@@ -6,6 +6,7 @@ import dev.matswuuu.beeswarm.effect.container.FieldEffectContainer;
 import dev.matswuuu.beeswarm.effect.container.StackableEffectContainer;
 import dev.matswuuu.beeswarm.event.user.stats.effect.UserEffectEndEvent;
 import dev.matswuuu.beeswarm.event.user.stats.effect.UserEffectStartEvent;
+import dev.matswuuu.beeswarm.service.stat.StatService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.ItemUtil;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerInitializeEvent;
@@ -23,8 +24,10 @@ import java.util.stream.Collectors;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RequiredArgsConstructor
 public class UserEffectListener {
+
+    StatService statService;
 
     @GenericEventHandler
     public void onGamePlayerInitialize(GamePlayerInitializeEvent<User> event) {
@@ -78,7 +81,7 @@ public class UserEffectListener {
                 imminent.getStart(),
                 imminent.getDuration(),
                 getLocalizedNames(similarContainers),
-                ItemUtil.getCharacteristics(getBuffs(similarContainers), true)
+                statService.getCharacteristics(getBuffs(similarContainers), true)
         );
     }
 

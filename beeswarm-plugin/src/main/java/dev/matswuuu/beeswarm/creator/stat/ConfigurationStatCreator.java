@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.creator.stat;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import dev.matswuuu.beeswarm.service.stat.StatService;
 import dev.matswuuu.beeswarm.user.data.Stat;
 import dev.matswuuu.beeswarm.utils.ClassProperties;
 import dev.matswuuu.sprukkit.commons.PropertiesReader;
@@ -22,7 +21,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class ConfigurationStatCreator implements StatCreator {
 
-    private static final String PATH = "stat";
+    private static final String PATH = "stats";
 
     ObjectMapper objectMapper;
     PropertiesReader propertiesReader;

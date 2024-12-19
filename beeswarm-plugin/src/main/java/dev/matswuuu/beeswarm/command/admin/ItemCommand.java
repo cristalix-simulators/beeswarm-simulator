@@ -29,7 +29,7 @@ import java.util.Set;
 @Component
 @Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RequiredArgsConstructor
 public class ItemCommand {
 
     UserRepository userRepository;

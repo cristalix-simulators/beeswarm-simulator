@@ -18,7 +18,7 @@ import java.util.List;
 
 @JsonComponent
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RequiredArgsConstructor
 public class ProbabilityItemMapDeserializer extends JsonDeserializer<ProbabilityMap<ItemReward>> {
 
     @Override

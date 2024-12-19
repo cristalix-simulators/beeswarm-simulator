@@ -6,6 +6,7 @@ import dev.matswuuu.beeswarm.item.InventoryItem;
 import dev.matswuuu.beeswarm.item.ItemService;
 import dev.matswuuu.beeswarm.item.craftable.usable.UsableItem;
 import dev.matswuuu.beeswarm.item.craftable.usable.repeatable.RepeatableUsableItem;
+import dev.matswuuu.beeswarm.service.description.DescriptionServiceDispatcher;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
@@ -18,10 +19,11 @@ import java.util.Map;
 
 @Repository
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RequiredArgsConstructor
 public class UserRepository {
 
     ItemService itemService;
+    DescriptionServiceDispatcher descriptionServiceDispatcher;
 
     public AbstractItem changeItemAmount(User user, AbstractItem item, long amount) {
         if (amount == 0) return item;
@@ -38,21 +40,21 @@ public class UserRepository {
 
         if (item instanceof InventoryItem) {
             if (itemAmount <= 0)
-                ModTransferManager.get().send(ModTransferChannel.ITEM_REMOVE, user, item.getName());
+                ModTransferManager.get().send(ModTransferChannel.ITEM_REMOVE, user, itemName);
             else if (!contained)
                 ModTransferManager.get().send(ModTransferChannel.ITEM_ADD, user,
-                        item.getName(),
+                        itemName,
                         item.getLocalizedName(),
                         item.getInventoryLocalizedName(),
                         item.getDescription(),
-                        item.getCharacteristics(),
+                        descriptionServiceDispatcher.getListDescription(itemName),
                         item.getClass().getSimpleName(),
                         item instanceof UsableItem,
                         item instanceof RepeatableUsableItem,
                         itemAmount
                 );
             else
-                ModTransferManager.get().send(ModTransferChannel.ITEM_UPDATE, user, item.getName(), itemAmount);
+                ModTransferManager.get().send(ModTransferChannel.ITEM_UPDATE, user, itemName, itemAmount);
         }
 
         return item;
@@ -74,15 +76,5 @@ public class UserRepository {
     public void changePollenAmount(User user, double amount) {
         user.setPollen(user.getPollen() + amount);
     }
-
-//    public void changeStats(User user, Stats stat, float percent) {
-//        user.getStatMap().merge(stat, percent, Float::sum);
-//    }
-//
-//    public void changeStats(User user, Map<Stats, Float> stats, double multiplier) {
-//        var userStats = user.getStatMap();
-//        for (var e : stats.entrySet())
-//            userStats.merge(e.getKey(), (float) (e.getValue() * multiplier), Float::sum);
-//    }
 
 }

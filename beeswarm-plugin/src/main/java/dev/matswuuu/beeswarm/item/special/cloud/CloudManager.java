@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.item.special.cloud;
 
 //@Component
 //@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-//@RequiredArgsConstructor(onConstructor_ = @Autowired)
+//@RequiredArgsConstructor
 public class CloudManager {
 
 //    UserRepository userRepository;
@@ -24,7 +24,7 @@ public class CloudManager {
 //        var state = event.isIntersect();
 //
 //        clouds.put(uuid, state);
-//        userRepository.changeStats(user, Stats.POLLEN, state ? 0.25 : -0.25);
+//        userRepository.changeStatName(user, StatName.POLLEN, state ? 0.25 : -0.25);
 //    }
 //
 //    private void spawnCloud(User user, Field field) {

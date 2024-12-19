@@ -10,7 +10,7 @@ public class StatMap extends HashMap<String, Stat> {
         return value == null ? new CountableStat("", 0) : value;
     }
 
-    public Number getValue(String key) {
+    public float getValue(String key) {
         return get(key).getValue();
     }
 

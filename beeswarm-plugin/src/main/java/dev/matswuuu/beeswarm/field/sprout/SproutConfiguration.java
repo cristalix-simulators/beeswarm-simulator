@@ -20,7 +20,7 @@ import java.util.stream.Collectors;
 @Setter
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RequiredArgsConstructor
 public class SproutConfiguration {
 
     ProbabilityMap<String> sproutChances;

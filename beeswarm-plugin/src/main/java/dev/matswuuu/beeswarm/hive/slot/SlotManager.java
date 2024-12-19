@@ -39,7 +39,7 @@ import java.util.stream.DoubleStream;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RequiredArgsConstructor
 public class SlotManager {
 
     List<Location> hiveBlocks = new ArrayList<>();

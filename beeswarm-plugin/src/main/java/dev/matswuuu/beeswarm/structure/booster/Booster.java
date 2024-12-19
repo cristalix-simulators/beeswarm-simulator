@@ -5,6 +5,7 @@ import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.effect.FieldEffect;
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.structure.Structure;
+import dev.matswuuu.beeswarm.user.data.StatName;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
@@ -21,7 +22,7 @@ public class Booster extends Structure implements FieldEffect {
 
     String localizedName = I18N.BEESWARM_STRUCTURE_BOOSTER_LOCALIZED_NAME;
     double duration = Duration.ofMinutes(15).toSeconds();
-    Map<String, Float> buffs = Map.of(Stats.POLLEN, 1F);
+    Map<String, Float> buffs = Map.of(StatName.POLLEN, 1F);
     Field.FieldColor color;
     String effectId;
 

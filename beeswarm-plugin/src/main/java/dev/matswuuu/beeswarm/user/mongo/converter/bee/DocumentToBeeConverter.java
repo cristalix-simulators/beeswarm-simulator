@@ -16,7 +16,7 @@ import org.springframework.stereotype.Component;
 @ReadingConverter
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RequiredArgsConstructor
 public class DocumentToBeeConverter implements Converter<Document, Bee> {
 
     EggManager eggManager;

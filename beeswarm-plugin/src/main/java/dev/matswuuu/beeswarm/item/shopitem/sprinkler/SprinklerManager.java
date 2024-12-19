@@ -9,6 +9,7 @@ import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.field.FlowerBlock;
 import dev.matswuuu.beeswarm.user.data.Equipment;
+import dev.matswuuu.beeswarm.user.data.StatName;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.BlockUtil;
 import dev.matswuuu.beeswarm.message.MessageUtil;
@@ -30,7 +31,7 @@ import java.util.*;
 
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RequiredArgsConstructor
 public class SprinklerManager {
 
     FieldService fieldService;
@@ -73,10 +74,10 @@ public class SprinklerManager {
         new ConstructionCreatedEvent(construction).callEvent();
 
         constructions.add(construction);
-// todo: send updated sprinkler stats to client
+// todo: send updated sprinkler StatName to client
 
-        var userStats = user.getStatMap();
-        if (constructions.size() > userStats.get(Stats.SPRINKLER_COUNT)) {
+        var userStatName = user.getStatMap();
+        if (constructions.size() > userStatName.getValue(StatName.SPRINKLER_COUNT)) {
             new ConstructionRemovedEvent(constructions.removeFirst(),
                     ConstructionRemovedEvent.RemoveCause.CUSTOM).callEvent();
         }
@@ -86,7 +87,7 @@ public class SprinklerManager {
             (double) playerMid.getBlockX(),
             (double) playerMid.getBlockY(),
             (double) playerMid.getBlockZ(),
-            userStats.get(Stats.SPRINKLER_RATE).intValue()
+            (int) userStatName.getValue(StatName.SPRINKLER_RATE)
         );
     }
 

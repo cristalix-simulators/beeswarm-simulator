@@ -26,7 +26,7 @@ import java.util.*;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 @Setter
 @Getter
-public class User implements GamePlayer {
+public class User extends GamePlayer {
 
     Map<Equipment, AbstractShopItem> equipment = new EnumMap<>(Equipment.class);
     Map<String, AbstractItem> items = new HashMap<>();
@@ -56,7 +56,7 @@ public class User implements GamePlayer {
     boolean converting;
 
     public User(UUID id) {
-//        super(id);
+        super(id);
     }
 
 }

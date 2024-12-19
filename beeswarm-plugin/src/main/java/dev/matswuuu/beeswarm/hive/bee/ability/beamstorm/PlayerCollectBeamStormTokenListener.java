@@ -22,7 +22,7 @@ import java.util.Collections;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RequiredArgsConstructor
 public class PlayerCollectBeamStormTokenListener {
 
     PollenManager pollenManager;

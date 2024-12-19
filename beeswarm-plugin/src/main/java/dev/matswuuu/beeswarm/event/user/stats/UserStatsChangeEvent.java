@@ -15,18 +15,18 @@ public class UserStatsChangeEvent extends GamePlayerEvent<User> {
 
     public static final HandlerList handlers = new HandlerList();
 
-    Map<String, Float> stats;
+    Map<String, Float> StatName;
     int multiplier;
 
-    public UserStatsChangeEvent(User user, Map<String, Float> stats, int multiplier) {
+    public UserStatsChangeEvent(User user, Map<String, Float> StatName, int multiplier) {
         super(user);
-        this.stats = stats;
+        this.StatName = StatName;
         this.multiplier = multiplier;
     }
 
     public UserStatsChangeEvent(User user, String stat, float value, int multiplier) {
         super(user);
-        this.stats = Map.of(stat, value);
+        this.StatName = Map.of(stat, value);
         this.multiplier = multiplier;
     }
 

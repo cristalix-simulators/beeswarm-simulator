@@ -16,7 +16,7 @@ import java.util.ArrayList;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RequiredArgsConstructor
 public class PlayerRegisterPacketHandlerListener {
 
     EventMobManager eventMobManager;

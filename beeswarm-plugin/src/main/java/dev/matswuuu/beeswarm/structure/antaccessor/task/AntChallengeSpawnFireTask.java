@@ -23,7 +23,7 @@ import java.util.*;
 @Scheduler(period = 2)
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RequiredArgsConstructor
 public class AntChallengeSpawnFireTask implements Runnable {
 
     Set<FireBlock> fireBlocks = new HashSet<>();

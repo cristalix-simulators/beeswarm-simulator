@@ -10,6 +10,7 @@ import dev.matswuuu.beeswarm.hive.bee.Bee;
 import dev.matswuuu.beeswarm.leaderboard.data.LeaderboardKey;
 import dev.matswuuu.beeswarm.message.MessageUtil;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
+import dev.matswuuu.beeswarm.user.data.StatName;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
@@ -26,7 +27,7 @@ import java.util.concurrent.TimeUnit;
 
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RequiredArgsConstructor
 public class PollenConversionService {
 
     GuideService guideService;
@@ -36,11 +37,11 @@ public class PollenConversionService {
             .build();
 
     public void convert(User user, Bee bee) {
-        var stats = user.getStatMap();
+        var statMap = user.getStatMap();
         var hasSubscription = user.getSubscriptions().containsKey("honey_speed");
 
         var pollen = (long) (bee.getProductionAmount() *
-                stats.get(Stats.CONVERT_RATE)) *
+                statMap.getValue(StatName.CONVERT_RATE)) *
                 (bee.isGifted() ? 1.5 : 1) *
                 (hasSubscription ? 2 : 1);
 
@@ -76,7 +77,7 @@ public class PollenConversionService {
             return false;
         }
 
-        var honey = pollen * user.getStatMap().get(Stats.HONEY_PER_POLLEN);
+        var honey = pollen * user.getStatMap().getValue(StatName.HONEY_PER_POLLEN);
 
         new UserCompleteTaskEvent(user, QuestRequirement.MAKE_HONEY, honey).callEvent();
         var userLeaderboardData = user.getLeaderboardData();

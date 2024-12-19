@@ -19,7 +19,7 @@ import java.util.Map;
 @ReadingConverter
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RequiredArgsConstructor
 public class DocumentToEnemyMobConverter implements Converter<Document, EnemyMob> {
 
     ObjectMapper objectMapper;

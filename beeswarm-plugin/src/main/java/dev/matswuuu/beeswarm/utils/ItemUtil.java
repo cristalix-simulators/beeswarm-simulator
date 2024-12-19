@@ -24,9 +24,4 @@ public class ItemUtil {
         return I18NPattern.ITEM_DESCRIPTION_PATTERN.formatted(itemName);
     }
 
-    public Map<String, Float> getBuffs(JsonObject jsonObject) {
-        return jsonObject.asMap().entrySet().stream()
-                .collect(Collectors.toMap(Map.Entry::getKey, e -> e.getValue().getAsFloat()));
-    }
-
 }

@@ -4,6 +4,7 @@ import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.hive.bee.BeeService;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.beeswarm.utils.StatUtil;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerQuitEvent;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
@@ -23,7 +24,7 @@ import java.util.UUID;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RequiredArgsConstructor
 public class PlayerCollectMarkTokenListener {
 
     @Getter
@@ -42,7 +43,7 @@ public class PlayerCollectMarkTokenListener {
                 .color(Color.WHITE)
                 .size(4.5)
                 .onCollisionStateChange((_, state) ->
-                        userRepository.changeStats(user, token.getBuffs(), state ? 1 : -1))
+                        StatUtil.merge(user, token.getBuffs(), state ? 1 : -1))
                 .build();
         Wada.get().getZoneManager().addZone(zone);
 

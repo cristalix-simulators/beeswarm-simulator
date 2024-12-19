@@ -3,32 +3,28 @@ package dev.matswuuu.beeswarm.hive.bee.ability;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.gson.JsonObject;
 import dev.matswuuu.beeswarm.ModTransferChannel;
-import dev.matswuuu.beeswarm.attribute.JsonManager;
+import dev.matswuuu.beeswarm.service.json.JsonManager;
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.event.user.token.UserTokenSpawnEvent;
 import dev.matswuuu.beeswarm.hive.bee.Bee;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.RandomUtil;
-import dev.matswuuu.sprukkit.library.command.annotations.validation.Sender;
 import dev.matswuuu.sprukkit.library.game.sound.SoundManager;
 import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
-import dev.matswuuu.sprukkit.library.modtransfer.annotations.MessageHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.Location;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.Map;
-import java.util.UUID;
 
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RequiredArgsConstructor
 public class AbilityService implements JsonManager {
 
     GameWorldService gameWorldService;
@@ -38,12 +34,14 @@ public class AbilityService implements JsonManager {
 
     @Override
     public JsonObject getJson(String key) {
-        return jsonAbilities.get(key).getValue();
+        return jsonAbilities.containsKey(key) ?
+                jsonAbilities.get(key).getValue() : null;
     }
 
     @Override
     public Class<?> getJsonClass(String key) {
-        return jsonAbilities.get(key).getKey();
+        return jsonAbilities.containsKey(key) ?
+                jsonAbilities.get(key).getKey() : null;
     }
 
     @GenericEventHandler

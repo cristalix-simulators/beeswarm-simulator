@@ -14,7 +14,7 @@ import org.springframework.stereotype.Component;
 @ReadingConverter
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RequiredArgsConstructor
 public class DocumentToAbstractItemConverter implements Converter<Document, AbstractItem> {
 
     ItemService itemService;

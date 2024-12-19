@@ -2,14 +2,15 @@ package dev.matswuuu.beeswarm.item.shopitem.tool;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.user.item.shopitem.UserEquipShopItemEvent;
-import dev.matswuuu.beeswarm.event.user.stats.UserStatsChangeEvent;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.field.FlowerBlock;
 import dev.matswuuu.beeswarm.message.CursorMessageManager;
 import dev.matswuuu.beeswarm.user.PollenManager;
 import dev.matswuuu.beeswarm.user.data.Equipment;
+import dev.matswuuu.beeswarm.user.data.StatName;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.CooldownUtil;
+import dev.matswuuu.beeswarm.utils.StatUtil;
 import dev.matswuuu.beeswarm.utils.UserUtil;
 import dev.matswuuu.sprukkit.library.event.packet.AsyncGamePlayerReceivePacketEvent;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
@@ -24,7 +25,7 @@ import org.springframework.stereotype.Component;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RequiredArgsConstructor
 public class ToolManager {
 
     SchedulerService schedulerService;
@@ -34,9 +35,9 @@ public class ToolManager {
 
     private void dig(User user) {
         var tool = (Tool) user.getEquipment().get(Equipment.TOOL);
-        var userStats = user.getStatMap();
-        var pollen = userStats.get(Stats.POLLEN_COLLECT);
-        var patches = userStats.get(Stats.PATCHES_COLLECT);
+        var userStatName = user.getStatMap();
+        var pollen = userStatName.getValue(StatName.POLLEN_COLLECT);
+        var patches = userStatName.getValue(StatName.PATCHES_COLLECT);
         var color = tool.getColor();
 
         var blocks = tool.getPattern().getPattern().getBlocks(patches, user.getPlayer());
@@ -51,7 +52,7 @@ public class ToolManager {
 
             fb.decrease();
             var pollenAndHoney = pollenManager.collectPollen(user, fb, multiplier * pollen *
-                    user.getStatMap().get(Stats.TOOL_POLLEN));
+                    user.getStatMap().getValue(StatName.TOOL_POLLEN));
             collectedPollen += pollenAndHoney[0];
             collectedHoney += pollenAndHoney[1];
         }
@@ -64,7 +65,7 @@ public class ToolManager {
         var user = event.getGamePlayer();
         var item = event.getPreviousItem();
         if (item != null && user.getEquipment().containsKey(item.getPart()))
-            new UserStatsChangeEvent(user, item.getBuffs(), -1).callEvent();
+            StatUtil.merge(user, item.getBuffs(), -1);
 
         ModTransferManager.get().send(
                 ModTransferChannel.TOOL_COOLDOWN_UPDATE, user, event.getCurrentItem().getCooldown());
@@ -73,12 +74,9 @@ public class ToolManager {
     @GenericEventHandler
     public void onAsyncGamePlayerReceivePacket(AsyncGamePlayerReceivePacketEvent<PacketPlayInArmAnimation> event) {
         var user = UserUtil.getUser(event.getPlayer());
-
-        schedulerService.runTask(() -> {
-            var tool = (Tool) user.getEquipment().get(Equipment.TOOL);
-            var cooldown = tool.getCooldown();
-            CooldownUtil.execute(user, "tool", () -> dig(user), cooldown);
-        });
+        var tool = (Tool) user.getEquipment().get(Equipment.TOOL);
+        var cooldown = tool.getCooldown();
+        schedulerService.runTask(() -> CooldownUtil.execute(user, "tool", () -> dig(user), cooldown));
     }
 
 }

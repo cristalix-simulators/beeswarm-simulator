@@ -38,36 +38,4 @@ public class BoostItem extends AbstractItem implements UsableItem, Effect {
         return name;
     }
 
-    public static abstract class BoostItemBuilder<C extends BoostItem, B extends BoostItemBuilder<C, B>>
-            extends AbstractItem.AbstractItemBuilder<C, B> {
-
-        public B buffs(Map<String, Float> buffs) {
-            this.buffs = buffs;
-
-            var characteristics = getCharacteristics();
-            characteristics = characteristics == null ? new ArrayList<>() : characteristics;
-            characteristics.addAll(0, ItemUtil.getCharacteristics(buffs, true));
-            super.characteristics(characteristics);
-
-            return self();
-        }
-
-        public B duration(double duration) {
-            this.duration = duration;
-
-            var characteristics = getCharacteristics();
-            characteristics = characteristics == null ? new ArrayList<>() : characteristics;
-            var stringDuration = TimeFormatter.of(TimeUnit.SECONDS, (long) duration)
-                    .with(TimeFormatter.TimeField.HOUR)
-                    .with(TimeFormatter.TimeField.MINUTE)
-                    .with(TimeFormatter.TimeField.SECOND)
-                    .get();
-            characteristics.addLast(I18n.of(I18N.BEESWARM_BUFF_DURATION, I18N.BEESWARM_USER_STATS_DURATION, stringDuration));
-            super.characteristics(characteristics);
-
-            return self();
-        }
-
-    }
-
 }

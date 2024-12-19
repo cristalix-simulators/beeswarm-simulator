@@ -8,9 +8,10 @@ import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.user.passiveability.UserEquipPassiveAbilityEvent;
 import dev.matswuuu.beeswarm.event.user.passiveability.UserRemovePassiveAbilityEvent;
-import dev.matswuuu.beeswarm.event.user.stats.UserStatsChangeEvent;
+import dev.matswuuu.beeswarm.service.stat.StatService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.ItemUtil;
+import dev.matswuuu.beeswarm.utils.StatUtil;
 import dev.matswuuu.sprukkit.library.command.annotations.validation.Sender;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerQuitEvent;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
@@ -30,7 +31,7 @@ import java.util.concurrent.TimeUnit;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RequiredArgsConstructor
 public class AmuletManager {
 
     @Qualifier("amuletsJson")
@@ -38,6 +39,7 @@ public class AmuletManager {
     Cache<UUID, Amulet> newAmuletsCache = CacheBuilder.newBuilder()
             .expireAfterWrite(5, TimeUnit.MINUTES)
             .build();
+    StatService statService;
 
     private Map<String, Float> deserializeBuffs(JsonElement json, int amount) {
         var jsonObject = json.getAsJsonObject();
@@ -69,7 +71,7 @@ public class AmuletManager {
         var name = jsonObject.get("name").getAsString();
         var amuletType = jsonObject.get("type").getAsString();
 
-        var buffs = new EnumMap<Stats, Float>(Stats.class);
+        var buffs = new HashMap<String, Float>();
         if (jsonObject.has("guaranteedBuffs")) {
             buffs.putAll(deserializeBuffs(jsonObject.get("guaranteedBuffs"), 0));
             buffs.putAll(deserializeBuffs(jsonObject.get("possibleBuffs"), 0));
@@ -101,9 +103,9 @@ public class AmuletManager {
             newAmuletsCache.put(uuid, amulet);
             ModTransferManager.get().send(ModTransferChannel.AMULET_CONFIRMATION_SCREEN_OPEN, user,
                     previousAmulet.getName(),
-                    ItemUtil.getCharacteristics(previousAmulet.getBuffs(), true),
+                    statService.getCharacteristics(previousAmulet.getBuffs(), true),
                     amuletName,
-                    ItemUtil.getCharacteristics(amulet.getBuffs(), true)
+                    statService.getCharacteristics(amulet.getBuffs(), true)
             );
         }
     }
@@ -138,11 +140,11 @@ public class AmuletManager {
 
         if (previousAmulet != null && !previousAmulet.equals(amulet)) {
             var buffs = previousAmulet.getBuffs();
-            new UserStatsChangeEvent(user, buffs, -1).callEvent();
+            StatUtil.merge(user, buffs, -1);
             new UserRemovePassiveAbilityEvent(user, previousAmulet).callEvent();
         }
 
-        new UserStatsChangeEvent(user, amulet.getBuffs(), 1).callEvent();
+        StatUtil.merge(user, amulet.getBuffs(), 1);
         user.getAmulets().put(amuletType, amulet);
         ModTransferManager.get().send(
                 ModTransferChannel.AMULET_EQUIP, user, amuletType, amulet.getName());

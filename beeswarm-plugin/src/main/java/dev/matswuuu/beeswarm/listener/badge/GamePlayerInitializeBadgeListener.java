@@ -4,6 +4,7 @@ import dev.matswuuu.beeswarm.badge.BadgeManager;
 import dev.matswuuu.beeswarm.badge.data.BadgeType;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.beeswarm.utils.StatUtil;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerInitializeEvent;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
@@ -14,7 +15,7 @@ import org.springframework.stereotype.Component;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RequiredArgsConstructor
 public class GamePlayerInitializeBadgeListener {
 
     UserRepository userRepository;
@@ -27,8 +28,7 @@ public class GamePlayerInitializeBadgeListener {
             var type = badgeData.getType();
             if (type != BadgeType.JUNIOR) {
                 var badge = badgeManager.getBadge(badgeData.getName());
-                userRepository.changeStats(user,
-                        badge.buff(), badge.buffValues().get(type.ordinal() - 1));
+                StatUtil.merge(user, badge.buff(), badge.buffValues().get(type.ordinal() - 1));
             }
         }
     }

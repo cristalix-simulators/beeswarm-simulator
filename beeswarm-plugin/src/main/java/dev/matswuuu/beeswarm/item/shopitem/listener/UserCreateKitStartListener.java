@@ -20,7 +20,7 @@ import java.util.Map;
 @Component
 @Setter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RequiredArgsConstructor
 public class UserCreateKitStartListener {
 
     UserRepository userRepository;

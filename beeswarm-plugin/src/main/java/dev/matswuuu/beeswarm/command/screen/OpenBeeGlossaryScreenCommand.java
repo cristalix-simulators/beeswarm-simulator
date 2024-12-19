@@ -24,7 +24,7 @@ import java.util.List;
 )
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RequiredArgsConstructor
 public class OpenBeeGlossaryScreenCommand {
 
     List<BeeType> beeTypes;
@@ -32,10 +32,9 @@ public class OpenBeeGlossaryScreenCommand {
     @Cooldown(value = 5, id = "glossary-bee-screen")
     @CommandHandler
     public void execute(@Sender Player sender) {
-        var comparator = Comparator.comparing(type -> ((BeeType) type).getRarity());
         var types = new ArrayList<>(beeTypes);
+        var comparator = Comparator.comparing(type -> ((BeeType) type).getRarity());
         types.sort(comparator);
-
         ModTransferManager.get().send(ModTransferChannel.GLOSSARY_BEE_LOAD, sender, types);
     }
 

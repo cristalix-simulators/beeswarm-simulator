@@ -5,17 +5,13 @@ import dev.matswuuu.beeswarm.user.data.PercentageStat;
 import dev.matswuuu.beeswarm.user.data.Stat;
 import dev.matswuuu.beeswarm.user.data.StatMap;
 import dev.matswuuu.beeswarm.utils.Utils;
-import dev.matswuuu.sprukkit.library.util.I18n;
 import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Service;
 
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @Service
@@ -23,29 +19,34 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class StatService {
 
-    Map<String, Stat> defaultStats = new HashMap<>();
+    Map<String, Stat> defaultStatName = new HashMap<>();
     Collection<StatCreator> creators;
 
     @PostConstruct
     public void init() {
         for (var creator : creators) {
-            defaultStats.putAll(creator.createStatsMap());
+            defaultStatName.putAll(creator.createStatNameMap());
         }
     }
 
     public void fillMap(StatMap statMap) {
-        for (var e : defaultStats.entrySet())
+        for (var e : defaultStatName.entrySet())
             statMap.put(e.getKey(), e.getValue().clone());
     }
 
-    public List<String> getCharacteristics(Map<String, Float> buffs, boolean active) {
-        if (buffs == null) return List.of();
+    public List<String> getCharacteristics(StatMap statMap, boolean active) {
+        var map = statMap.entrySet().stream()
+                .collect(Collectors.toMap(Map.Entry::getKey, e -> e.getValue().getValue()));
+        return getCharacteristics(map, active);
+    }
 
+    public List<String> getCharacteristics(Map<String, Float> buffs, boolean active) {
+        if (buffs == null) return new ArrayList<>();
         return buffs.entrySet().stream()
                 .map(e -> {
-                    var stat = defaultStats.get(e.getKey());
+                    var stat = defaultStatName.get(e.getKey());
                     var number = e.getValue() * (stat instanceof PercentageStat ? 100 : 1);
-                    return stat.i18nOf(active, stat.getName(), Utils.formatNumber(number));
+                    return stat.i18nOf(active, stat.getI18NKey(), Utils.formatNumber(number));
                 })
                 .collect(Collectors.toList());
     }

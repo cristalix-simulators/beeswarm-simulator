@@ -4,6 +4,7 @@ import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.field.FlowerBlock;
 import dev.matswuuu.beeswarm.message.CursorMessageManager;
 import dev.matswuuu.beeswarm.user.PollenManager;
+import dev.matswuuu.beeswarm.user.data.StatName;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
 import dev.matswuuu.sprukkit.library.scheduler.Scheduler;
@@ -16,7 +17,7 @@ import org.springframework.stereotype.Component;
 @Scheduler(period = 50)
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RequiredArgsConstructor
 public class BeeGatherTask implements Runnable {
 
     GamePlayerService gamePlayerService;
@@ -36,7 +37,7 @@ public class BeeGatherTask implements Runnable {
     }
 
     private void gather(User user, Bee bee, FlowerBlock fb) {
-        var pollen = bee.getGatherAmount() * user.getStatMap().get(Stats.BEE_POLLEN) *
+        var pollen = bee.getGatherAmount() * user.getStatMap().getValue(StatName.BEE_POLLEN) *
                 (bee.isGifted() ? 1.5 : 1);
 
         var hasSubscription = user.getSubscriptions().containsKey("double_pollen");

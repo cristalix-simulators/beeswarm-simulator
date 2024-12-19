@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.hive.bee.ability;
 
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.hive.bee.Bee;
+import dev.matswuuu.beeswarm.user.data.StatName;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.RandomUtil;
 import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
@@ -17,7 +18,7 @@ import org.springframework.stereotype.Component;
 @Scheduler(period = 20)
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RequiredArgsConstructor
 public class AbilityCreateTask implements Runnable {
 
     GamePlayerService gamePlayerService;
@@ -57,7 +58,7 @@ public class AbilityCreateTask implements Runnable {
     }
 
     private void setCooldown(User user, Bee bee) {
-        var rate = user.getStatMap().get(Stats.BEE_ABILITY_RATE);
+        var rate = user.getStatMap().getValue(StatName.BEE_ABILITY_RATE);
         var randomTime = RandomUtils.nextInt(40, 60);
         var cooldown = (long) (randomTime - randomTime * rate);
         bee.setNextToken(System.currentTimeMillis() + cooldown * 1_000);

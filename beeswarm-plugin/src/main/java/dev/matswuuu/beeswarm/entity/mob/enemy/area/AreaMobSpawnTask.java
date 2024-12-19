@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.entity.mob.enemy.area;
 import dev.matswuuu.beeswarm.entity.mob.enemy.EnemyMob;
 import dev.matswuuu.beeswarm.event.user.mob.enemy.EnemyMobDieEvent;
 import dev.matswuuu.beeswarm.event.user.mob.enemy.EnemyMobSpawnEvent;
+import dev.matswuuu.beeswarm.user.data.StatName;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
 import dev.matswuuu.sprukkit.library.scheduler.Scheduler;
@@ -19,7 +20,7 @@ import java.util.Map;
 @Scheduler(period = 20)
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RequiredArgsConstructor
 public class AreaMobSpawnTask extends BukkitRunnable {
 
     GamePlayerService gamePlayerService;
@@ -31,7 +32,7 @@ public class AreaMobSpawnTask extends BukkitRunnable {
 
         for (var user : gamePlayerService.getOnlineGamePlayers(User.class)) {
             var player = user.getPlayer();
-            var respawnTime = user.getStatMap().get(Stats.MOB_RESPAWN_TIME);
+            var respawnTime = user.getStatMap().getValue(StatName.MOB_RESPAWN_TIME);
 
             for (var mob : user.getMobs()) {
                 if (!(mob instanceof AreaMob areaMob)) continue;

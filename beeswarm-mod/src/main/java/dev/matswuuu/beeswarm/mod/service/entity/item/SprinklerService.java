@@ -18,7 +18,10 @@ import gg.cristalix.particle.system.parser.ParticleParser;
 import gg.cristalix.particle.system.values.number.DoubleValue;
 import gg.cristalix.particle.system.values.number.IntValue;
 import gg.cristalix.particle.system.zone.PointParticleZone;
+import lombok.AccessLevel;
 import lombok.Getter;
+import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.val;
 import org.lwjgl.input.Keyboard;
@@ -29,8 +32,9 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
 
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor
 public class SprinklerService implements Manager, HotBarBind {
-
 
     @Getter
     OverlayBindElement element =
