@@ -5,13 +5,13 @@ plugins {
     id("sprukkit-mod-reflector") version "0.0.2"
 }
 
+sprukkitManagement {
+    type = ManagementExtension.Type.MOD
+}
+
 java {
     targetCompatibility = JavaVersion.VERSION_1_8
     sourceCompatibility = JavaVersion.VERSION_1_8
-}
-
-sprukkitManagement {
-    type = ManagementExtension.Type.MOD
 }
 
 apply {

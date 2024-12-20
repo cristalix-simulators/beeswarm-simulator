@@ -4,6 +4,7 @@ import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.data.world.construction.sprinkler.SprinklerConstruction;
 import dev.matswuuu.beeswarm.event.construction.ConstructionCreatedEvent;
 import dev.matswuuu.beeswarm.event.construction.ConstructionRemovedEvent;
+import dev.matswuuu.beeswarm.event.sprinkler.GamePlayerPlaceSprinklerEvent;
 import dev.matswuuu.beeswarm.event.user.item.shopitem.UserEquipShopItemEvent;
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.FieldService;
@@ -13,6 +14,7 @@ import dev.matswuuu.beeswarm.user.data.StatName;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.BlockUtil;
 import dev.matswuuu.beeswarm.message.MessageUtil;
+import dev.matswuuu.beeswarm.utils.StatUtil;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerQuitEvent;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
@@ -40,31 +42,14 @@ public class SprinklerManager {
     public void place(User user) {
         var sprinkler = (Sprinkler) user.getEquipment().get(Equipment.SPRINKLER);
 
-        if (sprinkler == null) {
-            MessageUtil.sendMessage(user, "beeswarm.sprinkler.nosprinkler");
-            return;
-        }
+        var event = new GamePlayerPlaceSprinklerEvent(user, sprinkler);
+        event.callEvent();
+        if (event.isCancelled()) return;
 
         var player = user.getPlayer();
         var playerMid = player.getLocation();
-
-        var field = fieldService.getField(user);
-        if (field != null && field.getFieldColor() == Field.FieldColor.INFINITIVE) {
-            MessageUtil.sendMessage(user, "beeswarm.field.notification1");
-            return;
-        }
-
-        var flowerBlock = fieldService.getFlowerBlock(playerMid);
-        if (field == null || flowerBlock == null) {
-            MessageUtil.sendMessage(user, "beeswarm.field.notification");
-            return;
-        }
-
-        var constructions = sprinkler.getConstructions();
-        if (checkDistance(sprinkler, playerMid)) {
-            MessageUtil.sendMessage(user, "beeswarm.sprinkler.tooclose");
-            return;
-        }
+        var field = event.getField();
+        var flowerBlock = event.getFlowerBlock();
 
         player.teleport(playerMid.clone().add(playerMid.getDirection().setY(0).multiply(5)));
 
@@ -73,11 +58,12 @@ public class SprinklerManager {
                     flowerBlock.getBlock().getWorld(), blocks, user.getId(), flowerBlock);
         new ConstructionCreatedEvent(construction).callEvent();
 
+        var constructions = sprinkler.getConstructions();
         constructions.add(construction);
 // todo: send updated sprinkler StatName to client
 
-        var userStatName = user.getStatMap();
-        if (constructions.size() > userStatName.getValue(StatName.SPRINKLER_COUNT)) {
+        var userStatMap = user.getStatMap();
+        if (constructions.size() > userStatMap.getValue(StatName.SPRINKLER_COUNT)) {
             new ConstructionRemovedEvent(constructions.removeFirst(),
                     ConstructionRemovedEvent.RemoveCause.CUSTOM).callEvent();
         }
@@ -87,19 +73,8 @@ public class SprinklerManager {
             (double) playerMid.getBlockX(),
             (double) playerMid.getBlockY(),
             (double) playerMid.getBlockZ(),
-            (int) userStatName.getValue(StatName.SPRINKLER_RATE)
+            (int) userStatMap.getValue(StatName.SPRINKLER_RATE)
         );
-    }
-
-    private boolean checkDistance(Sprinkler sprinkler, Location sprinklerLocation) {
-        for (var sprinklerBlock : sprinkler.getConstructions()) {
-            var loc1 = sprinklerBlock.getFlowerBlock().getLocation();
-            if (loc1.getWorld().equals(sprinklerLocation.getWorld()) &&
-                    loc1.distanceSquared(sprinklerLocation) < 49)
-                return true;
-        }
-
-        return false;
     }
 
     private Collection<Block> copyBlocks(FlowerBlock flowerBlock, Sprinkler sprinkler) {
@@ -136,23 +111,10 @@ public class SprinklerManager {
         );
     }
 
-    private void removeAll(Sprinkler sprinkler) {
+    public void removeAll(Sprinkler sprinkler) {
         for (var construction : sprinkler.getConstructions())
             new ConstructionRemovedEvent(construction,
                     ConstructionRemovedEvent.RemoveCause.CUSTOM).callEvent();;
-    }
-
-    @GenericEventHandler
-    public void onUserEquipShopItem(UserEquipShopItemEvent<Sprinkler> event) {
-        var previous = event.getPreviousItem();
-        if (previous != null) removeAll(previous);
-    }
-
-    @GenericEventHandler
-    public void onGamePlayerQuit(GamePlayerQuitEvent<User> event) {
-        var user = event.getGamePlayer();
-        var sprinkler = user.getEquipment().get(Equipment.SPRINKLER);
-        if (sprinkler != null) removeAll((Sprinkler) sprinkler);
     }
 
 }

@@ -6,6 +6,7 @@ import dev.matswuuu.beeswarm.utils.BlockUtil;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
+import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.block.Block;
@@ -22,15 +23,16 @@ import java.util.stream.Collectors;
 public class SprinklerConstruction extends WorldConstruction {
 
     UUID ownerId;
-    FlowerBlock flowerBlock;
-    List<Material> materials;
 
-    public SprinklerConstruction(World world, Collection<Block> blocks,
-                                 UUID ownerId, FlowerBlock flowerBlock) {
+    public SprinklerConstruction(Location
+            location,
+                                 UUID ownerId) {
         super(world, BlockUtil.blocksToVectors(blocks));
         this.ownerId = ownerId;
-        this.flowerBlock = flowerBlock;
-        this.materials = blocks.stream().map(Block::getType).toList();
+    }
+
+    public Location getLocation() {
+        return getLocations().getFirst();
     }
 
 }

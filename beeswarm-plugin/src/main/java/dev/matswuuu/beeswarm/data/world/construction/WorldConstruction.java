@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.Bukkit;
+import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.util.Vector;
@@ -45,7 +46,14 @@ public abstract class WorldConstruction {
     public List<Block> getBlocks() {
         var world = getWorld();
         return blocks.stream()
-                .map(b -> world.getBlockAt(b.getBlockX(), b.getBlockY(), b.getBlockZ()))
+                .map(v -> world.getBlockAt(v.getBlockX(), v.getBlockY(), v.getBlockZ()))
+                .toList();
+    }
+
+    public List<Location> getLocations() {
+        var world = getWorld();
+        return blocks.stream()
+                .map(v -> new Location(world, v.getX(), v.getY(), v.getZ()))
                 .toList();
     }
 

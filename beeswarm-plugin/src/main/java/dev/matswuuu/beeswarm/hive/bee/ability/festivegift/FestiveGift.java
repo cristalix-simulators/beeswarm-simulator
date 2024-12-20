@@ -17,5 +17,5 @@ public class FestiveGift extends AbstractAbility {
 
     int players;
     Map<String, Integer> items;
-
+    
 }

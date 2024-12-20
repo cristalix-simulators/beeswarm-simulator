@@ -1,9 +1,6 @@
 beeswarm:
   honey: "Мёд \uE32C"
   success: "§aУспешно!"
-  sprinkler:
-    nosprinkler: "§cУ Вас нет разбрызгивателя"
-    tooclose: "§cСлишком близко!"
   amulet:
     equip-amulet: "§aВы экипировали новый амулет: \"§6§l%a§a\"!"
     playerquipedamulet: "§aВы экипировали новый амулет!"
