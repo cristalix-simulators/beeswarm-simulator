@@ -122,7 +122,7 @@ public class Main {
         files.addAll(FileUtils.listFiles(new File("resources/textures/blocks"), new String[]{"png"}, true));
         files.addAll(FileUtils.listFiles(new File("resources/model/item/sprinkler"), new String[]{"json"}, true));
         for (var file : files) {
-            var name = file.getName().replace(".png", "").toLowerCase();
+            var name = file.getName().replace(".json", "").replace(".png", "").toLowerCase();
             if (name.contains("layer") || name.contains("hive_slot") || name.contains("lawnmower")) continue;
 
             FileUtils.copyFile(file, new File(out, file.getName()));

@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.mod.element.entity.enemy.ant;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.mod.utils.NumberFormatter;
+import dev.matswuuu.beeswarm.util.TimeUtil;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
@@ -17,7 +18,7 @@ import ru.cristalix.enginex.util.math.V3;
 import ru.cristalix.i18n.I18n;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class TextInfo extends CarvedRectangle {
+public class AntChallengeTextInfo extends CarvedRectangle {
 
     Text roundText = new Text();
     Text scoreText = new Text();
@@ -31,7 +32,7 @@ public class TextInfo extends CarvedRectangle {
     @NonFinal
     long required;
     
-    public TextInfo() {
+    public AntChallengeTextInfo() {
         val challengeNameText = new Text(I18N.BEESWARM_STRUCTURE_ANT_ACCESSOR_LOCALIZED_NAME)
                 .setAutoSkip(300)
                 .setPos(new V3(0, 14))
@@ -74,7 +75,7 @@ public class TextInfo extends CarvedRectangle {
     }
 
     private void updateTimeLeft() {
-        val timeLeft = (endTime - System.currentTimeMillis()) / 1_000;
+        val timeLeft = (endTime - TimeUtil.now()) / 1_000;
         val minutes = timeLeft / 60;
         val seconds = timeLeft % 60;
         timeText.setValue(I18n.of(I18N.BEESWARM_CHALLENGE_ANT_ANT_TIME_LEFT,
@@ -86,7 +87,7 @@ public class TextInfo extends CarvedRectangle {
         scoreText.setValue(I18n.of(I18N.BEESWARM_CHALLENGE_ANT_ANT_CURRENT_SCORE, 0));
         updateProgressBar(0);
 
-        endTime = System.currentTimeMillis() + duration;
+        endTime = TimeUtil.now() + duration;
         updateTimeLeft();
         Overlay.add(this);
     }

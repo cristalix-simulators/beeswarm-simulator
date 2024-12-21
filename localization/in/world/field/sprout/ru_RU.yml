@@ -1,0 +1,8 @@
+beeswarm:
+  field:
+    sprout:
+      info:
+        damage: "\uE145 Урон %s §r(%s\\%§r)" # colorful
+        total-damage: "\uE176 Общий урон §7%s"
+        health: "\uE19A Здоровье §7%s"
+        time-left: "\uE0C4 Время §7%s"

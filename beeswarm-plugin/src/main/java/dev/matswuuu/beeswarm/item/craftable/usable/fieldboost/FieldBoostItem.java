@@ -29,4 +29,15 @@ public class FieldBoostItem extends AbstractItem implements UsableItem, FieldEff
     double duration;
     double percent;
 
+    public static abstract class FieldBoostItemBuilder<C extends FieldBoostItem, B extends FieldBoostItemBuilder<C, B>>
+            extends AbstractItem.AbstractItemBuilder<C, B> {
+
+        public B percent(float percent) {
+            this.percent = percent;
+            buffs(Map.of(StatName.POLLEN, percent));
+            return self();
+        }
+
+    }
+
 }

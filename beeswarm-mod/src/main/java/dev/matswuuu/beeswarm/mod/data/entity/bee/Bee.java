@@ -1,7 +1,10 @@
 package dev.matswuuu.beeswarm.mod.data.entity.bee;
 
 import dev.matswuuu.beeswarm.mod.entity.AbstractArmorStandEntity;
+import dev.matswuuu.beeswarm.mod.entity.AbstractEntity;
 import dev.matswuuu.sprukkit.mod.util.EntityUtil;
+import dev.xdark.clientapi.item.Item;
+import dev.xdark.clientapi.item.ItemStack;
 import dev.xdark.clientapi.math.AxisAlignedBB;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -23,11 +26,21 @@ public class Bee extends AbstractArmorStandEntity<Bee> {
     boolean movingToPlayer;
     int rotations;
 
+    boolean hidden;
+
+    private float getTargetYaw(V3 loc) {
+        val dx = location.getX() - loc.getX();
+        val dz = location.getZ() - loc.getZ();
+        return (float) (Math.atan2(dx, -dz) / Math.PI * 180D);
+    }
+
     @Override
     public void create() {
         super.create();
         setScale(0.85);
         setLocation(EntityUtil.getPlayerLocation());
+
+        if (hidden) setTexture(AbstractEntity.NULL);
     }
 
     public void followPlayer() {
@@ -54,10 +67,14 @@ public class Bee extends AbstractArmorStandEntity<Bee> {
         setLocation(loc.setYaw(yaw));
     }
 
-    private float getTargetYaw(V3 loc) {
-        val dx = location.getX() - loc.getX();
-        val dz = location.getZ() - loc.getZ();
-        return (float) (Math.atan2(dx, -dz) / Math.PI * 180D);
+    public void hide() {
+        setTexture(AbstractEntity.NULL);
+        hidden = true;
+    }
+
+    public void show() {
+        setTexture(texture);
+        hidden = false;
     }
 
 }

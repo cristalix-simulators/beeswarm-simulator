@@ -1,0 +1,93 @@
+package dev.matswuuu.beeswarm.mod.service.construction.sprinkler;
+
+import dev.matswuuu.beeswarm.mod.data.entity.construction.sprinkler.Sprinkler;
+import dev.matswuuu.beeswarm.mod.event.entity.EntityDieEvent;
+import dev.matswuuu.beeswarm.mod.event.entity.EntitySpawnEvent;
+import dev.matswuuu.beeswarm.mod.event.settings.option.SettingsOptionValueChangedEvent;
+import dev.matswuuu.beeswarm.mod.service.world.WorldService;
+import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
+import dev.matswuuu.sprukkit.mod.event.EventManager;
+import dev.matswuuu.sprukkit.mod.module.Manager;
+import gg.cristalix.particle.system.ParticleSystem;
+import gg.cristalix.particle.system.parser.ParticleParser;
+import gg.cristalix.particle.system.zone.PointParticleZone;
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
+import lombok.val;
+import ru.cristalix.enginex.Enginex;
+import ru.cristalix.enginex.renderer.contexts.WorldContext;
+
+import java.util.Collection;
+import java.util.HashSet;
+
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor
+public class SprinklerService implements Manager {
+
+    Collection<Sprinkler> sprinklers = new HashSet<>();
+    @AutowiredBean
+    WorldService worldService;
+
+    @NonFinal
+    int particles;
+
+    @Override
+    public void registerEvents(EventManager eventManager) {
+        eventManager.registerEventHandler(SettingsOptionValueChangedEvent.class, event -> {
+            val option = event.getOption();
+            if (option.getKey().equals("sprinkler-particles"))
+                particles = option.getValue().getAsInt();
+        });
+    }
+
+    @Override
+    public void initialize() {
+        val particleSystem = new ParticleSystem();
+        WorldContext.add(particleSystem);
+
+        val particleData = ParticleParser.parseFromResources("/particle/sprinkler.json");
+
+        Enginex.getTimerManager().every(1, self -> {
+            val current = System.currentTimeMillis();
+            for (val v : sprinklers) {
+                val sprinkler = v.getParticleData();
+                if (!worldService.getWorldName().equals(sprinkler.getWorld()) ||
+                        sprinkler.getNext() > current) continue;
+
+                val velocity = sprinkler.getVelocity();
+                val data = particleData.toBuilder()
+                        .velocityX(velocity)
+                        .velocityZ(velocity)
+                        .lifeTicks(sprinkler.getLifeTicks())
+                        .build();
+                val pos = sprinkler.getPos().clone().subtract(1, 0, 1);
+
+                particleSystem.spawnParticles(data, new PointParticleZone(1, 1, 1), pos, particles);
+                sprinkler.updateTime();
+            }
+        });
+    }
+
+    public void addSprinkler(Sprinkler sprinkler) {
+        sprinklers.add(sprinkler);
+        new EntitySpawnEvent<>(sprinkler).call();
+    }
+
+    public void removeSprinkler(String world, double x, double y, double z) {
+        val iterator = sprinklers.iterator();
+
+        while (iterator.hasNext()) {
+            val sprinkler = iterator.next();
+            val particleData = sprinkler.getParticleData();
+            val pos = particleData.getPos();
+            if (particleData.getWorld().equals(world) &&
+                    pos.getX() == x && pos.getY() == y && pos.getZ() == z) {
+                new EntityDieEvent<>(sprinkler).call();
+                iterator.remove();
+            }
+        }
+    }
+
+}

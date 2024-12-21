@@ -1,39 +1,37 @@
 package dev.matswuuu.beeswarm.item.shopitem.sprinkler.listener;
 
+import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.event.sprinkler.GamePlayerPlaceSprinklerEvent;
-import dev.matswuuu.beeswarm.field.Field;
-import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.item.shopitem.sprinkler.Sprinkler;
 import dev.matswuuu.beeswarm.message.MessageUtil;
+import dev.matswuuu.beeswarm.utils.UserUtil;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
-import lombok.AccessLevel;
-import lombok.RequiredArgsConstructor;
-import lombok.experimental.FieldDefaults;
 import org.bukkit.Location;
+import org.bukkit.Sound;
 import org.springframework.stereotype.Component;
 
 @Component
 public class GamePlayerPlaceSprinklerConstructionDistanceEventListener {
 
-    private boolean checkDistance(Sprinkler sprinkler, Location sprinklerLocation) {
-        for (var sprinklerBlock : sprinkler.getConstructions()) {
-            var loc1 = sprinklerBlock.getFlowerBlock().getLocation();
-            if (loc1.getWorld().equals(sprinklerLocation.getWorld()) &&
-                    loc1.distanceSquared(sprinklerLocation) < 49)
-                return true;
-        }
-        return false;
+    private boolean isTooClose(Sprinkler sprinkler, Location sprinklerLocation) {
+        var world = sprinklerLocation.getWorld();
+        return sprinkler.getConstructions().stream()
+                .anyMatch(v -> {
+                    var location = v.getLocation();
+                    return location.getWorld().equals(world) &&
+                            location.distanceSquared(sprinklerLocation) < 49;
+                });
     }
 
     @GenericEventHandler
     public void onEvent(GamePlayerPlaceSprinklerEvent event) {
-        // todo: player sound villager no
         var user = event.getGamePlayer();
         var sprinkler = event.getSprinkler();
         var playerLocation = user.getPlayer().getLocation();
 
-        if (checkDistance(sprinkler, playerLocation)) {
-            MessageUtil.sendMessage(user, "beeswarm.sprinkler.tooclose");
+        if (isTooClose(sprinkler, playerLocation)) {
+            UserUtil.playSound(user, Sound.ENTITY_VILLAGER_NO);
+            MessageUtil.sendMessage(user, I18N.BEESWARM_WORLD_CONSTRUCTION_SPRINKLER_TOO_CLOSE);
             event.setCancelled(true);
         }
     }

@@ -68,7 +68,7 @@ public class BearManager {
     public BearQuestData getQuest(Bear bear, int index) {
         var quests = bear.getQuests();
         return index >= quests.size() ?
-                null : new BearQuestData(quests.get(index));
+                null : BearQuestData.fromQuest(quests.get(index));
     }
 
     public BearQuestData getQuest(Bear bear, String name) {

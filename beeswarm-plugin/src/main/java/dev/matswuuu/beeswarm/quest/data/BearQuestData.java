@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.quest.data;
 
+import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.bear.BearQuest;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -28,10 +29,25 @@ public class BearQuestData {
     @NonFinal
     QuestState state = QuestState.IN_PROGRESS;
 
-    public BearQuestData(BearQuest bearQuest) {
-        this(bearQuest.getName(), bearQuest.getLocalizedName(), bearQuest.getStart(),
-                bearQuest.getDuring(), bearQuest.getCompletion(), bearQuest.getHoneyReward(),
-                bearQuest.getItemReward(), bearQuest.getRequirements(), new HashMap<>());
+    public static BearQuestData fromQuest(BearQuest bearQuest) {
+        var name = bearQuest.getName();
+        var lowerName = name.toLowerCase();
+        var localizedName = I18NPattern.QUEST_LOCALIZED_NAME_PATTERN.formatted(lowerName);
+        var start = I18NPattern.QUEST_START_PATTERN.formatted(lowerName);
+        var during = I18NPattern.QUEST_DURING_PATTERN.formatted(lowerName);
+        var completion = I18NPattern.QUEST_COMPLETION_PATTERN.formatted(lowerName);
+
+        return new BearQuestData(
+                name,
+                localizedName,
+                start,
+                during,
+                completion,
+                bearQuest.getHoneyReward(),
+                bearQuest.getItemReward(),
+                bearQuest.getRequirements(),
+                new HashMap<>()
+        );
     }
 
     public void complete(QuestRequirement requirement, Map<String, Long> map) {

@@ -24,10 +24,8 @@ public class SprinklerConstruction extends WorldConstruction {
 
     UUID ownerId;
 
-    public SprinklerConstruction(Location
-            location,
-                                 UUID ownerId) {
-        super(world, BlockUtil.blocksToVectors(blocks));
+    public SprinklerConstruction(Location location, UUID ownerId) {
+        super(location.getWorld(), List.of(location.toVector()));
         this.ownerId = ownerId;
     }
 

@@ -31,7 +31,6 @@ public abstract class AbstractShopItem extends AbstractItem implements Equipable
         super(builder);
         this.part = builder.part;
         this.buffs = builder.buffs == null ? Map.of() : builder.buffs;
-//        this.characteristics = ItemUtil.getCharacteristics(buffs, true);
 
         var material = switch (part) {
             case HAT -> Material.CHAINMAIL_HELMET;
@@ -42,8 +41,10 @@ public abstract class AbstractShopItem extends AbstractItem implements Equipable
             case SPRINKLER -> Material.STONE;
         };
 
-        var nbt = Map.of("Unbreakable", NBTTagByte.createTag((byte) 1));
-        this.texture = Utils.getTexturedItemStack(name, nbt);
+        this.texture = Utils.getTexturedItemStack(name);
+        var itemMeta = texture.getItemMeta();
+        itemMeta.setUnbreakable(true);
+        texture.setItemMeta(itemMeta);
         texture.setType(material);
         texture.addItemFlags(ItemFlag.values());
     }

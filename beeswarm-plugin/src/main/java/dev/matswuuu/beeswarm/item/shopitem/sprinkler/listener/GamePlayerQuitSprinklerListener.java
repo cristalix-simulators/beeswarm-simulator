@@ -1,8 +1,7 @@
 package dev.matswuuu.beeswarm.item.shopitem.sprinkler.listener;
 
-import dev.matswuuu.beeswarm.event.user.item.shopitem.UserEquipShopItemEvent;
 import dev.matswuuu.beeswarm.item.shopitem.sprinkler.Sprinkler;
-import dev.matswuuu.beeswarm.item.shopitem.sprinkler.SprinklerManager;
+import dev.matswuuu.beeswarm.item.shopitem.sprinkler.SprinklerService;
 import dev.matswuuu.beeswarm.user.data.Equipment;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerQuitEvent;
@@ -17,13 +16,13 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class GamePlayerQuitSprinklerListener {
 
-    SprinklerManager sprinklerManager;
+    SprinklerService sprinklerService;
 
     @GenericEventHandler
     public void onEvent(GamePlayerQuitEvent<User> event) {
         var user = event.getGamePlayer();
         var sprinkler = user.getEquipment().get(Equipment.SPRINKLER);
-        if (sprinkler != null) sprinklerManager.removeAll((Sprinkler) sprinkler);
+        if (sprinkler != null) sprinklerService.removeAll((Sprinkler) sprinkler);
     }
 
 }

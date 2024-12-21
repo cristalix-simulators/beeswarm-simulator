@@ -42,11 +42,11 @@ public class CursorMessageManager {
             for (var data : e.getValue()) {
                 var pollen = data.getKey();
                 if (pollen >= 1)
-                    messages.add(I18NPattern.CURSOR_HONEY_PATTERN.formatted(Utils.formatNumber(pollen)));
+                    messages.add(I18NPattern.CURSOR_POLLEN_PATTERN.formatted(Utils.formatNumber(pollen)));
 
                 var honey = data.getValue();
                 if (honey >= 1)
-                    messages.add(I18NPattern.CURSOR_POLLEN_PATTERN.formatted(Utils.formatNumber(honey)));
+                    messages.add(I18NPattern.CURSOR_HONEY_PATTERN.formatted(Utils.formatNumber(honey)));
             }
 
             ModTransferManager.get().send(

@@ -20,7 +20,7 @@ hive:
               TOOL_POLLEN: 1
           - skin: "pandabear"
             buffs:
-              MOVE_SPEED: 0.005
+              MOVE_SPEED: 0.02
               DEFENSE: 0.5
               BEE_ATTACK: 1
           - skin: "polarbear"

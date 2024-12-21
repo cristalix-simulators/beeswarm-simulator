@@ -11,6 +11,8 @@ import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import ru.cristalix.enginex.Enginex;
+import ru.cristalix.enginex.element.Text;
+import ru.cristalix.enginex.renderer.contexts.WorldContext;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -41,7 +43,12 @@ public class HiveSlotService implements Manager {
     private void loadHiveSlots(AdvancedByteBuf data) {
         while (data.isReadable()) {
             val v3 = data.readV3().add(0.5, -0.25, 0.5);
-            hiveSlots.add(new HiveSlot(v3));
+            val text = new Text()
+                    .setScale(0.16);
+
+            val hiveSlot = new HiveSlot(text, v3);
+            hiveSlots.add(hiveSlot);
+//            WorldContext.add(hiveSlot);
         }
     }
 

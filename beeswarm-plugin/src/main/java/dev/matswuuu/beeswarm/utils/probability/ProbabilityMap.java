@@ -4,6 +4,7 @@ import lombok.AccessLevel;
 import lombok.ToString;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
+import org.apache.commons.lang3.RandomUtils;
 
 import java.util.*;
 
@@ -12,7 +13,6 @@ import java.util.*;
 public class ProbabilityMap<T> {
 
     NavigableMap<Double, T> objects = new TreeMap<>();
-    Random random = new Random();
 
     @NonFinal
     double sum;
@@ -32,8 +32,8 @@ public class ProbabilityMap<T> {
         for (var e : entries) {
             var probability = e.getProbability();
             if (probability > 0) {
-                sum += e.getProbability();
                 objects.put(sum, (T) e);
+                sum += probability;
             }
         }
     }
@@ -49,10 +49,10 @@ public class ProbabilityMap<T> {
     }
 
     public T get() {
-        var index = random.nextDouble(0, sum) + 1;
+        var index = RandomUtils.nextDouble(0, sum) + 1;
         var view = objects.headMap(index);
 
-        if (view.isEmpty()) return objects.higherEntry(0d).getValue();
+        if (view.isEmpty()) return objects.higherEntry(0D).getValue();
         else return view.get(view.lastKey());
     }
 
@@ -75,15 +75,6 @@ public class ProbabilityMap<T> {
         return amount >= 100 / entry.getKey() ? entry.getValue() : get();
     }
 
-    public int getRequired(T object) {
-        var entry = objects.entrySet().stream()
-                .filter(e -> e.getValue().equals(object))
-                .findFirst()
-                .orElseThrow();
-
-        return (int) (100 / entry.getKey());
-    }
-
     public int size() {
         return objects.size();
     }
@@ -95,12 +86,6 @@ public class ProbabilityMap<T> {
 
         public Builder<T> put(double probability, T object) {
             entries.add(new AbstractMap.SimpleEntry<>(probability, object));
-            return this;
-        }
-
-        public Builder<T> ofMap(Map<Double, T> map) {
-            for (var entry : map.entrySet())
-                put(entry.getKey(), entry.getValue());
             return this;
         }
 

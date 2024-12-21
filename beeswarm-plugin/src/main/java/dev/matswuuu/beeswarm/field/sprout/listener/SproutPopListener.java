@@ -23,13 +23,17 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 @Component
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor
 public class SproutPopListener {
 
-    @GenericEventHandler(inheritedEvents = true, priority = EventPriority.MONITOR)
+    Wada wada;
+
+    @GenericEventHandler(priority = EventPriority.MONITOR)
     public void onSproutRemove(SproutRemoveEvent event) {
         var sprout = event.getSprout();
         sprout.getConstruction().getBlocks().forEach(b -> b.setType(Material.AIR));
-        Wada.get().getWorldTextModule().removeTextGlobal(sprout.getWorldText());
+        wada.getWorldTextModule().removeTextGlobal(sprout.getWorldText());
     }
 
     private Map<UUID, Double> getRewardedPlayers(Sprout sprout) {

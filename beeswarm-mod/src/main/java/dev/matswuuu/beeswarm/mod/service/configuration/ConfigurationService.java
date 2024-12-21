@@ -28,6 +28,7 @@ public class ConfigurationService implements Manager {
     private void loadJson() {
         try {
             json = JsonUtils.loadFromPath(CONFIGURATION_PATH);
+            if (json == null) json = new JsonObject();
         } catch (Exception e) {
             json = new JsonObject();
             e.printStackTrace();

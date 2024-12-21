@@ -10,10 +10,9 @@
     "enable-open-and-close-screen-animations": true
   },
   {
-    "hide-players": true,
+    "hide-players": false,
     "hide-amulets": false,
     "hide-bees": false,
-    "enable-cursor-message": true,
-    "sprinkler": [0, 5, 10]
+    "enable-cursor-message": true
   }
 ]

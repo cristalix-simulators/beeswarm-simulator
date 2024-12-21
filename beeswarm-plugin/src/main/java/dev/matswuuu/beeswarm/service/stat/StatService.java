@@ -19,18 +19,18 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class StatService {
 
-    Map<String, Stat> defaultStatName = new HashMap<>();
+    Map<String, Stat> defaultStatMap = new HashMap<>();
     Collection<StatCreator> creators;
 
     @PostConstruct
     public void init() {
         for (var creator : creators) {
-            defaultStatName.putAll(creator.createStatNameMap());
+            defaultStatMap.putAll(creator.createStatNameMap());
         }
     }
 
     public void fillMap(StatMap statMap) {
-        for (var e : defaultStatName.entrySet())
+        for (var e : defaultStatMap.entrySet())
             statMap.put(e.getKey(), e.getValue().clone());
     }
 
@@ -44,11 +44,15 @@ public class StatService {
         if (buffs == null) return new ArrayList<>();
         return buffs.entrySet().stream()
                 .map(e -> {
-                    var stat = defaultStatName.get(e.getKey());
+                    var stat = defaultStatMap.get(e.getKey());
                     var number = e.getValue() * (stat instanceof PercentageStat ? 100 : 1);
                     return stat.i18nOf(active, stat.getI18NKey(), Utils.formatNumber(number));
                 })
                 .collect(Collectors.toList());
+    }
+
+    public String getLocalizedName(String statName) {
+        return defaultStatMap.get(statName).getI18NKey();
     }
 
 }

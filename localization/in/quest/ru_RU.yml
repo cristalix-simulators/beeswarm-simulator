@@ -32,14 +32,14 @@ beeswarm:
       discover-bee-type:
         template: "Откройте §2%s§r разных видов пчeл"
       collect-ability:
-        template: "Соберите §2%s§r раз способность §2%a"
+        template: "Соберите §2%s§r раз способность \"§2%a\""
       raise-bee-level:
         template1: "Повысьте уровень %s пчелы до §2%s"
         template2: "Повысьте уровень %s пчел до §2%s"
       feed-treat-to-bee:
-        template: "Покормите пчелу §2%s§r раз с помощью §2%a"
+        template: "Покормите пчелу §2%s§r раз с помощью \"§2%a\""
       kill-mob:
-        template: "Убейте §2%s§r раз моба §2%a"
+        template: "Убейте §2%s§r раз моба \"§2%a\""
       add-battlepoint:
         template: "Заработайте §2%s§r боевых очков"
       playtime:

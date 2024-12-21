@@ -5,7 +5,6 @@ import dev.matswuuu.beeswarm.data.donate.booster.BoosterData;
 import dev.matswuuu.beeswarm.data.donate.booster.BoosterType;
 import dev.matswuuu.beeswarm.data.donate.booster.StatBoosterData;
 import dev.matswuuu.beeswarm.service.donate.booster.BoosterService;
-import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.utils.StatUtil;
 import dev.matswuuu.beeswarm.utils.UserUtil;
 import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
@@ -46,7 +45,7 @@ public class GlobalBoosterService implements BoosterService<StatBoosterData> {
     @Override
     public Booster buildBooster(StatBoosterData boosterData) {
         return wada.getBoosterDispatcher().boosterBuilder()
-                .dependDescription(I18n.of(I18NPattern.BOOST_DESCRIPTION_PATTERN, boosterData.getBoosterName()))
+                .dependDescription(I18n.of(I18NPattern.BOOSTER_DESCRIPTION_PATTERN, boosterData.getBoosterName()))
                 .iconEmoji(boosterData.getIconEmoji())
                 .textBoost((int) (boosterData.getPercent() * 100) + "%")
                 .startMillis(boosterData.getStartTime())

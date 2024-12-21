@@ -6,6 +6,8 @@ import dev.matswuuu.beeswarm.mod.data.entity.bee.ability.Ability;
 import dev.matswuuu.beeswarm.mod.data.entity.enemy.EnemyMob;
 import dev.matswuuu.beeswarm.mod.event.entity.EntityDieEvent;
 import dev.matswuuu.beeswarm.mod.event.entity.EntitySpawnEvent;
+import dev.matswuuu.beeswarm.mod.screen.settings.SettingsService;
+import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import dev.matswuuu.sprukkit.mod.util.BlockUtils;
@@ -20,6 +22,7 @@ import java.util.*;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor
 public class BeeService implements Manager {
 
     public static final List<Integer> POLLEN_ID = Arrays.asList(38, 3154);

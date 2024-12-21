@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.mod.entity;
 import dev.matswuuu.sprukkit.mod.util.EntityUtil;
 import dev.matswuuu.sprukkit.mod.util.Location;
 import dev.xdark.clientapi.entity.Entity;
+import dev.xdark.clientapi.item.Item;
 import dev.xdark.clientapi.item.ItemStack;
 import lombok.*;
 import lombok.experimental.Accessors;
@@ -20,6 +21,8 @@ import java.util.*;
 @AllArgsConstructor
 public abstract class AbstractEntity<T extends AbstractEntity<T, E>, E extends Entity> {
 
+    public static final ItemStack NULL = ItemStack.of(Item.of(0), 1, 0);
+
     @SuppressWarnings("unchecked")
     final T genericThis = (T) this;
     @Builder.Default
@@ -31,7 +34,8 @@ public abstract class AbstractEntity<T extends AbstractEntity<T, E>, E extends E
     float width = 1;
     @Builder.Default
     float height = 1;
-    ItemStack texture;
+    @Builder.Default
+    ItemStack texture = NULL;
     @Builder.Default
     Location location = new Location();
 
@@ -56,7 +60,7 @@ public abstract class AbstractEntity<T extends AbstractEntity<T, E>, E extends E
         entity.setEntityId((int) (-Math.random() * 100_000));
         entity.setInvisible(true);
         rescale();
-        if (texture != null) setTexture(texture);
+        setTexture(texture);
         setLocation(location);
 
         world.spawnEntity(entity);

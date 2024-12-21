@@ -44,7 +44,7 @@ public class LocalBoosterService implements BoosterService<StatBoosterData> {
     @Override
     public Booster buildBooster(StatBoosterData boosterData) {
         return wada.getBoosterDispatcher().boosterBuilder()
-                .dependDescription(I18n.of(I18NPattern.BOOST_DESCRIPTION_PATTERN, boosterData.getBoosterName()))
+                .dependDescription(I18n.of(I18NPattern.BOOSTER_DESCRIPTION_PATTERN.formatted(boosterData.getBoosterName())))
                 .iconEmoji(boosterData.getIconEmoji())
                 .textBoost((int) (boosterData.getPercent() * 100) + "%")
                 .startMillis(boosterData.getStartTime())

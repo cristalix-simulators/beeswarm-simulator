@@ -8,6 +8,7 @@ import lombok.val;
 import ru.cristalix.enginex.element.GridLayout;
 import ru.cristalix.enginex.element.Mask;
 import ru.cristalix.enginex.element.Text;
+import ru.cristalix.enginex.element.VerticalLayout;
 import ru.cristalix.enginex.util.LayoutPriority;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Palette;
@@ -32,17 +33,18 @@ public class Quest extends Mask {
                 .setScale(1.24)
                 .setColor(Palette.GREY_DARK.alpha(0.86))
                 .setOriginAndAlign(Relative.TOP);
-
         val requirementsLayout = new GridLayout(LayoutPriority.VERTICAL, 4, 2, 8, 140)
-                .setPos(new V3(14, nameText.getLines().length * 12 + 22))
                 .setOriginAndAlign(Relative.TOP_LEFT)
                 .addChild(ElementUtil.collectionToArray(requirements));
+        val layout = new VerticalLayout(24)
+                .setOriginAndAlign(Relative.TOP)
+                .addChild(nameText, requirementsLayout);
 
         setSize(new V3(470, 24 +
                 nameText.getSize().getY() * 1.32 +
                 requirementsLayout.getSize().getY())
         );
-        addChild(nameText, requirementsLayout);
+        addChild(layout);
     }
 
 }

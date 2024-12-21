@@ -9,6 +9,7 @@ import org.springframework.data.annotation.Transient;
 
 import java.util.Map;
 
+@ToString
 @SuperBuilder
 @Getter
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)

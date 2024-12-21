@@ -29,7 +29,7 @@ public class ConfigurationStatCreator implements StatCreator {
     @SneakyThrows
     @Override
     public Collection<Stat> createStats() {
-        var collection = new HashSet<Stat>();
+        var collection = new ArrayList<Stat>();
         for (var json : propertiesReader.getJsonArray(PATH)) {
             var properties = new ClassProperties(json);
             var stat = (Stat) objectMapper.readValue(

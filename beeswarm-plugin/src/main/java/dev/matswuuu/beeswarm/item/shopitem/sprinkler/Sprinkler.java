@@ -23,7 +23,6 @@ import java.util.*;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class Sprinkler extends AbstractShopItem {
 
-    BadgeType badge;
     List<SprinklerConstruction> constructions = new ArrayList<>();
 
     public static abstract class SprinklerBuilder<C extends Sprinkler, B extends SprinklerBuilder<C, B>>

@@ -8,6 +8,7 @@ import dev.matswuuu.beeswarm.event.construction.ConstructionRemovedEvent;
 import dev.matswuuu.beeswarm.event.user.field.sprout.UserSproutSpawnEvent;
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.beeswarm.util.TimeUtil;
 import dev.matswuuu.beeswarm.utils.BlockUtil;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
@@ -18,7 +19,6 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 import ru.cristalix.core.GlobalSerializers;
@@ -76,7 +76,7 @@ public class SproutManager {
         var fieldMid = field.getBoundingBox().getMid().clone().add(0, 15, 0);
         var worldTextModule = Wada.get().getWorldTextModule();
         var worldText = worldTextModule.createWorldText(
-                "0/%s".formatted(Utils.formatNumber(required)),
+                "?/%s".formatted(Utils.formatNumber(required)),
                 fieldMid,
                 true,
                 Color.DARKEST_GREY,
@@ -86,6 +86,7 @@ public class SproutManager {
 
         var construction = createConstruction(field, mid, sproutName);
         var sprout = Sprout.builder()
+                .removeTime(TimeUtil.now() + sproutConfiguration.getFadeTime().toMillis())
                 .summoner(summoner == null ? null : summoner.getId())
                 .name(sproutName)
                 .required((long) required)
@@ -99,21 +100,10 @@ public class SproutManager {
         new ConstructionCreatedEvent(construction).callEvent();
     }
 
-    public Map<Field, Sprout> getSprouts() {
-        return fields.values().stream()
-                .filter(v -> v.getSprout() != null)
-                .collect(Collectors.toMap(v -> v, Field::getSprout));
-    }
-
-    public void removeSprout(Sprout sprout) {
-        fields.values().stream()
-                .filter(field -> sprout.equals(field.getSprout()))
-                .findFirst()
-                .ifPresent(field -> {
-                    new ConstructionRemovedEvent(sprout.getConstruction(),
-                            ConstructionRemovedEvent.RemoveCause.CUSTOM).callEvent();
-                    field.setSprout(null);
-                });
+    public void removeSprout(Field field, Sprout sprout) {
+        new ConstructionRemovedEvent(sprout.getConstruction(),
+                ConstructionRemovedEvent.RemoveCause.CUSTOM).callEvent();
+        field.setSprout(null);
     }
 
 }

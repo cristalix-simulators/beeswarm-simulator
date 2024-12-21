@@ -27,6 +27,12 @@ public class I18NPattern {
     public final String SPROUT_LOCALIZED_NAME_PATTERN = "beeswarm.sprout.%s.localized-name";
 
     public final String QUEST_TEMPLATE_PATTERN = "beeswarm.quest.requirement.%s.template";
+    public final String QUEST_LOCALIZED_NAME_PATTERN = "beeswarm.quest.%s.localizedname";
+    public final String QUEST_START_PATTERN = "beeswarm.quest.%s.start";
+    public final String QUEST_DURING_PATTERN = "beeswarm.quest.%s.during";
+    public final String QUEST_COMPLETION_PATTERN = "beeswarm.quest.%s.completion";
+
+    public final String BADGE_RANK_TEMPLATE_PATTERN = "beeswarm.badge.%s";
 
     public final String CERTAIN_EGG_NAME_PATTERN = "certain-egg-%s";
 
@@ -41,6 +47,6 @@ public class I18NPattern {
     public final String CURSOR_HONEY_PATTERN = "§6+ §r\uE32B §6%s";
     public final String CURSOR_POLLEN_PATTERN = "§6+ §r\uE3C7 §6%s";
 
-    public final String BOOST_DESCRIPTION_PATTERN = "beeswarm.donate.invoice.booster.%s";
+    public final String BOOSTER_DESCRIPTION_PATTERN = "beeswarm.invoice.booster.%s";
 
 }

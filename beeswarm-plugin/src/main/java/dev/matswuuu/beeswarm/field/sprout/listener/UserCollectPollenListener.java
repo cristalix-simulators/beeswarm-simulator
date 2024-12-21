@@ -10,11 +10,11 @@ public class UserCollectPollenListener {
     @GenericEventHandler
     public void onUserCollectPollen(UserCollectPollenEvent event) {
         var sprout = event.getField().getSprout();
-        if (sprout == null) return;
-
-        var uuid = event.getGamePlayer().getId();
-        var pollen = (long) event.getPollen();
-        sprout.getCollected().merge(uuid, pollen, Long::sum);
+        if (sprout != null) {
+            var playerId = event.getGamePlayer().getId();
+            var pollen = (long) event.getPollen();
+            sprout.addCollected(playerId, pollen);
+        }
     }
 
 }

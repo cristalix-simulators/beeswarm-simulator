@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.mod.entity;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.mod.data.entity.construction.sprinkler.Sprinkler;
 import dev.matswuuu.beeswarm.mod.data.entity.token.Token;
 import dev.matswuuu.beeswarm.mod.event.entity.*;
 import dev.matswuuu.beeswarm.mod.event.entity.collidable.EntityCollisionChangeEvent;
@@ -52,7 +53,8 @@ public class EntityManager implements Manager {
             val entity = event.getEntity();
             if (entity instanceof Token ||
                     entity instanceof Bee ||
-                    entity instanceof ImpaleSpike) return;
+                    entity instanceof ImpaleSpike ||
+                    entity instanceof Sprinkler) return;
 
             if (event.isVisible()) entity.create();
             else entity.remove();

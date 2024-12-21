@@ -5,6 +5,7 @@ import dev.matswuuu.beeswarm.bear.BearManager;
 import dev.matswuuu.beeswarm.quest.BearQuestManager;
 import dev.matswuuu.beeswarm.quest.data.BearQuestData;
 import dev.matswuuu.beeswarm.quest.data.QuestState;
+import dev.matswuuu.beeswarm.utils.RandomUtil;
 import dev.matswuuu.beeswarm.utils.UserUtil;
 import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
@@ -39,10 +40,8 @@ public class PolarBearManager {
 
     private BearQuestData getQuest() {
         var questsList = bear.getQuests();
-        var random = new Random();
-        var bearQuest = questsList.get(random.nextInt(questsList.size()));
-
-        return new BearQuestData(bearQuest);
+        var bearQuest = RandomUtil.getRandomElement(questsList);
+        return BearQuestData.fromQuest(bearQuest);
     }
 
     private void npcClick(Player player) {

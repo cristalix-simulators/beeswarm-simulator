@@ -2,5 +2,5 @@ beeswarm:
   world:
     construction:
       sprinkler:
-        no: "§cУ Вас нет разбрызгивателя"
+        null: "§cУ Вас нет разбрызгивателя"
         too-close: "§cРазбрызгиватели слишком близко!"
