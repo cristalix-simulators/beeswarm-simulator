@@ -2,19 +2,20 @@ package dev.matswuuu.beeswarm.mod.element.hud.field.sprout;
 
 import dev.matswuuu.beeswarm.mod.element.hud.TextInfo;
 import lombok.AccessLevel;
+import lombok.Builder;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
-import lombok.experimental.SuperBuilder;
 
 import java.util.UUID;
 
-@SuperBuilder
+@Builder
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class SproutTextInfo extends TextInfo {
+public class Sprout {
 
+    TextInfo textInfo;
     String field;
-    UUID worldTextId;
+    UUID id;
     int health;
     long timeRemove;
 

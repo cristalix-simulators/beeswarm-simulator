@@ -11,6 +11,8 @@ import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import ru.cristalix.enginex.Enginex;
+import ru.cristalix.enginex.timer.data.CancellableTask;
+import ru.cristalix.enginex.timer.data.ScheduledTask;
 
 import java.util.*;
 import java.util.concurrent.TimeUnit;
@@ -44,8 +46,10 @@ public class BindManager implements Manager {
 
         for (val bind : oldBinds) {
             val settingsManager = Enginex.getClientApi().settingsManager();
-            val key = settingsManager.getBindingByName(bind.getDescription()).getKeyCode();
+            val binding = settingsManager.getBindingByName(bind.getDescription());
+            if (binding == null) continue;
 
+            val key = binding.getKeyCode();
             bind.onKeyBindingChange(key == 0 ? bind.getKeyBinding().getKeyCodeDefault() : key);
             binds.put(key, bind);
         }
@@ -53,14 +57,17 @@ public class BindManager implements Manager {
 
     @Override
     public void registerEvents(EventManager eventManager) {
-        eventManager.registerEventHandler(ModInitializedEvent.class, event -> registerAllBinds());
-
         Enginex.registerEvent(KeyPress.class, event -> pressBind(event.getKey()));
     }
 
     @Override
     public void initialize() {
-        Enginex.getClientApi().syncExecutorService().scheduleAtFixedRate(this::updateBinds, 0, 3, TimeUnit.SECONDS);
+        Enginex.getTimerManager().every(1, self -> updateBinds());
+    }
+
+    @Override
+    public void syncInitialize() {
+        registerAllBinds();
     }
 
     @Override
@@ -73,10 +80,8 @@ public class BindManager implements Manager {
         for (val bind : binds) {
             val key = bind.getKey();
             this.binds.put(key, bind);
-            Enginex.getMinecraft().execute(() -> {
-                if (settingsManager.getBindingByName(bind.getDescription()) == null)
-                    settingsManager.registerBinding(bind.getKeyBinding());
-            });
+            if (settingsManager.getBindingByName(bind.getDescription()) == null)
+                settingsManager.registerBinding(bind.getKeyBinding());
         }
     }
 

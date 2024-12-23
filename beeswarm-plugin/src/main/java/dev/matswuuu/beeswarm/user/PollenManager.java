@@ -124,11 +124,11 @@ public class PollenManager {
         if (event.isCancelled()) return new double[]{0, 0};
 
         var userLeaderboardData = user.getLeaderboardData();
-        userLeaderboardData.merge(leaderboardPollenColorKey, (long) pollen, Long::sum);
+        userLeaderboardData.merge(leaderboardPollenColorKey, pollen, Double::sum);
 
         var honey = 0D;
         if (flowerBlock.getGooRemoveTime() != 0) {
-            honey += pollen * (0.4 + statMap.getValue(StatName.GOO));
+            honey += pollen * statMap.getValue(StatName.GOO);
             new UserCompleteTaskEvent(user, QuestRequirement.COLLECT_GOO_FROM_FIELD, field.getName(), pollen).callEvent();
             new UserCompleteTaskEvent(user, QuestRequirement.COLLECT_GOO, pollen).callEvent();
         }
@@ -141,21 +141,26 @@ public class PollenManager {
         honey += instantHoney;
         pollen -= instantHoney;
 
-        instantHoney = pollen * statMap.getValue(StatName.GOO_CONVERSION);
-        honey += instantHoney;
-        pollen -= instantHoney;
+        if (flowerBlock.getGooRemoveTime() != 0) {
+            instantHoney = pollen * statMap.getValue(StatName.GOO_CONVERSION);
+            honey += instantHoney;
+            pollen -= instantHoney;
+        }
 
         honey *= statMap.getValue(StatName.HONEY_PER_POLLEN);
 
-        if (honey > 0) new UserCompleteTaskEvent(user, QuestRequirement.MAKE_HONEY, honey).callEvent();
+        if (pollen > 0) {
+            userRepository.changePollenAmount(user, pollen);
+        }
 
-        log.debug("{} collected pollen {}, honey {}", user.getId(), pollen, honey);
+        if (honey > 0) {
+            userRepository.changeHoneyAmount(user, honey);
+            new UserCompleteTaskEvent(user, QuestRequirement.MAKE_HONEY, honey).callEvent();
+            userLeaderboardData.merge(LeaderboardKey.TOTAL_HONEY, honey, Double::sum);
+        }
 
         giveRandomItem(user, field);
 
-        userRepository.changeHoneyAmount(user, honey);
-        userRepository.changePollenAmount(user, pollen);
-        userLeaderboardData.merge(LeaderboardKey.TOTAL_HONEY, (long) honey, Long::sum);
         return new double[]{pollen, honey};
     }
 

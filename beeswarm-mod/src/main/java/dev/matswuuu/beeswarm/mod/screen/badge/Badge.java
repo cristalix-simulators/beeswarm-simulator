@@ -27,7 +27,7 @@ public class Badge extends Mask {
     String buff;
 
     @NonFinal
-    long completed;
+    double completed;
     @NonFinal
     double required;
 
@@ -96,7 +96,7 @@ public class Badge extends Mask {
         progressBar.setProgress(required > 0 ? completed / required : 1);
     }
 
-    public Badge setCompleted(long completed) {
+    public Badge setCompleted(double completed) {
         this.completed = completed;
         update();
         return this;

@@ -1,7 +1,5 @@
 package dev.matswuuu.beeswarm.field.sprout;
 
-import com.google.common.cache.Cache;
-import com.google.common.cache.CacheBuilder;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.field.sprout.SproutPopEvent;
 import dev.matswuuu.beeswarm.event.field.sprout.SproutRemoveEvent;
@@ -10,31 +8,26 @@ import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.util.TimeUtil;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
 import dev.matswuuu.sprukkit.library.scheduler.Scheduler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.util.Map;
-import java.util.Set;
-import java.util.UUID;
-import java.util.concurrent.TimeUnit;
 
-@Scheduler(period = 20 * 2)
+@Scheduler(period = 20)
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class SproutUpdaterTask implements Runnable {
 
-    Cache<Sprout, Long> collectedPollenCache = new CacheBuilder<>()
-            .expireAfterWrite(10, TimeUnit.MINUTES)
-            .build();
-    FieldService fieldService;
     Map<String, Field> fields;
+    FieldService fieldService;
     SproutManager sproutManager;
+    GamePlayerService gamePlayerService;
     SproutConfiguration sproutConfiguration;
 
     @NonFinal
@@ -49,25 +42,25 @@ public class SproutUpdaterTask implements Runnable {
             var sprout = field.getSprout();
             if (sprout == null) continue;
 
-            if (sprout.getRemoveTime() < current) {
-                new SproutRemoveEvent(field, sprout).callEvent();
-                sproutManager.removeSprout(field, sprout);
-                continue;
-            }
-
+            var rewardedPlayers = sproutManager.getRewardedPlayers(sprout);
             var total = sprout.getTotal();
-            if (total >= sprout.getRequired()) {
-                new SproutPopEvent(field, sprout).callEvent();
-                sproutManager.removeSprout(field, sprout);
-                continue;
+
+            var collected = sprout.getCollected();
+            for (var player : gamePlayerService.getOnlinePlayers()) {
+                var playerId = player.getUniqueId();
+                ModTransferManager.get().send(ModTransferChannel.SPROUT_INFORMATION_UPDATE, player,
+                        field.getName(),
+                        collected.getOrDefault(playerId, 0L).intValue(),
+                        (int) total,
+                        rewardedPlayers.containsKey(playerId)
+                );
             }
 
-            for (var e : sprout.getCollected().entrySet()) {
-                ModTransferManager.get().send(ModTransferChannel.SPROUT_INFORMATION_UPDATE, e.getKey(),
-                        field.getName(),
-                        e.getValue().intValue(),
-                        total
-                );
+            if (sprout.getRemoveTime() < current) {
+                sproutManager.removeSprout(field);
+            } else if (total >= sprout.getHealth()) {
+                new SproutPopEvent(field, sprout).callEvent();
+                sproutManager.removeSprout(field);
             }
         }
     }

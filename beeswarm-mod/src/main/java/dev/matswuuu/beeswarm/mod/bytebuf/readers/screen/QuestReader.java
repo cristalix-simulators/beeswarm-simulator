@@ -24,7 +24,7 @@ public class QuestReader implements ByteBufReader<Quest> {
         val size = source.readInt();
         for (int i = 0; i < size; i++) {
             val requirement = new QuestRequirement(source.readString(), source.readLong(), source.readString());
-            requirement.setCompleted(source.readLong());
+            requirement.setCompleted(source.readDouble());
             requirements.add(requirement);
         }
 

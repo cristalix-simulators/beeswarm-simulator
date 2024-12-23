@@ -4,7 +4,6 @@ import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.mod.service.field.FieldService;
 import dev.matswuuu.beeswarm.mod.utils.NumberFormatter;
-import dev.matswuuu.beeswarm.util.TimeUtil;
 import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
 import dev.matswuuu.sprukkit.mod.modtransfer.MessageListener;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
@@ -38,31 +37,32 @@ public class SproutInformationUpdateMessageListener implements MessageListener<A
 
     @Override
     public void onReceived(ByteBufHandlerService context, AdvancedByteBuf object) {
-        val field = object.readString();
+        val fieldName = object.readString();
+        val field = fieldService.getField(fieldName);
+        val sprout = field.getSprout();
+        if (sprout == null) return;
+
         val damage = object.readInt();
-        val totalDamage = object.readInt();
-        boolean reward;
-        val sprout = fieldService.getField(field).getSprout();
+        val total = Math.min(object.readInt(), sprout.getHealth());
+        val reward = object.readBoolean();
 
-        sprout.updateText(I18N.BEESWARM_FIELD_SPROUT_INFO_DAMAGE,
+        val damagePercent = String.format("%.0f",
+                Math.min(100, (double) damage / sprout.getHealth() * 100));
+
+        val textInfo = sprout.getTextInfo();
+        textInfo.updateText(I18N.BEESWARM_FIELD_SPROUT_INFO_DAMAGE,
                 getColor(reward) + NumberFormatter.formatNumber(damage),
-                getColor(reward) + String.format("%.0f", (double) damage / sprout.getHealth() * 100));
-        sprout.updateText(I18N.BEESWARM_FIELD_SPROUT_INFO_TOTAL_DAMAGE,
-                NumberFormatter.formatNumber(totalDamage));
-        sprout.updateText(I18N.BEESWARM_FIELD_SPROUT_INFO_HEALTH,
+                getColor(reward) + damagePercent);
+        textInfo.updateText(I18N.BEESWARM_FIELD_SPROUT_INFO_TOTAL_DAMAGE,
+                NumberFormatter.formatNumber(total));
+        textInfo.updateText(I18N.BEESWARM_FIELD_SPROUT_INFO_HEALTH,
                 NumberFormatter.formatNumber(sprout.getHealth()));
-
-        val timeLeft = (sprout.getTimeRemove() - TimeUtil.now()) / 1_000;
-        val minutes = timeLeft / 60;
-        val seconds = timeLeft % 60;
-        sprout.updateText(I18N.BEESWARM_FIELD_SPROUT_INFO_TIME_LEFT,
-                String.format("%02d:%02d", minutes, seconds));
 
         ModTransferManager.get().sendToMod("w2:wtext_update",
                 (byte) 1,
-                sprout.getWorldTextId(),
+                sprout.getId(),
                 String.format("%s/%s",
-                        NumberFormatter.formatNumber(totalDamage),
+                        NumberFormatter.formatNumber(total),
                         NumberFormatter.formatNumber(sprout.getHealth())
                 )
         );

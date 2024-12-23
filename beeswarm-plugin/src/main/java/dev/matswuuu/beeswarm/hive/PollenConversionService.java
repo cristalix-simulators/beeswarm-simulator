@@ -48,8 +48,6 @@ public class PollenConversionService {
         pollen = Math.min(pollen, user.getPollen());
         instantConvert(user, pollen);
 
-        new UserCompleteTaskEvent(user, QuestRequirement.MAKE_HONEY, pollen).callEvent();
-
         if (user.getGuideState().getCurrentNpc() == 3)
             guideService.start(user, 4);
 
@@ -81,7 +79,7 @@ public class PollenConversionService {
 
         new UserCompleteTaskEvent(user, QuestRequirement.MAKE_HONEY, honey).callEvent();
         var userLeaderboardData = user.getLeaderboardData();
-        userLeaderboardData.merge(LeaderboardKey.TOTAL_HONEY, (long) honey, Long::sum);
+        userLeaderboardData.merge(LeaderboardKey.TOTAL_HONEY, honey, Double::sum);
 
         user.setHoney(user.getHoney() + honey);
         user.setPollen(Math.max(user.getPollen() - pollen, 0));

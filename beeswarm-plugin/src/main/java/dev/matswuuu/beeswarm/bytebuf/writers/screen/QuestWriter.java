@@ -45,13 +45,13 @@ public class QuestWriter implements ByteBufWriter<BearQuestData> {
                         .writeLong(value)
                         .writeString(requirement.applyTemplate(key, value));
 
-                var completed = 0L;
+                var completed = 0D;
                 if (completedRequirements.containsKey(requirement) &&
                         completedRequirements.get(requirement).containsKey(key)) {
                     completed = completedRequirements.get(requirement).get(key);
                 }
 
-                byteBuf.writeLong(completed);
+                byteBuf.writeDouble(completed);
             }
         }
     }

@@ -21,6 +21,7 @@ import org.bukkit.potion.PotionEffectType;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+import java.time.Duration;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
@@ -42,7 +43,7 @@ public class UserStatsUpdater implements Runnable, Listener {
         var seconds = player.getStatistic(Statistic.PLAY_ONE_TICK) / 20D;
         if (seconds >= 1) {
             player.setStatistic(Statistic.PLAY_ONE_TICK, 0);
-            var hours = 1 / 60 / 60;
+            var hours = 1D / 60 / 60;
             new UserCompleteTaskEvent(user, QuestRequirement.PLAYTIME, hours).callEvent();
         }
     }

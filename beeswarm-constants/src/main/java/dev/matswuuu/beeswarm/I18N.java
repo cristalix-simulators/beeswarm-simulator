@@ -1387,6 +1387,8 @@ public class I18N {
     public final String BEESWARM_BEE_ABILITY_FESTIVE_GIFT_LOCALIZED_NAME = "beeswarm.bee.ability.festive-gift.localized-name";
     public final String BEESWARM_WORLD_CONSTRUCTION_SPRINKLER_TOO_CLOSE = "beeswarm.world.construction.sprinkler.too-close";
     public final String BEESWARM_WORLD_CONSTRUCTION_SPRINKLER_NULL = "beeswarm.world.construction.sprinkler.null";
+    public final String BEESWARM_FIELD_SPROUT_NOT_REWARDED = "beeswarm.field.sprout.not-rewarded";
+    public final String BEESWARM_FIELD_SPROUT_ADDITIONAL_REWARD = "beeswarm.field.sprout.additional-reward";
     public final String BEESWARM_FIELD_SPROUT_INFO_TIME_LEFT = "beeswarm.field.sprout.info.time-left";
     public final String BEESWARM_FIELD_SPROUT_INFO_HEALTH = "beeswarm.field.sprout.info.health";
     public final String BEESWARM_FIELD_SPROUT_INFO_TOTAL_DAMAGE = "beeswarm.field.sprout.info.total-damage";

@@ -32,7 +32,7 @@ public abstract class OverlayBindManager<T extends AbstractElement & OverlayBind
             bindContainer.addBinds(bind.getElement());
 
         sort();
-        bindManager.register(binds);
+//        bindManager.register(binds);
     }
 
     private void sort() {

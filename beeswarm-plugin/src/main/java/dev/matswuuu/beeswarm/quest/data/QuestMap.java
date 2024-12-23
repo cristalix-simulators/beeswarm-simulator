@@ -33,7 +33,7 @@ public class QuestMap {
     /**
      * @return Список квестов, которые завершились
      */
-    public List<BearQuestData> completeQuests(QuestRequirement requirement, Map<String, Long> map) {
+    public List<BearQuestData> completeQuests(QuestRequirement requirement, Map<String, Double> map) {
         var completedQuests = new ArrayList<BearQuestData>();
         for (var quest : currentQuests.values()) {
             var previousState = quest.getState();

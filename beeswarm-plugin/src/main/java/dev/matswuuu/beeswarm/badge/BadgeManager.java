@@ -87,7 +87,7 @@ public class BadgeManager {
         userRepository.changeItemAmount(user, ItemName.TICKET, type.getTickets());
     }
 
-    public void completeBadges(User user, QuestRequirement requirement, Map<String, Long> map) {
+    public void completeBadges(User user, QuestRequirement requirement, Map<String, Double> map) {
         for (var badgeData : user.getBadges().values()) {
             var badge = getBadge(badgeData);
             if (badge.requirement() != requirement ||

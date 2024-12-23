@@ -1,31 +1,25 @@
 package dev.matswuuu.beeswarm.mod.listener.field.sprout;
 
-import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.ModTransferChannel;
-import dev.matswuuu.beeswarm.mod.element.hud.field.sprout.SproutTextInfo;
-import dev.matswuuu.beeswarm.mod.service.field.FieldService;
+import dev.matswuuu.beeswarm.mod.element.hud.field.sprout.Sprout;
+import dev.matswuuu.beeswarm.mod.service.hud.field.sprout.SproutHudInfoService;
 import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
 import dev.matswuuu.sprukkit.mod.modtransfer.MessageListener;
-import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.ByteBufHandlerService;
-import dev.matswuuu.sprukkit.mod.util.CollectionUtils;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
-import ru.cristalix.enginex.renderer.contexts.Overlay;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class SproutSpawnMessageListener implements MessageListener<SproutTextInfo> {
+public class SproutSpawnMessageListener implements MessageListener<Sprout> {
 
     @AutowiredBean
-    FieldService fieldService;
+    SproutHudInfoService sproutHudInfoService;
 
     @Override
-    public Class<SproutTextInfo> getObjectType() {
-        return SproutTextInfo.class;
+    public Class<Sprout> getObjectType() {
+        return Sprout.class;
     }
 
     @Override
@@ -34,9 +28,8 @@ public class SproutSpawnMessageListener implements MessageListener<SproutTextInf
     }
 
     @Override
-    public void onReceived(ByteBufHandlerService context, SproutTextInfo object) {
-        Overlay.add(object);
-        fieldService.getField(object.getField()).setSprout(object);
+    public void onReceived(ByteBufHandlerService context, Sprout object) {
+        sproutHudInfoService.addSprout(object);
     }
 
 }

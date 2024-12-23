@@ -21,13 +21,13 @@ public class PlayerCollectLinkTokenListener {
     @GenericEventHandler
     public void onPlayerCollectToken(UserCollectTokenEvent<TokenLink> event) {
         var user = event.getGamePlayer();
-        var fb = event.getFlowerBlock();
-        if (fb == null) return;
+        var flowerBlock = event.getFlowerBlock();
+        if (flowerBlock == null) return;
 
         tokenService.collectAll(user.getPlayer());
 
-        var location = fb.getLocation();
-        ModTransferManager.get().send(ModTransferChannel.ACTIVATE_USABLE_ITEM, user,
+        var location = flowerBlock.getLocation();
+        ModTransferManager.get().send(ModTransferChannel.HIVE_BEE_ABILITY_ACTIVATE, user,
                 event.getToken().getName(),
                 location.getX(),
                 location.getY() + 1,

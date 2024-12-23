@@ -70,7 +70,7 @@ public class RewardUserListener {
 
         if (honey > 0) {
             user.setHoney(user.getHoney() + honey);
-            leaderboardData.merge(LeaderboardKey.TOTAL_HONEY, honey, Long::sum);
+            leaderboardData.merge(LeaderboardKey.TOTAL_HONEY, (double) honey, Double::sum);
             translatableComponents.add(getHoneyComponent(honey));
         }
         if (items != null && !items.isEmpty()) {
@@ -83,7 +83,7 @@ public class RewardUserListener {
         }
         if (battlePoints > 0) {
             user.setBattlePoints(user.getBattlePoints() + battlePoints);
-            leaderboardData.merge(LeaderboardKey.BATTLE_POINTS, (long) battlePoints, Long::sum);
+            leaderboardData.merge(LeaderboardKey.BATTLE_POINTS, (double) battlePoints, Double::sum);
             new UserCompleteTaskEvent(user, QuestRequirement.ADD_BATTLEPOINT, battlePoints).callEvent();
             translatableComponents.add(getBattlePointsComponent(battlePoints));
         }

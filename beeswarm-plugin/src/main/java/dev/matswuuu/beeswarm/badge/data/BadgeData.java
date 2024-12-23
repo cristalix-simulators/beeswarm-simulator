@@ -13,7 +13,7 @@ public class BadgeData {
 
     String name;
     BadgeType type;
-    long completed;
+    double completed;
     QuestState state = QuestState.IN_PROGRESS;
 
     public BadgeData(String name, BadgeType type) {

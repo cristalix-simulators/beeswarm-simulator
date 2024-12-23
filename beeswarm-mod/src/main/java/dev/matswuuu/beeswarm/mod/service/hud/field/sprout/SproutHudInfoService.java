@@ -1,11 +1,14 @@
 package dev.matswuuu.beeswarm.mod.service.hud.field.sprout;
 
+import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.mod.data.field.Field;
-import dev.matswuuu.beeswarm.mod.element.hud.field.sprout.SproutTextInfo;
+import dev.matswuuu.beeswarm.mod.element.hud.field.sprout.Sprout;
 import dev.matswuuu.beeswarm.mod.service.field.FieldService;
+import dev.matswuuu.beeswarm.util.TimeUtil;
 import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import dev.matswuuu.sprukkit.mod.util.EntityUtil;
+import dev.xdark.clientapi.event.lifecycle.GameTickPost;
 import dev.xdark.clientapi.event.render.RenderTickPre;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -15,10 +18,11 @@ import lombok.val;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.animation.simple.SimpleAnimation;
+import ru.cristalix.enginex.event.tick.PostTickEvent;
+import ru.cristalix.enginex.renderer.contexts.Overlay;
 import ru.cristalix.enginex.util.math.V3;
 
-import java.util.Optional;
-import java.util.stream.Stream;
+import java.util.UUID;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
@@ -28,21 +32,24 @@ public class SproutHudInfoService implements Manager {
     FieldService fieldService;
 
     @NonFinal
-    SproutTextInfo current;
+    Sprout current;
 
-    private void handleInfo(SproutTextInfo sprout) {
+    private void handleInfo(Sprout sprout) {
         if (sprout == null && current != null) {
+            val textInfo = current.getTextInfo();
             SimpleAnimation.playPosition(
-                    current,
-                    new V3(current.getSize().getX(), 0),
+                    textInfo,
+                    new V3(textInfo.getSize().getX(), 0),
                     Animation.DEFAULT_ANIMATION_SPEED,
                     Animation.DEFAULT_OUT_ANIMATION
             );
             current = null;
         } else if (sprout != null && current == null) {
             current = sprout;
+            val textInfo = current.getTextInfo();
+            textInfo.setAlpha(1);
             SimpleAnimation.playPosition(
-                    current,
+                    textInfo,
                     new V3(-16, 0),
                     Animation.DEFAULT_ANIMATION_SPEED,
                     Animation.DEFAULT_OUT_ANIMATION
@@ -52,7 +59,7 @@ public class SproutHudInfoService implements Manager {
 
     @Override
     public void initialize() {
-        Enginex.registerEvent(RenderTickPre.class, event -> {
+        Enginex.registerEvent(GameTickPost.class, event -> {
             val playerV3 = EntityUtil.getPlayerV3();
             val v3 = new V3((int) playerV3.getX(), (int) playerV3.getY(), (int) playerV3.getZ());
             val sprout = fieldService.getFields().values().stream()
@@ -62,6 +69,31 @@ public class SproutHudInfoService implements Manager {
                     .orElse(null);
             handleInfo(sprout);
         });
+    }
+
+    public void addSprout(Sprout sprout) {
+        fieldService.getField(sprout.getField()).setSprout(sprout);
+        val textInfo = sprout.getTextInfo();
+        Overlay.add(textInfo);
+
+        textInfo.setAlpha(0)
+                .setPos(new V3(textInfo.getSize().getX(), 0));
+        textInfo.registerEvent(PostTickEvent.class, event -> {
+            val timeLeft = (sprout.getTimeRemove() - TimeUtil.now()) / 1_000;
+            val minutes = timeLeft / 60;
+            val seconds = timeLeft % 60;
+            textInfo.updateText(I18N.BEESWARM_FIELD_SPROUT_INFO_TIME_LEFT,
+                    String.format("%02d:%02d", minutes, seconds));
+        });
+    }
+
+    public void removeSprout(String fieldName) {
+        val field = fieldService.getField(fieldName);
+        val sprout = field.getSprout();
+
+        field.setSprout(null);
+        if (current == sprout) handleInfo(null);
+        Overlay.remove(sprout.getTextInfo());
     }
 
 }

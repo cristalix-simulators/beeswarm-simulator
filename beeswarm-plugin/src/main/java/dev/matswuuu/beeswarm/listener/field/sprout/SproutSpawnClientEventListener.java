@@ -3,8 +3,10 @@ package dev.matswuuu.beeswarm.listener.field.sprout;
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.user.field.sprout.UserSproutSpawnEvent;
+import dev.matswuuu.beeswarm.field.sprout.SproutManager;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -15,16 +17,14 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class SproutSpawnClientEventListener {
 
+    GamePlayerService gamePlayerService;
+    SproutManager sproutManager;
+
     @GenericEventHandler
     public void onEvent(UserSproutSpawnEvent event) {
-        var sprout = event.getSprout();
-        ModTransferManager.get().sendAll(ModTransferChannel.SPROUT_SPAWN,
-                event.getField().getName(),
-                sprout.getWorldText().getUuid(),
-                I18NPattern.SPROUT_LOCALIZED_NAME_PATTERN.formatted(sprout.getName()),
-                (int) sprout.getRequired(),
-                sprout.getRemoveTime()
-        );
+        var field = event.getField();
+        for (var player : gamePlayerService.getOnlinePlayers())
+            sproutManager.sendInfo(player, field);
     }
 
 }

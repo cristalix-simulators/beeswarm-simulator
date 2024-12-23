@@ -50,13 +50,14 @@ public class PlayerCollectBombTokenListener {
 
         var collectedPollen = 0D;
         var collectedHoney = 0D;
-        for (var l : Utils.getVolume(loc1, loc2)) {
-            var fb = fieldService.getFlowerBlock(l.getBlock());
-            if (fb == null) continue;
+        for (var location : Utils.getVolume(loc1, loc2)) {
+            var flowerBlock = fieldService.getFlowerBlock(location);
+            if (flowerBlock == null) continue;
 
-            fb.decrease();
-            if ((bombColor == Field.FlowerColor.ANY) || (bombColor == fb.getColor())) {
-                var honeyAndPollen = pollenManager.collectPollen(user, fb, collected);
+            // todo: make dependency on flower block value
+            flowerBlock.decrease();
+            if (bombColor == Field.FlowerColor.ANY || bombColor == flowerBlock.getColor()) {
+                var honeyAndPollen = pollenManager.collectPollen(user, flowerBlock, collected);
                 collectedPollen += honeyAndPollen[0];
                 collectedHoney += honeyAndPollen[1];
             }

@@ -53,7 +53,7 @@ public class BadgeManager implements Manager, HotBarBind {
         while (data.isReadable())
             badges.get(data.readString())
                     .setBuffPercent(data.readInt())
-                    .setCompleted(data.readLong())
+                    .setCompleted(data.readDouble())
                     .setRequired(data.readDouble())
                     .setRank(data.readString());
 

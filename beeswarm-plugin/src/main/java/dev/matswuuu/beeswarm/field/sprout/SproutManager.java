@@ -2,9 +2,12 @@ package dev.matswuuu.beeswarm.field.sprout;
 
 import com.google.gson.JsonObject;
 import com.google.gson.reflect.TypeToken;
+import dev.matswuuu.beeswarm.I18NPattern;
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.data.world.construction.sprout.SproutConstruction;
 import dev.matswuuu.beeswarm.event.construction.ConstructionCreatedEvent;
 import dev.matswuuu.beeswarm.event.construction.ConstructionRemovedEvent;
+import dev.matswuuu.beeswarm.event.field.sprout.SproutRemoveEvent;
 import dev.matswuuu.beeswarm.event.user.field.sprout.UserSproutSpawnEvent;
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.user.data.User;
@@ -12,6 +15,7 @@ import dev.matswuuu.beeswarm.util.TimeUtil;
 import dev.matswuuu.beeswarm.utils.BlockUtil;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
+import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.library.util.boundingbox.AxisAlignedBB;
 import dev.matswuuu.sprukkit.library.util.boundingbox.BoundingBox;
 import lombok.AccessLevel;
@@ -19,6 +23,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.bukkit.entity.Player;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 import ru.cristalix.core.GlobalSerializers;
@@ -35,7 +40,6 @@ public class SproutManager {
 
     GameWorldService gameWorldService;
     SproutConfiguration sproutConfiguration;
-    Map<String, Field> fields;
     @Qualifier("sproutsJson")
     Map<String, JsonObject> sproutsJson;
     Map<String, BoundingBox> uniqueBoundingBoxes;
@@ -89,7 +93,7 @@ public class SproutManager {
                 .removeTime(TimeUtil.now() + sproutConfiguration.getFadeTime().toMillis())
                 .summoner(summoner == null ? null : summoner.getId())
                 .name(sproutName)
-                .required((long) required)
+                .health((long) required)
                 .items(items)
                 .worldText(worldText)
                 .construction(construction)
@@ -100,10 +104,45 @@ public class SproutManager {
         new ConstructionCreatedEvent(construction).callEvent();
     }
 
-    public void removeSprout(Field field, Sprout sprout) {
+    public void removeSprout(Field field) {
+        var sprout = field.getSprout();
+        new SproutRemoveEvent(field, sprout).callEvent();
         new ConstructionRemovedEvent(sprout.getConstruction(),
                 ConstructionRemovedEvent.RemoveCause.CUSTOM).callEvent();
         field.setSprout(null);
+        Wada.get().getWorldTextModule().removeTextGlobal(sprout.getWorldText());
+        ModTransferManager.get().sendAll(ModTransferChannel.SPROUT_REMOVE, field.getName());
+    }
+
+    public void sendInfo(Player player, Field field) {
+        var sprout = field.getSprout();
+        ModTransferManager.get().send(ModTransferChannel.SPROUT_SPAWN, player,
+                field.getName(),
+                sprout.getWorldText().getUuid(),
+                I18NPattern.SPROUT_LOCALIZED_NAME_PATTERN.formatted(sprout.getName()),
+                (int) sprout.getHealth(),
+                sprout.getRemoveTime()
+        );
+    }
+
+    public Map<UUID, Double> getRewardedPlayers(Sprout sprout) {
+        var required = sprout.getHealth();
+
+        Map<UUID, Double> map = new HashMap<>();
+        for (var e : sprout.getCollected().entrySet()) {
+            var rewardPercent = e.getValue() / (double) required;
+            map.put(e.getKey(), Math.min(rewardPercent, 0.9));
+        }
+
+        map = map.entrySet().stream()
+                .sorted(Map.Entry.comparingByValue(Comparator.reverseOrder()))
+                .limit((long) Math.ceil(map.size() * 0.4))
+                .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
+
+        var summoner = sprout.getSummoner();
+        if (summoner != null) map.merge(summoner, 0.1, Double::sum);
+
+        return map;
     }
 
 }

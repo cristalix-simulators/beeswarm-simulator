@@ -1,11 +1,11 @@
-package dev.matswuuu.beeswarm.field.sprout.listener;
+package dev.matswuuu.beeswarm.listener.field.sprout;
 
 import dev.matswuuu.beeswarm.event.user.pollen.UserCollectPollenEvent;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import org.springframework.stereotype.Component;
 
 @Component
-public class UserCollectPollenListener {
+public class UserCollectPollenSproutListener {
 
     @GenericEventHandler
     public void onUserCollectPollen(UserCollectPollenEvent event) {

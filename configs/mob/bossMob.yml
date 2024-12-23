@@ -46,15 +46,15 @@ mob:
           itemName: gumdrops
       amulets:
         - name: "bronze-shell-amulet"
-          probability: 64
+          probability: 50
         - name: "silver-shell-amulet"
-          probability: 20
+          probability: 25
         - name: "gold-shell-amulet"
-          probability: 10
+          probability: 15
         - name: "diamond-shell-amulet"
-          probability: 5
+          probability: 7
         - name: "emerald-shell-amulet"
-          probability: 1
+          probability: 3
     - class: dev.matswuuu.beeswarm.entity.mob.enemy.area.BossMob
       name: "kingbeetle"
       localizedName: "beeswarm.mob.enemy.kingbeetle.localizedname"

@@ -22,7 +22,7 @@ public class Sprout {
     long removeTime;
     String name;
     UUID summoner;
-    long required;
+    long health;
     Set<SproutItem> items;
     WorldText worldText;
     SproutConstruction construction;

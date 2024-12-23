@@ -4,6 +4,7 @@ import dev.matswuuu.beeswarm.data.world.construction.WorldConstruction;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
+import org.bukkit.Material;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -21,6 +22,7 @@ public class WorldConstructionService {
      }
 
      public void removeConstruction(WorldConstruction construction) {
+          construction.getBlocks().forEach(b -> b.setType(Material.AIR));
           constructions.remove(construction);
      }
 

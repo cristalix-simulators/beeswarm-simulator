@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.mod.data.field;
 
-import dev.matswuuu.beeswarm.mod.element.hud.field.sprout.SproutTextInfo;
+import dev.matswuuu.beeswarm.mod.element.hud.field.sprout.Sprout;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
@@ -18,6 +18,6 @@ public class Field {
     Collection<V3> area;
 
     @NonFinal
-    SproutTextInfo sprout;
+    Sprout sprout;
 
 }

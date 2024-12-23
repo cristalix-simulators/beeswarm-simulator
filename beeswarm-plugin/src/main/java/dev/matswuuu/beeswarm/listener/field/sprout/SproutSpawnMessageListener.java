@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.field.sprout.listener;
+package dev.matswuuu.beeswarm.listener.field.sprout;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
@@ -8,10 +8,10 @@ import dev.matswuuu.sprukkit.library.util.I18n;
 import org.springframework.stereotype.Component;
 
 @Component
-public class SproutSpawnListener {
+public class SproutSpawnMessageListener {
 
     @GenericEventHandler
-    public void onSproutSpawn(UserSproutSpawnEvent event) {
+    public void onEvent(UserSproutSpawnEvent event) {
         var summoner = event.getGamePlayer();
         var fieldName = I18NPattern.PREPOSITIONAL_FIELD_LOCALIZED_NAME_PATTERN.formatted(event.getField().getName());
         var sproutName = I18NPattern.SPROUT_LOCALIZED_NAME_PATTERN.formatted(event.getSprout().getName());

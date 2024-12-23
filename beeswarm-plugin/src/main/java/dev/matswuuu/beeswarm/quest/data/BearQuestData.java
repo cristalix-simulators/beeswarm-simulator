@@ -24,7 +24,7 @@ public class BearQuestData {
     long honeyReward;
     Map<String, Long> itemReward;
     Map<QuestRequirement, Map<String, Long>> requirements;
-    Map<QuestRequirement, Map<String, Long>> completedRequirements;
+    Map<QuestRequirement, Map<String, Double>> completedRequirements;
 
     @NonFinal
     QuestState state = QuestState.IN_PROGRESS;
@@ -50,7 +50,7 @@ public class BearQuestData {
         );
     }
 
-    public void complete(QuestRequirement requirement, Map<String, Long> map) {
+    public void complete(QuestRequirement requirement, Map<String, Double> map) {
         if (state != QuestState.IN_PROGRESS ||
                 !requirements.containsKey(requirement)) return;
 
@@ -58,7 +58,7 @@ public class BearQuestData {
         var completed = completedRequirements.get(requirement);
 
         for (var key : requirements.get(requirement).keySet())
-            if (map.containsKey(key)) completed.merge(key, map.get(key), Long::sum);
+            if (map.containsKey(key)) completed.merge(key, map.get(key), Double::sum);
 
         for (var e : requirements.entrySet()) {
             var r = e.getKey();

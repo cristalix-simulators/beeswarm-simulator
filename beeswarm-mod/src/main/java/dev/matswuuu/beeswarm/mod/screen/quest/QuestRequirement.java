@@ -54,9 +54,12 @@ public class QuestRequirement extends Mask {
         addChild(requirementText, progressBar);
     }
 
-    public void setCompleted(long completed) {
-        completionText.setValue(NumberFormatter.formatNumber(completed) + "/" + NumberFormatter.formatNumber(required));
-        progressBar.setProgress((double) completed / required);
+    public void setCompleted(double completed) {
+        completionText.setValue(String.format("%s/%s",
+                NumberFormatter.formatNumber(completed),
+                NumberFormatter.formatNumber(required))
+        );
+        progressBar.setProgress(completed / required);
     }
 
 }

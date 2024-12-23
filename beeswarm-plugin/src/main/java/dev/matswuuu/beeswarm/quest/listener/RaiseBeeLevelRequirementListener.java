@@ -22,7 +22,7 @@ public class RaiseBeeLevelRequirementListener {
 
             var level = bee.getLevel();
             for (int i = 2; i <= level; i++)
-                new UserCompleteTaskEvent(user, QuestRequirement.RAISE_BEE_LEVEL, Map.of(String.valueOf(i), 1L)).callEvent();
+                new UserCompleteTaskEvent(user, QuestRequirement.RAISE_BEE_LEVEL, Map.of(String.valueOf(i), 1D)).callEvent();
         }
     }
 

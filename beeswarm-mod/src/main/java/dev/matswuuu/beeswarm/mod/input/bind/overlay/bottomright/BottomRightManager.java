@@ -21,7 +21,7 @@ public class BottomRightManager extends OverlayBindManager<BottomRightBindContai
     @Override
     public void registerEvents(EventManager eventManager) {
         eventManager.registerEventHandler(ModInitializedEvent.class, event ->
-                register(BeanInjector.getInstance().getAll(BottomRightBind.class)));
+                    register(BeanInjector.getInstance().getAll(BottomRightBind.class)));
     }
 
 }

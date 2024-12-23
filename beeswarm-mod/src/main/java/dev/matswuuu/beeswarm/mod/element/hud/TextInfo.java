@@ -18,47 +18,56 @@ import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 
-@SuperBuilder
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class TextInfo extends CarvedRectangleBuilder {
+public class TextInfo extends CarvedRectangle {
 
     Map<String, Text> texts = new HashMap<>();
 
-    String title;
-    Collection<String> information;
-    VerticalLayout informationLayout;
+    Text titleText;
+    VerticalLayout textLayout;
 
-    public TextInfo(TextInfoBuilder<?, ?> builder) {
-        this.title = builder.title;
-        this.information = builder.information;
+    public TextInfo() {
+        titleText = new Text()
+                .setAutoSkip(200)
+                .setOriginAndAlign(Relative.CENTER);
+        textLayout = new VerticalLayout(8)
+                .setOriginAndAlign(Relative.TOP_LEFT);
 
-        val titleText = new Text(title)
-                .setAutoSkip(300)
-                .setOriginAndAlign(Relative.TOP);
+        val mainLayout = new VerticalLayout(14){
+            @Override
+            public void rescale() {
+                super.rescale();
+                TextInfo.super.setSize(size.add(28, 28, 0));
+            }
+        };
 
-        informationLayout = new VerticalLayout(8)
-                .setPos(new V3(14, 14))
-                .setOriginAndAlign(Relative.TOP_LEFT)
-                .addChild(titleText);
-        for (val string : information) {
-            val text = new Text(string);
-            texts.put(string, text);
-            informationLayout.addChild(text);
-        }
-
-        val size = informationLayout.getSize();
-        setSizeX(size.getX() + 28);
-        setSizeY(size.getY() + 28);
-        setColor(Palette.BLACK.alpha(0.62));
+        mainLayout.setOriginAndAlign(Relative.CENTER)
+                .addChild(titleText, textLayout);
+        setPos(new V3(-16, 0));
+        setColor(Palette.BLACK_62);
         setOriginAndAlign(Relative.RIGHT);
-        addChild(informationLayout);
+        addChild(mainLayout);
+    }
+
+    public TextInfo setAutoSkip(double autoSkip) {
+        titleText.setAutoSkip(autoSkip);
+        return this;
+    }
+
+    public TextInfo setTitle(String title) {
+        titleText.setValue(title);
+        return this;
+    }
+
+    public TextInfo addText(String value) {
+        val text = new Text(value);
+        texts.put(value, text);
+        textLayout.addChild(text);
+        return this;
     }
 
     public void updateText(String key, Object... args) {
         texts.get(key).setValue(I18n.of(key, args));
-        val size = informationLayout.getSize();
-        setSizeX(size.getX() + 28);
-        setSizeY(size.getY() + 28);
     }
 
 }

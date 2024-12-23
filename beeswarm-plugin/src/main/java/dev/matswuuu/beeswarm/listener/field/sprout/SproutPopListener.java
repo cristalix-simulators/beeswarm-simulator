@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.field.sprout.listener;
+package dev.matswuuu.beeswarm.listener.field.sprout;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.event.field.sprout.SproutPopEvent;
@@ -6,9 +6,10 @@ import dev.matswuuu.beeswarm.event.field.sprout.SproutRemoveEvent;
 import dev.matswuuu.beeswarm.event.user.RewardUserEvent;
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.sprout.Sprout;
+import dev.matswuuu.beeswarm.field.sprout.SproutManager;
 import dev.matswuuu.beeswarm.utils.UserUtil;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
-import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
+import dev.matswuuu.sprukkit.library.util.I18n;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -27,34 +28,7 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class SproutPopListener {
 
-    Wada wada;
-
-    @GenericEventHandler(priority = EventPriority.MONITOR)
-    public void onSproutRemove(SproutRemoveEvent event) {
-        var sprout = event.getSprout();
-        sprout.getConstruction().getBlocks().forEach(b -> b.setType(Material.AIR));
-        wada.getWorldTextModule().removeTextGlobal(sprout.getWorldText());
-    }
-
-    private Map<UUID, Double> getRewardedPlayers(Sprout sprout) {
-        var required = sprout.getRequired();
-
-        Map<UUID, Double> map = new HashMap<>();
-        for (var e : sprout.getCollected().entrySet()) {
-            var rewardPercent = e.getValue() / (double) required;
-            map.put(e.getKey(), Math.min(rewardPercent, 0.9));
-        }
-
-        map = map.entrySet().stream()
-                .sorted(Map.Entry.comparingByValue(Comparator.reverseOrder()))
-                .limit((long) Math.ceil(map.size() * 0.4))
-                .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
-
-        var summoner = sprout.getSummoner();
-        if (summoner != null) map.merge(summoner, 0.1, Double::sum);
-
-        return map;
-    }
+    SproutManager sproutManager;
 
     @GenericEventHandler
     public void onSproutPop(SproutPopEvent event) {
@@ -64,13 +38,22 @@ public class SproutPopListener {
                 .filter(i -> i.color() == field.getFieldColor() || i.color() == Field.FieldColor.ANY)
                 .toList();
 
-        var rewardedPlayers = getRewardedPlayers(sprout).entrySet();
-        for (var e : rewardedPlayers) {
-            var player = Bukkit.getPlayer(e.getKey());
+        var rewardedPlayers = sproutManager.getRewardedPlayers(sprout);
+        for (var playerId : sprout.getCollected().keySet()) {
+            var player = Bukkit.getPlayer(playerId);
             if (player == null || !player.isOnline()) continue;
 
+            if (!rewardedPlayers.containsKey(playerId)) {
+                I18n.sendTranslatableMessage(player, I18N.BEESWARM_FIELD_SPROUT_NOT_REWARDED);
+                continue;
+            }
+
+            if (playerId.equals(sprout.getSummoner())) {
+                I18n.sendTranslatableMessage(player, I18N.BEESWARM_FIELD_SPROUT_ADDITIONAL_REWARD);
+            }
+
             var receivedRewards = new HashMap<String, Long>();
-            var rewardPercent = e.getValue();
+            var rewardPercent = rewardedPlayers.get(playerId);
 
             for (var reward : rewards) {
                 var min = reward.min();

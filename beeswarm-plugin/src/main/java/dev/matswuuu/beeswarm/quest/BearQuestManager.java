@@ -44,7 +44,7 @@ public class BearQuestManager {
     }
 
     public void completeQuests(User user, QuestRequirement requirement,
-                               Map<String, Long> map) {
+                               Map<String, Double> map) {
         var completedQuests = user.getQuests().completeQuests(requirement, map);
 
         for (var quest : completedQuests) {

@@ -49,16 +49,16 @@ beeswarm:
       inventory-localized-name: "§lИЗУМРУДНЫЙ ЗВЕЗДНЫЙ АМУЛЕТ"
     bronze-shell-amulet:
       localized-name: "Бронзовый ракушковый амулет"
-      inventory-localized-name: "§lИЗУМРУДНЫЙ РАКУШКОВЫЙ АМУЛЕТ"
+      inventory-localized-name: "§lБРОНЗОВЫЙ РАКУШКОВЫЙ АМУЛЕТ"
     silver-shell-amulet:
       localized-name: "Серебряный ракушковый амулет"
-      inventory-localized-name: "§lИЗУМРУДНЫЙ РАКУШКОВЫЙ АМУЛЕТ"
+      inventory-localized-name: "§lСЕРЕБРЯНЫЙ РАКУШКОВЫЙ АМУЛЕТ"
     gold-shell-amulet:
       localized-name: "Золотой ракушковый амулет"
-      inventory-localized-name: "§lИЗУМРУДНЫЙ РАКУШКОВЫЙ АМУЛЕТ"
+      inventory-localized-name: "§lЗОЛОТОЙ РАКУШКОВЫЙ АМУЛЕТ"
     diamond-shell-amulet:
       localized-name: "Алмазный ракушковый амулет"
-      inventory-localized-name: "§lИЗУМРУДНЫЙ РАКУШКОВЫЙ АМУЛЕТ"
+      inventory-localized-name: "§lАЛМАЗНЫЙ РАКУШКОВЫЙ АМУЛЕТ"
     emerald-shell-amulet:
       localized-name: "Изумрудный ракушковый амулет"
       inventory-localized-name: "§lИЗУМРУДНЫЙ РАКУШКОВЫЙ АМУЛЕТ"
