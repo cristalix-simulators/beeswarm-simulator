@@ -38,7 +38,7 @@ public class User extends GamePlayer {
     Map<String, BadgeData> badges = new HashMap<>();
     Map<String, Subscription> subscriptions = new HashMap<>();
     Map<String, Long> limitedItemsPurchased = new HashMap<>();
-    Map<LeaderboardKey, Long> leaderboardData = new EnumMap<>(LeaderboardKey.class);
+    Map<LeaderboardKey, Double> leaderboardData = new EnumMap<>(LeaderboardKey.class);
     EffectMap effects = new EffectMap();
 
     double pollen;
