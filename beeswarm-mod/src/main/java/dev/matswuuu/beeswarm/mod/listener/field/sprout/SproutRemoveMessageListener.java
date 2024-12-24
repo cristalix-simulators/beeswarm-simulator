@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.mod.listener.field.sprout;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
-import dev.matswuuu.beeswarm.mod.service.hud.field.sprout.SproutHudInfoService;
+import dev.matswuuu.beeswarm.mod.service.field.sprout.SproutService;
 import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
 import dev.matswuuu.sprukkit.mod.modtransfer.MessageListener;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.ByteBufHandlerService;
@@ -9,14 +9,12 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 
-import java.util.UUID;
-
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class SproutRemoveMessageListener implements MessageListener<String> {
 
     @AutowiredBean
-    SproutHudInfoService sproutHudInfoService;
+    SproutService sproutService;
 
     @Override
     public Class<String> getObjectType() {
@@ -30,7 +28,7 @@ public class SproutRemoveMessageListener implements MessageListener<String> {
 
     @Override
     public void onReceived(ByteBufHandlerService context, String object) {
-        sproutHudInfoService.removeSprout(object);
+        sproutService.removeSprout(object);
     }
 
 }

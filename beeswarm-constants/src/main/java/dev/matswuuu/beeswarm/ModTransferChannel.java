@@ -116,6 +116,7 @@ public class ModTransferChannel {
 
     public final String SPROUT_SPAWN = "bss:sprout-spawn";
     public final String SPROUT_REMOVE = "bss:sprout-remove";
+    public final String SPROUT_REWARDS_PREVIEW = "bss:sprout-preview";
     public final String SPROUT_INFORMATION_UPDATE = "bss:sprout-info-upd";
 
 }

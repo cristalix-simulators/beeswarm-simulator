@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.mod.listener.field.sprout;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.mod.element.hud.field.sprout.Sprout;
-import dev.matswuuu.beeswarm.mod.service.hud.field.sprout.SproutHudInfoService;
+import dev.matswuuu.beeswarm.mod.service.field.sprout.SproutService;
 import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
 import dev.matswuuu.sprukkit.mod.modtransfer.MessageListener;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.ByteBufHandlerService;
@@ -15,7 +15,7 @@ import lombok.experimental.FieldDefaults;
 public class SproutSpawnMessageListener implements MessageListener<Sprout> {
 
     @AutowiredBean
-    SproutHudInfoService sproutHudInfoService;
+    SproutService sproutService;
 
     @Override
     public Class<Sprout> getObjectType() {
@@ -29,7 +29,7 @@ public class SproutSpawnMessageListener implements MessageListener<Sprout> {
 
     @Override
     public void onReceived(ByteBufHandlerService context, Sprout object) {
-        sproutHudInfoService.addSprout(object);
+        sproutService.addSprout(object);
     }
 
 }

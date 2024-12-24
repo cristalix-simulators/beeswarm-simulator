@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.mod.service.hud.field.sprout;
+package dev.matswuuu.beeswarm.mod.service.field.sprout;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.mod.data.field.Field;
@@ -9,7 +9,6 @@ import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import dev.matswuuu.sprukkit.mod.util.EntityUtil;
 import dev.xdark.clientapi.event.lifecycle.GameTickPost;
-import dev.xdark.clientapi.event.render.RenderTickPre;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -22,11 +21,9 @@ import ru.cristalix.enginex.event.tick.PostTickEvent;
 import ru.cristalix.enginex.renderer.contexts.Overlay;
 import ru.cristalix.enginex.util.math.V3;
 
-import java.util.UUID;
-
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class SproutHudInfoService implements Manager {
+public class SproutService implements Manager {
 
     @AutowiredBean
     FieldService fieldService;
@@ -94,6 +91,10 @@ public class SproutHudInfoService implements Manager {
         field.setSprout(null);
         if (current == sprout) handleInfo(null);
         Overlay.remove(sprout.getTextInfo());
+    }
+
+    public Sprout getSprout(String fieldName) {
+        return fieldService.getField(fieldName).getSprout();
     }
 
 }

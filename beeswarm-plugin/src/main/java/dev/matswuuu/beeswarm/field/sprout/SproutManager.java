@@ -43,6 +43,7 @@ public class SproutManager {
     @Qualifier("sproutsJson")
     Map<String, JsonObject> sproutsJson;
     Map<String, BoundingBox> uniqueBoundingBoxes;
+    Map<String, Field> fields;
 
     private String getRandomSproutName() {
         var time = Bukkit.getWorlds().getFirst().getTime();
@@ -143,6 +144,13 @@ public class SproutManager {
         if (summoner != null) map.merge(summoner, 0.1, Double::sum);
 
         return map;
+    }
+
+    public Collection<Sprout> getSprouts() {
+        return fields.values().stream()
+                .map(Field::getSprout)
+                .filter(Objects::nonNull)
+                .toList();
     }
 
 }

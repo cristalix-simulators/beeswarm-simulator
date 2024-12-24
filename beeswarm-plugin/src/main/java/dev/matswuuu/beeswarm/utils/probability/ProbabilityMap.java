@@ -17,16 +17,6 @@ public class ProbabilityMap<T> {
     @NonFinal
     double sum;
 
-    private ProbabilityMap(Iterable<Map.Entry<Double, T>> entries) {
-        for (var e : entries) {
-            var probability = e.getKey();
-            if (probability > 0) {
-                objects.put(sum, e.getValue());
-                sum += probability;
-            }
-        }
-    }
-
     @SuppressWarnings("unchecked")
     public ProbabilityMap(Collection<? extends Probable> entries) {
         for (var e : entries) {
@@ -82,15 +72,15 @@ public class ProbabilityMap<T> {
     @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
     public static class Builder<T> {
 
-        List<Map.Entry<Double, T>> entries = new ArrayList<>();
+        Map<T, Double> objects = new HashMap<>();
 
         public Builder<T> put(double probability, T object) {
-            entries.add(new AbstractMap.SimpleEntry<>(probability, object));
+            objects.put(object, probability);
             return this;
         }
 
         public ProbabilityMap<T> build() {
-            return new ProbabilityMap<>(entries);
+            return new ProbabilityMap<>(objects);
         }
 
     }
