@@ -1,0 +1,146 @@
+sprout:
+  type:
+    moonsprout:
+      name: "gummysprout"
+      min: 4000000
+      max: 15000000
+      itemDrop:
+        - itemName: "treat"
+          min: 10
+          max: 20
+          probability: 100
+        - itemName: "ticket"
+          min: 1
+          max: 2
+          probability: 15
+      fields:
+        - name: "sunflower"
+          itemDrop:
+            - itemName: "gumdrops"
+              min: 2
+              max: 10
+              probability: 100
+        - name: "dandelion"
+          itemDrop:
+            - itemName: "gumdrops"
+              min: 2
+              max: 10
+              probability: 100
+        - name: "mushroom"
+          itemDrop:
+            - itemName: "gumdrops"
+              min: 2
+              max: 10
+              probability: 100
+        - name: "blueflower"
+          itemDrop:
+            - itemName: "gumdrops"
+              min: 2
+              max: 10
+              probability: 100
+        - name: "clover"
+          itemDrop:
+            - itemName: "gumdrops"
+              min: 2
+              max: 10
+              probability: 100
+        - name: "strawberry"
+          itemDrop:
+            - itemName: "glue"
+              min: 1
+              max: 2
+              probability: 20
+            - itemName: "gumdrops"
+              min: 4
+              max: 15
+              probability: 100
+        - name: "spider"
+          itemDrop:
+            - itemName: "glue"
+              min: 1
+              max: 2
+              probability: 20
+            - itemName: "gumdrops"
+              min: 4
+              max: 15
+              probability: 100
+        - name: "bamboo"
+          itemDrop:
+            - itemName: "glue"
+              min: 1
+              max: 2
+              probability: 20
+            - itemName: "gumdrops"
+              min: 4
+              max: 15
+              probability: 100
+        - name: "pineapple"
+          itemDrop:
+            - itemName: "glue"
+              min: 1
+              max: 2
+              probability: 45
+            - itemName: "gumdrops"
+              min: 4
+              max: 20
+              probability: 100
+        - name: "stump"
+          itemDrop:
+            - itemName: "glue"
+              min: 1
+              max: 2
+              probability: 45
+            - itemName: "gumdrops"
+              min: 4
+              max: 20
+              probability: 100
+        - name: "cactus"
+          itemDrop:
+            - itemName: "glue"
+              min: 1
+              max: 2
+              probability: 60
+            - itemName: "gumdrops"
+              min: 8
+              max: 25
+              probability: 100
+        - name: "pumpkin"
+          itemDrop:
+            - itemName: "glue"
+              min: 1
+              max: 2
+              probability: 60
+            - itemName: "gumdrops"
+              min: 8
+              max: 25
+              probability: 100
+        - name: "pinetree"
+          itemDrop:
+            - itemName: "glue"
+              min: 1
+              max: 2
+              probability: 60
+            - itemName: "gumdrops"
+              min: 8
+              max: 25
+              probability: 100
+        - name: "rose"
+          itemDrop:
+            - itemName: "glue"
+              min: 1
+              max: 2
+              probability: 60
+            - itemName: "gumdrops"
+              min: 8
+              max: 25
+              probability: 100
+        - name: "mountain"
+          itemDrop:
+            - itemName: "glue"
+              min: 1
+              max: 2
+              probability: 80
+            - itemName: "gumdrops"
+              min: 12
+              max: 30
+              probability: 100

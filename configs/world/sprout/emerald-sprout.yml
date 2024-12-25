@@ -1,0 +1,6 @@
+sprout:
+  type:
+    name: "emeraldsprout"
+    parent: "legendarysprout"
+    min: 30000000
+    max: 40000000

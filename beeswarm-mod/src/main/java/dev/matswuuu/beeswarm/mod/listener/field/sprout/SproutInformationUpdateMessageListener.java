@@ -39,6 +39,7 @@ public class SproutInformationUpdateMessageListener implements MessageListener<A
     public void onReceived(ByteBufHandlerService context, AdvancedByteBuf object) {
         val fieldName = object.readString();
         val field = fieldService.getField(fieldName);
+        if (field == null) return;
         val sprout = field.getSprout();
         if (sprout == null) return;
 

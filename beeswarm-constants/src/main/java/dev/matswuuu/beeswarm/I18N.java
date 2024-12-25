@@ -1387,12 +1387,17 @@ public class I18N {
     public final String BEESWARM_BEE_ABILITY_FESTIVE_GIFT_LOCALIZED_NAME = "beeswarm.bee.ability.festive-gift.localized-name";
     public final String BEESWARM_WORLD_CONSTRUCTION_SPRINKLER_TOO_CLOSE = "beeswarm.world.construction.sprinkler.too-close";
     public final String BEESWARM_WORLD_CONSTRUCTION_SPRINKLER_NULL = "beeswarm.world.construction.sprinkler.null";
+    public final String BEESWARM_FIELD_SPROUT_REWARD_PREVIEW_SCREEN_AMOUNT_TOOLTIP_MAX = "beeswarm.field.sprout.reward-preview-screen.amount-tooltip.max";
+    public final String BEESWARM_FIELD_SPROUT_REWARD_PREVIEW_SCREEN_AMOUNT_TOOLTIP_MIN = "beeswarm.field.sprout.reward-preview-screen.amount-tooltip.min";
+    public final String BEESWARM_FIELD_SPROUT_REWARD_PREVIEW_SCREEN_AMOUNT_TOOLTIP_TITLE = "beeswarm.field.sprout.reward-preview-screen.amount-tooltip.title";
+    public final String BEESWARM_FIELD_SPROUT_REWARD_PREVIEW_SCREEN_TITLE = "beeswarm.field.sprout.reward-preview-screen.title";
     public final String BEESWARM_FIELD_SPROUT_NOT_REWARDED = "beeswarm.field.sprout.not-rewarded";
     public final String BEESWARM_FIELD_SPROUT_ADDITIONAL_REWARD = "beeswarm.field.sprout.additional-reward";
     public final String BEESWARM_FIELD_SPROUT_INFO_TIME_LEFT = "beeswarm.field.sprout.info.time-left";
     public final String BEESWARM_FIELD_SPROUT_INFO_HEALTH = "beeswarm.field.sprout.info.health";
     public final String BEESWARM_FIELD_SPROUT_INFO_TOTAL_DAMAGE = "beeswarm.field.sprout.info.total-damage";
     public final String BEESWARM_FIELD_SPROUT_INFO_DAMAGE = "beeswarm.field.sprout.info.damage";
+    public final String BEESWARM_FIELD_SPROUT_MORE_BEES_REQUIRED = "beeswarm.field.sprout.more-bees-required";
     public final String BEESWARM_FIELD_NOTIFICATION_CAN_NOT_USE_HERE = "beeswarm.field.notification.can-not-use-here";
     public final String BEESWARM_FIELD_NOTIFICATION_MUST_BE_ON_FIELD = "beeswarm.field.notification.must-be-on-field";
     public final String BEESWARM_GUIDE_NPC2_DIALOGUE_1_3 = "beeswarm.guide.npc2.dialogue.1.3";

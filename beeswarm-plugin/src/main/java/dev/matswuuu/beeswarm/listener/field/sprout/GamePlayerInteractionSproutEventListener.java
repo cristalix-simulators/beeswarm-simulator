@@ -31,9 +31,7 @@ public class GamePlayerInteractionSproutEventListener {
                 .findFirst()
                 .ifPresent(sprout ->
                         ModTransferManager.get().send(
-                                ModTransferChannel.SPROUT_REWARDS_PREVIEW_LOAD, event.getPlayer(),
-                                sprout.getField(),
-                                sprout.getReward()
+                                ModTransferChannel.SPROUT_REWARDS_PREVIEW_LOAD, event.getPlayer(), sprout.getReward()
                         )
                 );
     }

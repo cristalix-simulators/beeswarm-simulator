@@ -46,9 +46,9 @@ public class Utils {
     }
 
     public String formatNumber(double v) {
-        var value = (long) v;
-        if (value < 1_000) return String.valueOf(value);
+        if (v < 1_000) return String.valueOf(v);
 
+        var value = (long) v;
         var entry = suffixes.floorEntry(value);
         var divideBy = entry.getKey();
         var suffix = entry.getValue();

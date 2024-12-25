@@ -35,6 +35,7 @@ public class BearMorphDescriptionService implements DescriptionService {
     public String getDescription(JsonObject jsonObject) {
         var descriptionKey = I18NPattern.BEE_ABILITY_DESCRIPTION_PATTERN.formatted(
                 jsonObject.get("name").getAsString());
+        var duration = jsonObject.get("duration").getAsDouble();
 
         var bears = new ArrayList<>();
         for (var json : jsonObject.get("bears").getAsJsonArray()) {
@@ -47,7 +48,7 @@ public class BearMorphDescriptionService implements DescriptionService {
             bears.add(I18n.of(I18N.BEESWARM_BEE_ABILITY_BEAR_MORPH_BEAR_EFFECTS, bearName, joinedBuffs));
         }
 
-        return I18n.of(descriptionKey, 1, I18n.of(I18N.BEESWARM_UTIL_KEYS, bears.toArray()));
+        return I18n.of(descriptionKey, 1, I18n.of(I18N.BEESWARM_UTIL_KEYS, duration, bears.toArray()));
     }
 
 }

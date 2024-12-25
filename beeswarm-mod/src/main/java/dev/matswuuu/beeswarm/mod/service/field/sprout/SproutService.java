@@ -88,15 +88,12 @@ public class SproutService implements Manager {
 
     public void removeSprout(String fieldName) {
         val field = fieldService.getField(fieldName);
+        if (field == null) return;
         val sprout = field.getSprout();
 
         field.setSprout(null);
         if (current == sprout) handleInfo(null);
         Overlay.remove(sprout.getTextInfo());
-    }
-
-    public Sprout getSprout(String fieldName) {
-        return fieldService.getField(fieldName).getSprout();
     }
 
 }

@@ -1,0 +1,80 @@
+sprout:
+  type:
+    epicsprout:
+      name: "epicsprout"
+      parent: "raresprout"
+      min: 10000000
+      max: 20000000
+      fields:
+        - name: "dandelion"
+          itemDrop:
+            - itemName: "enzyme"
+              min: 1
+              max: 1
+              probability: 30
+        - name: "strawberry"
+          itemDrop:
+            - itemName: "star-jelly"
+              min: 1
+              max: 1
+              probability: 5
+        - name: "spider"
+          itemDrop:
+            - itemName: "star-jelly"
+              min: 1
+              max: 1
+              probability: 5
+        - name: "bamboo"
+          itemDrop:
+            - itemName: "star-jelly"
+              min: 1
+              max: 1
+              probability: 5
+        - name: "pineapple"
+          itemDrop:
+            - itemName: "star-jelly"
+              min: 1
+              max: 1
+              probability: 15
+        - name: "stump"
+          itemDrop:
+            - itemName: "star-jelly"
+              min: 1
+              max: 1
+              probability: 15
+        - name: "cactus"
+          itemDrop:
+            - itemName: "star-jelly"
+              min: 1
+              max: 1
+              probability: 35
+        - name: "pumpkin"
+          itemDrop:
+            - itemName: "star-jelly"
+              min: 1
+              max: 1
+              probability: 35
+        - name: "pinetree"
+          itemDrop:
+            - itemName: "star-jelly"
+              min: 1
+              max: 1
+              probability: 35
+        - name: "rose"
+          itemDrop:
+            - itemName: "star-jelly"
+              min: 1
+              max: 1
+              probability: 35
+        - name: "mountain"
+          itemDrop:
+            - itemName: "gold-egg"
+              min: 1
+              max: 1
+              probability: 1
+            - itemName: "star-jelly"
+              min: 1
+              max: 1
+              probability: 50
+
+

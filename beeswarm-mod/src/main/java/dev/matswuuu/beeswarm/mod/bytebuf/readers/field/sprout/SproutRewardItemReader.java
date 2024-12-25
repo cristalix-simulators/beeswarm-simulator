@@ -25,10 +25,10 @@ public class SproutRewardItemReader implements ByteBufReader<Sprout.SproutReward
         val probability = source.readDouble();
         val tooltipData = TooltipData.builder()
                 .cornerColor(Palette.CYAN)
-                .title(I18N.BEESWARM_FIELD_SPROUT_AMOUNT_TOOLTIP_TITLE)
+                .title(I18N.BEESWARM_FIELD_SPROUT_REWARD_PREVIEW_SCREEN_AMOUNT_TOOLTIP_TITLE)
                 .linesArray(
-                        I18n.of(I18N.BEESWARM_FIELD_SPROUT_AMOUNT_TOOLTIP_MIN, min),
-                        I18n.of(I18N.BEESWARM_FIELD_SPROUT_AMOUNT_TOOLTIP_MAX, max)
+                        I18n.of(I18N.BEESWARM_FIELD_SPROUT_REWARD_PREVIEW_SCREEN_AMOUNT_TOOLTIP_MIN, min),
+                        I18n.of(I18N.BEESWARM_FIELD_SPROUT_REWARD_PREVIEW_SCREEN_AMOUNT_TOOLTIP_MIN, max)
                 )
                 .build();
 

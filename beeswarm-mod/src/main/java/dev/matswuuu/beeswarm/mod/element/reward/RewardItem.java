@@ -1,22 +1,31 @@
 package dev.matswuuu.beeswarm.mod.element.reward;
 
 import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.Setter;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 import ru.cristalix.enginex.element.CarvedRectangle;
 import ru.cristalix.enginex.element.Container;
 import ru.cristalix.enginex.element.Image;
 import ru.cristalix.enginex.element.Text;
 import ru.cristalix.enginex.renderer.TooltipData;
 import ru.cristalix.enginex.util.Relative;
+import ru.cristalix.enginex.util.color.Color;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 
+@Setter
+@Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class RewardItem extends Container {
 
     Image image;
     Text text;
     CarvedRectangle rootElement;
+
+    @NonFinal
+    Color rarityColor = Palette.GREY_DARK;
 
     public RewardItem() {
         image = new Image()
@@ -29,7 +38,7 @@ public class RewardItem extends Container {
                 .setSize(new V3(72, 72))
                 .setColor(Palette.GREY_DARK_62)
                 .setOutline(2)
-                .setOutlineGradientColor(Palette.PURPLE)
+                .setOutlineGradientColor(rarityColor)
                 .setOutlineGradientHeight(0.2)
                 .addChild(image, text);
 

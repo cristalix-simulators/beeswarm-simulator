@@ -9,11 +9,13 @@ import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.ByteBufHandlerService;
 import lombok.val;
 
-public class SproutRewardPreviewLoadMessageListener implements MessageListener<AdvancedByteBuf> {
+import java.util.Collection;
+
+public class SproutRewardPreviewLoadMessageListener implements MessageListener<Sprout.SproutRewardItem> {
 
     @Override
-    public Class<AdvancedByteBuf> getObjectType() {
-        return AdvancedByteBuf.class;
+    public Class<Sprout.SproutRewardItem> getObjectType() {
+        return Sprout.SproutRewardItem.class;
     }
 
     @Override
@@ -22,13 +24,16 @@ public class SproutRewardPreviewLoadMessageListener implements MessageListener<A
     }
 
     @Override
-    public void onReceived(ByteBufHandlerService context, AdvancedByteBuf object) {
-        val fieldName = object.readString();
-        val items = context.readCollection(object, Sprout.SproutRewardItem.class);
+    public boolean isCollectionListener() {
+        return true;
+    }
 
+    @Override
+    public void onCollectionReceived(ByteBufHandlerService context,
+                                     Collection<Sprout.SproutRewardItem> object) {
         new ItemRewardScreen()
-                .setTitle(I18N)
-                .addItems(items)
+                .setTitle(I18N.BEESWARM_FIELD_SPROUT_REWARD_PREVIEW_SCREEN_TITLE)
+                .addItems(object)
                 .open();
     }
 

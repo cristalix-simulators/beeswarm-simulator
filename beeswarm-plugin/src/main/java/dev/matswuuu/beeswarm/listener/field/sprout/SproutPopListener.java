@@ -11,8 +11,13 @@ import dev.matswuuu.sprukkit.library.util.I18n;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import net.minecraft.server.v1_12_R1.BlockStateInteger;
+import net.minecraft.server.v1_12_R1.IBlockState;
+import net.minecraft.server.v1_12_R1.PacketPlayOutBlockChange;
+import net.minecraft.server.v1_12_R1.PacketPlayOutMultiBlockChange;
 import org.apache.commons.lang3.RandomUtils;
 import org.bukkit.Bukkit;
+import org.bukkit.craftbukkit.v1_12_R1.block.CraftBlock;
 import org.springframework.stereotype.Component;
 
 import java.util.*;
@@ -29,8 +34,11 @@ public class SproutPopListener {
         var sprout = event.getSprout();
         var field = event.getField();
         var rewards = sprout.getReward().stream()
-                .filter(i -> i.color() == field.getFieldColor() || i.color() == Field.FieldColor.ANY)
+//                .filter(i -> i.color() == field.getFieldColor() || i.color() == Field.FieldColor.ANY)
                 .toList();
+
+
+
 
         var rewardedPlayers = sproutManager.getRewardedPlayers(sprout);
         for (var playerId : sprout.getCollected().keySet()) {

@@ -35,7 +35,7 @@ public class SprinklerService {
                     ConstructionRemovedEvent.RemoveCause.CUSTOM).callEvent();
         }
 
-        ModTransferManager.get().send(ModTransferChannel.PLACE_SPRINKLER, user,
+        ModTransferManager.get().sendAll(ModTransferChannel.PLACE_SPRINKLER,
                 sprinkler.getName(),
                 event.getField().getWorld(),
                 sprinklerLocation.getX(),
