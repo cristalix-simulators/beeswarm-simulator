@@ -1,13 +1,13 @@
 package dev.matswuuu.beeswarm.field.sprout;
 
 import dev.matswuuu.beeswarm.data.world.construction.sprout.SproutConstruction;
-import dev.matswuuu.beeswarm.field.Field;
 import lombok.AccessLevel;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
+import org.bukkit.Bukkit;
 import ru.cristalix.wada.module.worldtext.WorldText;
 
 import java.util.*;
@@ -19,11 +19,12 @@ import java.util.*;
 public class Sprout {
 
     Map<UUID, Long> collected = new HashMap<>();
+    String field;
     long removeTime;
     String name;
     UUID summoner;
     long health;
-    Set<SproutItem> items;
+    Collection<SproutRewardItem> reward;
     WorldText worldText;
     SproutConstruction construction;
 
@@ -35,7 +36,8 @@ public class Sprout {
         total += pollen;
     }
 
-    public record SproutItem(String itemName, Field.FieldColor color, int min, int max) {
+    public record SproutRewardItem(String itemName, int min,
+                                   int max, double probability)  {
     }
 
 }

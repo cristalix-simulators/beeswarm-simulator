@@ -32,12 +32,12 @@ public interface BoosterService<T extends BoosterData> {
 
     @SuppressWarnings("unchecked")
     default void applyBooster(UUID playerId, Object boosterData) {
-        if (canApplyBooster(playerId, (BoosterData) boosterData)) {
-            var player = Bukkit.getPlayer(playerId);
-            if (player != null && player.isOnline()) {
-                applyBooster(playerId, (T) boosterData);
-                buildBooster((T) boosterData).send(player);
-            }
+        if (!canApplyBooster(playerId, (BoosterData) boosterData)) return;
+
+        var player = Bukkit.getPlayer(playerId);
+        if (player != null && player.isOnline()) {
+            applyBooster(playerId, (T) boosterData);
+            buildBooster((T) boosterData).send(player);
         }
     }
 

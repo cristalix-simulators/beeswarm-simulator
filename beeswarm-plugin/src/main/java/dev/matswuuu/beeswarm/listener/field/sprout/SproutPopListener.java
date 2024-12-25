@@ -2,10 +2,8 @@ package dev.matswuuu.beeswarm.listener.field.sprout;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.event.field.sprout.SproutPopEvent;
-import dev.matswuuu.beeswarm.event.field.sprout.SproutRemoveEvent;
 import dev.matswuuu.beeswarm.event.user.RewardUserEvent;
 import dev.matswuuu.beeswarm.field.Field;
-import dev.matswuuu.beeswarm.field.sprout.Sprout;
 import dev.matswuuu.beeswarm.field.sprout.SproutManager;
 import dev.matswuuu.beeswarm.utils.UserUtil;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
@@ -15,13 +13,9 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.apache.commons.lang3.RandomUtils;
 import org.bukkit.Bukkit;
-import org.bukkit.Material;
-import org.bukkit.event.EventPriority;
 import org.springframework.stereotype.Component;
-import ru.cristalix.wada.Wada;
 
 import java.util.*;
-import java.util.stream.Collectors;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -34,7 +28,7 @@ public class SproutPopListener {
     public void onSproutPop(SproutPopEvent event) {
         var sprout = event.getSprout();
         var field = event.getField();
-        var rewards = sprout.getItems().stream()
+        var rewards = sprout.getReward().stream()
                 .filter(i -> i.color() == field.getFieldColor() || i.color() == Field.FieldColor.ANY)
                 .toList();
 

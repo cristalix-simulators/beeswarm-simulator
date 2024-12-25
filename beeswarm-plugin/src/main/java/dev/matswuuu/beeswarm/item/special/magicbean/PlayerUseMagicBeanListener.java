@@ -8,6 +8,7 @@ import dev.matswuuu.beeswarm.field.sprout.SproutManager;
 import dev.matswuuu.beeswarm.message.MessageUtil;
 import dev.matswuuu.beeswarm.utils.ObjectUtils;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
+import dev.matswuuu.sprukkit.library.util.I18n;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -26,9 +27,13 @@ public class PlayerUseMagicBeanListener {
     public void onUserActivateUsableItem(UserActivateUsableItemEvent<MagicBean> event) {
         var user = event.getGamePlayer();
 
-        if (ObjectUtils.countNotNull(user.getBees()) < 5) {
+        // todo: move to config
+        var beesRequired = 5;
+
+        if (ObjectUtils.countNotNull(user.getBees()) < beesRequired) {
             // todo: i18n
-            user.getPlayer().sendMessage("§cЭтот предмет можно использовать, если у Вас минимум 5 пчел!");
+            I18n.sendTranslatableMessage(user,more-bees-required, beesRequired);
+            user.getPlayer().sendMessage();
             event.setAmount(0);
             return;
         }

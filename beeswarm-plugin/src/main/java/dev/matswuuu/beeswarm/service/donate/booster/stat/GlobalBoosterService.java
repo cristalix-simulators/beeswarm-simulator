@@ -14,12 +14,14 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.context.annotation.DependsOn;
 import org.springframework.stereotype.Service;
+import ru.cristalix.core.tab.ITabService;
 import ru.cristalix.wada.Wada;
 import ru.cristalix.wada.module.booster.Booster;
 import ru.cristalix.wada.util.Color;
 
 import java.util.Collection;
 import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
 
 @DependsOn("wada")
 @Service
@@ -51,7 +53,7 @@ public class GlobalBoosterService implements BoosterService<StatBoosterData> {
                 .startMillis(boosterData.getStartTime())
                 .endMillis(boosterData.getEndTime())
                 .color(Color.LIGHT_BLUE)
-                .player(boosterData.getOwnerId())
+                .player(boosterData.getBoosterId())
                 .canThx(true)
                 .build();
     }

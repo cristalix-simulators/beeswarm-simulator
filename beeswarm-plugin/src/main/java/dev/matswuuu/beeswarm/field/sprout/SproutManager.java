@@ -71,8 +71,8 @@ public class SproutManager {
         var max = jsonObject.get("max").getAsLong();
         var required = new Random().nextLong(min, max) *
                 (field.getBeesRequired() + 1) / 200D;
-        Set<Sprout.SproutItem> items = GlobalSerializers.fromJson(
-                jsonObject.get("items"), new TypeToken<Set<Sprout.SproutItem>>(){}.getType());
+        Set<Sprout.SproutRewardItem> items = GlobalSerializers.fromJson(
+                jsonObject.get("items"), new TypeToken<Set<Sprout.SproutRewardItem>>(){}.getType());
 
         var boundingBox = (AxisAlignedBB) uniqueBoundingBoxes.get(sproutName);
         var mid = boundingBox.getCenter();
@@ -91,11 +91,12 @@ public class SproutManager {
 
         var construction = createConstruction(field, mid, sproutName);
         var sprout = Sprout.builder()
+                .field(field.getName())
                 .removeTime(TimeUtil.now() + sproutConfiguration.getFadeTime().toMillis())
                 .summoner(summoner == null ? null : summoner.getId())
                 .name(sproutName)
                 .health((long) required)
-                .items(items)
+                .reward(items)
                 .worldText(worldText)
                 .construction(construction)
                 .build();

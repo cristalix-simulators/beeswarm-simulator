@@ -2,7 +2,6 @@ package dev.matswuuu.beeswarm.mod.element.reward;
 
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
 import ru.cristalix.enginex.element.CarvedRectangle;
 import ru.cristalix.enginex.element.Container;
 import ru.cristalix.enginex.element.Image;
@@ -13,7 +12,7 @@ import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class RewardItem extends Container implements ItemReward {
+public class RewardItem extends Container {
 
     Image image;
     Text text;

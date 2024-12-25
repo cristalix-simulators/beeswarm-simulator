@@ -66,6 +66,12 @@ public class TextInfo extends CarvedRectangle {
         return this;
     }
 
+    public TextInfo addText(String key, Object... args) {
+        addText(key);
+        updateText(key, args);
+        return this;
+    }
+
     public void updateText(String key, Object... args) {
         texts.get(key).setValue(I18n.of(key, args));
     }

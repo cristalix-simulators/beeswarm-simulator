@@ -41,7 +41,7 @@ public class FieldService {
     public void init() {
         for (var field : Set.copyOf(fields.values())) {
             var map = new HashMap<Integer, Double>();
-            for (int i = 0; i < field.getValue() + 1; i++) {
+            for (int i = 0; i <= field.getValue(); i++) {
                 map.put(i, i + 1.45);
             }
             var colorMap = new ProbabilityMap<>(map);

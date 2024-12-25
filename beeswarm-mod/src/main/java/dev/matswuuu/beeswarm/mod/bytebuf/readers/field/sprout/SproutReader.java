@@ -23,17 +23,12 @@ public class SproutReader implements ByteBufReader<Sprout> {
         val title = source.readString();
         val health = source.readInt();
         val timeRemove = source.readLong();
-
         val textInfo = new TextInfo()
                 .setTitle(title)
-                .addText(I18N.BEESWARM_FIELD_SPROUT_INFO_DAMAGE)
-                .addText(I18N.BEESWARM_FIELD_SPROUT_INFO_TOTAL_DAMAGE)
-                .addText(I18N.BEESWARM_FIELD_SPROUT_INFO_HEALTH)
-                .addText(I18N.BEESWARM_FIELD_SPROUT_INFO_TIME_LEFT);
-        textInfo.updateText(I18N.BEESWARM_FIELD_SPROUT_INFO_DAMAGE, "?", "?");
-        textInfo.updateText(I18N.BEESWARM_FIELD_SPROUT_INFO_TOTAL_DAMAGE, "?");
-        textInfo.updateText(I18N.BEESWARM_FIELD_SPROUT_INFO_HEALTH, "?");
-        textInfo.updateText(I18N.BEESWARM_FIELD_SPROUT_INFO_TIME_LEFT, "?");
+                .addText(I18N.BEESWARM_FIELD_SPROUT_INFO_DAMAGE, "?", "?")
+                .addText(I18N.BEESWARM_FIELD_SPROUT_INFO_TOTAL_DAMAGE, "?")
+                .addText(I18N.BEESWARM_FIELD_SPROUT_INFO_HEALTH, "?")
+                .addText(I18N.BEESWARM_FIELD_SPROUT_INFO_TIME_LEFT, "?");
 
         return Sprout.builder()
                 .textInfo(textInfo)

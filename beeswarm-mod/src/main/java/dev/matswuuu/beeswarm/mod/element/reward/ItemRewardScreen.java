@@ -60,4 +60,10 @@ public class ItemRewardScreen extends GuiScreenResize<CarvedRectangle> {
         return this;
     }
 
+    public ItemRewardScreen addItems(Collection<? extends AbstractElement<?>> elements) {
+        for (val element : elements)
+            addItem(element);
+        return this;
+    }
+
 }
