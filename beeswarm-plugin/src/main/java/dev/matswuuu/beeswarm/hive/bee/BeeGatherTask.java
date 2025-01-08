@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.hive.bee;
 
 import dev.matswuuu.beeswarm.field.FieldService;
-import dev.matswuuu.beeswarm.field.FlowerBlock;
+import dev.matswuuu.beeswarm.field.flower.FlowerBlock;
 import dev.matswuuu.beeswarm.message.CursorMessageManager;
 import dev.matswuuu.beeswarm.user.PollenManager;
 import dev.matswuuu.beeswarm.user.data.StatName;

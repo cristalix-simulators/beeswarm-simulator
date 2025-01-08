@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.field;
 
+import dev.matswuuu.beeswarm.field.flower.FlowerBlock;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.message.MessageUtil;
 import dev.matswuuu.beeswarm.utils.RandomUtil;
@@ -78,11 +79,7 @@ public class FieldService {
     }
 
     public Field getField(FlowerBlock flowerBlock) {
-        if (flowerBlock == null) return null;
-        return fields.values().stream()
-                .filter(field -> field.getArea().contains(flowerBlock))
-                .findFirst()
-                .orElse(null);
+        return flowerBlock == null ? null : getField(flowerBlock.getField());
     }
 
     public Field getField(Location location) {

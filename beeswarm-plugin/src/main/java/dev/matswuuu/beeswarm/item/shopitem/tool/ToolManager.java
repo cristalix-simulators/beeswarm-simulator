@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.item.shopitem.tool;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.user.item.shopitem.UserEquipShopItemEvent;
 import dev.matswuuu.beeswarm.field.FieldService;
-import dev.matswuuu.beeswarm.field.FlowerBlock;
+import dev.matswuuu.beeswarm.field.flower.FlowerBlock;
 import dev.matswuuu.beeswarm.message.CursorMessageManager;
 import dev.matswuuu.beeswarm.user.PollenManager;
 import dev.matswuuu.beeswarm.user.data.Equipment;
@@ -49,7 +49,7 @@ public class ToolManager {
 
             var multiplier = color == fb.getColor() ? 2 : 1;
 
-            fb.decrease();
+            fb.decrease(1);
             var pollenAndHoney = pollenManager.collectPollen(user, fb, multiplier * pollen *
                     user.getStatMap().getValue(StatName.TOOL_POLLEN));
             collectedPollen += pollenAndHoney[0];

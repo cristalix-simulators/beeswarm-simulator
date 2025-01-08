@@ -6,7 +6,7 @@ import dev.matswuuu.beeswarm.WorldName;
 import dev.matswuuu.beeswarm.event.user.mob.enemy.EnemyMobDieEvent;
 import dev.matswuuu.beeswarm.event.user.mob.enemy.UserDefeatEnemyMobEvent;
 import dev.matswuuu.beeswarm.event.user.pollen.UserCollectPollenEvent;
-import dev.matswuuu.beeswarm.field.FlowerBlock;
+import dev.matswuuu.beeswarm.field.flower.FlowerBlock;
 import dev.matswuuu.beeswarm.item.amulet.AmuletManager;
 import dev.matswuuu.beeswarm.entity.mob.enemy.ant.Ant;
 import dev.matswuuu.beeswarm.entity.mob.enemy.ant.regular.RegularAnt;

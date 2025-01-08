@@ -1,10 +1,14 @@
-package dev.matswuuu.beeswarm.field;
+package dev.matswuuu.beeswarm.field.flower;
 
+import dev.matswuuu.beeswarm.field.Field;
 import gg.cristalix.core.addon.DMaterial;
 import lombok.AccessLevel;
 import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
+import lombok.experimental.SuperBuilder;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
@@ -12,8 +16,10 @@ import org.bukkit.block.BlockState;
 
 import java.util.Set;
 
+@SuperBuilder
+@Setter
+@Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@Data
 @SuppressWarnings("deprecation")
 public class FlowerBlock {
 
@@ -23,11 +29,12 @@ public class FlowerBlock {
     private static final Material GOO = Material.WOOL;
     public static final Set<Material> FLOWERS = Set.of(FLOWER, INFINITIVE_FLOWER);
 
+    String field;
     Location location;
-    Field.FlowerColor color;
-    int value;
-    Field.FieldColor fieldColor;
     BlockState underBlockState;
+    int value;
+
+    Field.FlowerColor color;
 
     @NonFinal
     long gooRemoveTime;
@@ -37,7 +44,6 @@ public class FlowerBlock {
         this.location = location;
         this.color = color;
         this.value = value;
-        this.fieldColor = fieldColor;
         this.underBlockState = location.clone().subtract(0, 1, 0).getBlock().getState();
         if (fieldColor == Field.FieldColor.INFINITIVE) getBlock().setType(INFINITIVE_FLOWER);
     }
@@ -46,9 +52,16 @@ public class FlowerBlock {
         return location.getBlock();
     }
 
-    public void increase() {
-        if (fieldColor == Field.FieldColor.INFINITIVE) return;
+    public static abstract class FlowerBlockBuilder<C extends FlowerBlock, B extends FlowerBlockBuilder<C, B>> {
 
+        public B setLocation(Location location) {
+            this.location = location;
+            return self();
+        }
+
+    }
+
+    public void increase() {
         var block = getBlock();
         var blockType = block.getType();
         if (blockType != FLOWER && blockType != NO_FLOWER) return;
@@ -67,8 +80,6 @@ public class FlowerBlock {
     }
 
     public void decrease(int layers) {
-        if (fieldColor == Field.FieldColor.INFINITIVE) return;
-
         var block = getBlock();
         var blockType = block.getType();
         if (blockType != FLOWER && blockType != NO_FLOWER) return;
@@ -86,10 +97,6 @@ public class FlowerBlock {
         }
 
         state.update();
-    }
-
-    public void decrease() {
-        decrease(1);
     }
 
     public void setGoo(byte id) {
