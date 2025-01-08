@@ -9,8 +9,6 @@ import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
-import net.minecraft.server.v1_12_R1.ChunkProviderServer;
-import net.minecraft.server.v1_12_R1.WorldServer;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
@@ -39,7 +37,7 @@ public class CursorMessageManager {
     public void send() {
         for (var e : Map.copyOf(cursorCache.asMap()).entrySet()) {
             var messages = new HashSet<>();
-            for (var data : e.getValue()) {
+            for (var data : List.copyOf(e.getValue())) {
                 var pollen = data.getKey();
                 if (pollen >= 1)
                     messages.add(I18NPattern.CURSOR_POLLEN_PATTERN.formatted(Utils.formatNumber(pollen)));

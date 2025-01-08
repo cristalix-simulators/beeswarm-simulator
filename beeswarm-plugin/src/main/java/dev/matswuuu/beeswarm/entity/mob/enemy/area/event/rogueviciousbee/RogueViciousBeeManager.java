@@ -1,13 +1,9 @@
 package dev.matswuuu.beeswarm.entity.mob.enemy.area.event.rogueviciousbee;
 
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.entity.mob.enemy.area.event.rogueviciousbee.spike.SmallSpike;
 import dev.matswuuu.beeswarm.entity.mob.enemy.area.event.rogueviciousbee.spike.Spike;
 import dev.matswuuu.beeswarm.event.DayTimeChangeEvent;
-import dev.matswuuu.beeswarm.event.mob.EventMobDieEvent;
-import dev.matswuuu.beeswarm.event.mob.EventMobSpawnEvent;
-import dev.matswuuu.beeswarm.event.token.TokenSpawnEvent;
 import dev.matswuuu.beeswarm.event.user.RewardUserEvent;
 import dev.matswuuu.beeswarm.event.user.mob.enemy.event.EventMobDefeatedEvent;
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
@@ -15,10 +11,8 @@ import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.item.ItemName;
 import dev.matswuuu.beeswarm.entity.mob.enemy.area.event.EventMobManager;
 import dev.matswuuu.beeswarm.entity.token.TokenService;
-import dev.matswuuu.beeswarm.utils.RandomUtil;
 import dev.matswuuu.beeswarm.utils.UserUtil;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
-import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.library.scheduler.SchedulerService;
 import dev.matswuuu.sprukkit.library.util.I18n;
 import dev.matswuuu.sprukkit.library.util.PlayerUtil;
@@ -31,7 +25,6 @@ import net.minecraft.server.v1_12_R1.EntityDamageSource;
 import org.apache.commons.lang3.RandomUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.scheduler.BukkitTask;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 

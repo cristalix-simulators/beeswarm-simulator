@@ -6,4 +6,5 @@ hive:
         name: "beam-storm"
         type: "POLLEN"
         sound: "beam-storm"
-        baseAmount: 15
+        baseAmount: 25
+        perLevel: 2

@@ -10,7 +10,6 @@ import dev.matswuuu.beeswarm.event.user.passiveability.UserEquipPassiveAbilityEv
 import dev.matswuuu.beeswarm.event.user.passiveability.UserRemovePassiveAbilityEvent;
 import dev.matswuuu.beeswarm.service.stat.StatService;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.beeswarm.utils.ItemUtil;
 import dev.matswuuu.beeswarm.utils.StatUtil;
 import dev.matswuuu.sprukkit.library.command.annotations.validation.Sender;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerQuitEvent;
@@ -22,7 +21,6 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.entity.Player;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 

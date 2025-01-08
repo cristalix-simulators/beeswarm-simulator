@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.mod.screen.badge;
 
+import dev.matswuuu.beeswarm.mod.element.text.NumericText;
 import dev.matswuuu.beeswarm.mod.utils.Palette2;
-import dev.matswuuu.beeswarm.mod.utils.NumberFormatter;
 import lombok.*;
 import lombok.experimental.Accessors;
 import lombok.experimental.FieldDefaults;
@@ -16,8 +16,9 @@ import ru.cristalix.i18n.I18n;
 @Setter
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class Badge extends Mask {
+public class Badge extends AbstractLayout<Badge> {
 
+    Mask imageMask;
     Text buffText;
     Text completionText;
     Text rankText;
@@ -38,7 +39,7 @@ public class Badge extends Mask {
         val image = new Image(imagePath)
                 .setSize(new V3(32, 32))
                 .setOriginAndAlign(Relative.CENTER);
-        val imageMask = new Mask()
+        imageMask = new Mask()
                 .setSize(new V3(48, 48))
                 .setPos(new V3(14, 14))
                 .setOutlineColor(Palette2.BROWN_LIGHT.alpha(0.62))
@@ -53,36 +54,31 @@ public class Badge extends Mask {
                 .setOriginAndAlign(Relative.TOP_LEFT);
         buffText = new Text()
                 .setAutoSkip(374)
-                .setPos(new V3(14, -54))
+                .setPos(new V3(0, -20))
                 .setOriginAndAlign(Relative.BOTTOM_LEFT);
 
-        completionText = new Text()
-                .setPos(new V3(0, 24))
+        completionText = new NumericText()
+                .setAutoSkip(150)
+                .setPos(new V3(14, -14))
                 .setColor(Palette.GREY_DARK.alpha(0.86))
                 .setOriginAndAlign(Relative.BOTTOM_LEFT);
         rankText = new Text()
-                .setPos(new V3(0, 24))
+                .setPos(new V3(-14, -14))
                 .setOriginAndAlign(Relative.BOTTOM_RIGHT);
 
         progressBar = new ProgressBar()
                 .setCarveSize(2)
                 .setSize(new V3(362, 10))
-                .setPos(new V3(0, -36))
                 .setOriginAndAlign(Relative.BOTTOM)
-                .addChild(completionText, rankText);
+                .addChild(buffText);
         progressBar.getBar()
                 .setSizeY(12)
                 .setColor(Palette.GREEN);
 
+        setColor(Palette.WHITE_0);
         setOutline(2);
         setOutlineColor(Palette2.BROWN_LIGHT.alpha(0.62));
-        setSize(new V3(384, 24 + 54 +
-                imageMask.getSize().getY() +
-                progressBar.getSize().getY() +
-                buffText.getSize().getY() +
-                completionText.getSize().getY())
-        );
-        addChild(imageMask, nameText, buffText, progressBar);
+        addChild(imageMask, nameText, completionText, rankText, progressBar);
     }
 
     public Badge setBuffPercent(int buffPercent) {
@@ -91,9 +87,13 @@ public class Badge extends Mask {
     }
 
     private void update() {
-        completionText.setEnabled(required > 0)
-                .setValue(NumberFormatter.formatNumber(completed) + "/" + NumberFormatter.formatNumber(required));
-        progressBar.setProgress(required > 0 ? completed / required : 1);
+        if (required > 0) {
+            progressBar.setProgressInstant(completed / required);
+            completionText.setValue(String.format("num(%s)/num(%s)", completed, required));
+        } else {
+            progressBar.setProgressInstant(1);
+            completionText.setValue(String.format("num(%s)", completed));
+        }
     }
 
     public Badge setCompleted(double completed) {
@@ -111,6 +111,18 @@ public class Badge extends Mask {
     public Badge setRank(String rank) {
         rankText.setValue(rank);
         return this;
+    }
+
+    @Override
+    protected void rescale() {
+        setSize(new V3(384, 24 + 54 +
+                imageMask.getSize().getY() +
+                progressBar.getSize().getY() +
+                buffText.getSize().getY() +
+                completionText.getSize().getY())
+        );
+
+        progressBar.setPosY(-(20 + completionText.getSize().getY()));
     }
 
 }

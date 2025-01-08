@@ -20,6 +20,7 @@ import ru.cristalix.wada.util.Color;
 import java.util.Collection;
 import java.util.List;
 import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
 
 @DependsOn("wada")
 @Service
@@ -42,15 +43,17 @@ public class LocalBoosterService implements BoosterService<StatBoosterData> {
     }
 
     @Override
-    public Booster buildBooster(StatBoosterData boosterData) {
-        return wada.getBoosterDispatcher().boosterBuilder()
-                .dependDescription(I18n.of(I18NPattern.BOOSTER_DESCRIPTION_PATTERN.formatted(boosterData.getBoosterName())))
+    public CompletableFuture<Booster> buildBooster(StatBoosterData boosterData) {
+        var booster = wada.getBoosterDispatcher().boosterBuilder()
+                .dependDescription(I18n.of(
+                        I18NPattern.BOOSTER_DESCRIPTION_PATTERN.formatted(boosterData.getBoosterName())))
                 .iconEmoji(boosterData.getIconEmoji())
                 .textBoost((int) (boosterData.getPercent() * 100) + "%")
                 .startMillis(boosterData.getStartTime())
                 .endMillis(boosterData.getEndTime())
                 .color(Color.LIGHT_CIAN)
                 .build();
+        return CompletableFuture.completedFuture(booster);
     }
 
     @Override

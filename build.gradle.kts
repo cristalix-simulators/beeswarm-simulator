@@ -20,7 +20,6 @@ allprojects {
     apply {
         plugin("java")
         plugin("dev.matswuuu.sprukkit.sprukkit-management")
-
     }
 }
 

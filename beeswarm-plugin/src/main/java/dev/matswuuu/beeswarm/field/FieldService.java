@@ -8,9 +8,7 @@ import dev.matswuuu.sprukkit.library.game.player.GamePlayer;
 import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
 import dev.matswuuu.sprukkit.library.util.boundingbox.CylinderBB;
 import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
-import it.unimi.dsi.fastutil.longs.Long2ObjectMaps;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
-import it.unimi.dsi.fastutil.longs.LongSets;
 import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -18,7 +16,6 @@ import lombok.experimental.FieldDefaults;
 import org.bukkit.Location;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.*;

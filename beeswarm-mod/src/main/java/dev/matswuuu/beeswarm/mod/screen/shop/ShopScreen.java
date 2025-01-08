@@ -8,7 +8,6 @@ import ru.cristalix.enginex.animation.AnimationClip;
 import ru.cristalix.enginex.animation.EasingFunc;
 import ru.cristalix.enginex.element.AbstractElement;
 import ru.cristalix.enginex.element.Image;
-import ru.cristalix.enginex.util.math.V3;
 
 public class ShopScreen extends AnimatedGuiScreen<Image> {
 

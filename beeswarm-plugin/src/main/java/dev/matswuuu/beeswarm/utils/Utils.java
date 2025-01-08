@@ -11,11 +11,13 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.SkullMeta;
 import ru.cristalix.wada.util.PlayerProfileUtil;
 
+import java.text.DecimalFormat;
 import java.util.*;
 
 @UtilityClass
 public class Utils {
 
+    private final DecimalFormat DECIMAL_FORMAT = new DecimalFormat("#.##");
     private final NavigableMap<Long, String> suffixes = new TreeMap<>(){{
         put(1_000L, "K");
         put(1_000_000L, "M");
@@ -46,9 +48,10 @@ public class Utils {
     }
 
     public String formatNumber(double v) {
-        if (v < 1_000) return String.valueOf(v);
-
+        if (v < 0) return DECIMAL_FORMAT.format(v);
         var value = (long) v;
+        if (v < 1_000) return String.valueOf(value);
+
         var entry = suffixes.floorEntry(value);
         var divideBy = entry.getKey();
         var suffix = entry.getValue();

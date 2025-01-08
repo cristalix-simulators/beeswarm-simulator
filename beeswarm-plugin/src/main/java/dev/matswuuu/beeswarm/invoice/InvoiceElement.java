@@ -15,9 +15,9 @@ public record InvoiceElement(String name,
                              String humanDescription,
                              TreeMap<Integer, Integer> prices) {
 
-    public Invoice getInvoice(int amount) {
+    public Invoice getInvoice(int price) {
         return Invoice.builder()
-                .price(prices.get(amount))
+                .price(price)
                 .category(category)
                 .allowBonuses(true)
                 .description(invoiceDescription)

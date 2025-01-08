@@ -2,7 +2,6 @@ mob:
   enemy:
     - class: dev.matswuuu.beeswarm.entity.mob.enemy.area.FieldMob
       name: rhino_beetle%1
-      localizedName: beeswarm.mob.enemy.rhinobeetle.localizedname
       level: 1
       maxHealth: 35
       damage: 10
@@ -44,7 +43,6 @@ mob:
           itemName: gumdrops
     - class: dev.matswuuu.beeswarm.entity.mob.enemy.area.FieldMob
       name: rhino_beetle%2
-      localizedName: beeswarm.mob.enemy.rhinobeetle.localizedname
       level: 2
       maxHealth: 35
       damage: 10
@@ -86,7 +84,6 @@ mob:
           itemName: gumdrops
     - class: dev.matswuuu.beeswarm.entity.mob.enemy.area.FieldMob
       name: rhino_beetle%3
-      localizedName: beeswarm.mob.enemy.rhinobeetle.localizedname
       maxHealth: 35
       damage: 10
       speed: 0.3
@@ -128,7 +125,6 @@ mob:
           itemName: gumdrops
     - class: dev.matswuuu.beeswarm.entity.mob.enemy.area.FieldMob
       name: rhino_beetle%4
-      localizedName: beeswarm.mob.enemy.rhinobeetle.localizedname
       level: 3
       maxHealth: 35
       damage: 10
@@ -170,7 +166,6 @@ mob:
       spawnArea: bamboo
     - class: dev.matswuuu.beeswarm.entity.mob.enemy.area.FieldMob
       name: rhino_beetle%5
-      localizedName: beeswarm.mob.enemy.rhinobeetle.localizedname
       level: 5
       maxHealth: 35
       damage: 10
@@ -212,7 +207,6 @@ mob:
           itemName: gumdrops
     - class: dev.matswuuu.beeswarm.entity.mob.enemy.area.FieldMob
       name: ladybug%1
-      localizedName: beeswarm.mob.enemy.ladybug.localizedname
       level: 1
       maxHealth: 35
       damage: 10
@@ -254,7 +248,6 @@ mob:
           itemName: red-extract
     - class: dev.matswuuu.beeswarm.entity.mob.enemy.area.FieldMob
       name: ladybug%2
-      localizedName: beeswarm.mob.enemy.ladybug.localizedname
       level: 2
       maxHealth: 35
       damage: 10
@@ -296,7 +289,6 @@ mob:
           itemName: red-extract
     - class: dev.matswuuu.beeswarm.entity.mob.enemy.area.FieldMob
       name: ladybug%3
-      localizedName: beeswarm.mob.enemy.ladybug.localizedname
       level: 2
       maxHealth: 35
       damage: 10
@@ -338,7 +330,6 @@ mob:
           itemName: red-extract
     - class: dev.matswuuu.beeswarm.entity.mob.enemy.area.FieldMob
       name: ladybug%4
-      localizedName: beeswarm.mob.enemy.ladybug.localizedname
       level: 3
       maxHealth: 35
       damage: 10
@@ -380,7 +371,6 @@ mob:
           itemName: red-extract
     - class: dev.matswuuu.beeswarm.entity.mob.enemy.area.FieldMob
       name: spider%1
-      localizedName: beeswarm.mob.enemy.spider.localizedname
       entityTypeId: 52
       level: 4
       maxHealth: 60
@@ -439,7 +429,6 @@ mob:
           itemName: gumdrops
     - class: dev.matswuuu.beeswarm.entity.mob.enemy.area.FieldMob
       name: mantis%1
-      localizedName: beeswarm.mob.enemy.mantis.localizedname
       level: 4
       maxHealth: 165
       damage: 20
@@ -485,7 +474,6 @@ mob:
           itemName: gumdrops
     - class: dev.matswuuu.beeswarm.entity.mob.enemy.area.FieldMob
       name: mantis%2
-      localizedName: beeswarm.mob.enemy.mantis.localizedname
       level: 5
       maxHealth: 165
       damage: 20
@@ -531,7 +519,6 @@ mob:
           itemName: gumdrops
     - class: dev.matswuuu.beeswarm.entity.mob.enemy.area.FieldMob
       name: mantis%3
-      localizedName: beeswarm.mob.enemy.mantis.localizedname
       level: 6
       maxHealth: 165
       damage: 20
@@ -577,7 +564,6 @@ mob:
           itemName: gumdrops
     - class: dev.matswuuu.beeswarm.entity.mob.enemy.area.FieldMob
       name: werewolf%1
-      localizedName: beeswarm.mob.enemy.werewolf.localizedname
       entityTypeId: 54
       level: 7
       maxHealth: 150
@@ -636,7 +622,6 @@ mob:
           itemName: gumdrops
     - class: dev.matswuuu.beeswarm.entity.mob.enemy.area.FieldMob
       name: scorpion%1
-      localizedName: beeswarm.mob.enemy.scorpion.localizedname
       level: 5
       maxHealth: 220
       damage: 25
@@ -682,7 +667,6 @@ mob:
           itemName: red-extract
     - class: dev.matswuuu.beeswarm.entity.mob.enemy.area.FieldMob
       name: scorpion%2
-      localizedName: beeswarm.mob.enemy.scorpion.localizedname
       level: 6
       maxHealth: 220
       damage: 25

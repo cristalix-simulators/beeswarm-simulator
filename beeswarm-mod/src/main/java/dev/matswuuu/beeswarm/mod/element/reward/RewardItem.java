@@ -5,15 +5,17 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
+import lombok.val;
 import ru.cristalix.enginex.element.CarvedRectangle;
 import ru.cristalix.enginex.element.Container;
 import ru.cristalix.enginex.element.Image;
 import ru.cristalix.enginex.element.Text;
-import ru.cristalix.enginex.renderer.TooltipData;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Color;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
+
+import java.text.DecimalFormat;
 
 @Setter
 @Getter
@@ -27,13 +29,16 @@ public class RewardItem extends Container {
     @NonFinal
     Color rarityColor = Palette.GREY_DARK;
 
+    @NonFinal
+    double probability;
+
     public RewardItem() {
         image = new Image()
                 .setSize(new V3(56, 56))
                 .setOriginAndAlign(Relative.CENTER);
         text = new Text()
                 .setOriginAndAlign(Relative.BOTTOM)
-                .setPos(new V3(0, 18));
+                .setPos(new V3(0, 22));
         rootElement = new CarvedRectangle()
                 .setSize(new V3(72, 72))
                 .setColor(Palette.GREY_DARK_62)
@@ -42,24 +47,15 @@ public class RewardItem extends Container {
                 .setOutlineGradientHeight(0.2)
                 .addChild(image, text);
 
-        setSize(new V3(72, 90));
+        setSize(new V3(72, 94));
         addChild(rootElement);
     }
 
-    @Override
-    public RewardItem setTooltip(String tooltip) {
-        rootElement.setTooltip(tooltip);
-        return this;
-    }
+    public RewardItem setProbability(double probability) {
+        this.probability = probability;
 
-    @Override
-    public RewardItem setTooltip(TooltipData tooltip) {
-        rootElement.setTooltip(tooltip);
-        return this;
-    }
-
-    public RewardItem setPercent(double percent) {
-        text.setValue(percent * 100 + "%");
+        val decimalFormat = new DecimalFormat("#.##");
+        text.setValue(decimalFormat.format(probability * 100) + "%");
         return this;
     }
 

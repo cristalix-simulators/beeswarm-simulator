@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.mod.listener.bee.entity;
 
 import dev.matswuuu.beeswarm.mod.event.settings.option.SettingsOptionValueChangedEvent;
-import dev.matswuuu.beeswarm.mod.screen.settings.SettingsService;
 import dev.matswuuu.beeswarm.mod.service.bee.BeeService;
 import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
 import dev.matswuuu.sprukkit.mod.event.EventListener;

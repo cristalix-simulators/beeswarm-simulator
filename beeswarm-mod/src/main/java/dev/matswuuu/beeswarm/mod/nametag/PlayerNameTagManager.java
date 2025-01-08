@@ -2,9 +2,6 @@ package dev.matswuuu.beeswarm.mod.nametag;
 
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
-import dev.xdark.clientapi.entity.Entity;
-import dev.xdark.clientapi.entity.EntityArmorStand;
-import dev.xdark.clientapi.entity.EntityLivingBase;
 import dev.xdark.clientapi.entity.EntityPlayer;
 import dev.xdark.clientapi.event.render.NameTemplateRender;
 import dev.xdark.clientapi.opengl.GlStateManager;
@@ -14,13 +11,8 @@ import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import lombok.var;
-import org.lwjgl.opengl.GL11;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.util.color.Palette;
-
-import java.util.*;
-
-import static ru.cristalix.enginex.Enginex.registerEvent;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class PlayerNameTagManager implements Manager {

@@ -3,8 +3,6 @@ package dev.matswuuu.beeswarm.mod.task;
 import dev.matswuuu.beeswarm.mod.data.world.hidearea.HideArea;
 import dev.xdark.clientapi.entity.Entity;
 import dev.xdark.clientapi.entity.EntityPlayer;
-import dev.xdark.clientapi.entity.EntityPlayerSP;
-import dev.xdark.clientapi.math.AxisAlignedBB;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;

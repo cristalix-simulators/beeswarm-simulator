@@ -23,7 +23,6 @@ import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.util.*;
@@ -102,24 +101,26 @@ public class EnemyMobManager {
 
         var honeyReward = mob.getHoneyReward();
         var battlePoints = mob.getBattlePoints();
-        if (honeyReward > 0 || !items.isEmpty() || battlePoints > 0)
+        if (honeyReward > 0 || !items.isEmpty() || battlePoints > 0) {
             new RewardUserEvent(user, I18N.BEESWARM_MOB_GOT_REWARD)
                     .setHoney(honeyReward)
                     .setItems(items)
                     .setBattlePoints(battlePoints)
                     .callEvent();
+        }
 
         var mobName = mob.getName();
-        new UserCompleteTaskEvent(user, QuestRequirement.KILL_MOB, mobName, 1L).callEvent();
+        new UserCompleteTaskEvent(user, QuestRequirement.KILL_MOB, mobName, 1).callEvent();
         log.info("{} killed {}", user.getId(), mobName);
 
         mob.getEntity().die();
         ModTransferManager.get().send(ModTransferChannel.REMOVE_ENTITY, user, mob.getUuid());
         if (user.getMobs().contains(mob)) {
+            var respawnCooldown = mob.getRespawnCooldown();
             ModTransferManager.get().send(ModTransferChannel.MOB_RESPAWN_TEXT_UPDATE, user,
                     mob.getOriginalName(),
                     mob.getTimeCreated(),
-                    (int) (mob.getRespawnCooldown() * user.getStatMap().getValue(StatName.MOB_RESPAWN_TIME)));
+                    (int) (respawnCooldown - respawnCooldown * user.getStatMap().getValue(StatName.MOB_RESPAWN_TIME)));
         }
     }
 

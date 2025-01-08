@@ -1,7 +1,5 @@
 package dev.matswuuu.beeswarm.service.listener.donate.booster;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import dev.matswuuu.beeswarm.data.donate.booster.BoosterData;
 import dev.matswuuu.beeswarm.service.event.GamePlayerBuyDonateEvent;
 import dev.matswuuu.beeswarm.service.service.donate.booster.BoosterDispatcher;
 import dev.matswuuu.beeswarm.service.service.donate.booster.BoosterHandler;

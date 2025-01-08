@@ -4,12 +4,11 @@ import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.mod.data.field.Field;
 import dev.matswuuu.beeswarm.mod.element.hud.field.sprout.Sprout;
 import dev.matswuuu.beeswarm.mod.service.field.FieldService;
-import dev.matswuuu.beeswarm.mod.utils.BlockUtils;
+import dev.matswuuu.beeswarm.mod.service.world.WorldService;
 import dev.matswuuu.beeswarm.util.TimeUtil;
 import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import dev.matswuuu.sprukkit.mod.util.EntityUtil;
-import dev.xdark.clientapi.block.properties.Property;
 import dev.xdark.clientapi.event.lifecycle.GameTickPost;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -28,6 +27,8 @@ import ru.cristalix.enginex.util.math.V3;
 public class SproutService implements Manager {
 
     @AutowiredBean
+    WorldService worldService;
+    @AutowiredBean
     FieldService fieldService;
 
     @NonFinal
@@ -44,7 +45,11 @@ public class SproutService implements Manager {
             );
             current = null;
         } else if (sprout != null && current == null) {
+            val field = fieldService.getField(sprout.getField());
+            if (!field.getWorld().equals(worldService.getWorldName())) return;
+
             current = sprout;
+
             val textInfo = current.getTextInfo();
             textInfo.setAlpha(1);
             SimpleAnimation.playPosition(

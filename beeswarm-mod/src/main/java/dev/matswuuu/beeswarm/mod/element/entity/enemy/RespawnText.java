@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.mod.element.entity.enemy;
 
 import dev.matswuuu.beeswarm.mod.utils.TimeFormatter;
+import dev.matswuuu.beeswarm.util.TimeUtil;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.CarvedRectangle;
 import ru.cristalix.enginex.element.Text;
@@ -62,7 +63,7 @@ public class RespawnText extends CarvedRectangle {
             setRotation(new V3(rotation));
         });
         registerEvent(PreTickEvent.class, event -> {
-            val timeLeft = timeCreated + respawnCooldown - System.currentTimeMillis();
+            val timeLeft = timeCreated + respawnCooldown - TimeUtil.now();
             val enabled = timeLeft > 1_000;
             setEnabled(enabled);
             if (!enabled) return;

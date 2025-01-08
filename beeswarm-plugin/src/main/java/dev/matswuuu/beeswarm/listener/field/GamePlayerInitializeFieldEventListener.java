@@ -2,7 +2,6 @@ package dev.matswuuu.beeswarm.listener.field;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.field.Field;
-import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerInitializeEvent;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;

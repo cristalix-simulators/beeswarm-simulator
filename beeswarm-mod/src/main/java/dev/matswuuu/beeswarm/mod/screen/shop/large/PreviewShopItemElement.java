@@ -8,11 +8,9 @@ import ru.cristalix.enginex.element.CarvedRectangle;
 import ru.cristalix.enginex.element.Image;
 import ru.cristalix.enginex.element.Mask;
 import ru.cristalix.enginex.element.Text;
-import ru.cristalix.enginex.event.tick.PreRenderEvent;
 import ru.cristalix.enginex.renderer.TooltipData;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Color;
-import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 
 @Setter

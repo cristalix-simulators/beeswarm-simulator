@@ -6,6 +6,7 @@ import dev.matswuuu.beeswarm.event.user.field.sprout.UserSproutSpawnEvent;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.util.I18n;
 import org.springframework.stereotype.Component;
+import ru.cristalix.wada.ModLoader;
 
 @Component
 public class SproutSpawnMessageListener {

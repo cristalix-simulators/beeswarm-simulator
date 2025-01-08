@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.mod.listener.bee.ability;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.mod.data.entity.bee.ability.Ability;
+import dev.matswuuu.beeswarm.mod.event.entity.EntityDieEvent;
 import dev.matswuuu.beeswarm.mod.service.bee.BeeService;
 import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
 import dev.matswuuu.sprukkit.mod.modtransfer.MessageListener;
@@ -33,10 +34,8 @@ public class SpawnBeeAbilityListener implements MessageListener<Ability> {
     public void onReceived(ByteBufHandlerService context, Ability object) {
         val bee = beeService.getBee(object.getBeeIndex());
         val previousToken = beeService.getTokens().put(bee, object);
-
         if (previousToken != null) {
-            val entity = previousToken.getEntity();
-            if (entity != null) Enginex.getWorld().removeEntity(entity);
+            new EntityDieEvent<>(previousToken).call();
         }
     }
 

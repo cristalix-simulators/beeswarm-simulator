@@ -6,35 +6,35 @@ beeswarm:
     enemy:
       defeated: "\uE310 §aВы получили §6§l[награду] §aза убийство моба!"
       regular-ant:
-        localizedname: "Обычный муравей"
+        localized-name: "Обычный муравей"
       fire-ant:
-        localizedname: "Огненный муравей"
+        localized-name: "Огненный муравей"
       army-ant:
-        localizedname: "Армейский муравей"
+        localized-name: "Армейский муравей"
       flying-ant:
-        localizedname: "Летучий муравей"
+        localized-name: "Летучий муравей"
       giant-ant:
-        localizedname: "Огромный муравей"
+        localized-name: "Огромный муравей"
       rhino_beetle:
-        localizedname: "Жук-носорог"
+        localized-name: "Жук-носорог"
       rhinobeetle:
-        localizedname: "Жук-носорог"
+        localized-name: "Жук-носорог"
       ladybug:
-        localizedname: "Божья коровка"
+        localized-name: "Божья коровка"
       spider:
-        localizedname: "Паук"
+        localized-name: "Паук"
       mantis:
-        localizedname: "Богомол"
+        localized-name: "Богомол"
       werewolf:
-        localizedname: "Оборотень"
+        localized-name: "Оборотень"
       scorpion:
-        localizedname: "Скорпион"
+        localized-name: "Скорпион"
       stumpsnail:
-        localizedname: "Пеньковая улитка"
+        localized-name: "Пеньковая улитка"
       kingbeetle:
-        localizedname: "Королевский жук-носорог"
+        localized-name: "Королевский жук-носорог"
       cavebear:
-        localizedname: "Пещерный медведь"
+        localized-name: "Пещерный медведь"
 
       rogue-vicious-bee:
         localized-name: "Злобная пчела"

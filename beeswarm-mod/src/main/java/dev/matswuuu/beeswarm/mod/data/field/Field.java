@@ -15,6 +15,7 @@ import java.util.Collection;
 public class Field {
 
     String name;
+    String world;
     Collection<V3> area;
 
     @NonFinal

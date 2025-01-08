@@ -10,7 +10,6 @@ import dev.matswuuu.sprukkit.library.game.cooldown.annotation.Cooldown;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 @Command(

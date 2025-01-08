@@ -50,7 +50,7 @@ public class LargeDonateElement extends AbstractDonateElement {
             button.registerEvent(ButtonActionEvent.class, event -> {
                 this.amount = amount;
                 this.price = price;
-                buyButton.setText(price + " \uE03B");
+                applyDiscount(discount);
 
                 if (selected != null) selected.setActive(true);
                 selected = button;

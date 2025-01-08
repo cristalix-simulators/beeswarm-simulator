@@ -15,17 +15,14 @@ public class PlayerCollectBearMorphTokenListener {
     @GenericEventHandler
     public void onPlayerCollectToken(UserCollectTokenEvent<BearMorphAbility> event) {
         var user = event.getGamePlayer();
-        var container = (MorphingBearEffectContainer) event.getToken().getContainer();
-        var effectStartEvent = new UserEffectStartEvent<>(user, container);
-        effectStartEvent.callEvent();
+        var token = event.getToken();
+        new UserEffectStartEvent<>(user, token).callEvent();
 
-        if (!effectStartEvent.isCancelled()) {
-            var player = event.getPlayer();
-            var profile = PlayerUtil.setSkin(player,
-                    Utils.getPngStorageUrl("entity/bear/" + container.getBear().skin()));
-            PlayerUtil.getEntity(player).setProfile(profile.getGameProfile());
-            player.updateProfile();
-        }
+        var player = user.getPlayer();
+        var profile = PlayerUtil.setSkin(player,
+                Utils.getPngStorageUrl("entity/bear/" + token.getSkin()));
+        PlayerUtil.getEntity(player).setProfile(profile.getGameProfile());
+        player.updateProfile();
     }
 
     @GenericEventHandler

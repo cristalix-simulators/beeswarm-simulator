@@ -7,10 +7,11 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.Location;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import ru.cristalix.wada.Wada;
 import ru.cristalix.wada.module.worldtext.WorldText;
+
+import java.util.Arrays;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -26,9 +27,10 @@ public class WorldTextManager {
         return WorldText.builder()
                 .text(I18NPattern.WORLD_TEXT_PATTERN.formatted(key))
                 .location(location)
-                .scale(2)
+                .scale(3)
                 .lookAtPlayerX(false)
                 .lookAtPlayerY(false)
+                .worldRenderDistance(48)
                 .build();
     }
 

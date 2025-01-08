@@ -1,0 +1,16 @@
+item:
+  special:
+    donateBooster:
+      class: "dev.matswuuu.beeswarm.item.special.donate.DonateBoosterItem"
+      list:
+        - name: "white-global-boost"
+        - name: "white-local-boost"
+        - name: "red-global-boost"
+        - name: "red-local-boost"
+        - name: "blue-global-boost"
+        - name: "blue-local-boost"
+        - name: "luck-global-boost"
+        - name: "luck-local-boost"
+        - name: "instant-conversion-global-boost"
+        - name: "instant-conversion-local-boost"
+

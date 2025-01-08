@@ -1,10 +1,7 @@
 package dev.matswuuu.beeswarm.mod.element.hud;
 
-import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.mod.element.CarvedRectangleBuilder;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
-import lombok.experimental.SuperBuilder;
 import lombok.val;
 import ru.cristalix.enginex.element.CarvedRectangle;
 import ru.cristalix.enginex.element.Text;
@@ -14,7 +11,6 @@ import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 import ru.cristalix.i18n.I18n;
 
-import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 

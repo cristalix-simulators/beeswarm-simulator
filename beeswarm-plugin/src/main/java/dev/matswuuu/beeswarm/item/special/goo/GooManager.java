@@ -5,7 +5,6 @@ import dev.matswuuu.beeswarm.event.user.item.usable.RepeatableUsableItemActivate
 import dev.matswuuu.beeswarm.event.user.item.usable.UserActivateUsableItemEvent;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.beeswarm.utils.RandomUtil;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.library.game.sound.SoundManager;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
@@ -17,7 +16,6 @@ import org.apache.commons.lang3.RandomUtils;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.util.Vector;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 @Component

@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.command.other;
 
-import dev.matswuuu.beeswarm.guide.GuideNPC;
 import dev.matswuuu.beeswarm.guide.GuideService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.command.annotations.Command;
@@ -10,10 +9,7 @@ import dev.matswuuu.sprukkit.library.game.cooldown.annotation.Cooldown;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
-
-import java.util.List;
 
 @Command(
         aliases = "guide",

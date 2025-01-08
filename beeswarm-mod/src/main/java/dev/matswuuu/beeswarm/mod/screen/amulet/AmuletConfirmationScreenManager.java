@@ -1,9 +1,7 @@
 package dev.matswuuu.beeswarm.mod.screen.amulet;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
-import dev.matswuuu.beeswarm.mod.bytebuf.readers.screen.AmuletConfirmationScreenReader;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
-import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.ByteBufHandlerService;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import lombok.val;
 import ru.cristalix.enginex.Enginex;

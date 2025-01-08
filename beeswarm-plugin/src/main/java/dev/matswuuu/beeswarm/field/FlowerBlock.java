@@ -57,16 +57,16 @@ public class FlowerBlock {
         int data = state.getRawData();
 
         if (block.getType() != FLOWER) {
-            data = color.getIds()[0] - 1;
+            data = color.getIds().getFirst() - 1;
             block.setType(FLOWER);
             state = block.getState();
-        } else if (data >= color.getIds()[value]) return;
+        } else if (data >= color.getIds().get(value)) return;
 
         state.setRawData((byte) (data + 1));
         state.update();
     }
 
-    public void decrease() {
+    public void decrease(int layers) {
         if (fieldColor == Field.FieldColor.INFINITIVE) return;
 
         var block = getBlock();
@@ -76,10 +76,20 @@ public class FlowerBlock {
         var state = block.getState();
         var data = state.getRawData();
 
-        if (data == color.getIds()[0]) block.setType(NO_FLOWER);
-        else state.setRawData((byte) (data - 1));
+        var ids = color.getIds();
+        if (data == ids.getFirst()) {
+            block.setType(NO_FLOWER);
+        } else {
+            var id = data - layers;
+            if (ids.contains(id)) state.setRawData((byte) id);
+            else state.setType(NO_FLOWER);
+        }
 
         state.update();
+    }
+
+    public void decrease() {
+        decrease(1);
     }
 
     public void setGoo(byte id) {

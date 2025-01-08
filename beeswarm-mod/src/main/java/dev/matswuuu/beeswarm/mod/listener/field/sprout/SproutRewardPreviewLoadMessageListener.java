@@ -5,9 +5,7 @@ import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.mod.element.hud.field.sprout.Sprout;
 import dev.matswuuu.beeswarm.mod.element.reward.ItemRewardScreen;
 import dev.matswuuu.sprukkit.mod.modtransfer.MessageListener;
-import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.ByteBufHandlerService;
-import lombok.val;
 
 import java.util.Collection;
 
@@ -20,7 +18,7 @@ public class SproutRewardPreviewLoadMessageListener implements MessageListener<S
 
     @Override
     public String getChannel() {
-        return ModTransferChannel.SPROUT_REWARDS_PREVIEW_LOAD;
+        return ModTransferChannel.SPROUT_REWARDS_PREVIEW_OPEN;
     }
 
     @Override

@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.mod.utils;
 import dev.xdark.clientapi.math.AxisAlignedBB;
 import lombok.experimental.UtilityClass;
 import lombok.val;
+import ru.cristalix.enginex.element.AbstractButton;
 import ru.cristalix.enginex.element.AbstractElement;
 import ru.cristalix.enginex.element.Button;
 import ru.cristalix.enginex.util.math.V3;
@@ -24,7 +25,7 @@ public class ElementUtil {
         );
     }
 
-    public V3 updateButtonSize(Button button) {
+    public V3 updateButtonSize(AbstractButton<?> button) {
         val text = button.getTextElement();
         button.setSize(new V3(32 + text.getSize().getX(), 38 + (text.getLines().length - 1) * 12));
         return button.getSize();

@@ -14,7 +14,6 @@ import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
-import dev.matswuuu.sprukkit.mod.util.ClassUtils;
 import dev.matswuuu.sprukkit.mod.util.EntityUtil;
 import dev.xdark.clientapi.event.render.EntityRender;
 import lombok.*;
@@ -71,16 +70,6 @@ public class EntityManager implements Manager {
                 addEntity(event.getEntity()));
         eventManager.registerEventHandler(EntityDieEvent.class, event ->
                 removeEntity(event.getEntity()));
-
-        Enginex.registerEvent(EntityRender.class, event -> {
-            val entity = entityMap.get(event.getEntity().getUniqueID());
-            if (entity == null) return;
-
-            if (entity instanceof BedrockModelEntity) {
-                val bedrockModelEntity = (BedrockModelEntity) entity;
-                event.setCancelled(bedrockModelEntity.getBedrockModel() != null);
-            }
-        });
     }
 
     @Override

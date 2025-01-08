@@ -2,15 +2,11 @@ package dev.matswuuu.beeswarm.mod.utils;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.sprukkit.mod.util.CollectionUtils;
-import lombok.AccessLevel;
-import lombok.RequiredArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 import lombok.experimental.Accessors;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
 import ru.cristalix.i18n.I18n;
 
-import java.time.*;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
 
@@ -20,16 +16,24 @@ import java.util.concurrent.TimeUnit;
 @RequiredArgsConstructor(access = AccessLevel.PRIVATE)
 public class TimeFormatter {
 
-    final Set<TimeField> fields = new HashSet<>();
-    final long milliseconds;
+    public static final long SECOND = 1_000;
+    public static final long MINUTE = 60 * SECOND;
+    public static final long HOUR = 60 * MINUTE;
+    public static final long DAY = 24 * HOUR;
+    public static final long WEEK = 7 * DAY;
+    public static final long MONTH = 30 * DAY;
+    public static final long YEAR = 365 * DAY;
 
-    String yearI18n = I18N.BEESWARM_UTIL_TIME_YEAR;
-    String monthI18n = I18N.BEESWARM_UTIL_TIME_MONTH;
-    String weekI18n = I18N.BEESWARM_UTIL_TIME_WEEK;
-    String dayI18n = I18N.BEESWARM_UTIL_TIME_DAY;
-    String hourI18n = I18N.BEESWARM_UTIL_TIME_HOUR;
-    String minuteI18n = I18N.BEESWARM_UTIL_TIME_MINUTE;
-    String secondI18n = I18N.BEESWARM_UTIL_TIME_SECOND;
+    public static final String yearI18n = I18N.BEESWARM_UTIL_TIME_YEAR;
+    public static final String monthI18n = I18N.BEESWARM_UTIL_TIME_MONTH;
+    public static final String weekI18n = I18N.BEESWARM_UTIL_TIME_WEEK;
+    public static final String dayI18n = I18N.BEESWARM_UTIL_TIME_DAY;
+    public static final String hourI18n = I18N.BEESWARM_UTIL_TIME_HOUR;
+    public static final String minuteI18n = I18N.BEESWARM_UTIL_TIME_MINUTE;
+    public static final String secondI18n = I18N.BEESWARM_UTIL_TIME_SECOND;
+
+    final Set<TimeField> fields = new HashSet<>();
+    final long end;
 
     boolean applyIfZero;
 
@@ -54,38 +58,40 @@ public class TimeFormatter {
         val args = new ArrayList<>();
         args.add(beforeTime);
 
-        val startDateTime = LocalDateTime.ofInstant(Instant.EPOCH, ZoneId.systemDefault());
-        val endInstant = Instant.ofEpochMilli(milliseconds);
-        val endDateTime = LocalDateTime.ofInstant(endInstant, ZoneId.systemDefault());
-        val period = Period.between(startDateTime.toLocalDate(), endDateTime.toLocalDate());
-        val duration = Duration.between(startDateTime.toLocalTime(), endDateTime.toLocalTime());
+        var difference = end;
 
         if (fields.contains(TimeField.YEAR)) {
-            val years = period.getYears();
+            val years = difference / YEAR;
+            difference = difference % YEAR;
             if (years > 0 || applyIfZero) args.add(I18n.of(yearI18n, years));
         }
         if (fields.contains(TimeField.MONTH)) {
-            val months = period.getMonths();
+            val months = difference / MONTH;
+            difference = difference % MONTH;
             if (months > 0 || applyIfZero) args.add(I18n.of(monthI18n, months));
         }
         if (fields.contains(TimeField.WEEK)) {
-            val weeks = period.getDays() / 7;
+            val weeks = difference / WEEK;
+            difference = difference % WEEK;
             if (weeks > 0 || applyIfZero) args.add(I18n.of(weekI18n, weeks));
         }
         if (fields.contains(TimeField.DAY)) {
-            val days = period.getDays() % 7;
+            val days = difference / DAY;
+            difference = difference % DAY;
             if (days > 0 || applyIfZero) args.add(I18n.of(dayI18n, days));
         }
         if (fields.contains(TimeField.HOUR)) {
-            val hours = duration.toHours() % 24;
+            val hours = difference / HOUR;
+            difference = difference % HOUR;
             if (hours > 0 || applyIfZero) args.add(I18n.of(hourI18n, hours));
         }
         if (fields.contains(TimeField.MINUTE)) {
-            val minutes = duration.toMinutes() % 60;
+            val minutes = difference / MINUTE;
+            difference = difference % MINUTE;
             if (minutes > 0 || applyIfZero) args.add(I18n.of(minuteI18n, minutes));
         }
         if (fields.contains(TimeField.SECOND)) {
-            val seconds = duration.getSeconds() % 60;
+            val seconds = difference / SECOND;
             if (seconds > 0 || applyIfZero) args.add(I18n.of(secondI18n, seconds));
         }
 

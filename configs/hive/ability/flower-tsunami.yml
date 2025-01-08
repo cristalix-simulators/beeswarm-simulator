@@ -1,0 +1,9 @@
+hive:
+  bee:
+    abilities:
+      flower-tsunami:
+        class: dev.matswuuu.beeswarm.hive.bee.ability.beamstorm.BeamStorm
+        name: "flower-tsunami"
+        type: "POLLEN"
+        baseAmount: 3
+        perLevel: 0.7

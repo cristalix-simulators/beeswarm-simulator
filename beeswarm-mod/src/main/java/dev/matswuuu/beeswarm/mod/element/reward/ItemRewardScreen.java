@@ -1,19 +1,17 @@
 package dev.matswuuu.beeswarm.mod.element.reward;
 
-import dev.matswuuu.beeswarm.mod.element.screen.AnimatedGuiScreen;
 import lombok.AccessLevel;
 import lombok.Getter;
-import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 
 import java.util.Collection;
-import java.util.List;
+import java.util.Comparator;
+import java.util.stream.Collectors;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -28,7 +26,7 @@ public class ItemRewardScreen extends GuiScreenResize<CarvedRectangle> {
                 .setPos(new V3(0, -24));
 
         scrollView = new VerticalScrollView<>(GridLayout.class)
-                .setSize(new V3(330, 194))
+                .setSize(new V3(330, 202))
                 .setPos(new V3(14, 14));
         scrollView.getHandle()
                 .setColor(Palette.GREY_62);
@@ -40,7 +38,7 @@ public class ItemRewardScreen extends GuiScreenResize<CarvedRectangle> {
                 .setColumns(4);
 
         getRootElement()
-                .setSize(new V3(372, 222))
+                .setSize(new V3(372, 228))
                 .setColor(Palette.GREY_DARK_62)
                 .setOriginAndAlign(Relative.CENTER);
 
@@ -60,7 +58,12 @@ public class ItemRewardScreen extends GuiScreenResize<CarvedRectangle> {
         return this;
     }
 
-    public ItemRewardScreen addItems(Collection<? extends AbstractElement<?>> elements) {
+    public ItemRewardScreen addItems(Collection<? extends RewardItem> elements) {
+        elements = elements.stream()
+                .sorted(Comparator.comparing(RewardItem::getProbability))
+                .collect(Collectors.toList())
+                .reversed();
+
         for (val element : elements)
             addItem(element);
         return this;

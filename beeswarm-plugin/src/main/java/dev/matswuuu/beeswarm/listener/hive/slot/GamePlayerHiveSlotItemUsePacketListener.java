@@ -5,7 +5,7 @@ import dev.matswuuu.beeswarm.event.user.hive.UserUseSlotItemEvent;
 import dev.matswuuu.beeswarm.guide.GuideService;
 import dev.matswuuu.beeswarm.packet.hive.slot.item.GamePlayerHiveSlotItemUsePaket;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.sprukkit.library.message.listener.PacketListener;
+import dev.matswuuu.sprukkit.library.message.listener.MessageListener;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -14,7 +14,7 @@ import org.springframework.stereotype.Component;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class GamePlayerHiveSlotItemUsePacketListener implements PacketListener<GamePlayerHiveSlotItemUsePaket> {
+public class GamePlayerHiveSlotItemUsePacketListener implements MessageListener<GamePlayerHiveSlotItemUsePaket> {
 
     GuideService guideService;
 

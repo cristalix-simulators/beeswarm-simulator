@@ -3,15 +3,10 @@ package dev.matswuuu.beeswarm.item.shopitem.armor;
 import dev.matswuuu.beeswarm.event.user.item.shopitem.UserEquipShopItemEvent;
 import dev.matswuuu.beeswarm.event.user.passiveability.UserEquipPassiveAbilityEvent;
 import dev.matswuuu.beeswarm.event.user.passiveability.UserRemovePassiveAbilityEvent;
-import dev.matswuuu.beeswarm.event.user.stats.UserStatsChangeEvent;
 import dev.matswuuu.beeswarm.item.shopitem.AbstractShopItem;
-import dev.matswuuu.beeswarm.service.stat.StatService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.StatUtil;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
-import lombok.AccessLevel;
-import lombok.RequiredArgsConstructor;
-import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Component;
 
 @Component

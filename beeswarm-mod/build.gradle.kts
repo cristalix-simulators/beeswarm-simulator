@@ -33,6 +33,7 @@ repositories {
 dependencies {
     implementation(project(":beeswarm-constants"))
     implementation(libs.sprukkit.mod)
+    implementation(libs.sprukkit.mod.addons)
     annotationProcessor(libs.lombok)
 }
 
@@ -42,11 +43,13 @@ tasks {
         mainClass = "dev.matswuuu.beeswarm.mod.BeeSwarmMod"
         author = "matswuuu"
         asyncModLoad = true
+//        obfuscate = true
         modVersion = version.toString()
     }
 
     generateDependentClasses {
         reflector {
+            packageName = "beeswarm"
             beanClasses = setOf(
                 "Bean",
                 "BeanPostProcessor",
@@ -63,7 +66,6 @@ tasks {
 
     compileJava {
         dependsOn("generateDependentClasses")
-        options.encoding = "UTF-8"
     }
 
     build {

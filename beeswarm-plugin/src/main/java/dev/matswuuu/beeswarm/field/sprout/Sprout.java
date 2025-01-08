@@ -7,7 +7,6 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
-import org.bukkit.Bukkit;
 import ru.cristalix.wada.module.worldtext.WorldText;
 
 import java.util.*;
@@ -18,7 +17,7 @@ import java.util.*;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class Sprout {
 
-    Map<UUID, Long> collected = new HashMap<>();
+    Map<UUID, Long> collectedPollenMap = new HashMap<>();
     String field;
     long removeTime;
     String name;
@@ -32,12 +31,19 @@ public class Sprout {
     long total;
 
     public void addCollected(UUID playerId, long pollen) {
-        collected.merge(playerId, pollen, Long::sum);
-        total += pollen;
+        if (total >= health) return;
+
+        if (pollen + total >= health) {
+            collectedPollenMap.merge(playerId, health - total, Long::sum);
+            total = health;
+        } else {
+            collectedPollenMap.merge(playerId, pollen, Long::sum);
+            total += pollen;
+        }
     }
 
     public record SproutRewardItem(String itemName, int min,
-                                   int max, double probability)  {
+                                   int max, double probability) {
     }
 
 }

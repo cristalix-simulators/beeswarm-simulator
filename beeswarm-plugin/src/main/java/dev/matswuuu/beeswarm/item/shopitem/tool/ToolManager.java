@@ -20,7 +20,6 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import net.minecraft.server.v1_12_R1.PacketPlayInArmAnimation;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -35,9 +34,9 @@ public class ToolManager {
 
     private void dig(User user) {
         var tool = (Tool) user.getEquipment().get(Equipment.TOOL);
-        var userStatName = user.getStatMap();
-        var pollen = userStatName.getValue(StatName.POLLEN_COLLECT);
-        var patches = userStatName.getValue(StatName.PATCHES_COLLECT);
+        var userStatMap = user.getStatMap();
+        var pollen = userStatMap.getValue(StatName.POLLEN_COLLECT);
+        var patches = userStatMap.getValue(StatName.PATCHES_COLLECT);
         var color = tool.getColor();
 
         var blocks = tool.getPattern().getPattern().getBlocks(patches, user.getPlayer());

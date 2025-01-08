@@ -4,7 +4,7 @@ import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.event.user.item.usable.UserActivateUsableItemEvent;
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.FieldService;
-import dev.matswuuu.beeswarm.field.sprout.SproutManager;
+import dev.matswuuu.beeswarm.field.sprout.SproutService;
 import dev.matswuuu.beeswarm.message.MessageUtil;
 import dev.matswuuu.beeswarm.utils.ObjectUtils;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
@@ -12,7 +12,6 @@ import dev.matswuuu.sprukkit.library.util.I18n;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -21,7 +20,7 @@ import org.springframework.stereotype.Component;
 public class PlayerUseMagicBeanListener {
 
     FieldService fieldService;
-    SproutManager sproutManager;
+    SproutService sproutService;
 
     @GenericEventHandler
     public void onUserActivateUsableItem(UserActivateUsableItemEvent<MagicBean> event) {
@@ -54,7 +53,7 @@ public class PlayerUseMagicBeanListener {
             return;
         }
 
-        sproutManager.spawnSprout(user, field);
+        sproutService.spawnSprout(user, field);
     }
 
 }

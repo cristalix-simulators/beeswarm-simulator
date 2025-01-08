@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.listener.construction;
 
-import dev.matswuuu.beeswarm.event.construction.ConstructionCreatedEvent;
 import dev.matswuuu.beeswarm.event.construction.ConstructionRemovedEvent;
 import dev.matswuuu.beeswarm.service.construction.WorldConstructionService;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;

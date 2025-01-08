@@ -14,7 +14,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.bukkit.entity.Player;
 import org.springframework.stereotype.Component;
 import ru.cristalix.wada.Wada;
-import ru.cristalix.wada.module.booster.Booster;
 
 import java.util.Map;
 

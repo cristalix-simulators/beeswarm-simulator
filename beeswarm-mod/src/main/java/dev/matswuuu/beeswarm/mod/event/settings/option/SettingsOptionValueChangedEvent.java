@@ -3,7 +3,6 @@ package dev.matswuuu.beeswarm.mod.event.settings.option;
 import dev.matswuuu.beeswarm.mod.screen.settings.option.SettingsOption;
 import dev.matswuuu.sprukkit.mod.event.AbstractEvent;
 import lombok.EqualsAndHashCode;
-import lombok.Getter;
 import lombok.Value;
 
 @EqualsAndHashCode(callSuper = true)

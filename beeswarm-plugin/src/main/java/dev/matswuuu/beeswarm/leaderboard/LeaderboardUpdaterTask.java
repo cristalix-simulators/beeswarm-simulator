@@ -8,7 +8,6 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import org.bson.Document;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.mongodb.core.ReactiveMongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;
@@ -30,7 +29,6 @@ public class LeaderboardUpdaterTask implements Runnable {
     String collectionName;
     ReactiveMongoTemplate reactiveMongoTemplate;
     Set<Leaderboard> leaderboards;
-    Set<UUID> localStaff;
 
     @Override
     public void run() {
@@ -48,6 +46,7 @@ public class LeaderboardUpdaterTask implements Runnable {
 
             reactiveMongoTemplate.find(query, Document.class, collectionName)
                     .collectList()
+                    .doOnError(e -> log.error("Error during updating leaderboard {}", leaderboard.getSortKey(), e))
                     .subscribe(documents -> {
                         var ids = documents.stream().map(d -> d.get("_id", UUID.class)).toList();
                         var documentMap = documents.stream()
@@ -56,13 +55,6 @@ public class LeaderboardUpdaterTask implements Runnable {
                         permissionService.getPermissionContextList(ids).thenAccept(contexts -> {
                             for (var context : contexts) {
                                 var id = context.getId();
-                                if (localStaff.contains(id)) {
-                                    var permissionContext = (PermissionContext) context;
-                                    permissionContext.getRoles().put(ConstantsBranch.STAFF_BRANCH, StaffGroups.LOCAL_STAFF);
-                                    permissionContext.setDisplayGroup(context.getBestGroup()); // update best group
-                                    permissionContext.setCustomProfile(new CustomProfile(StaffGroups.LOCAL_STAFF));
-                                }
-
                                 var document = documentMap.get(id);
                                 var args = new String[keys.length];
 
@@ -70,7 +62,10 @@ public class LeaderboardUpdaterTask implements Runnable {
                                     var key = keys[i];
                                     args[i] = key.equals("player") ?
                                             context.toDisplayName() :
-                                            Utils.formatNumber(document.get("leaderboardData", Document.class).getLong(key));
+                                            Utils.formatNumber(
+                                                    document.get("leaderboardData", Document.class)
+                                                            .get(key, Number.class).doubleValue()
+                                            );
                                 }
 
                                 board.addContent(args);
@@ -78,6 +73,7 @@ public class LeaderboardUpdaterTask implements Runnable {
 
                             board.updateContent();
                             log.info("leaderboard '{}' updated", board.getTitle());
+
                         }).exceptionally(e -> {
                             throw new RuntimeException(e);
                         });

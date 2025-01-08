@@ -4,9 +4,6 @@ import dev.matswuuu.beeswarm.mod.element.screen.BookScreen;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.animation.Animation;
-import ru.cristalix.enginex.event.element.GuiScreenCloseEvent;
 import ru.cristalix.enginex.util.math.V3;
 
 import java.util.ArrayList;

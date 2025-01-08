@@ -12,7 +12,6 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.Location;
 import org.bukkit.scheduler.BukkitRunnable;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.util.Map;
@@ -55,8 +54,8 @@ public class AreaMobSpawnTask extends BukkitRunnable {
 
     private boolean timePassed(EnemyMob mob, double respawnTime) {
         var respawnCooldown = mob.getRespawnCooldown();
-        return mob.getTimeCreated() < System.currentTimeMillis() -
-                respawnCooldown - respawnCooldown * respawnTime;
+        respawnCooldown -= (int) (respawnCooldown * respawnTime);
+        return mob.getTimeCreated() < System.currentTimeMillis() - respawnCooldown;
     }
 
 }

@@ -10,7 +10,6 @@ import dev.matswuuu.sprukkit.library.util.boundingbox.BoundingBox;
 import dev.matswuuu.sprukkit.library.util.boundingbox.PolygonBB;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.jackson.JsonComponent;
 
 import java.io.IOException;

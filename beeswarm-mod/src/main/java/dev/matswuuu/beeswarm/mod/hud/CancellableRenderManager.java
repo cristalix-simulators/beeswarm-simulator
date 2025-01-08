@@ -2,7 +2,6 @@ package dev.matswuuu.beeswarm.mod.hud;
 
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
-import dev.xdark.clientapi.event.lifecycle.GameTickPost;
 import dev.xdark.clientapi.event.render.*;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;

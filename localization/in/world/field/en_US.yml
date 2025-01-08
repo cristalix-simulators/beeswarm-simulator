@@ -1,7 +1,7 @@
 beeswarm:
   field:
-    notification: "§cYou must be on the field!"
-    notification1: "§cYou cannot use this here!"
+    notification: "§cВы должны находиться на поле!"
+    notification1: "§cВы не можете использовать это здесь!"
     backpackisfull: "§cBackpack is full!"
     found-item: " §aWhile collecting pollen in the field, you found:"
 

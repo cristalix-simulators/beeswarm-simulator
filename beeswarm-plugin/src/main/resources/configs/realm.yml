@@ -1,11 +1,9 @@
 sprukkit:
   realm:
     status: "WAITING_FOR_PLAYERS"
-    readableName: "BeeSwarm"
+    readableName: "BeeSwarm #$realmId"
     groupName: "BeeSwarm"
     maxPlayers: 125
-    lobbyFallback:
-      type: "BSSQ"
-      id: "3111"
+    extraSlots: 15
   scoreboard:
     displayName: "BeeSwarm"

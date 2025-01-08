@@ -1,11 +1,9 @@
 package dev.matswuuu.beeswarm.mod.screen.shop.large;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
-import dev.matswuuu.beeswarm.mod.element.screen.AnimatedGuiScreen;
 import dev.matswuuu.beeswarm.mod.event.screen.shop.large.PreOpenFullItemEvent;
 import dev.matswuuu.beeswarm.mod.screen.shop.AbstractItemElement;
 import dev.matswuuu.beeswarm.mod.screen.shop.ShopScreen;
-import dev.matswuuu.beeswarm.mod.utils.ScreenAnimationUtil;
 import dev.matswuuu.beeswarm.mod.utils.ScreenUtil;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.util.CollectionUtils;
@@ -13,10 +11,8 @@ import dev.xdark.clientapi.gui.Screen;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import lombok.var;
 import org.lwjgl.input.Keyboard;
 import ru.cristalix.enginex.animation.Animation;
-import ru.cristalix.enginex.element.GuiScreen;
 import ru.cristalix.enginex.element.HorizontalLayout;
 import ru.cristalix.enginex.element.Image;
 import ru.cristalix.enginex.element.Text;
@@ -27,7 +23,6 @@ import ru.cristalix.enginex.event.input.MouseWheelEvent;
 import ru.cristalix.enginex.event.tick.PreTransformEvent;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Color;
-import ru.cristalix.enginex.util.color.Palette;
 
 import java.util.Set;
 

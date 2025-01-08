@@ -9,13 +9,11 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -33,12 +31,15 @@ public class BeeSwarmWorldService {
     }
 
     public BeeSwarmWorld getBeeSwarmWorld(String name) {
-        return beeSwarmWorlds.get(name);
+        return beeSwarmWorlds.values().stream()
+                .filter(v -> v.getName().equals(name) || v.getMapName().equals(name))
+                .findFirst()
+                .orElse(null);
     }
 
     public BeeSwarmWorld getBeeSwarmWorld(World world) {
         return beeSwarmWorlds.values().stream()
-                .filter(w -> gameWorldService.getGameWorld(w.getName()).getWorld().equals(world))
+                .filter(w -> gameWorldService.getGameWorld(w.getMapName()).getWorld().equals(world))
                 .findFirst()
                 .orElse(null);
     }
@@ -51,7 +52,7 @@ public class BeeSwarmWorldService {
 
         if (player.hasPermission(PERMISSION) ||
                 amount >= beeSwarmWorld.getBeesRequired()) {
-            gameWorldService.teleportToSpawn(player, beeSwarmWorld.getName());
+            gameWorldService.teleportToSpawn(player, beeSwarmWorld.getMapName());
             return true;
         }
 

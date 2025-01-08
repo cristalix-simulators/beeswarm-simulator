@@ -13,6 +13,7 @@ public class FieldWriter implements ByteBufWriter<Field> {
     public void write(ByteBufWriteContext context, Field source, AdvancedByteBuf byteBuf) {
         var bb = source.getBoundingBox();
         byteBuf.writeString(source.getName())
+                .writeString(source.getWorld())
                 .writeVector(bb.getMid().toVector())
                 .writeInt((int) bb.getRadius());
     }

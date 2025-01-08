@@ -5,22 +5,26 @@ import lombok.experimental.FieldDefaults;
 import lombok.experimental.UtilityClass;
 import lombok.val;
 
+import java.text.DecimalFormat;
 import java.util.*;
 
 @UtilityClass
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class NumberFormatter {
 
+    private final DecimalFormat DECIMAL_FORMAT = new DecimalFormat("#.##");
     private final NavigableMap<Long, String> suffixes = new TreeMap<Long, String>(){{
         put(1_000L, "K");
         put(1_000_000L, "M");
         put(1_000_000_000L, "B");
         put(1_000_000_000_000L, "T");
+        put(1_000_000_000_000_000L, "Q");
     }};
 
     public String formatNumber(double v) {
+        if (v < 0) return DECIMAL_FORMAT.format(v);
         val value = (long) v;
-        if (value < 1_000) return String.valueOf(value);
+        if (v < 1_000) return String.valueOf(value);
 
         val entry = suffixes.floorEntry(value);
         val divideBy = entry.getKey();

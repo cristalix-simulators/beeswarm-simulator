@@ -3,10 +3,11 @@ lombok = "1.18.36"
 spring = "3.4.0"
 spring-dependency-management = "1.1.6"
 sprukkit = "0.0.6"
-wada = "3.5.4"
+wada = "3.6.1"
 cristalix-commons = "1.4.9"
 cristalix-bundler = "6.0.6"
 ssh = "2.11.2"
+jgrapht = "1.5.2"
 
 [plugins]
 ssh = { id = "org.hidetake.ssh", version.ref = "ssh" }
@@ -21,6 +22,11 @@ lombok = { group = "org.projectlombok", name = "lombok", version.ref = "lombok"}
 sprukkit = { group = "dev.matswuuu.sprukkit", name = "sprukkit", version.ref = "sprukkit" }
 sprukkit-service = { group = "dev.matswuuu.sprukkit", name = "sprukkit-service", version.ref = "sprukkit" }
 sprukkit-mod = { group = "dev.matswuuu.sprukkit", name = "sprukkit-mod", version.ref = "sprukkit" }
+sprukkit-mod-addons = { group = "dev.matswuuu.sprukkit", name = "sprukkit-mod-addons", version.ref = "sprukkit" }
+sprukkit-queue-server = { group = "dev.matswuuu.sprukkit", name = "sprukkit-queue-server", version.ref = "sprukkit" }
+sprukkit-queue-api = { group = "dev.matswuuu.sprukkit", name = "sprukkit-queue-api", version.ref = "sprukkit" }
 
 wada = { group = "ru.cristalix", name = "wada", version.ref = "wada" }
 cristalix-common = { group = "ru.cristalix.core", name = "common", version.ref = "cristalix-commons" }
+
+jgrapht = { group = "org.jgrapht", name = "jgrapht-core", version.ref = "jgrapht" }

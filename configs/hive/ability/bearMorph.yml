@@ -1,34 +1,62 @@
 hive:
   bee:
     abilities:
-      bear-morph:
+      black-bear-morph:
         class: "dev.matswuuu.beeswarm.hive.bee.ability.bearmorph.BearMorphAbility"
-        name: "bear-morph"
+        name: "black-bear-morph"
+        sound: "black-bear-morph"
+        type: "POLLEN"
+        duration: 30
+        maxAmount: 1
+        skin: "blackbear"
+        buffs:
+          POLLEN: 1
+          BEE_POLLEN: 1
+          TOOL_POLLEN: 1
+      brown-bear-morph:
+        class: "dev.matswuuu.beeswarm.hive.bee.ability.bearmorph.BearMorphAbility"
+        name: "brown-bear-morph"
         sound: "bear-morph"
         type: "POLLEN"
         duration: 30
-        bears:
-          - skin: "blackbear"
-            buffs:
-              POLLEN: 1
-              BEE_POLLEN: 1
-              TOOL_POLLEN: 1
-          - skin: "brownbear"
-            buffs:
-              POLLEN: 1
-              BOMB_POLLEN: 1
-              TOOL_POLLEN: 1
-          - skin: "pandabear"
-            buffs:
-              MOVE_SPEED: 0.07
-              DEFENSE: 0.5
-              BEE_ATTACK: 1
-          - skin: "polarbear"
-            buffs:
-              CRITICAL_CHANCE: 0.1
-              CRITICAL_POWER: 1
-          - skin: "sciencebear"
-            buffs:
-              INSTANT_CONVERSION: 0.1
-              INSTANT_BOMB_CONVERSION: 0.1
-              POLLEN: 1.5
+        maxAmount: 1
+        skin: "brownbear"
+        buffs:
+          POLLEN: 1
+          BOMB_POLLEN: 1
+          TOOL_POLLEN: 1
+      panda-bear-morph:
+        class: "dev.matswuuu.beeswarm.hive.bee.ability.bearmorph.BearMorphAbility"
+        name: "panda-bear-morph"
+        sound: "bear-morph"
+        type: "ATTACK"
+        duration: 30
+        maxAmount: 1
+        skin: "pandabear"
+        buffs:
+          MOVE_SPEED: 0.07
+          DEFENSE: 0.5
+          BEE_ATTACK: 1
+      polar-bear-morph:
+        class: "dev.matswuuu.beeswarm.hive.bee.ability.bearmorph.BearMorphAbility"
+        name: "polar-bear-morph"
+        sound: "bear-morph"
+        type: "ATTACK"
+        duration: 30
+        maxAmount: 1
+        skin: "polarbear"
+        buffs:
+          CRITICAL_CHANCE: 0.1
+          CRITICAL_POWER: 1
+      science-bear-morph:
+        class: "dev.matswuuu.beeswarm.hive.bee.ability.bearmorph.BearMorphAbility"
+        name: "science-bear-morph"
+        sound: "bear-morph"
+        type: "POLLEN"
+        duration: 30
+        maxAmount: 1
+        skin: "sciencebear"
+        buffs:
+          INSTANT_CONVERSION: 0.1
+          INSTANT_BOMB_CONVERSION: 0.1
+          POLLEN: 1.5

@@ -10,7 +10,6 @@ import dev.xdark.clientapi.item.Item;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import lombok.var;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.event.element.GuiScreenCloseEvent;

@@ -306,7 +306,11 @@ hive:
       giftedBonus:
         POLLEN: 0.1
       abilities:
-        - bear-morph
+        - "black-bear-morph"
+        - "brown-bear-morph"
+        - "science-bear-morph"
+        - "panda-bear-morph"
+        - "polar-bear-morph"
 #    - name: cobalt
 #      color: COLORLESS
 #      rarity: EVENT
@@ -372,3 +376,15 @@ hive:
       abilities:
         - "impale"
         - "blue-bomb-plus"
+    - name: "flower"
+      color: "COLORLESS"
+      rarity: "EVENT"
+      gatherAmount: 5
+      productionAmount: 40
+      damage: 3
+      giftedBonus:
+        RED_POLLEN: 0.1
+        BLUE_POLLEN: 0.1
+        WHITE_POLLEN: 0.1
+      abilities:
+        - "impale"

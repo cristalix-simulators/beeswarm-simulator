@@ -48,7 +48,7 @@ public class BeeSwarmWorldConfiguration  {
     @Bean
     public Map<String, BeeSwarmWorld> beeSwarmWorlds() {
         return worlds.stream().collect(Collectors.toMap(
-                BeeSwarmWorld::getName,
+                BeeSwarmWorld::getMapName,
                 w -> w,
                 (_, v) -> v,
                 LinkedHashMap::new)

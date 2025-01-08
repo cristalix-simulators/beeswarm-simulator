@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.mod.bytebuf.readers.field.sprout;
 
 import dev.matswuuu.beeswarm.I18N;
+import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.mod.element.hud.field.sprout.Sprout;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.context.ByteBufReadContext;
@@ -24,17 +25,17 @@ public class SproutRewardItemReader implements ByteBufReader<Sprout.SproutReward
         val max = source.readInt();
         val probability = source.readDouble();
         val tooltipData = TooltipData.builder()
-                .cornerColor(Palette.CYAN)
-                .title(I18N.BEESWARM_FIELD_SPROUT_REWARD_PREVIEW_SCREEN_AMOUNT_TOOLTIP_TITLE)
+                .cornerColor(Palette.YELLOW)
+                .title(String.format(I18NPattern.ITEM_LOCALIZED_NAME_PATTERN, itemName))
                 .linesArray(
                         I18n.of(I18N.BEESWARM_FIELD_SPROUT_REWARD_PREVIEW_SCREEN_AMOUNT_TOOLTIP_MIN, min),
-                        I18n.of(I18N.BEESWARM_FIELD_SPROUT_REWARD_PREVIEW_SCREEN_AMOUNT_TOOLTIP_MIN, max)
+                        I18n.of(I18N.BEESWARM_FIELD_SPROUT_REWARD_PREVIEW_SCREEN_AMOUNT_TOOLTIP_MAX, max)
                 )
                 .build();
 
         return (Sprout.SproutRewardItem) new Sprout.SproutRewardItem()
                 .setTexture(itemName)
-                .setPercent(probability)
+                .setProbability(probability)
                 .setTooltip(tooltipData);
     }
 

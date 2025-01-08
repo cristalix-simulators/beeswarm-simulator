@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.entity.mob;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.entity.WorldEntity;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -48,6 +49,10 @@ public abstract class AbstractMob<T extends Entity> implements WorldEntity<T> {
 
     public String getName() {
         return name.contains("%") ? name.substring(0, name.length() - 2) : name;
+    }
+
+    public String getLocalizedName() {
+        return I18NPattern.MOB_LOCALIZED_NAME_PATTERN.formatted(getName());
     }
 
 }

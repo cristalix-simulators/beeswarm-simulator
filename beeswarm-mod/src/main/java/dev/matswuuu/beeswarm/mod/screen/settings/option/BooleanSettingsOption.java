@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.mod.screen.settings.option;
 
 import com.google.gson.JsonPrimitive;
-import dev.matswuuu.beeswarm.I18NPattern;
 import lombok.val;
 import ru.cristalix.enginex.element.Toggle;
 import ru.cristalix.enginex.event.element.ToggleUpdateEvent;

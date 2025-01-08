@@ -2,7 +2,6 @@ package dev.matswuuu.beeswarm.badge.data;
 
 import dev.matswuuu.beeswarm.I18NPattern;
 import lombok.AccessLevel;
-import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 

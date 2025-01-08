@@ -77,10 +77,10 @@ public class Field {
 
         public static final FieldColor[] VALUES = FieldColor.values();
 
-        int[] ids;
+        List<Integer> ids;
 
         FlowerColor(int... ids) {
-            this.ids = ids;
+            this.ids = Arrays.stream(ids).boxed().toList();
         }
     }
 

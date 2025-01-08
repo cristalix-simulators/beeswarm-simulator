@@ -1,0 +1,8 @@
+spring:
+  config:
+    activate:
+      on-profile: "prod"
+sprukkit:
+  queue:
+    realmType: "BSSQ"
+    realmId: 1

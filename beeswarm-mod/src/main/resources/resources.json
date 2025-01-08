@@ -265,6 +265,11 @@
     "hash": "2d2c3d742d546b0cb9340fbd28afbaaee93fe56e"
   },
   {
+    "name": "gate_15-winter-world-preview",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/world/gate_15-winter-world-preview.png",
+    "hash": "7692816105fa183bdae94f71e02d2993ea836cf5"
+  },
+  {
     "name": "gate_20-world-preview",
     "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/world/gate_20-world-preview.png",
     "hash": "7d8b23275317ce84f77aa97ab00621da1b69b132"
@@ -275,9 +280,24 @@
     "hash": "d5a48c5bba09c7c0005da5465d23d8aa9994d631"
   },
   {
+    "name": "start-new-year-world-preview",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/world/start-new-year-world-preview.png",
+    "hash": "db01190b603b73cdfee66f2f0529b47750df12c9"
+  },
+  {
     "name": "gate_30-world-preview",
     "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/world/gate_30-world-preview.png",
     "hash": "12e2aadba90fe48ac0dbfd08af58121bb8e884f1"
+  },
+  {
+    "name": "gate_10-winter-world-preview",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/world/gate_10-winter-world-preview.png",
+    "hash": "f76f046376c9178cdd02b382d426bb7bd2c28a95"
+  },
+  {
+    "name": "gate_5-winter-world-preview",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/world/gate_5-winter-world-preview.png",
+    "hash": "efa45f7214fce3aa98893e37bee08f03fee52d1b"
   },
   {
     "name": "gate_5-world-preview",
@@ -1100,13 +1120,6 @@
     "hash": "d0be0e3b1df244cc2f7f0c0eb99d4221438bb62b"
   },
   {
-    "name": "bear-morph",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/bear-morph.png",
-    "hash": "192b5754dd7db79dc6e8c9c6c1ac2ea8bee285fc",
-    "frames": 6,
-    "seconds": 2
-  },
-  {
     "name": "blue-bomb-plus",
     "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/blue-bomb-plus.png",
     "hash": "ab15d6378fe1f3ea0ea604abe3e8dbabcf7a6313"
@@ -1202,6 +1215,36 @@
     "hash": "e4b8e9839b8f25fe22a19a24d17321a036a5aeee"
   },
   {
+    "name": "mother-bear-morph",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/morph/mother-bear-morph.png",
+    "hash": "e44f8c294b97efb5a01a81421d45f0b9defd3f02"
+  },
+  {
+    "name": "brown-bear-morph",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/morph/brown-bear-morph.png",
+    "hash": "84019519922726da65d838380084eb1603be7416"
+  },
+  {
+    "name": "science-bear-morph",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/morph/science-bear-morph.png",
+    "hash": "cc1bd3aa365d33f49760c9cddae70ce4a37df5ec"
+  },
+  {
+    "name": "panda-bear-morph",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/morph/panda-bear-morph.png",
+    "hash": "09124bbe3bf56e98db69f2715e6c821584a31b95"
+  },
+  {
+    "name": "polar-bear-morph",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/morph/polar-bear-morph.png",
+    "hash": "e0417c86023c9fc14a81c5c1800922401e7feb77"
+  },
+  {
+    "name": "black-bear-morph",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/morph/black-bear-morph.png",
+    "hash": "4b6504d2c7030fc23ad229c2b43f8fb3189245e4"
+  },
+  {
     "name": "impale",
     "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/impale.png",
     "hash": "e58781e6ceec5a70b5b43313829b8d88e63545f4"
@@ -1217,29 +1260,54 @@
     "hash": "69fcc17a839b892f5bf5a79cd7a6822662f8b22a"
   },
   {
-    "name": "luck-booster",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/donate/booster/luck-booster.png",
+    "name": "blue-global-boost",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/donate/booster/blue-global-boost.png",
+    "hash": "9602077b1c7d4e3e7bef2cae185978b29a41e13d"
+  },
+  {
+    "name": "red-global-boost",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/donate/booster/red-global-boost.png",
+    "hash": "4c7648eadd2a6742b4a879ccc772c2866f22fc80"
+  },
+  {
+    "name": "luck-global-boost",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/donate/booster/luck-global-boost.png",
     "hash": "6e16788214b564ff7928fc5231f4b53c3917c7c5"
   },
   {
-    "name": "white-booster",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/donate/booster/white-booster.png",
+    "name": "luck-local-boost",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/donate/booster/luck-local-boost.png",
+    "hash": "6e16788214b564ff7928fc5231f4b53c3917c7c5"
+  },
+  {
+    "name": "white-local-boost",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/donate/booster/white-local-boost.png",
     "hash": "f3bdeeefa1333c443c4f197195e766685b6631fd"
   },
   {
-    "name": "red-booster",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/donate/booster/red-booster.png",
-    "hash": "56fcbb867b67f34b1f359052399d021089472d9c"
-  },
-  {
-    "name": "instant-conversion-booster",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/donate/booster/instant-conversion-booster.png",
+    "name": "instant-conversion-local-boost",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/donate/booster/instant-conversion-local-boost.png",
     "hash": "c5d1c9349ddcafc84d9e075b40d497e7892c5fc1"
   },
   {
-    "name": "blue-booster",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/donate/booster/blue-booster.png",
+    "name": "red-local-boost",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/donate/booster/red-local-boost.png",
+    "hash": "4c7648eadd2a6742b4a879ccc772c2866f22fc80"
+  },
+  {
+    "name": "blue-local-boost",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/donate/booster/blue-local-boost.png",
     "hash": "9602077b1c7d4e3e7bef2cae185978b29a41e13d"
+  },
+  {
+    "name": "white-global-boost",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/donate/booster/white-global-boost.png",
+    "hash": "f3bdeeefa1333c443c4f197195e766685b6631fd"
+  },
+  {
+    "name": "instant-conversion-global-boost",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/donate/booster/instant-conversion-global-boost.png",
+    "hash": "c5d1c9349ddcafc84d9e075b40d497e7892c5fc1"
   },
   {
     "name": "honey",

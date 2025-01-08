@@ -1,9 +1,7 @@
 package dev.matswuuu.beeswarm.mod.screen.settings;
 
-import com.google.common.collect.HashMultimap;
 import com.google.common.collect.LinkedHashMultimap;
 import com.google.common.collect.Multimap;
-import dev.matswuuu.beeswarm.mod.element.screen.AnimatedGuiScreen;
 import dev.matswuuu.beeswarm.mod.element.screen.BindGuiScreen;
 import dev.matswuuu.beeswarm.mod.screen.settings.option.ListSettingsOption;
 import dev.matswuuu.beeswarm.mod.screen.settings.option.SettingsOption;

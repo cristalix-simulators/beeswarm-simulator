@@ -14,11 +14,15 @@ import java.util.stream.Collectors;
 public class UserUtil {
 
     public User getUser(Player player) {
-        return player.getBungeePlayer();
+        return player == null ? null : player.getBungeePlayer();
     }
 
     public User getUser(UUID uuid) {
-        return Bukkit.getPlayer(uuid).getBungeePlayer();
+        return getUser(Bukkit.getPlayer(uuid));
+    }
+
+    public User getUser(String playerName) {
+        return getUser(Bukkit.getPlayer(playerName));
     }
 
     public void playSound(User user, Sound sound) {

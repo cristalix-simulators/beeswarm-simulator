@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.mod.screen.donate.element;
 
+import dev.matswuuu.beeswarm.mod.utils.ElementUtil;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
@@ -28,6 +29,8 @@ public class AbstractDonateElement {
     int amount = 1;
     @NonFinal
     int price;
+    @NonFinal
+    int discount;
 
     public AbstractDonateElement(String name,
                                  String texture,
@@ -55,6 +58,17 @@ public class AbstractDonateElement {
 
     public void setBought(boolean bought) {
         if (bought) buyButton.setText("beeswarm.invoice.purchased").setActive(false);
+    }
+
+    public void applyDiscount(int discount) {
+        this.discount = discount;
+        if (discount <= 0) {
+            buyButton.setText(price + " \uE03B");
+        } else {
+            val text = String.format("§7§m%s§r %s\uE03B", price, price * discount / 100);
+            buyButton.setText(text);
+            ElementUtil.updateButtonSize(buyButton);
+        }
     }
 
 }

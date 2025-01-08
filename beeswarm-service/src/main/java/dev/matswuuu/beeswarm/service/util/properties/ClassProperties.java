@@ -3,9 +3,6 @@ package dev.matswuuu.beeswarm.service.util.properties;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import lombok.*;
-import lombok.experimental.FieldDefaults;
-
-import java.util.Map;
 
 @Value
 public class ClassProperties {

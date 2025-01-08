@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.mod.element.entity.enemy;
 
 import dev.matswuuu.beeswarm.mod.data.entity.enemy.EnemyMob;
+import dev.matswuuu.beeswarm.mod.element.progressbar.NumericProgressBar;
 import dev.matswuuu.beeswarm.mod.utils.NumberFormatter;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
@@ -14,7 +15,7 @@ import ru.cristalix.enginex.util.math.MutableV3;
 import ru.cristalix.enginex.util.math.V3;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class HealthBar extends ProgressBar {
+public class HealthBar extends NumericProgressBar {
 
     EnemyMob mob;
 
@@ -49,14 +50,12 @@ public class HealthBar extends ProgressBar {
             val health = mob.getOriginalEntity().getHealth();
 
             setProgress((double) health / maxHealth);
-            val formattedHealth = NumberFormatter.formatNumber(health) + "/" + NumberFormatter.formatNumber(maxHealth);
+            bar.setColor(Palette.RED.progressTo(Palette.GREEN, getRenderProgress()).setAlpha(1));
+            textElement.setValue(String.format("num(%s)/num(%s)", health, maxHealth));
 
-            getTextElement().setValue(formattedHealth);
-            getBar().setColor(
-                    Palette.RED.progressTo(Palette.GREEN, getRenderProgress()).setAlpha(1));
-
-            val barSize = Math.min(maxHealth / 20D, 1);
-            val size = getSize().setX(barSize * 30);
+            val barSize = maxHealth > 1_000_000 ?
+                    Math.min(maxHealth / 50D, 1.35) : Math.min(maxHealth / 20D, 1);
+            setSizeX(barSize * 30);
             setRenderSize(new V3(size.getX(), size.getY(), size.getX()));
             updateBarPos();
         });

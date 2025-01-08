@@ -14,5 +14,6 @@ import lombok.extern.jackson.Jacksonized;
 public class BeamStorm extends AbstractAbility {
 
     int baseAmount;
+    int perLevel;
 
 }

@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.packet.donate;
 
-import dev.matswuuu.sprukkit.library.message.Packet;
-import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.AdvancedByteBuf;
+import dev.matswuuu.sprukkit.library.message.Message;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
@@ -9,7 +8,7 @@ import org.bukkit.entity.Player;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class GamePlayerDonateBuyPacket extends Packet {
+public class GamePlayerDonateBuyPacket extends Message {
 
     String keyName;
     int amount;

@@ -29,7 +29,6 @@ import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.player.PlayerChangedWorldEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.EquipmentSlot;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
@@ -51,7 +50,7 @@ public class SlotManager {
 
     @PostConstruct
     public void init() {
-        var startWorld = gameWorldService.getGameWorld("start");
+        var startWorld = gameWorldService.getGameWorld("start-new-year");
         world = startWorld.getWorld();
         var slotsPoints = gameWorldService.getPoints(startWorld, "hiveslot");
 
@@ -125,7 +124,8 @@ public class SlotManager {
                     new PacketPlayOutSpawnEntity(entity, 71),
                     new PacketPlayOutEntityMetadata(entity.id, entity.getDataWatcher(), true)
             );
-            ModTransferManager.get().send(ModTransferChannel.HIVE_SLOT_UPDATE, user, index, entity.id);
+            ModTransferManager.get().send(ModTransferChannel.HIVE_SLOT_UPDATE,
+                    user, index, entity.id, bee == null ? -1 : bee.getLevel());
         }
     }
 

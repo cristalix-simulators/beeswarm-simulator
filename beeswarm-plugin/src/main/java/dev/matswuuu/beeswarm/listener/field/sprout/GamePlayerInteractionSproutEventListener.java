@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.listener.field.sprout;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
-import dev.matswuuu.beeswarm.field.sprout.SproutManager;
+import dev.matswuuu.beeswarm.field.sprout.SproutService;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
@@ -17,7 +17,7 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class GamePlayerInteractionSproutEventListener {
 
-    SproutManager sproutManager;
+    SproutService sproutService;
 
     @Async
     @GenericEventHandler
@@ -26,12 +26,12 @@ public class GamePlayerInteractionSproutEventListener {
         if (action != Action.RIGHT_CLICK_BLOCK) return;
 
         var clickedBlock = event.getClickedBlock();
-        sproutManager.getSprouts().stream()
+        sproutService.getSprouts().stream()
                 .filter(v -> v.getConstruction().getBlocks().contains(clickedBlock))
                 .findFirst()
                 .ifPresent(sprout ->
                         ModTransferManager.get().send(
-                                ModTransferChannel.SPROUT_REWARDS_PREVIEW_LOAD, event.getPlayer(), sprout.getReward()
+                                ModTransferChannel.SPROUT_REWARDS_PREVIEW_OPEN, event.getPlayer(), sprout.getReward()
                         )
                 );
     }

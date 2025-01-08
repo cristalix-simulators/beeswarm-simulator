@@ -8,7 +8,6 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Component;
 import ru.cristalix.core.network.ISocketClient;
-import ru.cristalix.core.network.SocketClient;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

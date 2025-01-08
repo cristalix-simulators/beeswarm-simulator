@@ -36,7 +36,7 @@ public class Bee {
     }
 
     public int getProductionAmount() {
-        return getAmount(beeType.getProductionAmount(), 3);
+        return getAmount(beeType.getProductionAmount(), 2.5);
     }
 
     public int getDamage() {

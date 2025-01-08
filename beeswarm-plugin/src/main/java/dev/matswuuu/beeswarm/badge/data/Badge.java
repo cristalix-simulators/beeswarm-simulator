@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.badge.data;
 
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
-import dev.matswuuu.beeswarm.user.data.Stat;
 
 import java.util.List;
 

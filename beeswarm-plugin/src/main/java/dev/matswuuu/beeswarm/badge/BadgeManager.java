@@ -41,9 +41,14 @@ public class BadgeManager {
     private boolean updateBadgeState(BadgeData badgeData) {
         var badge = getBadge(badgeData.getName());
         var index = badgeData.getType().ordinal();
-        var required = badge.requirementValues().get(index);
+        var values = badge.requirementValues();
 
-        if (badgeData.getCompleted() >= required) {
+        if (values.size() == index) {
+            badgeData.setState(QuestState.FINISHED);
+            return false;
+        }
+
+        if (badgeData.getCompleted() >= values.get(index)) {
             badgeData.setState(QuestState.COMPLETED);
             return true;
         }
@@ -79,10 +84,7 @@ public class BadgeManager {
         var buffValues = badge.buffValues();
 
         var ordinal = type.ordinal();
-        if (ordinal > 0) {
-            StatUtil.merge(user, buff, -buffValues.get(ordinal - 1));
-        }
-
+        if (ordinal > 0) StatUtil.merge(user, buff, -buffValues.get(ordinal - 1));
         StatUtil.merge(user, buff, buffValues.get(ordinal));
         userRepository.changeItemAmount(user, ItemName.TICKET, type.getTickets());
     }
@@ -90,8 +92,7 @@ public class BadgeManager {
     public void completeBadges(User user, QuestRequirement requirement, Map<String, Double> map) {
         for (var badgeData : user.getBadges().values()) {
             var badge = getBadge(badgeData);
-            if (badge.requirement() != requirement ||
-                    badgeData.getState() == QuestState.FINISHED) continue;
+            if (badge.requirement() != requirement) continue;
 
             for (var e : map.entrySet()) {
                 if (e.getKey().equals(badge.requirementValue())) {

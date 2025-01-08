@@ -29,6 +29,7 @@ import java.util.concurrent.CompletableFuture;
 @RequiredArgsConstructor
 public class GlobalBoosterService implements BoosterService<StatBoosterData> {
 
+    ITabService tabService;
     Wada wada;
     GamePlayerService gamePlayerService;
 
@@ -45,17 +46,22 @@ public class GlobalBoosterService implements BoosterService<StatBoosterData> {
     }
 
     @Override
-    public Booster buildBooster(StatBoosterData boosterData) {
-        return wada.getBoosterDispatcher().boosterBuilder()
-                .dependDescription(I18n.of(I18NPattern.BOOSTER_DESCRIPTION_PATTERN, boosterData.getBoosterName()))
-                .iconEmoji(boosterData.getIconEmoji())
-                .textBoost((int) (boosterData.getPercent() * 100) + "%")
-                .startMillis(boosterData.getStartTime())
-                .endMillis(boosterData.getEndTime())
-                .color(Color.LIGHT_BLUE)
-                .player(boosterData.getBoosterId())
-                .canThx(true)
-                .build();
+    public CompletableFuture<Booster> buildBooster(StatBoosterData boosterData) {
+        var playerId = boosterData.getOwnerId();
+        return tabService.getTabView(playerId).getFormattedComponent(playerId).thenCompose(baseComponent -> {
+            var booster = wada.getBoosterDispatcher().boosterBuilder()
+                    .dependDescription(I18n.of(
+                            I18NPattern.BOOSTER_DESCRIPTION_PATTERN.formatted(boosterData.getBoosterName())))
+                    .iconEmoji(boosterData.getIconEmoji())
+                    .textBoost((int) (boosterData.getPercent() * 100) + "%")
+                    .startMillis(boosterData.getStartTime())
+                    .endMillis(boosterData.getEndTime())
+                    .color(Color.LIGHT_BLUE)
+                    .player(baseComponent.toLegacyText())
+                    .canThx(true)
+                    .build();
+            return CompletableFuture.completedFuture(booster);
+        });
     }
 
     @Override

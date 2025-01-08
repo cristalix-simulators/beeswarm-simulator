@@ -18,6 +18,7 @@ public class I18NPattern {
     public final String BEE_ABILITY_LOCALIZED_NAME_PATTERN = "beeswarm.bee.ability.%s.localized-name";
     public final String BEE_ABILITY_DESCRIPTION_PATTERN = "beeswarm.bee.ability.%s.description";
 
+    public final String FIELD_LOCALIZED_NAME_PATTERN = "beeswarm.field.%s.localizedname";
     public final String PREPOSITIONAL_FIELD_LOCALIZED_NAME_PATTERN = "beeswarm.field.%s.case.prepositional";
 
     public final String WORLD_TEXT_PATTERN = "beeswarm.world-text.%s.text";
@@ -48,5 +49,9 @@ public class I18NPattern {
     public final String CURSOR_POLLEN_PATTERN = "§6+ §r\uE3C7 §6%s";
 
     public final String BOOSTER_DESCRIPTION_PATTERN = "beeswarm.invoice.booster.%s";
+
+    public final String WORLD_LOCALIZED_NAME_PATTERN = "beeswarm.world.%s.localized-name";
+
+    public final String MOB_LOCALIZED_NAME_PATTERN = "beeswarm.mob.enemy.%s.localized-name";
 
 }

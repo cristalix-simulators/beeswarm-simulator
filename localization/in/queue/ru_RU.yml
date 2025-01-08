@@ -1,4 +1,5 @@
 beeswarm:
   queue:
-    title: "BeeSwarm"
-    subtitle: "Жззз-зз-жззз скоро начнется!"
+    title: "§6BeeSwarm"
+    default-subtitle: "§aИщем свободные сервера!"
+    restarting-subtitle: "§aПерезагрузка серверов "

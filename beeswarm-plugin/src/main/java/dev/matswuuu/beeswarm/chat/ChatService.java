@@ -27,6 +27,8 @@ import ru.cristalix.core.network.Capability;
 import ru.cristalix.core.network.ISocketClient;
 import ru.cristalix.core.permissions.IPermissionService;
 import ru.cristalix.core.realm.IRealmService;
+import ru.cristalix.core.tab.ITabService;
+import ru.cristalix.core.tab.TabService;
 
 import java.util.HashSet;
 import java.util.stream.Collectors;

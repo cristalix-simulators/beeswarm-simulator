@@ -3,12 +3,10 @@ package dev.matswuuu.beeswarm.mod.nametag;
 import dev.matswuuu.beeswarm.mod.data.entity.enemy.EnemyMob;
 import dev.matswuuu.beeswarm.mod.element.entity.enemy.NameTag;
 import dev.matswuuu.beeswarm.mod.entity.EntityManager;
-import dev.matswuuu.beeswarm.mod.entity.mob.enemy.EnemyMobManager;
 import dev.matswuuu.beeswarm.mod.event.world.WorldChangeEvent;
 import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
-import dev.xdark.clientapi.entity.EntityPlayer;
 import dev.xdark.clientapi.event.render.NameTemplateRender;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -20,7 +18,6 @@ import ru.cristalix.enginex.renderer.contexts.WorldContext;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Objects;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 

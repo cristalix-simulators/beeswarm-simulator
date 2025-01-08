@@ -1,6 +1,0 @@
-game:
-  world:
-    groups:
-      - type: "beeswarm"
-        maps:
-          - "queue"

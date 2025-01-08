@@ -12,11 +12,8 @@ import dev.matswuuu.beeswarm.mod.screen.settings.option.BooleanSettingsOption;
 import dev.matswuuu.beeswarm.mod.screen.settings.option.ListSettingsOption;
 import dev.matswuuu.beeswarm.mod.screen.settings.option.SettingsOption;
 import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
-import dev.matswuuu.sprukkit.mod.event.EventExecutor;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
-import dev.matswuuu.sprukkit.mod.event.mod.ModDisabledEvent;
 import dev.matswuuu.sprukkit.mod.event.mod.ModInitializedEvent;
-import dev.matswuuu.sprukkit.mod.event.mod.ModPreInitializedEvent;
 import dev.matswuuu.sprukkit.mod.module.BeanInjector;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import lombok.*;
@@ -41,7 +38,7 @@ public class SettingsService implements Manager, BottomRightBind {
     List<SettingsOption<?>> options = new ArrayList<>();
 
     @NonFinal
-    JsonObject settingsValuesJson;
+    JsonObject settingsValuesJson = new JsonObject();
 
     private void loadSettingsValues() {
         val configurationJson = configurationService.getJson();
@@ -100,9 +97,13 @@ public class SettingsService implements Manager, BottomRightBind {
     }
 
     @Override
+    public void registerEvents(EventManager eventManager) {
+        eventManager.registerEventHandler(ModInitializedEvent.class, event -> createOptions());
+    }
+
+    @Override
     public void initialize() {
         loadSettingsValues();
-        createOptions();
     }
 
     @Override

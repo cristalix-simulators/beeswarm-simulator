@@ -8,184 +8,184 @@ sprout:
         - itemName: "treat"
           min: 10
           max: 30
-          probability: 100
+          probability: 1
         - itemName: "royal-jelly"
           min: 1
           max: 3
-          probability: 50
+          probability: 1
         - itemName: "ticket"
           min: 1
           max: 2
-          probability: 15
+          probability: 0.45
       fields:
         - name: "sunflower"
           itemDrop:
             - itemName: "sunflower-seed"
-              min: 5
-              max: 20
-              probability: 100
+              min: 10
+              max: 25
+              probability: 1
             - itemName: "pineapple"
-              min: 2
-              max: 7
-              probability: 20
+              min: 5
+              max: 10
+              probability: 1
         - name: "dandelion"
           itemDrop:
             - itemName: "sunflower-seed"
-              min: 2
-              max: 7
-              probability: 33
+              min: 5
+              max: 12
+              probability: 0.85
             - itemName: "strawberry"
-              min: 2
-              max: 7
-              probability: 33
+              min: 5
+              max: 12
+              probability: 0.85
             - itemName: "blueberry"
-              min: 2
-              max: 7
-              probability: 33
+              min: 5
+              max: 12
+              probability: 0.85
         - name: "mushroom"
           itemDrop:
             - itemName: "pineapple"
-              min: 2
-              max: 7
-              probability: 30
+              min: 5
+              max: 12
+              probability: 0.85
             - itemName: "strawberry"
-              min: 4
-              max: 10
-              probability: 80
+              min: 7
+              max: 18
+              probability: 1
         - name: "blueflower"
           itemDrop:
             - itemName: "pineapple"
-              min: 2
-              max: 7
-              probability: 30
+              min: 5
+              max: 12
+              probability: 0.85
             - itemName: "blueberry"
-              min: 4
-              max: 10
-              probability: 80
+              min: 7
+              max: 18
+              probability: 1
         - name: "clover"
           itemDrop:
             - itemName: "sunflower-seed"
-              min: 2
-              max: 7
-              probability: 20
+              min: 5
+              max: 15
+              probability: 0.85
             - itemName: "strawberry"
-              min: 2
-              max: 8
-              probability: 50
+              min: 5
+              max: 12
+              probability: 1
             - itemName: "blueberry"
-              min: 2
-              max: 8
-              probability: 50
+              min: 5
+              max: 12
+              probability: 1
         - name: "strawberry"
           itemDrop:
             - itemName: "strawberry"
-              min: 5
-              max: 20
-              probability: 100
+              min: 15
+              max: 30
+              probability: 1
             - itemName: "pineapple"
-              min: 2
-              max: 7
-              probability: 20
+              min: 5
+              max: 15
+              probability: 0.85
         - name: "spider"
           itemDrop:
             - itemName: "sunflower-seed"
-              min: 4
-              max: 7
-              probability: 30
+              min: 5
+              max: 15
+              probability: 1
             - itemName: "pineapple"
-              min: 4
-              max: 7
-              probability: 30
+              min: 5
+              max: 15
+              probability: 1
         - name: "bamboo"
           itemDrop:
             - itemName: "pineapple"
-              min: 4
-              max: 7
-              probability: 20
+              min: 5
+              max: 15
+              probability: 0.85
             - itemName: "blueberry"
-              min: 4
-              max: 10
-              probability: 80
+              min: 5
+              max: 15
+              probability: 1
         - name: "pineapple"
           itemDrop:
             - itemName: "pineapple"
               min: 5
-              max: 20
-              probability: 100
+              max: 15
+              probability: 1
             - itemName: "strawberry"
-              min: 4
-              max: 8
-              probability: 15
+              min: 5
+              max: 15
+              probability: 0.75
             - itemName: "blueberry"
-              min: 4
-              max: 8
-              probability: 15
+              min: 5
+              max: 15
+              probability: 0.75
         - name: "stump"
           itemDrop:
             - itemName: "sunflower-seed"
-              min: 4
-              max: 7
-              probability: 20
+              min: 5
+              max: 15
+              probability: 0.85
             - itemName: "blueberry"
-              min: 4
-              max: 8
-              probability: 70
+              min: 5
+              max: 15
+              probability: 1
         - name: "cactus"
           itemDrop:
             - itemName: "sunflower-seed"
               min: 5
-              max: 10
-              probability: 20
+              max: 15
+              probability: 1
             - itemName: "stinger"
               min: 1
               max: 2
-              probability: 3
+              probability: 0.2
         - name: "pumpkin"
           itemDrop:
             - itemName: "sunflower-seed"
               min: 5
-              max: 12
-              probability: 50
+              max: 20
+              probability: 1
             - itemName: "strawberry"
               min: 5
               max: 12
-              probability: 50
+              probability: 0.85
             - itemName: "blueberry"
               min: 5
               max: 12
-              probability: 50
+              probability: 0.85
         - name: "pinetree"
           itemDrop:
             - itemName: "pineapple"
               min: 5
               max: 12
-              probability: 50
+              probability: 0.85
             - itemName: "blueberry"
               min: 5
-              max: 12
-              probability: 50
+              max: 23
+              probability: 1
         - name: "rose"
           itemDrop:
             - itemName: "sunflower-seed"
               min: 5
               max: 12
-              probability: 50
+              probability: 0.85
             - itemName: "strawberry"
               min: 5
-              max: 12
-              probability: 50
+              max: 25
+              probability: 1
         - name: "mountain"
           itemDrop:
             - itemName: "blueberry"
               min: 8
-              max: 15
-              probability: 50
+              max: 25
+              probability: 1
             - itemName: "strawberry"
               min: 8
-              max: 15
-              probability: 50
+              max: 25
+              probability: 1
             - itemName: "ticket"
               min: 1
-              max: 2
-              probability: 40
+              max: 4
+              probability: 0.5
 

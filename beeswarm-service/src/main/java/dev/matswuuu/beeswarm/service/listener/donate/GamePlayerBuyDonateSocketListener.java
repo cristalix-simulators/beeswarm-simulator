@@ -2,7 +2,6 @@ package dev.matswuuu.beeswarm.service.listener.donate;
 
 import dev.matswuuu.beeswarm.service.event.GamePlayerBuyDonateEvent;
 import dev.matswuuu.beeswarm.socket.packet.donate.GamePlayerBuyDonatePacket;
-import dev.matswuuu.beeswarm.service.util.properties.RealmUtil;
 import dev.matswuuu.sprukkit.commons.socket.SocketHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;

@@ -1,25 +1,17 @@
 package dev.matswuuu.beeswarm.service.donate.booster;
 
 import dev.matswuuu.beeswarm.data.donate.booster.BoosterData;
-import dev.matswuuu.beeswarm.data.donate.booster.BoosterType;
-import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.sprukkit.library.annotation.message.ByteBufConstructor;
-import dev.matswuuu.sprukkit.library.game.player.GamePlayer;
-import dev.matswuuu.sprukkit.library.message.listener.PacketListener;
 import org.bukkit.Bukkit;
-import org.bukkit.entity.Player;
-import org.springframework.core.ResolvableType;
-import org.springframework.util.Assert;
 import ru.cristalix.wada.module.booster.Booster;
 
-import java.lang.reflect.Constructor;
 import java.util.*;
+import java.util.concurrent.CompletableFuture;
 
 public interface BoosterService<T extends BoosterData> {
 
     Collection<UUID> getPlayers(BoosterData boosterData);
 
-    Booster buildBooster(T boosterData);
+    CompletableFuture<Booster> buildBooster(T boosterData);
 
     boolean canApplyBooster(UUID playerId, BoosterData boosterData);
 
@@ -37,7 +29,7 @@ public interface BoosterService<T extends BoosterData> {
         var player = Bukkit.getPlayer(playerId);
         if (player != null && player.isOnline()) {
             applyBooster(playerId, (T) boosterData);
-            buildBooster((T) boosterData).send(player);
+            buildBooster((T) boosterData).thenAccept(booster -> booster.send(player));
         }
     }
 

@@ -1,14 +1,10 @@
 package dev.matswuuu.beeswarm.mod.service.bee;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.mod.data.entity.bee.Bee;
 import dev.matswuuu.beeswarm.mod.data.entity.bee.ability.Ability;
 import dev.matswuuu.beeswarm.mod.data.entity.enemy.EnemyMob;
 import dev.matswuuu.beeswarm.mod.event.entity.EntityDieEvent;
 import dev.matswuuu.beeswarm.mod.event.entity.EntitySpawnEvent;
-import dev.matswuuu.beeswarm.mod.screen.settings.SettingsService;
-import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
-import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import dev.matswuuu.sprukkit.mod.util.BlockUtils;
 import dev.matswuuu.sprukkit.mod.util.EntityUtil;

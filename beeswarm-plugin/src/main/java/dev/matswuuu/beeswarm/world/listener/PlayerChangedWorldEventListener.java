@@ -10,7 +10,6 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.player.PlayerChangedWorldEvent;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -26,8 +25,7 @@ public class PlayerChangedWorldEventListener {
         var playerWorld = player.getWorld();
         var beeSwarmWorld = beeSwarmWorldService.getBeeSwarmWorld(playerWorld);
 
-        ModTransferManager.get().send(ModTransferChannel.CHANGE_WORLD, player, beeSwarmWorld.getName());
-        beeSwarmWorldService.teleportToSpawn(UserUtil.getUser(player), beeSwarmWorld);
+        ModTransferManager.get().send(ModTransferChannel.CHANGE_WORLD, player, beeSwarmWorld.getMapName());
     }
 
 }

@@ -17,7 +17,6 @@ import ru.cristalix.enginex.renderer.contexts.WorldContext;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.renderer.contexts.WorldPostContext;
 
 import java.util.Collection;
 import java.util.HashMap;
@@ -73,7 +72,7 @@ public class EnemyMobManager implements Manager {
         val y = entity.getY() + entityHeight * 0.7 + entityHeight * 0.3 * Math.random();
         val z = entity.getZ() + Math.random() * 0.6 - 0.3;
 
-        WorldPostContext.add(new MissText(x, y, z));
+        WorldContext.add(new MissText(x, y, z));
     }
 
     private void updateRespawnText(String world, RespawnText respawnText) {

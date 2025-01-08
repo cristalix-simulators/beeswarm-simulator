@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.packet.hive.slot.item;
 
-import dev.matswuuu.beeswarm.item.AbstractItem;
-import dev.matswuuu.sprukkit.library.message.Packet;
+import dev.matswuuu.sprukkit.library.message.Message;
 import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.AdvancedByteBuf;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -12,7 +11,7 @@ import org.bukkit.entity.Player;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class GamePlayerHiveSlotItemUsePaket extends Packet {
+public class GamePlayerHiveSlotItemUsePaket extends Message {
 
     int beeIndex;
     String itemName;

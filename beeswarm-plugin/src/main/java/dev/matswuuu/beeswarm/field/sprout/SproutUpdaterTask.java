@@ -2,11 +2,8 @@ package dev.matswuuu.beeswarm.field.sprout;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.field.sprout.SproutPopEvent;
-import dev.matswuuu.beeswarm.event.field.sprout.SproutRemoveEvent;
 import dev.matswuuu.beeswarm.field.Field;
-import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.util.TimeUtil;
-import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
 import dev.matswuuu.sprukkit.library.scheduler.Scheduler;
@@ -16,6 +13,8 @@ import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import org.springframework.stereotype.Component;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Map;
 
 @Scheduler(period = 20)
@@ -25,8 +24,7 @@ import java.util.Map;
 public class SproutUpdaterTask implements Runnable {
 
     Map<String, Field> fields;
-    FieldService fieldService;
-    SproutManager sproutManager;
+    SproutService sproutService;
     GamePlayerService gamePlayerService;
     SproutConfiguration sproutConfiguration;
 
@@ -42,10 +40,10 @@ public class SproutUpdaterTask implements Runnable {
             var sprout = field.getSprout();
             if (sprout == null) continue;
 
-            var rewardedPlayers = sproutManager.getRewardedPlayers(sprout);
+            var rewardedPlayers = sproutService.getRewardedPlayers(sprout);
             var total = sprout.getTotal();
 
-            var collected = sprout.getCollected();
+            var collected = sprout.getCollectedPollenMap();
             for (var player : gamePlayerService.getOnlinePlayers()) {
                 var playerId = player.getUniqueId();
                 ModTransferManager.get().send(ModTransferChannel.SPROUT_INFORMATION_UPDATE, player,
@@ -57,10 +55,10 @@ public class SproutUpdaterTask implements Runnable {
             }
 
             if (sprout.getRemoveTime() < current) {
-                sproutManager.removeSprout(field);
+                sproutService.removeSprout(field);
             } else if (total >= sprout.getHealth()) {
                 new SproutPopEvent(field, sprout).callEvent();
-                sproutManager.removeSprout(field);
+                sproutService.removeSprout(field);
             }
         }
     }
@@ -72,8 +70,13 @@ public class SproutUpdaterTask implements Runnable {
         nextSpawned = current +
                 sproutConfiguration.getRandomSpawnTime().toMillis();
 
-        var field = fieldService.getRandomField(Field.FieldColor.ANY, Long.MAX_VALUE);
-        sproutManager.spawnSprout(null, field);
+        var list = new ArrayList<>(fields.values());
+        Collections.shuffle(list);
+        list.stream()
+                .filter(v -> v.getFieldColor() != Field.FieldColor.INFINITIVE &&
+                        v.getSprout() == null)
+                .findFirst()
+                .ifPresent(field -> sproutService.spawnSprout(null, field));
     }
 
 }

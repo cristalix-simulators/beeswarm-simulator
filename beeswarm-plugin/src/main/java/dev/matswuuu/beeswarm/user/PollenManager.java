@@ -14,11 +14,12 @@ import dev.matswuuu.beeswarm.user.data.StatName;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.message.MessageUtil;
 import dev.matswuuu.beeswarm.world.BeeSwarmWorldService;
+import dev.matswuuu.beeswarm.WorldName;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.apache.commons.lang3.RandomUtils;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
@@ -35,12 +36,11 @@ public class PollenManager {
     FieldService fieldService;
 
     public double multiplyCritical(User user, double base) {
-        var random = new Random();
         var stats = user.getStatMap();
 
-        if (random.nextInt(100) <= stats.getValue(StatName.CRITICAL_CHANCE))
+        if (RandomUtils.nextDouble(0, 1) <= stats.getValue(StatName.CRITICAL_CHANCE))
             base *= stats.getValue(StatName.CRITICAL_POWER);
-        if (random.nextInt(100) <= stats.getValue(StatName.SUPER_CRITICAL_CHANCE))
+        if (RandomUtils.nextDouble(0, 1) <= stats.getValue(StatName.SUPER_CRITICAL_CHANCE))
             base += base * stats.getValue(StatName.SUPER_CRITICAL_POWER);
 
         return base;
@@ -91,7 +91,7 @@ public class PollenManager {
         if (amount < field.getBeesRequired()) {
             log.warn("{}({}) collected pollen from unreachable field",
                     player.getName(), user.getId());
-            beeSwarmWorldService.teleportToSpawn(user, "start");
+            beeSwarmWorldService.teleportToSpawn(user, WorldName.START);
             return new double[]{0, 0};
         }
 

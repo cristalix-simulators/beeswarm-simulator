@@ -3,7 +3,6 @@ package dev.matswuuu.beeswarm.mod.input.bind;
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
-import dev.matswuuu.sprukkit.mod.event.mod.ModInitializedEvent;
 import dev.matswuuu.sprukkit.mod.module.BeanInjector;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import dev.xdark.clientapi.event.input.KeyPress;
@@ -11,8 +10,6 @@ import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.timer.data.CancellableTask;
-import ru.cristalix.enginex.timer.data.ScheduledTask;
 
 import java.util.*;
 import java.util.concurrent.TimeUnit;
@@ -45,14 +42,16 @@ public class BindManager implements Manager {
         binds.clear();
 
         for (val bind : oldBinds) {
-            val settingsManager = Enginex.getClientApi().settingsManager();
-            val binding = settingsManager.getBindingByName(bind.getDescription());
-            if (binding == null) continue;
-
-            val key = binding.getKeyCode();
+                val key = getKey(bind);
             bind.onKeyBindingChange(key == 0 ? bind.getKeyBinding().getKeyCodeDefault() : key);
             binds.put(key, bind);
         }
+    }
+
+    public int getKey(Bind bind) {
+        val settingsManager = Enginex.getClientApi().settingsManager();
+        val binding = settingsManager.getBindingByName(bind.getDescription());
+        return binding == null ? -1 : binding.getKeyCode();
     }
 
     @Override

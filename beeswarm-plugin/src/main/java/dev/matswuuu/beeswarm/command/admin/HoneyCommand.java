@@ -1,13 +1,10 @@
 package dev.matswuuu.beeswarm.command.admin;
 
-import dev.matswuuu.beeswarm.command.completer.ItemCompleter;
 import dev.matswuuu.beeswarm.hive.PollenConversionService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.command.annotations.Command;
 import dev.matswuuu.sprukkit.library.command.annotations.SubCommand;
 import dev.matswuuu.sprukkit.library.command.annotations.completer.Completer;
-import dev.matswuuu.sprukkit.library.command.annotations.validation.DefaultValue;
-import dev.matswuuu.sprukkit.library.command.annotations.validation.NotNullValue;
 import dev.matswuuu.sprukkit.library.command.annotations.validation.PlayerOnline;
 import dev.matswuuu.sprukkit.library.command.annotations.validation.Sender;
 import dev.matswuuu.sprukkit.library.command.tabcompleter.impl.PlayerCompleterHandler;
@@ -16,8 +13,9 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import org.bukkit.command.CommandSender;
-import org.springframework.core.convert.ConversionService;
 import org.springframework.stereotype.Component;
+
+import java.math.BigDecimal;
 
 @Command(
         aliases = "honey",
@@ -69,7 +67,9 @@ public class HoneyCommand {
     )
     public void get(@Sender CommandSender sender,
                     @Completer(PlayerCompleterHandler.class) @PlayerOnline User target) {
-        sender.sendMessage(">>> %s honey: %s".formatted(target.getPlayer().getName(), target.getHoney()));
+        var targetName = target.getPlayer().getName();
+        var honey = BigDecimal.valueOf(target.getHoney());
+        sender.sendMessage(">>> %s honey: %s".formatted(targetName, honey.toString()));
     }
 
 }

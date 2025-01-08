@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.structure.antaccessor;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.WorldName;
 import dev.matswuuu.beeswarm.event.user.mob.enemy.EnemyMobDieEvent;
 import dev.matswuuu.beeswarm.event.user.mob.enemy.UserDefeatEnemyMobEvent;
 import dev.matswuuu.beeswarm.event.user.pollen.UserCollectPollenEvent;
@@ -16,13 +17,11 @@ import dev.matswuuu.beeswarm.world.BeeSwarmWorldService;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerQuitEvent;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
-import dev.matswuuu.sprukkit.library.scheduler.SchedulerService;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
 import lombok.experimental.FieldDefaults;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Component;
@@ -90,7 +89,7 @@ public class AntChallengeManager {
         var data = active.remove(user.getId());
         if (data == null) return;
 
-        beeSwarmWorldService.teleportToSpawn(user, "gate_20");
+        beeSwarmWorldService.teleportToSpawn(user, WorldName.GATE_20);
 
         for (var ant : data.getAnts())
             new EnemyMobDieEvent<>(user, ant).callEvent();

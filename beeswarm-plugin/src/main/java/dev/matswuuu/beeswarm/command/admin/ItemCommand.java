@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.command.admin;
 
 import com.google.gson.JsonObject;
-import dev.matswuuu.beeswarm.command.completer.ItemCompleter;
+import dev.matswuuu.beeswarm.command.completer.item.ItemCompleter;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.command.annotations.Command;
@@ -14,7 +14,6 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import org.bukkit.command.CommandSender;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.util.Map;

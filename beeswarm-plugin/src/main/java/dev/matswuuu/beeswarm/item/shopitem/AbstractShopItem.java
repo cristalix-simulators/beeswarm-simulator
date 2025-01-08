@@ -4,13 +4,11 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import dev.matswuuu.beeswarm.item.AbstractItem;
 import dev.matswuuu.beeswarm.item.Equipable;
 import dev.matswuuu.beeswarm.user.data.Equipment;
-import dev.matswuuu.beeswarm.utils.ItemUtil;
 import dev.matswuuu.beeswarm.utils.Utils;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.SuperBuilder;
-import net.minecraft.server.v1_12_R1.NBTTagByte;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
@@ -42,9 +40,7 @@ public abstract class AbstractShopItem extends AbstractItem implements Equipable
         };
 
         this.texture = Utils.getTexturedItemStack(name);
-        var itemMeta = texture.getItemMeta();
-        itemMeta.setUnbreakable(true);
-        texture.setItemMeta(itemMeta);
+        texture.setUnbreakable(true);
         texture.setType(material);
         texture.addItemFlags(ItemFlag.values());
     }

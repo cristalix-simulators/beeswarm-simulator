@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.field.listener;
 
 import dev.matswuuu.beeswarm.event.user.field.UserIntersectFieldEvent;
-import dev.matswuuu.beeswarm.event.user.stats.UserStatsChangeEvent;
 import dev.matswuuu.beeswarm.user.data.StatName;
 import dev.matswuuu.beeswarm.utils.StatUtil;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;

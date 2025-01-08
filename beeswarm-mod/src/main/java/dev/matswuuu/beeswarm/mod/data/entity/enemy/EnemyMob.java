@@ -2,7 +2,6 @@ package dev.matswuuu.beeswarm.mod.data.entity.enemy;
 
 import dev.matswuuu.beeswarm.mod.element.entity.enemy.HealthBar;
 import dev.matswuuu.beeswarm.mod.entity.AbstractArmorStandEntity;
-import dev.matswuuu.beeswarm.mod.entity.BedrockModelEntity;
 import dev.matswuuu.beeswarm.mod.entity.ServerSideEntity;
 import dev.xdark.clientapi.entity.*;
 import dev.xdark.clientapi.resource.ResourceLocation;
@@ -16,7 +15,7 @@ import ru.cristalix.enginex.renderer.contexts.WorldContext;
 @Setter
 @Getter
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
-public class EnemyMob extends AbstractArmorStandEntity<EnemyMob> implements BedrockModelEntity, ServerSideEntity {
+public class EnemyMob extends AbstractArmorStandEntity<EnemyMob> implements ServerSideEntity {
 
     HealthBar healthBar = new HealthBar(this);
     double scale;

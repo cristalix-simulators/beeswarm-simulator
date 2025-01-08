@@ -2,6 +2,9 @@ package dev.matswuuu.beeswarm.mod.hive.slot;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.mod.data.entity.bee.Bee;
+import dev.matswuuu.beeswarm.mod.screen.settings.SettingsService;
+import dev.matswuuu.beeswarm.mod.utils.SettingsConstants;
+import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.module.Manager;
@@ -21,7 +24,10 @@ import java.util.List;
 @RequiredArgsConstructor
 public class HiveSlotService implements Manager {
 
+    @Getter
     List<HiveSlot> hiveSlots = new ArrayList<>();
+    @AutowiredBean
+    SettingsService settingsService;
 
     @Setter
     @Getter
@@ -41,19 +47,22 @@ public class HiveSlotService implements Manager {
     }
 
     private void loadHiveSlots(AdvancedByteBuf data) {
+        val enabled = settingsService.getBoolean(SettingsConstants.SHOW_BEES_LEVEL);
+
         while (data.isReadable()) {
             val v3 = data.readV3().add(0.5, -0.25, 0.5);
-            val text = new Text()
-                    .setScale(0.16);
+            val hiveSlot = new HiveSlot(v3);
+            hiveSlot.setEnabled(enabled);
 
-            val hiveSlot = new HiveSlot(text, v3);
             hiveSlots.add(hiveSlot);
-//            WorldContext.add(hiveSlot);
+            WorldContext.add(hiveSlot);
         }
     }
 
     private void updateSlot(AdvancedByteBuf data) {
-        val hiveSlot = hiveSlots.get(data.readInt());
+        val index = data.readInt();
+        if (index >= hiveSlots.size()) return;
+        val hiveSlot = hiveSlots.get(index);
         val oldEntity = hiveSlot.getEntity();
         if (oldEntity != null) Enginex.getWorld().removeEntity(oldEntity);
 
@@ -66,6 +75,7 @@ public class HiveSlotService implements Manager {
         val bb = AxisAlignedBB.of(x, y, z, x + 0.95, y + 0.95, z + 0.95);
         entity.setEntityBoundingBox(bb);
         hiveSlot.setEntity(entity);
+        hiveSlot.setLevel(data.readInt());
     }
 
     public void convertPollen(Bee bee) {

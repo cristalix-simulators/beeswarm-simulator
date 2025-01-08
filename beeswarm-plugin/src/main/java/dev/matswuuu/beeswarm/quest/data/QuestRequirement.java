@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.quest.data;
 
 import dev.matswuuu.beeswarm.I18NPattern;
-import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.library.util.I18n;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -61,18 +60,18 @@ public enum QuestRequirement {
 
     public String applyTemplate(String key, long value) {
         var localizedName = getLocalizedName(key);
-        var formatted = Utils.formatNumber(value);
-        var template = this == RAISE_BEE_LEVEL ? this.template + (value == 1 ? 1 : 2) : this.template;
-        return I18n.of(template, formatted, localizedName);
+        var template = this == RAISE_BEE_LEVEL ?
+                this.template + (value == 1 ? 1 : 2) : this.template;
+        return I18n.of(template, value, localizedName);
     }
 
     @Getter
     @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
     @RequiredArgsConstructor
     private enum Type {
-        FIELD("beeswarm.field.%s.localizedname"),
+        FIELD(I18NPattern.FIELD_LOCALIZED_NAME_PATTERN),
         ITEM(I18NPattern.ITEM_LOCALIZED_NAME_PATTERN),
-        MOB("beeswarm.mob.enemy.%s.localizedname"),
+        MOB(I18NPattern.MOB_LOCALIZED_NAME_PATTERN),
         ABILITY(I18NPattern.BEE_ABILITY_LOCALIZED_NAME_PATTERN),
         OTHER(null);
 

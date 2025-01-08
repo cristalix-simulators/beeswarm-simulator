@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.event.user.guide;
 
-import dev.matswuuu.beeswarm.guide.GuideNPC;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerEvent;
 import lombok.AccessLevel;
@@ -8,7 +7,6 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
-import org.bukkit.entity.Player;
 import org.bukkit.event.HandlerList;
 
 @Getter

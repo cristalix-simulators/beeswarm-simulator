@@ -105,7 +105,7 @@ donate:
           description: "beeswarm.item.loaded-dice.localized-name"
           tooltip: "beeswarm.item.loaded-dice.description"
           category: GAME_ITEM
-          invoiceDescription: "loaded-dice"
+          invoiceDescription: "loaded-dice
           humanDescription: "Нечестные кости"
           prices:
             1: 59
@@ -115,9 +115,9 @@ donate:
       groupType: "LARGE"
       elements:
         - name: "white-global-boost"
-          texture: "white-booster"
-          localizedName: "beeswarm.invoice.booster.whiteglobalboost"
-          description: "beeswarm.invoice.booster.whiteglobalboost"
+          texture: "white-global-boost"
+          localizedName: "beeswarm.invoice.booster.white-global-boost"
+          description: "beeswarm.invoice.booster.white-global-boost"
           category: "BOOSTER"
           invoiceDescription: "white-global-boost"
           humanDescription: "Глобальный бустер белой пыльцы"
@@ -126,9 +126,9 @@ donate:
             3: 549
             5: 939
         - name: "white-local-boost"
-          texture: "white-booster"
-          localizedName: "beeswarm.invoice.booster.whitelocalboost"
-          description: "beeswarm.invoice.booster.whitelocalboost"
+          texture: "white-local-boost"
+          localizedName: "beeswarm.invoice.booster.white-local-boost"
+          description: "beeswarm.invoice.booster.white-local-boost"
           category: "BOOSTER"
           invoiceDescription: "white-local-booster"
           humanDescription: "Локальный бустер белой пыльцы"
@@ -137,9 +137,9 @@ donate:
             3: 419
             5: 709
         - name: "red-global-boost"
-          texture: "red-booster"
-          localizedName: "beeswarm.invoice.booster.redglobalboost"
-          description: "beeswarm.invoice.booster.redglobalboost"
+          texture: "red-global-boost"
+          localizedName: "beeswarm.invoice.booster.red-global-boost"
+          description: "beeswarm.invoice.booster.red-global-boost"
           category: "BOOSTER"
           invoiceDescription: "red-global-boost"
           humanDescription: "Глобальный бустер красной пыльцы"
@@ -148,9 +148,9 @@ donate:
             3: 549
             5: 939
         - name: "red-local-boost"
-          texture: "red-booster"
-          localizedName: "beeswarm.invoice.booster.redlocalboost"
-          description: "beeswarm.invoice.booster.redlocalboost"
+          texture: "red-local-boost"
+          localizedName: "beeswarm.invoice.booster.red-local-boost"
+          description: "beeswarm.invoice.booster.red-local-boost"
           category: "BOOSTER"
           invoiceDescription: "red-local-boost"
           humanDescription: "Локальный бустер красной пыльцы"
@@ -159,9 +159,9 @@ donate:
             3: 419
             5: 709
         - name: "blue-global-boost"
-          texture: "blue-booster"
-          localizedName: "beeswarm.invoice.booster.blueglobalboost"
-          description: "beeswarm.invoice.booster.blueglobalboost"
+          texture: "blue-global-boost"
+          localizedName: "beeswarm.invoice.booster.blue-global-boost"
+          description: "beeswarm.invoice.booster.blue-global-boost"
           category: "BOOSTER"
           invoiceDescription: "blue-global-boost"
           humanDescription: "Глобальный бустер синей пыльцы"
@@ -170,9 +170,9 @@ donate:
             3: 549
             5: 939
         - name: "blue-local-boost"
-          texture: "blue-booster"
-          localizedName: "beeswarm.invoice.booster.bluelocalboost"
-          description: "beeswarm.invoice.booster.bluelocalboost"
+          texture: "blue-local-boost"
+          localizedName: "beeswarm.invoice.booster.blue-local-boost"
+          description: "beeswarm.invoice.booster.blue-local-boost"
           category: "BOOSTER"
           invoiceDescription: "blue-local-boost"
           humanDescription: "Локальный бустер синей пыльцы"
@@ -181,7 +181,7 @@ donate:
             3: 419
             5: 709
         - name: "luck-global-boost"
-          texture: "luck-booster"
+          texture: "luck-global-boost"
           localizedName: "beeswarm.invoice.booster.luck-global-boost"
           description: "beeswarm.invoice.booster.luck-global-boost"
           category: "BOOSTER"
@@ -192,7 +192,7 @@ donate:
             3: 439
             5: 749
         - name: "luck-local-boost"
-          texture: "luck-booster"
+          texture: "luck-local-boost"
           localizedName: "beeswarm.invoice.booster.luck-local-boost"
           description: "beeswarm.invoice.booster.luck-local-boost"
           category: "BOOSTER"
@@ -203,7 +203,7 @@ donate:
             3: 335
             5: 569
         - name: "instant-conversion-global-boost"
-          texture: "instant-conversion-booster"
+          texture: "instant-conversion-global-boost"
           localizedName: "beeswarm.invoice.booster.instant-conversion-global-boost"
           description: "beeswarm.invoice.booster.instant-conversion-global-boost"
           category: "BOOSTER"
@@ -214,7 +214,7 @@ donate:
             3: 549
             5: 939
         - name: "instant-conversion-local-boost"
-          texture: "instant-conversion-booster"
+          texture: "instant-conversion-local-boost"
           localizedName: "beeswarm.invoice.booster.instant-conversion-local-boost"
           description: "beeswarm.invoice.booster.instant-conversion-local-boost"
           category: "BOOSTER"

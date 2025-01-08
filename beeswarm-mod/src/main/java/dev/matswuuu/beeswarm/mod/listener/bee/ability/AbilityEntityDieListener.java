@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.mod.listener.bee.ability;
 
 import dev.matswuuu.beeswarm.mod.data.entity.bee.ability.Ability;
+import dev.matswuuu.beeswarm.mod.event.entity.EntityDieEvent;
 import dev.matswuuu.beeswarm.mod.service.bee.BeeService;
 import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
 import dev.matswuuu.sprukkit.mod.event.EventListener;
@@ -9,20 +10,21 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 
+@SuppressWarnings("rawtypes")
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class AbilityEntityDieListener implements EventListener<Ability> {
+public class AbilityEntityDieListener implements EventListener<EntityDieEvent> {
 
     @AutowiredBean
     BeeService beeService;
 
     @Override
-    public Class<Ability> getEventClass() {
-        return Ability.class;
+    public Class<EntityDieEvent> getEventClass() {
+        return EntityDieEvent.class;
     }
 
     @Override
-    public void onEvent(Ability event) {
+    public void onEvent(EntityDieEvent event) {
         val entity = event.getEntity();
         if (!(entity instanceof Ability)) return;
 

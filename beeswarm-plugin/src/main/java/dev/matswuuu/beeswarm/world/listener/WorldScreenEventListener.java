@@ -5,6 +5,7 @@ import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.ObjectUtils;
 import dev.matswuuu.beeswarm.world.BeeSwarmWorld;
 import dev.matswuuu.beeswarm.world.BeeSwarmWorldService;
+import dev.matswuuu.beeswarm.WorldName;
 import dev.matswuuu.sprukkit.library.command.annotations.validation.Sender;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerInitializeEvent;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerQuitEvent;
@@ -16,7 +17,6 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventPriority;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.util.Map;
@@ -34,19 +34,21 @@ public class WorldScreenEventListener {
     public void onGamePlayerJoin(GamePlayerInitializeEvent<User> event) {
         var player = event.getPlayer();
 
-        ModTransferManager.get().send(ModTransferChannel.CHANGE_WORLD, player, "start");
+        ModTransferManager.get().send(ModTransferChannel.CHANGE_WORLD, player, WorldName.START);
         loadWorlds(player);
-        beeSwarmWorldService.teleportToSpawn(player, "start");
+        beeSwarmWorldService.teleportToSpawn(player, WorldName.START);
     }
 
     @GenericEventHandler(priority = EventPriority.LOWEST)
     public void onGamePlayerQuit(GamePlayerQuitEvent<User> event) {
-        beeSwarmWorldService.teleportToSpawn(event.getPlayer(), "start");
+        beeSwarmWorldService.teleportToSpawn(event.getPlayer(), WorldName.START);
     }
 
     private void loadWorlds(Player player) {
         var total = gameWorlds.size();
-        var names = gameWorlds.keySet();
+        var names = gameWorlds.values().stream()
+                .map(BeeSwarmWorld::getMapName)
+                .toList();
         var localizedNames = gameWorlds.values().stream()
                 .map(BeeSwarmWorld::getLocalizedName)
                 .toList();

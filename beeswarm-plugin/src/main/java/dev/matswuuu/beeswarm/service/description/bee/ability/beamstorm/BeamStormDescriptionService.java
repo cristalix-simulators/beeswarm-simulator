@@ -23,8 +23,8 @@ public class BeamStormDescriptionService implements DescriptionService {
         var descriptionKey = I18NPattern.BEE_ABILITY_DESCRIPTION_PATTERN.formatted(
                 jsonObject.get("name").getAsString());
         var baseAmount = jsonObject.get("baseAmount").getAsInt();
-
-        return I18n.of(descriptionKey, baseAmount);
+        var perLevel = jsonObject.get("perLevel").getAsInt();
+        return I18n.of(descriptionKey, baseAmount, perLevel);
     }
 
 }

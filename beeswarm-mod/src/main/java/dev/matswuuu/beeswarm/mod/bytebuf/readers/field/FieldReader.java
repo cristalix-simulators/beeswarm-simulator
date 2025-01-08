@@ -17,8 +17,9 @@ public class FieldReader implements ByteBufReader<Field> {
     @Override
     public Field read(ByteBufReadContext context, AdvancedByteBuf source) {
         val name = source.readString();
+        val world = source.readString();
         val area = BlockUtils.getCylVolume(source.readV3(), source.readInt(), 1);
-        return new Field(name, area);
+        return new Field(name, world, area);
     }
 
 }

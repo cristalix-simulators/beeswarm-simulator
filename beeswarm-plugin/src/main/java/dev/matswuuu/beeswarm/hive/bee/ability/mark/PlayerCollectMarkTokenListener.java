@@ -11,7 +11,6 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import ru.cristalix.wada.Wada;
 import ru.cristalix.wada.module.zone.IQuadZone;
@@ -29,7 +28,6 @@ public class PlayerCollectMarkTokenListener {
 
     @Getter
     Map<UUID, Map<IQuadZone, Double>> active = new HashMap<>();
-    UserRepository userRepository;
     BeeService beeService;
 
     @GenericEventHandler
@@ -47,7 +45,7 @@ public class PlayerCollectMarkTokenListener {
                 .build();
         Wada.get().getZoneManager().addZone(zone);
 
-        var duration = token.getDuration() + beeService.getAverage(user) * 0.1;
+        var duration = token.getDuration() + beeService.getAverage(user) * 0.4;
         var uuid = user.getId();
         active.putIfAbsent(uuid, new HashMap<>());
         active.computeIfPresent(uuid, (_, v) -> {

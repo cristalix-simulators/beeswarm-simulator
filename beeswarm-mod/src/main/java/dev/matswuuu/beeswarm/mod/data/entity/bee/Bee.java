@@ -3,8 +3,6 @@ package dev.matswuuu.beeswarm.mod.data.entity.bee;
 import dev.matswuuu.beeswarm.mod.entity.AbstractArmorStandEntity;
 import dev.matswuuu.beeswarm.mod.entity.AbstractEntity;
 import dev.matswuuu.sprukkit.mod.util.EntityUtil;
-import dev.xdark.clientapi.item.Item;
-import dev.xdark.clientapi.item.ItemStack;
 import dev.xdark.clientapi.math.AxisAlignedBB;
 import lombok.*;
 import lombok.experimental.FieldDefaults;

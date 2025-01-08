@@ -1,11 +1,6 @@
 package dev.matswuuu.beeswarm.user.mongo.converter.item.amulet;
 
 import dev.matswuuu.beeswarm.item.amulet.Amulet;
-import dev.matswuuu.beeswarm.service.stat.StatService;
-import dev.matswuuu.beeswarm.utils.ItemUtil;
-import lombok.AccessLevel;
-import lombok.RequiredArgsConstructor;
-import lombok.experimental.FieldDefaults;
 import org.bson.Document;
 import org.springframework.core.convert.converter.Converter;
 import org.springframework.data.convert.ReadingConverter;

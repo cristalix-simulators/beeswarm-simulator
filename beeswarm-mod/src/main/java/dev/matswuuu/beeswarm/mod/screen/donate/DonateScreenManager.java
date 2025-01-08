@@ -47,17 +47,22 @@ public class DonateScreenManager implements Manager, BottomRightBind {
 
         for (val group : groups) {
             donateScreen.addGroup(group);
-            for (val e : group.getElements())
-                elements.put(e.getName(), e);
+            for (val e : group.getElements()) {
+                val name = e.getName();
+                if (elements.containsKey(name)) elements.put(name + e.getPrice(), e);
+                else elements.put(name, e);
+            }
         }
     }
 
     private void open(AdvancedByteBuf data) {
         val balance = data.readInt();
+        val discount = data.readInt();
 
         val map = data.readMap(String.class, boolean.class);
         for (val e : map.entrySet())
             elements.get(e.getKey()).setBought(e.getValue());
+        elements.values().forEach(e -> e.applyDiscount(discount));
 
         donateScreen.open(balance);
     }

@@ -7,7 +7,7 @@ public interface FieldEffect extends StackableEffect {
 
     @Override
     default String getTexture() {
-        throw new UnsupportedOperationException("Not supported.");
+        throw new UnsupportedOperationException();
     }
 
     @Override

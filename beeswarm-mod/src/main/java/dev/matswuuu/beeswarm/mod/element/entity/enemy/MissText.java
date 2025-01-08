@@ -14,7 +14,7 @@ import ru.cristalix.enginex.event.tick.PostRenderEvent;
 import ru.cristalix.enginex.event.tick.PreRenderEvent;
 import ru.cristalix.enginex.event.tick.PreTickEvent;
 import ru.cristalix.enginex.event.tick.PreTransformEvent;
-import ru.cristalix.enginex.renderer.contexts.WorldPostContext;
+import ru.cristalix.enginex.renderer.contexts.WorldContext;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
@@ -44,7 +44,7 @@ public class MissText extends CarvedRectangle {
         addChild(text);
 
         registerEvent(PreTickEvent.class, event -> {
-            if (!Objects.equals(world, Enginex.getWorld())) WorldPostContext.remove(this);
+            if (!Objects.equals(world, Enginex.getWorld())) WorldContext.remove(this);
         });
         registerEvent(PreRenderEvent.class, event -> GL11.glDepthFunc(GL11.GL_ALWAYS));
         registerEvent(PostRenderEvent.class, event -> GL11.glDepthFunc(GL11.GL_LEQUAL));
@@ -62,6 +62,6 @@ public class MissText extends CarvedRectangle {
 
         }).playAfter(0.3, (element, progress) ->
                 animationScale = 1 - progress
-        ).onComplete((element) -> WorldPostContext.remove(this));
+        ).onComplete((element) -> WorldContext.remove(this));
     }
 }

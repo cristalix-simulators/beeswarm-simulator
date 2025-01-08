@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.user.listener;
 import dev.matswuuu.beeswarm.user.data.StatName;
 import dev.matswuuu.beeswarm.utils.UserUtil;
 import dev.matswuuu.beeswarm.world.BeeSwarmWorldService;
+import dev.matswuuu.beeswarm.WorldName;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -24,7 +25,6 @@ import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.player.*;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.util.EnumSet;
@@ -155,7 +155,7 @@ public class PlayerEventListener {
         var cancelled = event.getCause() == EntityDamageEvent.DamageCause.VOID;
         if (cancelled && event.getEntity() instanceof Player player) {
             event.setCancelled(true);
-            beeSwarmWorldService.teleportToSpawn(player, "start");
+            beeSwarmWorldService.teleportToSpawn(player, WorldName.START);
             return true;
         } else {
             return false;
@@ -179,7 +179,7 @@ public class PlayerEventListener {
 
             var maxHealth = player.getAttribute(Attribute.GENERIC_MAX_HEALTH).getValue();
             player.setHealth(maxHealth);
-            beeSwarmWorldService.teleportToSpawn(player, "start");
+            beeSwarmWorldService.teleportToSpawn(player, WorldName.START);
         } else {
             event.setDamage(damage);
         }

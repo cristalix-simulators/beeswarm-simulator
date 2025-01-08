@@ -2,7 +2,6 @@ mob:
   enemy:
     - class: dev.matswuuu.beeswarm.entity.mob.enemy.area.BossMob
       name: stumpsnail
-      localizedName: beeswarm.mob.enemy.stumpsnail.localizedname
       level: 6
       saveHealth: true
       scale: 5
@@ -57,7 +56,6 @@ mob:
           probability: 3
     - class: dev.matswuuu.beeswarm.entity.mob.enemy.area.BossMob
       name: "kingbeetle"
-      localizedName: "beeswarm.mob.enemy.kingbeetle.localizedname"
       level: 7
       maxHealth: 600
       damage: 40
@@ -115,7 +113,6 @@ mob:
           probability: 10
     - class: dev.matswuuu.beeswarm.entity.mob.enemy.area.BossMob
       name: cavebear
-      localizedName: beeswarm.mob.enemy.cavebear.localizedname
       level: 9
       maxHealth: 1800
       damage: 1000

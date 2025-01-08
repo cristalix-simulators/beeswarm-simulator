@@ -14,7 +14,6 @@ import lombok.Setter;
 import lombok.experimental.Accessors;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.event.element.ButtonActionEvent;
 import ru.cristalix.enginex.event.tick.PostTickEvent;

@@ -33,7 +33,7 @@ hive:
         duration: 20
         maxAmount: 10
         buffs:
-          MOVE_SPEED: 0.02
+          MOVE_SPEED: 0.015
       baby-love:
         class: dev.matswuuu.beeswarm.hive.bee.ability.boost.BoostAbility
         name: "baby-love"
@@ -64,7 +64,7 @@ hive:
         class: dev.matswuuu.beeswarm.hive.bee.ability.boost.BoostAbility
         name: "melody"
         sound: "melody"
-        type: ATTACK
+        type: OTHER
         duration: 30
         maxAmount: 1
         buffs:

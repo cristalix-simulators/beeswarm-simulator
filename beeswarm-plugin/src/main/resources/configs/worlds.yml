@@ -4,33 +4,32 @@ game:
       - type: "beeswarm"
         maps:
           - "technical"
-          - "start"
-          - "gate_5"
-          - "gate_10"
-          - "gate_15"
+          - "start-new-year"
+          - "gate_5-winter"
+          - "gate_10-winter"
+          - "gate_15-winter"
           - "gate_20"
           - "gate_25"
-          - "gate_30"
+#          - "gate_30"
     beeswarm:
       worlds:
-        - name: "start"
-          localizedName: "beeswarm.world.start.localizedname"
+        - mapName: "start-new-year"
+          name: "start"
           beesRequired: 0
-        - name: "gate_5"
-          localizedName: "beeswarm.world.gate5.localizedname"
+        - mapName: "gate_5-winter"
+          name: "gate_5"
           beesRequired: 5
-        - name: "gate_10"
-          localizedName: "beeswarm.world.gate10.localizedname"
+        - mapName: "gate_10-winter"
+          name: "gate_10"
           beesRequired: 10
-        - name: "gate_15"
-          localizedName: "beeswarm.world.gate15.localizedname"
+        - mapName: "gate_15-winter"
+          name: "gate_15"
           beesRequired: 15
-        - name: "gate_20"
-          localizedName: "beeswarm.world.gate20.localizedname"
+        - mapName: "gate_20"
+          name: "gate_20"
           beesRequired: 20
-        - name: "gate_25"
-          localizedName: "beeswarm.world.gate25.localizedname"
+        - mapName: "gate_25"
+          name: "gate_25"
           beesRequired: 25
 #        - name: gate_30
-#          localizedName: beeswarm.world.gate30.localizedname
 #          beesRequired: 30

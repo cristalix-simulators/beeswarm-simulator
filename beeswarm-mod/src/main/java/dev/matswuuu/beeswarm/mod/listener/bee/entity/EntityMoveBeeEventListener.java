@@ -46,7 +46,6 @@ public class EntityMoveBeeEventListener implements EventListener<EntityMoveEvent
                 token.setTimeCreated(System.currentTimeMillis());
                 ModTransferManager.get().send(
                         ModTransferChannel.HIVE_BEE_TOKEN_AVAILABLE_FOR_COLLECTION, token.getUuid());
-
                 Enginex.getMinecraft().execute(() -> new EntitySpawnEvent<>(token).call());
             }
         } else if (!beeService.getTargetMobs().isEmpty()) beeService.attackMob(bee);

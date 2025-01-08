@@ -7,8 +7,8 @@ import dev.matswuuu.beeswarm.hive.bee.ability.bearmorph.BearMorphAbility;
 import dev.matswuuu.beeswarm.service.description.DescriptionService;
 import dev.matswuuu.beeswarm.service.stat.StatService;
 import dev.matswuuu.beeswarm.utils.I18nUtil;
-import dev.matswuuu.beeswarm.utils.ItemUtil;
 import dev.matswuuu.beeswarm.utils.StatUtil;
+import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.library.util.I18n;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -36,19 +36,12 @@ public class BearMorphDescriptionService implements DescriptionService {
         var descriptionKey = I18NPattern.BEE_ABILITY_DESCRIPTION_PATTERN.formatted(
                 jsonObject.get("name").getAsString());
         var duration = jsonObject.get("duration").getAsDouble();
+        var maxAmount = jsonObject.get("maxAmount").getAsInt();
+        var buffs = StatUtil.fromJson(jsonObject.getAsJsonObject("buffs"));
+        var joinedBuffs = I18nUtil.join(I18N.BEESWARM_UTIL_HYPHEN,
+                statService.getCharacteristics(buffs, true));
 
-        var bears = new ArrayList<>();
-        for (var json : jsonObject.get("bears").getAsJsonArray()) {
-            var obj = json.getAsJsonObject();
-            var bearName = "beeswarm.npc.%s.name".formatted(obj.get("skin").getAsString());
-            var buffs = StatUtil.fromJson(obj.get("buffs").getAsJsonObject());
-            var joinedBuffs = I18nUtil.join(I18N.BEESWARM_UTIL_HYPHEN,
-                    statService.getCharacteristics(buffs, true));
-
-            bears.add(I18n.of(I18N.BEESWARM_BEE_ABILITY_BEAR_MORPH_BEAR_EFFECTS, bearName, joinedBuffs));
-        }
-
-        return I18n.of(descriptionKey, 1, I18n.of(I18N.BEESWARM_UTIL_KEYS, duration, bears.toArray()));
+        return I18n.of(descriptionKey, maxAmount, Utils.formatNumber(duration), joinedBuffs);
     }
 
 }

@@ -39,7 +39,7 @@ public abstract class BookScreen extends BindGuiScreen<Image> {
                 event -> scale(event.isHover(), leftButton));
         val leftButtonContainer = new Container()
                 .setSize(new V3(50, 50))
-                .setAlign(new V3(0.08, 0.786))
+                .setAlign(new V3(0.07, 0.812))
                 .addChild(leftButton);
 
         rightButton = new Image("book_right")
@@ -53,7 +53,7 @@ public abstract class BookScreen extends BindGuiScreen<Image> {
                 event -> scale(event.isHover(), rightButton));
         val rightButtonContainer = new Container()
                 .setSize(new V3(50, 50))
-                .setAlign(new V3(0.884, 0.786))
+                .setAlign(new V3(0.89, 0.812))
                 .addChild(rightButton);
 
         mainElement = new Image("book")
@@ -83,7 +83,7 @@ public abstract class BookScreen extends BindGuiScreen<Image> {
         val clip = new AnimationClip<>(
                 mainElement,
                 ScreenAnimationUtil.OPEN_CLOSE_ID,
-                0.2,
+                0.13,
                 EasingFunc.EASE_IN_CUBIC,
                 (e, progress) -> e.setOriginAndAlign(new V3(0.5, 0.5 + 0.5 * (1 - progress))).setScale(progress)
         );
@@ -95,7 +95,7 @@ public abstract class BookScreen extends BindGuiScreen<Image> {
         val clip = new AnimationClip<>(
                 mainElement,
                 ScreenAnimationUtil.OPEN_CLOSE_ID,
-                0.2,
+                0.13,
                 EasingFunc.EASE_OUT_CUBIC,
                 (e, progress) -> e.setOriginAndAlign(new V3(0.5, 0.5 + 0.5 * progress)).setScale(1 - progress)
         );

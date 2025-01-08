@@ -7,7 +7,6 @@ import dev.matswuuu.beeswarm.hive.bee.ability.boost.BoostAbility;
 import dev.matswuuu.beeswarm.service.description.DescriptionService;
 import dev.matswuuu.beeswarm.service.stat.StatService;
 import dev.matswuuu.beeswarm.utils.I18nUtil;
-import dev.matswuuu.beeswarm.utils.ItemUtil;
 import dev.matswuuu.beeswarm.utils.StatUtil;
 import dev.matswuuu.sprukkit.library.util.I18n;
 import lombok.AccessLevel;

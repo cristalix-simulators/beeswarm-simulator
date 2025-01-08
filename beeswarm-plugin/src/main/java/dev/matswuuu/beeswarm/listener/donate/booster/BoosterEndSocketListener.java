@@ -2,7 +2,6 @@ package dev.matswuuu.beeswarm.listener.donate.booster;
 
 import dev.matswuuu.beeswarm.service.donate.booster.BoosterServiceHandler;
 import dev.matswuuu.beeswarm.socket.packet.donate.booster.BoosterEndPacket;
-import dev.matswuuu.beeswarm.socket.packet.donate.booster.BoosterStartPacket;
 import dev.matswuuu.sprukkit.commons.socket.SocketHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;

@@ -7,35 +7,22 @@ import lombok.experimental.FieldDefaults;
 import lombok.experimental.SuperBuilder;
 import org.springframework.data.annotation.PersistenceCreator;
 
-@SuperBuilder
-@Getter
-@FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
-public class MorphingBearEffectContainer extends StackableEffectContainer {
+import java.util.Map;
 
-    BearMorphAbility.MorphingBear bear;
+@SuperBuilder
+public class MorphingBearEffectContainer extends StackableEffectContainer {
 
     @PersistenceCreator
     public MorphingBearEffectContainer(String effectId,
                                        String texture,
                                        String localizedName,
+                                       Map<String, Float> buffs,
                                        double duration,
+                                       boolean isRestoringDuration,
                                        long start,
                                        long end,
-                                       int maxAmount,
-                                       BearMorphAbility.MorphingBear bear) {
-        super(effectId, texture, localizedName, bear.buffs(), duration, false, start, end, maxAmount);
-        this.bear = bear;
-    }
-
-    public static abstract class MorphingBearEffectContainerBuilder<C extends MorphingBearEffectContainer, B extends MorphingBearEffectContainerBuilder<C, B>>
-            extends StackableEffectContainerBuilder<C, B> {
-
-        public B bear(BearMorphAbility.MorphingBear bear) {
-            this.bear = bear;
-            super.buffs(bear.buffs());
-            return self();
-        }
-
+                                       int maxAmount) {
+        super(effectId, texture, localizedName, buffs, duration, isRestoringDuration, start, end, maxAmount);
     }
 
 }

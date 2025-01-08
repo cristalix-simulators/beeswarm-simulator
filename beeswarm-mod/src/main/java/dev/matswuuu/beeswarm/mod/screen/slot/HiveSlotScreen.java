@@ -5,11 +5,11 @@ import dev.matswuuu.beeswarm.mod.element.modal.AmountModal;
 import dev.matswuuu.beeswarm.mod.element.modal.ConfirmationModal;
 import dev.matswuuu.beeswarm.mod.data.item.InventoryItem;
 import dev.matswuuu.beeswarm.mod.element.screen.AnimatedGuiScreen;
+import dev.matswuuu.beeswarm.mod.element.text.NumericText;
 import dev.matswuuu.beeswarm.mod.utils.ElementUtil;
 import dev.matswuuu.beeswarm.mod.utils.NumberFormatter;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.xdark.clientapi.item.ItemStack;
-import gg.cristalix.particle.system.ParticleSpawnTask;
 import gg.cristalix.particle.system.ParticleSystem;
 import gg.cristalix.particle.system.parser.ParticleParser;
 import gg.cristalix.particle.system.values.RandomPatternColorValue;
@@ -136,7 +136,7 @@ public class HiveSlotScreen extends AnimatedGuiScreen<Container> {
         val levelText = new Text(I18n.of("beeswarm.bee.level", level))
                 .setPos(new V3(0, 36))
                 .setOriginAndAlign(Relative.TOP_LEFT);
-        val bondText = new Text(NumberFormatter.formatNumber(bond) + "/" + NumberFormatter.formatNumber(nextBond))
+        val bondText = new NumericText(String.format("num(%s)/%s", bond, NumberFormatter.formatNumber(nextBond)))
                 .setPos(new V3(0, 36))
                 .setOriginAndAlign(Relative.TOP_RIGHT);
         val progressBar = new ProgressBar((double) bond / nextBond)
