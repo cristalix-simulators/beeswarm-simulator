@@ -26,13 +26,12 @@ public class Field {
     int value;
     ProbabilityMap<String> itemDrop;
     ProbabilityMap<FlowerColor> colors;
+    List<FlowerBlock> area = new ArrayList<>();
 
     @NonFinal
     String world;
     @NonFinal
     CylinderBB boundingBox;
-    @NonFinal
-    List<FlowerBlock> area;
 
     @NonFinal
     Sprout sprout;

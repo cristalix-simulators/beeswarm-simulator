@@ -1,7 +1,0 @@
-sprukkit:
-  whitelist:
-    applyHigherGroups: true # works only for whitelist
-    whitelistedGroups:
-      - "TESTER"
-    blacklistedGroups:
-      - "YOUTUBE"

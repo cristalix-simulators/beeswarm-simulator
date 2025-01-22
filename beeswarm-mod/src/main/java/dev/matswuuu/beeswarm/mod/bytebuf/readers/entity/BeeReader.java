@@ -16,7 +16,6 @@ public class BeeReader implements ByteBufReader<Bee> {
     public Bee read(ByteBufReadContext context, AdvancedByteBuf source) {
         return Bee.builder()
                 .index(source.readInt())
-                .speed(0.032)
                 .width(2)
                 .height(2)
                 .texture(source.readItem())

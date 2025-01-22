@@ -6,7 +6,6 @@ import lombok.experimental.UtilityClass;
 public class I18NPattern {
 
     public final String ITEM_LOCALIZED_NAME_PATTERN = "beeswarm.item.%s.localized-name";
-    public final String ITEM_INVENTORY_LOCALIZED_NAME_PATTERN = "beeswarm.item.%s.inventory-localized-name";
     public final String ITEM_DESCRIPTION_PATTERN = "beeswarm.item.%s.description";
     public final String ITEM_TYPE_DESCRIPTION_PATTERN = "beeswarm.item.type.%s";
 
@@ -36,6 +35,8 @@ public class I18NPattern {
     public final String BADGE_RANK_TEMPLATE_PATTERN = "beeswarm.badge.%s";
 
     public final String CERTAIN_EGG_NAME_PATTERN = "certain-egg-%s";
+
+    public final String NPC_NAME_PATTERN = "beeswarm.npc.%s.name";
 
     public final String STRUCTURE_NPC_NAME_PATTERN = "beeswarm.structure.%s.npc-name";
     public final String STRUCTURE_LOCALIZED_NAME_PATTERN = "beeswarm.structure.%s.localized-name";

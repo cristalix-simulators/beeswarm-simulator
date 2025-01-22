@@ -9,6 +9,12 @@ sprukkitManagement {
     type = ManagementExtension.Type.PLUGIN
 }
 
+
+java {
+    targetCompatibility = JavaVersion.VERSION_21
+    sourceCompatibility = JavaVersion.VERSION_21
+}
+
 project.ext {
     set("dev-outPath", "${get("dev-path")}/server/plugins")
     set("test-outPath", "${get("test-path")}/server/plugins")
@@ -33,7 +39,7 @@ tasks {
     }
 
     compileJava {
-        options.encoding = "UTF-8"
+//        options.encoding = "UTF-8"
         options.compilerArgs.add("--enable-preview")
         options.compilerArgs.add("-Xlint:-options")
     }

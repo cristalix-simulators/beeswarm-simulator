@@ -5,32 +5,32 @@ import dev.matswuuu.beeswarm.event.user.stats.effect.UserEffectStartEvent;
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
+import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
 import dev.matswuuu.sprukkit.library.util.PlayerUtil;
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Component;
 
 @Component
-@SuppressWarnings("deprecation")
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor
 public class PlayerCollectBearMorphTokenListener {
+
+    GamePlayerService gamePlayerService;
 
     @GenericEventHandler
     public void onPlayerCollectToken(UserCollectTokenEvent<BearMorphAbility> event) {
         var user = event.getGamePlayer();
         var token = event.getToken();
         new UserEffectStartEvent<>(user, token).callEvent();
-
-        var player = user.getPlayer();
-        var profile = PlayerUtil.setSkin(player,
-                Utils.getPngStorageUrl("entity/bear/" + token.getSkin()));
-        PlayerUtil.getEntity(player).setProfile(profile.getGameProfile());
-        player.updateProfile();
+        PlayerUtil.setSkin(user.getPlayer(), Utils.getPngStorageUrl("entity/bear/" + token.getSkin()));
     }
 
     @GenericEventHandler
     public void onUserEffectEnd(UserEffectEndEvent<MorphingBearEffectContainer> event) {
         var player = event.getPlayer();
-        var profile = PlayerUtil.setOriginalSkin(player);
-        PlayerUtil.getEntity(player).setProfile(profile.getGameProfile());
-        player.updateProfile();
+        gamePlayerService.setOriginalSkin(player);
     }
 
 }

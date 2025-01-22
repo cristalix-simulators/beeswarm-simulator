@@ -12,6 +12,8 @@ beeswarm:
       name: "Коричневый медведь"
     polarbear:
       name: "Полярный медведь"
+    new-year-bear:
+      name: "Новогодний медведь"
     seller:
       name: "Продавец"
     guide:

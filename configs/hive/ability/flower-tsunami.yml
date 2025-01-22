@@ -2,8 +2,10 @@ hive:
   bee:
     abilities:
       flower-tsunami:
-        class: dev.matswuuu.beeswarm.hive.bee.ability.beamstorm.BeamStorm
+        class: "dev.matswuuu.beeswarm.hive.bee.ability.flowertsunami.FlowerTsunamiAbility"
         name: "flower-tsunami"
         type: "POLLEN"
-        baseAmount: 3
-        perLevel: 0.7
+        baseRadius: 3
+        radiusPerLevel: 0.5
+        baseDuration: 5
+        durationPerLevel: 0.3

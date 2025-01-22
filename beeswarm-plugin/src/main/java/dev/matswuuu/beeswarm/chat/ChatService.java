@@ -29,6 +29,8 @@ import ru.cristalix.core.permissions.IPermissionService;
 import ru.cristalix.core.realm.IRealmService;
 import ru.cristalix.core.tab.ITabService;
 import ru.cristalix.core.tab.TabService;
+import ru.cristalix.core.tide.ITideService;
+import ru.cristalix.core.tide.TideChatFilter;
 
 import java.util.HashSet;
 import java.util.stream.Collectors;
@@ -57,6 +59,7 @@ public final class ChatService extends ru.cristalix.core.chat.ChatService implem
     @Override
     public void enable() throws Exception {
         super.enable();
+
         var eventExecutor = IServerPlatform.get().getPlatformEventExecutor();
 
         eventExecutor.registerListener(AsyncPlayerChatEvent.class, this, event -> {

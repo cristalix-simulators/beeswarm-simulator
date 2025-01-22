@@ -24,8 +24,10 @@ public class AmuletConfirmationScreenManager implements Manager {
         Enginex.getMinecraft().displayScreen(null);
         Enginex.setCurrentScreen(null);
 
-        if (!(Enginex.getCurrentScreen() instanceof AmuletConfirmationScreen))
-            screen.open();
+        Enginex.getTimerManager().after(1, self -> {
+            if (!(Enginex.getCurrentScreen() instanceof AmuletConfirmationScreen))
+                screen.open();
+        });
     }
 
 }

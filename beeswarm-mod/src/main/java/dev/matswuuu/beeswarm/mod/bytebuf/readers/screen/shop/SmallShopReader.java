@@ -19,7 +19,6 @@ public class SmallShopReader implements ByteBufReader<SmallShop> {
         val shopName = source.readString();
         val item = SmallShopItemElement.builder()
                 .name(source.readString())
-                .localizedName(source.readString())
                 .honeyPrice(source.readLong())
                 .itemPrice(source.readMap(String.class, Long.class))
                 .limitReached(source.readBoolean())

@@ -25,7 +25,6 @@ public class PlayerEquipPassiveAbilityListener {
         ModTransferManager.get().send(ModTransferChannel.PASSIVE_ABILITY_ADD, event.getGamePlayer(),
                 ability.getName(),
                 ability.getTexture().getType().getId(),
-                ItemUtil.getInventoryLocalizedName(ability.getName()),
                 statService.getCharacteristics(ability.getBuffs(), true)
         );
     }

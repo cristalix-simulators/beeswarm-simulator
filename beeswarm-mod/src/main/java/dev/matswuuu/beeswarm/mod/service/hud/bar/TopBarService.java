@@ -25,8 +25,8 @@ public class TopBarService implements Manager {
     double honey;
     double capacity;
 
-    double lastHoney;
-    double lastPollen;
+    double lastHoney = -1;
+    double lastPollen = -1;
 
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
@@ -47,7 +47,7 @@ public class TopBarService implements Manager {
     }
 
     private void updateHoney() {
-        val text = honey > lastHoney ?
+        val text = honey > lastHoney && lastHoney != -1 ?
                 I18n.of(I18N.BEESWARM_OVERLAY_TOP_BAR_HONEY_PER_SECOND, honey, honey - lastHoney) :
                 I18n.of(I18N.BEESWARM_OVERLAY_TOP_BAR_HONEY, honey);
         topBar.getHoneyText().setValue(text);
@@ -55,7 +55,7 @@ public class TopBarService implements Manager {
     }
 
     private void updatePollen() {
-        val text = pollen > lastPollen ?
+        val text = pollen > lastPollen && lastPollen != -1 ?
                 I18n.of(I18N.BEESWARM_OVERLAY_TOP_BAR_POLLEN_PER_SECOND, pollen, capacity, pollen - lastPollen) :
                 I18n.of(I18N.BEESWARM_OVERLAY_TOP_BAR_POLLEN, pollen, capacity);
         topBar.getPollenBar()

@@ -5,10 +5,10 @@ pluginManagement {
         gradlePluginPortal()
 
         maven {
-            url = uri("https://repo.c7x.dev/repository/maven-releases/")
+            url = uri("https://repo.c7x.dev/repository/maven-public/")
             credentials {
-                username = System.getenv("CRI_REPO_USER")
-                password = System.getenv("CRI_REPO_PASSWORD")
+                username = providers.gradleProperty("C7X_USERNAME").get()
+                password = providers.gradleProperty("C7X_PASSWORD").get()
             }
         }
     }

@@ -8,8 +8,9 @@ import dev.matswuuu.beeswarm.mod.service.world.WorldService;
 import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
+import gg.cristalix.particle.system.ParticleData;
 import gg.cristalix.particle.system.ParticleSystem;
-import gg.cristalix.particle.system.parser.ParticleParser;
+import gg.cristalix.particle.system.annotations.JsonParticleData;
 import gg.cristalix.particle.system.zone.PointParticleZone;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -29,6 +30,8 @@ public class SprinklerService implements Manager {
     Collection<Sprinkler> sprinklers = new HashSet<>();
     @AutowiredBean
     WorldService worldService;
+    @JsonParticleData("/particles/sprinkler.json")
+    ParticleData particleData;
 
     @NonFinal
     int particles;
@@ -46,8 +49,6 @@ public class SprinklerService implements Manager {
     public void initialize() {
         val particleSystem = new ParticleSystem();
         WorldContext.add(particleSystem);
-
-        val particleData = ParticleParser.parseFromResources("/particle/sprinkler.json");
 
         Enginex.getTimerManager().every(1, self -> {
             val current = System.currentTimeMillis();

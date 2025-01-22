@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.field.flower;
 
+import dev.matswuuu.beeswarm.Ticking;
 import dev.matswuuu.beeswarm.field.Field;
 import gg.cristalix.core.addon.DMaterial;
 import lombok.AccessLevel;
@@ -19,46 +20,27 @@ import java.util.Set;
 @SuperBuilder
 @Setter
 @Getter
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
 @SuppressWarnings("deprecation")
-public class FlowerBlock {
+public class FlowerBlock implements Ticking {
 
-    private static final Material FLOWER = Material.RED_ROSE;
-    private static final Material INFINITIVE_FLOWER = DMaterial.TORCHFLOWER;
-    private static final Material NO_FLOWER = Material.AIR;
-    private static final Material GOO = Material.WOOL;
+    public static final Material FLOWER = Material.RED_ROSE;
+    public static final Material INFINITIVE_FLOWER = DMaterial.TORCHFLOWER;
+    public static final Material NO_FLOWER = Material.AIR;
+    public static final Material GOO = Material.WOOL;
     public static final Set<Material> FLOWERS = Set.of(FLOWER, INFINITIVE_FLOWER);
 
     String field;
     Location location;
     BlockState underBlockState;
     int value;
-
     Field.FlowerColor color;
 
     @NonFinal
     long gooRemoveTime;
 
-    public FlowerBlock(Location location, Field.FlowerColor color,
-                       int value, Field.FieldColor fieldColor) {
-        this.location = location;
-        this.color = color;
-        this.value = value;
-        this.underBlockState = location.clone().subtract(0, 1, 0).getBlock().getState();
-        if (fieldColor == Field.FieldColor.INFINITIVE) getBlock().setType(INFINITIVE_FLOWER);
-    }
-
     public Block getBlock() {
         return location.getBlock();
-    }
-
-    public static abstract class FlowerBlockBuilder<C extends FlowerBlock, B extends FlowerBlockBuilder<C, B>> {
-
-        public B setLocation(Location location) {
-            this.location = location;
-            return self();
-        }
-
     }
 
     public void increase() {
@@ -121,6 +103,54 @@ public class FlowerBlock {
             state.setRawData(underBlockState.getRawData());
             state.update();
         }
+    }
+
+    @Override
+    public void tick() {
+        removeGoo();
+    }
+
+    public static abstract class FlowerBlockBuilder
+            <C extends FlowerBlock, B extends FlowerBlockBuilder<C, B>> {
+
+        protected void updateBlock() {
+            if (color == null || location == null) return;
+
+            var blockState = location.getBlock().getState();
+            blockState.setType(FLOWER);
+            blockState.setRawData(color.getIds().get(value).byteValue());
+            blockState.update();
+        }
+
+        public B fromInstance(FlowerBlock flowerBlock) {
+            field(flowerBlock.getField());
+            location(flowerBlock.getLocation());
+            color(flowerBlock.getColor());
+            value(flowerBlock.getValue());
+            gooRemoveTime(flowerBlock.getGooRemoveTime());
+            underBlockState(flowerBlock.getUnderBlockState());
+            return self();
+        }
+
+        public B location(Location location) {
+            this.location = location;
+            this.underBlockState = location.clone().subtract(0, 1, 0).getBlock().getState();
+            updateBlock();
+            return self();
+        }
+
+        public B color(Field.FlowerColor color) {
+            this.color = color;
+            updateBlock();
+            return self();
+        }
+
+        public B value(int value) {
+            this.value = value;
+            updateBlock();
+            return self();
+        }
+
     }
 
 }

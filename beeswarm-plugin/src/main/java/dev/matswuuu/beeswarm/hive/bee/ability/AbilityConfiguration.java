@@ -15,8 +15,7 @@ public class AbilityConfiguration {
     @Bean
     @SneakyThrows
     public Map<String, Map.Entry<Class<?>, JsonObject>> jsonAbilities(PropertiesReader propertiesReader) {
-        var jsons = propertiesReader.getJsonElement("hive", "bee", "abilities")
-                .getAsJsonObject();
+        JsonObject jsons = propertiesReader.getJsonElement("hive", "bee", "abilities");
 
         var map = new HashMap<String, Map.Entry<Class<?>, JsonObject>>();
         for (var e : jsons.entrySet()) {

@@ -66,13 +66,12 @@ public class HiveSlotSmallShopManager {
 
         var user = event.getGamePlayer();
         var shop = event.getShop();
-        var itemData = (SmallShopItemData) shop.getItemData();
+        var itemData = shop.getItemData();
         var itemName = itemData.getItemName();
 
         ModTransferManager.get().send(ModTransferChannel.SMALL_SHOP_LOAD, user,
                 shop.getName(),
                 itemName,
-                ItemUtil.getInventoryLocalizedName(itemName),
                 getPrice(user, shop),
                 Map.of(),
                 user.getLimitedItemsPurchased()

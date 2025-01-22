@@ -7,8 +7,7 @@ import lombok.Data;
 import lombok.experimental.Accessors;
 import lombok.experimental.FieldDefaults;
 
-import java.util.HashSet;
-import java.util.Set;
+import java.util.*;
 
 @Accessors(chain = true)
 @FieldDefaults(level = AccessLevel.PRIVATE)
@@ -18,20 +17,39 @@ public class PlayerAntChallengeData {
     final long startTime = System.currentTimeMillis();
     final long endTime;
 
-    int round = 1;
+    // Each round with its start time
+    List<Long> rounds = new ArrayList<>();
+    Collection<EnemyMob> ants = new HashSet<>();
     int score;
     long collected;
     long required;
-    Set<EnemyMob> ants = new HashSet<>();
     Lawnmower lawnmower;
 
     public PlayerAntChallengeData(long duration, long required) {
          this.endTime = startTime + duration;
-         this.required = required;
+         startRound(required);
     }
 
     public boolean isEnded() {
         return System.currentTimeMillis() >= endTime;
+    }
+
+    public boolean startRound(long required) {
+        var currentRound = getRound();
+        var index = currentRound - 2;
+        if (index >= 0) {
+            var time = rounds.get(index);
+            if (time > System.currentTimeMillis() - 3_000) return false;
+        }
+
+        this.collected = 0;
+        this.required = required;
+        rounds.add(System.currentTimeMillis());
+        return true;
+    }
+
+    public int getRound() {
+        return rounds.size();
     }
 
 }

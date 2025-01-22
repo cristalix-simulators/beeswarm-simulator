@@ -101,7 +101,7 @@ public class InventoryScreen extends BindGuiScreen<CarvedRectangle> {
                 confirmationModal, item, useItemLabel, repeatItemLabel
         );
 
-        val tooltip = item.getTooltip();
+        val tooltip = new ItemTooltip(item.getName(), item.getCharacteristics(), item.getDescription());
         element.registerEvent(PreRenderEvent.class, event -> {
             if (element.isHover() && !Animation.hasAnimation(mainElement, "open-close"))
                 tooltip.render();

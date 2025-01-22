@@ -20,8 +20,7 @@ public class PassiveAbility extends CarvedRectangle {
     String name;
     int itemId;
 
-    public PassiveAbility(String name, int itemId, String localizedName,
-                          List<String> characteristics) {
+    public PassiveAbility(String name, int itemId, List<String> characteristics) {
         super(2);
         this.name = name;
         this.itemId = itemId;
@@ -37,7 +36,7 @@ public class PassiveAbility extends CarvedRectangle {
         setOutlineColor(Palette.GREY.alpha(0.28));
         addChild(image);
 
-        val tooltip = new ItemTooltip(localizedName, characteristics, "")
+        val tooltip = new ItemTooltip(name, characteristics, "")
                 .setRenderState(AbstractTooltip.RenderState.ALWAYS);
         registerEvent(PreRenderEvent.class, event -> {
             if (isHover()) tooltip.render();

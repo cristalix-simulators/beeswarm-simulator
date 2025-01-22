@@ -39,6 +39,9 @@ sprukkit:
         description: "Отладка пакетов."
         enabled: "Отладка включена."
         disabled: "Отладка выключена."
+      resource-pack:
+        description: "Установить ресурс пак"
+        failed: "§c Не удалось установить ресурс пак!"
       whitelist:
         players:
           description: "Список игроков в вайтлисте и блэклисте."

@@ -1,15 +1,15 @@
 package dev.matswuuu.beeswarm.field;
 
 import dev.matswuuu.beeswarm.field.flower.FlowerBlock;
+import dev.matswuuu.beeswarm.field.flower.InfinitiveFlowerBlock;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.message.MessageUtil;
 import dev.matswuuu.beeswarm.utils.RandomUtil;
 import dev.matswuuu.beeswarm.utils.probability.ProbabilityMap;
 import dev.matswuuu.sprukkit.library.game.player.GamePlayer;
 import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
+import dev.matswuuu.sprukkit.library.util.BlockUtils;
 import dev.matswuuu.sprukkit.library.util.boundingbox.CylinderBB;
-import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
-import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -26,14 +26,9 @@ import java.util.*;
 @RequiredArgsConstructor
 public class FieldService {
 
-    Long2ObjectMap<FlowerBlock> flowerBlockMap = new Long2ObjectOpenHashMap<>();
+    Map<String, FlowerBlock> flowerBlockMap = new HashMap<>();
     GameWorldService gameWorldService;
     Map<String, Field> fields;
-
-    private long getKey(Location location) {
-        var hash = location.getWorld().getUID().hashCode();
-        return hash + location.toBlockKey();
-    }
 
     @PostConstruct
     public void init() {
@@ -45,49 +40,68 @@ public class FieldService {
             var colorMap = new ProbabilityMap<>(map);
 
             CylinderBB bb = gameWorldService.getUniqueBoundingBox(field.getName());
-            var area = new ArrayList<FlowerBlock>();
 
             for (var location : bb.getLocations()) {
-                var flowerBlock = new FlowerBlock(
-                        location,
-                        field.getColors().get(),
-                        colorMap.get(),
-                        field.getFieldColor()
-                );
+                var builder = field.getFieldColor() == Field.FieldColor.INFINITIVE ?
+                        InfinitiveFlowerBlock.builder() :
+                        FlowerBlock.builder();
 
-                flowerBlockMap.put(getKey(location), flowerBlock);
-                area.add(flowerBlock);
+                var flowerBlock = builder.field(field.getName())
+                        .location(location)
+                        .color(field.getColors().get())
+                        .value(colorMap.get())
+                        .build();
+
+                addFlowerBlock(flowerBlock);
             }
 
             bb.addHeight(5);
             field.setWorld(gameWorldService.getGameWorld(bb.getWorld()).getName());
             field.setBoundingBox(bb);
-            field.setArea(area);
         }
+    }
+
+    public void addFlowerBlock(FlowerBlock flowerBlock) {
+        var location = flowerBlock.getLocation();
+        var key = gameWorldService.getUniqueKey(location);
+        flowerBlockMap.put(key, flowerBlock);
+
+        var fieldArea = getField(flowerBlock).getArea();
+        fieldArea.add(flowerBlock);
+    }
+
+    public void removeFlowerBlock(FlowerBlock flowerBlock) {
+        var location = flowerBlock.getLocation();
+        var key = gameWorldService.getUniqueKey(location);
+        flowerBlockMap.remove(key, flowerBlock);
+
+        var fieldArea = getField(flowerBlock).getArea();
+        fieldArea.remove(flowerBlock);
     }
 
     public Field getField(String fieldName) {
         return fields.get(fieldName);
     }
 
-    public FlowerBlock getFlowerBlock(Location location) {
-        return flowerBlockMap.get(getKey(location));
+    public FlowerBlock getFlowerBlock(Block block) {
+        var key = gameWorldService.getUniqueKey(block);
+        return flowerBlockMap.get(key);
     }
 
-    public FlowerBlock getFlowerBlock(Block block) {
-        return getFlowerBlock(block.getLocation());
+    public FlowerBlock getFlowerBlock(Location location) {
+        return getFlowerBlock(location.getBlock());
     }
 
     public Field getField(FlowerBlock flowerBlock) {
         return flowerBlock == null ? null : getField(flowerBlock.getField());
     }
 
-    public Field getField(Location location) {
-        return getField(getFlowerBlock(location));
+    public Field getField(Block block) {
+        return getField(getFlowerBlock(block));
     }
 
-    public Field getField(Block block) {
-        return getField(block.getLocation());
+    public Field getField(Location location) {
+        return getField(location.getBlock());
     }
 
     public Field getField(Player player) {
@@ -119,6 +133,15 @@ public class FieldService {
         if (field == null)
             MessageUtil.sendMessage(user, "beeswarm.field.notification");
         return field;
+    }
+
+    public Collection<FlowerBlock> getArea(Location location, double radius) {
+        var pos1 = location.clone().add(-radius, 0, -radius);
+        var pos2 = location.clone().add(radius, 0, radius);
+        return BlockUtils.getVolume(pos1, pos2).stream()
+                .map(this::getFlowerBlock)
+                .filter(Objects::nonNull)
+                .toList();
     }
 
 }

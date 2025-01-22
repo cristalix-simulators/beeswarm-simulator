@@ -40,6 +40,8 @@ public class SmallShopItemElement extends AbstractItemElement {
         this.amounts = builder.amounts;
 
         val nameText = new Text(localizedName)
+                .setUpperCase(true)
+                .setBold(true)
                 .setScale(1.16)
                 .setOriginAndAlign(Relative.CENTER);
         val nameMask = new Mask()

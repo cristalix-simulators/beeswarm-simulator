@@ -17,11 +17,13 @@ import dev.matswuuu.beeswarm.world.BeeSwarmWorldService;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerQuitEvent;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.library.util.PlayerUtil;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
 import lombok.experimental.FieldDefaults;
+import net.minecraft.server.v1_12_R1.Navigation;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Component;
@@ -41,15 +43,18 @@ public class AntChallengeManager {
     AntChallengeConfiguration configuration;
     ObjectMapper objectMapper;
     AmuletManager amuletManager;
-//    @Lazy
-//    SchedulerService schedulerService;
 
     @GenericEventHandler
     public void onUserCollectPollen(UserCollectPollenEvent event) {
-        event.setCancelled(event.getField().equals(configuration.getAntField()));
-
         var user = event.getGamePlayer();
-        var data = active.get(user.getId());
+        var playerId = user.getId();
+
+        if (event.getField().equals(configuration.getAntField()) && !active.containsKey(playerId)) {
+            event.setCancelled(true);
+            return;
+        }
+
+        var data = active.get(playerId);
         if (data == null) return;
 
         var pollen = event.getPollen();
@@ -57,10 +62,8 @@ public class AntChallengeManager {
         var required = data.getRequired();
 
         if (collected + pollen >= required) {
-            data.setRound(data.getRound() + 1)
-                    .setRequired(required + configuration.getRequirementPerRound())
-                    .setCollected(0);
-            startNewRound(user);
+            var isNewRound = data.startRound(required + configuration.getRequirementPerRound());
+            if (isNewRound) startNewRound(user);
         } else {
             data.setCollected((long) (collected + pollen));
         }
@@ -127,7 +130,7 @@ public class AntChallengeManager {
     }
 
     @SneakyThrows
-    private Set<Ant> spawnAnts(User user, List<FlowerBlock> area, int round) {
+    private Collection<Ant> spawnAnts(User user, List<FlowerBlock> area, int round) {
         var targetMobs = user.getTargetMobs();
         var player = user.getPlayer();
         var createdAnts = new HashSet<Ant>();

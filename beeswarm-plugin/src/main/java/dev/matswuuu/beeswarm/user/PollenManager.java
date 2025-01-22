@@ -8,6 +8,7 @@ import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.field.flower.FlowerBlock;
+import dev.matswuuu.beeswarm.field.flower.InfinitiveFlowerBlock;
 import dev.matswuuu.beeswarm.leaderboard.data.LeaderboardKey;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 import dev.matswuuu.beeswarm.user.data.StatName;
@@ -107,7 +108,7 @@ public class PollenManager {
         var userPollen = user.getPollen();
         var userCapacity = statMap.getValue(StatName.CAPACITY) * statMap.getValue(StatName.CAPACITY_MULTIPLIER);
 
-        if (flowerBlock.getFieldColor() != Field.FieldColor.INFINITIVE && userPollen + pollen > userCapacity) {
+        if (!(flowerBlock instanceof InfinitiveFlowerBlock) && userPollen + pollen > userCapacity) {
             user.setPollen(Math.max(userPollen, userCapacity));
             MessageUtil.sendMessage(user, "beeswarm.field.backpackisfull");
             return new double[]{0, 0};
@@ -149,7 +150,7 @@ public class PollenManager {
 
         honey *= statMap.getValue(StatName.HONEY_PER_POLLEN);
 
-        if (pollen > 0) {
+        if (pollen > 0 && !(flowerBlock instanceof InfinitiveFlowerBlock)) {
             userRepository.changePollenAmount(user, pollen);
         }
 

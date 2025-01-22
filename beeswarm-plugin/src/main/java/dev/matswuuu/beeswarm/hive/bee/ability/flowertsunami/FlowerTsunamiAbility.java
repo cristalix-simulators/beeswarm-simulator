@@ -13,7 +13,17 @@ import lombok.extern.jackson.Jacksonized;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class FlowerTsunamiAbility extends AbstractAbility {
 
-    int baseAmount;
-    int perLevel;
+    double baseRadius;
+    double radiusPerLevel;
+    double baseDuration;
+    double durationPerLevel;
+
+    public double getRadius(int beeLevel) {
+        return (baseRadius + radiusPerLevel * beeLevel) / 2;
+    }
+
+    public long getDuration(int beeLevel) {
+        return (long) ((baseDuration + durationPerLevel * beeLevel) * 1_000);
+    }
 
 }

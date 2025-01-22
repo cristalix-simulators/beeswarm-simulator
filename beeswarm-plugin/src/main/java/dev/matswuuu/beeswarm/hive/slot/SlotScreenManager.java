@@ -17,7 +17,6 @@ import java.util.TreeMap;
 @RequiredArgsConstructor
 public class SlotScreenManager {
 
-    GuideService guideService;
     TreeMap<Long, Integer> bondPerLevel;
 
     public void openSlot(User user, int index) {

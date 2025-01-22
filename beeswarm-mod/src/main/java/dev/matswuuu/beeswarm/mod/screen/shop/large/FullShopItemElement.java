@@ -50,6 +50,8 @@ public class FullShopItemElement extends AbstractItemElement {
         );
 
         val nameText = new Text(localizedName)
+                .setUpperCase(true)
+                .setBold(true)
                 .setScale(1.16)
                 .setOriginAndAlign(Relative.CENTER);
         val nameCarved = new CarvedRectangle()

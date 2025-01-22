@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.item.base.egg.certain;
 
+import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.item.AbstractItem;
 import dev.matswuuu.beeswarm.item.InventoryItem;
 import dev.matswuuu.beeswarm.utils.ItemUtil;
@@ -22,7 +23,6 @@ public class CertainEgg extends AbstractItem implements InventoryItem {
 
         public B localizedName(String localizedName) {
             super.localizedName(ItemUtil.getLocalizedName(localizedName));
-            super.inventoryLocalizedName(ItemUtil.getInventoryLocalizedName(localizedName));
             return self();
         }
 

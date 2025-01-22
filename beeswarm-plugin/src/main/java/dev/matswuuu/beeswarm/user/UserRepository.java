@@ -44,7 +44,6 @@ public class UserRepository {
                 ModTransferManager.get().send(ModTransferChannel.ITEM_ADD, user,
                         itemName,
                         item.getLocalizedName(),
-                        item.getInventoryLocalizedName(),
                         item.getDescription(),
                         descriptionServiceDispatcher.getListDescription(itemName),
                         item.getClass().getSimpleName(),

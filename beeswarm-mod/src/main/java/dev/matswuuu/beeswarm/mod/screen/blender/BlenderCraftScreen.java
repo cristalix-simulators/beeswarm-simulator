@@ -39,7 +39,9 @@ public class BlenderCraftScreen extends AnimatedGuiScreen<CarvedRectangle> {
         getElementById("item-image", Image.class)
                 .setTexture(itemName);
         getElementById("item-name-text", Text.class)
-                .setValue(String.format(I18NPattern.ITEM_INVENTORY_LOCALIZED_NAME_PATTERN, itemName));
+                .setUpperCase(true)
+                .setBold(true)
+                .setValue(String.format(I18NPattern.ITEM_LOCALIZED_NAME_PATTERN, itemName));
         getElementById("description-text", Text.class)
                 .setValue(String.format(I18NPattern.ITEM_DESCRIPTION_PATTERN, itemName));
 

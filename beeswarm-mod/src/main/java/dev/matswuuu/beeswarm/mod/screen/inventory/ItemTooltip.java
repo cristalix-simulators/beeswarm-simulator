@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.mod.screen.inventory;
 
+import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.mod.element.AbstractTooltip;
 import lombok.val;
 import lombok.var;
@@ -13,9 +14,12 @@ import java.util.List;
 
 public class ItemTooltip extends AbstractTooltip {
 
-    public ItemTooltip(String localizedName, List<String> characteristics,
+    public ItemTooltip(String name, List<String> characteristics,
                        String description) {
+        val localizedName = String.format(I18NPattern.ITEM_LOCALIZED_NAME_PATTERN, name);
         val nameText = new Text(localizedName)
+                .setUpperCase(true)
+                .setBold(true)
                 .setScale(1.24)
                 .setPos(new V3(14, 14))
                 .setOriginAndAlign(Relative.TOP_LEFT);

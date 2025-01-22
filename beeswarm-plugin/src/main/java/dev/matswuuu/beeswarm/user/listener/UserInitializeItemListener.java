@@ -34,7 +34,6 @@ public class UserInitializeItemListener {
                 args = ArrayUtils.addAll(args,
                         itemName,
                         item.getLocalizedName(),
-                        item.getInventoryLocalizedName(),
                         item.getDescription(),
                         descriptionServiceDispatcher.getListDescription(itemName),
                         item.getClass().getSimpleName(),

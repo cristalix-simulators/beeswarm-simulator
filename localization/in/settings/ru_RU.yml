@@ -13,8 +13,12 @@ beeswarm:
         description: "Частицы от разбрызгивателей"
       field-boost-particles:
         description: "Частицы от бустов на полях"
+      season-particles:
+        description: "Сезонные частицы"
       enable-bomb-particle:
         description: "Взрывы от бомб"
+      enable-flower-tsunami-particle:
+        description: "Частицы от \"Цветочное цунами\""
       # category 'animations'
       enable-shop-sign-movement:
         description: "Движение таблички в магазине"

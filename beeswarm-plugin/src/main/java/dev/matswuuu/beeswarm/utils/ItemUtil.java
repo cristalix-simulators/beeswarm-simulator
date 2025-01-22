@@ -10,10 +10,6 @@ public class ItemUtil {
         return I18NPattern.ITEM_LOCALIZED_NAME_PATTERN.formatted(itemName);
     }
 
-    public String getInventoryLocalizedName(String itemName) {
-        return I18NPattern.ITEM_INVENTORY_LOCALIZED_NAME_PATTERN.formatted(itemName);
-    }
-
     public String getDescription(String itemName) {
         return I18NPattern.ITEM_DESCRIPTION_PATTERN.formatted(itemName);
     }

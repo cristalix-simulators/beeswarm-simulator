@@ -4,7 +4,7 @@ import dev.matswuuu.beeswarm.I18N;
 
 public class CountableStat extends Stat {
 
-    protected CountableStat(String name, float value) {
+    public CountableStat(String name, float value) {
         super(name, value);
     }
 

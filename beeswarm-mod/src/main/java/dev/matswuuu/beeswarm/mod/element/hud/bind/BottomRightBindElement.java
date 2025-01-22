@@ -3,7 +3,9 @@ package dev.matswuuu.beeswarm.mod.element.hud.bind;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
+import lombok.val;
 import org.lwjgl.input.Keyboard;
+import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.Text;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Palette;
@@ -36,7 +38,8 @@ public class BottomRightBindElement extends OverlayBindElement {
 
     @Override
     public void setKey(int key) {
-        keyText.setValue("[" + Keyboard.getKeyName(key) + "]");
+        val keyName = Enginex.getClientApi().settingsManager().getKeyDisplayString(key);
+        keyText.setValue(String.format("[%s]", keyName));
     }
 
 }

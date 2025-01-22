@@ -1,0 +1,87 @@
+sprukkit:
+  core:
+    service:
+      tide: true
+      spy: true
+  moderation:
+    vanish-join: true
+  sound:
+    command: true
+  resource-pack:
+    url: "https://storage.c7x.dev/matswuuu/beeswarm/resource-pack/resource-pack-0.0.3-5.zip"
+  permission:
+    groups:
+      - name: "MODERATOR"
+        permissions:
+          - "minecraft.command.tp"
+          - "beeswarm.command.moderation.get.pollen"
+          - "beeswarm.command.moderation.get.honey"
+      - name: "JUNIOR_LS"
+        prefix: "Jr. LS"
+        tabPrefix: "Jr. LS"
+        nameColor: "¨9dc1ff"
+        prefixColor: "¨9dc1ff"
+        tabPrefixColor: "¨9dc1ff"
+        chatMessageColor: "§a"
+        priority: 1000
+        staffGroup: false
+        defaultGroup: false
+        permissions:
+          - "beeswarm.moderation.realm"
+          - "beeswarm.moderation.find"
+          - "minecraft.command.clear"
+          - "minecraft.command.tp"
+          - "adminutils.xray"
+          - "adminutils.antixray"
+          - "adminutils.spy"
+          - "adminutils.invsee"
+          - "adminutils.tide"
+          - "adminutils.tide.seevanished"
+      - name: "LS"
+        prefix: "LS"
+        tabPrefix: "LS"
+        nameColor: "§c"
+        prefixColor: "§c"
+        tabPrefixColor: "§c"
+        chatMessageColor: "§a"
+        priority: 5000
+        staffGroup: false
+        defaultGroup: false
+        permissions:
+          - "beeswarm.moderation.realm"
+          - "beeswarm.moderation.find"
+          - "beeswarm.command.moderation.get.pollen"
+          - "beeswarm.command.moderation.get.honey"
+          - "minecraft.command.clear"
+          - "minecraft.command.tp"
+          - "adminutils.xray"
+          - "adminutils.antixray"
+          - "adminutils.spy"
+          - "adminutils.invsee"
+          - "adminutils.tide"
+          - "adminutils.tide.seevanished"
+      - name: "GAME_DEVELOPER"
+        prefix: "Dev"
+        tabPrefix: "Dev"
+        nameColor: "§c"
+        prefixColor: "§c"
+        tabPrefixColor: "§c"
+        chatMessageColor: "§a"
+        priority: 10000
+        staffGroup: false
+        defaultGroup: false
+        cape: "https://api.minecraftcapes.net/api/gallery/7cb4483ec1423ff8f3e491ba28a861b0d62ccee00ab833702b46ef81478aedf1/download"
+        permissions:
+          - "*"
+        p13n:
+          models:
+            - "ALL"
+          emotions:
+            - "ALL"
+          graffities:
+            - "ALL"
+    groupMembers:
+      b05e4b16-2b9c-11ee-8a22-a620890c036c: "GAME_DEVELOPER" # matswuuu
+      d518ed30-005a-11e9-8374-1cb72caa35fd: "LS" # CuperFan
+      6949a97e-1341-11ea-8b8a-1cb72caa35fd: "LS" # Xloroplast
+      4625a4f3-2471-11ea-b159-1cb72caa35fd: "JUNIOR_LS" # Affenissues

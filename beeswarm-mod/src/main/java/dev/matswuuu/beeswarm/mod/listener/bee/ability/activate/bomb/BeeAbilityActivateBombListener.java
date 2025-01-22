@@ -26,17 +26,16 @@ public class BeeAbilityActivateBombListener implements EventListener<BeeAbilityA
     @Override
     public void onEvent(BeeAbilityActivateEvent event) {
         if (!event.getAbility().contains("bomb")) return;
-
         val enabled = settingsService.getBoolean("enable-bomb-particle");
-        if (enabled) {
-            val pos = event.getData().readV3();
+        if (!enabled) return;
 
-            Enginex.getMinecraft().getParticleManager().spawnEffectParticle(
-                    ParticleType.EXPLOSION_LARGE,
-                    pos.getX(), pos.getY(), pos.getZ(),
-                    0, 0, 0
-            );
-        }
+        val pos = event.getData().readV3();
+
+        Enginex.getMinecraft().getParticleManager().spawnEffectParticle(
+                ParticleType.EXPLOSION_LARGE,
+                pos.getX(), pos.getY(), pos.getZ(),
+                0, 0, 0
+        );
     }
 
 }

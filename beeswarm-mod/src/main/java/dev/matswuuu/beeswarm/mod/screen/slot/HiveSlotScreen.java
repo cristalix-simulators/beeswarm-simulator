@@ -6,12 +6,14 @@ import dev.matswuuu.beeswarm.mod.element.modal.ConfirmationModal;
 import dev.matswuuu.beeswarm.mod.data.item.InventoryItem;
 import dev.matswuuu.beeswarm.mod.element.screen.AnimatedGuiScreen;
 import dev.matswuuu.beeswarm.mod.element.text.NumericText;
+import dev.matswuuu.beeswarm.mod.screen.inventory.ItemTooltip;
 import dev.matswuuu.beeswarm.mod.utils.ElementUtil;
 import dev.matswuuu.beeswarm.mod.utils.NumberFormatter;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.xdark.clientapi.item.ItemStack;
+import gg.cristalix.particle.system.ParticleData;
 import gg.cristalix.particle.system.ParticleSystem;
-import gg.cristalix.particle.system.parser.ParticleParser;
+import gg.cristalix.particle.system.annotations.JsonParticleData;
 import gg.cristalix.particle.system.values.RandomPatternColorValue;
 import gg.cristalix.particle.system.zone.SphereParticleZone;
 import lombok.AccessLevel;
@@ -40,6 +42,10 @@ public class HiveSlotScreen extends AnimatedGuiScreen<Container> {
     AmountModal amountModal = new AmountModal();
     JellyModal jellyModal;
 
+    @JsonParticleData("/particles/screen/hive-slot.json")
+    @NonFinal
+    ParticleData particleData;
+
     @NonFinal
     double animationStep;
 
@@ -48,7 +54,7 @@ public class HiveSlotScreen extends AnimatedGuiScreen<Container> {
         this.index = index;
         this.jellyModal = new JellyModal(index);
 
-        val particleData = ParticleParser.parseFromResources("/particle/screen/hive-slot.json").toBuilder()
+        particleData = particleData.toBuilder()
                 .color(new RandomPatternColorValue(beeRarity.getColors()))
                 .build();
         val particleSystem = new ParticleSystem()
@@ -167,7 +173,7 @@ public class HiveSlotScreen extends AnimatedGuiScreen<Container> {
                 .setPos(new V3(0, 1))
                 .addChild(image);
 
-        val tooltip = item.getTooltip();
+        val tooltip = new ItemTooltip(item.getName(), item.getCharacteristics(), item.getDescription());
         carved.registerEvent(PreRenderEvent.class, event -> {
             if (carved.isHover() && !Animation.hasAnimation(mainElement, "open-close"))
                 tooltip.render();

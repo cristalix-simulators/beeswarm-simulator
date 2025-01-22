@@ -24,7 +24,6 @@ public class LargeShopReader implements ByteBufReader<LargeShop> {
         while (source.isReadable())
             items.add(new PreviewShopItemElement(
                     source.readString(),
-                    source.readString(),
                     source.readString()
             ));
 

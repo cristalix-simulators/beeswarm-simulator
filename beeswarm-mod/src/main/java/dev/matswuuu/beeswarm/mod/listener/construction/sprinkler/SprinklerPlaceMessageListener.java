@@ -13,6 +13,7 @@ import dev.matswuuu.sprukkit.mod.util.Location;
 import dev.xdark.clientapi.item.Item;
 import gg.cristalix.particle.system.values.number.DoubleValue;
 import gg.cristalix.particle.system.values.number.IntValue;
+import gg.cristalix.particle.system.values.number.NumberValue;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -44,8 +45,8 @@ public class SprinklerPlaceMessageListener implements MessageListener<AdvancedBy
 
         val multiplier = (5 - rate) / 5D;
         val velocity = 0.15 + 0.15 * multiplier;
-        val velocityValue = new DoubleValue(velocity * -1, velocity);
-        val lifeTicks = new IntValue((int) (20 + 2 * multiplier));
+        val velocityValue = new NumberValue(velocity * -1, velocity);
+        val lifeTicks = new NumberValue((int) (20 + 2 * multiplier));
 
         val texture = ItemBuilder.builder(Item.of(337))
                 .count(1)

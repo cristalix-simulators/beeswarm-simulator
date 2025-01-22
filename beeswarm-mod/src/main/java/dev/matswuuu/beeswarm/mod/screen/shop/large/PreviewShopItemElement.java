@@ -19,16 +19,14 @@ import ru.cristalix.enginex.util.math.V3;
 public class PreviewShopItemElement extends CarvedRectangle {
 
     String name;
-    String localizedName;
 
     @NonFinal
     FullShopItemElement fullShopItemElement;
 
-    public PreviewShopItemElement(String name, String localizedName,
-                                  String type) {
+    public PreviewShopItemElement(String name, String type) {
         this.name = name;
-        this.localizedName = localizedName;
 
+        val localizedName = String.format(I18NPattern.ITEM_LOCALIZED_NAME_PATTERN, name);
         val nameText = new Text(localizedName)
                 .setScale(1.16)
                 .setOriginAndAlign(Relative.CENTER);

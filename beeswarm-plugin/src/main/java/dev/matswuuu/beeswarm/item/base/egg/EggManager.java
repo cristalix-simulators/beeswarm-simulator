@@ -38,12 +38,6 @@ public class EggManager {
                 .orElse(null);
     }
 
-    public void hatch(String beeTypeName, User user, int index, long bond) {
-        var beeType = getBeeType(beeTypeName);
-        var bee = beeService.createBee(user, beeType, index);
-        beeService.increaseBond(bee, bond);
-    }
-
     public void hatch(Egg egg, User user, int index) {
         var beeType = getRandomBeeType(egg);
         beeService.createBee(user, beeType, index);

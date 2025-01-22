@@ -75,7 +75,7 @@ public class SproutService {
         var min = jsonObject.get("min").getAsLong();
         var max = jsonObject.get("max").getAsLong();
         var required = RandomUtils.nextLong(min, max) *
-                (field.getBeesRequired() + 10) / 100D;
+                (field.getBeesRequired() + 3) / 100D;
         spawnSprout(sproutName, summoner, field, required);
     }
 

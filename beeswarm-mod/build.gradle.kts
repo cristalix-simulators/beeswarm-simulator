@@ -3,6 +3,7 @@ import dev.matswuuu.sprukkit.management.extension.ManagementExtension
 plugins {
     alias(libs.plugins.cristalix.bundler)
     id("sprukkit-mod-reflector") version "0.0.2"
+    id("dev.matswuuu.mod.code-generator") version "0.0.1"
 }
 
 sprukkitManagement {
@@ -24,10 +25,6 @@ project.ext {
     set("test-outPath", "${get("test-path")}/server/mods")
     set("prod-outPath", "${get("prod-path")}/server/mods")
     set("fileName", "${rootProject.name}-mod-bundle-${version}.jar")
-}
-
-repositories {
-    mavenLocal()
 }
 
 dependencies {

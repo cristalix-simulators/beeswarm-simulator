@@ -18,8 +18,8 @@ public class PlayerFieldCapacityListener {
         if (!fieldColor.isHasMultiplierCapacityStat()) return;
 
         var user = event.getGamePlayer();
-        var userStatName = user.getStatMap();
-        var fieldMultiplier = userStatName.getValue(fieldColor + "_FIELD_CAPACITY");
+        var userStatMap = user.getStatMap();
+        var fieldMultiplier = userStatMap.getValue(fieldColor + "_FIELD_CAPACITY");
         var stats = Map.of(StatName.CAPACITY_MULTIPLIER, fieldMultiplier);
         StatUtil.merge(user, stats, event.isIntersect() ? 1 : -1);
     }

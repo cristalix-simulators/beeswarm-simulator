@@ -68,28 +68,28 @@ public class BeeService {
                 ModTransferChannel.HIVE_BEE_CREATE, user, index, texture);
     }
 
-    public Bee getBee(User user, String name) {
-        return user.getBees().stream()
-                .filter(b -> (b != null) && b.getBeeType().getName().equals(name))
-                .findAny()
-                .orElse(null);
-    }
-
     public void feed(User user, Bee bee, Treat treat, long amount) {
         var beeType = bee.getBeeType();
-        var favoriteTreats = beeType.getColor().getFavoriteTreats();
+        var treatName = treat.getName();
 
-        if (treat.getName().equals(ItemName.STAR_TREAT)) giftBee(user, bee, bee, true);
         log.info("{}({}) fed bee {} with {}:{}",
                 user.getPlayer().getName(), user.getId(), beeType.getName(),
-                treat.getName(), amount);
+                treatName, amount);
 
-        var isFavorite = favoriteTreats.contains(treat.getName());
-        if (isFavorite && amount / 8_000D >= Math.random()) // 0.0125% (100 / 0.0125)
+        var favoriteTreats = beeType.getColor().getFavoriteTreats();
+        var isFavorite = favoriteTreats.contains(treatName);
+        if (treatName.equals(ItemName.STAR_TREAT)) {
             giftBee(user, bee, bee, true);
+        } else if (beeType.getRarity().isCanBeGiftedByTreat()) {
+            if (isFavorite && amount / 8_000D >= Math.random()) { // 0.0125% (100 / 0.0125)
+                giftBee(user, bee, bee, true);
+            }
+        }
 
         var bond = isFavorite ? 50L : treat.getBond();
         increaseBond(bee, bond * amount);
+
+        slotManager.updateSlot(user, user.getBees().indexOf(bee));
     }
 
     public void giftBee(User user, Bee oldBee, Bee newBee, boolean gifted) {

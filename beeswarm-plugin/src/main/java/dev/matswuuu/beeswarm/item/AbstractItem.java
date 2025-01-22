@@ -18,7 +18,6 @@ public abstract class AbstractItem {
     final String name;
 
     String localizedName;
-    String inventoryLocalizedName;
     String description;
 
     long amount;
@@ -26,7 +25,6 @@ public abstract class AbstractItem {
     protected AbstractItem(AbstractItemBuilder<?, ?> builder) {
         this.name = builder.name;
         this.localizedName = builder.localizedName;
-        this.inventoryLocalizedName = builder.inventoryLocalizedName;
         this.description = builder.description;
     }
 
@@ -35,7 +33,6 @@ public abstract class AbstractItem {
         public B name(String name) {
             this.name = name;
             this.localizedName = ItemUtil.getLocalizedName(name);
-            this.inventoryLocalizedName = ItemUtil.getInventoryLocalizedName(name);
             this.description = ItemUtil.getDescription(name);
             return self();
         }

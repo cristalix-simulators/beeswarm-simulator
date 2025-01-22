@@ -1,3 +1,8 @@
+java {
+    targetCompatibility = JavaVersion.VERSION_1_8
+    sourceCompatibility = JavaVersion.VERSION_1_8
+}
+
 dependencies {
     compileOnly(libs.lombok)
     annotationProcessor(libs.lombok)
@@ -6,12 +11,6 @@ dependencies {
 }
 
 tasks {
-    compileJava {
-        options.encoding = "UTF-8"
-        options.compilerArgs.add("--enable-preview")
-        options.compilerArgs.add("-Xlint:-options")
-    }
-
     jar {
         from(configurations.getByName("runtimeClasspath").map {
             if (it.isDirectory) it else zipTree(it)

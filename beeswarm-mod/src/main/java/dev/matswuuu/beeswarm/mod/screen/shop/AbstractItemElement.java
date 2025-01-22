@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.mod.screen.shop;
 
 import dev.matswuuu.beeswarm.I18N;
+import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.mod.element.CarvedRectangleBuilder;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -87,6 +88,18 @@ public class AbstractItemElement extends CarvedRectangleBuilder {
     public void setHoneyPrice(long honeyPrice) {
         this.honeyPrice = honeyPrice;
         updateButton();
+    }
+
+    public abstract static class AbstractItemElementBuilder
+            <C extends AbstractItemElement, B extends AbstractItemElementBuilder<C, B>>
+            extends CarvedRectangleBuilder.CarvedRectangleBuilderBuilder<C, B> {
+
+        public B name(String name) {
+            this.name = name;
+            this.localizedName = String.format(I18NPattern.ITEM_LOCALIZED_NAME_PATTERN, name);
+            return self();
+        }
+
     }
 
 }

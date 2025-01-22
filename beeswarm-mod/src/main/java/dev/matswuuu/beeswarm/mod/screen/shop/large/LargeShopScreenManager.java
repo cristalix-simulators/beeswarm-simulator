@@ -96,7 +96,6 @@ public class LargeShopScreenManager implements Manager {
 
         val item = FullShopItemElement.builder()
                 .name(itemName)
-                .localizedName(previewItem.getLocalizedName())
                 .honeyPrice(data.readLong())
                 .characteristics(data.readStringList())
                 .itemPrice(data.readMap(String.class, Long.class))

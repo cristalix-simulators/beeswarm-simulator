@@ -84,12 +84,8 @@ public class LargeShopManager implements ShopManager<LargeShop>, Listener {
             else if (itemClass == Sprinkler.class) part = Equipment.SPRINKLER;
             else if (json.has("part")) part = Equipment.valueOf(json.get("part").getAsString());
 
-            var localizedName = json.has("localizedName") ?
-                    json.get("localizedName").getAsString() : itemName;
-
             Collections.addAll(args,
                     itemName,
-                    ItemUtil.getInventoryLocalizedName(localizedName),
                     part == null ? "" : part.toString().toLowerCase()
             );
         }

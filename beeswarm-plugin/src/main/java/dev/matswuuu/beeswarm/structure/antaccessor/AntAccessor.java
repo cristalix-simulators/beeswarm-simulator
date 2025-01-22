@@ -15,7 +15,7 @@ public class AntAccessor extends Structure {
                 "ant-accessor",
                 I18N.BEESWARM_STRUCTURE_ANSWER_START,
                 location,
-                TimeUnit.SECONDS.toMillis(30)
+                TimeUnit.MINUTES.toMillis(1)
         );
     }
 

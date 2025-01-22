@@ -12,7 +12,7 @@ import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import gg.cristalix.particle.system.ParticleData;
 import gg.cristalix.particle.system.ParticleSystem;
-import gg.cristalix.particle.system.parser.ParticleParser;
+import gg.cristalix.particle.system.annotations.JsonParticleData;
 import gg.cristalix.particle.system.zone.SphereParticleZone;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -32,9 +32,9 @@ public class FieldBoostService implements Manager {
     @AutowiredBean
     WorldService worldService;
     Map<String, Map<String, FieldParticleData>> active = new HashMap<>();
-
-    @NonFinal
+    @JsonParticleData("/particles/field-boost.json")
     ParticleData particleData;
+
     @NonFinal
     int particles;
 
@@ -111,11 +111,6 @@ public class FieldBoostService implements Manager {
                 ModTransferChannel.FIELD_BOOST_REMOVE,
                 String.class, this::remove
         );
-    }
-
-    @Override
-    public void initialize() {
-        particleData = ParticleParser.parseFromResources("/particle/field-boost.json");
     }
 
 }

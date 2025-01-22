@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.hive.bee;
 
 import dev.matswuuu.beeswarm.hive.bee.ability.AbstractAbility;
+import dev.matswuuu.beeswarm.user.data.User;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import org.springframework.data.annotation.Transient;
@@ -37,6 +38,17 @@ public class BeeList extends ArrayList<Bee> {
 
     public AbstractAbility getAbility(UUID tokenUuid) {
         return abilities.get(tokenUuid);
+    }
+
+    public List<Bee> getBees(String typeName) {
+        return stream()
+                .filter(b -> (b != null) && b.getBeeType().getName().equals(typeName))
+                .toList();
+    }
+
+    public Bee getUniqueBee(String name) {
+        var bees = getBees(name);
+        return bees.isEmpty() ? null : bees.getFirst();
     }
 
 }

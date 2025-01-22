@@ -2,7 +2,7 @@ sprout:
   type:
     commonsprout:
       name: "commonsprout"
-      min: 2000000
+      min: 1000000
       max: 10000000
       itemDrop:
         - itemName: "treat"

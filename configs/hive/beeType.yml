@@ -379,7 +379,7 @@ hive:
     - name: "flower"
       color: "COLORLESS"
       rarity: "EVENT"
-      gatherAmount: 5
+      gatherAmount: 8
       productionAmount: 40
       damage: 3
       giftedBonus:
@@ -387,4 +387,4 @@ hive:
         BLUE_POLLEN: 0.1
         WHITE_POLLEN: 0.1
       abilities:
-        - "impale"
+        - "flower-tsunami"

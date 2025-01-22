@@ -1,6 +1,8 @@
 package dev.matswuuu.beeswarm.mod.screen.inventory;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.mod.data.item.RepeatableInventoryItem;
+import dev.matswuuu.beeswarm.mod.data.item.UsableInventoryItem;
 import dev.matswuuu.beeswarm.mod.element.modal.ConfirmationModal;
 import dev.matswuuu.beeswarm.mod.data.item.InventoryItem;
 import dev.matswuuu.beeswarm.mod.element.text.NumericText;
@@ -67,7 +69,7 @@ public class InventoryItemElement extends CarvedRectangle {
             }
         });
 
-        if (item.isUsable()) {
+        if (item instanceof UsableInventoryItem) {
             registerEvent(MouseLeftClickEvent.class, event -> {
                 confirmationModal.setCooldownId(name + "-confirmation-modal");
                 confirmationModal.open("beeswarm.inventory.use2", () ->
@@ -89,14 +91,15 @@ public class InventoryItemElement extends CarvedRectangle {
                 }
             });
         }
-        if (item.isRepeatable()) {
+        if (item instanceof RepeatableInventoryItem) {
+            val repeatableItem = (RepeatableInventoryItem) item;
             setOutlineColor(
-                    (item.isEnabled() ? Palette.GREEN : Palette.RED).alpha(0.62));
+                    (repeatableItem.isEnabled() ? Palette.GREEN : Palette.RED).alpha(0.62));
 
             registerEvent(MouseRightClickEvent.class, event -> {
-                item.setEnabled(!item.isEnabled());
+                repeatableItem.setEnabled(!repeatableItem.isEnabled());
                 setOutlineColor(
-                        (item.isEnabled() ? Palette.GREEN : Palette.RED).alpha(0.62));
+                        (repeatableItem.isEnabled() ? Palette.GREEN : Palette.RED).alpha(0.62));
                 ModTransferManager.get().send(ModTransferChannel.SWITCH_REPEATABLE_ITEM_STATE, name);
             });
             registerEvent(HoverEvent.class, event -> {

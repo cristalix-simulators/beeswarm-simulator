@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.mod.data.entity.bee;
 
+import dev.matswuuu.beeswarm.entity.bee.EntityBee;
 import dev.matswuuu.beeswarm.mod.entity.AbstractArmorStandEntity;
 import dev.matswuuu.beeswarm.mod.entity.AbstractEntity;
 import dev.matswuuu.sprukkit.mod.util.EntityUtil;
@@ -7,16 +8,16 @@ import dev.xdark.clientapi.math.AxisAlignedBB;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.SuperBuilder;
+import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.util.math.V3;
 
 @SuperBuilder
 @Setter
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class Bee extends AbstractArmorStandEntity<Bee> {
+public class Bee extends AbstractArmorStandEntity<Bee> implements EntityBee {
 
     final int index;
-    final double speed;
 
     V3 gatheringBlock;
     @Builder.Default
@@ -49,7 +50,7 @@ public class Bee extends AbstractArmorStandEntity<Bee> {
         if (location.squaredDistance(targetV3) < 0.01) return true;
 
         val yaw = getTargetYaw(targetV3);
-        val currentSpeed = speed + 0.007 * location.squaredDistance(targetV3) / 100;
+        val currentSpeed = getSpeed() + 0.007 * location.squaredDistance(targetV3) / 100;
         val loc = location.clone().subtract(targetV3).normalize().multiply(-currentSpeed).add(location);
         setLocation(loc.setYaw(yaw));
 
@@ -60,7 +61,7 @@ public class Bee extends AbstractArmorStandEntity<Bee> {
         if (bb.intersects(entity.getEntityBoundingBox())) return;
 
         val yaw = getTargetYaw(targetV3);
-        val currentSpeed = speed + 0.015 * location.squaredDistance(targetV3) / 100;
+        val currentSpeed = getSpeed() + 0.015 * location.squaredDistance(targetV3) / 100;
         val loc = location.clone().subtract(targetV3).normalize().multiply(-currentSpeed).add(location);
         setLocation(loc.setYaw(yaw));
     }

@@ -1,9 +1,12 @@
 package dev.matswuuu.beeswarm.mod.bytebuf.readers.inventory;
 
 import dev.matswuuu.beeswarm.mod.data.item.InventoryItem;
+import dev.matswuuu.beeswarm.mod.data.item.RepeatableInventoryItem;
+import dev.matswuuu.beeswarm.mod.data.item.UsableInventoryItem;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.context.ByteBufReadContext;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.handler.ByteBufReader;
+import lombok.val;
 
 public class InventoryItemReader implements ByteBufReader<InventoryItem> {
 
@@ -14,17 +17,27 @@ public class InventoryItemReader implements ByteBufReader<InventoryItem> {
 
     @Override
     public InventoryItem read(ByteBufReadContext context, AdvancedByteBuf source) {
-        return new InventoryItem(
-                source.readString(),
-                source.readString(),
-                source.readString(),
-                source.readString(),
-                source.readStringList(),
-                source.readString(),
-                source.readBoolean(),
-                source.readBoolean(),
-                source.readLong()
-        );
+        val name = source.readString();
+        val localizedName = source.readString();
+        val description = source.readString();
+        val characteristics = source.readStringList();
+        val className = source.readString();
+        val usable = source.readBoolean();
+        val repeatable = source.readBoolean();
+        val amount = source.readLong();
+
+        InventoryItem.InventoryItemBuilder<?, ?> builder;
+        if (repeatable) builder = RepeatableInventoryItem.builder();
+        else if (usable) builder = UsableInventoryItem.builder();
+        else builder = InventoryItem.builder();
+
+        return builder.name(name)
+                .localizedName(localizedName)
+                .description(description)
+                .characteristics(characteristics)
+                .className(className)
+                .amount(amount)
+                .build();
     }
 
 }

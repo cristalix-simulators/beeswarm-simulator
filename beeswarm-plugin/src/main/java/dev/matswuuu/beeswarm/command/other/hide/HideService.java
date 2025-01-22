@@ -29,9 +29,11 @@ public class HideService {
         if (hidden) this.hidden.add(player.getUniqueId());
 
         for (var p : gamePlayerService.getOnlinePlayers()) {
-            if (hidden && !tideService.isVanished(p.getUniqueId()))
+            if (hidden) {
                 player.hidePlayer(plugin, p);
-            else player.showPlayer(plugin, p);
+            } else if (!tideService.isVanished(p.getUniqueId())) {
+                player.showPlayer(plugin, p);
+            }
         }
     }
 

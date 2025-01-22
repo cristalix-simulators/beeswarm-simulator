@@ -117,6 +117,8 @@ beeswarm:
         localized-name: "§aФотоновая пчела"
       vicious:
         localized-name: "§aШипастая пчела"
+      flower:
+        localized-name: "§aЦветочная пчела"
 
     ability:
       buzz-bomb:
@@ -201,6 +203,9 @@ beeswarm:
       impale:
         localized-name: "Острый шип"
         description: "Призывает шип, который вонзается во врага, нанося §a%d\\%§r от его здоровья. Максимальный урон - §a%d§r."
+      flower-tsunami:
+        localized-name: "Цветочное цунами"
+        description: "Меняет окраску цветов на красный/синий/белый в зависимости от процента этой пыльцы в радиусе §a%s§r (+§a%s§r блока за каждый уровень цветочной пчелы). Действует §a%s§r (+§a%s§r сек. за каждый уровень цветочной пчелы)"
       festive-gift:
         localized-name: "Карнавальный подарок"
         description: "Даёт небольшой бонус в виде угощений 5 случайным игрокам."

@@ -21,12 +21,16 @@ public class GamePlayerIInitializeBeeListener {
     @GenericEventHandler
     public void onGamePlayerInitialize(GamePlayerInitializeEvent<User> event) {
         var user = event.getGamePlayer();
+        var ownerId = user.getId();
         var bees = user.getBees();
+
         for (int i = 0; i < bees.size(); i++) {
             var bee = bees.get(i);
             slotManager.updateSlot(user, i);
 
             if (bee != null) {
+                bee.setOwnerId(ownerId);
+                bee.setIndex(i);
                 beeService.giftBee(user, null, bee, bee.isGifted());
                 beeService.createEntity(user, bee);
             }

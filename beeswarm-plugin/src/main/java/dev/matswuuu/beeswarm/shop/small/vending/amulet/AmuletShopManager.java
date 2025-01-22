@@ -34,16 +34,11 @@ public class AmuletShopManager {
         var shop = event.getShop();
         var itemData = (SmallShopItemData) shop.getItemData();
         var userLimitedItems = user.getLimitedItemsPurchased();
-
         var itemName = itemData.getItemName();
-        var json = amuletManager.getJson(itemName);
-        var localizedName = json.has("localizedName") ?
-                json.get("localizedName").getAsString() : itemName;
 
         ModTransferManager.get().send(ModTransferChannel.SMALL_SHOP_LOAD, user,
                 shop.getName(),
                 itemName,
-                ItemUtil.getInventoryLocalizedName(localizedName),
                 itemData.getHoneyPrice(),
                 itemData.getItemPrice(),
                 userLimitedItems.getOrDefault(itemName, 0L) == itemData.getLimit(),

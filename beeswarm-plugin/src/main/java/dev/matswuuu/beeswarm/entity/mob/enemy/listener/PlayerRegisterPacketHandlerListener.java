@@ -24,8 +24,6 @@ public class PlayerRegisterPacketHandlerListener {
     public void onAsyncGamePlayerSendPacket(AsyncGamePlayerSendPacketEvent<PacketPlayOutSpawnEntityLiving> event) {
         var user = UserUtil.getUser(event.getPlayer());
         var packet = event.getPacket();
-
-        System.out.println(event.getPacket());
         if (packet.c != -1) return;
 
         var eventMob = eventMobManager.getMob(packet.b);

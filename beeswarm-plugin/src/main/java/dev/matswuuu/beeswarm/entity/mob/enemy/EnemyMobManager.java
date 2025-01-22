@@ -23,7 +23,10 @@ import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.RandomUtils;
+import org.bukkit.util.Vector;
 import org.springframework.stereotype.Component;
+import ru.cristalix.wada.util.V3;
 
 import java.util.*;
 
@@ -91,11 +94,10 @@ public class EnemyMobManager {
         }
 
         var items = new HashMap<String, Long>();
-        var random = new Random();
         for (var i : rewards) {
             var min = i.getMin();
             var max = i.getMax();
-            var amount = min >= max ? max : random.nextLong(min, max);
+            var amount = min >= max ? max : RandomUtils.nextLong(min, max);
             items.put(i.getItemName(), amount);
         }
 

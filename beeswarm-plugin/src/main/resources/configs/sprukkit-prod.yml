@@ -1,0 +1,11 @@
+spring:
+  config:
+    activate:
+      on-profile: "prod"
+sprukkit:
+  data:
+    mongodb:
+      gamePlayerClass: "dev.matswuuu.beeswarm.user.data.User"
+  queue:
+    realmType: "BSSQ"
+    realmId: 1

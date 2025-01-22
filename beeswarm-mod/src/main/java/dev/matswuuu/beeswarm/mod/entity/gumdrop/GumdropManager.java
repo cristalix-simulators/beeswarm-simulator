@@ -14,7 +14,7 @@ import dev.xdark.clientapi.item.Item;
 import dev.xdark.clientapi.item.ItemStack;
 import gg.cristalix.particle.system.ParticleData;
 import gg.cristalix.particle.system.ParticleSystem;
-import gg.cristalix.particle.system.parser.ParticleParser;
+import gg.cristalix.particle.system.annotations.JsonParticleData;
 import gg.cristalix.particle.system.zone.PointParticleZone;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
@@ -31,6 +31,7 @@ public class GumdropManager implements Manager {
 
     final List<Integer> ids = Arrays.asList(2, 5, 10);
 
+    @JsonParticleData("/particles/gumdrop.json")
     ParticleData particleData;
     ParticleSystem particleSystem;
 
@@ -66,7 +67,6 @@ public class GumdropManager implements Manager {
 
     @Override
     public void initialize() {
-         particleData = ParticleParser.parseFromResources("/particle/gumdrop.json");
          particleSystem = new ParticleSystem();
          WorldContext.add(particleSystem);
     }

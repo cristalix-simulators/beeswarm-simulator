@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.leaderboard;
 
 import dev.matswuuu.beeswarm.leaderboard.data.Leaderboard;
 import dev.matswuuu.beeswarm.utils.Utils;
+import dev.matswuuu.sprukkit.library.configuration.database.mongo.MongoConfiguration;
 import dev.matswuuu.sprukkit.library.scheduler.Scheduler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -12,26 +13,30 @@ import org.springframework.data.domain.Sort;
 import org.springframework.data.mongodb.core.ReactiveMongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
+import org.springframework.scheduling.annotation.Async;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 import ru.cristalix.core.permissions.*;
 
+import java.util.Arrays;
 import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
-@Scheduler(period = 20 * 60 * 60)
 @Component
 @Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class LeaderboardUpdaterTask implements Runnable {
+public class LeaderboardUpdaterTask {
 
-    String collectionName;
+    MongoConfiguration mongoConfiguration;
     ReactiveMongoTemplate reactiveMongoTemplate;
     Set<Leaderboard> leaderboards;
 
-    @Override
-    public void run() {
+    @Async
+    @Scheduled(fixedRate = 60, timeUnit = TimeUnit.MINUTES)
+    public void update() {
         var permissionService = IPermissionService.get();
         for (var leaderboard : leaderboards) {
             var board = leaderboard.getBoard();
@@ -44,7 +49,7 @@ public class LeaderboardUpdaterTask implements Runnable {
                     .with(Sort.by(Sort.Direction.DESC, mapKey))
                     .limit(500);
 
-            reactiveMongoTemplate.find(query, Document.class, collectionName)
+            reactiveMongoTemplate.find(query, Document.class, mongoConfiguration.getCollectionName())
                     .collectList()
                     .doOnError(e -> log.error("Error during updating leaderboard {}", leaderboard.getSortKey(), e))
                     .subscribe(documents -> {
@@ -75,7 +80,8 @@ public class LeaderboardUpdaterTask implements Runnable {
                             log.info("leaderboard '{}' updated", board.getTitle());
 
                         }).exceptionally(e -> {
-                            throw new RuntimeException(e);
+                            log.error(null, e);
+                            return null;
                         });
                     });
         }

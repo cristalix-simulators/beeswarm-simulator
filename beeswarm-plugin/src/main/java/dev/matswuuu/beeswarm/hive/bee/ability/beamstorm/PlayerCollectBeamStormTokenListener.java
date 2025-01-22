@@ -4,8 +4,6 @@ import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.FieldService;
-import dev.matswuuu.beeswarm.hive.PollenConversionService;
-import dev.matswuuu.beeswarm.hive.bee.BeeService;
 import dev.matswuuu.beeswarm.message.CursorMessageManager;
 import dev.matswuuu.beeswarm.user.PollenManager;
 import dev.matswuuu.beeswarm.user.data.StatName;
@@ -27,9 +25,7 @@ public class PlayerCollectBeamStormTokenListener {
 
     PollenManager pollenManager;
     FieldService fieldService;
-    BeeService beeService;
     CursorMessageManager cursorMessageManager;
-    PollenConversionService pollenConversionService;
 
     @GenericEventHandler
     public void onPlayerCollectToken(UserCollectTokenEvent<BeamStorm> event) {
@@ -39,7 +35,7 @@ public class PlayerCollectBeamStormTokenListener {
         if (field == null) return;
 
         // todo: move bee name to constant
-        var photonBee = beeService.getBee(user, "photon");
+        var photonBee = user.getBees().getUniqueBee("photon");
         var amount = token.getBaseAmount() + token.getPerLevel() * photonBee.getLevel();
         var gifted = photonBee.isGifted();
 

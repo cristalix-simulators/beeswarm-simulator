@@ -70,7 +70,7 @@ public class Main {
         }};
         writeProperties(outPath, "empty_hive_slot", emptyProperties);
 
-        for (var iconFile : new File("resources/textures/hiveslot").listFiles()) {
+        for (var iconFile : new File("./resources/textures/hiveslot").listFiles()) {
             var name = iconFile.getName().replace(".png", "").toLowerCase();
             var bee = name.replace("_icon", "");
             FileUtils.copyFile(iconFile, new File(out, iconFile.getName()));
@@ -116,7 +116,7 @@ public class Main {
             writeProperties(outPath, bee + "_gifted_hive_slot", giftedProperties);
         }
 
-//        // create properties
+        // create properties
         var files = FileUtils.listFiles(in, new String[]{"png"}, true);
         files.addAll(FileUtils.listFiles(new File("resources/textures/effect"), new String[]{"png"}, true));
         files.addAll(FileUtils.listFiles(new File("resources/textures/blocks"), new String[]{"png"}, true));

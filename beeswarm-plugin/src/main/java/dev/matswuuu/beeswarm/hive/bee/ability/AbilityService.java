@@ -66,26 +66,28 @@ public class AbilityService implements JsonManager {
                 .filter(a -> (a.getType() == type) ||
                         (a.getType() == AbstractAbility.AbilityType.OTHER))
                 .toList();
-        if (!abilities.isEmpty())
+        if (!abilities.isEmpty()) {
             createToken(bee, user, RandomUtil.getRandomElement(abilities), location);
+        }
     }
 
     public void createToken(Bee bee, User user,
                             AbstractAbility ability, Location location) {
         ability.setTimeCreated(System.currentTimeMillis());
         ability.setLocation(location);
+        var bees = user.getBees();
+        bees.addAbility(ability);
 
         ModTransferManager.get().send(ModTransferChannel.HIVE_BEE_TOKEN_SPAWN, user,
                 ability.getId(),
                 gameWorldService.getGameWorld(user.getPlayer().getWorld()).getName(),
                 ability.getItemTexture(),
-                user.getBees().indexOf(bee),
+                bees.indexOf(bee),
                 location.getX(),
                 location.getY(),
                 location.getZ()
         );
 
-        user.getBees().addAbility(ability);
         new UserTokenSpawnEvent<>(user, ability).callEvent();
     }
 

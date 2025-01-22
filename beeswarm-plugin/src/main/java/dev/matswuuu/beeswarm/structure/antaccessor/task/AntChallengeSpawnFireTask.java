@@ -3,7 +3,6 @@ package dev.matswuuu.beeswarm.structure.antaccessor.task;
 import dev.matswuuu.beeswarm.entity.mob.enemy.ant.fire.FireAnt;
 import dev.matswuuu.beeswarm.structure.antaccessor.AntChallengeManager;
 import dev.matswuuu.beeswarm.utils.BlockUtil;
-import dev.matswuuu.sprukkit.library.scheduler.Scheduler;
 import dev.matswuuu.sprukkit.library.util.PlayerUtil;
 import gg.cristalix.core.addon.DMaterial;
 import lombok.AccessLevel;
@@ -15,59 +14,63 @@ import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
 import java.util.*;
 
-@Scheduler(period = 2)
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class AntChallengeSpawnFireTask implements Runnable {
+public class AntChallengeSpawnFireTask {
 
-    Set<FireBlock> fireBlocks = new HashSet<>();
+    Collection<FireBlock> fireBlocks = new HashSet<>();
     AntChallengeManager antChallengeManager;
 
-    @Override
+    @Scheduled(fixedRate = 50)
     public void run() {
+        fireBlocks.removeIf(this::updateBlock);
+
         for (var e : antChallengeManager.getActive().entrySet()) {
             var player = Bukkit.getPlayer(e.getKey());
-            updateBlocks(player);
-
             for (var ant : e.getValue().getAnts()) {
                 if (ant instanceof FireAnt) createBlocks(player, ant.getEntity());
             }
         }
     }
 
-    private void updateBlocks(Player player) {
-        var playerBlock = player.getLocation().getBlock();
-        var iterator = fireBlocks.iterator();
-        while (iterator.hasNext()) {
-            var fireBlock = iterator.next();
+    private boolean updateBlock(FireBlock fireBlock) {
+        var block = fireBlock.block();
+        var player = Bukkit.getPlayer(fireBlock.playerId());
 
-            var block = fireBlock.block();
-            if (block.equals(playerBlock) &&
-                    fireBlock.playerId().equals(player.getUniqueId())) {
-                player.setFireTicks(70);
-                PlayerUtil.getEntity(player).fireDamage = 5;
-            }
-
-            if (fireBlock.timeRemove() < System.currentTimeMillis()) {
-                iterator.remove();
-                BlockUtil.sendFakeBlock(player, block, DMaterial.TORCHFLOWER, 0);
-            }
+        if (fireBlock.timeRemove() < System.currentTimeMillis()) {
+            BlockUtil.sendFakeBlock(player, block, DMaterial.TORCHFLOWER, 0);
+            return true;
         }
+
+        var playerBlock = player.getLocation().getBlock();
+        if (block.equals(playerBlock)) {
+            player.setFireTicks(70);
+            PlayerUtil.getEntity(player).fireDamage = 5;
+        }
+
+        return false;
     }
 
     private void createBlocks(Player player, Entity entity) {
         var entityBlock = MCUtil.toLocation(entity).getBlock();
-        fireBlocks.add(new FireBlock(player.getUniqueId(),
-                entityBlock, System.currentTimeMillis() + 4_000));
+        var fireBlock = new FireBlock(player.getUniqueId(), entityBlock);
+        fireBlocks.add(fireBlock);
         BlockUtil.sendFakeBlock(player, entityBlock, Material.FIRE, 0);
     }
 
     private record FireBlock(UUID playerId, Block block, long timeRemove) {
+
+        private static final int LIFETIME = 4_000;
+
+        private FireBlock(UUID playerId, Block block) {
+            this(playerId, block, System.currentTimeMillis() + LIFETIME);
+        }
 
     }
 

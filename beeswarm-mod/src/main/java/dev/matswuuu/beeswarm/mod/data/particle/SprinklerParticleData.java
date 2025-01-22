@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.mod.data.particle;
 
 import gg.cristalix.particle.system.values.number.DoubleValue;
 import gg.cristalix.particle.system.values.number.IntValue;
+import gg.cristalix.particle.system.values.number.NumberValue;
 import lombok.AccessLevel;
 import lombok.Data;
 import lombok.experimental.FieldDefaults;
@@ -14,8 +15,8 @@ public class SprinklerParticleData {
 
     String world;
     V3 pos;
-    DoubleValue velocity;
-    IntValue lifeTicks;
+    NumberValue velocity;
+    NumberValue lifeTicks;
     long rate;
 
     @NonFinal

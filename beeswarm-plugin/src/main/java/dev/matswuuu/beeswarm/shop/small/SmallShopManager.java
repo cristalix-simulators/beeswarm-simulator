@@ -60,14 +60,10 @@ public class SmallShopManager {
         var userLimitedItems = user.getLimitedItemsPurchased();
 
         var itemName = itemData.getItemName();
-        var json = itemService.getJson(itemName);
-        var localizedName = json.has("localizedName") ?
-                json.get("localizedName").getAsString() : itemName;
 
         ModTransferManager.get().send(ModTransferChannel.SMALL_SHOP_LOAD, user,
                 shop.getName(),
                 itemName,
-                ItemUtil.getInventoryLocalizedName(localizedName),
                 event.getHoneyPrice(),
                 event.getItemPrice(),
                 userLimitedItems.getOrDefault(itemName, 0L) == itemData.getLimit(),

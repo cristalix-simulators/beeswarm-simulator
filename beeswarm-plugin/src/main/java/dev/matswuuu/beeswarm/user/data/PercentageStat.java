@@ -4,7 +4,7 @@ import dev.matswuuu.beeswarm.I18N;
 
 public class PercentageStat extends Stat {
 
-    protected PercentageStat(String name, float value) {
+    public PercentageStat(String name, float value) {
         super(name, value);
     }
 

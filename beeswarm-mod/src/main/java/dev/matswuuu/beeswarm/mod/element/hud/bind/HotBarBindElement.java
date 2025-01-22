@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.mod.element.hud.bind;
 
 import lombok.val;
 import org.lwjgl.input.Keyboard;
+import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.Image;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Palette;
@@ -30,7 +31,8 @@ public class HotBarBindElement extends OverlayBindElement {
 
     @Override
     public void setKey(int key) {
-        keyText.setValue(Keyboard.getKeyName(key));
+        val keyName = Enginex.getClientApi().settingsManager().getKeyDisplayString(key);
+        keyText.setValue(keyName);
     }
 
 }
