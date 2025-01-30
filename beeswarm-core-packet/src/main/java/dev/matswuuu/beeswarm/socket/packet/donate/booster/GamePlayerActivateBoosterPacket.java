@@ -1,10 +1,8 @@
 package dev.matswuuu.beeswarm.socket.packet.donate.booster;
 
-import dev.matswuuu.beeswarm.CorePackageBuilderEnabler;
 import dev.matswuuu.beeswarm.GamePlayerPacket;
 import lombok.AccessLevel;
 import lombok.Getter;
-import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 
 import java.util.UUID;

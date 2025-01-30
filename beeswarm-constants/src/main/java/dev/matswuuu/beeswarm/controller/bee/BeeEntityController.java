@@ -1,0 +1,93 @@
+package dev.matswuuu.beeswarm.controller.bee;
+
+import dev.matswuuu.beeswarm.entity.bee.EntityBee;
+import dev.matswuuu.beeswarm.util.TimeRandomUtils;
+import dev.matswuuu.beeswarm.util.V3;
+import lombok.AccessLevel;
+import lombok.experimental.FieldDefaults;
+import lombok.val;
+
+import java.util.*;
+import java.util.concurrent.TimeUnit;
+
+@FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
+public abstract class BeeEntityController {
+
+    public static final Collection<Integer> POLLEN_ID = Arrays.asList(38, 3154);
+
+    List<BeeHandler> handlers = new ArrayList<>();
+    List<V3> positions;
+
+    public BeeEntityController() {
+        val radius = (int) Math.sqrt(50 / 2D);
+        positions = getArea(radius);
+    }
+
+    public static List<V3> getArea(int radius) {
+        val area = new ArrayList<V3>();
+        for (int x = -radius; x < radius; x++) {
+            for (int z = -radius; z < radius; z++) {
+                area.add(new V3(x, 0, z));
+            }
+        }
+        area.sort(Comparator.comparing(V3::hashCode));
+        return area;
+    }
+
+    abstract public V3 getPlayerPosition(UUID playerId);
+
+    abstract public int getBlockId(UUID playerId, double x, double y, double z);
+
+    public void registerHandler(BeeHandler handler) {
+        handlers.add(handler);
+        handlers.sort(Comparator.comparingInt(BeeHandler::getPriority));
+    }
+
+    @SuppressWarnings("unchecked")
+    public <T extends BeeHandler> T getHandler(Class<T> type) {
+        for (val handler : handlers) {
+            if (type.isAssignableFrom(handler.getClass())) return (T) handler;
+        }
+
+        return null;
+    }
+
+    public boolean isTargetReached(EntityBee bee) {
+        val position = bee.getPosition();
+        val target = bee.getTarget();
+        if (position == null || target == null) return false;
+        return position.squaredDistance(target) <= 0.01;
+    }
+
+    public V3 getPosition(EntityBee bee, V3 target) {
+        val currentPosition = bee.getPosition();
+        val currentSpeed = bee.getSpeed() + 0.009 * currentPosition.squaredDistance(target) / 100;
+        return currentPosition.copy()
+                .subtract(target)
+                .normalize()
+                .multiply(-currentSpeed)
+                .add(currentPosition);
+    }
+
+    public void move(UUID playerId, int beeIndex, EntityBee bee) {
+        V3 target = null;
+        for (val handler : handlers) {
+            target = handler.handle(playerId, beeIndex, bee);
+            if (target != null) {
+                bee.setTarget(target);
+                break;
+            }
+        }
+
+        if (target == null) {
+            val beePosition = TimeRandomUtils.getElement(positions, beeIndex).copy()    ;
+            beePosition.add(getPlayerPosition(playerId));
+            target = beePosition;
+            bee.setPitch(0);
+        }
+
+        val beePosition = getPosition(bee, target);
+        bee.setPosition(beePosition);
+    }
+
+}

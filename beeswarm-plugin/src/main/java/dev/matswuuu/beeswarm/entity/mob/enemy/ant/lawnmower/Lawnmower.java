@@ -31,7 +31,7 @@ public class Lawnmower extends AbstractMob<LawnmowerEntity> implements Collidabl
     }
 
     public ItemStack getTexture() {
-        return Utils.getProfileSkull("enemy/" + getName());
+        return Utils.getTexturedItemStack("lawnmower");
     }
 
     public boolean isArrived() {

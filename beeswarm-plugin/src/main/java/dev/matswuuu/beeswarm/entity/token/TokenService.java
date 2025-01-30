@@ -7,7 +7,7 @@ import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.hive.bee.ability.tokenlink.TokenLink;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
-import dev.matswuuu.beeswarm.utils.UserUtil;
+import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -60,7 +60,7 @@ public class TokenService {
             var ownerUuid = e.getValue();
             if ((ownerUuid != null) && ownerUuid.equals(player.getUniqueId())) {
                 var fb = fieldService.getFlowerBlock(token.getLocation());
-                new UserCollectTokenEvent<>(UserUtil.getUser(player), token, fb).callEvent();
+                new UserCollectTokenEvent<>(GamePlayerUtil.getGamePlayer(player), token, fb).callEvent();
             }
         }
     }

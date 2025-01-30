@@ -20,6 +20,7 @@ import ru.cristalix.enginex.util.color.Color;
 import ru.cristalix.enginex.util.math.V3;
 import ru.cristalix.i18n.I18n;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -34,6 +35,11 @@ public class SmallShopItemElement extends AbstractItemElement {
     long total;
     @NonFinal
     long selected;
+
+//    public SmallShopItemElement() {
+//        super(null);
+//        this.amounts = new ArrayList<>();
+//    }
 
     public SmallShopItemElement(SmallShopItemElementBuilder<?, ?> builder) {
         super(builder);

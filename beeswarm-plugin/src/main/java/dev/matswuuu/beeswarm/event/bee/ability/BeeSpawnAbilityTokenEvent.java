@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.event.bee.ability;
 
-import dev.matswuuu.beeswarm.data.world.construction.WorldConstruction;
 import dev.matswuuu.beeswarm.hive.bee.Bee;
 import dev.matswuuu.beeswarm.hive.bee.ability.AbstractAbility;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericField;

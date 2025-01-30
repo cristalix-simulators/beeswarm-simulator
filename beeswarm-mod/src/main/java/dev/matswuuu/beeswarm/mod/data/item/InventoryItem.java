@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.mod.data.item;
 
-import dev.matswuuu.beeswarm.mod.screen.inventory.ItemTooltip;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;

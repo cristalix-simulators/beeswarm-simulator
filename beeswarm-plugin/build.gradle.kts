@@ -9,7 +9,6 @@ sprukkitManagement {
     type = ManagementExtension.Type.PLUGIN
 }
 
-
 java {
     targetCompatibility = JavaVersion.VERSION_21
     sourceCompatibility = JavaVersion.VERSION_21

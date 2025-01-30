@@ -5,8 +5,6 @@ import gg.cristalix.particle.system.ParticleData;
 import gg.cristalix.particle.system.ParticleSystem;
 import gg.cristalix.particle.system.annotations.JsonParticleData;
 import gg.cristalix.particle.system.values.StableColorValue;
-import gg.cristalix.particle.system.values.number.DoubleValue;
-import gg.cristalix.particle.system.values.number.IntValue;
 import gg.cristalix.particle.system.values.number.NumberValue;
 import gg.cristalix.particle.system.zone.PointParticleZone;
 import lombok.AccessLevel;
@@ -16,7 +14,6 @@ import lombok.val;
 import lombok.var;
 import ru.cristalix.enginex.renderer.contexts.WorldContext;
 import ru.cristalix.enginex.util.color.Color;
-import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

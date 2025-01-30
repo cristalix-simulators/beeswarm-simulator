@@ -1,0 +1,50 @@
+{
+  "type": "component:dev.matswuuu.beeswarm.mod.screen.shop.small.SmallShopItemElement",
+  "size": [340 ],
+  "outline": 10,
+  "carveSize": 10,
+  "color": "#3A170F",
+  "outlineColor": "#FFA900",
+  "origin": "CENTER",
+  "align": "CENTER",
+  "childs": [
+    {
+      "type": "mask",
+      "size": [340, 42],
+      "pos": [0, 10],
+      "outlineColor": "#FFA900",
+      "origin": "TOP",
+      "align": "TOP",
+      "childs": [
+        {
+          "type": "text",
+          "upperCase": true,
+          "bold": true,
+          "scale": [1.16, 1.16],
+          "origin": "CENTER",
+          "align": "CENTER"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "size": [160, 160],
+      "origin": "TOP",
+      "align": "TOP"
+    },
+    {
+      "type": "switcher",
+      "id": "amount-switcher",
+      "color": "#7E2D00",
+      "selectedColor": "#D69100",
+      "outlineColor": "#D29316",
+      "origin": "TOP",
+      "align": "TOP"
+    },
+    {
+      "type": "material_button",
+      "id": "equip-buy-button",
+      "buttonColor": "GREEN"
+    }
+  ]
+}

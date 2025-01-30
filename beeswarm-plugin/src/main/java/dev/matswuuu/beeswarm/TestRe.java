@@ -1,34 +1,16 @@
 package dev.matswuuu.beeswarm;
 
-import com.destroystokyo.paper.PaperConfig;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
-import dev.matswuuu.sprukkit.library.util.PlayerUtil;
-import jakarta.annotation.PostConstruct;
-import lombok.AccessLevel;
-import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
-import lombok.experimental.FieldDefaults;
-import net.cristalix.paper.DefaultChunkData;
-import net.cristalix.paper.light.FixedChunkLight;
 import net.md_5.bungee.api.chat.*;
-import net.minecraft.server.v1_12_R1.CommandGamemode;
-import net.minecraft.server.v1_12_R1.CommandStop;
-import net.minecraft.server.v1_12_R1.CommandTp;
+import net.minecraft.server.v1_12_R1.EntityArmorStand;
 import org.bukkit.Bukkit;
-import org.bukkit.craftbukkit.v1_12_R1.CraftWorld;
-import org.bukkit.craftbukkit.v1_12_R1.command.VanillaCommandWrapper;
+import org.bukkit.craftbukkit.v1_12_R1.entity.CraftArmorStand;
 import org.bukkit.entity.Player;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
-import ru.cristalix.core.BukkitCorePlugin;
-import ru.cristalix.core.permissions.IPermissionService;
-import ru.cristalix.core.realm.IRealmService;
-import ru.cristalix.core.realm.RealmId;
-import ru.cristalix.core.realm.RealmStatus;
-import ru.cristalix.core.spy.SpyService;
 
-import java.util.List;
 import java.util.concurrent.TimeUnit;
 
 @Component

@@ -2,8 +2,10 @@ package dev.matswuuu.beeswarm.hive;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.controller.bee.BeeEntityController;
+import dev.matswuuu.beeswarm.controller.bee.handler.BeeHiveHandler;
 import dev.matswuuu.beeswarm.message.MessageUtil;
-import dev.matswuuu.beeswarm.utils.UserUtil;
+import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import jakarta.annotation.PostConstruct;
@@ -22,6 +24,7 @@ import ru.cristalix.wada.util.Color;
 public class HiveManager {
 
     GameWorldService gameWorldService;
+    BeeEntityController beeEntityController;
     Wada wada;
 
     @PostConstruct
@@ -31,13 +34,13 @@ public class HiveManager {
                 .size(4.75)
                 .color(new Color("#baa332"))
                 .location(location.add(0.5, 0, 0.5))
-                .onCollisionStateChange(this::collisionStateChange)
+                .onCollisionStateChange(this::onCollisionStateChange)
                 .build();
         wada.getZoneManager().addZone(zone);
     }
 
-    private void collisionStateChange(Player player, boolean state) {
-        var user = UserUtil.getUser(player);
+    private void onCollisionStateChange(Player player, boolean state) {
+        var user = GamePlayerUtil.getGamePlayer(player);
 
         if (state && user.getPollen() == 0) {
             MessageUtil.sendMessage(user, I18N.BEESWARM_STRUCTURE_INSTANT_CONVERTER_NOT_ENOUGH_POLLEN);
@@ -47,6 +50,8 @@ public class HiveManager {
         }
 
         user.setConverting(state);
+        var handler = beeEntityController.getHandler(BeeHiveHandler.class);
+        handler.setConverting(player.getUniqueId(), state);
         ModTransferManager.get().send(ModTransferChannel.HIVE_CONVERT, user, state);
     }
 

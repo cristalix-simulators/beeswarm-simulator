@@ -2,12 +2,10 @@ package dev.matswuuu.beeswarm.mod.element.entity.enemy;
 
 import dev.matswuuu.beeswarm.mod.data.entity.enemy.EnemyMob;
 import dev.matswuuu.beeswarm.mod.element.progressbar.NumericProgressBar;
-import dev.matswuuu.beeswarm.mod.utils.NumberFormatter;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.element.ProgressBar;
 import ru.cristalix.enginex.event.tick.PreTickEvent;
 import ru.cristalix.enginex.event.tick.PreTransformEvent;
 import ru.cristalix.enginex.util.color.Palette;

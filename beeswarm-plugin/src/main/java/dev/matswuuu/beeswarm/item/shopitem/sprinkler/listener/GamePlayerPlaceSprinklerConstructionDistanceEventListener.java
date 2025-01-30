@@ -4,7 +4,7 @@ import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.event.sprinkler.GamePlayerPlaceSprinklerEvent;
 import dev.matswuuu.beeswarm.item.shopitem.sprinkler.Sprinkler;
 import dev.matswuuu.beeswarm.message.MessageUtil;
-import dev.matswuuu.beeswarm.utils.UserUtil;
+import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import org.bukkit.Location;
 import org.bukkit.Sound;
@@ -30,7 +30,7 @@ public class GamePlayerPlaceSprinklerConstructionDistanceEventListener {
         var playerLocation = user.getPlayer().getLocation();
 
         if (isTooClose(sprinkler, playerLocation)) {
-            UserUtil.playSound(user, Sound.ENTITY_VILLAGER_NO);
+            GamePlayerUtil.playSound(user, Sound.ENTITY_VILLAGER_NO);
             MessageUtil.sendMessage(user, I18N.BEESWARM_WORLD_CONSTRUCTION_SPRINKLER_TOO_CLOSE);
             event.setCancelled(true);
         }

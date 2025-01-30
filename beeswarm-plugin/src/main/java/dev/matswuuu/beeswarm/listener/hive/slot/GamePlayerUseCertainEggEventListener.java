@@ -5,7 +5,7 @@ import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.item.base.egg.certain.CertainEgg;
 import dev.matswuuu.beeswarm.item.base.egg.certain.CertainEggManager;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
-import dev.matswuuu.beeswarm.utils.UserUtil;
+import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -26,13 +26,13 @@ public class GamePlayerUseCertainEggEventListener {
         var index = event.getIndex();
         var bee = user.getBees().get(index);
 
-        var uniqueBees = UserUtil.countUniqueBees(user);
+        var uniqueBees = GamePlayerUtil.countUniqueBees(user);
 
         if (bee == null) certainEggManager.hatch(item, user, index);
         else certainEggManager.transform(item, user, index, bee);
 
         new UserCompleteTaskEvent(user, QuestRequirement.DISCOVER_BEE_TYPE,
-                UserUtil.countUniqueBees(user) - uniqueBees).callEvent();
+                GamePlayerUtil.countUniqueBees(user) - uniqueBees).callEvent();
     }
 
 }

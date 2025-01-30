@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.hive.bee;
 
 import dev.matswuuu.beeswarm.hive.bee.ability.AbstractAbility;
-import dev.matswuuu.beeswarm.user.data.User;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import org.springframework.data.annotation.Transient;

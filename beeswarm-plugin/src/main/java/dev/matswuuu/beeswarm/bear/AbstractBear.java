@@ -2,11 +2,8 @@ package dev.matswuuu.beeswarm.bear;
 
 import dev.matswuuu.beeswarm.I18NPattern;
 import lombok.AccessLevel;
-import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
-import ru.cristalix.core.BukkitCorePlugin;
-import ru.cristalix.core.internal.SharedBukkitInternals;
 
 import java.util.List;
 

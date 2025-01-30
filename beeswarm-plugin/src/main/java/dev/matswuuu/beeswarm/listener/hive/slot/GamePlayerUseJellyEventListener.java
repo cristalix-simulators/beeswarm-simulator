@@ -8,7 +8,7 @@ import dev.matswuuu.beeswarm.hive.bee.Bee;
 import dev.matswuuu.beeswarm.item.base.egg.EggManager;
 import dev.matswuuu.beeswarm.item.base.jelly.Jelly;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
-import dev.matswuuu.beeswarm.utils.UserUtil;
+import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.util.I18n;
 import lombok.AccessLevel;
@@ -44,7 +44,7 @@ public class GamePlayerUseJellyEventListener {
             return;
         }
 
-        var uniqueBees = UserUtil.countUniqueBees(user);
+        var uniqueBees = GamePlayerUtil.countUniqueBees(user);
 
         jellyRoll: {
             for (int i = 1; i <= amount; i++) {
@@ -68,7 +68,7 @@ public class GamePlayerUseJellyEventListener {
         new UserCompleteTaskEvent(user, QuestRequirement.FEED_TREAT_TO_BEE,
                 jelly.getName(), amount).callEvent();
         new UserCompleteTaskEvent(user, QuestRequirement.DISCOVER_BEE_TYPE,
-                UserUtil.countUniqueBees(user) - uniqueBees).callEvent();
+                GamePlayerUtil.countUniqueBees(user) - uniqueBees).callEvent();
     }
 
 }

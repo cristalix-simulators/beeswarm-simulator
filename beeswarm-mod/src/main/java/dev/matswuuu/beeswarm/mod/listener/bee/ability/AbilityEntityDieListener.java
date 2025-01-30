@@ -30,7 +30,7 @@ public class AbilityEntityDieListener implements EventListener<EntityDieEvent> {
 
         val ability = (Ability) entity;
         val bee = beeService.getBee(ability.getBeeIndex());
-        beeService.getTokens().remove(bee);
+        beeService.getTokens().remove(bee.getIndex());
     }
 
 }

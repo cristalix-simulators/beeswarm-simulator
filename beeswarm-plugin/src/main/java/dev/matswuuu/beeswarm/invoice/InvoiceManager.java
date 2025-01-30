@@ -27,18 +27,6 @@ public class InvoiceManager {
     List<InvoiceGroup> invoiceGroups;
     Map<String, InvoiceElement> invoiceElements;
 
-    private String getDiscountPriceText(UUID playerId, int price) {
-        var discount = couponsService.getDiscount(playerId);
-
-        if (discount > 0) {
-            var crystalDiscount = couponsService.priceWithDiscountInt(playerId, price);
-            return "§7§m%s§r §a%s §c§l-%s%%".formatted(price, crystalDiscount, discount);
-        }
-
-        return String.valueOf(price);
-    }
-
-
     public void loadScreen(User user) {
         ModTransferManager.get().send(ModTransferChannel.DONATE_SCREEN_LOAD, user, invoiceGroups);
         openDonateScreen(user);

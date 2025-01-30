@@ -4,7 +4,6 @@ import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.user.passiveability.UserEquipPassiveAbilityEvent;
 import dev.matswuuu.beeswarm.event.user.passiveability.UserRemovePassiveAbilityEvent;
 import dev.matswuuu.beeswarm.service.stat.StatService;
-import dev.matswuuu.beeswarm.utils.ItemUtil;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import lombok.AccessLevel;

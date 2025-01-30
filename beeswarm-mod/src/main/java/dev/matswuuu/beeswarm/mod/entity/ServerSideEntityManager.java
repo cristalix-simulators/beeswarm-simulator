@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.mod.entity;
 import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
+import dev.matswuuu.sprukkit.mod.util.Location;
 import dev.xdark.clientapi.event.render.RenderTickPost;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -35,11 +36,10 @@ public class ServerSideEntityManager implements Manager {
                 val y = lastY + (originalEntity.getY() - lastY) * partialTicks -
                         (scale == 1 ? 0.5 : scale * 0.7);
                 val z = lastZ + (originalEntity.getZ() - lastZ) * partialTicks;
+                val yaw = originalEntity.getRotationYaw();
+                val pitch = originalEntity.getRotationPitch();
 
-                val renderEntity = enemyMob.getRenderEntity();
-                renderEntity.teleport(x, y, z);
-                renderEntity.setYaw(originalEntity.getRotationYaw());
-                renderEntity.setPitch(originalEntity.getRotationPitch());
+                mob.setLocation(new Location(x, y, z, yaw, pitch));
             }
         });
     }

@@ -11,7 +11,7 @@ import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.item.ItemName;
 import dev.matswuuu.beeswarm.entity.mob.enemy.area.event.EventMobManager;
 import dev.matswuuu.beeswarm.entity.token.TokenService;
-import dev.matswuuu.beeswarm.utils.UserUtil;
+import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.scheduler.SchedulerService;
 import dev.matswuuu.sprukkit.library.util.I18n;
@@ -156,7 +156,7 @@ public class RogueViciousBeeManager {
                     rewardMax : RandomUtils.nextLong(rewardMin, rewardMax);
             amount = (int) (amount * rewardPercent) + 1;
 
-            new RewardUserEvent(UserUtil.getUser(player), I18N.BEESWARM_ROGUEVICIOUSBEE_REWARD)
+            new RewardUserEvent(GamePlayerUtil.getGamePlayer(player), I18N.BEESWARM_ROGUEVICIOUSBEE_REWARD)
                     .setItems(Map.of(ItemName.STINGER, amount + (mob.isGifted() ? giftedBonus : 0L)))
                     .callEvent();
         }

@@ -4,7 +4,7 @@ import dev.matswuuu.beeswarm.command.completer.field.FieldTabCompleter;
 import dev.matswuuu.beeswarm.command.completer.field.sprout.SproutTabCompleter;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.field.sprout.SproutService;
-import dev.matswuuu.beeswarm.utils.UserUtil;
+import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.sprukkit.library.command.annotations.Command;
 import dev.matswuuu.sprukkit.library.command.annotations.CommandHandler;
 import dev.matswuuu.sprukkit.library.command.annotations.SubCommand;
@@ -49,7 +49,7 @@ public class SproutSpawnCommand {
 
         sproutService.spawnSprout(
                 sproutName,
-                UserUtil.getUser(summoner),
+                GamePlayerUtil.getGamePlayer(summoner),
                 fieldService.getField(fieldName),
                 required
         );

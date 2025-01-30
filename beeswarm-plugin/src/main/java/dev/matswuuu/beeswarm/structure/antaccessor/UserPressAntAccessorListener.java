@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.structure.antaccessor;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.event.user.structure.UserPressStructureEvent;
 import dev.matswuuu.beeswarm.item.ItemName;
+import dev.matswuuu.beeswarm.service.challenge.ant.AntChallengeService;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.message.MessageUtil;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
@@ -18,7 +19,7 @@ import ru.cristalix.wada.Wada;
 public class UserPressAntAccessorListener {
 
     UserRepository userRepository;
-    AntChallengeManager antChallengeManager;
+    AntChallengeService antChallengeService;
 
     @GenericEventHandler
     public void onUserPressStructure(UserPressStructureEvent<AntAccessor> event) {
@@ -34,7 +35,7 @@ public class UserPressAntAccessorListener {
 
         Wada.get().getCountingModule()
                 .counting(user.getPlayer(), "§e3", "§62", "§c1", "§cSTART!");
-        antChallengeManager.start(user);
+        antChallengeService.startChallenge(user);
     }
 
 }

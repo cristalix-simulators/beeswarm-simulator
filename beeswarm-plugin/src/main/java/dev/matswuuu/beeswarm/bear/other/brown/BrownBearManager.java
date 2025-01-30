@@ -10,7 +10,7 @@ import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 import dev.matswuuu.beeswarm.quest.data.QuestState;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.ObjectUtils;
-import dev.matswuuu.beeswarm.utils.UserUtil;
+import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -110,7 +110,7 @@ public class BrownBearManager {
     }
 
     private void npcClick(Player player) {
-        var user = UserUtil.getUser(player);
+        var user = GamePlayerUtil.getGamePlayer(player);
         var quest = user.getQuests().getCurrentQuest(bear.getName());
 
         if ((quest == null) || (quest.getState() == QuestState.FINISHED))

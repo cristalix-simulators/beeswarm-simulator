@@ -12,6 +12,7 @@ import dev.matswuuu.beeswarm.message.MessageUtil;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 import dev.matswuuu.beeswarm.user.data.StatName;
 import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.beeswarm.utils.CooldownUtil;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -31,10 +32,6 @@ public class PollenConversionService {
 
     GuideService guideService;
 
-    Cache<UUID, Map<Integer, Long>> cooldownMap = CacheBuilder.newBuilder()
-            .expireAfterWrite(1, TimeUnit.MINUTES)
-            .build();
-
     public void convert(User user, Bee bee) {
         var statMap = user.getStatMap();
         var hasSubscription = user.getSubscriptions().containsKey("honey_speed");
@@ -47,25 +44,15 @@ public class PollenConversionService {
         pollen = Math.min(pollen, user.getPollen());
         instantConvert(user, pollen);
 
-        if (user.getGuideState().getCurrentNpc() == 3)
+        if (user.getGuideState().getCurrentNpc() == 3) {
             guideService.start(user, 4);
+        }
 
         if (user.getPollen() < 1) {
             user.setConverting(false);
             ModTransferManager.get().send(ModTransferChannel.HIVE_CONVERT, user, false);
             user.setPollen(0);
         }
-    }
-
-    @SneakyThrows
-    public Map<Integer, Long> getBeesCooldown(UUID uuid) {
-        return cooldownMap.get(uuid, HashMap::new);
-    }
-
-    public void addBeeCooldown(UUID uuid, int beeIndex, long next) {
-        var map = getBeesCooldown(uuid);
-        map.put(beeIndex, next);
-        cooldownMap.put(uuid, map);
     }
 
     public boolean instantConvert(User user, double pollen, boolean bypass) {

@@ -12,6 +12,7 @@ import dev.xdark.clientapi.event.render.RenderTickPre;
 import dev.xdark.clientapi.settings.KeyBinding;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 import lombok.val;
 import org.lwjgl.input.Keyboard;
 import ru.cristalix.enginex.Enginex;
@@ -25,12 +26,13 @@ import ru.cristalix.enginex.util.math.V3;
 
 import java.util.*;
 
-@FieldDefaults(level = AccessLevel.PRIVATE)
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class PassiveAbilityService implements Manager, Bind {
 
-    final Map<String, PassiveAbility> abilities = new HashMap<>();
+    Map<String, PassiveAbility> abilities = new HashMap<>();
+    VerticalLayout mainLayout = new VerticalLayout(4);
 
-    VerticalLayout mainLayout;
+    @NonFinal
     boolean chatWasOpened;
 
     @Override
@@ -72,8 +74,7 @@ public class PassiveAbilityService implements Manager, Bind {
 
     @Override
     public void initialize() {
-        mainLayout = new VerticalLayout(4)
-                .setOriginAndAlign(Relative.BOTTOM_LEFT)
+        mainLayout.setOriginAndAlign(Relative.BOTTOM_LEFT)
                 .setPos(new V3(4, -4));
         Overlay.add(mainLayout);
     }

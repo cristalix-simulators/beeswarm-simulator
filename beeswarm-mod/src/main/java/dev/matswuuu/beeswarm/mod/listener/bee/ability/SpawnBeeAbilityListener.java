@@ -11,7 +11,6 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import ru.cristalix.enginex.Enginex;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
@@ -33,7 +32,7 @@ public class SpawnBeeAbilityListener implements MessageListener<Ability> {
     @Override
     public void onReceived(ByteBufHandlerService context, Ability object) {
         val bee = beeService.getBee(object.getBeeIndex());
-        val previousToken = beeService.getTokens().put(bee, object);
+        val previousToken = beeService.getTokens().put(bee.getIndex(), object);
         if (previousToken != null) {
             new EntityDieEvent<>(previousToken).call();
         }

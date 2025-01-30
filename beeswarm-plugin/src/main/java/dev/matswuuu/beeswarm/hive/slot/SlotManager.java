@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.hive.slot;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.beeswarm.utils.UserUtil;
+import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerInitializeEvent;
 import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
@@ -48,6 +48,10 @@ public class SlotManager {
     @NonFinal
     World world;
 
+    public Location getHiveSlot(int beeIndex) {
+        return hiveBlocks.get(beeIndex);
+    }
+
     @PostConstruct
     public void init() {
         var startWorld = gameWorldService.getGameWorld("start-new-year");
@@ -67,7 +71,7 @@ public class SlotManager {
     }
 
     @GenericEventHandler
-    public void onBreakBlock(BlockBreakEvent event) {
+    public void onBlockBreak(BlockBreakEvent event) {
         var block = event.getBlock();
         var world = block.getWorld();
         var x = block.getX();
@@ -88,7 +92,7 @@ public class SlotManager {
         var player = event.getPlayer();
         if (!player.getWorld().equals(world)) return;
 
-        var user = UserUtil.getUser(player);
+        var user = GamePlayerUtil.getGamePlayer(player);
         for (int i = 0; i < user.getBees().size(); i++)
             updateSlot(user, i);
     }
@@ -152,7 +156,7 @@ public class SlotManager {
                 .findFirst()
                 .map(hiveBlocks::indexOf)
                 .ifPresent(index -> {
-                    var user = UserUtil.getUser(event.getPlayer());
+                    var user = GamePlayerUtil.getGamePlayer(event.getPlayer());
                     var bees = user.getBees();
 
                     if (bees.size() - 1 < index)

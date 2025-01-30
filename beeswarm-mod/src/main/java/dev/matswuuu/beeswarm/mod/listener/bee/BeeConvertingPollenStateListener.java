@@ -1,8 +1,9 @@
 package dev.matswuuu.beeswarm.mod.listener.bee;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
-import dev.matswuuu.beeswarm.mod.hive.slot.HiveSlotService;
+import dev.matswuuu.beeswarm.controller.bee.handler.BeeHiveHandler;
 import dev.matswuuu.beeswarm.mod.service.bee.BeeService;
+import dev.matswuuu.beeswarm.mod.service.bee.ClientBeeEntityController;
 import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
 import dev.matswuuu.sprukkit.mod.modtransfer.MessageListener;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.ByteBufHandlerService;
@@ -18,7 +19,7 @@ public class BeeConvertingPollenStateListener implements MessageListener<Boolean
     @AutowiredBean
     BeeService beeService;
     @AutowiredBean
-    HiveSlotService hiveSlotService;
+    ClientBeeEntityController beeEntityController;
 
     @Override
     public Class<Boolean> getObjectType() {
@@ -32,9 +33,12 @@ public class BeeConvertingPollenStateListener implements MessageListener<Boolean
 
     @Override
     public void onReceived(ByteBufHandlerService context, Boolean object) {
-        hiveSlotService.setConverting(object);
-        for (val bee : beeService.getBees())
-            if (bee != null) bee.setGatheringBlock(null);
+        val handler = beeEntityController.getHandler(BeeHiveHandler.class);
+        handler.setConverting(null, object);
+
+        for (val bee : beeService.getBees()) {
+            if (bee != null) bee.setTarget(null);
+        }
     }
 
 }

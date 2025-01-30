@@ -4,7 +4,7 @@ import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.event.user.guide.UserReadGuideDialogueEvent;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.beeswarm.utils.UserUtil;
+import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerInitializeEvent;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
@@ -70,7 +70,7 @@ public class GuideService {
                 .timeOut(0)
                 .closeOnEsc(true)
                 .onAnswer(p -> new UserReadGuideDialogueEvent(
-                        UserUtil.getUser(p), npcIndex, branchIndex).callEvent())
+                        GamePlayerUtil.getGamePlayer(p), npcIndex, branchIndex).callEvent())
                 .addDialog(messages.getFirst());
 
         for (int i = 1; i < messages.size(); i++)

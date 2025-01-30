@@ -11,7 +11,7 @@ import dev.matswuuu.beeswarm.user.data.StatName;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.CooldownUtil;
 import dev.matswuuu.beeswarm.utils.StatUtil;
-import dev.matswuuu.beeswarm.utils.UserUtil;
+import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.sprukkit.library.event.packet.AsyncGamePlayerReceivePacketEvent;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
@@ -72,7 +72,7 @@ public class ToolManager {
 
     @GenericEventHandler
     public void onAsyncGamePlayerReceivePacket(AsyncGamePlayerReceivePacketEvent<PacketPlayInArmAnimation> event) {
-        var user = UserUtil.getUser(event.getPlayer());
+        var user = GamePlayerUtil.getGamePlayer(event.getPlayer());
         var tool = (Tool) user.getEquipment().get(Equipment.TOOL);
         var cooldown = tool.getCooldown();
         schedulerService.runTask(() -> CooldownUtil.execute(user, "tool", () -> dig(user), cooldown));

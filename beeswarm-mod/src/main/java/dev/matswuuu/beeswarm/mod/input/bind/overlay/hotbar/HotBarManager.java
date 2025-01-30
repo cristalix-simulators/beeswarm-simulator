@@ -10,12 +10,8 @@ import dev.matswuuu.sprukkit.mod.module.BeanInjector;
 
 public class HotBarManager extends OverlayBindManager<HotBarContainer> {
 
-    // todo: add to reflector inherited dependencies check
-    @AutowiredBean
-    BindManager bindManager;
-
-    public HotBarManager(BindManager bindManager) {
-        super(new HotBarContainer(), bindManager);
+    public HotBarManager() {
+        super(new HotBarContainer());
     }
 
     @Override

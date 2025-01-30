@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.entity.mob;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.entity.WorldEntity;
+import dev.matswuuu.sprukkit.library.util.WorldUtil;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
@@ -26,7 +27,6 @@ public abstract class AbstractMob<T extends Entity> implements WorldEntity<T> {
     int entityTypeId = EntityType.ARMOR_STAND.typeId;
     UUID uuid = UUID.randomUUID();
     String name;
-    String localizedName;
     String description;
     double speed;
     float width;
@@ -39,8 +39,8 @@ public abstract class AbstractMob<T extends Entity> implements WorldEntity<T> {
 
     @Override
     public void spawnEntity(Location spawnLocation) {
-        var craftWorld = ((CraftWorld) spawnLocation.getWorld());
-        craftWorld.addEntity(entity, CreatureSpawnEvent.SpawnReason.CUSTOM);
+        var world = WorldUtil.getNMSWorld(spawnLocation);
+        world.addEntity(entity, CreatureSpawnEvent.SpawnReason.CUSTOM);
     }
 
     public String getOriginalName() {

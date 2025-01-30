@@ -3,6 +3,8 @@ package dev.matswuuu.beeswarm.hive.bee.ability;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.gson.JsonObject;
 import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.field.FieldService;
+import dev.matswuuu.beeswarm.field.flower.FlowerBlock;
 import dev.matswuuu.beeswarm.service.json.JsonManager;
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.event.user.token.UserTokenSpawnEvent;
@@ -13,13 +15,16 @@ import dev.matswuuu.sprukkit.library.game.sound.SoundManager;
 import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.library.util.BlockUtils;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.Location;
+import org.bukkit.entity.Player;
 import org.springframework.stereotype.Service;
 
+import java.util.Collection;
 import java.util.Map;
 
 @Service
@@ -57,7 +62,10 @@ public class AbilityService implements JsonManager {
     @SneakyThrows
     public AbstractAbility createAbility(String name) {
         var entry = jsonAbilities.get(name);
-        return (AbstractAbility) objectMapper.readValue(entry.getValue().toString(), entry.getKey());
+        var json = entry.getValue().toString();
+        var ability = (AbstractAbility) objectMapper.readValue(json, entry.getKey());
+        ability.setNextSpawn(System.currentTimeMillis() + 30_000);
+        return ability;
     }
 
     public void createToken(Bee bee, User user,

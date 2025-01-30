@@ -4,7 +4,7 @@ import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.event.user.structure.UserPressStructureEvent;
 import dev.matswuuu.beeswarm.utils.TimeFormatter;
-import dev.matswuuu.beeswarm.utils.UserUtil;
+import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.util.I18n;
@@ -62,7 +62,7 @@ public class StructureService {
     }
 
     private void playerPressStructure(Player player, Structure structure) {
-        var user = UserUtil.getUser(player);
+        var user = GamePlayerUtil.getGamePlayer(player);
         var id = structure.getId();
         var map = user.getCooldownMap();
 

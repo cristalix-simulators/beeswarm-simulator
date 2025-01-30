@@ -79,7 +79,7 @@ stats:
     class: "dev.matswuuu.beeswarm.user.data.PercentageStat"
   - name: "DEFENSE"
     value: 0
-    class: "dev.matswuuu.beeswarm.user.data.PercentageStat"
+    class: "dev.matswuuu.beeswarm.user.data.ProgressiveStat"
   - name: "BEE_ATTACK"
     value: 1
     class: "dev.matswuuu.beeswarm.user.data.PercentageStat"

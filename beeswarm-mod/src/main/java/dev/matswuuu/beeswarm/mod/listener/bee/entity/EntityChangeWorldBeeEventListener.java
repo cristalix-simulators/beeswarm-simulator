@@ -1,8 +1,10 @@
 package dev.matswuuu.beeswarm.mod.listener.bee.entity;
 
-import dev.matswuuu.beeswarm.mod.data.entity.bee.Bee;
+import dev.matswuuu.beeswarm.controller.bee.handler.BeeGatherHandler;
+import dev.matswuuu.beeswarm.mod.data.entity.bee.ClientBee;
 import dev.matswuuu.beeswarm.mod.event.entity.EntityChangeWorldEvent;
 import dev.matswuuu.beeswarm.mod.service.bee.BeeService;
+import dev.matswuuu.beeswarm.mod.service.bee.ClientBeeEntityController;
 import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
 import dev.matswuuu.sprukkit.mod.event.EventListener;
 import lombok.AccessLevel;
@@ -17,6 +19,8 @@ public class EntityChangeWorldBeeEventListener implements EventListener<EntityCh
 
     @AutowiredBean
     BeeService beeService;
+    @AutowiredBean
+    ClientBeeEntityController beeEntityController;
 
     @Override
     public Class<EntityChangeWorldEvent> getEventClass() {
@@ -26,12 +30,15 @@ public class EntityChangeWorldBeeEventListener implements EventListener<EntityCh
     @Override
     public void onEvent(EntityChangeWorldEvent event) {
         val entity = event.getEntity();
-        if (!(entity instanceof Bee)) return;
+        if (!(entity instanceof ClientBee)) return;
 
-        val bee = (Bee) entity;
-        bee.setGatheringBlock(null);
+        val bee = (ClientBee) entity;
+        bee.setTarget(null);
         beeService.getTargetMobs().clear();
         beeService.getTokens().clear();
+
+        val handler = beeEntityController.getHandler(BeeGatherHandler.class);
+        handler.removeData(null, bee.getIndex());
     }
 
 }

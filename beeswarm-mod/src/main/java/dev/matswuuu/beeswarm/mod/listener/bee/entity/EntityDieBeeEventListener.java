@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.mod.listener.bee.entity;
 
-import dev.matswuuu.beeswarm.mod.data.entity.bee.Bee;
+import dev.matswuuu.beeswarm.mod.data.entity.bee.ClientBee;
 import dev.matswuuu.beeswarm.mod.event.entity.EntityDieEvent;
 import dev.matswuuu.beeswarm.mod.service.bee.BeeService;
 import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
@@ -26,7 +26,7 @@ public class EntityDieBeeEventListener implements EventListener<EntityDieEvent> 
     @Override
     public void onEvent(EntityDieEvent event) {
         val entity = event.getEntity();
-        if (entity instanceof Bee) beeService.removeBee((Bee) entity);
+        if (entity instanceof ClientBee) beeService.removeBee((ClientBee) entity);
     }
 
 }

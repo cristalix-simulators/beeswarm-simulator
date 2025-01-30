@@ -24,7 +24,6 @@ item:
               INSTANT_CONVERSION: 0.1
               CONVERT_RATE: 0.25
             unusable:
-              - purple-potion
               - super-smoothie
           - name: oil
             duration: 600
@@ -32,7 +31,6 @@ item:
               MOVE_SPEED: 0.03
             unusable:
               - purple-potion
-              - super-smoothie
           - name: glue
             duration: 600
             buffs:
@@ -47,7 +45,6 @@ item:
               CRITICAL_CHANCE: 0.05
               WHITE_POLLEN: 0.25
             unusable:
-              - purple-potion
               - super-smoothie
           - name: purple-potion
             duration: 900

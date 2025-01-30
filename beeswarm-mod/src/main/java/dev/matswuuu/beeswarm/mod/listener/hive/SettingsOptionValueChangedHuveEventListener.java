@@ -1,10 +1,7 @@
 package dev.matswuuu.beeswarm.mod.listener.hive;
 
 import dev.matswuuu.beeswarm.mod.event.settings.option.SettingsOptionValueChangedEvent;
-import dev.matswuuu.beeswarm.mod.hive.slot.HiveSlot;
 import dev.matswuuu.beeswarm.mod.hive.slot.HiveSlotService;
-import dev.matswuuu.beeswarm.mod.screen.settings.SettingsService;
-import dev.matswuuu.beeswarm.mod.service.hide.HideService;
 import dev.matswuuu.beeswarm.mod.utils.SettingsConstants;
 import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
 import dev.matswuuu.sprukkit.mod.event.EventListener;

@@ -70,6 +70,7 @@ public abstract class EnemyMob extends AbstractMob<EntityEnemyMob> {
     }
 
     public Location getLocation() {
+        if (entity == null) return null;
         return new Location(entity.world.getWorld(), entity.getX(), entity.getY(), entity.getZ());
     }
 

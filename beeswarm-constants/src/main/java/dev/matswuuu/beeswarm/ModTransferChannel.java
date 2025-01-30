@@ -44,7 +44,6 @@ public class ModTransferChannel {
     public final String FIELD_BOOST_REMOVE = "bss:field_boost_rem";
 
     public final String HIVE_CONVERT = "bss:convert";
-    public final String HIVE_BEE_CONVERTED_HONEY = "bss:bee-converted";
     public final String HIVE_SLOTS_LOAD = "bss:slots-load";
     public final String HIVE_SLOT_UPDATE = "bss:update-slot";
     public final String HIVE_SLOT_SCREEN_OPEN = "bss:open_slot";
@@ -91,6 +90,7 @@ public class ModTransferChannel {
     public final String SPAWN_ROGUE_VICIOUS_BEE_CIRCLES = "bss:vicious-circles";
 
     public final String REMOVE_ENTITY = "bss:remove-entity";
+    public final String ENTITY_SYNCHRONIZE_TIME = "bss:sync-time";
 
     public final String BLENDER_IS_CHOICE_SCREEN_LOADED = "bss:blender-ch-loaded";
     public final String BLENDER_REQUEST_CHOICE_SCREEN_LOAD = "bss:blender-req-ch";

@@ -2,7 +2,6 @@ package dev.matswuuu.beeswarm.world;
 
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.ObjectUtils;
-import dev.matswuuu.sprukkit.library.configuration.PluginInitializedEvent;
 import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
 import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
@@ -14,7 +13,6 @@ import org.bukkit.Bukkit;
 import org.bukkit.World;
 import org.bukkit.craftbukkit.v1_12_R1.CraftWorld;
 import org.bukkit.entity.Player;
-import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -32,8 +30,6 @@ public class BeeSwarmWorldService {
 
     @PostConstruct
     public void initialize() {
-        net.minecraft.server.v1_12_R1.World.DISABLE_BLOCK_PHYSICS = true;
-        DefaultChunkData.chunkLight = new FixedChunkLight((byte) -1);
         Bukkit.getWorlds().forEach(world -> {
             ((CraftWorld) world).getHandle().fullSavingDisabled = true;
         });

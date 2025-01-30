@@ -3,7 +3,6 @@ package dev.matswuuu.beeswarm.leaderboard;
 import dev.matswuuu.beeswarm.leaderboard.data.Leaderboard;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.library.configuration.database.mongo.MongoConfiguration;
-import dev.matswuuu.sprukkit.library.scheduler.Scheduler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -18,7 +17,6 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 import ru.cristalix.core.permissions.*;
 
-import java.util.Arrays;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;

@@ -11,8 +11,6 @@ import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.ByteBufHandlerService;
 import dev.matswuuu.sprukkit.mod.util.ItemBuilder;
 import dev.matswuuu.sprukkit.mod.util.Location;
 import dev.xdark.clientapi.item.Item;
-import gg.cristalix.particle.system.values.number.DoubleValue;
-import gg.cristalix.particle.system.values.number.IntValue;
 import gg.cristalix.particle.system.values.number.NumberValue;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;

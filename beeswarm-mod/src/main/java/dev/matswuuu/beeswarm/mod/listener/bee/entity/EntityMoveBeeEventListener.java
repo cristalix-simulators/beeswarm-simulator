@@ -1,19 +1,14 @@
 package dev.matswuuu.beeswarm.mod.listener.bee.entity;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
-import dev.matswuuu.beeswarm.mod.data.entity.bee.Bee;
+import dev.matswuuu.beeswarm.mod.data.entity.bee.ClientBee;
 import dev.matswuuu.beeswarm.mod.event.entity.EntityMoveEvent;
-import dev.matswuuu.beeswarm.mod.event.entity.EntitySpawnEvent;
-import dev.matswuuu.beeswarm.mod.hive.slot.HiveSlotService;
-import dev.matswuuu.beeswarm.mod.service.bee.BeeService;
+import dev.matswuuu.beeswarm.mod.service.bee.ClientBeeEntityController;
 import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
 import dev.matswuuu.sprukkit.mod.event.EventListener;
-import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import ru.cristalix.enginex.Enginex;
 
 @SuppressWarnings("rawtypes")
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -21,9 +16,7 @@ import ru.cristalix.enginex.Enginex;
 public class EntityMoveBeeEventListener implements EventListener<EntityMoveEvent> {
 
     @AutowiredBean
-    BeeService beeService;
-    @AutowiredBean
-    HiveSlotService hiveSlotService;
+    ClientBeeEntityController beeEntityController;
 
     @Override
     public Class<EntityMoveEvent> getEventClass() {
@@ -32,25 +25,11 @@ public class EntityMoveBeeEventListener implements EventListener<EntityMoveEvent
 
     @Override
     public void onEvent(EntityMoveEvent event) {
-        val e = event.getEntity();
-        if (!(e instanceof Bee)) return;
+        val entity = event.getEntity();
+        if (!(entity instanceof ClientBee)) return;
 
-        val bee = (Bee) e;
-        val tokens = beeService.getTokens();
-        val token = tokens.get(bee);
-
-        if (hiveSlotService.isConverting()) hiveSlotService.convertPollen(bee);
-        else if (token != null) {
-            if (bee.moveTo(token.getLocation().getV3())) {
-                tokens.remove(bee);
-                token.setTimeCreated(System.currentTimeMillis());
-                ModTransferManager.get().send(
-                        ModTransferChannel.HIVE_BEE_TOKEN_AVAILABLE_FOR_COLLECTION, token.getUuid());
-                Enginex.getMinecraft().execute(() -> new EntitySpawnEvent<>(token).call());
-            }
-        } else if (!beeService.getTargetMobs().isEmpty()) beeService.attackMob(bee);
-        else if (bee.getGatheringBlock() != null) beeService.gather(bee);
-        else bee.followPlayer();
+        val bee = (ClientBee) entity;
+        beeEntityController.move(null, bee.getIndex(), bee);
     }
 
 }

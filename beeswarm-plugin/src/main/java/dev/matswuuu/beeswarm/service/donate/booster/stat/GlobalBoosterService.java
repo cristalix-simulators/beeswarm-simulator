@@ -6,7 +6,7 @@ import dev.matswuuu.beeswarm.data.donate.booster.BoosterType;
 import dev.matswuuu.beeswarm.data.donate.booster.StatBoosterData;
 import dev.matswuuu.beeswarm.service.donate.booster.BoosterService;
 import dev.matswuuu.beeswarm.utils.StatUtil;
-import dev.matswuuu.beeswarm.utils.UserUtil;
+import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
 import dev.matswuuu.sprukkit.library.util.I18n;
 import lombok.AccessLevel;
@@ -35,7 +35,7 @@ public class GlobalBoosterService implements BoosterService<StatBoosterData> {
 
     private void changeStats(UUID playerId, StatBoosterData boosterData,
                              int multiplier) {
-        var user = UserUtil.getUser(playerId);
+        var user = GamePlayerUtil.getGamePlayer(playerId);
         var percent = boosterData.getPercent();
         StatUtil.merge(user, boosterData.getBuff(), percent * multiplier);
     }

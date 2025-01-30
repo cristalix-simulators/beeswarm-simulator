@@ -1,0 +1,131 @@
+package dev.matswuuu.beeswarm.hive.bee.handler;
+
+import dev.matswuuu.beeswarm.controller.bee.handler.BeeAttackHandler;
+import dev.matswuuu.beeswarm.controller.bee.BeeEntityController;
+import dev.matswuuu.beeswarm.entity.mob.enemy.area.event.EventMob;
+import dev.matswuuu.beeswarm.event.user.mob.UserAttackEnemyMobEvent;
+import dev.matswuuu.beeswarm.event.user.mob.enemy.UserDefeatEnemyMobEvent;
+import dev.matswuuu.beeswarm.event.user.mob.enemy.event.EventMobDefeatedEvent;
+import dev.matswuuu.beeswarm.hive.bee.Bee;
+import dev.matswuuu.beeswarm.user.data.StatName;
+import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.beeswarm.util.V3;
+import dev.matswuuu.beeswarm.utils.CooldownUtil;
+import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
+import dev.matswuuu.beeswarm.utils.ObjectUtils;
+import lombok.val;
+import org.apache.commons.lang3.RandomUtils;
+import org.bukkit.entity.Skeleton;
+import org.springframework.stereotype.Component;
+
+import java.util.*;
+import java.util.concurrent.TimeUnit;
+import java.util.stream.Collectors;
+
+@Component
+public class ServerBeeAttackHandler extends BeeAttackHandler {
+
+    public ServerBeeAttackHandler(BeeEntityController beeEntityController) {
+        super(beeEntityController);
+    }
+
+    private int countDamage(Bee bee, User user) {
+        var additionalDamage = switch (bee.getBeeType().getColor()) {
+            case COLORLESS -> StatName.BEE_COLORLESS_ATTACK;
+            case BLUE -> StatName.BEE_BLUE_ATTACK;
+            case RED -> StatName.BEE_RED_ATTACK;
+        };
+
+        var statMap = user.getStatMap();
+        var total = (bee.getDamage() * statMap.getValue(additionalDamage) *
+                statMap.getValue(StatName.BEE_ATTACK)) * (bee.isGifted() ? 1.5 : 1);
+//            var totalDamage = (int) pollenManager.multiplyCritical(user, total);
+        return (int) total;
+    }
+    
+    @Override
+    protected SortedMap<V3, Integer> getTargetMobs(UUID playerId) {
+        var targetMobs = GamePlayerUtil.getGamePlayer(playerId).getTargetMobs();
+        var playerPosition = beeEntityController.getPlayerPosition(playerId);
+        var comparator = Comparator.<V3>comparingDouble(o -> o.squaredDistance(playerPosition));
+
+        var map = new TreeMap<V3, Integer>(comparator);
+        for (int i = 0; i < targetMobs.size(); i++) {
+            var location = targetMobs.get(i).getLocation();
+            if (location != null) {
+                var v3 = new V3(location.getX(), location.getY(), location.getZ());
+                map.put(v3, i);
+            }
+        }
+
+        return map;
+    }
+
+    @Override
+    protected V3 getBeePosition(UUID playerId, int beeIndex, int targetIndex) {
+        var gamePlayer = GamePlayerUtil.getGamePlayer(playerId);
+        var mobEntity = gamePlayer.getTargetMobs().get(targetIndex).getEntity();
+
+        var yaw = mobEntity.getHeadRotation();
+        if (yaw > 180) yaw -= 360;
+        else if (yaw < -180) yaw += 360;
+        var beesSize = gamePlayer.getBees().size();
+        var yawBee = (yaw + 205 - (25 * beesSize) + 50 * beeIndex) % 360;
+
+        var bb = mobEntity.getBoundingBox();
+        var radius = Math.abs(bb.a - bb.d);
+        var multiplier = Math.max(0.8, radius / 1.4);
+
+        var radians = Math.toRadians(yawBee);
+        var sideOffset = new V3(-Math.sin(radians), 0, Math.cos(radians))
+                .multiply(multiplier + RandomUtils.nextDouble(0, 0.2));
+        var currentX = mobEntity.getX() + sideOffset.getX();
+        var currentY = bb.b + mobEntity.getHeadHeight();
+        var currentZ = mobEntity.getZ() + sideOffset.getZ();
+        return new V3(currentX, currentY, currentZ);
+    }
+
+    @Override
+    protected void attack(UUID playerId, int beeIndex) {
+        var user = GamePlayerUtil.getGamePlayer(playerId);
+
+        CooldownUtil.execute(user, "attack-mob-%s".formatted(beeIndex), () -> {
+            var targetMobs = user.getTargetMobs();
+            var playerLocation = user.getPlayer().getLocation();
+            targetMobs.sort(Comparator.comparing(mob -> {
+                var mobLocation = mob.getLocation();
+                if (mobLocation.getWorld().equals(playerLocation.getWorld())) {
+                    return mobLocation.distanceSquared(playerLocation);
+                } else {
+                    return Double.MAX_VALUE;
+                }
+            }));
+            var target = targetMobs.getFirst();
+
+            var bee = user.getBees().get(beeIndex);
+            if (bee.getLevel() < target.getLevel()) {
+//                ModTransferManager.get().send(ModTransferChannel.MOB_MISS, user, target.getEntity().id);
+                // todo: send miss text
+                return;
+            }
+
+            var totalDamage = countDamage(bee, user);
+            var health = target.getHealth() - totalDamage;
+            target.setHealth(health);
+            new UserAttackEnemyMobEvent<>(user, target, totalDamage).callEvent();
+
+            if (health <= 0) {
+                if (target instanceof EventMob eventMob) {
+                    new EventMobDefeatedEvent<>(eventMob).callEvent();
+                } else {
+                    new UserDefeatEnemyMobEvent<>(user, target).callEvent();
+                }
+
+                target.setHealth(target.getMaxHealth());
+                target.getEntity().die();
+                targetMobs.remove(target);
+            }
+        }, RandomUtils.nextInt(1, 2), TimeUnit.SECONDS);
+    }
+
+}

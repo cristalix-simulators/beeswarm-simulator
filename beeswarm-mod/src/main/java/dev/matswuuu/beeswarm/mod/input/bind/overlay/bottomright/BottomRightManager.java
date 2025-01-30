@@ -10,12 +10,8 @@ import dev.matswuuu.sprukkit.mod.module.BeanInjector;
 
 public class BottomRightManager extends OverlayBindManager<BottomRightBindContainer> {
 
-    // todo: add to reflector inherited dependencies check
-    @AutowiredBean
-    BindManager bindManager;
-
-    public BottomRightManager(BindManager bindManager) {
-        super(new BottomRightBindContainer(), bindManager);
+    public BottomRightManager() {
+        super(new BottomRightBindContainer());
     }
 
     @Override

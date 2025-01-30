@@ -24,6 +24,8 @@ public abstract class AbstractAbility extends AbstractToken {
 
     @NonFinal
     boolean canCollect;
+    @NonFinal
+    long nextSpawn;
 
     public enum AbilityType {
         ATTACK,

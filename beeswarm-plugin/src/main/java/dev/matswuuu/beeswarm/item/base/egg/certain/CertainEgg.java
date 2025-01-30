@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.item.base.egg.certain;
 
-import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.item.AbstractItem;
 import dev.matswuuu.beeswarm.item.InventoryItem;
 import dev.matswuuu.beeswarm.utils.ItemUtil;

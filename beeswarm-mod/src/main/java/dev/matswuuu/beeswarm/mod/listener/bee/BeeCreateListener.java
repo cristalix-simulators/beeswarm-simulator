@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.mod.listener.bee;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
-import dev.matswuuu.beeswarm.mod.data.entity.bee.Bee;
+import dev.matswuuu.beeswarm.mod.data.entity.bee.ClientBee;
 import dev.matswuuu.beeswarm.mod.service.bee.BeeService;
 import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
 import dev.matswuuu.sprukkit.mod.modtransfer.MessageListener;
@@ -12,14 +12,14 @@ import lombok.experimental.FieldDefaults;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class BeeCreateListener implements MessageListener<Bee> {
+public class BeeCreateListener implements MessageListener<ClientBee> {
 
     @AutowiredBean
     BeeService beeService;
 
     @Override
-    public Class<Bee> getObjectType() {
-        return Bee.class;
+    public Class<ClientBee> getObjectType() {
+        return ClientBee.class;
     }
 
     @Override
@@ -28,7 +28,7 @@ public class BeeCreateListener implements MessageListener<Bee> {
     }
 
     @Override
-    public void onReceived(ByteBufHandlerService context, Bee object) {
+    public void onReceived(ByteBufHandlerService context, ClientBee object) {
         beeService.createBee(object);
     }
 

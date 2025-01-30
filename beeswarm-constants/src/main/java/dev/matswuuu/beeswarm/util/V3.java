@@ -4,13 +4,14 @@ import lombok.*;
 import lombok.experimental.Accessors;
 import lombok.experimental.FieldDefaults;
 
+@ToString
 @Accessors(chain = true)
 @Setter
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE)
 @AllArgsConstructor
 @NoArgsConstructor
-public class V3 implements Cloneable {
+public class V3 {
 
     double x;
     double y;
@@ -82,15 +83,12 @@ public class V3 implements Cloneable {
     }
 
     public double getLength() {
-        return Math.sqrt((x * x) + (y * y) + (z * z));
+        return Math.sqrt((x * x) + (y * y) + (z * z)) + 1;
     }
 
     public V3 normalize() {
         double length = getLength();
-        x /= length;
-        y /= length;
-        z /= length;
-        return this;
+        return divide(length);
     }
 
     public double squaredDistance(V3 v) {
@@ -100,9 +98,7 @@ public class V3 implements Cloneable {
         return d0 * d0 + d1 * d1 + d2 * d2;
     }
 
-
-    @Override
-    public V3 clone() {
+    public V3 copy() {
         return new V3(x, y, z);
     }
 

@@ -1,9 +1,6 @@
 package dev.matswuuu.beeswarm.hive.bee.ability.bearmorph;
 
 import dev.matswuuu.beeswarm.effect.container.StackableEffectContainer;
-import lombok.AccessLevel;
-import lombok.Getter;
-import lombok.experimental.FieldDefaults;
 import lombok.experimental.SuperBuilder;
 import org.springframework.data.annotation.PersistenceCreator;
 

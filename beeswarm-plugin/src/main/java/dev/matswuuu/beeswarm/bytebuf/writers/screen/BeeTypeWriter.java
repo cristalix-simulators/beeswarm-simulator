@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.bytebuf.writers.screen;
 
 import dev.matswuuu.beeswarm.hive.bee.BeeType;
-import dev.matswuuu.beeswarm.service.description.DescriptionServiceDispatcher;
+import dev.matswuuu.beeswarm.service.description.DescriptionService;
 import dev.matswuuu.beeswarm.service.stat.StatService;
 import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.context.ByteBufWriteContext;
@@ -18,7 +18,7 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor(onConstructor_ = {@Lazy, @Autowired})
 public class BeeTypeWriter implements ByteBufWriter<BeeType> {
 
-    DescriptionServiceDispatcher descriptionServiceDispatcher;
+    DescriptionService descriptionService;
     StatService statService;
 
     @Override
@@ -37,7 +37,7 @@ public class BeeTypeWriter implements ByteBufWriter<BeeType> {
         byteBuf.writeInt(abilities.size());
         for (var ability : abilities)
             byteBuf.writeString(ability)
-                    .writeString(descriptionServiceDispatcher.getDescription(ability))
+                    .writeString(descriptionService.getDescription(ability))
                     .writeBoolean(false);
     }
 

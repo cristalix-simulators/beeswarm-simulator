@@ -1,20 +1,16 @@
 package dev.matswuuu.beeswarm.mod.hive.slot;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
-import dev.matswuuu.beeswarm.mod.data.entity.bee.Bee;
 import dev.matswuuu.beeswarm.mod.screen.settings.SettingsService;
 import dev.matswuuu.beeswarm.mod.utils.SettingsConstants;
 import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.module.Manager;
-import dev.matswuuu.sprukkit.mod.util.EntityUtil;
 import dev.xdark.clientapi.math.AxisAlignedBB;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
-import lombok.experimental.NonFinal;
 import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.element.Text;
 import ru.cristalix.enginex.renderer.contexts.WorldContext;
 
 import java.util.ArrayList;
@@ -28,11 +24,6 @@ public class HiveSlotService implements Manager {
     List<HiveSlot> hiveSlots = new ArrayList<>();
     @AutowiredBean
     SettingsService settingsService;
-
-    @Setter
-    @Getter
-    @NonFinal
-    boolean converting;
 
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
@@ -78,30 +69,8 @@ public class HiveSlotService implements Manager {
         hiveSlot.setLevel(data.readInt());
     }
 
-    public void convertPollen(Bee bee) {
-        val index = bee.getIndex();
-        val beeLocation = bee.getLocation();
-        val playerLocation = EntityUtil.getPlayerV3();
-
-        if (bee.isMovingToPlayer()) {
-            bee.moveTo(playerLocation);
-            if (beeLocation.squaredDistance(playerLocation) < 0.01) {
-                ModTransferManager.get().send(ModTransferChannel.HIVE_BEE_CONVERTED_HONEY, index);
-                bee.setMovingToPlayer(false);
-            }
-            return;
-        }
-
-        val slotLocation = hiveSlots.get(index).getMid();
-        if (beeLocation.squaredDistance(slotLocation) <= 0.01) {
-            val entity = bee.getEntity();
-            val yaw = entity.getPrevRotationYaw();
-
-            if (yaw >= 360 * 2) bee.setMovingToPlayer(true);
-            else entity.setYaw(yaw + 20);
-        } else {
-            bee.moveTo(slotLocation);
-        }
+    public HiveSlot getHiveSlot(int beeIndex) {
+        return hiveSlots.get(beeIndex);
     }
 
 }

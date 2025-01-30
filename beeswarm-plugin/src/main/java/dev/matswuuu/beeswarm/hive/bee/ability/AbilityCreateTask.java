@@ -8,20 +8,14 @@ import dev.matswuuu.beeswarm.utils.RandomUtil;
 import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
 import dev.matswuuu.sprukkit.library.scheduler.SchedulerService;
 import dev.matswuuu.sprukkit.library.util.BlockUtils;
-import dev.matswuuu.sprukkit.library.util.PlayerUtil;
-import dev.matswuuu.sprukkit.library.util.WorldUtil;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import net.minecraft.server.v1_12_R1.*;
 import org.apache.commons.lang3.RandomUtils;
-import org.bukkit.Location;
-import org.bukkit.World;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
-import javax.annotation.Nullable;
 import java.util.concurrent.TimeUnit;
 
 @Component
@@ -49,22 +43,23 @@ public class AbilityCreateTask {
             );
 
             AbstractAbility.AbilityType abilityType;
-            if (user.getTargetMobs().isEmpty()) {
-                var field = fieldService.getField(player);
-                if (field == null) continue;
-
-                abilityType = AbstractAbility.AbilityType.POLLEN;
-                area.removeIf(b -> fieldService.getFlowerBlock(b) == null);
-            } else {
+            var field = fieldService.getField(player);
+            if (field == null && !user.getTargetMobs().isEmpty()) {
                 abilityType = AbstractAbility.AbilityType.ATTACK;
                 area.removeIf(b -> {
                     var type = b.getBlock().getType();
                     return type.isSolid() || type.id >= 3_000;
                 });
+            } else if (field != null) {
+                abilityType = user.getTargetMobs().isEmpty() ?
+                        AbstractAbility.AbilityType.POLLEN :
+                        AbstractAbility.AbilityType.ATTACK;
+                area.removeIf(b -> fieldService.getFlowerBlock(b) == null);
+            } else {
+                abilityType = null;
             }
 
-
-            if (!area.isEmpty()) {
+            if (area.size() >= 25 && abilityType != null) {
                 for (var bee : user.getBees()) {
                     if (checkCooldown(bee, user)) {
                         schedulerService.runTask(() -> {

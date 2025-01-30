@@ -7,7 +7,9 @@ import dev.matswuuu.beeswarm.hive.slot.SlotManager;
 import dev.matswuuu.beeswarm.item.ItemName;
 import dev.matswuuu.beeswarm.item.base.treat.Treat;
 import dev.matswuuu.beeswarm.user.UserRepository;
+import dev.matswuuu.beeswarm.user.data.StatName;
 import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.beeswarm.utils.ObjectUtils;
 import dev.matswuuu.beeswarm.utils.StatUtil;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
@@ -87,7 +89,7 @@ public class BeeService {
         }
 
         var bond = isFavorite ? 50L : treat.getBond();
-        increaseBond(bee, bond * amount);
+        increaseBond(bee, (long) (bond * amount * user.getStatMap().getValue(StatName.BOND_TREATS)));
 
         slotManager.updateSlot(user, user.getBees().indexOf(bee));
     }
@@ -140,16 +142,12 @@ public class BeeService {
     public long getAverage(User user) {
         var bees = user.getBees();
 
-        var beesAmount = bees.stream()
-                .filter(Objects::nonNull)
-                .count();
-
         var total = 0;
         for (var b : bees) {
             if (b != null) total += b.getLevel();
         }
 
-        return total / beesAmount;
+        return total / ObjectUtils.countNotNull(bees);
     }
 
 }

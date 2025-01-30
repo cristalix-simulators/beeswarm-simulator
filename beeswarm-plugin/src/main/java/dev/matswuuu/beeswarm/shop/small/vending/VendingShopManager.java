@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.shop.small.vending;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.event.user.shop.UserPreOpenShopEvent;
 import dev.matswuuu.beeswarm.shop.ShopManager;
-import dev.matswuuu.beeswarm.utils.UserUtil;
+import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -36,7 +36,7 @@ public class VendingShopManager implements ShopManager<VendingShop<?>>, Listener
                 .hint(I18N.BEESWARM_SHOP_SMALL_VENDING_OPEN)
                 .hintOffset(new Vector(0, 8, 0))
                 .onInteract(player ->
-                        new UserPreOpenShopEvent<>(UserUtil.getUser(player), shop).callEvent()
+                        new UserPreOpenShopEvent<>(GamePlayerUtil.getGamePlayer(player), shop).callEvent()
                 )
                 .build();
         structureManager.addStructure(structure);

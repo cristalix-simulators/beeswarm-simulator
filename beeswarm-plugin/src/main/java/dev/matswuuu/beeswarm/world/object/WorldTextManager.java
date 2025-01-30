@@ -11,8 +11,6 @@ import org.springframework.stereotype.Component;
 import ru.cristalix.wada.Wada;
 import ru.cristalix.wada.module.worldtext.WorldText;
 
-import java.util.Arrays;
-
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor

@@ -6,7 +6,7 @@ import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.event.user.token.UserTokenSpawnEvent;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.utils.RandomUtil;
-import dev.matswuuu.beeswarm.utils.UserUtil;
+import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -64,7 +64,7 @@ public class JellyBeansManager {
         var ownerUuid = token.getOwnerUuid();
         var ownerPlayer = Bukkit.getPlayer(ownerUuid);
         if (ownerPlayer.isOnline() && !ownerPlayer.equals(player)) {
-            var ownerUser = UserUtil.getUser(ownerUuid);
+            var ownerUser = GamePlayerUtil.getGamePlayer(ownerUuid);
 
             var beanEffect = BeanEffect.builder()
                     .name(bonusBean.getName())

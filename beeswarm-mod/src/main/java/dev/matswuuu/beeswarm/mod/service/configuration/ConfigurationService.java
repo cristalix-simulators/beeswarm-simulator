@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.mod.service.configuration;
 
-import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.event.mod.ModDisabledEvent;
@@ -11,13 +10,6 @@ import dev.xdark.clientapi.io.ClientPath;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
-import org.checkerframework.checker.units.qual.C;
-
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE)

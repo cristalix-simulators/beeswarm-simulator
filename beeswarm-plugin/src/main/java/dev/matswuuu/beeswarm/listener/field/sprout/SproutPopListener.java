@@ -4,7 +4,7 @@ import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.event.field.sprout.SproutPopEvent;
 import dev.matswuuu.beeswarm.event.user.RewardUserEvent;
 import dev.matswuuu.beeswarm.field.sprout.SproutService;
-import dev.matswuuu.beeswarm.utils.UserUtil;
+import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.util.I18n;
@@ -61,7 +61,7 @@ public class SproutPopListener {
                 receivedRewards.put(reward.itemName(), Math.max(min, amount));
             }
 
-            new RewardUserEvent(UserUtil.getUser(player), I18N.BEESWARM_SPROUT_GOT_REWARD)
+            new RewardUserEvent(GamePlayerUtil.getGamePlayer(player), I18N.BEESWARM_SPROUT_GOT_REWARD)
                     .setItems(receivedRewards)
                     .callEvent();
         }

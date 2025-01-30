@@ -17,6 +17,8 @@ import java.util.concurrent.TimeUnit;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class BindManager implements Manager {
 
+    private static final int NONE_KEY = -1;
+
     Map<Integer, Bind> binds = new HashMap<>();
     Cache<Integer, Long> cooldownCache = CacheBuilder.newBuilder()
             .expireAfterWrite(500, TimeUnit.MILLISECONDS)
@@ -42,8 +44,8 @@ public class BindManager implements Manager {
         binds.clear();
 
         for (val bind : oldBinds) {
-                val key = getKey(bind);
-            bind.onKeyBindingChange(key == 0 ? bind.getKeyBinding().getKeyCodeDefault() : key);
+            val key = getKey(bind);
+            bind.onKeyBindingChange(key == NONE_KEY ? bind.getKeyBinding().getKeyCodeDefault() : key);
             binds.put(key, bind);
         }
     }
@@ -51,7 +53,7 @@ public class BindManager implements Manager {
     public int getKey(Bind bind) {
         val settingsManager = Enginex.getClientApi().settingsManager();
         val binding = settingsManager.getBindingByName(bind.getDescription());
-        return binding == null ? -1 : binding.getKeyCode();
+        return binding == null ? NONE_KEY : binding.getKeyCode();
     }
 
     @Override
@@ -79,8 +81,9 @@ public class BindManager implements Manager {
         for (val bind : binds) {
             val key = bind.getKey();
             this.binds.put(key, bind);
-            if (settingsManager.getBindingByName(bind.getDescription()) == null)
+            if (settingsManager.getBindingByName(bind.getDescription()) == null) {
                 settingsManager.registerBinding(bind.getKeyBinding());
+            }
         }
     }
 

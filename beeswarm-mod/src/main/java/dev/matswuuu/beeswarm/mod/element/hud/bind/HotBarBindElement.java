@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.mod.element.hud.bind;
 
 import lombok.val;
-import org.lwjgl.input.Keyboard;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.Image;
 import ru.cristalix.enginex.util.Relative;

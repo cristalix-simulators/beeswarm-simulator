@@ -4,7 +4,7 @@ import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.item.InventoryItem;
 import dev.matswuuu.beeswarm.item.craftable.usable.UsableItem;
 import dev.matswuuu.beeswarm.item.craftable.usable.repeatable.RepeatableUsableItem;
-import dev.matswuuu.beeswarm.service.description.DescriptionServiceDispatcher;
+import dev.matswuuu.beeswarm.service.description.DescriptionService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerInitializeEvent;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
@@ -20,7 +20,7 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class UserInitializeItemListener {
 
-    DescriptionServiceDispatcher descriptionServiceDispatcher;
+    DescriptionService descriptionService;
 
     @GenericEventHandler
     public void onGamePlayerInitialize(GamePlayerInitializeEvent<User> event) {
@@ -35,7 +35,7 @@ public class UserInitializeItemListener {
                         itemName,
                         item.getLocalizedName(),
                         item.getDescription(),
-                        descriptionServiceDispatcher.getListDescription(itemName),
+                        descriptionService.getListDescription(itemName),
                         item.getClass().getSimpleName(),
                         item instanceof UsableItem,
                         item instanceof RepeatableUsableItem,

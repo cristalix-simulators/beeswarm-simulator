@@ -2,7 +2,6 @@ package dev.matswuuu.beeswarm.hive.bee.ability.mark;
 
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.hive.bee.BeeService;
-import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.StatUtil;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerQuitEvent;

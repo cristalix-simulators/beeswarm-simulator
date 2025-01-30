@@ -7,8 +7,6 @@ import dev.matswuuu.beeswarm.item.ItemName;
 import dev.matswuuu.beeswarm.util.V3;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
-import org.bukkit.Bukkit;
-import org.springframework.data.annotation.Transient;
 
 import java.util.*;
 
@@ -27,8 +25,9 @@ public class Bee implements EntityBee {
     int level = 1;
     long nextToken;
 
-    V3 target;
+    float speed = EntityBee.DEFAULT_SPEED;
     V3 position;
+    V3 target;
 
     private int getAmount(int value, double percent) {
         return (int) (value * (1 + percent * level));
@@ -44,6 +43,14 @@ public class Bee implements EntityBee {
 
     public int getDamage() {
         return getAmount(beeType.getDamage(), 0.05);
+    }
+
+    @Override
+    public void setYaw(float yaw) {
+    }
+
+    @Override
+    public void setPitch(float pitch) {
     }
 
     @Getter

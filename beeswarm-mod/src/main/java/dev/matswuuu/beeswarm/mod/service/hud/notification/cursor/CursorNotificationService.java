@@ -11,7 +11,6 @@ import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.animation.EasingFunc;
 import ru.cristalix.enginex.element.Text;
 import ru.cristalix.enginex.renderer.contexts.Overlay;
-import ru.cristalix.enginex.renderer.contexts.PostOverlay;
 import ru.cristalix.enginex.util.Relative;
 
 import java.util.Collection;

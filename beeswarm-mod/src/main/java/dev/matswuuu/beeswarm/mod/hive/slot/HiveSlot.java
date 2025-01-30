@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.mod.hive.slot;
 
-import dev.matswuuu.sprukkit.mod.util.EntityUtil;
 import lombok.*;
 import ru.cristalix.enginex.element.Container;
 import ru.cristalix.enginex.element.Text;

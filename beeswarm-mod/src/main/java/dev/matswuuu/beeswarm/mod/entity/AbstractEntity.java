@@ -97,8 +97,7 @@ public abstract class AbstractEntity<T extends AbstractEntity<T, E>, E extends E
         this.location = location;
 
         entity.teleport(location.getX(), location.getY(), location.getZ());
-        entity.setYaw(location.getYaw());
-        entity.setPitch(location.getPitch());
+        entity.setAngle(location.getYaw(), location.getPitch());
 
         return genericThis;
     }

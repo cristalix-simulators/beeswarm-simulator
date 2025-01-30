@@ -40,11 +40,6 @@ public class AntChallengeManager implements Manager {
             if (mob instanceof Ant)
                 beeService.getTargetMobs().add((Ant) mob);
         });
-        eventManager.registerEventHandler(EntityDieEvent.class, event -> {
-            val mob = event.getEntity();
-            if (mob instanceof Ant)
-                beeService.getTargetMobs().remove(mob);
-        });
 
         Enginex.registerEvent(BlockRightClick.class, event -> {
             val position = event.getPosition();
@@ -92,9 +87,12 @@ public class AntChallengeManager implements Manager {
     }
 
     private void createLawnmowerPath(AdvancedByteBuf data) {
-        val path = new LawnmowerPath(data.readV3().add(0, 1, 0), data.readV3().add(0, 1, 0));
+        val pos1 = data.readV3().add(0, 1, 0);
+        val pos2 = data.readV3().add(0, 1, 0);
+        val duration = data.readDouble();
+        val path = new LawnmowerPath(pos1, pos2);
+        path.appear(duration);
         WorldContext.add(path);
-        path.appear(data.readDouble());
     }
 
 }

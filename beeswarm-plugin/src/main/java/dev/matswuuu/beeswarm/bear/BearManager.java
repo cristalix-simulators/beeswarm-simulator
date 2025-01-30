@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.bear;
 import dev.matswuuu.beeswarm.quest.BearQuestManager;
 import dev.matswuuu.beeswarm.quest.data.BearQuestData;
 import dev.matswuuu.beeswarm.quest.data.QuestState;
-import dev.matswuuu.beeswarm.utils.UserUtil;
+import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
 import jakarta.annotation.PostConstruct;
@@ -80,7 +80,7 @@ public class BearManager {
     }
 
     private void npcClick(Player player, Bear bear) {
-        var user = UserUtil.getUser(player);
+        var user = GamePlayerUtil.getGamePlayer(player);
         var quest = user.getQuests().getCurrentQuest(bear.getName());
 
         if (quest == null)

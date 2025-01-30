@@ -11,13 +11,9 @@ import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.annotation.scheduling.BukkitSync;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
-import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.handler.DefaultHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import net.minecraft.server.v1_12_R1.PlayerList;
-import org.bukkit.Bukkit;
-import org.springframework.scheduling.annotation.Async;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 

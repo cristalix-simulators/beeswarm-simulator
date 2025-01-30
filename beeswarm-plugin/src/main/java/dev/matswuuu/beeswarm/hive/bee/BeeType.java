@@ -14,7 +14,6 @@ import java.util.Map;
 public class BeeType {
 
     String name;
-    String localizedName;
     Bee.Color color;
     Bee.Rarity rarity;
     int gatherAmount;
@@ -27,7 +26,6 @@ public class BeeType {
                    int productionAmount, int damage, List<String> abilities,
                    Map<String, Float> giftedBonus) {
         this.name = name;
-        this.localizedName = I18NPattern.BEE_LOCALIZED_NAME_PATTERN.formatted(name);
         this.color = color;
         this.rarity = rarity;
         this.gatherAmount = gatherAmount;
@@ -35,6 +33,10 @@ public class BeeType {
         this.damage = damage;
         this.abilities = abilities == null ? new ArrayList<>() : abilities;
         this.giftedBonus = giftedBonus;
+    }
+    
+    public String getLocalizedName() {
+        return I18NPattern.BEE_LOCALIZED_NAME_PATTERN.formatted(name);
     }
 
 }

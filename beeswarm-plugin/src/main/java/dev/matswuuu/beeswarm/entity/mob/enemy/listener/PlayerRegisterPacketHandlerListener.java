@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.entity.mob.enemy.listener;
 
 import dev.matswuuu.beeswarm.entity.mob.enemy.EnemyMob;
 import dev.matswuuu.beeswarm.entity.mob.enemy.area.event.EventMobManager;
-import dev.matswuuu.beeswarm.utils.UserUtil;
+import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.sprukkit.library.event.packet.AsyncGamePlayerSendPacketEvent;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
@@ -22,7 +22,7 @@ public class PlayerRegisterPacketHandlerListener {
 
     @GenericEventHandler
     public void onAsyncGamePlayerSendPacket(AsyncGamePlayerSendPacketEvent<PacketPlayOutSpawnEntityLiving> event) {
-        var user = UserUtil.getUser(event.getPlayer());
+        var user = GamePlayerUtil.getGamePlayer(event.getPlayer());
         var packet = event.getPacket();
         if (packet.c != -1) return;
 
@@ -39,7 +39,10 @@ public class PlayerRegisterPacketHandlerListener {
                 .filter(mob -> mob.getUuid().equals(packet.b))
                 .map(EnemyMob::getEntityTypeId)
                 .findFirst()
-                .ifPresentOrElse(entityTypeId -> packet.c = entityTypeId, () -> event.setCancelled(true));
+                .ifPresentOrElse(
+                        entityTypeId -> packet.c = entityTypeId,
+                        () -> event.setCancelled(true)
+                );
     }
 
 }

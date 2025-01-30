@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.mod.listener.bee.entity;
 
-import dev.matswuuu.beeswarm.mod.data.entity.bee.Bee;
+import dev.matswuuu.beeswarm.mod.data.entity.bee.ClientBee;
 import dev.matswuuu.beeswarm.mod.event.entity.EntitySpawnEvent;
 import dev.matswuuu.beeswarm.mod.screen.settings.SettingsService;
 import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
@@ -31,9 +31,9 @@ public class EntitySpawnBeeEventListener implements EventListener<EntitySpawnEve
     @Override
     public void onEvent(EntitySpawnEvent event) {
         val entity = event.getEntity();
-        if (!(entity instanceof Bee)) return;
+        if (!(entity instanceof ClientBee)) return;
 
-        val bee = (Bee) entity;
+        val bee = (ClientBee) entity;
         val hide = settingsService.getBoolean("hide-bees");
         if (hide) bee.hide();
         else bee.show();

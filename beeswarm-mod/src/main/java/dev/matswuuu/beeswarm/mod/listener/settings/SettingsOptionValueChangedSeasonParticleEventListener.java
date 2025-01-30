@@ -1,14 +1,9 @@
 package dev.matswuuu.beeswarm.mod.listener.settings;
 
 import dev.matswuuu.beeswarm.mod.event.settings.option.SettingsOptionValueChangedEvent;
-import dev.matswuuu.beeswarm.mod.screen.settings.SettingsService;
 import dev.matswuuu.sprukkit.mod.addons.service.particle.SeasonParticleService;
-import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
 import dev.matswuuu.sprukkit.mod.event.EventListener;
 import dev.matswuuu.sprukkit.mod.module.BeanInjector;
-import lombok.AccessLevel;
-import lombok.RequiredArgsConstructor;
-import lombok.experimental.FieldDefaults;
 import lombok.val;
 
 @SuppressWarnings("rawtypes")

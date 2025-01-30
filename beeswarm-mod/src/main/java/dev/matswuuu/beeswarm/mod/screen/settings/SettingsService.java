@@ -14,7 +14,6 @@ import dev.matswuuu.beeswarm.mod.screen.settings.option.SettingsOption;
 import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.event.mod.ModInitializedEvent;
-import dev.matswuuu.sprukkit.mod.module.BeanInjector;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import lombok.*;
 import lombok.experimental.FieldDefaults;

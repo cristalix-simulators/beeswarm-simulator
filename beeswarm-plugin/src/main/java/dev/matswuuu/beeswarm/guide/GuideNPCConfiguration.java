@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.guide;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.event.user.guide.UserClickGuideNPCEvent;
-import dev.matswuuu.beeswarm.utils.UserUtil;
+import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
 import lombok.AccessLevel;
@@ -48,7 +48,7 @@ public class GuideNPCConfiguration {
                Utils.getPngStorageUrl("entity/other/guide-skin"),
                true,
                p -> new UserClickGuideNPCEvent(
-                       UserUtil.getUser(p), npcs.indexOf(guideNPC)).callEvent()
+                       GamePlayerUtil.getGamePlayer(p), npcs.indexOf(guideNPC)).callEvent()
        );
        guideNPC.setNpcEntity(npcEntity);
    }

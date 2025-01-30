@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.shop.small.npc;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.event.user.shop.UserPreOpenShopEvent;
 import dev.matswuuu.beeswarm.shop.ShopManager;
-import dev.matswuuu.beeswarm.utils.UserUtil;
+import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
 import lombok.AccessLevel;
@@ -27,7 +27,7 @@ public class NpcSmallShopManager implements ShopManager<NpcSmallShop> {
                 .name(I18N.BEESWARM_NPC_SELLER_NAME)
                 .location(gameWorldService.getUniquePointLocation(shop.getName()))
                 .onPlayerRightClick(player ->
-                        new UserPreOpenShopEvent<>(UserUtil.getUser(player), shop).callEvent()
+                        new UserPreOpenShopEvent<>(GamePlayerUtil.getGamePlayer(player), shop).callEvent()
                 )
                 .build();
         npcModule.addNpc(npc);

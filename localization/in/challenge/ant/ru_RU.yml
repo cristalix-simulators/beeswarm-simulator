@@ -1,6 +1,7 @@
 beeswarm:
   challenge:
     ant:
+      reward: "\uE310 §aЗа участие в \"Испытании муравьев\" Вы получили: "
       not-enough-passes: "§cНет пропуска!"
       ant:
         current-round: "\uE0D2 Раунд §7%d"

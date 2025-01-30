@@ -7,13 +7,11 @@ import dev.matswuuu.beeswarm.event.user.shop.UserRequestShopItemUpdateEvent;
 import dev.matswuuu.beeswarm.event.user.shop.small.UserRequestSmallShopLoadEvent;
 import dev.matswuuu.beeswarm.hive.slot.SlotManager;
 import dev.matswuuu.beeswarm.shop.ShopService;
-import dev.matswuuu.beeswarm.shop.small.SmallShopItemData;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.beeswarm.utils.ItemUtil;
 import dev.matswuuu.beeswarm.message.MessageUtil;
 import dev.matswuuu.beeswarm.utils.ObjectUtils;
-import dev.matswuuu.beeswarm.utils.UserUtil;
+import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
@@ -46,7 +44,7 @@ public class HiveSlotSmallShopManager {
                 !nbtTagCompound.hasKey("beeswarm") ||
                 !nbtTagCompound.getString("beeswarm").equals("empty-hive-slot")) return;
 
-        var user = UserUtil.getUser(event.getPlayer());
+        var user = GamePlayerUtil.getGamePlayer(event.getPlayer());
         var shop = shopService.getShop("hive-slot-shop");
 
         if (ObjectUtils.countNotNull(user.getBees()) >= shop.getBeesRequired()) {

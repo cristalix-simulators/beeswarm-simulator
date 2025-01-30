@@ -20,7 +20,6 @@ import java.util.Comparator;
 public abstract class OverlayBindManager<T extends AbstractElement & OverlayBindContainer> implements Manager {
 
     T bindContainer;
-    BindManager bindManager;
 
     @Override
     public void initialize() {
@@ -32,7 +31,6 @@ public abstract class OverlayBindManager<T extends AbstractElement & OverlayBind
             bindContainer.addBinds(bind.getElement());
 
         sort();
-//        bindManager.register(binds);
     }
 
     private void sort() {

@@ -52,7 +52,7 @@ public class LargeShopManager implements ShopManager<LargeShop>, Listener {
                 .name(I18N.BEESWARM_NPC_SELLER_NAME)
                 .location(gameWorldService.getUniquePointLocation(shop.getName()))
                 .onPlayerRightClick(player ->
-                        new UserPreOpenShopEvent<>(UserUtil.getUser(player), shop).callEvent()
+                        new UserPreOpenShopEvent<>(GamePlayerUtil.getGamePlayer(player), shop).callEvent()
                 )
                 .build();
         npcModule.addNpc(npc);

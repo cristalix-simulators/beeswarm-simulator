@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.command.other;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.service.stat.StatService;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.beeswarm.utils.UserUtil;
+import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.sprukkit.library.command.annotations.Command;
 import dev.matswuuu.sprukkit.library.command.annotations.CommandHandler;
 import dev.matswuuu.sprukkit.library.command.annotations.validation.DefaultValue;
@@ -32,7 +32,7 @@ public class GetStatsCommand {
     @CommandHandler
     public void execute(@Sender User sender,
                         @DefaultValue Player target) {
-        var userTarget = target == null ? sender : UserUtil.getUser(target);
+        var userTarget = target == null ? sender : GamePlayerUtil.getGamePlayer(target);
         ModTransferManager.get().send(ModTransferChannel.STATS_SCREEN_OPEN, sender,
                 statService.getCharacteristics(userTarget.getStatMap(), true));
     }

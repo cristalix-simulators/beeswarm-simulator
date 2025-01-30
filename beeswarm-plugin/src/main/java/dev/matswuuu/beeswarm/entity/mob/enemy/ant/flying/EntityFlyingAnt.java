@@ -1,14 +1,15 @@
 package dev.matswuuu.beeswarm.entity.mob.enemy.ant.flying;
 
 import dev.matswuuu.beeswarm.entity.mob.enemy.EnemyMob;
+import dev.matswuuu.beeswarm.entity.mob.enemy.ant.Ant;
 import dev.matswuuu.beeswarm.entity.mob.enemy.ant.EntityAnt;
 import net.minecraft.server.v1_12_R1.*;
 import org.bukkit.Location;
 
 public class EntityFlyingAnt extends EntityAnt {
 
-    public EntityFlyingAnt(EnemyMob enemyMob, Location spawnLocation) {
-        super(enemyMob, spawnLocation);
+    public EntityFlyingAnt(Ant ant, Location spawnLocation) {
+        super(ant, spawnLocation);
     }
 
     @Override

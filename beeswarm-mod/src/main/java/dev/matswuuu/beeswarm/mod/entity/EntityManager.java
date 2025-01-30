@@ -7,7 +7,7 @@ import dev.matswuuu.beeswarm.mod.event.entity.*;
 import dev.matswuuu.beeswarm.mod.event.entity.collidable.EntityCollisionChangeEvent;
 import dev.matswuuu.beeswarm.mod.event.world.WorldChangeEvent;
 import dev.matswuuu.beeswarm.mod.service.scheduler.SchedulerService;
-import dev.matswuuu.beeswarm.mod.data.entity.bee.Bee;
+import dev.matswuuu.beeswarm.mod.data.entity.bee.ClientBee;
 import dev.matswuuu.beeswarm.mod.data.entity.bee.ability.impale.ImpaleSpike;
 import dev.matswuuu.beeswarm.mod.service.world.WorldService;
 import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
@@ -15,9 +15,9 @@ import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import dev.matswuuu.sprukkit.mod.util.EntityUtil;
-import dev.xdark.clientapi.event.render.EntityRender;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 import ru.cristalix.enginex.Enginex;
 
 import java.util.*;
@@ -34,9 +34,13 @@ public class EntityManager implements Manager {
     @AutowiredBean
     SchedulerService schedulerService;
 
+    @Getter
+    @NonFinal
+    SchedulerService.Loop loop;
+
     @Override
     public void registerEvents(EventManager eventManager) {
-        schedulerService.registerRunnable(5, this::tick);
+        loop = schedulerService.registerRunnable(10, this::tick);
 
         eventManager.registerEventHandler(WorldChangeEvent.class, event -> {
             for (val entity : new HashSet<>(entityMap.values()))
@@ -51,7 +55,7 @@ public class EntityManager implements Manager {
         eventManager.registerEventHandler(EntityVisibilityChangeEvent.class, event -> {
             val entity = event.getEntity();
             if (entity instanceof Token ||
-                    entity instanceof Bee ||
+                    entity instanceof ClientBee ||
                     entity instanceof ImpaleSpike ||
                     entity instanceof Sprinkler) return;
 

@@ -7,7 +7,6 @@ import dev.matswuuu.sprukkit.library.util.WorldUtil;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import net.minecraft.server.v1_12_R1.*;
-import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityTargetEvent;
@@ -30,8 +29,6 @@ public class EntityEnemyMob extends EntityMonster {
         getAttributeInstance(GenericAttributes.MOVEMENT_SPEED).setValue(enemyMob.getSpeed());
         getAttributeInstance(GenericAttributes.ATTACK_DAMAGE).setValue(enemyMob.getDamage());
         getAttributeInstance(GenericAttributes.FOLLOW_RANGE).setValue(Double.MAX_VALUE);
-
-        collides = false;
     }
 
     @Override

@@ -21,22 +21,24 @@ public class PlayerUseBoostItemListener {
         var unusable = item.getUnusable();
         for (var unusableItem : unusable) {
             var effects = userEffects.get(unusableItem);
-            if (effects != null) {
-                var itemLocalizedName = item.getLocalizedName();
+            if (effects == null) continue;
 
-                for (var effect : effects) {
-                    var unusableItemLocalizedName = ItemUtil.getLocalizedName(unusableItem);
-                    I18n.sendTranslatableMessage(user, I18N.BEESWARM_ITEM_BOOST_ITEM_PARALLEL_USAGE,
-                            itemLocalizedName, unusableItemLocalizedName, unusableItemLocalizedName);
-                    new UserEffectEndEvent<>(user, effect).callEvent();
-                }
+            var itemLocalizedName = item.getLocalizedName();
+
+            for (var effect : effects) {
+                var unusableItemLocalizedName = ItemUtil.getLocalizedName(unusableItem);
+                I18n.sendTranslatableMessage(user, I18N.BEESWARM_ITEM_BOOST_ITEM_PARALLEL_USAGE,
+                        itemLocalizedName, unusableItemLocalizedName, unusableItemLocalizedName);
+                new UserEffectEndEvent<>(user, effect).callEvent();
             }
         }
 
         var itemName = item.getName();
-        if (userEffects.containsKey(itemName))
-            for (var effect : userEffects.get(itemName))
+        if (userEffects.containsKey(itemName)) {
+            for (var effect : userEffects.get(itemName)) {
                 new UserEffectEndEvent<>(user, effect).callEvent();
+            }
+        }
 
         new UserEffectStartEvent<>(user, item).callEvent();
     }
