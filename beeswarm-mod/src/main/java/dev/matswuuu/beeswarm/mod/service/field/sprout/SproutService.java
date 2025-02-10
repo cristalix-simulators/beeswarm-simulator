@@ -6,7 +6,8 @@ import dev.matswuuu.beeswarm.mod.element.hud.field.sprout.Sprout;
 import dev.matswuuu.beeswarm.mod.service.field.FieldService;
 import dev.matswuuu.beeswarm.mod.service.world.WorldService;
 import dev.matswuuu.beeswarm.util.TimeUtil;
-import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
+
+import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import dev.matswuuu.sprukkit.mod.util.EntityUtil;
 import dev.xdark.clientapi.event.lifecycle.GameTickPost;
@@ -22,13 +23,12 @@ import ru.cristalix.enginex.event.tick.PostTickEvent;
 import ru.cristalix.enginex.renderer.contexts.Overlay;
 import ru.cristalix.enginex.util.math.V3;
 
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class SproutService implements Manager {
 
-    @AutowiredBean
     WorldService worldService;
-    @AutowiredBean
     FieldService fieldService;
 
     @NonFinal
@@ -83,7 +83,7 @@ public class SproutService implements Manager {
         textInfo.setAlpha(0)
                 .setPos(new V3(textInfo.getSize().getX(), 0));
         textInfo.registerEvent(PostTickEvent.class, event -> {
-            val timeLeft = (sprout.getTimeRemove() - TimeUtil.now()) / 1_000;
+            val timeLeft = (sprout.getTimeRemove() - TimeUtil.millis()) / 1_000;
             val minutes = timeLeft / 60;
             val seconds = timeLeft % 60;
             textInfo.updateText(I18N.BEESWARM_FIELD_SPROUT_INFO_TIME_LEFT,

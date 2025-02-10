@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.mod.service.hud.bar;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.mod.element.hud.top.TopBar;
+import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.module.Manager;
@@ -14,6 +15,7 @@ import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.renderer.contexts.Overlay;
 import ru.cristalix.i18n.I18n;
 
+@Component
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class TopBarService implements Manager {

@@ -6,6 +6,7 @@ import dev.matswuuu.beeswarm.mod.input.bind.overlay.bottomright.BottomRightBind;
 import dev.matswuuu.beeswarm.mod.element.hud.bind.BottomRightBindElement;
 import dev.matswuuu.beeswarm.mod.screen.donate.element.AbstractDonateElement;
 import dev.matswuuu.beeswarm.mod.utils.CommandUtils;
+import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.module.Manager;
@@ -19,6 +20,7 @@ import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class DonateScreenManager implements Manager, BottomRightBind {
 

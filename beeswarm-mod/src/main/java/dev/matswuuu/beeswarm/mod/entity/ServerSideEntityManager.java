@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.mod.entity;
 
-import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
+
+import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import dev.matswuuu.sprukkit.mod.util.Location;
@@ -11,11 +12,11 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import ru.cristalix.enginex.Enginex;
 
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class ServerSideEntityManager implements Manager {
 
-    @AutowiredBean
     EntityManager entityManager;
 
     @Override

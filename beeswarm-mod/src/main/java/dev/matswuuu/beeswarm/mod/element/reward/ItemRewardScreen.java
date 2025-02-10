@@ -10,6 +10,7 @@ import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 
 import java.util.Collection;
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.stream.Collectors;
 
@@ -59,12 +60,12 @@ public class ItemRewardScreen extends GuiScreenResize<CarvedRectangle> {
     }
 
     public ItemRewardScreen addItems(Collection<? extends RewardItem> elements) {
-        elements = elements.stream()
+        val e = elements.stream()
                 .sorted(Comparator.comparing(RewardItem::getProbability))
-                .collect(Collectors.toList())
-                .reversed();
+                .collect(Collectors.toList());
+        Collections.reverse(e);
 
-        for (val element : elements)
+        for (val element : e)
             addItem(element);
         return this;
     }

@@ -1,5 +1,6 @@
-package dev.matswuuu.beeswarm.hive.bee.handler;
+package dev.matswuuu.beeswarm.handler.bee;
 
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.controller.bee.handler.BeeAttackHandler;
 import dev.matswuuu.beeswarm.controller.bee.BeeEntityController;
 import dev.matswuuu.beeswarm.entity.mob.enemy.area.event.EventMob;
@@ -10,23 +11,27 @@ import dev.matswuuu.beeswarm.hive.bee.Bee;
 import dev.matswuuu.beeswarm.user.data.StatName;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.util.V3;
-import dev.matswuuu.beeswarm.utils.CooldownUtil;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
-import dev.matswuuu.beeswarm.utils.ObjectUtils;
-import lombok.val;
+import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.library.service.cooldown.CooldownService;
+import lombok.AccessLevel;
+import lombok.experimental.FieldDefaults;
 import org.apache.commons.lang3.RandomUtils;
-import org.bukkit.entity.Skeleton;
 import org.springframework.stereotype.Component;
 
 import java.util.*;
 import java.util.concurrent.TimeUnit;
-import java.util.stream.Collectors;
 
 @Component
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class ServerBeeAttackHandler extends BeeAttackHandler {
 
-    public ServerBeeAttackHandler(BeeEntityController beeEntityController) {
+    CooldownService cooldownService;
+
+    public ServerBeeAttackHandler(BeeEntityController beeEntityController,
+                                  CooldownService cooldownService) {
         super(beeEntityController);
+        this.cooldownService = cooldownService;
     }
 
     private int countDamage(Bee bee, User user) {
@@ -89,7 +94,7 @@ public class ServerBeeAttackHandler extends BeeAttackHandler {
     protected void attack(UUID playerId, int beeIndex) {
         var user = GamePlayerUtil.getGamePlayer(playerId);
 
-        CooldownUtil.execute(user, "attack-mob-%s".formatted(beeIndex), () -> {
+        cooldownService.cacheExecute(user, "attack-mob-%s".formatted(beeIndex), () -> {
             var targetMobs = user.getTargetMobs();
             var playerLocation = user.getPlayer().getLocation();
             targetMobs.sort(Comparator.comparing(mob -> {
@@ -104,8 +109,7 @@ public class ServerBeeAttackHandler extends BeeAttackHandler {
 
             var bee = user.getBees().get(beeIndex);
             if (bee.getLevel() < target.getLevel()) {
-//                ModTransferManager.get().send(ModTransferChannel.MOB_MISS, user, target.getEntity().id);
-                // todo: send miss text
+                ModTransferManager.get().sendBulk(ModTransferChannel.MOB_MISS, user, target.getEntity().id);
                 return;
             }
 

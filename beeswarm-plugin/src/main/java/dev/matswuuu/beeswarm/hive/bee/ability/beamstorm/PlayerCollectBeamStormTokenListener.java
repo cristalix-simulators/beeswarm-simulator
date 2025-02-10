@@ -4,7 +4,6 @@ import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.FieldService;
-import dev.matswuuu.beeswarm.message.CursorMessageManager;
 import dev.matswuuu.beeswarm.user.PollenManager;
 import dev.matswuuu.beeswarm.user.data.StatName;
 import dev.matswuuu.beeswarm.user.data.User;
@@ -25,7 +24,6 @@ public class PlayerCollectBeamStormTokenListener {
 
     PollenManager pollenManager;
     FieldService fieldService;
-    CursorMessageManager cursorMessageManager;
 
     @GenericEventHandler
     public void onPlayerCollectToken(UserCollectTokenEvent<BeamStorm> event) {
@@ -51,18 +49,13 @@ public class PlayerCollectBeamStormTokenListener {
         var patches = userStatMap.getValue(StatName.PATCHES_COLLECT);
         var pollen = userStatMap.getValue(StatName.POLLEN_COLLECT) * patches * 2;
 
-        var collectedPollen = 0D;
-        var collectedHoney = 0D;
-
         var instantStat = user.getStatMap().get(StatName.INSTANT_CONVERSION);
         var previous = instantStat.getValue();
         if (gifted) instantStat.setValue(1);
 
         for (int i = 0; i < amount; i++) {
             var flowerBlock = field.getRandomFlowerBlock();
-            var pollenAndHoney = pollenManager.collectPollen(user, flowerBlock, pollen);
-            collectedPollen += pollenAndHoney[0];
-            collectedHoney += pollenAndHoney[1];
+            pollenManager.collectPollen(user, flowerBlock, pollen);
 
             var location = flowerBlock.getLocation();
             Collections.addAll(args,
@@ -78,7 +71,6 @@ public class PlayerCollectBeamStormTokenListener {
 
         ModTransferManager.get().send(
                 ModTransferChannel.HIVE_BEE_ABILITY_ACTIVATE, user, args.toArray());
-        cursorMessageManager.send(user, collectedPollen, collectedHoney);
     }
 
 }

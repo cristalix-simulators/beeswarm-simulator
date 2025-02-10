@@ -3,7 +3,8 @@ package dev.matswuuu.beeswarm.mod.hive.slot;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.mod.screen.settings.SettingsService;
 import dev.matswuuu.beeswarm.mod.utils.SettingsConstants;
-import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
+
+import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.module.Manager;
@@ -16,13 +17,13 @@ import ru.cristalix.enginex.renderer.contexts.WorldContext;
 import java.util.ArrayList;
 import java.util.List;
 
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class HiveSlotService implements Manager {
 
     @Getter
     List<HiveSlot> hiveSlots = new ArrayList<>();
-    @AutowiredBean
     SettingsService settingsService;
 
     @Override

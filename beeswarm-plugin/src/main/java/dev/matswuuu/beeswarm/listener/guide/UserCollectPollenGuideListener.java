@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.listener.guide;
 
-import dev.matswuuu.beeswarm.event.user.pollen.UserCollectPollenEvent;
+import dev.matswuuu.beeswarm.event.user.pollen.GamePlayerCollectPollenEvent;
 import dev.matswuuu.beeswarm.guide.GuideService;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
@@ -16,7 +16,7 @@ public class UserCollectPollenGuideListener {
     GuideService guideService;
 
     @GenericEventHandler
-    public void onUserCollectPollen(UserCollectPollenEvent event) {
+    public void onUserCollectPollen(GamePlayerCollectPollenEvent event) {
         var user = event.getGamePlayer();
         var guideState = user.getGuideState();
         if (guideState.getCurrentNpc() == 2 && guideState.isClickedNpc())

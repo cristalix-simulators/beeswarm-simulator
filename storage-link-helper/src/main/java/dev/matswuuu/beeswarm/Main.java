@@ -10,6 +10,9 @@ import org.apache.commons.io.IOUtils;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.nio.charset.StandardCharsets;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.List;
 import java.util.Set;
 
 public class Main {
@@ -41,7 +44,6 @@ public class Main {
                 "resources/model/item/tool/vacuum/vacuum.png"
         );
 
-
         for (var file : files) {
             var obj = new JsonObject();
             var isExcluded = exclude.stream().anyMatch(p -> file.getPath().contains(p));
@@ -50,7 +52,12 @@ public class Main {
             var path = file.getPath();
             path = path.replace("resources/", "").replace("\\", "/");
 
-            obj.addProperty("name", file.getName().replace(".png", ""));
+            String clazz;
+            if (file.getName().endsWith("ogg")) clazz = "dev.matswuuu.sprukkit.mod.data.resource.sound.SoundResource";
+            else clazz = "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource";
+
+            obj.addProperty("class", clazz);
+            obj.addProperty("location", file.getName().replace(".png", ""));
             obj.addProperty("url", storagePath + path);
 
             outJson.add(obj);

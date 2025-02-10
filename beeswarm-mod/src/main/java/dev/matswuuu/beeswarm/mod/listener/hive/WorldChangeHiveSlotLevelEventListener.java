@@ -5,20 +5,20 @@ import dev.matswuuu.beeswarm.mod.event.world.WorldChangeEvent;
 import dev.matswuuu.beeswarm.mod.hive.slot.HiveSlotService;
 import dev.matswuuu.beeswarm.mod.screen.settings.SettingsService;
 import dev.matswuuu.beeswarm.mod.utils.SettingsConstants;
-import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
+
+import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventListener;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class WorldChangeHiveSlotLevelEventListener implements EventListener<WorldChangeEvent> {
 
-    @AutowiredBean
     HiveSlotService hiveSlotService;
-    @AutowiredBean
     SettingsService settingsService;
 
     @Override

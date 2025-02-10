@@ -2,12 +2,14 @@ package dev.matswuuu.beeswarm.mod.bytebuf.readers.entity;
 
 import dev.matswuuu.beeswarm.mod.data.entity.bee.ClientBee;
 import dev.matswuuu.beeswarm.util.V3;
+import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.context.ByteBufReadContext;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.handler.ByteBufReader;
 import lombok.val;
 import ru.cristalix.enginex.Enginex;
 
+@Component
 public class BeeReader implements ByteBufReader<ClientBee> {
 
     @Override

@@ -5,6 +5,7 @@ import dev.matswuuu.beeswarm.mod.element.hud.bind.OverlayBindElement;
 import dev.matswuuu.beeswarm.mod.input.bind.overlay.hotbar.HotBarBind;
 import dev.matswuuu.beeswarm.mod.element.hud.bind.HotBarBindElement;
 import dev.matswuuu.beeswarm.mod.utils.CommandUtils;
+import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.module.Manager;
@@ -18,6 +19,7 @@ import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class BadgeManager implements Manager, HotBarBind {
 

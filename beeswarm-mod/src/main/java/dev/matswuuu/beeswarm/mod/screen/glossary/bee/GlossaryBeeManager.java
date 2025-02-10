@@ -5,6 +5,7 @@ import dev.matswuuu.beeswarm.mod.element.hud.bind.OverlayBindElement;
 import dev.matswuuu.beeswarm.mod.input.bind.overlay.bottomright.BottomRightBind;
 import dev.matswuuu.beeswarm.mod.element.hud.bind.BottomRightBindElement;
 import dev.matswuuu.beeswarm.mod.utils.CommandUtils;
+import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import lombok.AccessLevel;
@@ -17,6 +18,7 @@ import ru.cristalix.enginex.json.JsonContext;
 
 import java.util.*;
 
+@Component
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class GlossaryBeeManager implements Manager, BottomRightBind {

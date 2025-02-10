@@ -5,7 +5,8 @@ import dev.matswuuu.beeswarm.mod.data.particle.FieldParticleData;
 import dev.matswuuu.beeswarm.mod.event.settings.option.SettingsOptionValueChangedEvent;
 import dev.matswuuu.beeswarm.mod.event.world.WorldChangeEvent;
 import dev.matswuuu.beeswarm.mod.service.world.WorldService;
-import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
+
+import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
@@ -25,16 +26,17 @@ import ru.cristalix.enginex.util.math.V3;
 import java.util.HashMap;
 import java.util.Map;
 
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class FieldBoostService implements Manager {
 
-    @AutowiredBean
     WorldService worldService;
     Map<String, Map<String, FieldParticleData>> active = new HashMap<>();
-    @JsonParticleData("/particles/field-boost.json")
-    ParticleData particleData;
 
+    @JsonParticleData("/particles/field-boost.json")
+    @NonFinal
+    ParticleData particleData;
     @NonFinal
     int particles;
 

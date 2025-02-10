@@ -2,22 +2,24 @@ package dev.matswuuu.beeswarm.util;
 
 import lombok.experimental.UtilityClass;
 
-import java.time.Clock;
 import java.time.Instant;
 
 @UtilityClass
 public class TimeUtil {
 
-    public Instant instant() {
-        return Instant.now(Clock.systemUTC());
+    public static long currentTimeMillis = -1;
+
+    public long millis() {
+        return currentTimeMillis == -1 ?
+                Instant.now().toEpochMilli() : currentTimeMillis;
     }
 
-    public long now() {
-        return instant().toEpochMilli();
+    public long seconds() {
+        return millis() / 1_000;
     }
 
     public long _3sec() {
-        return instant().getEpochSecond() / 3;
+        return seconds() / 3;
     }
 
 }

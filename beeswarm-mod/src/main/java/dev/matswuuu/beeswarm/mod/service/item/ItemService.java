@@ -4,6 +4,7 @@ import dev.matswuuu.beeswarm.mod.event.item.AddItemEvent;
 import dev.matswuuu.beeswarm.mod.event.item.RemoveItemEvent;
 import dev.matswuuu.beeswarm.mod.event.item.UpdateItemEvent;
 import dev.matswuuu.beeswarm.mod.data.item.InventoryItem;
+import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -13,6 +14,7 @@ import lombok.val;
 import java.util.*;
 import java.util.stream.Collectors;
 
+@Component
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class ItemService implements Manager {

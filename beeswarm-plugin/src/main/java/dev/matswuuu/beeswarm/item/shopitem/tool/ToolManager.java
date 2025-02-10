@@ -4,22 +4,16 @@ import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.user.item.shopitem.UserEquipShopItemEvent;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.field.flower.FlowerBlock;
-import dev.matswuuu.beeswarm.message.CursorMessageManager;
 import dev.matswuuu.beeswarm.user.PollenManager;
 import dev.matswuuu.beeswarm.user.data.Equipment;
 import dev.matswuuu.beeswarm.user.data.StatName;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.beeswarm.utils.CooldownUtil;
 import dev.matswuuu.beeswarm.utils.StatUtil;
-import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
-import dev.matswuuu.sprukkit.library.event.packet.AsyncGamePlayerReceivePacketEvent;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
-import dev.matswuuu.sprukkit.library.scheduler.SchedulerService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import net.minecraft.server.v1_12_R1.PacketPlayInArmAnimation;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -27,12 +21,10 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class ToolManager {
 
-    SchedulerService schedulerService;
     PollenManager pollenManager;
     FieldService fieldService;
-    CursorMessageManager cursorMessageManager;
 
-    private void dig(User user) {
+    public void dig(User user) {
         var tool = (Tool) user.getEquipment().get(Equipment.TOOL);
         var userStatMap = user.getStatMap();
         var pollen = userStatMap.getValue(StatName.POLLEN_COLLECT);
@@ -41,8 +33,6 @@ public class ToolManager {
 
         var blocks = tool.getPattern().getPattern().getBlocks(patches, user.getPlayer());
 
-        var collectedPollen = 0D;
-        var collectedHoney = 0D;
         for (var l : blocks) {
             var fb = fieldService.getFlowerBlock(l);
             if (fb == null || !FlowerBlock.FLOWERS.contains(fb.getBlock().getType())) continue;
@@ -50,13 +40,9 @@ public class ToolManager {
             var multiplier = color == fb.getColor() ? 2 : 1;
 
             fb.decrease(1);
-            var pollenAndHoney = pollenManager.collectPollen(user, fb, multiplier * pollen *
+            pollenManager.collectPollen(user, fb, multiplier * pollen *
                     user.getStatMap().getValue(StatName.TOOL_POLLEN));
-            collectedPollen += pollenAndHoney[0];
-            collectedHoney += pollenAndHoney[1];
         }
-
-        cursorMessageManager.send(user, collectedPollen, collectedHoney);
     }
 
     @GenericEventHandler
@@ -68,14 +54,6 @@ public class ToolManager {
 
         ModTransferManager.get().send(
                 ModTransferChannel.TOOL_COOLDOWN_UPDATE, user, event.getCurrentItem().getCooldown());
-    }
-
-    @GenericEventHandler
-    public void onAsyncGamePlayerReceivePacket(AsyncGamePlayerReceivePacketEvent<PacketPlayInArmAnimation> event) {
-        var user = GamePlayerUtil.getGamePlayer(event.getPlayer());
-        var tool = (Tool) user.getEquipment().get(Equipment.TOOL);
-        var cooldown = tool.getCooldown();
-        schedulerService.runTask(() -> CooldownUtil.execute(user, "tool", () -> dig(user), cooldown));
     }
 
 }

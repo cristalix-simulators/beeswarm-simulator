@@ -6,6 +6,7 @@ import dev.matswuuu.beeswarm.mod.event.screen.shop.BuyItemEvent;
 import dev.matswuuu.beeswarm.mod.screen.settings.SettingsService;
 import dev.matswuuu.beeswarm.mod.screen.shop.AbstractItemElement;
 import dev.matswuuu.beeswarm.mod.utils.NumberFormatter;
+import dev.matswuuu.beeswarm.mod.utils.RandomUtils;
 import dev.matswuuu.sprukkit.mod.module.BeanInjector;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -172,15 +173,14 @@ public class FullShopItemElement extends AbstractItemElement {
                 .addChild(sign)
                 .setEnabled((honeyPrice > 0) || (honeyPrice == 0 && itemPrice.isEmpty()));
 
-        val random = new Random();
         signContainer.registerEvent(PostTickEvent.class, event -> {
             if (!Animation.hasAnimation(signContainer, "move")) {
                 val settingsService = BeanInjector.getInstance().get(SettingsService.class);
                 if (!settingsService.getBoolean("enable-shop-sign-movement")) return;
 
-                Animation.play(signContainer, "move", random.nextDouble(3, 4.4), EasingFunc.EASE_IN_OUT_CUBIC, (e, progress) ->
+                Animation.play(signContainer, "move", RandomUtils.nextDouble(3, 4.4), EasingFunc.EASE_IN_OUT_CUBIC, (e, progress) ->
                         signContainer.setRotationZ(-progress * 44 + 14)
-                ).playAfter(signContainer, "move", random.nextDouble(3, 4.4), EasingFunc.EASE_IN_OUT_CUBIC, (e, progress) ->
+                ).playAfter(signContainer, "move", RandomUtils.nextDouble(3, 4.4), EasingFunc.EASE_IN_OUT_CUBIC, (e, progress) ->
                         signContainer.setRotationZ((1 - progress) * -44 + 14)
                 );
             }

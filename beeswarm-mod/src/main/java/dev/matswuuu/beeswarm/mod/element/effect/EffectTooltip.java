@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.mod.element.effect;
 
 import dev.matswuuu.beeswarm.mod.element.AbstractTooltip;
 import dev.matswuuu.beeswarm.mod.utils.TimeFormatter;
+import dev.matswuuu.beeswarm.util.TimeUtil;
 import lombok.AccessLevel;
 import lombok.Setter;
 import lombok.experimental.Accessors;
@@ -13,6 +14,7 @@ import ru.cristalix.enginex.element.CarvedRectangle;
 import ru.cristalix.enginex.element.Text;
 import ru.cristalix.enginex.element.VerticalLayout;
 import ru.cristalix.enginex.event.tick.PreTickEvent;
+import ru.cristalix.enginex.renderer.CustomTooltip;
 import ru.cristalix.enginex.renderer.contexts.PostOverlay;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Palette;
@@ -51,7 +53,7 @@ public class EffectTooltip extends AbstractTooltip {
         timeLeftText.registerEvent(PreTickEvent.class, event -> {
             if (startTime == 0) return;
 
-            var timeLeft = startTime + duration - System.currentTimeMillis();
+            var timeLeft = startTime + duration - TimeUtil.millis();
             timeLeft = timeLeft <= 1_000 ? 1_000 : timeLeft;
 
             val stringTimeLeft = TimeFormatter.ofMilliseconds((long) timeLeft)

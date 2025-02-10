@@ -5,7 +5,8 @@ import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.mod.screen.slot.BeeRarity;
 import dev.matswuuu.beeswarm.mod.screen.slot.HiveSlotScreenManager;
 import dev.matswuuu.beeswarm.mod.screen.slot.HiveSlotScreen;
-import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
+
+import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.context.ByteBufReadContext;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.handler.ByteBufReader;
@@ -20,11 +21,11 @@ import ru.cristalix.i18n.I18n;
 
 import java.util.List;
 
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class BeeSlotScreenReader implements ByteBufReader<HiveSlotScreen> {
 
-    @AutowiredBean
     HiveSlotScreenManager hiveSlotScreenManager;
 
     @Override

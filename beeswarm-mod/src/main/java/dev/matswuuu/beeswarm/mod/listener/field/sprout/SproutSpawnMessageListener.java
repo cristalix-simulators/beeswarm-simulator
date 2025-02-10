@@ -3,18 +3,19 @@ package dev.matswuuu.beeswarm.mod.listener.field.sprout;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.mod.element.hud.field.sprout.Sprout;
 import dev.matswuuu.beeswarm.mod.service.field.sprout.SproutService;
-import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
+
+import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.MessageListener;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.ByteBufHandlerService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class SproutSpawnMessageListener implements MessageListener<Sprout> {
 
-    @AutowiredBean
     SproutService sproutService;
 
     @Override

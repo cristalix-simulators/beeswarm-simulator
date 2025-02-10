@@ -1,12 +1,14 @@
 package dev.matswuuu.beeswarm.service.player;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
 import dev.matswuuu.beeswarm.item.AbstractItem;
 import dev.matswuuu.beeswarm.item.InventoryItem;
 import dev.matswuuu.beeswarm.item.ItemService;
 import dev.matswuuu.beeswarm.item.craftable.usable.UsableItem;
 import dev.matswuuu.beeswarm.item.craftable.usable.repeatable.RepeatableUsableItem;
 import dev.matswuuu.beeswarm.leaderboard.data.LeaderboardKey;
+import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 import dev.matswuuu.beeswarm.service.description.DescriptionService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
@@ -31,11 +33,16 @@ public class BeeSwarmGamePlayerService {
         leaderboardData.merge(key, value, Double::sum);
     }
 
+    public void addPollen(User user, double pollen) {
+        user.setPollen(user.getPollen() + pollen);
+    }
+
     public void addHoney(User user, double honey) {
         user.setHoney(user.getHoney() + honey);
         addLeaderboardData(user, LeaderboardKey.HONEY, honey);
 
         if (honey > 0) {
+            new UserCompleteTaskEvent(user, QuestRequirement.MAKE_HONEY, honey).callEvent();
             addLeaderboardData(user, LeaderboardKey.TOTAL_HONEY, honey);
         }
     }

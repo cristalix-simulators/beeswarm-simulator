@@ -4,6 +4,7 @@ import dev.matswuuu.beeswarm.mod.event.bee.ability.BeeAbilityActivateEvent;
 import dev.matswuuu.beeswarm.mod.utils.RandomUtils;
 import dev.matswuuu.beeswarm.mod.utils.line.Line;
 import dev.matswuuu.beeswarm.mod.utils.line.LineDrawer;
+import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.module.Manager;
@@ -18,6 +19,7 @@ import ru.cristalix.enginex.util.math.V3;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
 
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class BeamStormManager implements Manager {
 

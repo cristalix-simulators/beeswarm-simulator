@@ -4,11 +4,13 @@ import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.mod.element.hud.field.sprout.Sprout;
 import dev.matswuuu.beeswarm.mod.element.reward.ItemRewardScreen;
+import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.MessageListener;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.ByteBufHandlerService;
 
 import java.util.Collection;
 
+@Component
 public class SproutRewardPreviewLoadMessageListener implements MessageListener<Sprout.SproutRewardItem> {
 
     @Override

@@ -3,11 +3,13 @@ package dev.matswuuu.beeswarm.mod.bytebuf.readers.inventory;
 import dev.matswuuu.beeswarm.mod.data.item.InventoryItem;
 import dev.matswuuu.beeswarm.mod.data.item.RepeatableInventoryItem;
 import dev.matswuuu.beeswarm.mod.data.item.UsableInventoryItem;
+import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.context.ByteBufReadContext;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.handler.ByteBufReader;
 import lombok.val;
 
+@Component
 public class InventoryItemReader implements ByteBufReader<InventoryItem> {
 
     @Override

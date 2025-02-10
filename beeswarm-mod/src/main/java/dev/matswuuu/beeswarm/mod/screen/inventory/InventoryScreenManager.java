@@ -8,7 +8,8 @@ import dev.matswuuu.beeswarm.mod.input.bind.overlay.hotbar.HotBarBind;
 import dev.matswuuu.beeswarm.mod.element.hud.bind.HotBarBindElement;
 import dev.matswuuu.beeswarm.mod.data.item.InventoryItem;
 import dev.matswuuu.beeswarm.mod.service.item.ItemService;
-import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
+
+import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import dev.xdark.clientapi.event.gui.ScreenDisplay;
@@ -22,6 +23,7 @@ import ru.cristalix.enginex.Enginex;
 
 import java.util.List;
 
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class InventoryScreenManager implements Manager, HotBarBind {
@@ -31,7 +33,6 @@ public class InventoryScreenManager implements Manager, HotBarBind {
             new HotBarBindElement(0, Keyboard.KEY_E, "beeswarm.bind.inventory-screen", "inventory");
 
     InventoryScreen inventoryScreen = new InventoryScreen(getKey());
-    @AutowiredBean
     ItemService itemService;
 
     @Override

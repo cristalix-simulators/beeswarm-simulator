@@ -5,7 +5,8 @@ import dev.matswuuu.beeswarm.mod.event.screen.shop.large.PreOpenFullItemEvent;
 import dev.matswuuu.beeswarm.mod.event.screen.shop.OpenItemEvent;
 import dev.matswuuu.beeswarm.mod.screen.shop.AbstractItemElement;
 import dev.matswuuu.beeswarm.mod.screen.shop.ShopService;
-import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
+
+import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
@@ -16,11 +17,11 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class LargeShopScreenManager implements Manager {
 
-    @AutowiredBean
     ShopService shopService;
 
     @Override

@@ -1,14 +1,16 @@
 package dev.matswuuu.beeswarm.mod.entity.mob.enemy;
 
+import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.mod.data.entity.enemy.EnemyMob;
-import dev.matswuuu.beeswarm.mod.element.entity.enemy.MissText;
 import dev.matswuuu.beeswarm.mod.element.entity.enemy.RespawnText;
+import dev.matswuuu.beeswarm.mod.element.world.ScalingText;
 import dev.matswuuu.beeswarm.mod.event.entity.EntityDieEvent;
 import dev.matswuuu.beeswarm.mod.event.world.WorldChangeEvent;
 import dev.matswuuu.beeswarm.mod.service.bee.BeeService;
 import dev.matswuuu.beeswarm.mod.service.world.WorldService;
-import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
+
+import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
@@ -17,19 +19,21 @@ import ru.cristalix.enginex.renderer.contexts.WorldContext;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import ru.cristalix.enginex.Enginex;
+import ru.cristalix.enginex.util.math.V3;
+import ru.cristalix.i18n.I18n;
 
 import java.util.Collection;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
 
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class EnemyMobManager implements Manager {
 
     Map<String, RespawnText> respawnTexts = new HashMap<>();
-    @AutowiredBean
     WorldService worldService;
-    @AutowiredBean
     BeeService beeService;
 
     @Override
@@ -48,7 +52,7 @@ public class EnemyMobManager implements Manager {
 
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
-        modTransferManager.registerChannel(
+        modTransferManager.registerCollectionChannel(
                 ModTransferChannel.MOB_MISS,
                 int.class, this::miss
         );
@@ -62,17 +66,26 @@ public class EnemyMobManager implements Manager {
         );
     }
 
-    private void miss(int entityId) {
-        val entity = Enginex.getWorld().getEntity(entityId);
-        if (entity == null) return;
+    private void miss(Collection<Integer> ids) {
+        val map = new HashMap<Integer, Integer>();
+        for (val id : ids) {
+            map.compute(id, (k, v) -> v == null ? 1 : v + 1);
+        }
 
-        val bb = entity.getEntityBoundingBox();
-        val entityHeight = bb.getMaxY() - bb.getMinY();
-        val x = entity.getX() + Math.random() * 0.6 - 0.3;
-        val y = entity.getY() + entityHeight * 0.7 + entityHeight * 0.3 * Math.random();
-        val z = entity.getZ() + Math.random() * 0.6 - 0.3;
+        for (val e : map.entrySet()) {
+            val entityId = e.getKey();
+            val entity = Enginex.getWorld().getEntity(entityId);
+            if (entity == null) return;
 
-        WorldContext.add(new MissText(x, y, z));
+            val bb = entity.getEntityBoundingBox();
+            val entityHeight = bb.getMaxY() - bb.getMinY();
+            val x = entity.getX() + Math.random() * 0.6 - 0.3;
+            val y = entity.getY() + entityHeight * 0.7 + entityHeight * 0.3 * Math.random();
+            val z = entity.getZ() + Math.random() * 0.6 - 0.3;
+
+            val text = I18n.of(I18N.BEESWARM_MOB_MISS, e.getValue());
+            WorldContext.add(new ScalingText(text, new V3(x, y, z)));
+        }
     }
 
     private void updateRespawnText(String world, RespawnText respawnText) {

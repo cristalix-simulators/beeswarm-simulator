@@ -2,19 +2,20 @@ package dev.matswuuu.beeswarm.mod.listener.settings;
 
 import dev.matswuuu.beeswarm.mod.event.settings.option.SettingsOptionValueChangedEvent;
 import dev.matswuuu.beeswarm.mod.screen.settings.SettingsService;
-import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
+
+import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventListener;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 @SuppressWarnings("rawtypes")
 public class SettingsOptionValueChangedEventListener implements EventListener<SettingsOptionValueChangedEvent> {
 
-    @AutowiredBean
     SettingsService settingsService;
 
     @Override

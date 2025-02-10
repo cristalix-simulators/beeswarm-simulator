@@ -75,7 +75,7 @@ public class AntChallengeTextInfo extends CarvedRectangle {
     }
 
     private void updateTimeLeft() {
-        val timeLeft = (endTime - TimeUtil.now()) / 1_000;
+        val timeLeft = (endTime - TimeUtil.millis()) / 1_000;
         val minutes = timeLeft / 60;
         val seconds = timeLeft % 60;
         timeText.setValue(I18n.of(I18N.BEESWARM_CHALLENGE_ANT_ANT_TIME_LEFT,
@@ -87,7 +87,7 @@ public class AntChallengeTextInfo extends CarvedRectangle {
         scoreText.setValue(I18n.of(I18N.BEESWARM_CHALLENGE_ANT_ANT_CURRENT_SCORE, 0));
         updateProgressBar(0);
 
-        endTime = TimeUtil.now() + duration;
+        endTime = TimeUtil.millis() + duration;
         updateTimeLeft();
         Overlay.add(this);
     }

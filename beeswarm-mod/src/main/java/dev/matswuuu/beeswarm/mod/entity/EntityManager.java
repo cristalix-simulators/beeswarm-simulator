@@ -10,7 +10,9 @@ import dev.matswuuu.beeswarm.mod.service.scheduler.SchedulerService;
 import dev.matswuuu.beeswarm.mod.data.entity.bee.ClientBee;
 import dev.matswuuu.beeswarm.mod.data.entity.bee.ability.impale.ImpaleSpike;
 import dev.matswuuu.beeswarm.mod.service.world.WorldService;
-import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
+
+import dev.matswuuu.beeswarm.util.TimeUtil;
+import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
@@ -21,17 +23,17 @@ import lombok.experimental.NonFinal;
 import ru.cristalix.enginex.Enginex;
 
 import java.util.*;
+import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class EntityManager implements Manager {
 
     @Getter
     Map<UUID, AbstractEntity<?, ?>> entityMap = new HashMap<>();
-    @AutowiredBean
     WorldService worldService;
-    @AutowiredBean
     SchedulerService schedulerService;
 
     @Getter
@@ -40,6 +42,9 @@ public class EntityManager implements Manager {
 
     @Override
     public void registerEvents(EventManager eventManager) {
+        schedulerService.registerRunnable(1, () -> {
+            if (TimeUtil.currentTimeMillis != -1) TimeUtil.currentTimeMillis++;
+        });
         loop = schedulerService.registerRunnable(10, this::tick);
 
         eventManager.registerEventHandler(WorldChangeEvent.class, event -> {
@@ -91,7 +96,8 @@ public class EntityManager implements Manager {
 
     private void tick() {
         val worldName = worldService.getWorldName();
-        for (val entity : new HashSet<>(entityMap.values())) {
+        val entities = new HashSet<>(entityMap.values());
+        for (val entity : entities) {
             val location = entity.getLocation();
             val entityWorld = location.getWorld();
             if (entityWorld != null && !worldName.equals(entityWorld)) continue;
@@ -102,7 +108,7 @@ public class EntityManager implements Manager {
                 new EntityTickEvent<>(entity).call();
 
                 val far = location.isValid() && location.squaredDistance(EntityUtil.getPlayerV3()) > 512;
-                    val alive = entity.isAlive();
+                val alive = entity.isAlive();
 
                 if (alive && far)
                     new EntityVisibilityChangeEvent<>(entity, false).call();

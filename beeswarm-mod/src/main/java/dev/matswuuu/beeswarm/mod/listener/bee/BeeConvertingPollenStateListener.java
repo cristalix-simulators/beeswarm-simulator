@@ -4,7 +4,8 @@ import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.controller.bee.handler.BeeHiveHandler;
 import dev.matswuuu.beeswarm.mod.service.bee.BeeService;
 import dev.matswuuu.beeswarm.mod.service.bee.ClientBeeEntityController;
-import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
+
+import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.MessageListener;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.ByteBufHandlerService;
 import lombok.AccessLevel;
@@ -12,13 +13,12 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class BeeConvertingPollenStateListener implements MessageListener<Boolean> {
 
-    @AutowiredBean
     BeeService beeService;
-    @AutowiredBean
     ClientBeeEntityController beeEntityController;
 
     @Override

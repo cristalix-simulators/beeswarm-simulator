@@ -36,7 +36,7 @@ public abstract class OverlayBindManager<T extends AbstractElement & OverlayBind
     private void sort() {
         val sortedBinds = bindContainer.getBinds().stream()
                 .sorted(Comparator.comparingInt(OverlayBindElement::getIndex))
-                .toArray(OverlayBindElement[]::new);
+                .toArray(size -> new OverlayBindElement[size]);
 
         bindContainer.clearBinds();
         bindContainer.addBinds(sortedBinds);

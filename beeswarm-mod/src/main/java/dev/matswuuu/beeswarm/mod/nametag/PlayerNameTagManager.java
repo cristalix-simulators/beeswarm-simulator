@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.mod.nametag;
 
+import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import dev.xdark.clientapi.entity.EntityPlayer;
@@ -14,6 +15,7 @@ import lombok.var;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.util.color.Palette;
 
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class PlayerNameTagManager implements Manager {
 

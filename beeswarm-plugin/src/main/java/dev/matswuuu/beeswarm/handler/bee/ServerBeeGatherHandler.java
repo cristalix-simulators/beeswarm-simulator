@@ -1,9 +1,8 @@
-package dev.matswuuu.beeswarm.hive.bee.handler;
+package dev.matswuuu.beeswarm.handler.bee;
 
 import dev.matswuuu.beeswarm.controller.bee.BeeEntityController;
 import dev.matswuuu.beeswarm.controller.bee.handler.BeeGatherHandler;
 import dev.matswuuu.beeswarm.field.FieldService;
-import dev.matswuuu.beeswarm.message.CursorMessageManager;
 import dev.matswuuu.beeswarm.user.PollenManager;
 import dev.matswuuu.beeswarm.user.data.StatName;
 import dev.matswuuu.beeswarm.util.V3;
@@ -21,16 +20,13 @@ public class ServerBeeGatherHandler extends BeeGatherHandler {
 
     FieldService fieldService;
     PollenManager pollenManager;
-    CursorMessageManager cursorMessageManager;
 
     public ServerBeeGatherHandler(BeeEntityController beeEntityController,
                                   FieldService fieldService,
-                                  PollenManager pollenManager,
-                                  CursorMessageManager cursorMessageManager) {
+                                  PollenManager pollenManager) {
         super(beeEntityController);
         this.fieldService = fieldService;
         this.pollenManager = pollenManager;
-        this.cursorMessageManager = cursorMessageManager;
     }
 
     @Override
@@ -48,8 +44,7 @@ public class ServerBeeGatherHandler extends BeeGatherHandler {
 
         var hasSubscription = user.getSubscriptions().containsKey("double_pollen");
         if (hasSubscription) pollen *= 2;
-        var pollenAndHoney = pollenManager.collectPollen(user, flowerBlock, pollen);
-        cursorMessageManager.send(user, pollenAndHoney[0], pollenAndHoney[1]);
+        pollenManager.collectPollen(user, flowerBlock, pollen);
     }
 
 }

@@ -9,6 +9,7 @@ public class ModTransferChannel {
 
     public final String SEND_NOTIFICATION = "bss:notify";
     public final String SEND_CURSOR_MESSAGE = "bss:cursor";
+    public final String COLLECT_POLLEN_FLOWER_BLOCK = "bss:fb-text";
 
     public final String OVERLAY_TOP_BAR_UPDATE = "bss:update_overlay";
 

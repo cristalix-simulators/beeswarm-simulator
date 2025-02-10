@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.mod.service.configuration;
 
 import com.google.gson.JsonObject;
+import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.event.mod.ModDisabledEvent;
 import dev.matswuuu.sprukkit.mod.event.mod.ModPreInitializedEvent;
@@ -11,6 +12,7 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 
+@Component
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class ConfigurationService implements Manager {

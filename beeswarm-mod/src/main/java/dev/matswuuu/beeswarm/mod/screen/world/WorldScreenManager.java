@@ -4,6 +4,7 @@ import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.mod.element.hud.bind.OverlayBindElement;
 import dev.matswuuu.beeswarm.mod.input.bind.overlay.hotbar.HotBarBind;
 import dev.matswuuu.beeswarm.mod.element.hud.bind.HotBarBindElement;
+import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.module.Manager;
@@ -15,6 +16,7 @@ import org.lwjgl.input.Keyboard;
 
 import java.util.List;
 
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class WorldScreenManager implements Manager, HotBarBind {
 

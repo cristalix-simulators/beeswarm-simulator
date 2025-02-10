@@ -1,13 +1,13 @@
 remotes {
     dev {
-        host = "mokou.dedi.c7x.dev"
+        host = "star.dedi.c7x.dev"
         user = project.findProperty("SSH_USER")
         identity = file(project.findProperty("PRIVATE_KEY"))
         passphrase = project.findProperty("SSH_PASSPHRASE")
         knownHosts = allowAnyHosts
     }
     test {
-        host = "mokou.dedi.c7x.dev"
+        host = "star.dedi.c7x.dev"
         user = project.findProperty("SSH_USER")
         identity = file(project.findProperty("PRIVATE_KEY"))
         passphrase = project.findProperty("SSH_PASSPHRASE")

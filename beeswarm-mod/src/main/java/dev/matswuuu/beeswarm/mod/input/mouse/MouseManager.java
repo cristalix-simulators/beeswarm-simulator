@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.mod.input.mouse;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.mod.service.bee.BeeService;
 import dev.matswuuu.beeswarm.mod.utils.CooldownUtil;
+import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import dev.matswuuu.sprukkit.mod.module.BeanInjector;
@@ -16,6 +17,7 @@ import lombok.val;
 import org.lwjgl.input.Mouse;
 import ru.cristalix.enginex.Enginex;
 
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class MouseManager implements Manager {
 

@@ -9,22 +9,22 @@ import java.util.Random;
 @UtilityClass
 public class RandomUtils {
 
-    public final Random RANDOM = new Random();
+    public final Random _RANDOM = new Random();
 
     public boolean nextBoolean() {
-        return RANDOM.nextBoolean();
+        return _RANDOM.nextBoolean();
     }
 
     public byte[] nextBytes(int count) {
         val result = new byte[count];
-        RANDOM.nextBytes(result);
+        _RANDOM.nextBytes(result);
         return result;
     }
 
     public int nextInt(int startInclusive, int endExclusive) {
         return startInclusive == endExclusive ?
                 startInclusive :
-                startInclusive + RANDOM.nextInt(endExclusive - startInclusive);
+                startInclusive + _RANDOM.nextInt(endExclusive - startInclusive);
     }
 
     public int nextInt() {
@@ -44,7 +44,7 @@ public class RandomUtils {
     public double nextDouble(double startInclusive, double endInclusive) {
         return startInclusive == endInclusive ?
                 startInclusive :
-                startInclusive + (endInclusive - startInclusive) * RANDOM.nextDouble();
+                startInclusive + (endInclusive - startInclusive) * _RANDOM.nextDouble();
     }
 
     public double nextDouble() {
@@ -54,7 +54,7 @@ public class RandomUtils {
     public float nextFloat(float startInclusive, float endInclusive) {
         return startInclusive == endInclusive ?
                 startInclusive :
-                startInclusive + (endInclusive - startInclusive) * RANDOM.nextFloat();
+                startInclusive + (endInclusive - startInclusive) * _RANDOM.nextFloat();
     }
 
     public float nextFloat() {
@@ -62,11 +62,11 @@ public class RandomUtils {
     }
 
     public <T> T getRandomElement(List<T> list) {
-        return list.get(RANDOM.nextInt(list.size()));
+        return list.get(_RANDOM.nextInt(list.size()));
     }
 
     public <T> T getRandomElement(T[] array) {
-        return array[RANDOM.nextInt(array.length)];
+        return array[_RANDOM.nextInt(array.length)];
     }
 
 }

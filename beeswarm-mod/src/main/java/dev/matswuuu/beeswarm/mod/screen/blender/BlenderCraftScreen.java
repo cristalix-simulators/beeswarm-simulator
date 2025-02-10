@@ -7,6 +7,7 @@ import dev.matswuuu.beeswarm.mod.element.screen.AnimatedGuiScreen;
 import dev.matswuuu.beeswarm.mod.service.item.ItemService;
 import dev.matswuuu.beeswarm.mod.utils.ElementUtil;
 import dev.matswuuu.beeswarm.mod.utils.TimeFormatter;
+import dev.matswuuu.beeswarm.util.TimeUtil;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.module.BeanInjector;
 import lombok.AccessLevel;
@@ -45,7 +46,7 @@ public class BlenderCraftScreen extends AnimatedGuiScreen<CarvedRectangle> {
         getElementById("description-text", Text.class)
                 .setValue(String.format(I18NPattern.ITEM_DESCRIPTION_PATTERN, itemName));
 
-        val current = System.currentTimeMillis();
+        val current = TimeUtil.millis();
         val timeCompleted = current - timeStarted;
         getElementById("time-bar", ProgressBar.class)
                 .setTimer(current - timeCompleted, current - timeCompleted + amount * TIME_PER_ITEM);

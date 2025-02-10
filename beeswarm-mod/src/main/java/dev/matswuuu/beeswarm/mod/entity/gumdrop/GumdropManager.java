@@ -6,6 +6,7 @@ import dev.matswuuu.beeswarm.mod.event.entity.EntityDieEvent;
 import dev.matswuuu.beeswarm.mod.event.entity.EntitySpawnEvent;
 import dev.matswuuu.beeswarm.mod.event.settings.option.SettingsOptionValueChangedEvent;
 import dev.matswuuu.beeswarm.mod.utils.RandomUtils;
+import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
@@ -18,6 +19,7 @@ import gg.cristalix.particle.system.annotations.JsonParticleData;
 import gg.cristalix.particle.system.zone.PointParticleZone;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 import lombok.val;
 import ru.cristalix.enginex.renderer.contexts.WorldContext;
 import ru.cristalix.enginex.util.math.V3;
@@ -26,12 +28,14 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
 
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class GumdropManager implements Manager {
 
     final List<Integer> ids = Arrays.asList(2, 5, 10);
 
     @JsonParticleData("/particles/gumdrop.json")
+    @NonFinal
     ParticleData particleData;
     ParticleSystem particleSystem;
 

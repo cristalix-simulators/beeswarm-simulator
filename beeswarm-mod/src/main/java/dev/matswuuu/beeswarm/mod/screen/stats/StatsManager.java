@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.mod.screen.stats;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import lombok.AccessLevel;
@@ -11,6 +12,7 @@ import ru.cristalix.enginex.element.*;
 
 import java.util.Collection;
 
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class StatsManager implements Manager {
 

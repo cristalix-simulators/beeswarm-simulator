@@ -5,7 +5,8 @@ import dev.matswuuu.beeswarm.mod.event.entity.EntityDieEvent;
 import dev.matswuuu.beeswarm.mod.event.entity.EntitySpawnEvent;
 import dev.matswuuu.beeswarm.mod.event.settings.option.SettingsOptionValueChangedEvent;
 import dev.matswuuu.beeswarm.mod.service.world.WorldService;
-import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
+
+import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import gg.cristalix.particle.system.ParticleData;
@@ -23,14 +24,16 @@ import ru.cristalix.enginex.renderer.contexts.WorldContext;
 import java.util.Collection;
 import java.util.HashSet;
 
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class SprinklerService implements Manager {
 
     Collection<Sprinkler> sprinklers = new HashSet<>();
-    @AutowiredBean
     WorldService worldService;
+
     @JsonParticleData("/particles/sprinkler.json")
+    @NonFinal
     ParticleData particleData;
 
     @NonFinal

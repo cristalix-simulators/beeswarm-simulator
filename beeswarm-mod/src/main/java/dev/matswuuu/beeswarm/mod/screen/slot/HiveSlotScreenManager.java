@@ -4,7 +4,8 @@ import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.mod.data.item.InventoryItem;
 import dev.matswuuu.beeswarm.mod.service.item.ItemService;
-import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
+
+import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.module.Manager;
@@ -23,11 +24,11 @@ import ru.cristalix.i18n.I18n;
 
 import java.util.List;
 
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class HiveSlotScreenManager implements Manager {
 
-    @AutowiredBean
     ItemService itemService;
 
     @Override

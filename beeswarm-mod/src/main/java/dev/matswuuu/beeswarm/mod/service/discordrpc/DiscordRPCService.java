@@ -2,7 +2,8 @@ package dev.matswuuu.beeswarm.mod.service.discordrpc;
 
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.mod.service.world.WorldService;
-import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
+
+import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -11,11 +12,11 @@ import lombok.val;
 import lombok.var;
 import ru.cristalix.enginex.Enginex;
 
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class DiscordRPCService implements Manager {
 
-    @AutowiredBean
     WorldService worldService;
 
     @Override

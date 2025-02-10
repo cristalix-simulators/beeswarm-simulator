@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.mod.element.effect;
 
-import dev.matswuuu.beeswarm.mod.element.TemporalCarved;
+import dev.matswuuu.beeswarm.mod.element.CarvedRectangleBuilder;
 import lombok.*;
 import lombok.experimental.Accessors;
 import lombok.experimental.SuperBuilder;
@@ -9,7 +9,9 @@ import lombok.experimental.FieldDefaults;
 import ru.cristalix.enginex.element.Image;
 import ru.cristalix.enginex.element.Text;
 import ru.cristalix.enginex.util.Relative;
+import ru.cristalix.enginex.util.color.Color;
 import ru.cristalix.enginex.util.color.Palette;
+import ru.cristalix.enginex.util.math.MathUtil;
 import ru.cristalix.enginex.util.math.V3;
 
 import java.util.List;
@@ -19,11 +21,18 @@ import java.util.List;
 @Setter
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class EffectElement extends TemporalCarved<EffectElement> {
+public class EffectElement extends CarvedRectangleBuilder {
 
     final String texture;
     final Text text;
     final EffectTooltip effectTooltip;
+
+    double start;
+    double end;
+    @Builder.Default
+    double progress = 1;
+    @Builder.Default
+    Color secondOutlineColor = Palette.WHITE;
 
     double duration;
     List<String> localizedNames;
@@ -91,6 +100,26 @@ public class EffectElement extends TemporalCarved<EffectElement> {
         setTime(startTime, (long) (startTime + duration));
         effectTooltip.setStartTime(startTime).setDuration(duration);
         return this;
+    }
+
+    public boolean isEnded() {
+        return progress == 0;
+    }
+
+    public void setTime(long start, long end) {
+        this.start = start;
+        this.end = end;
+        this.progress = 1;
+    }
+
+    @Override
+    public void render(double partialTicks, double mouseX, double mouseY) {
+        super.render(partialTicks, mouseX, mouseY);
+        val current = System.currentTimeMillis();
+        val dif1 = end - start;
+        val dif2 = end - (double) current;
+        val needProgress = Math.min(Math.max(dif2 / dif1, 0), 1);
+        progress = MathUtil.lerp(progress, needProgress, 0.45 * partialTicks);
     }
 
 }

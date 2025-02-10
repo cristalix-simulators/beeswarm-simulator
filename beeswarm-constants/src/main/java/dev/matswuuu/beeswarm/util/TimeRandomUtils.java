@@ -20,9 +20,4 @@ public class TimeRandomUtils {
         return list.get(Math.abs(i));
     }
 
-    public double getNumber(double min, double max) {
-        val current = TimeUtil._3sec();
-        return (current % (max - min + 1)) + min;
-    }
-
 }

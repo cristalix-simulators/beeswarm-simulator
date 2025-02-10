@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.mod.screen.blender;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.module.Manager;
@@ -13,6 +14,7 @@ import ru.cristalix.enginex.Enginex;
 import java.util.Collection;
 import java.util.List;
 
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE)
 @RequiredArgsConstructor
 public class BlenderScreenManager implements Manager {

@@ -5,6 +5,7 @@ import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.mod.element.hud.passiveability.PassiveAbility;
 import dev.matswuuu.beeswarm.mod.input.bind.Bind;
 import dev.matswuuu.beeswarm.mod.utils.ElementUtil;
+import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
@@ -26,6 +27,7 @@ import ru.cristalix.enginex.util.math.V3;
 
 import java.util.*;
 
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class PassiveAbilityService implements Manager, Bind {
 
@@ -93,8 +95,9 @@ public class PassiveAbilityService implements Manager, Bind {
             layout.addChild(children.get(i));
         }
 
+        Collections.reverse(layouts);
         mainLayout.clearChilds()
-                .addChild(ElementUtil.collectionToArray(layouts.reversed()));
+                .addChild(ElementUtil.collectionToArray(layouts));
     }
 
     private void add(PassiveAbility passiveAbility) {

@@ -14,7 +14,7 @@ import org.bukkit.event.HandlerList;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class UserCollectPollenEvent extends GamePlayerQuitEvent<User> implements Cancellable {
+public class GamePlayerCollectPollenEvent extends GamePlayerQuitEvent<User> implements Cancellable {
 
     public static final HandlerList handlers = new HandlerList();
 
@@ -26,8 +26,8 @@ public class UserCollectPollenEvent extends GamePlayerQuitEvent<User> implements
     @NonFinal
     boolean cancelled;
 
-    public UserCollectPollenEvent(User user, FlowerBlock flowerBlock,
-                                  Field field, double pollen) {
+    public GamePlayerCollectPollenEvent(User user, FlowerBlock flowerBlock,
+                                        Field field, double pollen) {
         super(user);
         this.flowerBlock = flowerBlock;
         this.field = field;

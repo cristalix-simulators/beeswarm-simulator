@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.mod.data.particle;
 
+import dev.matswuuu.beeswarm.util.TimeUtil;
 import gg.cristalix.particle.system.values.number.NumberValue;
 import lombok.AccessLevel;
 import lombok.Data;
@@ -21,7 +22,7 @@ public class SprinklerParticleData {
     long next;
 
     public void updateTime() {
-        next = System.currentTimeMillis() + rate;
+        next = TimeUtil.millis() + rate;
     }
 
 }

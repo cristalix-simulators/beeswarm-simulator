@@ -9,8 +9,7 @@ import java.util.Map;
 
 @UtilityClass
 public class CommandUtils {
-
-    private final Map<String, Long> cooldown = new HashMap<>();
+private final Map<String, Long> cooldown = new HashMap<>();
 
     public void sendCommand(String command, Object... args) {
         val current = System.currentTimeMillis();

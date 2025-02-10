@@ -6,6 +6,7 @@ import dev.matswuuu.beeswarm.mod.screen.donate.element.LargeDonateElement;
 import dev.matswuuu.beeswarm.mod.screen.donate.element.MediumDonateElement;
 import dev.matswuuu.beeswarm.mod.screen.donate.element.SmallDonateElement;
 import dev.matswuuu.beeswarm.mod.utils.NumberFormatter;
+import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.context.ByteBufReadContext;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.handler.ByteBufReader;
@@ -14,6 +15,7 @@ import ru.cristalix.i18n.I18n;
 
 import java.util.ArrayList;
 
+@Component
 public class DonateGroupReader implements ByteBufReader<DonateGroup> {
 
     @Override

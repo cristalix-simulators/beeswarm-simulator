@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.hive.bee.handler;
+package dev.matswuuu.beeswarm.handler.bee;
 
 import dev.matswuuu.beeswarm.controller.bee.BeeEntityController;
 import dev.matswuuu.beeswarm.controller.bee.handler.BeeHiveHandler;

@@ -8,7 +8,8 @@ import dev.matswuuu.beeswarm.mod.element.entity.enemy.ant.AntChallengeTextInfo;
 import dev.matswuuu.beeswarm.mod.event.entity.EntityDieEvent;
 import dev.matswuuu.beeswarm.mod.event.entity.EntitySpawnEvent;
 import dev.matswuuu.beeswarm.mod.service.bee.BeeService;
-import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
+
+import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
@@ -25,12 +26,12 @@ import ru.cristalix.enginex.renderer.contexts.WorldContext;
 
 import java.util.Collection;
 
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class AntChallengeManager implements Manager {
 
     AntChallengeTextInfo info = new AntChallengeTextInfo();
-    @AutowiredBean
     BeeService beeService;
 
     @Override

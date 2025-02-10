@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.mod.hud;
 
+import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import dev.xdark.clientapi.event.render.*;
@@ -9,6 +10,7 @@ import lombok.val;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.renderer.contexts.Overlay;
 
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class CancellableRenderManager implements Manager {
 

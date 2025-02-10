@@ -4,7 +4,8 @@ import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.mod.data.entity.construction.sprinkler.Sprinkler;
 import dev.matswuuu.beeswarm.mod.data.particle.SprinklerParticleData;
 import dev.matswuuu.beeswarm.mod.service.construction.sprinkler.SprinklerService;
-import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
+
+import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.MessageListener;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.ByteBufHandlerService;
@@ -17,11 +18,11 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class SprinklerPlaceMessageListener implements MessageListener<AdvancedByteBuf> {
 
-    @AutowiredBean
     SprinklerService sprinklerService;
 
     @Override

@@ -61,8 +61,6 @@ public class ScreenAnimationUtil {
         Enginex.setCurrentScreen(null);
     }
 
-
-
     public <T extends AbstractElement<T>> void SCALE_ALPHA_OPEN_SCREEN(GuiScreen screen, T element) {
         val clip = new AnimationClip<>(element, OPEN_CLOSE_ID, 0.13, EasingFunc.EASE_OUT_CIRC,
                 (e, progress) -> e.setScale(0.5 + 0.5 * progress).setAlpha(progress));

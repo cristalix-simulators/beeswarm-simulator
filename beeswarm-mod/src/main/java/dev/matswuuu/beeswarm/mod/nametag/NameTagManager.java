@@ -4,7 +4,8 @@ import dev.matswuuu.beeswarm.mod.data.entity.enemy.EnemyMob;
 import dev.matswuuu.beeswarm.mod.element.entity.enemy.NameTag;
 import dev.matswuuu.beeswarm.mod.entity.EntityManager;
 import dev.matswuuu.beeswarm.mod.event.world.WorldChangeEvent;
-import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
+
+import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import dev.xdark.clientapi.event.render.NameTemplateRender;
@@ -21,13 +22,12 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class NameTagManager implements Manager {
 
     Map<UUID, CarvedRectangle> nameTags = new HashMap<>();
-
-    @AutowiredBean
     EntityManager entityManager;
 
     private void onWorldChange(WorldChangeEvent event) {

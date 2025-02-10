@@ -1,11 +1,13 @@
 package dev.matswuuu.beeswarm.mod.bytebuf.readers.entity.enemy;
 
 import dev.matswuuu.beeswarm.mod.element.entity.enemy.RespawnText;
+import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.context.ByteBufReadContext;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.handler.ByteBufReader;
 import lombok.val;
 
+@Component
 public class RespawnTextReader implements ByteBufReader<RespawnText> {
 
     @Override

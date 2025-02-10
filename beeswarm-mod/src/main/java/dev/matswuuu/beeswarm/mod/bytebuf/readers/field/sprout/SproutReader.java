@@ -3,11 +3,13 @@ package dev.matswuuu.beeswarm.mod.bytebuf.readers.field.sprout;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.mod.element.hud.TextInfo;
 import dev.matswuuu.beeswarm.mod.element.hud.field.sprout.Sprout;
+import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.context.ByteBufReadContext;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.handler.ByteBufReader;
 import lombok.val;
 
+@Component
 public class SproutReader implements ByteBufReader<Sprout> {
 
     @Override

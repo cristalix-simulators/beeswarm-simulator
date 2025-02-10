@@ -1,12 +1,14 @@
 package dev.matswuuu.beeswarm.mod.bytebuf.readers;
 
 import dev.matswuuu.beeswarm.mod.data.world.hidearea.HideArea;
+import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.context.ByteBufReadContext;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.handler.ByteBufReader;
 import dev.xdark.clientapi.math.AxisAlignedBB;
 import lombok.val;
 
+@Component
 public class HideAreaReader implements ByteBufReader<HideArea> {
 
     @Override

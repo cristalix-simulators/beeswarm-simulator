@@ -11,7 +11,8 @@ import dev.matswuuu.beeswarm.mod.element.hud.bind.BottomRightBindElement;
 import dev.matswuuu.beeswarm.mod.screen.settings.option.BooleanSettingsOption;
 import dev.matswuuu.beeswarm.mod.screen.settings.option.ListSettingsOption;
 import dev.matswuuu.beeswarm.mod.screen.settings.option.SettingsOption;
-import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
+
+import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.event.mod.ModInitializedEvent;
 import dev.matswuuu.sprukkit.mod.module.Manager;
@@ -24,11 +25,11 @@ import ru.cristalix.enginex.utils.JsonUtils;
 import java.util.ArrayList;
 import java.util.List;
 
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class SettingsService implements Manager, BottomRightBind {
 
-    @AutowiredBean
     ConfigurationService configurationService;
 
     @Getter

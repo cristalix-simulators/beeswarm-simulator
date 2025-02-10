@@ -20,7 +20,7 @@ import java.util.regex.Pattern;
 public class NumericText extends Text {
 
     private static final String REGEX = "num\\((.*?)\\)";
-    private static final Pattern PATTERN = Pattern.compile(REGEX);
+    private static final Pattern _PATTERN = Pattern.compile(REGEX);
 
     public static boolean keyDown;
 
@@ -48,7 +48,7 @@ public class NumericText extends Text {
     }
 
     public String extractNumbers(String line) {
-        val matcher = PATTERN.matcher(line);
+        val matcher = _PATTERN.matcher(line);
         val result = new StringBuilder();
         var lastEnd = 0;
 

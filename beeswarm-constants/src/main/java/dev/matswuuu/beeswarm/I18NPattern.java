@@ -46,8 +46,8 @@ public class I18NPattern {
 
     public final String MOD_SETTINGS_DESCRIPTION_PATTERN = "beeswarm.mod-settings.options.%s.description";
 
-    public final String CURSOR_HONEY_PATTERN = "§6+ §r\uE32B §6%s";
-    public final String CURSOR_POLLEN_PATTERN = "§6+ §r\uE3C7 §6%s";
+    public final String CURSOR_HONEY_PATTERN = "§6+ §r\uE32B §6num(%s)";
+    public final String CURSOR_POLLEN_PATTERN = "§6+ §r\uE3C7 §6num(%s)";
 
     public final String BOOSTER_DESCRIPTION_PATTERN = "beeswarm.invoice.booster.%s";
 

@@ -109,7 +109,7 @@ public class SproutService {
         var construction = createConstruction(field, mid, sproutName);
         var sprout = Sprout.builder()
                 .field(fieldName)
-                .removeTime(TimeUtil.now() + sproutConfiguration.getFadeTime().toMillis())
+                .removeTime(TimeUtil.millis() + sproutConfiguration.getFadeTime().toMillis())
                 .summoner(summoner == null ? null : summoner.getId())
                 .name(sproutName)
                 .health((long) required)

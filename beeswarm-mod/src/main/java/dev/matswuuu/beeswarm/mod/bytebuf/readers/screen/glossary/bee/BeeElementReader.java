@@ -7,7 +7,7 @@ import dev.matswuuu.beeswarm.mod.screen.glossary.bee.GlossaryBeeElement;
 import dev.matswuuu.beeswarm.mod.screen.glossary.bee.GlossaryBeeGiftedBonusElement;
 import dev.matswuuu.beeswarm.mod.screen.glossary.bee.GlossaryBeeManager;
 import dev.matswuuu.beeswarm.mod.utils.SkullUtil;
-import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
+import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.context.ByteBufReadContext;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.handler.ByteBufReader;
@@ -21,16 +21,13 @@ import ru.cristalix.enginex.element.ItemRender;
 import ru.cristalix.enginex.element.Text;
 import ru.cristalix.enginex.json.JsonContext;
 
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class BeeElementReader implements ByteBufReader<GlossaryBeeElement> {
-
-    @AutowiredBean
-    GlossaryBeeManager glossaryBeeManager;
 
     JsonContext jsonContext;
 
     public BeeElementReader(GlossaryBeeManager glossaryBeeManager) {
-        this.glossaryBeeManager = glossaryBeeManager;
         jsonContext = glossaryBeeManager.getContext();
     }
 

@@ -6,7 +6,6 @@ import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.hive.bee.BeeService;
-import dev.matswuuu.beeswarm.message.CursorMessageManager;
 import dev.matswuuu.beeswarm.user.PollenManager;
 import dev.matswuuu.beeswarm.user.data.StatName;
 import dev.matswuuu.beeswarm.utils.Utils;
@@ -26,7 +25,6 @@ public class PlayerCollectBombTokenListener {
     PollenManager pollenManager;
     FieldService fieldService;
     BeeService beeService;
-    CursorMessageManager cursorMessageManager;
 
     @GenericEventHandler
     public void onPlayerCollectToken(UserCollectTokenEvent<Bomb> event) {
@@ -47,8 +45,6 @@ public class PlayerCollectBombTokenListener {
         var collected = user.getStatMap().getValue(StatName.BOMB_POLLEN) *
                 (token.getPollenAmount() * beeService.getAverage(user));
 
-        var collectedPollen = 0D;
-        var collectedHoney = 0D;
         for (var location : Utils.getVolume(loc1, loc2)) {
             var flowerBlock = fieldService.getFlowerBlock(location);
             if (flowerBlock == null) continue;
@@ -56,13 +52,9 @@ public class PlayerCollectBombTokenListener {
             // todo: make dependency on flower block value
             flowerBlock.decrease(1);
             if (bombColor == Field.FlowerColor.ANY || bombColor == flowerBlock.getColor()) {
-                var honeyAndPollen = pollenManager.collectPollen(user, flowerBlock, collected);
-                collectedPollen += honeyAndPollen[0];
-                collectedHoney += honeyAndPollen[1];
+                pollenManager.collectPollen(user, flowerBlock, collected);
             }
         }
-
-        cursorMessageManager.send(user, collectedPollen, collectedHoney);
 
         new UserEffectStartEvent<>(user, token).callEvent();
 

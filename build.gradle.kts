@@ -21,6 +21,23 @@ allprojects {
         plugin("java")
         plugin("dev.matswuuu.sprukkit.sprukkit-management")
     }
+
+    repositories {
+        mavenLocal()
+        mavenCentral()
+        maven {
+            url = uri("https://repo.c7x.dev/repository/maven-public")
+            credentials {
+                username = System.getenv("C7X_USERNAME")
+                password = System.getenv("C7X_PASSWORD")
+            }
+        }
+    }
+
+    dependencies {
+        compileOnly(rootProject.libs.lombok)
+        annotationProcessor(rootProject.libs.lombok)
+    }
 }
 
 subprojects {

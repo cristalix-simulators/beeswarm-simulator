@@ -6,7 +6,8 @@ import dev.matswuuu.beeswarm.mod.event.entity.EntityDieEvent;
 import dev.matswuuu.beeswarm.mod.data.entity.bee.ability.Ability;
 import dev.matswuuu.beeswarm.mod.utils.line.Line;
 import dev.matswuuu.beeswarm.mod.utils.line.LineDrawer;
-import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
+
+import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventListener;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -16,11 +17,11 @@ import ru.cristalix.enginex.util.color.Palette;
 
 import java.util.concurrent.TimeUnit;
 
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class BeeAbilityActivateTokenLinkListener implements EventListener<BeeAbilityActivateEvent> {
 
-    @AutowiredBean
     EntityManager entityManager;
 
     @Override

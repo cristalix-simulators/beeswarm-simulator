@@ -2,19 +2,20 @@ package dev.matswuuu.beeswarm.mod.listener.notification.cursor;
 
 import dev.matswuuu.beeswarm.mod.event.settings.option.SettingsOptionValueChangedEvent;
 import dev.matswuuu.beeswarm.mod.service.hud.notification.cursor.CursorNotificationService;
-import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
+
+import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventListener;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 @SuppressWarnings("rawtypes")
 public class SettingsOptionValueChangedCursorNotificationListener implements EventListener<SettingsOptionValueChangedEvent> {
 
-    @AutowiredBean
     CursorNotificationService cursorNotificationService;
 
     @Override

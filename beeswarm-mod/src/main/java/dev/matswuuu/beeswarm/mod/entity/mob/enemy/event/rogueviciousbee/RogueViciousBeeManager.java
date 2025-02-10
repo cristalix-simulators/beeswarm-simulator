@@ -6,7 +6,8 @@ import com.google.common.cache.RemovalListener;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.mod.event.world.WorldChangeEvent;
 import dev.matswuuu.beeswarm.mod.service.world.WorldService;
-import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
+
+import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
@@ -22,6 +23,7 @@ import ru.cristalix.enginex.renderer.contexts.WorldContext;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
 
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class RogueViciousBeeManager implements Manager {
@@ -32,7 +34,6 @@ public class RogueViciousBeeManager implements Manager {
                     WorldContext.remove(notification.getValue())
             )
             .build();
-    @AutowiredBean
     WorldService worldService;
 
     @NonFinal

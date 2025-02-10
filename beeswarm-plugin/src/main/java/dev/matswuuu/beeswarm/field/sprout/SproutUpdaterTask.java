@@ -33,7 +33,7 @@ public class SproutUpdaterTask implements Runnable {
 
     @Override
     public void run() {
-        var current = TimeUtil.now();
+        var current = TimeUtil.millis();
         spawnRandom();
 
         for (var field : fields.values()) {
@@ -64,7 +64,7 @@ public class SproutUpdaterTask implements Runnable {
     }
 
     private void spawnRandom() {
-        var current = TimeUtil.now();
+        var current = TimeUtil.millis();
         if (nextSpawned > current) return;
 
         nextSpawned = current +

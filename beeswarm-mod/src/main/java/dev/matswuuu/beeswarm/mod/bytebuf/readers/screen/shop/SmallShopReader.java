@@ -2,11 +2,13 @@ package dev.matswuuu.beeswarm.mod.bytebuf.readers.screen.shop;
 
 import dev.matswuuu.beeswarm.mod.screen.shop.small.SmallShop;
 import dev.matswuuu.beeswarm.mod.screen.shop.small.SmallShopItemElement;
+import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.context.ByteBufReadContext;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.handler.ByteBufReader;
 import lombok.val;
 
+@Component
 public class SmallShopReader implements ByteBufReader<SmallShop> {
 
     @Override

@@ -12,6 +12,7 @@ import dev.matswuuu.beeswarm.entity.mob.enemy.EnemyMob;
 import dev.matswuuu.beeswarm.leaderboard.data.LeaderboardKey;
 import dev.matswuuu.beeswarm.quest.data.QuestMap;
 import dev.matswuuu.beeswarm.structure.blender.BlenderItem;
+import dev.matswuuu.sprukkit.library.data.cooldown.Cooldownable;
 import dev.matswuuu.sprukkit.library.game.player.GamePlayer;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -26,7 +27,7 @@ import java.util.*;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 @Setter
 @Getter
-public class User extends GamePlayer {
+public class User extends GamePlayer implements Cooldownable {
 
     Map<Equipment, AbstractShopItem> equipment = new EnumMap<>(Equipment.class);
     Map<String, AbstractItem> items = new HashMap<>();
@@ -57,6 +58,11 @@ public class User extends GamePlayer {
 
     public User(UUID id) {
         super(id);
+    }
+
+    @Override
+    public String getUniqueId() {
+        return id.toString();
     }
 
 }

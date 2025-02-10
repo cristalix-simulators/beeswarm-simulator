@@ -2,8 +2,6 @@ package dev.matswuuu.beeswarm.hive.bee;
 
 import dev.matswuuu.beeswarm.controller.bee.BeeEntityController;
 import dev.matswuuu.beeswarm.ModTransferChannel;
-import dev.matswuuu.beeswarm.controller.bee.BeeHandler;
-import dev.matswuuu.beeswarm.entity.bee.EntityBee;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.util.TimeUtil;
 import dev.matswuuu.beeswarm.util.V3;
@@ -13,16 +11,11 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
-import lombok.val;
-import net.minecraft.server.v1_12_R1.MCUtil;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
-import java.util.Collection;
-import java.util.Comparator;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
@@ -44,15 +37,15 @@ public class ServerBeeEntityController extends BeeEntityController {
 
     @Override
     public int getBlockId(UUID playerId, double x, double y, double z) {
-        val world = Bukkit.getPlayer(playerId).getWorld();
-        val block = new Location(world, x, y, z).getBlock();
+        var world = Bukkit.getPlayer(playerId).getWorld();
+        var block = new Location(world, x, y, z).getBlock();
         return block.getType().getId();
     }
 
     @Scheduled(fixedRate = 10)
     public void move() {
-        val current = TimeUtil.now();
-        if (lastSync < current - TimeUnit.SECONDS.toMillis(30)) {
+        var current = TimeUtil.millis();
+        if (lastSync < current - TimeUnit.SECONDS.toMillis(5)) {
             lastSync = current;
             ModTransferManager.get().sendAll(ModTransferChannel.ENTITY_SYNCHRONIZE_TIME, current);
         }

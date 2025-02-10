@@ -2,18 +2,21 @@ package dev.matswuuu.beeswarm.mod.listener.entity;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.mod.entity.EntityManager;
-import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
+
+import dev.matswuuu.beeswarm.util.TimeUtil;
+import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.MessageListener;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.ByteBufHandlerService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import lombok.val;
 
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class SynchronizeTimeMessageListener implements MessageListener<Long> {
 
-    @AutowiredBean
     EntityManager entityManager;
 
     @Override
@@ -28,7 +31,8 @@ public class SynchronizeTimeMessageListener implements MessageListener<Long> {
 
     @Override
     public void onReceived(ByteBufHandlerService context, Long object) {
-        entityManager.getLoop().setLast(object);
+        val difference = Math.abs(TimeUtil.currentTimeMillis - object);
+        if (difference > 1_000) TimeUtil.currentTimeMillis = object;
     }
 
 }

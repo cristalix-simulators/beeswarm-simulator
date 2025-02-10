@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.mod.service.bee.ability;
 
+import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import gg.cristalix.particle.system.ParticleData;
 import gg.cristalix.particle.system.ParticleSystem;
@@ -10,18 +11,22 @@ import gg.cristalix.particle.system.zone.PointParticleZone;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 import lombok.val;
 import lombok.var;
 import ru.cristalix.enginex.renderer.contexts.WorldContext;
 import ru.cristalix.enginex.util.color.Color;
 import ru.cristalix.enginex.util.math.V3;
 
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class FlowerTsunamiAbilityService implements Manager {
 
     ParticleSystem particleSystem = new ParticleSystem();
+
     @JsonParticleData("/particles/bee/ability/flower-tsunami.json")
+    @NonFinal
     ParticleData particleData;
 
     @Override

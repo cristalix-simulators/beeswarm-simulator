@@ -5,7 +5,8 @@ import dev.matswuuu.beeswarm.mod.event.screen.shop.OpenItemEvent;
 import dev.matswuuu.beeswarm.mod.service.hud.bar.TopBarService;
 import dev.matswuuu.beeswarm.mod.service.item.ItemService;
 import dev.matswuuu.beeswarm.mod.screen.shop.ShopService;
-import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
+
+import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
@@ -16,15 +17,13 @@ import lombok.val;
 import lombok.var;
 import ru.cristalix.enginex.element.Switcher;
 
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class SmallShopScreenManager implements Manager {
 
-    @AutowiredBean
     ItemService itemService;
-    @AutowiredBean
     TopBarService topBarService;
-    @AutowiredBean
     ShopService shopService;
 
     @Override

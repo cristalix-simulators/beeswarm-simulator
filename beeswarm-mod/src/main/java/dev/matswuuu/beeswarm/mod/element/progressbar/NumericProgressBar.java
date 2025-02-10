@@ -106,7 +106,7 @@ public class NumericProgressBar extends HorizontalLayout {
     }
 
     public void setTimer(long time) {
-        val startTime = TimeUtil.now();
+        val startTime = TimeUtil.millis();
         setTimer(startTime, startTime + time);
     }
 

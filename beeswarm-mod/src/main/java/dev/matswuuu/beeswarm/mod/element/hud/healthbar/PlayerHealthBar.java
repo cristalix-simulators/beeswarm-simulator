@@ -8,9 +8,9 @@ import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 
-public class HealthBar extends ProgressBar {
+public class PlayerHealthBar extends ProgressBar {
 
-    public HealthBar() {
+    public PlayerHealthBar() {
         super(0, 0, Palette.RED);
         setCarveSize(2);
         setSize(new V3(292, 24));

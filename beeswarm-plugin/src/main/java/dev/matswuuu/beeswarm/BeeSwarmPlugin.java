@@ -9,6 +9,7 @@ import net.cristalix.paper.light.FixedChunkLight;
 import net.diamondden.fix.ItemNbtDataFixer;
 import net.minecraft.server.v1_12_R1.AdvancementDataWorld;
 import net.minecraft.server.v1_12_R1.EntityHuman;
+import net.minecraft.server.v1_12_R1.PacketPlayOutCustomPayload;
 import net.minecraft.server.v1_12_R1.World;
 import org.bukkit.Bukkit;
 
@@ -17,6 +18,8 @@ public class BeeSwarmPlugin extends AbstractSpringPlugin {
 
     @Override
     public void onEnable() {
+        PacketPlayOutCustomPayload.MAX_SIZE *= 2;
+
         ItemNbtDataFixer.DISABLE_LACH_CRASH_FIX = true;
         EntityHuman.DISABLE_ATTACK_CRIT = true;
         EntityHuman.DISABLE_ATTACK_SWEEP = true;
@@ -26,7 +29,6 @@ public class BeeSwarmPlugin extends AbstractSpringPlugin {
         World.DISABLE_BLOCK_PHYSICS = true;
         DefaultChunkData.chunkLight = new FixedChunkLight((byte) -1);
         DefaultChunkData.biome = new EmptyChunkBiome();
-
         super.onEnable();
     }
 

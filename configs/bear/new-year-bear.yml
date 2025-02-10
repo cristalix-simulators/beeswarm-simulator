@@ -1,68 +1,70 @@
-bear:
-  basicBears:
-    - name: new-year-bear
-      quests:
-        - name: "new-year-2025-quest-1"
-          honeyReward: 2000
-          itemReward:
-            treat: 10
-            ticket: 1
-            basic-egg: 1
-          requirements:
-            COLLECT_ANY_POLLEN_FROM_FIELD:
-              sunflower: 1000
-              dandelion: 1000
-              blueflower: 1000
-              clover: 1000
-              mushroom: 1000
-        - name: "new-year-2025-quest-2"
-          honeyReward: 50000
-          itemReward:
-            treat: 100
-            ticket: 2
-            basic-egg: 1
-          requirements:
-            COLLECT_ANY_POLLEN_FROM_FIELD:
-              bamboo: 50000
-              strawberry: 50000
-              spider: 50000
-        - name: "new-year-2025-quest-3"
-          honeyReward: 250000
-          itemReward:
-            treat: 1000
-            ticket: 3
-            silver-egg: 1
-          requirements:
-            COLLECT_ANY_POLLEN_FROM_FIELD:
-              pineapple: 500000
-              stump: 500000
-        - name: "new-year-2025-quest-4"
-          honeyReward: 2500000
-          itemReward:
-            treat: 1000
-            ticket: 4
-            gold-egg: 1
-          requirements:
-            COLLECT_ANY_POLLEN_FROM_FIELD:
-              pinetree: 5000000
-              rose: 5000000
-              pumpkin: 5000000
-              cactus: 5000000
-        - name: "new-year-2025-quest-5"
-          honeyReward: 5000000
-          itemReward:
-            treat: 10000
-            ticket: 5
-            ant-pass: 10
-            diamond-egg: 1
-          requirements:
-            COLLECT_ANY_POLLEN_FROM_FIELD:
-              ant: 22222222
-        - name: "new-year-2025-quest-6"
-          honeyReward: 50000000
-          requirements:
-            COLLECT_ANY_POLLEN_FROM_FIELD:
-              mountain: 1000000000
-              ant: 33333333
+r:
+  test: "132"
+#bear:
+#  basicBears:
+#    - name: new-year-bear
+#      quests:
+#        - name: "new-year-2025-quest-1"
+#          honeyReward: 2000
+#          itemReward:
+#            treat: 10
+#            ticket: 1
+#            basic-egg: 1
+#          requirements:
+#            COLLECT_ANY_POLLEN_FROM_FIELD:
+#              sunflower: 1000
+#              dandelion: 1000
+#              blueflower: 1000
+#              clover: 1000
+#              mushroom: 1000
+#        - name: "new-year-2025-quest-2"
+#          honeyReward: 50000
+#          itemReward:
+#            treat: 100
+#            ticket: 2
+#            basic-egg: 1
+#          requirements:
+#            COLLECT_ANY_POLLEN_FROM_FIELD:
+#              bamboo: 50000
+#              strawberry: 50000
+#              spider: 50000
+#        - name: "new-year-2025-quest-3"
+#          honeyReward: 250000
+#          itemReward:
+#            treat: 1000
+#            ticket: 3
+#            silver-egg: 1
+#          requirements:
+#            COLLECT_ANY_POLLEN_FROM_FIELD:
+#              pineapple: 500000
+#              stump: 500000
+#        - name: "new-year-2025-quest-4"
+#          honeyReward: 2500000
+#          itemReward:
+#            treat: 1000
+#            ticket: 4
+#            gold-egg: 1
+#          requirements:
+#            COLLECT_ANY_POLLEN_FROM_FIELD:
+#              pinetree: 5000000
+#              rose: 5000000
+#              pumpkin: 5000000
+#              cactus: 5000000
+#        - name: "new-year-2025-quest-5"
+#          honeyReward: 5000000
+#          itemReward:
+#            treat: 10000
+#            ticket: 5
+#            ant-pass: 10
+#            diamond-egg: 1
+#          requirements:
+#            COLLECT_ANY_POLLEN_FROM_FIELD:
+#              ant: 22222222
+#        - name: "new-year-2025-quest-6"
+#          honeyReward: 50000000
+#          requirements:
+#            COLLECT_ANY_POLLEN_FROM_FIELD:
+#              mountain: 1000000000
+#              ant: 33333333
 
 

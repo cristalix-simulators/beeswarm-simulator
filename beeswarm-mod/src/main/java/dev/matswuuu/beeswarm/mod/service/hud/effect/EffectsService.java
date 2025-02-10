@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.mod.service.hud.effect;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.mod.element.effect.EffectElement;
+import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.module.Manager;
@@ -21,6 +22,7 @@ import ru.cristalix.enginex.util.math.V3;
 
 import java.util.*;
 
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class EffectsService implements Manager {
 

@@ -80,7 +80,7 @@ public abstract class BeeEntityController {
         }
 
         if (target == null) {
-            val beePosition = TimeRandomUtils.getElement(positions, beeIndex).copy()    ;
+            val beePosition = TimeRandomUtils.getElement(positions, beeIndex).copy();
             beePosition.add(getPlayerPosition(playerId));
             target = beePosition;
             bee.setPitch(0);

@@ -1,9 +1,8 @@
 package dev.matswuuu.beeswarm.listener.challenge.ant;
 
-import dev.matswuuu.beeswarm.event.user.pollen.UserCollectPollenEvent;
+import dev.matswuuu.beeswarm.event.user.pollen.GamePlayerCollectPollenEvent;
 import dev.matswuuu.beeswarm.service.challenge.ant.AntChallengeService;
 import dev.matswuuu.beeswarm.structure.antaccessor.AntChallengeConfiguration;
-import dev.matswuuu.sprukkit.library.event.listener.BukkitEventListener;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -19,7 +18,7 @@ public class GamePlayerCollectPollenAntChallengeEventListener {
     AntChallengeConfiguration challengeConfiguration;
 
     @GenericEventHandler
-    public void onEvent(UserCollectPollenEvent event) {
+    public void onEvent(GamePlayerCollectPollenEvent event) {
         var gamePlayer = event.getGamePlayer();
         var playerId = gamePlayer.getId();
         var data = antChallengeService.getData(playerId);

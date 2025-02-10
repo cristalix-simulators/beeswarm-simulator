@@ -2,7 +2,8 @@ package dev.matswuuu.beeswarm.mod.listener.bee.ability.activate.bomb;
 
 import dev.matswuuu.beeswarm.mod.event.bee.ability.BeeAbilityActivateEvent;
 import dev.matswuuu.beeswarm.mod.screen.settings.SettingsService;
-import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
+
+import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventListener;
 import dev.xdark.clientapi.util.ParticleType;
 import lombok.AccessLevel;
@@ -11,11 +12,11 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import ru.cristalix.enginex.Enginex;
 
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class BeeAbilityActivateBombListener implements EventListener<BeeAbilityActivateEvent> {
 
-    @AutowiredBean
     SettingsService settingsService;
 
     @Override

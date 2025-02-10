@@ -63,7 +63,7 @@ public class RespawnText extends CarvedRectangle {
             setRotation(new V3(rotation));
         });
         registerEvent(PreTickEvent.class, event -> {
-            val timeLeft = timeCreated + respawnCooldown - TimeUtil.now();
+            val timeLeft = timeCreated + respawnCooldown - TimeUtil.millis();
             val enabled = timeLeft > 1_000;
             setEnabled(enabled);
             if (!enabled) return;

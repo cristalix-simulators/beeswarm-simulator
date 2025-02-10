@@ -60,7 +60,6 @@ public abstract class BeeHiveHandler implements BeeHandler {
                     data.setYaw(yaw);
                     bee.setYaw(yaw);
                 }
-
             }
 
             return getHiveSlotPosition(beeIndex);

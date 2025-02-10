@@ -5,7 +5,8 @@ import dev.matswuuu.beeswarm.mod.element.text.NumericText;
 import dev.matswuuu.beeswarm.mod.input.bind.Bind;
 import dev.matswuuu.beeswarm.mod.input.bind.BindManager;
 import dev.matswuuu.beeswarm.mod.screen.settings.SettingsService;
-import dev.matswuuu.sprukkit.mod.annotations.AutowiredBean;
+
+import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import dev.xdark.clientapi.event.lifecycle.GameTickPre;
 import dev.xdark.clientapi.settings.KeyBinding;
@@ -16,15 +17,14 @@ import lombok.val;
 import org.lwjgl.input.Keyboard;
 import ru.cristalix.enginex.Enginex;
 
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class FullNumberBind implements Manager, Bind {
 
     private static final String KEY = "show-full-numbers";
 
-    @AutowiredBean
     BindManager bindManager;
-    @AutowiredBean
     SettingsService settingsService;
 
     @Override

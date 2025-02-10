@@ -2,6 +2,8 @@ package dev.matswuuu.beeswarm.mod.input.bind;
 
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
+import dev.matswuuu.beeswarm.util.TimeUtil;
+import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.module.BeanInjector;
 import dev.matswuuu.sprukkit.mod.module.Manager;
@@ -14,6 +16,7 @@ import ru.cristalix.enginex.Enginex;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
 
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class BindManager implements Manager {
 
@@ -34,7 +37,7 @@ public class BindManager implements Manager {
         if (!binds.containsKey(key)) return;
 
         if (cooldownCache.getIfPresent(key) == null) {
-            cooldownCache.put(key, System.currentTimeMillis());
+            cooldownCache.put(key, TimeUtil.millis());
             binds.get(key).onPress();
         }
     }

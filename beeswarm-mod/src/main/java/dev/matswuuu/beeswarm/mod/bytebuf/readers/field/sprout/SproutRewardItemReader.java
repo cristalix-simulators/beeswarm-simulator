@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.mod.bytebuf.readers.field.sprout;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.mod.element.hud.field.sprout.Sprout;
+import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.context.ByteBufReadContext;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.handler.ByteBufReader;
@@ -11,6 +12,7 @@ import ru.cristalix.enginex.renderer.TooltipData;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.i18n.I18n;
 
+@Component
 public class SproutRewardItemReader implements ByteBufReader<Sprout.SproutRewardItem> {
 
     @Override

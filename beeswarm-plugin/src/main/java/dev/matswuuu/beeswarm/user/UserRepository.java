@@ -35,8 +35,4 @@ public class UserRepository {
         user.setHoney(user.getHoney() + amount);
     }
 
-    public void changePollenAmount(User user, double amount) {
-        user.setPollen(user.getPollen() + amount);
-    }
-
 }

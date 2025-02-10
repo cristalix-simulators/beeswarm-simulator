@@ -2,9 +2,11 @@ package dev.matswuuu.beeswarm.mod.listener.hide;
 
 import dev.matswuuu.beeswarm.mod.event.settings.option.SettingsOptionValueChangedEvent;
 import dev.matswuuu.beeswarm.mod.utils.CommandUtils;
+import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventListener;
 import lombok.val;
 
+@Component
 @SuppressWarnings("rawtypes")
 public class SettingsOptionValueChangedHideListener implements EventListener<SettingsOptionValueChangedEvent> {
 

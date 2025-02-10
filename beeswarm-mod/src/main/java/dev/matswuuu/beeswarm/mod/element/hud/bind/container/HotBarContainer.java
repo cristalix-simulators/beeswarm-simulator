@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.mod.element.hud.bind.container;
 
 import dev.matswuuu.beeswarm.mod.element.hud.bind.OverlayBindElement;
-import dev.matswuuu.beeswarm.mod.element.hud.healthbar.HealthBar;
+import dev.matswuuu.beeswarm.mod.element.hud.healthbar.PlayerHealthBar;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import ru.cristalix.enginex.element.Container;
@@ -24,7 +24,7 @@ public class HotBarContainer extends Container implements OverlayBindContainer {
         setSize(new V3(292, 80));
         setPosY(-4);
         setOriginAndAlign(Relative.BOTTOM);
-        addChild(layout, new HealthBar());
+        addChild(layout, new PlayerHealthBar());
     }
 
     @Override

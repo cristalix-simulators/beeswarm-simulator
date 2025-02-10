@@ -12,6 +12,7 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
 import java.util.concurrent.TimeUnit;
+import java.util.stream.Stream;
 
 @Component
 public class TestRe {
@@ -22,6 +23,7 @@ public class TestRe {
                 new ClickEvent(ClickEvent.Action.OPEN_URL, url));
         message.setHoverEvent(
                 new HoverEvent(HoverEvent.Action.SHOW_TEXT, new ComponentBuilder("Кликните, чтобы перейти").create()));
+
         return message;
     }
 
