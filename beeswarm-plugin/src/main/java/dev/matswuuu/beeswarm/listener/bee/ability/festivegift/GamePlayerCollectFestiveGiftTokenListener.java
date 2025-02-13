@@ -1,6 +1,7 @@
-package dev.matswuuu.beeswarm.hive.bee.ability.festivegift;
+package dev.matswuuu.beeswarm.listener.bee.ability.festivegift;
 
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
+import dev.matswuuu.beeswarm.hive.bee.ability.festivegift.FestiveGift;
 import dev.matswuuu.beeswarm.item.AbstractItem;
 import dev.matswuuu.beeswarm.item.ItemService;
 import dev.matswuuu.beeswarm.user.data.User;
@@ -22,7 +23,7 @@ import java.util.HashMap;
 @Component
 @RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class PlayerCollectFestiveGiftTokenListener {
+public class GamePlayerCollectFestiveGiftTokenListener {
 
     GamePlayerService gamePlayerService;
     ItemService itemService;

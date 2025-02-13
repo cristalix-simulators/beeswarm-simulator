@@ -26,12 +26,12 @@ public class AbilityEntityDieListener implements EventListener<EntityDieEvent> {
 
     @Override
     public void onEvent(EntityDieEvent event) {
-        val entity = event.getEntity();
-        if (!(entity instanceof Ability)) return;
-
-        val ability = (Ability) entity;
-        val bee = beeService.getBee(ability.getBeeIndex());
-        beeService.getTokens().remove(bee.getIndex());
+//        val entity = event.getEntity();
+//        if (!(entity instanceof Ability)) return;
+//
+//        val ability = (Ability) entity;
+//        val bee = beeService.getBee(ability.getBeeIndex());
+//        beeService.getTokens().remove(bee.getIndex());
     }
 
 }

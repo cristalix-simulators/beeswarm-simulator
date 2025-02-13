@@ -33,7 +33,7 @@ public class GamePlayerUtil {
     public long countUniqueBees(User user) {
         return user.getBees().stream()
                 .filter(Objects::nonNull)
-                .map(b -> b.getBeeType().getName())
+                .map(b -> b.getBeeType().name())
                 .collect(Collectors.toSet())
                 .size();
     }

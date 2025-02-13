@@ -20,6 +20,10 @@ beeswarm:
       enable-flower-tsunami-particle:
         description: "Частицы от \"Цветочное цунами\""
       # category 'animations'
+      enable-pollen-text:
+        description: "Числа с пыльцой"
+      enable-mob-damage-text:
+        description: "Числа с уроном пчел"
       enable-shop-sign-movement:
         description: "Движение таблички в магазине"
       enable-open-and-close-screen-animations:

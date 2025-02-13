@@ -8,6 +8,8 @@
     "enable-flower-tsunami-particle": true
   },
   {
+    "enable-pollen-text": true,
+    "enable-mob-damage-text": true,
     "enable-shop-sign-movement": true,
     "enable-open-and-close-screen-animations": true
   },

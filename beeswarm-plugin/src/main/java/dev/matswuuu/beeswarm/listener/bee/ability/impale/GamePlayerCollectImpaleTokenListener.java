@@ -1,7 +1,8 @@
-package dev.matswuuu.beeswarm.hive.bee.ability.impale;
+package dev.matswuuu.beeswarm.listener.bee.ability.impale;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
+import dev.matswuuu.beeswarm.hive.bee.ability.impale.Impale;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
@@ -12,7 +13,7 @@ import org.springframework.stereotype.Component;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class PlayerCollectImpaleTokenListener {
+public class GamePlayerCollectImpaleTokenListener {
 
     @GenericEventHandler
     public void onPlayerCollectToken(UserCollectTokenEvent<Impale> event) {

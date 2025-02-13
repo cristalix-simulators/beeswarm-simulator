@@ -21,7 +21,6 @@ public class BeeService implements Manager {
     public static final List<Integer> POLLEN_ID = Arrays.asList(38, 3154);
 
     List<ClientBee> bees = new ArrayList<>(Collections.nCopies(50, null));
-    Map<Integer, Ability> tokens = new HashMap<>();
     List<EnemyMob> targetMobs = new ArrayList<>();
 
     public ClientBee getBee(int index) {
@@ -39,14 +38,6 @@ public class BeeService implements Manager {
 
     public void removeBee(ClientBee bee) {
         bees.set(bees.indexOf(bee), null);
-    }
-
-    public Ability getToken(int beeIndex) {
-        return tokens.get(beeIndex);
-    }
-
-    public Ability removeToken(int beeIndex) {
-        return tokens.remove(beeIndex);
     }
 
 }

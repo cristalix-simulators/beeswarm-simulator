@@ -61,7 +61,7 @@ public class BearManager {
         return bears.stream()
                 .filter(bear -> bear.getQuestNames().contains(questName))
                 .findFirst()
-                .orElse(null);
+                .orElseThrow();
     }
 
     public BearQuestData getQuest(Bear bear, int index) {

@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.mod.element.world;
+package dev.matswuuu.beeswarm.mod.element.text;
 
 import dev.xdark.clientapi.world.World;
 import lombok.AccessLevel;
@@ -10,7 +10,6 @@ import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.element.CarvedRectangle;
 import ru.cristalix.enginex.element.Text;
-import ru.cristalix.enginex.element.model.WorldBedrockModel;
 import ru.cristalix.enginex.event.tick.PostRenderEvent;
 import ru.cristalix.enginex.event.tick.PreRenderEvent;
 import ru.cristalix.enginex.event.tick.PreTickEvent;
@@ -23,7 +22,7 @@ import ru.cristalix.enginex.util.math.V3;
 
 import java.util.Objects;
 
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
 public class ScalingText extends CarvedRectangle {
 
     World world = Enginex.getWorld();
@@ -47,8 +46,11 @@ public class ScalingText extends CarvedRectangle {
         addChild(textElement);
 
         registerEvents();
+        playAnimation();
+    }
 
-        Animation.play(this, "play", 0.3, (element, progress) ->
+    public void playAnimation() {
+        Animation.play(this, "scale", 0.3, (element, progress) ->
                 animationScale = progress
         ).playAfter(0.6, (element, progress) -> {
         }).playAfter(0.3, (element, progress) ->
@@ -62,13 +64,17 @@ public class ScalingText extends CarvedRectangle {
         });
         registerEvent(PreRenderEvent.class, event -> GL11.glDepthFunc(GL11.GL_ALWAYS));
         registerEvent(PostRenderEvent.class, event -> GL11.glDepthFunc(GL11.GL_LEQUAL));
+        registerPreTransform();
+    }
+
+    protected void registerPreTransform() {
         registerEvent(PreTransformEvent.class, event -> {
             val player = Enginex.getPlayer().getRenderingEntity();
             setRotation(new V3(-player.getRotationPitch(), player.getRotationYaw(), 0));
-            setPos(getPos().add(0, 0.01 * (double) Enginex.getPartialTicks(), 0));
+            setPos(pos.add(0, 0.01 * (double) Enginex.getPartialTicks(), 0));
             val distance = Enginex.getGameSettings().getInterpolatedPlayerPos().clone()
                     .add(0, player.getEyeHeight(), 0).distance(getPos());
-            setScale(distance * 0.05 * animationScale);
+            setScale(distance * 0.05  * animationScale);
         });
     }
 

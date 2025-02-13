@@ -14,7 +14,7 @@ public class BeeToDocumentConverter implements Converter<Bee, Document> {
     @Override
     public Document convert(@NotNull Bee source) {
         var document = new Document();
-        document.put("beeType", source.getBeeType().getName());
+        document.put("beeType", source.getBeeType().name());
         document.put("bond", source.getBond());
         document.put("gifted", source.isGifted());
         return document;

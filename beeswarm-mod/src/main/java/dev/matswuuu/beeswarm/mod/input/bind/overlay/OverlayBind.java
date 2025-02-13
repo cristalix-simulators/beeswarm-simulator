@@ -9,7 +9,7 @@ public interface OverlayBind extends Bind {
     OverlayBindElement getElement();
 
     @Override
-    default KeyBinding getKeyBinding() {
+    default KeyBinding buildKeyBinding() {
         return getElement().getKeyBinding();
     }
 

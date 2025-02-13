@@ -52,7 +52,6 @@ public class ModTransferChannel {
     public final String HIVE_SLOT_ITEM_USE = "bss:slot_item_use";
     public final String HIVE_BEE_CREATE = "bss:create_bee";
     public final String HIVE_BEE_TOKEN_SPAWN = "bss:spawn_bee_token";
-    public final String HIVE_BEE_TOKEN_AVAILABLE_FOR_COLLECTION = "bss:token-available";
     public final String HIVE_BEE_ABILITY_ACTIVATE = "bss:bee-ability";
 
     public final String DONATE_SCREEN_LOAD = "bss:load-donate-screen";
@@ -81,7 +80,7 @@ public class ModTransferChannel {
     public final String SMALL_SHOP_LOAD = "bss:sshop-load";
     public final String SMALL_SHOP_REQUEST_UPDATE_ITEM = "bss:sshop-req-upd";
 
-    public final String MOB_MISS = "bss:miss";
+    public final String MOB_DAMAGE = "bss:mob-damage";
     public final String MOB_RESPAWN_TEXTS_LOAD = "bss:respawn-texts-load";
     public final String MOB_RESPAWN_TEXT_UPDATE = "bss:respawn-text-upd";
     public final String TARGET_MOB_ADD = "bss:add-target-mob";

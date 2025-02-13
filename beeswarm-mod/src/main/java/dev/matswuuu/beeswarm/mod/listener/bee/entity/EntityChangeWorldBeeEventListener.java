@@ -35,7 +35,7 @@ public class EntityChangeWorldBeeEventListener implements EventListener<EntityCh
         val bee = (ClientBee) entity;
         bee.setTarget(null);
         beeService.getTargetMobs().clear();
-        beeService.getTokens().clear();
+        bee.setToken(null);
 
         val handler = beeEntityController.getHandler(BeeGatherHandler.class);
         handler.removeData(null, bee.getIndex());

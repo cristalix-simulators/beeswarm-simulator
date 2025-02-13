@@ -10,10 +10,9 @@ import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import dev.xdark.clientapi.event.lifecycle.GameTickPre;
 import dev.xdark.clientapi.settings.KeyBinding;
-import lombok.AccessLevel;
-import lombok.RequiredArgsConstructor;
+import lombok.*;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
+import lombok.experimental.NonFinal;
 import org.lwjgl.input.Keyboard;
 import ru.cristalix.enginex.Enginex;
 
@@ -36,7 +35,7 @@ public class FullNumberBind implements Manager, Bind {
     }
 
     @Override
-    public KeyBinding getKeyBinding() {
+    public KeyBinding buildKeyBinding() {
         return KeyBinding.Builder.builder()
                 .keyCode(Keyboard.KEY_J)
                 .category(Bind.CATEGORY)

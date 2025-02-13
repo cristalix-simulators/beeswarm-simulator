@@ -1,6 +1,8 @@
 package dev.matswuuu.beeswarm.mod.data.entity.bee;
 
 import dev.matswuuu.beeswarm.entity.bee.EntityBee;
+import dev.matswuuu.beeswarm.mod.data.entity.bee.ability.Ability;
+import dev.matswuuu.beeswarm.mod.data.token.Token;
 import dev.matswuuu.beeswarm.mod.entity.AbstractArmorStandEntity;
 import dev.matswuuu.beeswarm.mod.entity.AbstractEntity;
 import dev.matswuuu.beeswarm.util.V3;
@@ -22,6 +24,7 @@ public class ClientBee extends AbstractArmorStandEntity<ClientBee> implements En
     V3 target;
     @Builder.Default
     float speed = EntityBee.DEFAULT_SPEED;
+    Token token;
     boolean hidden;
 
     private float getTargetYaw(V3 loc) {

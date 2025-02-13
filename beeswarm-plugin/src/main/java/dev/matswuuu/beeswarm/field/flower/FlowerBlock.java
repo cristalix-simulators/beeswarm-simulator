@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.field.flower;
 
-import dev.matswuuu.beeswarm.Ticking;
 import dev.matswuuu.beeswarm.field.Field;
 import gg.cristalix.core.addon.DMaterial;
 import lombok.AccessLevel;
@@ -21,7 +20,7 @@ import java.util.Set;
 @Getter
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
 @SuppressWarnings("deprecation")
-public class FlowerBlock implements Ticking {
+public class FlowerBlock {
 
     public static final Material FLOWER = Material.RED_ROSE;
     public static final Material INFINITIVE_FLOWER = DMaterial.TORCHFLOWER;
@@ -104,7 +103,6 @@ public class FlowerBlock implements Ticking {
         }
     }
 
-    @Override
     public void tick() {
         removeGoo();
     }

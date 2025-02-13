@@ -2,7 +2,7 @@ package dev.matswuuu.beeswarm.mod.entity;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.mod.data.entity.construction.sprinkler.Sprinkler;
-import dev.matswuuu.beeswarm.mod.data.entity.token.Token;
+import dev.matswuuu.beeswarm.mod.data.token.Token;
 import dev.matswuuu.beeswarm.mod.event.entity.*;
 import dev.matswuuu.beeswarm.mod.event.entity.collidable.EntityCollisionChangeEvent;
 import dev.matswuuu.beeswarm.mod.event.world.WorldChangeEvent;
@@ -23,7 +23,6 @@ import lombok.experimental.NonFinal;
 import ru.cristalix.enginex.Enginex;
 
 import java.util.*;
-import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 @Component
@@ -59,8 +58,7 @@ public class EntityManager implements Manager {
         });
         eventManager.registerEventHandler(EntityVisibilityChangeEvent.class, event -> {
             val entity = event.getEntity();
-            if (entity instanceof Token ||
-                    entity instanceof ClientBee ||
+            if (entity instanceof ClientBee ||
                     entity instanceof ImpaleSpike ||
                     entity instanceof Sprinkler) return;
 

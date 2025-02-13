@@ -11,6 +11,7 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
+import net.minecraft.server.v1_12_R1.MCUtil;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.springframework.scheduling.annotation.Scheduled;
@@ -37,9 +38,13 @@ public class ServerBeeEntityController extends BeeEntityController {
 
     @Override
     public int getBlockId(UUID playerId, double x, double y, double z) {
-        var world = Bukkit.getPlayer(playerId).getWorld();
-        var block = new Location(world, x, y, z).getBlock();
-        return block.getType().getId();
+        try {
+            var world = Bukkit.getPlayer(playerId).getWorld();
+            var block = new Location(world, x, y, z).getBlock();
+            return block.getType().getId();
+        } catch (IllegalStateException ignored) {
+            return -1;
+        }
     }
 
     @Scheduled(fixedRate = 10)

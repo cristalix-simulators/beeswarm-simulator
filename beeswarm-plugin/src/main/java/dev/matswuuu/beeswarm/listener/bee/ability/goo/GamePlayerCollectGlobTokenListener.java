@@ -1,6 +1,7 @@
-package dev.matswuuu.beeswarm.hive.bee.ability.goo;
+package dev.matswuuu.beeswarm.listener.bee.ability.goo;
 
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
+import dev.matswuuu.beeswarm.hive.bee.ability.goo.Glob;
 import dev.matswuuu.beeswarm.item.special.goo.GooManager;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
@@ -16,7 +17,7 @@ import java.util.stream.Collectors;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class PlayerCollectGlobTokenListener {
+public class GamePlayerCollectGlobTokenListener {
 
     GooManager gooManager;
 

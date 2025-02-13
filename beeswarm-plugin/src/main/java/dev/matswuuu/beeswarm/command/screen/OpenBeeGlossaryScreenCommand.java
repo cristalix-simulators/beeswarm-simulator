@@ -32,7 +32,7 @@ public class OpenBeeGlossaryScreenCommand {
     @CommandHandler
     public void execute(@Sender Player sender) {
         var types = new ArrayList<>(beeTypes);
-        var comparator = Comparator.comparing(type -> ((BeeType) type).getRarity());
+        var comparator = Comparator.comparing(type -> ((BeeType) type).rarity());
         types.sort(comparator);
         ModTransferManager.get().send(ModTransferChannel.GLOSSARY_BEE_LOAD, sender, types);
     }

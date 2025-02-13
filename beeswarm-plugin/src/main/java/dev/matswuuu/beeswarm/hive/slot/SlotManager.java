@@ -117,7 +117,7 @@ public class SlotManager {
                 location.getYaw() + 180, 0);
 
         var bee = user.getBees().get(index);
-        var name = bee == null ? "empty" : bee.getBeeType().getName();
+        var name = bee == null ? "empty" : bee.getBeeType().name();
         var nbt = bee != null && bee.isGifted() ?
                 name + "-gifted-hive-slot" : name + "-hive-slot";
         var texture = Utils.getTexturedItemStack(nbt);

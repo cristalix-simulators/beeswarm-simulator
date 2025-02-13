@@ -28,7 +28,7 @@ public class CertainEggManager {
     private BeeType getBeeType(CertainEgg egg) {
         var name = egg.getBeeType();
         return beeTypes.stream()
-                .filter(type -> type.getName().equals(name))
+                .filter(type -> type.name().equals(name))
                 .findFirst()
                 .orElse(null);
     }

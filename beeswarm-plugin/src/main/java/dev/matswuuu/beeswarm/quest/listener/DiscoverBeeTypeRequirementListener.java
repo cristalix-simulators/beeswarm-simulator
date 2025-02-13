@@ -20,7 +20,7 @@ public class DiscoverBeeTypeRequirementListener {
         var user = event.getGamePlayer();
         var uniqueTypesAmount = user.getBees().stream()
                 .filter(Objects::nonNull)
-                .map(bee -> bee.getBeeType().getName())
+                .map(bee -> bee.getBeeType().name())
                 .collect(Collectors.toSet())
                 .size();
 

@@ -1,9 +1,10 @@
-package dev.matswuuu.beeswarm.hive.bee.ability.beamstorm;
+package dev.matswuuu.beeswarm.listener.bee.ability.beamstorm;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.FieldService;
+import dev.matswuuu.beeswarm.hive.bee.ability.beamstorm.BeamStorm;
 import dev.matswuuu.beeswarm.user.PollenManager;
 import dev.matswuuu.beeswarm.user.data.StatName;
 import dev.matswuuu.beeswarm.user.data.User;
@@ -20,7 +21,7 @@ import java.util.Collections;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class PlayerCollectBeamStormTokenListener {
+public class GamePlayerCollectBeamStormTokenListener {
 
     PollenManager pollenManager;
     FieldService fieldService;

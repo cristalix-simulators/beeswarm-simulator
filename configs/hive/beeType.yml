@@ -17,7 +17,7 @@ hive:
       giftedBonus:
         BOMB_POLLEN: 0.15
       abilities:
-        - buzz-bomb
+        buzz-bomb: 1
     - name: brave
       color: COLORLESS
       rarity: RARE
@@ -35,7 +35,7 @@ hive:
       giftedBonus:
         CAPACITY_MULTIPLIER: 0.1
       abilities:
-        - blue-bomb
+        blue-bomb: 1
     - name: cool
       color: BLUE
       rarity: RARE
@@ -45,7 +45,7 @@ hive:
       giftedBonus:
         BLUE_POLLEN: 0.15
       abilities:
-        - blue-boost
+        blue-boost: 1
     - name: hasty
       color: COLORLESS
       rarity: RARE
@@ -55,7 +55,7 @@ hive:
       giftedBonus:
         MOVE_SPEED: 0.025
       abilities:
-        - haste
+        haste: 1
     - name: looker
       color: COLORLESS
       rarity: RARE
@@ -65,7 +65,7 @@ hive:
       giftedBonus:
         CRITICAL_POWER: 0.25
       abilities:
-        - focus
+        focus: 1
     - name: red
       color: RED
       rarity: RARE
@@ -75,7 +75,7 @@ hive:
       giftedBonus:
         RED_POLLEN: 0.15
       abilities:
-        - red-boost
+        red-boost: 1
     - name: rascal
       color: RED
       rarity: RARE
@@ -85,8 +85,8 @@ hive:
       giftedBonus:
         BOMB_POLLEN: 0.25
       abilities:
-        - red-boost
-        - red-bomb
+        red-boost: 0.5
+        red-bomb: 0.5
     - name: stubborn
       color: COLORLESS
       rarity: RARE
@@ -96,7 +96,7 @@ hive:
       giftedBonus:
         BOMB_POLLEN: 0.25
       abilities:
-        - pollen-mark
+        pollen-mark: 1
     - name: bubble
       color: BLUE
       rarity: EPIC
@@ -106,7 +106,7 @@ hive:
       giftedBonus:
         BLUE_POLLEN: 0.15
       abilities:
-        - blue-bomb
+        blue-bomb: 1
     - name: bucko
       color: BLUE
       rarity: EPIC
@@ -116,7 +116,7 @@ hive:
       giftedBonus:
         BLUE_FIELD_CAPACITY: 0.2
       abilities:
-        - blue-boost
+        blue-boost: 1
     - name: commander
       color: COLORLESS
       rarity: EPIC
@@ -126,8 +126,8 @@ hive:
       giftedBonus:
         CRITICAL_CHANCE: 0.03
       abilities:
-        - focus
-        - buzz-bomb
+        focus: 0.4
+        buzz-bomb: 0.6
     - name: demo
       color: COLORLESS
       rarity: EPIC
@@ -137,7 +137,7 @@ hive:
       giftedBonus:
         BOMB_POLLEN: 0.25
       abilities:
-        - buzz-bomb-plus
+        buzz-bomb-plus: 1
     - name: exhausted
       color: COLORLESS
       rarity: EPIC
@@ -147,8 +147,8 @@ hive:
       giftedBonus:
         WHITE_FIELD_CAPACITY: 0.2
       abilities:
-        - buzz-bomb
-        - token-link
+        buzz-bomb: 0.4
+        token-link: 0.6
     - name: fire
       color: RED
       rarity: EPIC
@@ -158,7 +158,7 @@ hive:
       giftedBonus:
         RED_POLLEN: 0.15
       abilities:
-        - red-bomb-plus
+        red-bomb-plus: 1
     - name: frosty
       color: BLUE
       rarity: EPIC
@@ -168,8 +168,8 @@ hive:
       giftedBonus:
         BOMB_POLLEN: 0.25
       abilities:
-        - blue-bomb-plus
-        - blue-boost
+        blue-bomb-plus: 0.3
+        blue-boost: 0.7
     - name: honey
       color: COLORLESS
       rarity: EPIC
@@ -179,7 +179,7 @@ hive:
       giftedBonus:
         HONEY_PER_POLLEN: 0.05
       abilities:
-        - pollen-mark
+        pollen-mark: 1
     - name: rage
       color: RED
       rarity: EPIC
@@ -189,8 +189,8 @@ hive:
       giftedBonus:
         BEE_ATTACK: 1
       abilities:
-        - rage
-        - token-link
+        rage: 0.9
+        token-link: 1
     - name: riley
       color: RED
       rarity: EPIC
@@ -200,7 +200,7 @@ hive:
       giftedBonus:
         RED_FIELD_CAPACITY: 0.2
       abilities:
-        - red-boost
+        red-boost: 1
     - name: shocked
       color: COLORLESS
       rarity: EPIC
@@ -210,8 +210,8 @@ hive:
       giftedBonus:
         WHITE_POLLEN: 0.25
       abilities:
-        - haste
-        - token-link
+        haste: 0.3
+        token-link: 0.7
     - name: baby
       color: COLORLESS
       rarity: LEGENDARY
@@ -221,7 +221,7 @@ hive:
       giftedBonus:
         LOOT_LUCK: 0.25
       abilities:
-        - baby-love
+        baby-love: 1
     - name: carpenter
       color: COLORLESS
       rarity: LEGENDARY
@@ -231,7 +231,7 @@ hive:
       giftedBonus:
         TOOL_POLLEN: 0.25
       abilities:
-        - pollen-mark
+        pollen-mark: 1
     - name: demon
       color: RED
       rarity: LEGENDARY
@@ -241,8 +241,8 @@ hive:
       giftedBonus:
         INSTANT_BOMB_CONVERSION: 0.15
       abilities:
-        - red-bomb
-        - red-bomb-plus
+        red-bomb: 0.65
+        red-bomb-plus: 0.35
     - name: diamond
       color: BLUE
       rarity: LEGENDARY
@@ -252,7 +252,7 @@ hive:
       giftedBonus:
         CONVERT_RATE: 0.2
       abilities:
-        - blue-boost
+        blue-boost: 1
     - name: lion
       color: COLORLESS
       rarity: LEGENDARY
@@ -262,7 +262,7 @@ hive:
       giftedBonus:
         BEE_COLORLESS_ATTACK: 2
       abilities:
-        - buzz-bomb-plus
+        buzz-bomb-plus: 1
     - name: music
       color: COLORLESS
       rarity: LEGENDARY
@@ -272,9 +272,9 @@ hive:
       giftedBonus:
         BEE_POLLEN: 0.25
       abilities:
-        - melody
-        - focus
-        - token-link
+        melody: 0.6
+        focus: 0.15
+        token-link: 0.15
     - name: ninja
       color: BLUE
       rarity: LEGENDARY
@@ -284,8 +284,8 @@ hive:
       giftedBonus:
         MOVE_SPEED: 0.045
       abilities:
-        - haste
-        - blue-bomb-plus
+        haste: 0.65
+        blue-bomb-plus: 0.35
     - name: shy
       color: RED
       rarity: LEGENDARY
@@ -295,8 +295,8 @@ hive:
       giftedBonus:
         BEE_POLLEN: 0.25
       abilities:
-        - red-boost
-        - red-bomb
+        red-boost: 0.6
+        red-bomb: 0.4
     - name: bear
       color: COLORLESS
       rarity: EVENT
@@ -306,11 +306,11 @@ hive:
       giftedBonus:
         POLLEN: 0.1
       abilities:
-        - "black-bear-morph"
-        - "brown-bear-morph"
-        - "science-bear-morph"
-        - "panda-bear-morph"
-        - "polar-bear-morph"
+        black-bear-morph: 0.3
+        brown-bear-morph: 0.3
+        science-bear-morph: 0.3
+        panda-bear-morph: 0.5
+        polar-bear-morph: 0.5
 #    - name: cobalt
 #      color: COLORLESS
 #      rarity: EVENT
@@ -352,8 +352,8 @@ hive:
       giftedBonus:
         HONEY_PER_POLLEN: 0.05
       abilities:
-        - "glob"
-        - "gumdrop-barrage"
+        glob: 0.6
+        gumdrop-barrage: 0.4
     - name: photon
       color: COLORLESS
       rarity: EVENT
@@ -363,8 +363,8 @@ hive:
       giftedBonus:
         INSTANT_CONVERSION: 0.05
       abilities:
-        - "beam-storm"
-        - "haste"
+        beam-storm: 0.8
+        haste: 0.2
     - name: vicious
       color: BLUE
       rarity: EVENT
@@ -374,8 +374,8 @@ hive:
       giftedBonus:
         MOB_RESPAWN_TIME: 0.15
       abilities:
-        - "impale"
-        - "blue-bomb-plus"
+        impale: 1
+        blue-bomb-plus: 0.5
     - name: "flower"
       color: "COLORLESS"
       rarity: "EVENT"
@@ -387,4 +387,4 @@ hive:
         BLUE_POLLEN: 0.1
         WHITE_POLLEN: 0.1
       abilities:
-        - "flower-tsunami"
+        flower-tsunami: 1

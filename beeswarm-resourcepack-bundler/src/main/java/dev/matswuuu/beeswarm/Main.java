@@ -173,17 +173,15 @@ public class Main {
             writeProperties(outPath, name, properties);
         }
 
+        TokenModelBundler.bundle();
+
         // input
         for (var f : FileUtils.listFiles(in, null, true))
             FileUtils.copyFile(f, new File(out, f.getName()));
 
         // zip
         var zipOut = new File("beeswarm-resourcepack-bundler/out/resource-pack-0.0.1.zip");
-        var fos = new FileOutputStream(zipOut);
-        var zipOutputStream = new ZipOutputStream(fos);
-        zip(new File("beeswarm-resourcepack-bundler/cache"), "assets", zipOutputStream);
-        zipOutputStream.close();
-        fos.close();
+        zip(new File("beeswarm-resourcepack-bundler/cache"), "assets", zipOut);
 
         // configs (pack.mcmeta, pack.png)
         var uri = URI.create("jar:" + zipOut.toPath().toUri());
@@ -204,7 +202,7 @@ public class Main {
     }
 
     @SneakyThrows
-    private void writeProperties(String parent, String name, Properties properties) {
+    public void writeProperties(String parent, String name, Properties properties) {
         var propertiesFile = new File(parent, name + ".properties");
         propertiesFile.createNewFile();
 
@@ -214,27 +212,36 @@ public class Main {
     }
 
     @SneakyThrows
-    private void zip(File f, String fileName, ZipOutputStream zipOut) {
-        if (f.isDirectory()) {
+    public void zip(File f, String fileName, File out) {
+        FileUtils.createParentDirectories(out);
+
+        try (var fos = new FileOutputStream(out);
+             var zipOut = new ZipOutputStream(fos)) {
+            zip(f, fileName, zipOut);
+        }
+    }
+
+    @SneakyThrows
+    public void zip(File input, String fileName, ZipOutputStream zipOut) {
+        if (input.isDirectory()) {
             zipOut.putNextEntry(new ZipEntry(fileName.endsWith("/") ? fileName : fileName + "/"));
             zipOut.closeEntry();
 
-            for (var childFile : f.listFiles())
+            for (var childFile : input.listFiles())
                 zip(childFile, fileName + "/" + childFile.getName(), zipOut);
 
             return;
         }
 
-        var fis = new FileInputStream(f);
-        var zipEntry = new ZipEntry(fileName);
-        zipOut.putNextEntry(zipEntry);
+        try (var fis = new FileInputStream(input)) {
+            var zipEntry = new ZipEntry(fileName);
+            zipOut.putNextEntry(zipEntry);
 
-        var bytes = new byte[1024];
-        int length;
-        while ((length = fis.read(bytes)) >= 0)
-            zipOut.write(bytes, 0, length);
-
-        fis.close();
+            var bytes = new byte[1024];
+            int length;
+            while ((length = fis.read(bytes)) >= 0)
+                zipOut.write(bytes, 0, length);
+        }
     }
 
 }

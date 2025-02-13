@@ -1,7 +1,7 @@
 beeswarm:
   mob:
     display-name: "%a\n§7%d §rуровень"
-    miss: "§7Промах х%s"
+    miss: "§7Промах"
     got-reward: "\uE310 §aЗа убийство моба Вы получили: "
     enemy:
       defeated: "\uE310 §aВы получили §6§l[награду] §aза убийство моба!"

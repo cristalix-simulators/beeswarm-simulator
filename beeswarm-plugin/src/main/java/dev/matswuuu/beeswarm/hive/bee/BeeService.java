@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.hive.bee;
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.hive.bee.ability.AbilityService;
+import dev.matswuuu.beeswarm.hive.bee.ability.AbstractAbility;
 import dev.matswuuu.beeswarm.hive.slot.SlotManager;
 import dev.matswuuu.beeswarm.item.ItemName;
 import dev.matswuuu.beeswarm.item.base.treat.Treat;
@@ -19,7 +20,7 @@ import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
-import java.util.Objects;
+import java.util.HashMap;
 import java.util.TreeMap;
 
 @Service
@@ -42,8 +43,8 @@ public class BeeService {
         } else {
             var oldBee = userBees.get(index);
             if (oldBee != null &&
-                    oldBee.getBeeType().getRarity() == Bee.Rarity.EVENT) {
-                var eggName = I18NPattern.CERTAIN_EGG_NAME_PATTERN.formatted(oldBee.getBeeType().getName());
+                    oldBee.getBeeType().rarity() == Bee.Rarity.EVENT) {
+                var eggName = I18NPattern.CERTAIN_EGG_NAME_PATTERN.formatted(oldBee.getBeeType().name());
                 userRepository.changeItemAmount(user, eggName, 1);
             }
 
@@ -57,15 +58,18 @@ public class BeeService {
     }
 
     public Bee createBee(BeeType beeType) {
-        var abilities = beeType.getAbilities().stream()
-                .map(abilityService::createAbility)
-                .toList();
-        return new Bee(beeType, abilities);
+        var map = new HashMap<String, AbstractAbility>();
+        for (var e : beeType.abilities().entrySet()) {
+            var name = e.getKey();
+            var ability = abilityService.createAbility(name, e.getValue());
+            map.put(name, ability);
+        }
+        return new Bee(beeType, map);
     }
 
     public void createEntity(User user, Bee bee) {
         var index = user.getBees().indexOf(bee);
-        var texture = Utils.getProfileSkull("bee/" + bee.getBeeType().getName() + "_bee");
+        var texture = Utils.getProfileSkull("bee/" + bee.getBeeType().name() + "_bee");
         ModTransferManager.get().send(
                 ModTransferChannel.HIVE_BEE_CREATE, user, index, texture);
     }
@@ -75,14 +79,14 @@ public class BeeService {
         var treatName = treat.getName();
 
         log.info("{}({}) fed bee {} with {}:{}",
-                user.getPlayer().getName(), user.getId(), beeType.getName(),
+                user.getPlayer().getName(), user.getId(), beeType.name(),
                 treatName, amount);
 
-        var favoriteTreats = beeType.getColor().getFavoriteTreats();
+        var favoriteTreats = beeType.color().getFavoriteTreats();
         var isFavorite = favoriteTreats.contains(treatName);
         if (treatName.equals(ItemName.STAR_TREAT)) {
             giftBee(user, bee, bee, true);
-        } else if (beeType.getRarity().isCanBeGiftedByTreat()) {
+        } else if (beeType.rarity().isCanBeGiftedByTreat()) {
             if (isFavorite && amount / 8_000D >= Math.random()) { // 0.0125% (100 / 0.0125)
                 giftBee(user, bee, bee, true);
             }
@@ -102,11 +106,11 @@ public class BeeService {
             var isAnyGifted = userBees.stream().anyMatch(b ->
                     b != null &&
                             !b.equals(oldBee) &&
-                            b.getBeeType().getName().equals(beeType.getName()) &&
+                            b.getBeeType().name().equals(beeType.name()) &&
                             b.isGifted());
             if (!isAnyGifted) {
                 userBees.removeGiftedBonus(oldBee);
-                StatUtil.merge(user, beeType.getGiftedBonus(), -1);
+                StatUtil.merge(user, beeType.giftedBonus(), -1);
             }
         }
 
@@ -119,7 +123,7 @@ public class BeeService {
 
         if (gifted) {
             userBees.addGiftedBonus(newBee);
-            StatUtil.merge(user, newBee.getBeeType().getGiftedBonus(), 1);
+            StatUtil.merge(user, newBee.getBeeType().giftedBonus(), 1);
         }
 
         newBee.setGifted(gifted);

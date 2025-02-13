@@ -6,16 +6,20 @@ public interface Bind {
 
     String CATEGORY = "Настройки BeeSwarm";
 
-    KeyBinding getKeyBinding();
+    KeyBinding buildKeyBinding();
 
     void onPress();
 
     default String getDescription() {
-        return getKeyBinding().getDescription();
+        return buildKeyBinding().getDescription();
     }
 
     default int getKey() {
-        return getKeyBinding().getKeyCode();
+        return buildKeyBinding().getKeyCode();
+    }
+
+    default int getDefaultKey() {
+        return buildKeyBinding().getKeyCodeDefault();
     }
 
     default void onKeyBindingChange(int newKey) {

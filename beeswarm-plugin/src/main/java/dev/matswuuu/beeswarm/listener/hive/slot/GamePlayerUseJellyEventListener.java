@@ -38,7 +38,7 @@ public class GamePlayerUseJellyEventListener {
         var giftedRequired = data.readBoolean();
 
         var bee = user.getBees().get(index);
-        if (bee.getBeeType().getRarity() == Bee.Rarity.EVENT) {
+        if (bee.getBeeType().rarity() == Bee.Rarity.EVENT) {
             event.setAmount(0);
             I18n.sendTranslatableMessage(user, I18N.BEESWARM_HIVE_CAN_NOT_USE_ON_EVENT_TYPE);
             return;

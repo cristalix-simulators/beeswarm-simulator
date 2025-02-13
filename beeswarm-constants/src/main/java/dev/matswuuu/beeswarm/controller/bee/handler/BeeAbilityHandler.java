@@ -8,9 +8,10 @@ import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 
+import java.util.List;
 import java.util.UUID;
 
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
 public abstract class BeeAbilityHandler implements BeeHandler {
 
     BeeEntityController beeEntityController;
@@ -34,7 +35,7 @@ public abstract class BeeAbilityHandler implements BeeHandler {
         val token = getToken(playerId, beeIndex);
         if (token == null) return null;
 
-        if (beeEntityController.isTargetReached(bee)) {
+        if (token.squaredDistance(bee.getPosition()) < 0.01) {
             spawnToken(playerId, beeIndex);
         }
 

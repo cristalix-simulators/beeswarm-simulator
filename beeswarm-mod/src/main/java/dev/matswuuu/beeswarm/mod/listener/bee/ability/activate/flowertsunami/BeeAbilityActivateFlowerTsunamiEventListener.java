@@ -35,7 +35,7 @@ public class BeeAbilityActivateFlowerTsunamiEventListener implements EventListen
 
         val data = event.getData();
         val pos = data.readV3();
-        val radius = data.readInt();
+        val radius = data.readDouble();
         val color = Palette.getByName(data.readString());
         flowerTsunamiAbilityService.spawnParticle(pos, radius, color);
     }

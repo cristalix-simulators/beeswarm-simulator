@@ -5,6 +5,7 @@ import dev.matswuuu.beeswarm.user.data.Equipment;
 import dev.matswuuu.beeswarm.user.data.StatName;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.Utils;
+import dev.matswuuu.sprukkit.library.annotation.scheduling.BukkitSync;
 import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
 import dev.matswuuu.sprukkit.library.scheduler.SchedulerService;
 import lombok.AccessLevel;
@@ -24,12 +25,11 @@ public class SprinklerExecutorTask {
 
     GamePlayerService gamePlayerService;
     FieldService fieldService;
-    SchedulerService schedulerService;
 
     @NonFinal
     long tick = 1;
 
-    @Async
+    @BukkitSync
     @Scheduled(fixedRate = 1, timeUnit = TimeUnit.SECONDS)
     public void tick() {
         for (var user : gamePlayerService.getOnlineGamePlayers(User.class)) {
@@ -45,8 +45,8 @@ public class SprinklerExecutorTask {
 
                 var blocks = Utils.getVolume(loc1, loc2);
                 for (var l : blocks) {
-                    var fb = fieldService.getFlowerBlock(l);
-                    if (fb != null) schedulerService.runTask(fb::increase);
+                    var flowerBlock = fieldService.getFlowerBlock(l);
+                    if (flowerBlock != null) flowerBlock.increase();
                 }
             }
         }

@@ -7,6 +7,8 @@ import dev.matswuuu.beeswarm.item.ItemName;
 import dev.matswuuu.beeswarm.util.V3;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
+import org.springframework.data.annotation.Transient;
 
 import java.util.*;
 
@@ -17,13 +19,12 @@ import java.util.*;
 public class Bee implements EntityBee {
 
     final BeeType beeType;
-    final Collection<AbstractAbility> abilities;
+    final Map<String, AbstractAbility> abilities;
 
     long bond;
     boolean gifted;
 
     int level = 1;
-    long nextToken;
 
     float speed = EntityBee.DEFAULT_SPEED;
     V3 position;
@@ -34,15 +35,15 @@ public class Bee implements EntityBee {
     }
 
     public int getGatherAmount() {
-        return getAmount(beeType.getGatherAmount(), 0.1);
+        return getAmount(beeType.gatherAmount(), 0.1);
     }
 
     public int getProductionAmount() {
-        return getAmount(beeType.getProductionAmount(), 2.5);
+        return getAmount(beeType.productionAmount(), 2.5);
     }
 
     public int getDamage() {
-        return getAmount(beeType.getDamage(), 0.05);
+        return getAmount(beeType.damage(), 0.05);
     }
 
     @Override
@@ -51,6 +52,10 @@ public class Bee implements EntityBee {
 
     @Override
     public void setPitch(float pitch) {
+    }
+
+    public AbstractAbility getAbility(String name) {
+        return abilities.get(name);
     }
 
     @Getter

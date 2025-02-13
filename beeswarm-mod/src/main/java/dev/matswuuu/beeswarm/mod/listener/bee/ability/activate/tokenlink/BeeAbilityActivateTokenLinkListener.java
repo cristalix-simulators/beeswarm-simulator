@@ -34,13 +34,13 @@ public class BeeAbilityActivateTokenLinkListener implements EventListener<BeeAbi
         if (!event.getAbility().equals("token-link")) return;
 
         val startPoint = event.getData().readV3();
-
-        for (val entity : entityManager.getEntities(Ability.class)) {
-            val line = new Line(startPoint, entity.getLocation().add(0, 1, 0).getV3(), 3,
-                    Palette.WHITE, 500, TimeUnit.MILLISECONDS);
-            LineDrawer.add(line);
-            new EntityDieEvent<>(entity).call();
-        }
+//
+//        for (val entity : entityManager.getEntities(Ability.class)) {
+//            val line = new Line(startPoint, entity.getLocation().add(0, 1, 0).getV3(), 3,
+//                    Palette.WHITE, 500, TimeUnit.MILLISECONDS);
+//            LineDrawer.add(line);
+//            new EntityDieEvent<>(entity).call();
+//        }
     }
 
 }

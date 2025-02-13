@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.hive.bee.ability;
 
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.entity.token.AbstractToken;
+import dev.matswuuu.beeswarm.utils.probability.Probable;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
@@ -15,7 +16,7 @@ import java.util.concurrent.TimeUnit;
 @Setter
 @Getter
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
-public abstract class AbstractAbility extends AbstractToken {
+public abstract class AbstractAbility extends AbstractToken implements Probable {
 
     String sound;
     String localizedName;
@@ -23,9 +24,11 @@ public abstract class AbstractAbility extends AbstractToken {
     double duration;
 
     @NonFinal
-    boolean canCollect;
-    @NonFinal
-    long nextSpawn;
+    double probability;
+
+    public String getLocalizedName() {
+        return I18NPattern.BEE_ABILITY_LOCALIZED_NAME_PATTERN.formatted(name);
+    }
 
     public enum AbilityType {
         ATTACK,
@@ -37,13 +40,7 @@ public abstract class AbstractAbility extends AbstractToken {
             extends AbstractToken.AbstractTokenBuilder<C, B> {
 
         public AbstractAbilityBuilder() {
-            expireAfter(TimeUnit.SECONDS.toMillis(25));
-        }
-
-        public B name(String name) {
-            super.name(name);
-            this.localizedName = I18NPattern.BEE_ABILITY_LOCALIZED_NAME_PATTERN.formatted(name);
-            return self();
+            expireAfter(TimeUnit.SECONDS.toMillis(15));
         }
 
     }

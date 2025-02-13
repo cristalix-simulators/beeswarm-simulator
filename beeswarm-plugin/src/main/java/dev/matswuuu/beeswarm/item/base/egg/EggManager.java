@@ -22,7 +22,7 @@ public class EggManager {
 
     private BeeType getRandomBeeType(Bee.Rarity rarity) {
         var types = beeTypes.stream()
-                .filter(t -> t.getRarity().equals(rarity))
+                .filter(t -> t.rarity().equals(rarity))
                 .toList();
         return RandomUtil.getRandomElement(types);
     }
@@ -33,7 +33,7 @@ public class EggManager {
 
     public BeeType getBeeType(String beeType) {
         return beeTypes.stream()
-                .filter(t -> t.getName().equals(beeType))
+                .filter(t -> t.name().equals(beeType))
                 .findFirst()
                 .orElse(null);
     }

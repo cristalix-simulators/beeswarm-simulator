@@ -1,8 +1,10 @@
-package dev.matswuuu.beeswarm.hive.bee.ability.bearmorph;
+package dev.matswuuu.beeswarm.listener.bee.ability.bearmorph;
 
 import dev.matswuuu.beeswarm.event.user.stats.effect.UserEffectEndEvent;
 import dev.matswuuu.beeswarm.event.user.stats.effect.UserEffectStartEvent;
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
+import dev.matswuuu.beeswarm.hive.bee.ability.bearmorph.BearMorphAbility;
+import dev.matswuuu.beeswarm.hive.bee.ability.bearmorph.MorphingBearEffectContainer;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
@@ -15,7 +17,7 @@ import org.springframework.stereotype.Component;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class PlayerCollectBearMorphTokenListener {
+public class GamePlayerCollectBearMorphTokenListener {
 
     GamePlayerService gamePlayerService;
 

@@ -1,8 +1,6 @@
 package dev.matswuuu.beeswarm.mod.input.bind;
 
-import com.google.common.cache.Cache;
-import com.google.common.cache.CacheBuilder;
-import dev.matswuuu.beeswarm.util.TimeUtil;
+import dev.matswuuu.beeswarm.mod.utils.CooldownUtil;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.module.BeanInjector;
@@ -14,18 +12,13 @@ import lombok.val;
 import ru.cristalix.enginex.Enginex;
 
 import java.util.*;
-import java.util.concurrent.TimeUnit;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class BindManager implements Manager {
 
-    private static final int NONE_KEY = -1;
-
-    Map<Integer, Bind> binds = new HashMap<>();
-    Cache<Integer, Long> cooldownCache = CacheBuilder.newBuilder()
-            .expireAfterWrite(500, TimeUnit.MILLISECONDS)
-            .build();
+    Collection<Bind> binds = new HashSet<>();
+    Map<String, Integer> cache = new HashMap<>();
 
     private void registerAllBinds() {
         val beanInjector = BeanInjector.getInstance();
@@ -34,29 +27,30 @@ public class BindManager implements Manager {
     }
 
     private void pressBind(int key) {
-        if (!binds.containsKey(key)) return;
-
-        if (cooldownCache.getIfPresent(key) == null) {
-            cooldownCache.put(key, TimeUtil.millis());
-            binds.get(key).onPress();
-        }
+        binds.stream()
+                .filter(v -> getKey(v) == key)
+                .findFirst()
+                .ifPresent(bind ->
+                        CooldownUtil.execute(String.format("key-press-%s", key), bind::onPress, 500)
+                );
     }
 
     private void updateBinds() {
-        val oldBinds = new HashSet<>(binds.values());
-        binds.clear();
-
-        for (val bind : oldBinds) {
+        for (val bind : binds) {
             val key = getKey(bind);
-            bind.onKeyBindingChange(key == NONE_KEY ? bind.getKeyBinding().getKeyCodeDefault() : key);
-            binds.put(key, bind);
+            val description = bind.getDescription();
+
+            if (cache.getOrDefault(description, -1) != key) {
+                cache.put(description, key);
+                bind.onKeyBindingChange(key);
+            }
         }
     }
 
     public int getKey(Bind bind) {
         val settingsManager = Enginex.getClientApi().settingsManager();
         val binding = settingsManager.getBindingByName(bind.getDescription());
-        return binding == null ? NONE_KEY : binding.getKeyCode();
+        return binding == null ? bind.getDefaultKey() : binding.getKeyCode();
     }
 
     @Override
@@ -82,10 +76,9 @@ public class BindManager implements Manager {
     public void register(Collection<? extends Bind> binds) {
         val settingsManager = Enginex.getClientApi().settingsManager();
         for (val bind : binds) {
-            val key = bind.getKey();
-            this.binds.put(key, bind);
+            this.binds.add(bind);
             if (settingsManager.getBindingByName(bind.getDescription()) == null) {
-                settingsManager.registerBinding(bind.getKeyBinding());
+                settingsManager.registerBinding(bind.buildKeyBinding());
             }
         }
     }

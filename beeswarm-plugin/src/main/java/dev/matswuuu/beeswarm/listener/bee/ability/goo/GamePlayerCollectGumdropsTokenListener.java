@@ -1,6 +1,7 @@
-package dev.matswuuu.beeswarm.hive.bee.ability.goo;
+package dev.matswuuu.beeswarm.listener.bee.ability.goo;
 
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
+import dev.matswuuu.beeswarm.hive.bee.ability.goo.GumdropBarrage;
 import dev.matswuuu.beeswarm.item.special.goo.GooManager;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
@@ -11,7 +12,7 @@ import org.springframework.stereotype.Component;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class PlayerCollectGumdropsTokenListener {
+public class GamePlayerCollectGumdropsTokenListener {
 
     GooManager gooManager;
 

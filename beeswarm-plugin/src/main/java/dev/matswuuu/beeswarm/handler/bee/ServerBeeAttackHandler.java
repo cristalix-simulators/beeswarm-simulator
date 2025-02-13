@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.handler.bee;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.controller.bee.handler.BeeAttackHandler;
 import dev.matswuuu.beeswarm.controller.bee.BeeEntityController;
+import dev.matswuuu.beeswarm.entity.mob.enemy.EnemyMob;
 import dev.matswuuu.beeswarm.entity.mob.enemy.area.event.EventMob;
 import dev.matswuuu.beeswarm.event.user.mob.UserAttackEnemyMobEvent;
 import dev.matswuuu.beeswarm.event.user.mob.enemy.UserDefeatEnemyMobEvent;
@@ -35,7 +36,7 @@ public class ServerBeeAttackHandler extends BeeAttackHandler {
     }
 
     private int countDamage(Bee bee, User user) {
-        var additionalDamage = switch (bee.getBeeType().getColor()) {
+        var additionalDamage = switch (bee.getBeeType().color()) {
             case COLORLESS -> StatName.BEE_COLORLESS_ATTACK;
             case BLUE -> StatName.BEE_BLUE_ATTACK;
             case RED -> StatName.BEE_RED_ATTACK;
@@ -90,44 +91,50 @@ public class ServerBeeAttackHandler extends BeeAttackHandler {
         return new V3(currentX, currentY, currentZ);
     }
 
+    private EnemyMob getTarget(User gamePlayer) {
+        var targetMobs = gamePlayer.getTargetMobs();
+        var playerLocation = gamePlayer.getPlayer().getLocation();
+        targetMobs.sort(Comparator.comparing(mob -> {
+            var mobLocation = mob.getLocation();
+            if (mobLocation.getWorld().equals(playerLocation.getWorld())) {
+                return mobLocation.distanceSquared(playerLocation);
+            } else {
+                return Double.MAX_VALUE;
+            }
+        }));
+        return targetMobs.getFirst();
+    }
+
     @Override
     protected void attack(UUID playerId, int beeIndex) {
-        var user = GamePlayerUtil.getGamePlayer(playerId);
+        var gamePlayer = GamePlayerUtil.getGamePlayer(playerId);
 
-        cooldownService.cacheExecute(user, "attack-mob-%s".formatted(beeIndex), () -> {
-            var targetMobs = user.getTargetMobs();
-            var playerLocation = user.getPlayer().getLocation();
-            targetMobs.sort(Comparator.comparing(mob -> {
-                var mobLocation = mob.getLocation();
-                if (mobLocation.getWorld().equals(playerLocation.getWorld())) {
-                    return mobLocation.distanceSquared(playerLocation);
-                } else {
-                    return Double.MAX_VALUE;
-                }
-            }));
-            var target = targetMobs.getFirst();
+        cooldownService.cacheExecute(gamePlayer, "attack-mob-%s".formatted(beeIndex), () -> {
+            var target = getTarget(gamePlayer);
 
-            var bee = user.getBees().get(beeIndex);
+            var bee = gamePlayer.getBees().get(beeIndex);
             if (bee.getLevel() < target.getLevel()) {
-                ModTransferManager.get().sendBulk(ModTransferChannel.MOB_MISS, user, target.getEntity().id);
+                ModTransferManager.get().sendBulk(ModTransferChannel.MOB_DAMAGE, gamePlayer, beeIndex, 0);
                 return;
             }
 
-            var totalDamage = countDamage(bee, user);
+            var totalDamage = countDamage(bee, gamePlayer);
+            ModTransferManager.get().sendBulk(ModTransferChannel.MOB_DAMAGE, gamePlayer, beeIndex, totalDamage);
+
             var health = target.getHealth() - totalDamage;
             target.setHealth(health);
-            new UserAttackEnemyMobEvent<>(user, target, totalDamage).callEvent();
+            new UserAttackEnemyMobEvent<>(gamePlayer, target, totalDamage).callEvent();
 
             if (health <= 0) {
                 if (target instanceof EventMob eventMob) {
                     new EventMobDefeatedEvent<>(eventMob).callEvent();
                 } else {
-                    new UserDefeatEnemyMobEvent<>(user, target).callEvent();
+                    new UserDefeatEnemyMobEvent<>(gamePlayer, target).callEvent();
                 }
 
                 target.setHealth(target.getMaxHealth());
                 target.getEntity().die();
-                targetMobs.remove(target);
+                gamePlayer.getTargetMobs().remove(target);
             }
         }, RandomUtils.nextInt(1, 2), TimeUnit.SECONDS);
     }

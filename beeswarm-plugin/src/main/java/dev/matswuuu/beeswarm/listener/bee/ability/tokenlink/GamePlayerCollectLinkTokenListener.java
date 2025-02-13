@@ -1,8 +1,9 @@
-package dev.matswuuu.beeswarm.hive.bee.ability.tokenlink;
+package dev.matswuuu.beeswarm.listener.bee.ability.tokenlink;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.entity.token.TokenService;
+import dev.matswuuu.beeswarm.hive.bee.ability.tokenlink.TokenLink;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
@@ -13,7 +14,7 @@ import org.springframework.stereotype.Component;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class PlayerCollectLinkTokenListener {
+public class GamePlayerCollectLinkTokenListener {
 
     TokenService tokenService;
 

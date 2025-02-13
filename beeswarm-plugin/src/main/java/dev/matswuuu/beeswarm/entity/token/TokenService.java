@@ -7,15 +7,19 @@ import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.hive.bee.ability.tokenlink.TokenLink;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
+import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
+import dev.matswuuu.sprukkit.library.annotation.scheduling.BukkitSync;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
+import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
+import dev.matswuuu.sprukkit.library.util.PlayerUtil;
 import lombok.AccessLevel;
-import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventPriority;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
@@ -26,18 +30,60 @@ import java.util.*;
 @RequiredArgsConstructor
 public class TokenService {
 
-    @Getter
-    Map<AbstractToken, UUID> active = new HashMap<>();
+    Collection<AbstractToken> active = new HashSet<>();
+    GamePlayerService gamePlayerService;
     FieldService fieldService;
+
+    private User getNearestPlayer(AbstractToken token) {
+        var gamePlayers = gamePlayerService.getOnlineGamePlayers(User.class);
+        var tokenWorld = token.getLocation().getWorld();
+        var tokenBB = token.getBoundingBox();
+
+        User gamePlayer = null;
+        for (var v : gamePlayers) {
+            if (!token.canCollect(v.getId())) continue;
+
+            var player = v.getPlayer();
+            if (!player.getWorld().equals(tokenWorld)) continue;
+
+            var playerBB = PlayerUtil.getEntity(player).boundingBox;
+            if (tokenBB.intersects(playerBB)) {
+                gamePlayer = v;
+                break;
+            }
+        }
+
+        return gamePlayer;
+    }
+
+    @BukkitSync
+    @Scheduled(fixedRate = 50)
+    public void tick() {
+        for (var token : Set.copyOf(active)) {
+            if (token.isExpired()) {
+                active.remove(token);
+                continue;
+            }
+
+            var gamePlayer = getNearestPlayer(token);
+            if (gamePlayer != null) {
+                var flowerBlock = fieldService.getFlowerBlock(token.getLocation());
+                new UserCollectTokenEvent<>(gamePlayer, token, flowerBlock).callEvent();
+            }
+        }
+    }
 
     @GenericEventHandler
     public void onTokenSpawn(TokenSpawnEvent<?> event) {
-        active.put(event.getToken(), null);
+        active.add(event.getToken());
     }
 
     @GenericEventHandler
     public void onUserTokenSpawn(UserTokenSpawnEvent<?> event) {
-        active.put(event.getToken(), event.getGamePlayer().getId());
+        var token = event.getToken();
+        var playerId = event.getGamePlayer().getId();
+        token.getAvailablePlayers().add(playerId);
+        active.add(token);
     }
 
     public void removeToken(AbstractToken token) {
@@ -45,23 +91,13 @@ public class TokenService {
         if (token instanceof Public publicToken) publicToken.remove();
     }
 
-    @SuppressWarnings("unchecked")
-    public <T extends AbstractToken> Collection<T> getTokens(Class<T> type) {
-        return (Collection<T>) active.keySet().stream()
-                .filter(type::isInstance)
-                .toList();
-    }
-
     public void collectAll(Player player) {
-        for (var e : new HashMap<>(active).entrySet()) {
-            var token = e.getKey();
-            if (token instanceof TokenLink) continue;
+        var playerId = player.getUniqueId();
+        for (var token : Set.copyOf(active)) {
+            if (token instanceof TokenLink || !token.canCollect(playerId)) continue;
 
-            var ownerUuid = e.getValue();
-            if ((ownerUuid != null) && ownerUuid.equals(player.getUniqueId())) {
-                var fb = fieldService.getFlowerBlock(token.getLocation());
-                new UserCollectTokenEvent<>(GamePlayerUtil.getGamePlayer(player), token, fb).callEvent();
-            }
+            var flowerBlock = fieldService.getFlowerBlock(token.getLocation());
+            new UserCollectTokenEvent<>(GamePlayerUtil.getGamePlayer(player), token, flowerBlock).callEvent();
         }
     }
 

@@ -9,11 +9,12 @@ import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.experimental.SuperBuilder;
+import net.minecraft.server.v1_12_R1.AxisAlignedBB;
 import org.bukkit.Location;
 import org.bukkit.inventory.ItemStack;
 
+import java.util.Collection;
 import java.util.HashSet;
-import java.util.Set;
 import java.util.UUID;
 
 @SuperBuilder
@@ -30,16 +31,31 @@ public abstract class AbstractToken {
     ItemStack itemTexture;
 
     @Builder.Default
-    Set<UUID> intersected = new HashSet<>();
+    Collection<UUID> availablePlayers = new HashSet<>();
 
     @Builder.Default
     @NonFinal
-    long timeCreated = System.currentTimeMillis();
+    long spawnTime = System.currentTimeMillis();
     @NonFinal
     Location location;
 
-    public boolean canCollect() {
-        return true;
+    public AxisAlignedBB getBoundingBox() {
+        var x = location.getX();
+        var y = location.getY();
+        var z = location.getZ();
+        var side = 16;
+        return new AxisAlignedBB(
+                x - side, y - side, z - side,
+                x + side, y + side, z + side
+        );
+    }
+
+    public boolean isExpired() {
+        return spawnTime != -1 && System.currentTimeMillis() - spawnTime > expireAfter;
+    }
+
+    public boolean canCollect(UUID playerId) {
+        return availablePlayers.isEmpty() || availablePlayers.contains(playerId);
     }
 
     public static abstract class AbstractTokenBuilder<C extends AbstractToken, B extends AbstractTokenBuilder<C, B>> {

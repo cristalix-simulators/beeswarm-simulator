@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.hive.bee.ability.mark;
 
+import dev.matswuuu.beeswarm.listener.bee.ability.mark.GamePlayerCollectMarkTokenListener;
 import dev.matswuuu.sprukkit.library.scheduler.Scheduler;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
@@ -20,7 +21,7 @@ public class MarkUpdaterTask implements Runnable {
     Wada wada;
 
     @Autowired
-    public MarkUpdaterTask(PlayerCollectMarkTokenListener markManager, Wada wada) {
+    public MarkUpdaterTask(GamePlayerCollectMarkTokenListener markManager, Wada wada) {
         this.active = markManager.getActive();
         this.wada = wada;
     }

@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.hive.bee.ability.flowertsunami;
+package dev.matswuuu.beeswarm.listener.bee.ability.flowertsunami;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
@@ -6,6 +6,7 @@ import dev.matswuuu.beeswarm.field.Field;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.field.flower.InfinitiveFlowerBlock;
 import dev.matswuuu.beeswarm.field.flower.TsunamiFlowerBlock;
+import dev.matswuuu.beeswarm.hive.bee.ability.flowertsunami.FlowerTsunamiAbility;
 import dev.matswuuu.beeswarm.user.data.StatName;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.annotation.scheduling.BukkitSync;

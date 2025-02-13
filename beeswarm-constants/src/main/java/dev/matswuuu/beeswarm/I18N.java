@@ -1467,6 +1467,8 @@ public class I18N {
     public final String BEESWARM_INVOICE_BOOSTER_WHITE_GLOBAL_BOOST = "beeswarm.invoice.booster.white-global-boost";
     public final String BEESWARM_MOD_SETTINGS_OPTIONS_SHOW_BEES_LEVEL_DESCRIPTION = "beeswarm.mod-settings.options.show-bees-level.description";
     public final String BEESWARM_MOD_SETTINGS_OPTIONS_SHOW_FULL_NUMBERS_DESCRIPTION = "beeswarm.mod-settings.options.show-full-numbers.description";
+    public final String BEESWARM_MOD_SETTINGS_OPTIONS_ENABLE_MOB_DAMAGE_TEXT_DESCRIPTION = "beeswarm.mod-settings.options.enable-mob-damage-text.description";
+    public final String BEESWARM_MOD_SETTINGS_OPTIONS_ENABLE_POLLEN_TEXT_DESCRIPTION = "beeswarm.mod-settings.options.enable-pollen-text.description";
     public final String BEESWARM_MOD_SETTINGS_OPTIONS_ENABLE_FLOWER_TSUNAMI_PARTICLE_DESCRIPTION = "beeswarm.mod-settings.options.enable-flower-tsunami-particle.description";
     public final String BEESWARM_MOD_SETTINGS_OPTIONS_SEASON_PARTICLES_DESCRIPTION = "beeswarm.mod-settings.options.season-particles.description";
     public final String BEESWARM_QUEUE_RESTARTING_SUBTITLE = "beeswarm.queue.restarting-subtitle";

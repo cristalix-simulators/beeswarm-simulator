@@ -6,6 +6,7 @@ import dev.matswuuu.beeswarm.mod.handler.bee.ClientBeeAbilityHandler;
 import dev.matswuuu.beeswarm.mod.handler.bee.ClientBeeAttackHandler;
 import dev.matswuuu.beeswarm.mod.handler.bee.ClientBeeGatherHandler;
 import dev.matswuuu.beeswarm.mod.handler.bee.ClientBeeHiveHandler;
+import dev.matswuuu.beeswarm.mod.service.token.TokenService;
 import dev.matswuuu.beeswarm.util.V3;
 
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
@@ -22,11 +23,12 @@ import java.util.UUID;
 public class ClientBeeEntityController extends BeeEntityController implements Manager {
 
     public ClientBeeEntityController(BeeService beeService,
+                                     TokenService tokenService,
                                      HiveSlotService hiveSlotService) {
         super();
         new ClientBeeGatherHandler(this);
         new ClientBeeAttackHandler(this, beeService);
-        new ClientBeeAbilityHandler(this, beeService);
+        new ClientBeeAbilityHandler(this, beeService, tokenService);
         new ClientBeeHiveHandler(this, hiveSlotService);
     }
 

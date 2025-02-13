@@ -17,12 +17,12 @@ public class CertainEggConfiguration {
     public void createCertainEggs(List<BeeType> beeTypes, Map<String, Map.Entry<JsonObject, Class<?>>> itemsJson) {
         for (var type : beeTypes) {
             var jsonObject = new JsonObject();
-            var name = I18NPattern.CERTAIN_EGG_NAME_PATTERN.formatted(type.getName());
+            var name = I18NPattern.CERTAIN_EGG_NAME_PATTERN.formatted(type.name());
             jsonObject.addProperty("name", name);
             jsonObject.addProperty("localizedName", name);
             jsonObject.addProperty("description",
-                    I18n.of("beeswarm.item.%s.description".formatted(name), type.getLocalizedName()));
-            jsonObject.addProperty("beeType", type.getName());
+                    I18n.of("beeswarm.item.%s.description".formatted(name), type.localizedName()));
+            jsonObject.addProperty("beeType", type.name());
             itemsJson.put(name, Map.entry(jsonObject, CertainEgg.class));
         }
     }
