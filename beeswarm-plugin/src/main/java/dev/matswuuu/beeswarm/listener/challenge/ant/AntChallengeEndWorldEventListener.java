@@ -3,7 +3,6 @@ package dev.matswuuu.beeswarm.listener.challenge.ant;
 import dev.matswuuu.beeswarm.event.challenge.ant.AntChallengeEndEvent;
 import dev.matswuuu.beeswarm.structure.antaccessor.AntChallengeConfiguration;
 import dev.matswuuu.sprukkit.library.annotation.scheduling.BukkitSync;
-import dev.matswuuu.sprukkit.library.event.listener.BukkitEventListener;
 import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;

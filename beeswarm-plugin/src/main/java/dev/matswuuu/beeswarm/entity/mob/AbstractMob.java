@@ -10,7 +10,6 @@ import lombok.experimental.NonFinal;
 import lombok.experimental.SuperBuilder;
 import net.minecraft.server.v1_12_R1.*;
 import org.bukkit.Location;
-import org.bukkit.craftbukkit.v1_12_R1.CraftWorld;
 import org.bukkit.entity.EntityType;
 import org.bukkit.event.entity.CreatureSpawnEvent;
 import org.springframework.data.annotation.Transient;

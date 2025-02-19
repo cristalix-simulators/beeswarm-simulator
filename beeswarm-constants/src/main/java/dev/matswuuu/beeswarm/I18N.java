@@ -1341,6 +1341,14 @@ public class I18N {
     public final String BEESWARM_QUEST_TREATTUTORIAL_DURING = "beeswarm.quest.treattutorial.during";
     public final String BEESWARM_QUEST_TREATTUTORIAL_START = "beeswarm.quest.treattutorial.start";
     public final String BEESWARM_QUEST_TREATTUTORIAL_LOCALIZEDNAME = "beeswarm.quest.treattutorial.localizedname";
+    public final String BEESWARM_QUEST_CUPID_2_COMPLETION = "beeswarm.quest.cupid-2.completion";
+    public final String BEESWARM_QUEST_CUPID_2_DURING = "beeswarm.quest.cupid-2.during";
+    public final String BEESWARM_QUEST_CUPID_2_START = "beeswarm.quest.cupid-2.start";
+    public final String BEESWARM_QUEST_CUPID_2_LOCALIZEDNAME = "beeswarm.quest.cupid-2.localizedname";
+    public final String BEESWARM_QUEST_CUPID_1_COMPLETION = "beeswarm.quest.cupid-1.completion";
+    public final String BEESWARM_QUEST_CUPID_1_DURING = "beeswarm.quest.cupid-1.during";
+    public final String BEESWARM_QUEST_CUPID_1_START = "beeswarm.quest.cupid-1.start";
+    public final String BEESWARM_QUEST_CUPID_1_LOCALIZEDNAME = "beeswarm.quest.cupid-1.localizedname";
     public final String BEESWARM_QUEST_BROWN_COMPLETION = "beeswarm.quest.brown.completion";
     public final String BEESWARM_QUEST_BROWN_DURING = "beeswarm.quest.brown.during";
     public final String BEESWARM_QUEST_BROWN_START = "beeswarm.quest.brown.start";
@@ -1473,10 +1481,17 @@ public class I18N {
     public final String BEESWARM_MOD_SETTINGS_OPTIONS_SEASON_PARTICLES_DESCRIPTION = "beeswarm.mod-settings.options.season-particles.description";
     public final String BEESWARM_QUEUE_RESTARTING_SUBTITLE = "beeswarm.queue.restarting-subtitle";
     public final String BEESWARM_QUEUE_DEFAULT_SUBTITLE = "beeswarm.queue.default-subtitle";
+    public final String BEESWARM_ELEMENT_SCREEN_REWARD_PREVIEW_AMOUNT_TOOLTIP_MAX = "beeswarm.element.screen.reward-preview.amount-tooltip.max";
+    public final String BEESWARM_ELEMENT_SCREEN_REWARD_PREVIEW_AMOUNT_TOOLTIP_MIN = "beeswarm.element.screen.reward-preview.amount-tooltip.min";
+    public final String BEESWARM_ELEMENT_SCREEN_REWARD_PREVIEW_TITLE = "beeswarm.element.screen.reward-preview.title";
+    public final String BEESWARM_ELEMENT_SCREEN_REWARD_PREVIEW_CLOSE_BUTTON = "beeswarm.element.screen.reward-preview.close-button";
+    public final String BEESWARM_ELEMENT_NOTICE_PRESS_RMB = "beeswarm.element.notice.press-rmb";
     public final String BEESWARM_BEE_ABILITY_FESTIVE_GIFT_GIFT2 = "beeswarm.bee.ability.festive-gift.gift2";
     public final String BEESWARM_BEE_ABILITY_FESTIVE_GIFT_GIFT = "beeswarm.bee.ability.festive-gift.gift";
     public final String BEESWARM_BEE_ABILITY_FESTIVE_GIFT_DESCRIPTION = "beeswarm.bee.ability.festive-gift.description";
     public final String BEESWARM_BEE_ABILITY_FESTIVE_GIFT_LOCALIZED_NAME = "beeswarm.bee.ability.festive-gift.localized-name";
+    public final String BEESWARM_BEE_ABILITY_HEART_WAVE_DESCRIPTION = "beeswarm.bee.ability.heart-wave.description";
+    public final String BEESWARM_BEE_ABILITY_HEART_WAVE_LOCALIZED_NAME = "beeswarm.bee.ability.heart-wave.localized-name";
     public final String BEESWARM_BEE_ABILITY_FLOWER_TSUNAMI_DESCRIPTION = "beeswarm.bee.ability.flower-tsunami.description";
     public final String BEESWARM_BEE_ABILITY_FLOWER_TSUNAMI_LOCALIZED_NAME = "beeswarm.bee.ability.flower-tsunami.localized-name";
     public final String BEESWARM_BEE_ABILITY_SCIENCE_BEAR_MORPH_DESCRIPTION = "beeswarm.bee.ability.science-bear-morph.description";
@@ -1489,6 +1504,7 @@ public class I18N {
     public final String BEESWARM_BEE_ABILITY_BROWN_BEAR_MORPH_LOCALIZED_NAME = "beeswarm.bee.ability.brown-bear-morph.localized-name";
     public final String BEESWARM_BEE_ABILITY_BLACK_BEAR_MORPH_DESCRIPTION = "beeswarm.bee.ability.black-bear-morph.description";
     public final String BEESWARM_BEE_ABILITY_BLACK_BEAR_MORPH_LOCALIZED_NAME = "beeswarm.bee.ability.black-bear-morph.localized-name";
+    public final String BEESWARM_BEE_TYPE_LOVE_LOCALIZED_NAME = "beeswarm.bee.type.love.localized-name";
     public final String BEESWARM_BEE_TYPE_FLOWER_LOCALIZED_NAME = "beeswarm.bee.type.flower.localized-name";
     public final String BEESWARM_CHALLENGE_ANT_REWARD = "beeswarm.challenge.ant.reward";
     public final String BEESWARM_MOB_ENEMY_CAVEBEAR_LOCALIZED_NAME = "beeswarm.mob.enemy.cavebear.localized-name";
@@ -1506,6 +1522,7 @@ public class I18N {
     public final String BEESWARM_MOB_ENEMY_ARMY_ANT_LOCALIZED_NAME = "beeswarm.mob.enemy.army-ant.localized-name";
     public final String BEESWARM_MOB_ENEMY_FIRE_ANT_LOCALIZED_NAME = "beeswarm.mob.enemy.fire-ant.localized-name";
     public final String BEESWARM_MOB_ENEMY_REGULAR_ANT_LOCALIZED_NAME = "beeswarm.mob.enemy.regular-ant.localized-name";
+    public final String BEESWARM_NPC_CUPID_NAME = "beeswarm.npc.cupid.name";
     public final String BEESWARM_NPC_NEW_YEAR_BEAR_NAME = "beeswarm.npc.new-year-bear.name";
     public final String BEESWARM_WORLD_GATE_35_LOCALIZED_NAME = "beeswarm.world.gate_35.localized-name";
     public final String BEESWARM_WORLD_GATE_30_LOCALIZED_NAME = "beeswarm.world.gate_30.localized-name";
@@ -1521,9 +1538,6 @@ public class I18N {
     public final String BEESWARM_FIELD_SPROUT_INFO_HEALTH = "beeswarm.field.sprout.info.health";
     public final String BEESWARM_FIELD_SPROUT_INFO_TOTAL_DAMAGE = "beeswarm.field.sprout.info.total-damage";
     public final String BEESWARM_FIELD_SPROUT_INFO_DAMAGE = "beeswarm.field.sprout.info.damage";
-    public final String BEESWARM_FIELD_SPROUT_REWARD_PREVIEW_SCREEN_AMOUNT_TOOLTIP_MAX = "beeswarm.field.sprout.reward-preview-screen.amount-tooltip.max";
-    public final String BEESWARM_FIELD_SPROUT_REWARD_PREVIEW_SCREEN_AMOUNT_TOOLTIP_MIN = "beeswarm.field.sprout.reward-preview-screen.amount-tooltip.min";
-    public final String BEESWARM_FIELD_SPROUT_REWARD_PREVIEW_SCREEN_TITLE = "beeswarm.field.sprout.reward-preview-screen.title";
     public final String BEESWARM_FIELD_SPROUT_NOT_REWARDED = "beeswarm.field.sprout.not-rewarded";
     public final String BEESWARM_FIELD_SPROUT_DAMAGE_DONE = "beeswarm.field.sprout.damage-done";
     public final String BEESWARM_FIELD_SPROUT_ADDITIONAL_REWARD = "beeswarm.field.sprout.additional-reward";
@@ -1548,6 +1562,8 @@ public class I18N {
     public final String BEESWARM_WORLD_TEXT_DANDELION_TEXT = "beeswarm.world-text.dandelion.text";
     public final String BEESWARM_WORLD_TEXT_SUNFLOWER_TEXT = "beeswarm.world-text.sunflower.text";
     public final String BEESWARM_GUIDE_NPC2_DIALOGUE_1_3 = "beeswarm.guide.npc2.dialogue.1.3";
+    public final String BEESWARM_ITEM_CERTAIN_EGG_LOVE_DESCRIPTION = "beeswarm.item.certain-egg-love.description";
+    public final String BEESWARM_ITEM_CERTAIN_EGG_LOVE_LOCALIZED_NAME = "beeswarm.item.certain-egg-love.localized-name";
     public final String BEESWARM_ITEM_CERTAIN_EGG_FLOWER_DESCRIPTION = "beeswarm.item.certain-egg-flower.description";
     public final String BEESWARM_ITEM_CERTAIN_EGG_FLOWER_LOCALIZED_NAME = "beeswarm.item.certain-egg-flower.localized-name";
     public final String BEESWARM_ITEM_CERTAIN_EGG_VICIOUS_DESCRIPTION = "beeswarm.item.certain-egg-vicious.description";
@@ -1622,6 +1638,7 @@ public class I18N {
     public final String BEESWARM_ITEM_CERTAIN_EGG_BOMBER_LOCALIZED_NAME = "beeswarm.item.certain-egg-bomber.localized-name";
     public final String BEESWARM_ITEM_CERTAIN_EGG_BASIC_DESCRIPTION = "beeswarm.item.certain-egg-basic.description";
     public final String BEESWARM_ITEM_CERTAIN_EGG_BASIC_LOCALIZED_NAME = "beeswarm.item.certain-egg-basic.localized-name";
+    public final String BEESWARM_ITEM_LOVE_STICK_LOCALIZED_NAME = "beeswarm.item.love-stick.localized-name";
     public final String BEESWARM_UTIL_REWARD_AMULET = "beeswarm.util.reward.amulet";
     public final String BEESWARM_OVERLAY_TOP_BAR_POLLEN_PER_SECOND = "beeswarm.overlay.top-bar.pollen-per-second";
     public final String BEESWARM_OVERLAY_TOP_BAR_POLLEN = "beeswarm.overlay.top-bar.pollen";

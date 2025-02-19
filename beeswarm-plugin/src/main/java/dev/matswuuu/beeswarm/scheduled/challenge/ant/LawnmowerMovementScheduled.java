@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.scheduled.challenge.ant;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.entity.mob.enemy.ant.lawnmower.Lawnmower;
 import dev.matswuuu.beeswarm.service.challenge.ant.AntChallengeService;
 import dev.matswuuu.beeswarm.structure.antaccessor.AntChallengeConfiguration;

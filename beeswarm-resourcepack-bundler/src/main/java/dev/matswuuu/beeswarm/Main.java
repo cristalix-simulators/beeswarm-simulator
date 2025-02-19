@@ -35,8 +35,13 @@ public class Main {
         var in = new File(path);
 
         // rename previous
+        try {
+            FileUtils.cleanDirectory(new File("beeswarm-resourcepack-bundler/cache"));
+        } catch (Exception ignored) {
+
+        }
+
         var out = new File("beeswarm-resourcepack-bundler/cache/minecraft/mcpatcher/cit");
-        FileUtils.cleanDirectory(out);
         var outPath = out.getPath();
         out.mkdirs();
 

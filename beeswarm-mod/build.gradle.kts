@@ -1,13 +1,8 @@
-import dev.matswuuu.sprukkit.management.extension.ManagementExtension
 
 plugins {
     alias(libs.plugins.cristalix.bundler)
     id("io.freefair.lombok") version "8.12"
     id("dev.matswuuu.sprukkit.sprukkit-mod-codegen") version "0.0.6"
-}
-
-sprukkitManagement {
-    type = ManagementExtension.Type.MOD
 }
 
 java {

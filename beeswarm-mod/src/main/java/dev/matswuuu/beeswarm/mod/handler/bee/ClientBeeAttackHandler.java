@@ -12,7 +12,6 @@ import lombok.var;
 import ru.cristalix.enginex.Enginex;
 
 import java.util.*;
-import java.util.stream.Collectors;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class ClientBeeAttackHandler extends BeeAttackHandler {

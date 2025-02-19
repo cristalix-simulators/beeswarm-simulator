@@ -2,7 +2,6 @@ package dev.matswuuu.beeswarm.mod.input.bind.overlay.hotbar;
 
 import dev.matswuuu.beeswarm.mod.element.hud.bind.container.HotBarContainer;
 import dev.matswuuu.beeswarm.mod.input.bind.overlay.OverlayBindManager;
-import dev.matswuuu.beeswarm.mod.input.bind.BindManager;
 
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventManager;

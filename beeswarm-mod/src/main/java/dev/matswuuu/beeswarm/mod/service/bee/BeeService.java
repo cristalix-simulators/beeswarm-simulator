@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.mod.service.bee;
 
 import dev.matswuuu.beeswarm.mod.data.entity.bee.ClientBee;
-import dev.matswuuu.beeswarm.mod.data.entity.bee.ability.Ability;
 import dev.matswuuu.beeswarm.mod.data.entity.enemy.EnemyMob;
 import dev.matswuuu.beeswarm.mod.event.entity.EntityDieEvent;
 import dev.matswuuu.beeswarm.mod.event.entity.EntitySpawnEvent;

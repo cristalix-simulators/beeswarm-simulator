@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.mod.element.hud.field.sprout;
 
+import dev.matswuuu.beeswarm.mod.element.notice.BlockInfoNotice;
 import dev.matswuuu.beeswarm.mod.element.hud.TextInfo;
 import dev.matswuuu.beeswarm.mod.element.reward.RewardItem;
 import lombok.*;
@@ -13,6 +14,7 @@ import java.util.UUID;
 public class Sprout {
 
     TextInfo textInfo;
+    BlockInfoNotice notice;
     String field;
     UUID id;
     int health;

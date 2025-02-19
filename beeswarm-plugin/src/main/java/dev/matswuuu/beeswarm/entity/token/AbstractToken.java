@@ -25,13 +25,11 @@ public abstract class AbstractToken {
 
     @Builder.Default
     UUID id = UUID.randomUUID();
-    long expireAfter;
-    String name;
-    @JsonIgnore
-    ItemStack itemTexture;
-
     @Builder.Default
     Collection<UUID> availablePlayers = new HashSet<>();
+    @Builder.Default
+    long expireAfter = Long.MAX_VALUE;
+    String name;
 
     @Builder.Default
     @NonFinal
@@ -43,7 +41,7 @@ public abstract class AbstractToken {
         var x = location.getX();
         var y = location.getY();
         var z = location.getZ();
-        var side = 16;
+        var side = 0.5;
         return new AxisAlignedBB(
                 x - side, y - side, z - side,
                 x + side, y + side, z + side
@@ -56,16 +54,6 @@ public abstract class AbstractToken {
 
     public boolean canCollect(UUID playerId) {
         return availablePlayers.isEmpty() || availablePlayers.contains(playerId);
-    }
-
-    public static abstract class AbstractTokenBuilder<C extends AbstractToken, B extends AbstractTokenBuilder<C, B>> {
-
-        public B name(String name) {
-            this.name = name;
-            this.itemTexture = Utils.getTexturedItemStack(name);
-            return self();
-        }
-
     }
 
 }

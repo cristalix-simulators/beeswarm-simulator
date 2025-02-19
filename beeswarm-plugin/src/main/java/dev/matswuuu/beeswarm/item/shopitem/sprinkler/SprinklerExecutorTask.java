@@ -7,12 +7,10 @@ import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.library.annotation.scheduling.BukkitSync;
 import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
-import dev.matswuuu.sprukkit.library.scheduler.SchedulerService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
-import org.springframework.scheduling.annotation.Async;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 

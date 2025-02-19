@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.mod.service.field.sprout;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.mod.data.field.Field;
 import dev.matswuuu.beeswarm.mod.element.hud.field.sprout.Sprout;
+import dev.matswuuu.beeswarm.mod.service.element.notice.NoticeService;
 import dev.matswuuu.beeswarm.mod.service.field.FieldService;
 import dev.matswuuu.beeswarm.mod.service.world.WorldService;
 import dev.matswuuu.beeswarm.util.TimeUtil;
@@ -30,6 +31,7 @@ public class SproutService implements Manager {
 
     WorldService worldService;
     FieldService fieldService;
+    NoticeService noticeService;
 
     @NonFinal
     Sprout current;
@@ -77,6 +79,7 @@ public class SproutService implements Manager {
 
     public void addSprout(Sprout sprout) {
         fieldService.getField(sprout.getField()).setSprout(sprout);
+        noticeService.addNotice(sprout.getNotice());
         val textInfo = sprout.getTextInfo();
         Overlay.add(textInfo);
 
@@ -99,6 +102,7 @@ public class SproutService implements Manager {
         field.setSprout(null);
         if (current == sprout) handleInfo(null);
         Overlay.remove(sprout.getTextInfo());
+        noticeService.removeNotice(sprout.getNotice());
     }
 
 }

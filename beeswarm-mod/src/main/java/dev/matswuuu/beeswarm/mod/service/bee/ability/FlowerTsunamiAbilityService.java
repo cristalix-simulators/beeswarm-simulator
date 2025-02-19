@@ -2,7 +2,6 @@ package dev.matswuuu.beeswarm.mod.service.bee.ability;
 
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.module.Manager;
-import dev.xdark.clientapi.chat.SpecialChat;
 import gg.cristalix.particle.system.ParticleData;
 import gg.cristalix.particle.system.ParticleSystem;
 import gg.cristalix.particle.system.annotations.JsonParticleData;
@@ -36,7 +35,7 @@ public class FlowerTsunamiAbilityService implements Manager {
     }
 
     public void spawnParticle(V3 mid, double radius, Color color) {
-        val particleZone = new PointParticleZone(new V3(1, 1, 1));
+        val particleZone = new PointParticleZone();
 
         for (var d = 0; d <= 90; d++) {
             val particle = particleData.toBuilder()

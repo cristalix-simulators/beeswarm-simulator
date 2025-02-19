@@ -68,7 +68,7 @@ public class SprinklerService implements Manager {
                         .build();
                 val pos = sprinkler.getPos().clone().subtract(1, 0, 1);
 
-                particleSystem.spawnParticles(data, new PointParticleZone(1, 1, 1), pos, particles);
+                particleSystem.spawnParticles(data, new PointParticleZone(), pos, particles);
                 sprinkler.updateTime();
             }
         });

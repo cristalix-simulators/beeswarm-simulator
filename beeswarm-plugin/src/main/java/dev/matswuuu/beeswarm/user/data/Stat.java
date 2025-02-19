@@ -5,6 +5,7 @@ import dev.matswuuu.sprukkit.library.util.I18n;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
+import lombok.SneakyThrows;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 
@@ -38,15 +39,10 @@ public abstract class Stat implements Cloneable {
         this.value += value;
     }
 
+    @SneakyThrows
     @Override
     public Stat clone() {
-        try {
-            Stat clone = (Stat) super.clone();
-            clone.value = this.value;
-            return clone;
-        } catch (CloneNotSupportedException e) {
-            throw new AssertionError();
-        }
+        return (Stat) super.clone();
     }
 
 }

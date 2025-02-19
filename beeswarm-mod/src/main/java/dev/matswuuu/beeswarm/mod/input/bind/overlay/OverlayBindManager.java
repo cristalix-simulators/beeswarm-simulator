@@ -2,7 +2,6 @@ package dev.matswuuu.beeswarm.mod.input.bind.overlay;
 
 import dev.matswuuu.beeswarm.mod.element.hud.bind.OverlayBindElement;
 import dev.matswuuu.beeswarm.mod.element.hud.bind.container.OverlayBindContainer;
-import dev.matswuuu.beeswarm.mod.input.bind.BindManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;

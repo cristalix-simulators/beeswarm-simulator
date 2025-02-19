@@ -388,3 +388,14 @@ hive:
         WHITE_POLLEN: 0.1
       abilities:
         flower-tsunami: 1
+    - name: "love"
+      color: "RED"
+      rarity: "EVENT"
+      gatherAmount: 2
+      productionAmount: 30
+      damage: 2
+      giftedBonus:
+        LOOT_LUCK: 0.25
+      abilities:
+        baby-love: 0.3
+        heart-wave: 0.7

@@ -136,6 +136,11 @@
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource",
+    "location": "certain-egg-love",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/item/base/egg/certain-egg-love.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource",
     "location": "certain-egg-cobalt",
     "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/item/base/egg/certain-egg-cobalt.png"
   },
@@ -576,6 +581,11 @@
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource",
+    "location": "love_icon",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/beeicon/love_icon.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource",
     "location": "hasty_icon",
     "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/beeicon/hasty_icon.png"
   },
@@ -653,6 +663,11 @@
     "class": "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource",
     "location": "pandabear",
     "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/bear/pandabear.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource",
+    "location": "cupid",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/bear/cupid.png"
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource",
@@ -956,6 +971,11 @@
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource",
+    "location": "love_bee",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/bee/love_bee.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource",
     "location": "blueflower_field",
     "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/field/blueflower_field.png"
   },
@@ -1038,81 +1058,6 @@
     "class": "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource",
     "location": "rose_field",
     "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/field/rose_field.png"
-  },
-  {
-    "class": "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource",
-    "location": "red-bean",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/bean/red-bean.png"
-  },
-  {
-    "class": "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource",
-    "location": "yellow-bean",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/bean/yellow-bean.png"
-  },
-  {
-    "class": "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource",
-    "location": "slate-bean",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/bean/slate-bean.png"
-  },
-  {
-    "class": "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource",
-    "location": "white-bean",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/bean/white-bean.png"
-  },
-  {
-    "class": "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource",
-    "location": "blue-bean",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/bean/blue-bean.png"
-  },
-  {
-    "class": "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource",
-    "location": "merigold-bean",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/bean/merigold-bean.png"
-  },
-  {
-    "class": "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource",
-    "location": "navy-bean",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/bean/navy-bean.png"
-  },
-  {
-    "class": "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource",
-    "location": "maroon-bean",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/bean/maroon-bean.png"
-  },
-  {
-    "class": "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource",
-    "location": "spoiled-bean",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/bean/spoiled-bean.png"
-  },
-  {
-    "class": "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource",
-    "location": "green-bean",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/bean/green-bean.png"
-  },
-  {
-    "class": "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource",
-    "location": "teal-bean",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/bean/teal-bean.png"
-  },
-  {
-    "class": "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource",
-    "location": "sharing-bonus-bean",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/bean/sharing-bonus-bean.png"
-  },
-  {
-    "class": "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource",
-    "location": "periwinkle-bean",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/bean/periwinkle-bean.png"
-  },
-  {
-    "class": "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource",
-    "location": "pink-bean",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/bean/pink-bean.png"
-  },
-  {
-    "class": "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource",
-    "location": "black-bean",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/bean/black-bean.png"
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource",
@@ -1201,6 +1146,11 @@
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource",
+    "location": "heart-wave",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/heart-wave.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource",
     "location": "pollen-mark",
     "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/pollen-mark.png"
   },
@@ -1213,6 +1163,81 @@
     "class": "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource",
     "location": "blue-boost",
     "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/blue-boost.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource",
+    "location": "red-bean",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/bean/red-bean.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource",
+    "location": "yellow-bean",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/bean/yellow-bean.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource",
+    "location": "slate-bean",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/bean/slate-bean.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource",
+    "location": "white-bean",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/bean/white-bean.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource",
+    "location": "blue-bean",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/bean/blue-bean.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource",
+    "location": "merigold-bean",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/bean/merigold-bean.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource",
+    "location": "navy-bean",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/bean/navy-bean.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource",
+    "location": "maroon-bean",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/bean/maroon-bean.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource",
+    "location": "spoiled-bean",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/bean/spoiled-bean.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource",
+    "location": "green-bean",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/bean/green-bean.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource",
+    "location": "teal-bean",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/bean/teal-bean.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource",
+    "location": "sharing-bonus-bean",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/bean/sharing-bonus-bean.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource",
+    "location": "periwinkle-bean",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/bean/periwinkle-bean.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource",
+    "location": "pink-bean",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/bean/pink-bean.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource",
+    "location": "black-bean",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/bean/black-bean.png"
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource",

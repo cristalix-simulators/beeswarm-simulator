@@ -6,7 +6,6 @@ import dev.matswuuu.beeswarm.user.data.Equipment;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.sprukkit.library.event.packet.AsyncGamePlayerReceivePacketEvent;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
-import dev.matswuuu.sprukkit.library.scheduler.SchedulerService;
 import dev.matswuuu.sprukkit.library.service.cooldown.CooldownService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -24,7 +23,6 @@ public class GamePlayerReceivePacketPlayInArmAnimationEventListener {
     private static final String ID = "tool-dig";
 
     ToolManager toolManager;
-    SchedulerService schedulerService;
     CooldownService cooldownService;
 
     @GenericEventHandler
@@ -33,8 +31,7 @@ public class GamePlayerReceivePacketPlayInArmAnimationEventListener {
         var tool = (Tool) user.getEquipment().get(Equipment.TOOL);
         var cooldown = tool.getCooldown();
         cooldownService.cacheExecute(user, ID,
-                () -> schedulerService.runTask(() -> toolManager.dig(user)),
-                cooldown, TimeUnit.MILLISECONDS);
+                () -> toolManager.dig(user), cooldown, TimeUnit.MILLISECONDS);
     }
 
 }

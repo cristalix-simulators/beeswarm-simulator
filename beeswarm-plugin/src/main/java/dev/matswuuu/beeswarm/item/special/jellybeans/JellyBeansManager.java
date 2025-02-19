@@ -1,19 +1,23 @@
 package dev.matswuuu.beeswarm.item.special.jellybeans;
 
+import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.event.token.TokenSpawnEvent;
 import dev.matswuuu.beeswarm.event.user.item.usable.UserActivateUsableItemEvent;
 import dev.matswuuu.beeswarm.event.user.stats.effect.UserEffectStartEvent;
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
-import dev.matswuuu.beeswarm.event.user.token.UserTokenSpawnEvent;
 import dev.matswuuu.beeswarm.field.FieldService;
 import dev.matswuuu.beeswarm.utils.RandomUtil;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
+import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import org.bukkit.Bukkit;
 import org.springframework.stereotype.Component;
+
+import java.util.Set;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -42,16 +46,27 @@ public class JellyBeansManager {
 
         for (int i = 0; i < amount; i++) {
             var bean = RandomUtil.getRandomElement(beans);
+            var name = bean.getName();
+            var location = field.getRandomFlowerBlock().getBlock().getLocation();
             var beanEffect = BeanEffect.builder()
-                    .name(bean.getName())
+                    .name(name)
                     .buffs(bean.getBuffs())
                     .ownerUuid(user.getId())
+                    .location(location)
                     .build();
+            beanEffect.getAvailablePlayers().add(user.getId());
 
-            var loc = field.getRandomFlowerBlock().getBlock().getLocation();
-            beanEffect.createEntity(loc);
-            beanEffect.spawnEntity(loc);
-            new UserTokenSpawnEvent<>(user, beanEffect).callEvent();
+            ModTransferManager.get().send(ModTransferChannel.ITEM_JELLYBEANS_TOKEN_SPAWN, user,
+                    name,
+                    beanEffect.getId(),
+                    location.getX(),
+                    location.getY(),
+                    location.getZ(),
+                    beanEffect.getExpireAfter(),
+                    Set.of()
+            );
+
+            new TokenSpawnEvent<>(beanEffect).callEvent();
         }
     }
 

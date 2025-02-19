@@ -10,6 +10,7 @@ import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.experimental.SuperBuilder;
 
+import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
 @SuperBuilder
@@ -25,9 +26,16 @@ public abstract class AbstractAbility extends AbstractToken implements Probable 
 
     @NonFinal
     double probability;
+    @NonFinal
+    boolean tokenSpawned;
 
     public String getLocalizedName() {
         return I18NPattern.BEE_ABILITY_LOCALIZED_NAME_PATTERN.formatted(name);
+    }
+
+    @Override
+    public boolean canCollect(UUID playerId) {
+        return super.canCollect(playerId) && tokenSpawned;
     }
 
     public enum AbilityType {

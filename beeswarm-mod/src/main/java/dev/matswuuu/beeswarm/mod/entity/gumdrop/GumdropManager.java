@@ -54,7 +54,7 @@ public class GumdropManager implements Manager {
             if (entity instanceof Gumdrop) {
                 val v3 = entity.getLocation().getV3().add(0.5, 0, 0.5);
                 val scale = ((Gumdrop) entity).getScale();
-                val zone = new PointParticleZone(new V3(1, 1, 1));
+                val zone = new PointParticleZone();
 
                 particleSystem.spawnParticles(particleData, zone, v3, (int) (scale * particles));
             }

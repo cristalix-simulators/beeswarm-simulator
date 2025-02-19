@@ -7,8 +7,6 @@ import dev.matswuuu.beeswarm.event.challenge.ant.AntChallengeRoundStartEvent;
 import dev.matswuuu.beeswarm.service.mob.MobService;
 import dev.matswuuu.beeswarm.structure.antaccessor.AntChallengeConfiguration;
 import dev.matswuuu.beeswarm.utils.RandomUtil;
-import dev.matswuuu.sprukkit.library.annotation.scheduling.BukkitSync;
-import dev.matswuuu.sprukkit.library.event.listener.BukkitEventListener;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.library.scheduler.SchedulerService;

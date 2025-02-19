@@ -1,8 +1,10 @@
 package dev.matswuuu.beeswarm.mod.screen.inventory;
 
+import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.mod.element.modal.ConfirmationModal;
 import dev.matswuuu.beeswarm.mod.element.screen.BindGuiScreen;
 import dev.matswuuu.beeswarm.mod.data.item.InventoryItem;
+import dev.matswuuu.beeswarm.mod.element.text.CloseText;
 import dev.matswuuu.beeswarm.mod.utils.NumberFormatter;
 import dev.xdark.clientapi.gui.Screen;
 import lombok.AccessLevel;
@@ -59,8 +61,8 @@ public class InventoryScreen extends BindGuiScreen<CarvedRectangle> {
                 .setScale(1.48)
                 .setOriginAndAlign(Relative.CENTER);
 
-        val label = new Text("beeswarm.inventory.name")
-                .setPos(new V3(0, -32))
+        val label = new CloseText(I18N.BEESWARM_INVENTORY_NAME, this::close)
+                .setPos(new V3(0, -28))
                 .setOriginAndAlign(Relative.TOP_LEFT);
 
         mainElement = new CarvedRectangle()

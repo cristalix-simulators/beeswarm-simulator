@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.entity.mob.enemy.ant;
 
-import dev.matswuuu.beeswarm.entity.mob.enemy.EnemyMob;
 import dev.matswuuu.beeswarm.entity.mob.enemy.EntityEnemyMob;
 import org.bukkit.Location;
 

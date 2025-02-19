@@ -16,7 +16,7 @@ import lombok.extern.jackson.Jacksonized;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class Tool extends AbstractShopItem {
 
-    Pattern.PatternEnum pattern;
+    String pattern;
     long cooldown;
     @Builder.Default
     Field.FlowerColor color = Field.FlowerColor.ANY;

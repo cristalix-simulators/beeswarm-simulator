@@ -5,10 +5,8 @@ import com.google.gson.JsonObject;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.service.json.JsonManager;
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
-import dev.matswuuu.beeswarm.event.user.token.UserTokenSpawnEvent;
 import dev.matswuuu.beeswarm.hive.bee.Bee;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.beeswarm.util.TimeUtil;
 import dev.matswuuu.beeswarm.util.V3;
 import dev.matswuuu.beeswarm.utils.probability.ProbabilityMap;
 import dev.matswuuu.sprukkit.library.game.sound.SoundManager;
@@ -74,15 +72,16 @@ public class AbilityService implements JsonManager {
                 null : new ProbabilityMap<AbstractAbility>(abilities).get().getName();
     }
 
-    public void createToken(User user, Bee bee,
+    public AbstractAbility createToken(User user, Bee bee,
                             String abilityName, V3 target) {
         var ability = bee.getAbility(abilityName);
-        ability.setSpawnTime(TimeUtil.millis());
+        ability.setTokenSpawned(false);
 
         var x = target.getX();
         var y = target.getY();
         var z = target.getZ();
         ability.setLocation(new Location(user.getPlayer().getWorld(), x, y, z));
+        ability.getAvailablePlayers().add(user.getId());
         var bees = user.getBees();
 
         ModTransferManager.get().send(ModTransferChannel.HIVE_BEE_TOKEN_SPAWN, user,
@@ -96,7 +95,7 @@ public class AbilityService implements JsonManager {
                 Set.of(user.getId())
         );
 
-        new UserTokenSpawnEvent<>(user, ability).callEvent();
+        return ability;
     }
 
 }

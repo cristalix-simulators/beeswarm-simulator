@@ -2,7 +2,6 @@ package dev.matswuuu.beeswarm.mod.entity;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.mod.data.entity.construction.sprinkler.Sprinkler;
-import dev.matswuuu.beeswarm.mod.data.token.Token;
 import dev.matswuuu.beeswarm.mod.event.entity.*;
 import dev.matswuuu.beeswarm.mod.event.entity.collidable.EntityCollisionChangeEvent;
 import dev.matswuuu.beeswarm.mod.event.world.WorldChangeEvent;

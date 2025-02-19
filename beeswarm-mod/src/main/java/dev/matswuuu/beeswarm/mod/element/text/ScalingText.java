@@ -55,7 +55,7 @@ public class ScalingText extends CarvedRectangle {
         ).playAfter(0.6, (element, progress) -> {
         }).playAfter(0.3, (element, progress) ->
                 animationScale = 1 - progress
-        ).onComplete((element) -> WorldContext.remove(this));
+        ).onComplete(WorldContext::remove);
     }
 
     public void registerEvents() {

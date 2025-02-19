@@ -59,8 +59,6 @@ beeswarm:
       localized-name: "Алмазное яйцо"
       description: "§7Яйцо, из которого вылупляются только легендарные пчелы"
 
-
-
     ticket:
       localized-name: "Билет"
       description: "§7Ценная местная валюта, за которую можно купить различные вещи"
@@ -254,6 +252,8 @@ beeswarm:
       localized-name: "Фарфоровый ковш"
     petal-wand:
       localized-name: "Цветочная палочка"
+    love-stick:
+      localized-name: "Любовная палочка"
 
     jellybean:
       localized-name: "Желейный боб"

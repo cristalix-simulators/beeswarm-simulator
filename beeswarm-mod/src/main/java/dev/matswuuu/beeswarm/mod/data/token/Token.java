@@ -1,10 +1,11 @@
 package dev.matswuuu.beeswarm.mod.data.token;
 
+import dev.matswuuu.beeswarm.mod.screen.settings.SettingsService;
+import dev.matswuuu.sprukkit.mod.module.BeanInjector;
 import dev.xdark.clientapi.entity.EntityPlayer;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
-import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.element.model.WorldBedrockModel;
 import ru.cristalix.enginex.renderer.contexts.WorldContext;
@@ -19,7 +20,8 @@ import java.util.UUID;
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
 public class Token extends WorldBedrockModel {
 
-    private static final String PATH = "beeswarm:model/token/%s.model";
+    private static final String PATH = "bedrock/token/%s.zip";
+    private static final String SETTINGS_KEY = "enable-token-collect-animation";
 
     Collection<UUID> availablePlayers = new HashSet<>();
     UUID uuid;
@@ -32,9 +34,11 @@ public class Token extends WorldBedrockModel {
         super(String.format(PATH, name));
         this.uuid = uuid;
         this.lifetime = lifetime;
-        setScale(0.4);
+        setScale(0.5);
         setOrigin(new V3(0.5, 0, 0.5));
         setRenderSize(new V3(32, 32, 32));
+        setWorldRenderDistance(-1);
+        setEnableFrustumCulling(false);
     }
 
     public void setAvailablePlayers(Collection<UUID> players) {
@@ -57,13 +61,17 @@ public class Token extends WorldBedrockModel {
 
     public void remove() {
         WorldContext.remove(this);
-        Enginex.getClientApi().bedrockModelManager().free(model);
     }
 
     public void onCollect(EntityPlayer player) {
-        setAnimation("collect");
-        Animation.play(this, "collect", 1.5, (e, progress) -> {})
-                .onComplete(e -> remove());
+        val animate = BeanInjector.getInstance().get(SettingsService.class).getBoolean(SETTINGS_KEY);
+        if (animate) {
+            setAnimation("collect");
+            Animation.play(this, "collect", 1.5, (e, progress) -> {})
+                    .onComplete(e -> remove());
+        } else {
+            remove();
+        }
     }
 
 }

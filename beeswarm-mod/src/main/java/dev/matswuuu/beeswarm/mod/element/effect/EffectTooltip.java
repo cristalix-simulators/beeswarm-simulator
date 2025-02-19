@@ -14,7 +14,6 @@ import ru.cristalix.enginex.element.CarvedRectangle;
 import ru.cristalix.enginex.element.Text;
 import ru.cristalix.enginex.element.VerticalLayout;
 import ru.cristalix.enginex.event.tick.PreTickEvent;
-import ru.cristalix.enginex.renderer.CustomTooltip;
 import ru.cristalix.enginex.renderer.contexts.PostOverlay;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Palette;

@@ -8,7 +8,7 @@ sprukkit:
   sound:
     command: true
   resource-pack:
-    url: "https://storage.c7x.dev/matswuuu/beeswarm/resource-pack/resource-pack-0.0.3-5.zip"
+    url: "https://storage.c7x.dev/matswuuu/beeswarm/resource-pack/resource-pack-0.0.3-11.zip"
   permission:
     groups:
       - name: "MODERATOR"
@@ -23,7 +23,7 @@ sprukkit:
         prefixColor: "¨9dc1ff"
         tabPrefixColor: "¨9dc1ff"
         chatMessageColor: "§a"
-        priority: 1000
+        priority: 2050
         staffGroup: false
         defaultGroup: false
         permissions:
@@ -44,7 +44,7 @@ sprukkit:
         prefixColor: "§c"
         tabPrefixColor: "§c"
         chatMessageColor: "§a"
-        priority: 5000
+        priority: 2055
         staffGroup: false
         defaultGroup: false
         permissions:
@@ -67,7 +67,7 @@ sprukkit:
         prefixColor: "§c"
         tabPrefixColor: "§c"
         chatMessageColor: "§a"
-        priority: 10000
+        priority: 2950
         staffGroup: false
         defaultGroup: false
         cape: "https://api.minecraftcapes.net/api/gallery/7cb4483ec1423ff8f3e491ba28a861b0d62ccee00ab833702b46ef81478aedf1/download"

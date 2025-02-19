@@ -7,8 +7,6 @@ import dev.matswuuu.beeswarm.item.ItemName;
 import dev.matswuuu.beeswarm.util.V3;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
-import lombok.experimental.NonFinal;
-import org.springframework.data.annotation.Transient;
 
 import java.util.*;
 

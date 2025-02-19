@@ -3,15 +3,32 @@ package dev.matswuuu.beeswarm.mod.utils;
 import dev.xdark.clientapi.math.AxisAlignedBB;
 import lombok.experimental.UtilityClass;
 import lombok.val;
+import lombok.var;
+import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.element.AbstractButton;
 import ru.cristalix.enginex.element.AbstractElement;
 import ru.cristalix.enginex.element.Button;
+import ru.cristalix.enginex.element.Text;
 import ru.cristalix.enginex.util.math.V3;
 
 import java.util.Collection;
 
 @UtilityClass
 public class ElementUtil {
+
+    public final Text LOADING_ELEMENT = new Text()
+            .setScale(1.24);
+
+    static {
+
+        Animation.play(LOADING_ELEMENT, "loading", 0.5, (e, progress) -> {})
+                .onComplete(e -> {
+                    var text = e.getValue();
+                    text = text.length() == 3 ? "" : text + ".";
+                    e.setValue(text);
+                })
+                .setRepeat(true);
+    }
 
     public AbstractElement<?>[] collectionToArray(Collection<? extends AbstractElement<?>> collection) {
         return collection.toArray(new AbstractElement<?>[0]);

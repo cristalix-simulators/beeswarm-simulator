@@ -7,15 +7,15 @@ import lombok.experimental.FieldDefaults;
 @Accessors(fluent = true, chain = true)
 @Setter
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class Huminazer {
+public class Humanizer {
 
     int amount;
     String key1;
     String key2;
     String key3;
 
-    public static Huminazer of(int amount) {
-        return new Huminazer().amount(amount);
+    public static Humanizer of(int amount) {
+        return new Humanizer().amount(amount);
     }
 
     public String get() {

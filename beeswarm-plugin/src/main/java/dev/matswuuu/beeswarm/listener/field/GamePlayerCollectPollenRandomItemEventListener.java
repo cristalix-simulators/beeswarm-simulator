@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.listener.field;
 
-import com.github.benmanes.caffeine.cache.CaffeineSpec;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.event.user.RewardUserEvent;
 import dev.matswuuu.beeswarm.event.user.pollen.GamePlayerCollectPollenEvent;

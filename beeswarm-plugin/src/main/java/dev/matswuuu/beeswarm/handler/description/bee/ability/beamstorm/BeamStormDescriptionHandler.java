@@ -5,12 +5,12 @@ import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.hive.bee.ability.beamstorm.BeamStorm;
 import dev.matswuuu.beeswarm.handler.description.DescriptionHandler;
 import dev.matswuuu.sprukkit.library.util.I18n;
-import org.springframework.stereotype.Service;
+import org.springframework.stereotype.Component;
 
 import java.util.Collection;
 import java.util.List;
 
-@Service
+@Component
 public class BeamStormDescriptionHandler implements DescriptionHandler {
 
     @Override

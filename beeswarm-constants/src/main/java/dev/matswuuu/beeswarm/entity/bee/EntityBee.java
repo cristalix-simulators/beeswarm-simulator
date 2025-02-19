@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.entity.bee;
 
 import dev.matswuuu.beeswarm.util.V3;
-import lombok.val;
 
 public interface EntityBee {
 

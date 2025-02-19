@@ -39,7 +39,7 @@ public class RespawnText extends CarvedRectangle {
         setCarveSize(0.5);
         setOrigin(0.5, 0.5, 0.5);
         setSize(30, 3, 0);
-        setColor(Palette.BLACK.alpha(0.62));
+        setColor(Palette.GREY_DARK);
         setPos(0, 110, 0);
         setWorldRenderDistance(16);
         setScale(1.8);

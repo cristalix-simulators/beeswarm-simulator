@@ -3,7 +3,6 @@ package dev.matswuuu.beeswarm.mod.data.entity.enemy;
 import dev.matswuuu.beeswarm.mod.element.entity.enemy.HealthBar;
 import dev.matswuuu.beeswarm.mod.entity.AbstractArmorStandEntity;
 import dev.matswuuu.beeswarm.mod.entity.ServerSideEntity;
-import dev.matswuuu.sprukkit.mod.util.Location;
 import dev.xdark.clientapi.entity.*;
 import dev.xdark.clientapi.resource.ResourceLocation;
 import lombok.*;

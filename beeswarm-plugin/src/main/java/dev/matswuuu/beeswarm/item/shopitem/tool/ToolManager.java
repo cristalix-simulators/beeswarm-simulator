@@ -1,9 +1,9 @@
 package dev.matswuuu.beeswarm.item.shopitem.tool;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.event.tool.ToolDigEvent;
 import dev.matswuuu.beeswarm.event.user.item.shopitem.UserEquipShopItemEvent;
 import dev.matswuuu.beeswarm.field.FieldService;
-import dev.matswuuu.beeswarm.field.flower.FlowerBlock;
 import dev.matswuuu.beeswarm.user.PollenManager;
 import dev.matswuuu.beeswarm.user.data.Equipment;
 import dev.matswuuu.beeswarm.user.data.StatName;
@@ -26,21 +26,21 @@ public class ToolManager {
 
     public void dig(User user) {
         var tool = (Tool) user.getEquipment().get(Equipment.TOOL);
-        var userStatMap = user.getStatMap();
-        var pollen = userStatMap.getValue(StatName.POLLEN_COLLECT);
-        var patches = userStatMap.getValue(StatName.PATCHES_COLLECT);
         var color = tool.getColor();
 
-        var blocks = tool.getPattern().getPattern().getBlocks(patches, user.getPlayer());
+        var event = new ToolDigEvent(user);
+        event.callEvent();
+        if (event.isCancelled()) return;
 
-        for (var l : blocks) {
-            var fb = fieldService.getFlowerBlock(l);
-            if (fb == null || !FlowerBlock.FLOWERS.contains(fb.getBlock().getType())) continue;
+        var pollen = event.getPollen();
+        var blocks = event.getBlocks();
 
-            var multiplier = color == fb.getColor() ? 2 : 1;
+        for (var block : blocks) {
+            var flowerBlock = fieldService.getFlowerBlock(block);
+            if (flowerBlock == null || !fieldService.isFlower(block)) continue;
 
-            fb.decrease(1);
-            pollenManager.collectPollen(user, fb, multiplier * pollen *
+            var multiplier = color == flowerBlock.getColor() ? 2 : 1;
+            pollenManager.collectPollen(user, flowerBlock, multiplier * pollen *
                     user.getStatMap().getValue(StatName.TOOL_POLLEN));
         }
     }
@@ -57,4 +57,3 @@ public class ToolManager {
     }
 
 }
-

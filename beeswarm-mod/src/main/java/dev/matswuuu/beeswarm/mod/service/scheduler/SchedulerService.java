@@ -1,13 +1,10 @@
 package dev.matswuuu.beeswarm.mod.service.scheduler;
 
-import dev.matswuuu.beeswarm.mod.entity.EntityManager;
-import dev.matswuuu.beeswarm.util.TimeUtil;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import dev.matswuuu.sprukkit.mod.service.logger.LoggingService;
 import lombok.AccessLevel;
 import lombok.Data;
-import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.val;

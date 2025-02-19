@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.user.data;
 
 import lombok.AccessLevel;
-import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 
 import java.util.ArrayList;
@@ -22,8 +21,8 @@ public class ProgressiveStat extends PercentageStat {
         else numbers.add(value);
 
         var total = 0F;
-        for (int i = 0; i < numbers.size(); i++) {
-            total += numbers.get(i) / (i + 0.05F);
+        for (var i = 0; i < numbers.size(); i++) {
+            total += numbers.get(i) / (i + 1.05F);
         }
 
         this.value = total;

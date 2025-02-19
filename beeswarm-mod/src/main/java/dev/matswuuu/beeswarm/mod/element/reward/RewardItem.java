@@ -20,7 +20,7 @@ import java.text.DecimalFormat;
 @Setter
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class RewardItem extends Container {
+public class RewardItem extends Container implements Comparable<RewardItem> {
 
     Image image;
     Text text;
@@ -62,6 +62,11 @@ public class RewardItem extends Container {
     public RewardItem setTexture(String texture) {
         image.setTexture(texture);
         return this;
+    }
+
+    @Override
+    public int compareTo(RewardItem o) {
+        return Double.compare(probability, o.probability);
     }
 
 }

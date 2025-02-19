@@ -85,6 +85,15 @@ item:
             PATCHES_COLLECT: 49
             POLLEN_COLLECT: 3
 
+        # event items
+        - name: "love-stick"
+          cooldown: 0.65
+          pattern: HEART
+          color: WHITE
+          buffs:
+            PATCHES_COLLECT: 49
+            POLLEN_COLLECT: 3
+
   # not done yet
 #        - name: petal-wand
 #          price: 1500000000

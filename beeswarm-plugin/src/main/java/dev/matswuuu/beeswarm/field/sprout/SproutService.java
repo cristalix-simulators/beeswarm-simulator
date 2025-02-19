@@ -140,7 +140,8 @@ public class SproutService {
                 sprout.getWorldText().getUuid(),
                 I18NPattern.SPROUT_LOCALIZED_NAME_PATTERN.formatted(sprout.getName()),
                 (int) sprout.getHealth(),
-                sprout.getRemoveTime()
+                sprout.getRemoveTime(),
+                sprout.getConstruction().getVectors()
         );
     }
 

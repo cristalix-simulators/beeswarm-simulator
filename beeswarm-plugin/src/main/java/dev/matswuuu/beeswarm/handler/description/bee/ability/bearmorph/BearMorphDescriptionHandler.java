@@ -13,12 +13,12 @@ import dev.matswuuu.sprukkit.library.util.I18n;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import org.springframework.stereotype.Service;
+import org.springframework.stereotype.Component;
 
 import java.util.Collection;
 import java.util.List;
 
-@Service
+@Component
 @FieldDefaults(level = AccessLevel.PRIVATE,  makeFinal = true)
 @RequiredArgsConstructor
 public class BearMorphDescriptionHandler implements DescriptionHandler {

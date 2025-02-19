@@ -65,7 +65,7 @@ public class AbstractDonateElement {
         if (discount <= 0) {
             buyButton.setText(price + " \uE03B");
         } else {
-            val text = String.format("§7§m%s§r %s\uE03B", price, price * discount / 100);
+            val text = String.format("§7§m%s§r %s\uE03B", price, price - price * discount / 100);
             buyButton.setText(text);
             ElementUtil.updateButtonSize(buyButton);
         }

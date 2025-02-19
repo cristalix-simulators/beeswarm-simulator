@@ -2,7 +2,6 @@ package dev.matswuuu.beeswarm.listener.challenge.ant;
 
 import dev.matswuuu.beeswarm.event.user.mob.enemy.UserDefeatEnemyMobEvent;
 import dev.matswuuu.beeswarm.service.challenge.ant.AntChallengeService;
-import dev.matswuuu.sprukkit.library.event.listener.BukkitEventListener;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;

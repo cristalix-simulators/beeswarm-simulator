@@ -12,7 +12,6 @@ import dev.xdark.clientapi.event.lifecycle.GameTickPre;
 import dev.xdark.clientapi.settings.KeyBinding;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
-import lombok.experimental.NonFinal;
 import org.lwjgl.input.Keyboard;
 import ru.cristalix.enginex.Enginex;
 

@@ -24,7 +24,7 @@ public class SmallSpike extends AbstractSpike {
         this.field = builder.field;
 
         createEntity(location);
-        entity.setSlot(EnumItemSlot.HEAD, CraftItemStack.asNMSCopy(itemTexture));
+//        entity.setSlot(EnumItemSlot.HEAD, CraftItemStack.asNMSCopy(itemTexture));
         entity.getDataWatcher().register(
                 EntityDataParameters.SCALE_DATA, new EntityScaleData(0.35, 0.35, 0.35));
         spawnEntity(location);

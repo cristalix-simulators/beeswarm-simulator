@@ -112,6 +112,14 @@ public class FieldService {
         return getField(gamePlayer.getPlayer());
     }
 
+    public boolean isFlower(Block block) {
+        return FlowerBlock.FLOWERS.contains(block.getType());
+    }
+
+    public boolean isFlower(Location location) {
+        return isFlower(location.getBlock());
+    }
+
     public Field getRandomField(Field.FieldColor fieldColor, long beesRequired, Field... except) {
         var exceptList = List.of(except);
 

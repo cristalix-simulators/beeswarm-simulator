@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.mod.element.text;
 
-import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.mod.utils.RandomUtils;
 import dev.xdark.clientapi.entity.Entity;
 import lombok.AccessLevel;
@@ -11,9 +10,6 @@ import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.event.tick.PreTransformEvent;
 import ru.cristalix.enginex.renderer.contexts.WorldContext;
 import ru.cristalix.enginex.util.math.V3;
-import ru.cristalix.i18n.I18n;
-
-import java.util.function.Function;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class MobDamageText extends ScalingText {
@@ -56,7 +52,7 @@ public class MobDamageText extends ScalingText {
         animationScale = 1;
         Animation.play(this, "scale", RandomUtils.nextDouble(0.4, 1.2), (element, progress) ->
                 animationScale = 1 - progress + 0.5
-        ).onComplete((element) -> WorldContext.remove(this));
+        ).onComplete(WorldContext::remove);
     }
 
 }

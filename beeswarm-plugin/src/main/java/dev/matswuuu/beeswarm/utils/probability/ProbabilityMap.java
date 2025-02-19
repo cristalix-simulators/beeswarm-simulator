@@ -39,7 +39,7 @@ public class ProbabilityMap<T> {
     }
 
     public T get() {
-        var index = RandomUtils.nextDouble(0, sum) + 1;
+        var index = RandomUtils.nextDouble(0, sum);
         var view = objects.headMap(index);
 
         if (view.isEmpty()) return objects.higherEntry(0D).getValue();

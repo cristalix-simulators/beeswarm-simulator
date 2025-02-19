@@ -44,7 +44,7 @@ public abstract class BeeAttackHandler implements BeeHandler {
             val targetIndex = targetMobs.firstEntry().getValue();
             val beePosition = getBeePosition(playerId, beeIndex, targetIndex);
 
-            if (bee.getPosition().squaredDistance(beePosition) <= 1) {
+            if (bee.getPosition().squaredDistance(beePosition) <= 1.5) {
                 attack(playerId, beeIndex);
             }
 

@@ -1,12 +1,6 @@
-import dev.matswuuu.sprukkit.management.extension.ManagementExtension
-
 plugins {
     alias(libs.plugins.spring.boot)
     alias(libs.plugins.spring.dependency.management)
-}
-
-sprukkitManagement {
-    type = ManagementExtension.Type.SERVICE
 }
 
 project.ext {
@@ -19,7 +13,6 @@ project.ext {
 dependencies {
     implementation(project(":beeswarm-core-packet"))
     implementation(libs.sprukkit.service)
-
 
     implementation("org.springframework.boot:spring-boot-starter")
     implementation("org.springframework.boot:spring-boot-starter-validation")
@@ -40,8 +33,6 @@ dependencies {
     implementation("com.fasterxml.jackson.module:jackson-module-paranamer:2.18.1")
     implementation("com.fasterxml.jackson.datatype:jackson-datatype-jdk8:2.18.1")
     implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.18.1")
-
-    annotationProcessor(libs.lombok)
 }
 
 tasks {

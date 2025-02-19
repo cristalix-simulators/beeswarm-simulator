@@ -5,13 +5,13 @@ import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.hive.bee.ability.flowertsunami.FlowerTsunamiAbility;
 import dev.matswuuu.beeswarm.handler.description.DescriptionHandler;
 import dev.matswuuu.sprukkit.library.util.I18n;
-import org.springframework.stereotype.Service;
+import org.springframework.stereotype.Component;
 
 import java.text.DecimalFormat;
 import java.util.Collection;
 import java.util.List;
 
-@Service
+@Component
 public class FlowerTsunamiAbilityDescriptionHandler implements DescriptionHandler {
 
     private static final DecimalFormat DECIMAL_FORMAT = new DecimalFormat("0.#");

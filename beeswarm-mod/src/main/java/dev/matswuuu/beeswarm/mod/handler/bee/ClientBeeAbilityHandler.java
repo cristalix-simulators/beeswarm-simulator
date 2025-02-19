@@ -1,17 +1,13 @@
 package dev.matswuuu.beeswarm.mod.handler.bee;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.controller.bee.handler.BeeAbilityHandler;
 import dev.matswuuu.beeswarm.controller.bee.BeeEntityController;
-import dev.matswuuu.beeswarm.mod.event.entity.EntitySpawnEvent;
 import dev.matswuuu.beeswarm.mod.service.bee.BeeService;
 import dev.matswuuu.beeswarm.mod.service.token.TokenService;
 import dev.matswuuu.beeswarm.util.V3;
-import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import ru.cristalix.enginex.Enginex;
 
 import java.util.UUID;
 
@@ -43,8 +39,10 @@ public class ClientBeeAbilityHandler extends BeeAbilityHandler {
     protected void spawnToken(UUID playerId, int beeIndex) {
         val bee = beeService.getBee(beeIndex);
         val token = bee.getToken();
-        bee.setToken(null);
-        tokenService.spawnToken(token);
+        if (token != null) {
+            tokenService.spawnToken(token);
+            bee.setToken(null);
+        }
     }
 
 }

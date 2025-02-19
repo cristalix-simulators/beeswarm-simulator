@@ -13,7 +13,7 @@ beeswarm:
     group:
       booster: "Бустеры"
       item: "Предметы"
-      honey: "Мeд"
+      honey: "Мёд"
       subscription: "Подписки"
       bee: "Пчелы"
     booster:

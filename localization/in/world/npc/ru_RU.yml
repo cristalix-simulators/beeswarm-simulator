@@ -18,3 +18,5 @@ beeswarm:
       name: "Продавец"
     guide:
       name: "Пчеловод"
+    cupid:
+      name: "Купидон"

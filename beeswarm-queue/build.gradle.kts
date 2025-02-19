@@ -1,12 +1,6 @@
-import dev.matswuuu.sprukkit.management.extension.ManagementExtension
-
 plugins {
     alias(libs.plugins.spring.boot)
     alias(libs.plugins.spring.dependency.management)
-}
-
-sprukkitManagement {
-    type = ManagementExtension.Type.PLUGIN
 }
 
 project.ext {
@@ -22,8 +16,6 @@ dependencies {
     implementation(libs.sprukkit)
     implementation(libs.sprukkit.queue.server)
     implementation(libs.wada)
-    annotationProcessor(libs.lombok)
-
 }
 
 tasks {

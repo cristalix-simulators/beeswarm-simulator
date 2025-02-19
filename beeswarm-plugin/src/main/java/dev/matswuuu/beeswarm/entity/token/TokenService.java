@@ -2,16 +2,16 @@ package dev.matswuuu.beeswarm.entity.token;
 
 import dev.matswuuu.beeswarm.event.token.TokenSpawnEvent;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
-import dev.matswuuu.beeswarm.event.user.token.UserTokenSpawnEvent;
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.field.FieldService;
+import dev.matswuuu.beeswarm.hive.bee.ability.AbstractAbility;
 import dev.matswuuu.beeswarm.hive.bee.ability.tokenlink.TokenLink;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
-import dev.matswuuu.sprukkit.library.annotation.scheduling.BukkitSync;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
+import dev.matswuuu.sprukkit.library.scheduler.SchedulerService;
 import dev.matswuuu.sprukkit.library.util.PlayerUtil;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -31,6 +31,7 @@ import java.util.*;
 public class TokenService {
 
     Collection<AbstractToken> active = new HashSet<>();
+    SchedulerService schedulerService;
     GamePlayerService gamePlayerService;
     FieldService fieldService;
 
@@ -56,10 +57,9 @@ public class TokenService {
         return gamePlayer;
     }
 
-    @BukkitSync
     @Scheduled(fixedRate = 50)
     public void tick() {
-        for (var token : Set.copyOf(active)) {
+        for (var token : new HashSet<>(active)) {
             if (token.isExpired()) {
                 active.remove(token);
                 continue;
@@ -68,7 +68,7 @@ public class TokenService {
             var gamePlayer = getNearestPlayer(token);
             if (gamePlayer != null) {
                 var flowerBlock = fieldService.getFlowerBlock(token.getLocation());
-                new UserCollectTokenEvent<>(gamePlayer, token, flowerBlock).callEvent();
+                schedulerService.runTask(() -> new UserCollectTokenEvent<>(gamePlayer, token, flowerBlock).callEvent());
             }
         }
     }
@@ -78,14 +78,6 @@ public class TokenService {
         active.add(event.getToken());
     }
 
-    @GenericEventHandler
-    public void onUserTokenSpawn(UserTokenSpawnEvent<?> event) {
-        var token = event.getToken();
-        var playerId = event.getGamePlayer().getId();
-        token.getAvailablePlayers().add(playerId);
-        active.add(token);
-    }
-
     public void removeToken(AbstractToken token) {
         active.remove(token);
         if (token instanceof Public publicToken) publicToken.remove();
@@ -93,11 +85,14 @@ public class TokenService {
 
     public void collectAll(Player player) {
         var playerId = player.getUniqueId();
+        var gamePlayer = GamePlayerUtil.getGamePlayer(player);
         for (var token : Set.copyOf(active)) {
-            if (token instanceof TokenLink || !token.canCollect(playerId)) continue;
+            if (token instanceof TokenLink) continue;
+            if (!(token instanceof AbstractAbility)) continue;
+            if (!token.canCollect(playerId)) continue;
 
             var flowerBlock = fieldService.getFlowerBlock(token.getLocation());
-            new UserCollectTokenEvent<>(GamePlayerUtil.getGamePlayer(player), token, flowerBlock).callEvent();
+            new UserCollectTokenEvent<>(gamePlayer, token, flowerBlock).callEvent();
         }
     }
 
@@ -114,7 +109,6 @@ public class TokenService {
         log.debug("{} collected token {}", user.getId(), token.getName());
 
         active.remove(token);
-        if (token instanceof Public publicToken) publicToken.remove();
     }
 
 }

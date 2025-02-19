@@ -64,7 +64,6 @@ public class GamePlayerCollectBeamStormTokenListener {
                     location.getBlockY(),
                     location.getBlockZ()
             );
-
             flowerBlock.decrease(Integer.MAX_VALUE);
         }
 

@@ -1,12 +1,6 @@
-import dev.matswuuu.sprukkit.management.extension.ManagementExtension
-
 plugins {
     alias(libs.plugins.spring.boot)
     alias(libs.plugins.spring.dependency.management)
-}
-
-sprukkitManagement {
-    type = ManagementExtension.Type.PLUGIN
 }
 
 java {

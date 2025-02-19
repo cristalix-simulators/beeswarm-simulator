@@ -3,7 +3,6 @@ package dev.matswuuu.beeswarm.mod.listener.notification.cursor;
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.mod.service.hud.notification.cursor.CursorNotificationService;
-import dev.matswuuu.beeswarm.mod.utils.NumberFormatter;
 
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.MessageListener;
@@ -15,7 +14,6 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 
 import java.util.ArrayList;
-import java.util.Collection;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

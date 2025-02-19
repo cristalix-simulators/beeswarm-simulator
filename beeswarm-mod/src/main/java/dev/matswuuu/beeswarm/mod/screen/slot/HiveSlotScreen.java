@@ -180,20 +180,15 @@ public class HiveSlotScreen extends AnimatedGuiScreen<Container> {
         });
 
         carved.registerEvent(HoverEvent.class, event -> {
-            Animation.stop(image, "scale");
-            if (event.isHover()) {
-                carved.smoothChangeColor(Palette.GREY_MIDDLE.alpha(0.62), 0.15);
-                Animation.play(image, "scale", 0.15, (e, progress) -> {
-                    val scale = 1 + 0.04 * progress;
-                    image.setScale(new V3(scale, scale));
-                });
-            } else {
-                carved.smoothChangeColor(Palette.GREY_DARK.alpha(0.62), 0.15);
-                Animation.play(image, "scale", 0.15, (e, progress) -> {
-                    val scale = 1 + 0.04 * (1 - progress);
-                    image.setScale(new V3(scale, scale));
-                });
-            }
+            val hover = event.isHover();
+            val color = hover ? Palette.GREY_MIDDLE_62 : Palette.GREY_DARK_62;
+            carved.smoothChangeColor(color, 0.15);
+
+            Animation.play(image, "scale", 0.15, (e, progress) -> {
+                if (!hover) progress = 1 - progress;
+                val scale = 1 + 0.04 * progress;
+                image.setScale(scale);
+            });
         });
 
         carved.registerEvent(MouseLeftClickEvent.class, event -> {

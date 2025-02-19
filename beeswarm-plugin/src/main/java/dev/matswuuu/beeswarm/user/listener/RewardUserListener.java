@@ -7,7 +7,7 @@ import dev.matswuuu.beeswarm.item.AbstractItem;
 import dev.matswuuu.beeswarm.leaderboard.data.LeaderboardKey;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 import dev.matswuuu.beeswarm.user.UserRepository;
-import dev.matswuuu.beeswarm.utils.Huminazer;
+import dev.matswuuu.beeswarm.utils.Humanizer;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.util.I18n;
@@ -47,7 +47,7 @@ public class RewardUserListener {
     }
 
     private TranslatableComponent getBattlePointsComponent(int battlePoints) {
-        var localizationKey = Huminazer.of(battlePoints)
+        var localizationKey = Humanizer.of(battlePoints)
                 .key1(I18N.BEESWARM_UTIL_REWARD_BATTLE_POINT_X1)
                 .key2(I18N.BEESWARM_UTIL_REWARD_BATTLE_POINT_X2)
                 .key3(I18N.BEESWARM_UTIL_REWARD_BATTLE_POINT_X5)

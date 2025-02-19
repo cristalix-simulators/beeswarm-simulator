@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.mod.data.entity.bee;
 
 import dev.matswuuu.beeswarm.entity.bee.EntityBee;
-import dev.matswuuu.beeswarm.mod.data.entity.bee.ability.Ability;
 import dev.matswuuu.beeswarm.mod.data.token.Token;
 import dev.matswuuu.beeswarm.mod.entity.AbstractArmorStandEntity;
 import dev.matswuuu.beeswarm.mod.entity.AbstractEntity;

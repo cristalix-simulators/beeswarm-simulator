@@ -4,7 +4,6 @@ import dev.matswuuu.beeswarm.mod.event.settings.option.SettingsOptionValueChange
 import dev.matswuuu.sprukkit.mod.addons.service.particle.SeasonParticleService;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventListener;
-import dev.matswuuu.sprukkit.mod.module.BeanInjector;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;

@@ -18,6 +18,7 @@ public class ModTransferChannel {
     public final String ITEM_UPDATE = "bss:update_item";
     public final String ITEM_REMOVE = "bss:remove_item";
     public final String ITEM_GUMDROP_SPAWN = "bss:gumdrop-spawn";
+    public final String ITEM_JELLYBEANS_TOKEN_SPAWN = "bss:jellybeans-token";
     public final String ACTIVATE_USABLE_ITEM = "bss:usable_activate";
     public final String SWITCH_REPEATABLE_ITEM_STATE = "bss:repeatable_item";
     public final String PLACE_SPRINKLER = "bss:add_sprinkler";

@@ -30,8 +30,8 @@ public class SproutRewardItemReader implements ByteBufReader<Sprout.SproutReward
                 .cornerColor(Palette.YELLOW)
                 .title(String.format(I18NPattern.ITEM_LOCALIZED_NAME_PATTERN, itemName))
                 .linesArray(
-                        I18n.of(I18N.BEESWARM_FIELD_SPROUT_REWARD_PREVIEW_SCREEN_AMOUNT_TOOLTIP_MIN, min),
-                        I18n.of(I18N.BEESWARM_FIELD_SPROUT_REWARD_PREVIEW_SCREEN_AMOUNT_TOOLTIP_MAX, max)
+                        I18n.of(I18N.BEESWARM_ELEMENT_SCREEN_REWARD_PREVIEW_AMOUNT_TOOLTIP_MIN, min),
+                        I18n.of(I18N.BEESWARM_ELEMENT_SCREEN_REWARD_PREVIEW_AMOUNT_TOOLTIP_MAX, max)
                 )
                 .build();
 

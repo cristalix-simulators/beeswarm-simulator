@@ -22,10 +22,6 @@ public class FieldConfiguration {
 
     @Bean
     public Map<String, Field> fields(Collection<FieldConfigurator> configurators) {
-        for (var field : fields) {
-
-        }
-
         return fields.stream().collect(Collectors.toMap(Field::getName, f -> f));
     }
 

@@ -1,9 +1,8 @@
 package dev.matswuuu.beeswarm.mod.listener.bee.ability.activate.tokenlink;
 
-import dev.matswuuu.beeswarm.mod.entity.EntityManager;
+import dev.matswuuu.beeswarm.mod.data.token.Ability;
 import dev.matswuuu.beeswarm.mod.event.bee.ability.BeeAbilityActivateEvent;
-import dev.matswuuu.beeswarm.mod.event.entity.EntityDieEvent;
-import dev.matswuuu.beeswarm.mod.data.entity.bee.ability.Ability;
+import dev.matswuuu.beeswarm.mod.service.token.TokenService;
 import dev.matswuuu.beeswarm.mod.utils.line.Line;
 import dev.matswuuu.beeswarm.mod.utils.line.LineDrawer;
 
@@ -22,7 +21,7 @@ import java.util.concurrent.TimeUnit;
 @RequiredArgsConstructor
 public class BeeAbilityActivateTokenLinkListener implements EventListener<BeeAbilityActivateEvent> {
 
-    EntityManager entityManager;
+    TokenService tokenService;
 
     @Override
     public Class<BeeAbilityActivateEvent> getEventClass() {
@@ -34,13 +33,14 @@ public class BeeAbilityActivateTokenLinkListener implements EventListener<BeeAbi
         if (!event.getAbility().equals("token-link")) return;
 
         val startPoint = event.getData().readV3();
-//
-//        for (val entity : entityManager.getEntities(Ability.class)) {
-//            val line = new Line(startPoint, entity.getLocation().add(0, 1, 0).getV3(), 3,
-//                    Palette.WHITE, 500, TimeUnit.MILLISECONDS);
-//            LineDrawer.add(line);
-//            new EntityDieEvent<>(entity).call();
-//        }
+
+        for (val token : tokenService.getTokens(Ability.class)) {
+            token.onCollect(null);
+            tokenService.removeToken(token.getUuid());
+            val line = new Line(startPoint, token.getPos().add(0, 1, 0), 3,
+                    Palette.WHITE, 1, TimeUnit.SECONDS);
+            LineDrawer.add(line);
+        }
     }
 
 }

@@ -51,7 +51,6 @@ public class GamePlayerCollectBombTokenListener {
             if (flowerBlock == null) continue;
 
             // todo: make dependency on flower block value
-            flowerBlock.decrease(1);
             if (bombColor == Field.FlowerColor.ANY || bombColor == flowerBlock.getColor()) {
                 pollenManager.collectPollen(user, flowerBlock, collected);
             }

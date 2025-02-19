@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.entity.mob.enemy.area.event.rogueviciousbee;
 
 import dev.matswuuu.beeswarm.I18N;
+import dev.matswuuu.beeswarm.configuration.mob.event.RogueViciousBeeProperties;
 import dev.matswuuu.beeswarm.entity.mob.enemy.area.event.rogueviciousbee.spike.SmallSpike;
 import dev.matswuuu.beeswarm.entity.mob.enemy.area.event.rogueviciousbee.spike.Spike;
 import dev.matswuuu.beeswarm.event.DayTimeChangeEvent;
@@ -40,8 +41,7 @@ public class RogueViciousBeeManager {
     FieldService fieldService;
     TokenService tokenService;
     EventMobManager eventMobManager;
-    @Qualifier("rogueViciousBeeConfiguration")
-    RogueViciousBeeConfiguration configuration;
+//    RogueViciousBeeProperties configuration;
 
     @NonFinal
     SmallSpike spike;
@@ -134,32 +134,32 @@ public class RogueViciousBeeManager {
 
     @GenericEventHandler
     public void onEventMobDefeated(EventMobDefeatedEvent<RogueViciousBee> event) {
-        var mob = event.getMob();
-        I18n.broadcastTranslatableMessage("beeswarm.rogueviciousbee.defeated");
-        reset();
-
-        var maxHealth = mob.getMaxHealth();
-        var found = mob.getFound();
-        var rewardMin = configuration.getRewardMin();
-        var rewardMax = configuration.getRewardMax();
-        var giftedBonus = configuration.getGiftedBonus();
-
-        for (var e : mob.getAttackers().entrySet()) {
-            var player = Bukkit.getPlayer(e.getKey());
-            if (player == null || !player.isOnline()) continue;
-
-            var damage = e.getValue();
-            var rewardPercent = (double) damage / maxHealth;
-            if (player.getUniqueId().equals(found)) rewardPercent += 0.1;
-
-            var amount = rewardMin >= rewardMax ?
-                    rewardMax : RandomUtils.nextLong(rewardMin, rewardMax);
-            amount = (int) (amount * rewardPercent) + 1;
-
-            new RewardUserEvent(GamePlayerUtil.getGamePlayer(player), I18N.BEESWARM_ROGUEVICIOUSBEE_REWARD)
-                    .setItems(Map.of(ItemName.STINGER, amount + (mob.isGifted() ? giftedBonus : 0L)))
-                    .callEvent();
-        }
+//        var mob = event.getMob();
+//        I18n.broadcastTranslatableMessage("beeswarm.rogueviciousbee.defeated");
+//        reset();
+//
+//        var maxHealth = mob.getMaxHealth();
+//        var found = mob.getFound();
+//        var rewardMin = configuration.getRewardMin();
+//        var rewardMax = configuration.getRewardMax();
+//        var giftedBonus = configuration.getGiftedBonus();
+//
+//        for (var e : mob.getAttackers().entrySet()) {
+//            var player = Bukkit.getPlayer(e.getKey());
+//            if (player == null || !player.isOnline()) continue;
+//
+//            var damage = e.getValue();
+//            var rewardPercent = (double) damage / maxHealth;
+//            if (player.getUniqueId().equals(found)) rewardPercent += 0.1;
+//
+//            var amount = rewardMin >= rewardMax ?
+//                    rewardMax : RandomUtils.nextLong(rewardMin, rewardMax);
+//            amount = (int) (amount * rewardPercent) + 1;
+//
+//            new RewardUserEvent(GamePlayerUtil.getGamePlayer(player), I18N.BEESWARM_ROGUEVICIOUSBEE_REWARD)
+//                    .setItems(Map.of(ItemName.STINGER, amount + (mob.isGifted() ? giftedBonus : 0L)))
+//                    .callEvent();
+//        }
     }
 
 }

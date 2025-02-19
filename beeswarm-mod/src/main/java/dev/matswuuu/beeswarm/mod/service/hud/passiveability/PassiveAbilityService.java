@@ -12,8 +12,6 @@ import dev.matswuuu.sprukkit.mod.module.Manager;
 import dev.xdark.clientapi.event.render.RenderTickPre;
 import dev.xdark.clientapi.settings.KeyBinding;
 import lombok.AccessLevel;
-import lombok.Getter;
-import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.val;

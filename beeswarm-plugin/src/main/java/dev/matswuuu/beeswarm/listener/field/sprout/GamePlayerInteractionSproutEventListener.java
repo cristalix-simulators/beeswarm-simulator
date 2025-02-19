@@ -12,6 +12,8 @@ import org.bukkit.event.player.PlayerInteractEvent;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Component;
 
+import java.util.concurrent.TimeUnit;
+
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
@@ -30,8 +32,9 @@ public class GamePlayerInteractionSproutEventListener {
                 .filter(v -> v.getConstruction().getBlocks().contains(clickedBlock))
                 .findFirst()
                 .ifPresent(sprout ->
-                        ModTransferManager.get().send(
-                                ModTransferChannel.SPROUT_REWARDS_PREVIEW_OPEN, event.getPlayer(), sprout.getReward()
+                        ModTransferManager.get().sendLimited(
+                                ModTransferChannel.SPROUT_REWARDS_PREVIEW_OPEN, event.getPlayer(), 3, TimeUnit.SECONDS,
+                                sprout.getReward()
                         )
                 );
     }

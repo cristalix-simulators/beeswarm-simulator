@@ -2,26 +2,22 @@ package dev.matswuuu.beeswarm.mod.service.token;
 
 import dev.matswuuu.beeswarm.mod.data.token.Token;
 import dev.matswuuu.beeswarm.mod.event.world.WorldChangeEvent;
-import dev.matswuuu.beeswarm.mod.service.world.WorldService;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
-import dev.matswuuu.sprukkit.mod.util.EntityUtil;
-import dev.xdark.clientapi.entity.Entity;
 import dev.xdark.clientapi.entity.EntityPlayer;
 import dev.xdark.clientapi.event.entity.EntityDespawn;
 import dev.xdark.clientapi.event.entity.EntitySpawn;
 import dev.xdark.clientapi.event.lifecycle.GameTickPost;
-import dev.xdark.clientapi.event.lifecycle.GameTickPre;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.renderer.contexts.WorldContext;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -75,13 +71,21 @@ public class TokenService implements Manager {
     }
 
     public void spawnToken(Token token) {
-        tokens.put(token.getUuid(), token);
+        val previous = tokens.put(token.getUuid(), token);
+        if (previous != null) previous.remove();
         token.setSpawnTime(System.currentTimeMillis());
         WorldContext.add(token);
     }
 
     public void removeToken(UUID uuid) {
         tokens.remove(uuid);
+    }
+
+    @SuppressWarnings("unchecked")
+    public <T extends Token> Collection<T> getTokens(Class<T> type) {
+        return (Collection<T>) tokens.values().stream()
+                .filter(t -> type.isAssignableFrom(t.getClass()))
+                .collect(Collectors.toList());
     }
 
 }

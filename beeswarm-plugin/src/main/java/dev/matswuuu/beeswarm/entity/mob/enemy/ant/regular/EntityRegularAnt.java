@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.entity.mob.enemy.ant.regular;
 
-import dev.matswuuu.beeswarm.entity.mob.enemy.EnemyMob;
 import dev.matswuuu.beeswarm.entity.mob.enemy.PathfinderGoalRandomMovement;
 import dev.matswuuu.beeswarm.entity.mob.enemy.ant.Ant;
 import dev.matswuuu.beeswarm.entity.mob.enemy.ant.EntityAnt;

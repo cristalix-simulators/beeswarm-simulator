@@ -1,17 +1,24 @@
 package dev.matswuuu.beeswarm.mod.listener.field.sprout;
 
-import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.mod.element.hud.field.sprout.Sprout;
 import dev.matswuuu.beeswarm.mod.element.reward.ItemRewardScreen;
+import dev.matswuuu.beeswarm.mod.service.element.loading.DynamicElementService;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.MessageListener;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.ByteBufHandlerService;
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
 
 import java.util.Collection;
 
 @Component
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor
 public class SproutRewardPreviewLoadMessageListener implements MessageListener<Sprout.SproutRewardItem> {
+
+    DynamicElementService dynamicElementService;
 
     @Override
     public Class<Sprout.SproutRewardItem> getObjectType() {
@@ -31,10 +38,7 @@ public class SproutRewardPreviewLoadMessageListener implements MessageListener<S
     @Override
     public void onCollectionReceived(ByteBufHandlerService context,
                                      Collection<Sprout.SproutRewardItem> object) {
-        new ItemRewardScreen()
-                .setTitle(I18N.BEESWARM_FIELD_SPROUT_REWARD_PREVIEW_SCREEN_TITLE)
-                .addItems(object)
-                .open();
+        dynamicElementService.onLoad(ItemRewardScreen.ID, object);
     }
 
 }

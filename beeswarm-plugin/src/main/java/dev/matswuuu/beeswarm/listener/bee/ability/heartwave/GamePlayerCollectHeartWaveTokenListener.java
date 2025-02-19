@@ -1,0 +1,47 @@
+package dev.matswuuu.beeswarm.listener.bee.ability.heartwave;
+
+import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
+import dev.matswuuu.beeswarm.hive.bee.BeeService;
+import dev.matswuuu.beeswarm.hive.bee.ability.heartwave.HeartWaveAbility;
+import dev.matswuuu.beeswarm.service.bee.ability.heartwave.HeartWaveService;
+import dev.matswuuu.beeswarm.user.PollenManager;
+import dev.matswuuu.beeswarm.util.V3;
+import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
+import org.springframework.stereotype.Component;
+
+@Component
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor
+public class GamePlayerCollectHeartWaveTokenListener {
+
+    HeartWaveService heartWaveService;
+    BeeService beeService;
+    PollenManager pollenManager;
+
+    @GenericEventHandler
+    public void onEvent(UserCollectTokenEvent<HeartWaveAbility> event) {
+        var gamePlayer = event.getGamePlayer();
+        var bees = gamePlayer.getBees();
+        var token = event.getToken();
+        var beeLevel = bees.getUniqueBee("love").getLevel();
+        var size = token.getSize(beeLevel);
+        var bond = token.getBond(beeLevel);
+
+        var mid = event.getFlowerBlock().getLocation();
+        var locations = heartWaveService.getLocations(mid, size);
+
+        for (var location : locations) {
+            var v3 = new V3(location.getX(), location.getY(), location.getZ());
+            pollenManager.collectPollen(gamePlayer, location);
+
+            for (var bee : bees) {
+                var beePosition = bee.getPosition();
+                if (beePosition.squaredDistance(v3) <= 0.1) beeService.increaseBond(bee, bond);
+            }
+        }
+    }
+
+}
