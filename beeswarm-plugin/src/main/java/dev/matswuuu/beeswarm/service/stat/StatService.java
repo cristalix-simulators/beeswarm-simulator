@@ -30,8 +30,9 @@ public class StatService {
     }
 
     public void fillMap(StatMap statMap) {
-        for (var e : defaultStatMap.entrySet())
+        for (var e : defaultStatMap.entrySet()) {
             statMap.put(e.getKey(), e.getValue().clone());
+        }
     }
 
     public List<String> getCharacteristics(StatMap statMap, boolean active) {

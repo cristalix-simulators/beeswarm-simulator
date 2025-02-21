@@ -25,7 +25,7 @@ public class HealthBar extends NumericProgressBar {
         setCarveSize(0.5);
         setOrigin(0.5, 0.5, 0.5);
         setSize(30, 3, 0);
-        setColor(Palette.GREY_DARK);
+        setColor(Palette.WORLD_GREY);
         getBar().setPosZ(-0.01);
         getTextElement().setScale(0.16).setPosZ(-0.016);
 

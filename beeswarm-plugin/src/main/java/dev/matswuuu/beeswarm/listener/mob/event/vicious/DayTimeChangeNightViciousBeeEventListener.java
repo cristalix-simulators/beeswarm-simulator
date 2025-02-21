@@ -19,10 +19,10 @@ public class DayTimeChangeNightViciousBeeEventListener {
 
     @GenericEventHandler
     public void onEvent(DayTimeChangeEvent event) {
-        var spikeToken = SmallSpikeToken.builder()
-                .name()
-                .location()
-                .build();
+//        var spikeToken = SmallSpikeToken.builder()
+//                .name()
+//                .location()
+//                .build();
 
     }
 

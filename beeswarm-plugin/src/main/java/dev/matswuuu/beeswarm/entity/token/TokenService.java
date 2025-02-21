@@ -23,6 +23,7 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
 
 @Service
 @Slf4j
@@ -30,7 +31,7 @@ import java.util.*;
 @RequiredArgsConstructor
 public class TokenService {
 
-    Collection<AbstractToken> active = new HashSet<>();
+    Collection<AbstractToken> active = ConcurrentHashMap.newKeySet();
     SchedulerService schedulerService;
     GamePlayerService gamePlayerService;
     FieldService fieldService;
@@ -59,12 +60,8 @@ public class TokenService {
 
     @Scheduled(fixedRate = 50)
     public void tick() {
-        for (var token : new HashSet<>(active)) {
-            if (token.isExpired()) {
-                active.remove(token);
-                continue;
-            }
-
+        active.removeIf(AbstractToken::isExpired);
+        for (var token : active) {
             var gamePlayer = getNearestPlayer(token);
             if (gamePlayer != null) {
                 var flowerBlock = fieldService.getFlowerBlock(token.getLocation());
@@ -75,7 +72,8 @@ public class TokenService {
 
     @GenericEventHandler
     public void onTokenSpawn(TokenSpawnEvent<?> event) {
-        active.add(event.getToken());
+        var token = event.getToken();
+        active.add(token);
     }
 
     public void removeToken(AbstractToken token) {
@@ -86,7 +84,7 @@ public class TokenService {
     public void collectAll(Player player) {
         var playerId = player.getUniqueId();
         var gamePlayer = GamePlayerUtil.getGamePlayer(player);
-        for (var token : Set.copyOf(active)) {
+        for (var token : active) {
             if (token instanceof TokenLink) continue;
             if (!(token instanceof AbstractAbility)) continue;
             if (!token.canCollect(playerId)) continue;
@@ -97,7 +95,7 @@ public class TokenService {
     }
 
     @GenericEventHandler(priority = EventPriority.MONITOR)
-    public void onUserCollectsToken(UserCollectTokenEvent<?> event) {
+    public void onUserCollectToken(UserCollectTokenEvent<?> event) {
         var user = event.getGamePlayer();
         var token = event.getToken();
 

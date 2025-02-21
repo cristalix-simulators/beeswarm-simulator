@@ -15,7 +15,7 @@ public class RogueViciousBeeService {
     TokenService tokenService;
 
     public void removeSpikeToken(SmallSpikeToken spikeToken) {
-        spikeTokens.remove(spikeToken);
+//        spikeTokens.remove(spikeToken);
         tokenService.removeToken(spikeToken);
     }
 

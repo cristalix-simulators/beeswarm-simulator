@@ -23,7 +23,7 @@ dependencies {
     implementation(libs.wada)
     implementation(libs.jgrapht)
 
-    annotationProcessor(libs.lombok)
+    implementation("com.github.loki4j:loki-logback-appender:1.6.0")
 }
 
 tasks {
@@ -32,7 +32,6 @@ tasks {
     }
 
     compileJava {
-//        options.encoding = "UTF-8"
         options.compilerArgs.add("--enable-preview")
         options.compilerArgs.add("-Xlint:-options")
     }

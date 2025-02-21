@@ -85,3 +85,176 @@ sprukkit:
       d518ed30-005a-11e9-8374-1cb72caa35fd: "LS" # CuperFan
       6949a97e-1341-11ea-8b8a-1cb72caa35fd: "LS" # Xloroplast
       4625a4f3-2471-11ea-b159-1cb72caa35fd: "JUNIOR_LS" # Affenissues
+
+  wada:
+#    hud:
+#      enabled:
+#        - "HIDE_HEALTH"
+#        - "HIDE_EXP"
+#        - "HIDE_HUNGER"
+#        - "HIDE_ARMOR"
+#        - "HIDE_VEHICLE"
+#        - "HIDE_AIR_BAR"
+#        - "HIDE_POTIONS"
+#        - "HIDE_BOSS_BAR"
+    npc:
+      properties:
+        # large shops
+        - key: "ticket-shop"
+          pointLocation: "ticket-shop"
+          name: "beeswarm.npc.seller.name"
+          skin: "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/other/shop-skin.png"
+          lookAtPlayer: true
+          metadata:
+            shop: "ticket-shop"
+          equipment:
+            HAND:
+              type: "CLAY_BALL"
+              nbt:
+                other: "bag1"
+        - key: "noob-shop"
+          pointLocation: "noob-shop"
+          name: "beeswarm.npc.seller.name"
+          skin: "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/other/shop-skin.png"
+          lookAtPlayer: true
+          metadata:
+            shop: "noob-shop"
+          equipment:
+            CHEST:
+              type: "CHAINMAIL_CHESTPLATE"
+              nbt:
+                beeswarm: "canister"
+            FEET:
+              type: "CHAINMAIL_BOOTS"
+              nbt:
+                beeswarm: "basic-boots"
+            HAND:
+              type: "WOOD_SPADE"
+              nbt:
+                beeswarm: "rake"
+        - key: "pro-shop"
+          pointLocation: "pro-shop"
+          name: "beeswarm.npc.seller.name"
+          skin: "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/other/shop-skin.png"
+          lookAtPlayer: true
+          metadata:
+            shop: "pro-shop"
+          equipment:
+            CHEST:
+              type: "CHAINMAIL_CHESTPLATE"
+              nbt:
+                beeswarm: "port-o-hive"
+            FEET:
+              type: "CHAINMAIL_BOOTS"
+              nbt:
+                beeswarm: "hiking-boots"
+            HAND:
+              type: "WOOD_SPADE"
+              nbt:
+                beeswarm: "honey-dipper"
+        - key: "top-shop"
+          pointLocation: "top-shop"
+          name: "beeswarm.npc.seller.name"
+          skin: "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/other/shop-skin.png"
+          lookAtPlayer: true
+          metadata:
+            shop: "top-shop"
+          equipment:
+            HEAD:
+              type: "CHAINMAIL_HELMET"
+              nbt:
+                beeswarm: "beekeepers-mask"
+            CHEST:
+              type: "CHAINMAIL_CHESTPLATE"
+              nbt:
+                beeswarm: "porcelain-port-o-hive"
+            LEGS:
+              type: "CHAINMAIL_LEGGINGS"
+              nbt:
+                beeswarm: "mondo-belt-bag"
+            FEET:
+              type: "CHAINMAIL_BOOTS"
+              nbt:
+                beeswarm: "beekeepers-boots"
+            HAND:
+              type: "WOOD_SPADE"
+              nbt:
+                beeswarm: "porcelain-dipper"
+        - key: "blue-shop"
+          pointLocation: "blue-shop"
+          name: "beeswarm.npc.seller.name"
+          skin: "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/other/shop-skin.png"
+          lookAtPlayer: true
+          metadata:
+            shop: "blue-shop"
+          equipment:
+            CHEST:
+              type: "CHAINMAIL_CHESTPLATE"
+              nbt:
+                beeswarm: "blue-port-o-hive"
+            HAND:
+              type: "WOOD_SPADE"
+              nbt:
+                beeswarm: "bubble-wand"
+        - key: "red-shop"
+          pointLocation: "red-shop"
+          name: "beeswarm.npc.seller.name"
+          skin: "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/other/shop-skin.png"
+          lookAtPlayer: true
+          metadata:
+            shop: "red-shop"
+          equipment:
+            CHEST:
+              type: "CHAINMAIL_CHESTPLATE"
+              nbt:
+                beeswarm: "red-port-o-hive"
+            HAND:
+              type: "WOOD_SPADE"
+              nbt:
+                beeswarm: "scythe"
+        - key: "badge-shop"
+          pointLocation: "badge-shop"
+          name: "beeswarm.npc.seller.name"
+          skin: "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/other/shop-skin.png"
+          lookAtPlayer: true
+          metadata:
+            shop: "badge-shop"
+          equipment:
+            HEAD:
+              type: "CHAINMAIL_HELMET"
+              nbt:
+                beeswarm: "honey-mask"
+        - key: "sprinkler-shop"
+          pointLocation: "sprinkler-shop"
+          name: "beeswarm.npc.seller.name"
+          skin: "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/other/shop-skin.png"
+          lookAtPlayer: true
+          metadata:
+            shop: "sprinkler-shop"
+        - key: "gummy-shop"
+          pointLocation: "gummy-shop"
+          name: "beeswarm.npc.seller.name"
+          skin: "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/other/shop-skin.png"
+          lookAtPlayer: true
+          metadata:
+            shop: "gummy-shop"
+          equipment:
+            FEET:
+              type: "CHAINMAIL_BOOTS"
+              nbt:
+                beeswarm: "gummy-boots"
+        # small shops
+        - key: "stinger-shop"
+          pointLocation: "stinger-shop"
+          name: "beeswarm.npc.seller.name"
+          skin: "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/other/shop-skin.png"
+          lookAtPlayer: true
+          metadata:
+            shop: "stinger-shop"
+        - key: "magicbeanshop"
+          pointLocation: "magicbeanshop"
+          name: "beeswarm.npc.seller.name"
+          skin: "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/other/shop-skin.png"
+          lookAtPlayer: true
+          metadata:
+            shop: "magicbeanshop"

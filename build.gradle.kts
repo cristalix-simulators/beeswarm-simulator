@@ -72,13 +72,6 @@ subprojects {
         }
 
         tasks {
-            compileJava {
-                options.encoding = "UTF-8"
-                if (java.targetCompatibility >= JavaVersion.VERSION_21) {
-                    options.compilerArgs.add("--enable-preview")
-                }
-            }
-
             register("upload-${name}") {
                 dependsOn(build)
                 doLast {
@@ -86,9 +79,9 @@ subprojects {
                         session(remote, delegateClosureOf<SessionHandler> {
                             put(
                                 hashMapOf(
-                                "from" to jar.get().archiveFile.get().asFile,
-                                "into" to ext.get("${name}-outPath/${project.name}.jar")
-                            )
+                                    "from" to "${buildDir}/libs/${project.ext.get("fileName")}",
+                                    "into" to ext.get("${name}-outPath") as String + "/${project.name}.jar"
+                                )
                             )
                         })
                     })

@@ -8,11 +8,14 @@ import lombok.Setter;
 import lombok.SneakyThrows;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
+import org.apache.commons.lang3.SerializationUtils;
+
+import java.io.Serializable;
 
 @Setter
 @Getter
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
-public abstract class Stat implements Cloneable {
+public abstract class Stat implements Cloneable, Serializable {
 
     String name;
 
@@ -42,7 +45,7 @@ public abstract class Stat implements Cloneable {
     @SneakyThrows
     @Override
     public Stat clone() {
-        return (Stat) super.clone();
+        return SerializationUtils.clone(this);
     }
 
 }

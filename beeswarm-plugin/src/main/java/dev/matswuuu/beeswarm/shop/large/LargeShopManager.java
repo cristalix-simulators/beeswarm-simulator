@@ -39,23 +39,12 @@ import java.util.*;
 @RequiredArgsConstructor
 public class LargeShopManager implements ShopManager<LargeShop>, Listener {
 
-    GameWorldService gameWorldService;
     ItemService itemService;
     ShopService shopService;
     StatService statService;
 
     @Override
     public void setupShop(LargeShop shop) {
-        var npcModule = Wada.get().getFlexibleNPCManager();
-        var npc = npcModule.npcBuilder()
-                .skinFromUrl(Utils.getPngStorageUrl("entity/other/shop-skin"))
-                .name(I18N.BEESWARM_NPC_SELLER_NAME)
-                .location(gameWorldService.getUniquePointLocation(shop.getName()))
-                .onPlayerRightClick(player ->
-                        new UserPreOpenShopEvent<>(GamePlayerUtil.getGamePlayer(player), shop).callEvent()
-                )
-                .build();
-        npcModule.addNpc(npc);
     }
 
     @GenericEventHandler

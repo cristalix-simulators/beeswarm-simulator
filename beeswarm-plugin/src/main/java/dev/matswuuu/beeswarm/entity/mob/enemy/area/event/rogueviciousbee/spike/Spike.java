@@ -28,7 +28,6 @@ public class Spike extends AbstractSpike {
 
     public void appear() {
         alive = true;
-        entity.setSlot(EnumItemSlot.HEAD, CraftItemStack.asNMSCopy(itemTexture));
     }
 
     public static abstract class SpikeBuilder<C extends Spike, B extends SpikeBuilder<C, B>>

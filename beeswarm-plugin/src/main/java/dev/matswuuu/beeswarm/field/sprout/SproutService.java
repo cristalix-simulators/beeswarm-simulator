@@ -101,7 +101,7 @@ public class SproutService {
                 "0/%s".formatted(Utils.formatNumber(required)),
                 fieldMid,
                 true,
-                Color.DARKEST_GREY,
+                Color.WORLD_GREY,
                 15
         );
         worldTextModule.addTextGlobal(worldText);
@@ -137,6 +137,7 @@ public class SproutService {
         var sprout = field.getSprout();
         ModTransferManager.get().send(ModTransferChannel.SPROUT_SPAWN, player,
                 field.getName(),
+                field.getWorld(),
                 sprout.getWorldText().getUuid(),
                 I18NPattern.SPROUT_LOCALIZED_NAME_PATTERN.formatted(sprout.getName()),
                 (int) sprout.getHealth(),

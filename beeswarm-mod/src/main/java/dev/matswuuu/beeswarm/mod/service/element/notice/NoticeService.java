@@ -1,6 +1,8 @@
 package dev.matswuuu.beeswarm.mod.service.element.notice;
 
 import dev.matswuuu.beeswarm.mod.element.notice.InfoNotice;
+import dev.matswuuu.beeswarm.mod.event.world.WorldChangeEvent;
+import dev.matswuuu.beeswarm.mod.service.world.WorldService;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
@@ -8,6 +10,7 @@ import dev.xdark.clientapi.event.input.RightClick;
 import dev.xdark.clientapi.event.lifecycle.GameTickPre;
 import dev.xdark.clientapi.math.RayTraceResult;
 import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import lombok.var;
@@ -20,9 +23,11 @@ import java.util.HashSet;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor
 public class NoticeService implements Manager {
 
     Collection<InfoNotice<?>> notices = new HashSet<>();
+    WorldService worldService;
 
     private static double getNearestDistance() {
         var nearestDistance = -1.0;
@@ -48,10 +53,14 @@ public class NoticeService implements Manager {
     @Override
     public void registerEvents(EventManager eventManager) {
         Enginex.registerEvent(GameTickPre.class, event -> {
+            val world = worldService.getWorldName();
             var bestDistance = getNearestDistance();
 
             InfoNotice<?> best = null;
             for (val notice : notices) {
+                var noticeWorld = notice.getWorldName();
+                if (noticeWorld != null && !noticeWorld.equals(world)) continue;
+
                 val distance = notice.getDistance(bestDistance);
                 if (distance != 0 && distance < bestDistance) {
                     bestDistance = distance;

@@ -38,7 +38,7 @@ public class BeeAbilityActivateTokenLinkListener implements EventListener<BeeAbi
             token.onCollect(null);
             tokenService.removeToken(token.getUuid());
             val line = new Line(startPoint, token.getPos().add(0, 1, 0), 3,
-                    Palette.WHITE, 1, TimeUnit.SECONDS);
+                    Palette.WHITE, 1500, TimeUnit.MILLISECONDS);
             LineDrawer.add(line);
         }
     }

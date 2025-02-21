@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.entity.token;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import dev.matswuuu.beeswarm.util.TimeUtil;
 import dev.matswuuu.beeswarm.utils.Utils;
 import lombok.AccessLevel;
 import lombok.Builder;
@@ -33,7 +34,7 @@ public abstract class AbstractToken {
 
     @Builder.Default
     @NonFinal
-    long spawnTime = System.currentTimeMillis();
+    long spawnTime = TimeUtil.millis();
     @NonFinal
     Location location;
 

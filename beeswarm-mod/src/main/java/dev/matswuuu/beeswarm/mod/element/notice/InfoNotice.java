@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.mod.element.notice;
 
 import lombok.*;
+import lombok.experimental.Accessors;
 import lombok.experimental.FieldDefaults;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.animation.Animation;
@@ -14,12 +15,14 @@ import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.MutableV3;
 import ru.cristalix.enginex.util.math.V3;
 
+@Accessors(chain = true)
 @Setter
 @Getter
 @FieldDefaults(level = AccessLevel.PROTECTED)
 @SuppressWarnings("unchecked")
 public abstract class InfoNotice<T extends InfoNotice<T>> extends VerticalLayout {
 
+    String worldName;
     Text textElement;
     V3 mid;
     double radius = 1.25;
@@ -28,11 +31,13 @@ public abstract class InfoNotice<T extends InfoNotice<T>> extends VerticalLayout
     boolean playerHover;
 
     public InfoNotice() {
-        this.textElement = new Text().setPosZ(-0.05);
+        this.textElement = new Text()
+                .setAutoSkip(240)
+                .setPosZ(-0.05);
 
         setInset(14);
         setScale(0.16);
-        setColor(Palette.GREY_DARK);
+        setColor(Palette.WORLD_GREY);
         setOutline(16.65);
         setOrigin(Relative.LEFT);
         setEnabled(false);
@@ -80,16 +85,6 @@ public abstract class InfoNotice<T extends InfoNotice<T>> extends VerticalLayout
     public T setMid(V3 mid) {
         this.mid = mid;
         setPos(mid);
-        return (T) this;
-    }
-
-    public T setRadius(double radius) {
-        this.radius = radius;
-        return (T) this;
-    }
-
-    public T setRunnable(Runnable runnable) {
-        this.runnable = runnable;
         return (T) this;
     }
 

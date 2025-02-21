@@ -21,7 +21,6 @@ public class GamePlayerInteractionSproutEventListener {
 
     SproutService sproutService;
 
-    @Async
     @GenericEventHandler
     public void onEvent(PlayerInteractEvent event) {
         var action = event.getAction();
@@ -33,7 +32,7 @@ public class GamePlayerInteractionSproutEventListener {
                 .findFirst()
                 .ifPresent(sprout ->
                         ModTransferManager.get().sendLimited(
-                                ModTransferChannel.SPROUT_REWARDS_PREVIEW_OPEN, event.getPlayer(), 3, TimeUnit.SECONDS,
+                                ModTransferChannel.SPROUT_REWARDS_PREVIEW_OPEN, event.getPlayer(), 500, TimeUnit.MILLISECONDS,
                                 sprout.getReward()
                         )
                 );

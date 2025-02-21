@@ -17,8 +17,9 @@ public class ProgressiveStat extends PercentageStat {
 
     @Override
     public void sum(float value) {
-        if (value < 0) numbers.remove(value);
+        if (value < 0) numbers.remove(Math.abs(value));
         else numbers.add(value);
+        numbers.sort(Float::compare);
 
         var total = 0F;
         for (var i = 0; i < numbers.size(); i++) {

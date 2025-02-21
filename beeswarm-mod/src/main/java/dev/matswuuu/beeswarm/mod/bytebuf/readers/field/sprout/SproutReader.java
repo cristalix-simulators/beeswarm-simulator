@@ -39,6 +39,7 @@ public class SproutReader implements ByteBufReader<Sprout> {
     @Override
     public Sprout read(ByteBufReadContext context, AdvancedByteBuf source) {
         val field = source.readString();
+        val world = source.readString();
         val id = source.readUUID();
         val title = source.readString();
         val health = source.readInt();
@@ -53,6 +54,7 @@ public class SproutReader implements ByteBufReader<Sprout> {
         blocks.sort(Comparator.comparingDouble(V3::getY));
         val mid = blocks.get(1).clone().add(0.5);
         val notice = new BlockInfoNotice(blocks)
+                .setWorldName(world)
                 .setMid(mid)
                 .setText(I18N.BEESWARM_ELEMENT_NOTICE_PRESS_RMB)
                 .setRunnable(this::open);
