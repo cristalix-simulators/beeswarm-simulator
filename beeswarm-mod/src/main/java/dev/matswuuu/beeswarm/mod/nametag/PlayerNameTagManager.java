@@ -16,7 +16,6 @@ import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.util.color.Palette;
 
 @Component
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class PlayerNameTagManager implements Manager {
 
     @Override
@@ -104,7 +103,7 @@ public class PlayerNameTagManager implements Manager {
     private static void renderNameText(FontRenderer fontRenderer, String[] lines, int color) {
         var yOffset = lines.length * 10;
 
-        for (String line : lines) {
+        for (val line : lines) {
             yOffset -= 10;
             val textHalfSize = fontRenderer.getStringWidth(line) / 2;
             fontRenderer.drawString(line, (float) (-textHalfSize), (float) (-yOffset), color, false);

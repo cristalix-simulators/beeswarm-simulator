@@ -1,8 +1,7 @@
 spring:
   application:
-    name: "beeswarm-service"
+    name: "beeswarm"
   profiles:
     active: "test"
 logging:
-  level:
-    root: "info"
+  config: "classpath:loki-log4j2.xml"

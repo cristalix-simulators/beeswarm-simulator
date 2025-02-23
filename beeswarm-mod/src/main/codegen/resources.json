@@ -1161,6 +1161,16 @@
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource",
+    "location": "shooting-spike",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/vicious/shooting-spike.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource",
+    "location": "impale",
+    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/vicious/impale.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource",
     "location": "blue-boost",
     "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/blue-boost.png"
   },
@@ -1293,11 +1303,6 @@
     "class": "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource",
     "location": "black-bear-morph",
     "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/morph/black-bear-morph.png"
-  },
-  {
-    "class": "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource",
-    "location": "impale",
-    "url": "https://storage.c7x.dev/matswuuu/beeswarm/textures/effect/ability/impale.png"
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource",

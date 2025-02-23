@@ -18,8 +18,10 @@ import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import org.apache.commons.lang3.RandomUtils;
 import org.bukkit.Location;
+import org.bukkit.entity.Player;
 import org.springframework.cache.CacheManager;
 import org.springframework.stereotype.Component;
+import ru.cristalix.core.map.MapService;
 
 import java.util.List;
 import java.util.UUID;
@@ -94,17 +96,13 @@ public class ServerBeeAbilityHandler extends BeeAbilityHandler {
         if (data.getNext() > TimeUtil.millis()) return null;
 
         var gamePlayer = GamePlayerUtil.getGamePlayer(playerId);
-        var playerLocation = gamePlayer.getPlayer().getLocation();
-        var area = BlockUtils.getVolume(
-                playerLocation.clone().add(-SPAWN_RADIUS, 0, -SPAWN_RADIUS),
-                playerLocation.clone().add(SPAWN_RADIUS, 0, SPAWN_RADIUS)
-        );
+        var area = data.getArea(gamePlayer.getPlayer());
         var abilityType = getAbilityType(gamePlayer, area);
         if (abilityType == null) return null;
 
         var bee = gamePlayer.getBees().get(beeIndex);
-        var abilityName = abilityService.getAbility(bee, abilityType);
-        if (abilityName == null) return null;
+        var ability = abilityService.getAbility(bee, abilityType);
+        if (ability == null) return null;
 
         updateCooldown(data);
 
@@ -112,8 +110,7 @@ public class ServerBeeAbilityHandler extends BeeAbilityHandler {
         var tokenPosition = new V3(location.getX(), location.getY(), location.getZ());
         data.setTarget(tokenPosition);
 
-        var token = abilityService.createToken(
-                gamePlayer, bee, abilityName, tokenPosition);
+        var token = abilityService.createToken(gamePlayer, bee, ability, tokenPosition);
         data.setToken(token);
 
         return tokenPosition;
@@ -137,6 +134,21 @@ public class ServerBeeAbilityHandler extends BeeAbilityHandler {
         long next = TimeUtil.millis();
         V3 target;
         AbstractAbility token;
+
+        long lastArea;
+        List<Location> area;
+
+        public List<Location> getArea(Player player) {
+            if (area == null || TimeUtil.millis() - lastArea > 1_000) {
+                var playerLocation = player.getLocation();
+                area = BlockUtils.getVolume(
+                        playerLocation.clone().add(-SPAWN_RADIUS, 0, -SPAWN_RADIUS),
+                        playerLocation.clone().add(SPAWN_RADIUS, 0, SPAWN_RADIUS)
+                );
+            }
+
+            return area;
+        }
 
     }
 

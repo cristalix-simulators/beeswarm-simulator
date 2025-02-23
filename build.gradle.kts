@@ -14,10 +14,6 @@ fun getValue(key: String) : String {
     return value
 }
 
-apply {
-    from("${project.rootDir}/configsSsh.gradle")
-}
-
 allprojects {
     group = "dev.matswuuu.beeswarm"
     version = "0.0.3"
@@ -46,6 +42,7 @@ allprojects {
 
 subprojects {
     ext {
+        set("local-path", "/home/matswuuu/beeswarm/dev")
         set("dev-path", "/home/matswuuu/beeswarm/dev")
         set("test-path", "/home/matswuuu/beeswarm/test")
         set("prod-path", "/home/matswuuu/beeswarm/prod")
@@ -54,7 +51,7 @@ subprojects {
     apply {
         plugin(rootProject.libs.plugins.ssh.get().pluginId)
     }
-
+7
     fun addRemote(name: String, host: String) {
         val remote = Remote(mapOf<String, Any>(
             "name" to name,
@@ -90,6 +87,21 @@ subprojects {
         }
     }
 
+    fun addLocal(name: String) {
+        tasks {
+            register("upload-local-${name}") {
+                dependsOn(build)
+                doLast {
+                    copy {
+                        from("${buildDir}/libs/${project.ext.get("fileName")}")
+                        into(ext.get("${name}-outPath") as String + "/${project.name}.jar")
+                    }
+                }
+            }
+        }
+    }
+
+    addLocal("local")
     addRemote("dev", "star.dedi.c7x.dev")
     addRemote("test", "star.dedi.c7x.dev")
     addRemote("prod", "new2b2t.dedi.c7x.dev")

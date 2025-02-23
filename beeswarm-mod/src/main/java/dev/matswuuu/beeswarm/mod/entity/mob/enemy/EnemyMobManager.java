@@ -56,19 +56,6 @@ public class EnemyMobManager implements Manager {
         );
     }
 
-//    private void miss(Collection<Integer> ids) {
-//        val map = new HashMap<Integer, Integer>();
-//        for (val id : ids) {
-//            map.compute(id, (k, v) -> v == null ? 1 : v + 1);
-//        }
-//
-//        for (val e : map.entrySet()) {
-//            val entityId = e.getKey();
-//            val text = I18n.of(I18N.BEESWARM_MOB_MISS, e.getValue());
-//            spawnText(entityId, text);
-//        }
-//    }
-
     private void updateRespawnText(String world, RespawnText respawnText) {
         if (world.equals(respawnText.getWorld())) WorldContext.add(respawnText);
         else WorldContext.remove(respawnText);

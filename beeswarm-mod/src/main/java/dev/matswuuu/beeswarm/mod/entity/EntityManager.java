@@ -7,7 +7,6 @@ import dev.matswuuu.beeswarm.mod.event.entity.collidable.EntityCollisionChangeEv
 import dev.matswuuu.beeswarm.mod.event.world.WorldChangeEvent;
 import dev.matswuuu.beeswarm.mod.service.scheduler.SchedulerService;
 import dev.matswuuu.beeswarm.mod.data.entity.bee.ClientBee;
-import dev.matswuuu.beeswarm.mod.data.entity.bee.ability.impale.ImpaleSpike;
 import dev.matswuuu.beeswarm.mod.service.world.WorldService;
 
 import dev.matswuuu.beeswarm.util.TimeUtil;
@@ -58,7 +57,6 @@ public class EntityManager implements Manager {
         eventManager.registerEventHandler(EntityVisibilityChangeEvent.class, event -> {
             val entity = event.getEntity();
             if (entity instanceof ClientBee ||
-                    entity instanceof ImpaleSpike ||
                     entity instanceof Sprinkler) return;
 
             if (event.isVisible()) entity.create();

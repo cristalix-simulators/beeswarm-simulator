@@ -58,14 +58,22 @@ public class TokenService {
         return gamePlayer;
     }
 
-    @Scheduled(fixedRate = 50)
+    @Scheduled(fixedRate = 5)
     public void tick() {
-        active.removeIf(AbstractToken::isExpired);
-        for (var token : active) {
+        var iterator = active.iterator();
+        while (iterator.hasNext()) {
+            var token = iterator.next();
+            if (token.isExpired()) {
+                iterator.remove();
+                continue;
+            }
+
             var gamePlayer = getNearestPlayer(token);
             if (gamePlayer != null) {
+                iterator.remove();
                 var flowerBlock = fieldService.getFlowerBlock(token.getLocation());
-                schedulerService.runTask(() -> new UserCollectTokenEvent<>(gamePlayer, token, flowerBlock).callEvent());
+                schedulerService.runTask(() ->
+                        new UserCollectTokenEvent<>(gamePlayer, token, flowerBlock).callEvent());
             }
         }
     }
@@ -84,13 +92,17 @@ public class TokenService {
     public void collectAll(Player player) {
         var playerId = player.getUniqueId();
         var gamePlayer = GamePlayerUtil.getGamePlayer(player);
-        for (var token : active) {
+
+        var iterator = active.iterator();
+        while (iterator.hasNext()) {
+            var token = iterator.next();
             if (token instanceof TokenLink) continue;
             if (!(token instanceof AbstractAbility)) continue;
             if (!token.canCollect(playerId)) continue;
 
             var flowerBlock = fieldService.getFlowerBlock(token.getLocation());
             new UserCollectTokenEvent<>(gamePlayer, token, flowerBlock).callEvent();
+            iterator.remove();
         }
     }
 
@@ -105,8 +117,6 @@ public class TokenService {
                 QuestRequirement.COLLECT_ABILITY, QuestRequirement.EMPTY_KEY, 1L).callEvent();
 
         log.debug("{} collected token {}", user.getId(), token.getName());
-
-        active.remove(token);
     }
 
 }

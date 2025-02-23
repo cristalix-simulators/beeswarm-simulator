@@ -365,17 +365,17 @@ hive:
       abilities:
         beam-storm: 0.8
         haste: 0.2
-    - name: vicious
-      color: BLUE
-      rarity: EVENT
+    - name: "vicious"
+      color: "BLUE"
+      rarity: "EVENT"
       gatherAmount: 2
       productionAmount: 20
       damage: 8
       giftedBonus:
         MOB_RESPAWN_TIME: 0.15
       abilities:
-        impale: 1
-        blue-bomb-plus: 0.5
+        impale: 0.6
+        shooting-spike: 0.4
     - name: "flower"
       color: "COLORLESS"
       rarity: "EVENT"

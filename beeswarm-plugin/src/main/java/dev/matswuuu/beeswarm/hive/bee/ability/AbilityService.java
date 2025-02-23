@@ -61,7 +61,7 @@ public class AbilityService implements JsonManager {
         return ability;
     }
 
-    public String getAbility(Bee bee, AbstractAbility.AbilityType type) {
+    public AbstractAbility getAbility(Bee bee, AbstractAbility.AbilityType type) {
         var abilities = bee.getAbilities().values().stream()
                 .filter(v -> {
                     var t = v.getType();
@@ -69,12 +69,11 @@ public class AbilityService implements JsonManager {
                 })
                 .toList();
         return abilities.isEmpty() ?
-                null : new ProbabilityMap<AbstractAbility>(abilities).get().getName();
+                null : new ProbabilityMap<AbstractAbility>(abilities).get();
     }
 
     public AbstractAbility createToken(User user, Bee bee,
-                            String abilityName, V3 target) {
-        var ability = bee.getAbility(abilityName);
+                                       AbstractAbility ability, V3 target) {
         ability.setTokenSpawned(false);
 
         var x = target.getX();

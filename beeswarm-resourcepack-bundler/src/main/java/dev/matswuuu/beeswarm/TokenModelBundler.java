@@ -23,11 +23,6 @@ public class TokenModelBundler {
             var name = image.getName();
             name = name.replace(".png", "");
 
-//            var tmp = Files.createTempDirectory("rp-%s".formatted(name));
-//            FileUtils.copyFile(image, tmp.resolve("texture.png").toFile());
-//            FileUtils.copyFile(MODEL_ANIMATION, tmp.resolve("model.animation").toFile());
-//            FileUtils.copyFile(MODEL_JSON, tmp.resolve("model.json").toFile());
-
             var out = new File(relative, "%s.zip".formatted(name));
             FileUtils.createParentDirectories(out);
 
@@ -36,9 +31,6 @@ public class TokenModelBundler {
                 zip.addFile(MODEL_JSON);
                 zip.addFile(image);
             }
-
-//            Main.zip(tmp.toFile(), name, out);
-//            out.renameTo(new File(relative, "%s.model".formatted(name)));
         }
     }
 

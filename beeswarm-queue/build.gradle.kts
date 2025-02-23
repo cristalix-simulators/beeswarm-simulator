@@ -16,6 +16,8 @@ dependencies {
     implementation(libs.sprukkit)
     implementation(libs.sprukkit.queue.server)
     implementation(libs.wada)
+    implementation("com.github.loki4j:loki-logback-appender:1.6.0")
+
 }
 
 tasks {

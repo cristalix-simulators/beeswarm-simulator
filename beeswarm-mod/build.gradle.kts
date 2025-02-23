@@ -20,6 +20,7 @@ apply {
 }
 
 project.ext {
+    set("local-outPath", "${get("local-path")}/server/mods")
     set("dev-outPath", "${get("dev-path")}/server/mods")
     set("test-outPath", "${get("test-path")}/server/mods")
     set("prod-outPath", "${get("prod-path")}/server/mods")

@@ -1494,6 +1494,8 @@ public class I18N {
     public final String BEESWARM_BEE_ABILITY_HEART_WAVE_LOCALIZED_NAME = "beeswarm.bee.ability.heart-wave.localized-name";
     public final String BEESWARM_BEE_ABILITY_FLOWER_TSUNAMI_DESCRIPTION = "beeswarm.bee.ability.flower-tsunami.description";
     public final String BEESWARM_BEE_ABILITY_FLOWER_TSUNAMI_LOCALIZED_NAME = "beeswarm.bee.ability.flower-tsunami.localized-name";
+    public final String BEESWARM_BEE_ABILITY_SHOOTING_SPIKE_DESCRIPTION = "beeswarm.bee.ability.shooting-spike.description";
+    public final String BEESWARM_BEE_ABILITY_SHOOTING_SPIKE_LOCALIZED_NAME = "beeswarm.bee.ability.shooting-spike.localized-name";
     public final String BEESWARM_BEE_ABILITY_SCIENCE_BEAR_MORPH_DESCRIPTION = "beeswarm.bee.ability.science-bear-morph.description";
     public final String BEESWARM_BEE_ABILITY_SCIENCE_BEAR_MORPH_LOCALIZED_NAME = "beeswarm.bee.ability.science-bear-morph.localized-name";
     public final String BEESWARM_BEE_ABILITY_POLAR_BEAR_MORPH_DESCRIPTION = "beeswarm.bee.ability.polar-bear-morph.description";

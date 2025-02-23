@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.hive.bee.ability.impale;
+package dev.matswuuu.beeswarm.hive.bee.ability.vicious;
 
 import dev.matswuuu.beeswarm.hive.bee.ability.AbstractAbility;
 import lombok.AccessLevel;
@@ -13,7 +13,15 @@ import lombok.extern.jackson.Jacksonized;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class Impale extends AbstractAbility {
 
+    /**
+     * Per vicious bee level
+     */
     double damagePercent;
-    long maxDamage;
+    int minDamage;
+    int maxDamage;
+
+    public double getDamagePercent(int beeLevel) {
+        return damagePercent * beeLevel;
+    }
 
 }

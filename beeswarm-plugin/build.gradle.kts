@@ -9,6 +9,7 @@ java {
 }
 
 project.ext {
+    set("local-outPath", "${get("local-path")}/server/plugins")
     set("dev-outPath", "${get("dev-path")}/server/plugins")
     set("test-outPath", "${get("test-path")}/server/plugins")
     set("prod-outPath", "${get("prod-path")}/server/plugins")

@@ -1,8 +1,10 @@
 package dev.matswuuu.beeswarm;
 
 import com.destroystokyo.paper.PaperConfig;
+import dev.matswuuu.sprukkit.commons.PropertiesReader;
 import dev.matswuuu.sprukkit.library.AbstractSpringPlugin;
 import dev.matswuuu.sprukkit.library.annotation.SprukkitApplication;
+import dev.matswuuu.sprukkit.library.configuration.database.mongo.MongoConfiguration;
 import net.cristalix.paper.DefaultChunkData;
 import net.cristalix.paper.biome.EmptyChunkBiome;
 import net.cristalix.paper.light.FixedChunkLight;
@@ -23,7 +25,10 @@ import org.apache.logging.log4j.core.layout.PatternLayout;
 import org.apache.logging.slf4j.SLF4JLoggerContext;
 import org.bukkit.Bukkit;
 import org.slf4j.MDC;
+import org.spigotmc.SpigotConfig;
+import org.spigotmc.SpigotWorldConfig;
 import org.springframework.boot.logging.logback.LogbackLoggingSystem;
+import ru.cristalix.core.BukkitCorePlugin;
 import ru.cristalix.core.realm.IRealmService;
 
 import java.util.logging.LogManager;
@@ -42,6 +47,7 @@ public class BeeSwarmPlugin extends AbstractSpringPlugin {
         EntityHuman.DISABLE_ATTACK_SWEEP = true;
         AdvancementDataWorld.REGISTRY.a();
         PaperConfig.savePlayerData = false;
+        SpigotConfig.logCommands = false;
         Bukkit.getServer().clearRecipes();
         World.DISABLE_BLOCK_PHYSICS = true;
         DefaultChunkData.chunkLight = new FixedChunkLight((byte) -1);

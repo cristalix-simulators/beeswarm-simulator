@@ -2,6 +2,6 @@ spring:
   application:
     name: "beeswarm"
 logging:
-  pattern:
-    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
   config: "classpath:loki-log4j2.xml"
+server:
+  port: "${SPRING_PORT}"

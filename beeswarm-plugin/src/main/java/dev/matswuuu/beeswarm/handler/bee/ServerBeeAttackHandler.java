@@ -51,7 +51,10 @@ public class ServerBeeAttackHandler extends BeeAttackHandler {
     
     @Override
     protected SortedMap<V3, Integer> getTargetMobs(UUID playerId) {
-        var targetMobs = GamePlayerUtil.getGamePlayer(playerId).getTargetMobs();
+        var gamePlayer = GamePlayerUtil.getGamePlayer(playerId);
+        if (gamePlayer == null) return Collections.emptySortedMap();
+
+        var targetMobs = gamePlayer.getTargetMobs();
         var playerPosition = beeEntityController.getPlayerPosition(playerId);
         var comparator = Comparator.<V3>comparingDouble(o -> o.squaredDistance(playerPosition));
 
@@ -91,7 +94,7 @@ public class ServerBeeAttackHandler extends BeeAttackHandler {
         return new V3(currentX, currentY, currentZ);
     }
 
-    private EnemyMob getTarget(User gamePlayer) {
+    public EnemyMob getTarget(User gamePlayer) {
         var targetMobs = gamePlayer.getTargetMobs();
         var playerLocation = gamePlayer.getPlayer().getLocation();
         targetMobs.sort(Comparator.comparing(mob -> {
@@ -102,7 +105,7 @@ public class ServerBeeAttackHandler extends BeeAttackHandler {
                 return Double.MAX_VALUE;
             }
         }));
-        return targetMobs.getFirst();
+        return targetMobs.isEmpty() ? null : targetMobs.getFirst();
     }
 
     @Override
@@ -136,7 +139,7 @@ public class ServerBeeAttackHandler extends BeeAttackHandler {
                 target.getEntity().die();
                 gamePlayer.getTargetMobs().remove(target);
             }
-        }, RandomUtils.nextInt(1, 2), TimeUnit.SECONDS);
+        }, RandomUtils.nextInt(2, 3), TimeUnit.SECONDS);
     }
 
 }

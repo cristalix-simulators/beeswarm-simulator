@@ -52,10 +52,6 @@ public class Bee implements EntityBee {
     public void setPitch(float pitch) {
     }
 
-    public AbstractAbility getAbility(String name) {
-        return abilities.get(name);
-    }
-
     @Getter
     @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
     public enum Rarity {
