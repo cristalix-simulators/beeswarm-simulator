@@ -7,10 +7,12 @@ import dev.matswuuu.beeswarm.util.TimeUtil;
 import dev.matswuuu.beeswarm.util.V3;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.library.mongodb.GamePlayerService;
+import dev.matswuuu.sprukkit.library.util.WorldUtil;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
+import net.minecraft.server.v1_12_R1.ChunkProviderServer;
 import net.minecraft.server.v1_12_R1.RedirectStream;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -37,12 +39,14 @@ public class ServerBeeEntityController extends BeeEntityController {
     }
 
     @Override
-    public int getBlockId(UUID playerId, double x, double y, double z) {
-        try {
-            var world = Bukkit.getPlayer(playerId).getWorld();
-            var block = new Location(world, x, y, z).getBlock();
-            return block.getType().getId();
-        } catch (IllegalStateException ignored) {
+    public int getBlockId(UUID playerId, int x, int y, int z) {
+        var world = Bukkit.getPlayer(playerId).getWorld();
+        var worldServer = WorldUtil.getNMSWorld(world);
+        var chunkProvider = (ChunkProviderServer) worldServer.getChunkProvider();
+
+        if (chunkProvider.isLoaded(x, z)) {
+            return new Location(world, x, y, z).getBlock().getType().getId();
+        } else {
             return -1;
         }
     }

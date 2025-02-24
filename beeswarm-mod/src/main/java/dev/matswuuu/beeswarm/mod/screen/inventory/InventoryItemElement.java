@@ -34,9 +34,9 @@ public class InventoryItemElement extends CarvedRectangle {
 
         val textRectangle = new CarvedRectangle(4, 0)
                 .setCarveCorners(false, false, true, true)
-                .setSize(new V3(106, 34))
+                .setSize(new V3(106, 36))
                 .setPos(new V3(0, -2))
-                .setColor(Palette.BLACK.alpha(0.28))
+                .setColor(Palette.BLACK_28)
                 .setOriginAndAlign(Relative.BOTTOM)
                 .addChild(amountText)
                 .setInteractive(false);
@@ -44,14 +44,13 @@ public class InventoryItemElement extends CarvedRectangle {
         val name = item.getName();
         val image = new Image(name)
                 .setSize(new V3(64, 64))
-                .setPos(new V3(0, 10))
+                .setPos(new V3(0, 8))
                 .setOriginAndAlign(Relative.TOP)
                 .setInteractive(false);
 
-        setColor(Palette.GREY_DARK.alpha(0.62));
-        setOutlineColor(Palette.GREY_MIDDLE.alpha(0.62));
+        setColor(Palette.GREY_DARK_62);
+        setOutlineColor(Palette.GREY_MIDDLE_62);
         setOriginAndAlign(Relative.TOP);
-        setPos(new V3(0, 1));
         setSize(new V3(110, 118));
         addChild(image, textRectangle);
 

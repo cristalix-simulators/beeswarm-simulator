@@ -23,7 +23,7 @@ import java.util.List;
 import java.util.Map;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class InventoryScreen extends BindGuiScreen<CarvedRectangle> {
+public class InventoryScreen extends BindGuiScreen<HorizontalLayout> {
 
     Map<String, InventoryItemElement> itemElements = new HashMap<>();
     Text useItemLabel;
@@ -45,17 +45,16 @@ public class InventoryScreen extends BindGuiScreen<CarvedRectangle> {
                 .setEnabled(false);
 
         itemScroll = new VerticalScrollView<>(GridLayout.class)
-                .setSize(new V3(606, 356))
+                .setSize(new V3(606, 386))
                 .setPos(new V3(14, 14))
                 .setOriginAndAlign(Relative.TOP_LEFT);
         itemScroll.getLayout()
                 .setColumns(5)
                 .setSpacing(14);
         itemScroll.getHandle()
-                .setColor(Palette.GREY.alpha(0.62));
+                .setColor(Palette.GREY_62);
         itemScroll.getBar()
-                .setColor(Palette.GREY_DARK.alpha(0.62))
-                .setPos(new V3(10, 1));
+                .setColor(Palette.GREY_DARK_62);
 
         emptyText = new Text("beeswarm.inventory.empty")
                 .setScale(1.48)
@@ -65,11 +64,14 @@ public class InventoryScreen extends BindGuiScreen<CarvedRectangle> {
                 .setPos(new V3(0, -28))
                 .setOriginAndAlign(Relative.TOP_LEFT);
 
-        mainElement = new CarvedRectangle()
-                .setSize(new V3(648, 384))
-                .setColor(Palette.GREY_DARK.alpha(0.62))
+        val inventory = new CarvedRectangle()
+                .setSize(new V3(648, 416)) // 414 + 2
+                .setColor(Palette.GREY_DARK_62)
+                .addChild(itemScroll, emptyText, label);
+
+        mainElement = new HorizontalLayout()
                 .setOriginAndAlign(Relative.CENTER)
-                .addChild(useItemLabel, repeatItemLabel, itemScroll, emptyText, label);
+                .addChild(new PlayerProfileElement(), inventory);
 
         addChild(mainElement);
         addModal(confirmationModal);

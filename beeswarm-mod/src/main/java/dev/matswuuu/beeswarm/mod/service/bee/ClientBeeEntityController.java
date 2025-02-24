@@ -37,7 +37,7 @@ public class ClientBeeEntityController extends BeeEntityController implements Ma
     }
 
     @Override
-    public int getBlockId(UUID playerId, double x, double y, double z) {
+    public int getBlockId(UUID playerId, int x, int y, int z) {
         return BlockUtils.getBlockId(x, y, z);
     }
 

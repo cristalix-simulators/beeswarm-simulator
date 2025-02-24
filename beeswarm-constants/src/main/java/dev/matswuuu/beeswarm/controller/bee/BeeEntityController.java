@@ -35,7 +35,11 @@ public abstract class BeeEntityController {
 
     abstract public V3 getPlayerPosition(UUID playerId);
 
-    abstract public int getBlockId(UUID playerId, double x, double y, double z);
+    abstract public int getBlockId(UUID playerId, int x, int y, int z);
+
+    public final int getBlockId(UUID playerId, double x, double y, double z) {
+        return getBlockId(playerId, (int) x, (int) y, (int) z);
+    }
 
     public void registerHandler(BeeHandler handler) {
         handlers.add(handler);
