@@ -34,7 +34,7 @@ public class ModTransferChannel {
 
     public final String QUEST_SCREEN_OPEN = "bss:quests-screen";
 
-    public final String STATS_SCREEN_OPEN = "bss:stats";
+    public final String STATS_GET = "bss:stats";
 
     public final String EFFECT_ADD = "bss:add-effect";
     public final String EFFECT_REMOVE = "bss:remove-effect";
