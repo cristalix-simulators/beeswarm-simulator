@@ -1,21 +1,25 @@
 package dev.matswuuu.beeswarm.mod.screen.inventory;
 
 import dev.matswuuu.beeswarm.I18NPattern;
-import dev.matswuuu.beeswarm.mod.element.AbstractTooltip;
 import lombok.val;
 import lombok.var;
 import ru.cristalix.enginex.element.*;
+import ru.cristalix.enginex.renderer.CustomTooltip;
 import ru.cristalix.enginex.renderer.contexts.PostOverlay;
+import ru.cristalix.enginex.renderer.tooltip.AbstractTooltip;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 
 import java.util.List;
 
-public class ItemTooltip extends AbstractTooltip {
+public class ItemTooltip extends AbstractTooltip<CarvedRectangle> {
 
     public ItemTooltip(String name, List<String> characteristics,
                        String description) {
+        super(new CarvedRectangle());
+        PostOverlay.add(element);
+
         val localizedName = String.format(I18NPattern.ITEM_LOCALIZED_NAME_PATTERN, name);
         val nameText = new Text(localizedName)
                 .setUpperCase(true)
@@ -45,11 +49,10 @@ public class ItemTooltip extends AbstractTooltip {
                 .addChild(characteristicsLayout);
         if (hasDescription) layout.addChild(descriptionText);
 
-        setShadowSize(36)
+        element.setShadowSize(36)
                 .setColor(Palette.GREY_DARK)
                 .setEnabled(false)
                 .addChild(nameCarved, layout);
-        PostOverlay.add(this);
 
         var x = (nameText.getSize().getX() + 14) * 1.24;
         x = Math.max((layout.getSize().getX() + 14) * 1.16, x);
@@ -57,7 +60,7 @@ public class ItemTooltip extends AbstractTooltip {
 
         descriptionText.setAutoSkip(x - 28);
         nameCarved.setSize(new V3(x, 48));
-        setSize(new V3(x, 48 + 10 + layout.getSize().getY() +
+        element.setSize(new V3(x, 48 + 10 + layout.getSize().getY() +
                 (hasDescription ? 8 : 0) +
                 (hasCharacteristics ? 14 : 0) ));
     }

@@ -113,6 +113,7 @@ mob:
           probability: 10
     - class: dev.matswuuu.beeswarm.entity.mob.enemy.area.BossMob
       name: cavebear
+      entityTypeId: 102
       level: 9
       maxHealth: 1800
       damage: 1000

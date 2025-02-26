@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.item.craftable.usable.boostitem;
 
 import dev.matswuuu.beeswarm.effect.Effect;
 import dev.matswuuu.beeswarm.item.AbstractItem;
+import dev.matswuuu.beeswarm.item.InventoryItem;
 import dev.matswuuu.beeswarm.item.craftable.usable.UsableItem;
 import lombok.AccessLevel;
 import lombok.Getter;

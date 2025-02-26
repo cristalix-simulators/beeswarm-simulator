@@ -17,6 +17,11 @@ public class CertainEgg extends AbstractItem implements InventoryItem {
 
     String beeType;
 
+    @Override
+    public InventoryItem.Category getCategory() {
+        return Category.EGG;
+    }
+
     public static abstract class CertainEggBuilder<C extends CertainEgg, B extends CertainEggBuilder<C, B>>
             extends AbstractItem.AbstractItemBuilder<C, B> {
 

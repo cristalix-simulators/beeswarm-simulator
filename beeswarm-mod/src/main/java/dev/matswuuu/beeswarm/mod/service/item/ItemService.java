@@ -41,16 +41,22 @@ public class ItemService implements Manager {
         return itemMap.get(itemName);
     }
 
-    public List<InventoryItem> getItems(InventoryItem.Type... type) {
-        val types = Arrays.asList(type);
-        val sortedItems = itemMap.values().stream()
-                .filter(i -> types.contains(i.getType()))
-                .collect(Collectors.toList());
-        val comparator = Comparator.comparing(o -> ((InventoryItem) o).getClassName())
-                .thenComparing(o -> ((InventoryItem) o).getName());
-        sortedItems.sort(comparator);
+    public List<InventoryItem> getItems(InventoryItem.Category... categories) {
+        val types = Arrays.asList(categories);
 
-        return sortedItems;
+        List<InventoryItem> items;
+        if (types.contains(InventoryItem.Category.ALL)) {
+            items = new ArrayList<>(itemMap.values());
+        } else {
+            items = itemMap.values().stream()
+                    .filter(i -> types.contains(i.getCategory()))
+                    .collect(Collectors.toList());
+        }
+        val comparator = Comparator.comparing(InventoryItem::getCategory)
+                .thenComparing(InventoryItem::getName);
+        items.sort(comparator);
+
+        return items;
     }
 
 }

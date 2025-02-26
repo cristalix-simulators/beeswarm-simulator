@@ -9,5 +9,4 @@ import lombok.extern.jackson.Jacksonized;
 @SuperBuilder
 public class OtherItem extends AbstractItem implements InventoryItem {
 
-
 }

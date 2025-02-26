@@ -55,4 +55,7 @@ public class I18NPattern {
 
     public final String MOB_LOCALIZED_NAME_PATTERN = "beeswarm.mob.enemy.%s.localized-name";
 
+    public final String INVENTORY_ITEM_CATEGORY_PATTERN = "beeswarm.element.screen.inventory.category.%s";
+    public final String INVENTORY_CONTROL_PATTERN = "beeswarm.element.screen.inventory.control.%s";
+
 }

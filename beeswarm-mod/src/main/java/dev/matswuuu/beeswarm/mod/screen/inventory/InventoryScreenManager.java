@@ -18,6 +18,7 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import lombok.val;
 import org.lwjgl.input.Keyboard;
 import ru.cristalix.enginex.Enginex;
 
@@ -37,33 +38,19 @@ public class InventoryScreenManager implements Manager, HotBarBind {
 
     @Override
     public void registerEvents(EventManager eventManager) {
-        eventManager.registerEventHandler(AddItemEvent.class, this::addItem);
-        eventManager.registerEventHandler(RemoveItemEvent.class, event ->
-                inventoryScreen.removeItem(event.getItem().getName()));
-        eventManager.registerEventHandler(UpdateItemEvent.class, event ->
-                inventoryScreen.updateItem(event.getItem()));
-
         Enginex.registerEvent(ScreenDisplay.class, event -> {
-            if (!(event.getScreen() instanceof InventorySurvivalScreen) ||
-                    Enginex.getPlayer().isCreative()) return;
-
-            onPress();
-            event.setCancelled(true);
+            if (event.getScreen() instanceof InventorySurvivalScreen &&
+                    !Enginex.getPlayer().isCreative()) {
+                onPress();
+                event.setCancelled(true);
+            }
         });
-    }
-
-    private List<InventoryItem> getSortedItems() {
-        return itemService.getItems(InventoryItem.Type.values());
-    }
-
-    private void addItem(AddItemEvent event) {
-        inventoryScreen.addItem(event.getItem());
-        inventoryScreen.reopen(getSortedItems());
     }
 
     @Override
     public void onPress() {
-        inventoryScreen.open(getSortedItems());
+        val items = itemService.getItems(InventoryItem.Category.ALL);;
+        inventoryScreen.open(items);
     }
 
     @Override

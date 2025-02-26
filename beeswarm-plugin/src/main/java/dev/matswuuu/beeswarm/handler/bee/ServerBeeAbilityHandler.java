@@ -32,7 +32,7 @@ public class ServerBeeAbilityHandler extends BeeAbilityHandler {
 
     // todo: move to config
     private static int MIN = 10;
-    private static int MAX = 65;
+    private static int MAX = 45;
     private static int SPAWN_RADIUS = 6;
 
     CacheManager cacheManager;

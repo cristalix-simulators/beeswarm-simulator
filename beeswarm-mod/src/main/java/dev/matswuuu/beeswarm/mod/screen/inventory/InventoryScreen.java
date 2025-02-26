@@ -1,11 +1,10 @@
 package dev.matswuuu.beeswarm.mod.screen.inventory;
 
-import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.mod.element.modal.ConfirmationModal;
 import dev.matswuuu.beeswarm.mod.element.screen.BindGuiScreen;
 import dev.matswuuu.beeswarm.mod.data.item.InventoryItem;
-import dev.matswuuu.beeswarm.mod.element.text.CloseText;
-import dev.matswuuu.beeswarm.mod.utils.NumberFormatter;
+import dev.matswuuu.beeswarm.mod.screen.inventory.layout.ControlLayout;
+import dev.matswuuu.beeswarm.mod.screen.inventory.layout.ItemCategoryLayout;
 import dev.xdark.clientapi.gui.Screen;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
@@ -14,6 +13,7 @@ import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.event.tick.PreRenderEvent;
+import ru.cristalix.enginex.gl.GLUtils;
 import ru.cristalix.enginex.util.*;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
@@ -21,11 +21,13 @@ import ru.cristalix.enginex.util.math.V3;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class InventoryScreen extends BindGuiScreen<HorizontalLayout> {
 
-    Map<String, InventoryItemElement> itemElements = new HashMap<>();
+    ItemCategoryLayout itemCategoryLayout;
+
     Text useItemLabel;
     Text repeatItemLabel;
     Text emptyText;
@@ -45,7 +47,7 @@ public class InventoryScreen extends BindGuiScreen<HorizontalLayout> {
                 .setEnabled(false);
 
         itemScroll = new VerticalScrollView<>(GridLayout.class)
-                .setSize(new V3(606, 386))
+                .setSize(new V3(606, 382))
                 .setPos(new V3(14, 14))
                 .setOriginAndAlign(Relative.TOP_LEFT);
         itemScroll.getLayout()
@@ -60,14 +62,14 @@ public class InventoryScreen extends BindGuiScreen<HorizontalLayout> {
                 .setScale(1.48)
                 .setOriginAndAlign(Relative.CENTER);
 
-        val label = new CloseText(I18N.BEESWARM_INVENTORY_NAME, this::close)
-                .setPos(new V3(0, -28))
-                .setOriginAndAlign(Relative.TOP_LEFT);
+        itemCategoryLayout = new ItemCategoryLayout();
+        val controlLayout = getControlLayout();
 
         val inventory = new CarvedRectangle()
-                .setSize(new V3(648, 416)) // 414 + 2
+                .setCarveCorners(false, false, true, true)
+                .setSize(new V3(648, 410))
                 .setColor(Palette.GREY_DARK_62)
-                .addChild(itemScroll, emptyText, label);
+                .addChild(itemScroll, emptyText, itemCategoryLayout, controlLayout);
 
         mainElement = new HorizontalLayout()
                 .setOriginAndAlign(Relative.CENTER)
@@ -77,13 +79,48 @@ public class InventoryScreen extends BindGuiScreen<HorizontalLayout> {
         addModal(confirmationModal);
     }
 
+    private ControlLayout getControlLayout() {
+        val layout = new ControlLayout();
+        val inventoryElement = layout.addControlElement("inventory", selected -> {
+            itemCategoryLayout.setEnabled(selected);
+            itemScroll.setEnabled(selected);
+        });
+        layout.addControlElement("preferences", selected -> {
+        });
+        layout.addControlElement("stats", selected -> {
+        });
+        layout.select(inventoryElement);
+        return layout;
+    }
+
+    private void updateCategories() {
+        val categories = itemScroll.getChilds().stream()
+                .map(v -> ((InventoryItemElement) v).getItem().getCategory())
+                .collect(Collectors.toSet());
+        itemCategoryLayout.updateCategories(categories, selectedCategory -> {
+            for (val e : itemScroll.getChilds()) {
+                val element = (InventoryItemElement) e;
+                val enabled = selectedCategory == InventoryItem.Category.ALL ||
+                        element.getItem().getCategory() == selectedCategory;
+                element.setEnabled(enabled);
+            }
+        });
+    }
+
     public void open(List<InventoryItem> items) {
+        update(items);
+        super.open();
+    }
+
+    public void update(List<InventoryItem> items) {
         emptyText.setEnabled(items.isEmpty());
         itemScroll.clearChilds();
-        for (val item : items)
-            itemScroll.addChild(itemElements.get(item.getName()));
+        for (val item : items) {
+            val element = getItem(item);
+            itemScroll.addChild(element);
+        }
 
-        super.open();
+        updateCategories();
     }
 
     @Override
@@ -93,34 +130,15 @@ public class InventoryScreen extends BindGuiScreen<HorizontalLayout> {
         else super.keyTyped(screen, c, code);
     }
 
-    public void reopen(List<InventoryItem> items) {
-        emptyText.setEnabled(items.isEmpty());
-        itemScroll.clearChilds();
-        for (val item : items)
-            itemScroll.addChild(itemElements.get(item.getName()));
-    }
-
-    public void addItem(InventoryItem item) {
-        val element = new InventoryItemElement(
-                confirmationModal, item, useItemLabel, repeatItemLabel
-        );
-
+    private InventoryItemElement getItem(InventoryItem item) {
+        val element = new InventoryItemElement(item);
         val tooltip = new ItemTooltip(item.getName(), item.getCharacteristics(), item.getDescription());
         element.registerEvent(PreRenderEvent.class, event -> {
-            if (element.isHover() && !Animation.hasAnimation(mainElement, "open-close"))
-                tooltip.render();
+            if (element.isHover() && !Animation.hasAnimation(mainElement, "open-close")) {
+                tooltip.updateTooltipPosition(GLUtils.getMousePos());
+            }
         });
-
-        itemElements.put(item.getName(), element);
-    }
-
-    public void removeItem(String itemName) {
-        itemScroll.removeChild(itemElements.remove(itemName));
-    }
-
-    public void updateItem(InventoryItem item) {
-        itemElements.get(item.getName()).getAmountText()
-                .setValue(NumberFormatter.formatNumber(item.getAmount()));
+        return element;
     }
 
 }

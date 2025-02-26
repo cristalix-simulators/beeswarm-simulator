@@ -43,7 +43,7 @@ public class PlayerProfileElement extends Container {
 
         val skinBlock = new CarvedRectangle()
                 .setColor(Palette.GREY_DARK_62)
-                .setSize(new V3(288, 416)) // 414 + 2
+                .setSize(new V3(288, 410))
                 .setOriginAndAlign(Relative.CENTER)
                 .addChild(nickBlock, playerRender);
 
@@ -58,7 +58,7 @@ public class PlayerProfileElement extends Container {
         val amuletsLayout = getLayout("1", "2", "3", "4", "5")
                 .setOriginAndAlign(Relative.RIGHT);
 
-        setSize(new V3(460, 414));
+        setSize(new V3(460, 410));
         setPos(new V3(-14, 0));
         setOriginAndAlign(Relative.LEFT);
         addChild(skinBlock, equipmentLayout, amuletsLayout);
@@ -82,8 +82,7 @@ public class PlayerProfileElement extends Container {
                 .setSize(new V3(56, 56))
                 .setOriginAndAlign(Relative.CENTER);
         return new Button(ButtonColor.GREY_62)
-//                .setColor(Palette.GREY_DARK_62)
-                .setSize(new V3(72, 72))
+                .setSize(new V3(70, 70))
                 .addChild(itemRender);
     }
 

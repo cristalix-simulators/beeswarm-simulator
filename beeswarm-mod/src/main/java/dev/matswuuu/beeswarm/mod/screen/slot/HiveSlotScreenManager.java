@@ -67,22 +67,22 @@ public class HiveSlotScreenManager implements Manager {
                 createDescription(I18N.BEESWARM_BEE_HIVE_GIFTED, "?", i)
         );
 
-        new HiveSlotScreen(
-                data.readInt(),
-                BeeRarity.NONE,
-                data.readItem(),
-                "???",
-                0,
-                0,
-                0,
-                descriptionElements
-        ).open(itemService.getItems(InventoryItem.Type.EGG));
+//        new HiveSlotScreen(
+//                data.readInt(),
+//                BeeRarity.NONE,
+//                data.readItem(),
+//                "???",
+//                0,
+//                0,
+//                0,
+//                descriptionElements
+//        ).open(itemService.getItems(InventoryItem.Type.EGG));
     }
 
     private void openBeeScreen(HiveSlotScreen screen) {
-        val items = itemService.getItems(InventoryItem.Type.EGG,
-                InventoryItem.Type.JELLY, InventoryItem.Type.TREAT);
-        screen.open(items);
+//        val items = itemService.getItems(InventoryItem.Type.EGG,
+//                InventoryItem.Type.JELLY, InventoryItem.Type.TREAT);
+//        screen.open(items);
     }
 
 }

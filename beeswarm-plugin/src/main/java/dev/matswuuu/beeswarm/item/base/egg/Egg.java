@@ -17,4 +17,9 @@ public class Egg extends AbstractItem implements InventoryItem {
 
     Bee.Rarity rarity;
 
+    @Override
+    public InventoryItem.Category getCategory() {
+        return InventoryItem.Category.EGG;
+    }
+
 }

@@ -23,7 +23,7 @@ public class InventoryItemReader implements ByteBufReader<InventoryItem> {
         val localizedName = source.readString();
         val description = source.readString();
         val characteristics = source.readStringList();
-        val className = source.readString();
+        val category = InventoryItem.Category.valueOf(source.readString());
         val usable = source.readBoolean();
         val repeatable = source.readBoolean();
         val amount = source.readLong();
@@ -37,7 +37,7 @@ public class InventoryItemReader implements ByteBufReader<InventoryItem> {
                 .localizedName(localizedName)
                 .description(description)
                 .characteristics(characteristics)
-                .className(className)
+                .category(category)
                 .amount(amount)
                 .build();
     }

@@ -31,8 +31,9 @@ public class AddItemsMessageListener implements MessageListener<AdvancedByteBuf>
 
     @Override
     public void onReceived(ByteBufHandlerService context, AdvancedByteBuf object) {
-        while (object.isReadable())
+        while (object.isReadable()) {
             itemService.addItem(context.read(object, InventoryItem.class));
+        }
     }
 
 }

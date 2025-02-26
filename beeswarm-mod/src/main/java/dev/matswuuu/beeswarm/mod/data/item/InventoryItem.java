@@ -16,41 +16,24 @@ public class InventoryItem {
     String localizedName;
     String description;
     List<String> characteristics;
-    String className;
+    Category category;
 
     @NonFinal
     long amount;
 
-    public Type getType() {
-        return Type.getType(className);
-    }
+    @Getter
+    @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+    @RequiredArgsConstructor
+    public enum Category {
+        // Порядок расположение влияет на порядок категорий в инвентаре
+        ALL(null),
 
-    public enum Type {
-        OTHER,
-        TREAT,
-        EGG,
-        JELLY;
+        EGG("basic-egg"),
+        TREAT("treat"),
+        USABLE("red-extract"),
+        OTHER("ticket");
 
-        public static Type getType(String className) {
-            Type type;
-
-            switch (className.toLowerCase()) {
-                case "treat":
-                    type = Type.TREAT;
-                    break;
-                case "egg":
-                case "certainegg":
-                    type = Type.EGG;
-                    break;
-                case "jelly":
-                    type = Type.JELLY;
-                    break;
-                default:
-                    type = OTHER;
-            }
-
-            return type;
-        }
+        String texture;
     }
 
 }

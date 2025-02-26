@@ -17,19 +17,24 @@ import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.event.HoverEvent;
 import ru.cristalix.enginex.event.input.MouseLeftClickEvent;
 import ru.cristalix.enginex.event.input.MouseRightClickEvent;
+import ru.cristalix.enginex.event.tick.PreTickEvent;
+import ru.cristalix.enginex.util.ButtonColor;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class InventoryItemElement extends CarvedRectangle {
+public class InventoryItemElement extends Button {
+
+    InventoryItem item;
 
     Text amountText;
 
-    public InventoryItemElement(ConfirmationModal confirmationModal, InventoryItem item,
-                                Text useItemLabel, Text repeatItemLabel) {
-        amountText = new NumericText(NumberFormatter.formatNumber(item.getAmount()))
+    public InventoryItemElement(InventoryItem item) {
+        this.item = item;
+
+        amountText = new NumericText(String.format("num(%s)", item.getAmount()))
                 .setOriginAndAlign(Relative.CENTER);
 
         val textRectangle = new CarvedRectangle(4, 0)
@@ -48,74 +53,59 @@ public class InventoryItemElement extends CarvedRectangle {
                 .setOriginAndAlign(Relative.TOP)
                 .setInteractive(false);
 
-        setColor(Palette.GREY_DARK_62);
-        setOutlineColor(Palette.GREY_MIDDLE_62);
+        setButtonColor(ButtonColor.GREY_62);
         setOriginAndAlign(Relative.TOP);
         setSize(new V3(110, 118));
         addChild(image, textRectangle);
 
-        registerEvent(HoverEvent.class, event -> {
-            Animation.stop(image, "scale");
-            if (event.isHover()) {
-                smoothChangeColor(Palette.GREY_MIDDLE.alpha(0.62), 0.15);
-                Animation.play(image, "scale", 0.15, (e, progress) ->
-                        e.setScale(1 + 0.04 * progress)
-                );
-            } else {
-                smoothChangeColor(Palette.GREY_DARK.alpha(0.62), 0.15);
-                Animation.play(image, "scale", 0.15, (e, progress) ->
-                        e.setScale(1 + 0.04 * (1 - progress)));
-            }
-        });
-
-        if (item instanceof UsableInventoryItem) {
-            registerEvent(MouseLeftClickEvent.class, event -> {
-                confirmationModal.setCooldownId(name + "-confirmation-modal");
-                confirmationModal.open("beeswarm.inventory.use2", () ->
-                                ModTransferManager.get().send(ModTransferChannel.ACTIVATE_USABLE_ITEM, name)
-                );
-            });
-            registerEvent(HoverEvent.class, event -> {
-                Animation.stop(useItemLabel, "use-label");
-
-                if (event.isHover()) {
-                    useItemLabel.setEnabled(true);
-                    Animation.play(useItemLabel, "use-label", 0.15, (e, progress) ->
-                            useItemLabel.setAlpha(progress)
-                    );
-                } else {
-                    Animation.play(useItemLabel, "use-label", 0.15, (e, progress) ->
-                            useItemLabel.setAlpha(1 - progress)
-                    ).onComplete(e -> useItemLabel.setEnabled(false));
-                }
-            });
-        }
-        if (item instanceof RepeatableInventoryItem) {
-            val repeatableItem = (RepeatableInventoryItem) item;
-            setOutlineColor(
-                    (repeatableItem.isEnabled() ? Palette.GREEN : Palette.RED).alpha(0.62));
-
-            registerEvent(MouseRightClickEvent.class, event -> {
-                repeatableItem.setEnabled(!repeatableItem.isEnabled());
-                setOutlineColor(
-                        (repeatableItem.isEnabled() ? Palette.GREEN : Palette.RED).alpha(0.62));
-                ModTransferManager.get().send(ModTransferChannel.SWITCH_REPEATABLE_ITEM_STATE, name);
-            });
-            registerEvent(HoverEvent.class, event -> {
-                Animation.stop(repeatItemLabel, "repeat-label");
-
-                if (event.isHover()) {
-                    repeatItemLabel.setEnabled(true);
-                    Animation.play(repeatItemLabel, "repeat-label", 0.15, (e, progress) ->
-                            repeatItemLabel.setAlpha(progress)
-                    );
-                } else {
-                    Animation.play(repeatItemLabel, "repeat-label", 0.15, (e, progress) ->
-                            repeatItemLabel.setAlpha(1 - progress)
-                    ).onComplete(e -> repeatItemLabel.setEnabled(false));
-                }
-            });
-        }
+//        if (item instanceof UsableInventoryItem) {
+//            registerEvent(MouseLeftClickEvent.class, event -> {
+//                confirmationModal.setCooldownId(name + "-confirmation-modal");
+//                confirmationModal.open("beeswarm.inventory.use2", () ->
+//                                ModTransferManager.get().send(ModTransferChannel.ACTIVATE_USABLE_ITEM, name)
+//                );
+//            });
+//            registerEvent(HoverEvent.class, event -> {
+//                Animation.stop(useItemLabel, "use-label");
+//
+//                if (event.isHover()) {
+//                    useItemLabel.setEnabled(true);
+//                    Animation.play(useItemLabel, "use-label", 0.15, (e, progress) ->
+//                            useItemLabel.setAlpha(progress)
+//                    );
+//                } else {
+//                    Animation.play(useItemLabel, "use-label", 0.15, (e, progress) ->
+//                            useItemLabel.setAlpha(1 - progress)
+//                    ).onComplete(e -> useItemLabel.setEnabled(false));
+//                }
+//            });
+//        }
+//        if (item instanceof RepeatableInventoryItem) {
+//            val repeatableItem = (RepeatableInventoryItem) item;
+//            setOutlineColor(
+//                    (repeatableItem.isEnabled() ? Palette.GREEN : Palette.RED).alpha(0.62));
+//
+//            registerEvent(MouseRightClickEvent.class, event -> {
+//                repeatableItem.setEnabled(!repeatableItem.isEnabled());
+//                setOutlineColor(
+//                        (repeatableItem.isEnabled() ? Palette.GREEN : Palette.RED).alpha(0.62));
+//                ModTransferManager.get().send(ModTransferChannel.SWITCH_REPEATABLE_ITEM_STATE, name);
+//            });
+//            registerEvent(HoverEvent.class, event -> {
+//                Animation.stop(repeatItemLabel, "repeat-label");
+//
+//                if (event.isHover()) {
+//                    repeatItemLabel.setEnabled(true);
+//                    Animation.play(repeatItemLabel, "repeat-label", 0.15, (e, progress) ->
+//                            repeatItemLabel.setAlpha(progress)
+//                    );
+//                } else {
+//                    Animation.play(repeatItemLabel, "repeat-label", 0.15, (e, progress) ->
+//                            repeatItemLabel.setAlpha(1 - progress)
+//                    ).onComplete(e -> repeatItemLabel.setEnabled(false));
+//                }
+//            });
+//        }
     }
 
 }

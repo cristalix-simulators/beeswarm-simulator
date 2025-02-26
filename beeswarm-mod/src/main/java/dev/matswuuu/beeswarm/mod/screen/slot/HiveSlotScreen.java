@@ -175,8 +175,8 @@ public class HiveSlotScreen extends AnimatedGuiScreen<Container> {
 
         val tooltip = new ItemTooltip(item.getName(), item.getCharacteristics(), item.getDescription());
         carved.registerEvent(PreRenderEvent.class, event -> {
-            if (carved.isHover() && !Animation.hasAnimation(mainElement, "open-close"))
-                tooltip.render();
+//            if (carved.isHover() && !Animation.hasAnimation(mainElement, "open-close"))
+//                tooltip.render();
         });
 
         carved.registerEvent(HoverEvent.class, event -> {
@@ -191,30 +191,30 @@ public class HiveSlotScreen extends AnimatedGuiScreen<Container> {
             });
         });
 
-        carved.registerEvent(MouseLeftClickEvent.class, event -> {
-            val itemName = item.getName();
-            val amount = item.getAmount();
-
-            switch (item.getType()) {
-                case EGG:
-                    confirmationModal.open("beeswarm.inventory.use2", () -> {
-                        ModTransferManager.get().send(
-                                ModTransferChannel.HIVE_SLOT_ITEM_USE, beeIndex, itemName, 1L);
-                        close();
-                    });
-                    break;
-                case JELLY:
-                    jellyModal.open(itemName, amount, itemName.contains("star"));
-                    break;
-                case TREAT:
-                    amountModal.open(amount, input -> {
-                        ModTransferManager.get().send(
-                                ModTransferChannel.HIVE_SLOT_ITEM_USE, beeIndex, itemName, input);
-                        close();
-                    });
-                    break;
-            }
-        });
+//        carved.registerEvent(MouseLeftClickEvent.class, event -> {
+//            val itemName = item.getName();
+//            val amount = item.getAmount();
+//
+//            switch (item.getType()) {
+//                case EGG:
+//                    confirmationModal.open("beeswarm.inventory.use2", () -> {
+//                        ModTransferManager.get().send(
+//                                ModTransferChannel.HIVE_SLOT_ITEM_USE, beeIndex, itemName, 1L);
+//                        close();
+//                    });
+//                    break;
+//                case JELLY:
+//                    jellyModal.open(itemName, amount, itemName.contains("star"));
+//                    break;
+//                case TREAT:
+//                    amountModal.open(amount, input -> {
+//                        ModTransferManager.get().send(
+//                                ModTransferChannel.HIVE_SLOT_ITEM_USE, beeIndex, itemName, input);
+//                        close();
+//                    });
+//                    break;
+//            }
+//        });
 
         return carved;
     }

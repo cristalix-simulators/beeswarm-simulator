@@ -16,4 +16,9 @@ public class Treat extends AbstractItem implements InventoryItem {
 
     int bond;
 
+    @Override
+    public InventoryItem.Category getCategory() {
+        return InventoryItem.Category.TREAT;
+    }
+
 }

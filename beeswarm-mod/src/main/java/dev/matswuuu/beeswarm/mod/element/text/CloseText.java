@@ -12,8 +12,7 @@ public class CloseText extends Text {
         setValue(defaultText);
         registerEvent(HoverEvent.class, event -> {
             val text = event.isHover() ?
-                    I18N.BEESWARM_ELEMENT_SCREEN_REWARD_PREVIEW_CLOSE_BUTTON :
-                    I18N.BEESWARM_ELEMENT_SCREEN_REWARD_PREVIEW_TITLE;
+                    I18N.BEESWARM_ELEMENT_SCREEN_REWARD_PREVIEW_CLOSE_BUTTON : defaultText;
             setValue(text);
         });
         registerEvent(MouseLeftReleaseEvent.class, event -> runnable.run());

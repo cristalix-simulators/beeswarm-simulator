@@ -56,7 +56,7 @@ public class BeeSwarmGamePlayerService {
         var itemAmount = item.getAmount() + amount;
         item.setAmount(itemAmount);
 
-        if (item instanceof InventoryItem) {
+        if (item instanceof InventoryItem inventoryItem) {
             if (itemAmount <= 0) {
                 ModTransferManager.get().send(ModTransferChannel.ITEM_REMOVE, user, itemName);
             } else if (!items.containsKey(itemName)) {
@@ -65,7 +65,7 @@ public class BeeSwarmGamePlayerService {
                         item.getLocalizedName(),
                         item.getDescription(),
                         descriptionService.getListDescription(itemName),
-                        item.getClass().getSimpleName(),
+                        inventoryItem.getCategory().name(),
                         item instanceof UsableItem,
                         item instanceof RepeatableUsableItem,
                         itemAmount

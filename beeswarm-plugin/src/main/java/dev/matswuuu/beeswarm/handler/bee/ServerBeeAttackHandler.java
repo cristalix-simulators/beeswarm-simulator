@@ -139,7 +139,7 @@ public class ServerBeeAttackHandler extends BeeAttackHandler {
                 target.getEntity().die();
                 gamePlayer.getTargetMobs().remove(target);
             }
-        }, RandomUtils.nextInt(2, 3), TimeUnit.SECONDS);
+        }, RandomUtils.nextInt(1, 2), TimeUnit.SECONDS);
     }
 
 }

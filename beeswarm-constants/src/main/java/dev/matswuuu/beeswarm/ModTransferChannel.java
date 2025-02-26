@@ -29,9 +29,6 @@ public class ModTransferChannel {
     public final String WORLD_SCREEN_OPEN = "bss:open-world-screen";
     public final String WORLD_SCREEN_UPDATE = "bss:update-worlds";
 
-    public final String PASSIVE_ABILITY_ADD = "bss:add_passive";
-    public final String PASSIVE_ABILITY_REMOVE = "bss:remove_passive";
-
     public final String BADGES_ADD = "bss:add-badges";
     public final String BADGES_UPDATE = "bss:update-badges";
 
