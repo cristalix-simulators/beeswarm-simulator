@@ -1,6 +1,6 @@
 package dev.matswuuu.beeswarm.mod.event.item;
 
-import dev.matswuuu.beeswarm.mod.data.item.InventoryItem;
+import dev.matswuuu.beeswarm.mod.data.item.AbstractItem;
 import dev.matswuuu.sprukkit.mod.event.AbstractEvent;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -12,6 +12,6 @@ import lombok.experimental.FieldDefaults;
 @RequiredArgsConstructor
 public class ItemEvent extends AbstractEvent {
 
-    InventoryItem item;
+    AbstractItem item;
 
 }

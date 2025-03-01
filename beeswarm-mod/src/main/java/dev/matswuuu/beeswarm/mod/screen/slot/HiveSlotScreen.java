@@ -1,15 +1,13 @@
 package dev.matswuuu.beeswarm.mod.screen.slot;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.mod.element.modal.AmountModal;
 import dev.matswuuu.beeswarm.mod.element.modal.ConfirmationModal;
-import dev.matswuuu.beeswarm.mod.data.item.InventoryItem;
+import dev.matswuuu.beeswarm.mod.data.item.AbstractItem;
 import dev.matswuuu.beeswarm.mod.element.screen.AnimatedGuiScreen;
 import dev.matswuuu.beeswarm.mod.element.text.NumericText;
 import dev.matswuuu.beeswarm.mod.screen.inventory.ItemTooltip;
 import dev.matswuuu.beeswarm.mod.utils.ElementUtil;
 import dev.matswuuu.beeswarm.mod.utils.NumberFormatter;
-import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.xdark.clientapi.item.ItemStack;
 import gg.cristalix.particle.system.ParticleData;
 import gg.cristalix.particle.system.ParticleSystem;
@@ -23,7 +21,6 @@ import lombok.val;
 import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.event.HoverEvent;
-import ru.cristalix.enginex.event.input.MouseLeftClickEvent;
 import ru.cristalix.enginex.event.tick.PreRenderEvent;
 import ru.cristalix.enginex.util.*;
 import ru.cristalix.enginex.util.color.Palette;
@@ -161,7 +158,7 @@ public class HiveSlotScreen extends AnimatedGuiScreen<Container> {
                 .addChild(beeNameText, levelText, bondText, progressBar);
     }
 
-    private CarvedRectangle createItemRect(InventoryItem item, int beeIndex) {
+    private CarvedRectangle createItemRect(AbstractItem item, int beeIndex) {
         val image = new Image(item.getName())
                 .setSize(new V3(48, 48))
                 .setOriginAndAlign(Relative.CENTER)
@@ -219,7 +216,7 @@ public class HiveSlotScreen extends AnimatedGuiScreen<Container> {
         return carved;
     }
 
-    public void open(List<InventoryItem> items) {
+    public void open(List<AbstractItem> items) {
         emptyText.setEnabled(items.isEmpty());
         for (val i : items)
             itemScroll.addChild(createItemRect(i, index));

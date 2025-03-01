@@ -1,21 +1,36 @@
-package dev.matswuuu.beeswarm.mod.screen.inventory;
+package dev.matswuuu.beeswarm.mod.screen.inventory.profile;
 
+import dev.matswuuu.beeswarm.mod.data.item.AbstractItem;
+import dev.matswuuu.beeswarm.mod.data.item.equipment.EquipmentItem;
 import dev.matswuuu.beeswarm.mod.element.PlayerRenderElement;
+import dev.matswuuu.beeswarm.mod.screen.inventory.ItemTooltip;
+import dev.matswuuu.beeswarm.mod.service.item.ItemService;
+import dev.matswuuu.sprukkit.mod.module.BeanInjector;
 import dev.xdark.clientapi.inventory.EntityEquipmentSlot;
 import dev.xdark.clientapi.item.ItemStack;
+import lombok.AccessLevel;
+import lombok.experimental.FieldDefaults;
 import lombok.val;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.event.tick.PostTickEvent;
+import ru.cristalix.enginex.event.tick.PreRenderEvent;
 import ru.cristalix.enginex.event.tick.PreTickEvent;
+import ru.cristalix.enginex.gl.GLUtils;
 import ru.cristalix.enginex.util.ButtonColor;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 
-import java.util.Arrays;
+import java.util.EnumMap;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.stream.Collectors;
 
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class PlayerProfileElement extends Container {
+
+    Map<EntityEquipmentSlot, String> equipment = new HashMap<>();
 
     public PlayerProfileElement() {
         val nickText = new Text()
@@ -76,33 +91,33 @@ public class PlayerProfileElement extends Container {
         });
     }
 
-    private AbstractElement<?> getItemElement(String id) {
-        val itemRender = new ItemRender()
-                .setId(id)
-                .setSize(new V3(56, 56))
-                .setOriginAndAlign(Relative.CENTER);
-        return new Button(ButtonColor.GREY_62)
-                .setSize(new V3(70, 70))
-                .addChild(itemRender);
-    }
-
     private VerticalLayout getLayout(String... ids) {
         val layout = new VerticalLayout(14);
         for (val id : ids) {
-            val itemElement = getItemElement(id);
+            val itemElement = new ProfileSlotElement(id);
             layout.addChild(itemElement);
         }
         return layout;
     }
 
-    public void updateSlot(String id, ItemStack itemStack) {
-        getElementById(id, ItemRender.class).setItem(itemStack);
+    public void updateSlot(String id, ItemStack itemStack, AbstractItem item) {
+        val slotElement = getElementById(id, ProfileSlotElement.class);
+        val tooltip = new ItemTooltip(
+                item.getName(), item.getCharacteristics(), item.getDescription());
+        slotElement.setItem(itemStack).setTooltip(tooltip);
     }
 
     public void updateSlot(EntityEquipmentSlot slot) {
-        val player = Enginex.getPlayer();
-        val itemStack = player.getItemStackFromSlot(slot);
-        updateSlot(slot.getName(), itemStack);
+        val itemStack = Enginex.getPlayer().getItemStackFromSlot(slot);
+        val itemName = itemStack.getTagCompound().getString("beeswarm");
+        if (equipment.getOrDefault(slot, "").equals(itemName)) return;
+
+        val itemService = BeanInjector.getInstance().get(ItemService.class);
+        val item = itemService.getItemMap().get(itemName);
+        if (item != null) {
+            updateSlot(slot.getName(), itemStack, item);
+            equipment.put(slot, itemName);
+        }
     }
 
 }

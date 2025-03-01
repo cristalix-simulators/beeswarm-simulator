@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.mod.data.item;
+package dev.matswuuu.beeswarm.mod.data.item.inventory.usable;
 
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -10,7 +10,7 @@ import lombok.experimental.SuperBuilder;
 @Setter
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class RepeatableInventoryItem extends InventoryItem {
+public class RepeatableItem extends UsableItem {
 
     boolean enabled;
 

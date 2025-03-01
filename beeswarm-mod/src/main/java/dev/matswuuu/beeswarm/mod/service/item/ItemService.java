@@ -1,9 +1,10 @@
 package dev.matswuuu.beeswarm.mod.service.item;
 
+import dev.matswuuu.beeswarm.mod.data.item.inventory.InventoryItem;
 import dev.matswuuu.beeswarm.mod.event.item.AddItemEvent;
 import dev.matswuuu.beeswarm.mod.event.item.RemoveItemEvent;
 import dev.matswuuu.beeswarm.mod.event.item.UpdateItemEvent;
-import dev.matswuuu.beeswarm.mod.data.item.InventoryItem;
+import dev.matswuuu.beeswarm.mod.data.item.AbstractItem;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import lombok.AccessLevel;
@@ -19,9 +20,9 @@ import java.util.stream.Collectors;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class ItemService implements Manager {
 
-    Map<String, InventoryItem> itemMap = new HashMap<>();
+    Map<String, AbstractItem> itemMap = new HashMap<>();
 
-    public void addItem(InventoryItem item) {
+    public void addItem(AbstractItem item) {
         itemMap.put(item.getName(), item);
         new AddItemEvent(item).call();
     }
@@ -37,7 +38,7 @@ public class ItemService implements Manager {
         new UpdateItemEvent(item).call();
     }
 
-    public InventoryItem getItem(String itemName) {
+    public AbstractItem getItem(String itemName) {
         return itemMap.get(itemName);
     }
 
@@ -46,14 +47,24 @@ public class ItemService implements Manager {
 
         List<InventoryItem> items;
         if (types.contains(InventoryItem.Category.ALL)) {
-            items = new ArrayList<>(itemMap.values());
+            items = itemMap.values().stream()
+                    .filter(i -> i instanceof InventoryItem)
+                    .map(i -> (InventoryItem) i)
+                    .collect(Collectors.toList());
         } else {
             items = itemMap.values().stream()
-                    .filter(i -> types.contains(i.getCategory()))
+                    .filter(i -> {
+                        if (!(i instanceof InventoryItem)) return false;
+
+                        val inventoryItem = (InventoryItem) i;
+                        return types.contains(inventoryItem.getCategory());
+                    })
+                    .map(i -> (InventoryItem) i)
                     .collect(Collectors.toList());
         }
+
         val comparator = Comparator.comparing(InventoryItem::getCategory)
-                .thenComparing(InventoryItem::getName);
+                .thenComparing(AbstractItem::getName);
         items.sort(comparator);
 
         return items;

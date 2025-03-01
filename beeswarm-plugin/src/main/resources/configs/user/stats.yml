@@ -105,6 +105,7 @@ stats:
     value: 0
     class: "dev.matswuuu.beeswarm.user.data.PercentageStat"
 
+  # countable
   - name: "CAPACITY"
     value: 0
     class: "dev.matswuuu.beeswarm.user.data.CountableStat"

@@ -1,10 +1,12 @@
 package dev.matswuuu.beeswarm.mod.screen.inventory;
 
+import dev.matswuuu.beeswarm.mod.data.item.inventory.InventoryItem;
 import dev.matswuuu.beeswarm.mod.element.modal.ConfirmationModal;
 import dev.matswuuu.beeswarm.mod.element.screen.BindGuiScreen;
-import dev.matswuuu.beeswarm.mod.data.item.InventoryItem;
+import dev.matswuuu.beeswarm.mod.screen.inventory.control.StatScrollView;
 import dev.matswuuu.beeswarm.mod.screen.inventory.layout.ControlLayout;
 import dev.matswuuu.beeswarm.mod.screen.inventory.layout.ItemCategoryLayout;
+import dev.matswuuu.beeswarm.mod.screen.inventory.profile.PlayerProfileElement;
 import dev.xdark.clientapi.gui.Screen;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
@@ -18,33 +20,29 @@ import ru.cristalix.enginex.util.*;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.stream.Collectors;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class InventoryScreen extends BindGuiScreen<HorizontalLayout> {
 
     ItemCategoryLayout itemCategoryLayout;
+    ControlLayout controlLayout;
 
-    Text useItemLabel;
-    Text repeatItemLabel;
     Text emptyText;
     VerticalScrollView<GridLayout> itemScroll;
     ConfirmationModal confirmationModal = new ConfirmationModal();
 
     public InventoryScreen(int key) {
         super(key);
-
-        useItemLabel = new Text("beeswarm.inventory.use")
-                .setPos(new V3(0, 30))
-                .setOriginAndAlign(Relative.BOTTOM_LEFT)
-                .setEnabled(false);
-        repeatItemLabel = new Text("beeswarm.inventory.autouse")
-                .setPos(new V3(0, 50))
-                .setOriginAndAlign(Relative.BOTTOM_LEFT)
-                .setEnabled(false);
+//        useItemLabel = new Text("beeswarm.inventory.use")
+//                .setPos(new V3(0, 30))
+//                .setOriginAndAlign(Relative.BOTTOM_LEFT)
+//                .setEnabled(false);
+//        repeatItemLabel = new Text("beeswarm.inventory.autouse")
+//                .setPos(new V3(0, 50))
+//                .setOriginAndAlign(Relative.BOTTOM_LEFT)
+//                .setEnabled(false);
 
         itemScroll = new VerticalScrollView<>(GridLayout.class)
                 .setSize(new V3(606, 382))
@@ -62,34 +60,45 @@ public class InventoryScreen extends BindGuiScreen<HorizontalLayout> {
                 .setScale(1.48)
                 .setOriginAndAlign(Relative.CENTER);
 
-        itemCategoryLayout = new ItemCategoryLayout();
-        val controlLayout = getControlLayout();
-
         val inventory = new CarvedRectangle()
+                .setId("inventory")
                 .setCarveCorners(false, false, true, true)
                 .setSize(new V3(648, 410))
                 .setColor(Palette.GREY_DARK_62)
-                .addChild(itemScroll, emptyText, itemCategoryLayout, controlLayout);
+                .addChild(itemScroll, emptyText);
 
         mainElement = new HorizontalLayout()
                 .setOriginAndAlign(Relative.CENTER)
                 .addChild(new PlayerProfileElement(), inventory);
-
         addChild(mainElement);
         addModal(confirmationModal);
+
+        itemCategoryLayout = new ItemCategoryLayout();
+        controlLayout = getControlLayout();
+        inventory.addChild(itemCategoryLayout, controlLayout);
     }
 
     private ControlLayout getControlLayout() {
         val layout = new ControlLayout();
         val inventoryElement = layout.addControlElement("inventory", selected -> {
-            itemCategoryLayout.setEnabled(selected);
+            itemCategoryLayout.setShown(selected);
             itemScroll.setEnabled(selected);
+            emptyText.setEnabled(itemScroll.getChilds().isEmpty());
         });
+        layout.setSelected(inventoryElement);
+
         layout.addControlElement("preferences", selected -> {
+            emptyText.setEnabled(false);
         });
+
+        val statScroll = new StatScrollView();
+        getElementById("inventory").addChild(statScroll);
         layout.addControlElement("stats", selected -> {
+            emptyText.setEnabled(false);
+            statScroll.setEnabled(selected);
+            if (selected) statScroll.pendUpdate();
         });
-        layout.select(inventoryElement);
+
         return layout;
     }
 
@@ -113,12 +122,13 @@ public class InventoryScreen extends BindGuiScreen<HorizontalLayout> {
     }
 
     public void update(List<InventoryItem> items) {
-        emptyText.setEnabled(items.isEmpty());
         itemScroll.clearChilds();
         for (val item : items) {
-            val element = getItem(item);
+            val element = new InventoryItemElement(item);
             itemScroll.addChild(element);
         }
+        emptyText.setEnabled(itemScroll.getChilds().isEmpty());
+        controlLayout.setSelected(controlLayout.getSelected());
 
         updateCategories();
     }
@@ -128,17 +138,6 @@ public class InventoryScreen extends BindGuiScreen<HorizontalLayout> {
         val inventoryKey = Enginex.getClientApi().settingsManager().getBindingByName("key.inventory");
         if (code == key || code == inventoryKey.getKeyCode()) close();
         else super.keyTyped(screen, c, code);
-    }
-
-    private InventoryItemElement getItem(InventoryItem item) {
-        val element = new InventoryItemElement(item);
-        val tooltip = new ItemTooltip(item.getName(), item.getCharacteristics(), item.getDescription());
-        element.registerEvent(PreRenderEvent.class, event -> {
-            if (element.isHover() && !Animation.hasAnimation(mainElement, "open-close")) {
-                tooltip.updateTooltipPosition(GLUtils.getMousePos());
-            }
-        });
-        return element;
     }
 
 }

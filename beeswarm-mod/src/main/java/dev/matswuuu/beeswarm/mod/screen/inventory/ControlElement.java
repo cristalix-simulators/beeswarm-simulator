@@ -26,16 +26,19 @@ public class ControlElement extends CarvedRectangle {
     V3 defaultSize;
     V3 hoverSize;
     V3 selectedSize;
+    V3 hiddenSize;
 
     @NonFinal
     boolean selected;
 
     public ControlElement(String imagePath, Consumer<Boolean> consumer,
-                         V3 defaultSize, V3 hoverSize, V3 selectedSize) {
+                          V3 defaultSize, V3 hoverSize, V3 selectedSize,
+                          V3 hiddenSize) {
         this.consumer = consumer;
         this.defaultSize = defaultSize;
         this.hoverSize = hoverSize;
         this.selectedSize = selectedSize;
+        this.hiddenSize = hiddenSize;
 
         val image = new Image(imagePath)
                 .setSize(new V3(28, 28))
@@ -68,6 +71,31 @@ public class ControlElement extends CarvedRectangle {
                 Animation.DEFAULT_ANIMATION_SPEED,
                 EasingFunc.EASE_OUT_CUBIC
         );
+    }
+
+    @Override
+    public ControlElement setEnabled(boolean enabled) {
+        if (enabled) super.setEnabled(true);
+
+        val target = enabled ?
+                selected ?
+                        selectedSize :
+                            isHover ? hoverSize : defaultSize
+                : hiddenSize;
+
+        SimpleAnimation.playWithBuilder(
+                this,
+                "enable",
+                Animation.DEFAULT_ANIMATION_SPEED / 2,
+                EasingFunc.EASE_OUT_CUBIC,
+                builder -> {
+                    builder.setAlpha(enabled ? 1 : 0);
+                    builder.setSize(target);
+                }
+        ).onStop(e -> {
+            if (!enabled) setEnabled(false);
+        });
+        return this;
     }
 
 }

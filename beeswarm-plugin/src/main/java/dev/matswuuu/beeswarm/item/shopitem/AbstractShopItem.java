@@ -30,18 +30,9 @@ public abstract class AbstractShopItem extends AbstractItem implements Equipable
         this.part = builder.part;
         this.buffs = builder.buffs == null ? Map.of() : builder.buffs;
 
-        var material = switch (part) {
-            case HAT -> Material.CHAINMAIL_HELMET;
-            case BAG -> Material.CHAINMAIL_CHESTPLATE;
-            case BELT -> Material.CHAINMAIL_LEGGINGS;
-            case BOOTS -> Material.CHAINMAIL_BOOTS;
-            case TOOL -> Material.WOOD_SPADE;
-            case SPRINKLER -> Material.STONE;
-        };
-
         this.texture = Utils.getTexturedItemStack(name);
         texture.setUnbreakable(true);
-        texture.setType(material);
+        texture.setType(part.getMaterial());
         texture.addItemFlags(ItemFlag.values());
     }
 

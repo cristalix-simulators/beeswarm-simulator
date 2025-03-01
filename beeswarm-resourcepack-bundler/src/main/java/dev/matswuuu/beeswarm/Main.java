@@ -179,6 +179,7 @@ public class Main {
         }
 
         TokenModelBundler.bundle();
+        EntityModelMover.move();
 
         // input
         for (var f : FileUtils.listFiles(in, null, true))

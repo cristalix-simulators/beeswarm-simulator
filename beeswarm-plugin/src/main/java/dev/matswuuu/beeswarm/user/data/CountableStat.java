@@ -4,8 +4,8 @@ import dev.matswuuu.beeswarm.I18N;
 
 public class CountableStat extends Stat {
 
-    public CountableStat(String name, float value) {
-        super(name, value);
+    public CountableStat(String name, float value, int index) {
+        super(name, value, index);
     }
 
     @Override

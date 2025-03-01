@@ -1,25 +1,19 @@
-package dev.matswuuu.beeswarm.mod.data.item;
+package dev.matswuuu.beeswarm.mod.data.item.inventory;
 
-import lombok.*;
+import dev.matswuuu.beeswarm.mod.data.item.AbstractItem;
+import dev.xdark.clientapi.item.Item;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import lombok.experimental.NonFinal;
 import lombok.experimental.SuperBuilder;
 
-import java.util.List;
-
 @SuperBuilder
-@Data
+@Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class InventoryItem {
+public class InventoryItem extends AbstractItem {
 
-    String name;
-    String localizedName;
-    String description;
-    List<String> characteristics;
     Category category;
-
-    @NonFinal
-    long amount;
 
     @Getter
     @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

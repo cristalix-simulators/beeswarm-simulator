@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.mod.listener.item;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
-import dev.matswuuu.beeswarm.mod.data.item.InventoryItem;
+import dev.matswuuu.beeswarm.mod.data.item.AbstractItem;
 import dev.matswuuu.beeswarm.mod.service.item.ItemService;
 
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
@@ -14,13 +14,13 @@ import lombok.experimental.FieldDefaults;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class AddItemMessageListener implements MessageListener<InventoryItem> {
+public class AddItemMessageListener implements MessageListener<AbstractItem> {
 
     ItemService itemService;
 
     @Override
-    public Class<InventoryItem> getObjectType() {
-        return InventoryItem.class;
+    public Class<AbstractItem> getObjectType() {
+        return AbstractItem.class;
     }
 
     @Override
@@ -29,7 +29,7 @@ public class AddItemMessageListener implements MessageListener<InventoryItem> {
     }
 
     @Override
-    public void onReceived(ByteBufHandlerService context, InventoryItem object) {
+    public void onReceived(ByteBufHandlerService context, AbstractItem object) {
         itemService.addItem(object);
     }
 

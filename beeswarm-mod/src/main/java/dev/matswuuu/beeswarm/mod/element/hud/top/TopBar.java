@@ -31,9 +31,6 @@ public class TopBar extends HorizontalLayout {
     @NonFinal
     boolean hide;
 
-    @NonFinal
-    boolean wasCategoryOpened;
-
     public TopBar() {
         val defaultPos = new V3(-2, 16);
 
@@ -75,19 +72,6 @@ public class TopBar extends HorizontalLayout {
         setPos(defaultPos);
         setOriginAndAlign(Relative.TOP);
         addChild(honeyBlock, pollenBar);
-
-        registerEvent(SocialsUpdateStateEvent.class, event -> {
-            val opened = event.isCategoryOpened();
-            if (wasCategoryOpened == opened) return;
-            wasCategoryOpened = opened;
-
-            SimpleAnimation.playOffset(
-                    this,
-                    opened ? new V3(0, 72) : new V3(0, 0),
-                    Animation.DEFAULT_ANIMATION_SPEED,
-                    Animation.DEFAULT_OUT_ANIMATION
-            );
-        });
 
         registerEvent(PreTickEvent.class, event -> {
             val key = Enginex.getGameSettings().getPlayerListShortcutKey();

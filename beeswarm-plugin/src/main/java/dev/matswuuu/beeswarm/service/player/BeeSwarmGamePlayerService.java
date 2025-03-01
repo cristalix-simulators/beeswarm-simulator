@@ -56,23 +56,12 @@ public class BeeSwarmGamePlayerService {
         var itemAmount = item.getAmount() + amount;
         item.setAmount(itemAmount);
 
-        if (item instanceof InventoryItem inventoryItem) {
-            if (itemAmount <= 0) {
-                ModTransferManager.get().send(ModTransferChannel.ITEM_REMOVE, user, itemName);
-            } else if (!items.containsKey(itemName)) {
-                ModTransferManager.get().send(ModTransferChannel.ITEM_ADD, user,
-                        itemName,
-                        item.getLocalizedName(),
-                        item.getDescription(),
-                        descriptionService.getListDescription(itemName),
-                        inventoryItem.getCategory().name(),
-                        item instanceof UsableItem,
-                        item instanceof RepeatableUsableItem,
-                        itemAmount
-                );
-            } else {
-                ModTransferManager.get().send(ModTransferChannel.ITEM_UPDATE, user, itemName, itemAmount);
-            }
+        if (itemAmount <= 0) {
+            ModTransferManager.get().send(ModTransferChannel.ITEM_REMOVE, user, itemName);
+        } else if (!items.containsKey(itemName)) {
+            ModTransferManager.get().send(ModTransferChannel.ITEM_ADD, user, item);
+        } else {
+            ModTransferManager.get().send(ModTransferChannel.ITEM_UPDATE, user, itemName, itemAmount);
         }
 
         if (itemAmount <= 0) items.remove(itemName);

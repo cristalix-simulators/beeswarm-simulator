@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.user.listener;
 
 import dev.matswuuu.beeswarm.event.user.item.ItemAmountChangeEvent;
+import dev.matswuuu.beeswarm.service.player.BeeSwarmGamePlayerService;
 import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
@@ -14,13 +15,14 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class ItemAmountChangeListener {
 
-    UserRepository userRepository;
+    BeeSwarmGamePlayerService playerService;
 
     @GenericEventHandler(inheritedEvents = true, priority = EventPriority.MONITOR)
     public void onItemAmountChange(ItemAmountChangeEvent<?> event) {
         var amount = event.getAmount();
-        if (amount == 0) return;
-        userRepository.changeItemAmount(event.getGamePlayer(), event.getItem(), amount);
+        if (amount != 0) {
+            playerService.addItem(event.getGamePlayer(), event.getItem(), amount);
+        }
     }
 
 }

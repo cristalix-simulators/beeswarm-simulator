@@ -1,12 +1,9 @@
 package dev.matswuuu.beeswarm.mod.screen.inventory;
 
-import dev.matswuuu.beeswarm.mod.event.item.AddItemEvent;
-import dev.matswuuu.beeswarm.mod.event.item.UpdateItemEvent;
-import dev.matswuuu.beeswarm.mod.event.item.RemoveItemEvent;
+import dev.matswuuu.beeswarm.mod.data.item.inventory.InventoryItem;
 import dev.matswuuu.beeswarm.mod.element.hud.bind.OverlayBindElement;
 import dev.matswuuu.beeswarm.mod.input.bind.overlay.hotbar.HotBarBind;
 import dev.matswuuu.beeswarm.mod.element.hud.bind.HotBarBindElement;
-import dev.matswuuu.beeswarm.mod.data.item.InventoryItem;
 import dev.matswuuu.beeswarm.mod.service.item.ItemService;
 
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
@@ -21,8 +18,6 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.lwjgl.input.Keyboard;
 import ru.cristalix.enginex.Enginex;
-
-import java.util.List;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

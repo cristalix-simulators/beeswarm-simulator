@@ -1,13 +1,8 @@
 package dev.matswuuu.beeswarm.mod.screen.inventory;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
-import dev.matswuuu.beeswarm.mod.data.item.RepeatableInventoryItem;
-import dev.matswuuu.beeswarm.mod.data.item.UsableInventoryItem;
-import dev.matswuuu.beeswarm.mod.element.modal.ConfirmationModal;
-import dev.matswuuu.beeswarm.mod.data.item.InventoryItem;
+import dev.matswuuu.beeswarm.mod.data.item.AbstractItem;
+import dev.matswuuu.beeswarm.mod.data.item.inventory.InventoryItem;
 import dev.matswuuu.beeswarm.mod.element.text.NumericText;
-import dev.matswuuu.beeswarm.mod.utils.NumberFormatter;
-import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
@@ -15,9 +10,8 @@ import lombok.val;
 import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.event.HoverEvent;
-import ru.cristalix.enginex.event.input.MouseLeftClickEvent;
-import ru.cristalix.enginex.event.input.MouseRightClickEvent;
-import ru.cristalix.enginex.event.tick.PreTickEvent;
+import ru.cristalix.enginex.event.tick.PreRenderEvent;
+import ru.cristalix.enginex.gl.GLUtils;
 import ru.cristalix.enginex.util.ButtonColor;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Palette;
@@ -53,10 +47,13 @@ public class InventoryItemElement extends Button {
                 .setOriginAndAlign(Relative.TOP)
                 .setInteractive(false);
 
+        setActive(false);
         setButtonColor(ButtonColor.GREY_62);
         setOriginAndAlign(Relative.TOP);
         setSize(new V3(110, 118));
         addChild(image, textRectangle);
+
+        registerEvents();
 
 //        if (item instanceof UsableInventoryItem) {
 //            registerEvent(MouseLeftClickEvent.class, event -> {
@@ -106,6 +103,20 @@ public class InventoryItemElement extends Button {
 //                }
 //            });
 //        }
+    }
+
+    private void registerEvents() {
+        registerEvent(HoverEvent.class, event -> {
+            Animation.stop(genericThis, "interactive");
+            if (isHover) smoothChangeColor(buttonColor.getHoverColor(), 0.15);
+            else smoothChangeColor(buttonColor.getDefaultColor(), 0.15);
+        });
+        val tooltip = new ItemTooltip(item.getName(), item.getCharacteristics(), item.getDescription());
+        registerEvent(PreRenderEvent.class, event -> {
+            if (isHover) {
+                tooltip.updateTooltipPosition(GLUtils.getMousePos());
+            }
+        });
     }
 
 }

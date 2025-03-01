@@ -4,8 +4,13 @@ import dev.matswuuu.beeswarm.I18N;
 
 public class PercentageStat extends Stat {
 
-    public PercentageStat(String name, float value) {
-        super(name, value);
+    public PercentageStat(String name, float value, int index) {
+        super(name, value, index);
+    }
+
+    @Override
+    public float getDisplayValue() {
+        return super.getDisplayValue() * 100;
     }
 
     @Override

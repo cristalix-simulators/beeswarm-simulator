@@ -2,7 +2,6 @@ package dev.matswuuu.beeswarm.mod.screen.slot;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.ModTransferChannel;
-import dev.matswuuu.beeswarm.mod.data.item.InventoryItem;
 import dev.matswuuu.beeswarm.mod.service.item.ItemService;
 
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;

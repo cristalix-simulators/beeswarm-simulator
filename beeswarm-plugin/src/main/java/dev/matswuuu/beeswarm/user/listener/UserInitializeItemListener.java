@@ -31,21 +31,10 @@ public class UserInitializeItemListener {
         var args = new Object[0];
 
         for (var item : items.values()) {
-            if (item instanceof InventoryItem inventoryItem) {
-                var itemName = item.getName();
-                args = ArrayUtils.addAll(args,
-                        itemName,
-                        item.getLocalizedName(),
-                        item.getDescription(),
-                        descriptionService.getListDescription(itemName),
-                        inventoryItem.getCategory().name(),
-                        item instanceof UsableItem,
-                        item instanceof RepeatableUsableItem,
-                        item.getAmount());
-            }
+            args = ArrayUtils.addAll(args, item);
         }
 
-        ModTransferManager.get().send(ModTransferChannel.ITEMS_ADD, user, args);
+        ModTransferManager.get().send(ModTransferChannel.ITEMS_ADD, user, items.values());
     }
 
 }

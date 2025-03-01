@@ -3,6 +3,8 @@ package dev.matswuuu.beeswarm.mod.element.text;
 import dev.matswuuu.beeswarm.mod.utils.NumberFormatter;
 import dev.matswuuu.sprukkit.mod.service.logger.LoggingService;
 import lombok.AccessLevel;
+import lombok.Setter;
+import lombok.experimental.Accessors;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import lombok.var;
@@ -10,12 +12,14 @@ import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.Text;
 import ru.cristalix.enginex.event.tick.PreTickEvent;
 
+import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
 import java.util.regex.Pattern;
 
+@Accessors(chain = true)
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class NumericText extends Text {
 
@@ -23,6 +27,9 @@ public class NumericText extends Text {
     private static final Pattern _PATTERN = Pattern.compile(REGEX);
 
     public static boolean keyDown;
+
+    @Setter
+    DecimalFormat decimalFormat = new DecimalFormat("#,###");
 
     boolean lastState;
 
@@ -59,7 +66,7 @@ public class NumericText extends Text {
             try {
                 val number = Double.parseDouble(stringNumber);
                 result.append(keyDown ?
-                        String.format("%,.0f", number) :
+                        decimalFormat.format(number) :
                         NumberFormatter.formatNumber(number));
             } catch (NumberFormatException ignore) {
                 LoggingService.error("NumericText: Could not format number '%s'", stringNumber);

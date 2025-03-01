@@ -11,8 +11,8 @@ public class ProgressiveStat extends PercentageStat {
 
     List<Float> numbers = new ArrayList<>();
 
-    public ProgressiveStat(String name, float value) {
-        super(name, value);
+    public ProgressiveStat(String name, float value, int index) {
+        super(name, value, index);
     }
 
     @Override

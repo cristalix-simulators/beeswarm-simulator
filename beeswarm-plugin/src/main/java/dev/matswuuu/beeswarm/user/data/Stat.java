@@ -18,16 +18,24 @@ import java.io.Serializable;
 public abstract class Stat implements Cloneable, Serializable {
 
     String name;
+    float defaultValue;
+    int index;
 
     @NonFinal
     float value;
 
-    protected Stat(String name, float defaultValue) {
+    protected Stat(String name, float defaultValue, int index) {
         this.name = name;
+        this.defaultValue = defaultValue;
         this.value = defaultValue;
+        this.index = index;
     }
 
     abstract public String getI18NStateKey(boolean active);
+
+    public float getDisplayValue() {
+        return value - defaultValue;
+    }
 
     public String getI18NKey() {
         return I18NPattern.STAT_LOCALIZED_NAME_PATTERN
