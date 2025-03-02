@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.mod.service.bee;
 
+import dev.matswuuu.beeswarm.mod.data.entity.ClientEntity;
 import dev.matswuuu.beeswarm.mod.data.entity.bee.ClientBee;
-import dev.matswuuu.beeswarm.mod.data.entity.enemy.EnemyMob;
 import dev.matswuuu.beeswarm.mod.event.entity.EntityDieEvent;
 import dev.matswuuu.beeswarm.mod.event.entity.EntitySpawnEvent;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
@@ -20,7 +20,7 @@ public class BeeService implements Manager {
     public static final List<Integer> POLLEN_ID = Arrays.asList(38, 3154);
 
     List<ClientBee> bees = new ArrayList<>(Collections.nCopies(50, null));
-    List<EnemyMob> targetMobs = new ArrayList<>();
+    List<ClientEntity> targetMobs = new ArrayList<>();
 
     public ClientBee getBee(int index) {
         return bees.get(index);

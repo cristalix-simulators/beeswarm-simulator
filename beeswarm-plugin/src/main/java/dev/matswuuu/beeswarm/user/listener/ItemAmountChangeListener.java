@@ -2,7 +2,6 @@ package dev.matswuuu.beeswarm.user.listener;
 
 import dev.matswuuu.beeswarm.event.user.item.ItemAmountChangeEvent;
 import dev.matswuuu.beeswarm.service.player.BeeSwarmGamePlayerService;
-import dev.matswuuu.beeswarm.user.UserRepository;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;

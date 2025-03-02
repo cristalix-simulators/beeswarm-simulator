@@ -9,8 +9,6 @@ import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.handler.ByteBufWriter;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import org.springframework.core.Ordered;
-import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
 @Component

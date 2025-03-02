@@ -1,11 +1,9 @@
 package dev.matswuuu.beeswarm.listener.challenge.ant;
 
-import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.challenge.ant.AntChallengeEndEvent;
 import dev.matswuuu.beeswarm.event.user.mob.enemy.EnemyMobDieEvent;
 import dev.matswuuu.sprukkit.library.annotation.scheduling.BukkitSync;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
-import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -26,7 +24,7 @@ public class AntChallengeEndMobEventListener {
             var lawnmowerEntity = lawnmower.getEntity();
             if (lawnmowerEntity != null) {
                 lawnmowerEntity.die();
-                ModTransferManager.get().send(ModTransferChannel.REMOVE_ENTITY, gamePlayer, lawnmower.getUuid());
+//                ModTransferManager.get().send(ModTransferChannel.REMOVE_ENTITY, gamePlayer, lawnmower.getUuid());
             }
         }
     }

@@ -1,9 +1,6 @@
 package dev.matswuuu.beeswarm.mod.listener.bee.ability.activate.vicious;
 
 import dev.matswuuu.beeswarm.mod.event.bee.ability.BeeAbilityActivateEvent;
-import dev.matswuuu.beeswarm.mod.event.entity.EntitySpawnEvent;
-import dev.matswuuu.beeswarm.mod.service.bee.BeeService;
-import dev.matswuuu.beeswarm.mod.utils.RandomUtils;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventListener;
 import dev.matswuuu.sprukkit.mod.util.ItemBuilder;
@@ -13,15 +10,11 @@ import dev.xdark.clientapi.inventory.EntityEquipmentSlot;
 import dev.xdark.clientapi.item.Item;
 import dev.xdark.clientapi.item.ItemStack;
 import dev.xdark.clientapi.math.Rotations;
-import lombok.AccessLevel;
-import lombok.RequiredArgsConstructor;
-import lombok.experimental.FieldDefaults;
 import lombok.val;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.animation.EasingFunc;
 import ru.cristalix.enginex.element.Container;
-import ru.cristalix.enginex.util.math.V3;
 
 @Component
 public class BeeAbilityActivateShootingSpikeListener implements EventListener<BeeAbilityActivateEvent> {

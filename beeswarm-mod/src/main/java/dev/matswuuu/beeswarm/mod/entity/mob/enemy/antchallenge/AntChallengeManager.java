@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.mod.entity.mob.enemy.antchallenge;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
-import dev.matswuuu.beeswarm.mod.data.entity.enemy.ant.Ant;
 import dev.matswuuu.beeswarm.mod.data.entity.enemy.ant.Lawnmower;
 import dev.matswuuu.beeswarm.mod.element.entity.enemy.ant.LawnmowerPath;
 import dev.matswuuu.beeswarm.mod.element.entity.enemy.ant.AntChallengeTextInfo;
@@ -23,8 +22,6 @@ import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.renderer.contexts.Overlay;
 import ru.cristalix.enginex.renderer.contexts.WorldContext;
 
-import java.util.Collection;
-
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
@@ -35,11 +32,11 @@ public class AntChallengeManager implements Manager {
 
     @Override
     public void registerEvents(EventManager eventManager) {
-        eventManager.registerEventHandler(EntitySpawnEvent.class, event -> {
-            val mob = event.getEntity();
-            if (mob instanceof Ant)
-                beeService.getTargetMobs().add((Ant) mob);
-        });
+//        eventManager.registerEventHandler(EntitySpawnEvent.class, event -> {
+//            val mob = event.getEntity();
+//            if (mob instanceof Ant)
+//                beeService.getTargetMobs().add((Ant) mob);
+//        });
 
         Enginex.registerEvent(BlockRightClick.class, event -> {
             val position = event.getPosition();
@@ -51,10 +48,10 @@ public class AntChallengeManager implements Manager {
 
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
-        modTransferManager.registerCollectionChannel(
-                ModTransferChannel.ANT_CHALLENGE_ANTS_SPAWN,
-                Ant.class, this::spawnAnts
-        );
+//        modTransferManager.registerCollectionChannel(
+//                ModTransferChannel.ANT_CHALLENGE_ANTS_SPAWN,
+//                Ant.class, this::spawnAnts
+//        );
         modTransferManager.registerChannel(
                 ModTransferChannel.ANT_CHALLENGE_START,
                 long.class, info::start
@@ -81,10 +78,10 @@ public class AntChallengeManager implements Manager {
         );
     }
 
-    private void spawnAnts(Collection<Ant> ants) {
-        for (val ant : ants)
-            new EntitySpawnEvent<>(ant).call();
-    }
+//    private void spawnAnts(Collection<Ant> ants) {
+//        for (val ant : ants)
+//            new EntitySpawnEvent<>(ant).call();
+//    }
 
     private void createLawnmowerPath(AdvancedByteBuf data) {
         val pos1 = data.readV3().add(0, 1, 0);

@@ -6,10 +6,8 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import ru.cristalix.enginex.element.GridLayout;
 import ru.cristalix.enginex.element.VerticalLayout;
 import ru.cristalix.enginex.event.input.MouseLeftReleaseEvent;
-import ru.cristalix.enginex.util.LayoutPriority;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.math.V3;
 

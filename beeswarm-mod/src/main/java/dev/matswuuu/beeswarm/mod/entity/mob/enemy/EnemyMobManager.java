@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.mod.entity.mob.enemy;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
-import dev.matswuuu.beeswarm.mod.data.entity.enemy.EnemyMob;
 import dev.matswuuu.beeswarm.mod.element.entity.enemy.RespawnText;
 import dev.matswuuu.beeswarm.mod.event.entity.EntityDieEvent;
 import dev.matswuuu.beeswarm.mod.event.world.WorldChangeEvent;
@@ -34,8 +33,8 @@ public class EnemyMobManager implements Manager {
     public void registerEvents(EventManager eventManager) {
         eventManager.registerEventHandler(EntityDieEvent.class, event -> {
             val mob = event.getEntity();
-            if (mob instanceof EnemyMob)
-                beeService.getTargetMobs().remove(mob);
+//            if (mob instanceof EnemyMob)
+//                beeService.getTargetMobs().remove(mob);
         });
         eventManager.registerEventHandler(WorldChangeEvent.class, event -> {
             val to = event.getTo();

@@ -13,7 +13,6 @@ import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.animation.simple.SimpleAnimation;
 import ru.cristalix.enginex.element.*;
-import ru.cristalix.enginex.event.component.SocialsUpdateStateEvent;
 import ru.cristalix.enginex.event.tick.PreTickEvent;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Palette;

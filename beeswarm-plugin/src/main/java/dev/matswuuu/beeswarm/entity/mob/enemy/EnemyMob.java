@@ -56,8 +56,8 @@ public abstract class EnemyMob extends AbstractMob<EntityEnemyMob> {
     }
 
     public void setHealth(int health) {
-        this.health = health;
-        if (entity != null) entity.setHealth(health);
+//        this.health = health;
+//        if (entity != null) entity.setHealth(health);
     }
 
     public ItemStack getTexture() {

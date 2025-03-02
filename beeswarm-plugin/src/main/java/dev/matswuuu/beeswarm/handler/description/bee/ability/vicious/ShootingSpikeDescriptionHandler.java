@@ -3,7 +3,6 @@ package dev.matswuuu.beeswarm.handler.description.bee.ability.vicious;
 import com.google.gson.JsonObject;
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.handler.description.DescriptionHandler;
-import dev.matswuuu.beeswarm.hive.bee.ability.vicious.Impale;
 import dev.matswuuu.beeswarm.hive.bee.ability.vicious.ShootingSpike;
 import dev.matswuuu.sprukkit.library.util.I18n;
 import org.springframework.stereotype.Component;

@@ -1,9 +1,6 @@
 package dev.matswuuu.beeswarm.mod.service.item;
 
 import dev.matswuuu.beeswarm.mod.data.item.inventory.InventoryItem;
-import dev.matswuuu.beeswarm.mod.event.item.AddItemEvent;
-import dev.matswuuu.beeswarm.mod.event.item.RemoveItemEvent;
-import dev.matswuuu.beeswarm.mod.event.item.UpdateItemEvent;
 import dev.matswuuu.beeswarm.mod.data.item.AbstractItem;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.module.Manager;
@@ -23,19 +20,17 @@ public class ItemService implements Manager {
     Map<String, AbstractItem> itemMap = new HashMap<>();
 
     public void addItem(AbstractItem item) {
-        itemMap.put(item.getName(), item);
-        new AddItemEvent(item).call();
+        val itemName = item.getName();
+        itemMap.put(itemName, item);
     }
 
     public void removeItem(String itemName) {
-        val item = itemMap.remove(itemName);
-        if (item != null) new RemoveItemEvent(item).call();
+        itemMap.remove(itemName);
     }
 
     public void updateItem(String itemName, long amount) {
         val item = itemMap.get(itemName);
         item.setAmount(amount);
-        new UpdateItemEvent(item).call();
     }
 
     public AbstractItem getItem(String itemName) {

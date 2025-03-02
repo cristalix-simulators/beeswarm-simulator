@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.hive.slot;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.WorldName;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.beeswarm.utils.Utils;
@@ -54,7 +55,7 @@ public class SlotManager {
 
     @PostConstruct
     public void init() {
-        var startWorld = gameWorldService.getGameWorld("start-new-year");
+        var startWorld = gameWorldService.getGameWorld(WorldName.START);
         world = startWorld.getWorld();
         var slotsPoints = gameWorldService.getPoints(startWorld, "hiveslot");
 

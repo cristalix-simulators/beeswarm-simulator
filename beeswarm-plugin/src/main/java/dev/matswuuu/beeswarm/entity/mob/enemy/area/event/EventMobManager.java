@@ -74,10 +74,7 @@ public class EventMobManager {
 
     private void removeMob(EventMob mob) {
         mob.getEntity().die();
-
-        var uuid = mob.getUuid();
-        mobs.remove(uuid);
-        ModTransferManager.get().sendAll(ModTransferChannel.REMOVE_ENTITY, uuid);
+        mobs.remove(mob.getUuid());
     }
 
     @GenericEventHandler

@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.mod.screen.inventory.control;
 
-import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.mod.data.stat.Stat;
 import dev.matswuuu.beeswarm.mod.element.loading.LoadingElement;
@@ -20,7 +19,6 @@ import ru.cristalix.enginex.util.math.V3;
 
 import java.text.DecimalFormat;
 import java.util.Collection;
-import java.util.Map;
 
 public class StatScrollView extends VerticalScrollView<GridLayout>
         implements LoadingElement<Collection<Stat>> {

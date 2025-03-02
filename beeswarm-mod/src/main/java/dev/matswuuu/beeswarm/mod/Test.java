@@ -1,42 +1,74 @@
 package dev.matswuuu.beeswarm.mod;
 
-import dev.matswuuu.beeswarm.mod.element.PlayerRenderElement;
-import dev.matswuuu.sprukkit.mod.annotations.component.Component;
-import dev.matswuuu.sprukkit.mod.module.Manager;
-import dev.xdark.clientapi.entity.EntityProvider;
-import dev.xdark.clientapi.event.chat.ChatSend;
+import dev.matswuuu.beeswarm.mod.element.screen.BindGuiScreen;
+import dev.matswuuu.beeswarm.mod.screen.glossary.page.AbstractGlossaryPage;
+import dev.matswuuu.beeswarm.mod.utils.ScreenAnimationUtil;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 import lombok.val;
-import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.element.GuiScreen;
-import ru.cristalix.enginex.element.model.WorldBedrockModel;
-import ru.cristalix.enginex.renderer.contexts.WorldContext;
+import ru.cristalix.enginex.animation.AnimationClip;
+import ru.cristalix.enginex.animation.EasingFunc;
+import ru.cristalix.enginex.element.*;
+import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.math.V3;
 
-@Component
-public class Test implements Manager {
+import java.util.ArrayList;
+import java.util.List;
+
+@Getter
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+public class Test extends BindGuiScreen<Image> {
+
+    List<AbstractGlossaryPage> pages = new ArrayList<>();
+
+    @NonFinal
+    int currentIndex;
+
+    public Test(int key) {
+        super(key);
+
+        mainElement = new Image("book")
+                .setSize(new V3(1058, 560))
+                .setOriginAndAlign(Relative.CENTER);
+        addChild(mainElement);
+    }
+
+    public void addPage(AbstractGlossaryPage page) {
+        pages.add(page);
+        page.setEnabled(false);
+        mainElement.addChild(page);
+    }
+
+    public void move(int index) {
+        pages.get(currentIndex).setEnabled(false);
+        pages.get(index).setEnabled(true);
+        currentIndex = index;
+    }
 
     @Override
-    public void initialize() {
-        Enginex.registerEvent(ChatSend.class, event -> {
-            val world = Enginex.getWorld();
-            val entityProvider = Enginex.getClientApi().entityProvider();
+    public void open() {
+        val clip = new AnimationClip<>(
+                mainElement,
+                ScreenAnimationUtil.OPEN_CLOSE_ID,
+                0.13,
+                EasingFunc.EASE_IN_CUBIC,
+                (e, progress) -> e.setOriginAndAlign(new V3(0.5, 0.5 + 0.5 * (1 - progress))).setScale(progress)
+        );
+        ScreenAnimationUtil.openAnimated(this, mainElement, clip);
+    }
 
-            val entity = entityProvider.newEntity(EntityProvider.ARMOR_STAND, world);
-            entity.teleport(0, 105, 0);
-            entity.getCustomNbt().put("bedrockModel", "bedrock/entity/snail.zip");
-            System.out.println(entity.getCustomNbt());
-            world.spawnEntity(entity);
-
-//            val m = new WorldBedrockModel("bedrock/entity/snail.zip");
-//            m.setPos(new V3(0, 105, 0));
-//            m.setWorldRenderDistance(-1);
-//            m.setEnableFrustumCulling(false);
-//            WorldContext.add(m);
-
-//            val d = new PlayerRenderElement();
-//            d.setPos(new V3(500, 500));
-//            new GuiScreen().addChild(d).open();
-        });
+    @Override
+    public void close() {
+        val clip = new AnimationClip<>(
+                mainElement,
+                ScreenAnimationUtil.OPEN_CLOSE_ID,
+                0.13,
+                EasingFunc.EASE_OUT_CUBIC,
+                (e, progress) -> e.setOriginAndAlign(new V3(0.5, 0.5 + 0.5 * progress)).setScale(1 - progress)
+        );
+        ScreenAnimationUtil.closeAnimated(this, mainElement, clip);
     }
 
 }

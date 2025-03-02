@@ -1,8 +1,6 @@
 package dev.matswuuu.beeswarm.mod.data.entity.enemy.ant;
 
 import dev.matswuuu.beeswarm.mod.entity.AbstractArmorStandEntity;
-import dev.matswuuu.beeswarm.mod.entity.ServerSideEntity;
-import dev.xdark.clientapi.entity.Entity;
 import dev.xdark.clientapi.entity.EntityArmorStand;
 import dev.xdark.clientapi.entity.EntityLivingBase;
 import lombok.AccessLevel;
@@ -15,7 +13,7 @@ import ru.cristalix.enginex.Enginex;
 @SuperBuilder
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class Lawnmower extends AbstractArmorStandEntity<Lawnmower> implements ServerSideEntity {
+public class Lawnmower extends AbstractArmorStandEntity<Lawnmower> {
 
     double scale;
     EntityLivingBase originalEntity;
@@ -35,11 +33,6 @@ public class Lawnmower extends AbstractArmorStandEntity<Lawnmower> implements Se
 
         world.spawnEntity(entity);
         alive = true;
-    }
-
-    @Override
-    public Entity getRenderEntity() {
-        return entity;
     }
 
 }

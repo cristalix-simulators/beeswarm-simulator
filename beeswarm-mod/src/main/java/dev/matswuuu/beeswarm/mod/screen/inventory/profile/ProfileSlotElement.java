@@ -6,7 +6,6 @@ import lombok.AccessLevel;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
-import lombok.val;
 import ru.cristalix.enginex.element.Button;
 import ru.cristalix.enginex.element.ItemRender;
 import ru.cristalix.enginex.event.tick.PreRenderEvent;

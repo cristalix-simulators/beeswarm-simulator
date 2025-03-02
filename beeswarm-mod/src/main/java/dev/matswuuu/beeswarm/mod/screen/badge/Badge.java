@@ -42,7 +42,7 @@ public class Badge extends AbstractLayout<Badge> {
         imageMask = new Mask()
                 .setSize(new V3(48, 48))
                 .setPos(new V3(14, 14))
-                .setOutlineColor(Palette2.BROWN_LIGHT.alpha(0.62))
+                .setOutlineColor(Palette2.BROWN_MIDDLE.alpha(0.62))
                 .setOriginAndAlign(Relative.TOP_LEFT)
                 .addChild(image);
 
@@ -77,7 +77,7 @@ public class Badge extends AbstractLayout<Badge> {
 
         setColor(Palette.WHITE_0);
         setOutline(2);
-        setOutlineColor(Palette2.BROWN_LIGHT.alpha(0.62));
+        setOutlineColor(Palette2.BROWN_MIDDLE.alpha(0.62));
         addChild(imageMask, nameText, completionText, rankText, progressBar);
     }
 

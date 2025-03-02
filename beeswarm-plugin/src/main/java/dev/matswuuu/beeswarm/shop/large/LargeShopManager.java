@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.shop.large;
 
 import com.google.gson.reflect.TypeToken;
-import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.user.shop.UserPreOpenShopEvent;
 import dev.matswuuu.beeswarm.item.AbstractItem;
@@ -16,7 +15,6 @@ import dev.matswuuu.beeswarm.user.data.Equipment;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.*;
 import dev.matswuuu.sprukkit.library.command.annotations.validation.Sender;
-import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.library.modtransfer.annotations.MessageHandler;
@@ -29,7 +27,6 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.Listener;
 import org.springframework.stereotype.Component;
 import ru.cristalix.core.GlobalSerializers;
-import ru.cristalix.wada.Wada;
 
 import java.util.*;
 

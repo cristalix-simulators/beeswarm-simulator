@@ -1,7 +1,5 @@
 package dev.matswuuu.beeswarm.mod.nametag;
 
-import dev.matswuuu.beeswarm.mod.data.entity.enemy.EnemyMob;
-import dev.matswuuu.beeswarm.mod.element.entity.enemy.NameTag;
 import dev.matswuuu.beeswarm.mod.entity.EntityManager;
 import dev.matswuuu.beeswarm.mod.event.world.WorldChangeEvent;
 
@@ -22,7 +20,7 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
-@Component
+//@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class NameTagManager implements Manager {
@@ -39,7 +37,7 @@ public class NameTagManager implements Manager {
     @Override
     public void registerEvents(EventManager eventManager) {
         eventManager.registerEventHandler(WorldChangeEvent.class, this::onWorldChange);
-        Enginex.registerEvent(NameTemplateRender.class, event -> event.setCancelled(true));
+//        Enginex.registerEvent(NameTemplateRender.class, event -> event.setCancelled(true));
     }
 
     @Override
@@ -48,17 +46,17 @@ public class NameTagManager implements Manager {
             val oldNameTags = new HashMap<>(nameTags);
             nameTags.clear();
 
-            for (val entity : entityManager.getEntities(EnemyMob.class)) {
-                val uuid = entity.getUuid();
-                if (oldNameTags.containsKey(uuid)) {
-                    nameTags.put(uuid, oldNameTags.get(uuid));
-                    continue;
-                }
-
-                val nameTag = new NameTag(entity.getRenderEntity());
-                nameTags.put(uuid, nameTag);
-                WorldContext.add(nameTag);
-            }
+//            for (val entity : entityManager.getEntities(EnemyMob.class)) {
+//                val uuid = entity.getUuid();
+//                if (oldNameTags.containsKey(uuid)) {
+//                    nameTags.put(uuid, oldNameTags.get(uuid));
+//                    continue;
+//                }
+//
+//                val nameTag = new NameTag(entity.getRenderEntity());
+//                nameTags.put(uuid, nameTag);
+//                WorldContext.add(nameTag);
+//            }
 
             for (val e : oldNameTags.entrySet())
                 if (!nameTags.containsKey(e.getKey())) WorldContext.remove(e.getValue());

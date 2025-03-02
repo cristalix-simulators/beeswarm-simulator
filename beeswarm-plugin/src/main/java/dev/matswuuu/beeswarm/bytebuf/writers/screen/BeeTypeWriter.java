@@ -25,8 +25,7 @@ public class BeeTypeWriter implements ByteBufWriter<BeeType> {
     public void write(ByteBufWriteContext context, BeeType source,
                       AdvancedByteBuf byteBuf) {
         byteBuf.writeString(source.name())
-                .writeString(source.color().getName())
-                .writeString(source.rarity().getName())
+                .writeString(source.color().name())
                 .writeInt(source.damage())
                 .writeInt(source.gatherAmount())
                 .writeInt(source.productionAmount())

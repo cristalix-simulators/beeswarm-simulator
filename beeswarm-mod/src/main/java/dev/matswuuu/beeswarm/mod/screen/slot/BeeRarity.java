@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.mod.screen.slot;
 
+import dev.matswuuu.beeswarm.I18NPattern;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
@@ -23,4 +24,9 @@ public enum BeeRarity {
         this.particles = particles;
         this.colors = colors;
     }
+
+    public String getLocalizedName() {
+        return String.format(I18NPattern.BEE_RARITY_LOCALIZED_NAME_PATTERN, name().toLowerCase());
+    }
+
 }

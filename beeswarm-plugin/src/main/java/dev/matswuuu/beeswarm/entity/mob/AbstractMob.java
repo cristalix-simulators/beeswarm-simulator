@@ -24,6 +24,7 @@ public abstract class AbstractMob<T extends Entity> implements WorldEntity<T> {
 
     @Builder.Default
     int entityTypeId = EntityType.ARMOR_STAND.typeId;
+    String modelPath;
     UUID uuid = UUID.randomUUID();
     String name;
     String description;

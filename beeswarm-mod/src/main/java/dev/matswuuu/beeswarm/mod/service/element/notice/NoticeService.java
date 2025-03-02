@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.mod.service.element.notice;
 
 import dev.matswuuu.beeswarm.mod.element.notice.InfoNotice;
-import dev.matswuuu.beeswarm.mod.event.world.WorldChangeEvent;
 import dev.matswuuu.beeswarm.mod.service.world.WorldService;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventManager;

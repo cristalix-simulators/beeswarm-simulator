@@ -57,7 +57,9 @@ public class ModTransferChannel {
     public final String DONATE_SCREEN_OPEN = "bss:open-donate-screen";
     public final String DONATE_BUY = "bss:donate-buy";
 
+    public final String GLOSSARY_PAGE_LOAD = "bss:g-page-load";
     public final String GLOSSARY_BEE_LOAD = "bss:g-bee-load";
+    public final String GLOSSARY_BEE_REQUEST = "bss:g-bee-request";
 
     public final String AMULET_CONFIRMATION_SCREEN_OPEN = "bss:amulet-conf-open";
     public final String NEW_AMULET_CONFIRM = "bss:amulet-confirm";
@@ -88,7 +90,6 @@ public class ModTransferChannel {
     public final String MOB_EVENT_CREATE = "bss:create-event-mob";
     public final String SPAWN_ROGUE_VICIOUS_BEE_CIRCLES = "bss:vicious-circles";
 
-    public final String REMOVE_ENTITY = "bss:remove-entity";
     public final String ENTITY_SYNCHRONIZE_TIME = "bss:sync-time";
 
     public final String BLENDER_IS_CHOICE_SCREEN_LOADED = "bss:blender-ch-loaded";

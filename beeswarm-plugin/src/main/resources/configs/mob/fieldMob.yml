@@ -2,6 +2,8 @@ mob:
   enemy:
     - class: dev.matswuuu.beeswarm.entity.mob.enemy.area.FieldMob
       name: rhino_beetle%1
+      modelPath: "bedrock/entity/rhino_beetle.zip"
+      scale: 1.5
       level: 1
       maxHealth: 35
       damage: 10
@@ -43,6 +45,8 @@ mob:
           itemName: gumdrops
     - class: dev.matswuuu.beeswarm.entity.mob.enemy.area.FieldMob
       name: rhino_beetle%2
+      modelPath: "bedrock/entity/rhino_beetle.zip"
+      scale: 1.5
       level: 2
       maxHealth: 35
       damage: 10
@@ -84,6 +88,8 @@ mob:
           itemName: gumdrops
     - class: dev.matswuuu.beeswarm.entity.mob.enemy.area.FieldMob
       name: rhino_beetle%3
+      modelPath: "bedrock/entity/rhino_beetle.zip"
+      scale: 1.5
       maxHealth: 35
       damage: 10
       speed: 0.3
@@ -125,6 +131,8 @@ mob:
           itemName: gumdrops
     - class: dev.matswuuu.beeswarm.entity.mob.enemy.area.FieldMob
       name: rhino_beetle%4
+      modelPath: "bedrock/entity/rhino_beetle.zip"
+      scale: 1.5
       level: 3
       maxHealth: 35
       damage: 10
@@ -166,6 +174,8 @@ mob:
       spawnArea: bamboo
     - class: dev.matswuuu.beeswarm.entity.mob.enemy.area.FieldMob
       name: rhino_beetle%5
+      modelPath: "bedrock/entity/rhino_beetle.zip"
+      scale: 1.5
       level: 5
       maxHealth: 35
       damage: 10
@@ -207,6 +217,8 @@ mob:
           itemName: gumdrops
     - class: dev.matswuuu.beeswarm.entity.mob.enemy.area.FieldMob
       name: ladybug%1
+      modelPath: "bedrock/entity/ladybug.zip"
+      scale: 1.5
       level: 1
       maxHealth: 35
       damage: 10
@@ -248,6 +260,8 @@ mob:
           itemName: red-extract
     - class: dev.matswuuu.beeswarm.entity.mob.enemy.area.FieldMob
       name: ladybug%2
+      modelPath: "bedrock/entity/ladybug.zip"
+      scale: 1.5
       level: 2
       maxHealth: 35
       damage: 10
@@ -289,6 +303,8 @@ mob:
           itemName: red-extract
     - class: dev.matswuuu.beeswarm.entity.mob.enemy.area.FieldMob
       name: ladybug%3
+      modelPath: "bedrock/entity/ladybug.zip"
+      scale: 1.5
       level: 2
       maxHealth: 35
       damage: 10
@@ -330,6 +346,8 @@ mob:
           itemName: red-extract
     - class: dev.matswuuu.beeswarm.entity.mob.enemy.area.FieldMob
       name: ladybug%4
+      modelPath: "bedrock/entity/ladybug.zip"
+      scale: 1.5
       level: 3
       maxHealth: 35
       damage: 10
@@ -429,6 +447,8 @@ mob:
           itemName: gumdrops
     - class: dev.matswuuu.beeswarm.entity.mob.enemy.area.FieldMob
       name: mantis%1
+      modelPath: "bedrock/entity/mantis.zip"
+      scale: 1.5
       level: 4
       maxHealth: 165
       damage: 20
@@ -474,6 +494,8 @@ mob:
           itemName: gumdrops
     - class: dev.matswuuu.beeswarm.entity.mob.enemy.area.FieldMob
       name: mantis%2
+      modelPath: "bedrock/entity/mantis.zip"
+      scale: 1.5
       level: 5
       maxHealth: 165
       damage: 20
@@ -519,6 +541,8 @@ mob:
           itemName: gumdrops
     - class: dev.matswuuu.beeswarm.entity.mob.enemy.area.FieldMob
       name: mantis%3
+      modelPath: "bedrock/entity/mantis.zip"
+      scale: 1.5
       level: 6
       maxHealth: 165
       damage: 20
@@ -622,6 +646,8 @@ mob:
           itemName: gumdrops
     - class: dev.matswuuu.beeswarm.entity.mob.enemy.area.FieldMob
       name: scorpion%1
+      modelPath: "bedrock/entity/scorpion.zip"
+      scale: 1.5
       level: 5
       maxHealth: 220
       damage: 25
@@ -667,6 +693,8 @@ mob:
           itemName: red-extract
     - class: dev.matswuuu.beeswarm.entity.mob.enemy.area.FieldMob
       name: scorpion%2
+      modelPath: "bedrock/entity/scorpion.zip"
+      scale: 1.5
       level: 6
       maxHealth: 220
       damage: 25

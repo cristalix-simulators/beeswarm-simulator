@@ -75,7 +75,6 @@ public class EnemyMobManager {
 
         user.getTargetMobs().remove(mob);
         mob.getEntity().die();
-        ModTransferManager.get().send(ModTransferChannel.REMOVE_ENTITY, user, mob.getUuid());
     }
 
     @GenericEventHandler
@@ -114,7 +113,6 @@ public class EnemyMobManager {
         log.info("{} killed {}", user.getId(), mobName);
 
         mob.getEntity().die();
-        ModTransferManager.get().send(ModTransferChannel.REMOVE_ENTITY, user, mob.getUuid());
         if (user.getMobs().contains(mob)) {
             var respawnCooldown = mob.getRespawnCooldown();
             ModTransferManager.get().send(ModTransferChannel.MOB_RESPAWN_TEXT_UPDATE, user,

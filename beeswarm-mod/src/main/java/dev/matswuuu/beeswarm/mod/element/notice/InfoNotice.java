@@ -67,9 +67,11 @@ public abstract class InfoNotice<T extends InfoNotice<T>> extends VerticalLayout
                     renderViewEntity.getPrevRotationYaw()
             );
 
-            if (Enginex.getGameSettings().isPlayerInThirdPersonView()) {
-                rotation.add(0, 180, 0).multiply(-1, 1, 1);
-            }
+            val distance = Enginex.getGameSettings().getInterpolatedPlayerPos().clone()
+                    .add(0, Enginex.getPlayer().getEyeHeight(), 0).distance(pos);
+            val scale = Math.max(0.1, distance * 0.05) +
+                    (Enginex.getGameSettings().getThirdPersonView() == 1 ? 0.08 : 0);
+            setScale(scale);
 
             setRotation(new V3(rotation));
         });

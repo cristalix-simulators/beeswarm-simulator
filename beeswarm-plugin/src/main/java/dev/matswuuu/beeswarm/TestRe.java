@@ -8,6 +8,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
+import ru.cristalix.wada.Wada;
 
 import java.util.concurrent.TimeUnit;
 
@@ -25,6 +26,8 @@ public class TestRe {
     }
 
     private void send(Player player) {
+        Wada.get().getCustomNameTag().enable(false, true);
+
         var comp = new ComponentBuilder("")
                 .append(new TextComponent("\n   \uE33B §7Следите за новостями в:"))
                 .append(createLinkComponent("\n   \uE0E2 §7TG §6https://t.me/cristalixbeeswarm", "https://t.me/cristalixbeeswarm"))

@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.mod.screen.inventory.profile;
 
 import dev.matswuuu.beeswarm.mod.data.item.AbstractItem;
-import dev.matswuuu.beeswarm.mod.data.item.equipment.EquipmentItem;
 import dev.matswuuu.beeswarm.mod.element.PlayerRenderElement;
 import dev.matswuuu.beeswarm.mod.screen.inventory.ItemTooltip;
 import dev.matswuuu.beeswarm.mod.service.item.ItemService;
@@ -14,18 +13,13 @@ import lombok.val;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.event.tick.PostTickEvent;
-import ru.cristalix.enginex.event.tick.PreRenderEvent;
 import ru.cristalix.enginex.event.tick.PreTickEvent;
-import ru.cristalix.enginex.gl.GLUtils;
-import ru.cristalix.enginex.util.ButtonColor;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 
-import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.stream.Collectors;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class PlayerProfileElement extends Container {
@@ -109,7 +103,9 @@ public class PlayerProfileElement extends Container {
 
     public void updateSlot(EntityEquipmentSlot slot) {
         val itemStack = Enginex.getPlayer().getItemStackFromSlot(slot);
-        val itemName = itemStack.getTagCompound().getString("beeswarm");
+        val nbt = itemStack.getTagCompound();
+        if (nbt == null) return;
+        val itemName = nbt.getString("beeswarm");
         if (equipment.getOrDefault(slot, "").equals(itemName)) return;
 
         val itemService = BeanInjector.getInstance().get(ItemService.class);

@@ -2,6 +2,7 @@ mob:
   ant:
     - class: "dev.matswuuu.beeswarm.entity.mob.enemy.ant.regular.RegularAnt"
       name: "regular-ant"
+      modelPath: "bedrock/entity/regular-ant.zip"
       maxHealth: 25
       damage: 10
       speed: 0.25
@@ -9,6 +10,7 @@ mob:
       height: 2.3
     - class: "dev.matswuuu.beeswarm.entity.mob.enemy.ant.fire.FireAnt"
       name: "fire-ant"
+      modelPath: "bedrock/entity/fire-ant.zip"
       maxHealth: 25
       damage: 15
       speed: 0.25
@@ -16,6 +18,7 @@ mob:
       height: 2.3
     - class: "dev.matswuuu.beeswarm.entity.mob.enemy.ant.flying.FlyingAnt"
       name: "flying-ant"
+      modelPath: "bedrock/entity/flying-ant.zip"
       maxHealth: 100
       damage: 20
       speed: 0.35
@@ -23,6 +26,7 @@ mob:
       height: 2.3
     - class: "dev.matswuuu.beeswarm.entity.mob.enemy.ant.aiming.AimingAnt"
       name: "army-ant"
+      modelPath: "bedrock/entity/army-ant.zip"
       maxHealth: 50
       damage: 20
       speed: 0.3
@@ -30,6 +34,7 @@ mob:
       height: 2.3
     - class: "dev.matswuuu.beeswarm.entity.mob.enemy.ant.aiming.AimingAnt"
       name: "giant-ant"
+      modelPath: "bedrock/entity/giant-ant.zip"
       scale: 2
       maxHealth: 1500
       damage: 30

@@ -36,5 +36,5 @@ beeswarm:
       description: "Открыть меню с донатом."
     open-quest-screen:
       description: "Открыть меню с заданиями."
-    open-glossary-bee-screen:
-      description: "Открыть глоссарий пчел."
+    open-glossary-screen:
+      description: "Открыть глоссарий."

@@ -7,9 +7,6 @@ import dev.matswuuu.sprukkit.library.message.listener.MessageListener;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import org.springframework.stereotype.Component;
 
-import java.util.Map;
-import java.util.stream.Collectors;
-
 @Component
 public class GamePlayerGetStatsMessageListener
         implements MessageListener<GetStatsPacket> {

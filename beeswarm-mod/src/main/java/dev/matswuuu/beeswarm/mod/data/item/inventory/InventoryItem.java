@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.mod.data.item.inventory;
 
 import dev.matswuuu.beeswarm.mod.data.item.AbstractItem;
-import dev.xdark.clientapi.item.Item;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;

@@ -1,8 +1,6 @@
 package dev.matswuuu.beeswarm.entity.token;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import dev.matswuuu.beeswarm.util.TimeUtil;
-import dev.matswuuu.beeswarm.utils.Utils;
 import lombok.AccessLevel;
 import lombok.Builder;
 import lombok.Getter;
@@ -12,7 +10,6 @@ import lombok.experimental.NonFinal;
 import lombok.experimental.SuperBuilder;
 import net.minecraft.server.v1_12_R1.AxisAlignedBB;
 import org.bukkit.Location;
-import org.bukkit.inventory.ItemStack;
 
 import java.util.Collection;
 import java.util.HashSet;

@@ -1,8 +1,6 @@
 package dev.matswuuu.beeswarm.bytebuf.writers.item.equipment;
 
 import dev.matswuuu.beeswarm.bytebuf.writers.item.AbstractItemWriter;
-import dev.matswuuu.beeswarm.item.AbstractItem;
-import dev.matswuuu.beeswarm.item.InventoryItem;
 import dev.matswuuu.beeswarm.item.shopitem.AbstractShopItem;
 import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.context.ByteBufWriteContext;

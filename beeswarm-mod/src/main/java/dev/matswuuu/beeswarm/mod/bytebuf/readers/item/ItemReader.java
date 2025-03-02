@@ -5,10 +5,6 @@ import dev.matswuuu.beeswarm.mod.bytebuf.readers.item.inventory.InventoryItemRea
 import dev.matswuuu.beeswarm.mod.bytebuf.readers.item.inventory.usable.RepeatableItemReader;
 import dev.matswuuu.beeswarm.mod.bytebuf.readers.item.inventory.usable.UsableItemReader;
 import dev.matswuuu.beeswarm.mod.data.item.AbstractItem;
-import dev.matswuuu.beeswarm.mod.data.item.equipment.EquipmentItem;
-import dev.matswuuu.beeswarm.mod.data.item.inventory.InventoryItem;
-import dev.matswuuu.beeswarm.mod.data.item.inventory.usable.RepeatableItem;
-import dev.matswuuu.beeswarm.mod.data.item.inventory.usable.UsableItem;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.context.ByteBufReadContext;

@@ -3,26 +3,15 @@ package dev.matswuuu.beeswarm.listener.bee.ability.vicious;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.entity.mob.enemy.EnemyMob;
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
-import dev.matswuuu.beeswarm.hive.bee.ability.vicious.Impale;
 import dev.matswuuu.beeswarm.hive.bee.ability.vicious.ShootingSpike;
-import dev.matswuuu.beeswarm.util.V3;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
-import lombok.AccessLevel;
-import lombok.RequiredArgsConstructor;
-import lombok.experimental.FieldDefaults;
-import lombok.val;
 import net.minecraft.server.v1_12_R1.MobEffect;
-import net.minecraft.server.v1_12_R1.MobEffectList;
 import net.minecraft.server.v1_12_R1.MobEffects;
 import org.apache.commons.lang3.RandomUtils;
-import org.bukkit.Bukkit;
-import org.bukkit.Effect;
-import org.bukkit.potion.PotionEffectType;
 import org.bukkit.util.Vector;
 import org.springframework.stereotype.Component;
 
-import java.util.ArrayList;
 import java.util.HashSet;
 
 @Component

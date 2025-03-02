@@ -2,7 +2,6 @@ package dev.matswuuu.beeswarm.mod.data.stat;
 
 import dev.matswuuu.beeswarm.I18NPattern;
 import lombok.Value;
-import lombok.experimental.FieldDefaults;
 import lombok.val;
 
 import java.text.DecimalFormat;

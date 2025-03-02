@@ -2,6 +2,7 @@ mob:
   enemy:
     - class: dev.matswuuu.beeswarm.entity.mob.enemy.area.BossMob
       name: stumpsnail
+      modelPath: "bedrock/entity/snail.zip"
       level: 6
       saveHealth: true
       scale: 5
@@ -56,6 +57,7 @@ mob:
           probability: 3
     - class: dev.matswuuu.beeswarm.entity.mob.enemy.area.BossMob
       name: "kingbeetle"
+      modelPath: "bedrock/entity/kingbeetle.zip"
       level: 7
       maxHealth: 600
       damage: 40

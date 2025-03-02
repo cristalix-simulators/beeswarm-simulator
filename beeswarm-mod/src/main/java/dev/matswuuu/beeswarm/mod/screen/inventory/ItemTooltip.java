@@ -4,7 +4,6 @@ import dev.matswuuu.beeswarm.I18NPattern;
 import lombok.val;
 import lombok.var;
 import ru.cristalix.enginex.element.*;
-import ru.cristalix.enginex.renderer.CustomTooltip;
 import ru.cristalix.enginex.renderer.contexts.PostOverlay;
 import ru.cristalix.enginex.renderer.tooltip.AbstractTooltip;
 import ru.cristalix.enginex.util.Relative;

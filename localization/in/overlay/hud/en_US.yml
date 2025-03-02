@@ -2,4 +2,4 @@ beeswarm:
   hud:
     settings: "Settings"
     donate: "Donation store"
-    glossary-bee: "Bee glossary"
+    glossary: "Glossary"

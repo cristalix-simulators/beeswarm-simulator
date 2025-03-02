@@ -2,15 +2,16 @@ package dev.matswuuu.beeswarm.mod.bytebuf.readers.screen.glossary.bee;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
-import dev.matswuuu.beeswarm.mod.screen.glossary.bee.GlossaryBeeAbilityPanel;
-import dev.matswuuu.beeswarm.mod.screen.glossary.bee.GlossaryBeeElement;
-import dev.matswuuu.beeswarm.mod.screen.glossary.bee.GlossaryBeeGiftedBonusElement;
-import dev.matswuuu.beeswarm.mod.screen.glossary.bee.GlossaryBeeManager;
+import dev.matswuuu.beeswarm.mod.screen.glossary.GlossaryBeeAbilityPanel;
+import dev.matswuuu.beeswarm.mod.screen.glossary.GlossaryBeeElement;
+import dev.matswuuu.beeswarm.mod.screen.glossary.GlossaryBeeGiftedBonusElement;
+import dev.matswuuu.beeswarm.mod.screen.glossary.GlossaryBeeManager;
 import dev.matswuuu.beeswarm.mod.utils.SkullUtil;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.context.ByteBufReadContext;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.handler.ByteBufReader;
+import dev.xdark.clientapi.world.World;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
@@ -28,7 +29,8 @@ public class BeeElementReader implements ByteBufReader<GlossaryBeeElement> {
     JsonContext jsonContext;
 
     public BeeElementReader(GlossaryBeeManager glossaryBeeManager) {
-        jsonContext = glossaryBeeManager.getContext();
+//        jsonContext = glossaryBeeManager.getContext();
+        jsonContext = null;
     }
 
     @Override
@@ -67,6 +69,7 @@ public class BeeElementReader implements ByteBufReader<GlossaryBeeElement> {
         characteristicsLayout.addChild(new GlossaryBeeElement.DescriptionElement(
                 I18N.BEESWARM_BEE_HIVE_MAX_GATHER_AMOUNT, data.readInt())
         );
+
         characteristicsLayout.addChild(new GlossaryBeeElement.DescriptionElement(
                 I18N.BEESWARM_BEE_HIVE_MAX_PRODUCTION_AMOUNT, data.readInt())
         );

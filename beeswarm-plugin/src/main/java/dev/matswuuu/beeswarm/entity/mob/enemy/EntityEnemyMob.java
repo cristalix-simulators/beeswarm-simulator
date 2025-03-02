@@ -17,7 +17,14 @@ public class EntityEnemyMob extends EntityMonster {
     protected EntityEnemyMob(EnemyMob enemyMob, Location spawnLocation) {
         super(WorldUtil.getNMSWorld(spawnLocation));
 
-        a(enemyMob.getUuid()); // set unique id
+        var nbtTagCompound = getCustomNBT();
+        nbtTagCompound.setString("bss-model", enemyMob.getModelPath());
+        nbtTagCompound.setDouble("scale", enemyMob.getScale());
+        nbtTagCompound.setBoolean("health-bar", true);
+
+        nbtTagCompound.setString("bss-animation", "walk");
+
+        a(enemyMob.getUuid()); // Set unique id
         setSize(enemyMob.getWidth(), enemyMob.getHeight());
         setLocation(spawnLocation.getX(), spawnLocation.getY(), spawnLocation.getZ(), 0, 0);
 

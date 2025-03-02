@@ -48,7 +48,7 @@ public class QuestRequirement extends AbstractLayout<QuestRequirement> {
 
         setOutline(2);
         setColor(Palette.WHITE_0);
-        setOutlineColor(Palette2.BROWN_LIGHT.alpha(0.62));
+        setOutlineColor(Palette2.BROWN_MIDDLE.alpha(0.62));
         addChild(requirementText, progressBar);
     }
 

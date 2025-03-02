@@ -1,6 +1,5 @@
 package dev.matswuuu.beeswarm.mod.screen.inventory;
 
-import dev.matswuuu.beeswarm.mod.data.item.AbstractItem;
 import dev.matswuuu.beeswarm.mod.data.item.inventory.InventoryItem;
 import dev.matswuuu.beeswarm.mod.element.text.NumericText;
 import lombok.AccessLevel;

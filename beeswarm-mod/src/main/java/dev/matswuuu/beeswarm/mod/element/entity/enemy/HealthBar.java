@@ -1,7 +1,8 @@
 package dev.matswuuu.beeswarm.mod.element.entity.enemy;
 
-import dev.matswuuu.beeswarm.mod.data.entity.enemy.EnemyMob;
 import dev.matswuuu.beeswarm.mod.element.progressbar.NumericProgressBar;
+import dev.xdark.clientapi.entity.Entity;
+import dev.xdark.clientapi.entity.EntityLivingBase;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
@@ -15,11 +16,11 @@ import ru.cristalix.enginex.util.math.V3;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class HealthBar extends NumericProgressBar {
 
-    EnemyMob mob;
+    Entity entity;
 
-    public HealthBar(EnemyMob mob) {
+    public HealthBar(EntityLivingBase entity) {
         super(1, 0, Palette.RED);
-        this.mob = mob;
+        this.entity = entity;
 
         setChangeSpeed(1);
         setCarveSize(0.5);
@@ -44,8 +45,8 @@ public class HealthBar extends NumericProgressBar {
             setRotation(new V3(rotation));
         });
         registerEvent(PreTickEvent.class, event -> {
-            val maxHealth = (double) mob.getOriginalEntity().getMaxHealth();
-            val health = mob.getOriginalEntity().getHealth();
+            val maxHealth = (double) entity.getMaxHealth();
+            val health = entity.getHealth();
 
             setProgress((double) health / maxHealth);
             bar.setColor(Palette.RED.progressTo(Palette.GREEN, getRenderProgress()).setAlpha(1));
@@ -60,17 +61,16 @@ public class HealthBar extends NumericProgressBar {
     }
 
     private void updateBarPos() {
-        val renderEntity = mob.getRenderEntity();
-        val lastX = renderEntity.getLastX();
-        val lastY = renderEntity.getLastY();
-        val lastZ = renderEntity.getLastZ();
-        val box = renderEntity.getEntityBoundingBox();
+        val lastX = entity.getLastX();
+        val lastY = entity.getLastY();
+        val lastZ = entity.getLastZ();
+        val box = entity.getEntityBoundingBox();
         val entityHeight = box.getMaxY() - box.getMinY();
 
         val partialTicks = Enginex.getRenderPartialTicks();
-        val x = lastX + (renderEntity.getX() - lastX) * partialTicks;
-        val y = lastY + (renderEntity.getY() - lastY) * partialTicks + entityHeight + 0.24 * mob.getScale();
-        val z = lastZ + (renderEntity.getZ() - lastZ) * partialTicks;
+        val x = lastX + (entity.getX() - lastX) * partialTicks;
+        val y = lastY + (entity.getY() - lastY) * partialTicks + entityHeight + 1;
+        val z = lastZ + (entity.getZ() - lastZ) * partialTicks;
 
         setPos(x, y, z);
     }

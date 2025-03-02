@@ -2,4 +2,4 @@ beeswarm:
   hud:
     settings: "Настройки"
     donate: "Донат меню"
-    glossary-bee: "Глоссарий пчёл"
+    glossary: "Глоссарий"

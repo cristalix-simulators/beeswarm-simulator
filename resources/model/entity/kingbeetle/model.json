@@ -1,0 +1,188 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.unknown",
+				"texture_width": 64,
+				"texture_height": 64,
+				"visible_bounds_width": 3,
+				"visible_bounds_height": 2.5,
+				"visible_bounds_offset": [0, 0.75, 0]
+			},
+			"bones": [
+				{
+					"name": "rhinoceros",
+					"pivot": [0, 0, 0],
+					"rotation": [0, 180, 0]
+				},
+				{
+					"name": "body",
+					"parent": "rhinoceros",
+					"pivot": [0, 2, -2],
+					"rotation": [-5, 0, 0],
+					"cubes": [
+						{"origin": [-4, 2, -2], "size": [8, 6, 10], "uv": [0, 0]},
+						{"origin": [-3, 2.125, -2.75], "size": [6, 4.875, 1.5], "pivot": [0, 2, -1], "rotation": [5, 0, 0], "uv": [26, 23]}
+					]
+				},
+				{
+					"name": "heaad",
+					"parent": "rhinoceros",
+					"pivot": [0, 2, -2],
+					"rotation": [5, 0, 0],
+					"cubes": [
+						{"origin": [-3.5, 2, -8], "size": [7, 5.5, 6], "uv": [0, 16]}
+					]
+				},
+				{
+					"name": "horn_1",
+					"parent": "heaad",
+					"pivot": [0, 5.35, -8.025],
+					"rotation": [5, 0, 0],
+					"cubes": [
+						{"origin": [-2.5, 1.4, -9.4], "size": [5, 4, 3.5], "uv": [26, 16]}
+					]
+				},
+				{
+					"name": "bone",
+					"parent": "horn_1",
+					"pivot": [0, 2, -8.5],
+					"rotation": [-22.5, 0, 0],
+					"cubes": [
+						{"origin": [-1.5, 2, -12.5], "size": [3, 3, 3], "uv": [0, 27]}
+					]
+				},
+				{
+					"name": "bone2",
+					"parent": "bone",
+					"pivot": [-0.15, 2.35, -12.5],
+					"rotation": [-45, 0, 0],
+					"cubes": [
+						{"origin": [-1.15, 2.35, -16.5], "size": [2.25, 2.25, 4], "uv": [12, 27]}
+					]
+				},
+				{
+					"name": "bone3",
+					"parent": "bone2",
+					"pivot": [-0.15, 2.85, -16.5],
+					"rotation": [-45, 0, 0],
+					"cubes": [
+						{"origin": [-0.65, 2.85, -19.5], "size": [1.25, 1.25, 3], "uv": [0, 33]}
+					]
+				},
+				{
+					"name": "horn2",
+					"parent": "heaad",
+					"pivot": [0.025, 7.475, -4.775],
+					"rotation": [30, 0, 0],
+					"cubes": [
+						{"origin": [-1.65, 4.95, -7.725], "size": [3.25, 3.25, 3], "pivot": [-0.025, 7.225, -4.725], "rotation": [-112.5, 0, 0], "uv": [24, 28]}
+					]
+				},
+				{
+					"name": "bone5",
+					"parent": "horn2",
+					"pivot": [-0.025, 10.475, -5.25],
+					"rotation": [45, 0, 0]
+				},
+				{
+					"name": "leg_right_1",
+					"parent": "rhinoceros",
+					"pivot": [4, 2, 4],
+					"cubes": [
+						{"origin": [4, 1.25, 3.25], "size": [3, 1.5, 1.5], "uv": [28, 34]}
+					]
+				},
+				{
+					"name": "bone11",
+					"parent": "leg_right_1",
+					"pivot": [7, 2, 4],
+					"cubes": [
+						{"origin": [7, 1.5, 3.5], "size": [3, 1, 1], "uv": [36, 0]}
+					]
+				},
+				{
+					"name": "leg_right_2",
+					"parent": "rhinoceros",
+					"pivot": [3.5, 2, -0.25],
+					"cubes": [
+						{"origin": [3.5, 1.25, -1], "size": [4.5, 1.5, 1.5], "uv": [18, 34]}
+					]
+				},
+				{
+					"name": "bone12",
+					"parent": "leg_right_2",
+					"pivot": [8, 2, -0.25],
+					"cubes": [
+						{"origin": [8, 1.5, -0.75], "size": [3, 1, 1], "uv": [36, 2]}
+					]
+				},
+				{
+					"name": "leg_right_3",
+					"parent": "rhinoceros",
+					"pivot": [3.5, 2, -3.75],
+					"cubes": [
+						{"origin": [3.5, 1.25, -4.5], "size": [3, 1.5, 1.5], "uv": [36, 8]}
+					]
+				},
+				{
+					"name": "bone13",
+					"parent": "leg_right_3",
+					"pivot": [6.5, 2, -3.75],
+					"cubes": [
+						{"origin": [6.5, 1.5, -4.25], "size": [3, 1, 1], "uv": [36, 10]}
+					]
+				},
+				{
+					"name": "leg_left_1",
+					"parent": "rhinoceros",
+					"pivot": [-3.95, 2, 4],
+					"cubes": [
+						{"origin": [-7, 1.25, 3.25], "size": [3, 1.5, 1.5], "uv": [36, 12]}
+					]
+				},
+				{
+					"name": "bone14",
+					"parent": "leg_left_1",
+					"pivot": [-7, 2, 4],
+					"cubes": [
+						{"origin": [-10, 1.5, 3.5], "size": [3, 1, 1], "uv": [36, 14]}
+					]
+				},
+				{
+					"name": "leg_left_2",
+					"parent": "rhinoceros",
+					"pivot": [-3.5, 2, -0.25],
+					"cubes": [
+						{"origin": [-8, 1.25, -1], "size": [4.5, 1.5, 1.5], "uv": [8, 33]}
+					]
+				},
+				{
+					"name": "bone15",
+					"parent": "leg_left_2",
+					"pivot": [-8, 2, -0.25],
+					"cubes": [
+						{"origin": [-11, 1.5, -0.75], "size": [3, 1, 1], "uv": [8, 35]}
+					]
+				},
+				{
+					"name": "leg_left_3",
+					"parent": "rhinoceros",
+					"pivot": [-3.5, 2, -3.75],
+					"cubes": [
+						{"origin": [-6.5, 1.25, -4.5], "size": [3, 1.5, 1.5], "uv": [36, 6]}
+					]
+				},
+				{
+					"name": "bone16",
+					"parent": "leg_left_3",
+					"pivot": [-6.5, 2, -3.75],
+					"cubes": [
+						{"origin": [-9.5, 1.5, -4.25], "size": [3, 1, 1], "uv": [36, 4]}
+					]
+				}
+			]
+		}
+	]
+}

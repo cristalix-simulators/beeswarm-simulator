@@ -5,6 +5,8 @@ import dev.matswuuu.sprukkit.commons.PropertiesReader;
 import dev.matswuuu.sprukkit.library.game.world.GameWorldService;
 import lombok.SneakyThrows;
 import org.bukkit.Location;
+import org.bukkit.block.Block;
+import org.bukkit.event.block.BlockPistonEvent;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
