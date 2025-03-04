@@ -1,15 +1,16 @@
-package dev.matswuuu.beeswarm.mod;
+package dev.matswuuu.beeswarm.mod.screen.glossary.page.bee;
 
 import dev.matswuuu.beeswarm.I18NPattern;
+import dev.matswuuu.beeswarm.mod.data.stat.Stat;
 import dev.matswuuu.beeswarm.mod.screen.slot.BeeRarity;
-import lombok.Builder;
-import lombok.Setter;
-import lombok.Value;
+import lombok.*;
 import lombok.experimental.NonFinal;
-import lombok.var;
 import ru.cristalix.enginex.Enginex;
 
+import java.util.Collection;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 @Builder(toBuilder = true)
 @Value
@@ -21,7 +22,7 @@ public class BeeData {
     int damage;
     int gatherAmount;
     int productionAmount;
-    List<String> giftedBonus;
+    Collection<Stat> giftedBonus;
     List<BeeAbilityData> abilities;
 
     @Setter
@@ -43,8 +44,20 @@ public class BeeData {
         return localizedBeeName;
     }
 
+    public String getLocalizedColor() {
+        return String.format(I18NPattern.BEE_RARITY_LOCALIZED_NAME_PATTERN, color.toLowerCase());
+    }
+
     public String getIcon() {
         return String.format(I18NPattern.BEE_ICON_TEXTURE_PATTERN, name);
+    }
+
+    public Map<String, String> getDisplayGiftedBonus() {
+        val map = new LinkedHashMap<String, String>();
+        for (val stat : giftedBonus) {
+            map.put(stat.getLocalizedName(), stat.format(stat.getValue(), "", ""));
+        }
+        return map;
     }
 
     public BeeData load(BeeData beeData) {
@@ -58,6 +71,7 @@ public class BeeData {
 
         String name;
         String description;
+        boolean gifted;
 
     }
 

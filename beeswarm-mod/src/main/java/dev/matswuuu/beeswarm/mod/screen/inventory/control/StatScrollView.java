@@ -42,7 +42,7 @@ public class StatScrollView extends VerticalScrollView<GridLayout>
         val leftText = new Text(stat.getLocalizedName())
                 .setPos(new V3(10, 0))
                 .setOriginAndAlign(Relative.LEFT);
-        val rightText = new NumericText(stat.getValue())
+        val rightText = new NumericText(stat.format())
                 .setDecimalFormat(new DecimalFormat("#,###.##"))
                 .setPos(new V3(-10, 0))
                 .setOriginAndAlign(Relative.RIGHT);

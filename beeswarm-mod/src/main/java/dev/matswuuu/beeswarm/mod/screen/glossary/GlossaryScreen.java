@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.mod;
+package dev.matswuuu.beeswarm.mod.screen.glossary;
 
 import dev.matswuuu.beeswarm.mod.element.screen.BindGuiScreen;
 import dev.matswuuu.beeswarm.mod.screen.glossary.page.AbstractGlossaryPage;
@@ -19,14 +19,14 @@ import java.util.List;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class Test extends BindGuiScreen<Image> {
+public class GlossaryScreen extends BindGuiScreen<Image> {
 
     List<AbstractGlossaryPage> pages = new ArrayList<>();
 
     @NonFinal
     int currentIndex;
 
-    public Test(int key) {
+    public GlossaryScreen(int key) {
         super(key);
 
         mainElement = new Image("book")

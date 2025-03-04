@@ -19,8 +19,9 @@ public class StatReader implements ByteBufReader<Stat> {
     public Stat read(ByteBufReadContext context, AdvancedByteBuf object) {
         val name = object.readString();
         val value = object.readFloat();
+        val defaultValue = object.readFloat();
         val countable = object.readBoolean();
-        return new Stat(name, value, countable);
+        return new Stat(name, value, defaultValue, countable);
     }
 
 }

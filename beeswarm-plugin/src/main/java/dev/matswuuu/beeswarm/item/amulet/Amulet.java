@@ -2,9 +2,7 @@ package dev.matswuuu.beeswarm.item.amulet;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import dev.matswuuu.beeswarm.item.AbstractItem;
-import dev.matswuuu.beeswarm.item.Equipable;
 import dev.matswuuu.beeswarm.item.PassiveAbility;
-import dev.matswuuu.beeswarm.item.Unique;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
@@ -23,7 +21,7 @@ import java.util.*;
 @SuperBuilder
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class Amulet extends AbstractItem implements PassiveAbility, Equipable, Unique {
+public class Amulet extends AbstractItem implements PassiveAbility {
 
     String amuletType;
     @Transient

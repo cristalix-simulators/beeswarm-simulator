@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.mod.screen.glossary;
+package dev.matswuuu.beeswarm.mod.screen.glossary.page.bee;
 
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.mod.utils.Palette2;
@@ -6,30 +6,36 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import ru.cristalix.enginex.element.*;
+import ru.cristalix.enginex.element.Container;
+import ru.cristalix.enginex.element.Image;
+import ru.cristalix.enginex.element.Mask;
+import ru.cristalix.enginex.element.Text;
 import ru.cristalix.enginex.renderer.TooltipData;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.math.V3;
 
-@FieldDefaults(level = AccessLevel.PRIVATE)
-public class GlossaryBeeAbilityPanel extends Mask {
+import java.util.Collection;
 
-    public static final String COMPONENT_ID = "glossary-bee-ability-panel";
+public class AbilityLayout extends CharacteristicLayout {
 
-    public void addElement(Element element) {
-        val layout = getElementById("abilities-layout");
-        layout.addChild(element);
-        setSizeY(32 + 14 + layout.getSize().getY() + 14);
+    public AbilityLayout(String title) {
+        super(title);
     }
 
-    @Override
-    public Mask clone() {
-        return copy(new GlossaryBeeAbilityPanel());
+    public void setAbilities(Collection<BeeData.BeeAbilityData> abilities) {
+        for (val ability : abilities) {
+            val element = new Element(
+                    ability.getName(),
+                    ability.getDescription(),
+                    ability.isGifted()
+            );
+            characteristicsLayout.addChild(element);
+        }
     }
 
     @Getter
     @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-    public static class Element extends Mask {
+    private static class Element extends Mask {
 
         Container container;
         Image image;

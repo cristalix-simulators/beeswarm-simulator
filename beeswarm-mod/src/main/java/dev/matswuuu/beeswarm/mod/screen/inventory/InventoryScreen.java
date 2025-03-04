@@ -84,9 +84,9 @@ public class InventoryScreen extends BindGuiScreen<HorizontalLayout> {
         });
         layout.setSelected(inventoryElement);
 
-        layout.addControlElement("preferences", selected -> {
-            emptyText.setEnabled(false);
-        });
+//        layout.addControlElement("preferences", selected -> {
+//            emptyText.setEnabled(false);
+//        });
 
         val statScroll = new StatScrollView();
         getElementById("inventory").addChild(statScroll);

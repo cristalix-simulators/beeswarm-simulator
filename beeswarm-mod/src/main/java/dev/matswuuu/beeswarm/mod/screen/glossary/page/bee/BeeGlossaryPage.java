@@ -3,9 +3,7 @@ package dev.matswuuu.beeswarm.mod.screen.glossary.page.bee;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.ModTransferChannel;
-import dev.matswuuu.beeswarm.mod.BeeData;
 import dev.matswuuu.beeswarm.mod.element.carved.button.OutlineButton;
-import dev.matswuuu.beeswarm.mod.element.carved.button.TextButton;
 import dev.matswuuu.beeswarm.mod.element.loading.UpdatingElement;
 import dev.matswuuu.beeswarm.mod.screen.glossary.page.AbstractGlossaryPage;
 import dev.matswuuu.beeswarm.mod.screen.slot.BeeRarity;
@@ -44,8 +42,7 @@ public class BeeGlossaryPage extends AbstractGlossaryPage
     AbstractScrollView<GridLayout, ?> beeScroll;
     Image beeImage;
     Text beeNameText;
-    AbstractLayout<?> characteristicsLayout;
-    AbstractScrollView<VerticalLayout, ?> abilityScroll;
+    AbstractScrollView<VerticalLayout, ?> scroll;
 
     public BeeGlossaryPage() {
         super();
@@ -91,6 +88,7 @@ public class BeeGlossaryPage extends AbstractGlossaryPage
 
             setFirst();
         });
+        rarityDropDown.setSelected(rarityDropDown.getElements().length - 1);
 
         beeImage = new Image()
                 .setSize(new V3(48, 48))
@@ -102,41 +100,24 @@ public class BeeGlossaryPage extends AbstractGlossaryPage
                 .setPos(new V3(76, 32))
                 .setOrigin(Relative.LEFT);
 
-        val giftedButton = new TextButton("\uE0D2", GIFTED_BUTTON_COLOR_INACTIVE)
-                .setScale(2)
-                .setPos(new V3(388, 0))
-                .setTooltip(I18N.BEESWARM_BEE_HIVE_GIFTED);
-        giftedButton.registerEvent(ButtonLeftActionEvent.class, event -> {
-            val active = giftedButton.getButtonColor().equals(GIFTED_BUTTON_COLOR);
-            giftedButton.setButtonColor(active ? GIFTED_BUTTON_COLOR_INACTIVE : GIFTED_BUTTON_COLOR);
-        });
-
         val beeImageMask = new CarvedRectangle()
                 .setColor(Palette.WHITE_0)
                 .setOutlineColor(Palette2.BROWN)
                 .setSize(new V3(64, 64))
-                .addChild(beeImage, beeNameText, giftedButton);
+                .addChild(beeImage, beeNameText);
 
-        characteristicsLayout = new VerticalLayout(10)
-                .setInset(14)
-                .setOutlineColor(Palette2.BROWN);
-
-        abilityScroll = new VerticalScrollView<>(VerticalLayout.class)
-                .setPos(new V3(14, 14))
-                .setSize(new V3(374, 182));
-        abilityScroll.getLayout()
+        scroll = new VerticalScrollView<>(VerticalLayout.class)
+                .setDisableBarOnInactive(true)
+                .setSize(new V3(402, 344));
+        scroll.getLayout()
                 .setSpacing(14);
-        abilityScroll.getHandle()
+        scroll.getHandle()
                 .setColor(Palette2.BROWN_LIGHT.alpha(0.62));
-        abilityScroll.getBar()
+        scroll.getBar()
                 .setColor(Palette2.BROWN_DARK.alpha(0.62));
-        val abilityScrollMask = new Mask()
-                .setSize(new V3(416, 210))
-                .setOutlineColor(Palette2.BROWN)
-                .addChild(abilityScroll);
 
         val rightLayout = new VerticalLayout(14)
-                .addChild(beeImageMask, characteristicsLayout, abilityScrollMask);
+                .addChild(beeImageMask, scroll);
 
         rightBlock.addChild(rightLayout);
     }
@@ -226,20 +207,29 @@ public class BeeGlossaryPage extends AbstractGlossaryPage
         beeNameText.setValue(value.getLocalizedName());
 
         val characteristics = CollectionUtils.<String, Object>linkedMapOf(
-                I18N.BEESWARM_BEE_HIVE_COLOR,
-                String.format(I18NPattern.BEE_RARITY_LOCALIZED_NAME_PATTERN, value.getColor().toLowerCase()),
+                I18N.BEESWARM_BEE_HIVE_COLOR, value.getLocalizedColor(),
                 I18N.BEESWARM_BEE_HIVE_RARITY, value.getRarity().getLocalizedName(),
                 I18N.BEESWARM_BEE_HIVE_MAX_DAMAGE, value.getDamage(),
                 I18N.BEESWARM_BEE_HIVE_MAX_GATHER_AMOUNT, value.getGatherAmount(),
                 I18N.BEESWARM_BEE_HIVE_MAX_PRODUCTION_AMOUNT, value.getProductionAmount()
         );
-        characteristicsLayout.clearChilds();
-        for (val e : characteristics.entrySet()) {
-            val element = getDescriptionElement(e.getKey(), e.getValue());
-            characteristicsLayout.addChild(element);
-        }
 
-        System.out.println(characteristicsLayout.getSize());
+        scroll.clearChilds();
+
+        val characteristicsLayout = new CharacteristicLayout(I18N.BEESWARM_ELEMENT_SCREEN_GLOSSARY_BEE_CHARACTERISTICS);
+        characteristicsLayout.setCharacteristics(characteristics);
+
+        val giftedBonusLayout = new CharacteristicLayout(I18N.BEESWARM_ELEMENT_SCREEN_GLOSSARY_BEE_GIFTED_BONUS);
+        giftedBonusLayout.setCharacteristics(value.getDisplayGiftedBonus());
+
+        scroll.addChild(characteristicsLayout, giftedBonusLayout);
+
+        val abilities = value.getAbilities();
+        if (!abilities.isEmpty()) {
+            val abilitiesLayout = new AbilityLayout(I18N.BEESWARM_ELEMENT_SCREEN_GLOSSARY_BEE_ABILITIES);
+            abilitiesLayout.setAbilities(abilities);
+            scroll.addChild(abilitiesLayout);
+        }
     }
 
 }

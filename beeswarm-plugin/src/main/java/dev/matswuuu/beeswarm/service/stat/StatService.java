@@ -56,4 +56,10 @@ public class StatService {
         return defaultStatMap.get(statName).getI18NKey();
     }
 
+    public Stat getStat(String name, float value) {
+        var stat = defaultStatMap.get(name).clone();
+        stat.setValue(value);
+        return stat;
+    }
+
 }

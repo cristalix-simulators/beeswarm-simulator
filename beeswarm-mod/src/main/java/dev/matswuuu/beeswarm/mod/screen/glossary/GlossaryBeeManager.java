@@ -1,8 +1,7 @@
 package dev.matswuuu.beeswarm.mod.screen.glossary;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
-import dev.matswuuu.beeswarm.mod.BeeData;
-import dev.matswuuu.beeswarm.mod.Test;
+import dev.matswuuu.beeswarm.mod.screen.glossary.page.bee.BeeData;
 import dev.matswuuu.beeswarm.mod.element.hud.bind.OverlayBindElement;
 import dev.matswuuu.beeswarm.mod.input.bind.overlay.bottomright.BottomRightBind;
 import dev.matswuuu.beeswarm.mod.element.hud.bind.BottomRightBindElement;
@@ -31,7 +30,7 @@ public class GlossaryBeeManager implements Manager, BottomRightBind {
             new BottomRightBindElement(2, Keyboard.KEY_G, "beeswarm.hud.glossary-bee");
 
     DynamicElementService dynamicElementService;
-    Test glossaryScreen = new Test(getKey());
+    GlossaryScreen glossaryScreen = new GlossaryScreen(getKey());
 
     private void loadPage(AdvancedByteBuf data) {
         val index = data.readInt();

@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.mod.bytebuf.readers.screen.glossary.bee;
 
-import dev.matswuuu.beeswarm.mod.BeeData;
+import dev.matswuuu.beeswarm.mod.screen.glossary.page.bee.BeeData;
+import dev.matswuuu.beeswarm.mod.data.stat.Stat;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.context.ByteBufReadContext;
@@ -27,11 +28,12 @@ public class BeeDataReader implements ByteBufReader<BeeData> {
         val damage = data.readInt();
         val gather = data.readInt();
         val production = data.readInt();
-        val giftedBonus = data.readStringList();
+        val giftedBonus = context.readCollection(data, Stat.class);
         val abilities = data.readCollection(new ArrayList<>(), __ -> {
            val abilityName = data.readString();
            val abilityDescription = data.readString();
-           return new BeeData.BeeAbilityData(abilityName, abilityDescription);
+           val gifted = data.readBoolean();
+           return new BeeData.BeeAbilityData(abilityName, abilityDescription, gifted);
         });
 
         return BeeData.builder()
