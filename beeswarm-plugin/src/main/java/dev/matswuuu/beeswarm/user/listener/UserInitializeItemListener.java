@@ -3,23 +3,26 @@ package dev.matswuuu.beeswarm.user.listener;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.service.description.DescriptionService;
 import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.beeswarm.utils.GamePlayerUtil;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerInitializeEvent;
+import dev.matswuuu.sprukkit.library.event.mod.ModLoadedEvent;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.apache.commons.lang3.ArrayUtils;
+import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;
 
 @Component
 public class UserInitializeItemListener {
 
-    @GenericEventHandler
-    public void onGamePlayerInitialize(GamePlayerInitializeEvent<User> event) {
-        var user = event.getGamePlayer();
-        var items = user.getItems();
-        ModTransferManager.get().send(ModTransferChannel.ITEMS_ADD, user, items.values());
+    @EventListener
+    public void onGamePlayerInitialize(ModLoadedEvent event) {
+        var gamePlayer = GamePlayerUtil.getGamePlayer(event.getPlayer());
+        var items = gamePlayer.getItems();
+        ModTransferManager.get().send(ModTransferChannel.ITEMS_ADD, gamePlayer, items.values());
     }
 
 }

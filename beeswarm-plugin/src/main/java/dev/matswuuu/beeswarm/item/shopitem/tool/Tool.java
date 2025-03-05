@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.item.shopitem.tool;
 
 import dev.matswuuu.beeswarm.field.Field;
+import dev.matswuuu.beeswarm.item.Equipable;
 import dev.matswuuu.beeswarm.item.shopitem.AbstractShopItem;
 import dev.matswuuu.beeswarm.user.data.Equipment;
 import lombok.AccessLevel;
@@ -14,7 +15,7 @@ import lombok.extern.jackson.Jacksonized;
 @SuperBuilder
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class Tool extends AbstractShopItem {
+public class Tool extends AbstractShopItem implements Equipable {
 
     String pattern;
     long cooldown;

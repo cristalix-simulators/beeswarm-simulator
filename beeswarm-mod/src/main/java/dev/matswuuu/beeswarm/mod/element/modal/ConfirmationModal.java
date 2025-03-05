@@ -51,10 +51,10 @@ public class ConfirmationModal extends GuiModal {
 
         val buttonLayout = new HorizontalLayout()
                 .setSpacing(14)
-                .addChild(cancelButton, confirmButton);
+                .addChild(confirmButton, cancelButton);
 
         backgroundElement = new VerticalLayout()
-                .setSpacing(14)
+                .setSpacing(28)
                 .setInset(14)
                 .setColor(Palette.GREY_DARK_62)
                 .setOriginAndAlign(Relative.CENTER)
@@ -74,11 +74,9 @@ public class ConfirmationModal extends GuiModal {
         text = String.join("\n", clientApi.fontRenderer().listFormattedStringToWidth(text, 150));
         textElement.setValue(text);
 
-        val buttonSize = new V3(textElement.getSize().getX() / 2 - 5, 38);
+        val buttonSize = new V3(textElement.getSize().getX() / 2, 38);
         confirmButton.setSize(buttonSize);
         cancelButton.setSize(buttonSize);
-        backgroundElement.setSizeX(8 + textElement.getSize().getX() + 10 + 8)
-                .setSizeY(8 + textElement.getSize().getY() + 14 + confirmButton.getSize().getY() + 8);
 
         this.onAccept = onAccept;
         super.open();

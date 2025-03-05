@@ -6,6 +6,7 @@ import dev.matswuuu.beeswarm.mod.screen.inventory.ControlElement;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import lombok.var;
 import ru.cristalix.enginex.element.HorizontalLayout;
 import ru.cristalix.enginex.event.input.MouseLeftReleaseEvent;
 import ru.cristalix.enginex.util.Relative;
@@ -48,14 +49,14 @@ public class ItemCategoryLayout extends HorizontalLayout {
 
     public void updateCategories(Collection<InventoryItem.Category> categories,
                                  Consumer<InventoryItem.Category> sortConsumer) {
-        clearChilds();
+        var index = selected == null ? 0 : getChilds().indexOf(selected);
         selected = null;
+        clearChilds();
 
-        val first = getControlElement("inventory", selected -> {
+        val all = getControlElement("inventory", selected -> {
             if (selected) sortConsumer.accept(InventoryItem.Category.ALL);
         });
-        setSelected(first);
-        addChild(first);
+        addChild(all);
 
         val set = new TreeSet<InventoryItem.Category>(Comparator.comparingInt(Enum::ordinal));
         set.addAll(categories);
@@ -65,6 +66,10 @@ public class ItemCategoryLayout extends HorizontalLayout {
             });
             addChild(element);
         }
+
+        val children = getChilds();
+        if (children.size() <= index) index = 0;
+        setSelected((ControlElement) children.get(index));
     }
 
     public void setSelected(ControlElement element) {

@@ -28,16 +28,9 @@ import ru.cristalix.enginex.renderer.contexts.WorldContext;
 public class AntChallengeManager implements Manager {
 
     AntChallengeTextInfo info = new AntChallengeTextInfo();
-    BeeService beeService;
 
     @Override
     public void registerEvents(EventManager eventManager) {
-//        eventManager.registerEventHandler(EntitySpawnEvent.class, event -> {
-//            val mob = event.getEntity();
-//            if (mob instanceof Ant)
-//                beeService.getTargetMobs().add((Ant) mob);
-//        });
-
         Enginex.registerEvent(BlockRightClick.class, event -> {
             val position = event.getPosition();
             val block = Enginex.getWorld().getBlockState(
@@ -48,10 +41,6 @@ public class AntChallengeManager implements Manager {
 
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
-//        modTransferManager.registerCollectionChannel(
-//                ModTransferChannel.ANT_CHALLENGE_ANTS_SPAWN,
-//                Ant.class, this::spawnAnts
-//        );
         modTransferManager.registerChannel(
                 ModTransferChannel.ANT_CHALLENGE_START,
                 long.class, info::start
@@ -77,11 +66,6 @@ public class AntChallengeManager implements Manager {
                 Lawnmower.class, lawnmower -> new EntitySpawnEvent<>(lawnmower).call()
         );
     }
-
-//    private void spawnAnts(Collection<Ant> ants) {
-//        for (val ant : ants)
-//            new EntitySpawnEvent<>(ant).call();
-//    }
 
     private void createLawnmowerPath(AdvancedByteBuf data) {
         val pos1 = data.readV3().add(0, 1, 0);

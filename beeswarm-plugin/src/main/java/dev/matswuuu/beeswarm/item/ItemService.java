@@ -12,6 +12,8 @@ import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+import java.util.Collection;
+import java.util.Collections;
 import java.util.Map;
 
 @Service
@@ -52,6 +54,10 @@ public class ItemService implements JsonManager {
     @SuppressWarnings("unchecked")
     public <T extends AbstractItem> T getItem(User user, String itemName) {
         return (T) user.getItems().getOrDefault(itemName, deserializeItem(itemName));
+    }
+
+    public Collection<String> getItemNames() {
+        return itemsJson.keySet();
     }
 
 }

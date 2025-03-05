@@ -27,8 +27,6 @@ public class ArmorManager {
             case BELT -> equipment.setLeggings(itemStack);
             case BOOTS -> equipment.setBoots(itemStack);
         }
-
-        new UserEquipPassiveAbilityEvent<>(user, item).callEvent();
     }
 
     private void unequip(AbstractShopItem item, User user) {
@@ -39,8 +37,6 @@ public class ArmorManager {
         if (!equipment.containsKey(part)) return;
 
         StatUtil.merge(user, item.getBuffs(), -1);
-        var armor = (ArmorItem) equipment.get(part);
-        new UserRemovePassiveAbilityEvent(user, armor).callEvent();
     }
 
 }
