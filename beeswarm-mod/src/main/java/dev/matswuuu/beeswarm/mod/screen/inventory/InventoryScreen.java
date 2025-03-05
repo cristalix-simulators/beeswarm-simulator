@@ -13,6 +13,7 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.*;
+import ru.cristalix.enginex.renderer.contexts.InventoryContext;
 import ru.cristalix.enginex.util.*;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;

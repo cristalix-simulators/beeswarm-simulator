@@ -105,11 +105,11 @@ public class InventoryItemElement extends Button {
     }
 
     private void registerEvents() {
-        registerEvent(HoverEvent.class, event -> {
-            Animation.stop(genericThis, "interactive");
-            if (isHover) smoothChangeColor(buttonColor.getHoverColor(), 0.15);
-            else smoothChangeColor(buttonColor.getDefaultColor(), 0.15);
-        });
+//        registerEvent(HoverEvent.class, event -> {
+//            Animation.stop(genericThis, "interactive");
+//            if (isHover) smoothChangeColor(buttonColor.getHoverColor(), 0.15);
+//            else smoothChangeColor(buttonColor.getDefaultColor(), 0.15);
+//        });
         val tooltip = new ItemTooltip(item.getName(), item.getCharacteristics(), item.getDescription());
         registerEvent(PreRenderEvent.class, event -> {
             if (isHover) {

@@ -23,45 +23,42 @@ public class ConfirmationModal extends GuiModal {
     Text textElement;
     AbstractButton<?> confirmButton;
     AbstractButton<?> cancelButton;
-    CarvedRectangle backgroundElement;
+    AbstractLayout<?> backgroundElement;
 
     @NonFinal
     Runnable onAccept;
-    @NonFinal
-    @Setter
-    String cooldownId = "confirmation-modal";
 
     public ConfirmationModal() {
         textElement = new Text()
                 .setAutoSkip(300)
-//                .setScale(1.16)
                 .setSize(new V3(350, 94))
                 .setPos(new V3(0, 8))
                 .setOriginAndAlign(Relative.TOP);
 
+        val buttonSize = new V3(textElement.getSize().getX() / 2 - 5, 38);
         confirmButton = new MaterialButton(I18N.BEESWARM_UTIL_YES_FIRST_CAPITAL_LETTER, ButtonColor.GREEN)
-                .setOriginAndAlign(Relative.BOTTOM_LEFT)
-                .setSize(new V3(textElement.getSize().getX() / 2 - 5, 38))
-                .setPos(new V3(12, -12));
+                .setSize(buttonSize)
+                .setOriginAndAlign(Relative.BOTTOM_LEFT);
         confirmButton.registerEvent(ButtonActionEvent.class, event -> {
             close();
-
-            if (!CooldownUtil.isOnCooldown(cooldownId)) {
-                CooldownUtil.setOnCooldown(cooldownId, 1, TimeUnit.SECONDS);
-                onAccept.run();
-            }
+            onAccept.run();
         });
 
         cancelButton = new MaterialButton(I18N.BEESWARM_UTIL_NO_FIRST_CAPITAL_LETTER, ButtonColor.RED)
-                .setOriginAndAlign(Relative.BOTTOM_RIGHT)
-                .setSize(new V3(textElement.getSize().getX() / 2 - 5, 38))
-                .setPos(new V3(-12, -12));
+                .setSize(buttonSize)
+                .setOriginAndAlign(Relative.BOTTOM_RIGHT);
         cancelButton.registerEvent(ButtonActionEvent.class, event -> close());
 
-        backgroundElement = new CarvedRectangle()
-                .setColor(Palette.GREY_DARK.alpha(0.62))
+        val buttonLayout = new HorizontalLayout()
+                .setSpacing(14)
+                .addChild(cancelButton, confirmButton);
+
+        backgroundElement = new VerticalLayout()
+                .setSpacing(14)
+                .setInset(14)
+                .setColor(Palette.GREY_DARK_62)
                 .setOriginAndAlign(Relative.CENTER)
-                .addChild(confirmButton, cancelButton, textElement);
+                .addChild(textElement, buttonLayout);
 
         addChild(backgroundElement);
         setCloseOnEsc(true);
@@ -77,8 +74,9 @@ public class ConfirmationModal extends GuiModal {
         text = String.join("\n", clientApi.fontRenderer().listFormattedStringToWidth(text, 150));
         textElement.setValue(text);
 
-        confirmButton.setSize(new V3(textElement.getSize().getX() / 2 - 5, 38));
-        cancelButton.setSize(new V3(textElement.getSize().getX() / 2 - 5, 38));
+        val buttonSize = new V3(textElement.getSize().getX() / 2 - 5, 38);
+        confirmButton.setSize(buttonSize);
+        cancelButton.setSize(buttonSize);
         backgroundElement.setSizeX(8 + textElement.getSize().getX() + 10 + 8)
                 .setSizeY(8 + textElement.getSize().getY() + 14 + confirmButton.getSize().getY() + 8);
 
