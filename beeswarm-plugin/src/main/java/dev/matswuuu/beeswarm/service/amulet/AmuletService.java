@@ -6,6 +6,8 @@ import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.configuration.amulet.AmuletDefinition;
 import dev.matswuuu.beeswarm.configuration.amulet.AmuletProperties;
 import dev.matswuuu.beeswarm.data.amulet.Amulet;
+import dev.matswuuu.beeswarm.event.stat.StativeEquippedEvent;
+import dev.matswuuu.beeswarm.event.stat.StativeUnequippedEvent;
 import dev.matswuuu.beeswarm.handler.amulet.AmuletHandler;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.util.I18n;
@@ -54,7 +56,12 @@ public class AmuletService {
     }
 
     public void equipAmulet(User gamePlayer, String type, Amulet amulet) {
-        gamePlayer.getAmulets().put(type, amulet);
+        var oldAmulet = gamePlayer.getAmulets().put(type, amulet);
+        if (oldAmulet != null) {
+            new StativeUnequippedEvent(gamePlayer, amulet).callEvent();
+        }
+
+        new StativeEquippedEvent(gamePlayer, amulet).callEvent();
         I18n.sendTranslatableMessage(gamePlayer, I18N.BEESWARM_AMULET_EQUIP_AMULET, amulet.getLocalizedName());
     }
 
@@ -64,6 +71,7 @@ public class AmuletService {
 
         if (gamePlayer.getAmulets().containsKey(type)) {
             unconfirmedCache.put(gamePlayer.getId(), amulet);
+            // todo: send amulet confirmation screen
         } else {
             equipAmulet(gamePlayer, type, amulet);
         }
