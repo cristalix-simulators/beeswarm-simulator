@@ -1,12 +1,13 @@
 package dev.matswuuu.beeswarm.user.data;
 
 import dev.matswuuu.beeswarm.badge.data.BadgeData;
+import dev.matswuuu.beeswarm.data.amulet.Amulet;
+import dev.matswuuu.beeswarm.data.amulet.AmuletMap;
 import dev.matswuuu.beeswarm.effect.EffectMap;
 import dev.matswuuu.beeswarm.guide.GuideState;
 import dev.matswuuu.beeswarm.hive.bee.BeeList;
 import dev.matswuuu.beeswarm.invoice.subscription.Subscription;
 import dev.matswuuu.beeswarm.item.AbstractItem;
-import dev.matswuuu.beeswarm.item.amulet.Amulet;
 import dev.matswuuu.beeswarm.item.shopitem.AbstractShopItem;
 import dev.matswuuu.beeswarm.entity.mob.enemy.EnemyMob;
 import dev.matswuuu.beeswarm.leaderboard.data.LeaderboardKey;
@@ -32,7 +33,7 @@ public class User extends GamePlayer implements Cooldownable {
     Map<Equipment, AbstractShopItem> equipment = new EnumMap<>(Equipment.class);
     Map<String, AbstractItem> items = new HashMap<>();
     BeeList bees = new BeeList();
-    Map<String, Amulet> amulets = new HashMap<>();
+    AmuletMap amulets = new AmuletMap();
     Map<String, Long> cooldownMap = new HashMap<>();
     Set<EnemyMob> mobs = new HashSet<>();
     QuestMap quests = new QuestMap();

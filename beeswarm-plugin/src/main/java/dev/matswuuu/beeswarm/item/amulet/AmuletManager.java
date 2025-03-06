@@ -39,52 +39,6 @@ public class AmuletManager {
             .build();
     StatService statService;
 
-    private Map<String, Float> deserializeBuffs(JsonElement json, int amount) {
-        var jsonObject = json.getAsJsonObject();
-        var originalList =  new ArrayList<>(jsonObject.entrySet().stream().toList());
-        Collections.shuffle(originalList);
-
-        amount = amount == 0 ? originalList.size() / 2 : amount;
-        var random = new Random();
-        var map = new HashMap<String, Float>();
-
-        int i = 0;
-        while (i < amount) {
-            var e = originalList.get(i);
-            var obj = e.getValue().getAsJsonObject();
-            var min = obj.get("min").getAsDouble();
-            var max = obj.get("max").getAsDouble();
-
-            var value = min >= max ? max : Math.round(random.nextDouble(min, max) * 100F) / 100F;
-            map.put(e.getKey(), (float) value);
-
-            i++;
-        }
-
-        return map;
-    }
-
-    private Amulet deserializeAmulet(String amuletName) {
-        var jsonObject = getJson(amuletName);
-        var name = jsonObject.get("name").getAsString();
-        var amuletType = jsonObject.get("type").getAsString();
-
-        var buffs = new HashMap<String, Float>();
-        if (jsonObject.has("guaranteedBuffs")) {
-            buffs.putAll(deserializeBuffs(jsonObject.get("guaranteedBuffs"), 0));
-            buffs.putAll(deserializeBuffs(jsonObject.get("possibleBuffs"), 0));
-        } else {
-            var buffsAmount = jsonObject.get("buffsAmount").getAsInt();
-            buffs.putAll(deserializeBuffs(jsonObject.get("buffs"), buffsAmount));
-        }
-
-        return Amulet.builder()
-                .name(name)
-                .amuletType(amuletType)
-                .buffs(buffs)
-                .build();
-    }
-
     public JsonObject getJson(String amuletName) {
         return amuletsJson.get(amuletName);
     }
@@ -101,7 +55,7 @@ public class AmuletManager {
             newAmuletsCache.put(uuid, amulet);
             ModTransferManager.get().send(ModTransferChannel.AMULET_CONFIRMATION_SCREEN_OPEN, user,
                     previousAmulet.getName(),
-                    statService.getCharacteristics(previousAmulet.getBuffs(), true),
+                    statService.getCharacteristics(previousAmulet.getStats(), true),
                     amuletName,
                     statService.getCharacteristics(amulet.getBuffs(), true)
             );
@@ -137,7 +91,7 @@ public class AmuletManager {
         var previousAmulet = user.getAmulets().get(amuletType);
 
         if (previousAmulet != null && !previousAmulet.equals(amulet)) {
-            var buffs = previousAmulet.getBuffs();
+            var buffs = previousAmulet.getStats();
             StatUtil.merge(user, buffs, -1);
             new UserRemovePassiveAbilityEvent(user, previousAmulet).callEvent();
         }

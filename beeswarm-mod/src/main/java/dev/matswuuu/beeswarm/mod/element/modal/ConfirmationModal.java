@@ -35,7 +35,7 @@ public class ConfirmationModal extends GuiModal {
                 .setPos(new V3(0, 8))
                 .setOriginAndAlign(Relative.TOP);
 
-        val buttonSize = new V3(textElement.getSize().getX() / 2 - 5, 38);
+        val buttonSize = new V3(textElement.getSize().getX() / 2, 38);
         confirmButton = new MaterialButton(I18N.BEESWARM_UTIL_YES_FIRST_CAPITAL_LETTER, ButtonColor.GREEN)
                 .setSize(buttonSize)
                 .setOriginAndAlign(Relative.BOTTOM_LEFT);

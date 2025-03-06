@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.data.amulet;
 
-import dev.matswuuu.beeswarm.user.data.Stat;
+import dev.matswuuu.beeswarm.I18NPattern;
+import dev.matswuuu.beeswarm.data.stat.Stative;
 import lombok.Builder;
 import lombok.Value;
 
@@ -8,10 +9,13 @@ import java.util.Map;
 
 @Builder
 @Value
-public class Amulet {
+public class Amulet implements Stative {
 
-    String type;
     String name;
-    Map<String, Float> buffs;
+    Map<String, Float> stats;
+
+    public String getLocalizedName() {
+        return I18NPattern.ITEM_LOCALIZED_NAME_PATTERN.formatted(name);
+    }
 
 }
