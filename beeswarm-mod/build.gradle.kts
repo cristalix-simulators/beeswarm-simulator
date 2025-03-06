@@ -2,7 +2,7 @@
 plugins {
     alias(libs.plugins.cristalix.bundler)
     id("io.freefair.lombok") version "8.12"
-//    id("dev.matswuuu.sprukkit.sprukkit-mod-codegen") version "0.0.6"
+    id("dev.matswuuu.sprukkit.sprukkit-mod-codegen") version "0.0.6"
 }
 
 java {
@@ -14,7 +14,7 @@ java {
 }
 
 apply {
-//    plugin("dev.matswuuu.sprukkit.sprukkit-mod-codegen")
+    plugin("dev.matswuuu.sprukkit.sprukkit-mod-codegen")
     plugin("io.freefair.lombok")
     plugin("gg.cristalix.bundler")
 }
@@ -29,8 +29,8 @@ project.ext {
 
 dependencies {
     implementation(project(":beeswarm-constants"))
-//    implementation(libs.sprukkit.mod)
-//    implementation(libs.sprukkit.mod.addons)
+    implementation(libs.sprukkit.mod)
+    implementation(libs.sprukkit.mod.addons)
     annotationProcessor(libs.lombok)
 }
 
