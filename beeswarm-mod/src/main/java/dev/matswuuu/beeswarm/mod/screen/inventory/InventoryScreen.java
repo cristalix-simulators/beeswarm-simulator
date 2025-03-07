@@ -85,7 +85,7 @@ public class InventoryScreen extends BindGuiScreen<HorizontalLayout> {
 
         mainElement = new HorizontalLayout()
                 .setOriginAndAlign(Relative.CENTER)
-                .addChild(new PlayerProfileElement(), inventory);
+                .addChild(PlayerProfileElement.INSTANCE, inventory);
         addChild(mainElement);
         addModal(confirmationModal);
 

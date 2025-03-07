@@ -13,11 +13,14 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.apache.commons.lang3.ArrayUtils;
 import org.springframework.context.event.EventListener;
+import org.springframework.core.Ordered;
+import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
 @Component
 public class UserInitializeItemListener {
 
+    @Order(Ordered.HIGHEST_PRECEDENCE)
     @EventListener
     public void onGamePlayerInitialize(ModLoadedEvent event) {
         var gamePlayer = GamePlayerUtil.getGamePlayer(event.getPlayer());

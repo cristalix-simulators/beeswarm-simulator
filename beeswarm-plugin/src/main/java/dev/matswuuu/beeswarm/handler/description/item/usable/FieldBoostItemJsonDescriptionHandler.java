@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.handler.description.item.usable;
 import com.google.gson.JsonObject;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.item.craftable.usable.fieldboost.FieldBoostItem;
-import dev.matswuuu.beeswarm.handler.description.DescriptionHandler;
+import dev.matswuuu.beeswarm.handler.description.JsonDescriptionHandler;
 import dev.matswuuu.beeswarm.utils.TimeFormatter;
 import dev.matswuuu.beeswarm.utils.Utils;
 import dev.matswuuu.sprukkit.library.util.I18n;
@@ -15,7 +15,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 
 @Service
-public class FieldBoostItemDescriptionHandler implements DescriptionHandler {
+public class FieldBoostItemJsonDescriptionHandler implements JsonDescriptionHandler {
 
     @Override
     public Collection<Class<?>> getTargets() {

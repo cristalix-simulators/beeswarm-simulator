@@ -4,7 +4,7 @@ import com.google.gson.JsonObject;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.item.craftable.usable.boostitem.BoostItem;
 import dev.matswuuu.beeswarm.item.special.buffitem.BuffItem;
-import dev.matswuuu.beeswarm.handler.description.DescriptionHandler;
+import dev.matswuuu.beeswarm.handler.description.JsonDescriptionHandler;
 import dev.matswuuu.beeswarm.service.stat.StatService;
 import dev.matswuuu.beeswarm.utils.StatUtil;
 import dev.matswuuu.beeswarm.utils.TimeFormatter;
@@ -21,7 +21,7 @@ import java.util.concurrent.TimeUnit;
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class BoostItemDescriptionHandler implements DescriptionHandler {
+public class BoostItemJsonDescriptionHandler implements JsonDescriptionHandler {
 
     StatService statService;
 

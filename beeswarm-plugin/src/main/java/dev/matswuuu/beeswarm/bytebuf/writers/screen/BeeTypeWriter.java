@@ -13,8 +13,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Component;
 
-import java.util.Map;
-
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = {@Lazy, @Autowired})
@@ -43,7 +41,7 @@ public class BeeTypeWriter implements ByteBufWriter<BeeType> {
         byteBuf.writeInt(abilities.size());
         for (var ability : abilities.keySet()) {
             byteBuf.writeString(ability)
-                    .writeString(descriptionService.getDescription(ability))
+                    .writeString(descriptionService.getJsonDescription(ability))
                     .writeBoolean(false);
         }
     }

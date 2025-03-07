@@ -5,9 +5,10 @@ import dev.matswuuu.beeswarm.item.PassiveAbility;
 import dev.matswuuu.beeswarm.item.shopitem.AbstractShopItem;
 import lombok.experimental.SuperBuilder;
 import lombok.extern.jackson.Jacksonized;
+import org.bukkit.Material;
 
 @Jacksonized
 @SuperBuilder
-public class ArmorItem extends AbstractShopItem implements Equipable {
+public class ArmorItem extends AbstractShopItem {
 
 }

@@ -1,11 +1,14 @@
 package dev.matswuuu.beeswarm.mod.data.equipment;
 
-import java.util.List;
+import dev.matswuuu.beeswarm.mod.screen.inventory.ItemTooltip;
+import dev.xdark.clientapi.item.ItemStack;
 
 public interface Equipable {
 
-    String getPart();
+    String getKey();
 
-    List<String> getDescription();
+    ItemStack getItemStack();
+
+    ItemTooltip getTooltip();
 
 }

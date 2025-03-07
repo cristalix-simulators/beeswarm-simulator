@@ -15,7 +15,7 @@ public enum Equipment {
     BELT(Material.CHAINMAIL_LEGGINGS),
     BOOTS(Material.CHAINMAIL_BOOTS),
     TOOL(Material.WOOD_SPADE),
-    SPRINKLER(Material.STONE);
+    SPRINKLER(Material.CLAY_BALL);
 
     Material material;
 }

@@ -1,6 +1,8 @@
 package dev.matswuuu.beeswarm.service.description;
 
 import dev.matswuuu.beeswarm.handler.description.DescriptionHandler;
+import dev.matswuuu.beeswarm.handler.description.EmptyDescriptionHandler;
+import dev.matswuuu.beeswarm.handler.description.JsonDescriptionHandler;
 import dev.matswuuu.beeswarm.service.json.JsonService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -9,39 +11,66 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.util.Collection;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class DescriptionService {
 
-    Map<String, DescriptionHandler> handlerMap = new HashMap<>();
+    Collection<DescriptionHandler<?>> handlers;
     JsonService jsonService;
 
-    @Autowired
-    public void setServices(Collection<DescriptionHandler> services) {
-        for (var service : services) {
-            service.getTargetKeys().forEach(key -> handlerMap.put(key, service));
+    private DescriptionHandler<?> getHandler(Object key) {
+        String jsonKey = null;
+        if (key instanceof String string) {
+            jsonKey = jsonService.getJsonClass(string).getName();
         }
+
+        for (var handler : handlers) {
+            if (handler.match(key)) return handler;
+            else if (jsonKey != null && handler.match(jsonKey)) return handler;
+        }
+
+        return new EmptyDescriptionHandler();
     }
 
-    private DescriptionHandler getHandler(String jsonKey) {
-        var key = jsonService.getJsonClass(jsonKey).getName();
-        key = handlerMap.containsKey(key) ? key : "null";
-        return handlerMap.get(key);
-    }
-
-    public String getDescription(String jsonKey) {
+    @Deprecated
+    public String getJsonDescription(String jsonKey) {
         var json = jsonService.getJson(jsonKey);
-        return getHandler(jsonKey).getDescription(json);
+        var handler = (JsonDescriptionHandler) getHandler(jsonKey);
+        return handler.getDescription(json);
     }
 
-    public List<String> getListDescription(String jsonKey) {
+    @Deprecated
+    public List<String> getListJsonDescription(String jsonKey) {
         var json = jsonService.getJson(jsonKey);
-        return getHandler(jsonKey).getListDescription(json);
+        var handler = (JsonDescriptionHandler) getHandler(jsonKey);
+        return handler.getListDescription(json);
+    }
+
+    @SuppressWarnings("unchecked")
+    public <S> String getDescription(S value) {
+        var handler = (DescriptionHandler<S>) getHandler(value);
+        return handler.getDescription(value);
+    }
+
+    @SuppressWarnings("unchecked")
+    public <S> String getDescription(Object key, S value) {
+        var handler = (DescriptionHandler<S>) getHandler(key);
+        return handler.getDescription(value);
+    }
+
+    @SuppressWarnings("unchecked")
+    public <S> List<String> getListDescription(S value) {
+        var handler = (DescriptionHandler<S>) getHandler(value);
+        return handler.getListDescription(value);
+    }
+
+    @SuppressWarnings("unchecked")
+    public <S> List<String> getListDescription(Object key, S value) {
+        var handler = (DescriptionHandler<S>) getHandler(key);
+        return handler.getListDescription(value);
     }
 
 }

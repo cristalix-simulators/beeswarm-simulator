@@ -30,3 +30,47 @@ item:
               CAPACITY_MULTIPLIER: 0.25
               CONVERT_RATE: 0.3
               BOMB_POLLEN: 0.1
+          - name: quantum-belt
+            part: BELT
+            buffs:
+              CAPACITY: 300000
+              LOOT_LUCK: 1.5
+              CAPACITY_MULTIPLIER: 0.5
+              CONVERT_RATE: 0.4
+              BOMB_POLLEN: 0.2
+              BEE_ABILITY_RATE: 0.1
+          - name: cosmic-belt
+            part: BELT
+            buffs:
+              CAPACITY: 500000
+              LOOT_LUCK: 2
+              CAPACITY_MULTIPLIER: 0.75
+              CONVERT_RATE: 0.5
+              BOMB_POLLEN: 0.3
+              BEE_ABILITY_RATE: 0.15
+              WHITE_POLLEN: 0.1
+              RED_POLLEN: 0.1
+              BLUE_POLLEN: 0.1
+          - name: void-belt
+            part: BELT
+            buffs:
+              CAPACITY: 750000
+              LOOT_LUCK: 2.5
+              CAPACITY_MULTIPLIER: 1
+              CONVERT_RATE: 0.6
+              BOMB_POLLEN: 0.4
+              BEE_ABILITY_RATE: 0.2
+              WHITE_POLLEN: 0.15
+          - name: infinity-belt
+            part: BELT
+            buffs:
+              CAPACITY: 1000000
+              LOOT_LUCK: 3
+              CAPACITY_MULTIPLIER: 1.25
+              CONVERT_RATE: 0.7
+              BOMB_POLLEN: 0.5
+              BEE_ABILITY_RATE: 0.25
+              WHITE_POLLEN: 0.2
+              RED_POLLEN: 0.2
+              BLUE_POLLEN: 0.2
+              GOO: 0.1

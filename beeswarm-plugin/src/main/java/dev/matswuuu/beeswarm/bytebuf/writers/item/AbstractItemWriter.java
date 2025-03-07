@@ -20,7 +20,7 @@ public class AbstractItemWriter {
         var itemName = source.getName();
         byteBuf.writeInt(index)
                 .writeString(itemName)
-                .writeStringCollection(descriptionService.getListDescription(itemName))
+                .writeStringCollection(descriptionService.getListJsonDescription(itemName))
                 .writeLong(source.getAmount());
     }
 

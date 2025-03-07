@@ -1,9 +1,9 @@
-package dev.matswuuu.beeswarm.handler.description.bee.ability.goo.glob;
+package dev.matswuuu.beeswarm.handler.description.bee.ability.festivegift;
 
 import com.google.gson.JsonObject;
 import dev.matswuuu.beeswarm.I18NPattern;
-import dev.matswuuu.beeswarm.hive.bee.ability.goo.Glob;
-import dev.matswuuu.beeswarm.handler.description.DescriptionHandler;
+import dev.matswuuu.beeswarm.hive.bee.ability.festivegift.FestiveGift;
+import dev.matswuuu.beeswarm.handler.description.JsonDescriptionHandler;
 import dev.matswuuu.sprukkit.library.util.I18n;
 import org.springframework.stereotype.Component;
 
@@ -11,11 +11,11 @@ import java.util.Collection;
 import java.util.List;
 
 @Component
-public class GlobDescriptionHandler implements DescriptionHandler {
+public class FestiveGiftJsonDescriptionHandler implements JsonDescriptionHandler {
 
     @Override
     public Collection<Class<?>> getTargets() {
-        return List.of(Glob.class);
+        return List.of(FestiveGift.class);
     }
 
     @Override

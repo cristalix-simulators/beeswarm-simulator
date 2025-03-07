@@ -765,18 +765,6 @@ bear:
               cactus: 250000000
               pineapple: 250000000
 
-#        - name: bamboo-boogie-2-bamboo-boogaloo
-#          honeyReward: 10000000
-#          itemReward:
-#            ticket: 5
-#            treat: 2000
-#            field-dice: 3
-#            blue-extract: 1
-#            royal-jelly: 3
-#          requirements:
-#            COLLECT_ANY_POLLEN_FROM_FIELD:
-#              bamboo: 30000000
-
         - name: dandelionMaster2
           localizedName: beeswarm.quest.dandelionmaster2.localizedname
           start: beeswarm.quest.dandelionmaster2.start

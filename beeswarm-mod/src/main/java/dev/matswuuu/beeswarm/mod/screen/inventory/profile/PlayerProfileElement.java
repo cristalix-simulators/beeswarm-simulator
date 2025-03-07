@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.mod.screen.inventory.profile;
 
+import dev.matswuuu.beeswarm.mod.data.equipment.Equipable;
 import dev.matswuuu.beeswarm.mod.data.item.AbstractItem;
 import dev.matswuuu.beeswarm.mod.element.PlayerRenderElement;
 import dev.matswuuu.beeswarm.mod.screen.inventory.ItemTooltip;
@@ -12,21 +13,17 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.*;
-import ru.cristalix.enginex.event.tick.PostTickEvent;
 import ru.cristalix.enginex.event.tick.PreTickEvent;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 
-import java.util.HashMap;
-import java.util.Map;
-
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class PlayerProfileElement extends Container {
 
-    Map<EntityEquipmentSlot, String> equipment = new HashMap<>();
+    public static final PlayerProfileElement INSTANCE = new PlayerProfileElement();
 
-    public PlayerProfileElement() {
+    private PlayerProfileElement() {
         val nickText = new Text()
                 .setScale(1.16);
         nickText.registerEvent(PreTickEvent.class, event -> {
@@ -71,49 +68,24 @@ public class PlayerProfileElement extends Container {
         setPos(new V3(-14, 0));
         setOriginAndAlign(Relative.LEFT);
         addChild(skinBlock, equipmentLayout, amuletsLayout);
-
-        registerEvents();
     }
 
-    private void registerEvents() {
-        registerEvent(PostTickEvent.class, event -> {
-            updateSlot(EntityEquipmentSlot.HEAD);
-            updateSlot(EntityEquipmentSlot.CHEST);
-            updateSlot(EntityEquipmentSlot.LEGS);
-            updateSlot(EntityEquipmentSlot.FEET);
-            updateSlot(EntityEquipmentSlot.MAINHAND);
-        });
-    }
-
-    private VerticalLayout getLayout(String... ids) {
+    private VerticalLayout getLayout(String... keys) {
         val layout = new VerticalLayout(14);
-        for (val id : ids) {
-            val itemElement = new ProfileSlotElement(id);
+        for (val key : keys) {
+            val itemElement = new ProfileSlotElement(key);
             layout.addChild(itemElement);
         }
         return layout;
     }
 
-    public void updateSlot(String id, ItemStack itemStack, AbstractItem item) {
-        val slotElement = getElementById(id, ProfileSlotElement.class);
-        val tooltip = new ItemTooltip(
-                item.getName(), item.getCharacteristics(), item.getDescription());
+    public void updateSlot(Equipable equipable) {
+        val key = equipable.getKey();
+        val tooltip = equipable.getTooltip();
+        val itemStack = equipable.getItemStack();
+
+        val slotElement = getElementById(key, ProfileSlotElement.class);
         slotElement.setItem(itemStack).setTooltip(tooltip);
-    }
-
-    public void updateSlot(EntityEquipmentSlot slot) {
-        val itemStack = Enginex.getPlayer().getItemStackFromSlot(slot);
-        val nbt = itemStack.getTagCompound();
-        if (nbt == null) return;
-        val itemName = nbt.getString("beeswarm");
-        if (equipment.getOrDefault(slot, "").equals(itemName)) return;
-
-        val itemService = BeanInjector.getInstance().get(ItemService.class);
-        val item = itemService.getItemMap().get(itemName);
-        if (item != null) {
-            updateSlot(slot.getName(), itemStack, item);
-            equipment.put(slot, itemName);
-        }
     }
 
 }

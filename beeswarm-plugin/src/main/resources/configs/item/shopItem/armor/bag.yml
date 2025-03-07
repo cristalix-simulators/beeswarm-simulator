@@ -65,3 +65,45 @@ item:
               CONVERT_RATE: 1.5
               INSTANT_BLUE_CONVERSION: 0.1
               BLUE_POLLEN: 0.1
+          - name: quantum-storage
+            part: BAG
+            buffs:
+              CAPACITY: 750000
+              CONVERT_RATE: 3
+              INSTANT_CONVERSION: 0.15
+              WHITE_POLLEN: 0.75
+              RED_POLLEN: 0.15
+              BLUE_POLLEN: 0.15
+          - name: cosmic-vault
+            part: BAG
+            buffs:
+              CAPACITY: 1000000
+              CONVERT_RATE: 4
+              INSTANT_CONVERSION: 0.2
+              WHITE_POLLEN: 1
+              RED_POLLEN: 0.2
+              BLUE_POLLEN: 0.2
+              BEE_ABILITY_RATE: 0.1
+          - name: void-storage
+            part: BAG
+            buffs:
+              CAPACITY: 1500000
+              CONVERT_RATE: 5
+              INSTANT_CONVERSION: 0.25
+              WHITE_POLLEN: 1.25
+              RED_POLLEN: 0.25
+              BLUE_POLLEN: 0.25
+              BEE_ABILITY_RATE: 0.15
+              BOMB_POLLEN: 0.2
+          - name: infinity-vault
+            part: BAG
+            buffs:
+              CAPACITY: 2500000
+              CONVERT_RATE: 6
+              INSTANT_CONVERSION: 0.3
+              WHITE_POLLEN: 1.5
+              RED_POLLEN: 0.3
+              BLUE_POLLEN: 0.3
+              BEE_ABILITY_RATE: 0.2
+              BOMB_POLLEN: 0.3
+              GOO: 0.2

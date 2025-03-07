@@ -28,3 +28,48 @@ item:
               CONVERT_RATE: 2
               BEE_ATTACK: 0.1
               DEFENSE: 0.3
+          - name: quantum-boots
+            part: BOOTS
+            buffs:
+              GOO: 0.5
+              POLLEN: 0.15
+              CONVERT_RATE: 3
+              BEE_ATTACK: 0.2
+              DEFENSE: 0.4
+              BEE_ABILITY_RATE: 0.1
+          - name: cosmic-boots
+            part: BOOTS
+            buffs:
+              GOO: 0.75
+              POLLEN: 0.2
+              CONVERT_RATE: 4
+              BEE_ATTACK: 0.3
+              DEFENSE: 0.45
+              BEE_ABILITY_RATE: 0.15
+              WHITE_POLLEN: 0.1
+              RED_POLLEN: 0.1
+              BLUE_POLLEN: 0.1
+          - name: void-boots
+            part: BOOTS
+            buffs:
+              GOO: 1
+              POLLEN: 0.25
+              CONVERT_RATE: 5
+              BEE_ATTACK: 0.4
+              DEFENSE: 0.5
+              BEE_ABILITY_RATE: 0.2
+              WHITE_POLLEN: 0.15
+              BOMB_POLLEN: 0.1
+          - name: infinity-boots
+            part: BOOTS
+            buffs:
+              GOO: 1.25
+              POLLEN: 0.3
+              CONVERT_RATE: 6
+              BEE_ATTACK: 0.5
+              DEFENSE: 0.55
+              BEE_ABILITY_RATE: 0.25
+              WHITE_POLLEN: 0.2
+              RED_POLLEN: 0.2
+              BLUE_POLLEN: 0.2
+              BOMB_POLLEN: 0.15

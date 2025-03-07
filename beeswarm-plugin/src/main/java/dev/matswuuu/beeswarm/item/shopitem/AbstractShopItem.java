@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.item.shopitem;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import dev.matswuuu.beeswarm.item.AbstractItem;
+import dev.matswuuu.beeswarm.item.Equipable;
 import dev.matswuuu.beeswarm.user.data.Equipment;
 import dev.matswuuu.beeswarm.utils.Utils;
 import lombok.AccessLevel;
@@ -16,7 +17,7 @@ import java.util.Map;
 @SuperBuilder
 @Getter
 @FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
-public abstract class AbstractShopItem extends AbstractItem {
+public abstract class AbstractShopItem extends AbstractItem implements Equipable {
 
     @JsonIgnore
     ItemStack texture;
@@ -32,6 +33,16 @@ public abstract class AbstractShopItem extends AbstractItem {
         texture.setUnbreakable(true);
         texture.setType(part.getMaterial());
         texture.addItemFlags(ItemFlag.values());
+    }
+
+    @Override
+    public int getItemId() {
+        return part.getMaterial().id;
+    }
+
+    @Override
+    public String getTextureValue() {
+        return name;
     }
 
 }

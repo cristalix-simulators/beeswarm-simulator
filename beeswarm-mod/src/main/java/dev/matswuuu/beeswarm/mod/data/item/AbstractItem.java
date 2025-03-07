@@ -10,7 +10,7 @@ import java.util.List;
 
 @SuperBuilder
 @Data
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
 public abstract class AbstractItem {
 
     String name;

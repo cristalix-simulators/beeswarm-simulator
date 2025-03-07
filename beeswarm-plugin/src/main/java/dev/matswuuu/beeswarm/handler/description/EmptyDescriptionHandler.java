@@ -6,8 +6,7 @@ import org.springframework.stereotype.Service;
 import java.util.Collection;
 import java.util.List;
 
-@Service
-public class EmptyDescriptionHandler implements DescriptionHandler {
+public class EmptyDescriptionHandler implements JsonDescriptionHandler {
 
     @Override
     public Collection<String> getTargetKeys() {

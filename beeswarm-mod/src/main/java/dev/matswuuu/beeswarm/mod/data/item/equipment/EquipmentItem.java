@@ -1,37 +1,31 @@
 package dev.matswuuu.beeswarm.mod.data.item.equipment;
 
+import dev.matswuuu.beeswarm.mod.data.equipment.Equipable;
 import dev.matswuuu.beeswarm.mod.data.item.AbstractItem;
+import dev.matswuuu.beeswarm.mod.screen.inventory.ItemTooltip;
 import dev.xdark.clientapi.inventory.EntityEquipmentSlot;
+import dev.xdark.clientapi.item.ItemStack;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.SuperBuilder;
+import lombok.val;
+
+import java.util.Collections;
+import java.util.List;
 
 @SuperBuilder
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class EquipmentItem extends AbstractItem {
+public class EquipmentItem extends AbstractItem implements Equipable {
 
-    Equipment equipment;
+    ItemStack itemStack;
+    String key;
 
     @Override
-    public String getDescription() {
-        return "";
-    }
-
-    @Getter
-    @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-    @RequiredArgsConstructor
-    public enum Equipment {
-        HAT(EntityEquipmentSlot.HEAD),
-        BAG(EntityEquipmentSlot.CHEST),
-        BELT(EntityEquipmentSlot.LEGS),
-        BOOTS(EntityEquipmentSlot.FEET),
-        TOOL(EntityEquipmentSlot.MAINHAND),
-        SPRINKLER(null);
-
-        EntityEquipmentSlot slot;
+    public ItemTooltip getTooltip() {
+        return new ItemTooltip(getLocalizedName(), characteristics, getDescription());
     }
 
 }

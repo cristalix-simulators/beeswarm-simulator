@@ -1,26 +1,17 @@
 package dev.matswuuu.beeswarm.handler.description;
 
-import com.google.gson.JsonObject;
-
-import java.util.Collection;
 import java.util.List;
 
-public interface DescriptionHandler {
+public interface DescriptionHandler<S> {
 
-    default Collection<String> getTargetKeys() {
-        return getTargets().stream()
-                .map(Class::getCanonicalName)
-                .toList();
-    }
+    boolean match(Object key);
 
-    Collection<Class<?>> getTargets();
-
-    default String getDescription(JsonObject jsonObject) {
+    default String getDescription(S source) {
         return "null";
     }
 
-    default List<String> getListDescription(JsonObject jsonObject) {
-        return List.of(getDescription(jsonObject));
+    default List<String> getListDescription(S source) {
+        return List.of(getDescription(source));
     }
 
 }

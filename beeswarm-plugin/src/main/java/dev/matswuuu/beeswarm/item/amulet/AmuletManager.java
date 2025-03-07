@@ -44,22 +44,22 @@ public class AmuletManager {
     }
 
     public void createAmulet(User user, String amuletName) {
-        var amulet = deserializeAmulet(amuletName);
-        var previousAmulet = user.getAmulets().get(amulet.getAmuletType());
-
-        if (previousAmulet == null) {
-            I18n.sendTranslatableMessage(user, I18N.BEESWARM_AMULET_EQUIP_AMULET, amulet.getLocalizedName());
-            new UserEquipPassiveAbilityEvent<>(user, amulet).callEvent();
-        } else {
-            var uuid = user.getId();
-            newAmuletsCache.put(uuid, amulet);
-            ModTransferManager.get().send(ModTransferChannel.AMULET_CONFIRMATION_SCREEN_OPEN, user,
-                    previousAmulet.getName(),
-                    statService.getCharacteristics(previousAmulet.getStats(), true),
-                    amuletName,
-                    statService.getCharacteristics(amulet.getBuffs(), true)
-            );
-        }
+//        var amulet = deserializeAmulet(amuletName);
+//        var previousAmulet = user.getAmulets().get(amulet.getAmuletType());
+//
+//        if (previousAmulet == null) {
+//            I18n.sendTranslatableMessage(user, I18N.BEESWARM_AMULET_EQUIP_AMULET, amulet.getLocalizedName());
+//            new UserEquipPassiveAbilityEvent<>(user, amulet).callEvent();
+//        } else {
+//            var uuid = user.getId();
+//            newAmuletsCache.put(uuid, amulet);
+//            ModTransferManager.get().send(ModTransferChannel.AMULET_CONFIRMATION_SCREEN_OPEN, user,
+//                    previousAmulet.getName(),
+//                    statService.getCharacteristics(previousAmulet.getStats(), true),
+//                    amuletName,
+//                    statService.getCharacteristics(amulet.getBuffs(), true)
+//            );
+//        }
     }
 
     @MessageHandler(ModTransferChannel.NEW_AMULET_CONFIRM)
@@ -85,21 +85,21 @@ public class AmuletManager {
 
     @GenericEventHandler
     public void onUserEquipPassiveAbility(UserEquipPassiveAbilityEvent<Amulet> event) {
-        var user = event.getGamePlayer();
-        var amulet = event.getPassiveAbility();
-        var amuletType = amulet.getAmuletType();
-        var previousAmulet = user.getAmulets().get(amuletType);
-
-        if (previousAmulet != null && !previousAmulet.equals(amulet)) {
-            var buffs = previousAmulet.getStats();
-            StatUtil.merge(user, buffs, -1);
-            new UserRemovePassiveAbilityEvent(user, previousAmulet).callEvent();
-        }
-
-        StatUtil.merge(user, amulet.getBuffs(), 1);
-        user.getAmulets().put(amuletType, amulet);
-        ModTransferManager.get().send(
-                ModTransferChannel.AMULET_EQUIP, user, amuletType, amulet.getName());
+//        var user = event.getGamePlayer();
+//        var amulet = event.getPassiveAbility();
+//        var amuletType = amulet.getAmuletType();
+//        var previousAmulet = user.getAmulets().get(amuletType);
+//
+//        if (previousAmulet != null && !previousAmulet.equals(amulet)) {
+//            var buffs = previousAmulet.getStats();
+//            StatUtil.merge(user, buffs, -1);
+//            new UserRemovePassiveAbilityEvent(user, previousAmulet).callEvent();
+//        }
+//
+//        StatUtil.merge(user, amulet.getBuffs(), 1);
+//        user.getAmulets().put(amuletType, amulet);
+//        ModTransferManager.get().send(
+//                ModTransferChannel.AMULET_EQUIP, user, amuletType, amulet.getName());
     }
 
 }

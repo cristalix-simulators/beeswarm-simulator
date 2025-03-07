@@ -28,7 +28,9 @@ public class EquipmentItemWriter implements ByteBufWriter<AbstractShopItem> {
     public void write(ByteBufWriteContext context, AbstractShopItem source,
                       AdvancedByteBuf byteBuf) {
         abstractItemWriter.write(source, INDEX, byteBuf);
-        byteBuf.writeString(source.getPart().name());
+        byteBuf.writeString(source.getPart().name())
+                .writeInt(source.getItemId())
+                .writeString(source.getTextureValue());
     }
 
 }

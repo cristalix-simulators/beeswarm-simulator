@@ -45,6 +45,8 @@ public class AmuletManager implements Manager {
         Enginex.registerEvent(GameLoop.class, event -> move());
     }
 
+    // todo: Do animation using enginex Animation
+
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
         modTransferManager.registerChannel(
