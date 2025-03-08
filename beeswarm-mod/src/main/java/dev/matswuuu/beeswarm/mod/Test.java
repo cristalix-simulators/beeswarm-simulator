@@ -41,18 +41,18 @@ public class Test implements Manager {
         });
 
         Enginex.registerEvent(ChatSend.class, event -> {
-            try {
-                val num = Integer.parseInt(event.getMessage());
-                for (int i = 0; i < num; i++) {
-                    val token = new Token("impale", UUID.randomUUID(), TimeUnit.SECONDS.toMillis(10));
-//                    tokens.add(token);
-
-                    token.setPos(new V3(RandomUtils.nextInt(-20, 20), 105, RandomUtils.nextInt(-20, 20)));
-                    tokenService.spawnToken(token);
-                }
-            } catch (Exception e) {
-
-            }
+//            try {
+//                val num = Integer.parseInt(event.getMessage());
+//                for (int i = 0; i < num; i++) {
+//                    val token = new Token("impale", UUID.randomUUID(), TimeUnit.SECONDS.toMillis(10));
+////                    tokens.add(token);
+//
+//                    token.setPos(new V3(RandomUtils.nextInt(-20, 20), 105, RandomUtils.nextInt(-20, 20)));
+//                    tokenService.spawnToken(token);
+//                }
+//            } catch (Exception e) {
+//
+//            }
         });
     }
 

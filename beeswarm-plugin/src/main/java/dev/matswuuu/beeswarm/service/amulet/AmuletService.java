@@ -110,14 +110,4 @@ public class AmuletService {
         unconfirmedCache.invalidate(playerId);
     }
 
-    @MessageHandler(ModTransferChannel.NEW_AMULET_CONFIRM)
-    public void onConfirm(@Sender User user) {
-        confirmAmulet(user);
-    }
-
-    @MessageHandler(ModTransferChannel.NEW_AMULET_DECLINE)
-    public void onDecline(@Sender Player player) {
-        declineAmulet(player.getUniqueId());
-    }
-
 }
