@@ -1,9 +1,7 @@
 package dev.matswuuu.beeswarm.mod.element.modal;
 
 import dev.matswuuu.beeswarm.I18N;
-import dev.matswuuu.beeswarm.mod.utils.CooldownUtil;
 import lombok.AccessLevel;
-import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.val;
@@ -14,8 +12,6 @@ import ru.cristalix.enginex.util.ButtonColor;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
-
-import java.util.concurrent.TimeUnit;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class ConfirmationModal extends GuiModal {

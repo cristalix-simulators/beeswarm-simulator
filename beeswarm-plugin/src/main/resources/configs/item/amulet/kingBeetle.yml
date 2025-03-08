@@ -1,14 +1,15 @@
-amulet:
-  - name: king-beetle-amulet
-    type: KING_BEETLE
-    buffsAmount: 2
-    buffs:
-      WHITE_POLLEN:
-        min: 0.1
-        max: 0.3
-      RED_POLLEN:
-        min: 0.1
-        max: 0.3
-      BLUE_POLLEN:
-        min: 0.1
-        max: 0.3
+beeswarm:
+  amulet:
+    - name: king-beetle-amulet
+      type: KING_BEETLE
+      buffsAmount: 2
+      possibleBuffs:
+        - name: WHITE_POLLEN
+          min: 0.1
+          max: 0.3
+        - name: RED_POLLEN
+          min: 0.1
+          max: 0.3
+        - name: BLUE_POLLEN
+          min: 0.1
+          max: 0.3

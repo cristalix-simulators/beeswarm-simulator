@@ -3,7 +3,7 @@ package dev.matswuuu.beeswarm.handler.reward;
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.data.reward.Reward;
-import dev.matswuuu.beeswarm.item.amulet.AmuletManager;
+import dev.matswuuu.beeswarm.service.amulet.AmuletService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.util.I18n;
 import lombok.AccessLevel;
@@ -22,14 +22,14 @@ import java.util.Collection;
 @RequiredArgsConstructor
 public class AmuletRewardHandler implements RewardHandler {
 
-    AmuletManager amuletManager;
+    AmuletService amuletService;
 
     @NotNull
     @Override
     public Collection<BaseComponent> handle(User user, Reward reward) {
         var components = new ArrayList<BaseComponent>();
         for (var amuletName : reward.getAmulets()) {
-            amuletManager.createAmulet(user, amuletName);
+            amuletService.giveAmulet(user, amuletName);
 
             var i18n = I18n.of(I18N.BEESWARM_UTIL_REWARD_AMULET,
                     I18NPattern.ITEM_LOCALIZED_NAME_PATTERN.formatted(amuletName));

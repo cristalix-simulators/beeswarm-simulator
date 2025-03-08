@@ -1,18 +1,42 @@
 package dev.matswuuu.beeswarm.mod.data.entity.amulet;
 
+import dev.matswuuu.beeswarm.I18NPattern;
+import dev.matswuuu.beeswarm.mod.data.equipment.Equipable;
 import dev.matswuuu.beeswarm.mod.entity.AbstractArmorStandEntity;
+import dev.matswuuu.beeswarm.mod.screen.inventory.ItemTooltip;
+import dev.xdark.clientapi.item.ItemStack;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 import lombok.experimental.SuperBuilder;
 
-@SuperBuilder
-@Setter
-@Getter
-@FieldDefaults(level = AccessLevel.PRIVATE)
-public class Amulet extends AbstractArmorStandEntity<Amulet> {
+import java.util.List;
 
-    double animationStep;
+@SuperBuilder
+@Getter
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+public class Amulet extends AbstractArmorStandEntity<Amulet> implements Equipable {
+
+    String type;
+    String name;
+    List<String> characteristics;
+    int index;
+
+    @Override
+    public String getKey() {
+        return String.valueOf(index);
+    }
+
+    @Override
+    public ItemStack getItemStack() {
+        return texture;
+    }
+
+    @Override
+    public ItemTooltip getTooltip() {
+        return new ItemTooltip(name, characteristics, "");
+    }
 
 }

@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.handler.description;
 
 import java.util.Collection;
-import java.util.Objects;
 
 public interface ClassDescriptionHandler<S> extends DescriptionHandler<S> {
 

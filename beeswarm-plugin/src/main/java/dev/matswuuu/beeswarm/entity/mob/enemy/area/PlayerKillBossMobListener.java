@@ -1,7 +1,7 @@
 package dev.matswuuu.beeswarm.entity.mob.enemy.area;
 
 import dev.matswuuu.beeswarm.event.user.mob.enemy.UserDefeatEnemyMobEvent;
-import dev.matswuuu.beeswarm.item.amulet.AmuletManager;
+import dev.matswuuu.beeswarm.service.amulet.AmuletService;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -13,14 +13,15 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class PlayerKillBossMobListener {
 
-    AmuletManager amuletManager;
+    AmuletService amuletService;
 
     @GenericEventHandler
     public void onUserDefeatEnemyMob(UserDefeatEnemyMobEvent<BossMob> event) {
         var mob = event.getMob();
         var amulets = mob.getAmulets();
-        if (amulets != null)
-            amuletManager.createAmulet(event.getGamePlayer(), amulets.get().getName());
+        if (amulets != null) {
+            amuletService.giveAmulet(event.getGamePlayer(), amulets.get().getName());
+        }
     }
 
 }

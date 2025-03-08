@@ -1,126 +1,79 @@
-amulet:
-  - name: bronze-shell-amulet
-    type: SHELL
-    buffsAmount: 2
-    buffs:
-      GOO:
-        min: 0.01
-        max: 0.02
-      POLLEN:
-        min: 0.01
-        max: 0.01
-      WHITE_POLLEN:
-        min: 0.08
-        max: 0.14
-      GOO_CONVERSION:
-        min: 0.02
-        max: 0.03
-      DEFENSE:
-        min: 0.02
-        max: 0.03
-      CONVERT_RATE:
-        min: 0.05
-        max: 0.1
-      TOOL_POLLEN:
-        min: 0.01
-        max: 0.01
-  - name: silver-shell-amulet
-    type: SHELL
-    buffsAmount: 2
-    buffs:
-      GOO:
-        min: 0.01
-        max: 0.03
-      POLLEN:
-        min: 0.01
-        max: 0.02
-      WHITE_POLLEN:
-        min: 0.15
-        max: 0.2
-      GOO_CONVERSION:
-        min: 0.03
-        max: 0.04
-      DEFENSE:
-        min: 0.03
-        max: 0.04
-      CONVERT_RATE:
-        min: 0.1
-        max: 0.15
-      TOOL_POLLEN:
-        min: 0.03
-        max: 0.06
-  - name: gold-shell-amulet
-    type: SHELL
-    buffsAmount: 3
-    buffs:
-      GOO:
-        min: 0.05
-        max: 0.08
-      POLLEN:
-        min: 0.02
-        max: 0.03
-      WHITE_POLLEN:
-        min: 0.21
-        max: 0.25
-      GOO_CONVERSION:
-        min: 0.04
-        max: 0.06
-      DEFENSE:
-        min: 0.04
-        max: 0.05
-      CONVERT_RATE:
-        min: 0.15
-        max: 0.25
-      TOOL_POLLEN:
-        min: 0.06
-        max: 0.1
-  - name: diamond-shell-amulet
-    type: SHELL
-    buffsAmount: 3
-    buffs:
-      GOO:
-        min: 0.08
-        max: 0.1
-      POLLEN:
-        min: 0.03
-        max: 0.04
-      WHITE_POLLEN:
-        min: 0.26
-        max: 0.3
-      GOO_CONVERSION:
-        min: 0.06
-        max: 0.08
-      DEFENSE:
-        min: 0.05
-        max: 0.05
-      CONVERT_RATE:
-        min: 0.3
-        max: 0.4
-      TOOL_POLLEN:
-        min: 0.1
-        max: 0.15
-  - name: emerald-shell-amulet
-    type: SHELL
-    buffsAmount: 4
-    buffs:
-      GOO:
-        min: 0.11
-        max: 0.15
-      POLLEN:
-        min: 0.04
-        max: 0.05
-      WHITE_POLLEN:
-        min: 0.32
-        max: 0.4
-      GOO_CONVERSION:
-        min: 0.08
-        max: 0.1
-      DEFENSE:
-        min: 0.05
-        max: 0.05
-      CONVERT_RATE:
-        min: 0.4
-        max: 0.5
-      TOOL_POLLEN:
-        min: 0.16
-        max: 0.2
+beeswarm:
+  amulet:
+    - name: bronze-shell-amulet
+      type: SHELL
+      buffsAmount: 2
+      buffs:
+        - name: GOO
+          min: 0.01
+          max: 0.02
+        - name: POLLEN
+          min: 0.01
+          max: 0.01
+        - name: WHITE_POLLEN
+          min: 0.08
+          max: 0.14
+        - name: GOO_CONVERSION
+          min: 0.02
+          max: 0.03
+        - name: DEFENSE
+          min: 0.02
+          max: 0.03
+        - name: CONVERT_RATE
+          min: 0.05
+          max: 0.1
+        - name: TOOL_POLLEN
+          min: 0.01
+          max: 0.01
+
+    - name: silver-shell-amulet
+      type: SHELL
+      buffsAmount: 2
+      buffs:
+        - name: GOO
+          min: 0.01
+          max: 0.03
+        - name: POLLEN
+          min: 0.01
+          max: 0.02
+        - name: WHITE_POLLEN
+          min: 0.15
+          max: 0.2
+        - name: GOO_CONVERSION
+          min: 0.03
+          max: 0.04
+        - name: DEFENSE
+          min: 0.03
+          max: 0.04
+        - name: CONVERT_RATE
+          min: 0.1
+          max: 0.15
+        - name: TOOL_POLLEN
+          min: 0.03
+          max: 0.06
+
+    - name: gold-shell-amulet
+      type: SHELL
+      buffsAmount: 3
+      buffs:
+        - name: GOO
+          min: 0.05
+          max: 0.08
+        - name: POLLEN
+          min: 0.02
+          max: 0.03
+        - name: WHITE_POLLEN
+          min: 0.21
+          max: 0.25
+        - name: GOO_CONVERSION
+          min: 0.04
+          max: 0.06
+        - name: DEFENSE
+          min: 0.04
+          max: 0.05
+        - name: CONVERT_RATE
+          min: 0.15
+          max: 0.25
+        - name: TOOL_POLLEN
+          min: 0.06
+          max: 0.1

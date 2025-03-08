@@ -1,7 +1,6 @@
 package dev.matswuuu.beeswarm.event.stat;
 
 import dev.matswuuu.beeswarm.data.stat.Stative;
-import dev.matswuuu.beeswarm.structure.antaccessor.PlayerAntChallengeData;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.event.gameplayer.GamePlayerEvent;
 import lombok.AccessLevel;

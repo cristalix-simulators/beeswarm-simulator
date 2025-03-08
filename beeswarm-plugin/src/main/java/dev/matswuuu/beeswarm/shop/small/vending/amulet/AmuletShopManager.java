@@ -4,6 +4,7 @@ import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.user.shop.UserBuyShopItemEvent;
 import dev.matswuuu.beeswarm.event.user.shop.small.UserRequestSmallShopLoadEvent;
 import dev.matswuuu.beeswarm.item.amulet.AmuletManager;
+import dev.matswuuu.beeswarm.service.amulet.AmuletService;
 import dev.matswuuu.beeswarm.shop.ShopService;
 import dev.matswuuu.beeswarm.shop.small.SmallShopItemData;
 import dev.matswuuu.beeswarm.user.UserRepository;
@@ -23,7 +24,7 @@ public class AmuletShopManager {
 
     UserRepository userRepository;
     ShopService shopService;
-    AmuletManager amuletManager;
+    AmuletService amuletService;
 
     @GenericEventHandler
     public void onUserRequestSmallShopLoad(UserRequestSmallShopLoadEvent<AmuletShop> event) {
@@ -60,7 +61,7 @@ public class AmuletShopManager {
 
         user.setHoney(user.getHoney() - (double) (itemData.getHoneyPrice()));
         userRepository.changeItemAmount(user, itemData.getItemPrice(), -1);
-        amuletManager.createAmulet(user, event.getItemName());
+        amuletService.giveAmulet(user, event.getItemName());
     }
 
 }

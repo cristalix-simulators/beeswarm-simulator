@@ -3,10 +3,8 @@ package dev.matswuuu.beeswarm.mod.nametag;
 import dev.matswuuu.beeswarm.mod.entity.EntityManager;
 import dev.matswuuu.beeswarm.mod.event.world.WorldChangeEvent;
 
-import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
-import dev.xdark.clientapi.event.render.NameTemplateRender;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;

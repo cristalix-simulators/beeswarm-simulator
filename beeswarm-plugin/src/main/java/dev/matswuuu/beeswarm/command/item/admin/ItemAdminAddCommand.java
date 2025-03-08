@@ -10,12 +10,10 @@ import dev.matswuuu.sprukkit.library.command.annotations.SubCommand;
 import dev.matswuuu.sprukkit.library.command.annotations.completer.Completer;
 import dev.matswuuu.sprukkit.library.command.annotations.validation.NotNullValue;
 import dev.matswuuu.sprukkit.library.command.annotations.validation.PlayerOnline;
-import dev.matswuuu.sprukkit.library.command.annotations.validation.Sender;
 import dev.matswuuu.sprukkit.library.command.tabcompleter.impl.PlayerCompleterHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import org.bukkit.command.CommandSender;
 import org.springframework.stereotype.Component;
 
 @SubCommand(

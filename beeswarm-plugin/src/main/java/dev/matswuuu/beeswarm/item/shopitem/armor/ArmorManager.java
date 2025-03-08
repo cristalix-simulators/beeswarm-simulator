@@ -1,8 +1,6 @@
 package dev.matswuuu.beeswarm.item.shopitem.armor;
 
 import dev.matswuuu.beeswarm.event.user.item.shopitem.UserEquipShopItemEvent;
-import dev.matswuuu.beeswarm.event.user.passiveability.UserEquipPassiveAbilityEvent;
-import dev.matswuuu.beeswarm.event.user.passiveability.UserRemovePassiveAbilityEvent;
 import dev.matswuuu.beeswarm.item.shopitem.AbstractShopItem;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.utils.StatUtil;

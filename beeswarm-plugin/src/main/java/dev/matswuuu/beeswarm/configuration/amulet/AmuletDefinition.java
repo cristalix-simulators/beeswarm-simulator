@@ -22,13 +22,12 @@ public class AmuletDefinition {
     String name;
     @Builder.Default
     List<Buff> guaranteedBuffs = List.of();
-    @NotNull
-    List<Buff> possibleBuffs;
     @Builder.Default
-    int buffsAmount = -1;
+    List<Buff> possibleBuffs = List.of();
+    int buffsAmount;
 
-    public int getBuffsAmount() {
-        return buffsAmount == -1 ? possibleBuffs.size() / 2 : buffsAmount;
+    public double getBuffsAmount() {
+        return buffsAmount == 0 ? Math.ceil(possibleBuffs.size() / 2D) : buffsAmount;
     }
 
     public record Buff(String name, float min, float max) {

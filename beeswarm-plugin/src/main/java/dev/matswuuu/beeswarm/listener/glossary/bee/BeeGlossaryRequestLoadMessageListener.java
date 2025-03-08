@@ -1,8 +1,6 @@
 package dev.matswuuu.beeswarm.listener.glossary.bee;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
-import dev.matswuuu.beeswarm.hive.bee.BeeService;
-import dev.matswuuu.beeswarm.hive.bee.BeeType;
 import dev.matswuuu.beeswarm.item.base.egg.EggManager;
 import dev.matswuuu.beeswarm.packet.glossary.BeeGlossaryRequestLoad;
 import dev.matswuuu.sprukkit.library.message.listener.MessageListener;
@@ -11,8 +9,6 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Component;
-
-import java.util.List;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

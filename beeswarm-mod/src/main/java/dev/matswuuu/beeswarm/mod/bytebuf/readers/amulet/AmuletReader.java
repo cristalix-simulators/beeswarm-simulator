@@ -1,11 +1,13 @@
 package dev.matswuuu.beeswarm.mod.bytebuf.readers.amulet;
 
-import dev.matswuuu.beeswarm.mod.data.amulet.Amulet;
+import dev.matswuuu.beeswarm.mod.data.entity.amulet.Amulet;
 import dev.matswuuu.beeswarm.mod.service.amulet.AmuletService;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.context.ByteBufReadContext;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.handler.ByteBufReader;
+import dev.matswuuu.sprukkit.mod.util.ItemBuilder;
+import dev.xdark.clientapi.item.Item;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -27,10 +29,18 @@ public class AmuletReader implements ByteBufReader<Amulet> {
     public Amulet read(ByteBufReadContext context, AdvancedByteBuf byteBuf) {
         val type = byteBuf.readString();
         val amuletName = byteBuf.readString();
+        val characteristics = byteBuf.readStringList();
+        val texture = ItemBuilder.builder(Item.of(337))
+                .tagInfo("beeswarm", amuletName)
+                .get();
 
-        new Amulet(type, amuletName, amuletService.getAmuletsCount());
-
-        return null;
+        return Amulet.builder()
+                .type(type)
+                .name(amuletName)
+                .characteristics(characteristics)
+                .index(amuletService.getAmuletsCount())
+                .texture(texture)
+                .build();
     }
 
 }

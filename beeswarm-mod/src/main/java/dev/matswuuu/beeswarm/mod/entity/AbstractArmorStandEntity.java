@@ -29,6 +29,7 @@ public abstract class AbstractArmorStandEntity<T extends AbstractArmorStandEntit
     public void create() {
         super.create();
         entity.setSmall(true);
+        entity.setMarker(true);
         rescale();
     }
 

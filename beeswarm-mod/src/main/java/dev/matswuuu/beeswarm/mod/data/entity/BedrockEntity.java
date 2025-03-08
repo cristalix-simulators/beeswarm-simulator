@@ -2,14 +2,12 @@ package dev.matswuuu.beeswarm.mod.data.entity;
 
 import dev.matswuuu.beeswarm.mod.element.entity.enemy.HealthBar;
 import dev.xdark.clientapi.entity.*;
-import dev.xdark.clientapi.potion.PotionEffect;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.val;
 import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.element.Image;
 import ru.cristalix.enginex.element.model.WorldBedrockModel;
 import ru.cristalix.enginex.event.tick.PreRenderEvent;
 import ru.cristalix.enginex.event.tick.PreTickEvent;

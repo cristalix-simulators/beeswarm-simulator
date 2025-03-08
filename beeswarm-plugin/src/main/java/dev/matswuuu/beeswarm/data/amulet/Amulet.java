@@ -13,6 +13,7 @@ import java.util.Map;
 @Value
 public class Amulet implements Equipable, Stative {
 
+    String type;
     String name;
     Map<String, Float> stats;
 

@@ -3,16 +3,12 @@ package dev.matswuuu.beeswarm.command.item;
 import dev.matswuuu.beeswarm.command.completer.item.ItemCompleter;
 import dev.matswuuu.beeswarm.event.user.item.usable.UserActivateUsableItemEvent;
 import dev.matswuuu.beeswarm.item.Equipable;
-import dev.matswuuu.beeswarm.service.player.BeeSwarmGamePlayerService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.command.annotations.Command;
 import dev.matswuuu.sprukkit.library.command.annotations.CommandHandler;
 import dev.matswuuu.sprukkit.library.command.annotations.SubCommand;
 import dev.matswuuu.sprukkit.library.command.annotations.completer.Completer;
 import dev.matswuuu.sprukkit.library.command.annotations.validation.Sender;
-import lombok.AccessLevel;
-import lombok.RequiredArgsConstructor;
-import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 

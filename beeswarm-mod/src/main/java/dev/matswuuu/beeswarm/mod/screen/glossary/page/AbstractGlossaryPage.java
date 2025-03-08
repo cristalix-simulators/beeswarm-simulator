@@ -5,7 +5,6 @@ import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import ru.cristalix.enginex.element.CarvedRectangle;
 import ru.cristalix.enginex.element.Container;
 import ru.cristalix.enginex.util.ButtonColor;
 import ru.cristalix.enginex.util.math.V3;

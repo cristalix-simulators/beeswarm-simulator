@@ -5,7 +5,6 @@ import dev.matswuuu.beeswarm.mod.data.entity.enemy.ant.Lawnmower;
 import dev.matswuuu.beeswarm.mod.element.entity.enemy.ant.LawnmowerPath;
 import dev.matswuuu.beeswarm.mod.element.entity.enemy.ant.AntChallengeTextInfo;
 import dev.matswuuu.beeswarm.mod.event.entity.EntitySpawnEvent;
-import dev.matswuuu.beeswarm.mod.service.bee.BeeService;
 
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventManager;

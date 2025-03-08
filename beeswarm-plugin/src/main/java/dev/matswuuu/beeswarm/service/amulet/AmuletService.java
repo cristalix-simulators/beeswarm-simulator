@@ -3,17 +3,25 @@ package dev.matswuuu.beeswarm.service.amulet;
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
 import dev.matswuuu.beeswarm.I18N;
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.configuration.amulet.AmuletDefinition;
 import dev.matswuuu.beeswarm.configuration.amulet.AmuletProperties;
 import dev.matswuuu.beeswarm.data.amulet.Amulet;
 import dev.matswuuu.beeswarm.event.stat.StativeEquippedEvent;
 import dev.matswuuu.beeswarm.event.stat.StativeUnequippedEvent;
+import dev.matswuuu.beeswarm.event.user.passiveability.UserEquipPassiveAbilityEvent;
 import dev.matswuuu.beeswarm.handler.amulet.AmuletHandler;
+import dev.matswuuu.beeswarm.service.stat.StatService;
 import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.sprukkit.library.command.annotations.validation.Sender;
+import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.library.modtransfer.annotations.MessageHandler;
 import dev.matswuuu.sprukkit.library.util.I18n;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import org.bukkit.entity.Player;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.stereotype.Service;
 
 import java.util.HashMap;
@@ -21,6 +29,7 @@ import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
+@EnableConfigurationProperties(AmuletProperties.class)
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
@@ -29,15 +38,12 @@ public class AmuletService {
     Cache<UUID, Amulet> unconfirmedCache = CacheBuilder.newBuilder()
             .expireAfterWrite(5, TimeUnit.MINUTES)
             .build();
+    StatService statService;
     AmuletProperties amuletProperties;
     List<AmuletHandler> handlers;
 
     private AmuletDefinition getAmuletDefinition(String amuletName) {
         return amuletProperties.getAmuletMap().get(amuletName);
-    }
-
-    private AmuletDefinition getAmuletDefinition(Amulet amulet) {
-        return getAmuletDefinition(amulet.getName());
     }
 
     public Amulet generate(User gamePlayer, String amuletName) {
@@ -50,30 +56,39 @@ public class AmuletService {
         }
 
         return Amulet.builder()
+                .type(amuletDefinition.getType())
                 .name(amuletName)
                 .stats(totalBuffs)
                 .build();
     }
 
-    public void equipAmulet(User gamePlayer, String type, Amulet amulet) {
-        var oldAmulet = gamePlayer.getAmulets().put(type, amulet);
+    public void equipAmulet(User gamePlayer, Amulet amulet) {
+        var oldAmulet = gamePlayer.getAmulets().put(amulet.getType(), amulet);
         if (oldAmulet != null) {
             new StativeUnequippedEvent(gamePlayer, amulet).callEvent();
         }
 
         new StativeEquippedEvent(gamePlayer, amulet).callEvent();
         I18n.sendTranslatableMessage(gamePlayer, I18N.BEESWARM_AMULET_EQUIP_AMULET, amulet.getLocalizedName());
+        ModTransferManager.get().send(ModTransferChannel.AMULET_EQUIP, gamePlayer, amulet);
     }
 
     public void giveAmulet(User gamePlayer, Amulet amulet) {
-        var amuletDefinition = getAmuletDefinition(amulet);
-        var type = amuletDefinition.getType();
+        var amuletMap = gamePlayer.getAmulets();
+        var type = amulet.getType();
 
-        if (gamePlayer.getAmulets().containsKey(type)) {
+        if (amuletMap.containsKey(type)) {
+            var lastAmulet = amuletMap.get(type);
+
             unconfirmedCache.put(gamePlayer.getId(), amulet);
-            // todo: send amulet confirmation screen
+            ModTransferManager.get().send(ModTransferChannel.AMULET_CONFIRMATION_SCREEN_OPEN, gamePlayer,
+                    lastAmulet.getName(),
+                    statService.getCharacteristics(lastAmulet.getStats(), true),
+                    amulet.getName(),
+                    statService.getCharacteristics(amulet.getStats(), true)
+            );
         } else {
-            equipAmulet(gamePlayer, type, amulet);
+            equipAmulet(gamePlayer, amulet);
         }
     }
 
@@ -87,14 +102,22 @@ public class AmuletService {
         var amulet = unconfirmedCache.getIfPresent(playerId);
         if (amulet != null) {
             unconfirmedCache.invalidate(playerId);
-            var amuletDefinition = getAmuletDefinition(amulet);
-            var type = amuletDefinition.getType();
-            equipAmulet(gamePlayer, type, amulet);
+            equipAmulet(gamePlayer, amulet);
         }
     }
 
-    public void declineAmulet(User gamePlayer) {
-        unconfirmedCache.invalidate(gamePlayer.getId());
+    public void declineAmulet(UUID playerId) {
+        unconfirmedCache.invalidate(playerId);
+    }
+
+    @MessageHandler(ModTransferChannel.NEW_AMULET_CONFIRM)
+    public void onConfirm(@Sender User user) {
+        confirmAmulet(user);
+    }
+
+    @MessageHandler(ModTransferChannel.NEW_AMULET_DECLINE)
+    public void onDecline(@Sender Player player) {
+        declineAmulet(player.getUniqueId());
     }
 
 }

@@ -6,7 +6,6 @@ import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.util.ItemBuilder;
 import dev.xdark.clientapi.inventory.EntityEquipmentSlot;
 import dev.xdark.clientapi.item.Item;
-import dev.xdark.clientapi.item.ItemStack;
 import lombok.experimental.UtilityClass;
 import lombok.val;
 

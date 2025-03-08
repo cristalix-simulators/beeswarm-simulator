@@ -1,13 +1,8 @@
 package dev.matswuuu.beeswarm.mod.screen.inventory.profile;
 
 import dev.matswuuu.beeswarm.mod.data.equipment.Equipable;
-import dev.matswuuu.beeswarm.mod.data.item.AbstractItem;
 import dev.matswuuu.beeswarm.mod.element.PlayerRenderElement;
-import dev.matswuuu.beeswarm.mod.screen.inventory.ItemTooltip;
-import dev.matswuuu.beeswarm.mod.service.item.ItemService;
-import dev.matswuuu.sprukkit.mod.module.BeanInjector;
 import dev.xdark.clientapi.inventory.EntityEquipmentSlot;
-import dev.xdark.clientapi.item.ItemStack;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
@@ -61,7 +56,7 @@ public class PlayerProfileElement extends Container {
                 EntityEquipmentSlot.MAINHAND.getName()
         );
         equipmentLayout.setOriginAndAlign(Relative.LEFT);
-        val amuletsLayout = getLayout("1", "2", "3", "4", "5")
+        val amuletsLayout = getLayout("0", "1", "2", "3", "4")
                 .setOriginAndAlign(Relative.RIGHT);
 
         setSize(new V3(460, 410));
@@ -81,11 +76,13 @@ public class PlayerProfileElement extends Container {
 
     public void updateSlot(Equipable equipable) {
         val key = equipable.getKey();
-        val tooltip = equipable.getTooltip();
-        val itemStack = equipable.getItemStack();
-
         val slotElement = getElementById(key, ProfileSlotElement.class);
-        slotElement.setItem(itemStack).setTooltip(tooltip);
+
+        if (slotElement != null) {
+            val tooltip = equipable.getTooltip();
+            val itemStack = equipable.getItemStack();
+            slotElement.setItem(itemStack).setTooltip(tooltip);
+        }
     }
 
 }

@@ -5,7 +5,6 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.SuperBuilder;
-import ru.cristalix.enginex.timer.data.CancellableTask;
 import ru.cristalix.enginex.timer.data.ScheduledTask;
 
 @SuperBuilder
