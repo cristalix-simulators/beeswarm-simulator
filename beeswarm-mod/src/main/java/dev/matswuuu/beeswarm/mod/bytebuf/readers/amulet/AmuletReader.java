@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.mod.bytebuf.readers.amulet;
 
 import dev.matswuuu.beeswarm.mod.data.entity.amulet.Amulet;
+import dev.matswuuu.beeswarm.mod.data.stat.Stat;
 import dev.matswuuu.beeswarm.mod.service.amulet.AmuletService;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
@@ -12,6 +13,8 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+
+import java.util.ArrayList;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -29,7 +32,7 @@ public class AmuletReader implements ByteBufReader<Amulet> {
     public Amulet read(ByteBufReadContext context, AdvancedByteBuf byteBuf) {
         val type = byteBuf.readString();
         val amuletName = byteBuf.readString();
-        val characteristics = byteBuf.readStringList();
+        val stats = context.readCollection(byteBuf, Stat.class);
         val texture = ItemBuilder.builder(Item.of(337))
                 .tagInfo("beeswarm", amuletName)
                 .get();
@@ -37,8 +40,8 @@ public class AmuletReader implements ByteBufReader<Amulet> {
         return Amulet.builder()
                 .type(type)
                 .name(amuletName)
-                .characteristics(characteristics)
-                .index(amuletService.getAmuletsCount())
+                .stats(stats)
+                .index(amuletService.getAmuletIndex(type))
                 .texture(texture)
                 .build();
     }

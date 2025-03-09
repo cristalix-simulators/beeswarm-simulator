@@ -3,26 +3,42 @@ package dev.matswuuu.beeswarm.data.amulet;
 import com.google.common.collect.EvictingQueue;
 import lombok.AccessLevel;
 import lombok.Getter;
+import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 
-import java.util.HashMap;
+import java.util.*;
 
-@SuppressWarnings("UnstableApiUsage")
+@Setter
 @Getter
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class AmuletMap extends HashMap<String, Amulet> {
+@FieldDefaults(level = AccessLevel.PRIVATE)
+public class AmuletMap {
 
-    EvictingQueue<Amulet> lastAmulets = EvictingQueue.create(50);
+    private static final int MAX_SIZE = 50;
 
-    @Override
+    Map<String, Amulet> current = new HashMap<>();
+    List<Amulet> last = new ArrayList<>();
+
+    public void addLastAmulet(Amulet amulet) {
+        last.add(amulet);
+        if (last.size() > MAX_SIZE) last.removeFirst();
+    }
+
     public Amulet put(String key, Amulet value) {
-        var lastAmulet = super.put(key, value);
+        var lastAmulet = current.put(key, value);
         if (lastAmulet != null) addLastAmulet(lastAmulet);
         return lastAmulet;
     }
 
-    public void addLastAmulet(Amulet amulet) {
-        lastAmulets.add(amulet);
+    public Amulet get(String key) {
+        return current.get(key);
+    }
+
+    public boolean containsKey(String key) {
+        return current.containsKey(key);
+    }
+
+    public Collection<Amulet> values() {
+        return current.values();
     }
 
 }

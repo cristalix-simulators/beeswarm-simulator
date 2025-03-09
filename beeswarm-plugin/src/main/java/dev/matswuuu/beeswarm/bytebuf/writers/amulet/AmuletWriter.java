@@ -21,11 +21,15 @@ public class AmuletWriter implements ByteBufWriter<Amulet> {
     @Override
     public void write(ByteBufWriteContext context, Amulet source,
                       AdvancedByteBuf byteBuf) {
-        var characteristics = statService.getCharacteristics(source.getStats(), true);
-
         byteBuf.write(source.getType())
-                .writeString(source.getName())
-                .writeStringCollection(characteristics);
+                .writeString(source.getName());
+
+        var stats = source.getStats();
+        byteBuf.writeInt(stats.size());
+        for (var e : stats.entrySet()) {
+            var stat = statService.getStat(e.getKey(), e.getValue());
+            context.write(byteBuf, stat);
+        }
     }
 
 }

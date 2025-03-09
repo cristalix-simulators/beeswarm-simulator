@@ -20,8 +20,6 @@ public class ModTransferChannel {
     public final String ITEM_EQUIPMENT_UPDATE = "bss:item-equipment";
     public final String ITEM_GUMDROP_SPAWN = "bss:gumdrop-spawn";
     public final String ITEM_JELLYBEANS_TOKEN_SPAWN = "bss:jellybeans-token";
-    public final String ACTIVATE_USABLE_ITEM = "bss:usable_activate";
-    public final String SWITCH_REPEATABLE_ITEM_STATE = "bss:repeatable_item";
     public final String PLACE_SPRINKLER = "bss:add_sprinkler";
     public final String DESTROY_SPRINKLER = "bss:remove_sprinkler";
 
@@ -35,6 +33,7 @@ public class ModTransferChannel {
 
     public final String QUEST_SCREEN_OPEN = "bss:quests-screen";
 
+    public final String STATS_LOAD = "bss:stats-load";
     public final String STATS_REQUEST = "bss:stats-request";
     public final String STATS_RECEIVE = "bss:stats-receive";
 
@@ -66,6 +65,7 @@ public class ModTransferChannel {
     public final String NEW_AMULET_CONFIRM = "bss:amulet-confirm";
     public final String NEW_AMULET_DECLINE = "bss:amulet-decline";
     public final String AMULET_EQUIP = "bss:amulet-equip";
+    public final String AMULET_HISTORY_SCREEN_OPEN = "bss:amulet-history";
 
     public final String SHOP_BUY = "bss:shop-buy";
     public final String SHOP_UPDATE_ITEM = "bss:shop-update-item";

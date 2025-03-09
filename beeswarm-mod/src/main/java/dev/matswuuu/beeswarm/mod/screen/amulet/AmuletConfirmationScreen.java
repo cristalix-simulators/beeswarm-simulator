@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.mod.screen.amulet;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.mod.data.stat.Stat;
 import dev.matswuuu.beeswarm.mod.element.screen.AnimatedGuiScreen;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.util.ItemBuilder;
@@ -30,8 +31,8 @@ public class AmuletConfirmationScreen extends AnimatedGuiScreen<Container> {
     boolean closed;
     double animationStep;
 
-    public AmuletConfirmationScreen(String oldName, List<String> oldBuffs,
-                                    String newName, List<String> newBuffs) {
+    public AmuletConfirmationScreen(String oldName, List<Stat> oldBuffs,
+                                    String newName, List<Stat> newBuffs) {
         mainElement = new Container()
                 .setOriginAndAlign(Relative.CENTER)
                 .setSize(new V3(664, 684));
@@ -76,7 +77,7 @@ public class AmuletConfirmationScreen extends AnimatedGuiScreen<Container> {
         });
     }
 
-    public CarvedRectangle addAmulet(String amuletName, List<String> buffs) {
+    public CarvedRectangle addAmulet(String amuletName, List<Stat> buffs) {
         val item = ItemBuilder.builder(Item.of(337))
                 .count(1)
                 .tagInfo("beeswarm", amuletName)
@@ -92,7 +93,7 @@ public class AmuletConfirmationScreen extends AnimatedGuiScreen<Container> {
         val buffsLayout = new VerticalLayout(14)
                 .setPos(new V3(14, 178));
         for (val s : buffs) {
-            val text = new Text(s)
+            val text = new Text(s.getI18n())
                     .setLineHeight(16)
                     .setAutoSkip(200)
                     .setScale(1.16);

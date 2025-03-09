@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.mod.bytebuf.readers.screen;
 
+import dev.matswuuu.beeswarm.mod.data.stat.Stat;
 import dev.matswuuu.beeswarm.mod.screen.amulet.AmuletConfirmationScreen;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
@@ -18,9 +19,9 @@ public class AmuletConfirmationScreenReader implements ByteBufReader<AmuletConfi
     public AmuletConfirmationScreen read(ByteBufReadContext context, AdvancedByteBuf source) {
         return new AmuletConfirmationScreen(
                 source.readString(),
-                source.readStringList(),
+                context.readCollection(source, Stat.class),
                 source.readString(),
-                source.readStringList()
+                context.readCollection(source, Stat.class)
         );
     }
 

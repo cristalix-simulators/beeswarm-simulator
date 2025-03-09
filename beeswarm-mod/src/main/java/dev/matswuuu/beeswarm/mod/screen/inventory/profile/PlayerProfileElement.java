@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.mod.screen.inventory.profile;
 
 import dev.matswuuu.beeswarm.mod.data.equipment.Equipable;
 import dev.matswuuu.beeswarm.mod.element.PlayerRenderElement;
+import dev.matswuuu.beeswarm.mod.screen.inventory.ItemTooltip;
 import dev.xdark.clientapi.inventory.EntityEquipmentSlot;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
@@ -82,6 +83,14 @@ public class PlayerProfileElement extends Container {
             val tooltip = equipable.getTooltip();
             val itemStack = equipable.getItemStack();
             slotElement.setItem(itemStack).setTooltip(tooltip);
+        }
+    }
+
+    public void clearSlot(String key) {
+        val slotElement = getElementById(key, ProfileSlotElement.class);
+        if (slotElement != null) {
+            slotElement.setItem(null);
+            slotElement.setTooltip((ItemTooltip) null);
         }
     }
 

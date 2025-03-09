@@ -20,3 +20,6 @@ beeswarm:
       name: "Пчеловод"
     cupid:
       name: "Купидон"
+
+    amulet-master:
+      localized-name: "Мастер амулетов"

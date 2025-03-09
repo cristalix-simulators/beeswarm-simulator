@@ -7,6 +7,7 @@ import dev.matswuuu.beeswarm.user.data.StatMap;
 import dev.matswuuu.beeswarm.utils.Utils;
 import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
+import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Service;
@@ -19,6 +20,7 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class StatService {
 
+    @Getter
     Map<String, Stat> defaultStatMap = new HashMap<>();
     Collection<StatCreator> creators;
 
@@ -29,16 +31,10 @@ public class StatService {
         }
     }
 
-    public void fillMap(StatMap statMap) {
-        for (var e : defaultStatMap.entrySet()) {
-            statMap.put(e.getKey(), e.getValue().clone());
-        }
-    }
-
-    public List<String> getCharacteristics(StatMap statMap, boolean active) {
-        var map = statMap.entrySet().stream()
-                .collect(Collectors.toMap(Map.Entry::getKey, e -> e.getValue().getValue()));
-        return getCharacteristics(map, active);
+    public List<Stat> getStats(Map<String, Float> map) {
+        return map.entrySet().stream()
+                .map(e -> getStat(e.getKey(), e.getValue()))
+                .collect(Collectors.toList());
     }
 
     public List<String> getCharacteristics(Map<String, Float> buffs, boolean active) {

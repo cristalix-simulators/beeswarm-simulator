@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.mod.screen.glossary;
 
+import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.mod.screen.glossary.page.bee.BeeData;
 import dev.matswuuu.beeswarm.mod.element.hud.bind.OverlayBindElement;
@@ -27,7 +28,7 @@ public class GlossaryBeeManager implements Manager, BottomRightBind {
 
     @Getter
     OverlayBindElement element =
-            new BottomRightBindElement(2, Keyboard.KEY_G, "beeswarm.hud.glossary-bee");
+            new BottomRightBindElement(2, Keyboard.KEY_G, I18N.BEESWARM_HUD_GLOSSARY);
 
     DynamicElementService dynamicElementService;
     GlossaryScreen glossaryScreen = new GlossaryScreen(getKey());

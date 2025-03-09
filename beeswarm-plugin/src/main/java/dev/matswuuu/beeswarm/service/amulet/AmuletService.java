@@ -14,6 +14,7 @@ import dev.matswuuu.beeswarm.handler.amulet.AmuletHandler;
 import dev.matswuuu.beeswarm.service.stat.StatService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.command.annotations.validation.Sender;
+import dev.matswuuu.sprukkit.library.game.player.GamePlayer;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.library.modtransfer.annotations.MessageHandler;
 import dev.matswuuu.sprukkit.library.util.I18n;
@@ -23,6 +24,7 @@ import lombok.experimental.FieldDefaults;
 import org.bukkit.entity.Player;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.stereotype.Service;
+import ru.cristalix.core.party.BukkitPartyService;
 
 import java.util.HashMap;
 import java.util.List;
@@ -59,6 +61,7 @@ public class AmuletService {
                 .type(amuletDefinition.getType())
                 .name(amuletName)
                 .stats(totalBuffs)
+                .receivedTime(System.currentTimeMillis())
                 .build();
     }
 
@@ -79,13 +82,12 @@ public class AmuletService {
 
         if (amuletMap.containsKey(type)) {
             var lastAmulet = amuletMap.get(type);
-
             unconfirmedCache.put(gamePlayer.getId(), amulet);
             ModTransferManager.get().send(ModTransferChannel.AMULET_CONFIRMATION_SCREEN_OPEN, gamePlayer,
                     lastAmulet.getName(),
-                    statService.getCharacteristics(lastAmulet.getStats(), true),
+                    statService.getStats(lastAmulet.getStats()),
                     amulet.getName(),
-                    statService.getCharacteristics(amulet.getStats(), true)
+                    statService.getStats(amulet.getStats())
             );
         } else {
             equipAmulet(gamePlayer, amulet);
@@ -108,6 +110,28 @@ public class AmuletService {
 
     public void declineAmulet(UUID playerId) {
         unconfirmedCache.invalidate(playerId);
+    }
+
+    public int getRestorationPrice(Amulet amulet) {
+        var stats = amulet.getStats().values();
+        var positive = stats.stream().filter(v -> v > 0).count();
+        var negative = stats.size() - positive;
+        return (int) (positive * 9 - negative * 4);
+    }
+
+    public void openAmuletHistory(User gamePlayer) {
+        var amuletMap = gamePlayer.getAmulets();
+        var lastAmulets = amuletMap.getLast();
+        ModTransferManager.get().send(ModTransferChannel.AMULET_HISTORY_SCREEN_OPEN, gamePlayer, lastAmulets);
+    }
+
+    public void restoreAmulet(User gamePlayer, int amuletIndex) {
+        var lastAmulets = gamePlayer.getAmulets().getLast();
+        if (amuletIndex >= lastAmulets.size()) return;
+        var amulet = lastAmulets.remove(amuletIndex);
+        var price = getRestorationPrice(amulet);
+
+
     }
 
 }

@@ -18,14 +18,16 @@ import lombok.val;
 import lombok.var;
 import ru.cristalix.enginex.Enginex;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class AmuletService implements Manager {
 
-    Map<String, Amulet> amulets = new HashMap<>();
+    Map<String, Amulet> amulets = new LinkedHashMap<>();
 
     @NonFinal
     double animationStep;
@@ -85,21 +87,17 @@ public class AmuletService implements Manager {
     }
 
     public void updateAmulet(Amulet amulet) {
-        val type = amulet.getType();
-        // Не используем значение из Map#put(), т.к. количество
-        // амулетов будет неверное, поэтому будет неправильный индекс
-        val oldAmulet = amulets.remove(type);
+        val oldAmulet = amulets.put(amulet.getType(), amulet);
         if (oldAmulet != null) {
             new EntityDieEvent<>(oldAmulet).call();
         }
-
         PlayerProfileElement.INSTANCE.updateSlot(amulet);
         new EntitySpawnEvent<>(amulet).call();
-        amulets.put(type, amulet);
     }
 
-    public int getAmuletsCount() {
-        return amulets.size();
+    public int getAmuletIndex(String type) {
+        return amulets.containsKey(type) ?
+                amulets.get(type).getIndex() : amulets.size();
     }
 
 }

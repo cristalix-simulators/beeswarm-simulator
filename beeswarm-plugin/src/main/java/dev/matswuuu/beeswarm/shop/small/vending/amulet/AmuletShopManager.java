@@ -3,7 +3,6 @@ package dev.matswuuu.beeswarm.shop.small.vending.amulet;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.user.shop.UserBuyShopItemEvent;
 import dev.matswuuu.beeswarm.event.user.shop.small.UserRequestSmallShopLoadEvent;
-import dev.matswuuu.beeswarm.item.amulet.AmuletManager;
 import dev.matswuuu.beeswarm.service.amulet.AmuletService;
 import dev.matswuuu.beeswarm.shop.ShopService;
 import dev.matswuuu.beeswarm.shop.small.SmallShopItemData;

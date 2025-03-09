@@ -258,3 +258,19 @@ sprukkit:
           lookAtPlayer: true
           metadata:
             shop: "magicbeanshop"
+
+        # amulet
+        - key: "amulet-master"
+          pointLocation: "amulet-npc"
+          name: "beeswarm.npc.amulet-master.localized-name"
+          skin: "https://storage.c7x.dev/matswuuu/beeswarm/textures/entity/amulet/amulet-master.png"
+          lookAtPlayer: true
+          equipment:
+            OFF_HAND:
+              type: "CLAY_BALL"
+              nbt:
+                beeswarm: "diamond-ant-amulet"
+            HAND:
+              type: "CLAY_BALL"
+              nbt:
+                beeswarm: "moon-amulet"

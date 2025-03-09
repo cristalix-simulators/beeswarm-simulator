@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.mod.bytebuf.readers.screen.glossary.bee;
+package dev.matswuuu.beeswarm.mod.bytebuf.readers.glossary.bee;
 
 import dev.matswuuu.beeswarm.mod.screen.glossary.page.bee.BeeData;
 import dev.matswuuu.beeswarm.mod.data.stat.Stat;

@@ -1,6 +1,8 @@
 package dev.matswuuu.beeswarm.mod.screen.inventory;
 
 import dev.matswuuu.beeswarm.I18NPattern;
+import dev.matswuuu.beeswarm.mod.data.stat.Stat;
+import dev.matswuuu.beeswarm.mod.element.text.NumericText;
 import lombok.val;
 import lombok.var;
 import ru.cristalix.enginex.element.*;
@@ -10,7 +12,9 @@ import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 
+import java.util.Collection;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class ItemTooltip extends AbstractTooltip<CarvedRectangle> {
 
@@ -34,8 +38,8 @@ public class ItemTooltip extends AbstractTooltip<CarvedRectangle> {
         val hasCharacteristics = !characteristics.isEmpty();
         val characteristicsLayout = new VerticalLayout(8)
                 .setEnabled(hasCharacteristics);
-        for (val s : characteristics) {
-            val text = new Text(s).setScale(1.16);
+        for (val characteristic : characteristics) {
+            val text = new NumericText(characteristic).setScale(1.16);
             characteristicsLayout.addChild(text);
         }
 
@@ -62,6 +66,10 @@ public class ItemTooltip extends AbstractTooltip<CarvedRectangle> {
         element.setSize(new V3(x, 48 + 10 + layout.getSize().getY() +
                 (hasDescription ? 8 : 0) +
                 (hasCharacteristics ? 14 : 0) ));
+    }
+
+    public ItemTooltip(String name, Collection<Stat> stats, String description) {
+        this(name, stats.stream().map(Stat::getI18n).collect(Collectors.toList()), description);
     }
 
 }

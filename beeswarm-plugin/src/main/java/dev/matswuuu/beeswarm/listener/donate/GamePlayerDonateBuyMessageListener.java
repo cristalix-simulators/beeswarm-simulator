@@ -22,7 +22,7 @@ import ru.cristalix.core.invoice.IInvoiceService;
 @Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class GamePlayerDonateBuyPacketListener implements MessageListener<GamePlayerDonateBuyPacket> {
+public class GamePlayerDonateBuyMessageListener implements MessageListener<GamePlayerDonateBuyPacket> {
 
     private static final String BYPASS = "beeswarm.admin.donate-bypass";
     private static final String PROD_PROFILE = "prod";
@@ -54,7 +54,7 @@ public class GamePlayerDonateBuyPacketListener implements MessageListener<GamePl
                 return;
             }
 
-            var price = (int) couponsService.priceWithDiscount(playerId, element.prices().get(amount));
+            var price = couponsService.priceWithDiscountInt(playerId, element.prices().get(amount));
             var invoice = element.getInvoice(price);
 
             invoiceService.bill(playerId, invoice).thenAccept(result -> schedulerService.runTask(() -> {

@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.mod.data.entity.amulet;
 
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.mod.data.equipment.Equipable;
+import dev.matswuuu.beeswarm.mod.data.stat.Stat;
 import dev.matswuuu.beeswarm.mod.entity.AbstractArmorStandEntity;
 import dev.matswuuu.beeswarm.mod.screen.inventory.ItemTooltip;
 import dev.xdark.clientapi.item.ItemStack;
@@ -11,17 +12,22 @@ import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.experimental.SuperBuilder;
+import lombok.val;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 @SuperBuilder
+@Setter
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class Amulet extends AbstractArmorStandEntity<Amulet> implements Equipable {
 
     String type;
     String name;
-    List<String> characteristics;
+    List<Stat> stats;
+
+    @NonFinal
     int index;
 
     @Override
@@ -36,7 +42,7 @@ public class Amulet extends AbstractArmorStandEntity<Amulet> implements Equipabl
 
     @Override
     public ItemTooltip getTooltip() {
-        return new ItemTooltip(name, characteristics, "");
+        return new ItemTooltip(name, stats, "");
     }
 
 }

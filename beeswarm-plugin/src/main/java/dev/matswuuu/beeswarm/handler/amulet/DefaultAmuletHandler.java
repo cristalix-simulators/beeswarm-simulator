@@ -26,7 +26,7 @@ public class DefaultAmuletHandler implements AmuletHandler {
             var max = buff.max();
             var value = min >= max ?
                     max :
-                    Math.round(RandomUtils.nextDouble(min, max) * 100F) / 100F;
+                    (int) (RandomUtils.nextDouble(min, max) * 100) / 100F;
             map.put(buff.name(), value);
         }
 

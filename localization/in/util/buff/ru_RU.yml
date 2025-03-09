@@ -1,4 +1,6 @@
 beeswarm:
+  key-value: "%a%s"
+
   buff-duration: "%a§a%a"
   buff: "%a§a+%s\\%"
   buff-inactive: "%a§7+%s\\%"

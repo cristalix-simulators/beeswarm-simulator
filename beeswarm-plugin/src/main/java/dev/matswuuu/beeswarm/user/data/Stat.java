@@ -38,8 +38,7 @@ public abstract class Stat implements Cloneable, Serializable {
     }
 
     public String getI18NKey() {
-        return I18NPattern.STAT_LOCALIZED_NAME_PATTERN
-                .formatted(name.replace("_", "-").toLowerCase());
+        return I18NPattern.STAT_LOCALIZED_NAME_PATTERN.formatted(name.toLowerCase());
     }
 
     public String i18nOf(boolean active, Object... args) {

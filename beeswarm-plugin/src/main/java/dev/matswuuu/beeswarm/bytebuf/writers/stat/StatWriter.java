@@ -12,10 +12,8 @@ public class StatWriter implements ByteBufWriter<Stat> {
 
     @Override
     public void write(ByteBufWriteContext context, Stat source, AdvancedByteBuf byteBuf) {
-        byteBuf.writeString(source.getName().toLowerCase())
-                .writeFloat(source.getValue())
-                .writeFloat(source.getDefaultValue())
-                .writeBoolean(source instanceof CountableStat);
+        byteBuf.writeString(source.getName())
+                .writeFloat(source.getValue());
 
     }
 
