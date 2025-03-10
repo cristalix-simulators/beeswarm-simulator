@@ -21,6 +21,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.util.HashMap;
+import java.util.Objects;
 import java.util.TreeMap;
 
 @Service
@@ -144,14 +145,11 @@ public class BeeService {
     }
 
     public long getAverage(User user) {
-        var bees = user.getBees();
-
-        var total = 0;
-        for (var b : bees) {
-            if (b != null) total += b.getLevel();
-        }
-
-        return total / ObjectUtils.countNotNull(bees);
+        return user.getBees().stream()
+                .filter(Objects::nonNull)
+                .mapToInt(Bee::getLevel)
+                .average()
+                .getAsDouble();
     }
 
 }

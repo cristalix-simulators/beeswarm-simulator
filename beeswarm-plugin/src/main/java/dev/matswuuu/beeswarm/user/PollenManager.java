@@ -126,7 +126,6 @@ public class PollenManager {
                     (int) pollen
             );
         });
-
     }
 
 }
