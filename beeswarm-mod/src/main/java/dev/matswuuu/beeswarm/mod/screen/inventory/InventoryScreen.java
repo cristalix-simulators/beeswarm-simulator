@@ -77,10 +77,10 @@ public class InventoryScreen extends BindGuiScreen<HorizontalLayout> {
                 .setColor(Palette.GREY_DARK_62)
                 .addChild(useItemText, repeatItemText, itemScroll, emptyText);
 
-        mainElement = new HorizontalLayout()
+        rootElement = new HorizontalLayout()
                 .setOriginAndAlign(Relative.CENTER)
                 .addChild(PlayerProfileElement.INSTANCE, inventory);
-        addChild(mainElement);
+        addChild(rootElement);
         addModal(confirmationModal);
 
         itemCategoryLayout = new ItemCategoryLayout();

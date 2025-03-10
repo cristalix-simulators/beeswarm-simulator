@@ -56,12 +56,12 @@ public abstract class BookScreen extends BindGuiScreen<Image> {
                 .setAlign(new V3(0.89, 0.812))
                 .addChild(rightButton);
 
-        mainElement = new Image("book")
+        rootElement = new Image("book")
                 .setSize(new V3(1058, 560))
                 .setOriginAndAlign(Relative.CENTER)
                 .addChild(leftButtonContainer, rightButtonContainer);
 
-        addChild(mainElement);
+        addChild(rootElement);
     }
 
     @SuppressWarnings({"rawtypes", "unchecked"})
@@ -81,25 +81,25 @@ public abstract class BookScreen extends BindGuiScreen<Image> {
         move(0);
 
         val clip = new AnimationClip<>(
-                mainElement,
+                rootElement,
                 ScreenAnimationUtil.OPEN_CLOSE_ID,
                 0.13,
                 EasingFunc.EASE_IN_CUBIC,
                 (e, progress) -> e.setOriginAndAlign(new V3(0.5, 0.5 + 0.5 * (1 - progress))).setScale(progress)
         );
-        ScreenAnimationUtil.openAnimated(this, mainElement, clip);
+        ScreenAnimationUtil.openAnimated(this, rootElement, clip);
     }
 
     @Override
     public void close() {
         val clip = new AnimationClip<>(
-                mainElement,
+                rootElement,
                 ScreenAnimationUtil.OPEN_CLOSE_ID,
                 0.13,
                 EasingFunc.EASE_OUT_CUBIC,
                 (e, progress) -> e.setOriginAndAlign(new V3(0.5, 0.5 + 0.5 * progress)).setScale(1 - progress)
         );
-        ScreenAnimationUtil.closeAnimated(this, mainElement, clip);
+        ScreenAnimationUtil.closeAnimated(this, rootElement, clip);
     }
 
 }

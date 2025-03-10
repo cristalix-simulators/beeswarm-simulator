@@ -92,14 +92,14 @@ public class LargeShopScreen extends ShopScreen {
 
         scroll(elements.get(0));
 
-        mainElement = new Image("small_shop")
+        rootElement = new Image("small_shop")
                 .setId("background-image")
                 .setSize(ScreenUtil.getScreenSize())
                 .setOriginAndAlign(Relative.CENTER)
                 .addChild(mainLayout);
 
         setHoverLayer(2);
-        addChild(mainElement);
+        addChild(rootElement);
     }
 
     @Override

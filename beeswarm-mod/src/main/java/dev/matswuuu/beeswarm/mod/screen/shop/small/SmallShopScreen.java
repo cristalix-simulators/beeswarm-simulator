@@ -15,12 +15,12 @@ public class SmallShopScreen extends ShopScreen {
     public SmallShopScreen(SmallShop shop) {
         this.item = shop.getItem();
 
-        mainElement = new Image("small_shop")
+        rootElement = new Image("small_shop")
                 .setSize(ScreenUtil.getScreenSize())
                 .setOriginAndAlign(Relative.CENTER)
                 .addChild(item);
 
-        addChild(mainElement);
+        addChild(rootElement);
     }
 
     public void open(long total) {

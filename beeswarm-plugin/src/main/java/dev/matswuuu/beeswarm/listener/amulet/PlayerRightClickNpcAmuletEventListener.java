@@ -25,8 +25,9 @@ public class PlayerRightClickNpcAmuletEventListener {
     @GenericEventHandler
     public void onEvent(PlayerRightClickNpcEvent event) {
         var npc = event.getNpc();
+        System.out.println(123);
         if (!npc.getKey().equals("amulet-master")) return;
-
+        System.out.println(456);
         var dialogManager = wada.getDialogModule();
         var dialogue = dialogManager.dialogBuilder()
                 .addDialog(I18N.BEESWARM_DIALOGUE_AMULET_MASTER_1_TEXT)

@@ -1,0 +1,8 @@
+beeswarm:
+  element:
+    screen:
+      amulet:
+        history:
+          title: "История амулетов"
+          modal:
+            confirmation: "Вы уверены, что хотите восстановить амулет за §9%s§r?"

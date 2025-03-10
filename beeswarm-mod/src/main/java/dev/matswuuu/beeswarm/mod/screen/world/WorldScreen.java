@@ -43,12 +43,12 @@ public class WorldScreen extends BindGuiScreen<Container> {
                 .setPos(new V3(0, 78))
                 .setOriginAndAlign(Relative.TOP);
 
-        mainElement = new Container()
+        rootElement = new Container()
                 .setSize(new V3(876, 804))
                 .setOriginAndAlign(Relative.CENTER)
                 .addChild(locationText, descriptionText, totalLocationsText, layout);
 
-        addChild(mainElement);
+        addChild(rootElement);
     }
 
     public void setUnlocked(long unlocked) {

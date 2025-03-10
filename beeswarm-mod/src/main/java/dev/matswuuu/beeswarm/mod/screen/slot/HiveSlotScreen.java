@@ -119,13 +119,13 @@ public class HiveSlotScreen extends AnimatedGuiScreen<Container> {
                 .setOriginAndAlign(Relative.RIGHT)
                 .addChild(layout, itemCarved);
 
-        mainElement = new Container()
+        rootElement = new Container()
                 .setSizeX(beeContainer.getSize().getX() + 80 + itemBackgroundElement.getSize().getX())
                 .setSizeY(600)
                 .setOriginAndAlign(Relative.CENTER)
                 .addChild(beeContainer, itemBackgroundElement);
 
-        addChild(mainElement);
+        addChild(rootElement);
         addModal(confirmationModal);
         addModal(amountModal);
         addModal(jellyModal);

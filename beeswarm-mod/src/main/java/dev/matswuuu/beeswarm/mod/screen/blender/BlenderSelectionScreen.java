@@ -96,7 +96,7 @@ public class BlenderSelectionScreen extends AnimatedGuiScreen<CarvedRectangle> {
     @Override
     public void fromJson(JsonContext jsonContext) {
         super.fromJson(jsonContext);
-        mainElement = getElementById("background-carved");
+        rootElement = getElementById("background-carved");
         updateSize();
     }
 

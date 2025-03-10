@@ -33,10 +33,10 @@ public class AmuletConfirmationScreen extends AnimatedGuiScreen<Container> {
 
     public AmuletConfirmationScreen(String oldName, List<Stat> oldBuffs,
                                     String newName, List<Stat> newBuffs) {
-        mainElement = new Container()
+        rootElement = new Container()
                 .setOriginAndAlign(Relative.CENTER)
                 .setSize(new V3(664, 684));
-        addChild(mainElement);
+        addChild(rootElement);
 
         val keepOldButton = new Button(I18N.BEESWARM_AMULET_KEEPOLD, ButtonColor.RED)
                 .setPos(new V3(0, 52))
@@ -107,7 +107,7 @@ public class AmuletConfirmationScreen extends AnimatedGuiScreen<Container> {
                 .setOriginAndAlign(new V3(0.44, 0.5))
                 .addChild(itemRender, buffsLayout);
 
-        mainElement.addChild(backgroundElement);
+        rootElement.addChild(backgroundElement);
         return backgroundElement;
     }
 

@@ -16,25 +16,25 @@ public class ShopScreen extends AnimatedGuiScreen<Image> {
         if (Enginex.getCurrentScreen() != null) return;
 
         val clip = new AnimationClip<>(
-                mainElement,
+                rootElement,
                 ScreenAnimationUtil.OPEN_CLOSE_ID,
                 0.15,
                 EasingFunc.EASE_IN_CUBIC,
                 AbstractElement::setAlpha
         );
-        ScreenAnimationUtil.openAnimated(this, mainElement, clip);
+        ScreenAnimationUtil.openAnimated(this, rootElement, clip);
     }
 
     @Override
     public void close() {
         val clip = new AnimationClip<>(
-                mainElement,
+                rootElement,
                 ScreenAnimationUtil.OPEN_CLOSE_ID,
                 0.15,
                 EasingFunc.EASE_OUT_CUBIC,
                 (e, progress) -> e.setAlpha(1 - progress)
         );
-        ScreenAnimationUtil.closeAnimated(this, mainElement, clip);
+        ScreenAnimationUtil.closeAnimated(this, rootElement, clip);
     }
 
 }

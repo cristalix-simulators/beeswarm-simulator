@@ -145,11 +145,12 @@ public class BeeService {
     }
 
     public long getAverage(User user) {
-        return user.getBees().stream()
-                .filter(Objects::nonNull)
-                .mapToInt(Bee::getLevel)
-                .average()
-                .getAsDouble();
+//        return user.getBees().stream()
+//                .filter(Objects::nonNull)
+//                .mapToInt(Bee::getLevel)
+//                .average()
+//                .getAsDouble();
+        return 0;
     }
 
 }

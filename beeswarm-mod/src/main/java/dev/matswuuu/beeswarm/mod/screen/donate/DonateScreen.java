@@ -46,14 +46,14 @@ public class DonateScreen extends BindGuiScreen<CarvedRectangle> {
         scroll.getBar()
                 .setColor(Palette.GREY_DARK.alpha(0.62));
 
-        mainElement = new CarvedRectangle()
+        rootElement = new CarvedRectangle()
                 .setSize(new V3(784, 808))
                 .setColor(Palette.GREY_DARK.alpha(0.62))
                 .setOriginAndAlign(Relative.CENTER)
                 .addChild(donateShopText, balanceText, scroll);
 
         addModal(confirmationModal);
-        addChild(mainElement);
+        addChild(rootElement);
     }
 
     public void addGroup(DonateGroup group) {

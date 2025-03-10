@@ -15,7 +15,7 @@ import java.util.function.BiConsumer;
 @FieldDefaults(level = AccessLevel.PROTECTED)
 public abstract class AnimatedGuiScreen<T extends AbstractElement<T>> extends GuiScreen {
 
-    T mainElement;
+    T rootElement;
 
     BiConsumer<GuiScreen, T> openAnimation;
     BiConsumer<GuiScreen, T> closeAnimation;
@@ -27,12 +27,12 @@ public abstract class AnimatedGuiScreen<T extends AbstractElement<T>> extends Gu
 
     @Override
     public void open() {
-        openAnimation.accept(this, mainElement);
+        openAnimation.accept(this, rootElement);
     }
 
     @Override
     public void close() {
-        closeAnimation.accept(this, mainElement);
+        closeAnimation.accept(this, rootElement);
     }
 
 }

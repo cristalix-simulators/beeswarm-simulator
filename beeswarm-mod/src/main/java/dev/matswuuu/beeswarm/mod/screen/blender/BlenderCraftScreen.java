@@ -65,7 +65,7 @@ public class BlenderCraftScreen extends AnimatedGuiScreen<CarvedRectangle> {
     @Override
     public void fromJson(JsonContext jsonContext) {
         super.fromJson(jsonContext);
-        mainElement = getElementById("background-carved");
+        rootElement = getElementById("background-carved");
 
         val endButton = getElementById("end-button", Button.class);
         val endButtonX = ElementUtil.updateButtonSize(endButton).getX();

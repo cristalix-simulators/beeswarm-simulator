@@ -33,14 +33,16 @@ public class Test implements Manager {
 
     @Override
     public void initialize() {
-        Enginex.getTimerManager().every(10, self -> {
-            for (val t : tokens) {
-                t.remove();
-            }
-            tokens.clear();
-        });
+//        Enginex.getTimerManager().every(10, self -> {
+//            for (val t : tokens) {
+//                t.remove();
+//            }
+//            tokens.clear();
+//        });
 
         Enginex.registerEvent(ChatSend.class, event -> {
+            new AmuletRestorationScreen().open();
+
 //            try {
 //                val num = Integer.parseInt(event.getMessage());
 //                for (int i = 0; i < num; i++) {

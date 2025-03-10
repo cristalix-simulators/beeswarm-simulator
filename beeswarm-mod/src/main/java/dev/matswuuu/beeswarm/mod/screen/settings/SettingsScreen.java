@@ -34,11 +34,11 @@ public class SettingsScreen extends BindGuiScreen<CarvedRectangle> {
             this.options.put(o.getCategoryIndex(), o);
         }
 
-        mainElement = Enginex.getJsonSerializer().fromJson(BACKGROUND_ELEMENT_PATH);
-        textsLayout = mainElement.getElementById("texts-layout");
-        controllersLayout = mainElement.getElementById("controllers-layout");
+        rootElement = Enginex.getJsonSerializer().fromJson(BACKGROUND_ELEMENT_PATH);
+        textsLayout = rootElement.getElementById("texts-layout");
+        controllersLayout = rootElement.getElementById("controllers-layout");
 
-        val switcher = mainElement.getElementById("switcher", Switcher.class);
+        val switcher = rootElement.getElementById("switcher", Switcher.class);
 
         switcher.registerEvent(SwitcherUpdateEvent.class, event -> switchOptions(event.getIndex()));
 
@@ -48,7 +48,7 @@ public class SettingsScreen extends BindGuiScreen<CarvedRectangle> {
         // todo: fix switcher size problem
         switcher.setSelected(0);
 
-        addChild(mainElement);
+        addChild(rootElement);
     }
 
     private void switchOptions(int categoryIndex) {

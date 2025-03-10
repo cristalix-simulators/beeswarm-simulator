@@ -93,7 +93,7 @@ public class BlenderChoiceScreen extends AnimatedGuiScreen<CarvedRectangle> {
     public void fromJson(JsonContext context) {
         super.fromJson(context);
 
-        mainElement = getElementById("background-carved");
+        rootElement = getElementById("background-carved");
         val craftButton = getElementById("craft-button", Button.class);
 
         ElementUtil.updateButtonSize(craftButton);

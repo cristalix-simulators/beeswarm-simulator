@@ -23,7 +23,7 @@ public class BadgeScreen extends BookScreen {
 
         layout = new GridLayout(LayoutPriority.VERTICAL, 2, 2, 24, 124)
                 .setPos(new V3(84, 28));
-        mainElement.addChild(layout);
+        rootElement.addChild(layout);
     }
 
     public void addBadge(Badge badge) {
