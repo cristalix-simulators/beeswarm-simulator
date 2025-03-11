@@ -4,6 +4,7 @@ import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.user.invoice.GamePlayerDonateEvent;
 import dev.matswuuu.beeswarm.invoice.InvoiceManager;
 import dev.matswuuu.beeswarm.packet.donate.GamePlayerDonateBuyPacket;
+import dev.matswuuu.beeswarm.service.donate.DonateService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.message.listener.MessageListener;
 import dev.matswuuu.sprukkit.library.scheduler.SchedulerService;
@@ -24,14 +25,9 @@ import ru.cristalix.core.invoice.IInvoiceService;
 @RequiredArgsConstructor
 public class GamePlayerDonateBuyMessageListener implements MessageListener<GamePlayerDonateBuyPacket> {
 
-    private static final String BYPASS = "beeswarm.admin.donate-bypass";
-    private static final String PROD_PROFILE = "prod";
-
     SchedulerService schedulerService;
+    DonateService donateService;
     InvoiceManager invoiceManager;
-    ICouponsService couponsService;
-    IInvoiceService invoiceService;
-    Environment environment;
 
     @Override
     public String getChannel() {
@@ -40,36 +36,19 @@ public class GamePlayerDonateBuyMessageListener implements MessageListener<GameP
 
     @Override
     public void onPacketReceived(GamePlayerDonateBuyPacket packet) {
-        User user = packet.getGamePlayer();
-        var player = user.getPlayer();
-        var playerId = user.getId();
+        User gamePlayer = packet.getGamePlayer();
         var keyName = packet.getKeyName();
         var amount = packet.getAmount();
+
         var element = invoiceManager.getInvoiceElement(keyName);
-
-        if (ArrayUtils.contains(environment.getActiveProfiles(), PROD_PROFILE)) {
-            if (player.hasPermission(BYPASS)) {
-                log.info("{} bypassing price for {}, {}", playerId, keyName, amount);
-                new GamePlayerDonateEvent(user, element, amount).callEvent();
-                return;
-            }
-
-            var price = couponsService.priceWithDiscountInt(playerId, element.prices().get(amount));
-            var invoice = element.getInvoice(price);
-
-            invoiceService.bill(playerId, invoice).thenAccept(result -> schedulerService.runTask(() -> {
-                if (result.getError() == null && result.getErrorMessage() == null) {
-                    log.info("{}({}) bought {}:{}", player.getName(), playerId, keyName, amount);
-                    I18n.sendTranslatableMessage(user, "beeswarm.success");
-                    new GamePlayerDonateEvent(user, element, amount).callEvent();
-                } else {
-                    log.info("Error during buying donate: {}, {}", result.getError(), result.getErrorMessage());
-                }
-            }));
-        } else {
-            log.info("TEST: {} bypassing price for {}, {}", playerId, keyName, amount);
-            new GamePlayerDonateEvent(user, element, amount).callEvent();
-        }
+        var price = element.prices().get(amount);
+        price = donateService.applyDiscount(gamePlayer, price);
+        var invoice = element.getInvoice(price);
+        donateService.buy(gamePlayer, invoice).thenAccept(_ ->
+                schedulerService.runTask(() ->
+                        new GamePlayerDonateEvent(gamePlayer, element, amount).callEvent()
+                )
+        );
     }
 
 }

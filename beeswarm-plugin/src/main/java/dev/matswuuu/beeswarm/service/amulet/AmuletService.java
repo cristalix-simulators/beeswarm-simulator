@@ -24,6 +24,9 @@ import lombok.experimental.FieldDefaults;
 import org.bukkit.entity.Player;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.stereotype.Service;
+import ru.cristalix.core.invoice.IInvoiceService;
+import ru.cristalix.core.invoice.Invoice;
+import ru.cristalix.core.invoice.TransactionCategory;
 import ru.cristalix.core.party.BukkitPartyService;
 
 import java.util.HashMap;
@@ -41,6 +44,7 @@ public class AmuletService {
             .expireAfterWrite(5, TimeUnit.MINUTES)
             .build();
     StatService statService;
+    IInvoiceService invoiceService;
     AmuletProperties amuletProperties;
     List<AmuletHandler> handlers;
 
@@ -128,10 +132,15 @@ public class AmuletService {
     public void restoreAmulet(User gamePlayer, int amuletIndex) {
         var lastAmulets = gamePlayer.getAmulets().getLast();
         if (amuletIndex >= lastAmulets.size()) return;
+
         var amulet = lastAmulets.remove(amuletIndex);
-        var price = getRestorationPrice(amulet);
-
-
+        var invoice = Invoice.builder()
+                .price(getRestorationPrice(amulet))
+                .category(TransactionCategory.GAME_ITEM)
+                .allowBonuses(true)
+                .description("amulet-restoration")
+                .humanDescription("Восстановление амулета")
+                .build();
     }
 
 }

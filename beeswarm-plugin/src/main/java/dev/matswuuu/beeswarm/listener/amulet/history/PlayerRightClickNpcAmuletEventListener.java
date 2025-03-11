@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.listener.amulet;
+package dev.matswuuu.beeswarm.listener.amulet.history;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.service.amulet.AmuletService;
@@ -8,11 +8,8 @@ import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHand
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import org.bukkit.inventory.EquipmentSlot;
 import org.springframework.stereotype.Component;
 import ru.cristalix.wada.Wada;
-import ru.cristalix.wada.module.dialog.DialogSettings;
-import ru.cristalix.wada.module.dialog.DialogType;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

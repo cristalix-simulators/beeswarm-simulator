@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.mod.data.entity.amulet;
 
+import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.mod.data.equipment.Equipable;
 import dev.matswuuu.beeswarm.mod.data.stat.Stat;
@@ -43,6 +44,10 @@ public class Amulet extends AbstractArmorStandEntity<Amulet> implements Equipabl
     @Override
     public ItemTooltip getTooltip() {
         return new ItemTooltip(name, stats, "");
+    }
+
+    public String getLocalizedName() {
+        return String.format(I18NPattern.ITEM_LOCALIZED_NAME_PATTERN, name);
     }
 
 }

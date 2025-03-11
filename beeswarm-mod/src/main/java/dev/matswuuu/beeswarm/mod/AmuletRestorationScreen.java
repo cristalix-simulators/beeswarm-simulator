@@ -39,7 +39,7 @@ public class AmuletRestorationScreen extends AnimatedGuiScreen<CarvedRectangle> 
                 .stats(new ArrayList<>())
                 .build();
         for (int i = 0; i < 50; i++) {
-            scroll.addChild(new RestorableAmuletElement(amulet, 12));
+            scroll.addChild(new RestorableAmuletElement(amulet, i, 12));
         }
 
         rootElement = new CarvedRectangle()

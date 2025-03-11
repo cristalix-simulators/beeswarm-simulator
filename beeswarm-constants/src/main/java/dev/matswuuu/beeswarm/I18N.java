@@ -867,14 +867,6 @@ public class I18N {
     public final String QUEST_SEASONALMASTER_DURING = "quest.seasonalMaster.during";
     public final String QUEST_SEASONALMASTER_START = "quest.seasonalMaster.start";
     public final String QUEST_SEASONALMASTER_LOCALIZEDNAME = "quest.seasonalMaster.localizedname";
-    public final String QUEST_STUMPSTRUGGLE_COMPLETION = "quest.stumpStruggle.completion";
-    public final String QUEST_STUMPSTRUGGLE_DURING = "quest.stumpStruggle.during";
-    public final String QUEST_STUMPSTRUGGLE_START = "quest.stumpStruggle.start";
-    public final String QUEST_STUMPSTRUGGLE_LOCALIZEDNAME = "quest.stumpStruggle.localizedname";
-    public final String QUEST_COLORMASTERY_COMPLETION = "quest.colorMastery.completion";
-    public final String QUEST_COLORMASTERY_DURING = "quest.colorMastery.during";
-    public final String QUEST_COLORMASTERY_START = "quest.colorMastery.start";
-    public final String QUEST_COLORMASTERY_LOCALIZEDNAME = "quest.colorMastery.localizedname";
     public final String QUEST_ROSEKING_COMPLETION = "quest.roseKing.completion";
     public final String QUEST_ROSEKING_DURING = "quest.roseKing.during";
     public final String QUEST_ROSEKING_START = "quest.roseKing.start";
@@ -1095,6 +1087,10 @@ public class I18N {
     public final String QUEST_LEGENDARYGATHERER_DURING = "quest.legendaryGatherer.during";
     public final String QUEST_LEGENDARYGATHERER_START = "quest.legendaryGatherer.start";
     public final String QUEST_LEGENDARYGATHERER_LOCALIZEDNAME = "quest.legendaryGatherer.localizedname";
+    public final String QUEST_COLORMASTERY_COMPLETION = "quest.colormastery.completion";
+    public final String QUEST_COLORMASTERY_DURING = "quest.colormastery.during";
+    public final String QUEST_COLORMASTERY_START = "quest.colormastery.start";
+    public final String QUEST_COLORMASTERY_LOCALIZEDNAME = "quest.colormastery.localizedname";
     public final String QUEST_FIELDMASTERY_COMPLETION = "quest.fieldmastery.completion";
     public final String QUEST_FIELDMASTERY_DURING = "quest.fieldmastery.during";
     public final String QUEST_FIELDMASTERY_START = "quest.fieldmastery.start";
@@ -1111,6 +1107,10 @@ public class I18N {
     public final String QUEST_REDCHAMPION_DURING = "quest.redchampion.during";
     public final String QUEST_REDCHAMPION_START = "quest.redchampion.start";
     public final String QUEST_REDCHAMPION_LOCALIZEDNAME = "quest.redchampion.localizedname";
+    public final String QUEST_STUMPSTRUGGLE_COMPLETION = "quest.stumpstruggle.completion";
+    public final String QUEST_STUMPSTRUGGLE_DURING = "quest.stumpstruggle.during";
+    public final String QUEST_STUMPSTRUGGLE_START = "quest.stumpstruggle.start";
+    public final String QUEST_STUMPSTRUGGLE_LOCALIZEDNAME = "quest.stumpstruggle.localizedname";
     public final String QUEST_MOUNTAINCHALLENGER_COMPLETION = "quest.mountainchallenger.completion";
     public final String QUEST_MOUNTAINCHALLENGER_DURING = "quest.mountainchallenger.during";
     public final String QUEST_MOUNTAINCHALLENGER_START = "quest.mountainchallenger.start";
@@ -1785,6 +1785,7 @@ public class I18N {
     public final String BEESWARM_ELEMENT_SCREEN_GLOSSARY_BEE_ABILITIES = "beeswarm.element.screen.glossary.bee.abilities";
     public final String BEESWARM_ELEMENT_SCREEN_GLOSSARY_BEE_GIFTED_BONUS = "beeswarm.element.screen.glossary.bee.gifted-bonus";
     public final String BEESWARM_ELEMENT_SCREEN_GLOSSARY_BEE_CHARACTERISTICS = "beeswarm.element.screen.glossary.bee.characteristics";
+    public final String BEESWARM_ELEMENT_SCREEN_AMULET_HISTORY_MODAL_CONFIRMATION = "beeswarm.element.screen.amulet.history.modal.confirmation";
     public final String BEESWARM_ELEMENT_SCREEN_AMULET_HISTORY_TITLE = "beeswarm.element.screen.amulet.history.title";
     public final String BEESWARM_ELEMENT_SCREEN_INVENTORY_CONTROL_STATS = "beeswarm.element.screen.inventory.control.stats";
     public final String BEESWARM_ELEMENT_SCREEN_INVENTORY_CONTROL_PREFERENCES = "beeswarm.element.screen.inventory.control.preferences";

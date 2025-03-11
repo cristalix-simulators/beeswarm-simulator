@@ -5,4 +5,4 @@ beeswarm:
         history:
           title: "История амулетов"
           modal:
-            confirmation: "Вы уверены, что хотите восстановить амулет за §9%s§r?"
+            confirmation: "Вы уверены, что хотите восстановить §6%s§r?"

@@ -1,8 +1,11 @@
 package dev.matswuuu.beeswarm.mod.element.carved.button;
 
 import dev.matswuuu.beeswarm.mod.element.modal.ConfirmationModal;
+import dev.matswuuu.beeswarm.mod.event.element.donate.DonateConfirmEvent;
 import dev.matswuuu.beeswarm.mod.utils.ElementUtil;
 import lombok.AccessLevel;
+import lombok.Setter;
+import lombok.experimental.Accessors;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import ru.cristalix.enginex.Enginex;
@@ -16,11 +19,15 @@ import ru.cristalix.enginex.test.mod.DebugScreen;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.math.V3;
 
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@Accessors(chain = true)
+@Setter
+@FieldDefaults(level = AccessLevel.PRIVATE)
 public class DonateButton extends MaterialButton {
 
     public static final ConfirmationModal confirmationModal = new ConfirmationModal();
     public static double discount;
+
+    String confirmationText;
 
     public DonateButton() {
         registerEvents();
@@ -29,19 +36,17 @@ public class DonateButton extends MaterialButton {
     private void registerEvents() {
         registerEvent(ButtonLeftActionEvent.class, event -> {
             if (confirmationModal.isActive()) return;
+            if (confirmationText == null) return;
 
-            val modal = new GuiModal();
-            modal.addChild(new CarvedRectangle().setOriginAndAlign(Relative.CENTER).setSize(new V3(123, 123)));
-            modal.setCloseOnEsc(true);
             val screen = Enginex.getCurrentScreen();
-//            if (!screen.getModalList().contains(confirmationModal)) {
-//                screen.addModal(confirmationModal);
-                screen.addModal(modal);
-//            }
-            modal.open();
-            confirmationModal.open("are u sure", () -> {
+            if (!screen.getModalList().contains(confirmationModal)) {
+                screen.addModal(confirmationModal);
+            }
 
-            });
+            screen.resize(screen.getScreen(), Enginex.getMinecraft(), 1, 1);
+            confirmationModal.open(confirmationText, () ->
+                    fireEvent(new DonateConfirmEvent(this))
+            );
         });
     }
 

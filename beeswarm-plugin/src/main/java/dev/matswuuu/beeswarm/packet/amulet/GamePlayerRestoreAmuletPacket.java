@@ -1,0 +1,22 @@
+package dev.matswuuu.beeswarm.packet.amulet;
+
+import dev.matswuuu.sprukkit.library.message.Message;
+import dev.matswuuu.sprukkit.library.modtransfer.bytebuf.AdvancedByteBuf;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.experimental.FieldDefaults;
+import org.bukkit.entity.Player;
+
+@Getter
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+public class GamePlayerRestoreAmuletPacket extends Message {
+
+    int amuletIndex;
+
+    public GamePlayerRestoreAmuletPacket(AdvancedByteBuf byteBuf, Player player,
+                                         int amuletIndex) {
+        super(byteBuf, player);
+        this.amuletIndex = amuletIndex;
+    }
+
+}

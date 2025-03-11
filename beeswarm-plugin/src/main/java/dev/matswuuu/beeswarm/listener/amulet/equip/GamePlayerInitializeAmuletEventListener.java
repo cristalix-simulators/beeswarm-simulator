@@ -1,4 +1,4 @@
-package dev.matswuuu.beeswarm.listener.amulet;
+package dev.matswuuu.beeswarm.listener.amulet.equip;
 
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.event.stat.StativeEquippedEvent;
