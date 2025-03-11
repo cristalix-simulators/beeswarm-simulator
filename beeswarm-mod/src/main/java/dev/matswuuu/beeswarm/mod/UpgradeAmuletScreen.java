@@ -1,9 +1,7 @@
 package dev.matswuuu.beeswarm.mod;
 
-import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.mod.data.entity.amulet.Amulet;
 import dev.matswuuu.beeswarm.mod.data.stat.Stat;
-import dev.matswuuu.beeswarm.mod.data.stat.StatDefinition;
 import dev.matswuuu.beeswarm.mod.element.shop.ItemElement;
 import dev.matswuuu.beeswarm.mod.element.text.NumericText;
 import dev.xdark.clientapi.item.Item;
@@ -19,9 +17,9 @@ import ru.cristalix.enginex.util.math.V3;
 
 import java.text.DecimalFormat;
 
-public class Test extends GuiScreen {
+public class UpgradeAmuletScreen extends GuiScreen {
 
-    public Test(Amulet amulet) {
+    public UpgradeAmuletScreen(Amulet amulet) {
         val nameText = new Text(amulet.getLocalizedName());
         val amuletRender = new ItemRender()
                 .setItem(amulet.getItemStack())

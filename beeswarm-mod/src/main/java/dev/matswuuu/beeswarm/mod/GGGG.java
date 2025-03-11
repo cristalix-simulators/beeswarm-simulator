@@ -41,7 +41,7 @@ public class GGGG implements Manager {
                     .index(1)
                     .texture(texture)
                     .build();
-            new Test(amulet).open();
+            new UpgradeAmuletScreen(amulet).open();
         });
     }
 

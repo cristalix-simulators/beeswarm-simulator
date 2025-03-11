@@ -2,6 +2,8 @@ package dev.matswuuu.beeswarm.listener.hive.slot;
 
 import dev.matswuuu.beeswarm.event.user.hive.UserUseSlotItemEvent;
 import dev.matswuuu.beeswarm.event.user.task.UserCompleteTaskEvent;
+import dev.matswuuu.beeswarm.hive.bee.Bee;
+import dev.matswuuu.beeswarm.hive.bee.BeeType;
 import dev.matswuuu.beeswarm.item.base.egg.certain.CertainEgg;
 import dev.matswuuu.beeswarm.item.base.egg.certain.CertainEggManager;
 import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
@@ -21,18 +23,25 @@ public class GamePlayerUseCertainEggEventListener {
 
     @GenericEventHandler
     public void onPlayerUseSlotItem(UserUseSlotItemEvent<CertainEgg> event) {
-        var user = event.getGamePlayer();
+        var gamePlayer = event.getGamePlayer();
         var item = event.getItem();
         var index = event.getIndex();
-        var bee = user.getBees().get(index);
+        var bees = gamePlayer.getBees();
 
-        var uniqueBees = GamePlayerUtil.countUniqueBees(user);
+        var discoveredBees = bees.getDiscoveredBees();
+        var uniqueBees = discoveredBees.size();
 
-        if (bee == null) certainEggManager.hatch(item, user, index);
-        else certainEggManager.transform(item, user, index, bee);
+        var bee = bees.get(index);
+        Bee transformedBee;
+        if (bee == null) {
+            transformedBee = certainEggManager.hatch(item, gamePlayer, index);
+        } else {
+            transformedBee = certainEggManager.transform(item, gamePlayer, index, bee);
+        }
+        discoveredBees.put(transformedBee.getBeeType().name(), transformedBee.isGifted());
 
-        new UserCompleteTaskEvent(user, QuestRequirement.DISCOVER_BEE_TYPE,
-                GamePlayerUtil.countUniqueBees(user) - uniqueBees).callEvent();
+        new UserCompleteTaskEvent(gamePlayer, QuestRequirement.DISCOVER_BEE_TYPE,
+                discoveredBees.size() - uniqueBees).callEvent();
     }
 
 }

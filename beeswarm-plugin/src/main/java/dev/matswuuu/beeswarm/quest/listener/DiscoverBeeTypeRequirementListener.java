@@ -17,14 +17,9 @@ public class DiscoverBeeTypeRequirementListener {
         var quest = event.getQuest();
         if (!quest.getRequirements().containsKey(QuestRequirement.DISCOVER_BEE_TYPE)) return;
 
-        var user = event.getGamePlayer();
-        var uniqueTypesAmount = user.getBees().stream()
-                .filter(Objects::nonNull)
-                .map(bee -> bee.getBeeType().name())
-                .collect(Collectors.toSet())
-                .size();
-
-        new UserCompleteTaskEvent(user, QuestRequirement.DISCOVER_BEE_TYPE, uniqueTypesAmount).callEvent();
+        var gamePlayer = event.getGamePlayer();
+        var amount = gamePlayer.getBees().getDiscoveredBees().size();
+        new UserCompleteTaskEvent(gamePlayer, QuestRequirement.DISCOVER_BEE_TYPE, amount).callEvent();
     }
 
 }

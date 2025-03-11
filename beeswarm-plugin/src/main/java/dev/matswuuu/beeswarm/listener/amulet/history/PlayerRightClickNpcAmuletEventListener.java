@@ -39,6 +39,8 @@ public class PlayerRightClickNpcAmuletEventListener {
                     var gamePlayer = GamePlayerUtil.getGamePlayer(player);
                     amuletService.openAmuletHistory(gamePlayer);
                 })
+                .addAnswer(I18N.BEESWARM_DIALOGUE_AMULET_MASTER_1_ANSWER_3, player -> {
+                })
                 .build();
         dialogue.send(event.getPlayer());
     }

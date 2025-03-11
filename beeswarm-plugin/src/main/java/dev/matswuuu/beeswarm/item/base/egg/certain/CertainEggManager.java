@@ -33,15 +33,18 @@ public class CertainEggManager {
                 .orElse(null);
     }
 
-    public void hatch(CertainEgg egg, User user, int index) {
-        beeService.createBee(user, getBeeType(egg), index);
+    public Bee hatch(CertainEgg egg, User user, int index) {
+        var beeType = getBeeType(egg);
+        return beeService.createBee(user, beeType, index);
     }
 
-    public void transform(CertainEgg egg, User user, int index, Bee bee) {
-        var newBee = beeService.createBee(user, getBeeType(egg), index);
+    public Bee transform(CertainEgg egg, User user, int index, Bee bee) {
+        var beeType = getBeeType(egg);
+        var newBee = beeService.createBee(user, beeType, index);
         newBee.setGifted(bee.isGifted());
         beeService.increaseBond(newBee, bee.getBond());
         beeService.giftBee(user, bee, newBee, false);
+        return newBee;
     }
 
     @GenericEventHandler

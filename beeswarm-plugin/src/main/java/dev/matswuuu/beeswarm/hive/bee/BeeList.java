@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.hive.bee;
 
 import lombok.AccessLevel;
+import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import org.springframework.data.annotation.Transient;
 
@@ -8,6 +9,9 @@ import java.util.*;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class BeeList extends ArrayList<Bee> {
+
+    @Getter
+    Map<String, Boolean> discoveredBees = new HashMap<>();
 
     @Transient
     Collection<String> appliedGiftedBonus  = new HashSet<>();
