@@ -104,11 +104,11 @@ public class FullShopItemElement extends AbstractItemElement {
             val itemsForPurchaseText = new Text(I18N.BEESWARM_SHOP_LARGE_REQUIRED_ITEMS_FOR_PURCHASE)
                     .setScale(1.16)
                     .setOriginAndAlign(Relative.TOP_LEFT);
-            val itemContainer = new Container()
-                    .setSize(new V3(372, 64 + itemsForPurchaseText.getSize().getY() + 10))
+            val itemContainer = new VerticalLayout()
+                    .setSpacing(14)
                     .setPos(new V3(14, -34))
                     .setOriginAndAlign(Relative.BOTTOM_LEFT)
-                    .addChild(itemLayout, itemsForPurchaseText);
+                    .addChild(itemsForPurchaseText, itemLayout);
             descriptionContainer.addChild(itemContainer);
 
             rightY += itemContainer.getSize().getY() + 14 + 18;

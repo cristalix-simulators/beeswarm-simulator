@@ -66,9 +66,9 @@ public class BlenderSelectionScreen extends AnimatedGuiScreen<CarvedRectangle> {
             val item = itemService.getItem(ingredientName);
 
             val outlineColor = item == null || item.getAmount() < ingredientAmount ?
-                    Palette.RED_LIGHT : Palette.GREEN_LIGHT;
-            val itemElement = new ItemElement(ingredientName, ingredientAmount)
-                    .setOutlineColor(outlineColor.alpha(0.62));
+                    Palette.RED_LIGHT_62 : Palette.GREEN_LIGHT_62;
+            val itemElement = new ItemElement(ingredientName, ingredientAmount);
+            itemElement.getImageLayout().setOutlineColor(outlineColor);
             itemLayout.addChild(itemElement);
         }
 

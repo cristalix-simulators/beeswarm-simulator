@@ -88,11 +88,11 @@ public class SmallShopItemElement extends AbstractItemElement {
         for (val e : itemPrice.entrySet())
             itemLayout.addChild(new ItemElement(e.getKey(), e.getValue()));
         val itemContainerPosY = amountContainerPosY + (amountSwitcher.isEnabled() ? amountSwitcher.getSize().getY() + 14 : 0);
-        val itemContainer = new Container()
-                .setSize(new V3(350, 64 + itemsForPurchaseText.getSize().getY() + 10))
+        val itemContainer = new VerticalLayout()
+                .setSpacing(14)
                 .setPos(new V3(24, itemContainerPosY + 14))
                 .setOriginAndAlign(Relative.TOP_LEFT)
-                .addChild(itemLayout, itemsForPurchaseText)
+                .addChild(itemsForPurchaseText, itemLayout)
                 .setEnabled(!itemPrice.isEmpty());
 
         val button = new Button(ButtonColor.GREEN)

@@ -1,6 +1,7 @@
 package dev.matswuuu.beeswarm.mod.element.shop;
 
 import dev.matswuuu.beeswarm.I18NPattern;
+import dev.matswuuu.beeswarm.mod.element.text.NumericText;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
@@ -9,6 +10,7 @@ import ru.cristalix.enginex.animation.Animation;
 import ru.cristalix.enginex.element.CarvedRectangle;
 import ru.cristalix.enginex.element.Image;
 import ru.cristalix.enginex.element.Text;
+import ru.cristalix.enginex.element.VerticalLayout;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.TriConsumer;
 import ru.cristalix.enginex.util.color.Color;
@@ -16,27 +18,31 @@ import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class ItemElement extends CarvedRectangle {
+public class ItemElement extends VerticalLayout {
 
     @Getter
-    String itemName;
+    VerticalLayout imageLayout;
     Text text;
+    @Getter
+    String itemName;
 
     public ItemElement(String itemName, long amount) {
         this.itemName = itemName;
 
-        text = new Text(String.valueOf(amount))
-                .setPos(new V3(0, 18))
-                .setOriginAndAlign(Relative.BOTTOM);
+        text = new NumericText();
+        updateAmount(amount);
         val image = new Image(itemName)
-                .setSize(new V3(42, 42))
-                .setOriginAndAlign(Relative.CENTER);
+                .setSize(new V3(42, 42));
+        imageLayout = new VerticalLayout()
+                .setInset(8)
+                .setId(itemName + "-carved")
+                .setColor(Palette.GREY_DARK_62)
+                .setOutlineColor(Palette.GREEN_LIGHT_62)
+                .addChild(image);
 
-        setId(itemName + "-carved");
-        setColor(Palette.GREY_DARK.alpha(0.62));
-        setSize(new V3(58, 58));
-        setOutlineColor(Palette.GREEN_LIGHT.alpha(0.62));
-        addChild(text, image);
+        setSpacing(4);
+        addChild(imageLayout, text);
+        setOriginAndAlign(Relative.TOP);
         setTooltip(String.format(I18NPattern.ITEM_LOCALIZED_NAME_PATTERN, itemName));
 
         playItemAnimation();
@@ -44,8 +50,9 @@ public class ItemElement extends CarvedRectangle {
 
     private void playItemAnimation() {
         TriConsumer<Color, Color, Double> consumer = (color1, color2, progress) -> {
-            if (outlineColor != null && !outlineColor.equals(Palette.GREEN_LIGHT.alpha(0.62)))
-                setOutlineColor(color1.progressTo(color2, progress).setAlpha(0.62));
+            val outlineColor = imageLayout.getOutlineColor();
+            if (outlineColor != null && !outlineColor.equals(Palette.GREEN_LIGHT_62))
+                imageLayout.setOutlineColor(color1.progressTo(color2, progress).setAlpha(0.62));
         };
 
         Animation.play(this, "scale", 1.2, x -> x, (e, progress) ->
@@ -56,7 +63,7 @@ public class ItemElement extends CarvedRectangle {
     }
 
     public void updateAmount(long amount) {
-        text.setValue(String.valueOf(amount));
+        text.setValue(String.format("num(%s)", amount));
     }
 
 }

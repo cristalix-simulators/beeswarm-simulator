@@ -21,19 +21,20 @@ public class PlayerProfileElement extends Container {
 
     private PlayerProfileElement() {
         val nickText = new Text()
-                .setScale(1.16);
+                .setScale(1.16)
+                .setOriginAndAlign(Relative.CENTER);
         nickText.registerEvent(PreTickEvent.class, event -> {
-            val playerInfo = Enginex.getClientConnection().getPlayerInfo(Enginex.getPlayer().getUniqueID());
+            val playerId = Enginex.getPlayer().getUniqueID();
+            val playerInfo = Enginex.getClientConnection().getPlayerInfo(playerId);
             if (playerInfo != null) {
                 val playerName = playerInfo.getDisplayName().getFormattedText();
                 nickText.setValue(playerName);
             }
         });
 
-        val nickBlock = new HorizontalLayout()
-                .setInset(14)
-                .setPos(new V3(0, 14))
-                .setSize(new V3(100, 32))
+        val nickBlock = new Mask()
+                .setSize(new V3(288, 32))
+                .setPos(new V3(0, 28))
                 .setOriginAndAlign(Relative.TOP)
                 .addChild(nickText);
 
