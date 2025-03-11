@@ -42,7 +42,6 @@ public class GamePlayerDonateBuyMessageListener implements MessageListener<GameP
 
         var element = invoiceManager.getInvoiceElement(keyName);
         var price = element.prices().get(amount);
-        price = donateService.applyDiscount(gamePlayer, price);
         var invoice = element.getInvoice(price);
         donateService.buy(gamePlayer, invoice).thenAccept(_ ->
                 schedulerService.runTask(() ->

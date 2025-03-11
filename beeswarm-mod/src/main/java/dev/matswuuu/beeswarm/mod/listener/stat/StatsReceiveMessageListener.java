@@ -39,7 +39,7 @@ public class StatsReceiveMessageListener
     @Override
     public void onCollectionReceived(ByteBufHandlerService context,
                                      Collection<Stat> object) {
-        dynamicElementService.onLoad(StatScrollView.ID, object);
+        dynamicElementService.onUpdate(StatScrollView.ID, object);
     }
 
 }

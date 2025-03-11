@@ -190,11 +190,6 @@ public class BeeGlossaryPage extends AbstractGlossaryPage
     }
 
     @Override
-    public void onLoad(BeeData value) {
-
-    }
-
-    @Override
     public void onUpdate(BeeData value) {
         val name = value.getName();
         val old = beeDataMap.get(name);

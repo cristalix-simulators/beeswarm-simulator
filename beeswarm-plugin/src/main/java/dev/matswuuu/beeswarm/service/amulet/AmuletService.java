@@ -11,6 +11,7 @@ import dev.matswuuu.beeswarm.event.stat.StativeEquippedEvent;
 import dev.matswuuu.beeswarm.event.stat.StativeUnequippedEvent;
 import dev.matswuuu.beeswarm.event.user.passiveability.UserEquipPassiveAbilityEvent;
 import dev.matswuuu.beeswarm.handler.amulet.AmuletHandler;
+import dev.matswuuu.beeswarm.service.donate.DonateService;
 import dev.matswuuu.beeswarm.service.stat.StatService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.command.annotations.validation.Sender;
@@ -44,7 +45,7 @@ public class AmuletService {
             .expireAfterWrite(5, TimeUnit.MINUTES)
             .build();
     StatService statService;
-    IInvoiceService invoiceService;
+    DonateService donateService;
     AmuletProperties amuletProperties;
     List<AmuletHandler> handlers;
 
@@ -133,7 +134,7 @@ public class AmuletService {
         var lastAmulets = gamePlayer.getAmulets().getLast();
         if (amuletIndex >= lastAmulets.size()) return;
 
-        var amulet = lastAmulets.remove(amuletIndex);
+        var amulet = lastAmulets.get(amuletIndex);
         var invoice = Invoice.builder()
                 .price(getRestorationPrice(amulet))
                 .category(TransactionCategory.GAME_ITEM)
@@ -141,6 +142,20 @@ public class AmuletService {
                 .description("amulet-restoration")
                 .humanDescription("Восстановление амулета")
                 .build();
+        donateService.buy(gamePlayer, invoice).thenAccept(_ -> {
+            lastAmulets.remove(amuletIndex);
+            equipAmulet(gamePlayer, amulet);
+        });
+    }
+
+    public boolean enhanceAmulet(Amulet amulet, int experience) {
+        if (amulet.getRequired() > experience) return false;
+
+        var stats = amulet.getStats();
+        stats.replaceAll((_, value) -> value * 1.15F);
+        amulet.setLevel(amulet.getLevel() + 1);
+
+        return true;
     }
 
 }

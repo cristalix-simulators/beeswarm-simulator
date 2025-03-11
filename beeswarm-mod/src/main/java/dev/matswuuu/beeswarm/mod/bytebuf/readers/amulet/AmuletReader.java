@@ -32,6 +32,7 @@ public class AmuletReader implements ByteBufReader<Amulet> {
     public Amulet read(ByteBufReadContext context, AdvancedByteBuf byteBuf) {
         val type = byteBuf.readString();
         val amuletName = byteBuf.readString();
+        val receivedTime = byteBuf.readLong();
         val stats = context.readCollection(byteBuf, Stat.class);
         val texture = ItemBuilder.builder(Item.of(337))
                 .tagInfo("beeswarm", amuletName)
@@ -40,6 +41,7 @@ public class AmuletReader implements ByteBufReader<Amulet> {
         return Amulet.builder()
                 .type(type)
                 .name(amuletName)
+                .receivedTime(receivedTime)
                 .stats(stats)
                 .index(amuletService.getAmuletIndex(type))
                 .texture(texture)

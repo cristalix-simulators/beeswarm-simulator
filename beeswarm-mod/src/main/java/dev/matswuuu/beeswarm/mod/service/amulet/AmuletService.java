@@ -100,10 +100,4 @@ public class AmuletService implements Manager {
                 amulets.get(type).getIndex() : amulets.size();
     }
 
-    public int getRestorationPrice(Amulet amulet) {
-        val stats = amulet.getStats();
-        val positive = stats.stream().filter(v -> v.getValue() > 0).count();
-        val negative = stats.size() - positive;
-        return (int) (positive * 5 - negative * 2);
-    }
 }

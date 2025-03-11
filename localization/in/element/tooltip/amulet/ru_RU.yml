@@ -1,0 +1,5 @@
+beeswarm:
+  element:
+    tooltip:
+      amulet:
+        time-received: "§7Этот амулет был получен %s"

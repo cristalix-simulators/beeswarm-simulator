@@ -35,19 +35,27 @@ public class DonateService {
     }
 
     public CompletableFuture<InvoiceResult> buy(User gamePlayer, Invoice invoice) {
+        var price = applyDiscount(gamePlayer, invoice.getPrice());
+        var description = invoice.getDescription();
+        invoice = Invoice.builder()
+                .price(price)
+                .category(invoice.getCategory())
+                .allowBonuses(invoice.isAllowBonuses())
+                .description(invoice.getDescription())
+                .humanDescription(invoice.getHumanDescription())
+                .build();
+
         var player = gamePlayer.getPlayer();
         var playerId = player.getUniqueId();
         var isProd = ArrayUtils.contains(environment.getActiveProfiles(), PROD_PROFILE);
 
         if (player.hasPermission(BYPASS)) {
-            log.info("{} bypassing price for {}, {}",
-                    playerId, invoice.getDescription(), invoice.getPrice());
+            log.info("{} bypassing price for {}, {}", playerId, description, price);
             return CompletableFuture.completedFuture(null);
         }
 
         if (!isProd) {
-            log.info("TEST: {} bypassing price for {}, {}",
-                    playerId, invoice.getDescription(), invoice.getPrice());
+            log.info("TEST: {} bypassing price for {}, {}", playerId, description, price);
             return CompletableFuture.completedFuture(null);
         }
 
@@ -55,8 +63,7 @@ public class DonateService {
             var error = result.getError();
             if (error == null && result.getErrorMessage() == null) {
                 I18n.sendTranslatableMessage(gamePlayer, "beeswarm.success");
-                log.info("{} bought {} with price {}",
-                        playerId, invoice.getDescription(), invoice.getPrice());
+                log.info("{} bought {} with price {}", playerId, description, price);
                 return CompletableFuture.completedFuture(result);
             } else {
                 return CompletableFuture.failedFuture(new IllegalStateException(error));

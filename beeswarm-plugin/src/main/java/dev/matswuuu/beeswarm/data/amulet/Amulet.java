@@ -19,8 +19,9 @@ public class Amulet implements Equipable, Stative {
     String type;
     String name;
     Map<String, Float> stats;
-    @Builder.Default
-    Long receivedTime = System.currentTimeMillis();
+    Long receivedTime;
+
+    Integer level;
 
     @Override
     public int getItemId() {
@@ -34,6 +35,19 @@ public class Amulet implements Equipable, Stative {
 
     public String getLocalizedName() {
         return I18NPattern.ITEM_LOCALIZED_NAME_PATTERN.formatted(name);
+    }
+
+    public long getReceivedTime() {
+        if (receivedTime == null) receivedTime = System.currentTimeMillis();
+        return receivedTime;
+    }
+
+    public int getRequired() {
+        return stats.size() * 5 * level;
+    }
+
+    public void setLevel(Integer level) {
+        this.level = level == null ? 1 : level;
     }
 
 }

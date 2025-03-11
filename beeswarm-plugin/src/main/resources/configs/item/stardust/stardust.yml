@@ -1,0 +1,9 @@
+item:
+  base:
+    other:
+      class: dev.matswuuu.beeswarm.item.stardust.StardustItem
+      list:
+        - name: "stardust"
+          experience: 1
+
+# stats * 5 * level

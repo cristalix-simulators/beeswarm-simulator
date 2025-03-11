@@ -22,7 +22,8 @@ public class AmuletWriter implements ByteBufWriter<Amulet> {
     public void write(ByteBufWriteContext context, Amulet source,
                       AdvancedByteBuf byteBuf) {
         byteBuf.write(source.getType())
-                .writeString(source.getName());
+                .writeString(source.getName())
+                .writeLong(source.getReceivedTime());
 
         var stats = source.getStats();
         byteBuf.writeInt(stats.size());

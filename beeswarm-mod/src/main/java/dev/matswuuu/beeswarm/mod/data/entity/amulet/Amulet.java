@@ -14,9 +14,15 @@ import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.experimental.SuperBuilder;
 import lombok.val;
+import ru.cristalix.i18n.I18n;
 
+import java.text.SimpleDateFormat;
+import java.time.Instant;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
+import java.util.Date;
 import java.util.List;
-import java.util.stream.Collectors;
+import java.util.TimeZone;
 
 @SuperBuilder
 @Setter
@@ -24,8 +30,11 @@ import java.util.stream.Collectors;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class Amulet extends AbstractArmorStandEntity<Amulet> implements Equipable {
 
+    private static final String DATE_FORMAT = "yyyy-MM-dd hh:mm:ss";
+
     String type;
     String name;
+    long receivedTime;
     List<Stat> stats;
 
     @NonFinal
@@ -43,7 +52,16 @@ public class Amulet extends AbstractArmorStandEntity<Amulet> implements Equipabl
 
     @Override
     public ItemTooltip getTooltip() {
-        return new ItemTooltip(name, stats, "");
+        val zone = ZoneId.of("Europe/Moscow");
+        val instant = Instant.ofEpochMilli(receivedTime).atZone(zone);
+        val date = Date.from(instant.toInstant());
+
+        val formatter = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+        formatter.setTimeZone(TimeZone.getTimeZone(zone));
+        val formattedDate = formatter.format(date);
+
+        val description = I18n.of(I18N.BEESWARM_ELEMENT_TOOLTIP_AMULET_TIME_RECEIVED, formattedDate);
+        return new ItemTooltip(name, stats, description);
     }
 
     public String getLocalizedName() {

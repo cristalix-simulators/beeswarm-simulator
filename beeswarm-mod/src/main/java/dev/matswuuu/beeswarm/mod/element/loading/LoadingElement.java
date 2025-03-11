@@ -1,8 +1,6 @@
 package dev.matswuuu.beeswarm.mod.element.loading;
 
-public interface LoadingElement<T> {
-
-    String getUniqueId();
+public interface LoadingElement<T> extends DynamicElement {
 
     void onLoad(T value);
 

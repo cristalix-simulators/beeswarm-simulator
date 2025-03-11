@@ -13,6 +13,7 @@ import dev.matswuuu.beeswarm.mod.screen.inventory.profile.PlayerProfileElement;
 import dev.matswuuu.beeswarm.mod.utils.CommandUtils;
 import dev.xdark.clientapi.gui.Screen;
 import lombok.AccessLevel;
+import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import ru.cristalix.enginex.Enginex;
@@ -36,6 +37,8 @@ public class InventoryScreen extends BindGuiScreen<HorizontalLayout> {
     ItemCategoryLayout itemCategoryLayout;
     ControlLayout controlLayout;
 
+    @Getter
+    StatScrollView statScroll = new StatScrollView();
     VerticalScrollView<GridLayout> itemScroll;
     Text useItemText;
     Text repeatItemText;
@@ -101,7 +104,6 @@ public class InventoryScreen extends BindGuiScreen<HorizontalLayout> {
 //            emptyText.setEnabled(false);
 //        });
 
-        val statScroll = new StatScrollView();
         getElementById("inventory").addChild(statScroll);
         layout.addControlElement("stats", selected -> {
             emptyText.setEnabled(false);

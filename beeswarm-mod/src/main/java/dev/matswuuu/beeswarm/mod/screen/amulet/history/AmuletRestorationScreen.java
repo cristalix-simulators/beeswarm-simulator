@@ -1,23 +1,21 @@
-package dev.matswuuu.beeswarm.mod;
+package dev.matswuuu.beeswarm.mod.screen.amulet.history;
 
 import dev.matswuuu.beeswarm.I18N;
 import dev.matswuuu.beeswarm.mod.data.entity.amulet.Amulet;
-import dev.matswuuu.beeswarm.mod.element.carved.button.DonateButton;
 import dev.matswuuu.beeswarm.mod.element.screen.AnimatedGuiScreen;
-import dev.matswuuu.beeswarm.mod.event.screen.shop.BuyItemEvent;
 import lombok.val;
-import ru.cristalix.enginex.Enginex;
+import lombok.var;
 import ru.cristalix.enginex.element.*;
-import ru.cristalix.enginex.test.mod.DebugScreen;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 
-import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 public class AmuletRestorationScreen extends AnimatedGuiScreen<CarvedRectangle> {
 
-    public AmuletRestorationScreen() {
+    public AmuletRestorationScreen(List<Amulet> amulets) {
         val titleText = new Text(I18N.BEESWARM_ELEMENT_SCREEN_AMULET_HISTORY_TITLE)
                 .setPos(new V3(0, -28));
 
@@ -33,21 +31,31 @@ public class AmuletRestorationScreen extends AnimatedGuiScreen<CarvedRectangle> 
                 .setPos(new V3(-4, 0))
                 .setColor(Palette.GREY_DARK_62);
 
-        val amulet = Amulet.builder()
-                .type("MOON")
-                .name("moon-amulet")
-                .stats(new ArrayList<>())
-                .build();
-        for (int i = 0; i < 50; i++) {
-            scroll.addChild(new RestorableAmuletElement(amulet, i, 12));
+        Collections.reverse(amulets);
+        for (var i = 0; i < amulets.size(); i++) {
+            val amulet = amulets.get(i);
+            scroll.addChild(new RestorableAmuletElement(amulet, i, getRestorationPrice(amulet)));
         }
+
+        val emptyText = new Text(I18N.BEESWARM_ELEMENT_SCREEN_AMULET_HISTORY_EMPTY_TEXT)
+                .setAutoSkip(300)
+                .setScale(1.24)
+                .setOriginAndAlign(Relative.CENTER)
+                .setEnabled(amulets.isEmpty());
 
         rootElement = new CarvedRectangle()
                 .setSize(new V3(698, 386))
                 .setColor(Palette.GREY_DARK_62)
                 .setOriginAndAlign(Relative.CENTER)
-                .addChild(titleText, scroll);
+                .addChild(titleText, scroll, emptyText);
         addChild(rootElement);
+    }
+
+    private int getRestorationPrice(Amulet amulet) {
+        val stats = amulet.getStats();
+        val positive = stats.stream().filter(v -> v.getValue() > 0).count();
+        val negative = stats.size() - positive;
+        return (int) (positive * 5 - negative * 2);
     }
 
 }

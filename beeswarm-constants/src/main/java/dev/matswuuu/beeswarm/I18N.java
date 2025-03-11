@@ -1778,6 +1778,7 @@ public class I18N {
     public final String BEESWARM_USER_STATS_BOND_TREATS = "beeswarm.user.stats.bond_treats";
     public final String BEESWARM_USER_STATS_LOOT_LUCK = "beeswarm.user.stats.loot_luck";
     public final String BEESWARM_USER_STATS_MOB_RESPAWN_TIME = "beeswarm.user.stats.mob_respawn_time";
+    public final String BEESWARM_ELEMENT_TOOLTIP_AMULET_TIME_RECEIVED = "beeswarm.element.tooltip.amulet.time-received";
     public final String BEESWARM_ELEMENT_SCREEN_REWARD_PREVIEW_AMOUNT_TOOLTIP_MAX = "beeswarm.element.screen.reward-preview.amount-tooltip.max";
     public final String BEESWARM_ELEMENT_SCREEN_REWARD_PREVIEW_AMOUNT_TOOLTIP_MIN = "beeswarm.element.screen.reward-preview.amount-tooltip.min";
     public final String BEESWARM_ELEMENT_SCREEN_REWARD_PREVIEW_TITLE = "beeswarm.element.screen.reward-preview.title";
@@ -1786,6 +1787,7 @@ public class I18N {
     public final String BEESWARM_ELEMENT_SCREEN_GLOSSARY_BEE_GIFTED_BONUS = "beeswarm.element.screen.glossary.bee.gifted-bonus";
     public final String BEESWARM_ELEMENT_SCREEN_GLOSSARY_BEE_CHARACTERISTICS = "beeswarm.element.screen.glossary.bee.characteristics";
     public final String BEESWARM_ELEMENT_SCREEN_AMULET_HISTORY_MODAL_CONFIRMATION = "beeswarm.element.screen.amulet.history.modal.confirmation";
+    public final String BEESWARM_ELEMENT_SCREEN_AMULET_HISTORY_EMPTY_TEXT = "beeswarm.element.screen.amulet.history.empty-text";
     public final String BEESWARM_ELEMENT_SCREEN_AMULET_HISTORY_TITLE = "beeswarm.element.screen.amulet.history.title";
     public final String BEESWARM_ELEMENT_SCREEN_INVENTORY_CONTROL_STATS = "beeswarm.element.screen.inventory.control.stats";
     public final String BEESWARM_ELEMENT_SCREEN_INVENTORY_CONTROL_PREFERENCES = "beeswarm.element.screen.inventory.control.preferences";

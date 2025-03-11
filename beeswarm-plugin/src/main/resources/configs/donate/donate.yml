@@ -72,9 +72,21 @@ donate:
           invoiceDescription: "magic-bean"
           humanDescription: "Магический росток"
           prices:
-            1: 35
-            10: 226
-            100: 2069
+            10: 35
+            50: 149
+            250: 719
+        - name: "stardust"
+          texture: "stardust"
+          localizedName: "beeswarm.item.stardust.localized-name"
+          description: "beeswarm.item.stardust.localized-name"
+          tooltip: "beeswarm.item.stardust.description"
+          category: GAME_ITEM
+          invoiceDescription: "ticket"
+          humanDescription: "Билет"
+          prices:
+            1: 10
+            100: 389
+            500: 1689
         - name: "night-bell"
           texture: "night-bell"
           localizedName: "beeswarm.item.night-bell.localized-name"

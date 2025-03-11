@@ -86,12 +86,4 @@ public class PlayerProfileElement extends Container {
         }
     }
 
-    public void clearSlot(String key) {
-        val slotElement = getElementById(key, ProfileSlotElement.class);
-        if (slotElement != null) {
-            slotElement.setItem(null);
-            slotElement.setTooltip((ItemTooltip) null);
-        }
-    }
-
 }

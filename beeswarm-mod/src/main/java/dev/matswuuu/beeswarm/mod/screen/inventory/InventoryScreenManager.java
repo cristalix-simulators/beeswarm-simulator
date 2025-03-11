@@ -4,10 +4,12 @@ import dev.matswuuu.beeswarm.mod.data.item.inventory.InventoryItem;
 import dev.matswuuu.beeswarm.mod.element.hud.bind.OverlayBindElement;
 import dev.matswuuu.beeswarm.mod.input.bind.overlay.hotbar.HotBarBind;
 import dev.matswuuu.beeswarm.mod.element.hud.bind.HotBarBindElement;
+import dev.matswuuu.beeswarm.mod.service.element.loading.DynamicElementService;
 import dev.matswuuu.beeswarm.mod.service.item.ItemService;
 
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
+import dev.matswuuu.sprukkit.mod.module.BeanInjector;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import dev.xdark.clientapi.event.gui.ScreenDisplay;
 import dev.xdark.clientapi.gui.ingame.InventorySurvivalScreen;
@@ -30,6 +32,14 @@ public class InventoryScreenManager implements Manager, HotBarBind {
 
     InventoryScreen inventoryScreen = new InventoryScreen(getKey());
     ItemService itemService;
+    DynamicElementService dynamicElementService;
+
+    @Override
+    public void initialize() {
+        val statScroll = inventoryScreen.getStatScroll();
+        dynamicElementService.addLoadingElement(statScroll);
+        dynamicElementService.addUpdatingElement(statScroll);
+    }
 
     @Override
     public void registerEvents(EventManager eventManager) {
