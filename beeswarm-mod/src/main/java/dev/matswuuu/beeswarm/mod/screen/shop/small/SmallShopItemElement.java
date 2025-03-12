@@ -35,11 +35,6 @@ public class SmallShopItemElement extends AbstractItemElement {
     @NonFinal
     long selected;
 
-//    public SmallShopItemElement() {
-//        super(null);
-//        this.amounts = new ArrayList<>();
-//    }
-
     public SmallShopItemElement(SmallShopItemElementBuilder<?, ?> builder) {
         super(builder);
         this.amounts = builder.amounts;

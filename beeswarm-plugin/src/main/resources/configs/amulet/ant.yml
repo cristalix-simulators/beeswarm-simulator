@@ -16,6 +16,18 @@ beeswarm:
         - name: WHITE_POLLEN
           min: 0.01
           max: 0.02
+      upgradeItems:
+        - stardust: 10
+        - stardust: 20
+          stinger: 5
+        - stardust: 35
+          stinger: 10
+        - stardust: 55
+          stinger: 20
+          ant-pass: 3
+        - stardust: 75
+          moon-charm: 30
+          ant-pass: 5
 
     - name: silver-ant-amulet
       type: ANT

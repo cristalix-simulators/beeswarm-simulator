@@ -6,6 +6,7 @@ import lombok.AccessLevel;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
+import org.apache.commons.lang3.IntegerRange;
 import org.springframework.validation.annotation.Validated;
 
 import java.util.*;
@@ -24,7 +25,9 @@ public class AmuletDefinition {
     List<Buff> guaranteedBuffs = List.of();
     @Builder.Default
     List<Buff> possibleBuffs = List.of();
+    IntegerRange stardustAmount;
     int buffsAmount;
+    List<Map<String, Integer>> upgradeItems;
 
     public double getBuffsAmount() {
         return buffsAmount == 0 ? Math.ceil(possibleBuffs.size() / 2D) : buffsAmount;

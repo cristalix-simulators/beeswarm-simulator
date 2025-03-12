@@ -19,3 +19,15 @@ beeswarm:
         - name: "INSTANT_CONVERSION"
           min: 0.01
           max: 0.05
+      upgradeItems:
+        - stardust: 10
+        - stardust: 20
+          moon-charm: 5
+        - stardust: 35
+          moon-charm: 10
+        - stardust: 55
+          moon-charm: 20
+          glitter: 1
+        - stardust: 75
+          moon-charm: 30
+          glitter: 3

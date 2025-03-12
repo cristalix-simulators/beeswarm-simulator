@@ -125,7 +125,16 @@ shop:
         - 285456003884
         - 767503162196
         - 2169203229760
-
+    - name: "ticket-shop"
+      class: "dev.matswuuu.beeswarm.shop.small.vending.ticket.TicketVendingShop"
+      itemData:
+        itemName: "ticket"
+        limit: -1
+        amounts:
+          - 1
+          - 10
+          - 100
+          - 500
 #      staramulet:
 #        - name: starbronze
 #          localizedName: beeswarm.item.amulet.starbronze.localizedname

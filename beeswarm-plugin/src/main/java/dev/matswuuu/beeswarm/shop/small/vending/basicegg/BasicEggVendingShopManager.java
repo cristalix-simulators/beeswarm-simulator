@@ -35,8 +35,9 @@ public class BasicEggVendingShopManager {
         var base = 1000D;
         var price = base;
 
-        for (int i = 0; i < currentEggIndex - 1; i++)
+        for (int i = 0; i < currentEggIndex - 1; i++) {
             price = 1.5 * price + base / (i + 1);
+        }
 
         var stringPrice = Long.toString((long) price);
         return Long.parseLong(stringPrice.substring(0, 2) + "0".repeat(stringPrice.length() - 2));
@@ -44,7 +45,7 @@ public class BasicEggVendingShopManager {
 
     @GenericEventHandler
     public void onUserRequestSmallShopLoad(UserRequestSmallShopLoadEvent<BasicEggVendingShop> event) {
-        event.setHoneyPrice(getPrice(event.getGamePlayer()));
+        event.setHoneyPrices(getPrice(event.getGamePlayer()));
     }
 
     @GenericEventHandler

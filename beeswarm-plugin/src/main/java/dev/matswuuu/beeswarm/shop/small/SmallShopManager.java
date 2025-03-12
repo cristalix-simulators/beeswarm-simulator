@@ -24,7 +24,6 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class SmallShopManager {
 
-    ItemService itemService;
     ShopService shopService;
 
     @GenericEventHandler
@@ -47,10 +46,10 @@ public class SmallShopManager {
     @GenericEventHandler(priority = EventPriority.MONITOR)
     public void onUserRequestSmallShopLoad(UserRequestSmallShopLoadEvent<AbstractSmallShop<?>> event) {
         var shop = event.getShop();
-        var itemData = (SmallShopItemData) shop.getItemData();
+        var itemData = shop.getItemData();
 
         if (!event.isDataSet()) {
-            event.setHoneyPrice(itemData.getHoneyPrice())
+            event.setHoneyPrices(itemData.getHoneyPrice())
                     .setItemPrice(itemData.getItemPrice());
         }
 
@@ -63,7 +62,7 @@ public class SmallShopManager {
         ModTransferManager.get().send(ModTransferChannel.SMALL_SHOP_LOAD, user,
                 shop.getName(),
                 itemName,
-                event.getHoneyPrice(),
+                event.getHoneyPrices(),
                 event.getItemPrice(),
                 userLimitedItems.getOrDefault(itemName, 0L) == itemData.getLimit(),
                 itemData.getAmounts(),

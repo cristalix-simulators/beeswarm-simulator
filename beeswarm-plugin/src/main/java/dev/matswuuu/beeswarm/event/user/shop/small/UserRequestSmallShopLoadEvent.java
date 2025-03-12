@@ -21,7 +21,7 @@ public class UserRequestSmallShopLoadEvent<T extends AbstractSmallShop<?>> exten
 
     public static final HandlerList handlers = new HandlerList();
 
-    long honeyPrice = -1;
+    long honeyPrices = -1;
     Map<String, Long> itemPrice = Map.of();
 
     @Accessors(chain = false)
@@ -41,7 +41,7 @@ public class UserRequestSmallShopLoadEvent<T extends AbstractSmallShop<?>> exten
     }
 
     public boolean isDataSet() {
-        return honeyPrice != -1;
+        return honeyPrices != -1;
     }
 
 }

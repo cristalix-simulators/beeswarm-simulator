@@ -14,6 +14,7 @@ import dev.matswuuu.beeswarm.handler.amulet.AmuletHandler;
 import dev.matswuuu.beeswarm.service.donate.DonateService;
 import dev.matswuuu.beeswarm.service.stat.StatService;
 import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.beeswarm.utils.RandomUtil;
 import dev.matswuuu.sprukkit.library.command.annotations.validation.Sender;
 import dev.matswuuu.sprukkit.library.game.player.GamePlayer;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
@@ -22,6 +23,7 @@ import dev.matswuuu.sprukkit.library.util.I18n;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import org.apache.commons.lang3.RandomUtils;
 import org.bukkit.entity.Player;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.stereotype.Service;
@@ -44,12 +46,12 @@ public class AmuletService {
     Cache<UUID, Amulet> unconfirmedCache = CacheBuilder.newBuilder()
             .expireAfterWrite(5, TimeUnit.MINUTES)
             .build();
+
     StatService statService;
-    DonateService donateService;
     AmuletProperties amuletProperties;
     List<AmuletHandler> handlers;
 
-    private AmuletDefinition getAmuletDefinition(String amuletName) {
+    public AmuletDefinition getAmuletDefinition(String amuletName) {
         return amuletProperties.getAmuletMap().get(amuletName);
     }
 
@@ -81,7 +83,16 @@ public class AmuletService {
         ModTransferManager.get().send(ModTransferChannel.AMULET_EQUIP, gamePlayer, amulet);
     }
 
+//    private void giveStardust(User gamePlayer, AmuletDefinition amuletDefinition) {
+//        var range = amuletDefinition.getStardustAmount();
+//        var amount = RandomUtils.nextInt(range.getMinimum(), range.getMaximum());
+//
+//    }
+
     public void giveAmulet(User gamePlayer, Amulet amulet) {
+        var amuletDefinition = getAmuletDefinition(amulet.getName());
+        giveStardust(gamePlayer, amuletDefinition);
+
         var amuletMap = gamePlayer.getAmulets();
         var type = amulet.getType();
 
@@ -115,47 +126,6 @@ public class AmuletService {
 
     public void declineAmulet(UUID playerId) {
         unconfirmedCache.invalidate(playerId);
-    }
-
-    public int getRestorationPrice(Amulet amulet) {
-        var stats = amulet.getStats().values();
-        var positive = stats.stream().filter(v -> v > 0).count();
-        var negative = stats.size() - positive;
-        return (int) (positive * 5 - negative * 2);
-    }
-
-    public void openAmuletHistory(User gamePlayer) {
-        var amuletMap = gamePlayer.getAmulets();
-        var lastAmulets = amuletMap.getLast();
-        ModTransferManager.get().send(ModTransferChannel.AMULET_HISTORY_SCREEN_OPEN, gamePlayer, lastAmulets);
-    }
-
-    public void restoreAmulet(User gamePlayer, int amuletIndex) {
-        var lastAmulets = gamePlayer.getAmulets().getLast();
-        if (amuletIndex >= lastAmulets.size()) return;
-
-        var amulet = lastAmulets.get(amuletIndex);
-        var invoice = Invoice.builder()
-                .price(getRestorationPrice(amulet))
-                .category(TransactionCategory.GAME_ITEM)
-                .allowBonuses(true)
-                .description("amulet-restoration")
-                .humanDescription("Восстановление амулета")
-                .build();
-        donateService.buy(gamePlayer, invoice).thenAccept(_ -> {
-            lastAmulets.remove(amuletIndex);
-            equipAmulet(gamePlayer, amulet);
-        });
-    }
-
-    public boolean enhanceAmulet(Amulet amulet, int experience) {
-        if (amulet.getRequired() > experience) return false;
-
-        var stats = amulet.getStats();
-        stats.replaceAll((_, value) -> value * 1.15F);
-        amulet.setLevel(amulet.getLevel() + 1);
-
-        return true;
     }
 
 }

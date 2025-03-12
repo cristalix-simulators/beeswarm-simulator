@@ -42,10 +42,6 @@ public class Amulet implements Equipable, Stative {
         return receivedTime;
     }
 
-    public int getRequired() {
-        return stats.size() * 5 * level;
-    }
-
     public void setLevel(Integer level) {
         this.level = level == null ? 1 : level;
     }

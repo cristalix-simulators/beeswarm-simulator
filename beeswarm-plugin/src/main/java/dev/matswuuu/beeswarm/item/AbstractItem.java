@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.item;
 
+import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.utils.ItemUtil;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -32,8 +33,8 @@ public abstract class AbstractItem {
 
         public B name(String name) {
             this.name = name;
-            this.localizedName = ItemUtil.getLocalizedName(name);
-            this.description = ItemUtil.getDescription(name);
+            this.localizedName = I18NPattern.ITEM_LOCALIZED_NAME_PATTERN.formatted(name);
+            this.description = I18NPattern.ITEM_DESCRIPTION_PATTERN.formatted(name);
             return self();
         }
 
