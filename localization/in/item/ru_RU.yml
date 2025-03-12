@@ -12,39 +12,39 @@ beeswarm:
       parallel-usage: " §cНевозможно применить предметы §r\"§c§l%a§r\" §cи §r\"§c§l%a§r\" §cвместе. §cДействие §r\"§c§l%a§r\" §cпрекращено!"
 
     king-beetle-amulet:
-      localized-name: "Королевский амулет"
+      localized-name: "Королевский амулет - %s уровень"
     moon-amulet:
-      localized-name: "Лунный амулет"
+      localized-name: "Лунный амулет - %s уровень"
     bronze-ant-amulet:
-      localized-name: "Муравьиный бронзовый амулет"
+      localized-name: "Муравьиный бронзовый амулет - %s уровень"
     silver-ant-amulet:
-      localized-name: "Муравьиный серебряный амулет"
+      localized-name: "Муравьиный серебряный амулет - %s уровень"
     gold-ant-amulet:
-      localized-name: "Муравьиный золотой амулет"
+      localized-name: "Муравьиный золотой амулет - %s уровень"
     diamond-ant-amulet:
-      localized-name: "Муравьиный алмазный амулет"
+      localized-name: "Муравьиный алмазный амулет - %s уровень"
     emerald-ant-amulet:
-      localized-name: "Муравьиный изумрудный амулет"
+      localized-name: "Муравьиный изумрудный амулет - %s уровень"
     bronze-star-amulet:
-      localized-name: "Бронзовый звездный амулет"
+      localized-name: "Бронзовый звездный амулет - %s уровень"
     silver-star-amulet:
-      localized-name: "Серебряный звездный амулет"
+      localized-name: "Серебряный звездный амулет - %s уровень"
     gold-star-amulet:
-      localized-name: "Золотой звездный амулет"
+      localized-name: "Золотой звездный амулет - %s уровень"
     diamond-star-amulet:
-      localized-name: "Алмазный звездный амулет"
+      localized-name: "Алмазный звездный амулет - %s уровень"
     emerald-star-amulet:
-      localized-name: "Изумрудный звездный амулет"
+      localized-name: "Изумрудный звездный амулет - %s уровень"
     bronze-shell-amulet:
-      localized-name: "Бронзовый ракушковый амулет"
+      localized-name: "Бронзовый ракушковый амулет - %s уровень"
     silver-shell-amulet:
-      localized-name: "Серебряный ракушковый амулет"
+      localized-name: "Серебряный ракушковый амулет - %s уровень"
     gold-shell-amulet:
-      localized-name: "Золотой ракушковый амулет"
+      localized-name: "Золотой ракушковый амулет - %s уровень"
     diamond-shell-amulet:
-      localized-name: "Алмазный ракушковый амулет"
+      localized-name: "Алмазный ракушковый амулет - %s уровень"
     emerald-shell-amulet:
-      localized-name: "Изумрудный ракушковый амулет"
+      localized-name: "Изумрудный ракушковый амулет - %s уровень"
 
     basic-egg:
       localized-name: "Базовое яйцо"

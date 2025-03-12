@@ -3,6 +3,7 @@ package dev.matswuuu.beeswarm.listener.amulet.history;
 import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.packet.amulet.GamePlayerRestoreAmuletPacket;
 import dev.matswuuu.beeswarm.service.amulet.AmuletService;
+import dev.matswuuu.beeswarm.service.amulet.history.AmuletHistoryService;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.message.listener.MessageListener;
 import lombok.AccessLevel;
@@ -16,7 +17,7 @@ import org.springframework.stereotype.Component;
 public class GamePlayerRestoreAmuletMessageListener
         implements MessageListener<GamePlayerRestoreAmuletPacket> {
 
-    AmuletService amuletService;
+    AmuletHistoryService amuletHistoryService;
 
     @Override
     public String getChannel() {
@@ -27,7 +28,7 @@ public class GamePlayerRestoreAmuletMessageListener
     public void onPacketReceived(GamePlayerRestoreAmuletPacket packet) {
         User gamePlayer = packet.getGamePlayer();
         var amuletIndex = packet.getAmuletIndex();
-        amuletService.restoreAmulet(gamePlayer, amuletIndex);
+        amuletHistoryService.restoreAmulet(gamePlayer, amuletIndex);
     }
 
 }

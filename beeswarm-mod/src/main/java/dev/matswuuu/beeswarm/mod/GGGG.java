@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.mod;
 
 import dev.matswuuu.beeswarm.mod.data.entity.amulet.Amulet;
 import dev.matswuuu.beeswarm.mod.data.stat.Stat;
+import dev.matswuuu.beeswarm.mod.screen.amulet.upgrade.UpgradeAmuletScreen;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import dev.matswuuu.sprukkit.mod.util.ItemBuilder;
@@ -41,7 +42,7 @@ public class GGGG implements Manager {
                     .index(1)
                     .texture(texture)
                     .build();
-            new UpgradeAmuletScreen(amulet).open();
+//            new UpgradeAmuletScreen(amulet).open();
         });
     }
 

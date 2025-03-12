@@ -7,6 +7,7 @@ import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.configuration.amulet.AmuletDefinition;
 import dev.matswuuu.beeswarm.configuration.amulet.AmuletProperties;
 import dev.matswuuu.beeswarm.data.amulet.Amulet;
+import dev.matswuuu.beeswarm.event.amulet.AmuletGeneratedEvent;
 import dev.matswuuu.beeswarm.event.stat.StativeEquippedEvent;
 import dev.matswuuu.beeswarm.event.stat.StativeUnequippedEvent;
 import dev.matswuuu.beeswarm.event.user.passiveability.UserEquipPassiveAbilityEvent;
@@ -90,8 +91,9 @@ public class AmuletService {
 //    }
 
     public void giveAmulet(User gamePlayer, Amulet amulet) {
-        var amuletDefinition = getAmuletDefinition(amulet.getName());
-        giveStardust(gamePlayer, amuletDefinition);
+        new AmuletGeneratedEvent(gamePlayer, amulet).callEvent();
+
+//        giveStardust(gamePlayer, amuletDefinition);
 
         var amuletMap = gamePlayer.getAmulets();
         var type = amulet.getType();

@@ -15,7 +15,7 @@ public class AmuletMap {
 
     private static final int MAX_SIZE = 50;
 
-    Map<String, Amulet> current = new HashMap<>();
+    SequencedMap<String, Amulet> current = new LinkedHashMap<>();
     List<Amulet> last = new ArrayList<>();
 
     public void addLastAmulet(Amulet amulet) {
@@ -31,6 +31,10 @@ public class AmuletMap {
 
     public Amulet get(String key) {
         return current.get(key);
+    }
+
+    public boolean isEmpty() {
+        return current.isEmpty();
     }
 
     public boolean containsKey(String key) {

@@ -37,4 +37,12 @@ public class DynamicElementService {
         element.onUpdate(value);
     }
 
+    public void removeUpdatingElement(String id) {
+        updatingElements.remove(id);
+    }
+
+    public void removeUpdatingElement(UpdatingElement<?> updatingElement) {
+        removeUpdatingElement(updatingElement.getUniqueId());
+    }
+
 }

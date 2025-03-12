@@ -1,0 +1,151 @@
+package dev.matswuuu.beeswarm.mod.screen.amulet.upgrade;
+
+import dev.matswuuu.beeswarm.I18N;
+import dev.matswuuu.beeswarm.ModTransferChannel;
+import dev.matswuuu.beeswarm.mod.data.entity.amulet.Amulet;
+import dev.matswuuu.beeswarm.mod.data.stat.Stat;
+import dev.matswuuu.beeswarm.mod.element.loading.UpdatingElement;
+import dev.matswuuu.beeswarm.mod.element.screen.AnimatedGuiScreen;
+import dev.matswuuu.beeswarm.mod.element.shop.ItemElement;
+import dev.matswuuu.beeswarm.mod.element.text.NumericText;
+import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
+import lombok.AccessLevel;
+import lombok.experimental.FieldDefaults;
+import lombok.val;
+import lombok.var;
+import ru.cristalix.enginex.element.*;
+import ru.cristalix.enginex.event.element.ButtonLeftActionEvent;
+import ru.cristalix.enginex.util.ButtonColor;
+import ru.cristalix.enginex.util.Relative;
+import ru.cristalix.enginex.util.color.Palette;
+import ru.cristalix.enginex.util.math.V3;
+import ru.cristalix.i18n.I18n;
+
+import java.text.DecimalFormat;
+import java.util.Map;
+
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+public class UpgradeAmuletScreen extends AnimatedGuiScreen<Container>
+        implements UpdatingElement<Amulet> {
+
+    public static final String ID = "amulet-upgrade-screen";
+
+    AbstractLayout<?> rootLayout;
+
+    public UpgradeAmuletScreen() {
+        val titleText = new Text(I18N.BEESWARM_ELEMENT_SCREEN_AMULET_UPGRADE_TITLE)
+                .setPos(new V3(0, -28));
+        rootLayout = new HorizontalLayout()
+                .setSpacing(28);
+        rootElement = new Container()
+                .setSize(rootLayout.getSize())
+                .setOriginAndAlign(Relative.CENTER)
+                .addChild(titleText, rootLayout);
+
+        addChild(rootElement);
+    }
+
+    private Rectangle getRectangle(Stat stat, int index) {
+        val leftText = new Text(stat.getLocalizedName())
+                .setAutoSkip(300)
+                .setPos(new V3(10, 0))
+                .setOriginAndAlign(Relative.LEFT);
+
+        val value = stat.getValue();
+        val defaultValue = stat.getDefaultValue();
+        val current = stat.format(value - defaultValue, "§7", "§7");
+        val upgraded = stat.format(value * 1.1F - defaultValue, "§a", "§c");
+        val rightText = new NumericText(String.format("%s §r\uE430 %s", current, upgraded))
+                .setDecimalFormat(new DecimalFormat("#,###.##"))
+                .setPos(new V3(-10, 0))
+                .setOriginAndAlign(Relative.RIGHT);
+
+        return new Rectangle()
+                .setColor(index % 2 == 0 ? Palette.GREY_MIDDLE_62 : Palette.GREY_DARK_62)
+                .setSize(new V3(422, leftText.getSize().getY() + 16))
+                .addChild(leftText, rightText);
+    }
+
+    private CarvedRectangle getLeftBlock(Amulet amulet) {
+        val nameText = new Text(amulet.getLocalizedName());
+        val amuletRender = new ItemRender()
+                .setItem(amulet.getItemStack())
+                .setSize(new V3(150, 150));
+
+        val itemText = new Text(I18N.BEESWARM_ELEMENT_SCREEN_AMULET_UPGRADE_ITEMS_FOR_UPGRADE);
+        val itemLayout = new HorizontalLayout()
+                .setSpacing(14);
+        val upgradeItems = amulet.getUpgradeItems();
+        for (val e : upgradeItems.entrySet()) {
+            val item = new ItemElement(e.getKey(), e.getValue());
+            itemLayout.addChild(item);
+        }
+        val itemContainer = new VerticalLayout()
+                .setSpacing(14)
+                .setOriginAndAlign(Relative.BOTTOM_LEFT)
+                .addChild(itemText, itemLayout);
+
+        val leftLayout = new VerticalLayout()
+                .setInset(14)
+                .setSpacing(14)
+                .setOriginAndAlign(Relative.TOP)
+                .addChild(nameText, amuletRender, itemContainer);
+
+        val buttonText = upgradeItems.isEmpty() ?
+                I18N.BEESWARM_ELEMENT_SCREEN_AMULET_UPGRADE_MAX_LEVEL :
+                I18n.of(I18N.BEESWARM_ELEMENT_SCREEN_AMULET_UPGRADE_UPGRADE, amulet.getLevel() + 1);
+        val upgradeButton = new MaterialButton(buttonText, ButtonColor.GREEN)
+                .setSizeX(leftLayout.getSize().getX() - 28)
+                .setPos(new V3(0, -14))
+                .setOriginAndAlign(Relative.BOTTOM);
+        // todo: check whereas player has enough items and disable button if not
+        upgradeButton.registerEvent(ButtonLeftActionEvent.class, event ->
+                ModTransferManager.get().send(ModTransferChannel.AMULET_UPGRADE, amulet.getType())
+        );
+
+        return new CarvedRectangle()
+                .setColor(Palette.GREY_DARK_62)
+                .setSize(leftLayout.getSize().add(0, upgradeButton.getSize().getY() + 14, 0))
+                .addChild(leftLayout, upgradeButton);
+    }
+
+    private CarvedRectangle getRightBlock(Amulet amulet) {
+        val statsLayout = new VerticalLayout()
+                .setSpacing(14);
+        val stats = amulet.getStats();
+        for (var i = 0; i < stats.size(); i++) {
+            val stat = stats.get(i);
+            val element = getRectangle(stat, i);
+            statsLayout.addChild(element);
+        }
+
+        val rightLayout = new VerticalLayout()
+                .setInset(14)
+                .setSpacing(14)
+                .setOriginAndAlign(Relative.TOP)
+                .addChild(statsLayout);
+        return new CarvedRectangle()
+                .setColor(Palette.GREY_DARK_62)
+                .setSize(rightLayout.getSize())
+                .addChild(rightLayout);
+    }
+
+    @Override
+    public String getUniqueId() {
+        return ID;
+    }
+
+    @Override
+    public void onUpdate(Amulet amulet) {
+        val leftBlock = getLeftBlock(amulet);
+        val rightBlock = getRightBlock(amulet);
+
+        val sizeY = Math.max(leftBlock.getSize().getY(), rightBlock.getSize().getY());
+        leftBlock.setSizeY(sizeY);
+        rightBlock.setSizeY(sizeY);
+
+        rootLayout.clearChilds();
+        rootLayout.addChild(leftBlock, rightBlock);
+    }
+
+}

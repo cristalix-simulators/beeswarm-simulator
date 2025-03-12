@@ -19,9 +19,7 @@ public class GamePlayerPressSproutSummonerEventListener {
     @GenericEventHandler
     public void onEvent(UserPressStructureEvent<SproutSummonerStructure> event) {
         var gamePlayer = event.getGamePlayer();
-        var requiredBees = event.getStructure().getBees();
-        var summoned = sproutSummonerService.summon(gamePlayer, requiredBees);
-        event.setCancelled(!summoned);
+        sproutSummonerService.summon(gamePlayer);
     }
 
 }

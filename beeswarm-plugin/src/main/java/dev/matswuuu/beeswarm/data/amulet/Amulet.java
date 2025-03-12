@@ -20,8 +20,8 @@ public class Amulet implements Equipable, Stative {
     String name;
     Map<String, Float> stats;
     Long receivedTime;
-
-    Integer level;
+    @Builder.Default
+    Integer level = 1;
 
     @Override
     public int getItemId() {
@@ -42,8 +42,9 @@ public class Amulet implements Equipable, Stative {
         return receivedTime;
     }
 
-    public void setLevel(Integer level) {
-        this.level = level == null ? 1 : level;
+    public Integer getLevel() {
+        if (level == null) level = 1;
+        return level;
     }
 
 }

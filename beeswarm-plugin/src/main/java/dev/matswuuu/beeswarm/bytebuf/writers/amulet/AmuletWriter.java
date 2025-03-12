@@ -31,6 +31,8 @@ public class AmuletWriter implements ByteBufWriter<Amulet> {
             var stat = statService.getStat(e.getKey(), e.getValue());
             context.write(byteBuf, stat);
         }
+
+        byteBuf.writeInt(source.getLevel());
     }
 
 }

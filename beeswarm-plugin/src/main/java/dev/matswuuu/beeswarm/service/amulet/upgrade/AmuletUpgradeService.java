@@ -1,13 +1,18 @@
 package dev.matswuuu.beeswarm.service.amulet.upgrade;
 
+import dev.matswuuu.beeswarm.I18N;
+import dev.matswuuu.beeswarm.ModTransferChannel;
 import dev.matswuuu.beeswarm.data.amulet.Amulet;
 import dev.matswuuu.beeswarm.service.amulet.AmuletService;
 import dev.matswuuu.beeswarm.user.data.User;
-import dev.matswuuu.beeswarm.utils.ItemUtil;
+import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Service;
+import ru.cristalix.wada.Wada;
+
+import java.util.Map;
 
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -15,6 +20,33 @@ import org.springframework.stereotype.Service;
 public class AmuletUpgradeService {
 
     AmuletService amuletService;
+    Wada wada;
+
+    public void openUpgradeScreen(User gamePlayer) {
+        var amuletMap = gamePlayer.getAmulets();
+        if (amuletMap.isEmpty()) {
+            var dialogue = wada.getDialogModule().dialogBuilder()
+                    .focused(true)
+                    .addDialog(I18N.BEESWARM_DIALOGUE_AMULET_MASTER_3_TEXT)
+                    .build();
+            dialogue.send(gamePlayer.getPlayer());
+            return;
+        }
+
+        var first = amuletMap.getCurrent().firstEntry();
+        updateUpgradeScreen(gamePlayer, first.getValue());
+    }
+
+    public void updateUpgradeScreen(User gamePlayer, Amulet amulet) {
+        var amuletType = amulet.getType();
+        var amuletDefinition = amuletService.getAmuletDefinition(amulet.getName());
+
+        var nextLevel = amulet.getLevel() + 1;
+        var list = amuletDefinition.getUpgradeItems();
+        var upgradeItems = nextLevel >= list.size() ? Map.of() : list.get(nextLevel);
+        ModTransferManager.get().send(ModTransferChannel.AMULET_UPGRADE_SCREEN_UPDATE,
+                gamePlayer, amuletType, upgradeItems);
+    }
 
     public boolean upgradeAmulet(User gamePlayer, Amulet amulet) {
         var amuletDefinition = amuletService.getAmuletDefinition(amulet.getName());
@@ -32,6 +64,8 @@ public class AmuletUpgradeService {
         var stats = amulet.getStats();
         stats.replaceAll((_, value) -> value * 1.15F);
         amulet.setLevel(amulet.getLevel() + 1);
+
+        ModTransferManager.get().send(ModTransferChannel.AMULET_EQUIP, gamePlayer, amulet);
 
         return true;
     }

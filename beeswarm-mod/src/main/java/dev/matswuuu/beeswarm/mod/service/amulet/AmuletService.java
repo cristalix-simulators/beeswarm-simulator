@@ -100,4 +100,8 @@ public class AmuletService implements Manager {
                 amulets.get(type).getIndex() : amulets.size();
     }
 
+    public Amulet getAmulet(String type) {
+        return amulets.get(type);
+    }
+
 }

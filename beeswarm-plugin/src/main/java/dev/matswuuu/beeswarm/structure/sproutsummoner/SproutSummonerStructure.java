@@ -10,26 +10,21 @@ import dev.matswuuu.sprukkit.library.util.I18n;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
+import org.bukkit.Location;
 
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
-@Getter
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class SproutSummonerStructure extends Structure {
 
-    Map<Bee.Rarity, Integer> bees;
-
     @JsonCreator(mode = JsonCreator.Mode.PROPERTIES)
-    public SproutSummonerStructure(String id, Location location,
-                                   Map<Bee.Rarity, Integer> bees) {
+    public SproutSummonerStructure(String id, Location location) {
         super("sprout-summoner",
                 id,
                 I18N.BEESWARM_STRUCTURE_ANSWER_USE,
                 location,
                 TimeUnit.HOURS.toMillis(4)
         );
-        this.bees = bees;
     }
 
 }

@@ -22,6 +22,7 @@ import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 import java.util.TimeZone;
 
 @SuperBuilder
@@ -36,6 +37,11 @@ public class Amulet extends AbstractArmorStandEntity<Amulet> implements Equipabl
     String name;
     long receivedTime;
     List<Stat> stats;
+    int level;
+
+    @Setter
+    @NonFinal
+    Map<String, Long> upgradeItems;
 
     @NonFinal
     int index;
@@ -65,7 +71,8 @@ public class Amulet extends AbstractArmorStandEntity<Amulet> implements Equipabl
     }
 
     public String getLocalizedName() {
-        return String.format(I18NPattern.ITEM_LOCALIZED_NAME_PATTERN, name);
+        val formatted = String.format(I18NPattern.ITEM_LOCALIZED_NAME_PATTERN, name);
+        return I18n.of(formatted, level);
     }
 
 }

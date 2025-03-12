@@ -125,7 +125,7 @@ shop:
         - 285456003884
         - 767503162196
         - 2169203229760
-    - name: "ticket-shop"
+    - name: "ticket-sshop"
       class: "dev.matswuuu.beeswarm.shop.small.vending.ticket.TicketVendingShop"
       itemData:
         itemName: "ticket"

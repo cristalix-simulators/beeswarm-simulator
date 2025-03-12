@@ -1789,6 +1789,10 @@ public class I18N {
     public final String BEESWARM_ELEMENT_SCREEN_AMULET_HISTORY_MODAL_CONFIRMATION = "beeswarm.element.screen.amulet.history.modal.confirmation";
     public final String BEESWARM_ELEMENT_SCREEN_AMULET_HISTORY_EMPTY_TEXT = "beeswarm.element.screen.amulet.history.empty-text";
     public final String BEESWARM_ELEMENT_SCREEN_AMULET_HISTORY_TITLE = "beeswarm.element.screen.amulet.history.title";
+    public final String BEESWARM_ELEMENT_SCREEN_AMULET_UPGRADE_MAX_LEVEL = "beeswarm.element.screen.amulet.upgrade.max-level";
+    public final String BEESWARM_ELEMENT_SCREEN_AMULET_UPGRADE_UPGRADE = "beeswarm.element.screen.amulet.upgrade.upgrade";
+    public final String BEESWARM_ELEMENT_SCREEN_AMULET_UPGRADE_ITEMS_FOR_UPGRADE = "beeswarm.element.screen.amulet.upgrade.items-for-upgrade";
+    public final String BEESWARM_ELEMENT_SCREEN_AMULET_UPGRADE_TITLE = "beeswarm.element.screen.amulet.upgrade.title";
     public final String BEESWARM_ELEMENT_SCREEN_INVENTORY_CONTROL_STATS = "beeswarm.element.screen.inventory.control.stats";
     public final String BEESWARM_ELEMENT_SCREEN_INVENTORY_CONTROL_PREFERENCES = "beeswarm.element.screen.inventory.control.preferences";
     public final String BEESWARM_ELEMENT_SCREEN_INVENTORY_CONTROL_INVENTORY = "beeswarm.element.screen.inventory.control.inventory";
@@ -1821,7 +1825,9 @@ public class I18N {
     public final String BEESWARM_BEE_TYPE_LOVE_LOCALIZED_NAME = "beeswarm.bee.type.love.localized-name";
     public final String BEESWARM_BEE_TYPE_FLOWER_LOCALIZED_NAME = "beeswarm.bee.type.flower.localized-name";
     public final String BEESWARM_BEE_RARITY_NONE_LOCALIZED_NAME = "beeswarm.bee.rarity.none.localized-name";
+    public final String BEESWARM_DIALOGUE_AMULET_MASTER_3_TEXT = "beeswarm.dialogue.amulet-master.3.text";
     public final String BEESWARM_DIALOGUE_AMULET_MASTER_2_TEXT = "beeswarm.dialogue.amulet-master.2.text";
+    public final String BEESWARM_DIALOGUE_AMULET_MASTER_1_ANSWER_3 = "beeswarm.dialogue.amulet-master.1.answer.3";
     public final String BEESWARM_DIALOGUE_AMULET_MASTER_1_ANSWER_2 = "beeswarm.dialogue.amulet-master.1.answer.2";
     public final String BEESWARM_DIALOGUE_AMULET_MASTER_1_ANSWER_1 = "beeswarm.dialogue.amulet-master.1.answer.1";
     public final String BEESWARM_DIALOGUE_AMULET_MASTER_1_TEXT = "beeswarm.dialogue.amulet-master.1.text";
@@ -1842,6 +1848,9 @@ public class I18N {
     public final String BEESWARM_MOB_ENEMY_ARMY_ANT_LOCALIZED_NAME = "beeswarm.mob.enemy.army-ant.localized-name";
     public final String BEESWARM_MOB_ENEMY_FIRE_ANT_LOCALIZED_NAME = "beeswarm.mob.enemy.fire-ant.localized-name";
     public final String BEESWARM_MOB_ENEMY_REGULAR_ANT_LOCALIZED_NAME = "beeswarm.mob.enemy.regular-ant.localized-name";
+    public final String BEESWARM_STRUCTURE_SPROUT_SUMMONER_INFORMATION = "beeswarm.structure.sprout-summoner.information";
+    public final String BEESWARM_STRUCTURE_SPROUT_SUMMONER_LOCALIZED_NAME = "beeswarm.structure.sprout-summoner.localized-name";
+    public final String BEESWARM_STRUCTURE_SPROUT_SUMMONER_NPC_NAME = "beeswarm.structure.sprout-summoner.npc-name";
     public final String BEESWARM_NPC_AMULET_MASTER_LOCALIZED_NAME = "beeswarm.npc.amulet-master.localized-name";
     public final String BEESWARM_NPC_CUPID_NAME = "beeswarm.npc.cupid.name";
     public final String BEESWARM_NPC_NEW_YEAR_BEAR_NAME = "beeswarm.npc.new-year-bear.name";
@@ -1960,6 +1969,8 @@ public class I18N {
     public final String BEESWARM_ITEM_CERTAIN_EGG_BASIC_DESCRIPTION = "beeswarm.item.certain-egg-basic.description";
     public final String BEESWARM_ITEM_CERTAIN_EGG_BASIC_LOCALIZED_NAME = "beeswarm.item.certain-egg-basic.localized-name";
     public final String BEESWARM_ITEM_LOVE_STICK_LOCALIZED_NAME = "beeswarm.item.love-stick.localized-name";
+    public final String BEESWARM_ITEM_STARDUST_DESCRIPTION = "beeswarm.item.stardust.description";
+    public final String BEESWARM_ITEM_STARDUST_LOCALIZED_NAME = "beeswarm.item.stardust.localized-name";
     public final String BEESWARM_FIELD_POLLEN = "beeswarm.field-pollen";
     public final String BEESWARM_AMULET_POSSIBLE_BUFF = "beeswarm.amulet-possible-buff";
     public final String BEESWARM_STAT_INACTIVE = "beeswarm.stat-inactive";

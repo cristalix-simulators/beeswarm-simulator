@@ -14,6 +14,8 @@ import org.springframework.stereotype.Component;
 import ru.cristalix.wada.Wada;
 import ru.cristalix.wada.util.Color;
 
+import java.util.Arrays;
+
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor

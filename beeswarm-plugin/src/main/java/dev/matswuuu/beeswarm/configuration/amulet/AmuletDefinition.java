@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.configuration.amulet;
 
+import dev.matswuuu.beeswarm.utils.Range;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.AccessLevel;
@@ -25,9 +26,9 @@ public class AmuletDefinition {
     List<Buff> guaranteedBuffs = List.of();
     @Builder.Default
     List<Buff> possibleBuffs = List.of();
-    IntegerRange stardustAmount;
+    Range stardustAmount;
     int buffsAmount;
-    List<Map<String, Integer>> upgradeItems;
+    List<Map<String, Long>> upgradeItems;
 
     public double getBuffsAmount() {
         return buffsAmount == 0 ? Math.ceil(possibleBuffs.size() / 2D) : buffsAmount;
