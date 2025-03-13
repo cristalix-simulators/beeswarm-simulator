@@ -8,6 +8,7 @@ import dev.matswuuu.beeswarm.user.PollenManager;
 import dev.matswuuu.beeswarm.user.data.Equipment;
 import dev.matswuuu.beeswarm.user.data.StatName;
 import dev.matswuuu.beeswarm.user.data.User;
+import dev.matswuuu.beeswarm.utils.PollenUtil;
 import dev.matswuuu.beeswarm.utils.StatUtil;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.library.modtransfer.ModTransferManager;
@@ -15,6 +16,9 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Component;
+
+import java.util.Map;
+import java.util.Set;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -24,11 +28,11 @@ public class ToolManager {
     PollenManager pollenManager;
     FieldService fieldService;
 
-    public void dig(User user) {
-        var tool = (Tool) user.getEquipment().get(Equipment.TOOL);
+    public void dig(User gamePlayer) {
+        var tool = (Tool) gamePlayer.getEquipment().get(Equipment.TOOL);
         var color = tool.getColor();
 
-        var event = new ToolDigEvent(user);
+        var event = new ToolDigEvent(gamePlayer);
         event.callEvent();
         if (event.isCancelled()) return;
 
@@ -39,9 +43,14 @@ public class ToolManager {
             var flowerBlock = fieldService.getFlowerBlock(block);
             if (flowerBlock == null || !fieldService.isFlower(block)) continue;
 
-            var multiplier = color == flowerBlock.getColor() ? 2 : 1;
-            pollenManager.collectPollen(user, flowerBlock, multiplier * pollen *
-                    user.getStatMap().getValue(StatName.TOOL_POLLEN));
+            var collected = PollenUtil.calculate(
+                    gamePlayer,
+                    Map.of(),
+                    Set.of(StatName.TOOL_POLLEN),
+                    Set.of(color == flowerBlock.getColor() ? 2D : 1D),
+                    pollen
+            );
+            pollenManager.collectPollen(gamePlayer, flowerBlock, collected);
         }
     }
 

@@ -22,6 +22,7 @@ public class ItemName {
     public final String TICKET = "ticket";
     public final String ANT_PASS = "ant-pass";
     public final String TRANSLATOR = "translator";
+    public final String STARDUST = "stardust";
     public final String BLUE_EXTRACT = "blue-extract";
     public final String RED_EXTRACT = "red-extract";
     public final String ENZYME = "enzyme";

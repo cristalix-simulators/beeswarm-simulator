@@ -3,14 +3,22 @@ package dev.matswuuu.beeswarm.listener.bee.ability.heartwave;
 import dev.matswuuu.beeswarm.event.user.token.UserCollectTokenEvent;
 import dev.matswuuu.beeswarm.hive.bee.BeeService;
 import dev.matswuuu.beeswarm.hive.bee.ability.heartwave.HeartWaveAbility;
+import dev.matswuuu.beeswarm.item.shopitem.tool.Tool;
 import dev.matswuuu.beeswarm.service.bee.ability.heartwave.HeartWaveService;
 import dev.matswuuu.beeswarm.user.PollenManager;
+import dev.matswuuu.beeswarm.user.data.Equipment;
+import dev.matswuuu.beeswarm.user.data.StatName;
+import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.beeswarm.util.V3;
+import dev.matswuuu.beeswarm.utils.PollenUtil;
 import dev.matswuuu.sprukkit.library.listener.event.annotations.GenericEventHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Component;
+
+import java.util.Map;
+import java.util.Set;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -29,13 +37,22 @@ public class GamePlayerCollectHeartWaveTokenListener {
         var beeLevel = bees.getUniqueBee("love").getLevel();
         var size = token.getSize(beeLevel);
         var bond = token.getBond(beeLevel);
+        var collected = gamePlayer.getStatMap().get(StatName.PATCHES_COLLECT);
 
         var mid = event.getFlowerBlock().getLocation();
         var locations = heartWaveService.getLocations(mid, size);
 
         for (var location : locations) {
             var v3 = new V3(location.getX(), location.getY(), location.getZ());
-            pollenManager.collectPollen(gamePlayer, location);
+            var collected = PollenUtil.calculate(
+                    gamePlayer,
+                    Map.of(),
+                    Set.of(StatName.BEE_POLLEN),
+                    Set.of(gamePlayer.getSubscriptions().containsKey("double_pollen") ? 2D : 1D),
+
+            );
+
+            pollenManager.collectPollen(gamePlayer, location, collected);
 
             for (var bee : bees) {
                 if (bee == null) continue;

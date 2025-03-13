@@ -5,6 +5,7 @@ import dev.matswuuu.sprukkit.library.annotation.scheduling.BukkitSync;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
+import org.aspectj.weaver.World;
 import org.bukkit.Bukkit;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
@@ -27,12 +28,15 @@ public class DayTimeService {
         return time < NIGHT || time > DAY;
     }
 
+    private World getDefaultWorld() {
+        var worlds = Bukkit.getWorlds();
+        return worlds.getFirst();
+    }
+
     @BukkitSync
     @Scheduled(fixedRate = 1, timeUnit = TimeUnit.SECONDS)
     public void tick() {
-        var worlds = Bukkit.getWorlds();
-        var defaultWorld = worlds.getFirst();
-        time = defaultWorld.getTime();
+        time = getDefaultWorld().getTime();
 
         for (var world : worlds) {
             world.setTime(time);
@@ -54,6 +58,12 @@ public class DayTimeService {
 
     public boolean isNight() {
         return !isDay();
+    }
+
+    public long getMillisUntilDay() {
+        time = getDefaultWorld().getTime();
+        if (time >= DAY) return 0;
+        return (DAY - time + 24_000) % 24_000 * 50;
     }
 
 }

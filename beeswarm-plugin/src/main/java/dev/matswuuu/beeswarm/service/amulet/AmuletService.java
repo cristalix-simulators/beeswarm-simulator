@@ -84,16 +84,8 @@ public class AmuletService {
         ModTransferManager.get().send(ModTransferChannel.AMULET_EQUIP, gamePlayer, amulet);
     }
 
-//    private void giveStardust(User gamePlayer, AmuletDefinition amuletDefinition) {
-//        var range = amuletDefinition.getStardustAmount();
-//        var amount = RandomUtils.nextInt(range.getMinimum(), range.getMaximum());
-//
-//    }
-
     public void giveAmulet(User gamePlayer, Amulet amulet) {
         new AmuletGeneratedEvent(gamePlayer, amulet).callEvent();
-
-//        giveStardust(gamePlayer, amuletDefinition);
 
         var amuletMap = gamePlayer.getAmulets();
         var type = amulet.getType();

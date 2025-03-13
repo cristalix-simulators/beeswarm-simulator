@@ -34,13 +34,13 @@ public class DefaultAmuletHandler implements AmuletHandler {
     }
 
     @Override
-    public Map<String, Float> generate(User gamePlayer, AmuletDefinition amulet) {
-        var guaranteedBuffs = amulet.getGuaranteedBuffs();
-        var possibleBuffs = amulet.getPossibleBuffs();
+    public Map<String, Float> generate(User gamePlayer, AmuletDefinition amuletDefinition) {
+        var guaranteedBuffs = amuletDefinition.getGuaranteedBuffs();
+        var possibleBuffs = amuletDefinition.getPossibleBuffs();
 
         var buffs = new HashMap<String, Float>();
         buffs.putAll(getBuffs(guaranteedBuffs, Math.ceil(guaranteedBuffs.size() / 2D)));
-        buffs.putAll(getBuffs(possibleBuffs, amulet.getBuffsAmount()));
+        buffs.putAll(getBuffs(possibleBuffs, amuletDefinition.getBuffsAmount()));
         return buffs;
     }
 

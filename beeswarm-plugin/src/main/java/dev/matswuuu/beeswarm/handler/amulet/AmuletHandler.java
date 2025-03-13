@@ -7,6 +7,6 @@ import java.util.Map;
 
 public interface AmuletHandler {
 
-    Map<String, Float> generate(User gamePlayer, AmuletDefinition amulet);
+    Map<String, Float> generate(User gamePlayer, AmuletDefinition amuletDefinition);
 
 }

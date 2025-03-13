@@ -48,6 +48,11 @@ public class PollenManager {
         if (flowerBlock != null) collectPollen(user, flowerBlock, flowerBlock.getValue());
     }
 
+    public void collectPollen(User user, Location location, double collected) {
+        var flowerBlock = fieldService.getFlowerBlock(location);
+        if (flowerBlock != null) collectPollen(user, flowerBlock, collected);
+    }
+
     public void collectPollen(User user, FlowerBlock flowerBlock, double collected) {
         var field = fieldService.getField(flowerBlock);
         if (field == null) return;

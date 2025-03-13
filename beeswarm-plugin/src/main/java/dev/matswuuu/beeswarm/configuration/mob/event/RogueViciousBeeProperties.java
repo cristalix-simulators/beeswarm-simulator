@@ -5,6 +5,7 @@ import lombok.Data;
 import lombok.experimental.FieldDefaults;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
+import java.util.Collection;
 import java.util.List;
 
 @ConfigurationProperties("mob.event.rogueviciousbee")
@@ -12,7 +13,7 @@ import java.util.List;
 @Data
 public class RogueViciousBeeProperties {
 
-    List<String> fields;
+    Collection<String> fields;
     int rewardMin;
     int rewardMax;
     int giftedBonus;
