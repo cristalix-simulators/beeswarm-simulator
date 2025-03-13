@@ -80,7 +80,6 @@ public class AmuletService {
         }
 
         new StativeEquippedEvent(gamePlayer, amulet).callEvent();
-        I18n.sendTranslatableMessage(gamePlayer, I18N.BEESWARM_AMULET_EQUIP_AMULET, amulet.getLocalizedName());
         ModTransferManager.get().send(ModTransferChannel.AMULET_EQUIP, gamePlayer, amulet);
     }
 
@@ -100,6 +99,7 @@ public class AmuletService {
                     statService.getStats(amulet.getStats())
             );
         } else {
+            I18n.sendTranslatableMessage(gamePlayer, I18N.BEESWARM_AMULET_EQUIP_AMULET, amulet.getLocalizedName());
             equipAmulet(gamePlayer, amulet);
         }
     }

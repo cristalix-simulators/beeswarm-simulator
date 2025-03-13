@@ -48,6 +48,7 @@ public class AmuletHistoryService {
                 .build();
         donateService.buy(gamePlayer, invoice).thenAccept(_ -> {
             lastAmulets.remove(amuletIndex);
+            // todo: Send chat message
             amuletService.equipAmulet(gamePlayer, amulet);
         });
     }

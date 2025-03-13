@@ -37,7 +37,7 @@ public class GamePlayerCollectHeartWaveTokenListener {
         var beeLevel = bees.getUniqueBee("love").getLevel();
         var size = token.getSize(beeLevel);
         var bond = token.getBond(beeLevel);
-        var collected = gamePlayer.getStatMap().get(StatName.PATCHES_COLLECT);
+        var patches = gamePlayer.getStatMap().get(StatName.PATCHES_COLLECT).getValue();
 
         var mid = event.getFlowerBlock().getLocation();
         var locations = heartWaveService.getLocations(mid, size);
@@ -49,9 +49,8 @@ public class GamePlayerCollectHeartWaveTokenListener {
                     Map.of(),
                     Set.of(StatName.BEE_POLLEN),
                     Set.of(gamePlayer.getSubscriptions().containsKey("double_pollen") ? 2D : 1D),
-
+                    patches
             );
-
             pollenManager.collectPollen(gamePlayer, location, collected);
 
             for (var bee : bees) {

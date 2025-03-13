@@ -170,7 +170,7 @@ public class HiveSlotScreen extends AnimatedGuiScreen<Container> {
                 .setPos(new V3(0, 1))
                 .addChild(image);
 
-        val tooltip = new ItemTooltip(item.getName(), item.getCharacteristics(), item.getDescription());
+        val tooltip = ItemTooltip.of(item.getName(), item.getCharacteristics(), item.getDescription());
         carved.registerEvent(PreRenderEvent.class, event -> {
 //            if (carved.isHover() && !Animation.hasAnimation(mainElement, "open-close"))
 //                tooltip.render();

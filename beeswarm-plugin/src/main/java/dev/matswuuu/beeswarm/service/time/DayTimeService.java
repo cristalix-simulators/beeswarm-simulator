@@ -5,8 +5,8 @@ import dev.matswuuu.sprukkit.library.annotation.scheduling.BukkitSync;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
-import org.aspectj.weaver.World;
 import org.bukkit.Bukkit;
+import org.bukkit.World;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
@@ -38,7 +38,7 @@ public class DayTimeService {
     public void tick() {
         time = getDefaultWorld().getTime();
 
-        for (var world : worlds) {
+        for (var world : Bukkit.getWorlds()) {
             world.setTime(time);
         }
 

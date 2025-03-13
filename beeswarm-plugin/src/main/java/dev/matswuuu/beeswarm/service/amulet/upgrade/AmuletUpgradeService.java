@@ -41,9 +41,10 @@ public class AmuletUpgradeService {
         var amuletType = amulet.getType();
         var amuletDefinition = amuletService.getAmuletDefinition(amulet.getName());
 
-        var nextLevel = amulet.getLevel() + 1;
+        // Уровень изначально 1, так что нет надобности + 1
+        var nextLevel = amulet.getLevel();
         var list = amuletDefinition.getUpgradeItems();
-        var upgradeItems = nextLevel >= list.size() ? Map.of() : list.get(nextLevel);
+        var upgradeItems = nextLevel == list.size() ? Map.of() : list.get(nextLevel);
         ModTransferManager.get().send(ModTransferChannel.AMULET_UPGRADE_SCREEN_UPDATE,
                 gamePlayer, amuletType, upgradeItems);
     }
@@ -65,7 +66,8 @@ public class AmuletUpgradeService {
         stats.replaceAll((_, value) -> value * 1.15F);
         amulet.setLevel(amulet.getLevel() + 1);
 
-        ModTransferManager.get().send(ModTransferChannel.AMULET_EQUIP, gamePlayer, amulet);
+        // todo: Send upgrade chat message
+        amuletService.equipAmulet(gamePlayer, amulet);
 
         return true;
     }

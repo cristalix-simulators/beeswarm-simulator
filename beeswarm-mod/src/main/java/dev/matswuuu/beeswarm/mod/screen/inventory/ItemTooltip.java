@@ -18,12 +18,11 @@ import java.util.stream.Collectors;
 
 public class ItemTooltip extends AbstractTooltip<CarvedRectangle> {
 
-    public ItemTooltip(String name, List<String> characteristics,
+    public ItemTooltip(String localizedName, List<String> characteristics,
                        String description) {
         super(new CarvedRectangle());
         PostOverlay.add(element);
 
-        val localizedName = String.format(I18NPattern.ITEM_LOCALIZED_NAME_PATTERN, name);
         val nameText = new Text(localizedName)
                 .setUpperCase(true)
                 .setBold(true)
@@ -70,6 +69,20 @@ public class ItemTooltip extends AbstractTooltip<CarvedRectangle> {
 
     public ItemTooltip(String name, Collection<Stat> stats, String description) {
         this(name, stats.stream().map(Stat::getI18n).collect(Collectors.toList()), description);
+    }
+
+    public static ItemTooltip of(String itemName,
+                                 List<String> characteristics,
+                                 String description) {
+        val localizedName = String.format(I18NPattern.ITEM_LOCALIZED_NAME_PATTERN, itemName);
+        return new ItemTooltip(localizedName, characteristics, description);
+    }
+
+    public static ItemTooltip of(String itemName,
+                                 Collection<Stat> stats,
+                                 String description) {
+        val characteristics = stats.stream().map(Stat::getI18n).collect(Collectors.toList());
+        return of(itemName, characteristics, description);
     }
 
 }

@@ -28,12 +28,12 @@ public class ViciousBeeSpawnSpikeService {
         var field = fieldService.getField(RandomUtil.getRandomElement(fields));
         var spawnLocation = field.getRandomFlowerBlock().getLocation();
 
-        var spikeToken = SmallSpikeToken.builder()
-                .name()
-                .location(spawnLocation)
-                .expireAfter(lifeTime)
-                .build();
-        tokenService.addToken(spikeToken);
+//        var spikeToken = SmallSpikeToken.builder()
+//                .name()
+//                .location(spawnLocation)
+//                .expireAfter(lifeTime)
+//                .build();
+//        tokenService.addToken(spikeToken);
     }
 
 }

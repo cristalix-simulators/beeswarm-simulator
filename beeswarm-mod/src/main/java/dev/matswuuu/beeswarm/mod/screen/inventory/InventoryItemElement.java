@@ -61,7 +61,7 @@ public class InventoryItemElement extends Button {
             if (isHover) smoothChangeColor(buttonColor.getHoverColor(), 0.15);
             else smoothChangeColor(buttonColor.getDefaultColor(), 0.15);
         });
-        val tooltip = new ItemTooltip(item.getName(), item.getCharacteristics(), item.getDescription());
+        val tooltip = ItemTooltip.of(item.getName(), item.getCharacteristics(), item.getDescription());
         registerEvent(PreRenderEvent.class, event -> {
             if (isHover) {
                 tooltip.updateTooltipPosition(GLUtils.getMousePos());

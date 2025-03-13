@@ -31,6 +31,15 @@ public class FieldService {
     GameWorldService gameWorldService;
     Map<String, Field> fields;
 
+    private LocationKey getKey(Location location) {
+        var worldHash = location.getWorld().hashCode();
+        return new LocationKey(worldHash, location.toBlockKey());
+    }
+
+    private LocationKey getKey(FlowerBlock flowerBlock) {
+        return getKey(flowerBlock.getLocation());
+    }
+
     @PostConstruct
     public void init() {
         for (var field : Set.copyOf(fields.values())) {
@@ -40,7 +49,7 @@ public class FieldService {
             }
             var colorMap = new ProbabilityMap<>(map);
 
-            CylinderBB bb = gameWorldService.getUniqueBoundingBox(field.getName());
+            var bb = gameWorldService.<CylinderBB>getUniqueBoundingBox(field.getName());
 
             for (var location : bb.getLocations()) {
                 var builder = field.getFieldColor() == Field.FieldColor.INFINITIVE ?
@@ -63,18 +72,14 @@ public class FieldService {
     }
 
     public void addFlowerBlock(FlowerBlock flowerBlock) {
-        var location = flowerBlock.getLocation();
-        var key = gameWorldService.getUniqueKey(location);
-        flowerBlockMap.put(key, flowerBlock);
+        flowerBlockMap.put(getKey(flowerBlock), flowerBlock);
 
         var fieldArea = getField(flowerBlock).getArea();
         fieldArea.add(flowerBlock);
     }
 
     public void removeFlowerBlock(FlowerBlock flowerBlock) {
-        var location = flowerBlock.getLocation();
-        var key = gameWorldService.getUniqueKey(location);
-        flowerBlockMap.remove(key, flowerBlock);
+        flowerBlockMap.remove(getKey(flowerBlock), flowerBlock);
 
         var fieldArea = getField(flowerBlock).getArea();
         fieldArea.remove(flowerBlock);
@@ -84,13 +89,12 @@ public class FieldService {
         return fields.get(fieldName);
     }
 
-    public FlowerBlock getFlowerBlock(Block block) {
-        var key = gameWorldService.getUniqueKey(block);
-        return flowerBlockMap.get(key);
+    public FlowerBlock getFlowerBlock(Location location) {
+        return flowerBlockMap.get(getKey(location));
     }
 
-    public FlowerBlock getFlowerBlock(Location location) {
-        return getFlowerBlock(location.getBlock());
+    public FlowerBlock getFlowerBlock(Block block) {
+        return getFlowerBlock(block.getLocation());
     }
 
     public Field getField(FlowerBlock flowerBlock) {

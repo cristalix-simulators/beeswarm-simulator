@@ -24,7 +24,7 @@ public class EquipmentItem extends AbstractItem implements Equipable {
 
     @Override
     public ItemTooltip getTooltip() {
-        return new ItemTooltip(name, characteristics, getDescription());
+        return ItemTooltip.of(name, characteristics, getDescription());
     }
 
 }

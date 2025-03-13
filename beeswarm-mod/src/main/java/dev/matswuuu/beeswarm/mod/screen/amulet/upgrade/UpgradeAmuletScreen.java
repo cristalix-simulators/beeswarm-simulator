@@ -38,24 +38,30 @@ public class UpgradeAmuletScreen extends AnimatedGuiScreen<Container>
         rootLayout = new HorizontalLayout()
                 .setSpacing(28);
         rootElement = new Container()
-                .setSize(rootLayout.getSize())
                 .setOriginAndAlign(Relative.CENTER)
                 .addChild(titleText, rootLayout);
 
         addChild(rootElement);
     }
 
-    private Rectangle getRectangle(Stat stat, int index) {
+    private Rectangle getRectangle(Stat stat, int index, boolean maxLevel) {
         val leftText = new Text(stat.getLocalizedName())
                 .setAutoSkip(300)
                 .setPos(new V3(10, 0))
                 .setOriginAndAlign(Relative.LEFT);
 
         val value = stat.getValue();
-        val defaultValue = stat.getDefaultValue();
-        val current = stat.format(value - defaultValue, "§7", "§7");
-        val upgraded = stat.format(value * 1.1F - defaultValue, "§a", "§c");
-        val rightText = new NumericText(String.format("%s §r\uE430 %s", current, upgraded))
+
+        String text;
+        if (maxLevel) {
+            text = stat.format(value, "§a", "§c");
+        } else {
+            val current = stat.format(value, "§7", "§7");
+            val upgraded = stat.format(value * 1.1F, "§a", "§c");
+            text = String.format("%s §r\uE430 %s", current, upgraded);
+        }
+
+        val rightText = new NumericText(text)
                 .setDecimalFormat(new DecimalFormat("#,###.##"))
                 .setPos(new V3(-10, 0))
                 .setOriginAndAlign(Relative.RIGHT);
@@ -67,15 +73,19 @@ public class UpgradeAmuletScreen extends AnimatedGuiScreen<Container>
     }
 
     private CarvedRectangle getLeftBlock(Amulet amulet) {
-        val nameText = new Text(amulet.getLocalizedName());
+        val nameText = new Text(amulet.getLocalizedName())
+                .setAutoSkip(300)
+                .setOrigin(Relative.CENTER);
         val amuletRender = new ItemRender()
                 .setItem(amulet.getItemStack())
                 .setSize(new V3(150, 150));
 
+        val upgradeItems = amulet.getUpgradeItems();
+        val maxLevel = upgradeItems.isEmpty();
+
         val itemText = new Text(I18N.BEESWARM_ELEMENT_SCREEN_AMULET_UPGRADE_ITEMS_FOR_UPGRADE);
         val itemLayout = new HorizontalLayout()
                 .setSpacing(14);
-        val upgradeItems = amulet.getUpgradeItems();
         for (val e : upgradeItems.entrySet()) {
             val item = new ItemElement(e.getKey(), e.getValue());
             itemLayout.addChild(item);
@@ -84,6 +94,7 @@ public class UpgradeAmuletScreen extends AnimatedGuiScreen<Container>
                 .setSpacing(14)
                 .setOriginAndAlign(Relative.BOTTOM_LEFT)
                 .addChild(itemText, itemLayout);
+        itemContainer.setEnabled(!maxLevel);
 
         val leftLayout = new VerticalLayout()
                 .setInset(14)
@@ -91,13 +102,17 @@ public class UpgradeAmuletScreen extends AnimatedGuiScreen<Container>
                 .setOriginAndAlign(Relative.TOP)
                 .addChild(nameText, amuletRender, itemContainer);
 
-        val buttonText = upgradeItems.isEmpty() ?
-                I18N.BEESWARM_ELEMENT_SCREEN_AMULET_UPGRADE_MAX_LEVEL :
-                I18n.of(I18N.BEESWARM_ELEMENT_SCREEN_AMULET_UPGRADE_UPGRADE, amulet.getLevel() + 1);
-        val upgradeButton = new MaterialButton(buttonText, ButtonColor.GREEN)
+        val upgradeButton = new MaterialButton(ButtonColor.GREEN)
                 .setSizeX(leftLayout.getSize().getX() - 28)
                 .setPos(new V3(0, -14))
                 .setOriginAndAlign(Relative.BOTTOM);
+        if (maxLevel) {
+            upgradeButton.setText(I18N.BEESWARM_ELEMENT_SCREEN_AMULET_UPGRADE_MAX_LEVEL)
+                    .setActive(false);
+        } else {
+            upgradeButton.setText(I18n.of(I18N.BEESWARM_ELEMENT_SCREEN_AMULET_UPGRADE_UPGRADE, amulet.getLevel() + 1));
+        }
+
         // todo: check whereas player has enough items and disable button if not
         upgradeButton.registerEvent(ButtonLeftActionEvent.class, event ->
                 ModTransferManager.get().send(ModTransferChannel.AMULET_UPGRADE, amulet.getType())
@@ -110,12 +125,13 @@ public class UpgradeAmuletScreen extends AnimatedGuiScreen<Container>
     }
 
     private CarvedRectangle getRightBlock(Amulet amulet) {
+        val maxLevel = amulet.getUpgradeItems().isEmpty();
         val statsLayout = new VerticalLayout()
                 .setSpacing(14);
         val stats = amulet.getStats();
         for (var i = 0; i < stats.size(); i++) {
             val stat = stats.get(i);
-            val element = getRectangle(stat, i);
+            val element = getRectangle(stat, i, maxLevel);
             statsLayout.addChild(element);
         }
 
@@ -146,6 +162,7 @@ public class UpgradeAmuletScreen extends AnimatedGuiScreen<Container>
 
         rootLayout.clearChilds();
         rootLayout.addChild(leftBlock, rightBlock);
+        rootElement.setSize(rootLayout.getSize());
     }
 
 }

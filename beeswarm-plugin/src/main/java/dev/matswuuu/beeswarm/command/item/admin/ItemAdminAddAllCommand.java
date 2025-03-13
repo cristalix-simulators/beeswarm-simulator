@@ -40,7 +40,6 @@ public class ItemAdminAddAllCommand {
     @CommandHandler
     public void execute(@Sender CommandSender sender,
                         @Completer(PlayerCompleterHandler.class) @PlayerOnline User target,
-                        @Completer(ItemCompleter.class) @NotNullValue String itemName,
                         long amount) {
         for (var item : itemService.getItemNames()) {
             var a = amount == 0 ? RandomUtils.nextInt(1, 100) : amount;

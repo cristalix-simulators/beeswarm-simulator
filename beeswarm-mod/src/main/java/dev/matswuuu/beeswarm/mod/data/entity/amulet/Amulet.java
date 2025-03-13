@@ -67,7 +67,7 @@ public class Amulet extends AbstractArmorStandEntity<Amulet> implements Equipabl
         val formattedDate = formatter.format(date);
 
         val description = I18n.of(I18N.BEESWARM_ELEMENT_TOOLTIP_AMULET_TIME_RECEIVED, formattedDate);
-        return new ItemTooltip(name, stats, description);
+        return new ItemTooltip(getLocalizedName(), stats, description);
     }
 
     public String getLocalizedName() {
