@@ -9,6 +9,8 @@ bear:
           during: beeswarm.quest.preliminaryresearch.during
           completion: beeswarm.quest.preliminaryresearch.completion
           honeyReward: 31415
+          statReward:
+            CAPACITY_MULTIPLIER: 8000
           requirements:
             DISCOVER_BEE_TYPE:
               VALUE: 5

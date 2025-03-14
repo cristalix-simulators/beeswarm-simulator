@@ -1,5 +1,6 @@
 package dev.matswuuu.beeswarm.mod.screen.slot;
 
+import dev.matswuuu.beeswarm.mod.data.item.inventory.InventoryItem;
 import dev.matswuuu.beeswarm.mod.element.modal.AmountModal;
 import dev.matswuuu.beeswarm.mod.element.modal.ConfirmationModal;
 import dev.matswuuu.beeswarm.mod.data.item.AbstractItem;
@@ -158,7 +159,7 @@ public class HiveSlotScreen extends AnimatedGuiScreen<Container> {
                 .addChild(beeNameText, levelText, bondText, progressBar);
     }
 
-    private CarvedRectangle createItemRect(AbstractItem item, int beeIndex) {
+    private CarvedRectangle createItemRect(InventoryItem item, int beeIndex) {
         val image = new Image(item.getName())
                 .setSize(new V3(48, 48))
                 .setOriginAndAlign(Relative.CENTER)
@@ -172,8 +173,8 @@ public class HiveSlotScreen extends AnimatedGuiScreen<Container> {
 
         val tooltip = ItemTooltip.of(item.getName(), item.getCharacteristics(), item.getDescription());
         carved.registerEvent(PreRenderEvent.class, event -> {
-//            if (carved.isHover() && !Animation.hasAnimation(mainElement, "open-close"))
-//                tooltip.render();
+            if (carved.isHover() && !Animation.hasAnimation(mainElement, "open-close"))
+                tooltip.render();
         });
 
         carved.registerEvent(HoverEvent.class, event -> {
@@ -188,30 +189,30 @@ public class HiveSlotScreen extends AnimatedGuiScreen<Container> {
             });
         });
 
-//        carved.registerEvent(MouseLeftClickEvent.class, event -> {
-//            val itemName = item.getName();
-//            val amount = item.getAmount();
-//
-//            switch (item.getType()) {
-//                case EGG:
-//                    confirmationModal.open("beeswarm.inventory.use2", () -> {
-//                        ModTransferManager.get().send(
-//                                ModTransferChannel.HIVE_SLOT_ITEM_USE, beeIndex, itemName, 1L);
-//                        close();
-//                    });
-//                    break;
-//                case JELLY:
-//                    jellyModal.open(itemName, amount, itemName.contains("star"));
-//                    break;
-//                case TREAT:
-//                    amountModal.open(amount, input -> {
-//                        ModTransferManager.get().send(
-//                                ModTransferChannel.HIVE_SLOT_ITEM_USE, beeIndex, itemName, input);
-//                        close();
-//                    });
-//                    break;
-//            }
-//        });
+        carved.registerEvent(MouseLeftClickEvent.class, event -> {
+            val itemName = item.getName();
+            val amount = item.getAmount();
+
+            switch (item.getType()) {
+                case EGG:
+                    confirmationModal.open("beeswarm.inventory.use2", () -> {
+                        ModTransferManager.get().send(
+                                ModTransferChannel.HIVE_SLOT_ITEM_USE, beeIndex, itemName, 1L);
+                        close();
+                    });
+                    break;
+                case JELLY:
+                    jellyModal.open(itemName, amount, itemName.contains("star"));
+                    break;
+                case TREAT:
+                    amountModal.open(amount, input -> {
+                        ModTransferManager.get().send(
+                                ModTransferChannel.HIVE_SLOT_ITEM_USE, beeIndex, itemName, input);
+                        close();
+                    });
+                    break;
+            }
+        });
 
         return carved;
     }

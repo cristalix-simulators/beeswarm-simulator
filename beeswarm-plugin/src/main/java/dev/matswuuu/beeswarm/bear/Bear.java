@@ -20,7 +20,7 @@ public class Bear extends AbstractBear {
     @Override
     public List<String> getQuestNames() {
         return quests.stream()
-                .map(BearQuest::getName)
+                .map(BearQuest::name)
                 .toList();
     }
 

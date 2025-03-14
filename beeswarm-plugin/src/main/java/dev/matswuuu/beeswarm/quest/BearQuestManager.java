@@ -10,6 +10,9 @@ import dev.matswuuu.beeswarm.quest.data.QuestRequirement;
 import dev.matswuuu.beeswarm.quest.data.QuestState;
 import dev.matswuuu.beeswarm.user.data.User;
 import dev.matswuuu.sprukkit.library.util.I18n;
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import org.bukkit.entity.Player;
 import org.springframework.stereotype.Component;
@@ -19,7 +22,11 @@ import java.util.Map;
 
 @Component
 @Slf4j
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor
 public class BearQuestManager {
+    
+    Wada wada;
 
     public void startQuest(User user, AbstractBear bear, BearQuestData questData) {
         var player = user.getPlayer();
@@ -27,7 +34,7 @@ public class BearQuestManager {
                 player.getName(), user.getId(), questData.getName());
 
         var localizedName = questData.getLocalizedName();
-        Wada.get().getDialogModule().dialogBuilder()
+        wada.getDialogModule().dialogBuilder()
                 .title(localizedName)
                 .focused(true)
                 .delayBeforeAnswer(0)
@@ -59,7 +66,7 @@ public class BearQuestManager {
 
         user.getQuests().raiseCompletedQuestAmount(bear.getName());
 
-        Wada.get().getDialogModule().dialogBuilder()
+        wada.getDialogModule().dialogBuilder()
                 .title(quest.getLocalizedName())
                 .focused(true)
                 .delayBeforeAnswer(0)
@@ -70,6 +77,7 @@ public class BearQuestManager {
         new RewardUserEvent(user, I18N.BEESWARM_QUEST_GOT_REWARD)
                 .setHoney(quest.getHoneyReward())
                 .setItems(quest.getItemReward())
+                .setConstantStats(quest.getStats())
                 .callEvent();
 
         quest.setState(QuestState.FINISHED);
@@ -77,7 +85,7 @@ public class BearQuestManager {
     }
 
     public void showDuring(Player player, BearQuestData quest) {
-        Wada.get().getDialogModule().dialogBuilder()
+        wada.getDialogModule().dialogBuilder()
                 .title(quest.getLocalizedName())
                 .focused(true)
                 .delayBeforeAnswer(0)

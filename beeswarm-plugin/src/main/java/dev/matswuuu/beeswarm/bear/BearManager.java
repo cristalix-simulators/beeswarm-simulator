@@ -72,7 +72,7 @@ public class BearManager {
 
     public BearQuestData getQuest(Bear bear, String name) {
         var index = bear.getQuests().stream()
-                .map(BearQuest::getName)
+                .map(BearQuest::name)
                 .toList()
                 .indexOf(name);
 

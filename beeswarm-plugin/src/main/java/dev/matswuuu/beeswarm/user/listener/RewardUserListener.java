@@ -58,33 +58,39 @@ public class RewardUserListener {
 
     @GenericEventHandler
     public void onRewardUser(RewardUserEvent event) {
-        var user = event.getGamePlayer();
-        var leaderboardData = user.getLeaderboardData();
+        var gamePlayer = event.getGamePlayer();
+        var leaderboardData = gamePlayer.getLeaderboardData();
 
         var honey = event.getHoney();
         var items = event.getItems();
+        var constantStats = event.getConstantStats();
         var battlePoints = event.getBattlePoints();
 
         var translatableComponents = new ArrayList<BaseComponent>();
 
         if (honey > 0) {
-            user.setHoney(user.getHoney() + honey);
+            gamePlayer.setHoney(gamePlayer.getHoney() + honey);
             leaderboardData.merge(LeaderboardKey.TOTAL_HONEY, (double) honey, Double::sum);
             translatableComponents.add(getHoneyComponent(honey));
         }
         if (items != null && !items.isEmpty()) {
             var i = items.entrySet().stream()
                     .collect(Collectors.toMap(
-                            e -> userRepository.changeItemAmount(user, e.getKey(), e.getValue()),
+                            e -> userRepository.changeItemAmount(gamePlayer, e.getKey(), e.getValue()),
                             Map.Entry::getValue)
                     );
             translatableComponents.addAll(getItemsComponents(i));
         }
         if (battlePoints > 0) {
-            user.setBattlePoints(user.getBattlePoints() + battlePoints);
+            gamePlayer.setBattlePoints(gamePlayer.getBattlePoints() + battlePoints);
             leaderboardData.merge(LeaderboardKey.BATTLE_POINTS, (double) battlePoints, Double::sum);
-            new UserCompleteTaskEvent(user, QuestRequirement.ADD_BATTLEPOINT, battlePoints).callEvent();
+            new UserCompleteTaskEvent(gamePlayer, QuestRequirement.ADD_BATTLEPOINT, battlePoints).callEvent();
             translatableComponents.add(getBattlePointsComponent(battlePoints));
+        }
+        if (constantStats != null && !constantStats.isEmpty()) {
+            var statMap = gamePlayer.getStatMap();
+            constantStats.forEach(statMap::putConstant);
+            // todo: Send message
         }
 
         if (!translatableComponents.isEmpty()) {
@@ -92,7 +98,7 @@ public class RewardUserListener {
                     new TranslatableComponent(event.getLocalizationKey()))
                     .append(translatableComponents.toArray(BaseComponent[]::new))
                     .create();
-            user.getPlayer().sendMessage(components);
+            gamePlayer.getPlayer().sendMessage(components);
         }
     }
 

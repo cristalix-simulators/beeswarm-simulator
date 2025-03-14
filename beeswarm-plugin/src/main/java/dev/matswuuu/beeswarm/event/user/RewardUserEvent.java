@@ -23,6 +23,7 @@ public class RewardUserEvent extends GamePlayerEvent<User> {
 
     long honey;
     Map<String, Long> items;
+    Map<String, Float> constantStats;
     int battlePoints;
 
     public RewardUserEvent(User gamePlayer, String localizationKey) {

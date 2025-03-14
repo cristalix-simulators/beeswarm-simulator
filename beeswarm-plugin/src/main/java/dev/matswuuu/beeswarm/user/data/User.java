@@ -42,15 +42,13 @@ public class User extends GamePlayer implements Cooldownable {
     Map<LeaderboardKey, Double> leaderboardData = new EnumMap<>(LeaderboardKey.class);
     EffectMap effects = new EffectMap();
 
+    StatMap statMap = new StatMap();
+
     double pollen;
     double honey;
-    // todo: move later to leaderboard data
-    int battlePoints;
     BlenderItem blenderItem;
     GuideState guideState = new GuideState();
 
-    @Transient
-    StatMap statMap = new StatMap();
     @Transient
     List<EnemyMob> targetMobs = new ArrayList<>();
     @Transient

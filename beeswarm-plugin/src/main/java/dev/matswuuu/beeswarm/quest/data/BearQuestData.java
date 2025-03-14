@@ -2,6 +2,7 @@ package dev.matswuuu.beeswarm.quest.data;
 
 import dev.matswuuu.beeswarm.I18NPattern;
 import dev.matswuuu.beeswarm.bear.BearQuest;
+import dev.matswuuu.beeswarm.data.stat.Stative;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
@@ -14,15 +15,14 @@ import java.util.Map;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(onConstructor_ = @PersistenceCreator)
-public class BearQuestData {
+public class BearQuestData implements Stative {
 
     String name;
-    String localizedName;
-    String start;
-    String during;
-    String completion;
+
     long honeyReward;
     Map<String, Long> itemReward;
+    Map<String, Float> statsReward;
+
     Map<QuestRequirement, Map<String, Long>> requirements;
     Map<QuestRequirement, Map<String, Double>> completedRequirements;
 
@@ -30,24 +30,35 @@ public class BearQuestData {
     QuestState state = QuestState.IN_PROGRESS;
 
     public static BearQuestData fromQuest(BearQuest bearQuest) {
-        var name = bearQuest.getName();
-        var lowerName = name.toLowerCase();
-        var localizedName = I18NPattern.QUEST_LOCALIZED_NAME_PATTERN.formatted(lowerName);
-        var start = I18NPattern.QUEST_START_PATTERN.formatted(lowerName);
-        var during = I18NPattern.QUEST_DURING_PATTERN.formatted(lowerName);
-        var completion = I18NPattern.QUEST_COMPLETION_PATTERN.formatted(lowerName);
-
         return new BearQuestData(
-                name,
-                localizedName,
-                start,
-                during,
-                completion,
-                bearQuest.getHoneyReward(),
-                bearQuest.getItemReward(),
-                bearQuest.getRequirements(),
+                bearQuest.name(),
+                bearQuest.honeyReward(),
+                bearQuest.itemReward(),
+                bearQuest.statsReward(),
+                bearQuest.requirements(),
                 new HashMap<>()
         );
+    }
+
+    public String getLocalizedName() {
+        return I18NPattern.ITEM_LOCALIZED_NAME_PATTERN.formatted(name.toLowerCase());
+    }
+
+    public String getStart() {
+        return I18NPattern.ITEM_LOCALIZED_NAME_PATTERN.formatted(name.toLowerCase());
+    }
+
+    public String getDuring() {
+        return I18NPattern.ITEM_LOCALIZED_NAME_PATTERN.formatted(name.toLowerCase());
+    }
+
+    public String getCompletion() {
+        return I18NPattern.ITEM_LOCALIZED_NAME_PATTERN.formatted(name.toLowerCase());
+    }
+
+    @Override
+    public Map<String, Float> getStats() {
+        return statsReward;
     }
 
     public void complete(QuestRequirement requirement, Map<String, Double> map) {

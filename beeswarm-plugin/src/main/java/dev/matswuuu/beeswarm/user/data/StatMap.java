@@ -1,17 +1,42 @@
 package dev.matswuuu.beeswarm.user.data;
 
+import lombok.*;
+import lombok.experimental.FieldDefaults;
+import org.springframework.data.annotation.Transient;
+
 import java.util.HashMap;
+import java.util.Map;
 
-public class StatMap extends HashMap<String, Stat> {
+@Setter
+@FieldDefaults(level = AccessLevel.PRIVATE)
+public class StatMap {
 
-    @Override
-    public Stat get(Object key) {
-        var value = super.get(key);
+    Map<String, Float> constant = new HashMap<>();
+    @Transient
+    Map<String, Stat> dirty = new HashMap<>();
+
+    public void put(String key, Stat stat) {
+        if (constant.containsKey(key)) {
+            var constantValue = constant.get(key);
+            stat.sum(constantValue);
+        }
+
+        dirty.put(key, stat);
+    }
+
+    public Stat get(String key) {
+        var value = dirty.get(key);
         return value == null ? new CountableStat("", 0, 0) : value;
     }
 
     public float getValue(String key) {
         return get(key).getValue();
+    }
+
+    public void putConstant(String key, float value) {
+        constant.merge(key, value, Float::sum);
+        var stat = dirty.get(key);
+        stat.sum(value);
     }
 
 }
